@@ -10,7 +10,7 @@ import { BACKUP_KEYS } from "../../lib/backup.js";
 import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY, ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "../../lib/geraete-schluessel.js";
 import { MERK_KEY } from "../../lib/navigation/merkliste.js";
 import { weekEinsaetzeGemerkt } from "../../lib/weekEinsaetzeCache.js"; import { einsatzWeltStand } from "../../lib/einsatzWelt.js"; const SCHICHTEN_MERK = new WeakMap();   // 05.11.2026 · PERF Diagnose : l'auto-contrôle se recalcule à CHAQUE source arrivée (≈ 10 fois à l'ouverture) — les Schichten de toutes les semaines ne se déplient qu'une fois par plan
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 
 // ============================================================
@@ -70,6 +70,10 @@ export const ERLAUBTE_PREFIXE = [
   "projektierung:offen" /* 17.11.2026 : le dernier dossier Projektierung ouvert, identifiant seul, sessionStorage de CET appareil (modules/projektierung/ergebnis.js OFFEN_SCHLUESSEL) — la clé s'ajoute à la liste, jamais l'inverse */, "bautagebuch:", // 12.11.2026 · T48 : les entrées du Bautagebuch en attente / refusées sur CET appareil (modules/bautagebuch/repository.js AUSSTEHEND_LAGER, ABGELEHNT_LAGER) — la clé s'ajoute à la liste, jamais l'inverse
   "diag:",       // journal d'erreurs de l'écran Diagnose
   "v2:",         // drapeaux et brouillons du palier v2
+  "tagesbericht:entwurf:", // 25.11.2026 · Tagesbericht (relevé A10e, posé par A-ersatz) : brouillons locaux du TagEditor, « tagesbericht:entwurf:<profil>:<datum> » (modules/tagesbericht/entwurfAblage.js ENTWURF_PRAEFIX), 14 jours au plus, CET appareil — la clé s'ajoute à la liste, jamais l'inverse
+  "tagesbericht:diktat_online", // 27.11.2026 · Tagesbericht F4b (clé tagesbericht:diktat_online, décision GF) : l'ACCORD au diktat EN LIGNE du navigateur (« ja », modules/tagesbericht/diktatOnline.js), CET appareil, retirable — aucun son, aucun texte ; la clé s'ajoute à la liste, jamais l'inverse
+  "tagesbericht:diktat", "tagesbericht:schrift" /* 29.11.2026 · B2 (M3 t39p) : la Schrift du lecteur, CET appareil (modules/tagesbericht/schrift.js SCHRIFT_KEY « tagesbericht:schrift » et GROESSE_KEY « tagesbericht:schriftgroesse », même préfixe) — un réglage d'affichage, sans données ; l'écran Diagnose les comptait « außerhalb des Schemas » */, // 25.11.2026 · Tagesbericht F4 (clé tagesbericht:diktat) : l'ACCORD de la personne à la dictée SUR L'APPAREIL (« ja », modules/tagesbericht/diktat.js DIKTAT_ZUSTIMMUNG_KEY), CET appareil, retirable — aucun son, aucun texte ; la clé s'ajoute à la liste, jamais l'inverse
+  "josan:netz-cockpit-1202:", "josan.netz.nachtragen", // 04.12.2026 · M13 (relevé par le banc du préfixe) : NETZ, CET appareil — l'état « offen » | « zu » du Netz-Cockpit (modules/tagesbericht/components/NetzCockpit.jsx WAS_SPEICHER) et la protection « Entscheidung wird nachgetragen » : id de proposition → id de dossier, 14 jours au plus, ni nom ni texte (modules/tagesbericht/netzVorschlaege.js NACHTRAGEN_SPEICHER). La clé s'ajoute à la liste, jamais l'inverse.
   "sb-",         // session Supabase — écrite par la librairie, pas par nous
   LOGIN_SPRACHE_KEY,      // langue choisie sur l'écran de connexion
   PROFIL_OFFLINE_KEY,     // profil minimal mémorisé pour un démarrage hors ligne
@@ -152,6 +156,14 @@ export const ERLAUBTE_PREFIXE = [
   //  Diagnose le dénonçait « außerhalb des Schemas » et proposait de le renommer, c'est-à-dire de le perdre.
   "pj:fa1:telefon:",
   "team:entwurf:", // sessionStorage : le brouillon d'un fil de Team (modules/maTeamB1/teamEntwurf.js ENTWURF_PRAEFIX), vit le temps de l'onglet, effacé à l'envoi, rien en Nur-Ansicht — même nature que « josan:entwurf: »
+  // 13.12.2026 (Z1 fusion, banc praefixliste) — clés de CET appareil écrites par les lots du jour, lues avant d'être admises (aucune donnée de personne) :
+  "zwilling:q1_regelschleife",   // localStorage : le levier lancé et l'écart au départ de la boucle Q1 (q1Konzept/regelschleife.js) ; la mesure vient du serveur
+  "n3pi:gemerkt",                // localStorage : le jour où la prévision « Prognose / Ist » a été notée (q2rest/prognoseIstLaden.js), une date seule
+  "zwilling.schwellen.verworfen.1213",   // localStorage : les seuils proposés que l'on a écartés (q2rest/schwellenVorschlag.js)
+  "zwilling:sim_absicht",        // sessionStorage : l'onglet du Regler à ouvrir, lu une fois (q6/simAbsicht.js)
+  "zwilling:projekt_vorlage", "zwilling:netz_reiter",   // sessionStorage, lus une fois puis ôtés (q6/weitere.js setzen/nehmen)
+  // 19.12.2026 · PLANSPIEL FIL (#284, banc praefixliste sur l'essai 4fc617b767) — clé de CET appareil écrite par le journal E3 de la ville, lue avant d'être admise :
+  "ps1215:seit-blick:",          // localStorage : « zuletzt gesehen » du fil « Seit deinem letzten Blick », une clé par profil (« ps1215:seit-blick:<profil> », planspiel1215/host/seitHost.jsx merkSchluessel) — une heure et les ids du Verlauf déjà vus, ni nom ni texte, jamais envoyée (CV:958) ; la clé s'ajoute à la liste, jamais l'inverse
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];
@@ -511,7 +523,7 @@ export function divergenzFuerDiagnose(marken) {
   return {
     offen: true,
     anzahl: offen.length,
-    seit: clean(aelteste.gesetzt_am).slice(0, 10),
+    seit: (() => { const g = clean(aelteste.gesetzt_am); return /^\d{4}-\d{2}-\d{2}$/.test(g) ? g : (berlinTag(g) || g.slice(0, 10)); })(),   // AUDIT-FIX modB 08.12 (B08) : le jour de Berlin, pas celui d'UTC (23:30Z = lendemain à Berlin)
     geste: clean(aelteste.geste),
     wer: clean(aelteste.wer),
     grund: clean(aelteste.grund).replace(/^Le werksreset n.a pas atteint les tables\s*:\s*/i, "Der Werksreset hat die Tabellen nicht erreicht: ").replace(/^La restauration n.a pas atteint les tables\s*:\s*/i, "Die Wiederherstellung hat die Tabellen nicht erreicht: "),   // 11.11.2026 : les deux motifs français que le client écrivait (demo/global.js, lib/backup.js) se lisent en allemand, comme celui de la cascade (lib/diagnose.js, AUD-D19-G1-003)

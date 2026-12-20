@@ -80,7 +80,9 @@ describe("S158-4 · la porte d'abord, le plan ensuite", () => {
   it("DÉFAUT · rechnungAufheben", () => {
     const k = korpus("const rechnungAufheben = async (e) => {");
     expect(k).not.toBe("");
-    porteAvantPlan(k, "rechnungRepository.aufheben(", 'setRechnung(e, "", false)');
+    // M3 AUDIT C11 (08.12.2026) — motif : le plan s'écrit désormais ATTENDU par rechnungImPlanSetzen (setRechnung partait
+    // sans attente ni contrôle). Seul le nom de l'écriture change ; la règle (la porte d'abord, le plan ensuite) reste.
+    porteAvantPlan(k, "rechnungRepository.aufheben(", 'rechnungImPlanSetzen(e, "", false)');
   });
 
   it("DÉFAUT · rechnungZeitraumZuordnen", () => {

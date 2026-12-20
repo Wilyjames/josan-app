@@ -1,0 +1,1010 @@
+{
+  "teil": "abwma",
+  "gestes": [
+    {
+      "id": "abwesenheit.antragErfassenTor",
+      "titre_de": "Abwesenheit erfassen (Tür: Überschneidung prüfen, dann schreiben)",
+      "appels": ["src/modules/abwesenheit/repository.js:145"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "abwesenheitTor.erfassen"}],
+      "ecran": "Tür ohne eigenen Schirm — gerufen von App.jsx submit (MA, App.jsx:19721) und Telefon-Erfassung (App.jsx:13314); src/modules/abwesenheit/repository.js:121",
+      "bouton": null,
+      "declencheur": "geste:app.antragEinreichen",
+      "suivants": ["abwesenheit.entscheidTor", "abwesenheit.urlaubVerbuchen", "abwesenheit.krankGenehmigtMelden"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:1543 (abwesenheit, torWache — schweigt ohne Dispo-drole, d.h. für den MA) ; src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": ["verwaltung", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "lohn", "chefin", "master"],
+      "signaux": [],
+      "doutes": "Die Tür schreibt nicht selbst: sie übergibt die frische Liste an setAntraege (App.jsx, anderer Teil). Die Glocke « Neu: … » des MA-Antrags sitzt in App.jsx submit, nicht hier. Zwei Auslöser: MA-Einreichen und Telefon-Erfassung (Verwaltung)."
+    },
+    {
+      "id": "abwesenheit.entscheidTor",
+      "titre_de": "Über Abwesenheit entscheiden (Tür: frisch lesen, Status schreiben)",
+      "appels": ["src/modules/abwesenheit/repository.js:187", "src/modules/abwesenheit/rueckzugGlocke.js:105"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "notificationsRepository.zurueckziehenAlle"}],
+      "ecran": "Anträge-Liste der Dispo (App.jsx:13409 ruft die Tür); src/modules/abwesenheit/repository.js:161",
+      "bouton": null,
+      "declencheur": "geste:app.antragEntscheiden",
+      "suivants": ["abwesenheit.urlaubVerbuchen", "abwesenheit.urlaubZurueckbuchen", "abwesenheit.krankGenehmigtMelden", "abwesenheit.krankZurueckMelden", "abwesenheit.entscheidMaBenachrichtigen", "abwesenheit.gespraechTerminAnlegen", "abwesenheit.gespraechAufgabeAnlegen"],
+      "profil": "verwaltung",
+      "droit": "src/lib/roles.js:1543 (abwesenheit, torWache der Tür) ; Bildschirm: src/lib/roles.js:1540 (antraege)",
+      "peutAussi": ["einsatzleiter", "unterkunft", "fahrgemeinschaft", "lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/abwesenheit/rueckzugGlocke.js:105", "quoi": "Glocken « Neu: … » des Antrags werden zurückgezogen (nur unter abwesenheit:entscheid_glocke_weg_1130)", "devrait": false}
+      ],
+      "doutes": "Teamleiter darf laut antraege (roles.js:1540) und sonder.antrag_* entscheiden, ist aber NICHT im Bereich abwesenheit (roles.js:1543): die torWache der Tür würde ihn abweisen. Widerspruch im Code, nicht aufgelöst. Die Ja/Nein-Schaltfläche lebt in App.jsx (anderer Teil)."
+    },
+    {
+      "id": "abwesenheit.urlaubVerbuchen",
+      "titre_de": "Genehmigten Urlaub vom Konto abziehen und Einsatz-Freigabe anfordern",
+      "appels": ["src/modules/abwesenheit/wirkung.js:91", "src/modules/abwesenheit/wirkung.js:105", "src/modules/abwesenheit/wirkung.js:292"],
+      "ecrit": [{"art": "repository", "cible": "verwaltungRepository.urlaubVerbuchen"}, {"art": "repository", "cible": "verwaltungRepository.einsatzFreigabeAnfordern"}],
+      "ecran": "keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:81)",
+      "bouton": null,
+      "declencheur": "geste:abwesenheit.entscheidTor",
+      "suivants": ["verwaltung.einsatzFreigeben"],
+      "profil": "verwaltung",
+      "droit": "src/lib/roles.js:1746 (urlaubkonto)",
+      "peutAussi": ["lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:112", "quoi": "dispo:einsatzleiter « Urlaub genehmigt — Einsatz freigeben? » (id einsatz-freigabe:<antragId>)", "devrait": false}
+      ],
+      "doutes": "Auch von Telefon-Erfassung (App.jsx:13324) und Zeiterfassung (zeitbefund/Zeiterfassung.jsx:656) ausgelöst. Folge-Id verwaltung.einsatzFreigeben geraten (Freigabe-Schirm in AbwesenheitenView/verwaltung)."
+    },
+    {
+      "id": "abwesenheit.krankGenehmigtMelden",
+      "titre_de": "Genehmigte Krankmeldung melden (Krank im Urlaub, betroffene Schichten)",
+      "appels": ["src/modules/abwesenheit/wirkung.js:294", "src/modules/abwesenheit/wirkung.js:295"],
+      "ecrit": [{"art": "repository", "cible": "notificationsRepository.sende"}],
+      "ecran": "keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:129 und :153)",
+      "bouton": null,
+      "declencheur": "geste:abwesenheit.entscheidTor",
+      "suivants": ["app.schichtUmplanen"],
+      "profil": "verwaltung",
+      "droit": "src/lib/roles.js:1543 (abwesenheit, Tür der Entscheidung)",
+      "peutAussi": ["einsatzleiter", "lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:139", "quoi": "dispo:verwaltung und dispo:lohn « Krank im genehmigten Urlaub — Urlaubskonto prüfen »", "devrait": false},
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:157", "quoi": "dispo:einsatzleiter « Neu: Krankmeldung » kritisch, geplante Schichten betroffen (id antrag:<id>)", "devrait": false}
+      ],
+      "doutes": "Schreibt nur Glocken. Folge app.schichtUmplanen geraten."
+    },
+    {
+      "id": "abwesenheit.krankZurueckMelden",
+      "titre_de": "Zurückgenommene Krankmeldung melden — wieder verfügbar",
+      "appels": ["src/modules/abwesenheit/wirkung.js:298"],
+      "ecrit": [{"art": "repository", "cible": "notificationsRepository.sende"}],
+      "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:170)",
+      "bouton": null,
+      "declencheur": "geste:abwesenheit.entscheidTor",
+      "suivants": [],
+      "profil": "verwaltung",
+      "droit": "src/lib/roles.js:1543 (abwesenheit)",
+      "peutAussi": ["einsatzleiter", "lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:175", "quoi": "dispo:einsatzleiter « Krankmeldung zurückgenommen — wieder verfügbar » (nur unter zeit:zf_mineurs)", "devrait": false}
+      ]
+    },
+    {
+      "id": "abwesenheit.urlaubZurueckbuchen",
+      "titre_de": "Urlaubstage aufs Konto zurückbuchen (Storno / Ablehnung nach Genehmigung)",
+      "appels": ["src/modules/abwesenheit/wirkung.js:192", "src/modules/abwesenheit/wirkung.js:300"],
+      "ecrit": [{"art": "repository", "cible": "verwaltungRepository.urlaubStornieren"}],
+      "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:187)",
+      "bouton": null,
+      "declencheur": "geste:abwesenheit.entscheidTor",
+      "suivants": [],
+      "profil": "verwaltung",
+      "droit": "src/lib/roles.js:1746 (urlaubkonto)",
+      "peutAussi": ["lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "notification", "ou": null, "quoi": "Die offene Einsatz-Freigabe wird « hinfällig », aber die Einsatzleitung bekommt keine Glocke dazu", "devrait": true}
+      ]
+    },
+    {
+      "id": "abwesenheit.entscheidMaBenachrichtigen",
+      "titre_de": "Mitarbeiter über die Entscheidung benachrichtigen (Chat + Glocke)",
+      "appels": ["src/modules/abwesenheit/wirkung.js:260", "src/modules/abwesenheit/wirkung.js:311"],
+      "ecrit": [{"art": "kv", "cible": "state:msgs"}, {"art": "repository", "cible": "notificationsRepository.sende"}],
+      "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:308)",
+      "bouton": null,
+      "declencheur": "geste:abwesenheit.entscheidTor",
+      "suivants": ["abwesenheit.antragZurueckziehen", "abwesenheit.urlaubAenderungBeantragen"],
+      "profil": "verwaltung",
+      "droit": "src/lib/roles.js:1556 (nachrichten, alle Profile)",
+      "peutAussi": ["einsatzleiter", "teamleiter", "lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "nachricht", "ou": "src/modules/abwesenheit/wirkung.js:260", "quoi": "Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)", "devrait": false},
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:317", "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)", "devrait": false}
+      ]
+    },
+    {
+      "id": "abwesenheit.zeitMeldungFolgeErledigen",
+      "titre_de": "Nachmeldung/Reklamation als erledigt markieren (Ist erfasst)",
+      "appels": ["src/modules/abwesenheit/zeitMeldungFolgeTor.js:26", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27", "src/modules/abwesenheit/wirkung.js:306"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}],
+      "ecran": "keine — Wächter zeitMeldung/components/FolgeWaechter.jsx (gemountet von AbwesenheitWaechter.jsx:79)",
+      "bouton": null,
+      "declencheur": "evenement:Ist oder Korrektur im Zeitbefund vorhanden (FolgeWaechter)",
+      "suivants": [],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1543 (abwesenheit, torWache still)",
+      "peutAussi": ["verwaltung", "lohn", "unterkunft", "fahrgemeinschaft", "chefin", "master"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27", "quoi": "antrag_folge_erledigt", "devrait": false}
+      ],
+      "doutes": "Profil unsicher: folgenFuer(drole) in zeitMeldung entscheidet, welcher Profil die Folge sieht. wirkung.js:306 legt die Folge-Aufgabe nach dem Entscheid an (zeitMeldung/folge.js, anderer Teil)."
+    },
+    {
+      "id": "abwesenheit.krankAusDurchfuehrungAnlegen",
+      "titre_de": "Krankmeldung aus „nicht durchgeführt — Krank gemeldet“ anlegen",
+      "appels": ["src/modules/abwesenheit/ausDurchfuehrung.js:35", "src/modules/abwesenheit/repository.js:84", "src/modules/abwesenheit/repository.js:85"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "abwesenheitTor.erfassen"}],
+      "ecran": "Durchführung (Konstat) — src/modules/abwesenheit/ausDurchfuehrung.js:22",
+      "bouton": null,
+      "declencheur": "geste:durchfuehrung.statusSetzen",
+      "suivants": ["abwesenheit.entscheidTor"],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1543 (abwesenheit, torWache) ; Konstat: src/lib/roles.js:1106 (durchfuehrung)",
+      "peutAussi": ["lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/abwesenheit/ausDurchfuehrung.js:39", "quoi": "dispo:verwaltung « Krank gemeldet (Durchführung) — Krankmeldung klären »", "devrait": false},
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:85", "quoi": "antrag_aus_durchfuehrung", "devrait": false}
+      ],
+      "doutes": "Teamleiter darf durchführen (1106), aber nicht abwesenheit: die Tür weist ihn ab, nur die Glocke an die Verwaltung geht dann (so gewollt, ausDurchfuehrung.js:31)."
+    },
+    {
+      "id": "abwesenheit.krankAusDurchfuehrungZuruecknehmen",
+      "titre_de": "System-Krankmeldung zurückziehen (Durchführung korrigiert)",
+      "appels": ["src/modules/abwesenheit/repository.js:289", "src/modules/abwesenheit/repository.js:315", "src/modules/abwesenheit/ausDurchfuehrung.js:56"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "abwesenheitTor.ausDurchfuehrungErledigen"}],
+      "ecran": "Durchführung — gerufen von src/modules/durchfuehrung/repository.js:352",
+      "bouton": null,
+      "declencheur": "geste:durchfuehrung.statusSetzen",
+      "suivants": [],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1543 (abwesenheit, torWache)",
+      "peutAussi": ["lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/ausDurchfuehrung.js:56", "quoi": "antrag_zurueckgezogen (quelle durchfuehrung)", "devrait": false},
+        {"type": "notification", "ou": null, "quoi": "Die Glocke « Krank gemeldet (Durchführung) » bei der Verwaltung wird nicht zurückgezogen", "devrait": true}
+      ]
+    },
+    {
+      "id": "abwesenheit.antragZurueckziehen",
+      "titre_de": "Eigenen offenen Antrag zurückziehen",
+      "appels": ["src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56", "src/modules/abwesenheit/repository.js:251", "src/modules/abwesenheit/repository.js:315", "src/modules/abwesenheit/repository.js:256", "src/modules/abwesenheit/rueckzugGlocke.js:53", "src/modules/abwesenheit/rueckzugGlocke.js:55"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "abwesenheitTor.zurueckziehen"}, {"art": "repository", "cible": "notificationsRepository.sendeAlle"}],
+      "ecran": "Meine Anträge (MA) — src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:31",
+      "bouton": "Antrag zurückziehen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) ; server supabase/migrations/20261108250600_ma_antraege_eigene_zeile_garde.sql:233 (trg_15v)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/abwesenheit/rueckzugGlocke.js:55", "quoi": "dispo:<Entscheider> « … zurückgezogen » (antrag_entfallen), nur unter abwesenheit:rueckzug_glocke_1130", "devrait": false},
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:256", "quoi": "antrag_zurueckgezogen", "devrait": false}
+      ],
+      "doutes": "Nur unter read_from abwesenheit:selbstrueckzug (AUS = Tür lehnt ab). Zweistufig: « Weiter » dann « Ja, zurücknehmen » mit Pflichtgrund."
+    },
+    {
+      "id": "abwesenheit.urlaubAenderungBeantragen",
+      "titre_de": "Änderung eines genehmigten Urlaubs beantragen (verkürzen / stornieren)",
+      "appels": ["src/modules/abwesenheit/components/MaUrlaubAenderung.jsx:45", "src/modules/abwesenheit/repository.js:427", "src/modules/abwesenheit/repository.js:398", "src/modules/abwesenheit/repository.js:428"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "abwesenheitAenderungTor.aenderungBeantragen"}],
+      "ecran": "Meine Anträge / Team › Gesendet — src/modules/abwesenheit/components/MaUrlaubAenderung.jsx:24",
+      "bouton": "Senden",
+      "declencheur": "clic",
+      "suivants": ["abwesenheit.urlaubAenderungAnnehmen", "abwesenheit.urlaubAenderungAblehnen"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) ; server supabase/migrations/20261113432320_t06_urlaub_aenderung_garde.sql",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:428", "quoi": "urlaub_aenderung_beantragt", "devrait": false},
+        {"type": "notification", "ou": null, "quoi": "Die Verwaltung erfährt nichts von der beantragten Änderung (nur die Liste in Abwesenheiten)", "devrait": true}
+      ],
+      "doutes": "Nur unter abwesenheit:aenderung_nach_genehmigung. Öffnen per « Änderung beantragen », Senden per « Senden »."
+    },
+    {
+      "id": "abwesenheit.urlaubAenderungAnnehmen",
+      "titre_de": "Urlaubsänderung annehmen (Konto folgt)",
+      "appels": ["src/modules/abwesenheit/components/UrlaubAenderungen.jsx:51", "src/modules/abwesenheit/repository.js:470", "src/modules/abwesenheit/repository.js:398", "src/modules/abwesenheit/repository.js:473", "src/modules/abwesenheit/wirkung.js:212", "src/modules/abwesenheit/wirkung.js:218", "src/modules/abwesenheit/repository.js:475"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "verwaltungRepository.urlaubStornieren"}, {"art": "repository", "cible": "verwaltungRepository.urlaubVerbuchen"}],
+      "ecran": "Abwesenheiten › URLAUB — ÄNDERUNG BEANTRAGT — src/modules/abwesenheit/components/UrlaubAenderungen.jsx:25",
+      "bouton": "Annehmen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "verwaltung",
+      "droit": "src/lib/roles.js:1543 (abwesenheit, torWache repository.js:484) ; Konto: src/lib/roles.js:1746 (urlaubkonto)",
+      "peutAussi": ["einsatzleiter", "unterkunft", "fahrgemeinschaft", "lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:475", "quoi": "urlaub_aenderung_angenommen", "devrait": false},
+        {"type": "notification", "ou": null, "quoi": "Der Mitarbeiter bekommt weder Nachricht noch Glocke über die angenommene Änderung", "devrait": true},
+        {"type": "notification", "ou": null, "quoi": "Die Einsatzleitung erfährt nicht, dass Tage frei werden (aenderung.js#freieTage wird nirgends gesendet)", "devrait": true}
+      ]
+    },
+    {
+      "id": "abwesenheit.urlaubAenderungAblehnen",
+      "titre_de": "Urlaubsänderung ablehnen (mit Grund)",
+      "appels": ["src/modules/abwesenheit/components/UrlaubAenderungen.jsx:51", "src/modules/abwesenheit/repository.js:470", "src/modules/abwesenheit/repository.js:398", "src/modules/abwesenheit/repository.js:475"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}],
+      "ecran": "Abwesenheiten › URLAUB — ÄNDERUNG BEANTRAGT — src/modules/abwesenheit/components/UrlaubAenderungen.jsx:25",
+      "bouton": "Ablehnen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "verwaltung",
+      "droit": "src/lib/roles.js:1543 (abwesenheit, torWache repository.js:484)",
+      "peutAussi": ["einsatzleiter", "unterkunft", "fahrgemeinschaft", "lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:475", "quoi": "urlaub_aenderung_abgelehnt", "devrait": false},
+        {"type": "notification", "ou": null, "quoi": "Der Mitarbeiter sieht die Ablehnung nur, wenn er die Liste öffnet (MaUrlaubAenderung.jsx:53) — keine Glocke", "devrait": true}
+      ]
+    },
+    {
+      "id": "abwesenheit.auNachreichen",
+      "titre_de": "AU-Bescheinigung nachreichen",
+      "appels": ["src/modules/abwesenheit/components/MaAuNachreichen.jsx:30", "src/modules/abwesenheit/components/MaAuNachreichen.jsx:31", "src/modules/abwesenheit/components/MaAuNachreichen.jsx:32", "src/modules/abwesenheit/repository.js:205", "src/modules/abwesenheit/components/MaAuNachreichen.jsx:37"],
+      "ecrit": [{"art": "datei", "cible": "saveFile (nurIn state:antraege)"}, {"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "abwesenheitTor.auNachreichen"}],
+      "ecran": "Meine Anträge (MA) — src/modules/abwesenheit/components/MaAuNachreichen.jsx:19",
+      "bouton": "AU nachreichen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) ; server supabase/migrations/20261108250600_ma_antraege_eigene_zeile_garde.sql:233",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/components/MaAuNachreichen.jsx:37", "quoi": "au_nachgereicht", "devrait": false},
+        {"type": "notification", "ou": "src/modules/abwesenheit/components/MaAuNachreichen.jsx:43", "quoi": "dispo:verwaltung « AU eingegangen »", "devrait": false}
+      ],
+      "doutes": "setAntraege (App) ist das Schreiber; die AU-Mahnungen verschwinden beim nächsten Lauf des Wächters (raeumeAuf)."
+    },
+    {
+      "id": "abwesenheit.auMahnungenSenden",
+      "titre_de": "AU-Mahnungen senden (3/7/14 Tage) und erledigte zurückziehen",
+      "appels": ["src/modules/abwesenheit/components/AbwesenheitWaechter.jsx:71", "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx:75"],
+      "ecrit": [{"art": "repository", "cible": "notificationsRepository.sendeAlle"}, {"art": "repository", "cible": "notificationsRepository.raeumeAuf"}],
+      "ecran": "Wächter in der Dispo-Schale (App.jsx:5568) — src/modules/abwesenheit/components/AbwesenheitWaechter.jsx:41",
+      "bouton": null,
+      "declencheur": "planifie:bei jeder neuen Anträge-Liste in der Dispo-Schale",
+      "suivants": ["abwesenheit.auNachreichen"],
+      "profil": "verwaltung",
+      "droit": "src/lib/waechterGate.js:60 (darfSchreiben abwesenheit, unter Schalter) ; src/lib/roles.js:1543",
+      "peutAussi": ["einsatzleiter", "unterkunft", "fahrgemeinschaft", "lohn", "chefin", "master"],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx:71", "quoi": "ma:<id> « AU-Bescheinigung fehlt noch » (3/7/14 Tage) und ab 14 Tagen dispo:verwaltung + dispo:lohn", "devrait": false}
+      ],
+      "doutes": "Ohne Schalter au-fehlt-nicht-beim-lesen läuft der Wächter bei JEDEM Dispo-Profil (waechterGate.js:59 → true)."
+    },
+    {
+      "id": "abwesenheit.gespraechTerminAnlegen",
+      "titre_de": "Gesprächstermin mit dem Mitarbeiter festlegen",
+      "appels": ["src/modules/abwesenheit/gespraechTermin.js:175", "src/modules/abwesenheit/gespraechTermin.js:363", "src/modules/abwesenheit/gespraechTermin.js:88"],
+      "ecrit": [{"art": "rpc", "cible": "gespraech_termin_ma_anlegen"}, {"art": "rpc", "cible": "gespraech_termin_ma_anlegen_gewaehlt"}, {"art": "rpc", "cible": "dispo_chat_termin_anlegen"}],
+      "ecran": "Dialog « Gesprächstermin festlegen » — src/modules/abwesenheit/components/GespraechTerminDialog.jsx:17 / GespraechTermin2Dialog.jsx:19",
+      "bouton": "Termin festlegen",
+      "declencheur": "geste:abwesenheit.entscheidTor",
+      "suivants": ["abwesenheit.gespraechTerminBestaetigen", "abwesenheit.gespraechTerminVerschieben", "abwesenheit.gespraechTerminAbsagen"],
+      "profil": "teamleiter",
+      "droit": "supabase/migrations/20261130170300_gespraech_termin_ma.sql:107 (c15_e21_typ_recht('gespraech') = sonder.antrag_sonstige) ; src/lib/rechteKatalog.js:140",
+      "peutAussi": ["chefin", "master"],
+      "signaux": [
+        {"type": "notification", "ou": "supabase/migrations/20261130170300_gespraech_termin_ma.sql:163", "quoi": "Glocke gespraech_termin an den MA (serverseitig, notification_upsert)", "devrait": false}
+      ],
+      "doutes": "Dialog öffnet sich nur unter antraege:gespraech_termin_1130 + _ma_1130. dispo_chat_termin_anlegen (l.88) nur mit termin + profilId im Antrag. Widerspruch: Teamleiter darf Gespräch-Termin, aber entscheidTor (torWache abwesenheit) weist Teamleiter ab."
+    },
+    {
+      "id": "abwesenheit.gespraechAufgabeAnlegen",
+      "titre_de": "Aufgabe „Gespräch vereinbaren“ anlegen (ohne Termin)",
+      "appels": ["src/modules/abwesenheit/gespraechTermin.js:100", "src/modules/abwesenheit/gespraechTermin.js:101"],
+      "ecrit": [{"art": "repository", "cible": "koordinationRepository.todoSpeichern"}],
+      "ecran": "Dialog « Gesprächstermin festlegen » — src/modules/abwesenheit/components/GespraechTerminDialog.jsx:59",
+      "bouton": "Ohne Termin",
+      "declencheur": "geste:abwesenheit.entscheidTor",
+      "suivants": ["koordination.todoErledigen"],
+      "profil": "teamleiter",
+      "droit": "src/modules/abwesenheit/gespraechTermin.js:65 (Sitzungsrolle in KOORD_ROLLEN) ; Entscheid: src/lib/rechteKatalog.js:140",
+      "peutAussi": ["chefin", "master"],
+      "signaux": [],
+      "doutes": "Unter antraege:gespraech_termin_1130. Folge-Id koordination.todoErledigen geraten."
+    },
+    {
+      "id": "abwesenheit.gespraechTerminVerschieben",
+      "titre_de": "Gesprächstermin verschieben",
+      "appels": ["src/modules/abwesenheit/components/GespraechTerminEntscheiderZeile.jsx:38", "src/modules/abwesenheit/gespraechTermin.js:325", "src/modules/abwesenheit/gespraechTermin.js:314"],
+      "ecrit": [{"art": "rpc", "cible": "gespraech_termin_verschieben"}],
+      "ecran": "Anträge-Liste, Zeile des genehmigten Gesprächs — src/modules/abwesenheit/components/GespraechTerminEntscheiderZeile.jsx:20",
+      "bouton": "Verschieben",
+      "declencheur": "clic",
+      "suivants": ["abwesenheit.gespraechTerminBestaetigen"],
+      "profil": "teamleiter",
+      "droit": "supabase/migrations/20261130235100_gespraech_termin_2.sql:93 (c15_e21, gespraech)",
+      "peutAussi": ["chefin", "master"],
+      "signaux": [
+        {"type": "notification", "ou": "supabase/migrations/20261130235100_gespraech_termin_2.sql:220", "quoi": "Glocke « verschoben auf » an den MA (serverseitig)", "devrait": false}
+      ]
+    },
+    {
+      "id": "abwesenheit.gespraechTerminAbsagen",
+      "titre_de": "Gesprächstermin absagen",
+      "appels": ["src/modules/abwesenheit/components/GespraechTerminEntscheiderZeile.jsx:40", "src/modules/abwesenheit/gespraechTermin.js:330", "src/modules/abwesenheit/gespraechTermin.js:314"],
+      "ecrit": [{"art": "rpc", "cible": "gespraech_termin_absagen"}],
+      "ecran": "Anträge-Liste, Zeile des genehmigten Gesprächs — src/modules/abwesenheit/components/GespraechTerminEntscheiderZeile.jsx:20",
+      "bouton": "Ja, absagen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "teamleiter",
+      "droit": "supabase/migrations/20261130235100_gespraech_termin_2.sql:93 (c15_e21, gespraech)",
+      "peutAussi": ["chefin", "master"],
+      "signaux": [
+        {"type": "notification", "ou": "supabase/migrations/20261130235100_gespraech_termin_2.sql:255", "quoi": "Glocke « Gesprächstermin abgesagt » an den MA, offene Glocken zurückgezogen (serverseitig)", "devrait": false}
+      ]
+    },
+    {
+      "id": "abwesenheit.gespraechTerminBestaetigen",
+      "titre_de": "Gesprächstermin bestätigen",
+      "appels": ["src/modules/abwesenheit/components/GespraechTerminMaZeile.jsx:51", "src/modules/abwesenheit/components/GespraechTerminHeuteKarte.jsx:34", "src/modules/abwesenheit/gespraechTermin.js:335", "src/modules/abwesenheit/gespraechTermin.js:314"],
+      "ecrit": [{"art": "rpc", "cible": "gespraech_termin_bestaetigen"}],
+      "ecran": "Meine Anträge (GespraechTerminMaZeile.jsx:39) und Heute (GespraechTerminHeuteKarte.jsx:18)",
+      "bouton": "Termin bestätigen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "supabase/migrations/20261130235100_gespraech_termin_2.sql:272 (t.ma_profil = auth.uid())",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": null, "quoi": "Der Entscheider wird nicht benachrichtigt, dass der MA bestätigt hat (die RPC setzt nur bestaetigt_am)", "devrait": true}
+      ],
+      "doutes": "Auf Heute heißt der Knopf « Bestätigen »."
+    },
+    {
+      "id": "ma.lnHochladen",
+      "titre_de": "Leistungsnachweis hochladen",
+      "appels": ["src/modules/ma/MaPlan.jsx:96", "src/modules/ma/MaPlan.jsx:99", "src/modules/ma/MaPlan.jsx:100"],
+      "ecrit": [{"art": "datei", "cible": "saveFile"}, {"art": "kv", "cible": "state:ln"}],
+      "ecran": "Plan (MA), Tageskarte › LN — src/modules/ma/MaPlan.jsx:761",
+      "bouton": "Datei wählen & hochladen",
+      "declencheur": "clic",
+      "suivants": ["ma.lnEntfernen", "ln.pruefen"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht, nurLesen-Wache MaPlan.jsx:88)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma/MaPlan.jsx:100", "quoi": "Glocke ln_eingereicht (lnPlanVerbinden), nur unter zwilling:uploads_verbunden_1214", "devrait": false},
+        {"type": "notification", "ou": null, "quoi": "Unter AUS erfährt das LN-Management nichts vom neuen LN", "devrait": true}
+      ],
+      "doutes": "Öffnen per « hochladen » (MaPlan.jsx:651), dann Modal. Folge-Id ln.pruefen geraten (LN-Management, Profil lnb)."
+    },
+    {
+      "id": "ma.lnEntfernen",
+      "titre_de": "Hochgeladenen Leistungsnachweis entfernen",
+      "appels": ["src/modules/ma/MaPlan.jsx:649"],
+      "ecrit": [{"art": "datei", "cible": "dateiEntfernen"}, {"art": "kv", "cible": "state:ln"}],
+      "ecran": "Plan (MA), Tageskarte › LN — src/modules/ma/MaPlan.jsx:623",
+      "bouton": "Ja, löschen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/ma/MaPlan.jsx:649", "quoi": "ln_entfernt (nur wenn der Monat geschlossen ist)", "devrait": false}
+      ]
+    },
+    {
+      "id": "ma.istZeitMelden",
+      "titre_de": "Ist-Zeit erfassen",
+      "appels": ["src/modules/ma/MaPlan.jsx:183", "src/modules/ma/MaPlan.jsx:185", "src/modules/ma/MaPlan.jsx:680"],
+      "ecrit": [{"art": "kv", "cible": "state:ist"}],
+      "ecran": "Plan (MA), Tageskarte › Ist — src/modules/ma/MaPlan.jsx:674",
+      "bouton": "speichern",
+      "declencheur": "clic",
+      "suivants": ["durchfuehrung.istKontrollieren"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/ma/MaPlan.jsx:185", "quoi": "ist_gemeldet", "devrait": false},
+        {"type": "notification", "ou": "src/modules/ma/MaPlan.jsx:191", "quoi": "dispo:einsatzleiter « Abweichung Ist/Soll » (außerhalb Toleranz)", "devrait": false}
+      ],
+      "doutes": "Öffnen per « Zeiten erfassen ». Folge-Id durchfuehrung.istKontrollieren geraten."
+    },
+    {
+      "id": "ma.istKorrekturNachAbschluss",
+      "titre_de": "Ist-Korrektur nach Monatsabschluss anfragen",
+      "appels": ["src/modules/ma/MaPlan.jsx:175"],
+      "ecrit": [{"art": "repository", "cible": "notificationsRepository.sende"}],
+      "ecran": "Plan (MA), Tageskarte › Ist — src/modules/ma/MaPlan.jsx:164",
+      "bouton": "Korrektur anfragen",
+      "declencheur": "clic",
+      "suivants": ["zeitbefund.lohnKorrektur"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma/MaPlan.jsx:171", "quoi": "dispo:lohn « Ist-Zeit nach Monatsabschluss » (lohn_klaerung)", "devrait": false},
+        {"type": "verlauf", "ou": "src/modules/ma/MaPlan.jsx:175", "quoi": "ist_korrektur_nach_abschluss", "devrait": false}
+      ],
+      "doutes": "Grenzfall Paie: schreibt keine Lohndaten, nur Glocke + Verlauf an das Lohnbüro; daher als Geste behalten. Folge-Id geraten."
+    },
+    {
+      "id": "ma.schichtBeantworten",
+      "titre_de": "Schicht bestätigen / unsicher / ablehnen",
+      "appels": ["src/modules/ma/MaPlan.jsx:282", "src/modules/ma/MaPlan.jsx:284", "src/modules/ma/MaPlan.jsx:290"],
+      "ecrit": [{"art": "repository", "cible": "useBestaetigung.antworten (state:conf2)"}, {"art": "kv", "cible": "state:msgs"}],
+      "ecran": "Plan (MA), Tageskarte — SchichtBestaetigung in src/modules/ma/MaPlan.jsx:491",
+      "bouton": "Bestätigen",
+      "declencheur": "clic",
+      "suivants": ["einsatz.ersatzPlanen"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) ; Sperre Plan nicht freigegeben MaPlan.jsx:277",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "nachricht", "ou": "src/modules/ma/MaPlan.jsx:284", "quoi": "« ✕ ABGELEHNT · Baustelle · Tag: Grund » in state:msgs (nur bei Ablehnung)", "devrait": false}
+      ],
+      "doutes": "Die Glocken an die Einsatzleitung schreibt bestaetigung/hooks.js (anderer Teil). Knöpfe in SchichtBestaetigung: « Bestätigen », « Noch unsicher », « Ablehnen ». Folge-Id geraten."
+    },
+    {
+      "id": "ma.wocheBestaetigen",
+      "titre_de": "Ganze Woche bestätigen",
+      "appels": ["src/modules/ma/MaPlan.jsx:303"],
+      "ecrit": [{"art": "repository", "cible": "useBestaetigung.wocheBestaetigen (state:conf2)"}],
+      "ecran": "Plan (MA), Deine Woche / GanzeWocheLeiste — src/modules/ma/MaPlan.jsx:452",
+      "bouton": "Ganze Woche bestätigen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": []
+    },
+    {
+      "id": "ma.problemMelden",
+      "titre_de": "Problem auf der Baustelle melden",
+      "appels": ["src/modules/ma/MaPlan.jsx:312", "src/modules/ma/MaPlan.jsx:313"],
+      "ecrit": [{"art": "kv", "cible": "state:msgs"}, {"art": "repository", "cible": "notificationsRepository (maMeldungSenden)"}],
+      "ecran": "Plan (MA), Modal « Problem melden » — src/modules/ma/MaPlan.jsx:777",
+      "bouton": "Jetzt melden",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma/MaPlan.jsx:313", "quoi": "« ⚠ Problem auf der Baustelle » an alle Plan-Schreiber (maMeldungEmpfaenger)", "devrait": false},
+        {"type": "nachricht", "ou": "src/modules/ma/MaPlan.jsx:312", "quoi": "Chatzeile « ⚠ PROBLEM · … »", "devrait": false}
+      ]
+    },
+    {
+      "id": "ma.schichtAbsagen",
+      "titre_de": "Kann nicht — Einsatzleitung informieren",
+      "appels": ["src/modules/ma/MaPlan.jsx:691"],
+      "ecrit": [{"art": "kv", "cible": "state:msgs"}, {"art": "repository", "cible": "notificationsRepository (maMeldungSenden)"}],
+      "ecran": "Plan (MA), Tageskarte — src/modules/ma/MaPlan.jsx:683",
+      "bouton": "Absagen",
+      "declencheur": "clic",
+      "suivants": ["einsatz.ersatzPlanen"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma/MaPlan.jsx:691", "quoi": "« ✋ Absage einer Schicht » an alle Plan-Schreiber", "devrait": false}
+      ],
+      "doutes": "setMsgs-Urteil wird hier (anders als bei Problem) NICHT gelesen: die Glocke geht auch, wenn die Chatzeile abgelehnt wurde."
+    },
+    {
+      "id": "ma.notfallStandortSenden",
+      "titre_de": "Notfall: meinen Standort senden",
+      "appels": ["src/modules/ma/MaPlan.jsx:757"],
+      "ecrit": [{"art": "kv", "cible": "state:msgs"}, {"art": "repository", "cible": "notificationsRepository (maMeldungSenden)"}],
+      "ecran": "Plan (MA), Notfall-Leiste — src/modules/ma/MaPlan.jsx:744",
+      "bouton": "📍 Meinen Standort senden",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma/MaPlan.jsx:757", "quoi": "« 🚨 Notfall-Standort » kritisch an Plan-Schreiber (+ Sakra)", "devrait": false}
+      ]
+    },
+    {
+      "id": "ma.fahrtStatusMelden",
+      "titre_de": "Fahrtstatus melden (unterwegs / vor Ort / Feierabend)",
+      "appels": ["src/modules/ma/MaPlan.jsx:530"],
+      "ecrit": [{"art": "kv", "cible": "state:anwesen"}],
+      "ecran": "Plan (MA), Tageskarte heute — src/modules/ma/MaPlan.jsx:525",
+      "bouton": "vor Ort",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [],
+      "doutes": "Drei Knöpfe: unterwegs, vor Ort, feierabend (tt(s))."
+    },
+    {
+      "id": "ma.sakraTeamMelden",
+      "titre_de": "Team melden (Sakra): anwesend / abwesend",
+      "appels": ["src/modules/ma/MaPlan.jsx:574", "src/modules/ma/MaPlan.jsx:586"],
+      "ecrit": [{"art": "kv", "cible": "state:anwesen"}, {"art": "repository", "cible": "durchfuehrungRepository.sakraMeldung"}],
+      "ecran": "Plan (MA), Tageskarte « Team melden (Sakra) » — src/modules/ma/MaPlan.jsx:542",
+      "bouton": "abwesend",
+      "declencheur": "clic",
+      "suivants": ["durchfuehrung.praesenzKontrolle"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) + sakraBinIch (MaPlan.jsx:539) ; Tür-Garde sakraFehler in mutiereAnwesen",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/ma/MaPlan.jsx:586", "quoi": "Sakra-Meldung im Verlauf (durchfuehrungRepository.sakraMeldung)", "devrait": false},
+        {"type": "notification", "ou": null, "quoi": "Ein vom Sakra als abwesend gemeldeter Kollege löst keine Glocke bei der Einsatzleitung aus", "devrait": true}
+      ],
+      "doutes": "Knöpfe « anwesend » / « abwesend ». Folge-Id geraten."
+    },
+    {
+      "id": "ma.psaBestaetigen",
+      "titre_de": "PSA vollständig bestätigen",
+      "appels": ["src/modules/ma/MaPlan.jsx:698"],
+      "ecrit": [{"art": "kv", "cible": "state:psaq"}],
+      "ecran": "Plan (MA), Tageskarte › PSA & Kleidung — src/modules/ma/MaPlan.jsx:697",
+      "bouton": "PSA vollständig — hiermit bestätigt",
+      "declencheur": "saisie",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": []
+    },
+    {
+      "id": "ma.psaAusgabeUnterschreiben",
+      "titre_de": "PSA-Erhalt bestätigen und unterschreiben",
+      "appels": ["src/modules/ma/PsaAusgabeUnterschreiben.jsx:32"],
+      "ecrit": [{"art": "rpc", "cible": "psa_ausgabe_unterschreiben"}],
+      "ecran": "Profil › Meine Unterschriften — src/modules/ma/PsaAusgabeUnterschreiben.jsx:15",
+      "bouton": "Erhalt bestätigen und unterschreiben",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:27 (nur SEINE Ausgabe, einmal)",
+      "peutAussi": [],
+      "signaux": [],
+      "doutes": "Unter psa:ausgabe_signatur_1130. RPC in verwaltung/psaAusgabe.js:117. Keine Glocke an die Verwaltung — vertretbar (Liste), daher kein devrait."
+    },
+    {
+      "id": "ma-einreichen.antragEinreichen",
+      "titre_de": "Antrag einreichen (Krank, Gespräch, Sonstige, Vorschuss)",
+      "appels": ["src/modules/ma-einreichen/MaC2Antrag.jsx:79", "src/modules/ma-einreichen/MaC2Antrag.jsx:90"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "arbeitsunfallRepository.krankVerknuepfen"}],
+      "ecran": "Team › Anträge & Belege › Formular — src/modules/ma-einreichen/MaC2Antrag.jsx:27",
+      "bouton": "Krankmeldung senden",
+      "declencheur": "clic",
+      "suivants": ["app.antragEinreichen", "abwesenheit.antragErfassenTor"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) ; server supabase/migrations/20261108250600_ma_antraege_eigene_zeile_garde.sql:233",
+      "peutAussi": [],
+      "signaux": [],
+      "doutes": "onSubmit = submit von App.jsx (anderer Teil): Tür abwesenheitTor.erfassen (App.jsx:19721) und Glocken « Neu: … » dort. Andere Formulare: « Antrag senden ». krankVerknuepfen nur unter ma:arbeitsunfall."
+    },
+    {
+      "id": "ma-design.checkinMelden",
+      "titre_de": "Ich bin vor Ort (Check-in)",
+      "appels": ["src/modules/ma-design/MaHeute.jsx:103"],
+      "ecrit": [{"art": "repository", "cible": "sonstigeAntraege.checkinBuchen (maHeute/checkin.js)"}],
+      "ecran": "Heute › Held-Schicht — src/modules/ma-design/MaHeute.jsx:89",
+      "bouton": "Ich bin vor Ort",
+      "declencheur": "clic",
+      "suivants": ["maHeute.checkinAusfuehren"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; Knopf fehlt unter nurLesen, MaHeute.jsx:98)",
+      "peutAussi": [],
+      "signaux": [],
+      "doutes": "Schreiben in maHeute/checkin.js:25 (Teil mab)."
+    },
+    {
+      "id": "ma-design.materialNichtErhalten",
+      "titre_de": "Material nicht erhalten melden",
+      "appels": ["src/modules/ma-design/MaHeute.jsx:309"],
+      "ecrit": [{"art": "repository", "cible": "App.jsx onNichtErhalten (App.jsx:19975)"}],
+      "ecran": "Heute › Alles zur Schicht › Material — src/modules/ma-design/MaHeute.jsx:282",
+      "bouton": "Nicht erhalten",
+      "declencheur": "clic",
+      "suivants": ["app.materialNichtErhalten"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; Knopf fehlt unter nurLesen)",
+      "peutAussi": [],
+      "signaux": [],
+      "doutes": "Der Handler (Schreiben und Glocke) lebt in App.jsx:19975 (Teil app4); hier nur der Knopf."
+    },
+    {
+      "id": "ma-profil.startpunktAendern",
+      "titre_de": "Startpunkt / Adresse ändern",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:259", "src/modules/ma-profil/ProfilMaquette.jsx:242", "src/modules/ma-profil/ProfilMaquette.jsx:236"],
+      "ecrit": [{"art": "kv", "cible": "app:stammdaten"}],
+      "ecran": "Profil › MEINE DATEN — src/modules/ma-profil/ProfilMaquette.jsx:540",
+      "bouton": "Speichern",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma-profil/ProfilMaquette.jsx:258", "quoi": "« Startpunkt geändert » an dispo:kraftstoff und dispo:einsatzleiter (nur unter ma:startpunkt_meldung)", "devrait": false}
+      ]
+    },
+    {
+      "id": "ma-profil.telefonAendern",
+      "titre_de": "Telefon ändern",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:262", "src/modules/ma-profil/ProfilMaquette.jsx:242", "src/modules/ma-profil/ProfilMaquette.jsx:236"],
+      "ecrit": [{"art": "kv", "cible": "app:stammdaten"}],
+      "ecran": "Profil › MEINE DATEN — src/modules/ma-profil/ProfilMaquette.jsx:540",
+      "bouton": "Speichern",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": []
+    },
+    {
+      "id": "ma-profil.geburtstagSpeichern",
+      "titre_de": "Geburtstag speichern",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:263", "src/modules/ma-profil/ProfilMaquette.jsx:242", "src/modules/ma-profil/ProfilMaquette.jsx:236"],
+      "ecrit": [{"art": "kv", "cible": "app:stammdaten"}],
+      "ecran": "Profil › GEBURTSTAG & NOTFALLKONTAKT — src/modules/ma-profil/ProfilMaquette.jsx:672",
+      "bouton": "Speichern",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": []
+    },
+    {
+      "id": "ma-profil.notfallkontaktSpeichern",
+      "titre_de": "Notfallkontakt speichern",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:268", "src/modules/ma-profil/ProfilMaquette.jsx:242", "src/modules/ma-profil/ProfilMaquette.jsx:236"],
+      "ecrit": [{"art": "kv", "cible": "app:stammdaten"}],
+      "ecran": "Profil › GEBURTSTAG & NOTFALLKONTAKT — src/modules/ma-profil/ProfilMaquette.jsx:672",
+      "bouton": "Speichern",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": []
+    },
+    {
+      "id": "ma-profil.verfuegbarkeitSetzen",
+      "titre_de": "Verfügbarkeit eines Tages wechseln (frei / möchte arbeiten / nicht verfügbar)",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:276"],
+      "ecrit": [{"art": "kv", "cible": "state:verf"}],
+      "ecran": "Profil › MEINE VERFÜGBARKEIT — src/modules/ma-profil/ProfilMaquette.jsx:695",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [],
+      "doutes": "Tageszelle ohne Text (aria-label Tag: Zustand)."
+    },
+    {
+      "id": "ma-profil.nachweisHinzufuegen",
+      "titre_de": "Nachweis hinterlegen (Sehtest, Tauglichkeit …)",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:289", "src/modules/ma-profil/ProfilMaquette.jsx:290", "src/modules/ma-profil/ProfilMaquette.jsx:291"],
+      "ecrit": [{"art": "datei", "cible": "anhangOderOhneNetz"}, {"art": "kv", "cible": "state:qualis"}],
+      "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:567",
+      "bouton": "Speichern",
+      "declencheur": "clic",
+      "suivants": ["ma-profil.nachweisDateiNachreichen", "verwaltung.nachweisUebernehmen"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) ; server supabase/migrations/20261130190000_ma_qualis_fileid_eigene_datei.sql",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma-profil/ProfilMaquette.jsx:292", "quoi": "dispo:verwaltung « Nachweis eingereicht » (nur unter verwaltung:nachweis_eingang_glocke_1130)", "devrait": false}
+      ],
+      "doutes": "Folge-Id verwaltung.nachweisUebernehmen geraten (BefaehigungFelder.jsx)."
+    },
+    {
+      "id": "ma-profil.nachweisDateiNachreichen",
+      "titre_de": "Datei zu einem Nachweis nachreichen",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:301", "src/modules/ma-profil/ProfilMaquette.jsx:303", "src/modules/ma-profil/ProfilMaquette.jsx:304"],
+      "ecrit": [{"art": "datei", "cible": "anhangOderOhneNetz"}, {"art": "kv", "cible": "state:qualis"}],
+      "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:593",
+      "bouton": "Datei nachreichen",
+      "declencheur": "clic",
+      "suivants": ["verwaltung.nachweisUebernehmen"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma-profil/ProfilMaquette.jsx:305", "quoi": "dispo:verwaltung « Nachweis: Datei nachgereicht » (gleiche Id, unter Schalter)", "devrait": false}
+      ]
+    },
+    {
+      "id": "ma-profil.nachweisEntfernen",
+      "titre_de": "Nachweis entfernen",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:307"],
+      "ecrit": [{"art": "kv", "cible": "state:qualis"}],
+      "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:595",
+      "bouton": "Ja, entfernen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": null, "quoi": "Ein bereits eingereichter Nachweis verschwindet ohne Hinweis an die Verwaltung (die Glocke « Nachweis eingereicht » bleibt stehen)", "devrait": true}
+      ],
+      "doutes": "Öffnen per « × » (aria-label « Nachweis entfernen »)."
+    },
+    {
+      "id": "ma-profil.fotoAendern",
+      "titre_de": "Profilfoto ändern",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:331", "src/modules/ma-profil/ProfilMaquette.jsx:334"],
+      "ecrit": [{"art": "kv", "cible": "foto:<maId>"}],
+      "ecran": "Profil › PROFILFOTO — src/modules/ma-profil/ProfilMaquette.jsx:473",
+      "bouton": "Foto ändern",
+      "declencheur": "saisie",
+      "suivants": ["ma-profil.fotoEntfernen"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": []
+    },
+    {
+      "id": "ma-profil.fotoEntfernen",
+      "titre_de": "Profilfoto entfernen",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:341"],
+      "ecrit": [{"art": "kv", "cible": "foto:<maId>"}],
+      "ecran": "Profil › PROFILFOTO — src/modules/ma-profil/ProfilMaquette.jsx:489",
+      "bouton": "Ja, entfernen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": []
+    },
+    {
+      "id": "ma-profil.passwortAendern",
+      "titre_de": "Passwort ändern",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:349"],
+      "ecrit": [{"art": "auth", "cible": "supabase.auth.updateUser (password)"}],
+      "ecran": "Profil › PASSWORT ÄNDERN — src/modules/ma-profil/ProfilMaquette.jsx:737",
+      "bouton": "Passwort speichern",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/modules/ma-profil/ProfilMaquette.jsx:345 (nicht unter viewAs) ; eigene Auth-Sitzung",
+      "peutAussi": [],
+      "signaux": []
+    },
+    {
+      "id": "ma-profil.panneMelden",
+      "titre_de": "Panne am Fahrzeug melden",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:389", "src/modules/ma-profil/ProfilMaquette.jsx:390"],
+      "ecrit": [{"art": "datei", "cible": "fotosAblegen"}, {"art": "repository", "cible": "fuhrparkRepository.panneMelden"}],
+      "ecran": "Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:766",
+      "bouton": "Melden",
+      "declencheur": "clic",
+      "suivants": ["fuhrpark.panneBearbeiten"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [],
+      "doutes": "Öffnen per « Panne melden ». Die Glocke an den Fuhrpark (falls vorhanden) sitzt in fuhrpark/repository.js (nicht gelesen, anderer Teil). Folge-Id geraten."
+    },
+    {
+      "id": "ma-profil.fahrzeugAnfragen",
+      "titre_de": "Fahrzeug anfragen",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:400"],
+      "ecrit": [{"art": "repository", "cible": "fuhrparkRepository.fahrzeugAnfrageStellen"}],
+      "ecran": "Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:789",
+      "bouton": "Anfrage senden",
+      "declencheur": "clic",
+      "suivants": ["fuhrpark.anfrageEntscheiden"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [],
+      "doutes": "Glocke an den Fuhrpark in fuhrpark/repository.js (anderer Teil). Folge-Id geraten."
+    },
+    {
+      "id": "ma-profil.unterkunftProblemMelden",
+      "titre_de": "Problem in der Unterkunft melden",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:414"],
+      "ecrit": [{"art": "repository", "cible": "unterkunftProblemMelden"}],
+      "ecran": "Profil › MEINE UNTERKUNFT — src/modules/ma-profil/ProfilMaquette.jsx:820",
+      "bouton": "Melden",
+      "declencheur": "clic",
+      "suivants": ["unterkunft.problemBearbeiten"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; Tür-Garde viewAs in unterkunft/repository.js:2573)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma-profil/ProfilMaquette.jsx:414", "quoi": "an UNTERKUNFT_PROBLEM_EMPFAENGER (unterkunft, verwaltung, einsatzleiter) über die Tür", "devrait": false}
+      ]
+    },
+    {
+      "id": "ma-profil.fgProblemMelden",
+      "titre_de": "Problem in der Fahrgemeinschaft melden",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:434"],
+      "ecrit": [{"art": "repository", "cible": "fgProblemRepository.melden"}],
+      "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:843",
+      "bouton": "Melden",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma-profil/ProfilMaquette.jsx:434", "quoi": "an FG_PROBLEM_EMPFAENGER (fahrgemeinschaft, einsatzleiter) über die Tür", "devrait": false}
+      ],
+      "doutes": "Öffnen per « Problem melden »."
+    },
+    {
+      "id": "ma-profil.fgEmpfangBestaetigen",
+      "titre_de": "Mitfahrt zusagen (Ich komme)",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:441"],
+      "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.empfangBestaetigen"}],
+      "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:871",
+      "bouton": "Ich komme",
+      "declencheur": "clic",
+      "suivants": ["ma-profil.fgZusageZurueckziehen"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": []
+    },
+    {
+      "id": "ma-profil.fgZusageZurueckziehen",
+      "titre_de": "Zusage zurückziehen (doch nicht mitfahren)",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:450"],
+      "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.empfangZurueckziehen"}],
+      "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:872",
+      "bouton": "Doch nicht mitfahren",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma-profil/ProfilMaquette.jsx:450", "quoi": "Der Fahrer wird informiert (laut Toast; Glocke in fahrgemeinschaft/repository.js)", "devrait": false}
+      ]
+    },
+    {
+      "id": "ma-profil.fgMitfahrtAbsagen",
+      "titre_de": "Mitfahrt absagen (kann nicht mitfahren)",
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:459"],
+      "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.mitfahrtAbsagen"}],
+      "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:873",
+      "bouton": "Kann nicht mitfahren",
+      "declencheur": "clic",
+      "suivants": ["fahrgemeinschaft.neuOrganisieren"],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
+      "peutAussi": [],
+      "signaux": [
+        {"type": "notification", "ou": "src/modules/ma-profil/ProfilMaquette.jsx:459", "quoi": "Fahrgemeinschaft geht auf « Problem », Einsatzleitung organisiert neu (Glocke in der Tür)", "devrait": false}
+      ],
+      "doutes": "Folge-Id geraten."
+    }
+  ],
+  "ablaeufe": [
+    {"id": "D1.ma-einreichen.antragEinreichen", "titre_de": "Mitarbeiter reicht einen Antrag ein", "schritte": [
+      {"geste": "ma-einreichen.antragEinreichen", "profil": "mitarbeiter", "ecran": "Team › Anträge & Belege"},
+      {"geste": "abwesenheit.antragErfassenTor", "profil": "mitarbeiter", "ecran": "Tür (App.jsx submit)"}
+    ], "weiter": ["D1.abwesenheit.entscheiden"]},
+    {"id": "D1.abwesenheit.entscheiden", "titre_de": "Büro entscheidet über eine Abwesenheit — Folgen", "schritte": [
+      {"geste": "abwesenheit.entscheidTor", "profil": "verwaltung", "ecran": "Anträge (Dispo)"},
+      {"geste": "abwesenheit.urlaubVerbuchen", "profil": "verwaltung", "ecran": "keine (Folge)", "teile": [["abwesenheit.urlaubVerbuchen"], ["abwesenheit.urlaubZurueckbuchen"], ["abwesenheit.krankGenehmigtMelden"], ["abwesenheit.krankZurueckMelden"], ["abwesenheit.zeitMeldungFolgeErledigen"]]},
+      {"geste": "abwesenheit.entscheidMaBenachrichtigen", "profil": "verwaltung", "ecran": "keine (Folge)"}
+    ], "weiter": ["D1.abwesenheit.gespraechTermin", "D1.abwesenheit.maUrlaubAenderung", "D1.abwesenheit.maAntragZurueckziehen"]},
+    {"id": "D1.abwesenheit.gespraechTermin", "titre_de": "Entscheider legt den Gesprächstermin fest (oder eine Aufgabe)", "schritte": [
+      {"geste": "abwesenheit.gespraechTerminAnlegen", "profil": "teamleiter", "ecran": "Dialog Gesprächstermin festlegen", "teile": [["abwesenheit.gespraechTerminAnlegen"], ["abwesenheit.gespraechAufgabeAnlegen"]]},
+      {"geste": "abwesenheit.gespraechTerminVerschieben", "profil": "teamleiter", "ecran": "Anträge, Zeile des Gesprächs", "teile": [["abwesenheit.gespraechTerminVerschieben"], ["abwesenheit.gespraechTerminAbsagen"]]}
+    ], "weiter": ["D1.abwesenheit.gespraechBestaetigen"]},
+    {"id": "D1.abwesenheit.gespraechBestaetigen", "titre_de": "Mitarbeiter bestätigt den Gesprächstermin", "schritte": [
+      {"geste": "abwesenheit.gespraechTerminBestaetigen", "profil": "mitarbeiter", "ecran": "Meine Anträge / Heute"}
+    ], "weiter": []},
+    {"id": "D1.abwesenheit.maAntragZurueckziehen", "titre_de": "Mitarbeiter zieht seinen offenen Antrag zurück", "schritte": [
+      {"geste": "abwesenheit.antragZurueckziehen", "profil": "mitarbeiter", "ecran": "Meine Anträge"}
+    ], "weiter": []},
+    {"id": "D1.abwesenheit.maUrlaubAenderung", "titre_de": "Mitarbeiter beantragt eine Änderung seines genehmigten Urlaubs", "schritte": [
+      {"geste": "abwesenheit.urlaubAenderungBeantragen", "profil": "mitarbeiter", "ecran": "Meine Anträge / Team › Gesendet"}
+    ], "weiter": ["D1.abwesenheit.urlaubAenderungEntscheiden"]},
+    {"id": "D1.abwesenheit.urlaubAenderungEntscheiden", "titre_de": "Verwaltung entscheidet die Urlaubsänderung", "schritte": [
+      {"geste": "abwesenheit.urlaubAenderungAnnehmen", "profil": "verwaltung", "ecran": "Abwesenheiten › Urlaub — Änderung beantragt", "teile": [["abwesenheit.urlaubAenderungAnnehmen"], ["abwesenheit.urlaubAenderungAblehnen"]]}
+    ], "weiter": []},
+    {"id": "D1.abwesenheit.auMahnung", "titre_de": "Fehlende AU wird angemahnt", "schritte": [
+      {"geste": "abwesenheit.auMahnungenSenden", "profil": "verwaltung", "ecran": "Dispo-Schale (Wächter)", "frist": "3 / 7 / 14 Tage ohne AU, Abschluss nach 30 Tagen (src/modules/abwesenheit/logic.js:342, :373)"}
+    ], "weiter": ["D1.abwesenheit.auNachreichen"]},
+    {"id": "D1.abwesenheit.auNachreichen", "titre_de": "Mitarbeiter reicht die AU nach", "schritte": [
+      {"geste": "abwesenheit.auNachreichen", "profil": "mitarbeiter", "ecran": "Meine Anträge"}
+    ], "weiter": []},
+    {"id": "D1.abwesenheit.krankAusDurchfuehrung", "titre_de": "Krank gemeldet in der Durchführung — Krankmeldung zu klären", "schritte": [
+      {"geste": "abwesenheit.krankAusDurchfuehrungAnlegen", "profil": "einsatzleiter", "ecran": "Durchführung"},
+      {"geste": "abwesenheit.krankAusDurchfuehrungZuruecknehmen", "profil": "einsatzleiter", "ecran": "Durchführung (Korrektur)"}
+    ], "weiter": ["D1.abwesenheit.entscheiden"]},
+    {"id": "D1.ma.wocheBestaetigen", "titre_de": "Mitarbeiter beantwortet seine Woche", "schritte": [
+      {"geste": "ma.schichtBeantworten", "profil": "mitarbeiter", "ecran": "Plan (MA)", "teile": [["ma.schichtBeantworten"], ["ma.wocheBestaetigen"]]}
+    ], "weiter": []},
+    {"id": "D1.ma.schichtTag", "titre_de": "Mitarbeiter am Schichttag (vor Ort, PSA, Team)", "schritte": [
+      {"geste": "ma-design.checkinMelden", "profil": "mitarbeiter", "ecran": "Heute"},
+      {"geste": "ma.fahrtStatusMelden", "profil": "mitarbeiter", "ecran": "Plan (MA), Tageskarte"},
+      {"geste": "ma.psaBestaetigen", "profil": "mitarbeiter", "ecran": "Plan (MA), PSA & Kleidung"},
+      {"geste": "ma.sakraTeamMelden", "profil": "mitarbeiter", "ecran": "Plan (MA), Team melden (Sakra)"},
+      {"geste": "ma-design.materialNichtErhalten", "profil": "mitarbeiter", "ecran": "Heute › Alles zur Schicht"}
+    ], "weiter": []},
+    {"id": "D1.ma.meldungen", "titre_de": "Mitarbeiter meldet Problem, Absage oder Notfall", "schritte": [
+      {"geste": "ma.problemMelden", "profil": "mitarbeiter", "ecran": "Plan (MA)", "teile": [["ma.problemMelden"], ["ma.schichtAbsagen"], ["ma.notfallStandortSenden"]]}
+    ], "weiter": []},
+    {"id": "D1.ma.istZeit", "titre_de": "Mitarbeiter meldet seine Ist-Zeit", "schritte": [
+      {"geste": "ma.istZeitMelden", "profil": "mitarbeiter", "ecran": "Plan (MA), Ist", "teile": [["ma.istZeitMelden"], ["ma.istKorrekturNachAbschluss"]]}
+    ], "weiter": []},
+    {"id": "D1.ma.leistungsnachweis", "titre_de": "Mitarbeiter lädt den Leistungsnachweis hoch", "schritte": [
+      {"geste": "ma.lnHochladen", "profil": "mitarbeiter", "ecran": "Plan (MA), LN"},
+      {"geste": "ma.lnEntfernen", "profil": "mitarbeiter", "ecran": "Plan (MA), LN"}
+    ], "weiter": []},
+    {"id": "D1.ma.psaAusgabe", "titre_de": "Mitarbeiter unterschreibt den PSA-Erhalt", "schritte": [
+      {"geste": "ma.psaAusgabeUnterschreiben", "profil": "mitarbeiter", "ecran": "Profil › Meine Unterschriften"}
+    ], "weiter": []},
+    {"id": "D1.ma-profil.meineDaten", "titre_de": "Mitarbeiter pflegt seine Daten", "schritte": [
+      {"geste": "ma-profil.startpunktAendern", "profil": "mitarbeiter", "ecran": "Profil", "teile": [["ma-profil.startpunktAendern"], ["ma-profil.telefonAendern"], ["ma-profil.geburtstagSpeichern"], ["ma-profil.notfallkontaktSpeichern"], ["ma-profil.verfuegbarkeitSetzen"], ["ma-profil.fotoAendern", "ma-profil.fotoEntfernen"], ["ma-profil.passwortAendern"]]}
+    ], "weiter": []},
+    {"id": "D1.ma-profil.nachweise", "titre_de": "Mitarbeiter hinterlegt Nachweise", "schritte": [
+      {"geste": "ma-profil.nachweisHinzufuegen", "profil": "mitarbeiter", "ecran": "Profil › Meine Nachweise"},
+      {"geste": "ma-profil.nachweisDateiNachreichen", "profil": "mitarbeiter", "ecran": "Profil › Meine Nachweise"},
+      {"geste": "ma-profil.nachweisEntfernen", "profil": "mitarbeiter", "ecran": "Profil › Meine Nachweise"}
+    ], "weiter": []},
+    {"id": "D1.ma-profil.fahrzeug", "titre_de": "Mitarbeiter meldet Panne oder fragt ein Fahrzeug an", "schritte": [
+      {"geste": "ma-profil.panneMelden", "profil": "mitarbeiter", "ecran": "Profil › Mein Fahrzeug", "teile": [["ma-profil.panneMelden"], ["ma-profil.fahrzeugAnfragen"]]}
+    ], "weiter": []},
+    {"id": "D1.ma-profil.unterkunft", "titre_de": "Mitarbeiter meldet ein Problem in der Unterkunft", "schritte": [
+      {"geste": "ma-profil.unterkunftProblemMelden", "profil": "mitarbeiter", "ecran": "Profil › Meine Unterkunft"}
+    ], "weiter": []},
+    {"id": "D1.ma-profil.fahrgemeinschaft", "titre_de": "Mitarbeiter antwortet auf seine Fahrgemeinschaft", "schritte": [
+      {"geste": "ma-profil.fgEmpfangBestaetigen", "profil": "mitarbeiter", "ecran": "Profil › Meine Fahrgemeinschaft", "teile": [["ma-profil.fgEmpfangBestaetigen", "ma-profil.fgZusageZurueckziehen"], ["ma-profil.fgMitfahrtAbsagen"], ["ma-profil.fgProblemMelden"]]}
+    ], "weiter": []}
+  ],
+  "techniques": [
+    {"id": "ma.confProjektion", "appels": ["src/modules/ma/MaPlan.jsx:243", "src/modules/ma/MaPlan.jsx:244"], "raison": "Projektion state:conf (Woche ganz grün) beim bloßen Anzeigen, abgeleitet aus state:conf2 — kein Geste der Person"},
+    {"id": "ma.pushTest", "appels": ["src/modules/ma/MaPlan.jsx:343", "src/modules/ma/MaPlan.jsx:351", "src/modules/ma/MaPlan.jsx:352"], "raison": "Push-Abo des Geräts und Testnachricht — Geräteeinstellung"},
+    {"id": "ma.icsLaden", "appels": ["src/modules/ma/MaPlan.jsx:436"], "raison": "Kalender (.ics) lokal herunterladen — nichts wird gespeichert"},
+    {"id": "ma-profil.pushSchalten", "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:357", "src/modules/ma-profil/ProfilMaquette.jsx:358"], "raison": "Push-Abo an/aus — Geräteeinstellung"},
+    {"id": "ma-profil.nichtStoeren", "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:374"], "raison": "Präferenz « Nicht stören » (RPC nicht_stoeren_setzen) — Zustellungseinstellung, kein Geschäftsvorgang"},
+    {"id": "ma-profil.anzeige", "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:369", "src/modules/ma-profil/ProfilMaquette.jsx:370", "src/modules/ma-profil/ProfilMaquette.jsx:648", "src/modules/ma-profil/ProfilMaquette.jsx:655", "src/modules/ma-profil/ProfilMaquette.jsx:657", "src/modules/ma-profil/ProfilMaquette.jsx:662"], "raison": "Anzeige-Präferenz (Thema, Schriftgröße, Schriftart) auf diesem Gerät"},
+    {"id": "ma-profil.aenderungVorlage", "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:556"], "raison": "Lokaler Vorlage-Relais für den sonstigen Antrag (Entwurf), öffnet nur das Formular"},
+    {"id": "ma-design.lageAufGemerkt", "appels": ["src/modules/ma-design/DeineLage.jsx:37"], "raison": "localStorage: Karte « Deine Lage » auf/zu (Anzeige-Präferenz)"},
+    {"id": "ma-design.glockePalette", "appels": ["src/modules/ma-design/paletteKopf.js:29"], "raison": "DEV-Demo (Welt « palette »): markiert alte Glocken als gelesen, in Produktion entfernt"},
+    {"id": "abwesenheit.gespraechTerminCache", "appels": ["src/modules/abwesenheit/gespraechTermin.js:177", "src/modules/abwesenheit/gespraechTermin.js:204"], "raison": "Lese-Cache der Gesprächstermine vergessen"}
+  ],
+  "nonEcritures": [
+    {"appels": ["src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:34", "src/modules/ma/MaPlan.jsx:294", "src/modules/ma/MaPlan.jsx:306", "src/modules/ma-profil/ProfilMaquette.jsx:442", "src/modules/ma-design/MaKopfSlot.jsx:13", "src/modules/ma-design/paletteSaat.js:65", "src/modules/ma-design/paletteSaat.js:70", "src/modules/abwesenheit/luSchalter.js:32"], "raison": "Set.delete / Map.delete auf lokalen Sperren, Hörern oder Bank-Schaltern"},
+    {"appels": ["src/modules/abwesenheit/gespraechTermin.js:195", "src/modules/abwesenheit/gespraechTermin.js:290", "src/modules/abwesenheit/gespraechTermin.js:342", "src/modules/abwesenheit/urlaubFeiertageQuelle.js:67", "src/modules/ma-profil/meineDokumente.js:34"], "raison": "Lese-RPC (gespraech_termine_lesen, _lesen_2, gespraech_termin_ma_konten, urlaub_hausfeiertage_lesen, meine_dokumente)"},
+    {"appels": ["src/modules/abwesenheit/useAbwesenheitsPruefer.js:17", "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx:19", "src/modules/ma-design/neuInTeamDaten.js:21", "src/modules/ma-einreichen/MaC2Antrag.jsx:49"], "raison": "Lesender Repository-Aufruf (einsatzFreigaben, chatRepository.nachrichten, arbeitsunfallRepository.eigene)"},
+    {"appels": ["src/modules/abwesenheit/repository.js:371", "src/modules/abwesenheit/repository.js:380", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:4", "src/modules/ma-profil/ProfilMaquette.jsx:894"], "raison": "Kommentar"}
+  ],
+  "ecrans": [
+    {"ecran": "Meine Anträge (MA) — Zurückziehen, AU nachreichen, Änderung, Gesprächstermin", "ou": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:31", "profils_vue": ["mitarbeiter"]},
+    {"ecran": "Abwesenheiten › Urlaub — Änderung beantragt", "ou": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:25", "profils_vue": ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "verwaltung", "lohn"]},
+    {"ecran": "Anträge › Gesprächstermin des Entscheiders", "ou": "src/modules/abwesenheit/components/GespraechTerminEntscheiderZeile.jsx:60", "profils_vue": ["master", "chefin", "teamleiter"]},
+    {"ecran": "Dialog Gesprächstermin festlegen / verschieben", "ou": "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx:19", "profils_vue": ["master", "chefin", "teamleiter"]},
+    {"ecran": "AbwesenheitWaechter (ohne Darstellung)", "ou": "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx:41", "profils_vue": ["verwaltung", "einsatzleiter", "lohn", "chefin", "master"]},
+    {"ecran": "Plan (MA)", "ou": "src/modules/ma/MaPlan.jsx:63", "profils_vue": ["mitarbeiter"]},
+    {"ecran": "Profil › Meine Unterschriften", "ou": "src/modules/ma/MeineUnterschriften.jsx:14", "profils_vue": ["mitarbeiter"]},
+    {"ecran": "Profil (MA)", "ou": "src/modules/ma-profil/ProfilMaquette.jsx:129", "profils_vue": ["mitarbeiter"]},
+    {"ecran": "Einreichen (Formulare Krank, Gespräch, Sonstige, Vorschuss)", "ou": "src/modules/ma-einreichen/MaC2Antrag.jsx:27", "profils_vue": ["mitarbeiter"]},
+    {"ecran": "Heute (MA)", "ou": "src/modules/ma-design/MaHeute.jsx:89", "profils_vue": ["mitarbeiter"]},
+    {"ecran": "Suche (MA)", "ou": "src/modules/ma-suche/MaC2Suche.jsx:1", "profils_vue": ["mitarbeiter"]}
+  ],
+  "doutes": [
+    "Widerspruch Teamleiter: er ist Entscheider (roles.js:1540 antraege, rechteKatalog.js:140 sonder.antrag_sonstige → Gesprächstermin), aber die Tür abwesenheitTor.entscheiden prüft torWache(\"abwesenheit\") (repository.js:365), und abwesenheit (roles.js:1543) enthält den Teamleiter NICHT — seine Entscheidung über Urlaub/Krank/Gespräch würde an der Tür abgewiesen.",
+    "Fehlende Signale: Urlaubsänderung beantragt (keine Glocke an Verwaltung), angenommen/abgelehnt (keine Glocke an MA, keine Info an Einsatzleitung über freie Tage), Gesprächstermin bestätigt (keine Glocke an Entscheider), Krankmeldung aus Durchführung zurückgezogen (Verwaltungs-Glocke bleibt stehen), Nachweis entfernt.",
+    "Die Schreiber von state:antraege (setAntraege), state:msgs, state:ist, state:ln, state:psaq, state:anwesen, state:verf, state:qualis, app:stammdaten sind App.jsx-Setter (anderer Teil); hier sind die Aufrufstellen im Modul als Geste gezählt.",
+    "AbwesenheitWaechter läuft ohne den Schalter au-fehlt-nicht-beim-lesen bei jedem Dispo-Profil (waechterGate.js:59): Profil verwaltung gewählt, aber der Code schränkt es nicht ein.",
+    "MaPlan.jsx:171 (Glocke lohn_klaerung) als Geste behalten: schreibt nur Glocke + Verlauf ans Lohnbüro, keine Lohndaten — Grenzfall der Paie-Regel.",
+    "Gesten aus anderen Teilen nur als Folge-Ids geraten: app.antragEinreichen, app.antragEntscheiden, app.schichtUmplanen, app.materialNichtErhalten, durchfuehrung.statusSetzen, durchfuehrung.istKontrollieren, durchfuehrung.praesenzKontrolle, verwaltung.einsatzFreigeben, verwaltung.nachweisUebernehmen, koordination.todoErledigen, ln.pruefen, einsatz.ersatzPlanen, zeitbefund.lohnKorrektur, maHeute.checkinAusfuehren, fuhrpark.panneBearbeiten, fuhrpark.anfrageEntscheiden, unterkunft.problemBearbeiten, fahrgemeinschaft.neuOrganisieren.",
+    "Pure Dateien ohne Schreiben (logic.js, regeln.js, deckung.js, resturlaub.js, urlaubGenehmigung.js, krankIst.js, sucheQuellen.js, maPlanLogik.js, meineUnterschriften.js, auditFix1208.js, ma-suche/*, ma-design Ansichten) per grep geprüft, nicht Zeile für Zeile gelesen (logic.js 800 Zeilen)."
+  ]
+}

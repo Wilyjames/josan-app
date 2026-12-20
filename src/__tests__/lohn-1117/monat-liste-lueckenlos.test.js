@@ -37,10 +37,10 @@ describe("Lohn-Monat · la barre des mois sans trou entre deux mois", () => {
     for (const l of [["2026-09", "2026-13"], ["2026-09", null, "2026-12"], ["2026-9", "2026-12"]]) expect(monateLueckenlos(l)).toBe(l);
     expect(monateLueckenlos(null)).toBe(null);
   });
-  it("le Lohn-Monat passe SA barre par cette porte, une seule fois ; le fichier garde 2 807 lignes", () => {
+  it("le Lohn-Monat passe SA barre par cette porte, une seule fois ; le fichier garde 2 807 lignes (2 840 depuis gros-1 1304bed6b9, ajout délibéré sous stamm:fix_gros1_1208)", () => {
     const src = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8");
     expect((src.match(/monateLueckenlos\(/g) || []).length).toBe(1);
     expect(src).toMatch(/return monateLueckenlos\(!folge \|\| monateMitJetzt\.includes\(folge\) \? monateMitJetzt : \[\.\.\.monateMitJetzt, folge\]\);/);
-    expect(src.trimEnd().split("\n").length).toBe(2807);
+    expect(src.trimEnd().split("\n").length).toBe(2840);
   });
 });

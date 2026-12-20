@@ -29,11 +29,11 @@ export async function krankZurueckMelden({ vorherEintrag, status, grund, name, s
   if (status === "offen" && krankDfZuruecknehmenAn()) return false;
   const wer = clean(name); const t = String(schichtDatum || "").slice(0, 10);
   const jetzt = status === "durchgefuehrt" ? "jetzt als „durchgeführt“ festgehalten" : status === "offen" ? "der Befund wurde zurückgenommen" : "jetzt mit einem anderen Grund festgehalten";
-  await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung_zurueck", prioritaet: "wichtig",
+  const gesendet = await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung_zurueck", prioritaet: "wichtig",
     id: `krank-aus-durchfuehrung-zurueck:${wer}:${t}:${Date.now().toString(36)}`,
     titel: "Krank gemeldet zurückgenommen (Durchführung) — Krankmeldung prüfen",
     text: `${wer}: ${t ? berlinDatum(t) : ""} — die Schicht war „Krank gemeldet“, ${jetzt}${clean(baustelle) ? ` (${clean(baustelle)})` : ""}${clean(akteur) ? ` · von ${clean(akteur)}` : ""}. `
       + "Die automatisch eröffnete Krankmeldung dieses Tages bitte prüfen und gegebenenfalls ablehnen.",
-    ziel: { view: "antr" } }).catch(() => {});
-  return true;
+    ziel: { view: "antr" } }).then(() => true, () => false);   // M3 audit-fix 08.12 (23) : une cloche tombée n'est plus annoncée envoyée
+  return gesendet;
 }

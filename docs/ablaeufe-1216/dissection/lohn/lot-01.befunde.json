@@ -1,0 +1,1730 @@
+{
+ "lot": 1,
+ "ablaeufe": [
+  {
+   "id": "DL.lohn.lohnRechnen",
+   "titel_de": "Lohn neu rechnen, wenn Plan, Ist, Durchführung, Bestätigung oder Konditionen sich ändern",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Plan-, Ist-, Durchführungs- oder Bestätigungsstand bzw. ein Lohnschalter ändert sich; die Module melden es an einsatzWelt.",
+    "beleg": "src/lib/woche.js:46"
+   },
+   "erkennung": {
+    "heute": "einsatzWeltGeaendert in setDurchfuehrung src/lib/woche.js:46, setBestaetigungsTor src/lib/woche.js:76, lohnEntscheidAn src/lib/lohnEntscheide1111.js:54",
+    "fehlt_de": "Kein Ablauf-Signal an den Zwilling: die Neurechnung geschieht nur im Speicher des Browsers beim nächsten Lesen; ein Signal lohn_neu_gerechnet (z. B. Brutto eines Monats geändert) fehlt."
+   },
+   "signal": {
+    "name": "einsatzWeltGeaendert",
+    "beleg": "src/lib/woche.js:46"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "woche.weekEinsaetze",
+     "titel_de": "Einsätze der Woche ableiten (Name, Netto, Wirkung, Tor, Durchführung)",
+     "beleg": "src/lib/woche.js:835",
+     "schreibt": "nichts (Rechnung im Speicher)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "src/lib/lohnsaetze.js:153",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: Zeigt die abgeleiteten Einsätze an.",
+      "2": "Regler ohne Wirkung: Schlägt Korrekturen am Plan vor.",
+      "3": "Regler ohne Wirkung: Korrigiert nach Ja.",
+      "4": "Leitet immer selbst ab – fest verdrahtet, unabhängig von jeder Stufe (Bestätigungs-Tor und Durchführung entscheiden über Lohn ja/nein).",
+      "5": "Regler ohne Wirkung: Lernt Ausnahmen selbst."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/lib/woche.js:928",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/woche.js:835"
+     },
+     "schutz": "garde.bestaetigungsTor"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.lohnVoll",
+     "titel_de": "Lohn einer Schicht rechnen (Satz, Grundlohn, Zuschläge, Ist vor Plan, Konstat-Pflicht)",
+     "beleg": "src/lib/lohn.js:852",
+     "schreibt": "nichts (Rechnung im Speicher)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "src/lib/lohnsaetze.js:153",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: Meldet nur die Abweichung.",
+      "2": "Regler ohne Wirkung: Schlägt einen Betrag vor.",
+      "3": "Regler ohne Wirkung: Setzt den Betrag nach Ja.",
+      "4": "Rechnet immer selbst nach den Regeln und Schaltern; Konstat-Pflicht (lohn.js:851) hält eine unkonstatierte Schicht zurück.",
+      "5": "Regler ohne Wirkung: Passt Regeln selbst an."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/lib/lohn.js:852",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/lohn.js:852"
+     },
+     "schutz": "lohn.konstatPflicht"
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.vorschau.monatAbschlussFrist",
+     "anschluss_de": "Nach einer Neurechnung eines offenen Monats das Signal lohn_monat_geaendert senden, damit die Abschluss-Vorschau und die Freigabe neu prüfen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohnsaetze.stundensaetzeSpeichern",
+   "titel_de": "Stundensätze, Zuschläge, Funktionszusätze und VMA speichern",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager speichert Stammdaten bzw. Stundenlöhne.",
+    "beleg": "src/legacy/App.jsx:2293"
+   },
+   "erkennung": {
+    "heute": "stammdatenSchreiben src/lib/lohnsaetze.js:520",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohnsaetze.saetzeSchreiben",
+     "titel_de": "Lohnteil nach state:lohnsaetze (vor dem Blob, nur bei echter Änderung)",
+     "beleg": "src/lib/lohnsaetze.js:592",
+     "schreibt": "KV state:lohnsaetze (+ lohn_stundensaetze im Tabellenmodus über lohnZuerst)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/lohnsaetze.js:798",
+     "schirm": "src/legacy/App.jsx:2293",
+     "stufen": {
+      "1": "Regler ohne Wirkung: Meldet Abweichung zwischen Plan-Sätzen und Vertrag.",
+      "2": "Regler ohne Wirkung: Schlägt neue Sätze vor.",
+      "3": "Regler ohne Wirkung: Speichert nach Ja.",
+      "4": "Regler ohne Wirkung: Ändert Sätze selbst in Grenzen.",
+      "5": "Regler ohne Wirkung: Lernt Sätze."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/lohnsaetze.js:798"
+     },
+     "schutz": "recht.lohnNurLesen"
+    },
+    {
+     "nr": 2,
+     "geste": "lohnsaetze.blobSchreiben",
+     "titel_de": "Stammdaten-Blob ohne Lohnteil schreiben",
+     "beleg": "src/lib/lohnsaetze.js:671",
+     "schreibt": "KV app:stammdaten",
+     "profil": "lohn",
+     "auch": [
+      "verwaltung",
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/lohnsaetze.js:560",
+     "schirm": "src/legacy/App.jsx:2293",
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/lohnsaetze.js:671"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "lohnsaetze.tabellenSpiegel",
+     "titel_de": "Spiegel in die Stammdaten-/Lohntabellen (nur unter v2:write_to tables)",
+     "beleg": "src/lib/lohnsaetze.js:703",
+     "schreibt": "Tabellen mitarbeiter, lohn_stundensaetze, lohn_funktionszusaetze",
+     "profil": "lohn",
+     "auch": [],
+     "rechtZeile": "src/lib/lohnsaetze.js:798",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Läuft automatisch nach dem KV, wenn der Schalter es zulässt.",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/lib/lohnsaetze.js:703",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/lohnsaetze.js:703"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.lohnRechnen",
+     "anschluss_de": "Nach gespeicherten Sätzen einsatzWeltGeaendert(\"lohnsaetze\") ausdrücklich melden und offene Monate neu prüfen lassen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohnsaetze.tabellenAbgleichen",
+   "titel_de": "Lohntabellen und Fiches an den KV-Block angleichen (Abgleich)",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Diagnose-Knopf Stammdaten und Löhne abgleichen, oder Lesen der Stammdaten mit aktivem abgleichBeimLesen.",
+    "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:705"
+   },
+   "erkennung": {
+    "heute": "stammdatenAbgleichen src/lib/lohnsaetze.js:1067; beim Lesen src/lib/lohnsaetze.js:244",
+    "fehlt_de": "Kein Zeitplan: Abweichungen KV ↔ Tabelle werden nur auf Knopfdruck behoben; ein Wächter, der lese_abw meldet und den Abgleich anstößt, fehlt."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohnsaetze.lohnAbgleichen",
+     "titel_de": "Abweichende Stundensätze in die Tabellen schreiben",
+     "beleg": "src/lib/lohnsaetze.js:331",
+     "schreibt": "lohn_stundensaetze / lohn_funktionszusaetze (lohnSchreiben), Verlauf lohn_tabellen_nachgezogen",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/lohnsaetze.js:337",
+     "schirm": "src/modules/diagnose/components/DiagnoseView.jsx:705",
+     "stufen": {
+      "1": "Zählt Abweichungen (abgleichZaehlen) ohne zu schreiben.",
+      "2": "Regler ohne Wirkung: Schlägt den Abgleich vor.",
+      "3": "Gleicht auf Knopfdruck ab (Diagnose).",
+      "4": "Gleicht beim Lesen selbst ab (abgleichBeimLesen).",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/lohnsaetze.js:329",
+      "2": null,
+      "3": "src/lib/lohnsaetze.js:1070",
+      "4": "src/lib/lohnsaetze.js:244",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "bereich",
+      "beleg": "src/lib/lohnsaetze.js:244"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "lohnsaetze.fichenAbgleichen",
+     "titel_de": "Abweichende Mitarbeiter-Fiches in die Tabelle schreiben",
+     "beleg": "src/lib/lohnsaetze.js:393",
+     "schreibt": "Tabelle mitarbeiter (fichenSchreiben), Verlauf stammdaten_tabellen_nachgezogen",
+     "profil": "verwaltung",
+     "auch": [
+      "chefin",
+      "master",
+      "teamleiter"
+     ],
+     "rechtZeile": "src/lib/lohnsaetze.js:376",
+     "schirm": "src/modules/diagnose/components/DiagnoseView.jsx:705",
+     "stufen": {
+      "1": "Zählt Abweichungen.",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Gleicht auf Knopfdruck ab.",
+      "4": "Gleicht beim Lesen selbst ab.",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/lohnsaetze.js:391",
+      "2": null,
+      "3": "src/lib/lohnsaetze.js:1069",
+      "4": "src/lib/lohnsaetze.js:237",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "bereich",
+      "beleg": "src/lib/lohnsaetze.js:237"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "lohn_tabellen_nachgezogen",
+    "beleg": "src/lib/lohnsaetze.js:333"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "eigen",
+    "beleg": "src/lib/lohnsaetze.js:244"
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.azkKorrigieren",
+   "titel_de": "AZK von Hand korrigieren oder Korrektur zurücknehmen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Lohnmanager trägt im Nachweis eine AZK-Korrektur mit Grund ein.",
+    "beleg": "src/modules/lohn/components/NachweisTab.jsx:585"
+   },
+   "erkennung": {
+    "heute": "azkKorrekturRepository.korrigieren src/modules/lohn/azk.js:82",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.azkKorrigieren",
+     "titel_de": "Korrekturzeile anfügen, Verlauf, Glocke an Mitarbeiter",
+     "beleg": "src/modules/lohn/azk.js:113",
+     "schreibt": "KV state:azkkorrektur; Verlauf azk_korrektur_gesetzt; Glocke ma:<maId>",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/modules/lohn/azk.js:177",
+     "schirm": "src/modules/lohn/components/NachweisTab.jsx:585",
+     "stufen": {
+      "1": "Regler ohne Wirkung: Würde auf einen auffälligen Saldo hinweisen.",
+      "2": "Regler ohne Wirkung: Würde eine Korrektur vorschlagen.",
+      "3": "Regler ohne Wirkung: Würde nach Ja buchen.",
+      "4": "Regler ohne Wirkung: Würde in Grenzen selbst buchen.",
+      "5": "Regler ohne Wirkung: Würde lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/azk.js:177"
+     },
+     "schutz": "garde.monatGeschlossen"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.azkKorrekturZuruecknehmen",
+     "titel_de": "Korrektur markieren (nie löschen), Verlauf, Glocke",
+     "beleg": "src/modules/lohn/azk.js:154",
+     "schreibt": "KV state:azkkorrektur; Verlauf azk_korrektur_zurueckgenommen; Glocke ma:<maId>",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/modules/lohn/azk.js:177",
+     "schirm": "src/modules/lohn/components/NachweisTab.jsx:585",
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/azk.js:177"
+     },
+     "schutz": "garde.monatGeschlossen"
+    }
+   ],
+   "endSignal": {
+    "name": "glocke:azk_korrektur",
+    "beleg": "src/modules/lohn/azk.js:133"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.lohnRechnen",
+     "anschluss_de": "Die Korrektur verändert das AZK-Geld (Lohnart 1007/1008); ein Signal an die Freigabe des Monats fehlt."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.azkEinstellungSetzen",
+   "titel_de": "AZK-Einstellung ab Monat setzen oder zurücknehmen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Lohnmanager setzt im Schirm AZK-Einstellungen einen Wert ab einem Monat (je MA oder Standard).",
+    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60"
+   },
+   "erkennung": {
+    "heute": "azkEinstellungenRepository.setzen src/modules/lohn/azkEinstellungen.js:74",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.azkEinstellungSetzen",
+     "titel_de": "Zeile anfügen, Verlauf, Glocke an den betroffenen MA",
+     "beleg": "src/modules/lohn/azkEinstellungen.js:92",
+     "schreibt": "KV state:azkeinstellungen; Verlauf azk_einstellung_gesetzt; Glocke ma:<ziel>",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/modules/lohn/azkEinstellungen.js:185",
+     "schirm": "src/modules/lohn/components/AzkEinstellungen.jsx:60",
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/azkEinstellungen.js:185"
+     },
+     "schutz": "garde.monatGeschlossen"
+    }
+   ],
+   "endSignal": {
+    "name": "glocke:azk_einstellung",
+    "beleg": "src/modules/lohn/azkEinstellungen.js:101"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.azkMonatsentscheid",
+   "titel_de": "AZK-Monatsentscheid: Regel-Vorschlag gegen Entscheid des Lohnmanagers",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Im Lohn-Monat zeigt die Übersicht je MA mit AZK-Bewegung den Vorschlag; der Lohnmanager entscheidet auszahlen/vortragen/ausgleichen oder lässt den Vorschlag stehen.",
+    "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:58"
+   },
+   "erkennung": {
+    "heute": "azkEntscheidUebersicht src/modules/lohn/azkAuszahlungMonat.js:214",
+    "fehlt_de": "Keine Glocke an die Lohnbuchhaltung, wenn ein MA AZK-Bewegung hat und noch kein Entscheid vorliegt; nur sichtbar beim Öffnen des Schirms."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.azkVorschlagRechnen",
+     "titel_de": "Vorschlag der Regeln neben dem Entscheid rechnen",
+     "beleg": "src/modules/lohn/azkAuszahlungMonat.js:241",
+     "schreibt": "nichts",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/modules/lohn/azkEinstellungen.js:185",
+     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:58",
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Zeigt den Vorschlag der Regeln je MA (betragVorschlag, abbauVorschlag).",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Ohne Entscheid gilt der Vorschlag der Regeln automatisch in der Rechnung (fest, ohne Stufe).",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/lohn/azkAuszahlungMonat.js:241",
+      "3": null,
+      "4": "src/modules/lohn/azkAuszahlungMonat.js:127",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/azkAuszahlungMonat.js:214"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.azkMonatsentscheid",
+     "titel_de": "Entscheid als neue Zeile speichern, Verlauf, Glocke",
+     "beleg": "src/modules/lohn/azkEinstellungen.js:157",
+     "schreibt": "KV state:azkeinstellungen (art Monatsentscheid); Verlauf azk_monatsentscheid; Glocke ma:<maId>",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/modules/lohn/azkEinstellungen.js:185",
+     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:66",
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: Würde den Vorschlag nach Ja als Entscheid übernehmen.",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/azkEinstellungen.js:185"
+     },
+     "schutz": "garde.monatGeschlossen"
+    }
+   ],
+   "endSignal": {
+    "name": "glocke:azk_einstellung",
+    "beleg": "src/modules/lohn/azkEinstellungen.js:165"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.vorschau.monatAbschlussFrist",
+     "anschluss_de": "Offene AZK-Entscheide als Punkt der Abschlussprüfung melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.azkAuszahlungEinstellen",
+   "titel_de": "AZK-Auszahlung (Abbau bezahlt, ohne Guthaben, Aufbau ausgezahlt, ab) einstellen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Lohnmanager schaltet eine der vier AZK-Auszahlungs-Einstellungen.",
+    "beleg": "src/modules/lohn/components/AzkAuszahlungFelder.jsx:71"
+   },
+   "erkennung": {
+    "heute": "azkAuszahlungSetzen src/modules/lohn/azkAuszahlungRegel.js:195",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.azkAuszahlungSetzen",
+     "titel_de": "Feld sd.azkAuszahlung über setStammdaten schreiben, Journal nach Rücklesen",
+     "beleg": "src/modules/lohn/azkAuszahlungRegel.js:205",
+     "schreibt": "KV app:stammdaten (Feld azkAuszahlung, nicht in LOHN_FELDER); Journal azk_auszahlung_geaendert",
+     "profil": "lohn",
+     "auch": [
+      "verwaltung",
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/lohnsaetze.js:112",
+     "schirm": "src/modules/lohn/components/AzkAuszahlungFelder.jsx:71",
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/azkAuszahlungRegel.js:195"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.dateien.lohnExportAblegen",
+   "titel_de": "Lohn-Export als Stück im Lohn-Archiv ablegen (ersetzt gleichartigen)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Ein Export (DATEV, CSV, PDF, Excel, Nachweis, Verlauf) wird im Lohn-Monat geklickt.",
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:257"
+   },
+   "erkennung": {
+    "heute": "lohnExportAblegen src/modules/dateien/lohnexport.js:480",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "dateien.lohnExportHinterlegen",
+     "titel_de": "Stück schreiben, Vorgänger archivieren, Verlauf",
+     "beleg": "src/modules/dateien/lohnexport.js:425",
+     "schreibt": "KV state:lohnexporte; Verlauf lohn_export_abgelegt / lohn_export_ersetzt",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/roles.js:1438",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:257",
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Legt nach jedem Export automatisch ab (fest, ohne Stufe).",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/modules/dateien/lohnexport.js:480",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/dateien/lohnexport.js:469"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "lohn_export_abgelegt",
+    "beleg": "src/modules/dateien/lohnexport.js:433"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.vorschau.monatAbschlussFrist",
+     "anschluss_de": "glockenDateien (lohnexport.js:348) zählt für die Abschlussglocke; ein Signal export_abgelegt könnte den nächsten Schritt (Steuerberater) anstoßen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.abwesenheit.einsatzFreigabeEntscheiden",
+   "titel_de": "Genehmigter Urlaub trifft geplante Schicht: Einsatzleitung gibt frei oder lehnt ab",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Ein genehmigter Urlaub überdeckt eine geplante Schicht; die Freigabe-Anfrage steht offen.",
+    "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:100"
+   },
+   "erkennung": {
+    "heute": "verwaltungRepository.einsatzFreigaben (Abfrage im Schirm) src/modules/abwesenheit/components/AbwesenheitenView.jsx:96",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "verwaltung.einsatzFreigabeEntscheiden",
+     "titel_de": "Freigeben (MA geht aus der Schicht) oder ablehnen (Schicht bleibt, Grund Pflicht)",
+     "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:140",
+     "schreibt": "Freigabe-Anfrage (verwaltungRepository), Benachrichtigung MA und Verwaltung, Verlauf",
+     "profil": "einsatzleiter",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/modules/verwaltung/repository.js:263",
+     "schirm": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:236",
+     "stufen": {
+      "1": "Zeigt den Konflikt mit Bestätigungsstand der Schichten.",
+      "2": "Regler ohne Wirkung: Würde freigeben/ablehnen vorschlagen (Baustelle hält ohne ihn?).",
+      "3": "Regler ohne Wirkung: Würde nach Ja entscheiden.",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:202",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/verwaltung/repository.js:263"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "verwaltung.einsatzFreigabeZurueckziehen",
+     "titel_de": "Entscheidung mit Pflichtgrund zurücknehmen",
+     "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:169",
+     "schreibt": "Freigabe-Anfrage wieder offen, Benachrichtigung, Verlauf",
+     "profil": "einsatzleiter",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/roles.js:1231",
+     "schirm": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:294",
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/roles.js:1231"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.lohnRechnen",
+     "anschluss_de": "Nach einer Freigabe den betroffenen Monat neu rechnen lassen und die Paie benachrichtigen (Urlaub statt Schicht bezahlt)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.abwesenheit.auNachreichen",
+   "titel_de": "AU-Bescheinigung im Büro nachreichen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Eine Krankmeldung ohne AU steht in der Liste; das Büro lädt die AU hoch.",
+    "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:441"
+   },
+   "erkennung": {
+    "heute": "krankOhneAU (Liste) src/modules/abwesenheit/components/AbwesenheitenView.jsx:320",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "antraege.auNachreichen",
+     "titel_de": "Datei speichern, Antrag mit AU schreiben, Verlauf, Glocke an Verwaltung",
+     "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:370",
+     "schreibt": "Anträge (setAntraege), Datei, Verlauf au_nachgereicht, Glocke dispo:verwaltung au_eingegangen",
+     "profil": "verwaltung",
+     "auch": [
+      "lohn",
+      "teamleiter",
+      "einsatzleiter",
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/roles.js:1540",
+     "schirm": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:441",
+     "stufen": {
+      "1": "Zeigt fehlende AU auch für vergangene Zeiträume und die Erinnerungsstufe.",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:422",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:348"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "glocke:au_eingegangen",
+    "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:397"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.krankSiebteWocheWarnen",
+   "titel_de": "Krankheit erreicht die 7. Woche: Hinweis an die Paie (EFZG, keine Kürzung)",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Eine durchgehende Krankheitskette überschreitet 42 Kalendertage im Monat.",
+    "beleg": "src/modules/lohn/abwesenheitHinweise.js:72"
+   },
+   "erkennung": {
+    "heute": "krankAbSiebterWoche src/modules/lohn/abwesenheitHinweise.js:62 (nur beim Rendern von AbwesenheitHinweise.jsx:23)",
+    "fehlt_de": "Kein Zeitplan und kein Signal: die Frist wird nur erkannt, wenn jemand den Lohn-Monat öffnet; eine tägliche Prüfung mit Glocke an lohn fehlt."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.krankSiebteWocheHinweis",
+     "titel_de": "Hinweis im Lohn-Monat anzeigen",
+     "beleg": "src/modules/lohn/components/AbwesenheitHinweise.jsx:23",
+     "schreibt": "nichts",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": "src/modules/lohn/components/AbwesenheitHinweise.jsx:23",
+     "stufen": {
+      "1": "Zeigt die Personen ab der 7. Woche im Lohn-Monat.",
+      "2": "Regler ohne Wirkung: Würde die Umstellung auf Krankengeld vorschlagen.",
+      "3": "Regler ohne Wirkung: Würde nach Ja die Krank-Tage ab Woche 7 unbezahlt setzen.",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/components/AbwesenheitHinweise.jsx:23",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/abwesenheitHinweise.js:62"
+     },
+     "schutz": "lohn.keineAutoKuerzung"
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Glocke an dispo:lohn",
+     "anschluss_de": "Tägliche Fristprüfung (frist_cron) mit Glocke krank_7_woche an die Lohnbuchhaltung."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.vorschau.monatAbschlussFrist",
+   "titel_de": "Ab dem 25.: Monat wird nicht abschließbar sein – Vorschau, und vergangene offene Monate im Lohnbuch",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Ab dem 25. des laufenden Monats mit offenen Punkten der Abschlussprüfung; bzw. vergangener Monat ohne Abschluss/Freigabe.",
+    "beleg": "src/lib/vorschau/lohn.js:37"
+   },
+   "erkennung": {
+    "heute": "monatAbschlussQuelle src/lib/vorschau/lohn.js:31 (gerufen in src/modules/lohn/hooks.js:54); Lohnbuch-Auffälligkeiten src/modules/dokumentation/buecher/lohn.js:152 und :179",
+    "fehlt_de": "Die Vorschau wird nur im Lohn-Hook gelesen; kein Zeitplan-Signal startet den Abschluss-Ablauf, kein Schritt ruft abschluss.monatSchliessen an."
+   },
+   "signal": {
+    "name": "vorschau:monat|<JJJJ-MM>",
+    "beleg": "src/lib/vorschau/lohn.js:42"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "vorschau.monatAbschlussQuelle",
+     "titel_de": "Fakt monat|JJJJ-MM mit blockierenden Punkten liefern",
+     "beleg": "src/lib/vorschau/lohn.js:31",
+     "schreibt": "nichts",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": null,
+     "stufen": {
+      "1": "Zeigt in der Vorschau den nicht abschließbaren Monat mit offenen Punkten.",
+      "2": "Regler ohne Wirkung: Würde die Reihenfolge der offenen Punkte vorschlagen.",
+      "3": "Regler ohne Wirkung: Würde nach Ja den Abschluss anstoßen.",
+      "4": "Regler ohne Wirkung: Würde in Grenzen (alles grün) selbst schließen.",
+      "5": "Regler ohne Wirkung: Würde Fristen lernen."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/hooks.js:54",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/vorschau/lohn.js:31"
+     },
+     "schutz": "katalog.paie.monatsabschluss"
+    },
+    {
+     "nr": 2,
+     "geste": "dokumentation.lohnbuchAuffaelligkeit",
+     "titel_de": "Lohnbuch meldet Lohn-Freigabe fehlt / Monatsabschluss offen",
+     "beleg": "src/modules/dokumentation/buecher/lohn.js:179",
+     "schreibt": "nichts (Dokument)",
+     "profil": "chefin",
+     "auch": [
+      "master",
+      "teamleiter"
+     ],
+     "rechtZeile": "src/modules/dokumentation/buecher/lohn.js:30",
+     "schirm": null,
+     "stufen": {
+      "1": "Nennt die Auffälligkeit im Lohnbuch.",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/dokumentation/buecher/lohn.js:152",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/dokumentation/buecher/lohn.js:179"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "abschluss.monatSchliessen (D4)",
+     "anschluss_de": "Das Vorschau-Faktum als Start des Ablaufs monatsabschluss_lohn verwenden; Glocke lohn_monat_geschlossen unter lohn:glocken_nur_lohn (lohnMineurs.js:19) als endSignal."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "DL.lohn.abrechnungLoeschenGlocke",
+   "titel_de": "Gelöschte Lohnabrechnung zieht ihre Glocke beim Mitarbeiter zurück",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Lohnbuchhaltung löscht eine hochgeladene Lohnabrechnung.",
+    "beleg": "src/legacy/App.jsx:13879"
+   },
+   "erkennung": {
+    "heute": "lohnAbrechnungGlockeAus src/modules/lohn/abrechnungGlocke.js:33",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.abrechnungGlockeZurueckziehen",
+     "titel_de": "Glocke lohn:<maId>:<monat>:<datei> im Hintergrund zurückziehen",
+     "beleg": "src/modules/lohn/abrechnungGlocke.js:37",
+     "schreibt": "Benachrichtigungen (zurueckziehenAlle)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": "src/legacy/App.jsx:13879",
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Zieht unter lohn:abrechnung_loeschen_glocke_1121 automatisch zurück.",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/modules/lohn/abrechnungGlocke.js:37",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/abrechnungGlocke.js:23"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.antraege.vorschussAbzug",
+   "titel_de": "Vorschuss vom Lohn abziehen (Zielmonat, Obergrenze, Ausweg Folgemonat)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Lohnbuchhaltung bucht den Abzug eines genehmigten Vorschusses.",
+    "beleg": "src/modules/antraege/repository.js:843"
+   },
+   "erkennung": {
+    "heute": "vorschussZielMonat src/modules/antraege/lohnAuditFix1208.js:21",
+    "fehlt_de": "Keine Fälligkeitsprüfung: ein fälliger, noch nicht abgezogener Vorschuss erzeugt kein Signal an die Paie."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "antraege.vorschussZielMonat",
+     "titel_de": "Zielmonat bestimmen (erster nicht freigegebener Monat, Ausweg mit Refus bei Freigabe)",
+     "beleg": "src/modules/antraege/lohnAuditFix1208.js:21",
+     "schreibt": "nichts (Prüfung vor dem Schreiben im Antrags-Repository)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master",
+      "verwaltung"
+     ],
+     "rechtZeile": "src/lib/roles.js:1540",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Verschiebt unter lohn:audit_fix_1208 selbst auf den ersten offenen Monat.",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/modules/antraege/lohnAuditFix1208.js:34",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/antraege/lohnAuditFix1208.js:33"
+     },
+     "schutz": "garde.lohnFreigegeben"
+    },
+    {
+     "nr": 2,
+     "geste": "lohn.abzugVerfuegbar",
+     "titel_de": "Obergrenze: Brutto minus bereits einbehaltene Abzüge",
+     "beleg": "src/modules/lohn/abzugVerfuegbar.js:37",
+     "schreibt": "nichts",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Zeigt den verfügbaren Betrag als Obergrenze.",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/lohn/abzugVerfuegbar.js:58",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/abzugVerfuegbar.js:37"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "lohn.abzugBestaetigenMitAusweg",
+     "titel_de": "Abzug bestätigen, bei geschlossenem Monat nach Ja auf Folgemonat",
+     "beleg": "src/modules/lohn/abzugFolgeMonat.js:36",
+     "schreibt": "Abzug über die übergebene Porte (bestaetigen)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": "src/modules/lohn/components/LohnabzuegeTab.jsx:92",
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Nennt den Folgemonat als Ausweg.",
+      "3": "Bucht nach dem zweiten Ja auf den Folgemonat.",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/lohn/abzugFolgeMonat.js:39",
+      "3": "src/modules/lohn/abzugFolgeMonat.js:42",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/abzugFolgeMonat.js:36"
+     },
+     "schutz": "garde.zweitesJa"
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.lohnRechnen",
+     "anschluss_de": "Der Abzug (Lohnart 2000) ändert die Auszahlung; abzugSperreVon (abzugSperre.js:21) sperrt Export/Abschluss solange die Abzüge nicht geladen sind."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "vorschuss"
+   ]
+  },
+  {
+   "id": "DL.lohn.fuhrparkAbzugEntscheiden",
+   "titel_de": "Vom Fuhrpark vorgeschlagener Lohnabzug: Lohn bestätigt oder lehnt ab, Fuhrpark liest den Status",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Lohnbuchhaltung bestätigt einen Fuhrpark-Abzug (Bußgeld/Schaden).",
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42"
+   },
+   "erkennung": {
+    "heute": "abzugBestaetigenMitAusweg src/modules/lohn/abzugFolgeMonat.js:36",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "lohn.fuhrparkAbzugGlocke",
+     "titel_de": "Zustellung der Glocke zur Entscheidung als gesendet/verloren melden",
+     "beleg": "src/modules/lohn/abzugGlocke.js:22",
+     "schreibt": "nichts selbst (Rückgabe und Log-Details)",
+     "profil": "lohn",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "rechtZeile": "src/lib/roles.js:1436",
+     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42",
+     "stufen": {
+      "1": "Sagt unter lohn:fuhrpark_abzug_glocke_1121, ob die Benachrichtigung verloren ging.",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/abzugGlocke.js:26",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/abzugGlocke.js:17"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "fuhrpark.lohnEntscheidungenLesen",
+     "titel_de": "Fuhrpark liest den Entscheid ohne Betrag über RPC",
+     "beleg": "src/modules/fuhrpark/lohnEntscheidung.js:32",
+     "schreibt": "nichts (RPC fuhrpark_abzug_entscheid_status)",
+     "profil": "fuhrpark",
+     "auch": [],
+     "rechtZeile": "src/modules/fuhrpark/lohnEntscheidung.js:39",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: -",
+      "2": "Regler ohne Wirkung: -",
+      "3": "Regler ohne Wirkung: -",
+      "4": "Regler ohne Wirkung: -",
+      "5": "Regler ohne Wirkung: -"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/fuhrpark/lohnEntscheidung.js:33"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "azk.lohnArt_monatslohn",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "AZK-Einstellungen Grundlohn-Art / Monatslohn",
+   "beleg": "src/modules/lohn/azkEinstellungenRegel.js:73",
+   "anschluss_de": "Gespeichert und angezeigt (AzkEinstellungen.jsx), aber keine Rechnung liest sie; anschließen in grundlohnAm (lohn.js:1304) bzw. azkAuszahlungFuer, wenn der Inhaber den Monatslohn entscheidet."
+  },
+  {
+   "id": "azk.obergrenze_untergrenze",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "AZK Ober-/Untergrenze",
+   "beleg": "src/modules/lohn/azkEinstellungenRegel.js:204",
+   "anschluss_de": "Nur Merkmal am Saldo (azkMerkmale), keine Kappung und keine Glocke; anschließen als Signal azk_grenze_ueberschritten an die Lohnbuchhaltung."
+  },
+  {
+   "id": "azk.uebertrag_ueberstunden",
+   "art": "nie_gelesen",
+   "regler": "AZK Übertrag Monat/Jahr, Überstunden",
+   "beleg": "src/modules/lohn/azkEinstellungenRegel.js:81",
+   "anschluss_de": "Nur ein wählbarer Wert (voll/abbau), außer Prüfung und Anzeige von keiner Rechnung gelesen; anschließen in nachweisMonat, sobald weitere Regeln entschieden sind."
+  },
+  {
+   "id": "stichtag.ausfallOhneZuschlaegeAb",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Lohn-Einstellung stichtag.ausfallOhneZuschlaegeAb (gültig ab)",
+   "beleg": "src/lib/lohn.js:137",
+   "anschluss_de": "Gelesen mit Monat 9999-12: immer die jüngste Version, ihr eigenes gültig ab wirkt nicht; mit dem Schichtdatum lesen, wenn Versionen datiert wirken sollen."
+  },
+  {
+   "id": "stufen.lohn_lot01",
+   "art": "nie_gelesen",
+   "regler": "STUFEN / autopilot_stufen_lesen / netzSteuerung / zwilling_autonomie_setzen",
+   "beleg": "src/modules/zwillingRegler/etape7/stand.js:95",
+   "anschluss_de": "Keine Datei dieses Loses liest eine Autonomie-Stufe; jede Stufe 1–5 der Lohn-Abläufe ist heute fest verdrahtet. Anschluss: je Ablauf ein Leser der Stufe vor dem Schreibschritt (z. B. azkEinstellungen.js:141, azk.js:82, lohnexport.js:407)."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "katalog.paie.monatsabschluss",
+   "art": "lohn_1",
+   "deckel": 1,
+   "beleg": "src/lib/zwilling/katalog.js:153",
+   "text_de": "SCHUTZ_ABLAUF paie für monatsabschluss_lohn und jede personal_lohn-Funktion; Niveau gedeckelt auf NIVEAU_SCHUTZ_MAX = 1 (katalog.js:360).",
+   "als_regler_de": "Statt fester Kappe einen Regler je Ablauf (Standard 1 = heute): 2 Vorschau mit Vorschlag, 3 Abschluss nach Ja der Lohnbuchhaltung, 4 Abschluss selbst wenn abschlussPruefung grün, 5 lernt Fristen."
+  },
+  {
+   "id": "lohn.konstatPflicht",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/lib/lohn.js:851",
+   "text_de": "Vergangene bestätigte Schicht ab 01.10.2026 ohne Durchführungs-Konstat und ohne Ist wird nicht bezahlt (KONSTAT_OFFEN, pending).",
+   "als_regler_de": "Regler Konstat-Pflicht: 0 = heute (nicht bezahlt), 1 = Glocke an Einsatzleitung, 2 = Vorschlag durchgeführt aus Plan, 3 = nach Ja konstatieren, 4 = selbst konstatieren wenn Ist vorhanden."
+  },
+  {
+   "id": "garde.bestaetigungsTor",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/lib/woche.js:928",
+   "text_de": "Nicht bestätigte zusagepflichtige Schicht ab 04.08.2026 erhält NICHT_BESTAETIGT (kein Lohn, kein LN).",
+   "als_regler_de": "Regler Bestätigungs-Tor: Standard = heute (kein Lohn); höhere Stufen könnten nach Ja der Einsatzleitung zählen lassen."
+  },
+  {
+   "id": "recht.lohnNurLesen",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/lib/lohnsaetze.js:851",
+   "text_de": "Profil, das Löhne sieht aber nicht schreibt, wird beim Ändern des Lohnteils abgewiesen (kein_recht).",
+   "als_regler_de": "Kein Autonomie-Regler: Rechtsgrenze; bleibt 0 für den Zwilling ohne lohn.saetze_pflegen."
+  },
+  {
+   "id": "garde.monatGeschlossen",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/lohn/azk.js:90",
+   "text_de": "AZK-Korrektur, AZK-Einstellung (azkEinstellungen.js:79) und Monatsentscheid (azkEinstellungen.js:146) werden in einem geschlossenen Monat verweigert.",
+   "als_regler_de": "Fest bleibt: kein Schreiben in geschlossenen Monat; Stufe 2 könnte den Folgemonat vorschlagen."
+  },
+  {
+   "id": "garde.abzuegeGeladen",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/lohn/abzugSperre.js:21",
+   "text_de": "Export und Abschluss gesperrt, solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind; ebenso DATEV ohne AZK-Kette (azkAuszahlungRegel.js:224).",
+   "als_regler_de": "Keine Stufe: Datenvollständigkeits-Garde, für jede Stufe ≥ 4 Voraussetzung."
+  },
+  {
+   "id": "garde.lohnFreigegeben",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/antraege/lohnAuditFix1208.js:30",
+   "text_de": "Vorschussabzug wird nicht in einen bereits freigegebenen Lohnmonat gebucht; bereits abgezogener Vorschuss nicht löschbar (lohnAuditFix1208.js:50).",
+   "als_regler_de": "Bleibt fest; Stufe 4 dürfte nur auf den ersten nicht freigegebenen Monat verschieben (heute unter lohn:audit_fix_1208)."
+  },
+  {
+   "id": "garde.zweitesJa",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/modules/lohn/abzugFolgeMonat.js:41",
+   "text_de": "Abzug auf geschlossenem Monat wird erst nach einem zweiten menschlichen Ja auf den Folgemonat gebucht.",
+   "als_regler_de": "Regler Folgemonat-Ausweg: 1 = heute (fragen), 4 = selbst auf Folgemonat buchen und melden."
+  },
+  {
+   "id": "lohn.keineAutoKuerzung",
+   "art": "lohn_1",
+   "deckel": 1,
+   "beleg": "src/modules/lohn/abwesenheitHinweise.js:72",
+   "text_de": "Krank ab 7. Woche und Urlaubskürzung bei unbezahlter Abwesenheit werden nur angezeigt, nie gerechnet oder geschrieben (Inhaber: l'app ne réduit rien).",
+   "als_regler_de": "Regler Kürzung: 1 = heute (Hinweis), 2 = Vorschlag, 3 = nach Ja ins Konto bzw. Krank unbezahlt."
+  }
+ ],
+ "einstiege": [
+  {
+   "quelle": "D5bis",
+   "eintrag": "DiagnoseView.jsx:704 Knopf Stammdaten und Löhne abgleichen ruft stammdatenAbgleichen",
+   "ablauf": "DL.lohnsaetze.tabellenAbgleichen",
+   "beleg": "src/lib/lohnsaetze.js:1067"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "machbarkeit.js:78 Import netMinutes/statusWirkung aus lib/lohn.js",
+   "ablauf": "DL.lohn.lohnRechnen",
+   "beleg": "src/lib/lohn.js:1076"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "uhrzeitOffen1215.js:13 Import statusWirkung aus lib/lohn.js",
+   "ablauf": "DL.lohn.lohnRechnen",
+   "beleg": "src/lib/lohn.js:89"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "AushangVorSchicht.jsx:14 Import isSakraFn aus lib/lohn.js",
+   "ablauf": "DL.lohn.lohnRechnen",
+   "beleg": "src/lib/lohn.js:1052"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "ks-schaetz-waechter/serverQuellen.js:22 Import normSd aus lib/lohn.js",
+   "ablauf": "DL.lohn.lohnRechnen",
+   "beleg": "src/lib/lohn.js:930"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "ks-schaetz-waechter/serverQuellen.js:21 Import unpackWeek aus lib/woche.js",
+   "ablauf": "DL.lohn.lohnRechnen",
+   "beleg": "src/lib/woche.js:596"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "Zwilling-/Regler-Module importieren weekEinsaetze/geplanteSchicht aus lib/woche.js (machbarkeit, quellen, conceptReste, kettePremium, leitstand, q2, q3, r36, raccord7, stundenKette, verhalten/*)",
+   "ablauf": "DL.lohn.lohnRechnen",
+   "beleg": "src/lib/woche.js:835"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "GeldZwilling.jsx:9 / FuhrparkGeldZwilling.jsx:9 Import allEinsaetze aus lib/woche.js",
+   "ablauf": "DL.lohn.lohnRechnen",
+   "beleg": "src/lib/woche.js:1030"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "erfahrung/lesen.js:32 Import zusatzNormalisieren; lageQuellen.js:31 blockHatEinsatz; AppZwilling.jsx:12 weekIndexForDate; MaZwilling.jsx:18 nextShifts (lib/woche.js)",
+   "ablauf": "DL.lohn.lohnRechnen",
+   "beleg": "src/lib/woche.js:386"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "stammdaten.baustelleBundeslandSetzen: Spalte nur unter lohn:feiertag_arbeitsort",
+   "ablauf": "DL.lohn.lohnRechnen",
+   "beleg": "src/lib/lohn.js:695"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "abschluss.monatSchliessen Glocke lohn_monat_geschlossen (+dispo:chefin wenn lohn:glocken_nur_lohn AUS)",
+   "ablauf": "DL.vorschau.monatAbschlussFrist",
+   "beleg": "src/lib/lohnMineurs.js:19"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "D4.stammdaten.austritt: austrittLohnMelden (Austrittsregister bleibt für die letzte Zahlung)",
+   "ablauf": "DL.lohn.lohnRechnen",
+   "beleg": "src/modules/lohn/azkAuszahlungMonat.js:100"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "q1Konzept/aktoren.js:40 ZIEL_HEBEL lohn: Vorschuss vom Lohn abziehen",
+   "ablauf": "DL.antraege.vorschussAbzug",
+   "beleg": "src/modules/antraege/lohnAuditFix1208.js:21"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "leitstand/ziele.js:211 Quelle vorschuss für lohn:vorschuss_2t",
+   "ablauf": "DL.antraege.vorschussAbzug",
+   "beleg": "src/modules/antraege/lohnAuditFix1208.js:21"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "monatsabschluss_lohn",
+   "urteil": "ersetzt",
+   "durch": null,
+   "beleg": "src/lib/vorschau/lohn.js:31"
+  },
+  {
+   "id": "vorschuss",
+   "urteil": "veraltet",
+   "durch": null,
+   "beleg": "src/modules/antraege/lohnAuditFix1208.js:21"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "lohnsaetze.saetzeSchreiben",
+   "beleg": "src/lib/lohnsaetze.js:592",
+   "schreibt": "KV state:lohnsaetze",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/lohnsaetze.js:798"
+  },
+  {
+   "id": "lohnsaetze.blobSchreiben",
+   "beleg": "src/lib/lohnsaetze.js:671",
+   "schreibt": "KV app:stammdaten",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/lohnsaetze.js:560"
+  },
+  {
+   "id": "lohnsaetze.tabellenSpiegel",
+   "beleg": "src/lib/lohnsaetze.js:703",
+   "schreibt": "Tabellen mitarbeiter/lohn_stundensaetze",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/lohnsaetze.js:798"
+  },
+  {
+   "id": "lohnsaetze.lohnAbgleichen",
+   "beleg": "src/lib/lohnsaetze.js:331",
+   "schreibt": "lohn_stundensaetze, lohn_funktionszusaetze",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/lohnsaetze.js:337"
+  },
+  {
+   "id": "lohnsaetze.fichenAbgleichen",
+   "beleg": "src/lib/lohnsaetze.js:393",
+   "schreibt": "Tabelle mitarbeiter",
+   "profil": "verwaltung",
+   "rechtZeile": "src/lib/lohnsaetze.js:376"
+  },
+  {
+   "id": "lohnsaetze.tabelleNachziehen",
+   "beleg": "src/lib/lohnsaetze.js:1129",
+   "schreibt": "lohn_stundensaetze",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/lohnsaetze.js:798"
+  },
+  {
+   "id": "lohnsaetze.bueroZeilenFolgen",
+   "beleg": "src/lib/lohnsaetze.js:1019",
+   "schreibt": "RPC stammdaten_buero_zeilen_nachziehen",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/lohnsaetze.js:1010"
+  },
+  {
+   "id": "lohn.azkKorrigieren",
+   "beleg": "src/modules/lohn/azk.js:113",
+   "schreibt": "KV state:azkkorrektur",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/azk.js:177"
+  },
+  {
+   "id": "lohn.azkKorrekturZuruecknehmen",
+   "beleg": "src/modules/lohn/azk.js:154",
+   "schreibt": "KV state:azkkorrektur",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/azk.js:177"
+  },
+  {
+   "id": "lohn.azkEinstellungSetzen",
+   "beleg": "src/modules/lohn/azkEinstellungen.js:92",
+   "schreibt": "KV state:azkeinstellungen",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/azkEinstellungen.js:185"
+  },
+  {
+   "id": "lohn.azkEinstellungZuruecknehmen",
+   "beleg": "src/modules/lohn/azkEinstellungen.js:124",
+   "schreibt": "KV state:azkeinstellungen",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/azkEinstellungen.js:185"
+  },
+  {
+   "id": "lohn.azkMonatsentscheid",
+   "beleg": "src/modules/lohn/azkEinstellungen.js:157",
+   "schreibt": "KV state:azkeinstellungen",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/azkEinstellungen.js:185"
+  },
+  {
+   "id": "lohn.azkAuszahlungSetzen",
+   "beleg": "src/modules/lohn/azkAuszahlungRegel.js:205",
+   "schreibt": "KV app:stammdaten (azkAuszahlung)",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/lohnsaetze.js:112"
+  },
+  {
+   "id": "dateien.lohnExportHinterlegen",
+   "beleg": "src/modules/dateien/lohnexport.js:425",
+   "schreibt": "KV state:lohnexporte",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1438"
+  },
+  {
+   "id": "lohn.abrechnungGlockeZurueckziehen",
+   "beleg": "src/modules/lohn/abrechnungGlocke.js:37",
+   "schreibt": "Benachrichtigungen",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1436"
+  },
+  {
+   "id": "antraege.auNachreichen",
+   "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:370",
+   "schreibt": "Anträge, Datei, Glocke dispo:verwaltung",
+   "profil": "verwaltung",
+   "rechtZeile": "src/lib/roles.js:1540"
+  },
+  {
+   "id": "verwaltung.einsatzFreigabeEntscheiden",
+   "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:140",
+   "schreibt": "Einsatz-Freigabe",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/modules/verwaltung/repository.js:263"
+  },
+  {
+   "id": "verwaltung.einsatzFreigabeZurueckziehen",
+   "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:169",
+   "schreibt": "Einsatz-Freigabe",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1231"
+  }
+ ],
+ "zweifel": [
+  "Keine Datei des Loses liest eine Autonomie-Stufe (STUFEN, autopilot_stufen_lesen, netzSteuerung, zwilling_autonomie_setzen): alle Stufen-Angaben beschreiben fest verdrahtetes Verhalten; ausgeführte Stufen sind nur dort belegt, wo der Code das Verhalten tatsächlich zeigt.",
+  "DL.lohn.azkAuszahlungEinstellen schreibt sd.azkAuszahlung in app:stammdaten; azkAuszahlung steht nicht in LOHN_FELDER (lohnsaetze.js:112) und liegt damit außerhalb der Lohn-Sperre state:lohnsaetze – ob die Server-Projektion das Feld für verwaltung sperrt, ist in diesem Los nicht prüfbar (mögliche Lücke wie n°370).",
+  "katalog_alt monatsabschluss_lohn = ersetzt: das Modell (7 Schritte mit Fristen, Einsatzleitung bis Steuer) ist durch Vorschau ab dem 25. (vorschau/lohn.js:31), Abschlussprüfung und Lohnbuch-Auffälligkeiten ersetzt; der eigentliche Abschluss liegt in modules/abschluss (nicht in diesem Los). durch = DL.vorschau.monatAbschlussFrist (kein D5-Kennzeichen bekannt).",
+  "katalog_alt vorschuss = veraltet: das Modell (personal_lohn → buchhaltung → personal_lohn, Fristen 1/2/10 Werktage) hat im Code keinen Buchhaltungsschritt und keine Fristen; der Abzug geht nach lohnAuditFix1208.js:21 auf den ersten nicht freigegebenen Monat. Das Antrags-Repository (antraege/repository.js) liegt außerhalb dieses Loses.",
+  "Einstieg D4.stammdaten.austritt ist nur mittelbar mit diesem Los verbunden (Austrittsregister sd.austritte wird von lohnStamm lohn.js:1120 und azkAuszahlungMonat.js:100 gelesen).",
+  "lohnsaetze.js:244 liest abgleichBeimLesen aus data/quellenRegister.js; laut Kommentar lohnsaetze.js:1061 ist es für lohn und verwaltung aktiv:false – Stufe 4 des Abgleichs ist damit heute wohl ausgeschaltet (Register nicht in diesem Los gelesen)."
+ ]
+}

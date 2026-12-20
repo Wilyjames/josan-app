@@ -8,6 +8,7 @@
 //  (24→25.10.2026), MA sorti des Stammdaten, semaine en double (synchro).
 //  Données inventées. TZ=Europe/Berlin npx vitest run <ce fichier>
 // ============================================================
+import "../_tz-berlin.js";   // M9 (01.12) rouges-base-5 : fuseau de Berlin posé par le banc (hier : rouge sous TZ=UTC)
 import "../_ln-konformitaet-aus.js";
 import { describe, it, expect } from "vitest";
 import { normSd, netMinutes } from "../../lib/lohn.js";

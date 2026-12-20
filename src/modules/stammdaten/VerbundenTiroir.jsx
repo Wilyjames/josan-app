@@ -15,10 +15,11 @@ import { verbundenFuer } from "../../lib/smart/verbunden.js";
 import VerbundenPanel from "../smart/components/VerbundenPanel.jsx";
 import { useLohnabzuege } from "../kraftstoff/hooks.js";
 import { weltMitAbzuegen } from "./verbundenWelt.js";
+import { ZwillingKnopf } from "../zwillingMa/Einstieg.jsx";   // M3 08.12 : la fiche « Zwilling » du MA (zwilling:ma_erweitert_1208 ; AUS : null)
 
-export default function VerbundenTiroir({ name, welt, profil }) {
+export default function VerbundenTiroir({ name, welt, profil, maId = "" }) {
   const vb = useLohnabzuege({});
   const w = useMemo(() => weltMitAbzuegen(welt, vb), [welt, vb]);
   const ergebnis = useMemo(() => verbundenFuer({ art: "person", name }, w, { profil }), [name, w, profil]);
-  return <VerbundenPanel ergebnis={ergebnis} />;
+  return <><VerbundenPanel ergebnis={ergebnis} /><ZwillingKnopf maId={maId} welt={welt} profil={profil} /></>;
 }

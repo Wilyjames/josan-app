@@ -12,7 +12,6 @@
 //  Fixtures inventées ; tout en mémoire.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { emptyBlock } from "../../../lib/woche.js";
@@ -22,6 +21,7 @@ import { lnEinreichungen, lnTafelStaende } from "../lnTafelStand.js";
 import { postfachRechnen } from "../postfachLage.js";
 import { KONTROLLE_KLASSISCH, KONTROLLE_OFFEN } from "../postfach.js";
 import LnEinreichungen from "../components/LnEinreichungen.jsx";
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const TAG = "21.09-27.09.26";
 const MONTAG = new Date(2026, 8, 21).toISOString();
@@ -64,7 +64,7 @@ describe("R35 N1 — la box dit la remise la plus récente, et la montre", () =>
     expect(html.indexOf("LN_LNB_upload.pdf")).toBeLessThan(html.indexOf("LN_papier_MA.pdf"));
     expect((html.match(/data-anker="lnb-box-einreichung-oeffnen"/g) || []).length).toBe(2);
     expect(html).toContain("Diesen LN akzeptiert");
-    const src = fs.readFileSync("src/modules/ln/components/LnManagementView.jsx", "utf8");
+    const src = lmvQuelle();
     expect(src).toMatch(/<LnEinreichungen box=\{box\} lnState=\{lnState\} onOeffnen=\{\(id, name\) => ansicht\.oeffnen\(id, name\)\} \/>/);
     expect(src).toMatch(/data-anker="lnb-box-akzeptieren" data-id=\{box\.key\} title=\{\(\(e\) => \(e \? `\$\{tt\("Akzeptiert diesen LN"\)\}: \$\{e\.fname/);
   });

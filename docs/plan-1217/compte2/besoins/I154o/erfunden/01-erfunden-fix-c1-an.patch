@@ -1,0 +1,15 @@
+diff --git a/src/modules/v2/ansicht/lage/__tests__/erfunden-experte-1219.test.jsx b/src/modules/v2/ansicht/lage/__tests__/erfunden-experte-1219.test.jsx
+index baa9fc318c..c838e513d5 100644
+--- a/src/modules/v2/ansicht/lage/__tests__/erfunden-experte-1219.test.jsx
++++ b/src/modules/v2/ansicht/lage/__tests__/erfunden-experte-1219.test.jsx
+@@ -50,7 +50,9 @@ describe("ERFUNDEN-1219 · Lage complète, Experte", () => {
+     try {
+       const alt = await import(/* @vite-ignore */ tmp);
+       for (const w of [undefined, "aus", "AN", "true", ""]) {
+-        karte(w === undefined ? {} : { [ECHT]: w });
++        // I154o : la base 65399fc859 porte 0f091c6ddc (C LANGUE) et a131179421 (NULL-STATT-0) sans clé ; depuis 49c6f42301 ils sont sous
++        // fix:lage_voll_c1_1219 (AUS = l'écran d'avant) : la clé est AN ici pour comparer à cette base, tout le reste à l'octet.
++        karte({ "fix:lage_voll_c1_1219": "an", ...(w === undefined ? {} : { [ECHT]: w }) });
+         for (const [name, q] of [["sans kopie", OHNE_KOPIE], ["kopie", MIT_KOPIE], ["echt", ECHTE]]) for (const startModus of ["prognose", "festgestellt", "simulation"]) {
+           const p = { quelle: q(), kette: null, startModus };
+           expect(r(h(LageVollAnsicht, p)), `${String(w)} · ${name} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));

@@ -59,3 +59,41 @@ export function qualisDateiNachgereicht(qualis, id, fileId, fname) {
     return { ...rest, fileId, fname };
   });
 }
+
+// ============================================================
+//  M9 L5-v2 (30.11.2026) · C40 — UNE PIÈCE DÉCLARÉE « UNKLAR » OU « UNGÜLTIG » N'AVAIT AUCUN GESTE CHEZ L'HOMME.
+//  Le verdict du bureau s'affiche (① ci-dessus), le motif aussi ; mais « Datei nachreichen » n'existait que pour
+//  une ligne partie sans réseau (`dateiNachreichen` sans fichier). Sous l'interrupteur, une ligne dont le contrôle
+//  dit `unklar` ou `ungueltig` offre le même bouton, par le même chemin (`dateiNachreichen`, ProfilMaquette.jsx :
+//  `qualisDateiNachgereicht`, puis la cloche Nachweis de L5, qui garde SA clé verwaltung:nachweis_eingang_glocke_1130).
+//  INTERRUPTEUR `ma:nachreichen_unklar_1130`, AUS : AUS (défaut, clé absente, autre valeur, erreur) = comme hier.
+//  Interrupteur CLIENT : fiche docs/schalter/ma-nachreichen-unklar-1130.md. Banc src/__tests__/l5/nachreichen-unklar.test.jsx
+// ============================================================
+import { schalterAn as nachreichenSchalterAn } from "../../data/backendFlag.js";
+
+export const NACHREICHEN_UNKLAR = "ma:nachreichen_unklar_1130";
+
+/** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */
+export function nachreichenUnklarAn() {
+  try { return nachreichenSchalterAn(NACHREICHEN_UNKLAR) === true; } catch { return false; }
+}
+
+/** La ligne offre-t-elle « Datei nachreichen » ? `pr` = nachweisPruefung(q, …). Pure (hors lecture de la clé). */
+export function dateiNachreichenMoeglich(q, pr, an = nachreichenUnklarAn()) {
+  if (!q) return false;
+  if (q.dateiNachreichen && !q.fileId) return true;   // hier, inchangé
+  return an === true && !!pr && (pr.status === "unklar" || pr.status === "ungueltig");
+}
+
+/** OÙ VA LE FICHIER NACHGEREICHT. Une ligne libre (partie sans réseau) le reçoit elle-même, comme hier
+ *  (`qualisDateiNachgereicht`). Une ligne tirée du lieu (`ausDokument`, la seule qui porte un verdict) n'est PAS
+ *  écrite dans state:qualis (`qualisZumSchreiben` la jette, App.jsx) : y poser le fichier le perdrait en silence.
+ *  Sous la clé, le fichier part donc comme une pièce NOUVELLE (nouvel id, même désignation et même échéance,
+ *  `nachgereichtFuer` = la pièce contrôlée) : elle entre dans « Eingereichte Nachweise » de la Verwaltung, qui la
+ *  reprend par le geste d'hier ; le verdict de l'ancienne reste tel quel. → { liste, nachweisId } (liste null : pas lu). */
+export function nachreichenZiel(qualis, id, fileId, fname, { neuId, maId, an = nachreichenUnklarAn() } = {}) {
+  const q = an === true && Array.isArray(qualis) ? qualis.find((x) => x && x.id === id) : null;
+  if (!q || !q.ausDokument || !neuId) return { liste: qualisDateiNachgereicht(qualis, id, fileId, fname), nachweisId: id };
+  return { liste: [...qualis, { id: neuId, maId: maId || q.maId, name: q.name, ablauf: q.ablauf || "", fileId, fname, nachgereichtFuer: q.ausDokument }],
+    nachweisId: neuId };
+}

@@ -1,29 +1,39 @@
 {
- "erzeugtAm": "2026-11-05T08:01:19.274Z",
+ "erzeugtAm": "2026-12-13T17:12:39.162Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 500,
-  "wachsend": 311,
-  "festeBreiten": 16
+  "reihen": 692,
+  "wachsend": 414,
+  "festeBreiten": 26
  },
  "summe": {
-  "ohneBoden": 8,
+  "ohneBoden": 9,
   "feldOhneBoden": 0,
   "ohneBelang": 0,
   "festeBreite": 0,
-  "nichtGelesen": 11,
-  "dateien": 2,
-  "gelesene": 318
+  "nichtGelesen": 33,
+  "dateien": 3,
+  "gelesene": 968
  },
  "proDatei": {
+  "src/modules/assistent/components/VorbereitungenServer.jsx": 1,
   "src/modules/smart/components/DossierSchirm.jsx": 1,
   "src/modules/tutorial-integriert/SeitenFuehrung.jsx": 7
  },
  "faelle": [
   {
    "art": "ohne_boden",
+   "datei": "src/modules/assistent/components/VorbereitungenServer.jsx",
+   "zeile": 31,
+   "reihe": "jah-zeile",
+   "spalte": "jah-satz",
+   "knoepfe": 3,
+   "text": "<span className=\"jah-satz\">{v.satz}{v.hand && v.hand.grund ? <span data-testid=\"dauer-eine"
+  },
+  {
+   "art": "ohne_boden",
    "datei": "src/modules/smart/components/DossierSchirm.jsx",
-   "zeile": 407,
+   "zeile": 412,
    "reihe": "ds-zeile",
    "spalte": "ds-text",
    "knoepfe": 1,

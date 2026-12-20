@@ -1,0 +1,28 @@
+{
+ "fahrzeuge": [
+  { "id": "00000000-0000-4000-8000-0000000000f1", "status": "verfuegbar", "typ": "auto" },
+  { "id": "00000000-0000-4000-8000-0000000000f2", "status": "werkstatt", "typ": "auto" }
+ ],
+ "fahrzeug_zuordnungen": [],
+ "schichten": [
+  { "id": "00000000-0000-4000-8000-0000000000a1", "baustelle_id": "00000000-0000-4000-8000-0000000000b1", "datum": "2026-12-14", "von": "22:00", "bis": "06:00", "status": "geplant" },
+  { "id": "00000000-0000-4000-8000-0000000000a2", "baustelle_id": "00000000-0000-4000-8000-0000000000b1", "datum": "2026-12-15", "von": null, "bis": null, "status": "geplant" }
+ ],
+ "schicht_zeilen": [
+  { "schicht_id": "00000000-0000-4000-8000-0000000000a1", "mitarbeiter_id": "00000000-0000-4000-8000-0000000000c1", "mit_auto": true },
+  { "schicht_id": "00000000-0000-4000-8000-0000000000a1", "mitarbeiter_id": "00000000-0000-4000-8000-0000000000c2", "mit_auto": false }
+ ],
+ "unterkuenfte": [
+  { "id": "00000000-0000-4000-8000-0000000000d1", "status": "Aktiv", "baustelle_id": "00000000-0000-4000-8000-0000000000b1", "plaetze": 1 }
+ ],
+ "unterkunft_belegungen": [
+  { "id": "00000000-0000-4000-8000-0000000000e1", "unterkunft_id": "00000000-0000-4000-8000-0000000000d1", "mitarbeiter_id": "00000000-0000-4000-8000-0000000000c1", "bett": "B1", "von": "2026-12-14", "bis": "2026-12-16" }
+ ],
+ "tagesbericht_funktionen": [ { "id": "einsatzleitung" }, { "id": "fuhrpark" } ],
+ "tagesbericht_zuordnungen": [
+  { "profil_id": "00000000-0000-4000-8000-000000000011", "funktion_id": "einsatzleitung", "art": "haupt", "gueltig_ab": "2026-01-01", "gueltig_bis": null },
+  { "profil_id": "00000000-0000-4000-8000-000000000012", "funktion_id": "einsatzleitung", "art": "vertretung", "gueltig_ab": "2026-01-01", "gueltig_bis": null },
+  { "profil_id": "00000000-0000-4000-8000-000000000013", "funktion_id": "fuhrpark", "art": "haupt", "gueltig_ab": "2026-01-01", "gueltig_bis": null }
+ ],
+ "tagesbericht_fenster": []
+}

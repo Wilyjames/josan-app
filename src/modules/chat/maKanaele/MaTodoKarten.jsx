@@ -13,7 +13,7 @@
 //  l'envoi reste celui du fil, avec ses gardes (nurLesen, archiviert).
 // ============================================================
 import { useEffect, useState } from "react";
-import { tt as ttStd } from "../../../i18n.js";
+import { tt as ttStd } from "../../../i18n.js"; import { glockeFrischAn, useFrischeLesung } from "../../../lib/glockeFrisch.js";   // Lot 1061-b
 import { anforderungenRepository } from "../../anforderungen/index.js";
 import { nichtkonformitaetenRepository, erklaerungenFuer } from "../../../lib/audit/nichtkonformitaeten.js";
 import { anforderungKarte, erklaerungKarte, kartenFuerFaden, checklisteKnopf } from "./todoKarten.js";
@@ -44,16 +44,20 @@ function stilEinsetzen() {
 
 export default function MaTodoKarten({ konvId = null, abteilung = null, me = null, name = "", onZiel = null, onVorlage = null, toast = null,
   nurLesen = false, tt = ttStd, repo = anforderungenRepository, nkRepo = nichtkonformitaetenRepository, anfang = null }) {
-  const [karten, setKarten] = useState(anfang);
+  const [kartenS, setKarten] = useState(anfang);   // Lot 1061-b : `karten` se lit plus bas (AUS : cet état, comme hier)
   const [haken, setHaken] = useState({});
   const [laeuft, setLaeuft] = useState("");
-  const [nachlauf, setNachlauf] = useState(0);
+  const [nachlauf, setNachlauf] = useState(0); const [frisch] = useState(glockeFrischAn);   // Lot 1061-b : après les états d'hier
   const meId = (me && me.id) || null;
   const meName = (me && me.name) || name || "";
+  const fq = useFrischeLesung({ an: frisch, aktiv: !nurLesen, schluessel: ["anforderungen", "todo-karten", meId || "", meName], nachlauf, lesen: () => {   // Lot 1061-b : AN = useQuery (geste, focus, 30 s), même lecture que l'effet
+    const a = Promise.resolve().then(() => repo.fuerDich()).then((l) => (Array.isArray(l && l.offen) ? l.offen.map(anforderungKarte) : []), () => []);
+    const n = Promise.resolve().then(() => nkRepo.liste()).then((alle) => (erklaerungenFuer(alle, { name: meName, maId: meId || "" }) || []).map(erklaerungKarte), () => []);
+    return Promise.all([a, n]).then(([x, y]) => [...x, ...y].filter(Boolean)); } });
 
   useEffect(() => {
     stilEinsetzen();
-    if (nurLesen) return undefined;   // rien à lire au nom d'un autre
+    if (nurLesen || frisch) return undefined;   // rien à lire au nom d'un autre
     let tot = false;
     const a = Promise.resolve().then(() => repo.fuerDich())
       .then((l) => (Array.isArray(l && l.offen) ? l.offen.map(anforderungKarte) : []), () => []);
@@ -61,7 +65,7 @@ export default function MaTodoKarten({ konvId = null, abteilung = null, me = nul
       .then((alle) => (erklaerungenFuer(alle, { name: meName, maId: meId || "" }) || []).map(erklaerungKarte), () => []);
     Promise.all([a, n]).then(([x, y]) => { if (!tot) setKarten([...x, ...y].filter(Boolean)); });
     return () => { tot = true; };
-  }, [repo, nkRepo, meId, meName, nachlauf, nurLesen]);
+  }, [repo, nkRepo, meId, meName, nachlauf, nurLesen, frisch]); const karten = frisch ? (fq.data !== undefined ? fq.data : anfang) : kartenS;
 
   const hier = kartenFuerFaden(karten, { konvId, abteilung });
   // Nur-Ansicht (= viewAs) : team_fuer_dich_lesen lit le compte CONNECTÉ, pas le

@@ -60,10 +60,13 @@ export function entwurfSichern(dok, z, schluessel) {
 
 /** L'enregistrement a réussi : le brouillon n'a plus d'objet. */
 export function nachGespeichert(z, gesendet, schluessel) {
-  if (schluessel) entwurfLoeschen(schluessel);
   // Nacharbeit (#43 6527646928) : ce qui vient de partir DEVIENT la base — taper
   // ensuite, puis voir revenir sa propre version, n'est pas « überholt ».
   const stand = erfassungNorm(gesendet);
+  // M10-B3 (04.12) : tapé PENDANT l'attente — la saisie courante n'est pas celle envoyée. Elle garde son brouillon et
+  // reste « à enregistrer » sur la base envoyée ; avant, la relecture la remplaçait par la version envoyée, sans un mot.
+  if (z && z.e && erfassungNorm(z.e) !== stand) return { ...z, gespeichertStand: null, basis: stand };
+  if (schluessel) entwurfLoeschen(schluessel);
   return { ...z, gespeichertStand: stand, basis: stand };
 }
 

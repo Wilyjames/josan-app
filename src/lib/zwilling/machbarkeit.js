@@ -77,7 +77,7 @@ import { clean, namensSchluessel, gleicherName, arbzgHinweise, splitUhrzeit, eur
 import { funktionsCode, funktionsKuerzel } from "../funktionen.js";
 import { netMinutes, statusWirkung } from "../lohn.js";
 import { arbzgMap, qualifikationFuer } from "../planungsAssistent.js";
-import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js";
+import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js"; import { paarAn, materialGruppieren, unterkunftNaechte, materialGrund1215, buchungDeckt } from "./paar1215.js"; import { ruheWochengrenzeAn, ruhePruefen, nachbarwocheFehlt, RUHE_WOCHENGRENZE_TEXT } from "../hotfixRuheWochengrenze1215.js";   // hotfix:ruhe_wochengrenze_1215 (correction 15, R04, R05)
 import { maPlanbar } from "../../modules/verwaltung/logic.js";
 import { abwesenheitAm, schulungAm } from "../../modules/einsatzsteuerung/logic.js";
 import { preisVon } from "../../modules/projekte/logic.js";
@@ -88,7 +88,7 @@ import {
 } from "../../modules/unterkunft/entscheidung.js";
 import { preisProNachtAus, bekannteUnterkuenfte } from "../../modules/unterkunft/erfahrung.js";
 import { betragPosten } from "../../modules/statistik/wirtschaft.js";
-import { PLAN_UNVERAENDERT } from "./variante.js";
+import { PLAN_UNVERAENDERT } from "./variante.js"; import { formelStunden } from "../hotfixChiffresC51217.js";   // B 18.12 C5
 
 const text = (v) => String(v == null ? "" : v).trim();
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -170,7 +170,7 @@ export const AUSNAHME_TEXT = Object.freeze({
   [AUSNAHME.ANDERWEITIG_EINGEPLANT]: "anderweitig eingeplant",
   [MACHBARKEIT_AUSNAHME.ARBZG_RUHE]: "weniger als 11 Stunden Ruhe (ArbZG)",
   [UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT]: "Verfügbarkeit nicht erklärt",
-  [UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN]: "Verfügbarkeit nicht gelesen",
+  [UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN]: "Verfügbarkeit nicht gelesen", [UNSICHER.NACHWEIS_OFFEN]: "Nachweis noch nicht geprüft", [UNSICHER.SCHEIN_OFFEN]: "kein Schein eingetragen",
 });
 
 /** Les limites que la projection connaît d'elle-même, nommées une fois. */
@@ -357,7 +357,7 @@ export function machbarkeit({
   const fehlendeRichter = fehlendeQuellen.filter((q) => ["weeks", "stammdaten", "antraege",
     "schulungen", "maDokumente", "qualis"].includes(q));
 
-  const grenzen = [GRENZEN_TEXT.ARBZG_WOCHE, GRENZEN_TEXT.MATERIAL_DRAUSSEN];
+  const ruheAn = ruheWochengrenzeAn(); const grenzen = ruheAn ? [GRENZEN_TEXT.MATERIAL_DRAUSSEN] : [GRENZEN_TEXT.ARBZG_WOCHE, GRENZEN_TEXT.MATERIAL_DRAUSSEN];   // hotfix:ruhe_wochengrenze_1215 : AN, le repos se juge aussi avec la semaine voisine — la limite « innerhalb der Kalenderwoche » n'est plus vraie ; AUS : la liste d'aujourd'hui
   if (!zeitLesbar) grenzen.push(GRENZEN_TEXT.KEINE_UHRZEIT); if (gekuerzt > 0) grenzen.push(zeitraumGekuerzt(gekuerzt));
 
   const stand = {
@@ -381,7 +381,7 @@ export function machbarkeit({
   // rend `zeilen: null` (« pas mesuré ») et non une liste vide.
   if (!a || !naechte.length || !funktionen.length || !Array.isArray(weeks) || !mitarbeiter) return leer;
 
-  const { proTag, proMontag } = planIndex(weeks);
+  const { proTag, proMontag } = planIndex(weeks); if (ruheAn && zeitLesbar && nachbarwocheFehlt(naechte, (m) => proMontag.has(m))) grenzen.unshift(RUHE_WOCHENGRENZE_TEXT.NACHBARWOCHE_FEHLT);   // hotfix:ruhe_wochengrenze_1215 : une semaine voisine absente du plan se dit, elle n'exclut personne
 
   // Le dossier personnel découpé par personne, une fois ; le verdict mémorisé.
   const docsJePerson = new Map();
@@ -398,12 +398,12 @@ export function machbarkeit({
   const planbarAm = (maId, code, nacht) => {
     const k = `${maId}|${code}|${nacht.iso}`;
     if (!planbarCache.has(k)) planbarCache.set(k,
-      maPlanbar(docsJePerson.get(maId) || [] /* dossier LU : sans pièce = lu et vide */, dokumentTypen, [code], nacht.datum, sd, { maId }).planbar);   // DROITS-FUITES B2 : maId
+      ((r) => r.planbar || (hfAbdeckungAn() && nurNichtGeprueft(r) ? UNSICHER.NACHWEIS_OFFEN : false))(maPlanbar(docsJePerson.get(maId) || [] /* dossier LU : sans pièce = lu et vide */, dokumentTypen, [code], nacht.datum, sd, { maId })));   // DROITS-FUITES B2 : maId
     return planbarCache.get(k);
   };
-  const arbzgVorher = new Map();
+  const arbzgVorher = new Map(); const ruheVerletzt1215 = (name, code, nacht) => { const nk = namensSchluessel(name); const r = ruhePruefen({ nachtIso: nacht.iso, von: vonZeit, bis: bisZeit, schichtenAm: (iso) => (proTag.get(iso) && proTag.get(iso).get(nk)) || [] }); if (!r.nachbar) return false; if (r.verletzt) return true; const w = proMontag.get(montagIso(nacht.datum)); const allein = arbzgMap({ tag: w ? w.tag : "", monday: w ? w.monday : lokal(montagIso(nacht.datum)).toISOString(), blocks: [...(w && Array.isArray(w.blocks) ? w.blocks.map(() => null) : []), simulierterBlock(name, nacht.wochentag, `${vonZeit}-${bisZeit}`, `${code} ${funktionsKuerzel(code) || ""}`.trim(), baustelle)] }); return arbzgHinweise(allein, name, nacht.wochentag).includes(">10h"); };   // hotfix:ruhe_wochengrenze_1215 (R04, R05) : le repos face aux Schichten de la personne PAR DATE (semaine voisine comprise), en instants de Berlin (même verdict en UTC et à Berlin) ; le plafond « >10h » reste jugé par arbzgMap, sur la vacation simulée à sa place dans la semaine (aucune autre Schicht de la personne ne commence ce jour-là : `pruefen` l'a déjà dite « anderweitig eingeplant »)
   const ruheVerletzt = (name, code, nacht) => {
-    if (!zeitLesbar) return null;
+    if (!zeitLesbar) return null; if (ruheAn) return ruheVerletzt1215(name, code, nacht);   // hotfix:ruhe_wochengrenze_1215
     const mi = montagIso(nacht.datum);
     const w = proMontag.get(mi);
     if (!w) return false;           // aucune autre vacation connue cette semaine-là
@@ -445,7 +445,7 @@ export function machbarkeit({
     if (schulungen && schulungAm({ schulungen }, ma, nacht.iso)) return { ok: false, grund: AUSNAHME.SCHULUNG };
     if (maDokumente && dokumentTypen && !planbarAm(maId, code, nacht)) return { ok: false, grund: AUSNAHME.NACHWEIS };
     if (qualis) {
-      const s = qualifikationFuer(qualis, ma.name, code, nacht.datum, maId);
+      const s = hfAbdeckungAn() ? scheinLage(qualis, ma, maId, code, nacht.datum, nacht.iso, docsJePerson.get(maId) || [], dokumentTypen) : qualifikationFuer(qualis, ma.name, code, nacht.datum, maId);   // hotfix:abdeckung_1214 : la Prüfung au dossier vaut le Schein ; « offen » n'exclut pas
       if (s === "abgelaufen") return { ok: false, grund: AUSNAHME.SCHEIN_ABGELAUFEN };
       if (s === "fehlt") return { ok: false, grund: AUSNAHME.SCHEIN_FEHLT };
     }
@@ -458,7 +458,7 @@ export function machbarkeit({
     if (v === "nein") return { ok: false, grund: AUSNAHME.NICHT_VERFUEGBAR };
     if (v === null) return { ok: true, sicher: false, grund: UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN };
     if (v === "") return { ok: true, sicher: false, grund: UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT };
-    return { ok: true, sicher: true };
+    return hfAbdeckungAn() && maDokumente && dokumentTypen && planbarAm(maId, code, nacht) === UNSICHER.NACHWEIS_OFFEN ? { ok: true, sicher: false, grund: UNSICHER.NACHWEIS_OFFEN } : hfAbdeckungAn() && qualis && scheinLage(qualis, ma, maId, code, nacht.datum, nacht.iso, docsJePerson.get(maId) || [], dokumentTypen) === "offen" ? { ok: true, sicher: false, grund: UNSICHER.SCHEIN_OFFEN } : { ok: true, sicher: true };   // hotfix:abdeckung_1214
   };
 
   const personKey = (ma) => text(ma.id) || `name:${namensSchluessel(ma.name)}`;
@@ -508,7 +508,7 @@ export function machbarkeit({
       proNacht.push({
         iso: nb.nacht.iso, wochentag: nb.nacht.wochentag, benoetigt: f.anzahl,
         sicher, zuBestaetigen, fehlt: Math.max(0, f.anzahl - besetzt.length),
-        mobilisierbar, unsicher, ausgeschlossen,
+        mobilisierbar, unsicher, ausgeschlossen, ...(paarAn() ? { kandidaten: [...v].filter(([, x]) => x.ok).map(([k, x]) => ({ k, name: clean(x.ma.name), sicher: !!x.sicher, schonHier: !!x.schonHier })) } : {}),   // hotfix:machbarkeit_paar_1215 : les identifiants, pour le couplage commun
       });
     }
     const luecken = proNacht.filter((n) => n.fehlt > 0).map((n) => n.iso);
@@ -531,7 +531,7 @@ export function machbarkeit({
   zeilen.push(materialZeile({ auftrag: a, weeks, material, nachtListe, baustelle }));
 
   // ④ L'UNTERKUNFT.
-  const uk = unterkunftZeile({ unterkuenfte, baustelle, naechte });
+  const uk = unterkunftZeile({ unterkuenfte, baustelle, naechte, ...(paarAn() ? { deckt: (e) => buchungDeckt(e, naechte) } : {}) }); if (paarAn()) uk.zeile = unterkunftNaechte({ zeile: uk.zeile, entscheidungen: unterkuenfte && Array.isArray(unterkuenfte.entscheidungen) ? unterkuenfte.entscheidungen : null, baustelle, naechte, benoetigt: funktionen.reduce((s, f) => s + (Number(f.anzahl) || 0), 0), stand: ZEILEN_STAND });   // hotfix:machbarkeit_paar_1215 : nuit par nuit
   zeilen.push(uk.zeile);
 
   // ⑤ LES OPTIONS.
@@ -568,7 +568,7 @@ function materialZeile({ auftrag, weeks, material, nachtListe, baustelle }) {
     && (!v.dayStatus || statusWirkung(v.dayStatus).zaehlt));
   const positionen = [];
   let gebunden = false, unbekannt = false;
-  for (const m of gefragt) {
+  for (const m of (paarAn() ? materialGruppieren(gefragt, inventar, normName, mengeZahl) : gefragt)) {   // hotfix:machbarkeit_paar_1215 : un article, une demande — deux lignes ne consomment plus le même stock
     const menge = zahlOderNull(mengeZahl(m.menge));
     const art = inventar.find((x) => x && ((m.artikelId && x.id === m.artikelId) || normName(x.name) === normName(m.name))) || null;
     if (!art || menge == null) {
@@ -587,21 +587,21 @@ function materialZeile({ auftrag, weeks, material, nachtListe, baustelle }) {
       const frei = R2(nutzbar - dort);
       const ok = frei >= menge;
       if (!ok) gebunden = true;
-      return { iso: n.iso, frei, anderswo, reicht: ok };
+      return { iso: n.iso, frei, anderswo, reicht: ok, ...(paarAn() ? { fehlt: R2(Math.max(0, menge - frei)) } : {}) };
     });
-    positionen.push({ name: clean(art.name), menge, artikelId: art.id, bestand: st.bestand, defekt: st.defekt,
+    positionen.push({ name: clean(art.name), menge, artikelId: art.id, bestand: st.bestand, defekt: st.defekt, ...(m.zeilen > 1 ? { zusammengefasst: m.zeilen } : {}),
       status: naechte.every((n) => n.reicht) ? "frei" : "gebunden", naechte });
   }
   const status = gebunden ? ZEILEN_STAND.LUECKE : (unbekannt ? ZEILEN_STAND.NICHT_BEURTEILBAR : ZEILEN_STAND.GEDECKT);
   return { art: "material", status,
-    text: gebunden ? MACHBARKEIT_TEXT.MAT_GEBUNDEN : (unbekannt ? MACHBARKEIT_TEXT.MAT_UNBEKANNT : MACHBARKEIT_TEXT.MAT_FREI),
+    text: gebunden ? (paarAn() ? materialGrund1215(positionen, MACHBARKEIT_TEXT.MAT_GEBUNDEN) : MACHBARKEIT_TEXT.MAT_GEBUNDEN) : (unbekannt ? MACHBARKEIT_TEXT.MAT_UNBEKANNT : MACHBARKEIT_TEXT.MAT_FREI),
     positionen };
 }
 
 // ------------------------------------------------------------
 //  ④ L'UNTERKUNFT — l'offre et son état de réservation.
 // ------------------------------------------------------------
-function unterkunftZeile({ unterkuenfte, baustelle, naechte }) {
+function unterkunftZeile({ unterkuenfte, baustelle, naechte, deckt }) {   // hotfix:machbarkeit_paar_1215 : `deckt` (clé AN) = les NUITS de la réservation (`buchungDeckt`, la même source que la ligne nuit par nuit) ; absent (AUS) : le chevauchement des dates d'aujourd'hui
   const U = unterkuenfte && typeof unterkuenfte === "object" ? unterkuenfte : null;
   const entscheidungen = U && Array.isArray(U.entscheidungen) ? U.entscheidungen : null;
   if (!entscheidungen) {
@@ -611,7 +611,7 @@ function unterkunftZeile({ unterkuenfte, baustelle, naechte }) {
   const von = naechte[0], bis = naechte[naechte.length - 1];
   const passend = entscheidungen.filter((e) => e && !e.zurueckgenommen && text(e.wahl) === "unterkunft"
     && clean(e.angebotName) && baustelle && gleicherName(e.baustelle, baustelle)
-    && text(e.von).slice(0, 10) <= bis && (text(e.bis).slice(0, 10) || text(e.von).slice(0, 10)) >= von);
+    && (deckt ? deckt(e) : text(e.von).slice(0, 10) <= bis && (text(e.bis).slice(0, 10) || text(e.von).slice(0, 10)) >= von));
   const gebucht = passend.find((e) => ["gebucht", "beendet"].includes(text(e.schritt))) || null;
   const offen = passend.find((e) => !["gebucht", "beendet"].includes(text(e.schritt))) || null;
   const e = gebucht || offen;
@@ -769,7 +769,7 @@ function erloesRechnen({ funktionen, naechteAnzahl, preise, zeitLesbar, vonZeit,
     const p = preisVon(preise.projekt || null, preise.katalogKunde || null, f.code);
     const b = R2(p * stunden * f.anzahl * naechteAnzahl);
     summe += b;
-    teile.push(`${f.code}: ${naechteAnzahl} × ${f.anzahl} × ${String(stunden).replace(".", ",")} h × ${euro(p)}`);
+    teile.push(`${f.code}: ${naechteAnzahl} × ${f.anzahl} × ${formelStunden(stunden)} × ${euro(p)}`);   // B 18.12 C5 (hotfix:chiffres_c5_1217) : AN « 7,83 Std. » ; AUS : le texte d'avant
   }
   return { ...betragPosten({ wert: R2(summe), art: "erloes", label: "Erlös", quelle: "preisVon" }), formel: teile.join(" + "), stunden };
 }

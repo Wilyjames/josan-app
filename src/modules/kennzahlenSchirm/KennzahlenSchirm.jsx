@@ -10,9 +10,9 @@ import { tt } from "../../i18n.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { useAbweichungenWelt } from "../audit/hooks.js";
 import { darfKennzahlenSchirm, kennzahlenSeite, nkFuerKennzahlen } from "./logik.js";
-import { kennzahlenSchirmAn } from "./schalter.js";
+import { kennzahlenSchirmAn } from "./schalter.js"; import { chiffresC1217An, deZahl } from "../../lib/hotfixChiffresC1217.js";
 
-const zahl = (v) => (v === null || v === undefined ? "—" : String(v));
+const zahl = (v) => (v === null || v === undefined ? "—" : chiffresC1217An() && typeof v === "number" && Number.isFinite(v) ? deZahl(v, 2) : String(v));   // C8 17.12 C8 (hotfix:chiffres_c_1217) : « 2,5 Tage » ; AUS : String(v)
 const EINHEIT = { tage: "Tage", anzahl: "" };
 
 /** La vue pure (bancs). */
@@ -41,7 +41,7 @@ export function KennzahlenAnsicht({ seite }) {
           {seite.prozesse.map((p) => (
             <tr key={p.prozess} data-prozess={p.prozess}>
               <td>{tt(p.text)}</td>
-              {p.rollen.map((r) => <td key={r.rolle} data-rolle={r.rolle}>{r.slot ? (r.slot.name || r.slot.personId) : tt("nicht benannt")}</td>)}
+              {p.rollen.map((r) => <td key={r.rolle} data-rolle={r.rolle}>{r.slot ? (r.slot.name || tt("benannt (Name fehlt)")) : tt("nicht benannt")}</td>)}
               <td data-rechte={p.rechte.map((x) => x.bereich).join(",")}>{p.rechte.length
                 ? p.rechte.map((x) => `${x.label ? tt(x.label) : x.bereich}: ${x.profile.map((pr) => DROLE_LABEL[pr] || pr).join(", ")}`).join(" · ")
                 : tt("keine Tür im System")}</td>

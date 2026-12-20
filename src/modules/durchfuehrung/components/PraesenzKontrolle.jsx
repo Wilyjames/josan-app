@@ -16,8 +16,8 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS_S, dayDate, dateLabel, berlinZeit, isoDay, monthLabel, heuteIso } from "../../../lib/dates.js";
-import { praesenzVergleich, klaerungRepository } from "../../ln/klaerung.js";
-import { kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten, wiederoeffnenMitGrundAn } from "../kontrolle.js";
+import { praesenzVergleich, klaerungRepository, KLAERUNG_KEY } from "../../ln/klaerung.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 audit-fix 08.12 (13)
+import { KONTROLLE_KEY, kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten, wiederoeffnenMitGrundAn } from "../kontrolle.js";
 // S05 (05.09.2026) — la règle du motif d'absence vit en logique pure : cet
 // écran n'est pas la seule porte de `state:anwesen` (le SAKRA écrit aussi).
 // S63 (06.09.2026) — et la règle du cadenas non plus : `offeneAbwesenheiten`
@@ -32,7 +32,7 @@ import { korrekturKontext, durchfuehrungRepository } from "../repository.js";
 // S04 — la différence Ist ./. geplant se dit en clair (« +0:40 »), et le
 // calcul vit dans la logique pure, pas dans le JSX.
 import { istAbweichung } from "../differenz.js";
-import { abschlussRepository } from "../../abschluss/repository.js";
+import { abschlussRepository, ABSCHLUSS_KEY } from "../../abschluss/repository.js";
 import { istMarkeNachKorrektur } from "../../zeitbefund/abrechnung.js"; import { istEntscheidGlockeNach } from "../../zeitbefund/istAbweichungGlocke.js"; import { notificationsRepository } from "../../notifications/repository.js";   // n°227a
 import { verlaufAkteur, logEreignis } from "../../../lib/verlauf.js";
 import { rechteDienst } from "../../../lib/dienste.js";
@@ -41,6 +41,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 import { schreibFehlerText, sGet } from "../../../lib/storage.js";
 import { bestaetigenPruefung } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { schalterAn } from "../../../data/backendFlag.js";   // FAUTE-A2-partiels-11 (13.11) : interrupteur, voir la fin du fichier
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { weekEinsaetze as wocheEinsaetzeG2 } from "../../../lib/woche.js";
+import { checkinAbgleichAn, checkinKarte, maIdKarte, checkinFuer, checkinWiderspruch, checkinStand, kontrollStatusMitCheckin } from "../checkinAbgleich.js"; import { statusLesenFuer, CHECKIN_STATUS } from "../../antraege/checkinStatus.js";   // M3 L2 vague 2 (C06) : le check-in du MA à côté de la Präsenz du Sakra, sous praesenz:checkin_abgleich_1130 (AUS : rien n'est lu ni peint)
 
 const STATUS_FARBE = {
   "noch nicht gemeldet": "red", "vom SAKRA gemeldet": "blue",
@@ -91,7 +92,8 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   // connexion du compte (la trace du Verlauf garde, elle, son acteur).
   const akteurAnzeige = akteur && !/@/.test(akteur) ? akteur : (DROLE_LABEL[drole] || akteur || null);
   const [klaerungen, setKlaerungen] = useState([]);
-  const [elk, setElk] = useState({});
+  const [elkStand, setElkStand] = useState({ tag: null, m: {} });   // M3 audit-fix 08.12 (13) : la carte des contrôles PORTE sa semaine
+  const [leseStand, setLeseStand] = useState({ tag: null, fehler: false });   // M3 audit-fix 08.12 (13) : une lecture tombée se dit (« nicht gelesen »)
   const [abschluesse, setAbschluesse] = useState({});
   const [nachladen, setNachladen] = useState(0);
   // S63 — LE CONSTAT DE LA DURCHFÜHRUNG, lu ICI. C'est lui, et lui seul, qui
@@ -101,16 +103,32 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   // panneaux du même écran ne peuvent donc pas diverger d'un clic.
   const durchQ = useQuery({ queryKey: DURCH_QK, queryFn: () => durchfuehrungRepository.list() });
   const wochenTag = (week && week.tag) || null;
-  useEffect(() => { let ok = true;
-    klaerungRepository.liste().then((l) => { if (ok) setKlaerungen(l || []); }).catch(() => {});
-    kontrolleRepository.liste(wochenTag).then((m) => { if (ok) setElk(m || {}); }).catch(() => {});
+  useEffect(() => { let ok = true; const tag = wochenTag; let fehlt = false; const fiel = () => { fehlt = true; };
+    const klQ = klaerungRepository.liste().then((l) => { if (ok) setKlaerungen(l || []); }).catch(fiel);
+    const elQ = kontrolleRepository.liste(tag).then((m) => { if (ok) setElkStand({ tag, m: m || {} }); }).catch(fiel);
     // §5.2 (n°239) — l'écran doit SAVOIR que le mois est clos AVANT de buter
     // dessus : c'est ce qui lui permet de réclamer le motif au lieu de se
     // faire refuser l'écriture avec un message d'erreur.
-    abschlussRepository.list().then((a) => { if (ok) setAbschluesse(a || {}); }).catch(() => {});
+    const abQ = abschlussRepository.list().then((a) => { if (ok) setAbschluesse(a || {}); }).catch(fiel);
+    // M3 audit-fix 08.12 (13) : `sGet` ne lève jamais (repli vide) — la chute se lit au registre des lectures.
+    Promise.all([klQ, elQ, abQ]).then(() => { if (ok) setLeseStand({ tag, fehler: fehlt || !!leseFehlerFuer([KLAERUNG_KEY, KONTROLLE_KEY, ABSCHLUSS_KEY]) }); });
     return () => { ok = false; };
   }, [wochenTag, nachladen]);
+  // C06 (vague 2) — LE TÉLÉPHONE DU MA, LU À CÔTÉ (jamais fusionné). AUS : aucune requête, rien de peint.
+  const abgleich = checkinAbgleichAn();
+  const [checkins, setCheckins] = useState(null);
+  const wochenMontag = week && week.monday ? isoDay(dayDate(week.monday, 0)) : null;
+  useEffect(() => { if (!abgleich) return undefined; let ok = true;
+    statusLesenFuer(drole, wochenMontag || null).then((l) => { if (ok && Array.isArray(l)) setCheckins(l); }, () => {});
+    return () => { ok = false; };
+  }, [abgleich, drole, wochenMontag, nachladen]);
+  const ckKarte = useMemo(() => checkinKarte(abgleich ? checkins : null), [abgleich, checkins]);
+  const ckMaIds = useMemo(() => maIdKarte(abgleich && week ? wocheEinsaetzeG2(week) : []), [abgleich, week]);
+  const ckZeile = (g, p) => (abgleich && week ? checkinFuer({ weekTag: week.tag, g, p, maIds: ckMaIds, karte: ckKarte }) : null);
 
+  // M3 audit-fix 08.12 (13) : au changement de semaine, la carte d'avant ne vaut plus rien — vide jusqu'à la lecture de la nouvelle
+  const elk = elkStand.tag === wochenTag ? elkStand.m : {};
+  const nichtGelesen = leseStand.tag === wochenTag && leseStand.fehler;
   const gruppen = useMemo(() => praesenzVergleich(week, { ist, anwesen }), [week, ist, anwesen]);
   // S04, passage de confirmation (05.09.2026) — CE QUE LE FILTRE A ÉCARTÉ.
   // `praesenzVergleich` ne voit que les postes NOMMÉS ; une Schicht dont
@@ -364,6 +382,8 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   const personKey = (p) => p.id;
 
   return (<div className="pkx">
+    {nichtGelesen ? <LeseFehlerHinweis fehler className="hint" onErneut={() => setNachladen((x) => x + 1)}
+      text={tt("Präsenz-Kontrolle nicht vollständig gelesen (Klärungen, Kontrollen oder Monatsabschluss) — die Anzeige ist also nicht unbedingt vollständig.")} /> : null}
     <div className="hint">{tt("Der Plan ist NICHT automatisch die Realität — hier steht, wer wirklich da war, wer ersetzt hat, und die echten Zeiten. Der SAKRA meldet, die Einsatzleitung korrigiert, bestätigt und schließt ab.")}</div>
     {/* §5.2 (n°239) — LE MOIS EST-IL ENCORE OUVERT ? La règle se lit AVANT
         de buter dessus, comme dans la Durchführung : sur un mois clos, une
@@ -396,7 +416,9 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     {gruppen.map((g) => {
       const kl = klaerungenVon(g.bi, g.tag);
       const e = (elk || {})[kontrollKey(week.tag, g.bi, g.tag)] || null;
-      const st = kontrollStatus(g, { klaerungen: kl, elk: e });
+      const st = abgleich   // C06 (vague 2) : « MA vor Ort / Sakra abwesend » compte comme Abweichung
+        ? kontrollStatusMitCheckin(g, { klaerungen: kl, elk: e }, { widersprueche: g.personen.filter((p) => checkinWiderspruch(p, ckZeile(g, p))).length })
+        : kontrollStatus(g, { klaerungen: kl, elk: e });
       // ============================================================
       //  12.08 · DÉFAUT n°95 — LE CADENAS N'EN ÉTAIT PAS UN.
       //
@@ -676,7 +698,9 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             <span className="pk-z pk-status" data-l={tt("Status")}>
               <span className="pk-status-in">
                 <span className={"wchip " + (fehlt ? "red" : p.anwesend === "anwesend" ? "green" : "slate")}>{tt(anwLabel)}</span>
-                {anwGrund && <span className="pk-grund fns" title={tt("Grund der Abwesenheit")}>{anwGrund}</span>}
+                {anwGrund && <span className="pk-grund fns" title={tt("Grund der Abwesenheit")}>{anwGrund}</span>}{abgleich && (() => { const z = ckZeile(g, p); const cs = CHECKIN_STATUS.find((x) => x.key === checkinStand(z)); return <>
+                  {cs && <span className="wchip slate" data-checkin={cs.key} title={tt("Unterwegs · Vor Ort · Feierabend — vom Mitarbeiter gemeldet, vom Server mit Uhrzeit versehen.")}>📱 {tt(cs.label)}</span>}
+                  {checkinWiderspruch(p, z) && <span className="wchip red" data-checkin-widerspruch="1">⚠ {tt("Abweichung gemeldet")}</span>}</>; })()}
               </span></span>
             {gesteSpalte && (<span className="pk-z pk-geste no-print" data-l={tt("Aktion")}>
               <span className="anw-btns">

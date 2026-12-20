@@ -40,7 +40,7 @@ import {
   ERWARTUNG_STAND, Z_ARCHIVIERT,
   kwVonIso, filtern, nachZeitraum, zaehlen,
 } from "./postfach.js";
-import { kwSchluessel } from "../gemeinsam/modulNavigation.js"; import { berlinTag } from "../../lib/dates.js";
+import { kwSchluessel } from "../gemeinsam/modulNavigation.js"; import { lnPostfachDesign1212An, istVorbereitet, projektRepere, ZUSTAND_VORBEREITET, ZUSTAND_VORBEREITET_META } from "./lnPostfachDesign1212.js";   /* M3 12.12 (clé ln:postfach_design_1212, AUS : rien ne change) */ import { berlinTag } from "../../lib/dates.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const ids = (liste) => new Set((Array.isArray(liste) ? liste : []).map((d) => d && d.id).filter(Boolean));
@@ -193,7 +193,13 @@ export const LN_EINGANG_ZUSTAND_META = Object.freeze({
   [ZUSTAND_UNBEKANNT]: { label: "Unbekannter Zustand", farbe: "grau", ic: "?", offen: false,
     satz: "Diese Fassung kennt diesen Stand nicht — es wird nichts daraus geschlossen." },
 });
-export const zustandMetaVon = (z) => LN_EINGANG_ZUSTAND_META[txt(z)] || LN_EINGANG_ZUSTAND_META[ZUSTAND_UNBEKANNT];
+export const zustandMetaVon = (z) => (txt(z) === ZUSTAND_VORBEREITET && lnPostfachDesign1212An() ? ZUSTAND_VORBEREITET_META : LN_EINGANG_ZUSTAND_META[txt(z)] || LN_EINGANG_ZUSTAND_META[ZUSTAND_UNBEKANNT]);
+/** M3 12.12 — les zustand de la tafel, dans l'ordre du travail ; sous AN de ln:postfach_design_1212, « Vorbereitet · zu ergänzen » s'y range avant « Akzeptiert ». AUS : LN_EINGANG_ZUSTAND. */
+export function eingangZustaende(an = lnPostfachDesign1212An()) {
+  if (!an) return LN_EINGANG_ZUSTAND;
+  const i = LN_EINGANG_ZUSTAND.indexOf(ZUSTAND_AKZEPTIERT);
+  return [...LN_EINGANG_ZUSTAND.slice(0, i), ZUSTAND_VORBEREITET, ...LN_EINGANG_ZUSTAND.slice(i)];
+}
 
 /** Der EINE Zustand eines eingegangenen Nachweises. */
 export function eingangsZustand(d) {
@@ -204,6 +210,7 @@ export function eingangsZustand(d) {
   if (stand === KONTROLLE_ABGELEHNT) return ZUSTAND_ABGELEHNT;
   if (stand === KONTROLLE_KORREKTUR) return ZUSTAND_IN_KORREKTUR;
   if (stand !== KONTROLLE_OFFEN) return ZUSTAND_UNBEKANNT;   // auch KONTROLLE_UNBEKANNT und ein leerer Stand
+  if (lnPostfachDesign1212An() && istVorbereitet(d)) return ZUSTAND_VORBEREITET;   // M3 12.12 (b) : vorbereitet ≠ eingegangen
   // Die Prüfung ist offen. Was nicht eingeordnet ist, nennt sich zuerst so :
   // es zählt für keine Woche und für keine Baustelle.
   if (!txt(d.baustelleKey) || !d.zeitraumBestaetigt) return ZUSTAND_ZUZUORDNEN;
@@ -227,15 +234,16 @@ export function eingangsListen(dossiers, { gemessen = true } = {}) {
   if (!Array.isArray(dossiers)) {
     return { gemessen: false, grund: NICHT_GEMESSEN, listen: null, zaehler: null, gesamt: null, offen: null };
   }
-  const je = new Map(LN_EINGANG_ZUSTAND.map((z) => [z, []]));
+  const ZL = eingangZustaende();   // M3 12.12 : AUS = LN_EINGANG_ZUSTAND
+  const je = new Map(ZL.map((z) => [z, []]));
   for (const d of dossiers) je.get(eingangsZustand(d)).push(d);
-  const listen = LN_EINGANG_ZUSTAND.map((z) => {
+  const listen = ZL.map((z) => {
     const teil = je.get(z);
     return {
-      zustand: z, ...LN_EINGANG_ZUSTAND_META[z],
+      zustand: z, ...zustandMetaVon(z),
       anzahl: ids(teil).size, dossiers: teil,
       zaehler: zaehlen(teil, { gemessen }),
-      leerSatz: `Kein Nachweis im Zustand „${LN_EINGANG_ZUSTAND_META[z].label}“ in diesem Bereich.`,
+      leerSatz: `Kein Nachweis im Zustand „${zustandMetaVon(z).label}“ in diesem Bereich.`,
     };
   });
   const zaehler = {};
@@ -348,6 +356,8 @@ export function baustelleIdent(d) {
   const T = vergleichbar(titel);
   const A = vergleichbar(anr);
   if (T && A) return { ident: `${T}|${A}`, identGenau: true, titel, anr };
+  const P = T && lnPostfachDesign1212An() ? projektRepere(d) : null;   // M3 12.12 (a) : une Baustelle de projet (sans A-Nr) se regroupe par son repère
+  if (P) return { ident: `${T}|${P}`, identGenau: true, titel, anr, projekt: P };
   return { ident: `schluessel:${key || T || A}`, identGenau: false, titel, anr };
 }
 

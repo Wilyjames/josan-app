@@ -18,12 +18,17 @@ const txt = (v) => String(v == null ? "" : v).trim();
 
 /** Le chantier de SA journée, lu dans le plan que l'hôte tient déjà.
  *  Vide quand le plan n'est pas lu, ou qu'il n'a pas de Schicht ce jour-là. */
-export function baustelleDesTages(weeks, name, iso) {
+export function baustelleDesTages(weeks, name, iso, maId = null) {
   if (!Array.isArray(weeks) || !txt(name) || !txt(iso)) return "";
   const wer = txt(name).toLowerCase();
+  const id = txt(maId);
   for (const w of weeks) {
     for (const e of weekEinsaetze(w)) {
-      if (!e || txt(e.name).toLowerCase() !== wer) continue;
+      // AUDIT-FIX modB 08.12 (B11) : l'id AVANT le nom (n°152, homonymes) — une case qui porte un maId se juge sur lui ;
+      // le nom ne sert qu'aux cases sans id (ou quand l'appelant n'en donne pas).
+      if (!e) continue;
+      if (id && txt(e.maId)) { if (txt(e.maId) !== id) continue; }
+      else if (txt(e.name).toLowerCase() !== wer) continue;
       const d = dayDate(w && w.monday, e.tag);
       if (d && isoDay(d) === txt(iso)) return txt(e.baustelle);
     }

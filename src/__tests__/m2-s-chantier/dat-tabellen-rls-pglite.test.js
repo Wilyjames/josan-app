@@ -203,14 +203,16 @@ describe("JUSTE · ce qui tient × 16 rôles", () => {
     } finally { await db.exec("update public.app_state_c15_schalter set scharf = false where tuer = 'e16_01'"); }
   });
 
-  it("lohn_exporte et state:lohnexporte : lus par lohn.select (4 profils), écrits par lohn.write (3), jamais effacés", async () => {
+  // n°1001 (22.11) : baseline = export prod du 22.11 (+71/−4 vs 03.11) : [einsatzleiter, lohn.select] fait partie des
+  // 4 retraits (G40 posée en prod) — les lecteurs passent de 4 profils (03.11) à 3.
+  it("lohn_exporte et state:lohnexporte : lus par lohn.select (3 profils), écrits par lohn.write (3), jamais effacés", async () => {
     const kvL = await jeRolle(ALLE, async () => (await q("select public.app_state_lesbar('state:lohnexporte') s"))[0].s);
     const kvS = await jeRolle(ALLE, async () => (await q("select public.app_state_schreibbar('state:lohnexporte') s"))[0].s);
-    expect(mit(kvL, true)).toEqual(["chefin", "einsatzleiter", "lohn", "master"]);
+    expect(mit(kvL, true)).toEqual(["chefin", "lohn", "master"]);
     expect(mit(kvS, true)).toEqual(["chefin", "lohn", "master"]);
     const n = (await q("select count(*)::int n from public.lohn_exporte"))[0].n;
     const sel = await jeRolle(ALLE, async () => (await q("select count(*)::int n from public.lohn_exporte"))[0].n);
-    expect(mit(sel, n)).toEqual(n ? ["chefin", "einsatzleiter", "lohn", "master"] : [...ALLE].sort());
+    expect(mit(sel, n)).toEqual(n ? ["chefin", "lohn", "master"] : [...ALLE].sort());
     const del = await jeRolle(ALLE, async () => (await db.query("delete from public.lohn_exporte")).affectedRows);
     expect(mit(del, 0)).toEqual([...ALLE].sort());
   });

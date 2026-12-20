@@ -19,6 +19,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 const PANNE_STATUS_WORT = Object.freeze({ gemeldet: "gemeldet", geschaetzt: "Kosten geschätzt",
   an_leitung: "bei der Leitung", erledigt: "erledigt" });
 
+const SCHADEN_ART_WORT_MA = Object.freeze({ panne: "Panne", schaden: "Schaden", unfall: "Unfall" });   // = schadenMelden.js#SCHADEN_ART_WORT
 const meins = (id, name, { maId, maName }) => (maId ? id === maId : (!!clean(maName) && gleicherName(name, maName)));
 
 /** { pannen, anfragen } du Mitarbeiter, le plus récent d'abord. */
@@ -29,13 +30,14 @@ export function meineMeldungen({ ereignisse = [], fahrzeugAnfragen = [], fahrzeu
   const pannen = (ereignisse || [])
     .filter((e) => e && e.typ === "panne" && meins(e.meldungMaId, e.meldungVon, { maId, maName }))
     .map((e) => ({ id: e.id, datum: e.datum || null, createdAt: e.createdAt || null, kennzeichen: kz.get(e.fahrzeugId) || "",
-      beschreibung: clean(e.beschreibung), status: PANNE_STATUS_WORT[e.panneStatus] || clean(e.panneStatus) || "gemeldet" }))
+      beschreibung: clean(e.beschreibung), status: PANNE_STATUS_WORT[e.panneStatus] || clean(e.panneStatus) || "gemeldet",
+      art: SCHADEN_ART_WORT_MA[e.schadenArt] || "Panne" }))   // AUDIT 08.12 (C1) : Schaden / Unfall ne se disent plus « Panne » (affiché sous fuhrpark:audit_fix_1208)
     .sort((a, b) => zeit(b).localeCompare(zeit(a)));
   const anfragen = (fahrzeugAnfragen || [])
     .filter((a) => a && meins(a.maId, a.maName, { maId, maName }))
     .map((a) => ({ id: a.id, createdAt: a.createdAt || null, grund: clean(a.grund),
       kennzeichen: a.kennzeichen || kz.get(a.fahrzeugId) || "", status: a.status === "erledigt" ? "erledigt" : "offen",
-      antwort: clean(a.antwort) || null, erledigtAm: a.erledigtAm || null }))
+      antwort: clean(a.antwort) || null, erledigtAm: a.erledigtAm || null, entscheidung: a.entscheidung || null }))   // AUDIT 08.12 (G16)
     .sort((a, b) => zeit(b).localeCompare(zeit(a)));
   return { pannen, anfragen };
 }

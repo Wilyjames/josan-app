@@ -104,7 +104,7 @@ export async function verlustTuerSenden({ eintrag, audit = null, client = null }
   if (!sb) { try { sb = (await import("../../supabase.js")).supabase; } catch { return { fehlt: true }; } }
   if (!sb || typeof sb.rpc !== "function") return { fehlt: true };
   const { data, error, status } = (await sb.rpc(VERLUST_TUER, { p_eintrag: eintrag, p_audit: audit })) || {};
-  if (!error) return { gesendet: true, version: data && data.version != null ? Number(data.version) : null, bestand: data && data.bestand };
+  if (!error) return { gesendet: true, version: data && data.version != null ? Number(data.version) : null, bestand: data && data.bestand, id: (data && data.id) || null };   // APP-AUDIT MAT 28.11 : l'id que le serveur a écrit
   if (OHNE_RPC(error, status)) return { fehlt: true };
   const f = new Error(error.message || "Verlust abgelehnt"); f.code = error.code; f.status = status;
   throw f;

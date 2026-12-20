@@ -16,7 +16,7 @@
 //  main. Un transport qui gomme la question livre une table qui a l'air juste.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs"; const HORS_PAIE = /(^|[^\w-])(lohn-abzuege-vorschuss|vorschuss-summe-abgezogen)([^\w-]|$)/; const ohnePaie = (a) => a.filter((m) => !HORS_PAIE.test(String(m)));   // ancre lohn-abzuege-vorschuss (lue « vorschuss-summe-abgezogen ») : preuve dans la paie, non vérifiable – décision COORD 09:16Z
 import { join } from "node:path";
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { uebertragen, welcheSchirme, quellen } from "../../../scripts/v10/lauf4/leser-anker-uebertragen.mjs";
@@ -77,7 +77,7 @@ describe("LAUF 4 · K7 · le transport vers un autre lot", () => {
     expect(t.ce_qui_reste, "une table en cours qui ne dit pas ce qui manque se lit comme complète").toBeTruthy();
     expect(String(t.ce_qui_reste.a_lire)).toMatch(/\d+ noms/);
     const r = pruefeTabelle(t.decisions, ["kontrolle"], true);
-    expect(r.fehler, r.fehler.join(" ; ")).toEqual([]);
+    expect(ohnePaie(r.fehler), r.fehler.join(" ; ")).toEqual([]);
   });
 
   it("⑥ une décision écrite à la main ne se fait jamais écraser par un transport", () => {
@@ -162,7 +162,7 @@ describe("LAUF 4 · K7 · une ancre que l'app construit", () => {
     const o = bouge[nom].preuveGebaut.ort;
     bouge[nom].preuveGebaut = { ...bouge[nom].preuveGebaut, ort: `${o.slice(0, o.lastIndexOf(":"))}:${Number(o.slice(o.lastIndexOf(":") + 1)) + 9}` };
     const g = pruefeTabelle(bouge, ["kontrolle"], true);
-    expect(g.fehler, "un déplacement ne doit pas rougir").toEqual([]);
+    expect(ohnePaie(g.fehler), "un déplacement ne doit pas rougir").toEqual([]);
     expect(g.abweichungen.join(" ")).toContain("dérive de l'ancre construite");
   });
 });
@@ -244,7 +244,7 @@ describe("LAUF 4 · « sans écran par dessein » se prouve comme les deux autre
   it("⑫ chacun porte sa preuve : l'écran ne résout pas, ou il dit lui-même qu'il n'y en a pas", () => {
     const t = T();
     const r = pruefeTabelle(t.decisions, ["kontrolle"], true);
-    expect(r.fehler, r.fehler.join(" ; ")).toEqual([]);
+    expect(ohnePaie(r.fehler), r.fehler.join(" ; ")).toEqual([]);
     for (const z of r.zeilen.filter((x) => x.proposition === "ohne-schirm")) {
       expect(z.preuveVerifiee.length, `${z.nom} : aucune preuve de « sans écran »`).toBeGreaterThan(0);
       // TROIS PREUVES, parce que le Drehbuch écrit le refus à trois endroits :

@@ -1,8 +1,8 @@
 {
- "stand": "2026-11-03",
+ "stand": "2026-11-22",
  "quelle": "Produktion uvtruhrykxkvjutbzkup, public.role_permissions (gelesen)",
  "hinweis": "Rechte des Rechte-Editors der App. Inhaber 03.11.: gewollt (teamleiter u. a.), auf Staging nachgetragen. KEINE Migration: die Standardrechte der Migrationskette bleiben.",
- "anzahl": 1864,
+ "anzahl": 1931,
  "zeilen": [
   [
    "administrator",
@@ -131,6 +131,10 @@
   [
    "administrator",
    "ansicht.fzprotokoll"
+  ],
+  [
+   "administrator",
+   "ansicht.fzteam"
   ],
   [
    "administrator",
@@ -310,6 +314,10 @@
   ],
   [
    "administrator",
+   "antraege.vorschuss_betrag_sehen"
+  ],
+  [
+   "administrator",
    "antraege.vorschuss_entscheiden"
   ],
   [
@@ -438,11 +446,19 @@
   ],
   [
    "administrator",
+   "fuhrpark.kosten_lesen"
+  ],
+  [
+   "administrator",
    "fuhrpark.kosten.write"
   ],
   [
    "administrator",
    "fuhrpark.select"
+  ],
+  [
+   "administrator",
+   "fuhrpark.voll_lesen"
   ],
   [
    "administrator",
@@ -550,6 +566,10 @@
   ],
   [
    "administrator",
+   "lesen.verbandbuch"
+  ],
+  [
+   "administrator",
    "ln.bearbeiten"
   ],
   [
@@ -570,6 +590,14 @@
   ],
   [
    "administrator",
+   "lohn.einstellungen_pflegen"
+  ],
+  [
+   "administrator",
+   "lohn.freigabe_brutto_lesen"
+  ],
+  [
+   "administrator",
    "lohn.saetze_lesen"
   ],
   [
@@ -579,6 +607,10 @@
   [
    "administrator",
    "lohn.select"
+  ],
+  [
+   "administrator",
+   "lohn.urlaubkuerzung_entscheiden"
   ],
   [
    "administrator",
@@ -603,6 +635,10 @@
   [
    "administrator",
    "material.katalog.write"
+  ],
+  [
+   "administrator",
+   "material.miete_geld"
   ],
   [
    "administrator",
@@ -778,6 +814,14 @@
   ],
   [
    "administrator",
+   "schreiben.chat_anheften"
+  ],
+  [
+   "administrator",
+   "schreiben.chat_gruppen"
+  ],
+  [
+   "administrator",
    "schreiben.checkliste_abzeichnen"
   ],
   [
@@ -847,6 +891,10 @@
   [
    "administrator",
    "schreiben.kraftstoff"
+  ],
+  [
+   "administrator",
+   "schreiben.leitlinien"
   ],
   [
    "administrator",
@@ -1006,6 +1054,18 @@
   ],
   [
    "administrator",
+   "sonder.arbzg_ausnahme"
+  ],
+  [
+   "administrator",
+   "sonder.arbzg_regelung"
+  ],
+  [
+   "administrator",
+   "sonder.aufgabe_geben"
+  ],
+  [
+   "administrator",
    "sonder.baustelle_ueberall_loeschen"
   ],
   [
@@ -1046,6 +1106,10 @@
   ],
   [
    "administrator",
+   "sonder.gf_abteilung_steuerung"
+  ],
+  [
+   "administrator",
    "sonder.ist_bestaetigen"
   ],
   [
@@ -1054,7 +1118,15 @@
   ],
   [
    "administrator",
+   "sonder.ist_person_zuordnen"
+  ],
+  [
+   "administrator",
    "sonder.josan_bilanz"
+  ],
+  [
+   "administrator",
+   "sonder.josan_ki"
   ],
   [
    "administrator",
@@ -1114,7 +1186,15 @@
   ],
   [
    "administrator",
+   "sonder.reparatur_freigeben"
+  ],
+  [
+   "administrator",
    "sonder.schicht_nachbearbeiten"
+  ],
+  [
+   "administrator",
+   "sonder.smart_radar"
   ],
   [
    "administrator",
@@ -1127,6 +1207,10 @@
   [
    "administrator",
    "sonder.verdienst_je_person"
+  ],
+  [
+   "administrator",
+   "sonder.vertrag_kontingent_freigabe"
   ],
   [
    "administrator",
@@ -1378,10 +1462,6 @@
   ],
   [
    "einsatzleiter",
-   "ansicht.lohnauto"
-  ],
-  [
-   "einsatzleiter",
    "ansicht.material"
   ],
   [
@@ -1590,11 +1670,11 @@
   ],
   [
    "einsatzleiter",
-   "lohn.select"
+   "lohnklaerung.antworten"
   ],
   [
    "einsatzleiter",
-   "lohnklaerung.antworten"
+   "material.miete_geld"
   ],
   [
    "einsatzleiter",
@@ -1690,6 +1770,10 @@
   ],
   [
    "einsatzleiter",
+   "schreiben.chat_gruppen"
+  ],
+  [
+   "einsatzleiter",
    "schreiben.checkliste_abzeichnen"
   ],
   [
@@ -1762,10 +1846,6 @@
   ],
   [
    "einsatzleiter",
-   "schreiben.nachtrag_entscheiden"
-  ],
-  [
-   "einsatzleiter",
    "schreiben.nichtkonformitaet_massnahme"
   ],
   [
@@ -1834,7 +1914,7 @@
   ],
   [
    "einsatzleiter",
-   "sonder.plan_lohnschaetzung"
+   "sonder.plan_mit_auto"
   ],
   [
    "einsatzleiter",
@@ -1843,6 +1923,10 @@
   [
    "einsatzleiter",
    "sonder.schicht_nachbearbeiten"
+  ],
+  [
+   "einsatzleiter",
+   "sonder.vertrag_kontingent_freigabe"
   ],
   [
    "einsatzleiter",
@@ -2051,6 +2135,10 @@
   [
    "fahrgemeinschaft",
    "fuhrpark.select"
+  ],
+  [
+   "fahrgemeinschaft",
+   "fuhrpark.voll_lesen"
   ],
   [
    "fahrgemeinschaft",
@@ -2319,6 +2407,10 @@
   [
    "fuhrpark",
    "fuhrpark.select"
+  ],
+  [
+   "fuhrpark",
+   "fuhrpark.voll_lesen"
   ],
   [
    "fuhrpark",
@@ -2754,6 +2846,10 @@
   ],
   [
    "geschaeftsfuehrung",
+   "antraege.vorschuss_betrag_sehen"
+  ],
+  [
+   "geschaeftsfuehrung",
    "antraege.vorschuss_entscheiden"
   ],
   [
@@ -2874,7 +2970,15 @@
   ],
   [
    "geschaeftsfuehrung",
+   "fuhrpark.kosten_lesen"
+  ],
+  [
+   "geschaeftsfuehrung",
    "fuhrpark.select"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "fuhrpark.voll_lesen"
   ],
   [
    "geschaeftsfuehrung",
@@ -2970,6 +3074,10 @@
   ],
   [
    "geschaeftsfuehrung",
+   "lesen.verbandbuch"
+  ],
+  [
+   "geschaeftsfuehrung",
    "ln.kanal.select"
   ],
   [
@@ -2983,6 +3091,10 @@
   [
    "geschaeftsfuehrung",
    "lohn.betraege_lesen"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "lohn.freigabe_brutto_lesen"
   ],
   [
    "geschaeftsfuehrung",
@@ -3011,6 +3123,10 @@
   [
    "geschaeftsfuehrung",
    "lohnsatz.select"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "material.miete_geld"
   ],
   [
    "geschaeftsfuehrung",
@@ -3170,6 +3286,14 @@
   ],
   [
    "geschaeftsfuehrung",
+   "schreiben.chat_anheften"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "schreiben.chat_gruppen"
+  ],
+  [
+   "geschaeftsfuehrung",
    "schreiben.checkliste_abzeichnen"
   ],
   [
@@ -3239,6 +3363,10 @@
   [
    "geschaeftsfuehrung",
    "schreiben.kraftstoff"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "schreiben.leitlinien"
   ],
   [
    "geschaeftsfuehrung",
@@ -3394,6 +3522,18 @@
   ],
   [
    "geschaeftsfuehrung",
+   "sonder.arbzg_ausnahme"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "sonder.arbzg_regelung"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "sonder.aufgabe_geben"
+  ],
+  [
+   "geschaeftsfuehrung",
    "sonder.baustelle_ueberall_loeschen"
   ],
   [
@@ -3422,7 +3562,15 @@
   ],
   [
    "geschaeftsfuehrung",
+   "sonder.fuehrerschein_pflegen"
+  ],
+  [
+   "geschaeftsfuehrung",
    "sonder.gewinn_sehen"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "sonder.gf_abteilung_steuerung"
   ],
   [
    "geschaeftsfuehrung",
@@ -3434,7 +3582,15 @@
   ],
   [
    "geschaeftsfuehrung",
+   "sonder.ist_person_zuordnen"
+  ],
+  [
+   "geschaeftsfuehrung",
    "sonder.josan_bilanz"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "sonder.josan_ki"
   ],
   [
    "geschaeftsfuehrung",
@@ -3486,7 +3642,15 @@
   ],
   [
    "geschaeftsfuehrung",
+   "sonder.reparatur_freigeben"
+  ],
+  [
+   "geschaeftsfuehrung",
    "sonder.schicht_nachbearbeiten"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "sonder.smart_radar"
   ],
   [
    "geschaeftsfuehrung",
@@ -3495,6 +3659,10 @@
   [
    "geschaeftsfuehrung",
    "sonder.verdienst_je_person"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "sonder.vertrag_kontingent_freigabe"
   ],
   [
    "geschaeftsfuehrung",
@@ -3775,6 +3943,10 @@
   [
    "kraftstoff",
    "fuhrpark.select"
+  ],
+  [
+   "kraftstoff",
+   "fuhrpark.voll_lesen"
   ],
   [
    "kraftstoff",
@@ -4214,6 +4386,10 @@
   ],
   [
    "ln_manager",
+   "sonder.smart_radar"
+  ],
+  [
+   "ln_manager",
    "stammdaten.adressen_lesen"
   ],
   [
@@ -4358,6 +4534,10 @@
   ],
   [
    "lohn",
+   "antraege.vorschuss_betrag_sehen"
+  ],
+  [
+   "lohn",
    "antraege.vorschuss_entscheiden"
   ],
   [
@@ -4387,6 +4567,10 @@
   [
    "lohn",
    "finanzen.daten_lesen"
+  ],
+  [
+   "lohn",
+   "fuhrpark.voll_lesen"
   ],
   [
    "lohn",
@@ -4426,7 +4610,19 @@
   ],
   [
    "lohn",
+   "lesen.verbandbuch"
+  ],
+  [
+   "lohn",
    "lohn.betraege_lesen"
+  ],
+  [
+   "lohn",
+   "lohn.einstellungen_pflegen"
+  ],
+  [
+   "lohn",
+   "lohn.freigabe_brutto_lesen"
   ],
   [
    "lohn",
@@ -4439,6 +4635,10 @@
   [
    "lohn",
    "lohn.select"
+  ],
+  [
+   "lohn",
+   "lohn.urlaubkuerzung_entscheiden"
   ],
   [
    "lohn",
@@ -4455,6 +4655,10 @@
   [
    "lohn",
    "lohnsatz.select"
+  ],
+  [
+   "lohn",
+   "material.miete_geld"
   ],
   [
    "lohn",
@@ -4487,6 +4691,10 @@
   [
    "lohn",
    "projekte.select"
+  ],
+  [
+   "lohn",
+   "rechnung.register.import"
   ],
   [
    "lohn",
@@ -4587,6 +4795,10 @@
   [
    "lohn",
    "sonder.ist_freigabe"
+  ],
+  [
+   "lohn",
+   "sonder.ist_person_zuordnen"
   ],
   [
    "lohn",
@@ -4767,6 +4979,10 @@
   [
    "materialwirtschaft",
    "material.katalog.write"
+  ],
+  [
+   "materialwirtschaft",
+   "material.miete_geld"
   ],
   [
    "materialwirtschaft",
@@ -4958,6 +5174,10 @@
   ],
   [
    "projektmanager",
+   "fuhrpark.kosten_lesen"
+  ],
+  [
+   "projektmanager",
    "katalog.write"
   ],
   [
@@ -5083,6 +5303,10 @@
   [
    "projektmanager",
    "sonder.kontrolle_vorbereiten"
+  ],
+  [
+   "projektmanager",
+   "sonder.smart_radar"
   ],
   [
    "projektmanager",
@@ -5394,7 +5618,15 @@
   ],
   [
    "qualitaetsmanagement",
+   "fuhrpark.kosten_lesen"
+  ],
+  [
+   "qualitaetsmanagement",
    "fuhrpark.select"
+  ],
+  [
+   "qualitaetsmanagement",
+   "fuhrpark.voll_lesen"
   ],
   [
    "qualitaetsmanagement",
@@ -5598,6 +5830,10 @@
   ],
   [
    "qualitaetsmanagement",
+   "sonder.smart_radar"
+  ],
+  [
+   "qualitaetsmanagement",
    "stammdaten.adressen_lesen"
   ],
   [
@@ -5771,6 +6007,10 @@
   [
    "statistiker",
    "finanzen.daten_lesen"
+  ],
+  [
+   "statistiker",
+   "fuhrpark.kosten_lesen"
   ],
   [
    "statistiker",
@@ -6027,6 +6267,10 @@
   [
    "teamleiter",
    "ansicht.fuel"
+  ],
+  [
+   "teamleiter",
+   "ansicht.fzteam"
   ],
   [
    "teamleiter",
@@ -6422,6 +6666,14 @@
   ],
   [
    "teamleiter",
+   "schreiben.chat_anheften"
+  ],
+  [
+   "teamleiter",
+   "schreiben.chat_gruppen"
+  ],
+  [
+   "teamleiter",
    "schreiben.dateien"
   ],
   [
@@ -6582,6 +6834,10 @@
   ],
   [
    "teamleiter",
+   "sonder.aufgabe_geben"
+  ],
+  [
+   "teamleiter",
    "sonder.datencenter_alles"
   ],
   [
@@ -6647,6 +6903,10 @@
   [
    "teamleiter",
    "sonder.schicht_nachbearbeiten"
+  ],
+  [
+   "teamleiter",
+   "sonder.smart_radar"
   ],
   [
    "teamleiter",
@@ -7206,6 +7466,10 @@
   ],
   [
    "verwaltung",
+   "fuhrpark.voll_lesen"
+  ],
+  [
+   "verwaltung",
    "funktionen.write"
   ],
   [
@@ -7251,6 +7515,10 @@
   [
    "verwaltung",
    "lesen.thema.problem"
+  ],
+  [
+   "verwaltung",
+   "lesen.verbandbuch"
   ],
   [
    "verwaltung",

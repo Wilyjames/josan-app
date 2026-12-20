@@ -1,0 +1,136 @@
+{
+  "fichiers": {
+    "src/modules/notifications/repository.js": {
+      "lignes": 2650,
+      "tranches": [
+        [1, 120, "En-tête : trois backends (demo mémoire, kv = state:notifv2 + state:notifstatus, tables = table notifications) choisis par backendFuer('notifications'). l.32 importe maByName depuis ../../lib/lohn.js (module de PAIE, noté, non ouvert). glockenNachholen (l.43-56) rejoue la file hors-réseau par RPC glocke_senden(p_liste) et glocke_zurueckziehen(p_ids). notifKey (l.84-87) = clé de cache TanStack 'dispo:<drole>' ou 'ma:<id>', suffixe '|konto:<id>' si kontoId. Début de demoSeed : avis démo an dispo / dispo:lnb / dispo:kraftstoff / dispo:lohn (typ schicht_kritisch, bestaetigung_offen, antrag_krank, ln_eskalation, tankbeleg_fehlt, whatsapp_rueckmeldung, dokument_ablauf, nachricht)."],
+        [121, 260, "Fin de demoSeed (plan_import, rechnung_bezahlt, material_bestand_niedrig, material_rueckgabe_faellig an dispo:material ; ma:* schicht_zuweisung, schicht_aenderung, anschlag ; ma:<id> ln_abgelehnt, lohn_verfuegbar, beleg_fehlt). seedeDemoNotifications écrit le seed dans state:notifv2 et VIDE state:notifstatus. Backend demo : list filtre wirdGeliefert(n, who) && !nochGeplant(n) (+ monde komm DEV) ; markGelesen pose gelesen_am ; markAlleGelesen trace au Verlauf 'notifications_alle_gelesen' avec les ids ; début du retour de lot letzteLesemarkierungZuruecknehmen (relit le journal)."],
+        [261, 400, "Backend demo suite : ablehnungGrundKorrigieren, bestaetigen (bestaetigt_am + gelesen_am), ablehnen (abgelehnt_am, ablehnung_grund), erinnern (deadline repoussée, gelesen_am remis à null = re-sonne), zurueckziehen(Alle), meldungenVomTyp, push démo en mémoire (demoPush), sende démo (id nx-<ts>-<hasard>, prioritaet 'info' par défaut, réémission identique rend l'entrée d'origine). meldungUnveraendert compare toutes les clés sauf created_at. Constantes KV_STATUS_KEY = state:notifstatus, KV_NOTIF_V2_KEY = state:notifv2."],
+        [401, 560, "spure = trace Verlauf best-effort (import dynamique lib/verlauf.js). nsVon(who) range le statut lu/accusé PAR destinataire ('ma:<id>' / 'dispo:<drole>'). statusVergessen(Alle) efface l'accusé d'ids dans tous les espaces. kv.list : lit state:notifv2 (vide sous kvAus), filtre wirdGeliefert + nochGeplant, applique wendeStatusAn ; MA = sidecar seul ; Dispo dont ansichtenVon contient 'plan' reçoit en plus state:hinweise convertis (hinweiseZuNotifications). kv.markGelesen via _setStatusErstmals {g}; markAlleGelesen écrit g sur tout non lu et trace 'notifications_alle_gelesen' (spur:false laisse l'appelant tracer)."],
+        [561, 760, "kv.letzteLesemarkierungZuruecknehmen relit le lot au journal et remet g:null (refus si déjà rendu). statusKorrigieren (motif obligatoire, trace vorher/nachher) porte markUngelesen {g:null} et quittungZuruecknehmen {b,a,ag:null}. _setStatusErstmals ne pose que les champs vides et rend true/false (pas de double trace). _schonGelesen lit gelesen_am dans state:notifv2. bestaetigen pose b (+g) et trace 'notification_bestaetigt' ; ablehnen jette « Bereits bestätigt » si b existe, pose b+a(+g), puis le motif ag via _setStatus."],
+        [761, 960, "ablehnen : trace 'notification_abgelehnt' avec motif. ablehnungGrundKorrigieren exige un refus (a ou ag) et réécrit ag. erinnern : dans la file kvSendeKette (then(frist,frist)), repousse deadline dans state:notifv2, puis statut g:null (badge re-sonne) et trace 'notification_erinnerung'. zurueckziehen retire l'id de state:notifv2, efface son accusé (S73) et trace 'notification_zurueckgezogen'. kv.sende : jamais de dokument_* dans la copie KV (l.906, regex typ/id), réémission identique = aucune écriture, sinon écriture + kuerzen, statusVergessen si contenu changé, marque FRISCH (à pousser), trace 'notification_gesendet'/'notification_geaendert'."],
+        [961, 1120, "kv.sendeAlle : un lot = une lecture et au plus une écriture de state:notifv2, statusVergessenAlle des ids remplacés, FRISCH pour les écrits, trace unique 'notifications_gesendet' (typen, an). meldungenVomTyp = lecture ÉMETTEUR sans statut (pour raeumeAuf). zurueckziehenAlle en lot, efface les accusés, trace 'notifications_zurueckgezogen' avec les ids réellement partis. kuerzen : plafond 2000 ne rogne que le traité (g ou b), butée dure 8000. kvSendeKette file sérielle ; FRISCH WeakSet = ce que le KV a vraiment écrit (miroir push)."],
+        [1121, 1300, "Backend tables : sb() lazy, eigeneId depuis la session locale, zeilenGeteilt partage la lecture en vol, meldungenLotLesen regroupe les relectures émetteur en une RPC glocke_meldungen(p_typen). lesestandJeProfil + fehltLesestand (repli gelesen_am de la ligne). adressenVon(who) : dispo + dispo:<drole> (+ toutes les dispo:<d> pour master) ou ma:* + ma:<id>, + konto:<id>. gelesenFuer lit notification_gelesen par profil. zeileAlsMeldung = FORME D'UNE LIGNE (daten à plat, id=quelle_id, an, typ, prioritaet, titel, text, ziel, deadline, created_at, gelesen_am, bestaetigt_am, abgelehnt_am, ablehnung_grund, sichtbarAb). tables.list via glockeZeilen.lesen, filtre wirdGeliefert + nochGeplant, + Hinweise KV pour Dispo/plan. _zeilenLesen paginé, exclut zurueckgezogen et typ push_probe ; _setzen update par quelle_id."],
+        [1301, 1500, "tables._lesen ; _lesestand RPC glocke_lesestand(p_profil=nsVon(who), p_quelle_ids, p_gelesen, p_an), repli update gelesen_am. markGelesen (Hinweis → kv) ; markAlleGelesen limité aux adresses du profil actif (R33) + Hinweise KV, UNE trace commune. bestaetigen (nurWenn bestaetigt_am) ; ablehnen jette « Bereits bestätigt » si 0 ligne ; erinnern update deadline + lesestand false, jette « Meldung nicht gefunden » si 0 ligne ; _korrigieren motif obligatoire ; markUngelesen, quittungZuruecknehmen ; début du retour de lot."],
+        [1501, 1700, "Retour de lot sur les deux mondes (table via _lesestand false, Hinweise via state:notifstatus). ablehnungGrundKorrigieren compare-échange (KOLLISION_MELDUNG). tabelleSenden = L'INSERT CLIENT : RPC glocke_senden(p_liste) ; erreur réseau → warteschlangeMerken ; succès vide la file. tabelleUnveraendert RPC glocke_unveraendert_lesen (à blanc, partagé en vol). tabelleMeldungen lot ; tabelleZurueckziehen RPC glocke_zurueckziehen (retrait gardé hors réseau). Push : RPC push_geraet_eintragen / push_geraet_austragen / push_kette_bereit / push_probe_anfordern, traces push_geraet_*. Façade : backends, _kvBackend, _tablesBackend."],
+        [1701, 1900, "nichtAvisMotif refuse un objet sans an (ou l'enveloppe {n:{an}}). pruefeEmpfaenger : warn console si dispo:<x> hors DISPO_ALLOW ou format inconnu (accepte dispo, ma:*, ma:, konto:<id>) — n'empêche rien. Mémo zuletztGesendet (15 min, signature sans created_at) évite de renvoyer une réémission identique ; fehlversuche : pause 30 s doublée au 2e échec ; ZUSTELLUNG garde les déviations serveur umgeleitet / ohne_empfaenger ; mitServerBericht les pose en propriété non énumérable serverBericht ; senden() ; début de serverHatSchon."],
+        [1901, 2100, "serverHatSchon demande glocke_unveraendert_lesen et marque envoyé ce que le serveur a déjà (et ohne_empfaenger). serverUnveraendert lit la réponse du RPC (geschrieben/unveraendert/empfaenger). ohneKvMeldung : id stable gx:<typ>:<an>:<ref> sous glocke:erledigt_raeumt (sinon nx-aléatoire). Façade list : faecherZusammenfassen chez master seul ; markGelesen marque toutes les copies éventaillées (master). Routage des gestes vers le backend ; zurueckziehen : table puis KV (sauf kvAus), pushRueckzug hors tables ; meldungenVomTyp ; zurueckziehenAlle ; raeumeAuf (sortie de sentinelle) ; mitarbeiterEntfernt retire les an === 'ma:<id>' exacts."],
+        [2101, 2300, "Façade push vers pushBackend. sende façade : nichtAvisMotif, pruefeEmpfaenger, zielFehler (E1 qui-peut-écrire-à-qui), konfigWarten ; en tables : mémo/serveurHatSchon, kvAus → ohneKvMeldung + tabelleSenden seul, sinon tabelleSenden puis kv.sende ; en kv : kv.sende puis dualSchreiben → spiegleNotifTabelle sinon pushSpiegeln (push seulement si FRISCH). sendeAlle idem en lot. l.2219 : signalEinmalAnbringen(_roh, schalterKarteAn) (clé netz:signal_einmal_1204, habille list/markGelesen/bestaetigen/ablehnen) et katalogGlockeAnbringen (clé zwilling:katalog_ueberall_1213, habille sende/sendeAlle). l.2224 mitWache torWache('meldungen'). sammelGlockenPruefen lit state:conf2 pour les cloches groupées."],
+        [2301, 2500, "schichtGlockenErledigen / schichtenGlockenErledigen : retirent les cloches de réponse Schicht (SCHICHT_ANTWORT_TYPEN) d'un maId pour un ziel via meldungenVomTyp + zurueckziehenAlle ; mémorise le solde hors réseau. faecherBasis/faecherSchluessel/faecherGeschwister/faecherZusammenfassen : chez l'Administrator, les copies dispo:<profil> d'un même fait (id suffixé ou au milieu, nx- même minute) se replient en une, la non lue d'abord. postfachEingangNotif : typ postfach_eingang, an dispo:einsatzleiter, id postfach-eingang:<key>:<fileId>, prioritaet info, ziel view postfach. PUSH_ADRESSE = ma:.+ | konto:.+ | dispo:.+ (dispo NU exclu du push). pushKetteEingerichtet cache 5 min ; début pushSpiegeln."],
+        [2501, 2650, "pushSpiegeln consomme FRISCH, exige adresse poussable + VITE_VAPID_PUBLIC_KEY + chaîne installée, puis spiegleNotifTabelle = supabase.functions.invoke('notify', corps notifyKoerper) ; pushRueckzug invoke notify {aktion:'zurueckziehen', ids}. notifyAntwortLesen relit le motif d'un 400. zuweisungIstNeuAufDerZelle utilise maByName (import de lib/lohn.js, non ouvert). u3ZeilenAnmelden domaine notifv2 ; nachAlter trie par created_at sous schreibZeile. Solde n°199 sous bestaetigung:gehalten_glocke_erledigt_1121 : localStorage josan.schichtGlockeSoldeOffen, rejoué par schichtSoldeNachholen."]
+      ]
+    },
+    "src/modules/notifications/glockeZeilen.js": {
+      "lignes": 122,
+      "tranches": [
+        [1, 60, "Lecture incrémentale de la table notifications par compte (W2 P14) : VOLL_ALLE_MS 10 min, UEBERLAPP_MS 2 min, SEITE 1000, SPALTEN (id, quelle_id, an, typ, prioritaet, titel, text, ziel, deadline, daten, created_at, gelesen_am, bestaetigt_am, abgelehnt_am, ablehnung_grund, sichtbar_ab). ordnen = created_at desc puis id. glockeZeilenSpeicher garde par uid une Map de lignes et un curseur ; vollLesen remplit la mémoire."],
+        [61, 122, "lesen(uid) : lecture complète si première fois, vollGewuenscht, 10 min écoulées ou écriture locale sans updated_at ; sinon zeilenSeit(curseur − 2 min) fusionnée par id, une ligne zurueckgezogen ou push_probe sort. offeneIds/fremdOffen (non lu au niveau COMPTE, tous profils). zeilenSeit pagine created_at/updated_at > isoAb, + notification_gelesen(profil,gelesen_am) si Lesestand. glockeZeilen singleton par onglet ; glockeVollFaellig à l'ouverture de la cloche."]
+      ]
+    },
+    "src/modules/notifications/glockeNoetig.js": {
+      "lignes": 201,
+      "tranches": [
+        [1, 100, "Clé glocke:noetig_1208 (schalterAn, AUS par défaut) : règle de LECTURE pour master/chefin/teamleiter seulement (NOETIG_ROLLEN). Catégories par regex sur typ : eskalation, entscheidung (hors RE_RESULTAT), recht, aufgabe, technik, sinon betrieb (noetigKategorie). TRONC : ce que an:'dispo' garde par profil (chefin décisions/escalades/recht kritisch ; teamleiter aufgaben/escalades ; master technik). Clé glocke:push_noetig_1208 (kontoStrengAn) : adresse konto: plus d'office."],
+        [101, 201, "eigenNoetig / kontoNoetig (wichtig+, deadline, catégorie ≠ betrieb, ou typ …erwaehnung). istNoetig : konto: ②/②', dispo:<drole> ③, dispo ④ TRONC, autre dispo:<x> ⑤ refusé. vorNoetigAb masque l'avant 08.12.2026 sauf Frist ouverte. noetigSchluessel (typ, glockeRef, titel/text chiffres neutralisés) dédoublonne au plus récent. glockeSelect(who) = LE select de la requête de la cloche (AUS ou autre profil : alsGelesenVorStichtag lui-même ; AN : la même suivie de glockeNoetig, fonction stable par profil). glockePushNoetig = référence JS de la règle push SQL glocke_push_noetig."]
+      ]
+    },
+    "src/modules/notifications/waechterUhr.js": {
+      "lignes": 116,
+      "tranches": [
+        [1, 60, "Couture sentinelle navigateur / horloge serveur (Q-143) : familles ks-beleg-mahnung, uk-bedarf, uk-leerstand, uk-freigabe ; WAECHTER_UHR_AUS {aktiv:false, uebernommen:[]} ; serverFuehrt(stand, famille) vrai seulement si l'horloge tourne ET la famille est dans uebernommen (vide aujourd'hui selon l'en-tête) — sinon le navigateur émet comme avant. Importe notificationsBackend de repository.js."],
+        [61, 116, "Mémoire 5 min (WAECHTER_UHR_FRISCH_MS) ; waechterUhrLesen ne jette jamais (garde le dernier stand) ; echteTuer ne questionne le serveur (RPC waechter_uhr_stand) que si notificationsBackend() === 'tables', sinon AUS ; supabase.js chargé paresseusement. Aucune écriture de notification ici : elle décide seulement QUI émet une famille de cloches."]
+      ]
+    },
+    "src/modules/notifications/waechterTor.js": {
+      "lignes": 118,
+      "tranches": [
+        [1, 60, "Porte des sentinelles (PERF WP3) : un tour sendeAlle + raeumeAuf ne part que si la signature du soll change ou après WAECHTER_NACHLAUF_MS 15 min ; échec : premier rejeu immédiat, puis pause 30 s doublée (WAECHTER_PAUSE_MS). istVerweigerung reconnaît 42501/403/permission denied (refus de droit = tour réputé fait). waechterTor() : état erledigt, laeuft, wartend (seule la plus récente demande garde la main)."],
+        [61, 118, "starte() exécute fn, mémorise la signature réussie, compte les échecs et pose pauseBis ; lauf(signatur, fn) rend true si exécuté, false si sauté/remplacé ; vergessen() et pauseRest() pour les bancs. sollSignatur = JSON.stringify des parts (repli aléatoire). Ne lit ni n'écrit de notification : elle cadence les émetteurs (aucun filtre destinataire)."]
+      ]
+    },
+    "src/modules/notifications/tagesBuendel1213.js": {
+      "lignes": 186,
+      "tranches": [
+        [1, 95, "Clé n3:q2_reste_1213 (readFromKarte, seul « an » allume) : regroupement d'AFFICHAGE pur des cloches du même sujet le même jour. betreffSchluessel = typ + titel normalisés ; buendelSchluessel ajoute le jour de Berlin (berlinTag de created_at/ts), null pour une kritisch ou sans date (jamais regroupée). istBuendel ; zaehlt délègue à zaehleUngelesen. buendelBauen : début (membres triés du plus récent, priorité la plus haute)."],
+        [96, 186, "buendelBauen rend une ligne {__buendel, id 'buendel:<clé>', tag, typ, titel, text, anzahl, prioritaet, offen, ungelesen, zaehlt, created_at, deadline la plus proche des ouverts, mitglieder intacts}. buendelnRoh garde l'ordre de première apparition ; tagesBuendeln trie priorité puis récence ; buendelnAbschnitte regroupe zuErledigen et infos séparément ; zaehleBuendel = pastille par ligne ; buendelTagWort heute/gestern/am JJ.MM. ; buendelLabel « Titel · N× heute ». Rien n'est écrit, aucun son."]
+      ]
+    },
+    "src/modules/notifications/uhrzeitGlocke.js": {
+      "lignes": 34,
+      "tranches": [
+        [1, 34, "Constructeur d'avis R34·B5 uhrzeitAenderungNotif(maId, baustelle, ziel, {alt, neu}, {tagText}) : rend {id 'schicht-uhrzeit:<maId>:<weekTag>:b<block>:t<tag>:<heure neue>', an 'ma:<maId>', typ 'schicht_uhrzeit_geaendert', prioritaet 'wichtig', titel 'Uhrzeit geändert', text et textTeile, ziel {tab:'plan', ...}}. Informatif, sans bouton à signer ; une cloche par changement (l'heure nouvelle est dans l'id). Pur : n'envoie rien lui-même (l'appelant passe par sende)."]
+      ]
+    },
+    "src/modules/notifications/hooks.js": {
+      "lignes": 238,
+      "tranches": [
+        [1, 105, "glockeNetzIntervall : relecture toutes les 20 s si le canal app_state_rt n'est pas SUBSCRIBED (60 s/20 s sous glocke:frisch), jamais onglet caché. glockeVorab applique un patch optimiste dans le cache ['notifications', key]. glockeGeteiltLesen partage la lecture en vol et en relance une seule si invalidée pendant. glockeHorcherSetzen écoute les invalidations, le message SW 'push-eingang' (push reçu app ouverte → invalidate) et l'événement online → glockenNachholen."],
+        [106, 238, "glockeTeilen : partage structurel qui garde le Symbol ANRUFEN_MA. glockeAbfrage(who) = LA requête : queryKey ['notifications', notifKey(who)], queryFn notificationsRepository.list(who) partagée, select glockeSelect(who) (l.144), refetchOnWindowFocus, refetchInterval. useNotifications(who, {userId}) : broadcast user:<id>, rend list = erinnerungMarkieren(q.data, who) (nichtErinnerbar sur les avis non ma:<soi>), bereit, gestes markGelesen/markAlleGelesen/bestaetigen/ablehnen (optimistes), erinnern, markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen, ablehnungGrundKorrigieren."]
+      ]
+    },
+    "src/modules/notifications/logic.js": {
+      "lignes": 871,
+      "tranches": [
+        [1, 200, "Forme documentée d'une notification. PRIO_RANG, prioNorm (hoch→wichtig). SIEHT_ALLE_DISPO = master. istDispoZiel vérifie DISPO_ALLOW. konto:<id> (istKontoZiel, kontoAdresse). passtZuWho = LE FILTRE DESTINATAIRE : konto seulement au kontoId ; master reçoit toute adresse Dispo valide ; autre Dispo : 'dispo' ou 'dispo:<drole>' ; MA : 'ma:*' ou 'ma:<id>'. zielErreichbar via ansichtenVon. nochGeplant (sichtbarAb futur). wirdGeliefert : passtZuWho + tronc 'dispo' seulement si la vue est ouvrable, et DISPO_AUFGABE_TYPEN retirées du profil lohn."],
+        [201, 400, "DISPO_AUFGABE_TYPEN / DISPO_AUFGABEN_OHNE_EMPFAENGER (lohn). sicheresZiel replie la vue. istOffen : kritisch sans bestaetigt_am, wichtig non lu. vergleicheZuErledigen ; gruppiere → {zuErledigen, infos}. AKTIONEN_REGISTRY par typ (schicht_zuweisung/aenderung Bestätigen/Ablehnen, ln_abgelehnt, beleg_fehlt, baustelle_storniert, bestaetigung_offen, tankbeleg_fehlt, nachricht, assistent_relais, tagesbericht_*). schichtVergangen (FRIST_TYPEN). erinnerungMarkieren ; début aktionenFuer."],
+        [401, 600, "aktionenFuer : retire Bestätigen/Ablehnen d'une Schicht passée, repli Öffnen, accusé « Zur Kenntnis genommen » sur kritisch non accusée (stichtagAccuse), Erinnerung sur non lue (sauf hinweis: et nichtErinnerbar), nurAnsicht ne garde que nav. filterePeriode tag/woche/monat. zaehleUngelesen = badge (non lues + kritisch sans accusé, sans prioNorm). ergaenzeOffene (Q32). relZeit / relFrist (heures relatives, Std./Tg., überfällig). hinweiseZuNotifications : state:hinweise → typ baustellen_hinweis info, id hinweis:<wi>_<block>, ziel plan. wendeStatusAn applique g/b/ag."],
+        [601, 800, "TIEFLINK_PARAM notif : tieflinkLesen / tieflinkMeldung (lien du push sw.js /?notif=<id>). kvVerschwundeneIds. MA_REGISTER tankbeleg_fehlt→beleg_fehlt pour an ma:. SCHICHT_OHNE_ZIEL repli « Im Plan öffnen » ; POSTFACH_OHNE_ZIEL_SCHALTER notifications:postfach_ohne_ziel_kein_plan ; istErsatzNav ; SCHICHT_ZIEL_TEIL_SCHALTER notifications:schicht_ziel_teil_1122 (ziel sans block/tag = sans cible) ; KAUTION_LOHN_ENTSCHEID_SCHALTER unterkunft:kaution_lohn_entscheid_1130 (unterkunft_kaution uk-kaution-lohnabzug: dans la cloche du Lohn)."],
+        [801, 871, "kautionLohnEntscheid et registerAktionen (registre suivant destinataire et cible). hinweisMitBaustelle nomme la Baustelle à l'affichage. ERINNERUNG_HOMONYM_SCHALTER glocke:erinnerung_homonym_refus : empfaengerMaAdresse rend 'ma:<id>' du premier homonyme (AUS) ou null si nom ambigu (AN) — adresse destinataire d'un rappel de l'Assistant. Aucune écriture ici."]
+      ]
+    },
+    "src/modules/zwillingRegler/q2/meinZwillingProfil.js": {
+      "lignes": 44,
+      "tranches": [
+        [1, 44, "Lecture « Mein digitaler Zwilling » par PROFIL sous zwilling:q2_konzept_1213 + zwilling:ein_zustand_1213 (schlangeSchirmeAn chez l'appelant) : meinZwillingProfilLesen(repo) appelle repo.meinZwillingProfilLesen (RPC zwilling_mein_zwilling_profil_lesen), repli sur repo.meinZwillingLesen si code 55000/42883/PGRST202. profilAntwort remet la Vertretung art 'profil' dans la forme d'hier (funktion = DROLE_LABEL, jamais un nom). Les signale passent TELS QUELS (aucun filtre client)."]
+      ]
+    },
+    "src/modules/tagesbericht/components/MeinZwilling.jsx": {
+      "lignes": 266,
+      "tranches": [
+        [1, 110, "Écran Mein digitaler Zwilling (clé zwilling:mein_zwilling_1205) : Schritte, Aufträge, Signale, Vertretung servis filtrés AU SERVEUR. SIGNAL_TEXT tiré de VORRAT_STANDARD (typ → aufgabe), signalText repli. ichVon = kontoAktuell + verlaufAkteur (drole). holen (l.74) : prop lesen, sinon schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen(). useSchlangeStand/meinZwillingAusSchlange remplacent les étapes par la file. Catalogue (verteilungAn) et Regler sous leurs clés."],
+        [111, 266, "Gestes : melden → ablaufGesten.weitergeben ; quittieren → auftragUebernehmen. Rendus alternatifs sous zwilling:mein_fokus_1208 (MeinZwillingFokus, signale enrichies de text), premiumUeberallAn (MeinZwillingD1Tor, signalText), ui:mein_zwilling_premium_1205. Rendu d'hier : carte « Meine Signale » (l.227-237) liste daten.signale par g.typ avec g.funktion — lecture seule, aucune cloche ni push, aucun son ; Vertretung ich_vertrete / mich_vertreten."]
+      ]
+    },
+    "src/modules/zwillingRegler/ueberall.js": {
+      "lignes": 204,
+      "tranches": [
+        [1, 106, "Clé zwilling:katalog_ueberall_1213 : à l'ENVOI, une cloche an 'dispo' ou 'dispo:<profil>' dont le typ a une ligne de catalogue (glockeZeileQ1) part aux profils/comptes du jour (zwilling_glocke_ziele). bueroAdresse ; glockenUmleitenMitHerkunft ; umleitenEine : avec konten → adresses konto:<id> (profil PRINCIPAL), + l'adresse d'hier si pas de rückbau ou si kritisch ; sans konten → dispo:<p> ; plusieurs adresses refusées hors backend tables (mehrere false). Clé zwilling:alt_rueckbau_1213 = remplacer au lieu d'ajouter."],
+        [107, 204, "zieleLesen : RPC zwilling_glocke_ziele(p_ids) en mémoire 2 min par ligne (ids 10 hex), profils filtrés BUERO_PROFILE. katalogGlockeAnbringen(repo) remplace repo.sende/sendeAlle : AUS → appel d'hier inchangé ; AN → umleiten puis sende ou sendeAlle sur le lot déployé, le retour suit le lot de l'émetteur et recopie serverBericht. Marque __katalogUeberall. Import glockeZeileQ1 (q1Konzept/glockeAnker.js) en bas."]
+      ]
+    },
+    "src/modules/planspiel1215/lesen/signale.js": {
+      "lignes": 432,
+      "tranches": [
+        [1, 140, "Lecteur O2 du Planspiel (concept:planspiel_1215), PUR : signaux de REGEL_ANKER et événements EREIGNIS_ANKER (anker.js). Tables recopiées : BUERO (15 profils), GESCHUETZT (4 règles paie/absence), EREIGNIS_ALT (listes d'hier de zwilling_ereignis_profile), START_ZIEL (n3_ereignis_start_ziel), EREIGNISSE (10), SCHALTER lus dans la carte : zwilling:katalog_verteilung_1213, alt_rueckbau_1213, katalog_ueberall_1213, concept_reste_1213, n3:q2_reste_1213, entscheidungen:nur_recht. bueroDerZeile/standZeile lisent verteilungStand."],
+        [141, 323, "regelDarf, zielschirmProfile (profils qui atteignent l'écran de la règle). signalEintrag : protégé → zielschirm ; ligne catalogue lue → katalog (rückbau) ou zielschirm+katalog ; sinon zielschirm ; an null = « nicht gemessen ». ereignisProfile recopie zwilling_ereignis_profile (krankmeldung/arbeitsunfall/ausfall toujours la liste d'hier). startVon/ablaufVon/lohnSchritt (pas Lohn gris), liveVon (ereignisStarts), ereignisEintrag (krankmeldung + einsatzleiter)."],
+        [324, 432, "Plan v2-1216 : KANAL_WORT {sofort, digest 'einmal am Tag gesammelt', still 'ohne Ton, nur in der App'}, SONDER_WORT mitarbeiter/traeger/auftraggeber ; traegerVon('id#nr') lit le profil ou les teile du pas. planEintrag(z) attend {typ, name, profile[], kanal, wann, ablauf} et rend weg 'v2_1216'. lesenSignale (l.371) : plan pris SEULEMENT si qs.signalPlan est un tableau non vide d'objets {typ:string, profile:array} (l.396), sinon les 46 REGEL_ANKER ; comptes stand.signale (katalog/zielschirm ignorent v2_1216), nichtGemessen."]
+      ]
+    },
+    "src/modules/planspiel1215/lesen/ablaeufe.js": {
+      "lignes": 311,
+      "tranches": [
+        [1, 136, "Lecteur O1 PUR des Abläufe : V2_DATEI = profilVerteilungV2.json par défaut ; clés ABLAEUFE_SCHLUESSEL (netz:profil_verteilung_1207, netz:profil_empfang_1206, netz:profil_teile_1206). ablaufModelle : 53 Abläufe / 252 pas, porteur profil|teile|funktion, frist_werktage/frist_std, geste/schirm/auch (catalogue v2-1216), nicht_anwendbar gardés au détenteur de la fonction, geschuetzt si lohn. profilSchritte filtre les pas d'un profil. Aucun signal ni cloche lu ici."],
+        [137, 311, "dranLesen : pas actuel de chaque dossier (folgeLage offen/wartet), profils encore dus (teile ouvertes), fristLage, bald. lesenAblaeufe : v3 via verteilungLesung, schalterAn, eintraege Überblick ou profil, « Du bist dran » d'abord depuis meinZwilling (file serveur, schritte_nur_titel → « Bleibt bei dir » Lohn/Geld), sinon depuis dossiers (Lohn exclu) ; stand (dran, bald, dranJeProfil, kraftstoff). Valeurs inconnues → nichtGemessen."]
+      ]
+    },
+    "src/modules/planspiel1215/host/quellen.js": {
+      "lignes": 73,
+      "tranches": [
+        [1, 73, "Hôte H1 : LESER = soll, regler, selbst, meinZwilling (schlangeSchirmeAn ? meinZwillingProfilLesen : meinZwillingLesen), dossiers (ablaufGesten.liste), modelle (ablaufRepository.lesen pour PLANSPIEL_LEITUNG seulement) + LESER_PLUS. quellenLesen exécute tout en parallèle (échec → null), ajoute schalter (ABLAEUFE_SCHLUESSEL via schalterAn), profilNamen DROLE_LABEL et karte = readFromKarte(). rechteAus (droits serveur), schritteAus. Aucune lecture de notifications ni de signaux de cloche."]
+      ]
+    },
+    "src/modules/planspiel1215/host/schalter.js": {
+      "lignes": 30,
+      "tranches": [
+        [1, 30, "PLANSPIEL_SCHALTER concept:planspiel_1215 (planspielAn via schalterAn) ; PLANSPIEL_PROFILE 15 profils ; PLANSPIEL_LEITUNG chefin/master. ABLAEUFE_V2_SCHALTER concept:ablaeufe_v2_1216 et ablaeufeV2An(karte) lit la carte déjà lue (seul « an »). Aucune clé concept:signale_v2_1216 n'existe ici : c'est l'endroit où la déclarer (après l.30)."]
+      ]
+    },
+    "src/modules/planspiel1215/host/quellenLeser.js": {
+      "lignes": 144,
+      "tranches": [
+        [1, 103, "Imports des lectures existantes (leitstand, kette, eskalation, drähte, netzVerlauf, verteilung, katalogZeile, ereignisStarts, regelVon/zielFuer, ansichtenVon, rechtOderStandard, V2 et V2_1216 = ablaeufeV2_1216.gen.json l.35). LESER_PLUS (RPC zwilling_katalog_stand, n3_ereignis_starts_lesen, zwilling_katalog_lesen, netz_profil_verteilung_lesen). ketteAus, REGELN, ansichtenAlle, modelleFuerFiche, kAn, vertretungAus."],
+        [104, 144, "quellenFuer : KAT = V2_1216 si ablaeufeV2An(karte) sinon V2. signale reçoit schalter=karte, verteilungStand, katalogZeile, regelVon, zielFuer, ansichtenVon, rechtOderStandard, profilLabel, profilVerteilung KAT, ereignisStarts, et signalPlan: V2_1216.signale SOUS concept:ablaeufe_v2_1216 (l.117-118) — BUG : le JSON n'a pas de clé signale (clés : _quelle, version, format, dissectionen, codes, ablaeufe, nicht_anwendbar, automatisch, hinweise), signalPlan vaut undefined et le lecteur retombe en silence sur REGEL_ANKER. Le reste : regelkreis, wasWaere, fiche, laeuft, geschichten."]
+      ]
+    }
+  }
+}

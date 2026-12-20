@@ -93,3 +93,19 @@ describe("Contrôle des clés — l'app ne se dénonce plus elle-même", () => {
     expect(d.legacySchluessel).toEqual(["josan_ancien_format"]);
   });
 });
+
+// B2 (M3 t39p, 29.11.2026) — la Schrift du lecteur du Tagesbericht (schrift.js, 26.11) écrit DEUX clés locales.
+// Avant : dès qu'une personne la choisissait, le contrôle ⑨ disait « 2 Schlüssel außerhalb des Schemas » (warnung).
+describe("B2 : la Schrift du Tagesbericht n'est plus une intruse", () => {
+  it("tagesbericht:schrift et tagesbericht:schriftgroesse sont admises ; le contrôle reste vert ; une vraie intruse crie encore", async () => {
+    const { SCHRIFT_KEY, GROESSE_KEY } = await import("../../tagesbericht/schrift.js");
+    expect([SCHRIFT_KEY, GROESSE_KEY]).toEqual(["tagesbericht:schrift", "tagesbericht:schriftgroesse"]);
+    for (const k of [SCHRIFT_KEY, GROESSE_KEY]) expect(ERLAUBTE_PREFIXE.some((p) => k.startsWith(p)), k).toBe(true);
+    const gruen = befundSchluessel(["spiegel:app:ui", "diag:errors", "tagesbericht:entwurf:p1:2026-11-29", SCHRIFT_KEY, GROESSE_KEY]);
+    expect(gruen.schwere).not.toBe("warnung");
+    expect(gruen.text).toBe("alle Schlüssel folgen dem Schema");
+    const rot = befundSchluessel([SCHRIFT_KEY, "tagesbericht-schrift", "schrift"]);
+    expect(rot.schwere).toBe("warnung");
+    expect(rot.betroffen).toEqual(["tagesbericht-schrift", "schrift"]);
+  });
+});

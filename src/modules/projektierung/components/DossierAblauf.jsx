@@ -33,12 +33,14 @@
 import { lageplanAnlage } from "../blattLageplan.js";
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { pdfZeigen } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import {
   HINWEIS_ART, KORREKTUR_FELDER, ZUSTAND, alsExportiertMarkieren, blattOptionen, hinweiseVon, korrigieren,
   neueVersion, offenVorPruefung, planVon, planende, pruefungAbschliessen, quittieren, quittungZuruecknehmen, versionLesen, versionenVon,
-  zurPruefungGeben, zurueckInEntwurf,
+  zurPruefungGeben, zurueckInEntwurf, pruefPersonSetzen,
 } from "../dossier.js";
+import { prueferPersonAn } from "../schalter.js"; import { pruefKandidatenLesen } from "../pruefKonten.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { DROLE_LABEL } from "../../../lib/roles.js";   // F3 C19 (30.11) : le compte qui contrôle, nommé à la remise
 import { hinweisBezug, hinweisText as hinweisTextAllgemein } from "../hinweisText.js";
 import { ANGABE_WORT, DOSSIER_TEXT, PARAMETER_WORT } from "../hinweisTextDossier.js";
 import VersionVergleich from "./VersionVergleich.jsx";
@@ -327,10 +329,22 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, 
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [vergleich, setVergleich] = useState(null);
+  // F3 C19 (clé projektierung:pruefer_person_glocke_1130) : le compte nommé pour la Planprüfung, choisi parmi les comptes
+  // actifs d'un profil qui écrit le Wochenplan (dispo_team_konten), jamais le sien. AUS : rien n'est lu ni montré.
+  const personAn = prueferPersonAn();
+  const [pruefKonto, setPruefKonto] = useState("");
+  const [kandidaten, setKandidaten] = useState(null);
   const sicht = useMemo(() => ablaufAnsicht(dossier, akteur, haus), [dossier, akteur, haus]);
   const { zustand, rolle, plan, optionen } = sicht;
 
   const imEntwurf = zustand === ZUSTAND.ENTWURF;
+  const dossierId = dossier && dossier.id;
+  useEffect(() => {
+    if (!personAn || !imEntwurf || kandidaten) return undefined;
+    let lebt = true;
+    pruefKandidatenLesen(dossierId).then((k) => { if (lebt) setKandidaten(k); });   // G2 (C19, réserve 1) : sans les comptes de planKonten
+    return () => { lebt = false; };
+  }, [personAn, imEntwurf, kandidaten, dossierId]);
   const inPruefung = zustand === ZUSTAND.ZUR_PRUEFUNG;
   const kontrolliert = zustand === ZUSTAND.GEPRUEFT || zustand === ZUSTAND.EXPORTIERT;
   const bearbeitbar = imEntwurf || korrekturOffen;
@@ -386,9 +400,7 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, 
       const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
       const lageplan = { planBytes, anlage: lageplanAnlage(dossier.modell, (dossier.zeichnungen || {})[0]), zeichnungen: dossier.zeichnungen || null };
       const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben(dossier, firma, haus), handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
-      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      window.open(url, "_blank", "noopener");
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      pdfZeigen(bytes, `Projektierungsblatt-${dossier.nummer || "Sicherungsplan"}.pdf`);   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
       if (ausgabe && !anwenden(alsExportiertMarkieren(dossier, { akteur, zeit: jetzt() }))) return;
       if (ueberlaeufe.length) melden(fehlerSatz(REFUS.UEBERLAUF));
     } catch {
@@ -403,7 +415,11 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, 
           <div className="sec-act no-print">
             {imEntwurf && <button className="btn-dark" data-anker="projektierung-dossier-zur-pruefung" disabled={sicht.offen.length > 0}
               title={sicht.offen.length > 0 ? tt(fehlerSatz(REFUS.OFFEN)) : undefined}
-              onClick={() => anwenden(zurPruefungGeben(dossier, { akteur, zeit: jetzt() }, optionen))}>{tt("Zur Planprüfung geben")}</button>}
+              onClick={() => { const r = zurPruefungGeben(dossier, { akteur, zeit: jetzt() }, optionen); anwenden(r && r.dossier ? { dossier: pruefPersonSetzen(r.dossier, personAn ? pruefKonto : "") } : r); }}>{tt("Zur Planprüfung geben")}</button>}
+            {imEntwurf && personAn && Array.isArray(kandidaten) && kandidaten.length > 0 && <JosanWahl value={pruefKonto} onChange={(e) => setPruefKonto(e.target.value)}
+              aria-label={tt("Planprüfer")} data-anker="projektierung-dossier-pruefer-wahl">
+              <option value="">{tt("Planprüfer: alle Berechtigten")}</option>
+              {kandidaten.map((k) => <option key={k.konto} value={k.konto}>{tt("Planprüfer") + ": " + (DROLE_LABEL[k.drole] || k.drole) + (k.email ? " · " + k.email : "")}</option>)}</JosanWahl>}
             {kontrolliert && plan.blaetter.length > 0 && <button className="btn-dark" data-anker="projektierung-dossier-blatt-pdf" disabled={laeuft}
               onClick={() => blattOeffnen(true)}>{tt("Blatt als PDF")}</button>}
           </div></div>

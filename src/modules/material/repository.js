@@ -142,7 +142,7 @@ const norm = (s) => mitStammdaten({ ...LEER, ...(s || {}),   // R33 : der Stammd
 const zahl = (v) => mengeZahl(v);
 const materialMelden = (n) => notificationsRepository.sende(n)
   .catch((e) => console.warn("[material] notification", e)); const materialAusgegebenNotif = (maId, o) => ({ ...uebernommenOhneSeit(maId, o), seit: new Date().toISOString() }); const RG_PRUEFUNG_GLOCKE = "material:rueckgabe_pruefung_glocke_1121"; const rgPruefungGlockeAn = () => { try { return schalterAn(RG_PRUEFUNG_GLOCKE) === true; } catch { return false; } }; const rgPruefungGlocke = (notiz) => ({ ...materialRueckgabePruefungNotif(notiz), ...(rgPruefungGlockeAn() && notiz && notiz.rgId ? { id: "mat-rg-pruefung:" + notiz.rgId } : {}) }); const rgPruefungGlockeWeg = (id) => { if (rgPruefungGlockeAn()) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("mat-rg-pruefung:" + id)).catch(() => {}); }; const CHARGE_GLOCKE = "material:charge_glocke_1121"; const chargeGlockeAn = () => { try { return schalterAn(CHARGE_GLOCKE) === true; } catch { return false; } }; const chargeGlocke = (empfaengerId, artikel, menge, baustelle) => { if (!chargeGlockeAn() || !clean(empfaengerId) || !artikel) return; materialMelden(materialAusgegebenNotif(clean(empfaengerId), { artikel: artikel.name, artikelId: artikel.id, menge: `${menge} ${artikel.einheit || "Stück"}`, baustelle })); };   // n°81, clé AUS (docs/schalter/material-charge-glocke-1121.md) : « Material übernommen » à l'homme dont la charge MONTE (Annahme corrigée vers le haut, reliquat d'un Transfer) · NUIT 21.11 : l'instant de l'ACTE dans « Material übernommen » — sans lui, une 2e sortie identique (ou un Storno levé) réémet la même cloche, que `sende` et glocke_senden gardent LUE · clé AUS par défaut (docs/schalter/material-rueckgabe-pruefung-glocke-1121.md) : « Material-Rückgabe prüfen » porte l'id de SA Rückgabe et tombe à la décision, jamais attendue
-const meldeNiedrigenBestand = (artikel) => {
+const meldeNiedrigenBestand = (artikel) => { if (materialBestandServerSchalterAn()) return;   // audit M12 05.12 : sous material:bestand_niedrig_server_1204 le serveur (ou, horloge arrêtée, MaterialWaechter) porte CETTE famille — le geste ne sonne plus dispo:material à côté du porteur
   if (artikel && artikel.mindest != null && Number(artikel.bestand) < Number(artikel.mindest))
     materialMelden(materialBestandNiedrigNotif(artikel));
 };
@@ -2691,7 +2691,7 @@ const kv = {
     const auditZeile = { id: uid(), aktion: "material_verlust_nachtraeglich", zielId: eintrag.id, ...(meldungId ? { meldungId } : {}), artikelId,
       artikel: artikel.name, baustelle: eintrag.baustelle, menge: m, wer: eintrag.wer, grund: eintrag.grund, ts,
       vorher: { bestand: bestandVorher }, nachher: { bestand: bestandNachher }, daten: { ...eintrag } };
-    const tuer = !DEMO && istTeamModus() ? await verlustTuerSenden({ eintrag, audit: auditZeile }) : null;
+    const tuer = !DEMO && istTeamModus() ? await verlustTuerSenden({ eintrag, audit: auditZeile }) : null; if (tuer && tuer.gesendet && clean(tuer.id)) eintrag.id = clean(tuer.id);   // APP-AUDIT MAT 28.11 : la porte écrit SON id ('vn-…') — le Verlauf (ref) et verlustMaEntscheiden({ verlustId }) le reprennent
     if (!(tuer && tuer.gesendet)) await sSet(MATERIAL_KEY, { ...S,
       inventar: S.inventar.map((x) => (x.id === artikelId ? { ...x, bestand: bestandNachher } : x)),
       verlusteNachtraeglich: [...(S.verlusteNachtraeglich || []), eintrag], audit: [...S.audit, auditZeile] });
@@ -3550,7 +3550,7 @@ materialRepository.mieteWiederherstellen = _mieteTor.mieteWiederherstellen;
 //  motif obligatoire. Le double clic rend l'existant.
 // ============================================================
 import { mieteGeldSicht } from "./miete.js";
-import { kautionStand, kautionFehler, KAUTION_FEHLER } from "./mieteKaution.js";
+import { kautionStand, kautionFehler, KAUTION_FEHLER } from "./mieteKaution.js"; import { materialBestandServerSchalterAn } from "./bestandServer.js";
 
 const _kautionTor = seriellesRepository(MATERIAL_KEY, {
   /** @rueckweg mieteKautionSetzen — « erstattet » se retire (erstattet: false), motif obligatoire. */
@@ -3689,7 +3689,7 @@ const verlustMaKv = {
     await logEreignis({ domaene: "material", aktion: "material_verlust_ma_" + entscheid, akteur: e.wer || "Material", grund: e.grund,
       vorher: "offen", nachher: entscheid, ref: meldungId, details: { artikel: m.artikel, menge: m.menge, baustelle: m.baustelle,
         gemeldetVon: m.gemeldetVon, verlustId: e.verlustId } });
-    const glocke = verlustEntscheidGlockeAn() ? verlustMaEntschiedenNotif(m, e) : null; if (glocke) materialMelden(glocke); return e;   // M8 nuit 1121 (décision M6) : le résultat revient au MA ; jamais attendu (hors ligne, le bureau garde la main) ; sans maId, pas de cloche
+    const glocke = verlustEntscheidGlockeAn() ? verlustMaEntschiedenNotif(m, e) : null; if (glocke) materialMelden(glocke); if (verlustEntscheidGlockeAn()) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("mat-verlust-ma:" + meldungId)).catch(() => {}); return e;   // APP-AUDIT MAT 28.11 : la tâche du bureau (mat-verlust-ma:<id>, verlustMaMelden) tombe avec la décision, comme rgPruefungGlockeWeg ; même clé que la cloche de retour (AUS = rien n'est retiré)   // M8 nuit 1121 (décision M6) : le résultat revient au MA ; jamais attendu (hors ligne, le bureau garde la main) ; sans maId, pas de cloche
   },
 };
 
@@ -3752,3 +3752,15 @@ function fehltRestVon({ annahme, zurueck, strittig, restFehlt, notiz }) {
   return annahme === "teilweise" && zurueck > 0 && !strittig && teilannahmeFehltAn()
     && (restFehlt === true || TEILANNAHME_FEHLT_MOTIV.test(clean(notiz)));
 }
+
+// REPRISE 15.12.2026 · hotfix:lager_zuordnen_1215 (AUS par défaut) — « Zuordnen » / « Zuordnung lösen » : un nom du plan
+// gardé SUR l'article (`zugeordneteNamen`), même file et même garde que ses sœurs ; le corps vit dans namenZuordnungTor.js.
+// Une porte À PART (`materialZuordnungTor`), pas une méthode de plus sur `materialRepository` (liste de portes épinglée).
+// Fiche : docs/schalter/hotfix-lager-zuordnen-1215.md. Clé AUS : la porte refuse, rien ne s'écrit.
+import { namenZuordnungTorBauen } from "./namenZuordnungTor.js"; import { schreibRechteAktuell as zuordnungRechte } from "../../lib/roles.js";
+export const materialZuordnungTor = seriellesRepository(MATERIAL_KEY, namenZuordnungTorBauen({
+  lesen: async () => norm(await sGet(MATERIAL_KEY, null)), schreiben: (S) => sSet(MATERIAL_KEY, S), uid, logEreignis,
+  darf: (rolle, rechte) => darfSchreiben("material", clean(rolle != null ? rolle : ((verlaufAkteur() || {}).drole || "")), rechte != null ? rechte : zuordnungRechte()),
+  akteur: (wer) => akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null, fassungWeiter: materialFassungWeiter,
+  neuLesen: () => queryClient.invalidateQueries({ queryKey: ["material"] }),
+}), { wache: torWache("material") });

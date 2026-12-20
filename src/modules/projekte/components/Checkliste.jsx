@@ -484,7 +484,7 @@ export default function Checkliste({
             n'est plus suivi. La version suivie reste dite en tête. */}
       </div>
 
-      <ZeitraumWahl key={zeitraumKennung(gruppe.zeitraum) || "standard"} bund={bund} zeitraum={gruppe.zeitraum || null}
+      <ZeitraumWahl key={(gruppe.nurAnr || "") + "|" + (zeitraumKennung(gruppe.zeitraum) || "standard")} /* M10-B3 : par A-Nummer — sinon B gardait les dates de A */ bund={bund} zeitraum={gruppe.zeitraum || null}
         ketten={ketten} darf={darfZeitraum} onZeitraum={onZeitraum} />
 
       {/* ---------------- QUELLE SECTION S'APPLIQUE (Wortlaut 246) ----------------

@@ -19,6 +19,7 @@
 //  les Stammdaten (section 4A). Les monter ici les aurait déracinées de
 //  leur module.
 // ============================================================
+import { useBueroProjekte } from "../ln/useBueroProjekte.js"; import { lnwVarianteFuerDokument } from "../ln/projektBuero.js";   // OF-1 (03.12, AUS)
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
@@ -202,7 +203,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // PAR SON MODÈLE. Cette branche passait `dokument.gabarit` : un champ que
   // `normDokument` ne nomme pas, donc TOUJOURS `null` — DokumentAnsicht
   // rendait un panneau vide, et le PDF n'avait rien à imprimer.
-  const dokGabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]);
+  const bueroProjekte = useBueroProjekte();   // OF-1 (ln:projekt_buero_1203) : AUS = null, le gabarit d'aujourd'hui ; AN = la variante Büro recalculée tant que le LN n'est pas signé
+  const dokGabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument, { variante: lnwVarianteFuerDokument(dokument, bueroProjekte) }) : null), [dokument, bueroProjekte]);
 
   // LES CONCERNÉS D'UN DOCUMENT, lus au PLAN : les Schichten de son chantier
   // (sa grappe, son A-Nummer quand il en porte une), bornées à sa période
@@ -280,13 +282,17 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const akteLaeuft = useRef(false);
   // A3-lib-08 (13.11) — « EIN MENSCH ENTSCHEIDET », ET IL A ENFIN UN GESTE. Le dossier choisi prend la grappe,
   // les autres la rendent ; l'écriture passe par la porte du registre (droit « projekte », trace au Verlauf avec son motif).
+  const waehlenLaeuft = useRef(false);   // audit modA 08.12 : comme `akteAnlegen` — deux taps du même tour écrivaient deux fois le registre (et deux traces « Akte gewählt »)
   const akteWaehlen = (g, nr) => {
+    if (waehlenLaeuft.current) return;
+    waehlenLaeuft.current = true;
     const sag = (text, art) => { if (toast) toast(text, art); };
     aktenRepository.lesen()
       .then((reg) => { const r = akteZuordnen(reg, g, nr); if (!r.ok) throw new Error(r.grund);
         return aktenRepository.setzen(r.register, { drole, schreibRechte, akteur, grund: `Akte ${nr} gewählt (mehrere Akten berührt)` }); })
       .then(() => sag(`${tt("Akte gewählt")}: ${nr}`))
-      .catch((e) => sag(tt(e && e.message ? e.message : "Unbekannter Fehler"), "warn"));
+      .catch((e) => sag(tt(e && e.message ? e.message : "Unbekannter Fehler"), "warn"))
+      .finally(() => { waehlenLaeuft.current = false; });
   };
   const akteAnlegen = (g) => {
     if (akteLaeuft.current) return;
@@ -605,7 +611,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // disant « dieses Dokument gibt es nicht » alors qu'il existe. Le gabarit
   // se relit donc par le modèle du document qu'on lui passe — pour la branche
   // DOKUMENT c'est exactement `dokGabarit`, rien ne change pour elle.
-  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null); const pruefungenFuer = (dok) => { if (!dok || dok.vorlage !== CHECKLISTE_VORLAGE || !aktenRegister) return null; const g = checklistenGruppe || (dok.baustelle ? gruppeAusBaustelleKey(weeks, dok.baustelle) : null); const a = (dok.akte && aktenRegister.eintraege.find((e) => e && e.nummer === dok.akte)) || (g ? checklisteAbgleich(aktenRegister, g, projekte).akte : null) || null; const wahl = anrAuswahl || (g ? checklisteAnrWahl(weeks, g, { baustelleKey: dok.baustelle }) : null); return a && a.pruefungen && typeof a.pruefungen === "object" ? pruefungenDerAnr(a.pruefungen, pruefAnr(dok.anr || gewaehlteAnr, dok.zeitraum), { einzigeAnr: !!wahl && wahl.anrs.length === 1 && !gewaehlterZeitraum(dok.zeitraum) }) : null; }; // R34 : Note 29 — les coches de SA Checkliste vont sur le PDF · MOD-PHASEC 1 (11.11.2026) : le dossier et la grappe se lisent du DOCUMENT (son numéro d'Akte, son Kasten) — le panneau DOKUMENT, seul à tirer ce PDF, n'a pas de grappe d'écran
+  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok, { variante: lnwVarianteFuerDokument(dok, bueroProjekte) }) : null); const pruefungenFuer = (dok) => { if (!dok || dok.vorlage !== CHECKLISTE_VORLAGE || !aktenRegister) return null; const g = checklistenGruppe || (dok.baustelle ? gruppeAusBaustelleKey(weeks, dok.baustelle) : null); const a = (dok.akte && aktenRegister.eintraege.find((e) => e && e.nummer === dok.akte)) || (g ? checklisteAbgleich(aktenRegister, g, projekte).akte : null) || null; const wahl = anrAuswahl || (g ? checklisteAnrWahl(weeks, g, { baustelleKey: dok.baustelle }) : null); return a && a.pruefungen && typeof a.pruefungen === "object" ? pruefungenDerAnr(a.pruefungen, pruefAnr(dok.anr || gewaehlteAnr, dok.zeitraum), { einzigeAnr: !!wahl && wahl.anrs.length === 1 && !gewaehlterZeitraum(dok.zeitraum) }) : null; }; // R34 : Note 29 — les coches de SA Checkliste vont sur le PDF · MOD-PHASEC 1 (11.11.2026) : le dossier et la grappe se lisent du DOCUMENT (son numéro d'Akte, son Kasten) — le panneau DOKUMENT, seul à tirer ce PDF, n'a pas de grappe d'écran
   const pdfErzeugen = async (dok, gab = null) => {
     const g = gab || gabaritVon(dok);
     const plan = await messeDokumentPdf(g, dok);

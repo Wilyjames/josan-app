@@ -2104,7 +2104,7 @@ export function aufgabePoseur(t) {
 //  CE QU'ELLE NE FAIT PAS : elle ne juge pas, ne change aucun statut, ne
 //  déplace aucune Frist. Elle DÉSIGNE, et c'est la cloche qui parle.
 // ============================================================
-export const AUFGABE_ESKALATION_STUNDEN = 24;
+export const AUFGABE_ESKALATION_STUNDEN = 24; export const ESKALATION_AB_UEBERGABE_SCHALTER = "koordination:eskalation_ab_uebergabe_1130"; /** Vague 4 G1 (30.11.2026, C43, 20261130196100) : le DÉPART du délai — createdAt ; sous la clé (AUS par défaut), la dernière réattribution (uebergabeAm, posée par todoSpeichern quand le porteur change) si elle est plus récente. Même règle que aufgabe_eskalation_soll. NaN : aucun délai mesurable. Aucune ligne ajoutée (numéros cités par les registres). */ export const aufgabeEskalationAb = (t) => { const g = t && t.createdAt ? new Date(t.createdAt).getTime() : NaN; if (!Number.isFinite(g) || !schalterAn(ESKALATION_AB_UEBERGABE_SCHALTER)) return g; const u = t.uebergabeAm ? new Date(t.uebergabeAm).getTime() : NaN; return Number.isFinite(u) && u > g ? u : g; };
 
 /** Les statuts qui prouvent que RIEN n'est venu : la tâche est là où le
  *  poseur l'a laissée. Tout autre statut ouvert est une réponse. */
@@ -2122,7 +2122,7 @@ export function naechsteEskalationsZeit(todos, now = new Date(),
   let min = null;
   // Les mêmes conditions que l'escalade, l'heure mise à part.
   for (const t of eskalationsFaelligeAufgaben(todos, new Date(8.64e15), stunden)) {
-    const faellig = new Date(t.createdAt).getTime() + dauer;
+    const faellig = aufgabeEskalationAb(t) + dauer;   // vague 4 G1 : depuis la réattribution sous la clé
     if (faellig > jetzt && (min == null || faellig < min)) min = faellig;
   }
   return min;
@@ -2140,7 +2140,7 @@ export function eskalationsFaelligeAufgaben(todos, now = new Date(),
     if (!aufgabePoseur(t)) return false;
     if (t.organisationStatus) return false;                 // une organisation EST une réponse
     if (!AUFGABE_UNBERUEHRT.includes(t.status)) return false;
-    const geboren = t.createdAt ? new Date(t.createdAt).getTime() : NaN;
+    const geboren = aufgabeEskalationAb(t);   // vague 4 G1 (196100) : createdAt, ou sous la clé la réattribution plus récente
     if (!Number.isFinite(geboren)) return false;            // sans date de pose, aucun délai mesurable
     return geboren <= grenze;
   });

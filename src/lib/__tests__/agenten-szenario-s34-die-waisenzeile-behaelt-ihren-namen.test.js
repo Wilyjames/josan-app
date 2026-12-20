@@ -159,7 +159,7 @@ describe("S34 ④ — les deux écrans du Lohn-Monat portent le marqueur", () =>
   });
 
   it("Lohn (automatisch) le porte aussi — deux écrans, un seul fait", () => {
-    expect(LOHN).toMatch(/austritt=\{austrittsDatum\(sd, A\.name\)\}/);
+    expect(LOHN).toMatch(/austritt=\{lohnZeileAustritt\(sd, A\)\}/);   // M3.w11 : la ligne A (AUS = austrittsDatum(sd, A.name), lohnGruppeZeile.js)
     expect(LOHN).toMatch(/tt\("ausgeschieden"\)\} \{berlinDatum\(austritt\)\}/);
   });
 

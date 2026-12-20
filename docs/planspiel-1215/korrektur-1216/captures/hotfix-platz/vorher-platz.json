@@ -1,0 +1,116 @@
+[
+ {
+  "groesse": "1440x900",
+  "schema": "light",
+  "cadre": [
+   1080,
+   589
+  ],
+  "tor": 1108,
+  "k": 0.295,
+  "villeBreite": 766,
+  "partLargeur": 0.709,
+  "partHauteur": 0.85,
+  "scrollX": false,
+  "chevauche": {
+   "etiquettes": 41,
+   "paires": 0
+  },
+  "fehler": 0
+ },
+ {
+  "groesse": "1440x900",
+  "schema": "dark",
+  "cadre": [
+   1080,
+   589
+  ],
+  "tor": 1108,
+  "k": 0.295,
+  "villeBreite": 766,
+  "partLargeur": 0.709,
+  "partHauteur": 0.85,
+  "scrollX": false,
+  "chevauche": {
+   "etiquettes": 41,
+   "paires": 0
+  },
+  "fehler": 0
+ },
+ {
+  "groesse": "1450x760",
+  "schema": "light",
+  "cadre": [
+   1090,
+   449
+  ],
+  "tor": 1118,
+  "k": 0.213,
+  "villeBreite": 555,
+  "partLargeur": 0.509,
+  "partHauteur": 0.807,
+  "scrollX": false,
+  "chevauche": {
+   "etiquettes": 36,
+   "paires": 0
+  },
+  "fehler": 0
+ },
+ {
+  "groesse": "1450x760",
+  "schema": "dark",
+  "cadre": [
+   1090,
+   449
+  ],
+  "tor": 1118,
+  "k": 0.213,
+  "villeBreite": 555,
+  "partLargeur": 0.509,
+  "partHauteur": 0.807,
+  "scrollX": false,
+  "chevauche": {
+   "etiquettes": 36,
+   "paires": 0
+  },
+  "fehler": 0
+ },
+ {
+  "groesse": "390x844",
+  "schema": "light",
+  "cadre": [
+   354,
+   612
+  ],
+  "tor": 370,
+  "k": 0.315,
+  "villeBreite": 818,
+  "partLargeur": 1,
+  "partHauteur": 0.874,
+  "scrollX": false,
+  "chevauche": {
+   "etiquettes": 45,
+   "paires": 0
+  },
+  "fehler": 0
+ },
+ {
+  "groesse": "390x844",
+  "schema": "dark",
+  "cadre": [
+   354,
+   612
+  ],
+  "tor": 370,
+  "k": 0.315,
+  "villeBreite": 818,
+  "partLargeur": 1,
+  "partHauteur": 0.874,
+  "scrollX": false,
+  "chevauche": {
+   "etiquettes": 45,
+   "paires": 0
+  },
+  "fehler": 0
+ }
+]

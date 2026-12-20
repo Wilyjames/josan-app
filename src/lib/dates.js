@@ -1,4 +1,4 @@
-import { activeLocale, tt } from "../i18n.js";
+import { activeLocale, tt } from "../i18n.js"; import { schalterAn } from "./schalterKarte.js";   // fix:dates_berlin_cache_1220 (schalterKarte.js n'importe rien : aucun cycle)
 
 export const DAYS=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
 export const DAYS_S=["Mo","Di","Mi","Do","Fr","Sa","So"];
@@ -288,7 +288,7 @@ const zuDatum=(x)=>{
   if(x instanceof Date)return isNaN(x)?null:x;
   const s=String(x==null?"":x).trim();
   if(!s)return null;
-  const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)){const t=new Date(s);if(!isNaN(t))return t;}const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})/);   // M10-B2 (04.12) : un horodatage complet garde son instant (comme monatDatum) — l'import du Rechnungsausgang range « 2026-08-10T22:00Z » pour le 11.08 de Berlin
   if(iso){const d=new Date(+iso[1],+iso[2]-1,+iso[3]);return DATUM_STRENG&&(d.getMonth()!==+iso[2]-1||d.getDate()!==+iso[3])?null:d;}   // jour LOCAL, pas UTC · D2 (interrupteur datum_streng, bas du fichier) : le 30.02 n'est pas le 02.03
   if(DATUM_STRENG){const de=deDatumInstant(s,true);if(de!==undefined)return de;}const d=new Date(s);return isNaN(d)?null:d;};   // D1 (datum_streng) : « JJ.MM.AAAA » se lit jour.mois
 
@@ -434,9 +434,25 @@ const BERLIN_TEILE_FMT=new Intl.DateTimeFormat("en-CA",{timeZone:BERLIN_TZ,hourC
   year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
 /** Les six nombres de l'heure MURALE de Berlin pour un instant donne, ou
  *  `null` si l'instant est illisible. */
-export function berlinTeile(x){const d=revDate(x);if(!d||isNaN(d))return null;
+export function berlinTeile(x){const d=revDate(x);if(!d||isNaN(d))return null;if(berlinCacheAn())return berlinTeileSchnell(d);
   const p={};for(const t of BERLIN_TEILE_FMT.formatToParts(d))if(t.type!=="literal")p[t.type]=t.value;
   return {jahr:+p.year,monat:+p.month,tag:+p.day,stunde:+p.hour%24,minute:+p.minute,sekunde:+p.second};}
+// fix:dates_berlin_cache_1220 (AUS ; n°123/124, « l'app est devenue lente ») : Intl.formatToParts coûtait à CHAQUE appel. Clé AN : le
+// décalage de Berlin est gardé par HEURE UTC (Berlin bascule à 01:00 UTC pile : le décalage est constant dans chaque heure UTC), puis
+// l'heure murale se lit par les getters UTC de (instant + décalage). Un appel Intl par heure UTC vue (puffer borné). Hors 1981–2099 :
+// le chemin d'hier. La clé est relue au plus une fois par seconde (la carte se charge après le module ; la lire à chaque appel coûte).
+// Fiche : docs/schalter/fix-dates-berlin-cache-1220.md ; banc : src/lib/__tests__/dates-berlin-cache-1220.test.js.
+export const DATES_BERLIN_CACHE="fix:dates_berlin_cache_1220";let cacheAn=false,cacheAnBis=0;
+const berlinCacheAn=()=>{const n=Date.now();if(!(n<cacheAnBis)){cacheAnBis=n+1000;try{cacheAn=schalterAn(DATES_BERLIN_CACHE)===true;}catch{cacheAn=false;}}return cacheAn;};
+const STUNDE_MS=3600000,SCHNELL_VON=Date.UTC(1981,0,1),SCHNELL_BIS=Date.UTC(2100,0,1),VERSATZ_PUFFER=new Map();
+function berlinTeileSchnell(d){const t=d.getTime();if(!(t>=SCHNELL_VON&&t<SCHNELL_BIS)){const p={};for(const x of BERLIN_TEILE_FMT.formatToParts(d))if(x.type!=="literal")p[x.type]=x.value;
+    return {jahr:+p.year,monat:+p.month,tag:+p.day,stunde:+p.hour%24,minute:+p.minute,sekunde:+p.second};}
+  const h=Math.floor(t/STUNDE_MS);let v=VERSATZ_PUFFER.get(h);
+  if(v===undefined){const p={};for(const x of BERLIN_TEILE_FMT.formatToParts(new Date(h*STUNDE_MS)))if(x.type!=="literal")p[x.type]=x.value;
+    v=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-h*STUNDE_MS;if(VERSATZ_PUFFER.size>=50000)VERSATZ_PUFFER.clear();VERSATZ_PUFFER.set(h,v);}
+  const w=new Date(t+v);return {jahr:w.getUTCFullYear(),monat:w.getUTCMonth()+1,tag:w.getUTCDate(),stunde:w.getUTCHours(),minute:w.getUTCMinutes(),sekunde:w.getUTCSeconds()};}
+/** Bancs seulement : relit la clé au prochain appel et vide le puffer. */
+export function _berlinCacheZuruecksetzen(){cacheAnBis=0;VERSATZ_PUFFER.clear();}
 /** Decalage Berlin <-> UTC, en millisecondes, a un instant donne. Prive :
  *  les deux portes publiques sont la lecture et l'ecriture, pas le detour. */
 const berlinOffsetMs=(d)=>{const t=berlinTeile(d);if(!t)return 0;

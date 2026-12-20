@@ -1,0 +1,572 @@
+[
+ {
+  "id": "9e036ea8-437e-465e-b17a-1c2ee667967e",
+  "tun": "melden",
+  "ablauf_id": "wochenplan_bestaetigung",
+  "nr": 1,
+  "quelle": "glocke:bestaetigung_offen",
+  "anlass": "bestaetigung_offen:bestaetigung-ep:30.11-06.12.26:x1:1",
+  "draht_id": "R33",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "2faef9d5-981e-4549-a1ce-96fce7a5b62e",
+  "tun": "melden",
+  "ablauf_id": "wochenplan_bestaetigung",
+  "nr": 1,
+  "quelle": "glocke:bestaetigung_offen",
+  "anlass": "bestaetigung_offen:bestaetigung-ep:30.11-06.12.26:x2:1",
+  "draht_id": "R33",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "74941a1b-9e5c-46d9-a928-6de4c40dd0d6",
+  "tun": "melden",
+  "ablauf_id": "wochenplan_bestaetigung",
+  "nr": 1,
+  "quelle": "glocke:bestaetigung_offen",
+  "anlass": "bestaetigung_offen:bestaetigung-ep:30.11-06.12.26:x3:1",
+  "draht_id": "R33",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "dda3e29c-b127-4c08-a752-689963996ae9",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x4",
+  "draht_id": "R12",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "f95fab4c-7cd7-4ea6-9819-bd556286a08d",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x5",
+  "draht_id": "R12",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "dcf0a606-cb0f-4ebc-91c3-2a6a0f08a722",
+  "tun": "melden",
+  "ablauf_id": "tank_beleg_fehlt",
+  "nr": 1,
+  "quelle": "glocke:tankbeleg_mahnung",
+  "anlass": "tankbeleg_mahnung:ks-beleg-mahnung:x6:3",
+  "draht_id": "R14",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "226a0292-58c3-403f-b2e8-df0a43600bf9",
+  "tun": "starten",
+  "ablauf_id": "wochenplan_bestaetigung",
+  "nr": null,
+  "quelle": "kalender:woechentlich",
+  "anlass": "woechentlich:2026-W48",
+  "draht_id": "S01",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "5a1e2d84-7d35-4123-ac7b-de81c3d2ad2e",
+  "tun": "starten",
+  "ablauf_id": "projekt_controlling",
+  "nr": null,
+  "quelle": "kalender:monatlich",
+  "anlass": "monatlich:2026-11",
+  "draht_id": "S46",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "dac38ac9-0f3b-47c6-bdc0-d8a5a3a5f017",
+  "tun": "starten",
+  "ablauf_id": "ust_bwa",
+  "nr": null,
+  "quelle": "kalender:monatlich",
+  "anlass": "monatlich:2026-11",
+  "draht_id": "S48",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "9c7015c4-34d6-45fe-b8e1-2deb1b9c96fb",
+  "tun": "starten",
+  "ablauf_id": "tank_kontrolle",
+  "nr": null,
+  "quelle": "kalender:monatlich",
+  "anlass": "monatlich:2026-11",
+  "draht_id": "S67",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "30f53ce7-1d50-4fd0-be22-bc6c43f96c7a",
+  "tun": "starten",
+  "ablauf_id": "fuehrerschein_kontrolle",
+  "nr": null,
+  "quelle": "kalender:halbjaehrlich",
+  "anlass": "halbjaehrlich:2026-H2",
+  "draht_id": "S56",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "e7ad4d03-d66b-4566-942d-ca68636f3563",
+  "tun": "starten",
+  "ablauf_id": "audit_probe",
+  "nr": null,
+  "quelle": "kalender:jaehrlich",
+  "anlass": "jaehrlich:2026",
+  "draht_id": "S32",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "5a4a4c09-80ce-419d-9c43-349c6df41ef2",
+  "tun": "starten",
+  "ablauf_id": "jahresabschluss",
+  "nr": null,
+  "quelle": "kalender:jaehrlich",
+  "anlass": "jaehrlich:2026",
+  "draht_id": "S49",
+  "erstellt_am": "2026-11-29 00:42:42.844937+00"
+ },
+ {
+  "id": "b7427752-887d-4ed7-bf4c-7518d091b96e",
+  "tun": "starten",
+  "ablauf_id": "fahrzeug",
+  "nr": null,
+  "quelle": "ereignis:fuhrpark:tuev_faellig",
+  "anlass": "fuhrpark:tuev_faellig:x7.20261130",
+  "draht_id": "S96",
+  "erstellt_am": "2026-11-29 01:28:36.569956+00"
+ },
+ {
+  "id": "aff356e4-87c5-4822-8664-528ae86c420b",
+  "tun": "starten",
+  "ablauf_id": "fahrzeug_schaden",
+  "nr": null,
+  "quelle": "ereignis:fuhrpark:rueckgabe_mangel",
+  "anlass": "fuhrpark:rueckgabe_mangel:x8",
+  "draht_id": "S97",
+  "erstellt_am": "2026-11-29 09:00:24.78769+00"
+ },
+ {
+  "id": "f16a0d8b-935a-4dc8-813e-1f152abfd7e2",
+  "tun": "starten",
+  "ablauf_id": "fahrzeug_schaden",
+  "nr": null,
+  "quelle": "ereignis:fuhrpark:rueckgabe_mangel",
+  "anlass": "fuhrpark:rueckgabe_mangel:x9",
+  "draht_id": "S97",
+  "erstellt_am": "2026-11-29 09:00:24.78769+00"
+ },
+ {
+  "id": "c94c372d-3c3e-438e-9331-c925ebde7e43",
+  "tun": "starten",
+  "ablauf_id": "fahrzeug_schaden",
+  "nr": null,
+  "quelle": "ereignis:fuhrpark:rueckgabe_mangel",
+  "anlass": "fuhrpark:rueckgabe_mangel:x10",
+  "draht_id": "S97",
+  "erstellt_am": "2026-11-29 09:00:24.78769+00"
+ },
+ {
+  "id": "43c64749-5e6e-4efd-b227-a09b79705d19",
+  "tun": "starten",
+  "ablauf_id": "fahrzeug_schaden",
+  "nr": null,
+  "quelle": "ereignis:fuhrpark:rueckgabe_mangel",
+  "anlass": "fuhrpark:rueckgabe_mangel:x11",
+  "draht_id": "S97",
+  "erstellt_am": "2026-11-29 09:00:24.78769+00"
+ },
+ {
+  "id": "d3115547-0d09-4218-a013-f546d5f49650",
+  "tun": "starten",
+  "ablauf_id": "fahrzeug_schaden",
+  "nr": null,
+  "quelle": "ereignis:fuhrpark:rueckgabe_mangel",
+  "anlass": "fuhrpark:rueckgabe_mangel:x12",
+  "draht_id": "S97",
+  "erstellt_am": "2026-11-29 09:00:24.78769+00"
+ },
+ {
+  "id": "eec4dbb2-349f-400d-89cb-d3f5b08658dd",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x13",
+  "draht_id": "R12",
+  "erstellt_am": "2026-11-29 13:30:03.565997+00"
+ },
+ {
+  "id": "7c18d33c-6ddc-4c40-93b0-8056a5d49d93",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x14",
+  "draht_id": "R12",
+  "erstellt_am": "2026-11-29 13:45:02.294592+00"
+ },
+ {
+  "id": "a2ff480b-179c-48f1-bf04-196445c138d8",
+  "tun": "melden",
+  "ablauf_id": "tank_beleg_fehlt",
+  "nr": 1,
+  "quelle": "glocke:tankbeleg_mahnung",
+  "anlass": "tankbeleg_mahnung:ks-beleg-mahnung:x15:7",
+  "draht_id": "R14",
+  "erstellt_am": "2026-11-29 20:00:02.740651+00"
+ },
+ {
+  "id": "40c7a1f1-0718-4521-9334-beb55318e0a6",
+  "tun": "starten",
+  "ablauf_id": "wochenplan_bestaetigung",
+  "nr": null,
+  "quelle": "kalender:woechentlich",
+  "anlass": "woechentlich:2026-W49",
+  "draht_id": "S01",
+  "erstellt_am": "2026-11-29 23:00:02.288761+00"
+ },
+ {
+  "id": "f187eb53-25e2-4623-9554-db138d7899b1",
+  "tun": "melden",
+  "ablauf_id": "wochenplan_bestaetigung",
+  "nr": 1,
+  "quelle": "glocke:bestaetigung_offen",
+  "anlass": "bestaetigung_offen:bestaetigung-ep:30.11-06.12.26:x2:2",
+  "draht_id": "R33",
+  "erstellt_am": "2026-11-30 06:45:02.118065+00"
+ },
+ {
+  "id": "64dc3e61-d588-45cc-a381-f081693a16f3",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x16",
+  "draht_id": "R12",
+  "erstellt_am": "2026-11-30 08:45:03.73497+00"
+ },
+ {
+  "id": "efe75845-09c3-487a-9284-4518f6d50d66",
+  "tun": "starten",
+  "ablauf_id": "monatsabschluss_lohn",
+  "nr": null,
+  "quelle": "kalender:monatlich",
+  "anlass": "monatlich:2026-11",
+  "draht_id": "S47",
+  "erstellt_am": "2026-11-30 13:15:03.178053+00"
+ },
+ {
+  "id": "fec5ab02-44f9-41c7-a335-188cd7d10568",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x17",
+  "draht_id": "R12",
+  "erstellt_am": "2026-11-30 14:30:04.915085+00"
+ },
+ {
+  "id": "53b2e165-0ec1-4e32-a93d-d99cc6a398c2",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x15",
+  "draht_id": "R12",
+  "erstellt_am": "2026-11-30 15:30:03.389612+00"
+ },
+ {
+  "id": "1d362c6d-3c8a-4220-a991-eff333ce521e",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x18",
+  "draht_id": "R12",
+  "erstellt_am": "2026-11-30 17:45:03.400916+00"
+ },
+ {
+  "id": "4a9a6b12-c7f7-405a-98e0-3ee15b34f1ca",
+  "tun": "melden",
+  "ablauf_id": "fahrzeug_nehmen",
+  "nr": 2,
+  "quelle": "glocke:fz_protokoll",
+  "anlass": "fz_protokoll:fz-protokoll-ma:x19",
+  "draht_id": "R17",
+  "erstellt_am": "2026-11-30 21:15:02.510192+00"
+ },
+ {
+  "id": "d6126bfb-fcb8-4fd7-82e1-9b11778cb15b",
+  "tun": "melden",
+  "ablauf_id": "fahrzeug_rueckgabe",
+  "nr": 1,
+  "quelle": "glocke:fz_protokoll",
+  "anlass": "fz_protokoll:fz-protokoll-ma:x19",
+  "draht_id": "R18",
+  "erstellt_am": "2026-11-30 21:15:02.510192+00"
+ },
+ {
+  "id": "6cb630be-e8d0-475a-b6e8-91ca48afc6f9",
+  "tun": "melden",
+  "ablauf_id": "fahrzeug_nehmen",
+  "nr": 2,
+  "quelle": "glocke:fz_protokoll",
+  "anlass": "fz_protokoll:fz-protokoll:x19",
+  "draht_id": "R17",
+  "erstellt_am": "2026-11-30 21:15:02.510192+00"
+ },
+ {
+  "id": "e39ca2ea-a4d0-4f82-a730-f2c08401d572",
+  "tun": "melden",
+  "ablauf_id": "fahrzeug_rueckgabe",
+  "nr": 1,
+  "quelle": "glocke:fz_protokoll",
+  "anlass": "fz_protokoll:fz-protokoll:x19",
+  "draht_id": "R18",
+  "erstellt_am": "2026-11-30 21:15:02.510192+00"
+ },
+ {
+  "id": "d9aa947e-23de-4956-ab34-d60489a013f4",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x20",
+  "draht_id": "R12",
+  "erstellt_am": "2026-11-30 21:30:02.511728+00"
+ },
+ {
+  "id": "ed39f7f1-2a17-4951-a8f6-8d2efdc23131",
+  "tun": "starten",
+  "ablauf_id": "projekt_controlling",
+  "nr": null,
+  "quelle": "kalender:monatlich",
+  "anlass": "monatlich:2026-12",
+  "draht_id": "S46",
+  "erstellt_am": "2026-11-30 23:00:02.554177+00"
+ },
+ {
+  "id": "c9f50c68-8ef3-4816-8b37-4ff2da40144a",
+  "tun": "starten",
+  "ablauf_id": "monatsabschluss_lohn",
+  "nr": null,
+  "quelle": "kalender:monatlich",
+  "anlass": "monatlich:2026-12",
+  "draht_id": "S47",
+  "erstellt_am": "2026-11-30 23:00:02.554177+00"
+ },
+ {
+  "id": "a897445c-8c55-4eba-b8f5-918684eccca3",
+  "tun": "starten",
+  "ablauf_id": "ust_bwa",
+  "nr": null,
+  "quelle": "kalender:monatlich",
+  "anlass": "monatlich:2026-12",
+  "draht_id": "S48",
+  "erstellt_am": "2026-11-30 23:00:02.554177+00"
+ },
+ {
+  "id": "dba79758-36b7-425e-a5e5-f377556b41c3",
+  "tun": "starten",
+  "ablauf_id": "tank_kontrolle",
+  "nr": null,
+  "quelle": "kalender:monatlich",
+  "anlass": "monatlich:2026-12",
+  "draht_id": "S67",
+  "erstellt_am": "2026-11-30 23:00:02.554177+00"
+ },
+ {
+  "id": "272fdcc4-4e6f-405a-9256-72f9fddc2ee4",
+  "tun": "melden",
+  "ablauf_id": "wochenplan_bestaetigung",
+  "nr": 1,
+  "quelle": "glocke:bestaetigung_offen",
+  "anlass": "bestaetigung_offen:bestaetigung-ep:30.11-06.12.26:x3:2",
+  "draht_id": "R33",
+  "erstellt_am": "2026-12-01 06:45:02.407079+00"
+ },
+ {
+  "id": "3512e9ad-e2cf-4714-bc22-de4b3952a7e5",
+  "tun": "melden",
+  "ablauf_id": "wochenplan_bestaetigung",
+  "nr": 1,
+  "quelle": "glocke:bestaetigung_offen",
+  "anlass": "bestaetigung_offen:bestaetigung-ep:30.11-06.12.26:x21:2",
+  "draht_id": "R33",
+  "erstellt_am": "2026-12-01 06:45:02.407079+00"
+ },
+ {
+  "id": "7b5a3a81-2d1a-4f1f-988a-9823b5204e02",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x22",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-01 12:15:02.409093+00"
+ },
+ {
+  "id": "b0476553-21c4-4933-9f2b-e478af2c3cca",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x23",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-01 12:15:02.409093+00"
+ },
+ {
+  "id": "65e88f8c-4198-46f2-a52b-1da727bf1372",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x6",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-01 12:30:03.187882+00"
+ },
+ {
+  "id": "26252e85-055c-45ab-8139-e6af0cb1505b",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_doppelt",
+  "anlass": "tankbeleg_doppelt:ks-doppel:x24:x25:x26:x17",
+  "draht_id": "R13",
+  "erstellt_am": "2026-12-01 12:45:04.553481+00"
+ },
+ {
+  "id": "165834fd-9b64-4710-94d6-2fde3c07b5ec",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x27",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-01 13:15:02.08339+00"
+ },
+ {
+  "id": "515c8ebe-b0ff-492e-982b-8a314e906639",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x28",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-01 14:15:03.603732+00"
+ },
+ {
+  "id": "882b77d7-abd9-4900-b328-54b7e9d3083b",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x29",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-01 15:00:04.658707+00"
+ },
+ {
+  "id": "8685d16c-4a79-49c9-b4ba-bdc0b274ae90",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x30",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-01 16:15:03.401291+00"
+ },
+ {
+  "id": "552c6682-2dd8-42d6-8db8-ce08f6c8622e",
+  "tun": "melden",
+  "ablauf_id": "tank_beleg_fehlt",
+  "nr": 1,
+  "quelle": "glocke:tankbeleg_mahnung",
+  "anlass": "tankbeleg_mahnung:ks-beleg-mahnung:x31:14",
+  "draht_id": "R14",
+  "erstellt_am": "2026-12-01 16:15:03.401291+00"
+ },
+ {
+  "id": "411cd8b7-a9fa-4f30-81d3-82803a9825a9",
+  "tun": "melden",
+  "ablauf_id": "tank_beleg_fehlt",
+  "nr": 1,
+  "quelle": "glocke:tankbeleg_mahnung",
+  "anlass": "tankbeleg_mahnung:ks-beleg-mahnung:x31:14:x32",
+  "draht_id": "R14",
+  "erstellt_am": "2026-12-01 16:15:03.401291+00"
+ },
+ {
+  "id": "cf659eaa-061f-4730-a003-f17b2b6d4e3a",
+  "tun": "melden",
+  "ablauf_id": "ln_anforderung",
+  "nr": 3,
+  "quelle": "glocke:ln_eingereicht",
+  "anlass": "ln_eingereicht:ln-eingereicht:09.11-15.11.26_4_0",
+  "draht_id": "R03",
+  "erstellt_am": "2026-12-01 16:30:02.922559+00"
+ },
+ {
+  "id": "d56b7bb6-5776-4da2-bf80-dd9ad5f874d3",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x33",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-01 16:30:02.922559+00"
+ },
+ {
+  "id": "6a19549c-20fb-4340-b245-3c17de554b4d",
+  "tun": "melden",
+  "ablauf_id": "tank_beleg_fehlt",
+  "nr": 1,
+  "quelle": "glocke:tankbeleg_mahnung",
+  "anlass": "tankbeleg_mahnung:ks-beleg-mahnung:x34:3",
+  "draht_id": "R14",
+  "erstellt_am": "2026-12-02 13:30:04.21914+00"
+ },
+ {
+  "id": "4a5ec52f-1985-420b-9bfb-9857ffba0c40",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x35",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-02 18:00:05.720962+00"
+ },
+ {
+  "id": "aa279742-8054-417d-9072-66b24782ab42",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x36",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-02 18:45:04.049049+00"
+ },
+ {
+  "id": "8ba9add1-f5da-4e27-a7e9-38edc36e0741",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x34",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-02 19:30:03.290277+00"
+ },
+ {
+  "id": "13f3e109-69bb-4ea1-bb65-81cfc14354e6",
+  "tun": "melden",
+  "ablauf_id": "tankbeleg",
+  "nr": 2,
+  "quelle": "glocke:tankbeleg_eingereicht",
+  "anlass": "tankbeleg_eingereicht:tankbeleg-eingereicht:x37",
+  "draht_id": "R12",
+  "erstellt_am": "2026-12-02 19:45:03.458464+00"
+ }
+]

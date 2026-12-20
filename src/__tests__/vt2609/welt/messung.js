@@ -672,6 +672,9 @@ export async function beschriebeneGestenMessen(W) {
   const exporte = wortZaehlen(["src"], /export[^\n]*neuerMitarbeiterMitSpur/);
   out.pforten.einstellung = { porte: w3.einstellung.porte, tuer: w3.einstellung.tuer || null, spielbarAmBanc: exporte > 0,
     exporte,
+    // NACHTRAG 19.12.2026 (C, ordre COORD 23:57Z) : 5 → 6. La 6e occurrence vient de 255c03855e (18.12, « WIP panel MA »,
+    // clé stammdaten:ma_anlage_1218, AUS) : `anlegenMitName` du panel Mitarbeiter crée la fiche par LA MÊME fermeture,
+    // donc par la même porte (verwaltung/mitarbeiterAnlegen.js). Ajout légitime ; oracle régénéré par _orakel-ableiten (orakel).
     vorkommen: wortZaehlen(["src/modules/stammdaten/StammdatenSchirm.jsx"], /neuerMitarbeiterMitSpur/),
     grund: exporte > 0 ? "la fermeture d'App.jsx délègue à src/modules/verwaltung/mitarbeiterAnlegen.js, qui l'exporte : le banc la joue par une porte"
       : "la fonction est une fermeture locale de src/modules/stammdaten/StammdatenSchirm.jsx (déclarée à la ligne 376 ; T36 : sortie d'App.jsx) ; aucun module ne l'exporte, donc aucune porte ne l'atteint" };

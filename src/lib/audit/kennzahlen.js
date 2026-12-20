@@ -32,7 +32,7 @@
 //  objet. L'hôte lit les magasins.
 // ============================================================
 
-import { berlinTageDiff } from "../dates.js";
+import { berlinTageDiff, berlinTag } from "../dates.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : null);
@@ -156,7 +156,7 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
   const rs = lesen("rueckstaende");
   if (!rs) messungen.push(nichtGemessen("rueckstaende", "Rückgaben, Pflichten und Kontrollen in Verzug", "rueckstaende"));
   else {
-    const heute = jetztIso.slice(0, 10);
+    const heute = berlinTag(c3oxUtc(jetztIso));   // M3 c3ox (29.11) : le JOUR DE BERLIN de `jetzt` ; illisible : "", rien n'est compté en Verzug (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
     const spaet = rs.filter((r) => r && !r.erledigtAm && txt(r.faellig) && txt(r.faellig) < heute);
     const aufteilung = {};
     for (const r of spaet) aufteilung[txt(r.art) || "unbekannt"] = (aufteilung[txt(r.art) || "unbekannt"] || 0) + 1;
@@ -295,3 +295,6 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
     },
   };
 }
+
+// M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
+function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; }

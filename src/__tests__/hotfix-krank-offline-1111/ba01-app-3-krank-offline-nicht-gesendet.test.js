@@ -16,13 +16,16 @@ function senden({ typ, offline, auOhneNetz = false }) {
     typ, auOhneNetz, toast: (t, k) => toasts.push([t, k]),
     KRANK_AU_OHNE_NETZ_TEXT: "AU-ohne-Netz",
     wartetInSchlange: (k) => { gefragt.push(k); return offline; }, WARTET_TEXT,
+    // 10.12 : f62359f0df (ma-audit-fix-1208 G2, pièce facultative) ajoute le chemin dokOhneNetz et le verdict {ok:true} ;
+    // 6528f3dd26 (app:fix_tranche4_1208) lit FIX4. Injectés : pas de pièce en attente, clé ÉTEINTE — le toast d'avant.
+    dokOhneNetz: false, ANHANG_OHNE_NETZ_TEXT: "Anhang-ohne-Netz", FIX4: () => false, tt: (x) => x,
   });
   return { toasts, gefragt };
 }
 
 describe("BA01-APP-3 — hors ligne, l'Antrag n'est pas « gesendet »", () => {
   it("le chemin AU-ohne-Netz précède le toast (inchangé)", () => {
-    expect(ende.startsWith('if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");')).toBe(true);
+    expect(ende.startsWith('if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn"),{ok:true};')).toBe(true);   // 10.12 : f62359f0df — le même toast, suivi du verdict
   });
   it("Krank hors ligne → WARTET_TEXT, pas « gesendet » ; la file interrogée est state:antraege", () => {
     const { toasts, gefragt } = senden({ typ: "krank", offline: true });

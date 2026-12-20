@@ -43,7 +43,7 @@ const anna2 = () => teil(ANNA2.sub);
 const bernd = () => teil(KONTEN.ma2.sub);
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [DATEI] });   // monde SANS 433735 : ① mesure le trou
+  db = await weltAufbauen({ ohne: [DATEI, "20261129960100_hf_b6bis_wkarte_maid_schluessel.sql"] });   // monde SANS 433735 : ① mesure le trou   // M9 B6bis (29.11) : sans 960100 non plus, qui repose la définition ENTIÈRE (433735 compris) (hier : DATEI seul, rien après ne redéfinissait la fonction)
   await db.query("insert into auth.users (id, email) values ($1, 'anna2@m2droits.test')", [ANNA2.sub]);
   await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, 'anna2@m2droits.test', 'mitarbeiter', null, $2, $3, true)",
     [ANNA2.sub, ANNA2.maId, ANNA2.name]);

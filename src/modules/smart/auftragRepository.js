@@ -29,6 +29,12 @@
 // ============================================================
 import { AUFTRAEGE_KEY, AUFTRAEGE_MAX, istSolde } from "../../lib/assistent/auftraege.js";
 import { AUFSCHUB_KEY, AUFSCHUB_MAX } from "../../lib/smart/aufschub.js";
+import { schalterAn } from "../../data/backendFlag.js";
+// 19.11.2026 · hf-lenteur-2-7 (CTRL 0epc / M3 xzqt) — le lot 5 de lenteur-1118 (au repos, le compte SMART se LIT au lieu
+// de se RÉÉCRIRE) passe derrière la clé NEUVE ÉTEINTE `perf:smart_ruhe_lesen_1119`. AUS (absente, autre valeur, carte
+// illisible) : exactement la prod d'avant (chaque passage réécrit les deux listes). AN : la lecture au repos.
+// Fiche : docs/schalter/perf-smart-ruhe-lesen-1119.md.
+export const SCHALTER_SMART_RUHE = "perf:smart_ruhe_lesen_1119";
 
 export const AUFTRAGSBUCH_SCHALTER = "smart.auftragsbuch_server";
 /** Les deux listes qui voyagent avec le compte, et leur nom côté serveur. */
@@ -96,10 +102,11 @@ const gleich = (x, y) => JSON.stringify(x) === JSON.stringify(y);
  *  @param konto   `() => Promise<id|null>` — l'id du compte connecté
  *  @param melden  appelé quand la copie de l'appareil a changé par le serveur
  */
-export function kontoSpeicher({ lokal, rpc, konto, melden = () => {} } = {}) {
+export function kontoSpeicher({ lokal, rpc, konto, melden = () => {}, ruheLesen = () => schalterAn(SCHALTER_SMART_RUHE) } = {}) {
+  const ruheAn = () => { try { return ruheLesen() === true; } catch { return false; } };
   let kontoId = null;
   const stand = {};          // art → dernier `stand` lu ou écrit
-  const kette = {};          // art → la promesse en vol (les écritures s'enchaînent)
+  const kette = {}; const synchron = {};   // kette : art → la promesse en vol (les écritures s'enchaînent) · synchron (18.11 lenteur) : art → la liste (JSON) alignée avec le compte au dernier passage
 
   const lokalLesen = (key) => { try { return lokal.getItem(key); } catch { return undefined; } };
 
@@ -118,7 +125,7 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {} } = {}) {
       const lokalListe = parse(lokalLesen(lk));
       if (lokalListe === null) return false;          // illisible : on n'écrase rien
       let server;
-      if (stand[art] == null || versuch > 0) server = await serverLesen(art);
+      if (stand[art] == null || versuch > 0 || (ruheAn() && JSON.stringify(lokalListe) === synchron[art])) server = await serverLesen(art);   // 18.11 lenteur (M3.lent) : rien de changé sur l'appareil depuis le dernier passage → on LIT le compte au lieu de le RÉÉCRIRE (avant : chaque rechargement espacé de 60 s réécrivait les deux listes, écriture inutile et `stand` qui monte pour rien) ; un changement d'un autre appareil se voit à la lecture, comme au premier passage
       else server = null;
       const basis = server === null ? lokalListe : server;
       const neu = listenVereinen(art, lokalListe, basis);
@@ -135,7 +142,7 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {} } = {}) {
         try { lokal.setItem(lk, JSON.stringify(neu)); } catch { return false; }
         melden();
       }
-      return true;
+      synchron[art] = JSON.stringify(neu); return true;
     }
     return false;
   }
@@ -168,7 +175,7 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {} } = {}) {
   async function laden() {
     const id = await konto();
     if (!id) return false;
-    if (kontoId !== id) { kontoId = id; for (const k of Object.keys(stand)) delete stand[k]; }
+    if (kontoId !== id) { kontoId = id; for (const k of Object.keys(stand)) delete stand[k]; for (const k of Object.keys(synchron)) delete synchron[k]; }
     erbeUebernehmen();
     const r = await Promise.all(Object.keys(KONTO_LISTEN).map(anstellen));
     return r.every(Boolean);

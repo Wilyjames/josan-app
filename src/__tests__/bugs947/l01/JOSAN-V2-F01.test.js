@@ -59,6 +59,8 @@ describe("JOSAN-V2-F01 · la reprise d'une semaine passe les trois portes", () =
   it("l'ecriture est sous try/catch : un refus se DIT au lieu de se taire", () => {
     expect(APP).not.toContain("    await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim());");
     expect(APP).toContain("    try{await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim());");
-    expect(APP).toContain('toast(`Bestätigung von ${name} zurückgenommen`);}catch(e){toast(schreibFehlerText(e),"err");}};');
+    // 10.12 — bd391de374 (n°16, app:fix_tranche3_1208) : le toast AUS est inchangé, AN traduit, et le
+    // catch AN relit le tri-état ; le refus se DIT toujours par schreibFehlerText.
+    expect(APP).toContain('toast(ft3()?`${tt("Bestätigung zurückgenommen")} — ${name}`:`Bestätigung von ${name} zurückgenommen`);}catch(e){toast(schreibFehlerText(e),"err");if(ft3()){try{best.refresh();}catch{/* la relecture est un confort */}}}};');
   });
 });

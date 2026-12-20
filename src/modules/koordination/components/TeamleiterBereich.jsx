@@ -12,9 +12,9 @@
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
 import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import ZieleZwillingPanel from "../../zwillingRegler/verhalten/ZieleZwilling.jsx";
 import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { clean, prozent } from "../../../lib/format.js";
 // 04.09.2026 (14 h 25/14 h 30) — la boite de la maison : le Teamleiter LIT les
@@ -29,7 +29,7 @@ import { useKoordination } from "../hooks.js";
 // une seconde liste d'alarmes : il rend les faits de `lib/entscheidungen.js`,
 // avec leur identifiant, leur cause, leur preuve et leur ancre.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
-import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js";
+import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 29.09.2026 · D4 — LE ZÉRO QUI MENTAIT. Ce cockpit passait
 // `bestaetigungOffen: 0` en dur à `eskalationen` (l.297 d'hier) : la ligne
@@ -89,7 +89,7 @@ import BerichtLeser from "./BerichtLeser.jsx";
 // LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
 // règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
 // serait le défaut qu'elle vient de fermer, une marche plus haut.
-import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { KOORD_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { KOORD_KEY } from "../repository.js"; import { glockeToast } from "../glockeVerdikt.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -395,7 +395,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
   //  et l'ancre du registre au lieu d'une vue écrite en dur. Ce qu'il perd :
   //  le droit de dire « alles im grünen Bereich » quand une source s'est tue.
   // ============================================================
-  const radar = useMemo(() => radarSicht(akteur, welt), [akteur, welt]);
+  const effektPlan = useEffektPlan(); const radar = useMemo(() => radarNachEffekt(radarSicht(akteur, welt), effektPlan), [akteur, welt, effektPlan]);
   const lage = anfragenLage({ gelesen: kz.anfragenGelesen, laedt: kz.anfragenLaedt, kraftstoffOffen: kz.kraftstoffOffen, lnOffen: kz.lnOffen }); const anfragenAlleBeantwortet = lage === "beantwortet";
 
   return (
@@ -710,9 +710,9 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
   const setStatus = async (status, extra = {}) => {
     const pruefung = status === "geprueft" || status === "unzureichend";
     try {
-      await ko.todoStatus({ id: t.id, status, wer: akteur,
+      const r = await ko.todoStatus({ id: t.id, status, wer: akteur,
         ...(pruefung ? { rolle: akteur } : {}), ...extra });
-      toast && toast("✓ " + tt("Aufgabe aktualisiert"));
+      glockeToast(toast, r, "✓ " + tt("Aufgabe aktualisiert"), tt);   // AUDIT A1 : Rückmeldung/Urteil tombés se disent
     }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -897,7 +897,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
         {/* 03.09 (midi) : meme corbeille que TodoEcke — la tache est nommee, le
             delegant est annonce, et l erreur d un second clic se dit au lieu de
             remonter nue. */}
-        <button data-anker="teamleiter-aufgabe-loeschen" data-id={t.id} className="linkbtn" onClick={async () => {
+        <button data-anker="teamleiter-aufgabe-loeschen" data-id={t.id} className="linkbtn" aria-label={tt("Löschen")} onClick={async () => {
           try { await aufgabeLoeschenMitFrage(t, (grund) => ko.todoLoeschen(t.id, grund)); }
           catch (err) { toast && toast(tt(err.message), "err"); } }}>🗑</button>
       </div>
@@ -985,7 +985,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   const tagListe = useMemo(() => (selIso
     ? todosAmTag(gefiltert, selIso)
     : []), [gefiltert, selIso]);
-  const tz = todoZusammenfassung(ko.todos);
+  const tz = todoZusammenfassung(ko.todos); const aufGelesen = ko.gelesen !== false;   // N2 13.12 : useKoordination dit `gelesen` (false = première lecture pas revenue ou lecture TOMBÉE) — alors « — », jamais « 0 offen »
   // 23.09.2026 (Gate Sweep ⑦) — LA CLEF DE CET ENVOI. Frappée au premier
   // clic, gardée tant que l'envoi n'a pas réussi : un double clic repart
   // avec la MÊME clef et la porte rend la pièce déjà née ; après un succès
@@ -995,9 +995,9 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const save = async (t) => {
     try {
-      await ko.todoSpeichern(t && t.id ? t : { ...t, clientRequestId: ruf() });
+      const r = await ko.todoSpeichern(t && t.id ? t : { ...t, clientRequestId: ruf() });
       rufRef.current = null;
-      toast && toast("✓ " + tt("Aufgabe zugewiesen"));
+      glockeToast(toast, r, "✓ " + tt("Aufgabe zugewiesen"), tt);   // AUDIT A1 : la cloche tombée se dit (planSenden.js:944-948)
     }
     catch (e) { toast && toast(tt(e.message), "err"); throw e; }
   };
@@ -1011,7 +1011,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("ALLE AUFGABEN — ALLE ABTEILUNGEN")}</span>
           <span className={"kf-chip " + (tz.ueberfaellig > 0 ? "rot" : "orange")}>
-            {tz.offen} {tt("offen")} · {tz.ueberfaellig} {tt("überfällig")}</span>
+            {aufGelesen ? tz.offen : "—"} {tt("offen")} · {aufGelesen ? tz.ueberfaellig : "—"} {tt("überfällig")}</span>
           <div className="sec-act taa-kopf-akt no-print">
             <div className="td-seg">
               <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}>📅 {tt("Kalender")}</button>
@@ -1026,7 +1026,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
           {/* Les quatre tuiles de la maison : l'étiquette en petites capitales
               AU-DESSUS, le chiffre seul sur sa ligne, la sous-ligne grise en
               dessous. Chacune POSE son filtre — au clic et au clavier. */}
-          <div className="kpis taa-kpis">
+          {!aufGelesen && !ko.laedt && <div className="warnrow" role="alert" data-anker="koordination.aufgaben-nicht-gelesen">{tt("Aufgaben nicht gelesen — die Liste konnte nicht geladen werden. Die Zahlen sind nicht gemessen.")}</div>}{/* N2 13.12 */}<div className="kpis taa-kpis">
             {TAA_KPIS.map((k) => {
               const an = kpiAktiv(k);
               return (
@@ -1034,9 +1034,9 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
                   data-anker={k.id === "ueberfaellig" ? "teamleiter-eskalation-aufgabe-fallige" : undefined} aria-pressed={an} title={tt("Filter setzen")} {...klickbar(() => kpiSchalten(k))}>
                   <div className={"ka " + k.farbe} />
                   <div className="kl">{tt(k.label)}</div>
-                  <div className="kv">{tz[k.id]}</div>
+                  <div className="kv">{aufGelesen ? tz[k.id] : "—"}</div>
                   <div className="fns kpi-sub">
-                    {tz.gesamt ? prozent((tz[k.id] / tz.gesamt) * 100) : "—"} {tt("von")} {tz.gesamt}
+                    {aufGelesen ? <>{tz.gesamt ? prozent((tz[k.id] / tz.gesamt) * 100) : "—"} {tt("von")} {tz.gesamt}</> : tt(ko.laedt ? "Wird geladen …" : "nicht gelesen")}
                   </div>
                 </div>
               );
@@ -1367,7 +1367,7 @@ function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
   };
 
   return (
-    <div data-anker="ziele" className="kf-lt ko-schirm ko-ziele">
+    <div data-anker="ziele" className="kf-lt ko-schirm ko-ziele"><ZieleZwillingPanel ko={ko} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">＋</span>
           <span className="sec-t">{tt("ZIELE — TAG & WOCHE")}</span>
@@ -1558,8 +1558,8 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
   // repasse la question de confirmation. Il rend son verdict.
   const zurueckziehen = async (id, grund) => {
     try {
-      await ko.todoOrganisationZurueckziehen({ id, wer: akteur, grund });
-      toast && toast("✓ " + tt("Zurücknehmen"));
+      const r = await ko.todoOrganisationZurueckziehen({ id, wer: akteur, grund });
+      glockeToast(toast, r, "✓ " + tt("Zurücknehmen"), tt);
       return true;
     } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
@@ -1567,7 +1567,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
     <div className="ko-schirm ko-ueberwachung">
     {/* Wortlaut 19.07 : écarts Vorschlag ≠ gesendet côté Kraftstoff — visibles
         par Teamleitung, GF & Administrator (tous ont la vue Überwachung). */}
-    <KraftstoffAbweichungen toast={toast} />{ueberwachungKostenAn() && <KostenJeAbteilung istErreichbar={istErreichbar} goto={goto} />/* n°1020 (22.11) : Kosten je Abteilung, lecture seule ; AUS : rien */}
+    <KraftstoffAbweichungen toast={toast} />{ueberwachungKostenAn() && <KostenJeAbteilung istErreichbar={istErreichbar} goto={goto} drole={akteur} />/* n°1020 (22.11) : Kosten je Abteilung, lecture seule ; AUS : rien — n°1065 : drole = le profil (akteur), pour la règle des montants du Mietmaterial */}
     {/* Wortlaut #22 : Überwachung COMPLÈTE — l'état de TOUTES les Abteilungen
         d'un coup d'œil (offen / überfällig / kritisch / erledigt), pas
         seulement les tâches assignées. */}
@@ -1840,13 +1840,13 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {
-    case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} />;
+    case "todosall":     return <><KoordZwillingPanel view="todosall" ko={ko} welt={welt} profil={akteur} /><AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} /></>;
     case "ziele":        return <ZieleTab ko={ko} toast={toast} akteur={akteur} mitarbeiter={mitarbeiter || []} />;
-    case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur}
+    case "ueberwachung": return <><KoordZwillingPanel view="ueberwachung" ko={ko} welt={welt} profil={akteur} nks={nkQ.data === undefined || nkQ.isError ? null : nkQ.data} goto={goto} istErreichbar={istErreichbar} /><UeberwachungTab ko={ko} toast={toast} akteur={akteur}
       istErreichbar={istErreichbar} welt={welt} goto={goto}
-      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} />;
+      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} /></>;
     case "koord":
-    default:             return <KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} />;
+    default:             return <><KoordZwillingPanel view="koord" ko={ko} welt={welt} profil={akteur} /><KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} /></>;
   }
 }
 

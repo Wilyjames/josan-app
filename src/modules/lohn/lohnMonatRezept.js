@@ -21,13 +21,13 @@
 //  briques sont celles de l'écran (`kategorienJeMaBauer`, `azkAuszahlungBauer`,
 //  `lohnAusgleichBauer`, `lohnMonatArgumente`, `befundKarte`) — aucun calcul ici.
 // ============================================================
-import { schluesselKarteNormalisieren, gleicherName, namensSchluessel } from "../../lib/format.js";
+import { schluesselKarteNormalisieren, gleicherName } from "../../lib/format.js";
 import { befundKarte } from "../zeitbefund/leser.js";
 import { berechneLohnMonat } from "./logic.js";
 import { kategorienJeMaBauer, lohnMonatArgumente, lohnAusgleichBauer, ausgleichArgument } from "./lohnMonatQuelle.js";
 import { azkAuszahlungBauer, azkAuszahlungJeMa } from "./azkAuszahlungMonat.js";
 import { kategorienAusDaten } from "./nachweis.js";
-import { istBuero } from "../../lib/einsatzbereich.js";
+import { istBuero } from "../../lib/einsatzbereich.js"; import { lohnFicheSchluessel, lohnZeileSchluessel } from "./lohnGruppeMaId.js";   // M3.w11b · lohn:gruppe_maid_1122
 import { monthKey } from "../../lib/dates.js";
 
 /** Les magasins que la recette lit — pour que l'appelant sache quoi charger. */
@@ -72,7 +72,7 @@ export function lohnMonatZeileRechner({ ma, einsaetze = [], sd, konfig, statusMa
   antraege = null, verwaltung = null, azkEinstellungen = [], merk = {}, azkKorrekturen = [], ausgleichFuer = null } = {}) {   // LOT K 5 : `ausgleichFuer` = le bâtisseur de la MAISON (useLohnAusgleich / lohnAusgleichBauer) — l'homme y lit SA ligne
   if (!ma || !ma.name) return () => null;
   const eigen = (einsaetze || []).filter((e) => e && gleicherName(e.name, ma.name));
-  const key = namensSchluessel(ma.name);
+  const key = lohnFicheSchluessel(sd, ma);   // M3.w11b : AUS / nom non partagé = namensSchluessel(ma.name) ; AN, homonyme = « #id » (la clé de SA ligne)
   const buero = istBuero(ma);   // EXT-15 : le personnel Büro n'a ni catégories ni AZK au Lohn de chantier
   const katJe = new Map(); const zeileJe = new Map();
   const kategorienJeMaFuer = (monat) => {
@@ -88,7 +88,7 @@ export function lohnMonatZeileRechner({ ma, einsaetze = [], sd, konfig, statusMa
     if (!zeileJe.has(monat)) {
       const azk = azkAuszahlungJeMa({ monat, sd, einsaetze: eigen, kategorienJeMaFuer, ist, befund, azkEinstellungen, azkKorrekturen, merk, personal: buero ? [] : [ma] });
       const res = berechneLohnMonat({ einsaetze: eigen, sd, konfig, ist, monat, statusMap, kategorienJeMa: kategorienJeMaFuer(monat), befund, sonderfaelle, azkAuszahlungJeMa: azk, ...ausgleichArgument(ausgleichFuer, monat) });
-      zeileJe.set(monat, res.rows.find((A) => namensSchluessel(A.name) === key) || null);
+      zeileJe.set(monat, res.rows.find((A) => lohnZeileSchluessel(sd, A) === key) || null);
     }
     return zeileJe.get(monat);
   };

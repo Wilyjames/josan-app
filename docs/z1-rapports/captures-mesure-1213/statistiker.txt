@@ -1,0 +1,46 @@
+MEIN REGELKREIS · STATISTIKER
+
+Misst die Wirtschaftlichkeit und bereitet die Zahlen der anderen Kreise vor.
+1
+Ziel mit Abweichung
+1
+Bestellt
+2
+Geplant
+3
+Bestätigt
+4
+Durchgeführt
+5
+Nachgewiesen
+6
+Freigegeben
+7
+Bilanz
+Keine Aktion offen.
+Einige Ziele sind noch nicht gemessen.
+Meine Ziele
+1 Abweichung
+
+Wirtschaftlichkeit jeder aktiven Baustelle aktuell
+
+Frist: nach 7 Tage · 1 im Takt · 1 ohne Datum · Quelle: aktive Projekte × „Wirtschaftlichkeit geprüft“
+
+1 Fall
+A7 Nord · noch nie geprüft
+Wirtschaftlichkeit geprüft
+B3 Süd
+Wirtschaftlichkeit geprüft
+
+Jeder Befund mit Ergebnis abgeschlossen
+
+Die Quelle ist gerade nicht gelesen.
+
+nicht gemessen
+Danach
+nach freigegebenen Stunden
+Nichts weiter offen.
+Deine Hebel
+Befund abschließen
+Pauschale setzen / entfernen
+Rechnung bezahlt / offen markieren

@@ -59,7 +59,7 @@ export function neuerMitarbeiterMitSpur({ id = null, sperre = stammNeueFiche, ui
   const offen = sperre ? sperre.laeuft() : null;
   if (offen) return offen;
   const m = neueMitarbeiterFiche({ id, uid, standardFunktion });
-  spur(logEreignis, { aktion: "mitarbeiter_angelegt", ref: m.id, vorher: null, nachher: m.name, details: { id: m.id } });
+  spur(logEreignis, { aktion: "mitarbeiter_angelegt", ref: m.id, vorher: null, nachher: m.name, details: { id: m.id } }); n3Emittieren(ficheEreignis(m));   // Z1 N3 A5 (n3:q2_reste_1213) : aufnahme, référence hachée, jamais attendu (AUS : rien)
   return sperre ? sperre.halten(m) : m;
 }
 
@@ -122,3 +122,4 @@ export async function mitarbeiterAnlegen(eingabe = {}, {
 
 /** Unter dem Namen, den das Drehbuch nennt (`stammdaten.neuerMitarbeiterMitSpur`). */
 export const stammdaten = Object.freeze({ neuerMitarbeiterMitSpur: mitarbeiterAnlegen });
+import { n3Emittieren, ficheEreignis } from "../zwillingZustand/n3Emittenten1213.js";   // Z1 N3 A5 — import en bas : aucune ligne du haut ne bouge

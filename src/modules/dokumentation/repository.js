@@ -20,7 +20,7 @@
 //  ③ CE MODULE NE MODIFIE RIEN DU MÉTIER. Il lit, il assemble, il dépose un
 //     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
 // ============================================================
-import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js"; import { leseFehlerListe } from "../../lib/leseFehler.js";
+import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js"; import { leseFehlerListe } from "../../lib/leseFehler.js"; import { a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen)
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -78,12 +78,12 @@ const leer = (v) => (Array.isArray(v) ? v : []);
 /** Aplatit les magasins imbriqués `{ "<woche>_<name>": { schichten: {…} } }`
  *  de la Bestätigung et de la Durchführung en lignes datées. */
 function schichtenFlach(store, zusatz = () => ({})) {
-  const out = [];
+  const out = []; const a22 = a22LesenAn();
   for (const [k, wert] of Object.entries(store || {})) {
     const schichten = (wert && wert.schichten) || {};
     const strich = String(k).lastIndexOf("_");
     const woche = strich > 0 ? String(k).slice(0, strich) : String(k);
-    const name = strich > 0 ? String(k).slice(strich + 1) : "";
+    const name = a22 && wert && typeof wert === "object" && typeof wert.name === "string" && wert.name.trim() ? wert.name.trim() : (strich > 0 ? String(k).slice(strich + 1) : "");   // HF 19.11 (homonym-lesen) : sous A22, une clé « <tag>_<maId> » porte le nom DANS l'entrée — c'est lui que le document nomme, pas la maId. AUS : la partie nom de la clé, comme hier
     for (const [sk, e] of Object.entries(schichten)) {
       if (!e || typeof e !== "object") continue;
       out.push({ woche, mitarbeiter: name, schicht: sk, ...e, ...zusatz(e, sk, woche, name) });
@@ -719,7 +719,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
   const sonstige = (sonstigeU && sonstigeU.antraege) || [];
   const monate = {}; const rechne = lohnMonatRechner({ einsaetze, sd, konfig, statusMap, lager: { ist: ist || {}, anwesen, durchfuehrung, antraege: antraege || [], conf2: conf2 || {}, zeitbefunde, verwaltung: u, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle } });
   // T07 : retenues Fuhrpark CONFIRMÉES par le Lohn (toutes, filtrées par mois plus bas) ; bestaetigte() rend [] sans lecture quand fuhrpark:bussgeld_abzug est AUS
-  let fpa; try { const fpm = await import("../lohn/fuhrparkAbzug.js"); fpa = (await fpm.fuhrparkAbzugRepository.bestaetigte()) || []; } catch { fpa = []; }
+  let fpa, fpaFehlt = false; try { const fpm = await import("../lohn/fuhrparkAbzug.js"); fpa = (await fpm.fuhrparkAbzugRepository.bestaetigte()) || []; } catch { fpa = []; fpaFehlt = true; }   // M3 08.12 (audit Lohn n°12) : lecture tombée ≠ « aucune retenue » — marquée plus bas
   let m = spanne.von.slice(0, 7); let schutz = 0;
   while (m <= spanne.bis.slice(0, 7) && schutz++ < 400) {
     // paie A1 (10.11.2026) : LA RECETTE DE L'ÉCRAN, entière (lohn/lohnMonatRezept.js). Hier ce livre refaisait la carte des
@@ -731,8 +731,8 @@ async function lohnMonateLesen(spanne, weeks, sd) {
     try {
       res = rechne(m);
       let ks = [];
-      try { ks = await kraftstoffRepository.lohnabzuege(m); } catch { ks = []; }
-      res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m, fuhrpark: fpa }));
+      let ksFehlt = false; try { ks = await kraftstoffRepository.lohnabzuege(m); } catch { ks = []; ksFehlt = true; }
+      res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m, fuhrpark: fpa, sd })); const nichtGelesen = [...(ksFehlt ? ["Kraftstoff"] : []), ...(fpaFehlt ? ["Fuhrpark"] : [])]; if (res && nichtGelesen.length) res = { ...res, abzuegeNichtGelesen: nichtGelesen };   // lohn:gruppe_maid_1122 (M3.w12b) : AUS sans effet · M3 08.12 (audit Lohn n°12) : le livre DIT ce qu'il n'a pas pu lire
     } catch (e) { console.warn("[dokumentation] Lohn-Monat", m, e); }
     if (res) monate[m] = res;
     const j = Number(m.slice(0, 4)), mo = Number(m.slice(5, 7));

@@ -8,7 +8,7 @@
 //   ③ deux passages le même matin ne font pas deux occurrences, et la fenêtre oublie le vieux ;
 //   ④ après la tâche, le compteur de CE fait repart à zéro — elle ne renaît pas le lendemain ;
 //   ⑤ la tâche passe par la PORTE des tâches, et K23.9 (GF-19) ne lui réclame pas de Termin.
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { koordinationRepository, KOORD_KEY } from "../repository.js";
@@ -23,6 +23,11 @@ const ein = (extra = {}) => schalterLeserSetzen(() => ({ [BEFUND_WIEDERKEHR_SCHA
 const FAKT = { id: "f1", text: "Lieferung fehlt", ziel: "material" };
 const lies = async () => (MEM[KOORD_KEY] ? JSON.parse(JSON.stringify(MEM[KOORD_KEY])) : null);
 
+// rot-o (11.12, PIN) : bombe de date — la fenêtre de 28 jours se compte depuis l'horloge (wiederkehrTage, jetzt = new Date()) ;
+// les jours du banc (12.–15.11.2026) en sont sortis le 11.12. L'horloge (Date seule) est figée au matin du 15.11.2026,
+// le lendemain du troisième jour : mêmes jours, mêmes assertions, même règle.
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-15T08:00:00Z")); });
+afterEach(() => vi.useRealTimers());
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
 afterEach(() => schalterLeserSetzen(null));
 

@@ -10,9 +10,10 @@
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
 import { clean } from "./format.js";
-import { allEinsaetze, nextShifts } from "./woche.js";
+import { allEinsaetze, nextShifts, schichtenVonQuelleSetzen } from "./woche.js";
 import { istMeineSchicht } from "../modules/einsatzsteuerung/meineSchicht.js";
 import { istSakra, traegtLn } from "../modules/ln/logic.js";
+import { nurIchAn, eigeneEinsaetze } from "../modules/maHeute/nurIch1219.js";   // I157c (19.12) : ma:sicht_nur_ich_1219, AUS = rien
 
 export const HOMONYM_REST_MAID = "ma:homonym_rest_maid_1121";
 export function homonymRestMaIdAn() {
@@ -23,17 +24,20 @@ export function homonymRestMaIdAn() {
  *  Sous la clé : les Schichten au nom ET celles des cases à son maId (fiche renommée), puis la règle du Plan. */
 export function naechsteSchichtenVon(data, name, maId, now = new Date(), mitAbgesagten = false) {
   const id = clean(maId || "");
+  if (nurIchAn() && (!id || !homonymRestMaIdAn())) return eigeneEinsaetze(nextShifts(data, name, now, mitAbgesagten), id, true);   // I157c : AN, une case sans maId n'est jamais la sienne
   if (!id || !homonymRestMaIdAn()) return nextShifts(data, name, now, mitAbgesagten);
   const namen = new Set([name]);
   for (const e of allEinsaetze(data)) if (e && clean(e.maId || "") === id && clean(e.name || "")) namen.add(e.name);
   const gesehen = new Set(), out = [];
   for (const n of namen) for (const e of nextShifts(data, n, now, mitAbgesagten)) {
     const k = `${e.weekTag}|${e.block}|${e.tag}|${e.id}`;
-    if (gesehen.has(k) || !istMeineSchicht(e, { id }, name)) continue;
+    if (gesehen.has(k) || !istMeineSchicht(e, { id }, name) || (nurIchAn() && !eigeneEinsaetze([e], id, true).length)) continue;
     gesehen.add(k); out.push(e);
   }
   return out.sort((a, b) => a.start - b.start);
 }
+
+schichtenVonQuelleSetzen(naechsteSchichtenVon);   // AUDIT A1 (30.11) : l'ICS de woche.js (buildICS, « Wecker laden ») lit par cette porte quand l'appelant donne un maId
 
 /** `istSakra` de LA personne. Clé AUS ou sans maId : `istSakra(data, name)` tel quel. */
 export function istSakraPerson(data, name, maId) {

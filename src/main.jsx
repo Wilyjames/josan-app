@@ -9,7 +9,7 @@
 //  en ressort à l'écran est la voix de l'app et sa droiture (clause 446). Suite au pied de ce fichier : Ésaïe 49, 14-26 (clause 551).
 // ============================================================
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
-import "./lib/ankunft.js"; import { eigeneMarke, neuladenNoetig, SCHALTER_NUR_FREMDER_BUILD } from "./modules/pwa/neueVersion.js"; import { schalterAn } from "./data/backendFlag.js";   /* HOTFIX 15.11 wochenplan-schnell ① */ import "./lib/maLangeTexte.js"; import { startseiteBeimStart } from "./lib/startAnsicht.js"; import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import { lesenBuendeln } from "./lib/storage.js"; lesenBuendeln(true);   /* AUD-X-003 (04.11.2026) : lectures groupées (lib/rohLesung.js) */ import "./lib/dateienAnbindung.js"; import "./lib/umzug/d5Zeilen.js"; import "./lib/umzug/u8Domaenen.js"; import "./lib/umzug/d9.js";   /* K1-UMZUG-D5 : six domaines à la porte de la ligne (KERN), éteint par défaut · UMZUG D9 : Anmeldung am KERN (schreib_zeile.<d>, Standard AUS) */ /* UMZUG U8 : 19 Domänen beim KERN angemeldet (Schalter schreib_zeile.<d>, Standard AUS) */   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
+import "./lib/kompat.js"; /* HF-IOS 30.11 : AVANT TOUT — iOS/Safari ≥ 14 (randomUUID, hasOwn, at, structuredClone, requestIdleCallback), banc src/__tests__/hf-ios/ */ import "./lib/altSafariStil.js"; /* MOBIL-A 30.11 : iOS 15 — repli des feuilles (color-mix, overflow:clip, :has, @container) posé seulement si le navigateur ne les sait pas */ import { tastaturInstallieren } from "./lib/tastaturRand.js"; tastaturInstallieren();   /* HF-1130-FIX : le clavier (iPhone, Android) ne cache plus le pied des feuilles et modales, banc src/__tests__/hf-1130-fix/ */ import "./lib/ankunft.js"; import { eigeneMarke, neuladenNoetig, SCHALTER_NUR_FREMDER_BUILD } from "./modules/pwa/neueVersion.js"; import { schalterAn } from "./data/backendFlag.js";   /* HOTFIX 15.11 wochenplan-schnell ① */ import "./lib/maLangeTexte.js"; import { startseiteBeimStart } from "./lib/startAnsicht.js"; import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import { lesenBuendeln } from "./lib/storage.js"; lesenBuendeln(true);   /* AUD-X-003 (04.11.2026) : lectures groupées (lib/rohLesung.js) */ import "./lib/dateienAnbindung.js"; import "./lib/umzug/d5Zeilen.js"; import "./lib/umzug/u8Domaenen.js"; import "./lib/umzug/d9.js";   /* K1-UMZUG-D5 : six domaines à la porte de la ligne (KERN), éteint par défaut · UMZUG D9 : Anmeldung am KERN (schreib_zeile.<d>, Standard AUS) */ /* UMZUG U8 : 19 Domänen beim KERN angemeldet (Schalter schreib_zeile.<d>, Standard AUS) */   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
 // LAUF 4 · M3-HARMONIE, chantier D (12.10.2026) : le badge ci-dessous posait
 // `rgba(138,81,25,.88)` en dur — exactement C.amber (styles.js), décomposé à
 // la main. `styles.js` n'a aucun effet de bord à l'import (lu : aucun
@@ -43,7 +43,7 @@ if (IST_STAGING && typeof document !== "undefined") {
     "max-width:calc(100vw - 16px)", "box-sizing:border-box",
     `background:rgba(${AMBER_RGB.join(",")},.88)`, "border:1px solid rgba(255,255,255,.38)",
     "border-radius:999px", "box-shadow:0 2px 8px rgba(19,26,38,.16)",
-    "color:#fff", "font:700 10px/16px system-ui,sans-serif", "padding:2px 7px",
+    "color:#fff", "font:700 var(--fs-xxs,10px)/16px system-ui,sans-serif", "padding:2px 7px",
     "letter-spacing:.04em", "pointer-events:none", "user-select:none", "opacity:.78",
   ].join(";"));
   const poser = () => document.body && document.body.appendChild(b);
@@ -56,8 +56,8 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import AuthGate from "./AuthGate.jsx";
 import { faul } from "./components/FaulerBildschirm.jsx";
 import AppRouter from "./router.jsx";
-import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js"; import "./lib/komm12MaPremium.js"; import "./styles/responsiveGesamtStart.js"; import "./styles/responsiveGesamtFein.css";   /* 17.11 : facteur grand écran sous ui:responsive_gesamt_fein (AUS) */   /* KOMM-12 (09.11) : Team MA dans la direction de Team Dispo — feuille à part, MA-13 non touché */
-import { queryClient } from "./data/queryClient.js";
+import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js"; import "./lib/komm12MaPremium.js"; import "./styles/responsiveGesamtStart.js"; import "./lib/iphone17Start.js"; import "./modules/telPremium/index.js";   /* M3-UI 08.12 : iPhone 17 Pro Max sous ui:iphone17_1208 (AUS), lib/iphone17.js */ import "./styles/responsiveGesamtFein.css";   /* 17.11 : facteur grand écran sous ui:responsive_gesamt_fein (AUS) */   /* KOMM-12 (09.11) : Team MA dans la direction de Team Dispo — feuille à part, MA-13 non touché */
+import { queryClient } from "./data/queryClient.js";   import { urlaubMonatZuAppAnbinden } from "./modules/verwaltung/urlaubMonatZuApp.js"; urlaubMonatZuAppAnbinden();   // 04.12 (M9, t40) : l app pose la lecture du verrou du congé (urlaubMonatZu.js reste une feuille, sans import de l app)
 import { harnischKonto, harnischWelt } from "./lib/dev-harnisch.js";
 
 // Harnais de dev — DÉSACTIVÉ en production (import.meta.env.DEV = false au build).
@@ -133,11 +133,11 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     pruefen();
     const timer = window.setInterval(pruefen, 60_000);
     const beiSichtbar = () => { if (document.visibilityState === "visible") pruefen(); };
-    document.addEventListener("visibilitychange", beiSichtbar);
-    window.addEventListener("pagehide", () => {
-      window.clearInterval(timer);
+    document.addEventListener("visibilitychange", beiSichtbar); const bfc = pagehideWache({ fenster: window, pruefen, an: schalterAn(PWA_BFCACHE_SCHALTER) });   // M10-P (06.12, mission 21 pt 8) : AN, l entrée au bfcache ne coupe plus la vérification (modules/pwa/bfcachePruefung.js) ; AUS = { once: true }, hier
+    window.addEventListener("pagehide", (e) => {
+      if (bfc.behalten(e)) return; window.clearInterval(timer);
       document.removeEventListener("visibilitychange", beiSichtbar);
-    }, { once: true });
+    }, bfc.optionen);
   });
 }
 
@@ -163,7 +163,7 @@ aktivitaetBewachen();
 // 08.11.2026 · Proprietaire : « l'app ne doit pas s'actualiser à cause de mon doigt » — le geste
 // « ziehen zum Aktualisieren » n'est plus posé, nulle part ; le geste natif reste coupé
 // (overscroll-behavior-y:none sur html/body, styles.js). Banc e5-app-komplett.
-import { vorNeuladenMerken, updateHinweisZeigen } from "./modules/pwa/updateHinweis.js";
+import { vorNeuladenMerken, updateHinweisZeigen } from "./modules/pwa/updateHinweis.js"; import { pagehideWache, PWA_BFCACHE_SCHALTER } from "./modules/pwa/bfcachePruefung.js";   // M10-P (06.12) : sur cette ligne, aucune citation ne se décale
 if (typeof window !== "undefined") {
   const e5Start = () => { updateHinweisZeigen(); };
   if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", e5Start, { once: true }); else e5Start();

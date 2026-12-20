@@ -5,6 +5,7 @@ import { ohnePauseMarkieren } from "../../scripts/hotfix-1113/ohne-pause-markier
 import { emptyBlock, packWeek, unpackWeek, weekEinsaetze } from "../lib/woche.js";
 import { ohnePauseSchichtSetzen, ohnePauseMarke } from "../lib/ohnePauseSchicht.js";
 import { zeile, ausfuehren } from "./lot-c-app-1111/_app.js";
+import { uhrzeitWieFeld } from "../modules/einsatzsteuerung/auditFix1208.js";   // 10.12 : fb5a30d51f (planung:audit_fix_1208 #16) — formatOk lit la clé et ce juge
 
 afterEach(() => ohnePauseSchichtSetzen(null));
 const woche = () => {
@@ -39,12 +40,15 @@ describe("hotfix 13.11 · outil ohne-pause-markieren", () => {
     const stueck = (anfang, ende) => { const z = zeile(anfang); const i = z.indexOf(anfang.trim()); return z.slice(i, z.indexOf(ende, i) + ende.length); };
     const okCode = stueck("const ok=!clean(D.uhrzeit)||", 'i,"")));'), fmtCode = stueck("const formatOk=", 'i,""));');
     const ok = (uhrzeit) => ausfuehren(`${okCode} return ok;`, { D: { uhrzeit }, clean: (x) => String(x || "").trim() });
-    const fmt = (uhrzeit) => ausfuehren(`${fmtCode} return formatOk;`, { D: { uhrzeit } });
+    const fmt = (uhrzeit, an = false) => ausfuehren(`${fmtCode} return formatOk;`, { D: { uhrzeit }, auditFix1208An: () => an, uhrzeitWieFeld, clean: (x) => String(x || "").trim() });   // 10.12 : clé ÉTEINTE par défaut = le code d'avant
     for (const u of ["06:00-18:00 ohne Pause", "18:00-06:00 P0", "06:00-18:00 (ohne Pause)", "06:00-18:00 Pause 0"]) {
       expect(ohnePauseMarke(u), u).toBe(true); expect(ok(u), u).toBe(true); expect(fmt(u), u).toBe(true);
     }
     for (const u of ["21:00-07:45 P45", "06:00-18:00 P30", "25:99-15:00 P0", "abc", "07:00-07:00 ohne Pause"]) expect(ok(u), u).toBe(false);
     expect(fmt("21:00-07:45 P45")).toBe(false);
     expect(ok("06:00-18:00")).toBe(true); expect(fmt("06:00-18:00")).toBe(true); expect(ok("")).toBe(true);
+    // 10.12 : clé planung:audit_fix_1208 ALLUMÉE — le marqueur reste un format admis, le P45 avertit toujours.
+    for (const u of ["06:00-18:00 ohne Pause", "18:00-06:00 P0", "06:00-18:00 (ohne Pause)", "06:00-18:00 Pause 0", "06:00-18:00"]) expect(fmt(u, true), `AN ${u}`).toBe(true);
+    expect(fmt("21:00-07:45 P45", true)).toBe(false);
   });
 });

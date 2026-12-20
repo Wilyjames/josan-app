@@ -7,7 +7,7 @@
 //  peut rien garder, l'envoi refuse avec OHNE_NETZ_TEXT et la saisie reste à l'écran.
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { arbeitsunfallRepository, neueUnfallId } from "../repository.js";
 import { frage } from "../../../lib/frage.js";
 import { unfallFehler, jetztLokal, GESENDET_TEXT, AU_HINWEIS, WARTET_UNFALL_TEXT, WARTET_LISTE_TEXT, FOTO_SPAETER_TEXT, wannText } from "../logic.js";
@@ -95,7 +95,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
             {warten.length > 0 && <div className="mx-fld" data-anker="arbeitsunfall.warteliste"><span>{tt(WARTET_LISTE_TEXT)}</span>
               {warten.map((w) => <small key={w.id} data-wartet={w.id}>⏳ {wannText(w.am)} · {w.baustelle}{w.fehler ? " — " + tt(w.fehler) : ""} <button type="button" className="chip-pick" data-verwerfen={w.id} onClick={async () => { const r = await frage({ titel: tt("Meldung verwerfen?"), text: tt("Die Unfallmeldung wurde noch NICHT gesendet. Verworfen ist sie weg."), gefahr: true, okLabel: tt("Verwerfen") }); if (!r || r.ok === false) return; await arbeitsunfallRepository.verwerfen(w.id); wartenLesen(); }}>{tt("Verwerfen")}</button></small>)}</div>}
             <label className="mx-fld"><span>{tt("Wann ist es passiert?")}<i>*</i></span>
-              <input id="au-am" type="datetime-local" value={f.am} aria-invalid={bad("au-am")} onChange={(e) => patch({ am: e.target.value })} /></label>
+              <DatumZeitFeld id="au-am" value={f.am} aria-invalid={bad("au-am")} onChange={(e) => patch({ am: e.target.value })} /></label>
             <label className="mx-fld"><span>{tt("Baustelle (auch eine frühere)")}<i>*</i></span>
               <input id="au-bs" type="text" value={f.baustelle} aria-invalid={bad("au-bs")} onChange={(e) => patch({ baustelle: e.target.value })} /></label>
             <label className="mx-fld"><span>{tt("Was ist passiert?")}<i>*</i></span>
@@ -117,7 +117,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
               {foto && <small data-anker="arbeitsunfall.foto-name">{foto.name}</small>}</label>}
           </div>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="au-err" role="alert" hidden={!fehler}>{fehler ? tt(fehler.text) : ""}</p>
+            {fehler ? <p className="mx-sd-warn sm" id="au-err" role="alert">{tt(fehler.text)}</p> : null}{/* audit modA 08.12 : `hidden` perdait contre le display de .mx-sd-warn (pastille vide) */}
             <button className="mx-btn gold mx-c2-gefahr" type="button" data-anker="arbeitsunfall.senden" disabled={busy} onClick={senden}>
               {busy ? tt("Wird gesendet …") : tt("Unfall melden")}</button>
           </div>

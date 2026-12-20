@@ -22,7 +22,7 @@
 import { weekEinsaetze, weekEinsaetzeSichtbar, geplanteSchicht } from "../woche.js";
 import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { splitUhrzeit } from "../format.js";
-import { istKeinName } from "../dispo/wocheErsetzenPlan.js";
+import { istKeinName } from "../dispo/wocheErsetzenPlan.js"; import { ungelesenMarkieren } from "../lesbarErledigt1215.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const hm = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(txt(s)); return m ? `${m[1].padStart(2, "0")}:${m[2]}` : ""; };
@@ -161,7 +161,7 @@ export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOf
     verb: ms ? (tut("msgs") ? "Mitarbeiter-Nachrichten beantworten" : "Ungelesene Mitarbeiter-Nachrichten") : "Alle Mitarbeiter-Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
   // Offenes zuerst (rot, gelb, info), Erledigtes danach — die Reihenfolge innerhalb bleibt.
   const rang = { rot: 0, gelb: 1, info: 2, ok: 3 };
-  return out.map((r, i) => [r, i]).sort((a, b) => (rang[a[0].schwere] - rang[b[0].schwere]) || (a[1] - b[1])).map(([r]) => r);
+  return ungelesenMarkieren(out.map((r, i) => [r, i]).sort((a, b) => (rang[a[0].schwere] - rang[b[0].schwere]) || (a[1] - b[1])).map(([r]) => r), [[bestaetigung, "unbest"], [ln, "ln"], [an, "antr"], [ms, "msgs"]].filter(([v, t]) => v == null && darf(t)).map(([, t]) => t));
 }
 
 /** « in 1 Std 20 Min », « läuft seit 40 Min », « morgen », « in 3 Tagen » (Ortszeit). */

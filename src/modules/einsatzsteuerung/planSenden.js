@@ -27,7 +27,7 @@
 // ============================================================
 import { frage } from "../../lib/frage.js"; import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { tt } from "../../i18n.js"; import { schalterAn as karteSchalterAn } from "../../lib/schalterKarte.js"; import { planNichtGespeichert } from "./planSendenGespeichert.js"; export const NICHT_GESENDET_PLAN_AM = "plan:nicht_gesendet_plan_am"; const planAmAn = () => { try { return karteSchalterAn(NICHT_GESENDET_PLAN_AM) === true; } catch { return false; } };   // HF5 (16.11) : AUS = la marque d'hier
-import { uid, namensSchluessel, gleicherName } from "../../lib/format.js";
+import { uid, namensSchluessel, gleicherName } from "../../lib/format.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";
 import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
 import { weekEinsaetze, geplanteSchicht, bestaetigungsTorLesen } from "../../lib/woche.js";
@@ -38,7 +38,7 @@ import { amVergleich, planAm } from "../../lib/schichtStand.js"; import { berlin
 //  courant se lisent tous deux sur l'horloge de BERLIN — `berlinTag` pour
 //  l'INSTANT que la maison stocke, `heuteIso` pour l'étalon n°252.
 import { berlinTag, heuteIso, montagVonWeekTag, isoDay } from "../../lib/dates.js";
-import { zuweisungAvise } from "./planStille.js"; import { entferntWiederAn, wiederNachEntzug, entferntGlockenLesen, entferntGlockenZurueckziehen } from "./entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS)
+import { zuweisungAvise } from "./planStille.js"; import { alteAviseZurueckziehen } from "./avisEinePlanWoche.js"; import { aviseNurOffenLeser } from "./aviseNurOffen.js"; import { entferntWiederAn, wiederNachEntzug, entferntGlockenLesen, entferntGlockenZurueckziehen } from "./entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS)
 import { notificationsRepository } from "../notifications/repository.js";
 import { sGet, sSet, frischGelesen } from "../../lib/storage.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { waOhneKarteUmhaengen } from "../../lib/bugs947/umbenennen.js"; import { urlaubFreigabenLesen, sitzungsLesung } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js"; import { nachVersandStrengAn } from "./nachVersandStreng.js"; import { kopieNurEigeneAn, tagNurEigeneKopie } from "./kopieNurEigene.js";   //  12.11 : read_from["schicht:nach_versand_streng"] (20261111430000) — P25 et D5 (P18) se suivent sur cette ligne
 
@@ -96,16 +96,16 @@ export const planSendenEinsaetze = (week) =>
  *  envoyée (`state:wa`), ou semaine entièrement passée (variante b, lecture
  *  seule). Semaine illisible → non (« aucune exception »). Fonction pure.
  */
-export function glockeFuerMaGesendet({ tag, name, waState, heute }) {
-  if ((waState || {})[wKey(tag, name)]) return true;
+export function glockeFuerMaGesendet({ tag, name, waState, heute, maId = null }) {
+  if ((waState || {})[wKey(tag, name)] || waMaIdWoche(waState, tag, maId)) return true;   // M9 B6bis-2 (30.11) : AUSSI la semaine envoyée à la maId de la Schicht (« <tag>#<maId> », un jour au moins), une seule réponse quand la clé par nom ET la clé « # » existent (hier : la clé par nom seule)
   const mo = montagVonWeekTag(tag);
   if (!mo) return false;
   return berlinTagPlus(isoDay(mo), 6) < (heute || heuteIso());
 }
 
-export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
+export function schichtFreigegeben({ tag, monday, name, waState, heute, maId = null }) {
   void monday; void heute;
-  return !!(waState || {})[wKey(tag, name)];
+  return !!(waState || {})[wKey(tag, name)] || !!waMaIdWoche(waState, tag, maId == null ? sitzungsMaId() : maId);   // M9 B6bis-2 (30.11) : AUSSI la semaine envoyée à la maId (donnée, ou celle de la session Mitarbeiter : sa part de state:wa ne porte que SES clés « # », 960100) (hier : le nom seul — la case réécrite sous une autre graphie restait visible mais « noch nicht freigegeben »)
 }
 
 /**
@@ -178,7 +178,7 @@ export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
 export function zellUrteil({ week, block, d, zellName, waState, heute, bi = null, pi = null, status = null }) {
   const h = heute || heuteIso();
   const montag = berlinTag(week && week.monday);
-  const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
+  const gesendet = (waState || {})[wKey(week && week.tag, zellName)] || waMaIdGesendet(waState, week, block, d, pi, zellName);   // M9 B6bis (29.11) : AUSSI par la maId de la case (« <tag>#<maId> », ce jour-là envoyé à cette maId) (hier : le nom ACTUEL de la case seul)
   if (!gesendet) return montag && berlinTagPlus(montag, 6) < h ? "aktuell" : "unsichtbar";   //  (b) semaine passée : lecture seule
   const tagIso = montag ? berlinTagPlus(montag, d) : "";
   if (tagIso && tagIso < h) return "aktuell";   //  jour passé d'une semaine envoyée
@@ -229,7 +229,7 @@ export function zelleSichtbar(arg) {
  *  reste en lecture seule (elle est déjà confirmée). */
 export function zelleBestaetigbar(arg) {
   const { week, block, d, zellName, waState, heute, streng = nachVersandStrengAn() } = arg;   //  12.11 · « an » : le juge du serveur SANS l'exception du jour passé (20261111430000)
-  const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
+  const gesendet = (waState || {})[wKey(week && week.tag, zellName)]; if (!gesendet && waMaIdGesendet(waState, week, block, d, arg.pi, zellName)) return zellUrteil(arg) !== "unsichtbar";   // M9 B6bis-2 (30.11) : la case jugée par SA maId (même règle que zellUrteil, δ : ce jour-là — son sid — envoyé à cette maId) est confirmable dès qu'elle est visible ; un jour ajouté après l'envoi (sid absent) ne l'est pas (hier : le nom ACTUEL de la case seul — visible par la maId, jamais confirmable)
   if (!gesendet || zellUrteil(arg) === "unsichtbar") return false;
   if (hatKopieInWoche(week, namensSchluessel(zellName))) return !streng || !!kopieVon(((block && block.days) || [])[d], namensSchluessel(zellName));   //  « an » : SA copie sur CETTE case, jour passé ou non
   const montag = berlinTag(week && week.monday);
@@ -238,9 +238,15 @@ export function zelleBestaetigbar(arg) {
   const am = planAm((((block && block.days) || [])[d] || {}).stand);
   return !am || !(amVergleich(am, gesendet) > 0);
 }
-export function weltFuerMa(data, name, waState, heute) {
+export function weltFuerMa(data, name, waState, heute, maId = sitzungsMaId()) {   //  M3 konto-fix 1208 (B4) : + maId (défaut : celle de la session Mitarbeiter)
   if (!data || !Array.isArray(data.weeks) || !name) return data;
   const k = namensSchluessel(name);
+  //  M3 konto-fix 1208 (B4) — HOMONYMES. La case se choisissait au NOM seul : deux
+  //  fiches « même nom » voyaient chacune les Schichten de l'autre. Une case qui
+  //  porte la maId d'une AUTRE fiche (gemeldet → maId, abgerechnet → abMaId) n'est
+  //  plus la sienne. Sans maId (vue empruntée, case sans maId) : le nom, comme hier.
+  const ich = String(maId == null ? "" : maId).trim();
+  const fremd = (z, n) => { if (!ich) return false; const id = String((n === z.gemeldet ? z.maId : z.abMaId) || "").trim(); return !!id && id !== ich; };
   const h = heute || heuteIso();
   const ws = waState || {};
   const nurEigeneKopie = kopieNurEigeneAn();   //  P3 P92 : STANDARD AUS
@@ -258,11 +264,13 @@ export function weltFuerMa(data, name, waState, heute) {
         let pGeaendert = false;
         const perDay = p.perDay.map((z, d) => {
           if (!z) return z;
-          const zellName = [z.gemeldet, z.abgerechnet].find((n) => n && namensSchluessel(n) === k);
+          const namen = [z.gemeldet, z.abgerechnet].filter((n) => n && namensSchluessel(n) === k);
+          const zellName = namen.find((n) => !fremd(z, n));
+          if (!zellName && namen.length) { pGeaendert = true; return {}; }   //  M3 konto-fix 1208 (B4) : la case de l'HOMONYME n'existe pas pour lui
           if (!zellName) return z;
           const u = zellUrteil({ week: w, block: b, d, zellName, waState: ws, heute: h, bi, pi });
           //  07.11 (train 24) : visible ne veut pas dire confirmable.
-          if (u !== "unsichtbar" && !zelleBestaetigbar({ week: w, block: b, d, zellName, waState: ws, heute: h })) nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);
+          if (u !== "unsichtbar" && !zelleBestaetigbar({ week: w, block: b, d, zellName, waState: ws, heute: h, pi })) nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);   // M9 B6bis-2 (30.11) : la ligne `pi` voyage, comme pour zellUrteil (hier : sans pi, la case vue par la maId restait en lecture seule)
           if (u === "aktuell") return z;
           pGeaendert = true;
           if (u === "unsichtbar") return {};   //  sa case n'existe pas (encore) pour lui
@@ -784,8 +792,8 @@ export async function waGesendet({ week, eins, name, stammdaten, waState, setWaS
     return Object.keys(o).length ? { ...b, ...o } : b;
   });
   if (!ok) return false;
-  if (!Object.keys(e).length) return true;
-  return setWaState((p) => ({ ...(p || {}), ...e }));
+  if (!Object.keys(e).length) return true; Object.assign(e, waMaIdEintraege(week, eins, [{ name, maId: (ficheFuer(stammdaten, name, eins) || {}).id }], Object.keys(e), t));   // M9 B6bis (29.11) : + la clé par maId des cases parties (hier : les clés par nom seules)
+  return Promise.resolve(setWaState((p) => ({ ...(p || {}), ...e }))).then((r) => { if (r !== false) pontEnde("D1.einsatzsteuerung.planPerWhatsapp", `${(week && week.tag) || ""}:${name || ""}`, { tag: (week && week.tag) || null }); return r; });   // LOT 58 : le pont (clé vernetzung:pont_1218, AUS : rien)
 }
 /** Ce que la ligne de la personne doit dire en plus : « ohneAkte » (nicht zustellbar),
  *  « inApp » (le wa.me ne peut pas solder une clé partagée — limite m1), ou null. */
@@ -864,9 +872,10 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const maeAn = maeClientAn();   //  D5 (39) : le lot sous mae:client ; AUS = l'envoi du 38
   const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday, ...(maeAn ? { freigabenStand, freigabenLesen } : {}) });
   const abgelehnt = await abgelehntLeser({ week, statusMap }); const entfernt = await entferntGlockenLesen();   // CONF2-3 : AUS → null, rien n'est lu
+  const nachweis = await nachweisSperre({ week, eins: eins || planSendenEinsaetze(week), stammdaten, bestaetigen, toast, akteur: akteurDerSitzung });   // Z1 N3 (13.12, business:nachweis_abgelaufen_sperre_1213, AUS : rien lu, personne bloqué) : une Schicht après l'échéance d'un Nachweis ne part pas sans motif de la GF (nachweisSperre1213.js)
   const { eins: einsaetze, namenVon } = maeAn ? personenKanon(   //  Tour 3 (R2) : un message par personne (maId)
-    (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(zellSicht(e)) && !abgelehnt(e)), stammdaten)
-    : { eins: (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e) && !abgelehnt(e)), namenVon: (n) => [n] };
+    (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(zellSicht(e)) && !abgelehnt(e) && !nachweis.gesperrt(e)), stammdaten)
+    : { eins: (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e) && !abgelehnt(e) && !nachweis.gesperrt(e)), namenVon: (n) => [n] };
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze, entfernt }).zuSenden
     : planEmpfaenger(einsaetze);
@@ -886,7 +895,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   if (!add.length) { toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`, "err"); return false; }
   const r = await rueckmeldung(setMsgs((p) => msgsOhneGleicheWiederholung(p, add)), "state:msgs"); if (!r.ok) return false;   // HYGIÈNE A-a (06.11) : pas deux fois de suite la même Mitteilung au même homme (fin de fichier) ;   // W1-f · 05-K2 : refus → le refus a dit sa phrase ; ni « gesendet », ni waState, ni cloche
   let waOk = true;
-  if (!maeAn) setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); return ws; });   //  D5 : AUS → l'écriture du 38
+  if (!maeAn) setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); Object.assign(ws, waMaIdEintraege(week, einsaetze, add, add.map((a) => wKey(week.tag, a.name)), now)); return ws; });   //  D5 : AUS → l'écriture du 38   // M9 B6bis (29.11) : + la clé par maId des cases parties (hier : les clés par nom seules)
   else {
     //  LAUF 4 · ma-erreichbarkeit · D2 (06.11.2026) — LE VERDICT DE state:wa SE LIT.
     //  Il ne se lisait pas : une heure d'envoi refusée (droit, réseau) laissait
@@ -905,7 +914,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
         return Object.keys(verwaist).length ? { ...b, ...verwaist } : b;
       }), WA_OHNE);
       if (!ro.ok) throw new Error("state:wa_ohne refusée : les clés d'envoi ne s'écrivent pas");
-      const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; schreibbar.forEach((k) => { ws[k] = now; }); return ws; });   //  M3 : la semaine s'ouvre aussi sous le nom de la fiche
+      const waZusage = setWaState((p) => { const ws = { ...(p || {}) }; schreibbar.forEach((k) => { ws[k] = now; }); Object.assign(ws, waMaIdEintraege(week, einsaetze, add, schreibbar, now)); return ws; });   //  M3 : la semaine s'ouvre aussi sous le nom de la fiche   // M9 B6bis (29.11) : + la clé par maId des cases parties (hier : les clés par nom seules)
       const rw = await rueckmeldung(waZusage, "state:wa");
       waOk = !!(rw && rw.ok);
     } catch (e) { console.warn("[plan] state:wa", e); waOk = false; }
@@ -928,7 +937,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  la Mitteilung (`add`). Avant, en « nurNeue », elle sonnait chez chaque
   //  homme planifié — celui qui avait déjà son plan était redérangé.
   const empfangen = new Set(add.map((a) => a.maId)); const idNachName = new Map(add.map((a) => [namensSchluessel(a.name), a.maId]));   //  11.11 (audit F1) : la case SANS identifiant (import Excel, semaine ancienne) retombe sur le nom, comme la Mitteilung — sa cloche se taisait
-  const avise = zuweisungAvise(einsaetze.filter((e) => e && (e.maId ? empfangen.has(e.maId) : idNachName.has(namensSchluessel(e.name)))).map((e) => (e.maId ? e : { ...e, maId: idNachName.get(namensSchluessel(e.name)) })), { wi });
+  const nochZuBestaetigen = await aviseNurOffenLeser({ week, statusMap }); const avise = zuweisungAvise(einsaetze.filter((e) => e && (e.maId ? empfangen.has(e.maId) : idNachName.has(namensSchluessel(e.name))) && nochZuBestaetigen(e)).map((e) => (e.maId ? e : { ...e, maId: idNachName.get(namensSchluessel(e.name)) })), { wi });   //  audit BEST 28.11 (einsatzsteuerung:avis_nur_offen_1128, AUS : toujours vrai, rien lu) : une Schicht déjà « bestätigt » ne repart pas dans la cloche « bitte bestätigen » (aviseNurOffen.js)
   //  06.11.2026 · notif-bout-en-bout A3 (Audit C.aud-notif) : une cloche qui
   //  n'a pas pu partir ne se tait plus dans la console — l'écran le dit, avec
   //  les noms. La Mitteilung reste envoyée (elle est posée) ; seule la cloche
@@ -939,7 +948,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
       try { await melde(avis); } catch (e) { verloren.push(avis); console.warn("[plan] zuweisung", e); }
     }
   } else if (avise.length) {
-    try { await meldeAlle(avise); } catch (e) { verloren.push(...avise); console.warn("[plan] zuweisung", e); }
+    try { await meldeAlle(avise); } catch (e) { verloren.push(...avise); console.warn("[plan] zuweisung", e); }   void alteAviseZurueckziehen({ weekTag: week.tag, avise: avise.filter((a) => !verloren.includes(a)) }).catch(() => {});   // M10-B1 (04.12, einsatzsteuerung:avis_eine_pro_woche_1204, AUS : rien lu) : une seule cloche « bitte bestätigen » par homme et par semaine
   }
   if (verloren.length) {
     const an = new Set(verloren.map((v) => String((v && v.an) || "")));
@@ -1019,3 +1028,79 @@ export function msgsOhneGleicheWiederholung(alt, add) {
  *  (state:wa refusé). Vidée par le prochain envoi réussi de la semaine. */
 const UNVOLLSTAENDIG = new Map();
 export const versandUnvollstaendig = (weekTag) => [...(UNVOLLSTAENDIG.get(String(weekTag || "")) || [])];   /** HF10 (17.11) : la plus récente heure d'envoi de la semaine dans state:wa (clés « <tag>_<nom> »), ou null — la ligne « Plan senden » la dit, pour qu'on ne croie plus avoir envoyé quand rien n'est parti. Banc : src/__tests__/hf10/hf10-plan-senden-letzter-versand.test.js */ export function letzterVersand(week, waState) { const tag = week && week.tag; if (!tag || !waState || typeof waState !== "object") return null; const praefix = `${tag}_`; let best = null; for (const k of Object.keys(waState)) { if (!k.startsWith(praefix)) continue; const t = waState[k]; if (typeof t !== "string" || Number.isNaN(Date.parse(t))) continue; if (!best || Date.parse(t) > Date.parse(best)) best = t; } return best; } /** « Mo., 16.11., 21:59 », à l'horloge de Berlin ; "" si l'heure manque. */ export function versandWort(iso) { if (!iso || Number.isNaN(Date.parse(iso))) return ""; const d = new Date(iso); const teil = (o) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", ...o }).format(d); return `${teil({ weekday: "short" }).replace(/\.$/, "")}., ${teil({ day: "2-digit", month: "2-digit" }).replace(/\.$/, "")}., ${teil({ hour: "2-digit", minute: "2-digit" })}`; }
+
+// ============================================================
+//  M9 B6bis (29.11.2026) — LA CLÉ state:wa PAR maId, EN PLUS DES CLÉS PAR NOM.
+//  Une semaine envoyée sous une graphie de la case, puis réécrite sous une autre
+//  avant la fin, perdait sa clé « <tag>_<nom> » : vidée au serveur (B6) et à
+//  l'écran (zellUrteil). L'envoi écrit donc AUSSI « <tag>#<maId> » pour chaque
+//  maId destinataire que porte une case partie dans son texte (clé par nom
+//  écrite) ; la valeur dit l'heure et les jours partis : { am, s: [sid du jour] }.
+//  Forme sans collision : le tag ne porte ni « _ » ni « # », une clé par nom
+//  porte « _ » juste après le tag ; aucun lecteur par nom (préfixe « <tag>_ »,
+//  premier ou dernier « _ ») ne la lit. Sans maId sur la case : rien de nouveau.
+//  Les clés par nom restent écrites exactement comme avant.
+// ============================================================
+export const waMaIdKey = (tag, maId) => `${tag}#${String(maId == null ? "" : maId).trim()}`;
+/** Les clés par maId qui accompagnent les clés par nom `geschrieben` : pour chaque
+ *  destinataire { name, maId }, les jours (sid) de SES cases (même maId, dans son
+ *  texte : gleicherName) dont la clé par nom est écrite. */
+export function waMaIdEintraege(week, eins, empfaenger, geschrieben, am) {
+  const tag = week && week.tag; const out = {};
+  if (!tag || !am) return out;
+  const keys = new Set(geschrieben || []);
+  for (const a of empfaenger || []) {
+    const id = String((a && a.maId) || "").trim();
+    if (!id || !a.name) continue;
+    const s = [];
+    for (const e of eins || []) {
+      if (!e || String(e.maId || "").trim() !== id || !gleicherName(e.name, a.name)) continue;
+      if (!keys.has(wKey(tag, e.zellName || e.name))) continue;
+      const D = ((((week.blocks || [])[e.block]) || {}).days || [])[e.tag];
+      if (D && D.sid && !s.includes(D.sid)) s.push(D.sid);
+    }
+    if (s.length) out[waMaIdKey(tag, id)] = { am, s };
+  }
+  return out;
+}
+/** L'heure d'envoi de CETTE case par sa maId (la maId du champ qui porte `zellName`),
+ *  ou null : la clé « <tag>#<maId> » existe et le jour (sid) y est. Sans `pi`, sans
+ *  maId, sans sid : null (le nom seul juge, comme hier). */
+export function waMaIdGesendet(waState, week, block, d, pi, zellName) {
+  if (pi == null || !block || !week || !week.tag) return null;
+  const z = ((((block.pers || [])[pi]) || {}).perDay || [])[d];
+  if (!z) return null;
+  const id = String((gleicherName(z.gemeldet, zellName) ? z.maId : gleicherName(z.abgerechnet, zellName) ? z.abMaId : "") || "").trim();
+  if (!id) return null;
+  const v = (waState || {})[waMaIdKey(week.tag, id)];
+  const D = (block.days || [])[d];
+  if (!v || typeof v !== "object" || !Array.isArray(v.s) || !D || !D.sid || !v.s.includes(D.sid)) return null;
+  return typeof v.am === "string" && v.am ? v.am : null;
+}
+
+// ============================================================
+//  M9 B6bis-2 (30.11.2026) — LA CONFIRMATION SUIT LA VISIBILITÉ PAR maId.
+//  zellUrteil (δ) montre la case envoyée à SA maId ; zelleBestaetigbar, schichtFreigegeben
+//  et glockeFuerMaGesendet la jugent désormais de même. Au grain de la SEMAINE (porte du
+//  plan, cloche) : une clé « <tag>#<maId> » qui porte au moins un jour. Au grain de la CASE
+//  (zelleBestaetigbar) : waMaIdGesendet, sid compris.
+// ============================================================
+/** L'heure d'envoi de la semaine `tag` à `maId` (« <tag>#<maId> » → { am, s: [≥ 1 sid] }), ou null. */
+export function waMaIdWoche(waState, tag, maId) {
+  const id = String(maId == null ? "" : maId).trim();
+  if (!tag || !id) return null;
+  const v = (waState || {})[waMaIdKey(tag, id)];
+  return v && typeof v === "object" && Array.isArray(v.s) && v.s.length && typeof v.am === "string" && v.am ? v.am : null;
+}
+/** La maId de la session quand c'est un Mitarbeiter (sa part de state:wa ne porte que SES clés « # ») ; sinon null. */
+function sitzungsMaId() {
+  const a = akteurDerSitzung();
+  return a && a.drole === "mitarbeiter" && a.maId ? String(a.maId) : null;
+}
+/** L'envoi individuel (App.jsx:13024, wa.me sous mae:client AUS) : les clés « <tag>#<maId> » qui
+ *  accompagnent la clé par nom `curKey` — la maId du destinataire comme waGesendet (ficheFuer). */
+export function waMaIdEinzeln(week, eins, name, stammdaten, curKey, am) {
+  return waMaIdEintraege(week, eins, [{ name, maId: (ficheFuer(stammdaten, name, eins) || {}).id }], [curKey], am);
+}
+import { verlaufAkteur as akteurDerSitzung } from "../../lib/akteurKarte.js";   // M9 B6bis-2 (30.11) : l'acteur sans le journal (aucun import en retour)
+import { nachweisSperre } from "./nachweisSperre1213.js";   // Z1 N3 (13.12) : business:nachweis_abgelaufen_sperre_1213 — import en bas (aucune ligne décalée)

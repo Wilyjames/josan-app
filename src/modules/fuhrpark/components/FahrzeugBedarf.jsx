@@ -6,9 +6,9 @@
 //  affecte : `fp.zuordnenPeriode` (le chemin existant : droit, collision, clef).
 //  Lecture seule : rien n'est écrit, les propositions restent lisibles.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { tt } from "../../../i18n.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, ortSchluessel, BEDARF_MOTIVE } from "../planBedarf.js";
 import { kfGeldMaske } from "../kfGeld.js";
@@ -35,7 +35,7 @@ function OrtZelle({ ort, r }) {
   if (!r) return <span data-quelle="">{ort.baustelle} <span className="hint">…</span></span>;
   return (<span data-quelle={r.quelle}>
     {ort.baustelle}{r.adresse ? ` · ${r.adresse}` : ""} <span className={`kf-chip ${r.quelle === ORT_QUELLE.GESCHAETZT ? "orange" : "grau"}`}>{tt(QUELLE_TEXT[r.quelle] || r.quelle)}</span>
-    {r.lien ? <> <a href={r.lien} target="_blank" rel="noopener noreferrer">🗺 {tt("Karte")}</a></> : null}
+    {r.lien ? <> <a href={r.lien} target="_blank" rel="noopener noreferrer">{fzI("🗺")}{tt("Karte")}</a></> : null}
     {!r.adresse && r.grund ? <> <span className="hint" data-grund={r.grund}>{tt("Adresse nicht gefunden")}</span></> : null}
   </span>);
 }
@@ -74,7 +74,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
     try {
       await fp.zuordnenPeriode({ fahrzeugId: v.fahrzeugId, mitarbeiterId: b.maId, mitarbeiterName: b.name, von: b.von, bis: b.bis, akteur, ...(kl.grund ? { grund: kl.grund } : {}), clientRequestId: ruf.current.get(k) });
       ruf.current.delete(k);
-      toast && toast(`✓ ${v.kennzeichen} → ${b.name} (${zeitraum(b)})`);
+      toast && toast(fz4Toast("✓", `${v.kennzeichen} → ${b.name} (${zeitraum(b)})`));
     } catch (e) {
       toast && toast(tt((e && e.message) || "Zuordnung fehlgeschlagen"), "err");
     } finally { setBusy(""); }
@@ -124,7 +124,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
                           <td data-label={tt("Baustelle")}>{(b.orte || []).length ? b.orte.map((o) => <div key={ortSchluessel(o)}><OrtZelle ort={o} r={aufgeloest[ortSchluessel(o)]} /></div>) : "—"}</td>
                           <td data-label={tt("Zeitraum")}>{zeitraum(b)}{b.plaetzeNoetig > 1 ? ` · ${b.plaetzeNoetig} ${tt("Plätze")}` : ""}</td>
                           <td data-label={tt("Fahrzeug")}>{b.kennzeichen || "—"}</td>
-                          <td data-label={tt("Führerschein")}>{fsGesperrt(b) ? <span className="kf-chip rot">⛔ {tt("fehlt / ungültig")}</span> : <span className="kf-chip gruen">✓</span>}</td>
+                          <td data-label={tt("Führerschein")}>{fsGesperrt(b) ? <span className="kf-chip rot">{fzI("⛔")}{tt("fehlt / ungültig")}</span> : <span className="kf-chip gruen">{fzI("✓", { allein: true })}</span>}</td>
                           <td data-label={tt("Status")}>{b.status === "gedeckt" ? <span className="kf-chip gruen">{tt("gedeckt")}</span>
                             : <span className="kf-chip orange">{b.motive.map((x) => tt(BEDARF_MOTIVE[x])).join(" · ")}</span>}</td>
                           <td data-label={tt("Vorschlag")}>
@@ -166,14 +166,14 @@ function WochenRueckblick({ wochen, bedarf, data, fp, mitarbeiter, drole = "" })
         <div className="sec-b">
           <div className="kf-lt-betraege">
             <div className={`kf-lt-b${r.bedarf.offen ? "" : " frei"}`}><span className="lbl" style={{ margin: 0 }}>{tt("Bedarf")}</span><b>{r.bedarf.gedeckt}/{r.bedarf.gesamt} {tt("gedeckt")}{r.bedarf.offen ? ` · ${r.bedarf.offen} ${tt("offen")}` : ""}</b></div>
-            {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kilometer")}</span><b>{String(r.km).replace(".", ",")} km</b></div>}
-            {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kraftstoff")}</span><b>{geld(r.kosten.kraftstoff)}</b></div>}
+            {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kilometer")}</span><b>{keinFalschesGruenAn() && lt && lt.gelesen === false ? (lt.laedt ? "…" : tt("nicht gelesen")) : <>{String(r.km).replace(".", ",")} km</>}</b></div>}
+            {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kraftstoff")}</span><b>{keinFalschesGruenAn() && lt && lt.gelesen === false ? (lt.laedt ? "…" : tt("nicht gelesen")) : geld(r.kosten.kraftstoff)}</b></div>}
             {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kfz-Kosten")}</span><b>{euro(r.kosten.kfz)}</b></div>}
             <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Freie Fahrzeuge")}</span><b>{r.frei.length}</b></div>
           </div>
           {i === 0 && r.fahrzeugeGenutzt.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-fahrzeuge">{tt("Genutzt")}: {r.fahrzeugeGenutzt.map((f) => `${f.kennzeichen} (${f.fahrten} · ${String(f.km).replace(".", ",")} km)`).join(" · ")}</div>}
-          {r.tuevFaellig.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-tuev">⚠ {tt("TÜV")}: {r.tuevFaellig.map((t) => `${t.kennzeichen} ${t.abgelaufen ? tt("abgelaufen") : ""} ${datum(t.tuevBis)}`.replace(/\s+/g, " ")).join(" · ")}</div>}
-          {r.fsFaellig.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-fs">⚠ {tt("Führerschein")}: {r.fsFaellig.map((f) => `${f.name} (${tt(f.label)})`).join(" · ")}</div>}
+          {r.tuevFaellig.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-tuev">{fzI("⚠")}{tt("TÜV")}: {r.tuevFaellig.map((t) => `${t.kennzeichen} ${t.abgelaufen ? tt("abgelaufen") : ""} ${datum(t.tuevBis)}`.replace(/\s+/g, " ")).join(" · ")}</div>}
+          {r.fsFaellig.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-fs">{fzI("⚠")}{tt("Führerschein")}: {r.fsFaellig.map((f) => `${f.name} (${tt(f.label)})`).join(" · ")}</div>}
           {r.frei.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-frei">{tt("Frei")}: {r.frei.map((f) => `${f.kennzeichen} (${f.sitze})`).join(" · ")}</div>}
         </div>
       </section>

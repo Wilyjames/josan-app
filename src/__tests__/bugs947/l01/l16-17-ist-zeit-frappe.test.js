@@ -40,7 +40,10 @@ import { quelle } from "../../_quelle.js";   // T36 MaPlan (train 36) : App.jsx 
 const APP = quelle();
 
 describe("n°17 — ce qui est tape est ce qui part", () => {
-  const i = APP.indexOf("{istOpen[e.id]&&(()=>{");
+  // M13, 04.12 : depuis 1925774811 (M3, 30.11, Istzeit Lohn → MA), le formulaire ne s'ouvre plus sur une Ist
+  // déjà « geprüft » : l'ancre admet EXACTEMENT cette garde (`!(lage&&lage.geprueft)&&`), rien d'autre ; le corps
+  // épinglé ci-dessous est inchangé, mot pour mot.
+  const i = APP.search(/\{istOpen\[e\.id\]&&(?:!\(lage&&lage\.geprueft\)&&)?\(\(\)=>\{/);
   const corps = APP.slice(i, APP.indexOf("{geplanteSchicht(e)&&<button className=\"btn-problem\"", i));
 
   it("MaPlan garde la frappe hors du rendu", () => {

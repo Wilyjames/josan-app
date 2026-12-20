@@ -35,6 +35,8 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { monthKey, monthLabel, dayDate, isoDay, revDate, weekTagFor, isoWeek } from "../dates.js";
+// Les nuits (dont celle de 25 heures) sont celles de Berlin, posées à l'heure LOCALE. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const APP_SRC = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const WOCHE_SRC = readFileSync(new URL("../woche.js", import.meta.url), "utf8");

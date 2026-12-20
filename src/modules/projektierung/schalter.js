@@ -170,6 +170,18 @@ export function neueFassungAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_NEUE_FASSUNG) === true; } catch { return false; }
 }
 
+/**
+ * VAGUE 3 · F3 (C19, 30.11.2026) — la cloche « wartet auf die Planprüfung » à la PERSONNE nommée.
+ * Éteinte (clé absente) : rien ne se choisit, la cloche va aux profils comme avant.
+ * Allumée ("an") : à la remise au contrôle, le Planer peut nommer le compte qui contrôle (dispo_team_konten) ;
+ * la cloche va alors à `konto:<id>` seul. Sans nom : les profils, comme avant.
+ * Fiche : docs/schalter/projektierung-pruefer-person-glocke-1130.md.
+ */
+export const SCHALTER_PRUEFER_PERSON = "projektierung:pruefer_person_glocke_1130";
+export function prueferPersonAn() {
+  try { return schalterAn(SCHALTER_PRUEFER_PERSON) === true; } catch { return false; }
+}
+
 /** Qui voit le module allumé : les profils qui écrivent le Wochenplan, selon
  *  le droit en vigueur (le standard de la maison ou sa surcharge des
  *  Stammdaten), et eux seuls. */

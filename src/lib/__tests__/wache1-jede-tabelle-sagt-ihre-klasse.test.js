@@ -55,6 +55,76 @@ import { migrationsBild } from "./_katalog-aus-den-migrationen.mjs";
 const bild = migrationsBild();
 const KLASSEN_ERLAUBT = ["referenz", "betrieb", "gemischt", "system"];
 
+/** 29.11.2026 (M3, bus ek9d) — LES TABLES DONT LA CLASSE VIENT D UNE MIGRATION ULTÉRIEURE, NOMMÉES UNE À UNE, avec le
+ *  fichier qui la pose. La règle reste « dans la migration qui la crée » ; une table ne vient ici que si sa migration de
+ *  création était déjà POSÉE quand le trou s est vu (une migration posée ne se modifie pas). Aucune exception générale :
+ *  une classe tardive d une table absente de cette liste rougit, une ligne de cette liste qui ne correspond plus aussi.
+ *  · historiques (déjà classées ainsi avant ce jour, relevé du dépôt du 29.11) : */
+const SPAETER_KLASSIERT = Object.freeze({
+  divergenz_marken: "20260912340000_k4c_die_zwei_neuen_tische_bekommen_ihre_klasse.sql",
+  sicherung_tabellen: "20260912340000_k4c_die_zwei_neuen_tische_bekommen_ihre_klasse.sql",
+  app_state_eigen_spec: "20261029180600_r35_ma_nur_eigene_zeilen.sql",
+  monatsabschluss_kv_eintraege: "20261031091100_ext_f1_monatsabschluss_klasse_betrieb.sql",
+  app_state_c15_schalter: "20261101566000_r3638_dokumente_ma_lesen.sql",
+  kv_zeilen_domaenen: "20261031536360_r3636e_kv_zeilen_klassen.sql",
+  kv_zeilen: "20261031536360_r3636e_kv_zeilen_klassen.sql",
+  kv_zeilen_fremd: "20261031537100_r3637r_kv_zeilen_fremd_klasse.sql",
+  kv_zeilen_waechter: "20261102170000_hotfix_kv_zeilen_waechter_klasse.sql",
+  datencenter_zurueckstellungen: "20261107130000_datencenter_zurueckstellungen_klasse.sql",
+  dispo_gruppe_nachrichten: "20261107140000_dispoteam_gruppe_klassen.sql",
+  dispo_gruppe_vermerke: "20261107140000_dispoteam_gruppe_klassen.sql",
+  dispo_gruppe_reaktionen: "20261107140000_dispoteam_gruppe_klassen.sql",
+  dispo_gruppe_stumm: "20261107140000_dispoteam_gruppe_klassen.sql",
+  team_einreichen_ziel: "20261108221000_wache1_team_klassen.sql",
+  team_bauleitung_rollen: "20261108221000_wache1_team_klassen.sql",
+  team_eingaenge: "20261108221000_wache1_team_klassen.sql",
+  team_alle_nachrichten: "20261108221000_wache1_team_klassen.sql",
+  team_alle_gelesen: "20261108221000_wache1_team_klassen.sql",
+  team_anforderung: "20261108221000_wache1_team_klassen.sql",
+  team_anforderung_empfaenger: "20261108221000_wache1_team_klassen.sql",
+  team_anforderung_verlauf: "20261108221000_wache1_team_klassen.sql",
+  dispo_gruppe_profil: "20261109100100_komm12_dispo_gruppe_klassen.sql",
+  dispo_gruppe_profil_verlauf: "20261109100100_komm12_dispo_gruppe_klassen.sql",
+  audit_kette: "20261113432340_t38r16_klassen_system_und_reprise.sql",
+  pruefer_zugang: "20261113432340_t38r16_klassen_system_und_reprise.sql",
+  // · 29.11 (M3 ek9d) : créées par 20261127140000 et 20261128180000, posées ; classées par une migration NEUVE
+  kraftstoff_beleg_stellvertretend: "20261129901600_kraftstoff_beleg_klassen.sql",
+  kraftstoff_beleg_ablehnung: "20261129901600_kraftstoff_beleg_klassen.sql",
+  // · 03.12 (M13) : créées par 20261202000480 (posée, sans classe → werksreset_tabellen 23514) ; classées par une migration NEUVE
+  netz_schutz_klassen: "20261203004130_netz_schutz_klassen_klasse.sql",
+  netz_schutz_klassen_verlauf: "20261203004130_netz_schutz_klassen_klasse.sql",
+  // · 10.12 (rot-e) : créées par 20261207210500 / 20261208020500 / 20261208021000 (posées, sans classe → werksreset 23514) ; classées par une migration NEUVE
+  netz_schritt_teile_erledigt: "20261210100000_klassen_nachtrag_1207_1208.sql",
+  netz_vorgang_eindeutig_journal: "20261210100000_klassen_nachtrag_1207_1208.sql",
+  netz_frist_mindest_journal: "20261210100000_klassen_nachtrag_1207_1208.sql",
+  // · 13.12 (rouge-t4) : créées par 20261213030000 / 050000 / 060000 / 090000 (posées, sans classe → werksreset 23514) ; classées par une migration NEUVE
+  zwilling_katalog: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_vertretung: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_anker: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_katalog_verlauf: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_fakten: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_fakt_klingel: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_soll: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_soll_verlauf: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_frist: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_regler_soll: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_autonomie: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_autonomie_messung: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_szenario: "20261213114400_zwilling_klassen_nachtrag.sql",
+  zwilling_regler_verlauf: "20261213114400_zwilling_klassen_nachtrag.sql",
+  // N5 (13.12) : les trois tables du Zwilling créées après 114400 (120000 fix 4, 140000 fix 2) — ces migrations sont
+  // posées ; une migration posée ne se réécrit pas, d'où la migration neuve 500610.
+  zwilling_autonomie_beleg: "20261213500610_n5_zwilling_klassen_rest.sql",
+  zwilling_eine_hand_spur: "20261213500610_n5_zwilling_klassen_rest.sql",
+  zwilling_kette_woche: "20261213500610_n5_zwilling_klassen_rest.sql",
+  // Z1 (13.12) : les deux tables des Träger (121300, HOTFIX 2) sont nées sans classe ; 121300 est posée en staging,
+  // donc migration neuve 121310 (contrôle B4 de la pose).
+  zwilling_profil_traeger: "20261213121310_zwilling_traeger_klassen_nachtrag.sql",
+  zwilling_profil_traeger_verlauf: "20261213121310_zwilling_traeger_klassen_nachtrag.sql", jumeau_katalog_1216: "20261217200600_tabellen_klassen_1217.sql", signale_v2_plan: "20261217200600_tabellen_klassen_1217.sql", signale_v2_cron_fusion: "20261217200600_tabellen_klassen_1217.sql", signale_v2_cron_takt: "20261217200600_tabellen_klassen_1217.sql", signale_v2_cron_vorher: "20261217200600_tabellen_klassen_1217.sql", zwilling_schutz_regler: "20261217201300_tabellen_klassen_vernetzung.sql", zwilling_ablauf_kette: "20261217201300_tabellen_klassen_vernetzung.sql", zwilling_ablauf_stufe: "20261217201300_tabellen_klassen_vernetzung.sql", zwilling_auftraege: "20261217201300_tabellen_klassen_vernetzung.sql", zwilling_ablauf_domaene: "20261217201300_tabellen_klassen_vernetzung.sql", vernetzung_folgen: "20261217201300_tabellen_klassen_vernetzung.sql", vernetzung_ereignis: "20261217201300_tabellen_klassen_vernetzung.sql", vernetzung_kettenende: "20261217201300_tabellen_klassen_vernetzung.sql",   // C24b (17.12) : tables nées sans classe, classées par les migrations neuves 200600 et 201300 (posées en prod, non réécrites)
+  v2_signal_marken: "20261218531000_v2_klassen_nachtrag.sql",
+  zwilling_melde_puls: "20261218531000_v2_klassen_nachtrag.sql",   // KLASSEN-NACHTRAG (18.12) : tables de 170000 et 200000 nées sans classe, posées en prod à 21:59 (non réécrites)
+});
+
 /** Les tables nées après la photographie de masse : celles dont la classe ne
  *  peut venir que d une décision écrite, jamais d un ramassage automatique. */
 const nachDerPhoto = () => [...bild.tabellen]
@@ -85,6 +155,17 @@ describe("garde ① · toute table neuve porte sa classe", () => {
       + "La sortie d usine les nommera dans son refus, et elle aura raison : on ne devine pas si une table se vide "
       + "ou se garde. Ajoute leur ligne dans la migration QUI LES CRÉE, avec le motif, et jamais dans une migration "
       + `d après. Fautives : ${JSON.stringify(ohne)}`).toEqual([]);
+  });
+
+  it("une classe posée APRÈS la migration qui crée la table est nommée dans SPAETER_KLASSIERT, avec son fichier", () => {
+    const spaet = nachDerPhoto().filter(({ tabelle, datei }) => bild.klassen.has(tabelle) && bild.klassen.get(tabelle).datei !== datei)
+      .map(({ tabelle }) => ({ tabelle, klasse_in: bild.klassen.get(tabelle).datei }));
+    const ungenannt = spaet.filter(({ tabelle, klasse_in }) => SPAETER_KLASSIERT[tabelle] !== klasse_in);
+    expect(ungenannt, "La classe de ces tables vient d une migration d après leur création, et elles ne sont pas nommées "
+      + "dans SPAETER_KLASSIERT (ou pas avec ce fichier). Pose la ligne dans la migration QUI CRÉE la table ; si celle-ci "
+      + `est déjà posée, nomme la table ici avec la migration neuve qui la classe. ${JSON.stringify(ungenannt)}`).toEqual([]);
+    const veraltet = Object.keys(SPAETER_KLASSIERT).filter((t) => !spaet.some((x) => x.tabelle === t));
+    expect(veraltet, `Ces lignes de SPAETER_KLASSIERT ne correspondent plus au dépôt : ${JSON.stringify(veraltet)}`).toEqual([]);
   });
 
   it("chaque classe posée nomme une table que les migrations créent vraiment", () => {

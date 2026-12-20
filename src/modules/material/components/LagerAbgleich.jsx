@@ -29,7 +29,7 @@ import { matNormalisieren } from "../../../lib/atws.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { materialEngpass, artikelStand } from "../logic.js";
 import { lagerUebersicht, mengeMitEinheit } from "../lagerBedarf.js";
-import { namenVereinheitlichen } from "../materialName.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
+import { namenVereinheitlichen } from "../materialName.js"; import { anzeigeTag } from "../../../lib/dates.js"; import { ZuordnenKnopf, ZuordnungenListe } from "./LagerZuordnen.jsx"; import { lagerZuordnenAn, zuordnungenListe } from "../../../lib/hotfixLagerZuordnen1215.js";   // n°211 ; hotfix:lager_zuordnen_1215 (AUS) : LagerZuordnen.jsx
 
 const datumKurz = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 
@@ -43,7 +43,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
   const sicht = useMemo(() => lagerUebersicht(verteilt, { stand: (a) => artikelStand(a, bewegungen) }),
     [verteilt, bewegungen]);
   const namen = useMemo(() => namenVereinheitlichen(weeks || [], inventar), [weeks, inventar]);
-  const [busy, setBusy] = useState("");
+  const [busy, setBusy] = useState(""); const zuAn = lagerZuordnenAn(); const zuGesetzt = zuAn ? zuordnungenListe(inventar).length > 0 : false;   // hotfix:lager_zuordnen_1215
 
   const vereinheitlichen = async (g) => {
     if (!kannSchreiben || busy || typeof updateWeek !== "function") return;
@@ -149,22 +149,22 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
         </div>
       </section>
 
-      {sicht.ohneArtikel.length > 0 && (
+      {(sicht.ohneArtikel.length > 0 || zuGesetzt) && (
         <section className="sec" data-anker="mat.abgleich.ohne-artikel">
           <div className="sec-h"><span className="sec-n">{secIkone("❓")}</span>
             <span className="sec-t">{tt("NICHT IM LAGERBESTAND")}</span>
             <span className="sec-act fns">{sicht.ohneArtikel.length}</span></div>
           <div className="sec-b">
-            <div className="hint">{tt("Diese Namen aus der Planung passen zu keinem Artikel, oder zu mehreren. Der Lagerbestand rechnet sie nicht.")}</div>
+            <div className="hint">{tt("Diese Namen aus der Planung passen zu keinem Artikel, oder zu mehreren. Der Lagerbestand rechnet sie nicht.")}</div>{zuAn && kannSchreiben && <div className="fns" style={{ marginTop: ".25rem" }}>{tt("Mit „Zuordnen“ sagst du, zu welchem Artikel im Lager ein Name aus der Planung gehört. Danach zählt er im Lagerbestand.")}</div>}
             <div className="kf-liste" style={{ marginTop: 10 }}>
               {sicht.ohneArtikel.map((p, i) => (
                 <div key={i} className="kf-item orange">
                   <div className="kf-item-h"><b className="kf-item-t">{p.planNamen.join(" / ")}</b><span className="grow" />
                     <span className="kf-chip grau">{mengeMitEinheit(p.benoetigt, p.einheit)}</span></div>
-                  <div className="fns">🚧 {p.baustelle}{p.kandidaten.length > 1 ? ` · ${tt("Welcher Artikel?")} ${p.kandidaten.join(" / ")}` : ""}</div>
+                  {((fns) => (zuAn ? <ZuordnenKnopf p={p} inventar={inventar} kannSchreiben={kannSchreiben} toast={toast}>{fns}</ZuordnenKnopf> : fns))(<div className="fns">🚧 {p.baustelle}{p.kandidaten.length > 1 ? ` · ${tt("Welcher Artikel?")} ${p.kandidaten.join(" / ")}` : ""}</div>)}
                 </div>
               ))}
-            </div>
+            </div>{zuAn && <ZuordnungenListe inventar={inventar} zeilen={sicht.zeilen} kannSchreiben={kannSchreiben} toast={toast} />}
           </div>
         </section>
       )}

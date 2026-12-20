@@ -116,8 +116,9 @@ const zeitraum = (z) => (z.gueltigVon && z.gueltigBis ? `${z.gueltigVon.datum} �
  * @param {function} p.onDuplizieren   (zeile) — le dossier devient le modèle du prochain plan lu
  * @param {function} p.onNeuAufbauen   () — refaire l'index depuis les dossiers rangés
  * @param {boolean}  [p.nurLesen]      ni supprimer, ni dupliquer, ni refaire
+ * @param {boolean}  [p.nichtGelesen]  la liste n'a pas pu être lue (audit modA 08.12) : le vide n'est pas « aucune »
  */
-export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, onDuplizieren, onNeuAufbauen, nurLesen }) {
+export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, onDuplizieren, onNeuAufbauen, nurLesen, nichtGelesen = false }) {
   const bezuege = useMemo(() => planBezuege(zeilen), [zeilen]);
   const [suche, setSuche] = useState("");
   const [zustand, setZustand] = useState("alle");
@@ -131,7 +132,8 @@ export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, o
         {!nurLesen && onNeuAufbauen && <div className="sec-act no-print">
           <button className="btn-ghost sm" data-anker="projektierung-liste-neu-aufbauen" title={tt("Die Liste wird aus den gespeicherten Dossiers neu erstellt.")} onClick={() => onNeuAufbauen()}>{tt("Liste neu aufbauen")}</button></div>}</div>
       <div className="sec-b">
-        {!sicht.gesamt && <div className="hint" data-anker="projektierung-liste-leer">{tt("Noch keine Projektierung gespeichert.")}</div>}
+        {nichtGelesen && <div className="hint rot" role="alert" data-anker="projektierung-liste-nicht-gelesen">{tt("Die gespeicherten Projektierungen konnten gerade nicht gelesen werden. Die Liste ist nicht vollständig.")}</div>}
+        {!sicht.gesamt && !nichtGelesen && <div className="hint" data-anker="projektierung-liste-leer">{tt("Noch keine Projektierung gespeichert.")}</div>}
         {sicht.gesamt > 0 && <>
           <div className="fgrid no-print">
             <label>{tt("Suche nach Nummer, Betriebsstelle oder Strecke")}

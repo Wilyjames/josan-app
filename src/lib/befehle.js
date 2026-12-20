@@ -28,7 +28,7 @@
 //     n'annule pas une Schicht déjà enregistrée. Ce qui rate est signalé
 //     dans le retour (`fehlerNachher`), jamais avalé.
 // ============================================================
-import { rechteDienst, verlaufDienst, meldungsDienst, invalidierungsDienst } from "./dienste.js"; import { ablehnungProtokollieren } from "../modules/verlauf/ablehnungProtokoll.js";   // D5 (39) : le refus se journalise, sous mae:client
+import { rechteDienst, verlaufDienst, meldungsDienst, invalidierungsDienst } from "./dienste.js"; import { ablehnungProtokollieren } from "../modules/verlauf/ablehnungProtokoll.js"; import { pontGemeldet } from "./vernetzung/pontHoerer.js";   // D5 (39) : le refus se journalise, sous mae:client
 
 /** Les sept étapes, dans l'ordre. Le tableau EST le contrat. */
 export const SCHRITTE = ["rechte", "pruefen", "schreiben", "auswirkungen",
@@ -110,7 +110,7 @@ export function befehlDefinieren(name, def) {
     if (pruefFehler) { await ablehnungProtokollieren(d, ctx, "pruefen", pruefFehler, verlaufDienst); throw new BefehlFehler(name, "pruefen", pruefFehler); }
 
     // ③ ÉCRITURE — la seule étape autorisée à toucher un magasin
-    let ergebnis; try { ergebnis = await wert(d.schreiben, ctx); } catch (e) { await ablehnungProtokollieren(d, ctx, "schreiben", String((e && e.message) || e), verlaufDienst); throw e; }   // D6 : un refus du magasin ou du serveur est un refus du geste
+    let ergebnis; try { ergebnis = await wert(d.schreiben, ctx); } catch (e) { await ablehnungProtokollieren(d, ctx, "schreiben", String((e && e.message) || e), verlaufDienst); throw e; } pontGemeldet("befehl", name, ctx, ergebnis);   // LOT 58 : le pont (clé vernetzung:pont_1218, AUS : rien) · D6 : un refus du magasin ou du serveur est un refus du geste
 
     // ④ IMPACTS — ce que l'acte touche, CALCULÉ ici et rendu à l'appelant.
     //    Un impact deviné plus tard par un écran est un second calcul.

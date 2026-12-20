@@ -34,6 +34,7 @@
 // ============================================================
 import { aufSchreiben } from "../../lib/storage.js";
 import { domaenenFuerSchluessel } from "./domaenen.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 
 // 28.10.2026 · R3.5.5 · Audit P20 — l'écouteur posé au démarrage reste léger
 // (`aufSchreiben` + la table des domaines, sans import). Les producteurs
@@ -43,6 +44,22 @@ import { domaenenFuerSchluessel } from "./domaenen.js";
 // le rapport le dit, et le passage suivant réessaie (doctrine B).
 const saatLaden = () => import("./registerSaat.js");
 const vorschlagLaden = () => import("./vorschlagLauf.js");
+
+// V6.verw.2 (17.12.2026, B5) — LE NIVEAU RÉGLÉ GOUVERNE L'INSCRIPTION ET LES PROPOSITIONS (D4.datencenter.registerNachfuehrung).
+// Seulement sous concept:vernetzung_1217 + vernetzung:wirkung_verw_1217 : clés AUS, rien n'est importé, rien ne change.
+// Clés AN : un niveau jamais réglé ne change rien (lauf.js automatikStufe → null). Réglé sous 4, l'inscription ne part plus
+// seule : un semis à blanc compte les pièces neuves et le Zwilling demande le Ja (wirkung/verwRegister.js). Sous 2, aucune
+// proposition de Zeiger ne part.
+const ABLAUF_NACHFUEHRUNG = "D4.datencenter.registerNachfuehrung";
+const vernetzungAn = () => { try { return schalterAn("concept:vernetzung_1217") === true && schalterAn("vernetzung:wirkung_verw_1217") === true; } catch { return false; } };
+async function automatik(schritt) {
+  if (!vernetzungAn()) return null;
+  try { const m = await import("../../lib/vernetzung/lauf.js"); return m.automatikStufe({ ablauf: ABLAUF_NACHFUEHRUNG, schritt }); } catch { return null; }
+}
+const wartend = new Map();
+let kontext = null;
+/** V6.verw.2 : les domaines dont l'inscription attend un Ja (niveau réglé sous 4). */
+export const nachfuehrungWartend = () => [...wartend.values()].map((w) => ({ domaene: w.d.id, neu: w.neu, stufe: w.stufe }));
 
 /** Le dernier rapport de chaque domaine, pour qui veut savoir ce que la
  *  Nachführung a fait (le panneau `?saat=1`, un banc). */
@@ -61,31 +78,17 @@ export const nachfuehrungsBericht = (domaene) => letzte.get(domaene) || null;
 export function registerNachfuehrerStarten({ weeksLesen = () => [], von = null, warteMs = 1500 } = {}) {
   const geplant = new Map();
   const laufend = new Set();
+  kontext = { weeksLesen, von };
   const lauf = async (d) => {
     geplant.delete(d.id);
     if (laufend.has(d.id)) { plane(d); return; }
     laufend.add(d.id);
     try {
       const weeks = (() => { try { const w = weeksLesen(); return Array.isArray(w) ? w : []; } catch { return []; } })();
-      // 26.10.2026 · W2 P02 — seules les sources que le domaine LIT (`d.lesen`)
-      // partent : pour les Tankbelege, `state:fuelreq` au lieu des seize magasins.
-      const { registerSaen } = await saatLaden();
-      const bericht = await registerSaen({ weeks, dry: false, module: [...d.module], quellen: d.lesen ? [...d.lesen] : null,
-        von: typeof von === "function" ? von() : von });
-      letzte.set(d.id, { am: bericht.gelesenAm, dokumente: bericht.dokumente, zeiger: bericht.zeiger,
-        fehler: bericht.fehler, vollstaendig: bericht.vollstaendig });
-      // K3 : une pièce NEUVE au registre reçoit ses propositions de rattachement
-      // (décision 55). Le passage est idempotent et ne fait sonner personne deux
-      // fois ; un échec ne défait pas l inscription.
-      if (bericht.dokumente && bericht.dokumente.neu > 0) {
-        try {
-          const { vorschlaegeErzeugen } = await vorschlagLaden();
-          const v = await vorschlaegeErzeugen({ weeks, von: typeof von === "function" ? von() : von });
-          letzte.set(d.id, { ...letzte.get(d.id), vorschlaege: { gesetzt: v.gesetzt, schon: v.schon, abgelehnt: v.abgelehnt.length } });
-        } catch (e) {
-          letzte.set(d.id, { ...letzte.get(d.id), vorschlaege: { fehler: String((e && e.message) || e) } });
-        }
-      }
+      const vonWert = typeof von === "function" ? von() : von;
+      const stufe = await automatik("datencenter.registerNachfuehren");   // V6.verw.2 : null = comme avant
+      if (stufe != null && stufe < 4) await nurZaehlen(d, weeks, vonWert, stufe);
+      else await einschreiben(d, weeks, vonWert);
     } catch (e) {
       letzte.set(d.id, { am: new Date().toISOString(), fehler: { nach: "lauf", text: String((e && e.message) || e) } });
     } finally {
@@ -104,4 +107,51 @@ export function registerNachfuehrerStarten({ weeksLesen = () => [], von = null, 
     for (const t of geplant.values()) clearTimeout(t);
     geplant.clear();
   };
+}
+
+/** L'inscription et ses propositions : le corps d'avant V6.verw.2. Sous les clés, les propositions ne partent pas sous 2. */
+async function einschreiben(d, weeks, vonWert) {
+  // 26.10.2026 · W2 P02 — seules les sources que le domaine LIT (`d.lesen`)
+  // partent : pour les Tankbelege, `state:fuelreq` au lieu des seize magasins.
+  const { registerSaen } = await saatLaden();
+  const bericht = await registerSaen({ weeks, dry: false, module: [...d.module], quellen: d.lesen ? [...d.lesen] : null,
+    von: vonWert });
+  letzte.set(d.id, { am: bericht.gelesenAm, dokumente: bericht.dokumente, zeiger: bericht.zeiger,
+    fehler: bericht.fehler, vollstaendig: bericht.vollstaendig });
+  // K3 : une pièce NEUVE au registre reçoit ses propositions de rattachement
+  // (décision 55). Le passage est idempotent et ne fait sonner personne deux
+  // fois ; un échec ne défait pas l inscription.
+  if (bericht.dokumente && bericht.dokumente.neu > 0) {
+    const vStufe = await automatik("datencenter.vorschlaegeAuto");   // V6.verw.2 : null = comme avant
+    if (vStufe != null && vStufe < 2) return bericht;
+    try {
+      const { vorschlaegeErzeugen } = await vorschlagLaden();
+      const v = await vorschlaegeErzeugen({ weeks, von: vonWert });
+      letzte.set(d.id, { ...letzte.get(d.id), vorschlaege: { gesetzt: v.gesetzt, schon: v.schon, abgelehnt: v.abgelehnt.length } });
+    } catch (e) {
+      letzte.set(d.id, { ...letzte.get(d.id), vorschlaege: { fehler: String((e && e.message) || e) } });
+    }
+  }
+  return bericht;
+}
+
+/** V6.verw.2 : niveau réglé sous 4 — un semis à blanc compte les pièces neuves ; l'inscription attend le Ja. */
+async function nurZaehlen(d, weeks, vonWert, stufe) {
+  const { registerSaen } = await saatLaden();
+  const probe = await registerSaen({ weeks, dry: true, module: [...d.module], quellen: d.lesen ? [...d.lesen] : null, von: vonWert });
+  const neu = (probe.dokumente && probe.dokumente.neu) || 0;
+  if (neu > 0) wartend.set(d.id, { d, neu, stufe }); else wartend.delete(d.id);
+  letzte.set(d.id, { am: probe.gelesenAm, dokumente: probe.dokumente, zeiger: probe.zeiger, fehler: probe.fehler,
+    vollstaendig: probe.vollstaendig, wartet: neu > 0, stufe });
+}
+
+/** V6.verw.2 : l'inscription d'un domaine en attente, après le Ja — le même chemin que l'inscription seule. */
+export async function nachfuehrungNachholen(domaene) {
+  const w = wartend.get(String(domaene || ""));
+  if (!w || !kontext) throw new Error("nichts_wartet");
+  const weeks = (() => { try { const x = kontext.weeksLesen(); return Array.isArray(x) ? x : []; } catch { return []; } })();
+  const v = kontext.von;
+  const bericht = await einschreiben(w.d, weeks, typeof v === "function" ? v() : v);
+  wartend.delete(w.d.id);
+  return { domaene: w.d.id, neu: (bericht.dokumente && bericht.dokumente.neu) || 0 };
 }

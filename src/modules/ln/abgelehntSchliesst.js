@@ -42,6 +42,6 @@ export function lnAbgelehntEintragSchliessen(key, akteur) {
     const { todos } = await koordinationRepository.uebersicht();
     const t = (todos || []).find((x) => x && x.id === id);
     if (!t || !LN_ABGELEHNT_OFFENE_STATUS.includes(t.status || "offen")) return;
-    await koordinationRepository.todoStatus({ id, status: "geprueft", wer: akteur || "LN-Management", rolle: "lnb" });
+    await koordinationRepository.todoStatus({ id, status: "geprueft", wer: akteur || "LN-Management", rolle: "lnb" }); (await import("../../lib/glockeFrisch.js")).nachGesteFrisch(["koordination"]);   // Lot 1061-b (AUS : rien)
   }).catch((e) => console.warn("[ln-mgmt] Koordination schliessen", e));
 }

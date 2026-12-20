@@ -19,11 +19,11 @@
 //         koordination/repository.js (todoLoeschen).
 // ============================================================
 import { statusWirkung } from "../../lib/lohn.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { anzeigeTag } from "../../lib/dates.js";   // AUDIT A3 (30.11) : la Frist d'une cloche s'écrit à l'allemande (« 05.12.2026 »), le jour reste celui des 10 premiers caractères
 // Q21 (03.09.2026) — l'adresse d'un COMPTE se fabrique en UN seul endroit
 // (logic.js), sinon la cloche et son émetteur finiraient par ne plus écrire
 // le même préfixe : une notification adressée à personne, sans un bruit.
-import { kontoAdresse } from "./logic.js"; import { aufgabeZugewiesenId } from "./aufgabeZugewiesenId.js";   // A7
+import { kontoAdresse } from "./logic.js"; import { aufgabeZugewiesenId } from "./aufgabeZugewiesenId.js"; import { aufgabeGeloeschtZiel } from "./aufgabeGeloeschtZiel.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // A7 ; L8 v2 (30.11) : aufgabeGeloeschtZiel
 
 // A1 — statuts « la Baustelle n'a plus lieu » (Wortlaut §3 : storniert +
 // les trois variantes Ausfallschicht). Le Mitarbeiter planifié est prévenu.
@@ -1147,7 +1147,7 @@ export function materialUebergabeAnnahmeNotif({ artikel, menge, mengeAbgelehnt,
 /** Une tâche vient d'être ASSIGNÉE à une Abteilung → notif à ce profil :
  *  organiser + tenir la Frist. Ouvre « Meine Aufgaben » au clic. */
 export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, prioritaet = "wichtig", von = null, aufgabeId = null } = {}) {   /* A7 : avec aufgabeId, id stable (aufgabeZugewiesenId.js) */
-  const fristTxt = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : ""; const id = aufgabeZugewiesenId(aufgabeId, besitzerRolle);
+  const fristTxt = deadline ? ` Frist: ${anzeigeTag(String(deadline).slice(0, 10))}.` : ""; const id = aufgabeZugewiesenId(aufgabeId, besitzerRolle);
   return { ...(id ? { id } : {}),
     an: "dispo:" + besitzerRolle,
     typ: "aufgabe_zugewiesen",
@@ -1354,7 +1354,7 @@ export function aufgabeRueckmeldungNotif(gesetztVon, { aufgabeId, titel,
   if (!an || !aid) return null;
   const was = clean(titel) || "Aufgabe";
   const wer = clean(rolle);
-  const frist = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : "";
+  const frist = deadline ? ` Frist: ${anzeigeTag(String(deadline).slice(0, 10))}.` : "";
   const n = clean(notiz);
   return {
     id: `aufgabe:${aid}:rueckmeldung`,
@@ -1521,14 +1521,14 @@ export function organisationZurueckgezogenNotif(besitzerRolle, { titel, grund } 
  *  `wer` reste optionnel : on ne nomme jamais quelqu'un que l'appelant
  *  n'a pas nommé — mieux vaut un avis sans auteur qu'un auteur inventé. */
 export function aufgabeGeloeschtNotif(zugewiesenVon, { titel, besitzerRolle = null, wer = null, deadline = null } = {}) {
-  const fristTxt = deadline ? ` Frist war: ${String(deadline).slice(0, 10)}.` : "";
+  const fristTxt = deadline ? ` Frist war: ${anzeigeTag(String(deadline).slice(0, 10))}.` : "";
   return {
     an: "dispo:" + zugewiesenVon,
     typ: "aufgabe_geloescht",
     prioritaet: "wichtig",
     titel: "Aufgabe gelöscht",
     text: `${besitzerRolle ? besitzerRolle + ": " : ""}${titel || "Aufgabe"} — diese Aufgabe wurde gelöscht${wer ? " von " + wer : ""}. Sie wird nicht mehr bearbeitet.${fristTxt}`,
-    ziel: { view: "ueberwachung" },
+    ziel: aufgabeGeloeschtZiel(zugewiesenVon),   // L8 v2 (30.11, C49) : la cible suit le menu du délégant
   };
 }
 
@@ -1568,10 +1568,10 @@ export const AUFGABE_ESKALATION_TYP = "aufgabe_eskaliert";
 /** Le cran au-dessus, appelé EN PLUS du poseur. Nommé ici, une fois. */
 export const AUFGABE_ESKALATION_UEBER = ["chefin"];
 
-/** L'id déterministe d'une escalade : la tâche ET son destinataire. */
-export const aufgabeEskalationId = (todoId, an) =>
-  AUFGABE_ESKALATION_PRAEFIX + String(todoId || "") + ":" + String(an || "");
-
+/** L'id déterministe d'une escalade : la tâche, son destinataire ET son porteur (F1, M3 vague 3, 30.11.2026, C43 : une escalade retirée ne revit jamais — 1064, et 20261130133000 au serveur ; sans le porteur, une tâche RÉATTRIBUÉE ne s'escaladait plus. Un nouveau porteur ouvre un nouvel épisode, le même garde le sien ; sans porteur, l'id d'avant. Le serveur, aufgabe_eskalation_soll 20261130193000, calcule le même). */ export const aufgabeEskalationTraeger = (t) => (t && (clean(t.besitzerRolle) || clean(t.besitzerId))) || "";   // le porteur : l'Abteilung, sinon la personne (un id, jamais un nom)
+export const aufgabeEskalationId = (todoId, an, traeger = "", episode = "") =>
+  AUFGABE_ESKALATION_PRAEFIX + String(todoId || "") + ":" + String(an || "") + (clean(traeger) ? ":" + clean(traeger) : "") + (episode ? ":" + episode : "");   // G4 (20261130198200) : l'épisode
+/** G4 (M3 vague 4, 30.11.2026, C43, 20261130198200) : l'ÉPISODE d'une escalade — sous read_from["koordination:eskalation_episode_1130"] = "an", l'instant de la dernière réattribution (uebergabeAm, posé par todoSpeichern en toISOString), s'il a EXACTEMENT cette forme ; sinon "" (l'id d'avant). Un retour au même porteur (A → B → A) ouvre ainsi un nouvel épisode. Même règle que aufgabe_eskalation_soll. Aucune ligne ajoutée. */ export const ESKALATION_EPISODE_SCHALTER = "koordination:eskalation_episode_1130"; export const aufgabeEskalationEpisode = (t) => { let an = false; try { an = schalterAn(ESKALATION_EPISODE_SCHALTER) === true; } catch { an = false; } const u = t && t.uebergabeAm; return an && typeof u === "string" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z$/.test(u) ? u : ""; };
 /**
  * Les cloches d'escalade d'un lot de tâches SANS RÉPONSE.
  * `faellige`  ce que `eskalationsFaelligeAufgaben` (koordination/logic.js) a
@@ -1593,11 +1593,11 @@ export function aufgabeEskalationNotifikationen(faellige = [],
       const x = clean(r);
       if (x && !empfaenger.includes(x)) empfaenger.push(x);
     }
-    const fristTxt = t.deadline ? ` Frist: ${String(t.deadline).slice(0, 10)}.` : "";
+    const fristTxt = t.deadline ? ` Frist: ${anzeigeTag(String(t.deadline).slice(0, 10))}.` : "";
     const wer = clean(t.besitzerRolle) || "die zuständige Abteilung";
     for (const an of empfaenger)
       out.push({
-        id: aufgabeEskalationId(t.id, an),
+        id: aufgabeEskalationId(t.id, an, aufgabeEskalationTraeger(t), aufgabeEskalationEpisode(t)),
         an: "dispo:" + an,
         typ: AUFGABE_ESKALATION_TYP,
         prioritaet: "kritisch",

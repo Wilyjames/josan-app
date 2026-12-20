@@ -9,10 +9,14 @@ import { unterkunftRepository as U } from "../repository.js";
 import { aufenthaltRepository } from "../aufenthaltEntfernen.js";
 import { freigabeHinweis } from "../planFreigabe.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
+import { _ukGlockenRuhe } from "../glockenReihe.js";
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setGlobalDemo(false); _resetDemo(); });
 const ISO = /\d{4}-\d{2}-\d{2}/;
-const glocken = async () => (await notificationsRepository.list({ art: "ma", id: "ma-n21" }))
+// M13, 04.12 : depuis 29bb76fe23 (nuit 21.11, n°158), les cloches Unterkunft partent EN TÂCHE DE FOND,
+// dans une file ordonnée (glockenReihe.js) ; ce banc lisait sans attendre la file — ④ lisait encore
+// « Aufenthalt beendet » quand « läuft weiter » était en route. On lit quand la file est vide.
+const glocken = async () => (await _ukGlockenRuhe(), await notificationsRepository.list({ art: "ma", id: "ma-n21" }))
   .filter((n) => String(n.id).startsWith("uk-belegt:")).map((n) => `${n.titel} | ${n.text}`);
 const haus = () => U.anlegen({ name: "Beispielheim", adresse: "Musterweg 1, Musterstadt", plaetze: 4 }, "Banc");
 const belegung = async (u) => (await U.liste()).find((x) => x.id === u.id).belegungen[0];

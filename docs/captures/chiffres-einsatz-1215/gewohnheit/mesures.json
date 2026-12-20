@@ -1,0 +1,59 @@
+{
+ "fremd": [],
+ "zeilen": [
+  {
+   "name": "plan-1440-clair",
+   "aus": {
+    "planTopRem": 36.81,
+    "abdeckung": "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "ablauf": "ABLAUF DER NÄCHSTEN WOCHE KW 52: der Plan ist an 2 Personen nicht gesendet 2 Schritte offen KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 197,5 Std.",
+    "gewohnheit": "GEWOHNHEIT DER WOCHE KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig dazu 1 übliche Baustelle diese Woche ohne Stunden · 12 ohne Gewohnheit (nicht gemessen) Liste zeigen Details",
+    "nichtGesendet": "📨 Plan noch nicht gesendet (3)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 1440,
+    "iw": 1440
+   },
+   "ausGewohnheitDetails": "GEWOHNHEIT DER WOCHE KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig dazu 1 übliche Baustelle diese Woche ohne Stunden · 12 ohne Gewohnheit (nicht gemessen) Liste zeigen Details ZWILLING · GEWOHNHEIT DER WOCHE KW 51: 7 Hinweise in der Liste — 4 Personen über ihrer Gewohnheit, 2 Baustellen auffällig, 1 übliche Baustelle diese Woche ohne Stunden Geplante Stunden je Baustelle und je Person gegen den Median der letzten 8 Wochen mit Stunden (höchstens 8). Auffällig: Baustelle ±50 % und mindestens 16 Std.; Person mindestens 50 % und 10 Std. über ihrem Median. 12 Baustellen oder Personen ohne Gewohnheit (weniger als 4 Wochen) — nicht gemessen. 2 Baustellen auffällig 4 Personen über Gewohnheit 12 nicht gemessen Person +568 % Arvid Brachfeld · 73,5 Std. geplant üblich 11 Std. — weit über der eigenen Gewohnheit Warum? Person +559 % Enno Sandmark · 72,5 Std. geplant üblich 11 Std. — weit über der eigenen Gewohnheit Warum? Person +176 % Joris Fernbach · 23,5 Std. geplant üblich 8,5 Std. — weit über der eigenen Gewohnheit Warum? Person +175 % Sverre Morgental · 49,5 Std. geplant üblich 18 Std. — weit über der eigenen Gewohnheit Warum? Baustelle +142 % Mannheim Rb",
+   "an": {
+    "planTopRem": 37.76,
+    "abdeckung": "ABDECKUNG DER NÄCHSTEN WOCHEN KW 51: 9 Schichttage noch nicht besetzt 5 Personen haben ihre Verfügbarkeit noch nicht bestätigt KW 51 im Plan öffnen Details",
+    "ablauf": "ABLAUF DER NÄCHSTEN WOCHE KW 52: der Plan ist an 2 Personen nicht gesendet 2 Schritte offen KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 171,5 Std. für 13 von 17 Punkten",
+    "gewohnheit": "GEWOHNHEIT DER WOCHE KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig dazu 1 übliche Baustelle diese Woche ohne Stunden · 12 ohne Gewohnheit (11 Baustellen, 1 Person) — nicht gemessen Liste zeigen Details",
+    "nichtGesendet": "📨 Plan KW 51 noch nicht gesendet (3 Personen)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 1440,
+    "iw": 1440
+   },
+   "anGewohnheitDetails": "GEWOHNHEIT DER WOCHE KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig dazu 1 übliche Baustelle diese Woche ohne Stunden · 12 ohne Gewohnheit (11 Baustellen, 1 Person) — nicht gemessen Liste zeigen Details ZWILLING · GEWOHNHEIT DER WOCHE KW 51: 7 Hinweise in der Liste — 4 Personen über ihrer Gewohnheit, 2 Baustellen auffällig, 1 übliche Baustelle diese Woche ohne Stunden Geplante Stunden je Baustelle und je Person gegen ihren üblichen Wert (der Wert in der Mitte der letzten 8 Wochen mit Stunden, höchstens 8). Auffällig: Baustelle ±50 % und mindestens 16 Std.; Person mindestens 50 % und 10 Std. über ihrem üblichen Wert. 12 ohne Gewohnheit (weniger als 4 Wochen mit Stunden) — nicht gemessen: 11 Baustellen, 1 Person. 2 Baustellen auffällig 4 Personen über Gewohnheit 12 nicht gemessen (11 Baustellen, 1 Person) Person +568 % Arvid Brachfeld · 73,5 Std. geplant üblich 11 Std. (aus 8 Wochen) — weit über der eigenen Gewohnheit Warum? Person +559 % Enno Sandmark · 72,5 Std. geplant üblich 11 Std. (aus 8 Wochen) — weit über der eigenen Gewohnheit Warum? Person +176 % Joris Fernbach · 23,5 Std. geplant üblich 8,5 Std. (aus 8 Wochen) — weit über der eigenen Gewohn"
+  },
+  {
+   "name": "plan-390-clair",
+   "aus": {
+    "planTopRem": 62.57,
+    "abdeckung": "KW 51: 9 Schichttage noch nicht besetzt KW 51 im Plan öffnen Details",
+    "ablauf": "KW 52: der Plan ist an 2 Personen nicht gesendet KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 197,5 Std.",
+    "gewohnheit": "KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig Liste zeigen Details",
+    "nichtGesendet": "📨 Plan noch nicht gesendet (3)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 390,
+    "iw": 390
+   },
+   "ausGewohnheitDetails": "KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig Liste zeigen Details ZWILLING · GEWOHNHEIT DER WOCHE KW 51: 7 Hinweise in der Liste — 4 Personen über ihrer Gewohnheit, 2 Baustellen auffällig, 1 übliche Baustelle diese Woche ohne Stunden Geplante Stunden je Baustelle und je Person gegen den Median der letzten 8 Wochen mit Stunden (höchstens 8). Auffällig: Baustelle ±50 % und mindestens 16 Std.; Person mindestens 50 % und 10 Std. über ihrem Median. 12 Baustellen oder Personen ohne Gewohnheit (weniger als 4 Wochen) — nicht gemessen. 2 Baustellen auffällig 4 Personen über Gewohnheit 12 nicht gemessen Person +568 % Arvid Brachfeld · 73,5 Std. geplant üblich 11 Std. — weit über der eigenen Gewohnheit Warum? Person +559 % Enno Sandmark · 72,5 Std. geplant üblich 11 Std. — weit über der eigenen Gewohnheit Warum? Person +176 % Joris Fernbach · 23,5 Std. geplant üblich 8,5 Std. — weit über der eigenen Gewohnheit Warum? Person +175 % Sverre Morgental · 49,5 Std. geplant üblich 18 Std. — weit über der eigenen Gewohnheit Warum? Baustelle +142 % Mannheim Rbf · 43,5 Std. geplant üblich 18 Std. — deutlich mehr als gewohnt Warum? Baustelle +116 % Kaiserslautern Hbf ·",
+   "an": {
+    "planTopRem": 62.57,
+    "abdeckung": "KW 51: 9 Schichttage noch nicht besetzt KW 51 im Plan öffnen Details",
+    "ablauf": "KW 52: der Plan ist an 2 Personen nicht gesendet KW 52 im Plan öffnen Details",
+    "band": "Stunden im Spiel 171,5 Std. für 13 von 17 Punkten",
+    "gewohnheit": "KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig Liste zeigen Details",
+    "nichtGesendet": "📨 Plan KW 51 noch nicht gesendet (3 Personen)",
+    "pille": "✓ 1/5 Leute bestätigt · 137:00 Std.",
+    "sw": 390,
+    "iw": 390
+   },
+   "anGewohnheitDetails": "KW 51: 4 Personen deutlich über ihrer üblichen Planung · 2 Baustellen auffällig Liste zeigen Details ZWILLING · GEWOHNHEIT DER WOCHE KW 51: 7 Hinweise in der Liste — 4 Personen über ihrer Gewohnheit, 2 Baustellen auffällig, 1 übliche Baustelle diese Woche ohne Stunden Geplante Stunden je Baustelle und je Person gegen ihren üblichen Wert (der Wert in der Mitte der letzten 8 Wochen mit Stunden, höchstens 8). Auffällig: Baustelle ±50 % und mindestens 16 Std.; Person mindestens 50 % und 10 Std. über ihrem üblichen Wert. 12 ohne Gewohnheit (weniger als 4 Wochen mit Stunden) — nicht gemessen: 11 Baustellen, 1 Person. 2 Baustellen auffällig 4 Personen über Gewohnheit 12 nicht gemessen (11 Baustellen, 1 Person) Person +568 % Arvid Brachfeld · 73,5 Std. geplant üblich 11 Std. (aus 8 Wochen) — weit über der eigenen Gewohnheit Warum? Person +559 % Enno Sandmark · 72,5 Std. geplant üblich 11 Std. (aus 8 Wochen) — weit über der eigenen Gewohnheit Warum? Person +176 % Joris Fernbach · 23,5 Std. geplant üblich 8,5 Std. (aus 8 Wochen) — weit über der eigenen Gewohnheit Warum? Person +175 % Sverre Morgental · 49,5 Std. geplant üblich 18 Std. (aus 8 Wochen) — weit über der eigenen Gewohnheit Warum? "
+  }
+ ]
+}

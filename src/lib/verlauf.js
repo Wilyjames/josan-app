@@ -23,7 +23,7 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
+import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js"; import { pontGemeldet } from "./vernetzung/pontHoerer.js";   /* LOT 56 : le pont (clé vernetzung:pont_1218, AUS : oreille vide) */
 import { queryClient } from "../data/queryClient.js"; import { verlaufGanzAus } from "./verlaufGanzAus.js";   // HOTFIX 15.11 (propriétaire) : le journal entier, éteint par read_from["verlauf:ganz"]
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
@@ -428,7 +428,7 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   vorher = null, nachher = null, grund = null, dateien = null, demo = false, id = null, ts = null }) {
   const eid = id || rid();
   const ets = ts || new Date().toISOString();
-  const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets }; if (verlaufGanzAus()) return Promise.resolve(e);   // HOTFIX 15.11 : rien n'est écrit
+  const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets }; pontGemeldet("verlauf", aktion, e); if (verlaufGanzAus()) return Promise.resolve(e);   // HOTFIX 15.11 : rien n'est écrit
   // ZUG5-KOLLISION (04.11.2026) : S1 (20261103180000/180290) ferme le journal au KV à la session qui ne le
   // lit pas (MA : leseliste « state:eventlog* = zu » ; profils sans ansicht.verlauf : Lesematrix armée) —
   // app_state_schreibbar suit app_state_lesbar, l'écriture KV est refusée (42501). Son entrée À ELLE n'est

@@ -1,0 +1,48 @@
+diff --git a/src/modules/v2/ansicht/V2Krise.jsx b/src/modules/v2/ansicht/V2Krise.jsx
+index a3c4354f2a..80b5b178fa 100644
+--- a/src/modules/v2/ansicht/V2Krise.jsx
++++ b/src/modules/v2/ansicht/V2Krise.jsx
+@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
+ import { v2KriseAn } from "./schalter.js";
+ import { kriseBild } from "./krise.js";
+ import { PLAENE } from "./kriseWelt.js";
+-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx"; import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l'octet) */   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
++import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx"; import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l'octet) */   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { ZugangC1Stil } from "./zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
+ 
+ const werkzeuge = () => import("../../unterkunft/entscheidung.js");
+ 
+@@ -54,7 +54,7 @@ function Inhalt() {
+   const p = k.plan;
+   return (
+     <section className="v2e" aria-label={tt("Krise A · B · C")} data-anker="v2.krise">
+-      <V2Stil />
++      <V2Stil /><ZugangC1Stil />
+       <div className="v2e-karte v2e-neu" data-held="">
+         <NeuMarke />
+         <p className="v2e-ueber">{tt("Szenarien · auf einer Kopie · Mo 14.12., 16:00")}</p>
+diff --git a/src/modules/v2/ansicht/warum/__tests__/warum-fahrten-1218.test.jsx b/src/modules/v2/ansicht/warum/__tests__/warum-fahrten-1218.test.jsx
+index d86b78fcb1..3bcab10194 100644
+--- a/src/modules/v2/ansicht/warum/__tests__/warum-fahrten-1218.test.jsx
++++ b/src/modules/v2/ansicht/warum/__tests__/warum-fahrten-1218.test.jsx
+@@ -108,7 +108,7 @@ describe("③ l'hôte V2Krise.jsx", () => {
+     const p = "src/modules/v2/ansicht/V2Krise.jsx";
+     const neu = lies(p), alt = amBasis(p);
+     expect(neu.split("\n").length).toBe(alt.split("\n").length);
+-    const ohne = neu.replace(' import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx";', "").replace("<FahrzeugFahrten planId={planId} />", "").replace(' import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l\'octet) */', "").replace("festSatz(k.bedeutungSatz)", "k.bedeutungSatz").replace("kriseFinitionAn() ? <KostenZelle planId={planId} /> : ", "");   // + complément P lot P-B (concept:v2_krise_finition_1218), mêmes lignes, fusion pose m
++    const ohne = neu.replace(' import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx";', "").replace("<FahrzeugFahrten planId={planId} />", "").replace(' import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l\'octet) */', "").replace("festSatz(k.bedeutungSatz)", "k.bedeutungSatz").replace("kriseFinitionAn() ? <KostenZelle planId={planId} /> : ", "").replace(' import { ZugangC1Stil } from "./zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l\'octet) */', "").replace("<V2Stil /><ZugangC1Stil />", "<V2Stil />");   // + complément P lot P-B (concept:v2_krise_finition_1218), mêmes lignes, fusion pose m
+     expect(ohne === alt ? "" : "V2Krise.jsx diffère au-delà du complément").toBe("");
+   });
+ });
+diff --git a/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js b/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js
+index a4181c4d38..bda127eb4a 100644
+--- a/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js
++++ b/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js
+@@ -112,7 +112,7 @@ export const GEMELDET = [
+ // mais par V2LageVoll.jsx et V2Dossier.jsx. L'hôte de la Krise, V2Krise.jsx (compte 1), est figé par la garde
+ // warum-fahrten-1218 ③ : ses cibles restent à 2.25rem (36 CSS-px de haut) tant que le compte 1 n'a pas posé le patch
+ // docs/plan-1217/compte2/besoins/zugang-rouges/01-V2Krise-ZugangC1Stil.patch. LISTÉ pour la Krise SEULEMENT.
+-export const GEMELDET_KRISE = [/^cible < 2\.75rem \(\d+×36\) : /];
++export const GEMELDET_KRISE = [];   // vidée : V2Krise.jsx pose la feuille (patch 01 posé)
+ 
+ let c, skript;
+ beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE); }, 240000);

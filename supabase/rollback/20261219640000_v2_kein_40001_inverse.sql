@@ -1,0 +1,110 @@
+-- =============================================================================
+--  Inverse de 20261219640000_v2_kein_40001.sql : les trois fonctions reprennent leur corps d'avant, à l'octet (errcode 40001).
+--  À ne jouer que pour revenir en arrière : 40001 fait rejouer PostgREST (règle 20261021225500).
+-- =============================================================================
+
+create or replace function public.zwilling_entscheidung_entscheiden(p_id text, p_option text, p_effekt text, p_auftrag_id uuid default null)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  ich uuid;
+  e public.zwilling_entscheidungen;
+  a public.zwilling_auftraege;
+  v_schl text;
+begin
+  if not public.v2_dossier_an() then raise exception 'Entscheidungsdossier ist aus' using errcode = '55000'; end if;
+  ich := public.zwilling_regler_garde();
+  select * into e from public.zwilling_entscheidungen where id = p_id for update;
+  if not found then raise exception 'Unbekannte Entscheidung' using errcode = '22023'; end if;
+  if not exists (select 1 from jsonb_array_elements(e.optionen) x where x ->> 'id' = p_option) then
+    raise exception 'Unbekannte Option' using errcode = '22023';
+  end if;
+  if coalesce(p_effekt, '') not in ('nichts', 'signal', 'vorschlag', 'wartet_ja', 'einspruch_frist') then
+    raise exception 'Ungültige Wirkung' using errcode = '22023';
+  end if;
+  v_schl := 'v2dossier:' || e.id || ':' || p_option;
+  if p_effekt in ('nichts', 'signal') then
+    if p_auftrag_id is not null then raise exception 'Ohne Auftrag erwartet' using errcode = '22023'; end if;
+  else
+    if p_auftrag_id is null then raise exception 'Auftrag fehlt' using errcode = '22023'; end if;
+    select * into a from public.zwilling_auftraege where id = p_auftrag_id;
+    if not found or a.schluessel <> v_schl then raise exception 'Auftrag gehört nicht zu dieser Entscheidung' using errcode = '22023'; end if;
+    if public.v2_dossier_paie(a.geste) or public.v2_dossier_paie(a.ablauf)
+       or exists (select 1 from public.zwilling_ablauf_domaene d where d.ablauf_id = a.ablauf and d.domaene = 'lohn') then
+      raise exception 'Lohn ist tabu' using errcode = '22023';
+    end if;
+  end if;
+  if e.phase = 'entschieden' then
+    if e.gewaehlt = p_option and e.effekt = p_effekt and e.auftrag_id is not distinct from p_auftrag_id then
+      return public.v2_dossier_zeile(e) || jsonb_build_object('neu', false);
+    end if;
+    raise exception 'Schon entschieden' using errcode = '22023';
+  end if;
+  if e.phase <> 'gespeichert' then raise exception 'Entscheidung ist %', e.phase using errcode = '22023'; end if;
+  -- G7 (20261218540200) : clé v2audit:g7_vorpruefung_1218 AN seulement — une relecture des sources, juste avant, sans écart
+  if public.v2_dossier_vorpruefung_an() and not public.v2_dossier_vorgeprueft(e.id) then
+    raise exception 'Neu prüfen: Quellen seit der Diagnose geändert oder nicht gelesen' using errcode = '22023';
+  end if;
+  -- 590000 (deux onglets, clé fix:v2_dossier_zwei_tabs_1218 AN seulement) : la réservation de CETTE option, posée juste avant
+  -- l'ordre de la Vernetzung, doit exister et dater de moins de 10 minutes — sinon « inzwischen geändert » (40001)
+  if public.v2_dossier_zwei_tabs_an() and not exists (
+       select 1 from public.zwilling_entscheidung_reservierung r
+        where r.entscheidung_id = e.id and r.option = p_option and r.reserviert_am > now() - interval '10 minutes') then
+    raise exception 'Inzwischen geändert — bitte neu laden' using errcode = '40001';
+  end if;
+  update public.zwilling_entscheidungen set phase = 'entschieden', gewaehlt = p_option, effekt = p_effekt, auftrag_id = p_auftrag_id,
+    auftrag_schluessel = case when p_auftrag_id is not null then v_schl end, entschieden_von = ich, entschieden_am = now(),
+    verlauf = verlauf || jsonb_build_array(jsonb_build_object('nach', 'entschieden', 'option', p_option, 'wirkung', p_effekt, 'wer', ich, 'zeit', now()))
+   where id = e.id returning * into e;
+  return public.v2_dossier_zeile(e) || jsonb_build_object('neu', true);
+end;
+$$;
+
+create or replace function public.zwilling_selbststaendigkeit_zuruecknehmen(p_stufe int, p_domaene text, p_version_erwartet int)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  v_b text := coalesce(nullif(btrim(coalesce(p_domaene, '')), ''), 'global');
+  v_ist int;
+begin
+  if public.zwilling_regler_leitung(public.zwilling_regler_garde()) is distinct from 'chefin' then
+    raise exception 'Nur die Geschäftsführung stellt die Selbstständigkeit ein' using errcode = '42501';
+  end if;
+  if p_version_erwartet is null or p_version_erwartet < 1 then
+    raise exception 'Version fehlt' using errcode = '22023';
+  end if;
+  perform pg_advisory_xact_lock(hashtext('zwilling_selbststaendigkeit:' || v_b));
+  select coalesce(max(s.version), 0) into v_ist from public.zwilling_selbststaendigkeit s where s.bereich = v_b;
+  if v_ist is distinct from p_version_erwartet then
+    raise exception 'Inzwischen geändert' using errcode = '40001';
+  end if;
+  return public.zwilling_selbststaendigkeit_setzen(p_stufe, p_domaene, null);
+end;
+$$;
+
+create or replace function public.zwilling_entscheidung_reservieren(p_id text, p_option text)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  ich uuid;
+  e public.zwilling_entscheidungen;
+  r public.zwilling_entscheidung_reservierung;
+begin
+  if not public.v2_dossier_zwei_tabs_an() then raise exception 'Reservierung ist aus' using errcode = '55000'; end if;
+  ich := public.zwilling_regler_garde();
+  select * into e from public.zwilling_entscheidungen where id = p_id for update;
+  if not found then raise exception 'Unbekannte Entscheidung' using errcode = '22023'; end if;
+  if not exists (select 1 from jsonb_array_elements(e.optionen) x where x ->> 'id' = p_option) then
+    raise exception 'Unbekannte Option' using errcode = '22023';
+  end if;
+  if e.phase = 'entschieden' and e.gewaehlt = p_option then
+    return jsonb_build_object('id', e.id, 'option', p_option, 'phase', e.phase, 'neu', false);
+  end if;
+  if e.phase <> 'gespeichert' then raise exception 'Inzwischen geändert — bitte neu laden' using errcode = '40001'; end if;
+  select * into r from public.zwilling_entscheidung_reservierung where entscheidung_id = e.id for update;
+  if found and r.option <> p_option and r.reserviert_am > now() - interval '10 minutes' then
+    raise exception 'Inzwischen geändert — bitte neu laden' using errcode = '40001';
+  end if;
+  insert into public.zwilling_entscheidung_reservierung (entscheidung_id, option, reserviert_von, reserviert_am)
+  values (e.id, p_option, ich, now())
+  on conflict (entscheidung_id) do update set option = excluded.option, reserviert_von = excluded.reserviert_von, reserviert_am = excluded.reserviert_am;
+  return jsonb_build_object('id', e.id, 'option', p_option, 'phase', e.phase, 'neu', true);
+end;
+$$;

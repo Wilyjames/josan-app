@@ -25,7 +25,8 @@ async function saveInfo({ urteil, pTel = "0171 1234567", ohneSetter = false, pro
   const fn = ausfuehren(`${sauber}\nreturn saveInfo;`, { nameLeerUrteil, setKNameHinweis: () => {}, nameRef: { current: null }, em: "konto@beispiel.invalid", toast: (t, k) => toasts.push([t, k]), tt: (x) => x, normTel, stableJson, pTel, pName: " Test Konto ", pGeb: "", drole: "qm",
     account: { email: "konto@beispiel.invalid" }, dispoProfiles: profile || { "konto@beispiel.invalid": { tel: "0171 1234567", alt: 1 } },
     setDispoProfiles: ohneSetter ? null : (v) => { geschrieben.push(v); return urteil; },
-    qcmP1SchirmAn: () => false, startWahlSetzen, startPlanDa: false, pStartPlan: false });   // T44 · 41 P47b : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
+    qcmP1SchirmAn: () => false, startWahlSetzen, startPlanDa: false, pStartPlan: false,
+    FIX4: () => false, isoDay: (d) => d.toISOString().slice(0, 10) });   // 10.12 : 6528f3dd26 (app:fix_tranche4_1208, n°44) lit FIX4 dans saveInfo — injecté ÉTEINT : le corps d'avant   // T44 · 41 P47b : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
   fn();
   await new Promise((r) => setTimeout(r, 0));
   return { toasts, geschrieben };

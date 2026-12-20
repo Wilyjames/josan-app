@@ -23,12 +23,12 @@
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const WURZEL = path.resolve(new URL("../..", import.meta.url).pathname);
-const MUSTER = [/tt\("\+ ([^"]+)"\)/g, /＋ ?\{tt\("([^"]+)"\)\}/g, /"＋ " \+ tt\("([^"]+)"\)/g, /\{I\.plus\}<span>\{tt\("([^"]+)"\)\}/g,
+const MUSTER = [/tt\("\+ ([^"]+)"\)/g, /＋ ?\{tt\("([^"]+)"\)\}/g, /"＋ " \+ tt\("([^"]+)"\)/g, /\{I\.plus\}<span>\{tt\("([^"]+)"\)\}/g, /\{ik\("plus"\)\}\{tt\("([^"]+)"\)\}/g /* 04.12 V-C2-3 : l icône au trait de DokumentAnsicht remplace « ＋ » */,
   /<b className="wm-kurz">＋ <\/b>\{tt\(([^)]+)\)\}/g, /className="wm-slot-ic">＋<\/span><span className="wm-slot-t">\{tt\("([^"]+)"\)\}/g];
 
 function gesten() {
@@ -94,6 +94,7 @@ const INVENTAR = {
   "modules/verwaltung/components/VerwaltungBereich.jsx | Hochladen": "FORMULAR — speichern : RUF (VerwaltungBereich.jsx:2544)",
   "modules/verwaltung/components/VerwaltungBereich.jsx | Kostenposition": "FORMULAR — speichern : RUF (VerwaltungBereich.jsx:2222)",
   "modules/verwaltung/components/VerwaltungBereich.jsx | PSA-Artikel": "FORMULAR — artSpeichern : RUF (D-IDEM)",
+  "modules/verwaltung/components/PsaAusgabeErfassen.jsx | Ausgabe": "FORMULAR — speichern : RUF (client_request_id, gardée jusqu'au succès ; psa_ausgabe_anlegen rend la même remise, banc psa-ausgabe-signatur-pglite ②) — M9 C41 30.11",
   "modules/verwaltung/components/VerwaltungBereich.jsx | Schulung": "FORMULAR — speichern : RUF (VerwaltungBereich.jsx:1519)",
   "modules/unterkunft/components/UnterkunftBedarf.jsx | Neue Unterkunft anlegen": "ZUSTAND — onNeu wechselt nur in die Sicht « Häuser » (UnterkunftBereich.jsx:359 : setFokusHaus(null) ; setSeg(\"haeuser\")) und legt nichts an ; die Bedarf-Sicht ist danach weg. Das Anlegen ist dort « Anlegen » (UnterkunftHaeuser.jsx:255). r363.6 UKN FEHLER 85, GRÜN K1-PRÜFER-R24 #43 6542961415",
   "modules/verwaltung/components/VerwaltungBereich.jsx | Typ": "FORMULAR — speichern : PORTE (Name eindeutig, verwaltung/logic.js:686, Porte serialisiert)",
@@ -118,6 +119,11 @@ const INVENTAR = {
   "modules/dispoteam/komm/KommMenue.jsx | Option hinzufügen": "FORMULAR — placeholder d'un champ d'option (KommMenue.jsx:53), n'écrit rien ; l'envoi est « Senden » : BUSY (disabled={busy || !gueltig}, KommMenue.jsx:55) + ZUSTAND (onUmfrageNeu referme le panneau, setRechts(\"\"), KommTeam.jsx) ; garde mesurée par komm-design-10 (Umfrage · Senden)",
   // 15.11.2026 · PN-08 (train 41, C3b) : le « ＋ Datei anhängen » de la carte du Nachtrag n'écrit pas la fiche : il ouvre le sélecteur de fichier.
   "modules/projekte/components/NachtragNachweis.jsx | Datei anhängen": "FORMULAR — ouvre seulement le sélecteur (dateiRef.click(), NachtragNachweis.jsx:69), visible seulement avec darfSchreiben et le formulaire ouvert ; le fichier choisi rejoint la liste locale (setForm), le Nachtrag ne bouge pas. L'écriture est « Nachweis speichern » : PORTE + ZUSTAND — nachtragNachweisSetzen REMPLACE dateien/einsaetze/lnIds sous sSeriell (même saisie → même Nachtrag, rien ne s'ajoute deux fois, projekte/repository.js:900-911), derrière AUS projekte:nachtrag_zahlung et torWache ; le formulaire se referme (setOffen(false))",
+  // 10.12.2026 (rot-f) — trois gestes « ＋ » du 08.12, lus avant d'être inscrits (Nachtrag terrain 1b269350b1 sous
+  // projekte:nachtrag_terrain_1208 ; LV-DB du Projektmanager). Aucun n'écrit : chacun ouvre ou remplit un formulaire local.
+  "modules/projekte/components/LvDbPanel.jsx | Nachtragsposition (neu)": "KOSMETISCH — ajoute une ligne VIDE (neu, NT.xx) à la liste locale (setZeilen), n'écrit rien ; l'envoi est « Nachtrag erfassen » : BUSY (disabled={laeuft || b.fehler.length > 0}, setLaeuft(true) en tête d'erfassen, LvDbPanel.jsx:191/277) + PORTE (nachtragErfassen rend « schonVorhanden », aucun second Nachtrag) + ZUSTAND (setZeilen([]) après succès)",
+  "modules/projekte/components/MehrleistungMelden.jsx | Mehrleistung": "FORMULAR — bascule seulement le panneau (setOffen((o) => !o), MehrleistungMelden.jsx:42) ; l'envoi « Mehrleistung melden » : BUSY (disabled={laeuft}) + RUF (clientRequestId gardé jusqu'au succès, crid ; mehrleistungMelden sous sSeriell rend la même Mehrleistung « schonVorhanden », nachtragTerrainRepository.js:46-54)",
+  "modules/projekte/components/NachtragTerrainKarte.jsx | Datei anhängen": "FORMULAR — ouvre seulement le sélecteur (dateiRef.click()), visible avec darf et le formulaire ouvert ; le fichier rejoint la liste locale (setForm). L'écriture est « Nachweis speichern » : PORTE — nachtragNachweisErgaenzen fait l'UNION par clé sous sSeriell (nachweisVereinen : un même fichier, Einsatz ou LN n'entre qu'une fois) + ZUSTAND (setOffen(false), formulaire vidé)",
 };
 
 describe("K4-PLUS · Inventar der « + … »-Gesten", () => {

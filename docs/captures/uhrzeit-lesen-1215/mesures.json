@@ -1,0 +1,57 @@
+{
+ "fremd": [],
+ "zeilen": [
+  {
+   "name": "plan-1440-clair",
+   "breite": 1440,
+   "htmlGleich": false,
+   "versuche": [
+    "anders",
+    "anders",
+    "anders"
+   ],
+   "htmlLaenge": 180452,
+   "planRunterRem": 4.78,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 37.6962890625,
+    "zeile": null,
+    "sw": 1440,
+    "iw": 1440
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 42.48046875,
+    "zeile": "UHRZEIT FEHLT 8 Schichten ohne vollständige Uhrzeit (Ende fehlt oder leer) — zählen 0 Std., auch im Lohn: bitte im Wochenplan ergänzen KW 50, KW 51 · ab 01.12. · davon 2 ohne Uhrzeit KW 50 im Plan öffnen Details",
+    "sw": 1440,
+    "iw": 1440
+   }
+  },
+  {
+   "name": "plan-390-clair",
+   "breite": 390,
+   "htmlGleich": false,
+   "versuche": [
+    "anders",
+    "anders",
+    "anders"
+   ],
+   "htmlLaenge": 184477,
+   "planRunterRem": 7.95,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 64.78515625,
+    "zeile": null,
+    "sw": 390,
+    "iw": 390
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 72.732421875,
+    "zeile": "8 Schichten ohne vollständige Uhrzeit (Ende fehlt oder leer) — zählen 0 Std., auch im Lohn: bitte im Wochenplan ergänzen KW 50 im Plan öffnen Details",
+    "sw": 390,
+    "iw": 390
+   }
+  }
+ ]
+}

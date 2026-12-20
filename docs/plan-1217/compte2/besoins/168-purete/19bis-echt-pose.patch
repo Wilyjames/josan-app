@@ -1,0 +1,13 @@
+diff --git a/src/modules/v2/anschluss/echt.js b/src/modules/v2/anschluss/echt.js
+index 8034f4c..54a46de 100644
+--- a/src/modules/v2/anschluss/echt.js
++++ b/src/modules/v2/anschluss/echt.js
+@@ -15,6 +15,8 @@ import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/in
+ import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
+ import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
+ import { gesamtPruefen } from "../szenario/gesamt.js"; import { neuBewertungMerken } from "../zeit/neuBewertung168.js";   // RACCORD C1 n° 19 (concept:v2_neuberechnen_1219 ; AUS : rien gardé, sortie de `lauf` identique)
++import { neuberechnenEinrichten, V2_NEUBERECHNEN } from "../zeit/neuBewertung168.js"; import * as NEUBERECHNEN_168 from "./neuberechnen.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // n° 19bis (C2-168-PURETE) : zeit reste pur, l'appelant pose la clé et le moteur
++neuberechnenEinrichten({ an: () => schalterAn(V2_NEUBERECHNEN), motor: NEUBERECHNEN_168 });   // n° 19bis : modèle lib/akteurKarte.js (verlauf.js pose son lecteur à son chargement)
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+ const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];

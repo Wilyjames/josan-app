@@ -15,7 +15,7 @@ import { Blatt } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { gleicherName, fmtH, slug } from "../../../lib/format.js";
 import { DAYS, DAYS_S, dayDate, dateLabel, isoDay, isoWeek, monthKey, revDate } from "../../../lib/dates.js";
-import { sakraOf, geplanteSchicht, isAbsent, buildICSWecker } from "../../../lib/woche.js"; import { sakraBinIch, istIchZelle } from "../../../lib/sakraMaId.js";   // n°148 (clé AUS)
+import { sakraOf, geplanteSchicht, isAbsent, buildICSWecker } from "../../../lib/woche.js"; import "../../../lib/homonymRestMaId.js";   /* AUDIT A1 : branche la porte maId de l'ICS (schichtenVonQuelleSetzen) */ import { sakraBinIch, istIchZelle } from "../../../lib/sakraMaId.js";   // n°148 (clé AUS)
 import { downloadText } from "../../../lib/files.js";
 import { funktionAnzeige, funktionsName, funktionsCode } from "../../../lib/funktionen.js";
 import { psaFuer, safeFuer } from "../../../lib/psa.js";
@@ -26,10 +26,10 @@ import { selbstAntwortErlaubt, uhrzeitMarke, uhrzeitMarkeGesehen } from "../../b
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
 import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
-import { kannNicht, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
+import { kannNicht, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund, anwesenVon } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
-import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
-import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx";
 import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
@@ -164,7 +164,7 @@ export function Plan({ k }) {
   const abwesend = (e) => !!(abs && isAbsent(abs, name, dayDate(week.monday, e.tag)));
   const sm = (e) => schichtModell(e, { week, eins: all, name, sd: data.stammdaten, wi, hinweise, wochen: data.weeks });
   const ics = () => {
-    downloadText(`Josan_Schichten_${slug(name)}.ics`, buildICSWecker(name, data, hinweise), "text/calendar");
+    downloadText(`Josan_Schichten_${slug(name)}.ics`, buildICSWecker(name, data, hinweise, { maId: me && me.id }), "text/calendar");   // AUDIT A1 : la personne par son maId, pas l'homonyme
     toast(tt("Kalender geladen"));
   };
 
@@ -373,8 +373,8 @@ export const mitFunktionsName = (fn, zweit) => {
 };
 
 export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen, antworte }) { // exportée pour le banc de comportement (revue 11.11)
-  const { week, data, all, name, ist, lnState, setLnState, setLnForm, nurLesen, toast } = k;
-  const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute, abw }); const lnDigitalAn = useLnDigitalAn();   // décision ln n° 5 : « digital » seulement si la porte l'admet
+  const { week, data, all, name, ist, lnState, setLnForm, nurLesen } = k;   // M3 08.12 : setLnState, toast ne servaient qu'au « digital ✓ » retiré
+  const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute, abw });   // M3 08.12 : « digital ✓ » retiré (ordre de la propriétaire : digital n'existe plus)
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
   const storno = kl === "x" && !e.wirk.zaehlt;
   const marke = bst.st === "bestaetigt" ? uhrzeitMarke(bst, e) : null;
@@ -452,8 +452,6 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
                   const dd = dayDate(week.monday, d); const i2 = dd ? isoDay(dd) : isoDay(new Date());
                   setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
                 }}>{tt("hochladen")}</button>
-                {lnDigitalAn && <button className="mx-mini" disabled={nurLesen} aria-label={tt("digital erfasst ✓")} title={nurLesen ? lesenGrund(nurLesen) : tt("digital erfasst ✓")}
-                  onClick={() => lnDigital({ key: lnKey(week.tag, e.block, d), dd: dayDate(week.monday, d), name, setLnState, toast })}>{tt("digital ✓")}</button>}
               </>
             )}
             </span>
@@ -535,7 +533,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
   const binSakra = !!(sak && sakraBinIch(sak, { eins: all, block: e.block, tag: d }, name, me && me.id));
   const geplant = geplanteSchicht(e); const weg = bst.st === "entzogen";   // HF 20.11 : ligne « verlassen » (AN) — ni statut du jour, ni PSA, ni Problem, ni Kann nicht
-  const [istAuf, setIstAuf] = useState(!!istZiel); const istRef = useRef(null); const lnDigitalAn = useLnDigitalAn();   // P002-9 : « Zeiten erfassen » (Stunden) ouvre la saisie et la montre
+  const [istAuf, setIstAuf] = useState(!!istZiel); const istRef = useRef(null);   // M3 08.12 : « digital erfasst ✓ » retiré ; P002-9 : « Zeiten erfassen » (Stunden) ouvre la saisie et la montre
   useEffect(() => { if (istZiel && istRef.current && typeof istRef.current.scrollIntoView === "function") { setIstAuf(true); istRef.current.scrollIntoView({ block: "center" }); } }, [istZiel]);
   const psaRef = useRef(null);   // V-19 : la section PSA dépliée et amenée à l'écran (avant : la feuille s'ouvrait en haut, PSA ~2000 px plus bas, repliée)
   // 1440 (nav37 14.11) : la page défile, html{scroll-behavior:smooth} → un saut « instant », après la mise en page (image + tâche), comme A3
@@ -550,9 +548,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const lnRec = lnRecMitInhalt(lnState[key]);
   const darfLn = !sak || binSakra;
   const lnZu = dd && lnMonatZu && lnMonatZu[monthKey(dd)] === true;
-  const anw = anwesen[e.id];
+  const anw = anwesenVon(anwesen, e);   // AUDIT A1 : sous zeitbefund:anwesen_folgt_person_1121, pas l'état de l'ancien occupant du poste
   const team = binSakra ? all.filter((x) => x.block === e.block && x.tag === d && !istIchZelle(x, name, me && me.id)) : [];
-  const istRec = ist[e.id];
+  const istRec = ist[e.id]; const istLage = maIstLage(istRec, { name });   // 30.11 : « vom Lohn korrigiert » + case geprüft en lecture seule (affichage seul)
   const antwortBar = !abw && !vorbei && geplant && (!bst.sperre || bst.sperre === "nach_versand") && ["offen", "geaendert", "pendeln"].includes(bst.st); const okSperre = bst.sperre === "nach_versand" && !gesperrt ? tt(NACH_VERSAND_TEXT) : gesperrt;   // 22.11 (n°559) : seul « Bestätigen » est refusé après l'envoi
   const tageS = dd ? `${tt(WT[dd.getDay()])}, ${p2(dd.getDate())}. ${tt(MON[dd.getMonth()])} ${dd.getFullYear()}` : "";
   const fz = m.fahrzeug || {};
@@ -681,7 +679,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
               <div data-anker="mitarbeiter-sakra-team">
                 <p className="mx-hint2"><Emo z="⭐" /> {tt("Team melden (Sakra):")} {tt("wer war wirklich da?")}</p>
                 {team.map((k2) => {
-                  const a2 = anwesen[k2.id];
+                  const a2 = anwesenVon(anwesen, k2);
                   const st2 = a2 && (typeof a2 === "object" ? a2.st : a2);
                   return (
                     <div key={k2.id} className="mx-sd-r">
@@ -705,9 +703,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             <div className="mx-sd-r">
               <span><small>{tt("Ist-Zeit")}</small><b>{istRec ? `${istRec.von} – ${istRec.bis}` : tt("noch nicht erfasst")}</b></span>
               {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : tt("wird geprüft")}</span> : null}
-              <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>
-            </div>
-            {istAuf && (
+              {istLage && istLage.geprueft ? <span className="mx-pc o" data-anker="ma-ist-geprueft">{tt(istLage.lesen || MA_IST_GEPRUEFT_LESEN)}</span> : <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>}
+            </div>{istLage && istLage.korrektur ? <div className="mx-sd-r" data-anker="ma-ist-lohn-korrigiert"><span><small>{tt(istLage.korrektur.label)}</small><b>{tt(istLage.korrektur.text)}</b></span></div> : null}
+            {istAuf && !(istLage && istLage.geprueft) && (
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id} ref={istRef}>
                 <label className="mx-fld">{tt("von")}<ZeitFeld className="mx-q-zeit" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
                 <label className="mx-fld">{tt("bis")}<ZeitFeld className="mx-q-zeit" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
@@ -729,7 +727,6 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
                       const i2 = dd ? isoDay(dd) : isoDay(new Date());
                       setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
                     }}>{tt("hochladen")}</button>
-                    {lnDigitalAn && <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnDigital({ key, dd, name, setLnState, toast })}>{tt("digital erfasst ✓")}</button>}
                   </>
                 )}
               </div>

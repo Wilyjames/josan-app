@@ -34,10 +34,13 @@ describe("③ · les destinataires des demandes MA (Proprietaire 09.11.2026)", (
   it("③ le menu MA lit la table : aucun destinataire écrit en dur", () => {
     const src = readFileSync(join(process.cwd(), "src/modules/ma-einreichen/MaC2Einreichen.jsx"), "utf8");
     expect(src).not.toMatch(/>(?:[^<{]* · )?an (Einsatzleitung|Geschäftsführung|Verwaltung|Lohnbuchhaltung|Disposition)</);
-    for (const art of ["krank", "gespraech", "sonstiges", "schicht_tausch"]) expect(src).toContain(`einreichenAbteilungLabel("${art}")`);
+    for (const art of ["gespraech", "sonstiges", "schicht_tausch"]) expect(src).toContain(`einreichenAbteilungLabel("${art}")`);
+    // J2 · 13.12 (Z1 f) : la Krankmeldung nomme TOUS les profils que sa cloche atteint — krankEmpfaengerText, calculé
+    // depuis antragGlockenEmpfaenger("krank") (qui lit cette même table) ; toujours rien d'écrit en dur.
+    expect(src).toContain("krankEmpfaengerText()");
     const app = readFileSync(join(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(app).not.toContain("Geht direkt an die Verwaltung.");
-    expect(app).toContain('tt(antragZiel("krank").kommtAn)');
+    expect(app).toContain("tt(krankEmpfaengerText())");   // J2 13.12 (décision Z1, Z1ANTRAGMODAL) : la modale nomme les profils que la cloche atteint
   });
   it("④ les autres demandes ne changent pas", () => {
     expect(einreichenEmpfaenger("urlaub")).toEqual(["verwaltung"]);

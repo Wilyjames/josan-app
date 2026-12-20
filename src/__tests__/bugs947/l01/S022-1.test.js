@@ -24,7 +24,8 @@ describe("S022-1 · une ecriture refusee ne laisse plus de traces d un changemen
 
   it("elle est gardee, et le refus SORT avant la suite", () => {
     expect(APP).toContain("    try{await mitarbeiterSchreiben(fr=>({...fr,mitarbeiter:(fr.mitarbeiter||[]).map(x=>");
-    expect(APP).toContain("      x&&x.id===id?{...x,[f]:wert}:x)}));}catch(e){toast(tt(schreibFehlerText(e)),\"err\");return;}");
+    // 10.12 — 1304bed6b9 (gros-1, 08.12) : le refus rend `false` (l'appelant sait que rien n'est écrit) ; il SORT toujours.
+    expect(APP).toContain("      x&&x.id===id?{...x,[f]:wert}:x)}));}catch(e){toast(tt(schreibFehlerText(e)),\"err\");return false;}");
     // Le meme patron survit a un AUTRE site (l ajout d un Mitarbeiter,
     // l. 18493) : la mesure se borne donc au corps de `upd`.
     const i=APP.indexOf("const upd=async(id,f,v)=>{");
@@ -34,7 +35,7 @@ describe("S022-1 · une ecriture refusee ne laisse plus de traces d un changemen
   it("les distances et le journal viennent APRES la garde", () => {
     const i=APP.indexOf("const upd=async(id,f,v)=>{");
     const corps=koerperAb(APP,i);
-    const garde=corps.indexOf("return;}");
+    const garde=corps.indexOf("\"err\");return false;}"); // 1304bed6b9 : la sortie du refus rend false
     expect(garde).toBeGreaterThan(-1);
     const dist=corps.indexOf("adresseAktualisieren");
     if(dist>-1)expect(dist).toBeGreaterThan(garde);

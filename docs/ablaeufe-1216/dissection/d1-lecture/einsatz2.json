@@ -1,0 +1,312 @@
+{
+ "lot": "einsatz2",
+ "fichiers": {
+  "src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx": {
+   "lignes": 150,
+   "tranches": [
+    [
+     1,
+     150,
+     "Panneau « Vergleich » du Planungsassistent (P2) : trois sections en lecture seule — ① « Varianten vergleichen » (variantenVergleich via medizinVorab, deux stratégies côte à côte, différences de personnes par poste), ② barre d'équité fairness({week,vorschlag}) heures avant/après brouillon de la semaine affichée, ③ « Was wäre wenn » (JosanWahl d'une personne + bouton « Durchrechnen » → wasWaereWenn). Aucune écriture : seuls des useState locaux (vergleich, ohne, wenn) indexés par week.tag. Aucune garde de droit locale (monté dans le Planungsassistent). Défaut : les deux onClick async n'ont pas de try/catch — un rejet de medizinVorab/calcul reste une promesse non gérée, sans message à l'écran."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/SaatPanel.jsx": {
+   "lignes": 400,
+   "tranches": [
+    [
+     1,
+     200,
+     "En-tête doctrinal du panneau de semis (?saat=1, écrit en PRODUCTION) puis SaatPanel : refs istJetzt/qualisJetzt (correctif S125-7), registre saatRegister. saenGross (« Skala säen ») écrit setStammdaten (kv state:stammdaten, l.87) et updateWeek (blocs, l.91). saen (« Säen ») : refus si qualis non lu (B3), puis setStammdaten l.114, updateWeek l.121, setQualis l.129 (state:qualis), distanzenSaen l.133, setIst l.137 (state:ist), fuhrparkRepository.fuehrerscheinSetzen l.147 / speichern l.152 / zuordnen l.156, unterkunftRepository.anlegen l.166 / belegen l.174 ; akteSaen → personalakteSaen l.195. Profil master seul (saatSichtbar, saat.js:693, droit sonder.werksreset). Les setStammdaten/updateWeek/setQualis/setIst ne sont pas cités dans D1. Défaut : neuBi (l.122) se calcule sur la prop week avant la mutation."
+    ],
+    [
+     201,
+     400,
+     "Fin d'akteSaen puis purgieren (« Purgieren », frage avec mot tapé PURGIEREN) : unterkunftRepository.loeschen l.247, setIst(istOhneSaat(ist…)) l.250 avec l'ist CAPTURÉ après un await (le correctif istJetzt n'est pas appliqué ici), baustellenLoeschplan + baustelleSidecarsLoeschen l.273 (cascade Papierkorb), updateWeek par semaine l.279 (filtre des blocs), fuhrparkRepository.zuordnen l.291 / loeschen l.293 / fuehrerscheinSetzen vide l.297, faelleRepository.entfernenWo l.313, distanzenPurgieren l.318, personalaktePurgieren l.322, setQualis l.325, setStammdaten(stammdatenOhneSaat(data.stammdaten)) l.328 sur des Stammdaten capturées avant une douzaine d'awaits. aktePurgieren (frage sans mot tapé) → personalaktePurgieren l.352. Rendu : bandeau rouge, cinq boutons Säen / Skala säen / Personalakte säen (P-) / Personalakte purgieren (P-) / Purgieren, désactivés pendant un lauf, journal bericht. Aucune cloche."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/SchichtDetail.jsx": {
+   "lignes": 685,
+   "tranches": [
+    [
+     1,
+     170,
+     "En-tête (B2, P1 ancres) : l'écran n'écrit rien lui-même, il rend zNeu par onAendern (App setZusatz). Imports (klartextBreit, zeitLesbar/berlinZeit, tt, anrufHref, phaseCOeffnen, NachweisPanel, SchichtProjektierung, verlaufAkteur, GeduldigesFeld, neueTechnischeId, ImpaktVorschau, portes pures de zusatz.js), tables TAGE/GELTUNG_LABEL/BADGE_LABEL, fensterBreite, composants Roh (texte d'origine repliable) et QuellePastille ; début de la signature SchichtDetail (z, tag, kasten, nurLesen, kastenEigentum, plan*, onAnrAendern/onKundeAendern, baustelleKey, onAendern/onSchliessen/onKopieren, akteur, jetzt). Aucune écriture directe ni garde de droit (nurLesen vient de l'appelant)."
+    ],
+    [
+     171,
+     320,
+     "Fin de la signature (nachweis, datum, wochentag, von/bis, personen, kunde, onNachweisAendern, onPersonAendern). États locaux (phaseCFehler, neuerKontakt, neuerHinweis, neueBemerkung, kopie, fehler), phaseCTor → phaseCOeffnen (ouverture d'écran, pas d'écriture), normalisations (kontaktePaare avec ri, hinweiseSortiert, einweisungNormalisieren, eigentumNormalisieren, bemerkungen, zusatzBadges). aendern(fn) l.239-244 appelle onAendern(fn()) et rend un verdict booléen (S125-8) ; kopieStarten/Umschalten/Bestaetigen → kopiePlan puis onKopieren l.258. En-tête : boutons « Checkliste » et « Kontrolle vorbereiten » (désactivés sans baustelleKey), ligne d'erreur, bouton ✕. Doute : le verdict de aendern ignore une éventuelle promesse rejetée d'onAendern."
+    ],
+    [
+     321,
+     500,
+     "Badges, ligne d'erreur, grille. Section Kontakte : Ansprechpartner du plan en lecture (planAp), état vide parlant, lignes avec lien d'appel, bouton « Entfernen » → kontaktEntfernen(zed, ri) l.367 ; formulaire Art/Name/Telefon, « Hinzufügen » → kontaktSetzen l.391 (vidé seulement si ok). Section Hinweise : « Vorschlag bestätigen » → klassifizierungBestaetigen l.427, « Hinweis kopieren » (choix des jours sans présélection, « Kopieren » / « Abbrechen »), « Entfernen » → hinweisEntfernen l.436, nouveau Hinweis avec catégorie et bascule « Kritisch », « Hinzufügen » → hinweisSetzen l.488 (id neueTechnischeId). Toutes ces écritures passent par onAendern (App setZusatz) et sont citées dans D1."
+    ],
+    [
+     501,
+     685,
+     "Eigentum der Maßnahme en lecture seule (marque du Kasten prioritaire, sinon import, sinon « unbekannt »). Einweisung : « Umschalten » Pflicht → einweisungPflichtSetzen l.555, choix de statut → einweisungSetzen l.573 (akteur + jetzt), ImpaktVorschau. Art der Arbeit / SiPla / Unterlagen et Betra par GeduldigesFeld onCommit → textFeldSetzen l.594/l.609 ; SchichtProjektierung montée avec drole de verlaufAkteur. Bemerkungen : « Hinzufügen » → bemerkungHinzufuegen l.639. NachweisPanel (si personen !== null) avec onLnwAendern l.677 qui ne réécrit que z.lnw (F12), onNachweisAendern/onPersonAendern/onAnrAendern/onKundeAendern transmis tels quels. Écritures toutes via onAendern, citées dans D1."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/WaZeileHinweis.jsx": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Composant WaZeileHinweis de l'écran WhatsApp (Plan senden) : affiche ErinnerungVermerk (dernière relance, erinnerungFuer) et selon waSendeHinweis un avis « nicht zustellbar (ohne Akte) » ou « Gleicher Name wie ein anderer Mitarbeiter — per In-App senden ». Pur affichage, aucune écriture, aucun droit lu."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/WochePruefen.jsx": {
+   "lignes": 82,
+   "tranches": [
+    [
+     1,
+     82,
+     "« Diese Woche prüfen » (SMART CH9) : bouton 🧪 qui monte WochePruefenLauf (useVerwaltung + useMemo wochePruefen sur week/weeks/sd/verf/antraege/dokumente/qualis), rendu WochePruefenErgebnis (postes ouverts, lacunes, statut gedeckt/zu bestätigen/Lücke, WocheKonflikt1215), fermeture ✕ ; monté seulement si zwillingWocheAn. Simulation, aucune écriture. Défaut l.33 : tt(e.posten === 1 ? \"Posten offen\" : \"Posten offen\") — branches identiques, le singulier/pluriel n'existe pas."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/entferntMaId.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Interrupteur plan:schicht_entfernt_maid_1122 (schalterAn de data/backendFlag.js) ; zellenKennung(zelle, feld) lit maId/abMaId de la case ; entferntMitMaId(details, wer) ajoute details.maId (nom résolu par maSuchen seulement s'il est unique). Pur : prépare les détails des lignes de journal plan/schicht_entfernt écrites ailleurs (App.jsx), aucune écriture ici. Incohérence : ce fichier lit l'interrupteur via data/backendFlag.js, entferntWieder.js via lib/schalterKarte.js."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/entferntWieder.js": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     78,
+     "CONF2-3 : interrupteur einsatzsteuerung:entfernt_wieder_senden_1121 (forçage Map pour les bancs l.38), prédicat passt, wiederNachEntzug (cloche schicht_entfernt ouverte postérieure au dernier envoi), entferntGlockenLesen (lecture bornée 4 s notificationsRepository.meldungenVomTyp), entferntGlockenZurueckziehen : après Plan senden, retire en tâche de fond les cloches schicht_entfernt des hommes replanifiés → repo.zurueckziehenAlle l.77 (écriture notifications, citée dans D1). Profil : dispo (appelant planSenden). Aucun autre write."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/ersatzListe.js": {
+   "lignes": 90,
+   "tranches": [
+    [
+     1,
+     90,
+     "QCM PK.1 : liste des remplaçants de la semaine — istErsatz (gemeldet ≠ abgerechnet via gleicherName), ersatzZeilen (weekEinsaetze trié tag/Baustelle/bloc/poste), ersatzListe (leute comptés par maId ou nom en repli, M3), ersatzSatz (phrase allemande). Lecture pure, aucune écriture. Incohérence l.77 : « fuer » compte encore par nom en minuscules, deux homonymes remplacés comptent pour un."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/fahrzeugTuevHinweis.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "C36 : dtag (jour de Berlin), periodeAm (période de Zuordnung valable un jour), fahrzeugDesFahrersAm (véhicule du conducteur ce jour, miroir de planBedarf), tuevAbgelaufenAm (tuevBis < jour → échu). Logique pure recopiée pour éviter un cycle d'imports, aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/kastenAuftrag.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "KOPF_LABEL (libellés des numéros du Kasten), vorlageDesKastens (Vorlage du Nachweis déduite du Kunde via lnwTypFuerKunde, sinon choix manuel), interrupteur kasten:sonstiges_auch_mit_typ et kundeWahlVon (le clic « Sonstiges » l'emporte sous clé). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/kastenFluss1121.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "Interrupteur planung:kasten_fluss_1121 ; kastenFlussStattSprung pose/retire l'attribut data-kasten-fluss sur <html> (fenêtre ≥ 621 px) et fait défiler juste ce qu'il faut pour que la carte tapée reste visible au lieu du saut de scrollDetail. Seulement DOM/scroll, aucune écriture persistante."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/kopieNurEigene.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Interrupteur plan:kopie_nur_eigene (P92, AUS) ; tagNurEigeneKopie(D, k) ne garde dans la carte gesendet du jour que la clé du destinataire (sinon la retire) pour que la copie envoyée au Mitarbeiter ne porte plus les lignes des collègues. Pur, aucune écriture."
+    ]
+   ]
+  }
+ },
+ "manques": [
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:87",
+   "ecrit": "kv:state:stammdaten (setStammdaten, stammdatenMitSaat gross)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Skala säen",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatSaeen",
+    "titre_de": "Skala-Saat: Prüf-Mitarbeiter und Stundensätze anlegen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:91",
+   "ecrit": "kv:weeks (updateWeek, saatBloeckeGross)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Skala säen",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatSaeen",
+    "titre_de": "Skala-Saat: Prüf-Baustellen in die Woche einfügen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:114",
+   "ecrit": "kv:state:stammdaten (setStammdaten, stammdatenMitSaat)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Säen",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatSaeen",
+    "titre_de": "Saat: Prüf-Mitarbeiter und Stundensätze anlegen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:121",
+   "ecrit": "kv:weeks (updateWeek, saatBlock)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Säen",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatSaeen",
+    "titre_de": "Saat: Prüf-Baustelle in die Woche einfügen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:129",
+   "ecrit": "kv:state:qualis (setQualis, qualisMitSaat)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Säen",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatSaeen",
+    "titre_de": "Saat: Prüf-Scheine (SIPO/SAKRA) eintragen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:137",
+   "ecrit": "kv:state:ist (setIst, saatIst)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Säen",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatSaeen",
+    "titre_de": "Saat: Ist-Zeiten der Prüf-Baustelle eintragen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:250",
+   "ecrit": "kv:state:ist (setIst, istOhneSaat)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Purgieren",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatPurgieren",
+    "titre_de": "Saat purgieren: Ist-Zeiten entfernen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:273",
+   "ecrit": "repository:baustelleSidecarsLoeschen (lib/baustelleCascade.js:1109, Papierkorb)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Purgieren",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatPurgieren",
+    "titre_de": "Saat purgieren: Baustellen-Anhänge kaskadiert löschen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:279",
+   "ecrit": "kv:weeks (updateWeek, blocs filtrés)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Purgieren",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatPurgieren",
+    "titre_de": "Saat purgieren: Prüf-Baustellen aus den Wochen entfernen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:325",
+   "ecrit": "kv:state:qualis (setQualis, qualisOhneSaat)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Purgieren",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatPurgieren",
+    "titre_de": "Saat purgieren: Prüf-Scheine entfernen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:328",
+   "ecrit": "kv:state:stammdaten (setStammdaten, stammdatenOhneSaat)",
+   "ecran": "Disposition · panneau SAAT (?saat=1)",
+   "bouton": "Purgieren",
+   "profil": "master",
+   "droit": "src/modules/einsatzsteuerung/saat.js:693 (sonder.werksreset, master)",
+   "proposition": {
+    "id": "einsatzsteuerung.saatPurgieren",
+    "titre_de": "Saat purgieren: Prüf-Mitarbeiter und Stundensätze entfernen",
+    "declencheur": "clic",
+    "technique": true
+   }
+  }
+ ],
+ "bugs": [
+  "src/modules/einsatzsteuerung/components/SaatPanel.jsx:250 — purgieren écrit setIst(istOhneSaat(ist, …)) avec l'`ist` capturé à l'entrée, APRÈS les awaits unterkunft liste/loeschen : le correctif S125-7 (istJetzt.current, l.63) n'est appliqué qu'au semis ; une heure réelle saisie pendant la purge est écrasée.",
+  "src/modules/einsatzsteuerung/components/SaatPanel.jsx:328 — setStammdaten(stammdatenOhneSaat(data.stammdaten)) après une douzaine d'awaits réseau : Stammdaten périmées réécrites (même classe que S125-7) ; de même l.87/l.114 avant awaits sont sûrs, mais pas l.328.",
+  "src/modules/einsatzsteuerung/components/SaatPanel.jsx:279 — updateWeek(i, …) prend l'index de `alleWeeks` ; en repli `[week]` (data.weeks absent) l'index vaut 0 et non `wi` : la purge filtrerait les blocs de la mauvaise semaine.",
+  "src/modules/einsatzsteuerung/components/SaatPanel.jsx:122 — neuBi = week.blocks.length lu sur la prop avant la mutation d'updateWeek : si la semaine a reçu un bloc entre-temps, les Ist-Zeiten du semis (l.137) visent un autre Kasten.",
+  "src/modules/einsatzsteuerung/components/SaatPanel.jsx:56 — le commentaire affirme que setQualis/setIst de l'hôte refusent une fonction de mise à jour, or src/legacy/App.jsx:1984 (setQualis) accepte `typeof v === \"function\"` : commentaire périmé, le correctif par relecture de ref pourrait être un updater.",
+  "src/modules/einsatzsteuerung/components/WochePruefen.jsx:33 — tt(e.posten === 1 ? \"Posten offen\" : \"Posten offen\") : branches identiques.",
+  "src/modules/einsatzsteuerung/ersatzListe.js:77 — `fuer` compte les remplacés par nom en minuscules alors que `leute` compte par maId : deux homonymes remplacés n'en font qu'un.",
+  "src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx:51 — onClick async sans try/catch (idem l.129) : un rejet de medizinVorab ou du calcul n'affiche rien et reste une promesse non gérée.",
+  "src/modules/einsatzsteuerung/entferntMaId.js:15 — schalterAn importé de data/backendFlag.js alors qu'entferntWieder.js:23 et kastenFluss1121.js:12 lisent lib/schalterKarte.js : deux sources pour les interrupteurs read_from du même module (à vérifier si équivalentes)."
+ ]
+}

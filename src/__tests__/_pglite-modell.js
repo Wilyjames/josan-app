@@ -77,7 +77,13 @@ function gezaehlt(fn, echt) {
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 export const pgliteVersion = () => JSON.parse(fs.readFileSync(path.join(WURZEL, "node_modules", "@electric-sql", "pglite", "package.json"), "utf8")).version;
 /** L'empreinte de départ d'une base : format, version de PGlite, extensions demandées. */
-export const kettenStart = (sig) => sha([MODELL_FORMAT, pgliteVersion(), sig].join("|"));
+export const kettenStart = (sig) => sha([MODELL_FORMAT, pgliteVersion(), sig, "tz:" + modellZone()].join("|"));
+/** rouge-t1 (13.12) : le fuseau de la base. initdb l’écrit dans la configuration de la base (TimeZone, source
+ *  « configuration file ») et l’image le garde : une image fabriquée sous TZ=UTC servie sous TZ=Europe/Berlin donnait une
+ *  base en Etc/GMT0 (banc lot-h ① : défauts timestamptz de audit_g6_funktionen_aus_spur rendus en +00). Une image ne sert
+ *  donc que le fuseau qui l’a fabriquée — empreinte, pointeur et verrou portent le fuseau. */
+export function modellZone() { return process.env.TZ || Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }
+export const zeigerKurz = (sig) => sha(sig + "|tz:" + modellZone()).slice(0, 12);
 /** L'empreinte après un texte de plus. */
 export const kettenGlied = (h, sql) => sha(h + "|" + sha(sql));
 
@@ -113,10 +119,11 @@ function bauAnstossen() {
 
 /** Le modèle valable de cette signature : { glieder: Map(empreinte → rang), bilder: [{ rang, datei, gzip, sitzung }] } ou null. */
 export function modellLesen(sig) {
-  if (register.has(sig)) return register.get(sig);
+  const rk = sig + "|tz:" + modellZone();   // rouge-t1 (13.12) : un worker qui change de fuseau (_berlin.js) relit le bon modèle
+  if (register.has(rk)) return register.get(rk);
   let m = null;
   try {
-    const zeiger = JSON.parse(fs.readFileSync(path.join(MODELL_ORT, "aktuell-" + sha(sig).slice(0, 12) + ".json"), "utf8"));
+    const zeiger = JSON.parse(fs.readFileSync(path.join(MODELL_ORT, "aktuell-" + zeigerKurz(sig) + ".json"), "utf8"));
     const frisch = EchtesDatum.now() - zeiger.gebaut < MODELL_ALTER_MS;
     if (frisch && zeiger.start === kettenStart(sig)) {
       const dir = path.join(MODELL_ORT, zeiger.ordner);
@@ -126,7 +133,7 @@ export function modellLesen(sig) {
   } catch { m = null; }
   // Un modèle absent ou périmé : on demande sa fabrication (à côté) et ce worker
   // relira le registre à la prochaine base — jamais d'attente.
-  if (m) register.set(sig, m); else bauAnstossen();
+  if (m) register.set(rk, m); else bauAnstossen();
   return m;
 }
 

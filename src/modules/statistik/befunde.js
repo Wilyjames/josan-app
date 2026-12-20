@@ -43,7 +43,7 @@ import { torWache } from "../../lib/torwache.js";
 import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
 import { abschlussRepository } from "../abschluss/repository.js"; import { schalterAn } from "../../data/backendFlag.js";   // P35 (train 41) : interrupteur statistik.befund_nach_abschluss
 import { koordinationRepository } from "../koordination/repository.js";
 import { befundFehler, aufgabeAusBefund, ursacheArt, abschlussBild } from "./wirtschaft.js";
@@ -68,7 +68,7 @@ const invalidiere = () => {
 async function melde(n) {
   try { imHintergrund(() => notificationsRepository.sende(n), "[statistik/befunde] notification"); }   // NUIT 21.11 (n°158) · règle du train n°1 : la cloche part en tâche de fond (file ordonnée, voir imHintergrund) — une cloche muette figeait le geste ET la file du magasin
   catch (e) { console.warn("[statistik/befunde] notification", e); }
-} /* NUIT 21.11 (n°158) — LA FILE DES CLOCHES DES BEFUNDE : elles partent EN TÂCHE DE FOND, l'une après l'autre dans l'ordre où les gestes les ont demandées (comme avant, quand chaque geste les attendait), sans qu'aucun geste ne les attende. Une cloche MUETTE ne retient la suivante que BEFUND_GLOCKE_FRIST_MS ; un refus est avalé (console.warn), comme avant. `_befundGlockenRuhe` : pour les bancs, rend la main quand la file est vide. */ export const BEFUND_GLOCKE_FRIST_MS = 4000; let glockenReihe = Promise.resolve(); function imHintergrund(fn, wo) { const lauf = () => { let uhr = null; return Promise.race([Promise.resolve().then(fn), new Promise((r) => { uhr = setTimeout(r, BEFUND_GLOCKE_FRIST_MS); })]).catch((e) => console.warn(wo, e)).finally(() => { if (uhr) clearTimeout(uhr); }); }; glockenReihe = glockenReihe.then(lauf, lauf); } export async function _befundGlockenRuhe() { let p; do { p = glockenReihe; await p; } while (p !== glockenReihe); } export const BEFUND_GLOCKE_OHNE_BETRAG = "v2:befund_glocke_ohne_betrag"; const glockeOhneBetrag = () => { try { return typeof localStorage !== "undefined" && localStorage.getItem(BEFUND_GLOCKE_OHNE_BETRAG) === "1"; } catch { return false; } };   // POUR PROPRIETAIRE (mod-statistik H6) : interrupteur AUS par défaut — allumé, la cloche du porteur ne porte plus le montant
+} function zieheZurueck(id) { if (!glockeErledigtRaeumtAn()) return; try { imHintergrund(() => notificationsRepository.zurueckziehen("statistik-befund:" + id), "[statistik/befunde] zurückziehen"); } catch (e) { console.warn("[statistik/befunde] zurückziehen", e); } }   /* n°1061-a : la même file que l'émission (l'ordre tient) ; AUS : rien */ /* NUIT 21.11 (n°158) — LA FILE DES CLOCHES DES BEFUNDE : elles partent EN TÂCHE DE FOND, l'une après l'autre dans l'ordre où les gestes les ont demandées (comme avant, quand chaque geste les attendait), sans qu'aucun geste ne les attende. Une cloche MUETTE ne retient la suivante que BEFUND_GLOCKE_FRIST_MS ; un refus est avalé (console.warn), comme avant. `_befundGlockenRuhe` : pour les bancs, rend la main quand la file est vide. */ export const BEFUND_GLOCKE_FRIST_MS = 4000; let glockenReihe = Promise.resolve(); function imHintergrund(fn, wo) { const lauf = () => { let uhr = null; return Promise.race([Promise.resolve().then(fn), new Promise((r) => { uhr = setTimeout(r, BEFUND_GLOCKE_FRIST_MS); })]).catch((e) => console.warn(wo, e)).finally(() => { if (uhr) clearTimeout(uhr); }); }; glockenReihe = glockenReihe.then(lauf, lauf); } export async function _befundGlockenRuhe() { let p; do { p = glockenReihe; await p; } while (p !== glockenReihe); } export const BEFUND_GLOCKE_OHNE_BETRAG = "v2:befund_glocke_ohne_betrag"; const glockeOhneBetrag = () => { try { return typeof localStorage !== "undefined" && localStorage.getItem(BEFUND_GLOCKE_OHNE_BETRAG) === "1"; } catch { return false; } };   // POUR PROPRIETAIRE (mod-statistik H6) : interrupteur AUS par défaut — allumé, la cloche du porteur ne porte plus le montant
 
 /** LE VERROU DU MOIS DE PAIE. Un Befund porte un montant et un mois : il
  *  entre dans le tableau économique que la clôture fige. Une date inconnue
@@ -82,6 +82,28 @@ async function monatsTor(monat, was, nachAbschlussErlaubt = false) {   // P35 (Q
   if (zu && !(nachAbschlussErlaubt && befundNachAbschlussAn())) throw new Error(`Monat ${monat} ist abgeschlossen — ${was || "keine Änderung mehr"}`
     + " (zuerst den Monat wieder öffnen)"); return !!zu;   // rend « le mois était clos » à qui l'a permis
 } export const BEFUND_NACH_ABSCHLUSS_SCHALTER = "statistik.befund_nach_abschluss"; function befundNachAbschlussAn() { try { return schalterAn(BEFUND_NACH_ABSCHLUSS_SCHALTER); } catch { return false; } }
+
+// ------------------------------------------------------------
+//  L8 · nuit 30.11.2026 (C54-STAT) — LA CLÔTURE ATTEINT AUSSI LE PORTEUR.
+//  MESURÉ : les trois sorties d'un Befund ne parlaient pas au même monde.
+//  « zurückgenommen » et « wieder offen » sonnent chez `besitzerRolle` ;
+//  « abgeschlossen » ne sonnait que chez STATISTIK_ALARM_EMPFAENGER
+//  (statistiker, chefin). Le porteur — celui qui a reçu le Befund et sa tâche,
+//  et qui ne peut pas écrire state:statistik_befunde (bereich « kosten ») —
+//  n'apprenait jamais que son Befund était clos : aucun état d'arrivée chez lui.
+//  Sous read_from["statistik:befund_abschluss_besitzer_1130"] = "an", la cloche
+//  de clôture va AUSSI à `dispo:<besitzerRolle>` (cible : befundGlockeZiel, son
+//  menu). AUS = mot pour mot la liste d'avant. Aucun droit, aucune donnée.
+// ------------------------------------------------------------
+export const BEFUND_ABSCHLUSS_BESITZER_SCHALTER = "statistik:befund_abschluss_besitzer_1130";
+export function befundAbschlussEmpfaenger(b) {
+  const liste = [...STATISTIK_ALARM_EMPFAENGER];
+  let an;
+  try { an = schalterAn(BEFUND_ABSCHLUSS_BESITZER_SCHALTER); } catch { an = false; }
+  const r = clean(b && b.besitzerRolle);
+  if (an && r && !liste.includes(r)) liste.push(r);
+  return liste;
+}
 
 const monatVon = (b) => clean(b && b.monat) || String(clean(b && b.datum) || "").slice(0, 7); const fristDe = (x) => String(x == null ? "" : x).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1");   // NUIT-1121 : « Frist 30.11.2026 » dans la cloche ; un texte libre reste tel quel
 
@@ -153,7 +175,7 @@ const _befunde = {
         ursacheArt: b.ursacheArt, betrag: b.betrag } });
     invalidiere();
     // LA CLOCHE VA À CELUI QUI PORTE, pas à la maison entière.
-    await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund",
+    await melde({ ...glockeIdWennAn("statistik-befund:" + b.id), an: "dispo:" + b.besitzerRolle, typ: "statistik_befund",   // n°1061-a : sous AN, un id qui nomme le Befund
       prioritaet: b.ursacheArt === "bestaetigt" ? "wichtig" : "info",
       titel: `Befund ${b.baustelle}: ${b.titel}`,
       text: `${b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese"} — `
@@ -180,7 +202,7 @@ const _befunde = {
     await logEreignis({ domaene: "statistik", aktion: "befund_zurueckgenommen", akteur,
       grund: clean(grund), ref: id, vorher: b.status, nachher: "zurueckgenommen" });
     invalidiere();
-    await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",
+    zieheZurueck(id); await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",   // n°1061-a : zurückgenommen → la cloche du Befund s'éteint
       titel: `Befund zurückgenommen: ${b.titel}`,
       text: `${b.baustelle} — ${clean(grund)}`,
       ziel: befundGlockeZiel(b.besitzerRolle, b.baustelle) });
@@ -218,8 +240,8 @@ const _befunde = {
       vorher: b.vorherWert == null ? "unbekannt" : String(b.vorherWert),
       nachher: String(bild.nachher),
       details: { baustelle: b.baustelle, veraenderung: bild.veraenderung } });
-    invalidiere();
-    for (const an of STATISTIK_ALARM_EMPFAENGER) {
+    invalidiere(); zieheZurueck(id);   // n°1061-a · glocke:erledigt_raeumt_1123 : abgeschlossen → la cloche du Befund s'éteint
+    for (const an of befundAbschlussEmpfaenger(b)) {
       await melde({ an: "dispo:" + an, typ: "statistik_befund", prioritaet: "info",
         titel: `Befund abgeschlossen: ${b.titel}`,
         text: `${b.baustelle} — ${bild.satz}`,

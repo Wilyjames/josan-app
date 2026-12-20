@@ -12,7 +12,8 @@ const KRAFT = teil("function KraftstoffFuelView(props){", 20000);
 const WARN = teil("function MaGrosseWarnung({", 4000);
 
 function liste(src, name) {
-  const m = src.match(new RegExp(`const ${name}=(\\[\\[.*?\\]\\]\\.filter\\(.*?\\)\\.map\\(.*?\\));`));
+  // 10.12 : la liste de PlanEdit finit désormais par `...(auditFix1208An()?[[…]]:[])]` (fb5a30d51f, AUDIT PLANUNG 08.12) — la fin est `]].filter` (avant) OU `:[])].filter`.
+  const m = src.match(new RegExp(`const ${name}=(\\[\\[.*?(?:\\]\\]|:\\[\\]\\)\\])\\.filter\\(.*?\\)\\.map\\(.*?\\));`));
   expect(m, name).toBeTruthy();
   return m[1];
 }
@@ -27,8 +28,12 @@ describe("une lecture en échec se dit (pas de liste vide muette)", () => {
     const l = liste(PLAN, "planLeseFehler");
     const ok = { isError: false }; const env = Object.fromEntries(PLAN_Q.map((q) => [q, ok]));
     env.fgQ = { isError: true };
-    const r = new Function(...PLAN_Q, "tt", `return ${l};`)(...PLAN_Q.map((q) => env[q]), (s) => s);
-    expect(r).toEqual(["Fahrgemeinschaften"]);
+    // 10.12 : AUDIT PLANUNG 08.12 ajoute six lectures derrière planung:audit_fix_1208 — injectées saines ; la clé ÉTEINTE puis ALLUMÉE.
+    const NEU_Q = ["ukRegelnQ", "ukTankQ", "ukEntRegelnQ", "ukElMarkenQ", "ukElDossierQ", "kettenOffenQ"];
+    for (const an of [false, true]) {
+      const r = new Function(...PLAN_Q, ...NEU_Q, "auditFix1208An", "tt", `return ${l};`)(...PLAN_Q.map((q) => env[q]), ...NEU_Q.map(() => ok), () => an, (s) => s);
+      expect(r, `audit_fix_1208 ${an ? "an" : "aus"}`).toEqual(["Fahrgemeinschaften"]);
+    }
   });
   it("PlanEdit montre le bandeau", () => {
     expect(PLAN).toMatch(/return\(<div className="dispo-plan" data-anker="plan">\{planLeseFehler\.length>0&&<div [^>]*role="alert"[^>]*data-anker="plan\.lesefehler"/);

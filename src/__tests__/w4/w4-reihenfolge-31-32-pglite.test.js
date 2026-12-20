@@ -41,6 +41,7 @@ NACH_32.push("20261111429942");   // M2 zero-abschluss-oeffnen (12.11) : greffe 
 NACH_32.push("20261112418520");   // komm-propre ba-09 (M1.ba-12, 12.11) : 418520 (mitarbeiter_umbenennen, warueck_verwaltung) redéfinit des fonctions posées après la 3.2 — après, comme en Production
 NACH_32.push("20261112431180");   // Anträge eigene (M2.reste-partiel, 12.11) : 431180 reprend le corps de app_state_spec_recht de 428500 : elle la suit
 NACH_32.push("20261112402160");   // T23 (12.11) : 402160 redéfinit edge_drossel_zaehlen et la contrainte edge_drossel_bereich_check de lot L 111800 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261213750000");   // t6 Q7w (13.12) : 750000 vide le search_path (ALTER) de tankbeleg_einreichen (200500), app_state_datei_waisen_berechnen (500300) et de neuf autres, toutes posées après la 3.2 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261113432250");   // FIX-AU-01 (M1.ba-04, 12.11) : 432250 greffe une ligne dans app_state_datei_gesundheit (corps de lot L 111940, après la 3.2) — après, comme en Production
 NACH_32.push("20261113432950");   // D5 (M1.ba-22, 13.11) : 432950 redéfinit mitarbeiter_umbenennen (corps de 418520, après la 3.2) — après, comme en Production
 NACH_32.push("20261113432270");   // G20 (M1.ba-15, 13.11) : 432270 redéfinit app_state_ma_kvd_nk_sicht (nk:zweite_meldung), posée après la 3.2 — après, comme en Production
@@ -63,6 +64,23 @@ NACH_32.push("20261113433720");   // A20 (A.mig, train 42) : greffe app_state_sc
 NACH_32.push("20261113433730");   // A22 (A.mig, train 42) : greffe app_state_ma_kvd_nk_sicht (432270) et app_state_ma_wkarte_sicht (251000), dans NACH_32 — après, comme en Production
 NACH_32.push("20261113433740");   // A21 (A.mig, train 42) : greffe la liste d'edge_drossel_zaehlen et sa contrainte de 402160 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261122110000");   // G10-KV (M8, 22.11) : greffe app_state_lesbar sur l'ancre personal que 429930 (dans NACH_32) partage, et sur la tête de 432350 — après, comme en Production
+NACH_32.push("20261127140000", "20261127150000", "20261128180000", "20261128400200", "20261129901600", "20261129901700");   // Kraftstoff (27-29.11) : la famille des tables kraftstoff_beleg_stellvertretend / _ablehnung (et les migrations qui greffent sur elles), nées APRÈS PERF RLS 20261103120000 (dans NACH_32), qui enveloppe authorize() des policies existantes — posées après elle, comme en Production (leurs policies gardent la forme non enveloppée)
+NACH_32.push("20261128090000");   // hotfix A22 (28.11) : redéfinit app_state_a22_name_ok de 433730 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261128250000");   // Lohn (28.11) : greffe mitarbeiter_umbenennen sur le corps de 432950 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261128260000");   // Stammdaten (28.11) : redéfinit app_state_ma_stammdaten_fremd_ohne de lot L 111920 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261130030000");   // PERF 30.11 (M3) : greffe dokumente_ablauf_pruefen, event_log_partitionen_vorbereiten et app_state_datei_waisen_berechnen sous garde md5 du corps posé par 20261113432750 et ses voisins (dans NACH_32) — après, comme en Production
+NACH_32.push("20261130040000");   // COMPTEUR 30.11 (M3) : sa policy est posée en Production après toutes les autres (01:02Z), donc hors de la réécriture « (select authorize()) » de la 3.2 — après, comme en Production
+NACH_32.push("20261130180000");   // B6bis (rl53) : 180000 redéfinit kv_tabellen_lesen sur le corps de 20261030130400 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261130190000");   // garde fileId (M3, 30.11) : 190000 redéfinit app_state_ma_eigene_garde sur le corps de prod (20261107100000 + greffe 433300, dans NACH_32) — après, comme en Production
+NACH_32.push("20261130195000");   // garde fileId LN (M3, 30.11) : 195000 redéfinit app_state_ma_eigene_garde sur le corps de 190000 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261130196000");   // condition 3 LN (M3 vague 4 G1, 30.11) : 196000 redéfinit app_state_ma_ln_zitierte_datei sur le corps de 195000 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261130198500");   // dateien[] LN (M3 vague 4 G4, 30.11) : 198500 redéfinit app_state_ma_ln_zitierte_datei sur le corps de 196000 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261201003800");   // M9 policies-initplan (01.12) : 003800 change par ALTER POLICY les policies posées par 20261127140000, 20261128180000 et 20261130040000 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261213500300");   // N5 (13.12) : 500300 greffe app_state_datei_waisen_berechnen sous garde md5 du corps posé par 20261130030000 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261213600400");   // N1 (13.12) : 600400 ajoute la colonne meldung à client_fehler_zaehler, créée par 20261130040000 (dans NACH_32) — elle la suit, comme en Production
+NACH_32.push("20261213670100", "20261213696300");   // N1 (13.12) : 670100 (HF2) re-pose eigene_meldungs_kanaele dont la tête est 20261111423130 (dans NACH_32), 696300 la suit — après, comme en Production
+NACH_32.push("20261213650000");   // t6 Q7b (13.12) : 650000 re-pose client_fehler_zaehlen (search_path vide), créée par 20261130040000 et étendue par 600400 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261213200500");   // N3 (13.12) : 200500 redéfinit tankbeleg_einreichen sur le corps de lot L 20261111111200 (dans NACH_32) — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });

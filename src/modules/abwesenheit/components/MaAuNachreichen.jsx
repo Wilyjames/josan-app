@@ -14,6 +14,7 @@ import { logEreignis } from "../../../lib/verlauf.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { abwesenheitTor } from "../repository.js";
 import { maAuOffen, ohneNetz } from "../maAu.js";
+import { auditFix1208An, glockenTag } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 CONFORT 2 et 3 (clé)
 
 export default function MaAuNachreichen({ antrag, name, setAntraege, toast, nurLesen = false }) {
   const [busy, setBusy] = useState(false);
@@ -25,8 +26,9 @@ export default function MaAuNachreichen({ antrag, name, setAntraege, toast, nurL
     setBusy(true);
     try {
       const vorbereitet = await prepFile(datei, 1400);
-      const fileId = uid();
-      await saveFile(fileId, vorbereitet);
+      let fileId = uid();
+      if (auditFix1208An()) fileId = await saveFile(fileId, vorbereitet, { einmal: true, nurIn: "state:antraege" });   // CONFORT 3 : le même contenu renvoyé (second essai après une panne) reprend son id — pas de fichier orphelin
+      else await saveFile(fileId, vorbereitet);
       const tor = await abwesenheitTor.auNachreichen({
         id: antrag.id, fileId, fname: vorbereitet.name, akteur: name, schreibe: setAntraege,
       });
@@ -41,7 +43,7 @@ export default function MaAuNachreichen({ antrag, name, setAntraege, toast, nurL
       notificationsRepository.sende({ an: "dispo:verwaltung", typ: "au_eingegangen",
         prioritaet: "info", id: "au-eingegangen:" + antrag.id,
         titel: "AU eingegangen",
-        text: `${antrag.name || "—"} · ${antrag.von || ""}${antrag.bis && antrag.bis !== antrag.von ? " – " + antrag.bis : ""}`,
+        text: `${antrag.name || "—"} · ${glockenTag(antrag.von)}${antrag.bis && antrag.bis !== antrag.von ? " – " + glockenTag(antrag.bis) : ""}`,   // CONFORT 2 (clé) : « 08.12.2026 », pas l'ISO
         ziel: { view: "abwesenheiten" },
       }).catch((e) => console.warn("[au] Glocke", e));
       toast && toast("📎 AU-Bescheinigung nachgereicht");   // le toast se traduit au point de rendu unique (toastText)

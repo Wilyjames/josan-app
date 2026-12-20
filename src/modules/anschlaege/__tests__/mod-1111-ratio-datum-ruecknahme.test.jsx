@@ -34,6 +34,9 @@ import SchwarzesBrett from "../components/SchwarzesBrett.jsx";
 import MaAnschlaege from "../components/MaAnschlaege.jsx";
 
 const TZ = process.env.TZ;
+// M13, 04.12 : les instants du describe ② (`nachts`, ligne ~85) sont calculés À LA COLLECTE, avant beforeEach :
+// le fuseau est aussi épinglé AU CHARGEMENT (rouge en UTC, vert à Berlin). beforeEach/afterEach restent.
+process.env.TZ = "Europe/Berlin";
 beforeEach(() => {
   process.env.TZ = "Europe/Berlin";
   for (const k of Object.keys(MEM)) delete MEM[k];

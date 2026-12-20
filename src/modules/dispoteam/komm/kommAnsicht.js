@@ -169,7 +169,7 @@ export function dringendUngelesen(g) { return !!g && Number(g.dringend_ungelesen
 /** B10 : Alle Mitarbeiter — un message Dringend (team_alle_lesen, 260600) que je n'ai pas lu et pas écrit. */
 export function alleDringendUngelesen(nachrichten) { return (Array.isArray(nachrichten) ? nachrichten : []).some((n) => n && n.dringend === true && !n.gelesen && !n.mein && !n.zurueckgezogen); }
 
-export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, maFaeden = null, alleProfil = null, abteilungName = () => "", meinArchiv = null, meineMerker = null, sakra = null } = {}) {
+export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, maFaeden = null, alleProfil = null, abteilungName = () => "", meinArchiv = null, meineMerker = null, sakra = null, bsStunden = null } = {}) {   // AUTO-KOMM (14.12) : bsStunden (kommNachStunden.js) range le côté Baustellen par heures en jeu ; null : l'ordre d'hier
   // HOTFIX 09.11 (Proprietaire, via A) : DEUX CÔTÉS, jamais mélangés — `seite` "dispo" (Büro : Ganzes Team, collègues, groupes
   //  Dispo, Archiv) puis "ma" (Alle Mitarbeiter, Brett, chantiers, fils des Mitarbeiter). Le tri par dernier message se fait
   //  DANS chaque côté ; les épinglés restent en tête de LEUR côté.
@@ -250,7 +250,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   // les deux côtés, dans l'ordre : Dispo puis Mitarbeiter (sort stable : épinglés, puis le plus récent d'abord, gardés)
   // HOTFIX 09.11 (Proprietaire, 21:53) : TROIS côtés — Disposition, Mitarbeiter, Baustellen (les chats de chantier ont le leur)
   const gemerkt = mitMeinenMerkern(zeilen, meineMerker);   // KOMM-12 ⑧ (112300) : mes épinglés en tête de leur côté, mes favoris
-  const getrennt = mitMeinemArchiv([...gemerkt.filter((z) => z.seite !== "ma" && z.seite !== "bs"), ...gemerkt.filter((z) => z.seite === "ma"), ...gemerkt.filter((z) => z.seite === "bs")], meinArchiv);
+  const getrennt = mitMeinemArchiv([...gemerkt.filter((z) => z.seite !== "ma" && z.seite !== "bs"), ...gemerkt.filter((z) => z.seite === "ma"), ...bsNachStunden(gemerkt.filter((z) => z.seite === "bs"), bsStunden)], meinArchiv);
   const q = String(suche || "").trim().toLowerCase();
   // « Archiviert » (chatsPanel de la maquette) : `archiv` true = seulement les archivés, false = seulement les autres, null = tous.
   return getrennt.filter((z) => {
@@ -314,13 +314,18 @@ export function blasen(msgs, { istMein = () => false, jetzt = Date.now() } = {})
 
 /** Fälligkeit der Maquette → Tag (JJJJ-MM-TT) relativ zu jetzt. */
 export function faelligAus(due, jetzt = Date.now()) {
-  const d = new Date(jetzt);
-  const plus = (n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return x.getFullYear() + "-" + zwei(x.getMonth() + 1) + "-" + zwei(x.getDate()); };
+  // AUDIT-FIX modB 08.12 (B09) : le jour de BERLIN (lib/dates.js), pas celui de l'appareil — à 00:30 à Berlin un poste en UTC est encore la veille.
+  const t = berlinTeile(new Date(jetzt)) || berlinTeile(new Date());
+  const heute = t.jahr + "-" + zwei(t.monat) + "-" + zwei(t.tag);
+  const wt = new Date(Date.UTC(t.jahr, t.monat - 1, t.tag)).getUTCDay();
+  const plus = (n) => berlinTagPlus(heute, n);
   if (due === "Morgen") return plus(1);
-  if (due === "Freitag") return plus(((5 - d.getDay()) + 7) % 7);
-  if (due === "Nächste Woche") return plus(((8 - d.getDay()) % 7) || 7);
+  if (due === "Freitag") return plus(((5 - wt) + 7) % 7);
+  if (due === "Nächste Woche") return plus(((8 - wt) % 7) || 7);
   return plus(0);
 }
+import { bsNachStunden } from "./kommNachStunden.js";   // AUTO-KOMM (14.12) : concept §5/§6, listes par heures en jeu
+import { berlinTeile, berlinTagPlus } from "../../../lib/dates.js";
 
 /** « 8 Dispo · 12 Baustelle · alle sehen alles » (en-tête de Alle Mitarbeiter, maquette). */
 /** 09.11 · Vollbild ⑥ (capture de prod de Proprietaire : « I., O., A., … ») : la ligne des membres d'un groupe. Le prénom de chacun (le premier

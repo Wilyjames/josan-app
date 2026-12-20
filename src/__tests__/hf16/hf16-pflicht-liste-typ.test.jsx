@@ -13,6 +13,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import PflichtListe from "../../modules/ln/components/PflichtListe.jsx";
 import { kundenTypSetzen, PFLICHT_TYP_SCHALTER, pflichtListe, kundeVon, brauchtFiche } from "../../modules/ln/pflichtListe.js";
 import { kundeEntscheidung } from "../../lib/kunden.js";
+import { lmvVorA } from "../../modules/ln/__tests__/_ln-struktur-a.js"; import { lmvVorC } from "../../modules/ln/__tests__/_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR A
 
 const html = (props) => renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(PflichtListe, props)));
 const DOKS = [{ id: "a1", wurzel: "a1", version: 1, vorgaenger: null, vorlage: "LNW", zustand: "zu ergänzen", baustelle: "Beispielstadt Hbf", kunde: "Kunde X",
@@ -83,7 +84,8 @@ describe("HF16 · l'écran", () => {
     const E = S("modules/ln/components/PflichtListe.jsx");
     expect(E).toContain("kundenTypSetzen("); expect(E).toContain('data-anker="ln-pflicht-typ-ja"');
     expect(E).not.toMatch(/sSet\(|\.rpc\(|mutiere|updateWeek|nachfuehren\(|\.insert\(|\.update\(/);
-    const V = S("modules/ln/components/LnManagementView.jsx");
+    const V = lmvVorA();   // M9 (03.12) LN-STRUKTUR A : la vue d'avant l'extraction neutre, reconstruite à l'octet depuis la vue et ses deux cartes (banc ln-struktur-a-extraktion ①) — le compte de lignes reste EXACT
+    expect(lmvVorC(S("modules/ln/components/LnManagementView.jsx")).split("\n").length - 1).toBe(1263);   /* M9 (03.12) LN-STRUKTUR C : la vue d'avant C (paires exactes, banc ln-struktur-c) */   // et la vue elle-même : 1854 − les deux cartes (EintragKarte.jsx, BoxKarte.jsx) ; une ligne ajoutée rougit encore
     expect(V).toContain("pflichtTypAn() && darfBetriebsregeln(drole) ? props.setStammdaten : undefined");
     expect(V.split("\n").length - 1).toBe(1854);   // 17.11.2026 · acte de registre (M6.DIAG, hf/1125e @788bb2dd00) : 1851 → 1854 = P74 2dd7d74147 (+3 : import LnMenagePanel/menageSichtbar, commentaire, montage sous ln:menage). Le compte reste EXACT, et les 3 lignes sont nommées ci-dessous : une autre ligne ajoutée rougit encore.
     expect(V).toContain('import LnMenagePanel from "./LnMenagePanel.jsx"; import { menageSichtbar } from "../menageSchalter.js";');

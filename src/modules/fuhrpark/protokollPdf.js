@@ -8,7 +8,7 @@
 //  `bilder` : { unterschrift: dataURL|null, fotos: [dataURL] } — lus par
 //  l'appelant (getFile), pour que ce fichier reste sans stockage.
 // ============================================================
-import { protokollDateiname, zeitText } from "./fahrzeugAkte.js";
+import { protokollDateiname, zeitText } from "./fahrzeugAkte.js"; import { dateiAusgeben, ausgabeBlob } from "../../lib/dateiAusgabe.js";   // MOBIL-B : la porte de sortie commune
 
 const s = (x) => String(x == null ? "" : x).trim();
 const bildFormat = (d) => (/^data:image\/png/i.test(String(d || "")) ? "PNG" : /^data:image\/jpe?g/i.test(String(d || "")) ? "JPEG" : null);
@@ -87,6 +87,9 @@ export async function protokollPdfLaden(p, fahrzeug = null, bilder = {}) {
 /** Télécharge un fichier d'origine (Papier-Protokoll) sous un nom rangeable. */
 export function dateiHerunterladen(datei, name) {
   if (!datei || !datei.data || typeof document === "undefined") return false;
+  // MOBIL-B (30.11.2026) : la pièce décodée part par la porte commune (partage au téléphone,
+  // lien `download` au bureau) ; une data-URL illisible garde le lien d'hier.
+  if (ausgabeBlob({ dataUrl: datei.data })) { dateiAusgeben({ dataUrl: datei.data, name: name || datei.name || "Protokoll" }).catch(() => {}); return true; }
   const a = document.createElement("a");
   a.href = datei.data; a.download = name || datei.name || "Protokoll";
   document.body.appendChild(a); a.click(); a.remove();

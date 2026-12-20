@@ -36,7 +36,7 @@
 //  toast réel se mesurent à l'écran, par une recette.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
@@ -433,7 +433,9 @@ describe("LE RELEVÉ — toute l'app, lue à la source (Wortlaut 249)", () => {
     // le relevé cessait de lire App.jsx, « aucune ne crie » serait vrai et
     // ne prouverait rien [[la-sonde-change-le-monde]].
     const app = RELEVE.filter((f) => f.datei === "src/legacy/App.jsx");
-    expect(app.length, "le relevé lit bien le monolithe").toBeGreaterThan(100);
+    // MOBIL-B (30.11.2026) : cinq montants d'App.jsx sont passés à ZahlFeld (hors SAISIE_TAGS) — le monolithe
+    // garde 100 saisies relevées ; le témoin de non-vacuité reste bien au-dessus de zéro.
+    expect(app.length, "le relevé lit bien le monolithe").toBeGreaterThan(90);
     expect(app.filter((f) => f.getippt).length, "et ses champs à frappe").toBeGreaterThan(50);
     expect(schreiendeFelder(app).map(zeileText)).toEqual([]);
   });

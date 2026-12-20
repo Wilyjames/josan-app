@@ -145,7 +145,7 @@ export const AUFGABEN_KETTEN = Object.freeze({
   }),
 });
 const aufgabenKette = (code) =>
-  Object.prototype.hasOwnProperty.call(AUFGABEN_KETTEN, txt(code)) ? AUFGABEN_KETTEN[txt(code)] : null;
+  Object.prototype.hasOwnProperty.call(AUFGABEN_KETTEN, txt(code)) ? AUFGABEN_KETTEN[txt(code)] : folgeAufgabenKette(txt(code));   // G2 (tagesbericht:ablauf) : null hors `funktion_folge` sous la clé — l'ancien `null` au bit près
 
 const txt = (v) => clean(v);
 const nurListe = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
@@ -197,7 +197,7 @@ const findeK = (liste, id) => liste.find((k) => k && k.id === txt(id)) || null;
 /** La définition d'une chaîne, ou `null`. */
 export const definitionVon = (code, kontext = null) =>   // PLAN SMART 12.11 · CH10 : + les étapes de leçon du contexte (fin de chantier seulement ; voir mitLektionSchritten en fin de fichier)
   Object.prototype.hasOwnProperty.call(KETTEN_DEFINITIONEN, txt(code))
-    ? mitLektionSchritten(KETTEN_DEFINITIONEN[txt(code)], kontext) : null;
+    ? mitSendePflicht(mitLektionSchritten(KETTEN_DEFINITIONEN[txt(code)], kontext)) : folgeDefinition(txt(code), kontext);   // G2 (tagesbericht:ablauf) : null hors `funktion_folge` sous la clé ; L1 · 30.11 : mitSendePflicht (fin de fichier, AUS = la définition d'hier)
 
 export const KETTEN_REFUS = Object.freeze({
   unbekannte_kette: "Diese Handlungskette ist nicht definiert.",
@@ -208,7 +208,7 @@ export const KETTEN_REFUS = Object.freeze({
   ohne_person: "Ohne benannte Person wird keine Aufnahme vorbereitet.",
   ohne_ziel: "Ohne Akte oder Baustelle wird keine Audit-Probe vorbereitet.",
   ohne_ersatz: "Ohne benannten Ersatz wird keine Kette geöffnet.", ohne_objekt: "Ohne die Frist, um die es geht, wird keine Kette geöffnet.",   // SMART CH8
-  ohne_grund: "Ohne Grund wird nichts zurückgenommen.",
+  ohne_grund: "Ohne Grund wird nichts zurückgenommen.", ohne_ablauf: "Ohne vollständigen Ablauf (Funktionen, Anlass) wird keine Kette geöffnet.",   // G2 (tagesbericht:ablauf) : le refus de la seule chaîne `funktion_folge`
   schon_abgebrochen: "Diese Kette ist schon abgebrochen.", ersatz_gesperrt: "Der Ersatz ist schon eingeplant — ein anderer Ersatz geht erst, wenn Schritt 1 zurückgezogen ist.",   // FAUTE-A2-partiels-01 (audit 13.11) : une étape est partie — le remplaçant ne change plus, et cela se DIT
 });
 const kRefus = (code, extra) => ({ refus: { code, text: KETTEN_REFUS[code], ...(extra || null) } });
@@ -297,6 +297,7 @@ export async function lageLesen(kette, {
   // ④ LE PLAN A-T-IL ÉTÉ ÉCRIT ? C'est l'état de l'étape 1, lu sur le dossier.
   const s1 = schrittStand(k, "plan_ersetzen");
   raus.plan_geschrieben = s1 ? s1.stand === "erledigt" : null;
+  if (sendePflichtAn()) raus.ersatz_plan_gesendet = await ersatzSiehtSchicht(ktx, woche);   // L1 · 30.11 (fin de fichier) ; AUS : la clé n'existe pas
   return raus;
 }
 
@@ -409,6 +410,7 @@ async function fuehreBestaetigung(kette, { person }) {
     ref: { kette: kette.id, sid: txt(ktx.sid) || null, weekTag: txt(ktx.weekTag) || null },
     stuecke: { baustelle: txt(ktx.baustelle) || null, datum: txt(ktx.datum) || null,
       funktion: txt(ktx.funktion) || null },
+    ...ersatzZiel(ktx),   // L1 · 30.11 (C03) : la cloche ouvre la Schicht dans le plan du Mitarbeiter (sans ziel, le clic n'ouvrait rien)
   });
   return { ok: true, ergebnis: { tor: "notificationsRepository.sende",
     meldung: (n && n.id) || id, an: "ma:" + maId, von: person } };
@@ -626,7 +628,7 @@ const _kettenRoh = {
     if (!def) return kRefus("unbekannte_kette", { kette: txt(kette) });
     return {
       vorschau: kettenVorschau(def, {
-        darfBereich: darfBereichFuer(drole), sammelErlaubt: SAMMEL_JA_ERLAUBT,
+        darfBereich: darfBereichFuer(drole), sammelErlaubt: SAMMEL_JA_ERLAUBT, hand: await eineHandLesen(),   // Z1 fix 4 (zwilling:alle_sinne_1213 ; AUS : null, sans appel)
       }),
       sammelJaErlaubt: SAMMEL_JA_ERLAUBT,
     };
@@ -837,7 +839,7 @@ const _kettenRoh = {
     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
     const { rolle } = handelnde(von, drole);
     const plan = sammelFreigabe(def, {
-      darfBereich: darfBereichFuer(rolle), sammelErlaubt: SAMMEL_JA_ERLAUBT,
+      darfBereich: darfBereichFuer(rolle), sammelErlaubt: SAMMEL_JA_ERLAUBT, hand: await eineHandLesen(),   // Z1 fix 4 : le même niveau que l'aperçu
     });
     const r = await _kettenRoh.freigeben({
       ketteId: id, schritte: plan.freigegeben, von, drole, jetzt, sammel: true,
@@ -878,7 +880,7 @@ const _kettenRoh = {
     const frischeBasis = woche ? basisSignatur(planLage(woche, k.kontext || {})) : null;
     const { person, rolle } = handelnde(von, drole);
     const pruef = schrittAusfuehrbar(def, k, code, {
-      vorbedingungen, frischeBasis, darfBereich: darfBereichFuer(rolle),
+      vorbedingungen, frischeBasis, darfBereich: darfBereichFuer(rolle), ...(def.folge === true ? { vorgaenger: await folgeVorgaengerLesen(k, d) } : null),   // G2 : relu pour la seule chaîne séquentielle (kette.js ③bis)
     });
     if (pruef.refus) {
       // ------------------------------------------------------------
@@ -915,7 +917,7 @@ const _kettenRoh = {
         details: { kette: k.kette, schritt: code, code: pruef.refus.code } });
       return { ...pruef, kette: { ...neu, stand: ketteStand(neu), zaehler: ketteZaehler(neu) } };
     }
-    const fuehre = AUSFUEHRER[code];
+    const fuehre = AUSFUEHRER[code] || (def.folge === true ? (kk, opt) => folgeAusfuehren(kk, code, opt) : null);   // G2 : l'exécutant de `funktion_folge` (modules/tagesbericht/ablaufKette.js)
     if (!fuehre) return schrittRefus("unbekannt");
     let r = null;
     try { r = await fuehre(k, { woche, person, empfaenger }); }
@@ -940,7 +942,7 @@ const _kettenRoh = {
         am,
       } : s)),
     };
-    await sSet(KETTEN_KEY, frisch.map((x) => (x.id === id ? neu : x)));
+    await sSet(KETTEN_KEY, frisch.map((x) => (x.id === id ? neu : x))); eineHandMessen(kFrisch.kette, d.nr, id, rang, stand);   // Z1 fix 4 : l'historique du Regler (AUS : rien ne part ; jamais d'exception)
     await spure({
       aktion: r && r.ok ? "kette_schritt_erledigt" : "kette_schritt_fehlgeschlagen",
       akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref: id,
@@ -1136,14 +1138,14 @@ const _kettenRoh = {
       // jamais d'une recopie : `wKey` normalise le nom (`namensSchluessel`)
       // depuis le n°321, et une clé recopiée à la main vaudrait zéro pour
       // l'homme dont la casse diverge — il passerait pour non confirmé.
-      const { wKey, sKey } = await import("../../modules/bestaetigung/logic.js");
+      const { sKey } = await import("../../modules/bestaetigung/logic.js"); const { wochenEintrag } = await import("../wochenEintrag.js");
       const { conf, conf2 } = await bestaetigungRepository.list(txt(ktx.weekTag));
       const sk = sKey({ block: Number(ktx.block), tag: Number(ktx.tag), pi: Number(ktx.pi) });
-      const stand = (name) => {
-        const key = wKey(txt(ktx.weekTag), name);
-        const e2 = conf2 && conf2[key];
+      const stand = (name) => {   // HF 19.11 (homonym-lesen) : sous A22, l'entrée vit sous « <tag>_<maId> » — maId du remplaçant quand la chaîne la connaît, le nom inscrit sinon (lib/wochenEintrag.js). AUS : conf2[wKey], conf[wKey]
+        const mid = txt(name) && txt(name) === txt(ktx.ersatz) ? txt(ktx.ersatzMaId) || null : null;
+        const e2 = conf2 && wochenEintrag(conf2, txt(ktx.weekTag), name, mid);
         if (e2 && e2.schichten && e2.schichten[sk]) return txt(e2.schichten[sk].st) || "offen";
-        if (conf && conf[key]) return "bestaetigt";
+        if (conf && wochenEintrag(conf, txt(ktx.weekTag), name, mid)) return "bestaetigt";
         return "offen";
       };
       bestaetigung = bestaetigungNachErsatz({ abwesender: ktx.abwesender, ersatz: ktx.ersatz, confStand: stand });
@@ -1246,3 +1248,65 @@ function lektionAusfuehrer() {
   return Object.fromEntries(["ln", "unterkunft", "material"].map((b) => ["lektion_beachten_" + b, (kette, opt) =>
     aufgabeFuer(kette, "lektion_beachten_" + b, { ...opt, besitzerRolle: lektionTraeger(b), titel: lektionTitel(kette, "lektion_beachten_" + b) })]));
 } export const JA_AN_ERSATZ_SCHALTER = "ketten.ja_an_ersatz"; function jaAnErsatzAn() { try { return schalterAn(JA_AN_ERSATZ_SCHALTER); } catch { return false; } }   // FAUTE-A2-partiels-13 (OUI M1 …zgkh) : interrupteur read_from["ketten.ja_an_ersatz"], fiche docs/schalter/ketten-ja-an-ersatz.md
+
+// G2 · 25.11.2026 (Tagesbericht, clé tagesbericht:ablauf) — le code générique `funktion_folge` (chaînes de
+// fonctions). Import EN FIN de fichier (hissé) : les lignes au-dessus ne bougent pas. Clé AUS : chacune de ces
+// fonctions rend null / n'est jamais appelée → les chaînes d'hier au bit près (banc ablauf-kette.test.js).
+import { folgeDefinition, folgeAufgabenKette, folgeAusfuehren, folgeVorgaengerLesen } from "../../modules/tagesbericht/ablaufKette.js";
+
+// ============================================================
+//  L1 · 30.11.2026 (audit des circuits, C03-ERSATZ) — LA DEMANDE DE CONFIRMATION
+//  AU REMPLAÇANT, ET CE QU'IL PEUT EN FAIRE.
+//
+//  ① LA CLOCHE N'AVAIT PAS DE CIBLE. `fuehreBestaetigung` posait « Ersatzschicht —
+//     bitte bestätigen » (typ `schicht_bestaetigung`) sans `ziel` : chez le
+//     Mitarbeiter, le clic n'ouvrait rien. Elle porte désormais la Schicht
+//     (onglet plan, semaine, bloc, jour) — la forme des cloches de Schicht de la
+//     maison (`schichtZuweisungNotif`). Correctif pur, sans interrupteur.
+//  ② LA DEMANDE PARTAIT AVANT QUE LE REMPLAÇANT PUISSE VOIR LA CASE. Sous
+//     `ma:schichten_nur_versendet` (AN en prod), une case posée APRÈS l'envoi de
+//     la semaine est invisible au Mitarbeiter jusqu'au prochain « Plan senden »
+//     (ordre de la propriétaire du 06.11, « aucune exception » ; `zellUrteil`,
+//     planSenden.js). L'étape 1 de la chaîne POSE justement la case : l'étape 2
+//     demandait donc de confirmer une Schicht que l'homme ne voyait pas. Sous
+//     `read_from["ketten:bestaetigung_nach_senden_1130"] = "an"`, l'étape 2 attend
+//     la précondition `ersatz_plan_gesendet` : la case du remplaçant est visible
+//     et confirmable pour lui (`zelleBestaetigbar`, le juge de son écran). AUS (défaut) : la définition d'hier,
+//     au bit près. La logique d'envoi n'est pas touchée : la chaîne la LIT.
+// ============================================================
+export const SENDE_PFLICHT_SCHALTER = "ketten:bestaetigung_nach_senden_1130";
+function sendePflichtAn() { try { return schalterAn(SENDE_PFLICHT_SCHALTER) === true; } catch { return false; } }
+
+/** ① La cible de la cloche du remplaçant : la Schicht, ou rien quand le contexte ne la nomme pas. */
+function ersatzZiel(ktx) {
+  const k = ktx || {};
+  if (!txt(k.weekTag) || k.block == null || k.tag == null) return {};
+  return { ziel: { tab: "plan", weekTag: txt(k.weekTag), block: Number(k.block), tag: Number(k.tag) } };
+}
+
+/** ② La définition, avec `ersatz_plan_gesendet` devant l'étape 2 de l'absence — sous AN seulement. */
+function mitSendePflicht(def) {
+  if (!def || def.code !== KETTE_ABWESENHEIT || !sendePflichtAn()) return def;
+  try {
+    return ketteDefinition({ code: def.code, label: def.label, schritte: def.schritte.map((s) => (s.code === "bestaetigung_anfordern"
+      && !(s.vorbedingungen || []).includes("ersatz_plan_gesendet") ? { ...s, vorbedingungen: [...(s.vorbedingungen || []), "ersatz_plan_gesendet"] } : s)) });
+  } catch { return def; }
+}
+
+/** ② La case du remplaçant est-elle visible ET confirmable POUR LUI (le juge de son écran, `zelleBestaetigbar`) ?
+ *  `null` = non lu (semaine absente) : bloque avec son nom. */
+async function ersatzSiehtSchicht(ktx, woche) {
+  const k = ktx || {};
+  if (!woche || !Array.isArray(woche.blocks) || !txt(k.ersatz)) return null;
+  const block = woche.blocks[Number(k.block)];
+  if (!block) return null;
+  try {
+    const { zelleBestaetigbar } = await import("../../modules/einsatzsteuerung/planSenden.js");
+    const waState = (await sGet("state:wa", null)) || {};
+    return zelleBestaetigbar({ week: woche, block, d: Number(k.tag), zellName: txt(k.ersatz), waState,
+      bi: Number(k.block), pi: k.pi == null ? null : Number(k.pi) }) === true;
+  } catch (e) { console.warn("[kette] Sichtbarkeit des Ersatzes nicht gelesen", e); return null; }
+}
+
+// Z1 · fix 4 (13.12.2026) — « une seule main » (zwilling:alle_sinne_1213) : import EN FIN de fichier (hissé).
+import { eineHandLesen, eineHandMessen } from "./eineHand.js";

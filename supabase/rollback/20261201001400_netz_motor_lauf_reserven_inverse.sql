@@ -1,0 +1,359 @@
+-- =============================================================================
+-- INVERSE de 20261201001400_netz_motor_lauf_reserven.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
+-- REFUSE (55000) tant qu'une clé netz:* de read_from est "an" : éteindre D'ABORD.
+-- Rend netz_motor_ausfuehren, _ticken, _entscheiden aux corps du lot B (20261201001000 / 001100) À L'OCTET, mêmes droits. Aucune donnée touchée.
+-- Jouer AVANT l'inverse de 20261201001300. La colonne netz_motor_uhr.stufen_seit RESTE (aucun DROP) : les corps de B ne la
+-- lisent pas ; elle se relit au re-aller.
+-- =============================================================================
+do $inv$
+begin
+  if exists (select 1 from public.app_config c, jsonb_each_text(case when jsonb_typeof(c.value) = 'object' then c.value else '{}'::jsonb end) k
+              where c.key = 'read_from' and k.key like 'netz:%' and k.value = 'an') then
+    raise exception 'Inverse 20261201001400 refusé : une clé netz:* est an' using errcode = '55000';
+  end if;
+end
+$inv$;
+
+create or replace function public.netz_motor_ausfuehren(p_id uuid, p_wer text)
+returns text
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  a public.netz_motor_aktionen;
+  v public.netz_motor_vorgaenge;
+  p public.tagesbericht_netz_vorschlaege;
+  u public.netz_motor_uhr;
+  v_heute date := public.tagesbericht_heute();
+  v_name text;
+  v_neu uuid;
+  v_empf uuid[] := '{}'::uuid[];
+  v_ergebnis text := 'ausgefuehrt';
+  v_lage jsonb;
+  v_stufe int;
+begin
+  select * into a from public.netz_motor_aktionen x where x.id = p_id for update;
+  if a.id is null then return 'unbekannt'; end if;
+  if a.zustand not in ('wartet', 'vorgeschlagen') then return a.zustand; end if;
+  if public.netz_motor_testmodus() then return 'testmodus'; end if;   -- mode test : RIEN n'est exécuté
+  -- le moteur seul : le niveau est rejugé au moment d'agir (clé stufen éteinte, niveau baissé, garde-fou ajouté)
+  if p_wer = 'motor' then
+    v_stufe := (public.netz_motor_stufe(a.aktion, a.ablauf_id, a.nr, a.signal) ->> 'stufe')::int;
+    if v_stufe < 2 then
+      update public.netz_motor_aktionen x
+         set zustand = case when v_stufe = 0 then 'hinfaellig' else 'vorgeschlagen' end, stufe = v_stufe, faellig_ab = null,
+             erledigt_am = case when v_stufe = 0 then now() end, erledigt_von = case when v_stufe = 0 then 'motor' end
+       where x.id = a.id;
+      return case when v_stufe = 0 then 'hinfaellig' else 'vorgeschlagen' end;
+    end if;
+  end if;
+  select coalesce(x.name, a.ablauf_id) into v_name from public.tagesbericht_ablaeufe x where x.id = a.ablauf_id;
+  v_name := coalesce(v_name, a.ablauf_id);
+  if a.vorgang_id is not null then
+    select * into v from public.netz_motor_vorgaenge x where x.id = a.vorgang_id for update;
+  end if;
+  if a.vorschlag_id is not null then
+    select * into p from public.tagesbericht_netz_vorschlaege x where x.id = a.vorschlag_id;
+  end if;
+
+  if a.aktion = 'schliessen' and a.vorgang_id is not null then
+    if v.id is null or v.stand <> 'offen' then
+      v_ergebnis := 'hinfaellig';
+    else
+      update public.netz_motor_vorgaenge x set stand = 'geschlossen', geschlossen_am = now(), geschlossen_von = p_wer, grund = a.grund
+       where x.id = v.id;
+      -- RELAIS : seulement après un fait observé (pas quand la raison a disparu), et seulement pour une étape née après
+      -- le départ réel (aucun arriéré rattrapé)
+      select * into u from public.netz_motor_uhr where id = 1;
+      if a.grund in ('erledigt', 'fakt_da') and u.echt_seit is not null and v.eroeffnet_am >= u.echt_seit and v.nr < 8 then
+        perform public.netz_motor_aktion_anlegen('weitergeben:' || v.id::text, 'weitergeben', v.id, null, v.ablauf_id, v.nr + 1,
+                                                 v.anlass, v.signal, null, null, false);
+      end if;
+    end if;
+  elsif a.aktion = 'schliessen' then
+    if p.id is null or p.stand <> 'offen' then v_ergebnis := 'hinfaellig'; end if;
+    -- la proposition reste telle quelle (stand) ; tagesbericht_netz_vorschlaege_lesen ne la rend plus (20261201001200)
+  elsif a.aktion = 'starten' then
+    v_lage := jsonb_build_object('heute', v_heute, 'dossiers', public.netz_motor_dossiers(), 'ereignisse', public.netz_motor_ereignisse());
+    if p.id is null or p.stand <> 'offen' or public.netz_motor_fakt_da(p.quelle, p.anlass, v_lage) is false then
+      v_ergebnis := 'hinfaellig';
+    else
+      v_neu := public.netz_motor_vorgang_oeffnen(a.ablauf_id, 1, a.anlass, p.quelle, 'motor', p.id);
+      if v_neu is null then
+        v_ergebnis := 'hinfaellig';
+      else
+        v_empf := public.netz_motor_empfaenger(1, (select x.funktion_id from public.netz_motor_vorgaenge x where x.id = v_neu), v_heute);
+        update public.netz_motor_aktionen x set vorgang_id = v_neu where x.id = a.id;
+      end if;
+    end if;
+  elsif a.aktion = 'weitergeben' then
+    v_neu := public.netz_motor_vorgang_oeffnen(a.ablauf_id, a.nr, a.anlass, a.signal, coalesce(v.herkunft, 'motor'), v.vorschlag_id);
+    if v_neu is null then
+      v_ergebnis := 'hinfaellig';   -- pas d'étape suivante au modèle, ou déjà suivie (observée au dossier)
+    else
+      v_empf := public.netz_motor_empfaenger(1, (select x.funktion_id from public.netz_motor_vorgaenge x where x.id = v_neu), v_heute);
+    end if;
+  elsif a.aktion = 'erinnern' then
+    if v.id is null or v.stand <> 'offen' then
+      v_ergebnis := 'hinfaellig';
+    else
+      v_empf := public.netz_motor_empfaenger(a.palier, v.funktion_id, v_heute);
+    end if;
+  end if;
+
+  if v_ergebnis = 'ausgefuehrt' and a.aktion in ('starten', 'weitergeben', 'erinnern') then
+    if cardinality(v_empf) = 0 then
+      v_ergebnis := 'kein_empfaenger';
+    else
+      perform public.netz_motor_glocke(v_empf, a.id, 'Ablauf „' || v_name || '“ · Schritt ' || coalesce(a.nr, 1)::text,
+        case a.aktion
+          when 'starten' then 'Das Netz hat diesen Ablauf gestartet — der erste Schritt liegt heute bei dir.'
+          when 'weitergeben' then 'Der vorige Schritt ist erledigt — dieser Schritt liegt heute bei dir.'
+          else case a.palier
+            when 1 then 'Dieser Schritt ist überfällig — bitte erledigen.'
+            when 2 then 'Dieser Schritt ist überfällig — du bist als Vertretung gefragt.'
+            when 3 then 'Dieser Schritt ist überfällig — zur Kenntnis der Leitung.'
+            else 'Dieser Schritt ist überfällig — zur Kenntnis der Geschäftsführung.' end
+        end);
+    end if;
+  end if;
+  update public.netz_motor_aktionen x
+     set zustand = v_ergebnis, erledigt_am = now(), erledigt_von = p_wer,
+         empfaenger = case when cardinality(v_empf) > 0 then v_empf end
+   where x.id = a.id;
+  return v_ergebnis;
+end;
+$$;
+revoke all on function public.netz_motor_ausfuehren(uuid, text) from public, anon, authenticated;
+grant execute on function public.netz_motor_ausfuehren(uuid, text) to service_role;
+
+create or replace function public.netz_motor_ticken()
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  u public.netz_motor_uhr;
+  w jsonb;
+  v_test boolean;
+  v_jetzt timestamptz := now();
+  v_heute date;
+  v_start timestamptz;
+  v_start_tag date;
+  v_lage jsonb;
+  v_max_a int;
+  v_max_g int;
+  n_neu int := 0;
+  n_exec int := 0;
+  n_glocken int := 0;
+  n_beob int := 0;
+  n_gekappt int := 0;
+  v_res text;
+  d jsonb;
+  r record;
+  v_grund text;
+  v_ende jsonb;
+  v_obj text;
+  v_fd boolean;
+  v_id uuid;
+  v_palier int;
+  v_letzt timestamptz;
+  v_schwelle int;
+  v_nr int;
+  v_pass int;
+begin
+  if not public.netz_motor_an() then
+    return jsonb_build_object('lauf', 'aus');
+  end if;
+  select * into u from public.netz_motor_uhr where id = 1 for update;
+  w := public.netz_motor_werte();
+  v_test := public.netz_motor_testmodus();
+  v_heute := public.tagesbericht_heute();
+  v_max_a := case when jsonb_typeof(w -> 'max_aktionen_pro_lauf') = 'number' then greatest(0, least(500, (w ->> 'max_aktionen_pro_lauf')::numeric::int)) else 25 end;
+  v_max_g := case when jsonb_typeof(w -> 'max_glocken_pro_lauf') = 'number' then greatest(0, least(200, (w ->> 'max_glocken_pro_lauf')::numeric::int)) else 10 end;
+
+  -- ⓐ le point de départ
+  if u.letzter_lauf is null or u.letzter_lauf < v_jetzt - interval '2 hours' then
+    u.an_seit := v_jetzt; u.echt_seit := null;
+  end if;
+  if v_test then
+    u.echt_seit := null;
+  elsif u.echt_seit is null then
+    u.echt_seit := v_jetzt;
+  end if;
+  update public.netz_motor_uhr set an_seit = u.an_seit, echt_seit = u.echt_seit where id = 1;
+  v_start := case when v_test then u.an_seit else u.echt_seit end;
+  v_start_tag := (v_start at time zone 'Europe/Berlin')::date;
+  v_lage := jsonb_build_object('heute', v_heute, 'dossiers', public.netz_motor_dossiers(), 'ereignisse', public.netz_motor_ereignisse());
+
+  -- ⓑ observer les dossiers en cours (suivi seulement : aucune cloche, aucun geste)
+  for d in select x from jsonb_array_elements(v_lage -> 'dossiers') x where not (x ->> 'abgebrochen')::boolean loop
+    v_nr := (select min((s ->> 'nr')::int) from jsonb_array_elements(d -> 'schritte') s where s ->> 'stand' <> 'erledigt');
+    -- une étape précédente encore suivie ouverte, ou un relais en attente : c'est au relais d'ouvrir (et de sonner)
+    if v_nr is not null and (d ->> 'anlass') ~ '^[a-z0-9_]{2,40}$'
+       and not exists (select 1 from public.netz_motor_vorgaenge x where x.ablauf_id = d ->> 'modell' and x.anlass = d ->> 'anlass'
+                          and x.nr < v_nr and x.stand = 'offen')
+       and not exists (select 1 from public.netz_motor_aktionen a where a.aktion = 'weitergeben' and a.ablauf_id = d ->> 'modell'
+                          and a.anlass = d ->> 'anlass' and a.nr = v_nr and a.zustand in ('wartet', 'vorgeschlagen'))
+       and public.netz_motor_vorgang_oeffnen(d ->> 'modell', v_nr, d ->> 'anlass', null, 'dossier', null) is not null then
+      n_beob := n_beob + 1;
+    end if;
+  end loop;
+
+  -- ⓒ fermeture observée des étapes suivies
+  for r in select * from public.netz_motor_vorgaenge x where x.stand = 'offen' order by x.eroeffnet_am, x.id loop
+    v_grund := null;
+    if r.herkunft = 'dossier' then
+      select x into d from jsonb_array_elements(v_lage -> 'dossiers') x
+       where x ->> 'modell' = r.ablauf_id and x ->> 'anlass' = r.anlass limit 1;
+      if d is not null then
+        if (d ->> 'abgebrochen')::boolean then
+          v_grund := 'abgebrochen';
+        elsif exists (select 1 from jsonb_array_elements(d -> 'schritte') s where (s ->> 'nr')::int = r.nr and s ->> 'stand' = 'erledigt') then
+          v_grund := 'erledigt';
+        end if;
+      end if;
+    end if;
+    v_ende := w #> array['schritt_ende', r.ablauf_id || '#' || r.nr::text];
+    if v_grund is null and jsonb_typeof(v_ende) = 'object' and coalesce(v_ende ->> 'quelle', '') ~ '^[a-z]+:[A-Za-z0-9_:#./-]{1,120}$' then
+      v_obj := case when r.signal is not null and starts_with(r.anlass, substr(r.signal, length(split_part(r.signal, ':', 1)) + 2) || ':')
+                    then substr(r.anlass, length(substr(r.signal, length(split_part(r.signal, ':', 1)) + 2)) + 2) else r.anlass end;
+      v_fd := public.netz_motor_fakt_da(v_ende ->> 'quelle',
+                substr(v_ende ->> 'quelle', length(split_part(v_ende ->> 'quelle', ':', 1)) + 2) || ':' || v_obj, v_lage);
+      if (coalesce(v_ende ->> 'wenn', 'da') = 'da' and v_fd is true) or (v_ende ->> 'wenn' = 'weg' and v_fd is false) then
+        v_grund := 'fakt_da';
+      end if;
+    end if;
+    if v_grund is null and r.signal is not null and public.netz_motor_fakt_da(r.signal, r.anlass, v_lage) is false then
+      v_grund := 'signal_weg';
+    end if;
+    if v_grund is not null then
+      if n_neu >= v_max_a then n_gekappt := n_gekappt + 1; continue; end if;
+      if public.netz_motor_aktion_anlegen('schliessen:vorgang:' || r.id::text, 'schliessen', r.id, null, r.ablauf_id, r.nr, r.anlass,
+                                          r.signal, null, v_grund, v_test) is not null then
+        n_neu := n_neu + 1;
+      end if;
+    end if;
+  end loop;
+
+  -- ⓓ fermeture observée des propositions ouvertes (nées après le départ) ; ⓔ démarrages (niveau ≥ 2)
+  if to_regclass('public.tagesbericht_netz_vorschlaege') is not null then
+    for r in select * from public.tagesbericht_netz_vorschlaege x
+              where x.stand = 'offen' and x.erstellt_am >= v_start
+              order by x.erstellt_am, x.id loop
+      v_fd := public.netz_motor_fakt_da(r.quelle, r.anlass, v_lage);
+      if v_fd is false then
+        if exists (select 1 from public.netz_motor_aktionen a
+                    where a.schluessel = case when v_test then 'sim:' else '' end || 'schliessen:vorschlag:' || r.id::text) then continue; end if;
+        if n_neu >= v_max_a then n_gekappt := n_gekappt + 1; continue; end if;
+        if public.netz_motor_aktion_anlegen('schliessen:vorschlag:' || r.id::text, 'schliessen', null, r.id, r.ablauf_id, r.nr, r.anlass,
+                                            r.quelle, null, 'signal_weg', v_test) is not null then
+          n_neu := n_neu + 1;
+        end if;
+      elsif r.tun = 'starten'
+            and (public.netz_motor_stufe('starten', r.ablauf_id, 1, r.quelle, v_test) ->> 'stufe')::int >= 2
+            and not exists (select 1 from public.netz_motor_vorgaenge x where x.ablauf_id = r.ablauf_id and x.anlass = r.anlass and x.nr = 1)
+            and not exists (select 1 from public.netz_motor_aktionen a
+                             where a.schluessel = case when v_test then 'sim:' else '' end || 'starten:vorschlag:' || r.id::text) then
+        if n_neu >= v_max_a then n_gekappt := n_gekappt + 1; continue; end if;
+        if public.netz_motor_aktion_anlegen('starten:vorschlag:' || r.id::text, 'starten', null, r.id, r.ablauf_id, 1, r.anlass,
+                                            r.quelle, null, null, v_test) is not null then
+          n_neu := n_neu + 1;
+        end if;
+      end if;
+    end loop;
+  end if;
+
+  -- ⓕ escalade : un palier par étape et par jour, compté à partir de max(échéance, jour du départ)
+  for r in select * from public.netz_motor_vorgaenge x where x.stand = 'offen' and x.frist is not null order by x.frist, x.id loop
+    select max(a.palier), max(a.erstellt_am) into v_palier, v_letzt from public.netz_motor_aktionen a
+     where a.vorgang_id = r.id and a.aktion = 'erinnern' and a.simuliert = v_test;
+    v_palier := coalesce(v_palier, 0) + 1;
+    if v_palier > 4 then continue; end if;
+    -- une fermeture déjà calculée pour cette étape : on ne relance pas
+    if exists (select 1 from public.netz_motor_aktionen a where a.vorgang_id = r.id and a.aktion = 'schliessen'
+                and a.zustand in ('vorgeschlagen', 'wartet', 'simuliert')) then continue; end if;
+    if v_letzt is not null and (v_letzt at time zone 'Europe/Berlin')::date >= v_heute then continue; end if;
+    v_schwelle := case when jsonb_typeof(w #> array['paliers', (array['erinnerung', 'vertretung', 'leitung', 'gf'])[v_palier]]) = 'number'
+                       then (w #>> array['paliers', (array['erinnerung', 'vertretung', 'leitung', 'gf'])[v_palier]])::numeric::int end;
+    if v_schwelle is null or v_schwelle < 1 then continue; end if;
+    if public.netz_motor_werktage_seit(greatest(r.frist, v_start_tag), v_heute) < v_schwelle then continue; end if;
+    if n_neu >= v_max_a then n_gekappt := n_gekappt + 1; continue; end if;
+    if public.netz_motor_aktion_anlegen('erinnern:' || r.id::text || ':' || v_palier::text, 'erinnern', r.id, null, r.ablauf_id, r.nr,
+                                        r.anlass, r.signal, v_palier, null, v_test) is not null then
+      n_neu := n_neu + 1;
+    end if;
+  end loop;
+
+  -- ⓖ exécuter ce qui est dû (jamais en mode test) ; deux tours pour les relais nés au premier
+  if not v_test then
+    for v_pass in 1 .. 2 loop
+      for r in select a.id, a.aktion from public.netz_motor_aktionen a
+                where a.zustand = 'wartet' and a.faellig_ab <= v_jetzt
+                order by a.faellig_ab, a.erstellt_am, a.id loop
+        if n_exec >= v_max_a then n_gekappt := n_gekappt + 1; exit; end if;
+        if r.aktion in ('starten', 'weitergeben', 'erinnern') and n_glocken >= v_max_g then n_gekappt := n_gekappt + 1; continue; end if;
+        v_res := public.netz_motor_ausfuehren(r.id, 'motor');
+        n_exec := n_exec + 1;
+        if v_res = 'ausgefuehrt' and r.aktion in ('starten', 'weitergeben', 'erinnern') then n_glocken := n_glocken + 1; end if;
+      end loop;
+    end loop;
+  end if;
+
+  update public.netz_motor_uhr
+     set letzter_lauf = v_jetzt, letzter_modus = case when v_test then 'test' else 'echt' end,
+         letzte_zaehler = jsonb_build_object('beobachtet', n_beob, 'neu', n_neu, 'ausgefuehrt', n_exec, 'glocken', n_glocken, 'gekappt', n_gekappt)
+   where id = 1;
+  return jsonb_build_object('lauf', case when v_test then 'test' else 'echt' end, 'beobachtet', n_beob, 'neu', n_neu,
+                            'ausgefuehrt', n_exec, 'glocken', n_glocken, 'gekappt', n_gekappt);
+end;
+$$;
+revoke all on function public.netz_motor_ticken() from public, anon, authenticated;
+grant execute on function public.netz_motor_ticken() to service_role;
+
+create or replace function public.netz_motor_entscheiden(p_id uuid, p_wahl text)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_wer uuid := public.netz_motor_leitung();
+  a public.netz_motor_aktionen;
+  v_res text;
+begin
+  if p_wahl is null or p_wahl not in ('ja', 'nein') then
+    raise exception 'Entscheidung ungültig (ja, nein)' using errcode = '22023';
+  end if;
+  select * into a from public.netz_motor_aktionen x where x.id = p_id for update;
+  if a.id is null then
+    raise exception 'Aktion unbekannt' using errcode = '22023';
+  end if;
+  if p_wahl = 'nein' then
+    if a.zustand in ('eingespruch', 'abgelehnt') then return jsonb_build_object('id', a.id, 'zustand', a.zustand); end if;
+    if a.zustand not in ('vorgeschlagen', 'wartet') then
+      raise exception 'Aktion schon erledigt' using errcode = '22023';
+    end if;
+    update public.netz_motor_aktionen x
+       set zustand = case when a.zustand = 'wartet' then 'eingespruch' else 'abgelehnt' end, erledigt_am = now(), erledigt_von = v_wer::text
+     where x.id = a.id;
+    return jsonb_build_object('id', a.id, 'zustand', case when a.zustand = 'wartet' then 'eingespruch' else 'abgelehnt' end);
+  end if;
+  if a.zustand not in ('vorgeschlagen', 'wartet') then
+    if a.zustand in ('ausgefuehrt', 'kein_empfaenger', 'hinfaellig') then return jsonb_build_object('id', a.id, 'zustand', a.zustand); end if;
+    raise exception 'Aktion schon entschieden' using errcode = '22023';
+  end if;
+  if public.netz_motor_testmodus() then
+    raise exception 'Testmodus: der Netz-Motor führt nichts aus' using errcode = '55000';
+  end if;
+  v_res := public.netz_motor_ausfuehren(a.id, v_wer::text);
+  return jsonb_build_object('id', a.id, 'zustand', v_res);
+end;
+$$;
+revoke all on function public.netz_motor_entscheiden(uuid, text) from public, anon;
+grant execute on function public.netz_motor_entscheiden(uuid, text) to authenticated, service_role;

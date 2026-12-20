@@ -1,0 +1,420 @@
+{
+ "lecteur": "ABL (rassemblement 16.12)",
+ "fichiers": {
+  "scripts/ablaeufe-1216/lecture-abl.mjs": {
+   "lignes": 102,
+   "tranches": [
+    [
+     1,
+     3,
+     "en-tête : ce que le registre prouve et comment le contrôler ; import fs ; FIN"
+    ],
+    [
+     4,
+     102,
+     "les tranches lues de chaque fichier avec leur constat, puis écriture du registre au nombre réel de lignes"
+    ]
+   ]
+  },
+  "scripts/ablaeufe-1216/rassembler.mjs": {
+   "lignes": 341,
+   "tranches": [
+    [
+     1,
+     31,
+     "en-tête : entrées D1..D5 et scan, sorties gen.json et CATALOGUE-RASSEMBLE.md, règles (un geste une fois, un profil par Ablauf, paie en titre seul, système et sans-écran à part) ; imports fs/path/scanner"
+    ],
+    [
+     32,
+     56,
+     "constantes : cibles générées, profils valides (BUERO + mitarbeiter + jedes), périmètres des cinq dissections recopiés des consignes PROMPT-D1..D5"
+    ],
+    [
+     57,
+     84,
+     "outils : zeilenVon n'ouvre jamais un chemin « lohn » ; orte() ne garde que les fichier:ligne qui existent ; idVon/wort ; sauber() impose « Std. » et retire Träger, @, konten"
+    ],
+    [
+     85,
+     140,
+     "adaptateur tolérant D1 (titre_de, appels, droit, signaux) / D3 (titel_de, definition, recht, signale) : écran .jsx, Auslöser, Frist (nombre seulement si « Werktage »/« Std. »), préférence localStorage marquée"
+    ],
+    [
+     141,
+     175,
+     "rassemblement 2a/2b : ids uniques (doublons notés), correspondance scan↔dissection par ligne citée dans la fonction du scan, écran emprunté au scan si la dissection n'en a pas"
+    ],
+    [
+     176,
+     220,
+     "2c : Abläufe de dissection coupés en segments d'un seul profil ; reprises → geteilt ; système → automatisch ; sans écran → ohneSchirm ; lohn → titre ; teile → groupes de refs ; alias des ids"
+    ],
+    [
+     221,
+     245,
+     "2d : chaque geste du scan tranché (repris, technique selon la dissection, manque gardé du scan, attente d'une dissection) ; inverse : gestes des dissections que le scan ne voit pas"
+    ],
+    [
+     246,
+     271,
+     "2d bis/2e/2f : Abläufe du scan gardés coupés par profil ; weiter résolus par alias, sinon weiterOffen ; Auslöser en allemand ; catalogue au format 1 avec nicht_anwendbar et automatisch"
+    ],
+    [
+     272,
+     325,
+     "relevé Markdown : totaux, décompte par profil et par source, tables des écarts tranchés, choix du rassemblement"
+    ],
+    [
+     326,
+     341,
+     "exécution : écriture ou --check des deux fichiers générés, résumé chiffré sur la console (aucune variable d'environnement lue)"
+    ]
+   ]
+  },
+  "scripts/ablaeufe-1216/code-scannen.mjs": {
+   "lignes": 337,
+   "tranches": [
+    [
+     1,
+     31,
+     "en-tête du scan mécanique : geste = fonction qui écrit atteinte par un écran ; profil = droit du code ; fichiers lohn jamais ouverts ; ne génère plus que CATALOGUE-CODE.md"
+    ],
+    [
+     32,
+     60,
+     "BUERO, lignes de SCHREIB_BEREICHE, liste des fichiers sans lohn/tests/générés, RPC en lecture seule tirées des migrations (sauf paie)"
+    ],
+    [
+     61,
+     99,
+     "découpe en fonctions (têtes, objets, portée) et résolution des imports relatifs"
+    ],
+    [
+     100,
+     147,
+     "droit écrit dans le code (darfSchreiben, rechte.fehler, rechtOderStandard), écran du Mitarbeiter, NAH, MODUL_BEREICH, PFAD_BEREICH, écrans Administrator/session, naturProfil"
+    ],
+    [
+     148,
+     157,
+     "rang des verbes (créer → traiter → décider → clore) et noms lisibles des objets"
+    ],
+    [
+     158,
+     254,
+     "scan : écritures repérées, écran atteint par les imports (5 niveaux), droit cherché dans l'ordre documenté, schritte avec bis (fin de fonction, ajouté pour le rassembleur), Abläufe par objet"
+    ],
+    [
+     255,
+     268,
+     "katalogJson : l'ancien format code-1216 (gardé pour comparaison, plus écrit dans le Planspiel)"
+    ],
+    [
+     269,
+     317,
+     "catalogueMd : relevé du scan (méthode, totaux, par profil, par module)"
+    ],
+    [
+     318,
+     337,
+     "exécution : n'écrit plus que docs/ablaeufe-1216/CATALOGUE-CODE.md (le catalogue est au rassembleur)"
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/ablaeufe.js": {
+   "lignes": 311,
+   "tranches": [
+    [
+     1,
+     47,
+     "en-tête O1 : quellen attendues, règles (lohn gris, nicht gemessen), import de la v2, JEDES, outils"
+    ],
+    [
+     48,
+     70,
+     "nameVon, schalterLesen (trois clés), modelleKarte (fonction et Frist du serveur)"
+    ],
+    [
+     71,
+     121,
+     "ablaufModelle : lit ablaeufe[].schritte[] (nr, titel, kennung, profil, teile, frist_werktage, frist_std, geste, schirm, auch) et nicht_anwendbar ; ignore weiter/teile d'Ablauf/gesteId — format 1 compatible"
+    ],
+    [
+     122,
+     135,
+     "profilSchritte : les pas d'un profil (teile ou profil), sans doublon"
+    ],
+    [
+     136,
+     181,
+     "Du bist dran : pas actuel des dossiers en cours, profils, Frist, bald"
+    ],
+    [
+     182,
+     237,
+     "lesenAblaeufe : v2 par défaut, v3, nichtGemessen, Überblick avec « Jedes Profil, für sich » et « (auch: …) », Mein Zwilling par profil"
+    ],
+    [
+     238,
+     293,
+     "file servie Mein Zwilling, Lohn/Geld « Bleibt bei dir », dossiers pour la Leitung, Kommt bald"
+    ],
+    [
+     294,
+     311,
+     "stand : compteurs (ablaeufe, schritte, beiFunktion, kraftstoff, meineSchritte, dran, bald)"
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/signale.js": {
+   "lignes": 432,
+   "tranches": [
+    [
+     1,
+     41,
+     "en-tête O2 : 46 signaux, événements, quellen dont profilVerteilung et signalPlan (clé an)"
+    ],
+    [
+     42,
+     104,
+     "tables recopiées : BUERO, GESCHUETZT, EREIGNIS_ALT, START_ZIEL (ids neue_baustelle… absents du catalogue code → « Der Ablauf fehlt »), EREIGNISSE, SCHALTER"
+    ],
+    [
+     105,
+     137,
+     "outils purs : bueroDerZeile, standZeile, labelVon, liste"
+    ],
+    [
+     138,
+     227,
+     "signaux : regelDarf, zielschirmProfile, signalEintrag (catalogue ou écran cible)"
+    ],
+    [
+     228,
+     323,
+     "événements : ereignisProfile, ablaufVon/lohnSchritt lisent ablaeufe et nicht_anwendbar du catalogue, startVon, liveVon"
+    ],
+    [
+     324,
+     368,
+     "plan v2-1216 : traegerVon lit schritte[].profil/teile par « id#nr » ; signalPlan vient de la racine `signale` (absente du format 1 : la session SIGNALE la fournira)"
+    ],
+    [
+     369,
+     432,
+     "lesenSignale : plan ou REGEL_ANKER, événements, nichtGemessen, stand"
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/laeuft.js": {
+   "lignes": 348,
+   "tranches": [
+    [
+     1,
+     58,
+     "en-tête O8 : liste, modelle, verteilung (ablaeufe, nicht_anwendbar, kennung), glieder, regelkreise ; textes"
+    ],
+    [
+     59,
+     92,
+     "ART_TEXT et artVonStufe (règle de l'autopilot transmise par l'hôte)"
+    ],
+    [
+     93,
+     112,
+     "verteilungIndex : profils par « id#nr » et par kennung ; nicht_anwendbar → über die Funktion"
+    ],
+    [
+     113,
+     150,
+     "dossiers en route, pas jetzt/nächster, werMacht"
+    ],
+    [
+     151,
+     226,
+     "Mein Platz : glieder, bedingungen, ziele, schritte et weiterAn calculés par Ablauf"
+    ],
+    [
+     227,
+     260,
+     "Alles finden : index (profils, glieder, Abläufe, Schritte, dossiers, Stufen, catalogue) et finden"
+    ],
+    [
+     261,
+     348,
+     "lesenLaeuft : lectures, crans, Zusehen, Mein Platz, index, compteurs ; nicht gemessen si absent"
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/geschichten.js": {
+   "lignes": 604,
+   "tranches": [
+    [
+     1,
+     74,
+     "en-tête O9 : imports purs (v2, netzKern, Drähte, anker, katalogAuszug, Vertretung), quellen, sortie"
+    ],
+    [
+     75,
+     135,
+     "tables recopiées : BUERO, GESCHUETZT, EREIGNIS_ALT, START_ZIEL, EREIGNISSE, SCHALTER, mots des déclencheurs"
+    ],
+    [
+     136,
+     175,
+     "outils, bueroDerZeile, normDraht, drahtKatalogFuer"
+    ],
+    [
+     176,
+     211,
+     "ablaufModelle (copie O1) : schritte, nicht_anwendbar, neu, frist_werktage/frist_std, grau pour lohn"
+    ],
+    [
+     212,
+     300,
+     "lesenGeschichten : Abläufe, werVon, Drähte vérifiés contre les ids d'Ablauf du catalogue, Selbstständigkeit, faktName"
+    ],
+    [
+     301,
+     357,
+     "ablaufTeil/ablaufGeschichte (texte « Träger der Funktion » du lecteur, pas du catalogue), erkennenTeil, drahtGeschichte"
+    ],
+    [
+     358,
+     448,
+     "signaux (empfänger par catalogue ou écran cible) et Handlungsketten"
+    ],
+    [
+     449,
+     494,
+     "événements : profils, Ketten, START_ZIEL contre les ids du catalogue"
+    ],
+    [
+     495,
+     552,
+     "profils : Mein Platz, signaux, Vertretung, « fällt aus » par les pas du profil"
+    ],
+    [
+     553,
+     604,
+     "assemblage, Zusehen, compteurs ; durchspielen (banc de la maquette)"
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/fiche.js": {
+   "lignes": 409,
+   "tranches": [
+    [
+     1,
+     57,
+     "en-tête O7 : lectures attendues (ablaufModelle = { ablaeufe }), relevé figé nettoyé"
+    ],
+    [
+     58,
+     116,
+     "REITER, BEREICH_WORT, BAHNHOF, KANAELE, klar() (code → mots, « Std. »)"
+    ],
+    [
+     117,
+     147,
+     "quellenVon, schrittProfile (profil ou teile), profilSchritte, zeilenAn"
+    ],
+    [
+     148,
+     169,
+     "fiche d'une ligne du catalogue KATALOG-1213"
+    ],
+    [
+     170,
+     217,
+     "éléments : noms, Bahnhof, EIGENE_ANSICHTEN, schrittKlasse (lohn, geld)"
+    ],
+    [
+     218,
+     273,
+     "profil : objectifs, Hebel, fenêtres, Kompass, Vertretung, « Bleibt bei dir », Schritte par Ablauf, Bahnhöfe, lignes reçues"
+    ],
+    [
+     274,
+     307,
+     "Ablauf : pas, profil ou « Träger der Funktion », frist_werktage ; signaux protégés"
+    ],
+    [
+     308,
+     385,
+     "elementFiche : source interdite remplacée, fenêtre lisible, ablaufSatz, onglets, technique"
+    ],
+    [
+     386,
+     409,
+     "lesenFiche : toutes les fiches ou une seule, nichtGemessen"
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/quellenLeser.js": {
+   "lignes": 144,
+   "tranches": [
+    [
+     1,
+     64,
+     "en-tête H1 et imports : V2 et V2_1216 (le catalogue), ablaufModelle, ablaeufeV2An, constantes des lecteurs O7–O9"
+    ],
+    [
+     65,
+     91,
+     "LESER_PLUS (lectures asynchrones existantes), ketteAus"
+    ],
+    [
+     92,
+     109,
+     "REGELN, ansichtenAlle, modelleFuerFiche (catalogue passé tel quel à ablaufModelle), kAn, sicherAn, vertretungAus"
+    ],
+    [
+     110,
+     144,
+     "quellenFuer : KAT = V2_1216 seulement si concept:ablaeufe_v2_1216 « an », sinon V2 à l'octet ; signalPlan = V2_1216.signale (absent du format 1)"
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/__tests__/ablaeufe-v2-1216.test.js": {
+   "lignes": 224,
+   "tranches": [
+    [
+     1,
+     33,
+     "en-tête du banc (22 tests, UTC et Berlin), imports (catalogue, v2, BUERO du scan, rassembleur, lecteurs, clé, SCHREIB_BEREICHE), outils"
+    ],
+    [
+     34,
+     46,
+     "① le fichier = sortie du rassembleur, version dissection-1216 ; la clé : seul « an » allume"
+    ],
+    [
+     47,
+     78,
+     "② gesteId unique, compte des gestes des dissections et du scan, écriture vue, lignes citées existantes ; Ablauf : nrs 1..n, un profil, weiter connus"
+    ],
+    [
+     79,
+     127,
+     "③ profil valide, droit cité (dissection) ou SCHREIB_BEREICHE/écran Mitarbeiter/Administrator (scan) ; ni personne ni compte"
+    ],
+    [
+     128,
+     156,
+     "④ geste et écran dans src, écran .jsx, jamais la paie ; paie grise ; pas de signale à la racine ; « Std. »"
+    ],
+    [
+     157,
+     180,
+     "⑤ hôte : AUS = v2 à l'octet, AN = catalogue, aucune lecture de plus"
+    ],
+    [
+     181,
+     224,
+     "⑥ Mein Zwilling : chaque profil ses Schritte sans doublon ; Fuhrpark… ont du travail ; Überblick ; v2 inchangée ; Geschichten lit le catalogue"
+    ]
+   ]
+  }
+ }
+}

@@ -286,8 +286,14 @@ describe("NACHSPIEL DATEV ①② · la journée de bureau, saisie et validée pa
     // fait qu'il n'y en a qu'une — au lieu d'une chaîne figée qui interdisait
     // à cette porte de recevoir une question.
     expect(lb).toMatch(/datevZeilen\(resA, sd\b/);
+    // gros-1 n°15 (1304bed6b9, 08.12, clé stamm:fix_gros1_1208) : sous AN, la ligne
+    // d'UN homme se fabrique de SA ligne de resA (`{ ...resA, rows: [A] }`) au lieu
+    // du regroupement par nom (homonymes). Deux appels, une seule source : resA,
+    // même sd, même question de Freigabe — jamais `buero`.
     expect(lb.match(/datevZeilen\(/g),
-      "le DATEV du chantier se fabrique en UN endroit").toHaveLength(1);
+      "le DATEV du chantier se fabrique de resA seul (deux appels depuis gros-1 n°15)").toHaveLength(2);
+    expect(lb.match(/datevZeilen\((?:resA|\{ \.\.\.resA, rows: \[A\] \}), sd, \{ istFrei: istFreiFuerExport \}\)/g),
+      "chaque appel lit resA").toHaveLength(2);
     expect(nt, "l'onglet Nachweis n'exporte aucun DATEV").not.toContain("datevZeilen");
   });
 });

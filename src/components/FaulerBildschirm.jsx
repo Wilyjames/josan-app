@@ -213,4 +213,4 @@ export function faul(lade, { still = false } = {}) {   // audit2 F2 : `still` �
   return F;
 }
 
-export default faul;
+export default faul; import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ faul, h: React.createElement });   // A61 (QUELLEN) : déposé pour la V2 (kern/appFaul.js), qui n'importe plus ce fichier — ni react : le kern reste sans paquet (kern.test « kein Paket »)

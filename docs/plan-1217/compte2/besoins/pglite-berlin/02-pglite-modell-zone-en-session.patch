@@ -1,0 +1,47 @@
+diff --git a/src/__tests__/_pglite-modell.js b/src/__tests__/_pglite-modell.js
+index 567f8e4bd9..a4ee0be8e6 100644
+--- a/src/__tests__/_pglite-modell.js
++++ b/src/__tests__/_pglite-modell.js
+@@ -56,6 +56,11 @@ export const MODELL_FORMAT = "h1";
+ const AUS = process.env.PGLITE_MODELL === "aus";
+ const SPUR = process.env.PGLITE_MODELL_SPUR || "";
+ 
++/** I131 (19.12) : PGlite lit TZ=Europe/Berlin comme « Etc/GMT-1 » (UTC+1 fixe, sans heure d'été). Une base née ici
++ *  reçoit en SESSION le vrai nom de zone du processus (« Europe/Berlin ») : 29.03 et 25.10 deviennent visibles.
++ *  Seulement un nom Région/Ville ; UTC et l'absence de TZ ne changent rien. */
++export const SITZUNGS_ZONE = /^[A-Za-z]+\/[A-Za-z_]+$/.test(process.env.TZ || "") ? process.env.TZ : "";
++
+ /** Ce que ce worker a fait naître (sentinelle et mesure) : bases chargées d'une image, bases nées vides. */
+ export const MODELL_STAND = { geladen: 0, frisch: 0, letzte: null };
+ 
+@@ -168,6 +173,7 @@ function faul(args, sig) {
+     } else {
+       echt = new Echt(...args);
+     }
++    if (SITZUNGS_ZONE) await echt.exec(`set time zone '${SITZUNGS_ZONE}'`);
+     if (ab) MODELL_STAND.geladen++; else MODELL_STAND.frisch++;
+     MODELL_STAND.letzte = { notiert: z.offen.length, bild: ab, grund };
+     spur({ sig, notiert: z.offen.length, bild: ab, grund });
+diff --git a/src/__tests__/lot-h/pglite-modell.test.js b/src/__tests__/lot-h/pglite-modell.test.js
+index 54e6a33bdd..4bc4336c32 100644
+--- a/src/__tests__/lot-h/pglite-modell.test.js
++++ b/src/__tests__/lot-h/pglite-modell.test.js
+@@ -19,7 +19,7 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+ import { PGlite } from "@electric-sql/pglite";
+ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+ import { PGlite as Echt } from "../../../node_modules/@electric-sql/pglite/dist/index.js";
+-import { MODELL_STAND, modellLesen } from "../_pglite-modell.js";
++import { MODELL_STAND, modellLesen, SITZUNGS_ZONE } from "../_pglite-modell.js";
+ import { bauen, modellTexte } from "../_pglite-modell-bau.mjs";
+ 
+ /** L'empreinte d'une base PAR NOM : le catalogue, les lignes par table, la session. */
+@@ -70,7 +70,8 @@ beforeAll(async () => {
+ }, 240000);
+ afterAll(() => { vi.useRealTimers(); });
+ 
+-async function vrai(texte) { const db = new Echt({ extensions: { pgcrypto } }); for (const t of texte) await db.exec(t); return db; }
++// I131 : la base rejouée en vrai reçoit la même zone de session que la base née du module (TZ Région/Ville seulement)
++async function vrai(texte) { const db = new Echt({ extensions: { pgcrypto } }); if (SITZUNGS_ZONE) await db.exec(`set time zone '${SITZUNGS_ZONE}'`); for (const t of texte) await db.exec(t); return db; }
+ async function banc(texte) { const db = new PGlite({ extensions: { pgcrypto } }); for (const t of texte) await db.exec(t); return db; }
+ 
+ describe("LOT H · la base modèle des bancs PGlite", () => {

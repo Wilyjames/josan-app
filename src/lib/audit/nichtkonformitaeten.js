@@ -50,13 +50,13 @@
 //  n'atterrit chez personne, sans un mot d'erreur (mesuré par la fenêtre 5 le
 //  01.10). Le jour où Proprietaire crée le profil, il entre dans cette liste.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../storage.js"; import { neueElementSid, gleichesElement } from "../elementSid.js";   // LOT C (11.11.2026)
+import { sGet, sSet, seriellesRepository } from "../storage.js"; import { neueElementSid, gleichesElement, ELEMENT_SID_PRAEFIX } from "../elementSid.js";   // LOT C (11.11.2026)
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean, gleicherName } from "../format.js";
-import { berlinTag } from "../dates.js";
+import { berlinTag } from "../dates.js"; import { kennungsTag } from "./kennungsTag.js";   // M3 c3ox (29.11)
 import { DROLE_LABEL, darfSchreiben } from "../roles.js"; import { nkErfasstMaId, nkAbschlussMaNach } from "./nkAbschlussMa.js";   // n°154 (M8 nuit 21.11) : audit:nk_abschluss_ma, AUS
-import { notificationsRepository } from "../../modules/notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } }; export const NK_ERKLAERUNG_GLOCKE_SCHALTER = "qm:erklaerung_glocke_faellt_1121"; const nkErklaerungGlockeAn = () => { try { return schalterAn(NK_ERKLAERUNG_GLOCKE_SCHALTER) === true; } catch { return false; } }; export const nkErklaerungGlockeWeg = (eid, lauf) => { if (!nkErklaerungGlockeAn()) return lauf; return lauf.then((r) => { if (r && !r.refus) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("nk-erklaerung:" + String(eid == null ? "" : eid).trim())).catch(() => {}); return r; }); };   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md   // NUIT 21.11 (M8) : clé AUS — la réponse du Mitarbeiter retire « Deine Erklärung ist gefragt », jamais attendue (docs/schalter/qm-erklaerung-glocke-faellt-1121.md)
+import { notificationsRepository } from "../../modules/notifications/repository.js"; import { nkMassnahmeMaNach } from "./nkMassnahmeMa.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } }; export const NK_ERKLAERUNG_GLOCKE_SCHALTER = "qm:erklaerung_glocke_faellt_1121"; const nkErklaerungGlockeAn = () => { try { return schalterAn(NK_ERKLAERUNG_GLOCKE_SCHALTER) === true; } catch { return false; } }; export const nkErklaerungGlockeWeg = (eid, lauf) => { if (!nkErklaerungGlockeAn()) return lauf; return lauf.then((r) => { if (r && !r.refus) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("nk-erklaerung:" + String(eid == null ? "" : eid).trim())).catch(() => {}); return r; }); }; import { uploadsVerbundenAn, istNkFoto } from "../../modules/zwillingZustand/uploadsVerbunden1214.js"; /* ULTRA 14.12 · zwilling:uploads_verbunden_1214 (photo de Meldung) */   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md   // NUIT 21.11 (M8) : clé AUS — la réponse du Mitarbeiter retire « Deine Erklärung ist gefragt », jamais attendue (docs/schalter/qm-erklaerung-glocke-faellt-1121.md)
 
 export const NK_KEY = "state:nichtkonformitaeten";
 export const NK_QK = ["nichtkonformitaeten"];
@@ -552,8 +552,8 @@ const _nkRoh = {
     //  elle s'ouvre, parce que le dossier clos ne compte plus ici (c'est aussi
     //  pour cela qu'une réouverture existe).
     // ------------------------------------------------------------
-    const zwilling = alt.find((x) => x && !x.abschluss && txt(x.titel) === txt(titel)
-      && x.herkunft && x.herkunft.art === h && txt(x.herkunft.ref) === txt(herkunftRef)
+    const fotoWeg = h === "meldung" && uploadsVerbundenAn(); const refGleich = (a, b) => (fotoWeg && istNkFoto(a) ? "" : txt(a)) === (fotoWeg && istNkFoto(b) ? "" : txt(b));   /* ULTRA 14.12 · zwilling:uploads_verbunden_1214 : une PHOTO de Meldung (« nkf-… ») n'est pas une référence d'origine — deux MA, deux photos, le même fait = UN dossier (R3.3), la seconde photo dans l'Ergänzung ; AUS : à l'identique */ const zwilling = alt.find((x) => x && !x.abschluss && txt(x.titel) === txt(titel)
+      && x.herkunft && x.herkunft.art === h && refGleich(x.herkunft.ref, herkunftRef)
       && x.ziel && x.ziel.art === zArt && x.ziel.id === zId);
     // 27.10.2026 R3.3 — INHABER-ENTSCHEID (Etappe 2, point 5) : LA SECONDE
     //  MELDUNG D UN MEME FAIT COMPLETE LE DOSSIER OUVERT. Le refus jetait la
@@ -587,7 +587,7 @@ const _nkRoh = {
     // même milliseconde se confondraient (défaut mesuré par L3 le 01.10 sur
     // les décisions du Postfach). Le rang dans le registre tranche.
     const n = {
-      id: `NK-${am.slice(0, 10).replace(/-/g, "")}-${String(alt.length + 1).padStart(4, "0")}`, sid: neueElementSid(),   // LOT C : le rang se calcule pareil sur deux appareils, la sid non
+      ...nkNeueKennung(`NK-${kennungsTag(am)}-${String(alt.length + 1).padStart(4, "0")}`, rolle),   // LOT C : le rang se calcule pareil sur deux appareils, la sid non   // M3 c3ox (29.11) : le JOUR DE BERLIN pour une NK neuve (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) (lib/audit/kennungsTag.js)   // M9 nk-rang (29.11) : le rang compte ce que la session LIT ; lue « à part » (Mitarbeiter, sicht), c'est SA part, et deux sessions tirent le même rang : l'id prend alors `~<8 de la sid>` (convention LOT C, nkNeueKennung en fin de fichier) ; la Dispo garde NK-AAAAMMJJ-NNNN (hier : « le rang est global : aucune collision », FAUX pour une part — 42501 au serveur, écrasement sous scharf=false)
       erfasstAm: am, erfasstVon: person, erfasstRolle: rolle, ...nkErfasstMaId(h),   // n°154 : sous audit:nk_abschluss_ma, le maId du signaleur d'une Meldung
       herkunft: { art: h, ref: txt(herkunftRef) || null },
       ziel: { art: zArt, id: zId, bezeichnung: txt(ziel.bezeichnung) || null },
@@ -689,7 +689,7 @@ const _nkRoh = {
   /** ⑤ UNE MESURE, avec son responsable et son délai. Les deux sont exigés :
    *  « des tâches de la file unique » ne se suivent pas sans nom ni date. */
   async massnahmeHinzufuegen({ id, art = "korrektur", text = "", verantwortlich = "", frist = "",
-    aufgabeId = null, von = null, drole = null, jetzt = null, clientRequestId = null } = {}) {
+    aufgabeId = null, von = null, drole = null, jetzt = null, clientRequestId = null, verantwortlichId = null } = {}) {   // L7 v2 (C38) : verantwortlichId, lu seulement sous qm:massnahme_ma_glocke_1130 (nkMassnahmeMa.js)
     const a = txt(art);
     if (!NK_MASSNAHME_ART.includes(a)) return nkRefus("unbekannte_art");
     if (!txt(text)) return nkRefus("ohne_titel");
@@ -699,7 +699,7 @@ const _nkRoh = {
     // (`-M01`, `-M02`) pour UNE decision — et chacune porte son `verantwortlich`
     // et sa `frist`, donc deux echeances a tenir pour une seule promise.
     const ruf = txt(clientRequestId) || null;
-    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+    return nkMassnahmeMaNach(verantwortlichId, aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       const schon = ruf && liste(n.massnahmen).find((x) => x && x.clientRequestId === ruf);
       if (schon) return { unveraendert: true, art: "massnahme" }; if (nkKeineDoppel()) { const gleich = liste(n.massnahmen).find((x) => x && !x.zurueckgezogenAm && txt(x.art) === a && txt(x.text) === txt(text) && txt(x.verantwortlich) === txt(verantwortlich) && txt(x.frist) === txt(frist)); if (gleich) return { unveraendert: true, art: "massnahme", rolleDesAktes: rolle, zusatz: { massnahme: gleich } }; }   // P86 · D1 : LA MÊME MESURE EST UNE SEULE MESURE (mêmes art, texte, responsable, délai ; une mesure retirée ne compte plus) — seulement sous Schalter EIN
       const m = {
@@ -737,7 +737,7 @@ const _nkRoh = {
           ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
-    });
+    }));
   },
 
   /** ⑤ bis · LE CHEMIN DE RETOUR D'UNE MESURE (balayage, R1).
@@ -1229,4 +1229,33 @@ export function nkWirksamkeitWort(n) {
 /** Les mesures que l'écran montre : une mesure retirée n'en est plus une. */
 export function nkSichtbareMassnahmen(n) {
   return (n && Array.isArray(n.massnahmen) ? n.massnahmen : []).filter((m) => m && !m.zurueckgezogenAm);
+}
+
+// ============================================================
+//  M9 · 29.11.2026 — L'ID D'UNE NK NEUVE (erfassen, l.590).
+//  Le rang `alt.length + 1` compte ce que la session LIT. La Dispo lit la ligne
+//  entière : son rang est celui du registre, l'id reste `NK-AAAAMMJJ-NNNN`.
+//  Une session qui lit la clé « à part » (Mitarbeiter, sicht : la porte du
+//  magasin le sait, `window.storage.alsTeilGelesen`, supabase.js:224) ne voit
+//  que SA part : deux sessions tirent le même rang, le serveur refuse la
+//  seconde (trg_15, 42501) ou, sous scharf=false, l'écrit À LA PLACE du dossier
+//  caché (app_state_ma_einblenden). Pour elle, l'id prend le suffixe de la
+//  convention LOT C (`idsEntkollidieren`, lib/elementSid.js:165) : `~` puis les
+//  8 premiers caractères de la sid née ici, tirets ôtés.
+//  Exemple : `NK-20261129-0001~1a2b3c4d`. Les ids existants ne sont jamais
+//  réécrits. Sans porte (démo, local, hôte ancien) : l'ancien format.
+//  Banc : lib/audit/__tests__/nk-rang-mitarbeiter-kollision-pglite.test.js.
+// ============================================================
+function nkTeilGelesen() {
+  try { const s = typeof window !== "undefined" && window.storage; return !!(s && typeof s.alsTeilGelesen === "function" && s.alsTeilGelesen(NK_KEY) === true); }
+  catch { return false; }
+}
+// A1 ∨ A2 (décision M3, 29.11, réponse à dj27) : le suffixe vient aussi quand la SESSION est un Mitarbeiter
+// (App.jsx:1349 pose drole:"mitarbeiter"), même si la porte n'a encore rien lu « à part » : démarrage à froid
+// hors ligne. A2 n'est PAS « !istProfil(rolle) » au pied de la lettre : un compte de bureau peut porter
+// drole "" (App.jsx:1351) ou "kein_profil", aucun des deux n'est un profil, et la Dispo doit rester sans suffixe.
+function nkNeueKennung(rangId, rolle = null) {
+  const sid = neueElementSid();
+  if (!nkTeilGelesen() && rolle !== "mitarbeiter") return { id: rangId, sid };
+  return { id: `${rangId}~${sid.slice(ELEMENT_SID_PRAEFIX.length).replace(/-/g, "").slice(0, 8)}`, sid };
 }

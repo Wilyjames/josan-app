@@ -18,7 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { FRAGEN } from "../../../lib/assistent/faktenraum.js";
 import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
-import { dikatVerfuegbar } from "../stimme.js";
+import { dikatVerfuegbar } from "../stimme.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 */
 
 let LADUNG = null;
 /** Le vrai composant (une seule ladung partagée). */
@@ -30,7 +30,10 @@ export default function AssistentFrageSpaet(props) {
   const [Echt, setEcht] = useState(null);
   const [text, setText] = useState(startText);
   const nachher = useRef({ fokus: false, auswahl: null, tat: null });
+  // AP-C (13.12) : josan:assistent_premium_1213 — la coquille dit « je charge » après le premier geste (AUS : aucun attribut, DOM inchangé).
+  const [geweckt, setGeweckt] = useState(false);
   const wecken = () => {
+    setGeweckt(true);
     echtLaden().then((m) => setEcht(() => m.default)).catch((e) => console.warn("[assistent] chunk nicht geladen", e));
   };
   useEffect(() => { if (sofort) wecken(); }, [sofort]);
@@ -59,7 +62,8 @@ export default function AssistentFrageSpaet(props) {
   };
   const kannDiktieren = dikatVerfuegbar() === true;
   return (
-    <section className="card ja" data-anker="assistent.feld" onPointerEnter={wecken} onFocus={(ev) => merke(ev)}>
+    <section className="card ja" data-anker="assistent.feld"
+      data-ap-spaet={schalterAn("josan:assistent_premium_1213") ? (geweckt ? "laedt" : "ruhe") : undefined} onPointerEnter={wecken} onFocus={(ev) => merke(ev)}>
       <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Josan")}</label>
       <div className="ja-faden" data-anker="assistent.faden"><span /></div>
       <div className="ja-eingabe">
@@ -72,7 +76,7 @@ export default function AssistentFrageSpaet(props) {
           <button type="button" className="ja-ic ja-ic-gross" data-anker="assistent.mikro"
             aria-pressed={false} title={tt("Frage einsprechen")}
             aria-label={tt("Frage einsprechen")} onClick={(ev) => merke(ev, "mikro")}>
-            <span aria-hidden="true">🎤</span>
+            <span aria-hidden="true"><LinienIcon name="mikro" size={18} /></span>
           </button>
         ) : null}
         <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.fragen"

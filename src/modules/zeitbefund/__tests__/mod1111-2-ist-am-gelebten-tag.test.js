@@ -20,6 +20,8 @@ import { istEinsatz, netMinutes } from "../../../lib/lohn.js";
 import { vorschlagVon, istAbweichungFuerLohn } from "../abrechnung.js";
 import { zeilenAus } from "../zeiterfassung.js";
 import { istTagVon, tagPlus, abweichungAmGelebtenTag } from "../zeitTag.js";
+// Les heures de la nuit (05:00, 00:30, 01:00) sont des heures de Berlin. Aucun calcul touché. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const befund = (tag, plan, ist, extra = {}) => ({ id: `s:S-N|p:testperson fiktiv`, sid: "S-N", tag,
   person: { name: "Testperson Fiktiv", maId: null }, ort: { weekTag: "W", bi: 0, d: 5, pi: 0 },

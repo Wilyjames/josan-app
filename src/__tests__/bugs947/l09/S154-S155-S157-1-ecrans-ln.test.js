@@ -39,9 +39,10 @@ import { readFileSync } from "node:fs";
 import { emptyBlock } from "../../../lib/woche.js";
 import { kwSpanneVonTag, kwVonIso } from "../../../modules/ln/postfach.js";
 import { lnManagementListe } from "../../../modules/ln/management.js";
+import { lmvQuelle } from "../../../modules/ln/__tests__/_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
-const VUE = lies("../../../modules/ln/components/LnManagementView.jsx");
+const VUE = lmvQuelle();
 const POSTFACH_VUE = lies("../../../modules/ln/components/LnPostfach.jsx");
 // LnwTab.jsx : le bloc S157-1 vit dans lib/lnwPlanEingaben.js (W2, lu au cas S157-1).
 const HOOKS = lies("../../../modules/ln/hooks.js");

@@ -85,6 +85,7 @@
 // Exit : 0 ok · 1 Aufruf/Verbindung · 2 Abbruch (Prüfsumme, Größe ohne --gross, Zahlen weichen ab —
 //        vorher oder nach dem Lauf ; nach dem Lauf mit dem Rückweg --rollback <id>).
 // =============================================================================
+import { anwendenOhneLesen as __anwenden } from "../paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -180,6 +181,10 @@ export const ENTSCHEIDE = Object.freeze([
   // (qui écrit le plan) coche « mit Auto » — après le Stichtag ; elles restent. administrator l'a déjà au Stichtag dans ce monde.
   ...["einsatzleiter", "geschaeftsfuehrung"].map((rolle) => ({ id: "HF-AUTO", rolle, permission: "sonder.plan_mit_auto", soll: true, schonSo: true,
     grund: "HOTFIX-FLOTTE (ordre du propriétaire 11.11 12:05Z, §C, 20261111400500) : wer den Plan schreibt, setzt « mit Auto » — die Zeile bleibt" })),
+  // LNB-PROJEKTE (Proprietaire 04.12.2026, « oui c est neccessaire », DECISIONS-PROPRIETAIRE.md ; 20261204400000) : le LN-Management VOIT Projekte
+  // (pour atteindre LN-Versand) — après le Stichtag ; elle reste. projekte.select (son couplage) existait déjà au Stichtag (20260912220000).
+  { id: "LNB-PJ", rolle: "ln_manager", permission: "ansicht.projekte", soll: true, schonSo: true,
+    grund: "LNB-PROJEKTE (Proprietaire 04.12.2026, 20261204400000) : das LN-Management sieht Projekte (für LN-Versand), nur lesend — die Zeile bleibt" },
 ]);
 
 // Die Zahlen, die GENAU stimmen müssen (Deploy 6527972049 : « 29 Zeilen plus die 14 aus dem Journal » ;
@@ -745,7 +750,7 @@ export async function pgliteBauen(migrationsDir, seedPfad, { nur = null, nachher
   let seedDrin = false;
   const alle = await migrationsReihenfolge(migrationsDir);
   const spielen = async (f) => {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(migrationsDir, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(migrationsDir, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
     if (!seedDrin) {
       try { await db.exec("begin;\n" + seed + "\ncommit;"); seedDrin = true; } catch { await db.exec("rollback").catch(() => {}); }

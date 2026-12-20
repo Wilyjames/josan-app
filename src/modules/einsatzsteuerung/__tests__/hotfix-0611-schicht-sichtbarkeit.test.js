@@ -168,7 +168,8 @@ describe("A · aucune Schicht visible pour le Mitarbeiter sans state:wa — tout
   });
   it("le portail lit TOUT par weltFuerMa (plan, Bestätigung, .ics, chat)", () => {
     const APP = quelle();
-    expect(APP).toContain("const data=useMemo(()=>weltFuerMa(weltRoh,name,waState),[weltRoh,name,waState]);");
+    expect(APP).toContain("const data=useMemo(()=>weltFuerMa(weltRoh,name,waState,undefined,(!viewAs&&maId)||null");   // M3 konto-fix 1208 (B4) : + la maId de la session (homonymes)
+    expect(APP).toContain("),[weltRoh,name,waState,viewAs,maId]);");
   });
 });
 

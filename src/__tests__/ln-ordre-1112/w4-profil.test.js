@@ -17,6 +17,7 @@ import { emptyBlock } from "../../lib/woche.js";
 import { darfSchreiben, ansichtenVon, ALLE_PROFILE } from "../../lib/roles.js";
 import { lnOrdreProfilAn, lnOrdreProfilSetzen, LN_ORDRE_PROFIL_SCHALTER } from "../../modules/ln/lnOrdre.js";
 import LnManagementView from "../../modules/ln/components/LnManagementView.jsx";
+import { lmvQuelle } from "../../modules/ln/__tests__/_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const TAG = "09.11-15.11";
 function woche() {
@@ -65,7 +66,7 @@ describe("W4a · un geste refusé par la porte n'est plus offert (sous AN)", () 
   it("la règle suit la porte du dépôt : défaut `ln`, exceptions `dateien` (lu dans le code)", () => {
     const repo = readFileSync("src/modules/ln/managementRepository.js", "utf8");
     expect(repo).toMatch(/je: \{ lnHochladen: "dateien", boxManuellZuordnen: "dateien", dateiLoeschen: "dateien"/);
-    const src = readFileSync("src/modules/ln/components/LnManagementView.jsx", "utf8");
+    const src = lmvQuelle();
     expect(src).toContain('{zeigDateien && <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)}');
     expect(src).toContain('{zeigDateien && <button className="btn-mini" data-anker="lnb-box-manuell"');
     expect(src).toContain('{zeigLn && <button className="btn-mini green" data-anker="lnb-box-akzeptieren"');

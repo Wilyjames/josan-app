@@ -12,13 +12,14 @@ import { planungRepository, wochenLesen } from "../../data/repositories/planung.
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, today0 } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
-import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme } from "./repository.js";
+import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme, FUELREQ_KEY } from "./repository.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // Z1 audit-fix 13.12 : Leitstand lu / non lu (modèle fuhrpark/hooks.js leseFehler)
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
 import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
-import { wochenStatus } from "../bestaetigung/logic.js";
+import { fremderEinsatz } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
+import { wochenStatus, selbstAntwortErlaubt } from "../bestaetigung/logic.js";
 // Clauses 416 et 419 : l estimation de la semaine lit la matrice des
 // distances, le lit du soir et le seuil ; chacun par la porte de son module.
 import { distanzRepository, DISTANZ_QK } from "../einsatzsteuerung/repository.js";
@@ -98,7 +99,7 @@ export function useKraftstoff(me) {
         // La piece nouvelle change la file du gestionnaire et sa cloche.
         queryClient.invalidateQueries({ queryKey: ["notifications"] });
         return r;
-      },
+      }, belegTeilHinzufuegen: async (args) => { const r = await kraftstoffRepository.belegTeilHinzufuegen({ ...args, maId, akteur: maName || "Mitarbeiter" }); refresh(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); return r; },   // M9 (01.12) kraftstoff-mehrere-belege (hier : un Teilbeleg de plus, clé kraftstoff:mehrere_belege_1201, AUS)
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [maId, maName, q.data, q.isLoading, wartendN]);
@@ -170,7 +171,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
     enabled: !!enabled,
   });
   const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [],
-    lohnabzuege: [], belegverluste: [] };
+    lohnabzuege: [], belegverluste: [] }; const lf = leseFehlerFuer(FUELREQ_KEY);   // Z1 audit-fix 13.12 : `sGet` ne jette pas — lecture tombée sans anfragen = pas « 0 offen »
 
   return useMemo(() => {
     const refresh = () => {
@@ -202,8 +203,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       refresh();
       return r;
     };
-    return {
-      laedt: q.isLoading,
+    const fehler = (!!q.isError && q.data === undefined) || (!!lf && !(daten.anfragen || []).length); return {
+      laedt: q.isLoading, fehler, gelesen: !!q.isSuccess && !fehler, erneut: () => q.refetch().then(() => {}, () => {}),   // Z1 audit-fix 13.12 : « gelesen » ≠ « leer »
       anfragen: daten.anfragen,
       bewegungen: daten.bewegungen,
       konten: daten.konten,
@@ -234,6 +235,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       //  · rueckzahlungErledigen en donne quittance.
       // Trois decisions d argent : trois portes qui doivent pouvoir refuser.
       belegPruefen: entscheidung((a) => kraftstoffRepository.belegPruefen(a)),
+      belegAblehnen: entscheidung((a) => kraftstoffRepository.belegAblehnen(a)), belegTeilAnnehmen: entscheidung((a) => kraftstoffRepository.belegTeilAnnehmen(a)), belegTeilPruefen: entscheidung((a) => kraftstoffRepository.belegTeilPruefen(a)), belegTeilAblehnen: entscheidung((a) => kraftstoffRepository.belegTeilAblehnen(a)), belegAbschliessen: entscheidung((a) => kraftstoffRepository.belegAbschliessen(a)),   /* M9 (01.12) kraftstoff-mehrere-belege (hier : Prüfung/Ablehnung je Teilbeleg, « Beleg abschließen », AUS) */   // M3 28.11 : Teilannahme (clé kraftstoff:beleg_teilannahme_1128, AUS)   // M3 28.11 : « Beleg ablehnen » (clé kraftstoff:beleg_ablehnen, AUS) — le droit de la Prüfung voyage jusqu'à la porte
       // 04.09.2026 (ronde 7) — les portes de RETOUR du contrôle, de la dette
       // posée à la main, de la perte reconnue et de la quittance. Elles
       // portent le RÔLE jusqu'au magasin, comme les révisions d'Anfrage :
@@ -257,7 +259,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)), chatZuruecknehmen: aktion((a) => kraftstoffRepository.chatZuruecknehmen(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
-      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)), rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren(a)),   // KS-04 : la troisième sortie de la créance, servie comme ses sœurs (rôle + surcharge jusqu'au magasin)
+      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)), rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren(a)), rueckzahlungAusnahmeZuruecknehmen: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeZuruecknehmen(a)),   /* M9 02.12 : le retour de l'exception */   // KS-04 : la troisième sortie de la créance, servie comme ses sœurs (rôle + surcharge jusqu'au magasin)
       rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
       // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
       // dette part au KONTO carburant du MA (jamais mélangée au salaire).
@@ -282,7 +284,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       tankbelegWiederherstellen: revision((a) => kraftstoffRepository.tankbelegWiederherstellen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, bearbeiter, rolle, schreibRechte]);
+  }, [q.data, q.isLoading, q.isSuccess, q.isError, q.refetch, lf, bearbeiter, rolle, schreibRechte]);
 }
 
 /** Badge de la sidebar Dispo : anfragen eingereicht + Belege zu prüfen. */
@@ -316,7 +318,7 @@ export function zielAdresseVon(week, e, sd) {
 //  qui perdrait ses Schichten au Stepper) est devenu la loi commune.
 // ============================================================
 
-export function useMeineSchichten(name, sd) {
+export function useMeineSchichten(name, sd, meId = null) {   // I156 : `meId` (ma:sicht_nur_ich_1219) — AUS : ignoré
   const q = useQuery({
     queryKey: ["kraftstoff", "schichten", name || "?"],
     enabled: !!name,
@@ -372,6 +374,7 @@ export function useMeineSchichten(name, sd) {
           // La règle vit désormais sous un nom, dans `logic.js` — un seul point
           // de passage, lisible par un banc sans monter React.
           if (!gleicherName(e.name, name) || !schichtWaehlbar(e)) continue;
+          if (fremderEinsatz(e, meId)) continue;   // I156 : AN, la Schicht d'un homonyme (même nom, autre fiche) n'est pas proposée
           const datum = dayDate(week.monday, e.tag);
           if (!datum || datum < ab) continue;
           const bst = (bstMap.get(e.id) || { st: "offen" }).st;
@@ -388,6 +391,8 @@ export function useMeineSchichten(name, sd) {
             tp: e.tp || "",
             // Bloc 17 : seule une Schicht CONFIRMÉE ouvre la Tank-Anfrage.
             bestaetigt: bst === "bestaetigt", bestaetigungSt: bst,
+            // HOTFIX 07.12 : passée, une Schicht ne se confirme plus que par l'Einsatzleitung — l'écran le dit.
+            selbstBestaetigbar: selbstAntwortErlaubt(e, week.monday),
           });
         }
       }
@@ -414,7 +419,7 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
     };
     const liste = q.data || [];
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: q.isError ? (q.error || new Error("Lesefehler")) : null,   // M3 08.12 (audit Lohn n°13) : une lecture tombée n'est pas « aucune retenue »
       liste,
       offen: liste.filter((l) => l.status === "vorgeschlagen"),
       bestaetigen: async (args) => {
@@ -436,7 +441,7 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       },
       refresh,
     };
-  }, [q.data, q.isLoading, bearbeiter, rolle]);
+  }, [q.data, q.isLoading, q.isError, q.error, bearbeiter, rolle]);
 }
 
 // ============================================================

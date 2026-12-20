@@ -47,7 +47,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 import { notificationsRepository } from "../notifications/repository.js";
 import { LN_STATUS_NEU, statusBekannt, uebergangErlaubt, dossierStatusMitBox, dossierMeta } from "./dossier.js";
 import { lnMonatAusKey, lnRecMitInhalt } from "./logic.js";
-import { readFromKarte } from "../../data/backendFlag.js";
+import { readFromKarte } from "../../data/backendFlag.js"; import { inKorrekturGlocke, glockenIdInKorrektur, lnInKorrekturGlockeAn, fristIso } from "./inKorrekturGlocke.js";   // L3 v2 (C10) : ln:in_korrektur_glocke_1130 (AUS)
 
 export const LN_DOSSIER_KEY = "state:ln"; // le magasin v1, inchangé
 
@@ -157,7 +157,7 @@ const _roh = {
   //  ELLE N'EFFACE RIEN. Le rec v1 reste entier : `st`, `fileId`, `motiv`,
   //  `anzahlAblehnungen`. Un lecteur d'avant lit le même rec qu'hier.
   // ============================================================
-  async phaseSetzen({ key, phase, akteur, rolle, grund = "", frist = null } = {}) {
+  async phaseSetzen({ key, phase, akteur, rolle, grund = "", frist = null, einreicher = null, baustelle = "" } = {}) { if (lnInKorrekturGlockeAn() && clean(frist) && !fristIso(frist)) throw new Error("Korrekturfrist unlesbar — bitte ein Datum wählen");   // L3 v2 : AN → une Frist illisible ne s'écrit pas
     const k = clean(key);
     if (!k) throw new Error(PHASE_OHNE_SCHLUESSEL);
     const p = clean(phase);
@@ -205,7 +205,7 @@ const _roh = {
         text: [k, clean(grund)].filter(Boolean).join(" · "),
         ziel: { view: "ln", unteransicht: "dossier", lnKey: k },
       });
-    } catch (e) { console.warn("[ln-dossier] Glocke", e); }
+    } catch (e) { console.warn("[ln-dossier] Glocke", e); } try { const g = inKorrekturGlocke({ key: k, phase: p, grund, frist, einreicher, baustelle }); if (g) await notificationsRepository.sende(g); } catch (e) { console.warn("[ln-dossier] Glocke Einreicher", e); }   // L3 v2 (C10) : AN → l'émetteur apprend la reprise, le motif et la Frist
     await invalidiere();
     return { key: k, phase: p, vorher, rec: geschrieben };
   },
@@ -241,7 +241,7 @@ const _roh = {
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher, nachher: "—", grund: clean(grund),
       ref: { key: k }, details: null });
-    try { await notificationsRepository.zurueckziehen(glockenId(k)); }
+    try { await notificationsRepository.zurueckziehen(glockenId(k)); if (lnInKorrekturGlockeAn() && vorher === "in_korrektur") await notificationsRepository.zurueckziehen(glockenIdInKorrektur(k)); }   // L3 v2 : AN → la reprise retire aussi la cloche de l'émetteur
     catch (e) { console.warn("[ln-dossier] Glocke zurueck", e); }
     await invalidiere();
     return { key: k, vorher, phase: null };

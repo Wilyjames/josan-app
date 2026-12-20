@@ -14,7 +14,7 @@ import { useQueries } from "@tanstack/react-query";
 import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js";
 import { chatRepository, chatQK } from "../../chat/repository.js";
 import { neuInTeamGemischt, teamUngelesenSumme } from "../logic.js"; import { useTeamRest } from "../teamRest.js";
-import { NeuInTeam } from "./HeuteKarten.jsx";
+import { NeuInTeam } from "./HeuteKarten.jsx"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js";
 
 const MAX_FAEDEN = 6;
 
@@ -27,5 +27,5 @@ export default function NeuInTeamQuellen({ data, name, me, msgs = [], dispoUngel
   const abt = useMeineAbteilungsFaeden(name, michId, 0); const rest = useTeamRest();   // nuit 1121 : 0 sous AUS
   const liste = neuInTeamGemischt({ dispoMsgs: msgs, maId: michId || "", michId, name, abteilungen: abt,
     baustellen: offen.map((b, i) => ({ konvId: b.id, baustelle: b.baustelle, messages: (qs[i] && qs[i].data) || [] })) });
-  return <NeuInTeam eintraege={liste} ungelesen={teamUngelesenSumme({ dispo: dispoUngelesen, schichten: unread, abteilungen: abt, rest })} onTeam={onTeam} />;
+  return <NeuInTeam eintraege={liste} ungelesen={teamUngelesenSumme({ dispo: dispoUngelesen, schichten: unread, abteilungen: abt, rest })} onTeam={onTeam} {...(keinFalschesGruenAn() && qs.some((q) => q && q.isError) ? { nichtGelesen: true } : {})} />;
 }

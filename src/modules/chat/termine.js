@@ -6,7 +6,7 @@
 //  bornes (les mêmes que le serveur), la normalisation, l'id, le texte de repli
 //  du message, la carte du serveur, l'affichage de la date.
 // ============================================================
-import { reaktionSchluessel } from "./reaktionen.js"; import { ganzSchnitt } from "./zeichen.js";
+import { reaktionSchluessel } from "./reaktionen.js"; import { ganzSchnitt } from "./zeichen.js"; import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js";
 
 export const TERMIN_TITEL_MAX = 80;
 export const TERMIN_ORT_MAX = 60;
@@ -97,7 +97,7 @@ async function rpc(name, args) {
 }
 
 export const termineRepository = Object.freeze({
-  lesen: (konvId) => rpc("ma_chat_termine_lesen", { p_schluessel: terminSchluessel(konvId) }),
+  lesen: (konvId) => vorabRuf("ma_chat_termine_lesen", REGEL.MA_KONTO, () => rpc("ma_chat_termine_lesen", { p_schluessel: terminSchluessel(konvId) })),
   anlegen: (konvId, id, { titel, ort, beginn }) => { const n = terminNormal({ titel, ort }); return rpc("ma_chat_termin_anlegen", { p_schluessel: terminSchluessel(konvId), p_id: id, p_titel: n.titel, p_beginn: beginn, p_ort: n.ort }); },
   zusagen: (id, ja) => rpc("ma_chat_termin_zusagen", { p_id: id, p_ja: !!ja }),
   absagen: (id) => rpc("ma_chat_termin_absagen", { p_id: id }),

@@ -1,0 +1,185 @@
+{
+ "fremd": [],
+ "zeilen": [
+  {
+   "name": "lage-390-clair",
+   "breite": 390,
+   "dunkel": false,
+   "mass": {
+    "prod": {
+     "h": 17318,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "",
+     "falten": 0,
+     "grussPx": 0,
+     "grussBox": null,
+     "autreMax": {
+      "px": 30,
+      "texte": "23,7 %"
+     }
+    },
+    "an": {
+     "h": 17474,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "Guten Tag, MarenDienstag, 15. Dezember · KW 51Schön, dass du da bist.",
+     "falten": 0,
+     "grussPx": 34.4,
+     "grussBox": {
+      "x": 10,
+      "w": 370,
+      "h": 119.34375
+     },
+     "autreMax": {
+      "px": 30,
+      "texte": "23,7 %"
+     }
+    }
+   }
+  },
+  {
+   "name": "lage-390-sombre",
+   "breite": 390,
+   "dunkel": true,
+   "mass": {
+    "prod": {
+     "h": 17318,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "",
+     "falten": 0,
+     "grussPx": 0,
+     "grussBox": null,
+     "autreMax": {
+      "px": 30,
+      "texte": "23,7 %"
+     }
+    },
+    "an": {
+     "h": 17474,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "Guten Tag, MarenDienstag, 15. Dezember · KW 51Schön, dass du da bist.",
+     "falten": 0,
+     "grussPx": 34.4,
+     "grussBox": {
+      "x": 10,
+      "w": 370,
+      "h": 119.34375
+     },
+     "autreMax": {
+      "px": 30,
+      "texte": "23,7 %"
+     }
+    }
+   }
+  },
+  {
+   "name": "lage-1440-clair",
+   "breite": 1440,
+   "dunkel": false,
+   "mass": {
+    "prod": {
+     "h": 11151,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "",
+     "falten": 0,
+     "grussPx": 0,
+     "grussBox": null,
+     "autreMax": {
+      "px": 38,
+      "texte": "0 Std."
+     }
+    },
+    "an": {
+     "h": 11354,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "Guten Tag, MarenDienstag, 15. Dezember · KW 51Schön, dass du da bist.",
+     "falten": 0,
+     "grussPx": 46.4,
+     "grussBox": {
+      "x": 306,
+      "w": 1044,
+      "h": 167.296875
+     },
+     "autreMax": {
+      "px": 38,
+      "texte": "0 Std."
+     }
+    }
+   }
+  },
+  {
+   "name": "lage-1440-sombre",
+   "breite": 1440,
+   "dunkel": true,
+   "mass": {
+    "prod": {
+     "h": 11151,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "",
+     "falten": 0,
+     "grussPx": 0,
+     "grussBox": null,
+     "autreMax": {
+      "px": 38,
+      "texte": "0 Std."
+     }
+    },
+    "an": {
+     "h": 11354,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "Guten Tag, MarenDienstag, 15. Dezember · KW 51Schön, dass du da bist.",
+     "falten": 0,
+     "grussPx": 46.4,
+     "grussBox": {
+      "x": 306,
+      "w": 1044,
+      "h": 167.296875
+     },
+     "autreMax": {
+      "px": 38,
+      "texte": "0 Std."
+     }
+    }
+   }
+  },
+  {
+   "name": "ma-390-clair-prod",
+   "mass": {
+    "sw": 390,
+    "iw": 390,
+    "ligne": "Di., 15.12.2026"
+   }
+  },
+  {
+   "name": "ma-390-clair-an",
+   "mass": {
+    "sw": 390,
+    "iw": 390,
+    "ligne": "Guten Tag, Linus · Di., 15.12.2026"
+   }
+  },
+  {
+   "name": "ma-390-sombre-prod",
+   "mass": {
+    "sw": 390,
+    "iw": 390,
+    "ligne": "Di., 15.12.2026"
+   }
+  },
+  {
+   "name": "ma-390-sombre-an",
+   "mass": {
+    "sw": 390,
+    "iw": 390,
+    "ligne": "Guten Tag, Linus · Di., 15.12.2026"
+   }
+  }
+ ]
+}

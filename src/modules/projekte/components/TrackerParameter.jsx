@@ -19,6 +19,18 @@ const zahl = (x) => (x == null || x === "" ? "" : String(x).replace(".", ","));
 const deTag = (iso) => (iso ? String(iso).slice(0, 10).split("-").reverse().join(".") : "");
 const FARB_WORT = { blau: "Blau", petrol: "Petrol", ocker: "Ocker", violett: "Violett" };
 
+/** M10-B3 (04.12) : ne garde que ce qui a changé depuis l'ouverture (règle F5, feldWert.nurGeaendert). Avant : tous les champs
+ *  partaient, vide = delete — un budget, un NT manuel, une Bestell-Nr. posés entre-temps par un collègue étaient effacés.
+ *  Une photo d'ouverture illisible : tout part, comme avant. */
+function nurGeaenderteParameter(vorher, nachher) {
+  if (!vorher || vorher.fehler) return nachher;
+  const gleich = (a, b) => String(a ?? "") === String(b ?? "");
+  const nur = (alt = {}, neu = {}) => Object.fromEntries(Object.entries(neu).filter(([k, v]) => !gleich(v, alt[k])));
+  const lose = {};
+  for (const [id, l] of Object.entries(nachher.lose || {})) { const d = nur((vorher.lose || {})[id], l); if (Object.keys(d).length) lose[id] = d; }
+  return { tracker: nur(vorher.tracker, nachher.tracker), vertrag: nur(vorher.vertrag, nachher.vertrag), lose };
+}
+
 function startWerte(projekt) {
   const t = projekt.tracker || {}, v = projekt.vertrag || {};
   return {
@@ -31,8 +43,10 @@ function startWerte(projekt) {
   };
 }
 
-export default function TrackerParameter({ projekt = {}, nachtraege = [], darf = false, onSpeichern = null }) {
-  const [f, setF] = useState(() => startWerte(projekt));
+/** M11 (NACHTRAG-MODELL-1203, D2/D3) : `modell` (optionnel) — ni NT manuel €, ni « Budget gesamt » du Tracker (le budget
+ *  du modèle = Σ positions × prix, dans le Cockpit). Absent = l'écran d'aujourd'hui. */
+export default function TrackerParameter({ projekt = {}, nachtraege = [], darf = false, onSpeichern = null, modell = false, zahlen = null }) {   // M11 (revue M3) : `zahlen` = { [losId]: { lvNetto, lvBrutto, ntRegisterNetto } } du MOTEUR du modèle — un seul calcul ; absent = losBudget
+  const [start] = useState(() => startWerte(projekt)); const [f, setF] = useState(start);   // M10-B3 : la photo d'ouverture — seuls les champs changés depuis partent
   const [fehler, setFehler] = useState("");
   const par = trackerParameter(projekt);
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
@@ -41,7 +55,7 @@ export default function TrackerParameter({ projekt = {}, nachtraege = [], darf =
     const r = eingabenLesen(f);
     if (r.fehler) { setFehler(r.fehler); return; }
     setFehler("");
-    if (onSpeichern) await onSpeichern(parameterPatch(r));
+    if (onSpeichern) await onSpeichern(parameterPatch(nurGeaenderteParameter(eingabenLesen(start), r)));
   };
   const feld = (k, label, platz, breit = false) => (
     <label className={breit ? "f2" : undefined}><span className="lbl">{tt(label)}</span>
@@ -73,11 +87,11 @@ export default function TrackerParameter({ projekt = {}, nachtraege = [], darf =
             <thead><tr>
               <th>{tt("Los")}</th><th>{tt("Kurzname")}</th><th>{tt("Bestell-Nr.")}</th><th>{tt("Zeitraum")}</th>
               <th className="r">{tt("LV netto")}</th><th className="r">{tt("LV brutto")}</th><th className="r">{tt("Budget netto (bestellt)")}</th>
-              <th className="r">{tt("NT genehmigt netto (manuell)")}</th><th className="r">{tt("NT aus Register")}</th><th className="r">{tt("Budget gesamt netto")}</th><th>{tt("Farbe")}</th>
+              {!modell && <th className="r">{tt("NT genehmigt netto (manuell)")}</th>}<th className="r">{tt("NT aus Register")}</th>{!modell && <th className="r">{tt("Budget gesamt netto")}</th>}<th>{tt("Farbe")}</th>
             </tr></thead>
             <tbody>
               {(projekt.lose || []).map((l, i) => {
-                const b = losBudget(l, nachtraege, par); const e = f.lose[l.id] || {};
+                const b = (modell && zahlen && zahlen[l.id]) || losBudget(l, nachtraege, par); const e = f.lose[l.id] || {};
                 return (
                   <tr key={l.id} data-testid={`tp-los-${l.projektNr}`}>
                     <td><span aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: 2, marginRight: 6, background: losFarbe(l, i) }} />{l.projektNr}</td>
@@ -87,10 +101,10 @@ export default function TrackerParameter({ projekt = {}, nachtraege = [], darf =
                     <td className="r tnum" data-testid="tp-lv-netto">{euro(b.lvNetto)}</td>
                     <td className="r tnum">{euro(b.lvBrutto)}</td>
                     <td className="r"><input className="inp w-betrag" aria-label={`${tt("Budget netto")} ${l.projektNr}`} value={e.budgetNetto || ""} placeholder={zahl(b.lvNetto)} readOnly={!darf} onChange={setLos(l.id, "budgetNetto")} /></td>
-                    <td className="r"><input className="inp w-betrag" aria-label={`${tt("NT manuell")} ${l.projektNr}`} value={e.ntManuellNetto || ""} placeholder="0" readOnly={!darf} onChange={setLos(l.id, "ntManuellNetto")} />
-                      {b.ntManuellAbweichung && <div className="fns" data-testid="tp-nt-abweichung">{tt("Menge NT manuell × Preis")}: {euro(b.ntManuellMengenWert)}</div>}</td>
-                    <td className="r tnum">{euro(b.ntRegisterNetto)}</td>
-                    <td className="r tnum" data-testid="tp-budget-gesamt">{euro(b.gesamtNetto)}</td>
+                    {!modell && <td className="r"><input className="inp w-betrag" aria-label={`${tt("NT manuell")} ${l.projektNr}`} value={e.ntManuellNetto || ""} placeholder="0" readOnly={!darf} onChange={setLos(l.id, "ntManuellNetto")} />
+                      {b.ntManuellAbweichung && <div className="fns" data-testid="tp-nt-abweichung">{tt("Menge NT manuell × Preis")}: {euro(b.ntManuellMengenWert)}</div>}</td>}
+                    <td className="r tnum" data-testid={modell ? "tp-nt-register" : undefined}>{euro(b.ntRegisterNetto)}</td>
+                    {!modell && <td className="r tnum" data-testid="tp-budget-gesamt">{euro(b.gesamtNetto)}</td>}
                     <td><JosanWahl className="inp" aria-label={`${tt("Farbe")} ${l.projektNr}`} value={e.farbe || ""} disabled={!darf} onChange={setLos(l.id, "farbe")}>
                       <option value="">{tt("Standard")}</option>
                       {Object.keys(TRACKER_FARBEN).map((k) => <option key={k} value={k}>{tt(FARB_WORT[k])}</option>)}

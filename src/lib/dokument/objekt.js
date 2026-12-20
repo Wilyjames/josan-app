@@ -75,6 +75,8 @@
 //  `DOKUMENT_REFUS` et le `text` est de l'allemand d'écran.
 // ============================================================
 
+import { lnNummerFuerKopf } from "./lnNummerKopf1204.js";   // M10-C5 pt 53 (clé ln:nummer_kopf_1204, AUS)
+
 /** Version du MODÈLE (pas du gabarit) : elle change quand la forme de l'objet
  *  change, pour qu'un document écrit par une version ancienne se reconnaisse. */
 export const DOKUMENT_MODELL_VERSION = 1;
@@ -600,6 +602,9 @@ export function normDokument(d) {
     modellVersion: Number(d.modellVersion) > 0 ? Number(d.modellVersion) : DOKUMENT_MODELL_VERSION,
     vorlage: txt(d.vorlage),
     vorlageVersion: txt(d.vorlageVersion),
+    // OF-1 (03.12) · la variante de gabarit FIGÉE à la signature bureau (« infrago_buero ») ; nommée
+    // SEULEMENT quand elle est posée (absente = l'objet d'aujourd'hui, clé ln:projekt_buero_1203 AUS à l'octet).
+    ...(txt(d.variante) ? { variante: txt(d.variante) } : {}), ...(txt(d.lnNummer) ? { lnNummer: txt(d.lnNummer) } : {}), ...(txt(d.lnProjekt) ? { lnProjekt: txt(d.lnProjekt) } : {}), ...(d.lnProjekt && typeof d.lnSchicht === "string" ? { lnSchicht: txt(d.lnSchicht) } : {}),   // OF-1 : le numéro du LN Büro (attribué à la naissance, gardé par les versions) ; absent = aujourd'hui
     akte: txt(d.akte) || null,
     // 29.09.2026 · Wortlaut 246 — L'A-NUMMER D'UNE CHECKLISTE. Une Checkliste
     // appartient à UNE A-Nummer, et deux A-Nummern d'une même AKTE font deux
@@ -730,18 +735,20 @@ export function dokumentFeld(dok, name) {
   const inconnu = { bekannt: false, wert: null, schicht: null, herkunft: null };
   const n = txt(name);
   if (!n || !dok || typeof dok !== "object") return inconnu;
+  // M10-C5 pt 53 (clé ln:nummer_kopf_1204, AUS = hier) : un en-tête « lnNr » vide se lit comme le numéro F/K/L/M du LN
+  const nrKopf = lnNummerFuerKopf(dok, n); const nrFeld = { bekannt: true, wert: nrKopf, schicht: null, herkunft: "lnNummer" };
   const F = dok.felder;
-  if (!F || typeof F !== "object") return inconnu;
+  if (!F || typeof F !== "object") return nrKopf ? nrFeld : inconnu;
   const f = F[n];
-  if (f == null) return inconnu;
+  if (f == null) return nrKopf ? nrFeld : inconnu;
   // Une valeur nue (le module a écrit `felder.akte = "AKTE-2026-0001"`) est
   // acceptée, mais SANS couche : elle ne vaut pas preuve, et `schicht` le dit.
   if (typeof f !== "object") {
     const v = typeof f === "string" ? f.trim() : f;
-    return v === "" || v == null ? inconnu : { bekannt: true, wert: v, schicht: null, herkunft: null };
+    return v === "" || v == null ? (nrKopf ? nrFeld : inconnu) : { bekannt: true, wert: v, schicht: null, herkunft: null };
   }
   const v = typeof f.wert === "string" ? f.wert.trim() : f.wert;
-  if (v == null || v === "") return inconnu;
+  if (v == null || v === "") return nrKopf ? nrFeld : inconnu;
   return {
     bekannt: true, wert: v,
     schicht: F2_SCHICHTEN.includes(f.schicht) ? f.schicht : null,
@@ -1151,7 +1158,9 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
   // Une Pflichtangabe changée demande une libération neuve (la phrase du refus
   // nomme qui libère : unterschriftSpeichern.js#FREIGABE_DURCH_LN).
   const frei = letzteFreigabe(d);
-  if (freigabeMitnehmen && frei && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {   // P76 · QCM K10.16b : AUS (défaut) = la reprise d'hier
+  // OF-1 (03.12) : un LN Büro (variante figée) repart SANS signature (plus haut) et donc sans Freigabe : la
+  // Freigabe d'un LN Büro suit la signature bureau, jamais une reprise. Sans variante : la règle d'hier.
+  if (freigabeMitnehmen && frei && !d.variante && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {   // P76 · QCM K10.16b : AUS (défaut) = la reprise d'hier
     const text = `Freigabe übernommen aus v${d.version}`;
     neu.entscheidungen = [{ ...frei, version: neu.version, grund: frei.grund ? `${text} — ${frei.grund}` : text }];
     neu.verlauf = [...neu.verlauf, { von: Z_ENTWURF, nach: Z_ENTWURF, am: jetzt || null, wer: frei.von, grund: text }];

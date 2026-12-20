@@ -15,11 +15,11 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } f
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
-import { clean, euro, prozent } from "../../../lib/format.js";
+import { clean, euro, prozent } from "../../../lib/format.js"; import { urlaubZahlZelle } from "../urlaubZahlZelle.js";   // M9 (01.12) : hint-rot-latent ④, repli des trois cellules ZahlFeld de l'onglet Urlaub sous ui:fuenf_maengel_1201 (hier : la seule ligne d'import de format.js)
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { useIstFuerUrlaub } from "../../abwesenheit/useIstFuerUrlaub.js"; import { anspruchZumSpeichern, anspruchHinweis } from "../urlaubAnspruch.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../urlaubSaisieFest.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js"; import { urlaubUnterMinimum, UNTER_MINIMUM_CHIP } from "../urlaubMinimum.js";   /* T45 : le Hinweis « sous le minimum legal », cle AUS — il DIT, il ne change rien */
 import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { kostenArchivAn, archivierteKostenZiele } from "../kostenArchiv.js"; import { istBaustelleArchiviert } from "../../../lib/baustellenArchiv.js";   // T09
-import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
+import { useVerwaltung } from "../hooks.js"; import PersonalLeseFehler from "./PersonalLeseFehler.jsx"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
@@ -28,10 +28,10 @@ import BestaetigungenTab from "./BestaetigungenTab.jsx"; import { istPflichtAusn
 import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY, verwaltungRepository } from "../repository.js"; import { ablaufEingabeNeu, ablaufPasseSpielen } from "../ablaufBestand.js";
 // S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
 // appartient : écrit une seule fois, ici seulement lu.
-import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js";
+import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js"; import { useDokumentAnfordernAuto } from "../autopilot/dokumentAnfordernAuto.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js"; import { useSchreibWache } from "./schreibWache.js"; import { zeigtSchulungsEuro, SCHULUNG_EURO_VERBORGEN } from "../schulungBetraege.js";
-import { ortMelden } from "../../../lib/navigation/ort.js"; import { pflegeErlaubt } from "../oeffnenPflege.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import { ortMelden } from "../../../lib/navigation/ort.js"; import { pflegeErlaubt } from "../oeffnenPflege.js"; import { VerwaltungKostenZwilling } from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import PersonalZwilling from "../../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
 import { klickbar } from "../../koordination/logic.js"; import { uebertragJahrVon } from "../uebertragJahr.js";   // AD-2 : la date de Verfall d'un report se lit sur SON année
@@ -66,8 +66,8 @@ import {
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
-} from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js"; import { papierkorbZusatz } from "../papierkorbSpur.js"; import { psaZweiteLieferungAn } from "../psaZweiteLieferung.js";   /* VW-02 : AV-19 et AV-20, AUS par defaut */
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js"; import { urlaubOpJeton } from "../urlaubOp.js";   /* P1 P38/P43 (couloir LU) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
+} from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js"; import { papierkorbZusatz } from "../papierkorbSpur.js"; import { psaZweiteLieferungAn } from "../psaZweiteLieferung.js";   /* VW-02 : AV-19 et AV-20, AUS par defaut */ import PsaAusgabeErfassen from "./PsaAusgabeErfassen.jsx";   /* M9 C41 (30.11) : remise PSA à signer, psa:ausgabe_signatur_1130 (AUS = rien) */
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import Hinweis from "../../../components/Hinweis.jsx"; import { useNachweisEreignisse } from "../../zwillingZustand/n3Emittenten1213.js"; /* Z1 N3 A5 (n3:q2_reste_1213) : sur une ligne existante, l'écran garde son nombre de lignes */   /* MOBIL-B (30.11.2026) · P2-5 */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js"; import { urlaubOpJeton } from "../urlaubOp.js"; import { urlaubMinNull, urlaubNichtNegativAn } from "../urlaubNichtNegativ.js";   /* P1 P38/P43 (couloir LU) ; M9 (01.12) : + urlaubMinNull (hier : sans) ; M9 (01.12) R2 : + urlaubNichtNegativAn (hier : sans) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
 // `pflichtFuerAlle`, juste dessous, repond a celle de la colonne.
@@ -236,7 +236,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
       qualis: Array.isArray(qualis) ? qualis : null, jetzt: new Date(),
     })
     : null),
-  [weeks, qualis, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, einstellungen]);
+  [weeks, qualis, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, einstellungen]); useNachweisEreignisse(vorschau); useDokumentAnfordernAuto(vorschau, vw, useSchreibWache("verwaltung", "dokumentAnfordern"));   // Z1 N3 A5 (n3:q2_reste_1213) : chaque pièce de la Vorschau → nachweis_ablauf, une fois, référence hachée (AUS : rien)
   // Les quatre types standard sont semés une seule fois. Le marqueur persistant
   // empêche qu'un type renommé ou supprimé revienne au prochain F5.
   // 10.09.2026 : puis, une fois, les doublons du catalogue se fondent (décision
@@ -889,15 +889,15 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
                       lecteur d'écran. La classe, elle, ne bouge pas — le banc
                       a9-ronde8 la lit mot pour mot. */}
                   {wacheFehler ? <span className={pflichtFuerAlle(t) ? "kf-chip orange no-print" : "no-print"} data-anker="verwaltung.dokument-typ-pflicht-lesen">{pflichtFuerAlle(t) ? "⚠ " + tt("Pflicht") : "·"}</span> : <button className={"btn-ghost sm no-print" + (pflichtFuerAlle(t) ? " fp-typ-on" : "")}
-                    aria-pressed={!!pflichtFuerAlle(t)}
+                    aria-pressed={!!pflichtFuerAlle(t)} aria-label={tt("Pflicht für alle")}
                     title={pflichtFuerAlle(t) ? tt("Pflicht — Klick hebt auf") : tt("Klick macht dieses Dokument zur Pflicht")}
                     onClick={() => pflichtUmschalten(t)} data-anker="verwaltung.verwaltung.dokument-typ-pflicht-umschalten">{pflichtFuerAlle(t) ? "⚠ " + tt("Pflicht") : "·"}</button>}
                   <span className="print-only">{pflichtFuerAlle(t) ? "⚠" : ""}</span>{!!pflichtAusnahmeHinweis(t) && <div className="fns" data-testid={"dokumenttyp-pflicht-ausnahme-" + t.id}>{tt(pflichtAusnahmeHinweis(t))}</div>}
                 </td>
                 <td className="no-print" style={{ whiteSpace: "nowrap" }}>{!wacheFehler && <>
-                  <button className="linkbtn" onClick={() => setForm({ ...t, pflicht: pflichtFuerAlle(t),
+                  <button className="linkbtn" aria-label={tt("Dokumenttyp bearbeiten")} title={tt("Dokumenttyp bearbeiten")} onClick={() => setForm({ ...t, pflicht: pflichtFuerAlle(t),
                     warnungTage: warnungTageText(t.warnungTage) })}>✎</button>
-                  <button className="linkbtn del" title={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)} data-anker="verwaltung.verwaltung.dokument-typ-loeschen">🗑</button>
+                  <button className="linkbtn del" title={tt("Dokumenttyp löschen")} aria-label={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)} data-anker="verwaltung.verwaltung.dokument-typ-loeschen">🗑</button>
                 </>}</td>
               </tr>))}
             {!vw.dokumentTypen.length && <tr><td colSpan={5} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
@@ -1037,7 +1037,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   }, [vw.maDokumente, vw.dokumentTypen, maId, dokGelesen]);
   const [fnEdit, setFnEdit] = useState(false);
   const [fnText, setFnText] = useState(fn.join(", "));
-  const [form, setForm] = useState(null);
+  const [form, setForm] = useState(null); const [dossierVon, setDossierVon] = useState(maId); if (dossierVon !== maId) { setDossierVon(maId); setForm(null); setFnEdit(false); setFnText(fn.join(", ")); }   // M10-B4 (04.12) : UN DOSSIER PAR PERSONNE — monté sans clé, le formulaire ✎ et l'éditeur des Funktionen survivaient au changement de personne et « Speichern » écrivait chez la suivante ; ils se ferment (état ajusté au rendu). Banc b4-madokumente-personwechsel-browser ; ligne repliée : l'écran ne gagne aucune ligne (1:1)
 
   // n°410-suite (K-0199) : pendant un vrai 401, le formulaire se fermait et le
   // toast disait « gespeichert » — la file avait RETENU l'écriture (n°404). Le
@@ -1372,8 +1372,8 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                   ? " · " + d.fuerFunktionen.map(funktionsKuerzel).join(", ") : ""}</span>}
               <span data-anker="verwaltung.dokument.status"><StatusChip status={d.status} tage={d.tage} /></span>
               <span className="grow" />
-              {!wacheFehler && !istMedizinisch(d.kategorie) && <button className="linkbtn no-print" onClick={() => formSetzen({ ...d, pruefung: undefined })}>✎</button>}
-              {!wacheFehler && <button className="linkbtn no-print" onClick={() => loeschen(d.id)} data-anker="verwaltung.verwaltung.dokument-loeschen" data-verwaltung-key={d.id}>🗑</button>}
+              {!wacheFehler && !istMedizinisch(d.kategorie) && <button aria-label={tt("Bearbeiten")} className="linkbtn no-print" onClick={() => formSetzen({ ...d, pruefung: undefined })}>✎</button>}
+              {!wacheFehler && <button aria-label={tt("Löschen")} className="linkbtn no-print" onClick={() => loeschen(d.id)} data-anker="verwaltung.verwaltung.dokument-loeschen" data-verwaltung-key={d.id}>🗑</button>}
             </div>
             <div className="kf-item-z">
               <span>📅 {tt("ausgestellt")}: {tag(d.ausgestelltAm)}</span>
@@ -1682,7 +1682,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                     : <button className="btn-ghost sm no-print" title={tt("Als bezahlt markieren")}
                         onClick={async () => { const vorher = stempelNehmen(); try { const r = await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); if (!ehrlichMelden(vorher, toast, tt("Schulung als bezahlt markiert ✓"))) return; if (avisWeg(r)) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
                         ⏳ {tt("offen — bezahlt?")}</button>}</td>
-                  <td className="no-print">{!wacheFehler && <><button className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => formSetzen({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></>}</td>
+                  <td className="no-print">{!wacheFehler && <><button aria-label={tt("Bearbeiten")} className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => formSetzen({ ...s, kosten: s.kosten })}>✎</button> <button aria-label={tt("Löschen")} className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></>}</td>
                 </tr>);
               })}
             </tbody>
@@ -1884,7 +1884,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
       // l'OUVERTURE. On envoie désormais aussi la base — le repository écrit la
       // DIFFÉRENCE, si bien qu'un champ auquel personne n'a touché n'écrase
       // rien (voir `urlaubSpeichern`).
-      basis: { anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", uebertragHinweisAm: uebertragHinweisAm(k) || "" } });   // P1 P37 · QCM U2 : l'avertissement du compte pour son année
+      basis: { anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", uebertragHinweisAm: uebertragHinweisAm(k) || "", ...(luAn(LU_SCHALTER.OP_GEDAECHTNIS) ? { opsNr: +k.urlaubOpsNr || 0 } : {}) } });   // P1 P37 · QCM U2 : l'avertissement du compte pour son année
     setEdit(m.id);
   };
   // 02.09.2026, agents (R04) — n°227 : le compte ne bouge jamais sans un humain.
@@ -2092,15 +2092,15 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                           la largeur nommée de la maison (6ch) et elle se replie
                           d'elle-même sous 390 px. Le `<td className="r">` des
                           trois premiers alignait déjà juste ; le quatrième est
-                          dans un `<td>` nu et c'est R1 qui l'aligne enfin. */}
-                      <td className="r" data-lbl={tt("Anspruch")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.anspruch} placeholder={entwurf.std == null ? (urlaubSaisieFestAn() ? tt(URLAUB_NICHT_ERFASST) : "") : String(entwurf.std)} title={tt(entwurf.hinweis || "")} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /><div className="fns" data-testid="urlaub-anspruch-quelle">{tt(entwurf.hinweis || "")}</div></td>
-                      <td className="r" data-lbl={tt("Genommen")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} />{luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) && (() => { const reg = gebuchteUrlaubstage(vw.urlaubKonto[m.id]).filter((t) => t.startsWith(String(entwurf.jahr))).length; return <span className={"hint" + (String(reg) !== String(entwurf.genommen) ? " orange" : "")} title={tt("Aus genehmigten Urlaubsanträgen gebuchte Tage dieses Kontojahres")}> {tt("laut Register")}: {reg}</span>; })()}</td>{/* Audit 18-M5 (P1 P38, sous urlaub:kontojahr_anzeige) : la saisie libre reste (soldes de reprise), mais l'écart au registre se voit. */}
-                      <td className="r" data-lbl={tt("Übertrag")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
+                          dans un `<td>` nu et c'est R1 qui l'aligne enfin. MOBIL-B (30.11.2026) · P2-7 : Anspruch, Genommen, Übertrag en `ZahlFeld` (la virgule d'un iPhone) ; `punktIstDezimal` et six décimales rendent EXACTEMENT la chaîne d'un champ numérique (« 12.5 », « 1.5 », "") : la valeur posée ne change pas (banc mobil-b/zahlfeld-urlaub). */}
+                      <td className="r" data-lbl={tt("Anspruch")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull((entwurf.basis || {}).anspruch)} value={entwurf.anspruch} vorherExakt={urlaubNichtNegativAn() || undefined} placeholder={entwurf.std == null ? (urlaubSaisieFestAn() ? tt(URLAUB_NICHT_ERFASST) : "") : String(entwurf.std)} title={tt(entwurf.hinweis || "")} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /><div className="fns" data-testid="urlaub-anspruch-quelle">{tt(entwurf.hinweis || "")}</div></td>
+                      <td className="r" data-lbl={tt("Genommen")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull((entwurf.basis || {}).genommen)} value={entwurf.genommen} vorherExakt={urlaubNichtNegativAn() || undefined} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} />{luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) && (() => { const reg = gebuchteUrlaubstage(vw.urlaubKonto[m.id]).filter((t) => t.startsWith(String(entwurf.jahr))).length; return <span className={"hint" + (String(reg) !== String(entwurf.genommen) ? " orange" : "")} title={tt("Aus genehmigten Urlaubsanträgen gebuchte Tage dieses Kontojahres")}> {tt("laut Register")}: {reg}</span>; })()}</td>{/* Audit 18-M5 (P1 P38, sous urlaub:kontojahr_anzeige) : la saisie libre reste (soldes de reprise), mais l'écart au registre se voit. */}
+                      <td className="r" data-lbl={tt("Übertrag")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
                       <td className="r" data-lbl={tt("Rest")}>—</td>
                       {luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) ? <td data-lbl={tt("Kontojahr")}><input className="inp cell w-menge" type="number" aria-label={tt("Kontojahr")} title={tt("Kontojahr")} value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} />{/^\d{4}$/.test(String(entwurf.jahr)) && <span className="hint"> {tt("Übertrag verfällt")} {uebertragVerfaelltAm(entwurf.jahr).split("-").reverse().join(".")}</span>}{luAn(LU_SCHALTER.JAHRESWECHSEL) && <> <DatumFeld className="inp cell" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></>}</td> : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} />{luAn(LU_SCHALTER.JAHRESWECHSEL) && <> <DatumFeld className="inp cell" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></>}</td>}{/* Audit 18-K1 (P1 P38, sous urlaub:kontojahr_anzeige ; AUS = la cellule d'aujourd'hui) : ce champ est l'ANNÉE du compte, il le dit ; la date de déchéance suit à côté. */}
-                      <td className="no-print">{!wacheFehler && <button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button>} <button className="linkbtn" onClick={() => setEdit(null)}>✕</button></td>
+                      <td className="no-print">{!wacheFehler && <button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button>} <button className="linkbtn" aria-label={tt("Abbrechen")} onClick={() => setEdit(null)}>✕</button></td>
                     </> : <>
-                      <td className="r" data-lbl={tt("Anspruch")} data-anker="urlaub-anspruch" title={anspr.ausVertrag ? tt(anspruchHinweis(m)) : anspr.wert == null ? "" : tt("abweichend vom Standard gespeichert")}>{anspr.wert == null ? (urlaubSaisieFestAn() ? <span data-testid="urlaub-anspruch-nicht-erfasst">{tt(URLAUB_NICHT_ERFASST)}</span> : <>—<div className="fns orange" data-testid="urlaub-anspruch-fehlt">{tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen")}</div></>) : anspr.wert}{unterMin && <span className="kf-chip orange" data-anker="urlaub-unter-minimum" data-testid="urlaub-unter-minimum" title={unterMin.satz}> ⚠ {tt(UNTER_MINIMUM_CHIP)}</span>}</td>{/* AUD-D03-G1-002 (04.11.2026) : 37 lignes « — » sans raison VISIBLE (le motif n'était qu'au survol du Rest) — il s'écrit sous le tiret */}
+                      <td className="r" data-lbl={tt("Anspruch")} data-anker="urlaub-anspruch" title={anspr.ausVertrag ? tt(anspruchHinweis(m)) : anspr.wert == null ? "" : tt("abweichend vom Standard gespeichert")}>{anspr.wert == null ? (urlaubSaisieFestAn() ? <span data-testid="urlaub-anspruch-nicht-erfasst">{tt(URLAUB_NICHT_ERFASST)}</span> : <>—<div className="fns orange" data-testid="urlaub-anspruch-fehlt">{tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen")}</div></>) : <Hinweis text={anspr.ausVertrag ? tt(anspruchHinweis(m)) : tt("abweichend vom Standard gespeichert")}>{anspr.wert}</Hinweis>}{unterMin && <span className="kf-chip orange" data-anker="urlaub-unter-minimum" data-testid="urlaub-unter-minimum" title={unterMin.satz}> ⚠ {tt(UNTER_MINIMUM_CHIP)}</span>}</td>{/* AUD-D03-G1-002 (04.11.2026) : 37 lignes « — » sans raison VISIBLE (le motif n'était qu'au survol du Rest) — il s'écrit sous le tiret */}
                       {/* n°235 : le nombre RÉSERVÉ reste visible — c'est le
                           procès-verbal — mais celui qui compte est l'effectif,
                           et l'écart est NOMMÉ jour par jour. */}
@@ -2398,8 +2398,8 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
                   <td className="kos-datum" data-lbl={tt("Datum")}>{tag(p.datum)}</td>
                   <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(p.betrag)}</td>
                   <td className="no-print"><span className="kos-tab-akt">
-                    {/* FEHLER 29 — une piece jointe se VOIT et s'ouvre d'un clic ; sans piece, rien ne s'affiche et rien ne s'invente (n°450 : absent n'est pas vide). */}{p.dateiId && <button className="linkbtn" data-anker="verwaltung.kosten-beleg-oeffnen" title={p.fname || tt("Beleg")} onClick={() => belegOeffnen(p)}>📎 {p.fname || tt("Beleg")}</button>}{!wacheFehler && <button className="linkbtn" title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>}
-                    {!wacheFehler && <button className="linkbtn" title={tt("Entfernen")} onClick={() => loeschen(p.id)} data-anker="verwaltung.verwaltung.kosten-loeschen" data-verwaltung-key={p.id}>🗑</button>}{/* AV-09 : ✎ et 🗑 sous la garde, comme le ＋ et le Speichern du même onglet */}
+                    {/* FEHLER 29 — une piece jointe se VOIT et s'ouvre d'un clic ; sans piece, rien ne s'affiche et rien ne s'invente (n°450 : absent n'est pas vide). */}{p.dateiId && <button className="linkbtn" data-anker="verwaltung.kosten-beleg-oeffnen" title={p.fname || tt("Beleg")} onClick={() => belegOeffnen(p)}>📎 {p.fname || tt("Beleg")}</button>}{!wacheFehler && <button className="linkbtn" title={tt("Bearbeiten")} aria-label={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>}
+                    {!wacheFehler && <button className="linkbtn" title={tt("Entfernen")} aria-label={tt("Entfernen")} onClick={() => loeschen(p.id)} data-anker="verwaltung.verwaltung.kosten-loeschen" data-verwaltung-key={p.id}>🗑</button>}{/* AV-09 : ✎ et 🗑 sous la garde, comme le ＋ et le Speichern du même onglet */}
                   </span></td>
                 </tr>
               ))}
@@ -2830,7 +2830,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                       <td className="fns" data-lbl={tt("Größe")}>{a.groesse || "—"}</td>
                       <td data-lbl={tt("Bestand")} className={"r mono b " + (unter ? "rot" : "")}>{a.bestand} {a.einheit}</td>
                       <td className="r mono" data-lbl={tt("Mindest")}>{a.mindest ?? "—"}</td>
-                      <td className="no-print">{!wacheFehler && <><button className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button className="linkbtn" onClick={() => artLoeschen(a.id)} data-anker="verwaltung.verwaltung.psa-artikel-loeschen">🗑</button></>}</td>
+                      <td className="no-print">{!wacheFehler && <><button aria-label={tt("Bearbeiten")} className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button aria-label={tt("Löschen")} className="linkbtn" onClick={() => artLoeschen(a.id)} data-anker="verwaltung.verwaltung.psa-artikel-loeschen">🗑</button></>}</td>
                     </tr>
                   );
                 })}
@@ -2914,7 +2914,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                       <td data-lbl={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
                       <td className="no-print">
                         {b.status !== "geliefert" && !wacheBestellung && <button className="btn-ghost sm" onClick={() => bestLiefern(b)} data-anker="verwaltung.verwaltung.psa-bestellung-liefern">📦 {tt("geliefert")}</button>}
-                        {b.status !== "geliefert" && !wacheBestellung && <button className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}
+                        {b.status !== "geliefert" && !wacheBestellung && <button aria-label={tt("Bearbeiten")} className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}
                         {/* 04.09.2026, ronde 7 — « geliefert » n'était plus qu'un
                             texte : le seul recours contre une case cochée par
                             erreur était d'EFFACER la commande (fournisseur,
@@ -2932,7 +2932,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                             toast={toast}
                             onGrund={(g) => vw.psaLieferungStornieren({ id: b.id, grund: g, akteur, drole: rolle })} />
                         )}{" "}
-                        {!wacheBestellung && <button className="linkbtn" onClick={() => bestLoeschen(b.id)} data-anker="verwaltung.verwaltung.psa-bestellung-loeschen">🗑</button>}
+                        {!wacheBestellung && <button aria-label={tt("Löschen")} className="linkbtn" onClick={() => bestLoeschen(b.id)} data-anker="verwaltung.verwaltung.psa-bestellung-loeschen">🗑</button>}
                       </td>
                     </tr>
                   );
@@ -3096,11 +3096,11 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   //  (la classe `.jt-tor` de la maison, `styles.js:20207`, comme
   //  `App.jsx:6174` le fait déjà) : aucune boîte produite, aucun pixel
   //  déplacé, et aucun style en ligne — la maison nomme ses graphies en CSS.
-  const suchKopf = <PersonalSuche vw={medizinSicht(vw, rolle)} mitarbeiter={ma} view={view} rolle={rolle} beimZiel={(z) => { const pid = z && z.extra && z.extra.personId; if (pid) { setSuchPerson({ id: pid, t: Date.now() }); setAkteMaId(pid); } }} />;const schirm = (() => { switch (view) {
+  const suchKopf = <PersonalSuche vw={medizinSicht(vw, rolle)} mitarbeiter={ma} view={view} rolle={rolle} beimZiel={(z) => { const pid = z && z.extra && z.extra.personId; if (pid) { setSuchPerson({ id: pid, t: Date.now() }); setAkteMaId(pid); } }} />;const schirm = vw.leseOhneDaten === true ? <PersonalLeseFehler onErneut={vw.refresh} /> /* n°145 : personal:lese_reprise_1122 AN seulement (le champ n'existe pas sous AUS) */ : (() => { switch (view) {
     case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} baustellen={baustellen} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "urlaubverw":   return <div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} weeks={weeks} /></div>;
-    case "kosten":       return <div className="jt-tor rf-personal-root rf-personal-kosten" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
-    case "psakleidung":  return <div className="jt-tor rf-personal-root rf-personal-psa" data-anker="psakleidung"><PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
+    case "kosten":       return <><VerwaltungKostenZwilling vw={vw} weeks={weeks} /><div className="jt-tor rf-personal-root rf-personal-kosten" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div></>;
+    case "psakleidung":  return <div className="jt-tor rf-personal-root rf-personal-psa" data-anker="psakleidung"><PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /><PsaAusgabeErfassen mitarbeiter={ma} artikel={vw.psaArtikel} toast={toast} /></div>;   // M9 C41 (30.11) : la remise PSA à un Mitarbeiter (AUS : rien rendu, rien lu)
     case "medizinisch":  return liestGesundheit(rolle) ? <div className="jt-tor rf-personal-root rf-personal-med" data-anker="medizinisch"><MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />{t01SchalterAn(ARBEITSUNFALL_SCHALTER) && <Verbandbuch toast={toast} />}</div> : <div className="hint orange" role="status" data-testid="medizinisch-ohne-recht">🔒 {tt(MEDIZIN_GESPERRT_TEXT)}</div>;
     // 04.09.2026, ronde ABC (liste A n°4) — la confirmation par procuration
     // dans la Personalakte. Lecture seule : aucune porte, donc aucune garde
@@ -3109,5 +3109,5 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     case "dokumente":
     default:             return <div className="jt-tor rf-personal-root rf-personal-dok" data-anker="dokumente"><DokumenteTab vw={medizinSicht(vw, rolle)} suchPerson={suchPerson} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
       unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} /><PapierkorbAnsicht drole={rolle} toast={toast} /></div>;
-  } })(); return <><ZentraleKopf anker="personal-zentrale" titel="Personal" />{suchKopf}{schirm}</>;
+  } })(); return <><ZentraleKopf anker="personal-zentrale" titel="Personal" />{suchKopf}<PersonalZwilling view={view} vw={vw} mitarbeiter={ma} weeks={weeks} einstellungen={einstellungen} med={liestGesundheit(rolle)} akte={setAkteMaId} person={setSuchPerson} />{schirm}</>;
 }

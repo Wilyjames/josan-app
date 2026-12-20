@@ -61,7 +61,7 @@ describe("R12|l238 — la promesse TÜV du Stepper (mesurée en machine)", () =>
     // ce qui survit est désormais un REFUS.
     expect(JSX).toMatch(/\{tuevSperre\s*\r?\n?\s*\?\s*<b className="kf-tuev-weg">/);
     expect(JSX, "n°11 : et le bouton d'envoi devient inerte")
-      .toMatch(/disabled=\{busy \|\| !!tuevSperre\}/);
+      .toMatch(/disabled=\{busy \|\| !!tuevSperre( \|\| vorbereitung > 0)?\}/);   // HOTFIX TANKBELEG 07.12 : + l'attente de la préparation des fichiers
     expect(JSX, "l'ancienne condition recopiée de l'étape ⑤ a disparu")
       .not.toMatch(/tuevInfo\(fahrzeug\.tuevBis\)/);
   });

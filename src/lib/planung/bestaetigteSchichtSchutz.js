@@ -21,6 +21,7 @@
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";
 import { clean, gleicherName, namensSchluessel } from "../format.js";
+import { wochenEintragSchluessel } from "../wochenEintrag.js";   // HF 19.11 : la clé A22 sans maId
 import { DAYS, dayDate, isoDay } from "../dates.js";
 
 export const SCHICHT_SCHUTZ_SCHALTER = "planung:bestaetigte_schicht_schutz_1119";
@@ -77,6 +78,10 @@ function personSchluessel(conf2, weekTag, name, maId) {
     k.push(`${weekTag}_${n}`);
     const praefix = `${weekTag}_`;
     for (const x of Object.keys(conf2 || {})) if (x.startsWith(praefix) && !k.includes(x) && namensSchluessel(x.slice(praefix.length)) === n) k.push(x);
+    //  HF 19.11 (homonym-lesen) : SANS maId, sous A22 seulement, la clé « <tag>_<maId> » se retrouve par
+    //  le nom inscrit dans l'entrée (lib/wochenEintrag.js, comme wKeySuchen). Avec une maId : jamais —
+    //  l'entrée d'une homonyme d'un autre maId ne se lit pas pour celle-ci. AUS : rien de plus.
+    if (!m) { const x = wochenEintragSchluessel(conf2, weekTag, name, null); if (x && !k.includes(x)) k.push(x); }
   }
   return k;
 }

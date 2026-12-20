@@ -23,6 +23,7 @@
 //  ses heures sont l'affaire de `bueroLohnMonat`, et les passer deux fois
 //  paierait deux fois le même jour.
 // ============================================================
+import { firmenFichenGleichName, firmenQuellenDerFiche } from "./firmenkostenGruppe.js";   // lohn:gruppe_maid_1122 (M3.w12)
 import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
 import { fixAbMonat } from "./fixAbMonat.js";
@@ -81,6 +82,11 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   for (const name of namen) {
     const st = lebend.has(namensSchluessel(name)) ? { ma: lebend.get(namensSchluessel(name)), sd: sd || {}, ausgeschieden: false } : lohnStamm(sd || {}, name);   // ≡ lohnStamm (maByName : la 1re fiche vivante de ce nom), sans relire la liste pour chaque nom
     if (!st || !st.ma || gesehen.has(st.ma.id || st.ma.name)) continue;
+    const fichen = firmenFichenGleichName(sd, st);   // lohn:gruppe_maid_1122 (M3.w12) : AUS / nom non partagé → null, le chemin d'aujourd'hui
+    if (fichen) { for (const f of fichen) { if (gesehen.has(f.ma.id) || istBuero(f.ma)) continue; gesehen.add(f.ma.id);
+      const q = firmenQuellenDerFiche({ ma: f.ma, antraege: antraegeJe.get(namensSchluessel(f.ma.name)) || [], einsaetze: einsaetzeJe.get(namensSchluessel(f.ma.name)) || [], sdVoll: sd || {} });
+      for (const monat of monate) { const kats = kategorienAusDaten({ monat, ma: f.ma, antraege: q.antraege, schulungen, feiertage, einsaetze: q.einsaetze, sd: f.sd, ist, befund }).filter((k) => drin(k.datum)); if (kats.length) kategorien += geldLinie(kategorienLohn(f.sd, f.ma, kats).betrag); } }
+      continue; }
     if (istBuero(st.ma)) continue;   // L-M13..15 (LAUF 4) : le Büro-Personal est payé par la paie Büro (Soll/Tag, Krank, fixe) — son absence se lit plus bas, au seau « buero », jamais deux fois
     gesehen.add(st.ma.id || st.ma.name); const eig = einsaetzeJe.get(namensSchluessel(st.ma.name)) || [], ant = antraegeJe.get(namensSchluessel(st.ma.name)) || [];   // R3.4 perf : la part de CET homme, triée une fois — pas à chacun de ses mois (kategorienAusDaten ne lit que ses lignes à lui)
     for (const monat of monate) {

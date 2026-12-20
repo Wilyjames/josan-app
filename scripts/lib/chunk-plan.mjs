@@ -33,6 +33,8 @@
 
 /** Einstiegsnahe Module, die in den Start-Chunk gehören, obwohl der Einstieg sie dynamisch lädt. */
 export const START_DAZU = ["/src/lib/rechte.js"];
+export const HUELLE_LEITSTAND_SCHALTER = "perf:huelle_leitstand_1123";   // n°734 : interrupteur de build, voir HUELLE_DAZU
+const HUELLE_LEITSTAND_AN = typeof process !== "undefined" && !!process.env && process.env.PERF_HUELLE_LEITSTAND_1123 === "an";
 /** Faule Module, die App beim Boot ohne Geste lädt (gemessen 30.10., boot-zeit : 11 von 16 Rollen holen
  *  `planFolger` vor « bedienbar ») — ihre statische Hülle gehört zum Boot, sonst ziehen sie `geteilt-spaet` nach. */
 export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js",
@@ -40,7 +42,12 @@ export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js",
   // ZentraleBand, :5719 DispoTeamLeiste). Hors de la Hülle, leurs deux petits modules partagés
   // (gemeinsam/ueberlauf.js, dispoteam/TeamAvatar.jsx) tombaient dans geteilt-spaet : le démarrage tirait
   // tout geteilt-spaet (1,3 Mo bruts) avant « utilisable ». Banc : scripts/zero-pr-1111/pr-verw-l-03-boot-ohne-geteilt-spaet.mjs
-  "/src/modules/gemeinsam/ZentraleBand.jsx", "/src/modules/dispoteam/components/DispoTeamLeiste.jsx"];
+  "/src/modules/gemeinsam/ZentraleBand.jsx", "/src/modules/dispoteam/components/DispoTeamLeiste.jsx",
+  // n°734 (23.11.2026, A.l-perf C1c réécrit sur T6) — interrupteur de BUILD `perf:huelle_leitstand_1123`, AUS par défaut :
+  // PERF_HUELLE_LEITSTAND_1123=an au build (« an » seul). Sous AN, KraftstoffLeitstand.jsx, que kraftstoffVorladen.js
+  // précharge après « utilisable » (perf:start_nach_laden), entre dans la Hülle : son partagé ne tire plus geteilt-spaet.
+  // AUS : la liste d avant, le même découpage. Fiche : docs/schalter/perf-huelle-leitstand-1123.md.
+  ...(HUELLE_LEITSTAND_AN ? ["/src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"] : [])];
 /** PR-ma-l-04 (13.11.2026) : les écrans du Mitarbeiter (onglets heute, team, tank, material, profil, dokument),
  *  chargés à la demande par legacy/App.jsx. Leur partagé tombait dans geteilt-spaet (≈ 378 Ko gz) : la 1re
  *  ouverture d'un écran MA tirait TOUT geteilt-spaet. Ce qu'ils partagent (≥ 2 morceaux) va dans `geteilt-ma`,
@@ -49,13 +56,46 @@ export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js",
 export const MA_DAZU = ["/src/modules/smart/components/LageMitarbeiter.jsx", "/src/modules/chat/maKanaele/MaTeamKanaele.jsx",
   "/src/modules/maB3/KraftstoffEinstieg.jsx", "/src/modules/kraftstoff/components/KraftstoffBereich.jsx",
   "/src/modules/maB3/MaterialMaEinstieg.jsx", "/src/modules/ma-profil/ProfilMaquette.jsx", "/src/components/MaDokument.jsx"];
+/** VITESSE 4 · V2-MZ (19.12.2026, interrupteur de BUILD `perf:mz_schnell_1218` = VITE_PERF_MZ_SCHNELL_1218=an, AUS par
+ *  défaut) : « Mein digitaler Zwilling » (morceau tagesbericht) importait STATIQUEMENT geteilt-spaet (≈ 911 Ko gz) pour ~22
+ *  de ses modules partagés (tagesbericht/hooks.js, conceptReste/EinZustand.jsx, q2/useSchlange.js, PlanspielTor.jsx…) :
+ *  ouvert pendant le démarrage, l'écran attendait la fin de geteilt-spaet (mesuré : +26 s sous Fast 3G). AN : ce que la
+ *  Hülle statique de tagesbericht/index.js partage (≥ 2 importeurs, ou chargé aussi par import()) va dans `geteilt-mz`,
+ *  fermé sur ses dépendances statiques, hors du boot — même règle que geteilt-ma. AUS : rien, le découpage d'hier.
+ *  Fiche : docs/schalter/perf-mz-schnell-1218.md. Banc : src/__tests__/vitesse4-mz/geteilt-mz-1219.test.js */
+export const MZ_WURZELN = ["/src/modules/tagesbericht/index.js"];
 /** PR-ma-l-04 : écran MA à la demande (onglet « antr ») fondu DANS geteilt-ma, pour rester sous MAX_ASSETS
  *  (public/sw.js) — le morceau de plus est payé par le morceau de moins. */
 export const MA_EIGEN = ["/src/modules/notation/components/MaStellungnahme.jsx"];
+/** Q11 (13.12.2026, borne MAX_ASSETS 140 atteinte, marge nulle) — petits morceaux à la demande réunis en UN fichier.
+ *  Chacun pesait 0,6 à 8,6 Ko et formait son propre fichier sous assets/. Critères (mesurés sur le build, banc
+ *  src/__tests__/q11-perf-1213/faul-klein.test.js) :
+ *    · le module n'est chargé que par import() (jamais par le boot) ;
+ *    · son niveau supérieur est PUR (imports nommés, déclarations, constantes littérales — aucun appel, aucun CSS) :
+ *      le charger plus tôt, en même temps qu'un voisin, n'exécute rien ;
+ *    · ses imports sont TOUS déjà chargés quand on l'ouvre (index, rolldown-runtime, vendor-start, geteilt) :
+ *      le fichier commun ne tire aucun morceau de plus. Rien sous lohn, rien de l'entrée MA allégée (MaSchlank, qui
+ *      ne charge pas geteilt), rien de HUELLE_DAZU.
+ *  Ni faulVorladen.js (AuthGate le charge juste après la connexion) ni dokument/maKatalog.js (l'app MA le charge au
+ *  démarrage, mesuré q11 laden.mjs) : ils tireraient le groupe à chaque démarrage.
+ *  Le coût : ouvrir l'un charge les 14 (≈ 16 Ko gz en tout), une fois, puis le cache. */
+export const FAUL_KLEIN = [
+  "/src/modules/zeitbefund/zf06Leser.js", "/src/lib/kundenmodus-gastgeber.js", "/src/modules/abwesenheit/ausDurchfuehrung.js",
+  "/src/modules/bestaetigung/zurueckGlocke.js", "/src/modules/notifications/notfallSakra.js",
+  "/src/modules/ketten/components/ErsatzSimulation.jsx", "/src/modules/material/components/MaterialVerbrauchsart.jsx",
+  "/src/modules/audit/components/MaNkErklaerungen.jsx", "/src/modules/einsatzsteuerung/components/WochePruefen.jsx",
+  "/src/modules/assistent/components/AssistentFrageSpaet.jsx", "/src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx",
+  "/src/modules/phasec/PlanVeraltetLeiste.jsx", "/src/modules/einsatzsteuerung/components/SaatPanel.jsx", "/src/modules/einsatzsteuerung/components/ImportVorschau.jsx"];
 /** Stil-Tokens : von `main.jsx` UND `styles.js` gebraucht — im stabilen Chunk, damit `stil` nicht `index` importiert. */
 export const STIL_TOKENS = /\/src\/styles\/tokens\.js$/;
 export const STIL = /\/src\/(styles\.js|styles\/tablet\.js)$/;
-const NM = /node_modules/;
+/** FIX-VITESSE 1216 : les bibliothèques d export (Excel, PDF) qui ne servent qu à la demande. */
+export const VENDOR_EXPORT = /node_modules\/(xlsx|pdf-lib|@pdf-lib\/[^/]+|pako)\//;
+/** C3 (17.12) : sous AN, les modules à la demande qui n'existent que pour ces bibliothèques rejoignent vendor-export (leur morceau propre disparaît : pas d'asset de plus). */
+export const VENDOR_EXPORT_MIT = ["/src/lib/excel.js", "/src/lib/dokument/original/index.js", "/src/lib/dokument/original/checkliste.js", "/src/lib/dokument/original/kontrolle.js", "/src/lib/dokument/original/lnw.js", "/src/lib/dokument/original/werkzeug.js", "/src/lib/dokument/original/laden.js"];
+/** FIX-VITESSE 1216 : sous AN, l'import « xlsx » de registerV5.js (démarrage) va vers les adresses de cellules recopiées. */
+export const VENDOR_EXPORT_UMLEITUNG = { von: "/src/modules/ln/registerV5.js", nach: "/src/lib/xlsxZellen.js" };
+const NM = /node_modules|^\0@oxc-project\+runtime@/;   // HF-IOS 30.11 : les aides de compilation (build.target safari14) comptent comme node_modules — aucun morceau de plus
 const SRC = /\/src\//;
 const norm = (id) => String(id).split("\\").join("/");
 
@@ -72,7 +112,7 @@ export function huelleVon(wurzel, info, menge = new Set()) {
 }
 
 /** Rein : aus dem Modulgraphen START und HÜLLE berechnen. `ids` = alle Modul-IDs, `info(id)` = { isEntry, importedIds, dynamicallyImportedIds }. */
-export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN) {
+export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN, mzWurzeln = []) {
   const start = new Set();
   for (const id of ids) if (info(id) && info(id).isEntry) huelleVon(id, info, start);
   for (const s of startDazu) for (const id of ids) if (norm(id).endsWith(s)) huelleVon(id, info, start);
@@ -99,22 +139,39 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   // fermé sur ses dépendances statiques : un module tiré à la fois par geteilt-ma et par un écran retomberait sinon
   // dans geteilt-spaet (2 morceaux), et l'écran le tirerait de nouveau.
   for (const id of [...maGeteilt]) for (const x of huelleVon(id, info)) if (!huelle.has(x) && !NM.test(x) && SRC.test(norm(x))) maGeteilt.add(x);
-  return { start, huelle, ma, maGeteilt };
+  // geteilt-mz (VITESSE 4, AN seulement : mzWurzeln vide sous AUS → ensemble vide, rien ne change)
+  const mzGeteilt = new Set(); const frei = (x) => !huelle.has(x) && !maGeteilt.has(x) && !NM.test(x) && SRC.test(norm(x));
+  for (const m of mzWurzeln) for (const w of ids) if (norm(w).endsWith(m)) for (const x of huelleVon(w, info)) {
+    if (x === w || !frei(x)) continue;
+    const j = info(x) || {};
+    if ((j.importers || []).length >= 2 || (j.dynamicImporters || []).length > 0) mzGeteilt.add(x);
+  }
+  for (const id of [...mzGeteilt]) for (const x of huelleVon(id, info)) if (frei(x)) mzGeteilt.add(x);
+  return { start, huelle, ma, maGeteilt, mzGeteilt };
 }
 
 /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
 export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
-  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() };
+  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), mzGeteilt: new Set() };
+  const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
+  const mzAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MZ_SCHNELL_1218 === "an";   // VITESSE 4 · V2-MZ : interrupteur de BUILD, AUS par défaut (« an » seul)
   const plugin = {
     name: "k4-chunk-plan",
     apply: "build",
-    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() }; },
+    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), mzGeteilt: new Set() }; },
     buildEnd() {
       const ids = [...this.getModuleIds()];
-      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen);
+      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen, mzAn ? MZ_WURZELN : []);
     },
   };
+  // FIX-VITESSE 1216 (audit 3 C1 ①, point 3) — interrupteur de BUILD `perf:vendor_export_1216`, AUS par défaut :
+  // VITE_PERF_VENDOR_EXPORT_1216=an au build (« an » seul ; build-schalter.json ou l'environnement). Sous AN, xlsx et
+  // pdf-lib (+ @pdf-lib/*, pako) quittent `vendor`, que App importe au démarrage, pour un morceau `vendor-export` que
+  // seuls leurs import() (lib/excel.js, lib/dokument/original/*, projektierung, dateiDrehen, belegZuschnitt) chargent ;
+  // registerV5.js (démarrage) prend ses deux adresses de cellules dans lib/xlsxZellen.js (resolveId plus haut). AUS : la liste d'avant, le même découpage, octet pour octet. Lu ICI (pas au chargement
+  // du module) : build-schalter.json est posé par vite.config.js avant chunkPlan(). Fiche : docs/schalter/perf-vendor-export-1216.md
   const gruppen = [
+    ...(exportAn ? [{ name: "vendor-export", test: VENDOR_EXPORT, priority: 21 }] : []),
     { name: "vendor-start", test: (id) => plan.start.has(id) && (NM.test(id) || STIL_TOKENS.test(norm(id))), priority: 40 },
     { name: "stil", test: (id) => STIL.test(norm(id)), priority: 35 },
     { name: "start", test: (id) => plan.start.has(id), priority: 30 },
@@ -126,9 +183,19 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     // PR-ma-l-04 : même raison d'ordre — la Hülle des écrans MA est fermée (ses dépendances y sont toutes) ; elle
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
+    ...(mzAn ? [{ name: "geteilt-mz", test: (id) => plan.mzGeteilt.has(id), priority: 11 }] : []),   // VITESSE 4 · V2-MZ (AN seulement) : AVANT geteilt-spaet, même raison d'ordre que geteilt-ma
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },   { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
+    { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 14 petits morceaux à la demande en un fichier (14 → 1), APRÈS demodata : il ne prend que les restes
+    ...(exportAn ? [{ name: "vendor-export", test: (id) => VENDOR_EXPORT_MIT.some((k) => norm(id).endsWith(k)), priority: 3 }] : []),   // C3 (17.12) : AN, les modules à la demande des seules bibliothèques d'export, EN DERNIER (ils ne prennent que les restes) : leur morceau propre disparaît
   ];
-  return { plugin, gruppen, plan: () => plan };
+  // FIX-VITESSE 1216 (AN seulement) : registerV5.js, du démarrage, ne prend de xlsx que deux adresses de cellules.
+  // Un 2e plugin, `enforce: "pre"` (sinon la résolution node de Vite passe avant) ; AUS : le plugin seul, comme avant.
+  const umleitung = { name: "fix-vitesse-1216-xlsx-zellen", apply: "build", enforce: "pre",
+    resolveId(source, importer) {
+      if (source === "xlsx" && importer && norm(importer).endsWith(VENDOR_EXPORT_UMLEITUNG.von)) return this.resolve("." + VENDOR_EXPORT_UMLEITUNG.nach, process.cwd() + "/index.html", { skipSelf: true });
+      return null;
+    } };
+  return { plugin: exportAn ? [plugin, umleitung] : plugin, gruppen, plan: () => plan };
 }
 
 /** Die Grenze des Service Workers (`public/sw.js`, MAX_ASSETS) aus seinem Text. */

@@ -107,8 +107,12 @@ describe("③ ohne Treffpunkt (oder ohne erkennbare Adresse) → wie heute", () 
   });
 
   it("Name ohne Strasse (« Herr Muster ») : wie heute", () => {
-    const r = wahl({ schicht: schicht({ tp: "Herr Muster", zielAdresse: "Musterbaustelle" }), entwurf: {} });
-    expect(r).toEqual({ zielAdresse: "Musterbaustelle", zielQuelle: "baustelle" });
+    const r = wahl({ schicht: schicht({ tp: "Herr Muster", zielAdresse: "Werkstr. 1, 67346 Speyer" }), entwurf: {} });
+    expect(r).toEqual({ zielAdresse: "Werkstr. 1, 67346 Speyer", zielQuelle: "baustelle" });
+    // HOTFIX TANK 07.12 : un NOM de chantier (« Musterbaustelle ») n'est plus repris comme
+    // adresse — l'étape ② le refusait (adresseGenau) ; le champ reste vide, l'écran le dit.
+    expect(wahl({ schicht: schicht({ tp: "Herr Muster", zielAdresse: "Musterbaustelle" }), entwurf: {} }))
+      .toEqual({ zielAdresse: "", zielQuelle: "baustelle" });
   });
 
   it("nur ein Kartenlink : wie heute", () => {

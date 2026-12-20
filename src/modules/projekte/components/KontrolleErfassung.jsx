@@ -15,11 +15,11 @@
 //  CHARTE 4B : nur bestehende Klassen (`kvb-`, `chip-pick`, `inp`, Knöpfe),
 //  jedes Wort durch `tt()`.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { lnAuditFixAn } from "../../ln/auditFix1208.js";   // M3 AUDIT C22
 import { tt } from "../../../i18n.js"; import { entwurfAbmelden } from "../../../lib/entwurfWache.js"; import { entwurfStart, istGeaendert, entwurfSichern, nachGespeichert, nachNeuemStand, entwurfVerwerfen, fotoAnMangel } from "../kontrolleEntwurf.js"; // AUDIT 14-H2 : en fin de ligne, la l.35 (getFile) est citée par LAUF-4/liens
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { prepFile, getFile } from "../../../lib/files.js";
+import { prepFile } from "../../../lib/files.js"; import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";   // 18.11 lenteur : pièce AFFICHÉE au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
 import {
   erfassungLesen, kraefteVorschlag, fristText, ERFASSUNG, BEWERTUNG_SKALA, PRUEFPUNKTE, BEMERKUNGEN,
   KRAEFTE_SPALTEN, KRAEFTE_ZEILEN_AUF_DEM_BOGEN, MANGEL_ABSCHNITTE,
@@ -29,15 +29,15 @@ const LEERE_KRAFT = () => Object.fromEntries(KRAEFTE_SPALTEN.map((s) => [s.feld,
 const naechsteId = (maengel) => `M${maengel.reduce((m, x) => Math.max(m, Number(String(x.id || "").replace(/\D/g, "")) || 0), 0) + 1}`;
 
 function FotoVorschau({ id }) {
-  const [url, setUrl] = useState(null);
+  const [url, setUrl] = useState(null); const [kaputt, setKaputt] = useState(false);   // M3 AUDIT C22 (clé ln:audit_fix_1208) : AN, une photo illisible (introuvable, réseau) le DIT au lieu d'un libellé muet
   useEffect(() => {
     let lebt = true;
-    getFile(id).then((f) => { if (lebt) setUrl(f && f.data ? f.data : null); }).catch(() => {});
+    dateiFuerAnsicht(id).then((f) => { if (lebt) { setUrl(f && f.data ? f.data : null); setKaputt(!(f && f.data)); } }).catch(() => { if (lebt) setKaputt(true); });
     return () => { lebt = false; };
   }, [id]);
   return url
     ? <img src={url} alt={tt("Foto zum Mangel")} width={72} height={72} />
-    : <span className="kvb-e-grund">{tt("Foto")} {id}</span>;
+    : <span className="kvb-e-grund">{tt("Foto")} {id}{kaputt && lnAuditFixAn() ? ` — ${tt("nicht ladbar")}` : ""}</span>;
 }
 
 export default function KontrolleErfassung({ dokument, darfSchreiben = false, onSpeichern, onFoto, toast }) {

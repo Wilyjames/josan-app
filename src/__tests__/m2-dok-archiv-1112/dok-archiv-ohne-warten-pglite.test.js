@@ -125,7 +125,8 @@ describe("M2 431220 — dokument_version_archivieren ohne Warten", () => {
     // gleiche Signatur, Definer, search_path
     const meta = (await q(n, `select p.prosecdef, p.proconfig from pg_proc p where p.oid = 'public.dokument_version_archivieren(text,text,bigint)'::regprocedure`))[0];
     expect(meta.prosecdef).toBe(true);
-    expect(meta.proconfig).toEqual(["search_path=public, pg_temp"]);
+    // C24 (18.12) : 20261216100900 (FIX-VITESSE, appliquée) ajoute work_mem=16MB à cette fonction, après le search_path.
+    expect(meta.proconfig).toEqual(["search_path=public, pg_temp", "work_mem=16MB"]);
     await a.close(); await n.close();
   });
 

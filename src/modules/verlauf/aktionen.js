@@ -68,6 +68,7 @@ export const AKTION_LABEL = {
   // 04.09.2026 (03 h 55), session — les portes de RETOUR construites a la ronde 6 (audit
   // ENTSCHEIDUNGEN-OHNE-RUECKWEG) emettent six codes neufs : leur libelle, sinon k1676 rougit.
   antrag_genehmigung_zurueckgenommen: "Genehmigung zurückgenommen",
+  antrag_folge_erledigt: "Folgeschritt zum Antrag erledigt",   // M9 (01.12) : abwesenheit/zeitMeldungFolgeTor.js (hier : repli brut, k1676 ②)
   // 31.10.2026 · FEHLER 71 (b) — `abwesenheitTor.zurueckziehen` : le Mitarbeiter
   // reprend sa propre demande ouverte (schalter, Standard AUS). Code PROPRE,
   // pour ne pas renommer les traces `antrag_storniert` de la Disposition.
@@ -192,7 +193,7 @@ export const AKTION_LABEL = {
   ausgangsdokument_zugeordnet: "Leistungsnachweis zugeordnet",
   ausgangsdokument_papier_erfasst: "Papier-Leistungsnachweis erfasst",
   ausgangsdokument_freigegeben: "Leistungsnachweis zur Unterschrift freigegeben",
-  ausgangsdokument_angenommen: "Leistungsnachweis angenommen",
+  ausgangsdokument_angenommen: "Leistungsnachweis angenommen", ln_nummer_nachgezogen: "LN-Nummer nachgezogen",   // M3 AUDIT C1 (08.12)
   ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert", ln_korrektur_grundliste_geaendert: "Korrektur-Gründe als Auswahlliste umgestellt",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de confiance ».
@@ -608,6 +609,7 @@ export const AKTION_LABEL = {
   // Marek) PUIS la décision (akteur Nadine, `kontrolle_bestaetigt`). La
   // seconde existait ; la première n'était émise nulle part.
   ist_gemeldet: "Ist-Zeit gemeldet",
+  ist_korrektur_nach_abschluss: "Korrektur der Ist-Zeit nach Monatsabschluss angefragt",   // rot-h (10.12, k1676 ②) : ma/MaPlan.jsx (audit Lohn 1208 b5aedc6454) — la demande du salarié, Ist inchangée ; mots de l'écran (« Korrektur anfragen », « Ist-Zeit nach Monatsabschluss »)
   // S01 (05.09.2026) — la NAISSANCE d'un Kasten se lit comme sa duplication
   // et comme sa suppression. Sans ce libellé, le Verlauf rendrait la clef nue.
   kasten_angelegt: "Kasten angelegt",
@@ -728,6 +730,7 @@ export const AKTION_LABEL = {
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
   nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid", nachtrag_zahlung_erfasst: "Zahlungseingang zum Nachtrag erfasst", nachtrag_nachweis_ergaenzt: "Nachweis am Nachtrag ergänzt",   // AUD-D14-005 + lot AZK (05.11) · PN-07 (M5 couloir C3b, 14.11.2026 · source m5/t41-c3b-1114 @dcaa65348d, QCM K21.17(b)) : l'encaissement d'un Nachtrag, un pas à part et facultatif — émetteur modules/projekte/repository.js:884 (`nachtragZahlung`), sous l'interrupteur projekte:nachtrag_zahlung (AUS), permis seulement sur un Nachtrag « abgerechnet », et il ne change ni le statut ni l'Erlös · PN-08 (15.11.2026 · k1676 ②, VERDICT M4 51mr) : son frère, le Nachweis qui se complète APRES la saisie — émetteur projekte/repository.js:913 (nachtragNachweisSetzen), même porte torWache "nachtrag", même interrupteur projekte:nachtrag_zahlung (AUS) ; ni statut, ni montant, ni Erlös ne bougent. Wortlaut REPRIS, rien d'inventé : le moule est celui de son frère ci-contre (« <Chose> zum Nachtrag <participe> »), « Nachweis am Nachtrag » est la phrase que la porte elle-même dit en refusant (« Nachweis am Nachtrag ist noch nicht freigeschaltet », repository.js:900), « Nachweis » est à l'écran (NachtragNachweis.jsx:51) et dans AKTION_LABEL (nachweis_archiviert, l.730), « ergänzt » est à l'écran (« Deine Angaben wurden ergänzt. »). REMPLACER JAMAIS INSERER (l.1368)
   nachtrag_antrag_datum: "Nachtrag-Antragsdatum festgeschrieben",   // T51 W5 (E11) : le 1er PDF du NT-Antrag fige la date (projekte/repository.js)
+  mehrleistung_gemeldet: "Mehrleistung gemeldet", mehrleistung_bestaetigt: "Mehrleistung bestätigt", mehrleistung_uebernommen: "Mehrleistung als Nachtrag erfasst",   // rot-h (10.12, k1676 ②) : projekte/nachtragTerrainRepository.js, M3-NT 1b269350b1, AUS projekte:nachtrag_terrain_1208, — mots de l'écran (MehrleistungMelden.jsx, NachtragTerrainKarte.jsx)
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
   notification_bestaetigt: "Mitteilung bestätigt",
@@ -802,6 +805,7 @@ export const AKTION_LABEL = {
   psa_bestellung_geaendert: "PSA-Bestellung geändert",
   psa_bestellung_geliefert: "PSA-Bestellung geliefert",
   psa_bestellung_geloescht: "PSA-Bestellung gelöscht",
+  psa_bestand_ausgabe: "PSA-Ausgabe aus dem Bestand gebucht", psa_bestand_ausgabe_storniert: "PSA-Ausgabe aus dem Bestand storniert",   // M9 (01.12) : verwaltung/psaAusgabeBestand.js l.183 (hier : repli brut, k1676 ②)
   qr_einzel_kategorie_gesetzt: "QR-Kategorie gesetzt",
   re_gesetzt: "Rechnungsnummer gesetzt",
   rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet", erloes_schicht_zugeordnet: "Rechnung der Schicht zugeordnet (Erlös)", erloes_schicht_entfernt: "Rechnung von der Schicht entfernt (Erlös)",   // QCM A1 · K1-ERLOES
@@ -812,13 +816,13 @@ export const AKTION_LABEL = {
   rechnung_vorschlag_wiederhergestellt: "Rechnungsvorschlag wiederhergestellt",
   rechnung_zeitraum_zugeordnet: "Rechnung dem Zeitraum zugeordnet",
   rechnung_zugeordnet: "Rechnung zugeordnet",
-  rechnung_zuordnung_aufgehoben: "Zuordnung der Rechnung aufgehoben", rechnung_zuordnung_zurueckgesetzt: "Zuordnung der Rechnung auf den Stand von vorher zurückgesetzt",   // P3 P40 part ln (M3.lnp3, 14.11.2026 · source m3/t41-ln-a-1114 @d36263e1c6, posé au 41 par 6f53e301f2) : le retour arrière de `rechnungZuordnenMitPlan` quand le plan refuse — l'état d'AVANT revient tel quel, et le journal dit QUI l'a fait ; émetteur modules/ln/rechnungRepository.js:397 (`zuruecksetzen`), sous l'interrupteur ln:rechnung_rueckweg (AUS)
+  rechnung_bezahlt: "Zahlungseingang der Rechnung erfasst", rechnung_bezahlt_zurueck: "Zahlungseingang der Rechnung zurückgenommen",   /* L3 v2 (C12) : rechnung:bezahlt_1130, émetteur ln/rechnungRepository.js bezahltSetzen */ rechnung_zuordnung_aufgehoben: "Zuordnung der Rechnung aufgehoben", rechnung_zuordnung_zurueckgesetzt: "Zuordnung der Rechnung auf den Stand von vorher zurückgesetzt",   // P3 P40 part ln (M3.lnp3, 14.11.2026 · source m3/t41-ln-a-1114 @d36263e1c6, posé au 41 par 6f53e301f2) : le retour arrière de `rechnungZuordnenMitPlan` quand le plan refuse — l'état d'AVANT revient tel quel, et le journal dit QUI l'a fait ; émetteur modules/ln/rechnungRepository.js:397 (`zuruecksetzen`), sous l'interrupteur ln:rechnung_rueckweg (AUS)
   regeln_geaendert: "Regeln geändert",
   rollen_geaendert: "Rollen geändert",
   rueckgabe_abgelehnt: "Rückgabe abgelehnt",
   rueckgabe_freigegeben: "Rückgabe freigegeben",
   rueckzahlung_angefordert: "Rückzahlung angefordert",
-  rueckzahlung_erledigt: "Rückzahlung erledigt", rueckzahlung_ausnahme_gewaehrt: "Rückzahlung: Ausnahme genehmigt",   // 15.11.2026 · k1676 ② — KS-04 : la TROISIEME sortie de la creance carburant, émetteur kraftstoff/repository.js:3806 (rueckzahlungAusnahmeGewaehren), interrupteur kraftstoff:rueckzahlung_ausnahme (AUS). Wortlaut REPRIS, rien d'inventé : "Rückzahlung" de ses deux soeurs juste au-dessus (angefordert, erledigt) et "Ausnahme genehmigt" de la cloche que la porte elle-même envoie ("Tank-Rückzahlung: Ausnahme genehmigt", repository.js:3802 ; "Der Kraftstoff-Manager hat eine Ausnahme genehmigt.", l.3805). Le "Tank-" de la cloche n'est pas repris ici parce que la ligne du Verlauf nomme déjà son domaine à côté (VerlaufView.jsx:547). REMPLACER JAMAIS INSERER (l.1368)
+  rueckzahlung_erledigt: "Rückzahlung erledigt", rueckzahlung_ausnahme_gewaehrt: "Rückzahlung: Ausnahme genehmigt", rueckzahlung_ausnahme_zurueckgenommen: "Rückzahlung: Ausnahme zurückgenommen",   // 15.11.2026 · k1676 ② — KS-04 : la TROISIEME sortie de la creance carburant, émetteur kraftstoff/repository.js:3806 (rueckzahlungAusnahmeGewaehren), interrupteur kraftstoff:rueckzahlung_ausnahme (AUS). Wortlaut REPRIS, rien d'inventé : "Rückzahlung" de ses deux soeurs juste au-dessus (angefordert, erledigt) et "Ausnahme genehmigt" de la cloche que la porte elle-même envoie ("Tank-Rückzahlung: Ausnahme genehmigt", repository.js:3802 ; "Der Kraftstoff-Manager hat eine Ausnahme genehmigt.", l.3805). Le "Tank-" de la cloche n'est pas repris ici parce que la ligne du Verlauf nomme déjà son domaine à côté (VerlaufView.jsx:547). REMPLACER JAMAIS INSERER (l.1368)
   sakra_angeschrieben: "SAKRA angeschrieben",
   sakra_bericht: "Bericht vom SAKRA",
   sakra_nachricht: "Nachricht vom SAKRA",
@@ -888,6 +892,7 @@ export const AKTION_LABEL = {
   tankbeleg_zugeordnet: "Tankbeleg zugeordnet",
   tankbeleg_zuordnung_freigegeben: "Zuordnung des Tankbelegs freigegeben",
   tankbeleg_zuordnung_verworfen: "Zuordnung des Tankbelegs verworfen",
+  tankbeleg_abgelehnt: "Tankbeleg abgelehnt", tankbeleg_teilannahme: "Tankbeleg teilweise angenommen", tankbeleg_teil_eingereicht: "Teilbeleg eingereicht", tankbeleg_teil_geprueft: "Teilbeleg geprüft", tankbeleg_teil_abgelehnt: "Teilbeleg abgelehnt",   // M9 (01.12) : kraftstoff/repository.js belegAblehnen / belegTeilAnnehmen (hier : repli brut, k1676 ②)
   tausch_umgesetzt: "Tausch umgesetzt",
   transfer: "Material umgelagert",
   urlaub_jahreswechsel: "Urlaub — Jahreswechsel gebucht",
@@ -1187,6 +1192,7 @@ export const AKTION_LABEL = {
   // et son Unterlagenkasten (constat VT2609 n°12). Le code naît avec son
   // libellé : K-1676 ② l'a réclamé le soir même, et il avait raison.
   dokument_angefordert: "Dokument angefordert",
+  anforderung_erfuellt: "Anforderung erfüllt",   // Z1 Q2 6.V2 (13.12) : la pièce reçue ferme la demande (Verwaltung / Datencenter)
   // 30.09.2026 — F2, update 13 du concept (Wortlaut 219) : la décision
   // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
   // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
@@ -1280,7 +1286,7 @@ export const AKTION_LABEL = {
   // 01.10.2026 · DÉCISION 38 — la colonne du catalogue qui décide si un
   // Verbrauch solde ce qui est dehors. Elle déplace le compte « draußen » de
   // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
-  material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt",
+  material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt", material_name_zugeordnet: "Name aus der Planung einem Artikel zugeordnet", material_zuordnung_geloest: "Zuordnung eines Namens aus der Planung gelöst",   // hotfix:lager_zuordnen_1215
   material_miete_angelegt: "Mietmaterial erfasst", material_miete_geaendert: "Mietvorgang geändert", material_miete_rueckgabe_bestaetigt: "Rückgabe des Mietmaterials bestätigt", material_miete_rueckgabe_zurueckgenommen: "Rückgabe des Mietmaterials zurückgenommen", material_miete_storniert: "Mietvorgang storniert", material_miete_archiviert: "Mietvorgang archiviert", material_miete_wiederhergestellt: "Mietvorgang wiederhergestellt", wochen_begruendung_gespeichert: "Wochenbegründung gespeichert", ausgabe_klassiert: "Ausgabe eingeordnet",   // 10.11.2026 · Mietmaterial ; 32b : kraftstoff (HOTFIX-FLOTTE K-PROGNOSE)
   material_verlust: "Material als verloren gemeldet", material_verlust_nachtraeglich: "Material nachträglich als verloren gemeldet", material_verlust_storniert: "Nachträglichen Materialverlust storniert", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
   // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
@@ -1369,6 +1375,9 @@ export const AKTION_LABEL = {
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
   sollbesetzung_entfernt_zurueck: "Entfernen der Sollbesetzung rückgängig gemacht",   // T29 (12.11)
   woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js
+  zwilling_soll: "Sollwert im Zwilling gesetzt",   // Z1 (13.12) : zwillingRegler/stundenKetteLaden.js (étape 7, geste Soll) — banc k1676 ②
+  zwilling_profil_traeger: "Träger eines Profils im Zwilling gewählt",   // t7 (13.12) : zwillingRegler/traeger.js (HF2, onglet Träger) — banc k1676 ②
+  zwilling_vorhersage_festgehalten: "Vorhersage im Zwilling festgehalten",   // Z1 fusion (13.12) : zwillingRegler/verhalten/vorhersageRepository.js, geste festhalten de F5b — banc k1676 ②
   // 23.10.2026 · O1 — DEUX CODES QUE LE DEPOT EMETTAIT SANS LIBELLE, et le
   // journal les montrait donc en code nu (banc k1676 clause ②, rouge du
   // train 3). Ils ne sont PAS a leur place alphabetique : `aus_schicht_behalten`
@@ -1460,6 +1469,7 @@ export const AKTION_PRAEFIX = {
   praesenz_: "Präsenz",
   schicht_: "Schicht",
   tausch_kollege_: "Tausch mit Kollege", kaution_: "Kaution", protokoll_: "Unterkunftsprotokoll",   // T10 (13.11) : familles de unterkunft/kautionSchluessel.js, kaution_<art> et protokoll_<art> (k1676 ⑥)
+  tankbeleg_stellvertretend_: "Tankbeleg stellvertretend",   // M9 (01.12) : kraftstoff/belegStellvertretend.js + repository.js, suffixe hochladen/ersetzen/entfernen (hier : repli brut, k1676 ⑥)
 };
 
 /** Le repli d'avant K-1676, gardé mot pour mot : aucun code ne disparaît. */

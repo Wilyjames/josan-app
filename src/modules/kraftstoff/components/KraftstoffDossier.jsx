@@ -25,10 +25,10 @@ import { heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { readFromKarte } from "../../../data/backendFlag.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { kraftstoffRepository } from "../repository.js";
+import { kraftstoffRepository, FUELREQ_KEY } from "../repository.js"; import { useGeldAutopilot } from "../geldAutopilotLauf1214.js"; import { sgetGefallen } from "../../../lib/sgetEhrlich1219.js";   // fix:sget_ehrlich_1219 (AUS : rien)
 import { useVerbrauchsWochen } from "../hooks.js";
 import { FAHRT_MOTIVE, wochenTage } from "../verbrauchSchaetzung.js";
-import { kwLabel } from "../meineWoche.js";
+import { kwLabel } from "../meineWoche.js"; import { instantTag } from "../belegStellvertretend.js";   // M3 c3ox (29.11) : le jour de Berlin de eingefrorenAm (l.46)
 import {
   wochenArchivAn, dossierDesMitarbeiters, dossierPersonen, zuArchivieren,
   ARCHIV_STAND, ARCHIV_STAND_WORT, WOCHEN_ARCHIV_QK,
@@ -43,7 +43,7 @@ const sortiert = (weeks) => [...(weeks || [])].filter((w) => w && wochenTage(w).
 function StandZelle({ r }) {
   const z = r.zeile;
   if (r.stand === ARCHIV_STAND.ARCHIVIERT) {
-    const am = z.eingefrorenAm ? String(z.eingefrorenAm).slice(0, 10).split("-").reverse().join(".") : "";
+    const am = z.eingefrorenAm ? (instantTag(z.eingefrorenAm) || "").split("-").reverse().join(".") : "";   // M3 c3ox (29.11) : le JOUR DE BERLIN de l'archivage (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00 — archivée lundi 00:30, « dimanche »)
     return <span data-anker="kraftstoff.dossier-stand" data-stand={r.stand}>
       🔒 {tt(ARCHIV_STAND_WORT.archiviert)}{am ? ` · ${am}` : ""}{z.eingefrorenVon ? ` · ${z.eingefrorenVon}` : ""}</span>;
   }
@@ -123,9 +123,9 @@ function DossierInnen({ lt, weeks, mitarbeiter, preisEurL, drole, schreibRechte,
   const person = personen.find((p) => p.key === wahl) || personen[0] || null;
   const zeilen = useMemo(() => (person && wochen ? dossierDesMitarbeiters({ maId: person.maId, name: person.name,
     weeks: alle, live: wochen, archiv, heuteIso: heute }) : []), [person, wochen, alle, archiv, heute]);
-  const offen = useMemo(() => (archivQ.isSuccess ? zuArchivieren(alle, archiv, heute) : []), [archivQ.isSuccess, alle, archiv, heute]);
+  const archivGefallen = !!archivQ.isSuccess && sgetGefallen(FUELREQ_KEY); const offen = useMemo(() => (archivQ.isSuccess && !archivGefallen ? zuArchivieren(alle, archiv, heute) : []), [archivQ.isSuccess, archivGefallen, alle, archiv, heute]);   // fix:sget_ehrlich_1219 : archive tombée (repli vide) ≠ « tout à archiver »
   const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); useGeldAutopilot({ art: "woche_archiviert", bereit: darf && !!wochen && !laedt && !fehler && archivQ.isSuccess && !archivGefallen && !laeuft, kandidaten: offen.map((week) => ({ ref: String(week.tag), week, woche: (wochen || []).find((w) => w && w.weekTag === week.tag) })).filter((k) => k.woche), ausfuehren: ({ week, woche }) => kraftstoffRepository.wocheArchivieren({ week, woche, heuteIso: heute, akteur: wer, rolle: drole, schreibRechte }), fertig: (n) => { queryClient.invalidateQueries({ queryKey: WOCHEN_ARCHIV_QK }); if (toast) toast(`${n} ${tt(n === 1 ? "Woche archiviert" : "Wochen archiviert")}`); } });   /* AUTO-GELD lot 2 (14.12) : sous autopilot:geld_1214 + zwilling:autopilot_1214, les semaines closes s'archivent seules (réservées au serveur, 20261214160100) ; AUS : rien */
 
   const archivieren = async () => {
     if (!wochen || laeuft) return;
@@ -155,7 +155,7 @@ function DossierInnen({ lt, weeks, mitarbeiter, preisEurL, drole, schreibRechte,
         <span className="sec-t">{tt("Kraftstoff-Dossier je Mitarbeiter — Wochenarchiv")}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Jede abgelaufene Woche wird mit ihrer Schätzung, der Auszahlung, dem Rest, der Abweichung und den Fahrten außerhalb des Plans festgeschrieben. Eine archivierte Woche wird nicht mehr neu berechnet; die laufende Woche lebt.")}</div>
-        {archivQ.isError && <div className="kfv-leer">{tt("Das Wochenarchiv konnte nicht gelesen werden.")}</div>}
+        {(archivQ.isError || archivGefallen) && <div className="kfv-leer">{tt("Das Wochenarchiv konnte nicht gelesen werden.")}</div>}
         {fehler && <div className="kfv-leer">{tt("Die Schätzung konnte nicht gelesen werden.")}</div>}
         {!fehler && (laedt || archivQ.isLoading) && <div className="kfv-leer">{tt("Wird geladen …")}</div>}
         {archivQ.isSuccess && offen.length > 0 && (
@@ -187,19 +187,19 @@ function DossierInnen({ lt, weeks, mitarbeiter, preisEurL, drole, schreibRechte,
 //  LE MITARBEITER : ses semaines archivées (la semaine en cours est
 //  au-dessus, « Meine Woche »). Le serveur ne lui rend que ses lignes.
 // ------------------------------------------------------------
-export function MeineKraftstoffWochen({ me, name, karte = false, an = wochenArchivAn(readFromKarte()) }) {
+export function MeineKraftstoffWochen({ me, name, karte = false, leerZeile = false, an = wochenArchivAn(readFromKarte()) }) {   // leerZeile : HOTFIX 14.12 hotfix:tank_ma_premium_1214 (vide → une ligne, même texte)
   if (!an) return null;
-  return <MeineInnen me={me} name={name} karte={karte} />;
+  return <MeineInnen me={me} name={name} karte={karte} leerZeile={leerZeile} />;
 }
 
-function MeineInnen({ me, name, karte }) {
+function MeineInnen({ me, name, karte, leerZeile = false }) {
   const maId = (me && me.id) || "";
   const nom = name || (me && me.name) || "";
   const archivQ = useQuery({ queryKey: [...WOCHEN_ARCHIV_QK, "meine", maId], queryFn: () => kraftstoffRepository.wochenArchiv() });
   const zeilen = useMemo(() => dossierDesMitarbeiters({ maId, name: nom, weeks: [], live: [], archiv: archivQ.data || [] }),
     [archivQ.data, maId, nom]);
   // `karte` : le téléphone du Mitarbeiter (TankMa, maquette v22) — la même table dans une carte mx.
-  if (karte) return (
+  if (karte && leerZeile && archivQ.isSuccess && !zeilen.length) return <p className="tkp-zeile" data-anker="kraftstoff.meine-wochen"><b>{tt("Meine Wochen · Kraftstoff (Archiv)")}</b><span>{tt("Noch keine archivierte Woche.")}</span></p>; if (karte) return (
     <section className="mx-card" data-anker="kraftstoff.meine-wochen">
       <div className="mx-sec-h"><h3>{tt("Meine Wochen · Kraftstoff (Archiv)")}</h3></div>
       {archivQ.isError && <p className="mx-lead">{tt("Dieser Bereich konnte nicht geladen werden.")}</p>}

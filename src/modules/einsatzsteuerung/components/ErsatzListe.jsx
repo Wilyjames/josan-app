@@ -16,8 +16,14 @@
 import { tt } from "../../../i18n.js";
 import { DAYS_S } from "../../../lib/dates.js";
 import { ersatzListe } from "../ersatzListe.js";
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+/** 12.12.2026 · propriétaire : « cet écran n'est pas nécessaire, je ne veux pas le voir ». AN = la liste n'est plus rendue ; AUS = l'écran d'avant à l'identique. */
+export const ERSATZLISTE_AUSBLENDEN = "plan:ersatzliste_ausblenden_1212";
+const ausgeblendet = () => { try { return schalterAn(ERSATZLISTE_AUSBLENDEN) === true; } catch { return false; } };
 
 export default function ErsatzListe({ woche }) {
+  if (ausgeblendet()) return null;
   const liste = ersatzListe(woche);
   if (!liste.anzahl) return null;
   return (

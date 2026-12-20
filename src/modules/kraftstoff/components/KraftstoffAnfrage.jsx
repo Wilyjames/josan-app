@@ -7,10 +7,10 @@
 //  l'Anfrage part sans km (« Berechnung folgt »).
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { KraftstoffPlanHinweis } from "../../zwillingRegler/verhalten/KraftstoffZwilling.jsx";   /* Z1 F5b (13.12) : le montant du trajet planifié, sur SA demande — clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel, isoDay } from "../../../lib/dates.js";
-import { prepFile, saveFile } from "../../../lib/files.js";
+import { dateienVorbereiten, ablehnungText, dateienAnhaengen, auswahlLauf, dateienAblegen, VORBEREITUNG_TEXT, ANFRAGE_BELEG_HINWEIS, ANFRAGE_DOK_OHNE_NETZ_TEXT, BELEG_WARTET_TEXT } from "../belegAuswahl.js";   // HOTFIX TANKBELEG 07.12 (H1/H2/H4)
 import { stufeFehler } from "../stufeFehler.js";
 import { treffpunktVorschlag, zielBeiSchichtwahl, treffpunktAdresse, treffpunktZiel, ZIEL_QUELLE,
   treffpunktOrt, treffpunktZielAufloesen, zielNachAufloesung, zielBehaltenVorschlag } from "../treffpunkt.js";
@@ -26,6 +26,7 @@ import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } fro
 // AdressenErfassen.jsx (einsatzsteuerung) ; on la COMPOSE, pas on la refait.
 import { AdressVorschlag } from "../../einsatzsteuerung/components/AdressenErfassen.jsx";
 import { schaetzeRoute } from "../km.js";
+import { adressPruefer, zielUebernehmen } from "../adressPruefung.js";   // HOTFIX TANK 07.12 : adresse de la Baustelle
 import { useKraftstoff, useFahrzeuge, useMeineSchichten, VERBRAUCH_REGELN_QK } from "../hooks.js";
 // ORDRE DE PROPRIETAIRE (24.10) — la Weg-Toleranz du Vorschlag : une RÈGLE lue au
 // repository (même clé de cache que le Leitstand, aucune seconde autorité),
@@ -40,16 +41,16 @@ import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 // DÉCISION n°11 DE PROPRIETAIRE (05.09.2026) — l'étape ④ ne se contente plus
 // d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
 // la même date que la porte du dépôt (`kraftstoff/repository.js#tuevTor`).
-import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js"; import { startVorschlag } from "../startVorschlag.js"; import { netzGesperrt } from "../../../lib/demoWeltNetz.js"; // V-12 / V-13
+import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js"; import { startVorschlag } from "../startVorschlag.js"; import { startAbweichungAn, startWeichtAb, startAbweichungFuerAnfrage, START_ABWEICHUNG_ARTEN } from "../startAbweichung.js"; import { netzGesperrt } from "../../../lib/demoWeltNetz.js"; // V-12 / V-13
 // Clause 419 ② et ③ (07.10.2026) : la Schicht du jour proposee, le Mitarbeiter
 // confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
 import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
 import { heuteIso } from "../../../lib/dates.js";
-import { bestaetigungsZiel, NICHT_BESTAETIGT_FEHLER } from "../bestaetigungsZiel.js";
+import { bestaetigungsZiel, nichtBestaetigtText } from "../bestaetigungsZiel.js"; import { gewaehlteSchichtFehler, zeitraumBasis } from "../schichtWahl.js";   // HOTFIX 07.12 (étape ①)
 import { kmOffenText } from "../kmOffen.js";
 import { anfrageQuittung } from "../offlineWartend.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 import { istOffline } from "../freigabeQuittung.js";
-import { IC } from "../../ma-design/icons.jsx";
+import { IC } from "../../ma-design/icons.jsx"; import { kfDesignAn, kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)
 // Icône de la palette (jeu IC de ma-design), taille --mx-ic-m, écart --sp-1 — plus d'emoji (charte premium R4).
 const KfIc = ({ n }) => <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "var(--mx-ic-m, 1.125em)", height: "var(--mx-ic-m, 1.125em)", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", flex: "none", verticalAlign: "middle", marginRight: "var(--sp-1)" }} dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
 
@@ -234,6 +235,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // ============================================================
   const [dateien, setDateien] = useState([]);     // [{ name, type, data }]
   const dateiRef = useRef();
+  // HOTFIX TANKBELEG 07.12 (H1) : combien de sélections se préparent encore ; le numéro du brouillon.
+  const [vorbereitung, setVorbereitung] = useState(0);
+  const lauf = useRef(null); if (lauf.current == null) lauf.current = auswahlLauf();
   // Bloc 17 : adresses RÉELLES — statut par champ (start/ziel/umweg-i) +
   // autocomplétion (datalist photon, deutsch). L'incorrect BLOQUE l'envoi.
   const [adressStatus, setAdressStatus] = useState({});
@@ -276,12 +280,10 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       } catch { /* hors-ligne : pas de suggestions */ }
     }, 500);
   };
-  const feldPruefen = async (key, adresse) => {
-    if (!clean(adresse)) { setAdressStatus((s) => ({ ...s, [key]: "leer" })); return; }
-    setAdressStatus((s) => ({ ...s, [key]: "prueft" }));
-    const r = await adressePruefen(adresse);
-    setAdressStatus((s) => ({ ...s, [key]: adresseBlockiert(r) ? r.status : (r.status === "geprueft" ? "geprueft" : "ungeprueft") }));
-  };
+  // HOTFIX TANK 07.12 (adressPruefung.js) : seule la DERNIÈRE vérification d'un champ écrit son statut.
+  const pruefer = useMemo(() => adressPruefer({ pruefen: adressePruefen, blockiert: adresseBlockiert, setStatus: setAdressStatus }), []);
+  const feldPruefen = (key, adresse) => pruefer.pruefen(key, adresse);
+  const zielGeste = (v) => zielUebernehmen({ patch, pruefer }, v);
   // Simple fonction de rendu (pas un composant : l'état vit au parent).
   const adrChip = (k) => {
     const st = adressStatus[k];
@@ -291,7 +293,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     return null;
   };
 
-  const { schichten, laedt: schichtenLaedt } = useMeineSchichten(name, sd);
+  const { schichten, laedt: schichtenLaedt } = useMeineSchichten(name, sd, me && me.id);   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
   // Clause 419 ② : la Schicht du jour, PROPOSEE. Le Mitarbeiter confirme d un
   // geste ; rien ne se choisit a sa place.
   // BUGS-947 S145-2 : le memo ne listait que `[schichten]`, donc `heuteIso()`
@@ -370,7 +372,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // Abweichung sur ce faux. La discipline est celle de la Wochenschätzung
   // (`bereit` exige la lecture, hooks.js) ; la porte vit dans vorschlagRegel.js.
   const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() });
-  const wegToleranz = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0; const gewaehlteSchicht = schichten.find((x) => x.schichtId === entwurf.schichtId) || null; const fahrten = !entwurf.besonderheit && gewaehlteSchicht ? fahrtenBis(schichten, gewaehlteSchicht, entwurf.bisSchichtId, entwurf.wegeJe || {}) : []; const mehrfach = wegeSumme(fahrten) > 1; // cs4n
+  const wegToleranz = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0; const gewaehlteSchicht = schichten.find((x) => x.schichtId === entwurf.schichtId) || null; const zeitraum = zeitraumBasis(schichten, gewaehlteSchicht, sperrtSchicht); /* HOTFIX 07.12 : « Gilt bis » sans jour non confirmé ni déjà demandé */ const fahrten = !entwurf.besonderheit && gewaehlteSchicht ? fahrtenBis(zeitraum, gewaehlteSchicht, entwurf.bisSchichtId, entwurf.wegeJe || {}) : []; const mehrfach = wegeSumme(fahrten) > 1; // cs4n
   const betragJeFahrt = vorschlagMitRegel({ kmGesamt: route ? route.kmGesamt : null,
     verbrauchL100: verbrauch, preisEurL: preis, regeln: regelnQ.data }); const vorschlag = mehrfach ? betragFuerFahrten(betragJeFahrt, fahrten) : betragJeFahrt; // cs4n : 1 trajet × N
 
@@ -446,8 +448,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   }, [schritt, entwurf.fahrzeugId, entwurf.tuevGemeldet, tuevSperre && tuevSperre.datum]);
 
   const weiter = () => {
-    const f = stufeFehler(schritt, entwurf);
-    if (f) { setFehler(schritt === 1 && !entwurf.schichtId && abgelehnt ? tt(NICHT_BESTAETIGT_FEHLER) : f); return; }
+    const f = stufeFehler(schritt, entwurf, me && me.start);
+    if (f) { setFehler(schritt === 1 && !entwurf.schichtId && abgelehnt ? tt(nichtBestaetigtText(schichten.find((x) => x.schichtId === abgelehnt))) : f); return; }
+    { const g = schritt === 1 && !korrektur ? gewaehlteSchichtFehler(entwurf, schichten, { laedt: schichtenLaedt }) : null; if (g) { setFehler(tt(g)); return; } }   // HOTFIX 07.12 : la Schicht CHOISIE doit être dans la liste et confirmée — sinon l'envoi renvoyait à ① et « Weiter » repassait (boucle)
     if (schritt === 4 && tuevSperrZeile) { setFehler(tuevSperrZeile); return; }
     setSchritt((s) => Math.min(5, s + 1));
   };
@@ -461,8 +464,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // porte qui n'avait pas de serrure.
   const bestaetigungFehlt = (s) => {
     if (s.bestaetigt) { setAbgelehnt(null); return false; }
-    setAbgelehnt(s.schichtId); setFehler(tt(NICHT_BESTAETIGT_FEHLER));
-    toast && toast(tt("Schicht zuerst bestätigen (Meine Schichten)"), "warn");
+    setAbgelehnt(s.schichtId); setFehler(tt(nichtBestaetigtText(s)));   // HOTFIX 07.12 : passée → « nur die Einsatzleitung », pas une impasse
+    toast && toast(tt(s.selbstBestaetigbar === false ? "Schicht vorbei — Bestätigung nur durch die Einsatzleitung" : "Schicht zuerst bestätigen (Meine Schichten)"), "warn");
     return true;
   };
 
@@ -510,21 +513,27 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     const fs = [...(ev.target.files || [])];
     ev.target.value = "";
     if (!fs.length) return;
+    // HOTFIX TANKBELEG 07.12 : (H2) chaque fichier se prépare seul — un refusé
+    // est nommé, les autres restent ; (H1) l'envoi attend la préparation, et ce
+    // qui a été préparé pour un brouillon déjà envoyé ne passe pas au suivant.
+    const ticket = lauf.current.ticket();
+    setVorbereitung((n) => n + 1);
     try {
-      const neu = [];
-      for (const f of fs) neu.push(await prepFile(f, 1600));
+      const { neue, abgelehnt } = await dateienVorbereiten(fs);
+      if (abgelehnt.length) toast && toast(ablehnungText(abgelehnt, tt), "err");
+      if (!neue.length || !lauf.current.gueltig(ticket)) return;
       setDateien((alt) => {
-        const platz = DATEIEN_MAX - alt.length;
-        if (platz <= 0) { toast && toast(tt("Höchstens 10 Dokumente je Anfrage."), "err"); return alt; }
-        if (neu.length > platz) toast && toast(tt("Höchstens 10 Dokumente je Anfrage."), "err");
-        return [...alt, ...neu.slice(0, platz)];
+        const r = dateienAnhaengen(alt, neue, DATEIEN_MAX);
+        if (r.zuViele) toast && toast(tt("Höchstens 10 Dokumente je Anfrage."), "err");
+        return r.liste;
       });
-    } catch (err) { toast && toast(err.message, "err"); }
+    } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
   };
 
   const senden = async () => {
+    if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // HOTFIX TANKBELEG 07.12 (H1)
     for (let s = 1; s <= 4; s++) {
-      const f = stufeFehler(s, entwurf);
+      const f = stufeFehler(s, entwurf, me && me.start);
       if (f) { setFehler(f); setSchritt(s); return; }
     }
     // DÉCISION n°11 : la porte du véhicule, relue À L'ENVOI et pas seulement
@@ -596,7 +605,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     let quittiert = false;
     const fertig = () => {
       if (quittiert) return;
-      quittiert = true; if (korrektur) { toast && toast(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung"))); setBusy(false); onFertig && onFertig(); return; }   // HOTFIX TANK (C) : le brouillon d'une demande neuve n'est pas touché
+      quittiert = true; lauf.current.neuerEntwurf(); /* HOTFIX TANKBELEG 07.12 (H1) : une préparation encore en route n'entre pas dans le brouillon suivant */ if (korrektur) { toast && toast(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung"))); setBusy(false); onFertig && onFertig(); return; }   // HOTFIX TANK (C) : le brouillon d'une demande neuve n'est pas touché
       try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
       // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
       // est une AUTRE intention et reçoit la sienne.
@@ -618,8 +627,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // la demande vraiment partie : le second essai reecrit les MEMES octets
       // au MEME endroit, y compris apres un F5.
       const ruf = entwurf.clientRequestId || uid();
+      // HOTFIX TANKBELEG 07.12 (H4) : réseau faible → la file hors ligne des fichiers (motif fuhrpark/fotoAnhang.js).
+      //   Sans file (démo, poste seul) la demande ne part pas sans ses documents : refus AVANT l'écriture, brouillon gardé.
       const dateiIds = dateien.map((_, i) => `file-${ruf}-${i}`);
-      for (let i = 0; i < dateien.length; i++) await saveFile(dateiIds[i], dateien[i]);
+      const abgelegt = await dateienAblegen(dateiIds, dateien);
+      if (abgelegt.ohneNetz) throw new Error(ANFRAGE_DOK_OHNE_NETZ_TEXT);
+      if (abgelegt.wartend) toast && toast(tt(BELEG_WARTET_TEXT), "warn");
       const dateiId = dateiIds[0] || null; const kraftstoff = tore.kraftstoff;   // HOTFIX TANK (C) : en correction, la même porte d'envoi part vers `korrigieren`
       await kraftstoff.einreichen({
         name,
@@ -641,6 +654,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         // l emporte : l ecran efface deja l un quand on saisit l autre.
         privatFahrzeug: entwurf.fahrzeugId ? null : (clean(entwurf.privatFahrzeug) || null),
         startAdresse: clean(entwurf.startAdresse), zielAdresse: clean(entwurf.zielAdresse),
+        ...(startAbweichungFuerAnfrage(entwurf, me && me.start) ? { startAbweichung: startAbweichungFuerAnfrage(entwurf, me && me.start) } : {}),   // HOTFIX 10.12 : départ ≠ Wohnadresse → Unterkunft | Sonstiges + Grund (AUS : rien)
         hinRueck: entwurf.hinRueck,
         umwege: (route ? route.umwege : entwurf.umwege).map((u) => ({ adresse: clean(u.adresse), grund: clean(u.grund), km: u.km == null ? null : u.km })),
         // Multi-Baustelle : chantier primaire (trajet) + Baustellen supplémentaires servies.
@@ -681,7 +695,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   }, [me && me.start]);
 
   return (
-    <div className="kfs">
+    <div className="kfs" {...kfDesignAttr()}>
       {/* ---- Tête premium : progression 5 étapes ---- */}
       <div className="kfs-head no-print">
         {SCHRITTE.map((s, i) => {
@@ -775,7 +789,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 );
               })()}
             </div>
-            {entwurf.schichtId && gewaehlteSchicht && <FahrtenWahl tage={tageDerSchicht(schichten, gewaehlteSchicht)} bisSchichtId={entwurf.bisSchichtId} wegeJe={entwurf.wegeJe || {}} betragJeFahrt={betragJeFahrt} onChange={patch} />}{/* cs4n · Multi-Baustelle : « pour combien de chantiers » (Wortlaut 19.07) */}
+            {entwurf.schichtId && gewaehlteSchicht && <FahrtenWahl tage={tageDerSchicht(zeitraum, gewaehlteSchicht)} bisSchichtId={entwurf.bisSchichtId} wegeJe={entwurf.wegeJe || {}} betragJeFahrt={betragJeFahrt} onChange={patch} />}{/* cs4n · Multi-Baustelle : « pour combien de chantiers » (Wortlaut 19.07) */}
             {entwurf.schichtId && schichten.length > 1 && (
               <div className="kfs-list" style={{ marginTop: 6 }}>
                 <label className="lbl">{tt("Diese Fahrt/Tankfüllung diente auch (optional):")}</label>
@@ -813,11 +827,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               <input {...bezug("kfa-2").feld} data-anker="kraftstoff.besonderheit-ziel" className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
                 placeholder={tt("Wohin ging die Fahrt?")}
                 onChange={(e) => { patch({ zielAdresse: e.target.value, zielQuelle: ZIEL_QUELLE.manuell }); adresseTippen(e.target.value);
-                  setAdressStatus((s) => ({ ...s, ziel: null })); }}
+                  pruefer.zuruecksetzen("ziel"); }}
                 onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("besonderheit-ziel")(e); }}
                 onKeyDown={adrAbgeschlossen("besonderheit-ziel")} />
               <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["besonderheit-ziel"] || 0} tt={tt}
-                suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
+                suchen={adresseSuchen} onUebernehmen={(a) => zielGeste({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
             </>
           )}
         </div>
@@ -843,17 +857,43 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             <button className="linkbtn mt" onClick={() => patch({ startAdresse: startVorschlag(me) })}>
               <KfIc n="back" />{tt("Adresse aus dem Profil übernehmen")}
             </button>}
+          {startAbweichungAn() && startWeichtAb(entwurf.startAdresse, me && me.start) && (
+            <div data-anker="kraftstoff.start-abweichung" style={{ marginTop: 8 }}>
+              <div className="hint orange">{tt("Dein Start weicht von deiner Wohnadresse ab. Warum?")}</div>
+              <div className="kfs-motive" role="radiogroup" aria-label={tt("Grund für abweichenden Start")}>
+                {START_ABWEICHUNG_ARTEN.map((a) => {
+                  const aktiv = (entwurf.startAbweichung || {}).art === a.id;
+                  return (
+                    <button key={a.id} type="button" role="radio" aria-checked={aktiv} data-anker={"kraftstoff.start-abweichung-" + a.id}
+                      className={"kfs-motiv" + (aktiv ? " on" : "")}
+                      onClick={() => patch({ startAbweichung: { ...(entwurf.startAbweichung || {}), art: a.id } })}>
+                      {tt(a.label)}
+                    </button>);
+                })}
+              </div>
+              {(entwurf.startAbweichung || {}).art && (
+                <>
+                  <label className="lbl" style={{ marginTop: 8 }}>
+                    {(entwurf.startAbweichung || {}).art === "sonstiges" ? tt("Grund (Pflicht)") : tt("Name der Unterkunft / Hinweis (optional)")}
+                  </label>
+                  <input className="inp" data-anker="kraftstoff.start-abweichung-grund" value={(entwurf.startAbweichung || {}).grund || ""}
+                    placeholder={(entwurf.startAbweichung || {}).art === "sonstiges" ? tt("z. B. bei Familie übernachtet") : tt("z. B. Pension Rhein, Zimmer 4")}
+                    onChange={(e) => patch({ startAbweichung: { ...(entwurf.startAbweichung || {}), grund: e.target.value } })} />
+                </>
+              )}
+            </div>
+          )}
           {/* n°76 : « au départ comme à l'arrivée » — le Ziel se saisit/
                complète ICI (prérempli depuis la Schicht), Straße + Ort Pflicht. */}
           <label className="lbl" {...bezug("kfa-4").lbl} style={{ marginTop: 8 }}>{tt("Ziel-Adresse (Straße + Ort)")}{adrChip("ziel")}</label>
           <input {...bezug("kfa-4").feld} data-anker="kraftstoff.ziel-adresse" className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
             placeholder={tt("z. B. Bahnhofstr. 5, 67346 Speyer")}
             onChange={(e) => { patch({ zielAdresse: e.target.value, zielQuelle: ZIEL_QUELLE.manuell }); adresseTippen(e.target.value);
-              setAdressStatus((s) => ({ ...s, ziel: null })); }}
+              pruefer.zuruecksetzen("ziel"); }}
             onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("schicht-ziel")(e); }}
             onKeyDown={adrAbgeschlossen("schicht-ziel")} />
           <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["schicht-ziel"] || 0} tt={tt}
-            suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
+            suchen={adresseSuchen} onUebernehmen={(a) => zielGeste({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
           {/* Ordre de Proprietaire, 23.10 (§0 bis point 7, A3) : « ca doit proposer
               le treffpunkt qui est lier au chantier ». Un GESTE, jamais un
               remplissage silencieux — comme le bouton « Adresse aus dem
@@ -862,17 +902,22 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             <TreffpunktUebernehmenKnopf
               vorschlag={treffpunktVorschlag({ baustelle: entwurf.schichtInfo.baustelle,
                 schichten, aktuelleAdresse: entwurf.zielAdresse })}
-              onUebernehmen={(a) => patch({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.treffpunkt })} />
+              onUebernehmen={(a) => zielGeste({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.treffpunkt })} />
           )}
           {!entwurf.besonderheit && entwurf.schichtId && (
             <ZielQuelleMarke quelle={entwurf.zielQuelle}
               tpRoh={(schichten.find((x) => x.schichtId === entwurf.schichtId) || {}).tp || ""}
               lauf={tpLauf && tpLauf.schichtId === entwurf.schichtId ? tpLauf : null} />
           )}
+          {!entwurf.besonderheit && entwurf.schichtId && entwurf.zielQuelle === ZIEL_QUELLE.baustelle && !clean(entwurf.zielAdresse) && (
+            <div className="hint" data-anker="kraftstoff.baustelle-ohne-adresse">   {/* HOTFIX TANK 07.12 : le nom du chantier n'est pas une adresse */}
+              <KfIc n="warn" />{tt("Für diese Baustelle ist keine vollständige Adresse hinterlegt — bitte Straße + Ort eintragen.")}
+            </div>
+          )}
           {!entwurf.besonderheit && entwurf.schichtId && (
             <ZielBehaltenHinweis entwurf={entwurf}
               schicht={schichten.find((x) => x.schichtId === entwurf.schichtId) || null}
-              onUebernehmen={(v) => patch({ ...v, zielBehalten: false })} />
+              onUebernehmen={(v) => zielGeste({ ...v, zielBehalten: false })} />
           )}
           <div className="hint">{tt("Vorausgefüllt aus dem Treffpunkt der Schicht (Wochenplan), sonst aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht, sonst kann die Anfrage nicht gesendet werden.")}</div>
         </div>
@@ -1019,7 +1064,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               {routenPunkte(entwurf).map((p, i) => (
                 <div key={i} className={"kf-pt " + p.art}>
                   <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
-                  <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+                  <span>{p.adresse}{p.grund ? (kfDesignAn() ? <em>{p.grund}</em> : <em> — {p.grund}</em>) : null}</span>
                 </div>
               ))}
               {entwurf.hinRueck && <div className="kf-pt rueck"><i>↩</i><span>{tt("… und zurück")}</span></div>}
@@ -1055,7 +1100,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kf-vorschlag">
             <div className="kf-vt">{tt("Geschätzter Betrag")}</div>
             <div className="kf-vv">{vorschlag != null ? euro(vorschlag) : "—"}</div>
-            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>{mehrfach && <div className="kf-vh" data-testid="kf-vorschlag-fahrten">{wegeSumme(fahrten)} {tt("Fahrten")}{betragJeFahrt != null ? ` × ${euro(betragJeFahrt)}` : ""} · {fahrten.map((f) => f.datumIso ? dateLabel(new Date(f.datumIso + "T12:00:00")) : "").join(", ")}</div>}
+            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>{!entwurf.besonderheit && <KraftstoffPlanHinweis me={me} name={name} sd={sd} schichtId={entwurf.schichtId} vorschlag={betragJeFahrt} />}{mehrfach && <div className="kf-vh" data-testid="kf-vorschlag-fahrten">{wegeSumme(fahrten)} {tt("Fahrten")}{betragJeFahrt != null ? ` × ${euro(betragJeFahrt)}` : ""} · {fahrten.map((f) => f.datumIso ? dateLabel(new Date(f.datumIso + "T12:00:00")) : "").join(", ")}</div>}
             {/* L'écran DIT la tolérance que son chiffre contient (ordre du 24.10). */}
             {vorschlag != null && wegToleranz > 0 &&
               <div className="kf-vh">{wegToleranzHinweis(wegToleranz, tt)}</div>}
@@ -1073,7 +1118,10 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 <KfIc n="clip" />{dateien.length ? tt("Weiteres Dokument anhängen") : tt("Dokument anhängen (optional)")}
               </button>}
             <input ref={dateiRef} type="file" multiple accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
+            {vorbereitung > 0 && <span className="kf-ocr laeuft" role="status">{tt(VORBEREITUNG_TEXT)}</span>}
           </div>
+          {/* HOTFIX TANKBELEG 07.12 : ce champ n'est PAS le Tankbeleg — il se dépose après l'envoi de l'argent. */}
+          <div className="hint">{tt(ANFRAGE_BELEG_HINWEIS)}</div>
           {/* DÉCISION n°11 (05.09.2026) — le refus se VOIT aussi ici, à la
               dernière ligne avant l'engagement, et le bouton devient inerte :
               un homme ne doit pas apprendre par un toast ce que l'écran
@@ -1082,8 +1130,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           {tuevSperre && <div className="okrow warte"><KfIc n="warn" /><span>{tuevSperrZeile}</span></div>}
           {/* S38 (11.09.2026) — SOURCE UNIQUE : la même `tuevSperrZeile` que la
               ligne ⛔ au-dessus et que le message d'erreur du clic (l.262). */}
-          <button data-anker="mitarbeiter-kraftstoff-anfrage" className="btn-prim" disabled={busy || !!tuevSperre} title={tuevSperre ? tuevSperrZeile : ""} onClick={senden}>
-            {busy ? tt("Wird gesendet …") : korrektur ? <><KfIc n="tank" />{tt("Korrektur senden")}</> : <><KfIc n="tank" />{tt("Anfrage senden")}</>}
+          <button data-anker="mitarbeiter-kraftstoff-anfrage" className="btn-prim" disabled={busy || !!tuevSperre || vorbereitung > 0} title={tuevSperre ? tuevSperrZeile : vorbereitung ? tt(VORBEREITUNG_TEXT) : ""} onClick={senden}>
+            {busy ? tt("Wird gesendet …") : vorbereitung ? tt(VORBEREITUNG_TEXT) : korrektur ? <><KfIc n="tank" />{tt("Korrektur senden")}</> : <><KfIc n="tank" />{tt("Anfrage senden")}</>}
           </button>
         </div>
       )}

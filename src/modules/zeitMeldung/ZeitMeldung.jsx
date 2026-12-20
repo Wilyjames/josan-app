@@ -7,8 +7,8 @@
 // ============================================================
 import { klartextBreit } from "../../lib/klartextBreit.js"; import { useRef, useState } from "react";
 import { tt } from "../../i18n.js"; import DatumFeld from "../../components/DatumFeld.jsx";   // 37 (ba-21) : le champ de date de la maison (agenten-datumfeld ③)
-import { fmtH } from "../../lib/format.js";
-import { NACHMELDUNG, REKLAMATION, nachmeldungFehler, reklamationFehler, nachmeldungPayload, reklamationPayload, meineZeitMeldungen, zeitMeldungStatus, ZEIT_MELDUNG_META } from "./logic.js";
+import { fmtH } from "../../lib/format.js"; import { prepFile } from "../../lib/files.js"; import { meldungAngenommen, meldungFehler, auditFix1208An, sitzungsMaIdFuer } from "../ma/auditFix1208.js";   // ma-audit-fix-1208 B1/G1
+import { stdEinheit } from "../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_std_1219, AUS = octet) */ import { NACHMELDUNG, REKLAMATION, nachmeldungFehler, reklamationFehler, nachmeldungPayload, reklamationPayload, meineZeitMeldungen, zeitMeldungStatus, ZEIT_MELDUNG_META } from "./logic.js";
 
 const neueId = () => "a" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
 
@@ -22,7 +22,7 @@ export function NachmeldenForm({ heuteIso, vorschlag = null, monatZu = () => fal
     const e = nachmeldungFehler(f, heuteIso); setFehler(e ? tt(e) : "");
     if (e || sendet.current || !onMeldung) return;
     sendet.current = true; setBusy(true);
-    try { await onMeldung(NACHMELDUNG, nachmeldungPayload(f, { monatZu: !!monatZu(f.datum), entwurfId: entwurf.current, jetzt: new Date().toISOString() })); onFertig && onFertig(); }
+    try { const v = await onMeldung(NACHMELDUNG, nachmeldungPayload(f, { monatZu: !!monatZu(f.datum), entwurfId: entwurf.current, jetzt: new Date().toISOString() })); if (meldungAngenommen(v)) { onFertig && onFertig(); } else if (auditFix1208An()) setFehler(klartextBreit(tt(meldungFehler(v)))); }   // G1 : la feuille ne se ferme que sur un oui de la porte ; CONFORT 1 (clé) : le refus se lit ici
     catch (err) { setFehler(klartextBreit(tt((err && err.message) || "Nicht gespeichert"))); }
     finally { sendet.current = false; setBusy(false); }
   };
@@ -48,8 +48,9 @@ export function ReklamierenForm({ r, datumIso, monatZu = false, fremd = null, sa
     const e = reklamationFehler(f); setFehler(e ? tt(e) : "");
     if (e || sendet.current || !onMeldung) return;
     sendet.current = true; setBusy(true);
-    const fileAtt = datei.current && datei.current.files && datei.current.files[0] ? datei.current.files[0] : null;
-    try { await onMeldung(REKLAMATION, reklamationPayload(f, { bezug: r, monatZu, fileAtt, fremd, sakraMaId, entwurfId: entwurf.current, jetzt: new Date().toISOString() })); onFertig && onFertig(); }
+    const roh = datei.current && datei.current.files && datei.current.files[0] ? datei.current.files[0] : null;
+    try { const fileAtt = roh ? await prepFile(roh, 1400) : null;   // B1 : le File brut n'a pas de `data` — saveFile levait « Datei ist leer » et la Reklamation était perdue
+      const v = await onMeldung(REKLAMATION, reklamationPayload(f, { bezug: r, monatZu, fileAtt, fremd, sakraMaId, entwurfId: entwurf.current, jetzt: new Date().toISOString() })); if (meldungAngenommen(v)) { onFertig && onFertig(); } else if (auditFix1208An()) setFehler(klartextBreit(tt(meldungFehler(v)))); }
     catch (err) { setFehler(klartextBreit(tt((err && err.message) || "Nicht gespeichert"))); }
     finally { sendet.current = false; setBusy(false); }
   };
@@ -65,8 +66,8 @@ export function ReklamierenForm({ r, datumIso, monatZu = false, fremd = null, sa
 }
 
 /** « Meine Meldungen » : ce que le Mitarbeiter a déposé, et où cela en est. */
-export function MeineMeldungen({ antraege, name }) {
-  const l = meineZeitMeldungen(antraege, name);
+export function MeineMeldungen({ antraege, name, maId }) {   // CONFORT 8 (clé) : sans `maId` donné, la fiche de la session (sitzungsMaIdFuer ; AUS : null = le nom, comme hier)
+  const l = meineZeitMeldungen(antraege, name, maId === undefined ? sitzungsMaIdFuer(name) : maId);
   if (!l.length) return null;
   return (
     <section className="mx-card" data-anker="ma-stunden-meldungen">
@@ -76,7 +77,7 @@ export function MeineMeldungen({ antraege, name }) {
         return (
           <div key={a.id} className="mx-srow st" data-testid="ma-meldung-zeile">
             <span className="mx-tx"><b>{tt(a.art === "ist_bestreiten" ? "Zeiten bestritten" : ZEIT_MELDUNG_META[a.typ].label)} · {tag.slice(8, 10)}.{tag.slice(5, 7)}.</b>
-              <small>{[a.baustelle || (a.bezug && a.bezug.baustelle) || "", a.gemeldetMin ? fmtH(a.gemeldetMin) + " h" : "", st.grund ? tt("Grund") + ": " + st.grund : ""].filter(Boolean).join(" · ")}</small></span>
+              <small>{[a.baustelle || (a.bezug && a.bezug.baustelle) || "", a.gemeldetMin ? fmtH(a.gemeldetMin) + " " + stdEinheit() : "", st.grund ? tt("Grund") + ": " + st.grund : ""].filter(Boolean).join(" · ")}</small></span>
             <span className={"mx-mst " + st.c} data-testid="ma-meldung-status">{tt(st.text)}</span>
           </div>
         );

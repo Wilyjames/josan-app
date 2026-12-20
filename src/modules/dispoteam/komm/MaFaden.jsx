@@ -16,17 +16,17 @@ import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { avatarFarbe, initialen, uhr } from "./kommAnsicht.js";
 import { erlaubteThemen, maAnhaengen, maFaden, maGelesen, maGelesenAuf, maNachricht } from "./maFaeden.js";
-import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js";   // 09.11 : répondre à un message précis
+import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js"; import { quittungAuto } from "../../../lib/quittungAuto.js";   // 09.11 : répondre à un message précis · G4.8 : quittance refusée hors ligne sans boucle (komm:quittung_einmal_1130)
 
 export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "Disposition", nurLesen = false, onZurueck = () => {}, onAktionen = null }) {
   const erlaubt = erlaubteThemen(themen);
   const [topic, setTopic] = useState(erlaubt[0] || "allgemein");
   const [text, setText] = useState("");
-  const box = useRef(null); const ta = useRef(null);
+  const box = useRef(null); const ta = useRef(null); const quitt = useRef(null);
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null);   // la réponse en cours ; la bulle touchée (téléphone)
   const faden = useMemo(() => maFaden(msgs, ma.id, themen), [msgs, ma.id, themen]);
   // ouvrir le fil le lit (comme MsgsView) — jamais en Nur-Ansicht
-  useEffect(() => { if (nurLesen || !setMsgs) return; if (maGelesen(msgs, ma.id, themen) !== msgs) setMsgs(maGelesenAuf(ma.id, themen)); }, [msgs, ma.id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (nurLesen || !setMsgs) return; const neu = maGelesen(msgs, ma.id, themen); if (neu !== msgs) quittungAuto(quitt, "ma:" + ma.id, msgs, neu, () => setMsgs(maGelesenAuf(ma.id, themen))); }, [msgs, ma.id]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; }, [faden.length, ma.id]);
   const kann = !nurLesen && !!setMsgs && erlaubt.length > 0;
   // PR-dispo-c-07 : l'envoi s'applique sur la liste FRAÎCHE de l'app (fonction), et la saisie n'est vidée qu'au verdict — refusé

@@ -1,0 +1,2585 @@
+{
+ "lot": 11,
+ "ablaeufe": [
+  {
+   "id": "D5.bestaetigung.wochenplanBestaetigungErinnern",
+   "titel_de": "Wochenplan gesendet, Schicht unbestätigt — Erinnerung an MA und Einsatzplanung",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Wochenplan an MA gesendet (state:wa) und Schicht in state:conf2 weder bestätigt noch abgelehnt",
+    "beleg": "supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql:109"
+   },
+   "erkennung": {
+    "heute": "Cron ma-fristen-glocken → ma_fristen_glocken → bestaetigung_erinnern supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql:240; Cron bestaetigung-ep-erinnern supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql:154",
+    "fehlt_de": "kein Trigger auf state:wa/state:conf2 — Erkennung nur einmal täglich per Abfrage"
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "bestaetigung.maErinnern",
+     "titel_de": "Erinnerung an den Mitarbeiter (Stufe 1 ab J+1, Stufe 2 ab J+3)",
+     "beleg": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:192",
+     "schreibt": "notifications (e6_glocke_setzen, typ bestaetigung_erinnerung, an ma:<id>)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:222",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocke 'Erinnerung: Schicht bestätigen' an den MA, nie nachts (7–21 Uhr), Stufe 2 zieht Stufe 1 zurück, Rückzug sobald beantwortet",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:192",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:114"
+     },
+     "schutz": "D5.schutz.nachtsperre"
+    },
+    {
+     "nr": 2,
+     "geste": "bestaetigung.einsatzplanungErinnern",
+     "titel_de": "Erinnerung an die Einsatzplanung je Woche und Person",
+     "beleg": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:303",
+     "schreibt": "notifications (e6_glocke_setzen, typ bestaetigung_offen, an dispo:einsatzleiter)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:330",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocke 'Unbestätigt: <Name>' an dispo:einsatzleiter (Ziel view unbest), Stufen 1/2, Rückzug bei Antwort/Abwesenheit",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:303",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:237"
+     },
+     "schutz": "D5.schutz.nachtsperre"
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:209"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.plan.abgelehntOhneErsatz",
+     "anschluss_de": "eine Ablehnung (conf2 abgelehnt) sollte direkt den Ersatz-Ablauf starten statt erst über den stündlichen Abgleich"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "wochenplan_bestaetigung"
+   ]
+  },
+  {
+   "id": "D5.plan.abgelehntOhneErsatz",
+   "titel_de": "Abgelehnte Schicht ohne Ersatz — Einsatzplanung, am Vortag Eskalation Teamleitung",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "MA lehnt Schicht ab (state:conf2 st = abgelehnt) und niemand ersetzt ihn",
+    "beleg": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:97"
+   },
+   "erkennung": {
+    "heute": "Cron l1-abgelehnt-ohne-ersatz (stündlich) supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:192",
+    "fehlt_de": "kein Signal beim Ablehnen selbst; Erkennung bis zu 1 h verzögert"
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "plan.ohneErsatzMelden",
+     "titel_de": "Glocke 'Abgelehnt, noch ohne Ersatz' an die Einsatzplanung",
+     "beleg": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:151",
+     "schreibt": "notifications (typ schicht_abgelehnt_ohne_ersatz, dispo:einsatzleiter)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:184",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocke an dispo:einsatzleiter 07–20 Uhr, Rückzug sobald Ersatz eingeplant oder Ablehnung korrigiert",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:151",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:129"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "plan.ohneErsatzEskalieren",
+     "titel_de": "Eskalation J-1 an die Teamleitung",
+     "beleg": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:163",
+     "schreibt": "notifications (typ schicht_ohne_ersatz_eskalation, kritisch, dispo:teamleiter)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:184",
+     "schirm": null,
+     "stufen": {
+      "1": "kritische Glocke an dispo:teamleiter am Vortag bzw. Tag der Schicht",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:163",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:129"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:174"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Ersatz-Vorschlag (Planung)",
+     "anschluss_de": "Stufe 2–4 fehlen: Ersatzkandidaten vorschlagen bzw. nach Ja einplanen"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "abwesenheit_ersatz"
+   ]
+  },
+  {
+   "id": "D5.plan.planungsfallOffen",
+   "titel_de": "Offener Planungsfall — tägliche Glocke an die Einsatzleitung bis geklärt",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Planungsfall in state:planungsfaelle mit status offen",
+    "beleg": "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:82"
+   },
+   "erkennung": {
+    "heute": "Cron planungsfall-offen-erinnern (stündlich) supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:165",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "plan.planungsfallErinnern",
+     "titel_de": "Tagesglocke 'Planungsfall offen'",
+     "beleg": "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:116",
+     "schreibt": "notifications (typ abwesenheit_konflikt, dispo:einsatzleiter)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:158",
+     "schirm": null,
+     "stufen": {
+      "1": "eine Glocke je Fall und Berliner Tag, Vortagesglocke zurückgezogen, nie nachts, Garde 1064",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:116",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:60"
+     },
+     "schutz": "D5.schutz.keineAuferstehung1064"
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:148"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.push.aboFehltErinnern",
+   "titel_de": "Konto ohne Push-Gerät — wöchentliche stille Glocke",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Montag (Berliner Tag): aktives Konto der letzten 30 Tage ohne push_subscriptions",
+    "beleg": "supabase/migrations/20261106150351_rappels_push_aktivitaet.sql:138"
+   },
+   "erkennung": {
+    "heute": "Cron push-abo-erinnerung 37 7 * * * supabase/migrations/20261106150350_rappels_push_abdeckung.sql:177",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "push.aboFehltGlocke",
+     "titel_de": "Glocke 'Benachrichtigungen fehlen auf deinem Handy' (nie gepusht)",
+     "beleg": "supabase/migrations/20261106150351_rappels_push_aktivitaet.sql:150",
+     "schreibt": "notifications (typ push_fehlt, nur_glocke)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261106150351_rappels_push_aktivitaet.sql:169",
+     "schirm": null,
+     "stufen": {
+      "1": "Montags eine Glocke je Konto (disposition, mitarbeiter, ohne Testkonten), täglich Rückzug sobald ein Gerät da ist",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261106150351_rappels_push_aktivitaet.sql:150",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261106150351_rappels_push_aktivitaet.sql:121"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261106150351_rappels_push_aktivitaet.sql:129"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.dispo.wiedervorlageZurMinute",
+   "titel_de": "Geplante Dispo-Erinnerung (sichtbar_ab) und Push-Zustellung",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Dispo legt eine Glocke mit daten.sichtbarAb an (glocke_senden / notify)",
+    "beleg": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:57"
+   },
+   "erkennung": {
+    "heute": "Trigger trg_10_sichtbar_ab supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:82; Uhr push_uhr_ticken jede Minute supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:174",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "notifications-Zeile mit sichtbar_ab",
+    "beleg": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:69"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "push.zustellen",
+     "titel_de": "Push zur geplanten Minute",
+     "beleg": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:315",
+     "schreibt": "push_uhr, notifications.push_* (net.http_post an push-dispatch)",
+     "profil": "system",
+     "auch": [
+      "disposition (Planung nur durch aktives Dispo-Konto)"
+     ],
+     "rechtZeile": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:61",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocke und Push erst ab sichtbar_ab; nur Dispo-Konten dürfen planen, andere Absender sofort",
+      "2": "Regler ohne Wirkung: reine Zustellung, keine Stufe",
+      "3": "Regler ohne Wirkung: reine Zustellung, keine Stufe",
+      "4": "Regler ohne Wirkung: reine Zustellung, keine Stufe",
+      "5": "Regler ohne Wirkung: reine Zustellung, keine Stufe"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:315",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:250"
+     },
+     "schutz": "D5.schutz.planenNurDispo"
+    }
+   ],
+   "endSignal": {
+    "name": "push_gesendet_am / push_ergebnis gesetzt",
+    "beleg": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:261"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.hygiene.aufbewahrungInventar",
+   "titel_de": "Monatliches Inventar der Sicherungen (ohne Löschung)",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "3. jedes Monats 04:17 UTC",
+    "beleg": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:174"
+   },
+   "erkennung": {
+    "heute": "Cron aufbewahrung-inventar supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:174",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "hygiene.inventarisieren",
+     "titel_de": "Register der Sicherungen aktualisieren",
+     "beleg": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:99",
+     "schreibt": "archiv.aufbewahrung_register",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:168",
+     "schirm": null,
+     "stufen": {
+      "1": "Tabellen, Bucket-Objekte und KV-Familie erfassen, nie entscheidung setzen, nie löschen",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:99",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:174"
+     },
+     "schutz": "D5.schutz.aufbewahrungEntscheidungHand"
+    }
+   ],
+   "endSignal": {
+    "name": "Rückgabe Zähler",
+    "beleg": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:158"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.verlauf.archivKopieTaeglich",
+   "titel_de": "Tägliche md5-Kopie der Journal-Tagesscheiben; Auslagern nur von Hand",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "täglich 04:23 UTC",
+    "beleg": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165"
+   },
+   "erkennung": {
+    "heute": "Cron verlauf-archiv-tage supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "verlauf.archivieren",
+     "titel_de": "Kopie state:eventlog_archiv_tag_* nach archiv.eventlog_kv_tage",
+     "beleg": "supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:76",
+     "schreibt": "archiv.eventlog_kv_tage",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:99",
+     "schirm": null,
+     "stufen": {
+      "1": "kopiert neue/geänderte Schlüssel (md5), DELETE durch Trigger verboten",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:76",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165"
+     },
+     "schutz": "D5.schutz.archivKeinDelete"
+    },
+    {
+     "nr": 2,
+     "geste": "verlauf.auslagern",
+     "titel_de": "KV-Werte durch Verweis ersetzen (manueller Geste)",
+     "beleg": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:140",
+     "schreibt": "app_state (UPDATE auf Verweis)",
+     "profil": "service_role (Koordination)",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:159",
+     "schirm": null,
+     "stufen": {
+      "1": "Trockenlauf liefert Bilanz ohne Schreiben (p_anwenden=false)",
+      "2": "Regler ohne Wirkung: kein Vorschlag an Personen",
+      "3": "nur von Hand mit p_anwenden=true, wenn read_from verlauf:archiv_tabelle='an' und KV-Journal still",
+      "4": "Regler ohne Wirkung: kein Cron führt das Auslagern aus",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:115",
+      "2": null,
+      "3": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:140",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:111"
+     },
+     "schutz": "D5.schutz.auslagernNurMitSchaltern"
+    }
+   ],
+   "endSignal": {
+    "name": "nicht_gesichert = 0",
+    "beleg": "supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:86"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.aufbewahrung.s2Purge",
+   "titel_de": "Aufbewahrung 6 Monate: event_log, notifications, Sicherungen löschen, Kette versiegeln",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "monatlicher Lauf von s2_aufbewahrung_purgen (Cron s2-aufbewahrung, nicht in diesem Lot)",
+    "beleg": "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:127"
+   },
+   "erkennung": {
+    "heute": "s2_aufbewahrung_purgen supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:127",
+    "fehlt_de": "Cron-Zeile liegt in 20261103180320, hier nur der Körper"
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "aufbewahrung.purgen",
+     "titel_de": "Partitionen/Zeilen älter 6 Monate löschen und purge-Siegel setzen",
+     "beleg": "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:157",
+     "schreibt": "event_log (DROP/DELETE), notifications (DELETE), Sicherungstabellen (DROP), audit_kette (purge), event_log sicherheit.aufbewahrung",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:234",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine vorherige Information — der Lauf löscht direkt",
+      "2": "Regler ohne Wirkung: kein Vorschlag, p_anwenden=true ist Standard",
+      "3": "Regler ohne Wirkung: kein Ja eingeholt",
+      "4": "löscht selbst innerhalb der festen Grenze 6 Monate (Entscheid Inhaber) und versiegelt die Hash-Kette",
+      "5": "Regler ohne Wirkung: Frist fest im Code"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:157",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:135"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "event_log sicherheit.aufbewahrung",
+    "beleg": "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:227"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zugaenge.austrittKontoDeaktivieren",
+   "titel_de": "Fiche ausgetreten — Mitarbeiter-Konto wird deaktiviert",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "mitarbeiter-Fiche aktiv=false oder Austritt vorbei (Trigger trg_62 / Cron, nicht in diesem Lot)",
+    "beleg": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:216"
+   },
+   "erkennung": {
+    "heute": "s2_profile_austritt_abgleichen supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:192",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "zugaenge.profilDeaktivieren",
+     "titel_de": "profiles.aktiv=false für ausgetretene Mitarbeiter-Konten",
+     "beleg": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:218",
+     "schreibt": "profiles.aktiv, event_log sicherheit.profile_ausgetreten",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:235",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Vorab-Information",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: kein Ja",
+      "4": "deaktiviert selbst, nur role='mitarbeiter', Reaktivierung nur von Hand, Journal-Eintrag",
+      "5": "Regler ohne Wirkung: fest"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:218",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:213"
+     },
+     "schutz": "D5.schutz.austrittNurMitarbeiter"
+    }
+   ],
+   "endSignal": {
+    "name": "event_log sicherheit.profile_ausgetreten",
+    "beleg": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:225"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "austritt"
+   ]
+  },
+  {
+   "id": "D5.team.anforderungAutoErinnern",
+   "titel_de": "Team-Anforderung: Auto-Erinnerung vor/nach Frist",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "alle 15 Minuten, 2 h vor bzw. nach der Frist",
+    "beleg": "supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:178"
+   },
+   "erkennung": {
+    "heute": "Cron team-anforderung-auto-erinnern supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:178",
+    "fehlt_de": "Funktion team_anforderung_auto_erinnern liegt in 20261108203000 (nicht gelesen)"
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "team.anforderungErinnern",
+     "titel_de": "Erinnerung je Empfänger und Stufe einmalig",
+     "beleg": "supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:179",
+     "schreibt": "laut Kopf auto_vor_am/auto_nach_am und Glocke (Körper nicht in diesem Lot)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:178",
+     "schirm": null,
+     "stufen": {
+      "1": "Cron ruft die Funktion; Verhalten im Körper (anderes Lot)",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:179",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:178"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.notify.autoTaeglich",
+   "titel_de": "Tägliche Auto-Erinnerung: Unterweisung, LN zur Unterschrift, Todo fällig, Dokumentablauf",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "täglich 06:41 UTC, Objekt fällig (uw 0..14 Tage, LN offen, Todo-Frist, Dokument)",
+    "beleg": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:144"
+   },
+   "erkennung": {
+    "heute": "Cron notify-auto-taeglich supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:170",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "notify.taeglichErinnern",
+     "titel_de": "eine Glocke je Objekt und Tag",
+     "beleg": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:153",
+     "schreibt": "notifications (auto-taeglich:<tag>:<objekt>)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:163",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocke an ma:/dispo:/konto:, ohne Doppel zum Originalsender, Vortagesglocken zurückgezogen; Schalter default AUS",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:153",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:136"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:141"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "unterweisung_schulung",
+    "nachweis_ablauf"
+   ]
+  },
+  {
+   "id": "D5.assistent.dauerauftragVorbereiten",
+   "titel_de": "Dauerauftrag des Assistenten: Server bereitet zur Fälligkeit vor, wartet auf Ja",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Fälligkeit eines Dauerauftrags (taeglich/wochentag + uhrzeit, Berlin)",
+    "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:256"
+   },
+   "erkennung": {
+    "heute": "Cron smart-dauerauftraege */15 supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:329",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "assistent.dauerauftragSetzen",
+     "titel_de": "eigenen Dauerauftrag anlegen/ändern",
+     "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:224",
+     "schreibt": "smart_dauerauftraege",
+     "profil": "authenticated (eigenes aktives Konto)",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:232",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: App-Eingabe, keine Stufe",
+      "2": "Regler ohne Wirkung: App-Eingabe",
+      "3": "Regler ohne Wirkung: App-Eingabe",
+      "4": "Regler ohne Wirkung: App-Eingabe",
+      "5": "Regler ohne Wirkung: App-Eingabe"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:168"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "assistent.vorbereiten",
+     "titel_de": "Vorbereitung 'wartet_auf_ja' zur Fälligkeit",
+     "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:261",
+     "schreibt": "smart_vorbereitungen, smart_dauerauftraege.letzte_vorbereitung",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:273",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Glocke an die Person — nur Zeile in smart_vorbereitungen",
+      "2": "legt Vorbereitung 'wartet_auf_ja' an (fest eingebaut)",
+      "3": "Regler ohne Wirkung: das Ja (smart_vorbereitung_antworten) setzt nur stand='ja', der Server führt nichts aus",
+      "4": "Regler ohne Wirkung: nie selbst ausgeführt",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:261",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:248"
+     },
+     "schutz": "D5.schutz.dauerauftragNurVorbereiten"
+    },
+    {
+     "nr": 3,
+     "geste": "assistent.vorbereitungAntworten",
+     "titel_de": "Ja/Nein des Kontos",
+     "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:311",
+     "schreibt": "smart_vorbereitungen.stand",
+     "profil": "authenticated (eigenes aktives Konto)",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:323",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: App-Eingabe",
+      "2": "Regler ohne Wirkung: App-Eingabe",
+      "3": "Ja wird gespeichert; die Ausführung bleibt dem Client überlassen (nicht im Server)",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:311",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:168"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "smart_vorbereitungen.stand ja/nein",
+    "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:312"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Ausführung des Satzes nach Ja",
+     "anschluss_de": "stand='ja' sollte die Geste (z. B. LN vorbereiten) serverseitig oder per Signal auslösen"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.app_state.dateiWaisenMarkieren",
+   "titel_de": "Stündliche Markierung verwaister KV-Dateien",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "stündlich :23, nur bei Schalter app_state.datei_waise_eng",
+    "beleg": "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:255"
+   },
+   "erkennung": {
+    "heute": "Cron waisen-berechnen-stuendlich supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:255",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "app_state.waisenBerechnen",
+     "titel_de": "Waisen markieren / demarkieren",
+     "beleg": "supabase/migrations/20261130030000_perf_timeouts.sql:295",
+     "schreibt": "app_state_datei_waise",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130030000_perf_timeouts.sql:321",
+     "schirm": null,
+     "stufen": {
+      "1": "markiert file:*-Schlüssel ohne Referenz (mit Autor), demarkiert per UPDATE, löscht nie",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130030000_perf_timeouts.sql:295",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:256"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Zähler markiert/demarkiert",
+    "beleg": "supabase/migrations/20261130030000_perf_timeouts.sql:315"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.kv.spiegelFehlerAlarm",
+   "titel_de": "Fehler der KV-Spiegel — stündlicher Sammelalarm an die Chefin",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "neue Zeile in kv_spiegel_fehler",
+    "beleg": "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:117"
+   },
+   "erkennung": {
+    "heute": "Cron kv-spiegel-fehler-alarm 17 * * * * supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:180",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "kv.spiegelFehlerMelden",
+     "titel_de": "aggregierte Glocke 'KV-Spiegel: n Fehler'",
+     "beleg": "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:154",
+     "schreibt": "notifications (typ kv_spiegel_fehler, dispo:chefin), kv_spiegel_fehler_alarm_stand",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:174",
+     "schirm": null,
+     "stufen": {
+      "1": "eine Glocke je neuem Fehler-Block ohne Werte/Meldungen, Zeiger letzte_id",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:154",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:105"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "letzte_id fortgeschrieben",
+    "beleg": "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:163"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.tagesbericht.autoErinnerung",
+   "titel_de": "Tagesbericht nicht ausgefüllt — Erinnerung 16:00 und 08:30",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Werktag 16:00 (heute) bzw. 08:30 (vorige Werktage), Tag fällig und nicht erfasst",
+    "beleg": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:220"
+   },
+   "erkennung": {
+    "heute": "Crons tagesbericht-auto-erinnerung-nachmittag/-morgen supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:308; Trigger Nachziehen supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:285",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "tagesbericht.erinnern",
+     "titel_de": "Glocke 'Tagesbericht ausfüllen' mit offenen Daten",
+     "beleg": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:191",
+     "schreibt": "notifications (notification_upsert, typ tagesbericht_erinnerung)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:197",
+     "schirm": null,
+     "stufen": {
+      "1": "eine Glocke je schreibender Dispo-Person (nie GF), nur Daten, Rückzug/Nachziehen bei Eingabe",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:191",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:65"
+     },
+     "schutz": "D5.schutz.tagesberichtNurDaten"
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:162"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.fuhrpark.tuevFrist",
+   "titel_de": "TÜV-Frist — Serverglocken 30/7/0/abgelaufen jeden Morgen",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "tuevBis eines Fahrzeugs in ≤30 Tagen oder abgelaufen",
+    "beleg": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:109"
+   },
+   "erkennung": {
+    "heute": "Cron fuhrpark-glocken 0 4,5 * * * supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:286",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "fuhrpark.tuevGlocke",
+     "titel_de": "TÜV-Glocke an Fuhrpark, Leitung und Fahrer",
+     "beleg": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:246",
+     "schreibt": "notifications (typ fz_tuev, on conflict nothing)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:278",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocken an dispo:fuhrpark, dispo:chefin (schweigt bei Stufe 30 wenn Familie ruht), Fahrer ma:<id>; nie Wiederbelebung",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:246",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:225"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "fuhrpark.bedarfAufraeumen",
+     "titel_de": "fz_bedarf vergangener Wochen zurückziehen",
+     "beleg": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:259",
+     "schreibt": "notifications.zurueckgezogen_am",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:278",
+     "schirm": null,
+     "stufen": {
+      "1": "Rückzug der fz_bedarf-Glocken abgelaufener Wochen",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:259",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:225"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "fahrzeug"
+   ]
+  },
+  {
+   "id": "D5.fuhrpark.fuehrerscheinFrist",
+   "titel_de": "Führerschein läuft ab — Serverglocken 30/7/abgelaufen",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "gueltigBis eines Führerscheins (maDokumente) in ≤30 Tagen oder abgelaufen",
+    "beleg": "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:69"
+   },
+   "erkennung": {
+    "heute": "Cron fuhrpark-fristen 9 4,5 * * * supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:176",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "fuhrpark.fuehrerscheinGlocke",
+     "titel_de": "Glocke an Fuhrpark und Fahrer",
+     "beleg": "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:156",
+     "schreibt": "notifications (typ fz_fuehrerschein)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:170",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocken an dispo:fuhrpark und ma:<id>, idempotent, kein Rückzug durch den Server",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:156",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:131"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "kein Server-Rückzug (Browser raeumeAuf)",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "fuehrerschein_kontrolle"
+   ]
+  },
+  {
+   "id": "D5.dokumente.ablaufPruefen",
+   "titel_de": "Dokument läuft ab — Warnung, Erinnerung, Planbarkeit neu berechnet",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "ma_dokumente.ablauf_am erreicht eine Warnstufe (warnung_tage)",
+    "beleg": "supabase/migrations/20261130030000_perf_timeouts.sql:87"
+   },
+   "erkennung": {
+    "heute": "waechter_uhr_ticken Schritt ① supabase/migrations/20261130194100_material_rueckgabe_server.sql:556",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "dokumente.ablaufWarnen",
+     "titel_de": "Glocke an Verwaltung und Einsatzleiter, Erinnerung mit Eskalation teamleiter",
+     "beleg": "supabase/migrations/20261130030000_perf_timeouts.sql:98",
+     "schreibt": "event_log dokument.ablauf_warnung, erinnerungen, notifications (dispo:verwaltung), benachrichtige_rolle einsatzleiter",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130030000_perf_timeouts.sql:134",
+     "schirm": null,
+     "stufen": {
+      "1": "je Warnstufe einmal Journal, Erinnerung, Glocke",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130030000_perf_timeouts.sql:98",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:545"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "dokumente.planbarSetzen",
+     "titel_de": "Planbarkeit des MA neu setzen",
+     "beleg": "supabase/migrations/20261130030000_perf_timeouts.sql:123",
+     "schreibt": "mitarbeiter (planbar, gesperrte_funktionen über mitarbeiter_planbar_setzen)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130030000_perf_timeouts.sql:134",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Vorab-Information zur Sperre",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: kein Ja",
+      "4": "setzt die Planbarkeit selbst neu (abgelaufener Nachweis sperrt), je MA einmal pro Lauf",
+      "5": "Regler ohne Wirkung: fest"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "supabase/migrations/20261130030000_perf_timeouts.sql:123",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:545"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "erinnerungen.eskalieren",
+     "titel_de": "Erinnerungen eskalieren (Stufe 1 Empfänger/Einsatzplaner, Stufe 2 Eskalationsrolle)",
+     "beleg": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:571",
+     "schreibt": "erinnerungen, Glocken (Körper nicht in diesem Lot)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:659",
+     "schirm": null,
+     "stufen": {
+      "1": "erinnerungen_verarbeiten im selben Tick nach ①",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:571",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:545"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": null
+   },
+   "weiter": [
+    "D5.material.rueckgabeFaellig"
+   ],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "nachweis_ablauf"
+   ]
+  },
+  {
+   "id": "D5.material.mieteFristen",
+   "titel_de": "Mietmaterial: Rückgabe fällig/überfällig und Kaution offen",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "rueckgabeGeplant in ≤3 Tagen oder überschritten; Kaution 14 Tage nach Rückgabe nicht erstattet",
+    "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:150"
+   },
+   "erkennung": {
+    "heute": "Cron l2-fristen-glocken 41 * * * * supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:364",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "material.mieteGlocke",
+     "titel_de": "Glocke an dispo:material",
+     "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:332",
+     "schreibt": "notifications (material_miete_rueckgabe_faellig / material_miete_kaution_offen)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:356",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocken 07–19 Uhr, Kaution nur an Konten mit material.miete_geld, Rückzug wenn erledigt",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:332",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:286"
+     },
+     "schutz": "D5.schutz.kautionNurMieteGeld"
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:340"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "mietmaterial"
+   ]
+  },
+  {
+   "id": "D5.notation.stellungnahmeErinnern",
+   "titel_de": "Stellungnahme ohne Antwort — MA nach 3 Tagen, Dispo nach 7 Tagen",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Stellungnahme offen, Verursacher ohne Antwort seit ≥3 Tagen",
+    "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:224"
+   },
+   "erkennung": {
+    "heute": "Cron l2-fristen-glocken supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:364",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "notation.stellungnahmeMaErinnern",
+     "titel_de": "Erinnerung an den MA",
+     "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:231",
+     "schreibt": "notifications (stellungnahme_erinnerung, ma:<id>)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:356",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocke an den MA ab Tag 3",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:231",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:287"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "notation.stellungnahmeDispoMelden",
+     "titel_de": "Meldung an den Ersteller",
+     "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:238",
+     "schreibt": "notifications (stellungnahme_ohne_antwort, dispo:<erstelltVon>)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:356",
+     "schirm": null,
+     "stufen": {
+      "1": "Info-Glocke ab Tag 7, mit Rechtefilter schreiben.notation unter waechter:glocken_recht",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:238",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:287"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:340"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.ln.klaerungFrist",
+   "titel_de": "LN-Klärung überfällig — Einsatzleitung bzw. LN-Büro",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Klärung offen/beantwortet, Frist (Default 2 Werktage) überschritten",
+    "beleg": "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:118"
+   },
+   "erkennung": {
+    "heute": "Cron l3-klaerung-fristen 47 * * * * supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ln.klaerungErinnern",
+     "titel_de": "Glocke ln_klaerung_ueberfaellig",
+     "beleg": "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181",
+     "schreibt": "notifications (dispo:einsatzleiter oder dispo:lnb)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:202",
+     "schirm": null,
+     "stufen": {
+      "1": "offen → Einsatzleiter 'bitte antworten', beantwortet → LN-Büro 'bitte abschließen'; Rückzug wenn erledigt",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:162"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:189"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "ln_anforderung"
+   ]
+  },
+  {
+   "id": "D5.abwesenheit.auFehlt",
+   "titel_de": "Krankmeldung ohne AU — Server-Erinnerungen 3/7/14 Tage",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "genehmigter Antrag typ krank ohne AU (state:antraege)",
+    "beleg": "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:49"
+   },
+   "erkennung": {
+    "heute": "Cron au-fehlt-server 7 4,5 * * * supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:217",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "abwesenheit.auFehltGlocke",
+     "titel_de": "Glocke au_fehlt (Stufen aus _au_fehlt_soll)",
+     "beleg": "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:138",
+     "schreibt": "notifications (notification_upsert, typ au_fehlt)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:163",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocke laut _au_fehlt_soll (MA, Verwaltung, laut Kommentar auch Lohn), Rückzug nur für beurteilte Anträge",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:138",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:102"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:148"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.psa.ausgabeUnterschrift",
+   "titel_de": "PSA ausgegeben, nicht unterschrieben — Erinnerung J+7; Storno durch das Büro",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "psa_ausgaben unsigniert seit ≥7 Tagen",
+    "beleg": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:167"
+   },
+   "erkennung": {
+    "heute": "Cron psa-ausgabe-erinnern 23 6 * * * supabase/migrations/20261130170210_psa_ausgabe_cron.sql:242",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "psa.unterschriftErinnern",
+     "titel_de": "Glocke 'PSA erhalten — bitte unterschreiben'",
+     "beleg": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:182",
+     "schreibt": "notifications (psa_ausgabe, ma:<id>)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:203",
+     "schirm": null,
+     "stufen": {
+      "1": "einmal je Ausgabe und Konto, Rückzug bei Unterschrift oder Storno",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:182",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:153"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "psa.ausgabeStornieren",
+     "titel_de": "Büro storniert irrtümliche Ausgabe",
+     "beleg": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:98",
+     "schreibt": "psa_ausgaben.storniert_am/von/grund",
+     "profil": "authenticated mit Recht psa.write",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:80",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: App-Eingabe des Büros",
+      "2": "Regler ohne Wirkung: App-Eingabe",
+      "3": "Regler ohne Wirkung: App-Eingabe",
+      "4": "Regler ohne Wirkung: App-Eingabe",
+      "5": "Regler ohne Wirkung: App-Eingabe"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:77"
+     },
+     "schutz": "D5.schutz.psaSigniertKeinStorno"
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:189"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.material.rueckgabeFaellig",
+   "titel_de": "Material-Rückgabe fällig — Träger und Materialverwaltung",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Material draußen nach Einsatzende oder >7 Tage",
+    "beleg": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:256"
+   },
+   "erkennung": {
+    "heute": "waechter_uhr_ticken Schritt ⑦ supabase/migrations/20261130194100_material_rueckgabe_server.sql:639",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "material.rueckgabeGlocke",
+     "titel_de": "Glocke Material-Rückgabe fällig",
+     "beleg": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:468",
+     "schreibt": "notifications (material_rueckgabe_faellig; ma:<id> ohne Konto → dispo:verwaltung)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:510",
+     "schirm": null,
+     "stufen": {
+      "1": "Glocken an Träger und dispo:material (schweigt bei Ruhe), Garde 1064, Rückzug",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:468",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:432"
+     },
+     "schutz": "D5.schutz.keineAuferstehung1064"
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:499"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.unterkunft.fristenGlocken",
+   "titel_de": "Unterkunft: Zahlung fällig/überfällig, Vertragsablauf, Kündigungsfrist",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "uk_fristen_soll liefert fällige Fristen",
+    "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:124"
+   },
+   "erkennung": {
+    "heute": "Cron unterkunft-fristen-glocken (nicht in diesem Lot) → uk_fristen_glocken supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:102",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "unterkunft.fristGlocke",
+     "titel_de": "Glocke uk-zahlung/uk-vertrag",
+     "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:136",
+     "schreibt": "notifications",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:176",
+     "schirm": null,
+     "stufen": {
+      "1": "Upsert je Empfänger, MA-Absender bleibt, Garde 1064, Rückzug",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:136",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:115"
+     },
+     "schutz": "D5.schutz.maAbsenderBleibt"
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:162"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "unterkunft"
+   ]
+  },
+  {
+   "id": "D5.kraftstoff.schaetzAlarm",
+   "titel_de": "Kraftstoff über Schätzung — Glocke einmal je Überschreitung",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Edge ks-schaetz-waechter liefert lot/jeWoche",
+    "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:209"
+   },
+   "erkennung": {
+    "heute": "ks_schaetz_glocken_fuehren supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:178",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "Aufruf durch Edge ks-schaetz-waechter (p jsonb)",
+    "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:178"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "kraftstoff.schaetzGlocke",
+     "titel_de": "Glocke kraftstoff_ueber_schaetzung",
+     "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:231",
+     "schreibt": "notifications",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:276",
+     "schirm": null,
+     "stufen": {
+      "1": "einmal je Überschreitung, Rückzug je Woche",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:231",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:205"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:262"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "tank_kontrolle"
+   ]
+  },
+  {
+   "id": "D5.kraftstoff.lexofficeTankbeleg",
+   "titel_de": "Tankbeleg an lexoffice — Tick alle 5 Minuten",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Einträge in der lexoffice-Warteschlange fällig",
+    "beleg": "supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:20"
+   },
+   "erkennung": {
+    "heute": "Cron kraftstoff-lexoffice */5 supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:20",
+    "fehlt_de": "Körper kraftstoff_ladeoffice_ticken in 20261201005100 (nicht gelesen)"
+   },
+   "signal": {
+    "name": "keins (Cron-Abfrage)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "kraftstoff.lexofficeTicken",
+     "titel_de": "Edge-Aufruf zur Übertragung",
+     "beleg": "supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:21",
+     "schreibt": "laut Kopf pg_net-Aufruf (Körper nicht in diesem Lot)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:20",
+     "schirm": null,
+     "stufen": {
+      "1": "nur Job-Plan; Schalter kraftstoff:lexoffice_1201 im Körper",
+      "2": "Regler ohne Wirkung: kein Vorschlag — der Server-Lauf liest keine Autonomie-Stufe, er läutet immer gleich (nur Schalter an/aus).",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja — die Glocke ist das einzige Ergebnis; die Fachhandlung bleibt beim Menschen.",
+      "4": "Regler ohne Wirkung: der Server handelt nie selbst in der Sache (kein Ersatz, kein Abschluss), nur Glocke und Rückzug.",
+      "5": "Regler ohne Wirkung: Stufen und Fristen sind im Code fest (kein Lernen, keine Anpassung)."
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:21",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:4"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Rückzug der Glocke (zurueckgezogen_am)",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "tankbeleg"
+   ]
+  },
+  {
+   "id": "D5.netz.motorTick",
+   "titel_de": "Netz-Motor: Abläufe beobachten, starten, weitergeben, erinnern, schließen (Kettenmotor)",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Dossier-Schritt offen, Vorschlag (tagesbericht_netz_vorschlaege) mit tun='starten', Glocken-Signal oder Frist überschritten",
+    "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:471"
+   },
+   "erkennung": {
+    "heute": "netz_motor_ticken supabase/migrations/20261202000400_netz_perf_lauf.sql:322 (Cron */15 laut Kommentar, nicht in diesem Lot)",
+    "fehlt_de": "Cron netz-perf-weiter nur im Kommentar vorgeschlagen supabase/migrations/20261202000400_netz_perf_lauf.sql:48"
+   },
+   "signal": {
+    "name": "netz_motor_fakt_da(quelle, anlass, lage)",
+    "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:636"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "netz.starten",
+     "titel_de": "Ablauf aus Vorschlag starten (Schritt 1 öffnen, Träger läuten)",
+     "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:654",
+     "schreibt": "netz_motor_aktionen, netz_motor_vorgaenge, notifications (netz_motor_glocke)",
+     "profil": "system",
+     "auch": [
+      "Leitung (Entscheidung über vorgeschlagene Aktion)"
+     ],
+     "rechtZeile": "supabase/migrations/20261202000400_netz_perf_lauf.sql:320",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: netz-Stufe 0 → keine Aktion; nur Beobachtung ⓑ, keine Information an Personen",
+      "2": "netz-Stufe 1: Aktion 'vorgeschlagen', wartet auf die Leitung (starten wird erst ab Stufe ≥2 angelegt — bei Stufe 1 entsteht für starten gar nichts)",
+      "3": "Ausführung nach Entscheidung der Leitung über netz_motor_ausfuehren(p_wer≠motor)",
+      "4": "netz-Stufe 2: 'wartet' mit Einspruchsfrist einspruch_stunden (24 h), dann Motor; Stufe 3: sofort",
+      "5": "Regler ohne Wirkung: kein Lernen, Stufe ≥3 wie 3"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "supabase/migrations/20261202000400_netz_perf_lauf.sql:648",
+      "3": "supabase/migrations/20261202000400_netz_perf_lauf.sql:199",
+      "4": "supabase/migrations/20261202000400_netz_perf_lauf.sql:152",
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "schritt",
+      "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:140"
+     },
+     "schutz": "D5.schutz.netzPaie"
+    },
+    {
+     "nr": 2,
+     "geste": "netz.schliessen",
+     "titel_de": "verfolgten Schritt schließen bei erledigt/fakt_da/abgebrochen/signal_weg",
+     "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:587",
+     "schreibt": "netz_motor_aktionen, netz_motor_vorgaenge.stand",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261202000400_netz_perf_lauf.sql:320",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: Stufe 0 → nichts",
+      "2": "Stufe 1: Schließung vorgeschlagen, Leitung entscheidet (Einspruch/Ablehnung stoppt bis neuer Fakt)",
+      "3": "nach Ja der Leitung netz_motor_ausfuehren schließt",
+      "4": "Stufe 2/3: Motor schließt nach Frist bzw. sofort",
+      "5": "Regler ohne Wirkung"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "supabase/migrations/20261202000400_netz_perf_lauf.sql:587",
+      "3": "supabase/migrations/20261202000400_netz_perf_lauf.sql:249",
+      "4": "supabase/migrations/20261202000400_netz_perf_lauf.sql:793",
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "schritt",
+      "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:140"
+     },
+     "schutz": "D5.schutz.netzTestmodus"
+    },
+    {
+     "nr": 3,
+     "geste": "netz.weitergeben",
+     "titel_de": "Relais: nächsten Schritt öffnen und Träger läuten",
+     "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:256",
+     "schreibt": "netz_motor_aktionen (weitergeben), netz_motor_vorgaenge, notifications",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261202000400_netz_perf_lauf.sql:320",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: Stufe 0 → kein Relais",
+      "2": "Stufe 1: Relais vorgeschlagen",
+      "3": "nach Ja ausgeführt",
+      "4": "Stufe 2/3: Motor öffnet Schritt nr+1 und läutet",
+      "5": "Regler ohne Wirkung"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "supabase/migrations/20261202000400_netz_perf_lauf.sql:256",
+      "3": "supabase/migrations/20261202000400_netz_perf_lauf.sql:278",
+      "4": "supabase/migrations/20261202000400_netz_perf_lauf.sql:793",
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "schritt",
+      "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:140"
+     },
+     "schutz": "D5.schutz.netzPaie"
+    },
+    {
+     "nr": 4,
+     "geste": "netz.erinnern",
+     "titel_de": "Eskalationsleiter (Träger, Vertretung, Leitung, GF)",
+     "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:732",
+     "schreibt": "netz_motor_aktionen (erinnern, palier), notifications",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261202000400_netz_perf_lauf.sql:320",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: Stufe 0 → keine Erinnerung",
+      "2": "Stufe 1: Erinnerung vorgeschlagen, blockiert die Leiter",
+      "3": "nach Ja ausgeführt",
+      "4": "Stufe 2/3: Motor läutet je Palier, gedeckelt (Aktionen/Glocken je Lauf, 3 je Empfänger und Tag)",
+      "5": "Regler ohne Wirkung"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "supabase/migrations/20261202000400_netz_perf_lauf.sql:732",
+      "3": "supabase/migrations/20261202000400_netz_perf_lauf.sql:284",
+      "4": "supabase/migrations/20261202000400_netz_perf_lauf.sql:793",
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "schritt",
+      "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:721"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "netz_motor_uhr.letzte_zaehler",
+    "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:827"
+   },
+   "weiter": [
+    "D5.netz.motorTick (Relais weitergeben auf nr+1)"
+   ],
+   "weiter_soll": [
+    {
+     "nach": "Server-Ticker dieses Lots (L1, L2, L3, TÜV, Führerschein, PSA, AU)",
+     "anschluss_de": "ihre Glocken als Signal 'glocke:<typ>' in tagesbericht_netz_vorschlaege einspeisen, damit der Motor die Folge-Abläufe startet"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "eigen",
+    "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:226"
+   },
+   "katalog_alt": []
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "D5.row.bestaetigungFristSpalten",
+   "art": "nie_gelesen",
+   "regler": "zuweisungen.deadline_bestaetigung_h / erinnerung_stufen_intervall_h",
+   "beleg": "supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql:185",
+   "anschluss_de": "Stufen J+1/J+3 sind fest im Code; Spalten oder eine Konfig-Taste lesen statt Konstanten"
+  },
+  {
+   "id": "D5.row.serverTickerOhneStufe.bestaetigung",
+   "art": "server_ignoriert",
+   "regler": "Autonomie-Stufe (Regler/autopilot_stufen_lesen)",
+   "beleg": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:114",
+   "anschluss_de": "bestaetigung_erinnern liest nur Notschalter; Stufe des Ablaufs lesen (1 = Glocke, 2+ = Vorschlag Ersatz o. ä.)"
+  },
+  {
+   "id": "D5.row.serverTickerOhneStufe.l1",
+   "art": "server_ignoriert",
+   "regler": "Autonomie-Stufe",
+   "beleg": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:129",
+   "anschluss_de": "l1_abgelehnt_ohne_ersatz_ticken: Stufe lesen, ab 2 Ersatzkandidaten vorschlagen"
+  },
+  {
+   "id": "D5.row.serverTickerOhneStufe.l2",
+   "art": "server_ignoriert",
+   "regler": "Autonomie-Stufe",
+   "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:286",
+   "anschluss_de": "l2_fristen_glocken_ticken: nur read_from an/aus; Stufe je Familie lesen"
+  },
+  {
+   "id": "D5.row.serverTickerOhneStufe.l3",
+   "art": "server_ignoriert",
+   "regler": "Autonomie-Stufe",
+   "beleg": "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:162",
+   "anschluss_de": "l3_klaerung_fristen_ticken: Stufe lesen"
+  },
+  {
+   "id": "D5.row.serverTickerOhneStufe.fuhrpark",
+   "art": "server_ignoriert",
+   "regler": "Autonomie-Stufe",
+   "beleg": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:225",
+   "anschluss_de": "fuhrpark_glocken_ticken/fuhrpark_fristen_ticken: nur waechter_uhr.aktiv; Stufe lesen (z. B. Werkstatttermin vorschlagen)"
+  },
+  {
+   "id": "D5.row.serverTickerOhneStufe.planungsfall",
+   "art": "server_ignoriert",
+   "regler": "Autonomie-Stufe",
+   "beleg": "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:60",
+   "anschluss_de": "planungsfall_offen_erinnern: Stufe lesen"
+  },
+  {
+   "id": "D5.row.serverTickerOhneStufe.tagesbericht",
+   "art": "server_ignoriert",
+   "regler": "Autonomie-Stufe",
+   "beleg": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:65",
+   "anschluss_de": "tagesbericht_auto_erinnerung_1128: Stufe lesen"
+  },
+  {
+   "id": "D5.row.dokumentePlanbarOhneStufe",
+   "art": "server_ignoriert",
+   "regler": "Autonomie-Stufe",
+   "beleg": "supabase/migrations/20261130030000_perf_timeouts.sql:123",
+   "anschluss_de": "mitarbeiter_planbar_setzen wirkt immer (Stufe 4 fest); Stufe 1–3 sollte nur melden/vorschlagen"
+  },
+  {
+   "id": "D5.row.smartJaOhneAusfuehrung",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "smart_vorbereitung_antworten (Ja)",
+   "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:311",
+   "anschluss_de": "stand='ja' löst serverseitig nichts aus; Ausführung oder Signal anschließen"
+  },
+  {
+   "id": "D5.row.netzStufe5",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "netzSteuerung Stufe >3 / STUFEN 5 Lernt selbst",
+   "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:152",
+   "anschluss_de": "netz_motor_aktion_anlegen unterscheidet nur 0/1/2/≥3; Stufe 5 hat kein eigenes Verhalten"
+  },
+  {
+   "id": "D5.row.netzPerfWeiterCron",
+   "art": "nie_gelesen",
+   "regler": "read_from netz:perf_1202 (Fortsetzung jede Minute)",
+   "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:48",
+   "anschluss_de": "Cron netz-perf-weiter ist nur im Kommentar; ohne ihn wartet ein Teil-Lauf bis zum nächsten netz_motor_ticken"
+  }
+ ],
+ "schutz": [
+  {
+   "id": "D5.schutz.netzPaie",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:181",
+   "text_de": "Ein Schritt mit netz_motor_schutz='paie' wird nicht einmal verfolgt (kein Vorgang, keine Geste)",
+   "als_regler_de": "Schutz-Taste 'Lohn' je Schritt, Default 0 (heute), höchstens 1 (Informieren)"
+  },
+  {
+   "id": "D5.schutz.netzTestmodus",
+   "art": "test_0",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:223",
+   "text_de": "Im Testmodus führt netz_motor_ausfuehren nichts aus, Aktionen werden nur simuliert",
+   "als_regler_de": "Netz-Modus test/echt als globaler Regler (heute Schalter netz_motor_testmodus)"
+  },
+  {
+   "id": "D5.schutz.nachtsperre",
+   "art": "garde_zeit",
+   "deckel": 1,
+   "beleg": "supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql:140",
+   "text_de": "Bestätigungs-Erinnerungen nur 07–21 Uhr Berlin (ebenso EP, Planungsfall, L1 07–20, L2/L3 07–19)",
+   "als_regler_de": "Ruhezeiten als Regler (Default 07–21)"
+  },
+  {
+   "id": "D5.schutz.planenNurDispo",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:61",
+   "text_de": "Nur aktive Dispo-Konten ohne Testkonto dürfen eine Glocke zeitlich planen",
+   "als_regler_de": "Rolle, die planen darf, als Rechte-Eintrag"
+  },
+  {
+   "id": "D5.schutz.austrittNurMitarbeiter",
+   "art": "garde_1",
+   "deckel": 4,
+   "beleg": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:213",
+   "text_de": "Austritt deaktiviert nur Konten role='mitarbeiter', nie Dispo/GF",
+   "als_regler_de": "Rollenliste der automatisch deaktivierbaren Konten (Default nur mitarbeiter)"
+  },
+  {
+   "id": "D5.schutz.maAbsenderBleibt",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:64",
+   "text_de": "Eine Glocke mit MA-Absender wird vom Server weder überschrieben noch zurückgezogen (E1)",
+   "als_regler_de": "fest lassen"
+  },
+  {
+   "id": "D5.schutz.keineAuferstehung1064",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:90",
+   "text_de": "Zurückgezogene Glocke mit gleichem Inhalt lebt nicht wieder auf (glocke:keine_auferstehung_1064 + meneurs_1130), außer neues Senden",
+   "als_regler_de": "heute Schalterpaar; als Regler 'Wiederholung erlaubt ja/nein' je Familie"
+  },
+  {
+   "id": "D5.schutz.kautionNurMieteGeld",
+   "art": "garde_recht",
+   "deckel": 1,
+   "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:327",
+   "text_de": "Kaution-Glocke nur an Konten mit Recht material.miete_geld",
+   "als_regler_de": "Recht im Rechte-Editor (Default heute)"
+  },
+  {
+   "id": "D5.schutz.auslagernNurMitSchaltern",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:132",
+   "text_de": "Auslagern der KV-Journal-Werte verweigert ohne verlauf:archiv_tabelle='an' und stilles KV-Journal",
+   "als_regler_de": "bleibt manueller Geste der Koordination"
+  },
+  {
+   "id": "D5.schutz.archivKeinDelete",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:54",
+   "text_de": "DELETE auf archiv.eventlog_kv_tage per Trigger verboten",
+   "als_regler_de": "fest"
+  },
+  {
+   "id": "D5.schutz.aufbewahrungEntscheidungHand",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:61",
+   "text_de": "entscheidung im Aufbewahrungsregister wird nie vom Inventar gesetzt",
+   "als_regler_de": "fest (menschliche Entscheidung)"
+  },
+  {
+   "id": "D5.schutz.psaSigniertKeinStorno",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:94",
+   "text_de": "Unterschriebene PSA-Ausgabe kann nicht storniert werden; stornierte nicht mehr unterschrieben",
+   "als_regler_de": "fest"
+  },
+  {
+   "id": "D5.schutz.dauerauftragNurVorbereiten",
+   "art": "garde_2",
+   "deckel": 2,
+   "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:261",
+   "text_de": "Dauerauftrag wird serverseitig nur vorbereitet (wartet_auf_ja), nie ausgeführt",
+   "als_regler_de": "Stufe des Dauerauftrags als Regler, Default 2 (heute)"
+  },
+  {
+   "id": "D5.schutz.tagesberichtNurDaten",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:155",
+   "text_de": "Tagesbericht-Erinnerung nur an schreibende Dispo-Konten (nie GF), Text nur Daten, nie Status/Gesundheit",
+   "als_regler_de": "fest"
+  }
+ ],
+ "lohn_einstiege": [
+  {
+   "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:181",
+   "text_de": "netz_motor_schutz(...)='paie' schließt Lohn-Schritte vom Netz-Motor aus",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:186",
+   "text_de": "tagesbericht_vorrat_ist_lohn(typ) prüft Lohn-Familien (Ausschluss aus der Ruhe-Regel)",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:405",
+   "text_de": "tagesbericht_vorrat_ist_lohn(typ) im Material-Ruhe-Calcul",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:131",
+   "text_de": "_au_fehlt_soll liefert die AU-fehlt-Empfänger; laut Funktionskommentar Eskalation an Verwaltung und Lohn",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:217",
+   "text_de": "Cron au-fehlt-server (Krankmeldung/AU, Nähe zur Lohnabrechnung)",
+   "marke": "Lohn — D-LOHN"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "wochenplan_bestaetigung",
+   "urteil": "ersetzt",
+   "durch": "D5.bestaetigung.wochenplanBestaetigungErinnern",
+   "beleg": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:192"
+  },
+  {
+   "id": "fuehrerschein_kontrolle",
+   "urteil": "ersetzt",
+   "durch": "D5.fuhrpark.fuehrerscheinFrist",
+   "beleg": "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:156"
+  },
+  {
+   "id": "nachweis_ablauf",
+   "urteil": "ersetzt",
+   "durch": "D5.dokumente.ablaufPruefen",
+   "beleg": "supabase/migrations/20261130030000_perf_timeouts.sql:98"
+  },
+  {
+   "id": "mietmaterial",
+   "urteil": "ersetzt",
+   "durch": "D5.material.mieteFristen",
+   "beleg": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:332"
+  },
+  {
+   "id": "austritt",
+   "urteil": "ersetzt",
+   "durch": "D5.zugaenge.austrittKontoDeaktivieren",
+   "beleg": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:218"
+  },
+  {
+   "id": "abwesenheit_ersatz",
+   "urteil": "ersetzt",
+   "durch": "D5.plan.abgelehntOhneErsatz",
+   "beleg": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:151"
+  },
+  {
+   "id": "fahrzeug",
+   "urteil": "ersetzt",
+   "durch": "D5.fuhrpark.tuevFrist",
+   "beleg": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:246"
+  },
+  {
+   "id": "unterkunft",
+   "urteil": "ersetzt",
+   "durch": "D5.unterkunft.fristenGlocken",
+   "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:136"
+  },
+  {
+   "id": "tank_kontrolle",
+   "urteil": "ersetzt",
+   "durch": "D5.kraftstoff.schaetzAlarm",
+   "beleg": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:231"
+  },
+  {
+   "id": "tankbeleg",
+   "urteil": "ersetzt",
+   "durch": "D5.kraftstoff.lexofficeTankbeleg",
+   "beleg": "supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:20"
+  },
+  {
+   "id": "ln_anforderung",
+   "urteil": "ersetzt",
+   "durch": "D5.ln.klaerungFrist",
+   "beleg": "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181"
+  },
+  {
+   "id": "unterweisung_schulung",
+   "urteil": "ersetzt",
+   "durch": "D5.notify.autoTaeglich",
+   "beleg": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:55"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "psa.ausgabeStornieren",
+   "beleg": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:98",
+   "schreibt": "psa_ausgaben.storniert_am/von/grund",
+   "profil": "authenticated mit psa.write",
+   "rechtZeile": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:80"
+  },
+  {
+   "id": "assistent.dauerauftragSetzen",
+   "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:224",
+   "schreibt": "smart_dauerauftraege",
+   "profil": "authenticated (eigenes aktives Konto)",
+   "rechtZeile": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:232"
+  },
+  {
+   "id": "assistent.vorbereitungAntworten",
+   "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:311",
+   "schreibt": "smart_vorbereitungen.stand",
+   "profil": "authenticated (eigenes aktives Konto)",
+   "rechtZeile": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:323"
+  },
+  {
+   "id": "assistent.vorbereiten",
+   "beleg": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:261",
+   "schreibt": "smart_vorbereitungen",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:273"
+  },
+  {
+   "id": "netz.ausfuehren",
+   "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:199",
+   "schreibt": "netz_motor_aktionen, netz_motor_vorgaenge, notifications",
+   "profil": "system (service_role); Leitung über andere RPC",
+   "rechtZeile": "supabase/migrations/20261202000400_netz_perf_lauf.sql:320"
+  },
+  {
+   "id": "netz.aktionAnlegen",
+   "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:146",
+   "schreibt": "netz_motor_aktionen",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261202000400_netz_perf_lauf.sql:160"
+  },
+  {
+   "id": "netz.vorgangOeffnen",
+   "beleg": "supabase/migrations/20261202000400_netz_perf_lauf.sql:183",
+   "schreibt": "netz_motor_vorgaenge",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261202000400_netz_perf_lauf.sql:197"
+  },
+  {
+   "id": "verlauf.auslagern",
+   "beleg": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:140",
+   "schreibt": "app_state",
+   "profil": "service_role",
+   "rechtZeile": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:159"
+  },
+  {
+   "id": "verlauf.archivieren",
+   "beleg": "supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:76",
+   "schreibt": "archiv.eventlog_kv_tage",
+   "profil": "service_role / Cron",
+   "rechtZeile": "supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:99"
+  },
+  {
+   "id": "hygiene.inventarisieren",
+   "beleg": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:99",
+   "schreibt": "archiv.aufbewahrung_register",
+   "profil": "service_role / Cron",
+   "rechtZeile": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:168"
+  },
+  {
+   "id": "push.geplantUpsert",
+   "beleg": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:112",
+   "schreibt": "notifications.sichtbar_ab",
+   "profil": "service_role (Edge notify)",
+   "rechtZeile": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:123"
+  },
+  {
+   "id": "zugaenge.profilDeaktivieren",
+   "beleg": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:218",
+   "schreibt": "profiles.aktiv",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:235"
+  },
+  {
+   "id": "aufbewahrung.purgen",
+   "beleg": "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:157",
+   "schreibt": "event_log, notifications, Sicherungen (DELETE/DROP), audit_kette",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:234"
+  },
+  {
+   "id": "dokumente.planbarSetzen",
+   "beleg": "supabase/migrations/20261130030000_perf_timeouts.sql:123",
+   "schreibt": "mitarbeiter (planbar)",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261130030000_perf_timeouts.sql:134"
+  },
+  {
+   "id": "glocke.e6Setzen",
+   "beleg": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:68",
+   "schreibt": "notifications",
+   "profil": "system",
+   "rechtZeile": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:99"
+  }
+ ],
+ "zweifel": [
+  "Der Netz-Motor (netz_motor_ticken) führt die Modell-Abläufe aus tagesbericht_ablaeufe generisch aus; ob das genau die 53 Modelle von katalogModelle-1204.gen.json sind, ist in diesem Lot nicht belegt — daher keine katalog_alt-Zuordnung für D5.netz.motorTick.",
+  "Die katalog_alt-Urteile 'ersetzt' betreffen jeweils nur den Erinnerungs-/Erkennungsteil der Modelle; die übrigen Modellschritte (z. B. Austritt 8 Schritte) liegen nicht in diesen Server-Tickern.",
+  "Die Abbildung netz-Stufe → STUFEN ist abgeleitet: 0 = nichts, 1 = Vorschlag (Ausführung erst nach Entscheidung der Leitung), 2 = Einspruchsfrist, ≥3 = sofort; die Netz-'Ausführung' ist immer nur Glocke + Verfolgung, nie die Fachhandlung.",
+  "Crons für s2-aufbewahrung, netz_motor_ticken und unterkunft-fristen-glocken sowie die Körper von team_anforderung_auto_erinnern, au_fehlt_server_ticken-Soll (_au_fehlt_soll) und kraftstoff_lexoffice_ticken liegen in anderen Migrationen und wurden hier nicht gelesen.",
+  "Kein einziger Server-Ticker dieses Lots liest die Autonomie-Regler (Regler, autopilot_stufen_lesen, zwilling_autonomie_setzen); nur read_from-Schalter an/aus und waechter_uhr.aktiv/uebernommen (Familien-Übergabe Browser/Server).",
+  "Gemeinsame Sammeldatei im Scratchpad wurde von einem anderen Lot überschrieben; die Registerdatei lot-11 enthielt zeitweise einen fremden Eintrag (src/modules/diagnose/sammler.js), der durch eigene Neuschreibung entfernt wurde."
+ ]
+}

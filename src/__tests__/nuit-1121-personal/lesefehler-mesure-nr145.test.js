@@ -18,10 +18,12 @@
 //  Le VRAI client de l'app (src/supabase.js, postgrest-js réel), un `fetch`
 //  de banc, l'horloge de vitest. Aucun réseau. DONNÉES INVENTÉES.
 // ============================================================
+// MOTIF ALLUMAGE 08.12.2026 (M3) : `netz:lese_reprise_einmal_1123` (A1) est AN en prod — un GET répondu 503/520 ou
+// rejeté par le réseau ne part plus que 2 fois (0 s, +1 s) et rend l'erreur après ~1 s ; ce banc pose la clé AN.
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
 import { Buffer } from "node:buffer";
 
-let SB;
+let SB; let LR;
 let antwort = () => new Response("{}", { status: 200 });
 const aufrufe = [];   // { ms, retry } par appel réseau sur app_state
 let t0 = 0;
@@ -44,9 +46,11 @@ beforeAll(async () => {
   });
   for (const m of ["warn", "log", "info", "error"]) vi.spyOn(console, m).mockImplementation(() => {});
   SB = await import("../../supabase.js");
+  await import("../../data/backendFlag.js");   // il pose SON lecteur de la clé : on pose le nôtre après lui
+  LR = await import("../../data/leseReprise.js");
 }, 60000);
-afterAll(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
-beforeEach(() => { vi.useFakeTimers(); aufrufe.length = 0; t0 = Date.now(); });
+afterAll(() => { LR._leseRepriseFuerBank(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
+beforeEach(() => { LR._leseRepriseFuerBank(); LR.leseRepriseSchalterSetzen((k) => k === LR.LESE_REPRISE_SCHALTER); vi.useFakeTimers(); aufrufe.length = 0; t0 = Date.now(); });
 afterEach(() => { vi.useRealTimers(); });
 
 const lesen = () => SB.supabase.from("app_state").select("value,version,updated_at").eq("key", "state:verwaltung")
@@ -62,21 +66,22 @@ async function messen(bisMs) {
 }
 
 describe("n°145 · MESURE : une lecture de state:verwaltung répondue 503", () => {
-  it("part 4 fois (0 s, +1 s, +2 s, +4 s) et ne rend l'erreur qu'après 7 s", async () => {
+  it("clé AN : part 2 fois (0 s, +1 s) et rend l'erreur après ~1 s (au lieu de 4 fois et 7 s)", async () => {
     antwort = () => new Response(JSON.stringify({ message: "bank: Lesung gefallen" }), { status: 503, headers: { "content-type": "application/json" } });
     const { fertigNach, ergebnis, zwischen } = await messen(9000);
-    expect(aufrufe.map((a) => a.ms), "instants des appels réseau (ms)").toEqual([0, 1000, 3000, 7000]);
-    expect(aufrufe.map((a) => a.retry), "en-tête X-Retry-Count de chaque appel").toEqual([null, "1", "2", "3"]);
-    expect(fertigNach, "ms avant que la lecture rende la main").toBe(7000);
-    expect(zwischen.find((z) => z.ms === 6500).fertig, "à 6,5 s l'appelant n'a encore RIEN appris").toBe(false);
+    expect(aufrufe.map((a) => a.ms), "instants des appels réseau (ms)").toEqual([0, 1000]);
+    expect(aufrufe.map((a) => a.retry), "en-tête X-Retry-Count de chaque appel").toEqual([null, "1"]);
+    expect(fertigNach, "ms avant que la lecture rende la main").toBeGreaterThanOrEqual(1000); expect(fertigNach).toBeLessThanOrEqual(1010);
+    expect(zwischen.find((z) => z.ms === 500).fertig, "à 0,5 s, la reprise attend encore").toBe(false);
+    expect(zwischen.find((z) => z.ms === 1500).fertig, "à 1,5 s, l'appelant sait").toBe(true);
     expect(ergebnis.error, "l'erreur arrive enfin").toBeTruthy();
     expect(ergebnis.status).toBe(503);
   }, 30000);
 
-  it("520 : même rejeu ; 500 : UN appel, l'erreur tout de suite", async () => {
+  it("520 : même reprise unique (2 appels, ~1 s) ; 500 : UN appel, l'erreur tout de suite", async () => {
     antwort = () => new Response("{}", { status: 520, headers: { "content-type": "application/json" } });
     const a = await messen(9000);
-    expect(aufrufe.length).toBe(4); expect(a.fertigNach).toBe(7000);
+    expect(aufrufe.length).toBe(2); expect(a.fertigNach).toBeGreaterThanOrEqual(1000); expect(a.fertigNach).toBeLessThanOrEqual(1010);
     aufrufe.length = 0; t0 = Date.now();
     antwort = () => new Response(JSON.stringify({ message: "bank" }), { status: 500, headers: { "content-type": "application/json" } });
     const b = await messen(1000);
@@ -96,11 +101,11 @@ describe("n°145 · MESURE : une lecture de state:verwaltung répondue 503", () 
     expect(ergebnis.error).toBeNull();
   }, 30000);
 
-  it("rejet du réseau, navigateur « en ligne », aucun interrupteur : 4 appels aussi, 7 s", async () => {
+  it("rejet du réseau, navigateur « en ligne », clé AN : 2 appels aussi, ~1 s", async () => {
     antwort = () => Promise.reject(new TypeError("Failed to fetch"));
     const { fertigNach, ergebnis } = await messen(9000);
-    expect(aufrufe.length).toBe(4);
-    expect(fertigNach).toBe(7000);
+    expect(aufrufe.length).toBe(2);
+    expect(fertigNach).toBeGreaterThanOrEqual(1000); expect(fertigNach).toBeLessThanOrEqual(1010);
     expect(ergebnis.error).toBeTruthy();
   }, 30000);
 });

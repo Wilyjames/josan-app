@@ -1,0 +1,57 @@
+diff --git a/src/modules/v2/ansicht/lage/V2LageVoll.jsx b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+index c4d5b2dfd0..78f7dba856 100644
+--- a/src/modules/v2/ansicht/lage/V2LageVoll.jsx
++++ b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+@@ -53,7 +53,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
+         <div className="v2l-kopf">
+           <div className="v2e-stapel" style={{ gap: ".25rem" }}>
+             <p className="v2e-ueber">{tt("Lage")}</p>
+-            <div className="v2l-meta"><span data-v2l-stand="">{tt("Stand")}: {q.stand}</span><span>{tt("Umfang")}: {umfangTextDazu(umf, baustelle ? `${tt("Baustelle")} ${baustelle}` : tt("Unternehmen"))}</span>{wocheDazu(q.jetzt)}{quellenKopfDazu(q.quellen, { kopie: q.kopie })}</div>{widerspruchBandDazu(q.widerspruch)}
++            <div className="v2l-meta"><span data-v2l-stand="">{tt("Stand")}: {/^\d{4}-\d\d-\d\d$/.test(String(q.stand || "")) ? String(q.stand).split("-").reverse().join(".") : q.stand /* C2 N1 (19.12) : AAAA-MM-JJ → TT.MM.JJJJ */}</span><span>{tt("Umfang")}: {umfangTextDazu(umf, baustelle ? `${tt("Baustelle")} ${baustelle}` : tt("Unternehmen"))}</span>{wocheDazu(q.jetzt)}{quellenKopfDazu(q.quellen, { kopie: q.kopie })}</div>{widerspruchBandDazu(q.widerspruch)}
+           </div>
+           <div className="v2l-seg" role="group" aria-label={tt("Ansicht")}>
+             {MODI.map((m) => <button key={m.key} type="button" aria-pressed={modus === m.key} data-geste="v2l-modus" data-modus={m.key} onClick={() => { setModus(m.key); setWahl(null); }}>{tt(m.text)}</button>)}
+@@ -130,7 +130,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
+         <div className="v2l-leiste" role="list">{leiste.map((h) => (
+           <div key={h.key} role="listitem" data-key={h.key} data-gelesen={h.gelesen ? "ja" : "nein"} title={tt(h.genau)}><span>{tt(h.text)}</span><b>{h.anzahl == null || !lageGelesen ? tt("nicht gelesen") : `${h.anzahl} ${tt(h.anzahl === 1 ? "Einsatz" : "Einsätze")}`}</b></div>))}</div>
+         <details className="v2l-ex" data-v2l-experte=""><summary>{tt("Experte")}</summary>
+-          <dl className="v2l-dl"><dt>{tt("Version")}</dt><dd>{tt(ex.version)}</dd><dt>{tt("Fenster")}</dt><dd>{ex.fenster}</dd><dt>{tt("Stand")}</dt><dd>{ex.stand}</dd></dl>
++          <dl className="v2l-dl"><dt>{tt("Version")}</dt><dd>{tt(ex.version)}</dd><dt>{tt("Fenster")}</dt><dd>{ex.fenster}</dd><dt>{tt("Stand")}</dt><dd>{/^\d{4}-\d\d-\d\d$/.test(String(ex.stand || "")) ? String(ex.stand).split("-").reverse().join(".") : ex.stand /* C2 N1 */}</dd></dl>
+           <p className="v2e-leise">{tt("Angewandte Regeln")}</p><ul>{ex.regeln.map((r) => <li key={r}>{tt(r)}</li>)}</ul>
+           {ex.quellen.length ? <><p className="v2e-leise">{tt("Quellen")}</p><div className="v2e-quellen">{ex.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div></> : null}
+           <p className="v2e-leise">{tt("Objekte der Rechnung")}</p><ul>{ex.objekte.map((o) => <li key={o}>{o}</li>)}</ul>
+diff --git a/src/modules/v2/ansicht/lage/__tests__/lage-stand-datum-1219.test.jsx b/src/modules/v2/ansicht/lage/__tests__/lage-stand-datum-1219.test.jsx
+new file mode 100644
+index 0000000000..a4d64f18b0
+--- /dev/null
++++ b/src/modules/v2/ansicht/lage/__tests__/lage-stand-datum-1219.test.jsx
+@@ -0,0 +1,29 @@
++// C2-RECETTE-N-TETE (I119) · N1 — « Stand: 2026-12-19 » : la Lage V2 affichait `l.kopf.datum` brut (AAAA-MM-JJ) dans
++// l'interface allemande. Maquette : TT.MM.JJJJ. Seule une date AAAA-MM-JJ est convertie ; toute autre valeur (copie
++// « Mo 14.12.2026, 18:00 », absence) passe à l'identique.
++import { describe, it, expect } from "vitest";
++import { createElement as h } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../kopie.js";
++import { LageVollAnsicht } from "../V2LageVoll.jsx";
++
++const stand = (s) => {
++  const html = r(h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: false, jetzt: KOPIE_JETZT, bis: null, stand: s, kopf: null, quellen: {} }, kette: null }));
++  const m = html.match(/<span data-v2l-stand="">([^<]*(?:<!-- -->[^<]*)*)<\/span>/);
++  return m ? m[1].replace(/<!-- -->/g, "") : null;
++};
++
++describe("N1 · Stand der Lage im deutschen Format", () => {
++  it("AAAA-MM-JJ → TT.MM.JJJJ", () => {
++    expect(stand("2026-12-19")).toBe("Stand: 19.12.2026");
++    expect(stand("2027-01-05")).toBe("Stand: 05.01.2027");
++  });
++  it("toute autre valeur passe à l'identique (copie, déjà allemande)", () => {
++    expect(stand(KOPIE_STAND)).toBe(`Stand: ${KOPIE_STAND}`);
++    expect(stand("19.12.2026")).toBe("Stand: 19.12.2026");
++  });
++  it("aucune date AAAA-MM-JJ dans le rendu de la Lage", () => {
++    const html = r(h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: false, jetzt: KOPIE_JETZT, bis: null, stand: "2026-12-19", kopf: null, quellen: {} }, kette: null }));
++    expect(html.replace(/<[^>]+>/g, " ").match(/\b\d{4}-\d\d-\d\d\b/g)).toBe(null);
++  });
++});

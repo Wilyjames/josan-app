@@ -44,7 +44,7 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { unterGeste, dateienGeste } from "./schirmRegeln.js";   // PR-gf-c-05 (rev-koordination 1111) : un geste par élément
 import { isoDay } from "../../lib/dates.js"; import { faktenVerlaufLauf } from "./faktenVerlauf.js";   // GF-21 · K23.7 : le journal des faits, en fichier PUR — rien n'est inséré ici, les numéros de ce fichier sont cités par les registres
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // M3 audit-fix 08.12 (11)
 // 11.11.2026 · R6 — la cloche de la pièce nachgereicht suit le droit
 // `berichte_lesen` ; l'aligner sur la cloche du rapport enlève une cloche à un
 // profil : interrupteur, AUS par défaut (docs/schalter/koordination-anhang-glocke-wie-bericht.md).
@@ -95,7 +95,7 @@ import { aufgabeStatusFehler, urteilRolle, anlagenVerbot, erinnerungsId }
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { zielGesendetNotif } from "../notifications/zielAdresseNotif.js";   // HOTFIX Nr. 3 : module propre (ereignisse.js reste à 2081 lignes)
-import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
+import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif, aufgabeEskalationTraeger,   // vague 4 G1 (C43) : le porteur, pour dater la réattribution (uebergabeAm)
   aufgabeGeloeschtNotif,
   // 04.09.2026 - R6 : le porteur apprend que l acceptation est reprise.
   organisationZurueckgezogenNotif,
@@ -114,11 +114,11 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   // retrait sonnent chez le propriétaire du fait. Sans cloche, sa tâche
   // changerait d'état sans un mot, et le Gate Sweep le dit déjà (N1).
   entscheidungVertagtNotif, entscheidungAbgelehntNotif,
-  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js"; import { aufgabeZugewiesenId } from "../notifications/aufgabeZugewiesenId.js";
+  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js"; import { aufgabeZugewiesenId } from "../notifications/aufgabeZugewiesenId.js"; import { glockeErledigtRaeumtAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */ import { neueGlocke, mitGlockeFehler } from "./glockeVerdikt.js";   /* AUDIT A1 : la cloche tombée se dit */
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
-async function melde(payload) {
-  try { if (payload) await notificationsRepository.sende(payload); } catch { /* notif indisponible */ }
+async function melde(payload, glocke) {   // AUDIT A1 : rend false et le dit (console.warn) ; `glocke` (neueGlocke) garde le verdict du geste
+  try { if (payload) await notificationsRepository.sende(payload); return true; } catch (e) { console.warn("[koordination] Benachrichtigung nicht zugestellt", e); if (glocke) glocke.ok = false; return false; }
 }
 
 /** Retrait best-effort d'une cloche devenue fausse (§11.1 : « retirer la
@@ -239,7 +239,10 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
       // 01.10.2026 · S4 — les reports et les refus motivés voyagent avec le
       // reste. Sans eux, le Kompass redemanderait chaque matin ce qu'on a
       // accepté de repousser hier, et le refus d'avant-hier serait muet.
-      entscheidungAufschuebe: S.entscheidungAufschuebe };
+      entscheidungAufschuebe: S.entscheidungAufschuebe,
+      // M3 audit-fix 08.12 (11) : `sGet` ne lève jamais — une lecture tombée rend le repli (aucune tâche). Le dire : « nicht
+      // gelesen » n'est pas « keine Aufgabe ».
+      leseFehler: !!leseFehlerFuer(KOORD_KEY) };
   },
 
   // ---------- TODOS ----------
@@ -388,7 +391,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
       && S.todos.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
     const neu = alt
-      ? { ...alt, ...felder, ...(alt.status !== felder.status ? { statusVerlauf: [...(alt.statusVerlauf || []), { von: alt.status || "offen", nach: felder.status, wer: (verlaufAkteur() && verlaufAkteur().name) || null, rolle: (verlaufAkteur() && verlaufAkteur().drole) || null, ts: jetzt() }] } : {}), updatedAt: jetzt() }   // H2 (rev-koordination 1111) : un statut changé ici laisse aussi sa ligne au Verlauf
+      ? { ...alt, ...felder, ...(alt.status !== felder.status ? { statusVerlauf: [...(alt.statusVerlauf || []), { von: alt.status || "offen", nach: felder.status, wer: (verlaufAkteur() && verlaufAkteur().name) || null, rolle: (verlaufAkteur() && verlaufAkteur().drole) || null, ts: jetzt() }] } : {}), ...(aufgabeEskalationTraeger(alt) !== aufgabeEskalationTraeger({ ...alt, ...felder }) ? { uebergabeAm: jetzt() } : {}), updatedAt: jetzt() }   // H2 (rev-koordination 1111) : un statut changé ici laisse aussi sa ligne au Verlauf   // vague 4 G1 (C43, 20261130196100) : le porteur change → uebergabeAm, départ du délai d'escalade sous koordination:eskalation_ab_uebergabe_1130
       : { id: t.id || uid(), ...felder, clientRequestId,
           erledigtAm: null, createdAt: jetzt(), updatedAt: jetzt() };
     await sSet(KOORD_KEY, {
@@ -414,10 +417,10 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
         ...(alt && alt.status !== neu.status ? { statusVorher: alt.status || null } : {}) } });
     // Wortlaut 18.07 : une NOUVELLE tâche assignée à une Abteilung → ce profil
     // reçoit la notification (organiser + tenir la Frist).
-    if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
+    const glocke = neueGlocke(); if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
       await melde(aufgabeZugewiesenNotif(neu.besitzerRolle,
-        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }));   if (alt && neu.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && neu.quelle === "zugewiesen" && !["erledigt", "geprueft"].includes(neu.status)) { await melde(aufgabeZugewiesenNotif(neu.besitzerRolle, { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id })); await ziehZurueck(aufgabeZugewiesenId(neu.id, alt.besitzerRolle)); }   // 06.11.2026 · notif-bout-en-bout A7 (Wortlaut 12) : une tâche RÉATTRIBUÉE à une autre Abteilung la prévient (s'organiser, tenir la Frist) et l'ancienne perd la cloche qui ne la vise plus ; une tâche close ne réclame plus d'organisation. Sur UNE ligne : les citations de lignes de ce fichier (kontrollen.mjs) ne bougent pas.
-    return neu;
+        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }), glocke);   if (alt && neu.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && neu.quelle === "zugewiesen" && !["erledigt", "geprueft"].includes(neu.status)) { await melde(aufgabeZugewiesenNotif(neu.besitzerRolle, { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }), glocke); await ziehZurueck(aufgabeZugewiesenId(neu.id, alt.besitzerRolle)); }   // 06.11.2026 · notif-bout-en-bout A7 (Wortlaut 12) : une tâche RÉATTRIBUÉE à une autre Abteilung la prévient (s'organiser, tenir la Frist) et l'ancienne perd la cloche qui ne la vise plus ; une tâche close ne réclame plus d'organisation. Sur UNE ligne : les citations de lignes de ce fichier (kontrollen.mjs) ne bougent pas.
+    return mitGlockeFehler(neu, glocke);   // AUDIT A1 : `glockeFehler: true` (non énumérable) si l'Abteilung n'a pas été prévenue
   },
 
   /** Changement de statut — Bloc 26 : les sept statuts de la mission, un
@@ -572,30 +575,30 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
     //  Une tâche sans poseur (`selbst`, `auto_vorschlag`) ne réveille
     //  personne : on ne diffuse pas.
     // ------------------------------------------------------------
-    const poseur = aufgabePoseur(t);
+    const poseur = aufgabePoseur(t); const glocke = neueGlocke();
     if (status === "erledigt" && poseur)
       await melde(aufgabeRueckmeldungNotif(poseur, { aufgabeId: id, titel: t.titel,
-        rolle: t.besitzerRolle || null, deadline: t.deadline || null }));
+        rolle: t.besitzerRolle || null, deadline: t.deadline || null }), glocke);
     if ((status === "geprueft" || status === "unzureichend") && t.besitzerRolle)
       await melde(aufgabeUrteilNotif(t.besitzerRolle, { aufgabeId: id, titel: t.titel,
-        status, nachbesserung: nb || null, wer: wer || null }));
+        status, nachbesserung: nb || null, wer: wer || null }), glocke);
     // 27.10.2026 · R3.3 — storniert/verworfen rouverte : les anciens
     // responsables et le poseur l'apprennent, une cloche par Vorgang.
     if (wieder && t.status !== "geprueft")
       for (const n of aufgabeWiedergeoeffnetNotifs(t, { nr: wiederoeffnenNr(t),
         grund: wGrund, wer: wer || alsRolle || null, status }))
-        await melde(n);
+        await melde(n, glocke);
     if (wieder && t.status === "geprueft" && t.besitzerRolle)
       await melde(aufgabePruefungAufgehobenNotif(t.besitzerRolle, { aufgabeId: id,
-        titel: t.titel, status, grund: wGrund, wer: wer || alsRolle || null }));
+        titel: t.titel, status, grund: wGrund, wer: wer || alsRolle || null }), glocke);
     if (status !== "erledigt") await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
     // 29.09.2026 — D2 : LE RAPPEL S'ÉTEINT AVEC LE FAIT. Une tâche close
     // garderait sinon sa relance sous les yeux de son porteur jusqu'à la
     // prochaine ouverture, et §11.1 l'interdit : on retire la cloche quand
     // le fait est réglé. Best-effort, comme les deux autres.
     if (["erledigt", "geprueft", "storniert", "verworfen"].includes(status))
-      await ziehZurueck(erinnerungsId(id));
-    return neu;
+      await ziehZurueck(erinnerungsId(id)); if (glockeErledigtRaeumtAn() && ["erledigt", "geprueft", "storniert", "verworfen"].includes(status)) await ziehZurueck(aufgabeZugewiesenId(id, t.besitzerRolle));   // n°1061-a · glocke:erledigt_raeumt_1123 : la cloche « Neue Aufgabe zugewiesen » du porteur s'éteint avec le fait
+    return mitGlockeFehler(neu, glocke);
   },
 
   /** Le porteur propose une organisation (deadline) → retour au demandeur. */
@@ -672,10 +675,10 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
         // sinon deux entrées du Verlauf se contredisent à la lecture.
         ...(status !== t.status ? { statusVorher: t.status || "offen", statusNachher: status } : {}) } });
     // Retour à l'Auftraggeber:in (Teamleiter/GF) : organisation à valider.
-    if (neu.zugewiesenVon)
+    const glocke = neueGlocke(); if (neu.zugewiesenVon)
       await melde(organisationVorgeschlagenNotif(neu.zugewiesenVon,
-        { titel: neu.titel, besitzerRolle: neu.besitzerRolle, organisationDeadline: neu.organisationDeadline }));
-    return neu;
+        { titel: neu.titel, besitzerRolle: neu.besitzerRolle, organisationDeadline: neu.organisationDeadline }), glocke);
+    return mitGlockeFehler(neu, glocke);
   },
 
   // ------------------------------------------------------------
@@ -723,10 +726,10 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
     // Le porteur avait reçu une promesse tenue pour acquise : il apprend
     // qu'elle est reprise, sinon il continue d'organiser contre une Frist qui
     // n'engage plus personne.
-    if (neu.besitzerRolle)
+    const glocke = neueGlocke(); if (neu.besitzerRolle)
       await melde(organisationZurueckgezogenNotif(neu.besitzerRolle,
-        { titel: neu.titel, organisationDeadline: neu.organisationDeadline, grund: clean(grund) }));
-    return neu;
+        { titel: neu.titel, organisationDeadline: neu.organisationDeadline, grund: clean(grund) }), glocke);
+    return mitGlockeFehler(neu, glocke);
   },
 
   // ------------------------------------------------------------
@@ -778,10 +781,10 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
     // « geprüft » (`aufgabeUrteilNotif`, l.330) ; l'Endabnahme levée, cette
     // cloche affirmait une réception qui n'existe plus. MÊME id : l'avis n'est
     // pas doublé, il est REMPLACÉ par son issue, avec le motif du Prüfer.
-    if (t.besitzerRolle)
+    const glocke = neueGlocke(); if (t.besitzerRolle)
       await melde(aufgabePruefungAufgehobenNotif(t.besitzerRolle, { aufgabeId: id,
-        titel: t.titel, status, grund: clean(grund), wer: wer || null }));
-    return neu;
+        titel: t.titel, status, grund: clean(grund), wer: wer || null }), glocke);
+    return mitGlockeFehler(neu, glocke);
   },
 
   /** Le demandeur (Teamleiter/GF) accepte l'organisation proposée. */
@@ -2194,8 +2197,8 @@ async function zielAnAlleSchreiben(S, felder, alt, z) {
   const glocken = plan.angelegt.map((x) => (x.rolle
     ? zielZugewiesenNotif(x.rolle, { zielId: x.id, titel: x.titel, periode: x.periode, datum: x.datum, status: x.status, neu: true })
     : zielGesendetNotif(x.an, { zielId: x.id, titel: x.titel, periode: x.periode, datum: x.datum }))).filter(Boolean);
-  try { if (glocken.length) await notificationsRepository.sendeAlle(glocken); } catch { /* notif indisponible */ }
-  return plan.alle;
+  const glocke = neueGlocke(); try { if (glocken.length) await notificationsRepository.sendeAlle(glocken); } catch (e) { console.warn("[koordination] Benachrichtigung nicht zugestellt", e); glocke.ok = false; }   // AUDIT A1 : la cloche tombée se dit
+  return mitGlockeFehler(plan.alle, glocke);
 }
 
 // ============================================================
@@ -2233,3 +2236,7 @@ async function faktenGesehenLauf({ fakten = [], tag = null } = {}) {
   queryClient.invalidateQueries({ queryKey: ["koordination"] });
   return { neueAufgaben };
 }
+// RACCORD (19.12) · « Heute zuerst » (E-1/E-2) : ce module, chargé au démarrage par la coque et déjà maître de la lecture des Ziele,
+// pose la porte de Tagesbericht (tagesbericht/zieleQuelle.js) ; Tagesbericht ne le nomme jamais (Brandmauer ⑨ de ziele-pglite).
+import { zieleQuellePorteSetzen } from "../tagesbericht/zieleQuelle.js";
+zieleQuellePorteSetzen((drole) => koordinationRepository.uebersicht({ drole }));

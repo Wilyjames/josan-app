@@ -8,7 +8,7 @@
 //  (flip conf2 + persistance du fall + envoi cloche) vit dans le repository
 //  (rueckRepository.abwesenheitAbgleichen). Testable sans React.
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze } from "../../lib/woche.js"; import { N3_SCHALTER, n3An } from "../../lib/business1213.js";   // Z1 N3 (13.12)
 import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
 import { schalterAn } from "../../data/backendFlag.js";   // P3 P48
 import { sKey, schnappschuss } from "./logic.js";
@@ -38,7 +38,7 @@ export function abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, grenze
       if (!tagIso) continue;                                    // jour illisible : on ne touche pas
       if (typeof grenze.geschlossen !== "function" || grenze.geschlossen(tagIso.slice(0, 7))) continue; // mois clos (fail-closed)
     }
-    const id = maId ? maId(e.name) : null;
+    const id = (e.maId != null && String(e.maId).trim()) || (maId ? maId(e.name) : null);   // AUDIT PLANUNG 08.12 (B2) : la maId de la case d'abord, le nom ensuite (nom de cellule ≠ fiche : le conflit se perdait)
     const grund = istAbwesend(e.name, id, tagIso);
     if (!grund) continue;
     out.push({
@@ -76,7 +76,7 @@ export const P48_SCHALTER = "abwesenheit:kollision_zukunft_abgelehnt";
 /** AUS par défaut, et AUS dès que la lecture tombe : jamais de bascule dans le doute. */
 export function zukunftAbgelehntAn() {
   try { return schalterAn(P48_SCHALTER) === true; } catch { return false; }
-}
+} const r4IdAn = () => { try { return schalterAn("concept:v2_signal_zustaende_1218") === true; } catch { return false; } };   // V2-RACCORD R4 (clé écrite en toutes lettres : aucun import de la V2 hors des hôtes nommés, banc zeit)
 
 /** LE STATUT QUE LE CONFLIT ÉCRIT : « abgelehnt » pour un jour STRICTEMENT à venir
  *  (sous la clé), « pendeln » partout ailleurs.
@@ -110,7 +110,7 @@ export const abwesenheitGrundFuer = (k, st = "pendeln") =>
 /** Notification à l'Einsatzleiter (routage strict — SEUL ce profil). */
 export function abwesenheitNotif(k, st = "pendeln") {
   return {
-    an: "dispo:einsatzleiter",
+    an: "dispo:einsatzleiter", ...(r4IdAn() ? { id: `abwesenheit-konflikt:${k.tag}:${k.schichtKey}` } : {}),   // V2-RACCORD R4 (12.2, clé concept:v2_signal_zustaende_1218) : l'identifiant de la Schicht (même forme que la cloche MA, aucun motif) — rattachement au signal V2 ; AUS : la cloche d'hier
     typ: "abwesenheit_konflikt",
     prioritaet: "wichtig",
     titel: "Abwesenheit kollidiert mit Zuweisung",
@@ -128,7 +128,7 @@ export function abwesenheitMaNotif(k) {
     an: "ma:" + k.maId,
     typ: "abwesenheit_konflikt",
     id: `abwesenheit-konflikt-ma:${k.tag}:${k.schichtKey}`,
-    prioritaet: "normal",
+    prioritaet: n3An(N3_SCHALTER.prioritaet) ? "wichtig" : "normal",   // Z1 N3 (13.12) : fix:glocke_prioritaet_zusage_au_1213 — « normal » est rangé « info » (ne compte pas) : le MA risquait de venir quand même
     titel: "Deine Zusage ist aufgehoben",
     text: `${k.baustelle} · ${tagDe(k.tagIso)}: Abwesenheit (${k.grund}) — du musst diese Schicht nicht antreten. Die Einsatzleitung plant neu.`,
     ziel: { view: "plan" },

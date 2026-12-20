@@ -9,7 +9,7 @@ import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIk
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { heuteIso } from "../../../lib/dates.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { heuteIso } from "../../../lib/dates.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
 import { useVerbrauchsWochen, useKraftstoff } from "../hooks.js";
 import { wochenTage, zeileDesMitarbeiters } from "../verbrauchSchaetzung.js"; import { heuteZuerst } from "../meineWocheReihenfolge.js";   // AUD-D11-410 (05.11.2026)
@@ -52,18 +52,18 @@ export function useMeineWoche({ me, name, sd = null }) {
   const weeksQ = useQuery({
     queryKey: ["kraftstoff", "meine-woche", heute],
     queryFn: async () => {
-      const tags = nachKw((await planungRepository.listWeeks()) || []);
+      const tags = nachKw((await planungRepository.listWeeks()) || []); let versucht = 0, gelesenZahl = 0;
       for (const tag of heuteZuerst(tags, heute)) {   // AUD-D11-410 (05.11.2026) : la semaine d'aujourd'hui d'abord (meineWocheReihenfolge.js)
         // BUGS-947 S149-6 (second volet) : une seule semaine illisible
         // (droit, reseau, sidecar casse) rejetait TOUTE la requete, et
         // l ecran disait « Keine Woche im Plan. » — un mensonge. Une
         // semaine qu on ne peut pas lire est sautee, pas fatale.
-        let gelesen;
+        let gelesen; versucht += 1;
         try { gelesen = await planungRepository.readWeek(tag, { basis: false }); }
         catch (e) { console.warn("[kraftstoff] Woche nicht lesbar: " + tag, e); continue; }
-        if (gelesen && wochenTage(gelesen).includes(heute)) return gelesen;
+        gelesenZahl += 1; if (gelesen && wochenTage(gelesen).includes(heute)) return gelesen;
       }
-      return null;
+      if (versucht > gelesenZahl && keinFalschesGruenAn()) throw new Error("Woche nicht lesbar"); return null;   // fix:kein_falsches_gruen_1219 : une semaine sautée, l'absence n'est pas prouvée
     },
   });
   const kraftstoff = useKraftstoff(me);

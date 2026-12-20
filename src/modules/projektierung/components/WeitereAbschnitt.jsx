@@ -9,6 +9,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import { pdfZeigen } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { kmText } from "../schema.js";
 import { seitenVon, weiterePdf } from "../blattWeitere.js";
 import { JaNein, ZahlFeld } from "./felder.jsx";
@@ -52,9 +53,7 @@ export default function WeitereAbschnitt({ modell, plan, optionen, setzen, gespe
     try {
       const pdfLib = await import("pdf-lib");
       const { bytes } = await weiterePdf(pdfLib, seiten, { ...blattAngaben, planKmAbsteigend: optionen.planKmAbsteigend === true });
-      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      window.open(url, "_blank", "noopener");
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      pdfZeigen(bytes, "Weitere-Blaetter.pdf");   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
     } catch { if (toast) toast(tt("Das Blatt konnte nicht erzeugt werden.")); } finally { setLaeuft(false); }
   }
 

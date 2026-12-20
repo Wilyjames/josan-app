@@ -1,0 +1,17 @@
+{
+  "basis": "ecb654f141",
+  "ssr": {
+    "zu": "5321a28333aa8748003297b91c4447a6",
+    "offen": "8a617bc6be985d4f5529e4d2fb4b36c2",
+    "offenSchutz": "383c5de7b3494dfb5fd7fc16e0ec02df",
+    "offenHinweis": "3ff640893944f6fffbeccb30217540b4",
+    "offenLeer": "6761a45140153c8be06170e337dbe490"
+  },
+  "laengen": {
+    "zu": 210,
+    "offen": 2799,
+    "offenSchutz": 3242,
+    "offenHinweis": 2899,
+    "offenLeer": 514
+  }
+}

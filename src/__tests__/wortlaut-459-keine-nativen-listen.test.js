@@ -15,21 +15,19 @@
 //  Une balise neuve qui n'est pas dans la liste fait rougir le banc.
 // ============================================================
 import { describe, expect, it } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // Les seules balises natives permises, avec LEUR RAISON.
-const EXCEPTIONS = {
-  "modules/ln/components/RechnungAbgleich.jsx": { nombre: 1, raison: "optgroup : Vorschlaege passend zur Baustelle, puis Alle Rechnungen" },
-  "modules/material/components/MaterialAktionSheet.jsx": { nombre: 1, raison: "optgroup : eingeplant auf dieser Baustelle, puis Andere (Grund Pflicht)" },
-  "modules/material/components/MaterialVerfolgung.jsx": { nombre: 2, raison: "optgroup : eingeplant auf der Ziel-Baustelle, puis Andere (Grund Pflicht), deux listes" },
-};
+// N2 13.12 : les trois dernières (RechnungAbgleich, MaterialVerfolgung ×2 ; MaterialAktionSheet l était depuis le lot 524)
+// sont converties en JosanWahl, les groupes devenus des en-têtes gesperrt. Le plafond tombe à 0 — il ne se relève jamais.
+const EXCEPTIONS = {};
 // App.jsx est tenu par d'autres fenetres ; sa conversion est l'etape suivante.
 const HORS_PERIMETRE = ["legacy/App.jsx"];
-const PLAFOND = 4; // la somme des exceptions : ne se releve JAMAIS
+const PLAFOND = 0; // la somme des exceptions : ne se releve JAMAIS (4 → 0, N2 13.12)
 
 function lister(dossier) {
   const sortie = [];

@@ -37,6 +37,7 @@ export function nachtragDokument({ projekt, nachtrag, ohneNamen = schalterAn(P16
         { label: tt("Nachtrag"), wert: n.nr || "—" },
         { label: tt("Menge"), wert: `${mengeDe(n.menge)} ${n.einheit || ""}`.trim() },
         { label: tt("Betrag"), wert: exEuro(n.betrag || 0) },
+        ...(n.betragBeantragt != null && +n.betragBeantragt !== +(n.betrag || 0) ? [{ label: tt("Beantragt"), wert: exEuro(n.betragBeantragt) }] : []),   // M10-B3 (04.12) : accord partiel — le montant demandé, à part
       ]),
       tabelleBlock({
         titel: tt("POSITION"),
@@ -74,8 +75,8 @@ export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
     bloecke: [
       kpiBlock([
         { label: tt("Budget"), wert: exEuro(budget.gesamt) },
-        { label: tt("Verbraucht"), wert: exEuro(budget.verbraucht) },
-        { label: tt("Rest"), wert: exEuro(budget.rest) },
+        { label: tt("Verbraucht"), wert: budget.ohnePreis ? "—" : exEuro(budget.verbraucht) },   // M10-B3 (04.12) : sans prix, le PDF se tait comme l'écran (AUD-D14-002)
+        { label: tt("Rest"), wert: budget.ohnePreis ? "—" : exEuro(budget.rest) },
         { label: tt("Schichten"), wert: String((ist && ist.schichten) || 0) },
         { label: tt("Stunden"), wert: exZahl((ist && ist.gesamtStunden) || 0, 2) },
       ]),
@@ -87,6 +88,7 @@ export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
         summe: [tt("Summe"), (ist && ist.schichten) || 0,
           exZahl((ist && ist.gesamtStunden) || 0, 2), exEuro((ist && ist.verbraucht) || 0)],
       }),
+      ...(budget && budget.ohnePreis ? [textBlock(tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar"), "hinweis")] : []),
       ...(ist && ist.korrigiert ? [textBlock(tt("Das Ist wurde von Hand korrigiert — Summe und Budget folgen der Korrektur; die Zeilen zeigen den Plan."), "hinweis")] : []),   // m1/ba-04 (revue F7) : la phrase de l'écran — sans elle, Summe ≠ lignes sans explication
     ],
   });

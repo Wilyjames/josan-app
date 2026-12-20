@@ -67,7 +67,7 @@ export function statusInfo(status) {
 //  pas selon le fuseau de celui qui regarde l ecran.
 // ------------------------------------------------------------
 /** L ecart en JOURS DE BERLIN entre `now` et `wert`. `null` si illisible. */
-function tageBisBerlin(wert, now) {
+export function tageBisBerlin(wert, now) {   // M40-T6AB (04.12) lot T6a-bis : exporté, lu par tuevGlocke.js sous les seuils réglés (le MÊME jour) (hier : interne)
   const a = berlinTag(now);
   const b = berlinTag(wert);
   if (!a || !b) return null;

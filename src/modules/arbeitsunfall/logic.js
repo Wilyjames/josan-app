@@ -11,6 +11,7 @@
 // ============================================================
 import { berlinTag, berlinUhr } from "../antraege/logic.js";
 import { anzeigeTag } from "../../lib/dates.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 
 /** « 12.11.2026 07:40 », heure de Berlin. */
 export const wannText = (iso) => { const t = iso ? berlinTag(iso) : null; return t ? `${anzeigeTag(t)} ${berlinUhr(iso)}` : "—"; };
@@ -57,7 +58,7 @@ export function jetztLokal(d = new Date()) {
  *     des onglets Mitarbeiter, pas celui de la Disposition.
  *   - Einsatzleitung → view « plan » : « Einsatz prüfen » se fait dans la Planung ;
  *     « dispo » n'est pas une vue, et « plan » est dans STATS_BASE, donc ouvrable. */
-export function unfallGlocken(r) {
+export function unfallGlocken(r, opt) {   // opt.q5 (banc) : force la clé zwilling:q5_t7_1213 ; absent = lue
   if (!r || !r.id) return [];
   const wann = r.unfall_am ? wannText(r.unfall_am) : "";
   const text = [r.ma_name || "Ein Mitarbeiter", r.baustelle || "", wann].filter(Boolean).join(" · ");
@@ -66,12 +67,33 @@ export function unfallGlocken(r) {
       titel: "Arbeitsunfall gemeldet", text: text + " — Eintrag im Verbandbuch", ziel: { view: "medizinisch" } },
     { an: "dispo:einsatzleiter", typ: "arbeitsunfall", prioritaet: "wichtig", id: `arbeitsunfall:${r.id}:einsatzleiter`,
       titel: "Arbeitsunfall gemeldet", text: text + " — bitte Einsatz prüfen", ziel: { view: "plan" } },
+    ...(q5UnfallAn(opt) ? unfallGlockenQ5(r) : []),
+  ];
+}
+
+/** t7 · Q5 (13.12.2026, concept ch. 13, ligne « Arbeitsunfall », tableau 347) — clé zwilling:q5_t7_1213, AUS par défaut.
+ *  AN : la QM (cause et mesure → « Abweichungen ») et le Fuhrpark (Verbandbuch, BG-Anzeige, véhicule → « Ereignisse »)
+ *  apprennent aussi l'accident. Moins encore que les deux cloches d'hier : la Baustelle et l'heure, SANS nom ni rien de
+ *  médical (art. 9 DSGVO) — ni l'un ni l'autre n'en a besoin pour agir. La part Geschäftsführung est au lot F5b. */
+export const Q5_T7_SCHALTER = "zwilling:q5_t7_1213";
+const q5UnfallAn = (opt) => (opt && typeof opt.q5 === "boolean" ? opt.q5 : (() => { try { return schalterAn(Q5_T7_SCHALTER) === true; } catch { return false; } })());
+export function unfallGlockenQ5(r) {
+  if (!r || !r.id) return [];
+  const text = [r.baustelle || "", r.unfall_am ? wannText(r.unfall_am) : ""].filter(Boolean).join(" · ") || "Arbeitsunfall";
+  return [
+    { an: "dispo:qm", typ: "arbeitsunfall", prioritaet: "wichtig", id: `arbeitsunfall:${r.id}:qm`,
+      titel: "Arbeitsunfall gemeldet", text: text + " — Ursache und Maßnahme festhalten", ziel: { view: "abweichungen" } },
+    { an: "dispo:fuhrpark", typ: "arbeitsunfall", prioritaet: "wichtig", id: `arbeitsunfall:${r.id}:fuhrpark`,
+      titel: "Arbeitsunfall gemeldet", text: text + " — Fahrzeug beteiligt? Verbandbuch und BG-Anzeige prüfen", ziel: { view: "fzereignis" } },
   ];
 }
 
 /** La trace du Verlauf : le fait, sans rien de médical. */
+//  audit modA 08.12 : l'id de la trace est celle de la déclaration. Le rejeu (file hors ligne, `online` et l'ouverture
+//  de la feuille en même temps, réponse perdue) rend la déclaration DÉJÀ posée (20261113432240 l.163) et rappelait
+//  logEreignis : une seconde ligne « arbeitsunfall_gemeldet » pour un seul accident. Le Verlauf est idempotent par id.
 export function unfallSpur(r) {
-  return { domaene: "arbeitsunfall", aktion: "arbeitsunfall_gemeldet", akteur: (r && r.ma_name) || null, rolle: "mitarbeiter",
+  return { ...(r && r.id ? { id: "arbeitsunfall_gemeldet-" + r.id } : {}), domaene: "arbeitsunfall", aktion: "arbeitsunfall_gemeldet", akteur: (r && r.ma_name) || null, rolle: "mitarbeiter",
     ref: { arbeitsunfallId: r && r.id, mitarbeiterId: r && r.ma_id }, details: r && r.baustelle ? "Baustelle: " + r.baustelle : null };
 }
 
@@ -87,4 +109,23 @@ export function verbandbuchZeilen(liste) {
     jaNein(r.erste_hilfe), jaNein(r.arbeitsunfaehig),
     wannText(r.gemeldet_am),
   ]);
+}
+
+// ============================================================
+//  AUDIT L6 (30.11.2026) · C26 — LA SUITE DU VERBANDBUCH (migration 20261130160200).
+//  read_from["arbeitsunfall:bearbeitung_1130"] = "an" ; absent = AUS : l'écran d'aujourd'hui.
+//  L'état se lit sur la ligne : rien d'inventé pour une déclaration d'hier (« offen »).
+//  La BG-Unfallanzeige (§ 193 SGB VII) se décide quand le Mitarbeiter est arbeitsunfähig :
+//  erstattet (avec sa date) ou nicht nötig (AU de trois jours ou moins).
+// ============================================================
+export const BEARBEITUNG_SCHALTER = "arbeitsunfall:bearbeitung_1130";
+
+/** { key: "offen" | "bg_offen" | "erledigt", text } — l'état d'une déclaration du Verbandbuch. */
+export function unfallStand(r) {
+  const x = r || {};
+  const bgFehlt = x.arbeitsunfaehig === true && !x.bg_anzeige;
+  if (x.bg_anzeige === "erstattet") return { key: x.bearbeitet_am ? "erledigt" : "offen", text: `BG-Unfallanzeige am ${x.bg_anzeige_am ? anzeigeTag(x.bg_anzeige_am) : "—"}` };
+  if (!x.bearbeitet_am) return { key: bgFehlt ? "bg_offen" : "offen", text: bgFehlt ? "Offen · BG-Unfallanzeige prüfen (arbeitsunfähig)" : "Offen" };
+  if (bgFehlt) return { key: "bg_offen", text: "Bearbeitet · BG-Unfallanzeige prüfen (arbeitsunfähig)" };
+  return { key: "erledigt", text: x.bg_anzeige === "nicht_noetig" ? "Bearbeitet · keine BG-Unfallanzeige nötig" : "Bearbeitet" };
 }

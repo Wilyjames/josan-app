@@ -106,7 +106,8 @@ describe("n°753 ② les deux écrans « Wecker laden » téléchargent buildICS
   for (const f of ["src/modules/maDesign2/plan/Plan.jsx", "src/modules/ma/MaPlan.jsx"]) {
     it(f, () => {
       const src = readFileSync(resolve(process.cwd(), f), "utf8");
-      expect(src).toMatch(/downloadText\(`Josan_Schichten_\$\{slug\(name\)\}\.ics`,\s*buildICSWecker\(name,\s*data,\s*hinweise\),\s*"text\/calendar"\)/);
+      // AUDIT A1 (30.11.2026) : les deux écrans passent aussi le maId de la personne (homonymes, `naechsteSchichtenVon`)
+      expect(src).toMatch(/downloadText\(`Josan_Schichten_\$\{slug\(name\)\}\.ics`,\s*buildICSWecker\(name,\s*data,\s*hinweise,\s*\{\s*maId:\s*me\s*&&\s*me\.id\s*\}\),\s*"text\/calendar"\)/);
       expect(src, "plus aucun appel direct à buildICS").not.toMatch(/\bbuildICS\(/);
     });
   }

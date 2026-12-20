@@ -14,9 +14,21 @@ const tagIso = (d) => {
 
 export const NICHT_BESTAETIGT_FEHLER = "Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen.";
 
+// HOTFIX 07.12.2026 — après la fin de la Schicht, le Mitarbeiter ne se confirme
+// plus lui-même (bestaetigung/logic.js `selbstAntwortErlaubt`, befehle.js) :
+// « erst bestätigen » l'envoyait vers un bouton qu'il n'a pas. Le texte dit QUI
+// confirme ; `selbstBestaetigbar` vient de useMeineSchichten (absent = comme avant).
+export const NICHT_BESTAETIGT_VORBEI_FEHLER = "Diese Schicht ist vorbei und NICHT bestätigt — nachträglich bestätigt nur die Einsatzleitung. Bitte bei der Einsatzleitung melden, dann Kraftstoff anfragen.";
+export function nichtBestaetigtText(s) {
+  return s && s.selbstBestaetigbar === false ? NICHT_BESTAETIGT_VORBEI_FEHLER : NICHT_BESTAETIGT_FEHLER;
+}
+
 export function bestaetigungsZiel(schichten, abgelehntId, heute) {
-  const offen = (schichten || []).filter((s) => s && !s.bestaetigt);
-  if (!offen.length) return null;
+  const alle = (schichten || []).filter((s) => s && !s.bestaetigt);
+  if (!alle.length) return null;
+  // HOTFIX 07.12 : d'abord celles que le MA peut encore confirmer lui-même.
+  const selbst = alle.filter((s) => s.selbstBestaetigbar !== false);
+  const offen = selbst.length ? selbst : alle;
   if (abgelehntId) { const a = offen.find((s) => s.schichtId === abgelehntId); if (a) return a; }
   const h = tagIso(heute);
   return offen.find((s) => tagIso(s.datum) >= h) || offen[offen.length - 1];

@@ -60,4 +60,4 @@ update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"verwaltu
 
 ## Zurück
 
-Wert entfernen (oder auf etwas anderes als `"ein"` setzen). Nichts ist geschrieben worden : das Urteil ist rein, es gibt nichts aufzuräumen.
+Auf `"aus"` setzen per UPDATE — **nie den Schlüssel entfernen** (n°1065e) : `update public.app_config set value = value || '{"verwaltung:lesefehler_nicht_planbar": "aus"}'::jsonb where key = 'read_from';` Nichts ist geschrieben worden : das Urteil ist rein, es gibt nichts aufzuräumen.

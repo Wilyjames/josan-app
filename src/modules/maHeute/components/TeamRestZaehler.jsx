@@ -5,7 +5,7 @@
 // Lire un compte ne marque rien comme lu.
 import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { istSakra } from "../../ln/logic.js";
+import { istSakra } from "../../ln/logic.js"; import { istSakraRolle } from "../../../lib/sakraMaId.js"; import { sakraAushangMaIdAn } from "../sakraAushangMaId.js";   // n°1038 : clé ma:sakra_aushang_maid_1122 (AUS = le nom)
 import { useSakraKanal } from "../../ln/hooks.js";
 import { useAnschlaege } from "../../anschlaege/hooks.js";
 import { teamLeser } from "../../maTeamB1/teamLeser.js";
@@ -19,7 +19,7 @@ export default function TeamRestZaehler({ data = null, name = "", meId = "", nur
   // les clés de la liste de Team (marke 0) : un cache, et son retour à la liste (invalidateQueries) rafraîchit aussi ce compte
   const alle = useQuery({ queryKey: ["team-alle", "b1", 0, !!nurLesen], queryFn: les.alleLesen, enabled: an, refetchInterval: TEAM_REST_TAKT_MS, refetchIntervalInBackground: false });
   const gruppen = useQuery({ queryKey: ["team-gruppen-meine", "b1", 0, !!nurLesen], queryFn: les.gruppenMeine, enabled: an, refetchInterval: TEAM_REST_TAKT_MS, refetchIntervalInBackground: false });
-  const sakraJa = useMemo(() => istSakra(data, name), [data, name]);
+  const sakraJa = useMemo(() => (sakraAushangMaIdAn() ? istSakraRolle(data, name, meId) : istSakra(data, name)), [data, name, meId]);
   const mich = useMemo(() => ({ id: meId || null, name: name || "" }), [meId, name]);
   const kanal = useSakraKanal(data, mich);
   const leser = useMemo(() => ({ istDispo: false, istSakra: sakraJa, id: meId || null, name: name || "" }), [sakraJa, meId, name]);

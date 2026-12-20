@@ -20,3 +20,5 @@ La ligne 11322 est posée telle que M4 l'a préparée (remplacement seul, 0 inse
 
 ## Banc
 `src/modules/einsatzsteuerung/__tests__/ba02-abgelehnt-ersatz-zutun.test.jsx` — les essais d'origine décrivent la position ALLUMÉE, quatre essais neufs tiennent la position ÉTEINTE (clé absente, autre valeur, le panneau qui dit encore « nichts offen »).
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

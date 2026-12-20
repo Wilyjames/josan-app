@@ -8,6 +8,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { pdfZeigen } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { STRECKENBAND_TEXT, seitenZahl, streckenband } from "../streckenband.js";
 import { streckenbandSvg } from "../streckenbandSvg.js";
 import { streckenbandPdf } from "../streckenbandPdf.js";
@@ -35,9 +36,7 @@ export function StreckenbandAbschnitt({ dossier, plan, modell, optionen, haus, t
       const pdfLib = await import("pdf-lib");
       const { bytes } = await streckenbandPdf(pdfLib, modell, plan, { planKmAbsteigend: absteigend, zentraleKm: o.zentraleKm, status });
       if (!bytes) throw new Error("streckenband");
-      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      window.open(url, "_blank", "noopener");
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      pdfZeigen(bytes, "Streckenband.pdf");   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
     } catch { if (toast) toast(tt("Das Streckenband konnte nicht erzeugt werden.")); } finally { setLaeuft(false); }
   }
 

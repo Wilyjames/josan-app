@@ -32,7 +32,7 @@ import { schichtenSerieAn } from "../schalter.js";
 import SchichtenSerie from "./SchichtenSerie.jsx";
 import { kontrolleSatz } from "../hinweisTextKontrolle.js";
 import { ROLLE_WORT, datumDe } from "../hinweisTextWochenplan.js";
-import { KontrolleBlock } from "./SchichtProjektierung.jsx";
+import { KontrolleBlock } from "./SchichtProjektierung.jsx"; import { pontEnde } from "../../../lib/vernetzung/pontHoerer.js";   // LOT 60 (vernetzung:pont_1218)
 
 const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", geprueft: "geprüft", exportiert: "exportiert" };
 const URTEIL_CHIP = { entspricht: "kf-chip gruen", abweichung: "kf-chip orange", offen: "kf-chip grau" };
@@ -69,7 +69,7 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
     const woche = (weeks || []).find((w) => w && w.tag === r.weekTag);
     const block = woche && Array.isArray(woche.blocks) ? woche.blocks.length : 0;
     logEreignis({ domaene: "plan", aktion: "kasten_angelegt", ref: r.weekTag, vorher: null, nachher: `Kasten ${block + 1}`,
-      details: { woche: r.weekTag, block, tag: r.tag, quelle: "projektierung", sipla: soll.nummer } }).catch(() => {});
+      details: { woche: r.weekTag, block, tag: r.tag, quelle: "projektierung", sipla: soll.nummer } }).catch(() => {}); pontEnde("D2.projektierung.schichtAusPlan", `${r.weekTag}:${block}`);   // LOT 60 : le pont (clé AUS : rien)
     setMeldung({ code: "anlegen_ok", uhrzeitOffen: !r.uhrzeit, datum: r.datum });
     if (toast) toast(tt(kontrolleSatz({ code: "anlegen_ok" })));
     setTimeout(() => setLaeuft(false), 1500);

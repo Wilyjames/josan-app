@@ -5,8 +5,8 @@
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
 import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
-import { tt } from "../../../i18n.js";
-import { dateLabel } from "../../../lib/dates.js";
+import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
+import { dateLabel } from "../../../lib/dates.js"; import { useTauschAutoUmsetzen } from "../../autopilotPlanung/tauschAuto.js";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)
 import { euro, clean } from "../../../lib/format.js";
 import { getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -14,7 +14,7 @@ import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — décision de la session (audit § F) : Genehmigen / Ablehnen d'un
 // Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
 import { frage } from "../../../lib/frage.js"; import { vorschussSelbstGesperrt } from "../vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : sous EIN, pas de geste de décision sur son propre Vorschuss
-import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
+import { dossierAuditGefallen } from "../../../lib/dossierAudit1219.js"; import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
 import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
@@ -30,7 +30,7 @@ import {
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
-import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler, tauschKollegeFehler } from "../timeline.js";
+import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler, tauschKollegeFehler } from "../timeline.js"; import { tauschPruefungAn, tauschPruefen, genehmigenFehler } from "../tauschPruefung1213.js"; import { TauschPruefungKarte } from "./TauschPruefung1213.jsx"; import { useTauschPruefungDaten } from "../useTauschPruefung1213.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx"; import EinreichenImpakt from "./EinreichenImpakt1213.jsx";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213   // N3 Q2 6.T2 (13.12) : EinreichenImpakt, l'impact calculé au bureau, clé n3:q2_reste_1213 (AUS : jamais monté, rien lu)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const maName = (mitarbeiter, id, fb) => (mitarbeiter.find((m) => m.id === id) || {}).name || fb || id || "—";
@@ -40,7 +40,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   const [notiz, setNotiz] = useState("");
   const [datei, setDatei] = useState(null);
   const [dateiGeprueft, setDateiGeprueft] = useState(!a.dateiId);
-  const ti = typInfo(a.typ), st = statusInfo(a.status);
+  const ti = typInfo(a.typ), st = statusInfo(a.status); const q2 = a.typ === "tausch" && ["kollege", "beantragt", "pruefung", "rueckfrage"].includes(a.status) && tauschPruefungAn(); const [q2Einweisung, setQ2Einweisung] = useState(false); const q2Daten = useTauschPruefungDaten(a, q2); const q2Urteil = useMemo(() => (q2 && q2Daten ? tauschPruefen({ antrag: a, ...q2Daten, bestaetigt: a.einweisungBestaetigt || (q2Einweisung ? { von: rolleLabel(drole) } : null) }) : null), [q2, q2Daten, a, q2Einweisung, drole]); const q2Sperre = q2 && a.status !== "kollege" ? (q2Urteil ? genehmigenFehler(q2Urteil) : tt("Qualifikation und Einweisung werden geprüft …")) : null;   // N3 Q2 (13.12) · clé n3:q2_reste_1213 : le collègue jugé avant l'accord (fonction de la case, Nachweis du jour, Einweisung confirmée). AUS : `q2` faux, rien lu, rien rendu, Genehmigen comme hier. Une seule ligne : ce fichier est cité par numéro de ligne.
   // ============================================================
   //  04.09.2026 — DÉCISION DE LA SESSION (audit § F) : « BIST DU SICHER ? »
   //  AUSSI SUR LES DÉCISIONS QUI SE PRENNENT D'UN CLIC DIRECT.
@@ -82,7 +82,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
       });
       if (!ja) return;
     }
-    try { await sa.antragBearbeiten({ id: a.id, status, notiz, bearbeitetVon: drole }); toast && toast("✓ " + tt("Antrag bearbeitet")); }
+    try { await sa.antragBearbeiten({ id: a.id, status, notiz, bearbeitetVon: drole, ...(q2 && status === "genehmigt" && q2Einweisung ? { einweisungBestaetigt: true } : {}) }); toast && toast("✓ " + tt("Antrag bearbeitet")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // 11.08 — l'inscription au plan. `tauschUmsetzen` exécute l'écriture AVANT
@@ -96,7 +96,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
         anwenden: tauschAnwenden ? async (x) => tauschAnwenden(x) : null });
       toast && toast("✓ " + tt("Tausch im Plan eingetragen"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
-  };
+  }; useTauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, toast, darf: kannBearbeiten(drole, a.typ), fehler: umsetzFehler });   // AUTO-PLAN lot 2 (14.12) : genehmigt → im Plan, sans second clic, sous l'autopilote (AUS : rien)
   // ============================================================
   //  04.09.2026 — LES DEUX PORTES DE RETOUR, SUR LA CARTE TRANCHÉE.
   //
@@ -196,7 +196,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           <span key={s.schritt} className={"antrag-tl-schritt tl-" + s.zustand}>{tt(s.wort)}</span>
         ))}
       </div>
-      {["beantragt", "pruefung", "rueckfrage"].includes(a.status) && ((kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a))
+      {q2 && <TauschPruefungKarte urteil={q2Urteil} bestaetigt={q2Einweisung} onBestaetigt={setQ2Einweisung} darfBestaetigen={a.status !== "kollege" && kannBearbeiten(drole, a.typ)} schonBestaetigt={a.einweisungBestaetigt || null} />}{["beantragt", "pruefung", "rueckfrage"].includes(a.status) && ((kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a))
         ? <div data-anker="chefin-vorschuss" className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
             {/* 04.09 — RÈGLE (3), audit-felder B (l.216) : étiquette VISIBLE
                 (un placeholder disparaît à la frappe et n'est plus une
@@ -218,8 +218,8 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
             {/* R3.3 : depuis « Rückfrage », accorder n'est pas un passage permis
                 (ANTRAG_UEBERGANG) — le bouton n'apporte qu'un toast d'erreur. */}
             {ANTRAG_UEBERGANG[a.status].includes("genehmigt") &&
-            <button className="btn-ghost sm" disabled={!dateiGeprueft || !!tauschKollegeFehler(a, "genehmigt")}
-              title={tauschKollegeFehler(a, "genehmigt") ? tt(tauschKollegeFehler(a, "genehmigt")) : dateiGeprueft ? "" : tt("Bitte zuerst das hochgeladene Dokument öffnen")}
+            <button className="btn-ghost sm" disabled={!dateiGeprueft || !!tauschKollegeFehler(a, "genehmigt") || !!q2Sperre}
+              title={tauschKollegeFehler(a, "genehmigt") ? tt(tauschKollegeFehler(a, "genehmigt")) : q2Sperre ? tt(q2Sperre) : dateiGeprueft ? "" : tt("Bitte zuerst das hochgeladene Dokument öffnen")}
               onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>}{/* audit 10.11 Urlaub m3 : le refus de la porte (tauschKollegeFehler) se dit AVANT le clic */}
             {/* n°221 : même verrou que la Rückfrage une ligne plus haut —
                 un refus exige son motif (décision 09.08 ; frères n214/n220). */}
@@ -233,7 +233,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           </div>
         // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision
         // attend la GF ou le Teamleiter.
-        : <div className="fns">⏳ {tt("Entscheidung")}: {zustaendigFuer(a.typ).map(rolleLabel).join(" / ")}</div>)}
+        : <div className="fns">⏳ {tt("Entscheidung")}: {zustaendigFuer(a.typ).map(rolleLabel).join(" / ")}</div>)}{a.typ === "tausch" && ["beantragt", "pruefung", "rueckfrage"].includes(a.status) && kannBearbeiten(drole, a.typ) && <ImpaktVorschau geste="tausch" antrag={a} />}{/* Z1 5b (13.12) : aperçu d'impact du Schichttausch — clé zwilling:modul_band_1213 (AUS : rien). Vorschuss : jamais (paie). */}{["kollege", "beantragt", "pruefung", "rueckfrage"].includes(a.status) && kannBearbeiten(drole, a.typ) && tauschPruefungAn() && <EinreichenImpakt a={a} />}{/* N3 Q2 6.T2 : Schichten, Stunden, Besetzung, Ersatz — clé n3:q2_reste_1213 ; AUS : rien */}
       {/* 11.08 — ON N'ÉCHANGE PAS SANS L'ACCORD DU COLLÈGUE. Tant qu'il n'a
           pas répondu, l'écran dit chez QUI l'affaire attend, au lieu d'offrir
           un bouton que le magasin refuserait. */}
@@ -424,7 +424,7 @@ function CheckinKorrektur({ c, sa, drole, toast }) {
   return (
     <div className="kf-lt-form kf-revision">
       <label className="lbl" {...bezug("son-1").lbl}>{tt("Tatsächliche Ankunft")}</label>
-      <input {...bezug("son-1").feld} className="inp" type="datetime-local" value={am}
+      <DatumZeitFeld {...bezug("son-1").feld} value={am}
         onChange={(e) => setAm(e.target.value)} />
       <label className="lbl" {...bezug("son-2").lbl}>{tt("Grund (Pflicht)")}</label>
       <textarea {...bezug("son-2").feld} className="inp ta" rows={2} value={grund}
@@ -489,7 +489,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
     () => (sa.papierkorb || []).filter((a) => sichtbarTyp(drole, a.typ)),
     [sa.papierkorb, drole]);
   const typen = ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)); // n°96 : voir ≠ décider
-  const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);   /* SUCHE-MODULE L5 */ const suchQuellen = useMemo(() => antragSuchQuellen({ mitBetrag: vorschussBetragSichtbar(drole), antraege: meine, typen: ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)), label: { typ: (x) => tt(typInfo(x).label), status: (x) => tt(statusInfo(x).label), name: (a) => maName(mitarbeiter, a.mitarbeiterId, a.name), kollege: (a) => (a.zielMitarbeiterId ? maName(mitarbeiter, a.zielMitarbeiterId, "") : "") }, oeffnen: (k) => zuSchirm("antr", k, { aktuelleView: "antr" }) }), [meine, drole, mitarbeiter]);
+  const saGefallen = dossierAuditGefallen(["state:sonstige_antraege"]); const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);   /* SUCHE-MODULE L5 */ const suchQuellen = useMemo(() => antragSuchQuellen({ mitBetrag: vorschussBetragSichtbar(drole), antraege: meine, typen: ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)), label: { typ: (x) => tt(typInfo(x).label), status: (x) => tt(statusInfo(x).label), name: (a) => maName(mitarbeiter, a.mitarbeiterId, a.name), kollege: (a) => (a.zielMitarbeiterId ? maName(mitarbeiter, a.zielMitarbeiterId, "") : "") }, oeffnen: (k) => zuSchirm("antr", k, { aktuelleView: "antr" }) }), [meine, drole, mitarbeiter]);
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (
@@ -518,7 +518,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
         const schlaeft = liegengebliebene(offen);
         return <section className={"sec antrag-einzeln " + typ} key={typ}>
           <div className="sec-h"><span className="sec-n">{info.ic}</span>
-            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({offen.length} {tt("offen")}{offen.some((x) => !antragWartetAufEntscheidung(x.status)) ? ` · ${offen.filter((x) => antragWartetAufEntscheidung(x.status)).length} ${tt("zu entscheiden")}` : ""})</span>{/* audit 10.11 Urlaub m3 : un Vorschuss genehmigt reste « offen » (sa retenue est due, n°69) — le titre dit combien attendent encore la décision */}
+            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({saGefallen && !offen.length ? "—" : offen.length} {tt("offen")}{offen.some((x) => !antragWartetAufEntscheidung(x.status)) ? ` · ${offen.filter((x) => antragWartetAufEntscheidung(x.status)).length} ${tt("zu entscheiden")}` : ""})</span>{/* audit 10.11 Urlaub m3 : un Vorschuss genehmigt reste « offen » (sa retenue est due, n°69) — le titre dit combien attendent encore la décision */}
             {schlaeft.length > 0 &&
               <span className="kf-chip orange" style={{ marginLeft: 8 }}>
                 ⏳ {schlaeft.length} {tt("liegen zu lange")}</span>}
@@ -527,7 +527,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
             <div className="hint antrag-einzeln-hint">{tt(typ === "tausch"
               ? "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung."
               : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung und Lohnbuchhaltung.")}</div>
-            {!offen.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
+            {!offen.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{saGefallen ? tt("Anträge nicht gelesen.") : tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
             <div className="kf-liste" style={{ marginTop: "var(--sp-3)" }}>
               {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} tauschAnwenden={tauschAnwenden} />)}
             </div>
@@ -561,10 +561,10 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🟢")}</span>
-          <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({checkins.length})</span></div>
+          <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({saGefallen && !checkins.length ? "—" : checkins.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("„Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein.")}</div>
-          {!checkins.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt("Noch keine Check-ins.")}</div>}
+          {!checkins.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{saGefallen ? tt("Check-ins nicht gelesen.") : tt("Noch keine Check-ins.")}</div>}
           <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
             {checkins.map((c) => {
               const pi = puenktlichkeitInfo(c.stufe);

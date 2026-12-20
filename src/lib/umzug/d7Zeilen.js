@@ -90,6 +90,7 @@ export const D7_SCHREIBSTELLEN = Object.freeze([
   ["state:antraege", "src/modules/verwaltung/repository.js"],
   ["state:antraege", "src/modules/abwesenheit/repository.js"],
   ["state:antraege", "src/modules/zeitbefund/repository.js"],
+  ["state:antraege", "src/modules/abwesenheit/zeitMeldungFolgeTor.js"],   // 04.12.2026 (M13, relevé par la bank D7) : porte C09 (L2 v2, M3 30.11, 72a34301fc / 38587736b5) — la tâche « erledigt » se pose par la porte du magasin, comme ses voisins
   ["state:sonstige_antraege", "src/modules/antraege/repository.js"],
   ["state:ln", "src/legacy/App.jsx"],
   ["state:ln", "src/modules/ln/repository.js"],

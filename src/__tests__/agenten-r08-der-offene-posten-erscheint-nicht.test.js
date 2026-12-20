@@ -67,7 +67,12 @@ describe("R08/A6 — le poste ouvert parait le jour ou on l'ouvre", () => {
   });
 
   it("⑤ « + Mitarbeiter » declare la ligne qu'il vient d'ouvrir — sinon elle naitrait invisible", () => {
-    const addP = APP.slice(APP.indexOf("const addP="), APP.indexOf("const addP=") + 420);
+    // Le corps entier de addP (jusqu'à sa fermeture « \n  };») : la garde AUDIT
+    // PLANUNG 08.12 (#30) posée en tête a poussé setFrischeZeilen au-delà des
+    // 420 premiers caractères — la règle protégée, elle, n'a pas bougé.
+    const debutAddP = APP.indexOf("const addP=");
+    const addP = APP.slice(debutAddP, APP.indexOf("\n  };", debutAddP));
+    expect(addP.length).toBeLessThan(1200);
     expect(addP).toMatch(/frischeZeilen|setFrischeZeilen/);
     // Q25 : toujours aucune fonction pre-choisie a la naissance.
     expect(addP).not.toMatch(/FUNKTIONEN\[0\]/);

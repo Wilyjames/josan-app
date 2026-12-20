@@ -26,8 +26,9 @@ vi.mock("react", () => ({
 vi.mock("../../../i18n.js", async (orig) => ({ ...(await orig()), tt: (s) => s }));
 vi.mock("../hooks.js", () => ({ useSonstigeAntraege: () => spy.sa }));
 vi.mock("../../../lib/frage.js", () => ({ frage: (...a) => spy.frage(...a) }));
-vi.mock("../../../lib/files.js", async () => { const { istNetzAusfall } = await import("../../../lib/netzAusfall.js");
-  return { prepFile: (...a) => spy.prep(...a), saveFile: (...a) => spy.save(...a),
+// Z1 13.12 : le module garde ses autres exports (demoPreviewDataUrl, importé par la chaîne du composant) ; les trois fonctions du banc restent remplacées.
+vi.mock("../../../lib/files.js", async (orig) => { const { istNetzAusfall } = await import("../../../lib/netzAusfall.js");
+  return { ...(await orig()), prepFile: (...a) => spy.prep(...a), saveFile: (...a) => spy.save(...a),
     // la forme exacte de lib/files.js anhangOderOhneNetz (K1-OFFLINE), sur le saveFile du banc
     anhangOderOhneNetz: async (id, f) => { try { await spy.save(id, f); return { gespeichert: true }; } catch (e) { if (istNetzAusfall(e)) return { gespeichert: false, ohneNetz: true }; throw e; } } }; });
 vi.mock("../../../lib/ehrlicheRueckmeldung.js", async (orig) => ({ ...(await orig()), wartetInSchlange: () => spy.wartet }));

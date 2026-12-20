@@ -26,6 +26,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { pdfZeigen } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { LF_BREMSWEG_UEBLICH, LF_PARAMETER, LF_QUELLE_BREMSWEG, lfZeilen } from "../lfSignalisierung.js";
 import { LF_MAGNET_WAHL, lfCode, lfEingabePlanen, lfGewicht, lfLeereEingabe, lfLeereStelle, lfZahlOderLeer } from "../lfAusPlan.js";
 import { kennzifferText, lfSchema, lfGleise } from "../lfSchema.js";
@@ -140,9 +141,7 @@ export function LfFormular({ wert, onWert, nurLesen, anker = "projektierung-lf",
       const pdfLib = await import("pdf-lib");
       const { bytes, ueberlaeufe } = await blattLfPdf(pdfLib, plan, { status: sperrend > 0 ? "entwurf" : STATUS_VOLLSTAENDIG, kopf, absteigend: absteigend === true, bemerkung, planer: firma ? { firma } : undefined });
       if (ueberlaeufe.length) toast && toast(tt("Ein Text ist zu lang für sein Feld und wurde auf dem Blatt gekürzt."));
-      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      window.open(url, "_blank", "noopener");
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      pdfZeigen(bytes, "Blatt-LF.pdf");   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
     } catch {
       toast && toast(tt("Das Blatt konnte nicht erstellt werden."));
     }

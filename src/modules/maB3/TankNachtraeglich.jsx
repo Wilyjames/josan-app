@@ -9,12 +9,13 @@
 // ============================================================
 import { useRef, useState } from "react";
 import { tt } from "../../i18n.js";
-import DatumFeld from "../../components/DatumFeld.jsx";
+import DatumFeld from "../../components/DatumFeld.jsx"; import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (a) : clé fuhrpark:audit_fix_1208
 import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js"; import { schalterAn } from "../../lib/schalterKarte.js";
 import { notfallEinreichen, notfallFehler, notfallMotivFehler, offenFuerMa, belegVerlustMeldbar, maNachtraeglichRepository } from "../kraftstoff/maNachtraeglich.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import { dateienVorbereiten, abgelehntText, einmalig, VORBEREITUNG_TEXT } from "../gemeinsam/dateiVorbereitung.js";   // AUDIT 08.12 (G9)
 import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js"; import { mitVorbehalt } from "../kraftstoff/offlineVorbehalt.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast · n°189 (AUS) : mitVorbehalt
 
 const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
@@ -33,14 +34,18 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
   const [busy, setBusy] = useState(false);
   const idsRef = useRef(null);
   const ids = () => { if (!idsRef.current || idsRef.current.length !== fotos.length) idsRef.current = fotos.map(() => uid()); return idsRef.current; };
+  const [vorbereitung, setVorbereitung] = useState(0);   // AUDIT 08.12 (G9) : l'envoi attend la préparation
+  const sperre = useRef(einmalig());
   const waehlen = async (ev) => {
     const files = [...(ev.target.files || [])]; ev.target.value = "";
-    try { const neue = []; for (const f of files) neue.push(await prepFile(f, 1600)); idsRef.current = null; setFotos((alt) => [...alt, ...neue]); }
-    catch (err) { toast && toast(err.message, "err"); }
+    if (!files.length) return; setVorbereitung((n) => n + 1);   // AUDIT 08.12 (G9) : chaque fichier seul — un refus ne fait plus tomber les autres, il se nomme ; l'envoi attend la préparation
+    try { const { ok, abgelehnt } = await dateienVorbereiten(files, (f) => prepFile(f, 1600)); if (ok.length) { idsRef.current = null; setFotos((alt) => [...alt, ...ok]); } if (abgelehnt.length) throw new Error(abgelehntText(abgelehnt, tt)); }
+    catch (err) { toast && toast(err.message, "err"); } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
   };
   const fehler = notfallFehler({ dateiIds: fotos.map((_, i) => "f" + i), betrag, liter, grund }) || notfallMotivFehler(motiv);
   const senden = async () => {
-    if (fehler) { toast && toast(tt(fehler), "warn"); return; }
+    if (fehler) { toast && toast(tt(fehler), "warn"); return; } if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // G9
+    if (!sperre.current.nehmen()) return;   // AUDIT 08.12 (G9) : double appui
     setBusy(true);
     try {
       const d = ids();
@@ -51,6 +56,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
       onFertig && onFertig();
       onClose && onClose();
     } catch (err) { toast && toast(...tankFehlerMeldung(err, { uebersetzt: true })); }
+    sperre.current.geben();
     setBusy(false);
   };
   return (
@@ -74,18 +80,18 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
         </label>
         <label className="mx-fld">{tt("Betrag €")}<input inputMode="decimal" value={betrag} onChange={(e) => setBetrag(e.target.value)} data-t04="betrag" /></label>
         <label className="mx-fld">{tt("Liter")}<input inputMode="decimal" value={liter} onChange={(e) => setLiter(e.target.value)} data-t04="liter" /></label>
-        <label className="mx-fld">{tt("Getankt am")}<DatumFeld value={getanktAm} onChange={(e) => setGetanktAm(e.target.value)} data-t04="datum" /></label>
+        <label className="mx-fld">{tt("Getankt am")}<DatumFeld className={auditFix1208An() ? "fp1208-datum" : undefined} value={getanktAm} onChange={(e) => setGetanktAm(e.target.value)} data-t04="datum" /></label>
         <label className="mx-fld">{tt("Grund der Fahrt (Pflicht)")}
           <JosanWahl className="mx-inp2" value={motiv} data-t04="motiv" aria-label={tt("Grund der Fahrt (Pflicht)")} platzhalter={tt("Bitte wählen")} onChange={(e) => setMotiv(e.target.value)}>
             <option value="">{tt("Bitte wählen")}</option>
             {FAHRT_MOTIVE.map((m) => <option key={m.id} value={m.id}>{tt(m.wort)}</option>)}
           </JosanWahl></label>
         <label className="mx-fld">{tt("Was ist passiert? (Pflicht)")}<textarea rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-t04="grund" /></label>
-        {fehler && <p className="mx-nk-h" data-t04="fehlt">{tt(fehler)}</p>}
+        {fehler && <p className="mx-nk-h" data-t04="fehlt">{tt(fehler)}</p>}{vorbereitung > 0 && <p className="mx-nk-h" data-t04="vorbereitung">{tt(VORBEREITUNG_TEXT)}</p>}
       </div>
       <div className="mx-sh-f">
         <button type="button" className="mx-btn line" onClick={onClose}>{tt("Abbrechen")}</button>
-        <button type="button" className="mx-btn gold" data-a="tkNotfallSenden" disabled={busy || !!fehler} title={busy ? tt("Wird gerade gesendet") : fehler ? tt(fehler) : undefined} onClick={senden}>{busy ? tt("Wird gesendet …") : tt("Senden")}</button>
+        <button type="button" className="mx-btn gold" data-a="tkNotfallSenden" disabled={busy || !!fehler} title={busy ? tt("Wird gerade gesendet") : fehler ? tt(fehler) : undefined} onClick={senden} {...(vorbereitung > 0 && !busy ? { disabled: true, title: tt(VORBEREITUNG_TEXT) } : {})}>{busy ? tt("Wird gesendet …") : vorbereitung > 0 ? tt(VORBEREITUNG_TEXT) : tt("Senden")}</button>
       </div>
     </>
   );

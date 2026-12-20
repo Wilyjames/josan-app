@@ -12,7 +12,7 @@
 //  Zuordnung « offen » / « auto », Rückzahlungs-Fälle + Rückzahlungen offen.
 //  PUR.
 // ============================================================
-import { anfrageZeitpunkt } from "./logic.js";
+import { anfrageZeitpunkt } from "./logic.js"; import { berlinTag } from "../../lib/dates.js";   // M3 c3ox (29.11) : le jour de Berlin du helper `tag` (l.25)
 
 export const POSTFACH_QUELLEN = Object.freeze([
   { id: "anfragen", label: "Tankanfragen", herkunft: "Kraftstoff · Anfragen" },
@@ -22,7 +22,7 @@ export const POSTFACH_QUELLEN = Object.freeze([
 ]);
 const HERKUNFT = Object.fromEntries(POSTFACH_QUELLEN.map((q) => [q.id, q.herkunft]));
 
-const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x || "")) ? String(x).slice(0, 10) : null);
+const tag = (x) => { const s = String(x || "").trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return null; const b = berlinTag(/(Z|[+-]\d{2}(:?\d{2})?)$/i.test(s) ? s : s + "Z"); return /^\d{4}-\d{2}-\d{2}$/.test(b) ? b : null; };   // M3 c3ox (29.11) : le JOUR DE BERLIN d'un instant, comme `instantTag` (belegStellvertretend.js l.42) : un jour seul reste tel quel, un instant sans fuseau se lit en UTC, illisible : null (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00 — tri, KW et « 📅 » faux)
 
 /** Semaine ISO 8601 d'un jour « YYYY-MM-DD » → « KW n/année ». */
 export function isoKw(iso) {
@@ -44,9 +44,9 @@ export function kraftstoffPostfach({ anfragen = [], zuordnungListe = null, rueck
     if (!a) continue;
     const datum = tag(anfrageZeitpunkt(a)) || tag(a.createdAt);
     if (a.status === "eingereicht")
-      neu("anfrage", "anfragen", { id: `anf:${a.id}`, wer: name(a), datum, stand: "neu · zu prüfen", titel: a.besonderheit ? "Tankanfrage (Besonderheit)" : "Tankanfrage zur Schicht", betrag: a.betrag ?? null });
+      neu("anfrage", "anfragen", { id: `anf:${a.id}`, wer: name(a), datum, stand: "neu · zu prüfen", titel: a.besonderheit ? "Tankanfrage (Besonderheit)" : "Tankanfrage zur Schicht", betrag: a.betragFreigegeben ?? a.betragVorschlag ?? null });   // audit C2 (30.11) : state:fuelreq ne connaît pas `betrag` (0/67 en prod)
     if (a.beleg && a.beleg.status === "eingereicht")
-      neu("beleg_pruefen", "belege", { id: `bel:${a.id}`, wer: name(a), datum: tag(a.beleg.createdAt) || datum, stand: "eingereicht · zu prüfen", titel: "Tankbeleg prüfen", betrag: a.beleg.betrag ?? null });
+      neu("beleg_pruefen", "belege", { id: `bel:${a.id}`, wer: name(a), datum: tag(a.beleg.createdAt) || datum, stand: "eingereicht · zu prüfen", titel: "Tankbeleg prüfen", betrag: a.beleg.belegBetrag ?? null });   // audit C2 : le champ du Beleg est `belegBetrag` (0/56 `betrag`)
     if (a.beleg && a.beleg.status === "fehlt")
       neu("beleg_fehlt", "belege", { id: `feh:${a.id}`, wer: name(a), datum, stand: "Beleg fehlt", titel: "Tankbeleg fehlt", betrag: a.betragFreigegeben ?? null });
   }

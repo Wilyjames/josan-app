@@ -38,3 +38,9 @@ In Staging, mit einem Mitarbeiter-Konto und einem Material-Konto :
 
 ## Rücksprung
 Eintrag entfernen (oder ein anderer Wert als `"an"`). Nichts ist zu reparieren : das Feld `maId` in schon geschriebenen Meldungen bleibt stehen und wird nicht mehr gelesen.
+
+## Nachtrag 28.11.2026 (APP-AUDIT MAT)
+Mit `"an"` nimmt die Entscheidung des Büros (`verlustMaEntscheiden`, übernommen oder abgelehnt) zusätzlich die
+Aufgaben-Glocke `mat-verlust-ma:<Meldung>` an `dispo:material` zurück — dieselbe Regel wie « Material-Rückgabe prüfen »
+(`material:rueckgabe_pruefung_glocke_1121`). Vorher blieb sie nach der Entscheidung bei allen Materialverwaltern offen.
+AUS : nichts wird zurückgenommen. Banc : `src/__tests__/app-audit-mat/verlust-ma-glocke-weg.test.js`.

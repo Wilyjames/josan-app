@@ -11,7 +11,7 @@ import { anforderungenRepository } from "../anforderungen/anforderungen.js";
 import { gruppenServer } from "../chat/gruppen.js";
 import { teamServer } from "../chat/teamRechte.js";
 import { tauschRepository } from "../anforderungen/tauschRepository.js";
-import { sonstigeAntraegeRepository } from "../antraege/repository.js";
+import { sonstigeAntraegeRepository, SONSTIGE_KEY } from "../antraege/repository.js"; import { lesbarAn } from "../../lib/lesbarErledigt1215.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { paletteLaden } from "./paletteLaden.js";
 
 const nichts = () => Promise.resolve(null);
@@ -37,6 +37,6 @@ export function teamLeser(nurLesen) {
     gruppenMeine: ohnePalette(() => gruppenServer.meine().catch(() => null)),
     alleLesen: ohnePalette(() => teamServer.alleLesen(null).catch(() => null)),
     tauschLesen: ohnePalette(() => tauschRepository.lesen()),
-    antraege: ohnePalette(() => sonstigeAntraegeRepository.uebersicht()),
+    antraege: ohnePalette(() => sonstigeAntraegeRepository.uebersicht().then((r) => { if (lesbarAn() && leseFehlerFuer(SONSTIGE_KEY)) throw new Error("Anträge nicht gelesen"); return r; })),
   };
 }

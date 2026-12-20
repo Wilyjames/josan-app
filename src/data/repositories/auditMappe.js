@@ -49,7 +49,7 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { neueElementSid, istElementSid } from "../../lib/elementSid.js";   // LOT C (11.11.2026)
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { kennungsTag } from "../../lib/audit/kennungsTag.js";   // M3 c3ox (29.11)
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { umfangWaehlen, istMaillon, MAILLON_STAND } from "../../lib/audit/auditMappe.js";
 import { SICHERUNGSPLAN_FORMEN } from "../../lib/gleissicherung.js";
@@ -186,7 +186,7 @@ const _roh = {
     const { person, rolle } = handelnde(von);
     const am = jetzt || new Date().toISOString();
     const m = mappeNormalisieren({
-      id: `AM-${am.slice(0, 10).replace(/-/g, "")}-${String(await mappeLaufVergeben(alle, t)).padStart(4, "0")}`, sid: neueElementSid(),   // LOT G 3 (11.11.2026) : le serveur donne le numéro quand l'interrupteur est EIN (fin du fichier)
+      id: `AM-${kennungsTag(am)}-${String(await mappeLaufVergeben(alle, t)).padStart(4, "0")}`, sid: neueElementSid(),   // LOT G 3 (11.11.2026) : le serveur donne le numéro quand l'interrupteur est EIN (fin du fichier)   // M3 c3ox (29.11) : le JOUR DE BERLIN pour une Mappe neuve (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) ; le serveur ne lit aucun jour (zone unique) : aucune collision
       titel: t, angelegtAm: am, angelegtVon: person, version: 1,
       versionen: [{ version: 1, am, von: person, geste: "angelegt" }], ...(rahmen ? { rahmen: rahmenNormalisieren(rahmen) } : {}),   // P82 : sans `rahmen`, la Mappe d'hier, mot pour mot
     });

@@ -30,9 +30,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const KOMP = join(dirname(fileURLToPath(import.meta.url)), "..", "components");
-const MGMT = readFileSync(join(KOMP, "LnManagementView.jsx"), "utf8");
+const MGMT = lmvQuelle();
 const SAKRA = readFileSync(join(KOMP, "SakraLnBereich.jsx"), "utf8");
 
 const IRREVERSIBLE = /unwiderruflich|endgültig|nicht rückgängig/i;

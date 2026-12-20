@@ -10,8 +10,8 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GfKette from "../../zwillingRegler/verhalten/GfKette.jsx"; import RessourcenKarte from "../../autopilotRessourcen/RessourcenKarte.jsx"; /* AUTO-RES (14.12) : la carte des Ressourcen chez la GF, je_bereich d'AUTO (zwilling:autopilot_1214 + autopilot:res_1214 ; AUS : rien) */   /* Z1 HF3 annexe 5 (13.12) : la chaîne et ses exceptions (zwilling:modul_verhalten_1213 + Leitstand) — AUS : rien */
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCockpitStand, LV_COCKPIT_QK } from "../../projekte/lvCockpit.js";   // lv-lose L3
 // 01.10.2026 · S5 (concept DB, R13) — LE REGISTRE DES NICHTKONFORMITÄTEN DANS
@@ -32,7 +32,7 @@ import { useKoordination } from "../hooks.js"; import { schalterAn } from "../..
 // 01.10.2026 · S4 (Wortlaut 274, §9) — le Kompass en tête de l'écran
 // d'accueil de la Geschäftsführung. Il ne calcule rien : `lib/kompass.js`
 // tourne la file déjà bâtie ici, et le composant la rend.
-import Kompass from "../../../components/Kompass.jsx";
+import Kompass from "../../../components/Kompass.jsx"; import { UnfallAlarm } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { SicherheitsAlarm } from "../../verwaltung/autopilot/SicherheitsAlarm.jsx"; import { BerichteZwillingPanel } from "../../zwillingRegler/verhalten/LeitungZwilling.jsx";   /* Z1 F5b (13.12) : Berichte und Kette der Stunde, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */
 import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
@@ -99,10 +99,10 @@ import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, Berich
 // 29.09.2026 — MISSION D3 (update 6) : LE LECTEUR UNIQUE. La boîte de
 // confirmation qui servait de lecteur depuis le 04.09 tombe ici et dans
 // `TeamleiterBereich` le même jour : un seul composant, deux écrans.
-import BerichtLeser from "./BerichtLeser.jsx";
+import BerichtLeser from "./BerichtLeser.jsx"; import { tagesberichtAn, TEAM_ANSICHT } from "../../tagesbericht/schalter.js"; import { ressortZwillingAn } from "../../tagesbericht/schalter.js";   // Tagesbericht A-ersatz (fiche TB.2 FICHE 1) : le renvoi vers « Tagesberichte Team »
 // 01.10.2026 · L3b (concept Postfach v1, §8) — les six sources du
 // Leistungsnachweis-Postfach, par la même composition que son écran.
-import { useLnMenueQuellen } from "../../ln/postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { useQuelleGefallen } from "../../gemeinsam/quelleGefallen.js"; import { KOORD_KEY } from "../repository.js"; const GF_GELD_QUELLEN = ["state:statistik", "state:verwaltung", "state:fuhrpark", "state:material", "state:fuelreq"];   // T28 (12.11) : la panne n'est pas « rien » ; T28 (13.11, GfCockpit:181) : une source de l'argent tombée (sGet) = « nicht gemessen », sous ui:fehlerzustand (AUS)
+import { useLnMenueQuellen } from "../../ln/postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { useQuelleGefallen } from "../../gemeinsam/quelleGefallen.js"; import { KOORD_KEY } from "../repository.js"; import { glockeToast } from "../glockeVerdikt.js"; const GF_GELD_QUELLEN = ["state:statistik", "state:verwaltung", "state:fuhrpark", "state:material", "state:fuelreq"];   // T28 (12.11) : la panne n'est pas « rien » ; T28 (13.11, GfCockpit:181) : une source de l'argent tombée (sGet) = « nicht gemessen », sous ui:fehlerzustand (AUS)
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
@@ -375,7 +375,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const save = async () => {
     try {
-      await ko.todoSpeichern({
+      const r = await ko.todoSpeichern({
         clientRequestId: ruf(),
         besitzerRolle: f.besitzerRolle, titel: clean(f.titel),
         beschreibung: berichtText(f.beschreibung),
@@ -383,7 +383,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
         quelle: "zugewiesen", zugewiesenVon: akteur,
       });
       rufRef.current = null;
-      toast && toast("✓ " + tt("Aufgabe zugewiesen")); setF(null);
+      glockeToast(toast, r, "✓ " + tt("Aufgabe zugewiesen"), tt); setF(null);   // AUDIT A1 : la cloche tombée se dit (planSenden.js:944-948)
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
@@ -500,12 +500,12 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   //  (`ko.entscheidungAufschuebe`), et `null` tant qu'elle n'a pas eu lieu :
   //  l'écran le dit plutôt que de montrer une liste qui paraît à jour.
   // ============================================================
-  const kompass = kompassFuerProfil(akteur, welt,
-    { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null });
+  const effektPlan = useEffektPlan(); const kompass = kompassNachEffekt(kompassFuerProfil(akteur, welt,
+    { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null }), effektPlan);
 
   return (
-    <div className="kf-lt ko-schirm ko-gfcockpit">
-      <section className="sec" data-anker="kompass-gfcockpit">
+    <div className="kf-lt ko-schirm ko-gfcockpit"><UnfallAlarm drole={akteur} /><SicherheitsAlarm drole={akteur} />{/* Z1 AUTO-VERW (14.12) : Alarm Sicherheitsrisiko direkt an die GF, Schalter autopilot:verw_1214 + zwilling:autopilot_1214 (AUS : rien) */}{/* Z1 F5b (13.12) : Alarm Arbeitsunfall an die GF (eine Kette nur, GfKette HF3), Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
+      <GfKette kompass={kompass} akteur={akteur} oeffne={oeffne} /><RessourcenKarte /><section className="sec" data-anker="kompass-gfcockpit">
         <div className="sec-b">
           <Kompass kompass={kompass} titel="Kompass"
             onGehZu={(view, a, anker) => oeffne(view, a, anker)} />
@@ -753,7 +753,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 // Sans `person`, « gelesen von … » nommait « Geschäftsführung » et non un
 // homme (n°159) — le repli reste le profil, parce que taire le lecteur serait
 // pire que le nommer par son rôle.
-export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, person = "" }) {
+export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, person = "", onTagesberichteTeam = null }) {   // A-ersatz : `onTagesberichteTeam` = la porte vers « Tagesberichte Team », posée par le cockpit seulement sous tagesbericht:modul et si la vue est au menu ; absente = l écran d hier
   const wer = person || akteur;
   // ------------------------------------------------------------
   //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « la boîte des Berichte reçus
@@ -924,12 +924,12 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   }
 
   return (
-    <div className="kf-lt ko-schirm ko-berichte">
+    <div className="kf-lt ko-schirm ko-berichte"><BerichteZwillingPanel berichte={ko.berichte} todos={ko.todos} oeffnen={lesen} />{/* Z1 F5b (13.12) : kritische Berichte mit Ursachenkette, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
       <section className="sec" data-anker="gf.berichte">
         <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({letzte.size})</span></div>   {/* 11.11.2026 (mod-koordination 07) : le compte de ce qu'on VOIT (une tuile par Abteilung), comme chez le Teamleiter (BUGS-947 S141-7) */}
         <div className="sec-b">
-          <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
+          <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>{onTagesberichteTeam ? <div className="hint">{ressortZwillingAn() ? tt("Die täglichen Berichte der Büros stehen unter „Digitaler Zwilling“.") : tt("Die täglichen Berichte der Büros stehen unter „Tagesberichte Team“.")} <button type="button" className="linkbtn" onClick={onTagesberichteTeam}>{ressortZwillingAn() ? tt("Zu „Digitaler Zwilling“") : tt("Zu „Tagesberichte Team“")}</button></div> : null}
           <div className="gf-kacheln koo-liste-w">
             {/* 04.09.2026 (14 h 30) — Proprietaire : « le Bericht doit être ouvrable
                 et cliquable ». La TUILE ENTIÈRE ouvre la lecture (souris et
@@ -1000,7 +1000,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                       le rapport sort de la liste et garde tout. Il vient AVANT
                       le 🗑, qui reste le seul geste sans retour. */}
                   <button data-anker="chefin-bericht-archivieren" data-id={b.id} className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
-                  <button className="linkbtn" data-anker="koordination.koordination.bericht-loeschen" data-koordination-key={b.id} onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
+                  <button className="linkbtn" aria-label={tt("Löschen")} data-anker="koordination.koordination.bericht-loeschen" data-koordination-key={b.id} onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
                 </div>
               </div>
             ))}
@@ -1211,7 +1211,7 @@ export default function GfCockpit(p) { return gfReiterAktiv(p.view, p.akteur ?? 
   if (ko.laedt) return <CockpitSkelett />;
 
   switch (view) {
-    case "berichte": return <BerichteTab ko={ko} toast={toast} akteur={akteur} person={person} />;
+    case "berichte": return <BerichteTab ko={ko} toast={toast} akteur={akteur} person={person} onTagesberichteTeam={tagesberichtAn() && istErreichbar(TEAM_ANSICHT) === true ? () => goto(TEAM_ANSICHT) : null} />;
     // ============================================================
     //  30.09.2026 · D5 (clause 219) — LA FILE UNIQUE, SOUS SON PROPRE NOM.
     //

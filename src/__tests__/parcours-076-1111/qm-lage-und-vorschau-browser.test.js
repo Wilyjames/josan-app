@@ -55,6 +55,11 @@ const knopf = (anfang, n = 0) => page.evaluate(({ anfang, n }) => {
   const b = [...document.querySelectorAll("button")].filter((x) => x.offsetParent && x.innerText.trim().startsWith(anfang))[n];
   if (!b) return false; b.click(); return true; }, { anfang, n });
 const PERSON_GESPERRT = { idx: 0 }, PERSON_VORSCHAU = { idx: 3 };
+// Monde daté : weltBauen ne garantit des Schichten que jusqu'à aujourd'hui + 12 jours (fenêtre glissante de welt.mjs ; avant le
+// 03.01.2027, au plus loin jusqu'au dimanche 03.01). À J+20, la pièce de B n'était suivie d'aucune Schicht dès le 14.12 (J+20 =
+// 03.01) : pas de carte Vorschau pour B, rouge. À J+7, l'échéance tombe toujours avant des Schichten du monde (J+8 à J+12) et
+// dans l'horizon Vorschau (30 jours), quel que soit le jour où le banc tourne.
+const B_TAGE = 7;
 
 beforeAll(async () => {
   {   // TOUJOURS reconstruit (≈ 10 s) : un build gardé d'un autre état du code jugerait autre chose que le code présent
@@ -63,7 +68,7 @@ beforeAll(async () => {
       env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
   }
   ({ db } = await weltBauen({ log: () => {} }));
-  // Le catalogue et les pièces (INVENTÉS) : une Pflicht échue (A, bloqué aujourd'hui) et un Prüfungsschein à J+20 (B, Vorschau).
+  // Le catalogue et les pièces (INVENTÉS) : une Pflicht échue (A, bloqué aujourd'hui) et un Prüfungsschein à J+B_TAGE (B, Vorschau).
   const sd = JSON.parse((await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value);
   const ma = sd.mitarbeiter.map((m) => m.id);
   PERSON_GESPERRT.id = ma[PERSON_GESPERRT.idx]; PERSON_GESPERRT.name = sd.mitarbeiter[PERSON_GESPERRT.idx].name;
@@ -74,7 +79,7 @@ beforeAll(async () => {
   const docs = [];
   for (const id of ma) {
     docs.push({ id: "bank-auf-" + id, mitarbeiterId: id, typId: AUF.id, ausgestelltAm: "2025-01-10", ablaufAm: id === PERSON_GESPERRT.id ? tag(-3) : tag(500), pruefung: g, createdAt: "2026-10-01T08:00:00Z" });
-    docs.push({ id: "bank-sipo-" + id, mitarbeiterId: id, typId: SIPO.id, ausgestelltAm: "2025-01-10", ablaufAm: id === PERSON_VORSCHAU.id ? tag(20) : tag(200), pruefung: g, createdAt: "2026-10-01T08:00:00Z" });
+    docs.push({ id: "bank-sipo-" + id, mitarbeiterId: id, typId: SIPO.id, ausgestelltAm: "2025-01-10", ablaufAm: id === PERSON_VORSCHAU.id ? tag(B_TAGE) : tag(200), pruefung: g, createdAt: "2026-10-01T08:00:00Z" });
   }
   const vw = { dokumentTypen: [AUF, SIPO], maDokumente: docs, maFunktionen: Object.fromEntries(ma.map((id) => [id, ["100 SI"]])),
     schulungen: [], kostenPositionen: [], urlaubKonto: {}, urlaubFreigaben: {}, medizinischZugriffe: [], psaArtikel: [], psaBestellungen: [],
@@ -152,7 +157,7 @@ describe("Parcours 076 · QM au navigateur", () => {
 
   it("F3 · « Erneuerung prüfen » ouvre le Unterlagenkasten de la personne nommée", async () => {
     await geh("/lage", 1500); await geh("/dokumente", 4000);
-    // le bouton de la carte de B (Prüfungsschein à J+20), pas celle de A
+    // le bouton de la carte de B (Prüfungsschein à J+B_TAGE), pas celle de A
     expect(await page.evaluate((name) => { const b = [...document.querySelectorAll("button")].find((x) => x.offsetParent && x.innerText.trim() === "Erneuerung prüfen"
       && (x.closest(".kf-item") || x.parentElement.parentElement).innerText.includes(name)); if (!b) return false; b.click(); return true; }, PERSON_VORSCHAU.name)).toBe(true);
     await page.waitForTimeout(2000);
@@ -174,9 +179,11 @@ describe("Parcours 076 · QM au navigateur", () => {
     const kopf = (await text()).split("\n").find((z) => /^KW \d+ · \d\d\.\d\d-\d\d\.\d\d\.\d\d/.test(z));
     const m = /(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d\d)/.exec(kopf || "");
     expect(m).toBeTruthy();
-    const [, d1, m1, d2, m2, j] = m; const iso = (d, mo) => `20${j}-${mo}-${d}`;
+    // L'en-tête ne porte que l'année de FIN (« KW 53 · 28.12-03.01.27 ») : une semaine à cheval commence l'année d'avant.
+    const [, d1, m1, d2, m2, j] = m; const jBis = 2000 + Number(j), jVon = Number(m1) > Number(m2) ? jBis - 1 : jBis;
+    const iso = (d, mo, jahr) => `${jahr}-${mo}-${d}`;
     const [ed, em, ej] = erste.split(".");
     const z = `20${ej}-${em}-${ed}`;
-    expect(z >= iso(d1, m1) && z <= iso(d2, m2), `vacation ${erste} hors de la semaine ouverte « ${kopf} »`).toBe(true);
+    expect(z >= iso(d1, m1, jVon) && z <= iso(d2, m2, jBis), `vacation ${erste} hors de la semaine ouverte « ${kopf} »`).toBe(true);
   }, 60000);
 });

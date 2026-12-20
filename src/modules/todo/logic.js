@@ -14,7 +14,7 @@
 //  unique de vérité) : on ne redéfinit rien, on ré-exporte.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, dayDate } from "../../lib/dates.js";
 import {
   TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
   statusInfo, quelleInfo, prioInfo, todoFehler, istUeberfaellig,
@@ -320,6 +320,28 @@ function inhaltsRef(x) {
 }
 const vorschlagKeyFuer = (praefix, ref, x, rang) =>
   praefix + (clean(ref) || "#" + (inhaltsRef(x) || rang));
+
+/** « Rechnung fehlt » (TB C2, 26.11) : la règle de TodoEcke.useVorschlaege, MOT POUR MOT, pour la règle
+ *  `rechnung_fehlt` de la file. TodoEcke garde son bloc (le fichier est épinglé ligne à ligne par
+ *  tb-ersatz-bericht-tag) ; le banc c2-regeln.test.js ⑥ compare les deux textes. Baustelle active de la semaine
+ *  OUVERTE sans RE-Haken ni Rechnungs-Nr. ; `datum` = le dernier jour actif (n154). Sans semaine : []. */
+export function rechnungOffenListe(week) {
+  const rechnungOffen = [];
+  const cl = (x) => String(x || "").trim();
+  if (week) (week.blocks || []).forEach((b, bi) => {
+    const titel = (b.titles || []).find(Boolean) || "";
+    const aktiv = (b.days || []).some((d) => cl(d && d.uhrzeit) || cl(d && d.kunde) || cl(d && d.anr));
+    const hatRe = cl(b.rechnr) || (b.days || []).some((d) => String(d && d.re) === "X");
+    let letzterTag = null;
+    (b.days || []).forEach((d, di) => {
+      if (cl(d && d.uhrzeit) || cl(d && d.kunde) || cl(d && d.anr)) letzterTag = di;
+    });
+    if (titel && aktiv && !hatRe) rechnungOffen.push({ baustelle: titel,
+      key: `${week.tag}|${bi}`,
+      datum: letzterTag == null ? null : dayDate(week.monday, letzterTag) });
+  });
+  return rechnungOffen;
+}
 
 /** Dérive les tâches auto (drafts) depuis les anomalies. Chaque draft a une
  *  `vorschlagKey` STABLE (idempotence de l'übernehmen). */

@@ -200,7 +200,7 @@ describe("n°322 · UNIT ② — la règle EXISTAIT, dans le module, à côté",
 describe("n°322 · UNIT ③ — l'écran legacy pose désormais la même question", () => {
   it("`maAll` demande `gleicherName`, et la forme brute a disparu de cette ligne", () => {
     expect(APP, "la ligne 6977 corrigée")
-      .toMatch(/const maAll=(useMemo\(\(\)=>)?all\.filter\(e=>gleicherName\(e\.name,selMa\)\)/);   // R3.4 Lohn-Perf : tenu par useMemo, même filtre
+      .toMatch(/const maAll=(useMemo\(\(\)=>)?all\.filter\(e=>(selFiche3\?einsatzGehoert\(e,\{sd,name:selMa,maId:selFiche3\.id\}\):)?gleicherName\(e\.name,selMa\)\)/);   // R3.4 Lohn-Perf : tenu par useMemo, même filtre   // 10.12 : bd391de374 (app:fix_tranche3_1208 B2) — AN l'homonyme se départage par maId (einsatzGehoert, qui retombe sur gleicherName) ; AUS selFiche3=null = gleicherName
     expect(APP, "…et son ancienne forme n'existe plus nulle part")
       .not.toMatch(/all\.filter\(e=>e\.name===selMa\)/);
   });

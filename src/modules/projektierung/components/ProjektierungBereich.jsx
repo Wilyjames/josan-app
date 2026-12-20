@@ -19,16 +19,16 @@
 //  Le PDF, lui, n'est jamais enregistré.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { ProjektierungZwillingPanel } from "../../zwillingRegler/verhalten/ProjekteZwilling.jsx";   /* Z1 F5b (13.12) : Bedarf aus dem Sicherungsplan gegen die Vorplanung, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
-import { bereichVonSeg, bereichZiel } from "../../gemeinsam/modulBereiche.js";
+import { bereichVonSeg, bereichZiel } from "../../gemeinsam/modulBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */
 import { Schritte } from "./Schritte.jsx";
 import { FunktionenVerzeichnis } from "./FunktionenVerzeichnis.jsx";
 import UnterschriftenAbschnitt from "./UnterschriftenAbschnitt.jsx";
 import { FUNKTIONEN } from "../ergebnis.js";
 import ErgebnisSeite from "./ErgebnisSeite.jsx";
 import PersonalMaterialSeite from "./PersonalMaterialSeite.jsx";
-import { dateiSpeichern, letzteProjektierung, personalMaterial, standWort } from "../ergebnis.js";
+import { dateiSpeichern, letzteProjektierung, personalMaterial, standWort, pdfZeigen } from "../ergebnis.js"; import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : pdfZeigen dans l'import existant, réserve M3 (5) ; ui:fuenf_maengel_1201 (hier : import { pdfZeigen } séparé)
 import "../projektierung.css";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";
@@ -167,7 +167,7 @@ import { einweisungSeiten } from "../einweisungPdf.js";
 import { einweisungenFuerSchichten } from "../einweisung.js";
 import { lfBerechnen } from "../lfAusPlan.js";
 import { weitereListenVon } from "../bedarfGesamt.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { pontEnde } from "../../../lib/vernetzung/pontHoerer.js";   // LOT 60 (vernetzung:pont_1218)
 const jetzt = () => new Date().toISOString();
 const KEIN_HAUS = Object.freeze({});
 
@@ -206,10 +206,10 @@ function LageplanAbschnitt(props) {
 export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek, qualis, heute, verf, antraege }) {
   const [dossier, setDossierRoh] = useState(null);
   const [haus, setHaus] = useState(KEIN_HAUS);
-  const [liste, setListe] = useState([]);
+  const [liste, setListe] = useState([]); const [listeNichtGelesen, setListeNichtGelesen] = useState(false);   // audit modA 08.12 : une liste illisible ne se lit plus « Noch keine Projektierung gespeichert. »
   const [speicher, setSpeicher] = useState({ fehler: null, stand: null });
   const [manuell, setManuell] = useState(null);
-  const [hausVersion, setHausVersion] = useState(0);
+  const [hausVersion, setHausVersion] = useState(0); const [hausNichtGelesen, setHausNichtGelesen] = useState(false);   // audit modA 08.12 : réglages de la maison illisibles → l'écran le dit
   const [vorlage, setVorlage] = useState(null);
   const [reiter, setReiter] = useState("uebersicht");
   const [fokusGleis, setFokusGleis] = useState(null);   // la voie à montrer en arrivant sur « Prüfen und freigeben »
@@ -247,7 +247,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   const ausgabe = useMemo(() => (dossier ? ausgabeStatus(dossier, { haus }) : null), [dossier, haus]);
   const mitSystem = Boolean(plan) && plan.blaetter.some((b) => b.blattArt === "warnsystem");
   async function listeLaden() {
-    try { const r = await projektierungRepository.auflisten(); if (!r.fehler) setListe(r.eintraege || []); } catch { /* la liste reste celle d'avant */ }
+    try { const r = await projektierungRepository.auflisten(); if (!r.fehler) setListe(r.eintraege || []); setListeNichtGelesen(!!r.fehler || r.frisch === false); } catch { setListeNichtGelesen(true); /* la liste reste celle d'avant, et l'écran le dit */ }
   }
   // Au montage : le lecteur de PDF se prépare (bibliothèque et worker), pour que la première lecture ne l'attende pas.
   useEffect(() => {
@@ -261,7 +261,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       try {
         const [l, r] = await Promise.all([projektierungRepository.auflisten(), projektierungRepository.regelwerkLesen()]);
         if (!lebt) return;
-        if (!l.fehler) setListe(l.eintraege || []);
+        if (!l.fehler) setListe(l.eintraege || []); setListeNichtGelesen(!!l.fehler || l.frisch === false);
         // Arrivée par un lien de l'app (puce d'une Schicht, cloche) : le dossier demandé s'ouvre.
         const sprung = l.fehler ? null : sprungEintrag(sprungNehmen(), l.eintraege);
         // Sans lien : le dossier qu'on avait ouvert avant de passer au Wochenplan (ou ailleurs) se rouvre.
@@ -271,7 +271,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         if (lebt && d && !d.fehler && d.dossier) { stand.current = d.stand; setSpeicher({ fehler: null, stand: d.stand }); setDossierRoh(d.dossier); }
         if (!r.fehler && r.werte && Object.keys(r.werte).length) setHaus(r.werte);
         if (!r.fehler && r.version != null) setHausVersion(r.version);
-      } catch { /* sans stockage, l'écran calcule quand même */ }
+        setHausNichtGelesen(!!r.fehler || r.frisch === false);
+      } catch { if (lebt) { setListeNichtGelesen(true); setHausNichtGelesen(true); } /* sans stockage, l'écran calcule quand même — et ne dit plus « aucune » */ }
     })();
     return () => { lebt = false; };
   }, []);
@@ -322,7 +323,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       const d = lageplanDateiSetzen(dossier, { zeiger: r.zeiger, akteur, zeit: jetzt() });
       if (d.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[d.fehler] || REFUS_SATZ[d.fehler] || hinweisText(d.fehler))); return; }
       setDossier(d.dossier);
-      if (toast) toast(tt("Die Lageplan-Seite ist mit der Projektierung gespeichert."));
+      if (toast) toast(tt("Die Lageplan-Seite ist mit der Projektierung gespeichert.")); pontEnde("D2.projektierung.planLesen", String(d.dossier.id || ""));   // LOT 60 : le pont (clé AUS : rien)
     } finally { setBehaltenLaeuft(false); }
   }
   async function lageplanSeiteEntfernen() {
@@ -470,6 +471,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     try {
       const pdfLib = await import("pdf-lib");
       const r = await bedarfPdf(pdfLib, { dossier, plan, modell: m, firma, bedarf });
+      if (fuenfMaengelAn()) { pdfZeigen(r.bytes, r.dateiname || "Material-Personal.pdf"); return; }   // M9 (01.12) : ui:fuenf_maengel_1201 — la porte de sortie de MOBIL-B (bureau : l'onglet, synchrone ; téléphone : partage, sinon lecteur intégré) (hier : window.open après un await, refusé par la PWA iOS)
       const url = URL.createObjectURL(new Blob([r.bytes], { type: "application/pdf" }));
       window.open(url, "_blank", "noopener");
       setTimeout(() => URL.revokeObjectURL(url), 60000);
@@ -625,16 +627,24 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   async function zurListe() { letzteProjektierung.merken(null); await kette.current; stand.current = null; setDossierRoh(null); setDatei(null); setLesung(null); setAuszug(false); setReiter("uebersicht"); listeLaden(); }
 
   const wochenplanTafel = <WochenplanTafel data={data} heute={heute} eintraege={liste} onOeffnen={oeffnen} oeffneZiel={oeffneZiel} geoeffnetId={dossier ? dossier.id : undefined} />;
+  // n°1058-c · ui:entete_alle_1123 (AUS : rien n'est annoncé, l'écran d'hier) : sous AN, plus de ModulKopf ni de Schritte ; la bande du
+  //  Ressort de repli « Projektierung » (la vue n'a pas de Zentrale) porte la phrase du ModulKopf et les Schritte en pastilles, plus
+  //  « Alle Projektierungen » quand un dossier est ouvert (le bouton du ModulKopf). « Sicherungsplan lesen (PDF) » reste sur la liste
+  //  (projektierung-start-lesen) et dans « Alle Funktionen » (projektierung-funktionen-lesen).
+  const bandAn = enteteVueAn("projektierung");
+  useModulBandMelden("projektierung", bandAn ? { bereiche: [...(dossier ? [{ id: "liste", titel: "Alle Projektierungen", segs: ["liste"] }] : []), ...(faZiel ? [] : [...schrittListe, ...(werkzeugBereich ? [werkzeugBereich] : [])].map((b) => ({ ...b, segs: b.segs || ["uebersicht"] })))],
+    aktiv: bereichAktiv, da, onWahl: (x) => { if (x === "liste") zurListe(); else setReiter(x); },
+    zentrale: { id: "projekt", linie: "doc", titel: "Projektierung", satz: dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}` : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.") } } : null);
   return (
-    <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>
-      <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
+    <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>{dossier && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
+      {bandAn ? null : <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
         satz={dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}`
           : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.")}
-        kennzahl={{ wert: liste.length, label: "Projektierungen" }}
+        kennzahl={{ wert: listeNichtGelesen ? "—" : liste.length, label: "Projektierungen" }}   /* Z1 audit-fix 13.12 : liste non lue → « — », pas « 0 » */
         aktionen={[
           dossier ? { text: tt("Alle Projektierungen"), art: "ghost", anker: "projektierung-zur-liste", onClick: zurListe } : null,
           { text: liest ? tt("Der Sicherungsplan wird gelesen …") : tt("Sicherungsplan lesen (PDF)"), art: "prim", anker: "projektierung-datei-waehlen", onClick: () => { if (!liest && dateiFeld.current) dateiFeld.current.click(); } },
-        ]} />
+        ]} />}
       <input ref={dateiFeld} type="file" accept="application/pdf" hidden data-anker="projektierung-datei" disabled={liest}
         onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; dateiLesen(f); }} />
       {/* Téléphone (17.11.2026) : sous 640 px la coque masque l'en-tête du module, donc ses deux gestes.
@@ -643,7 +653,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         <button type="button" className="pj-knopf zurueck" data-anker="projektierung-telefon-zur-liste" onClick={zurListe}>{tt("Alle Projektierungen")}</button>
         <span className="pj-telefon-nummer tnum">{dossier.nummer}</span>
       </div>}
-      {!faZiel && <Schritte schritte={schrittListe} werkzeuge={werkzeugBereich} aktiv={bereichAktiv} stand={schrittStand} onWahl={zumBereich} />}
+      {bandAn ? null : <>{!faZiel && <Schritte schritte={schrittListe} werkzeuge={werkzeugBereich} aktiv={bereichAktiv} stand={schrittStand} onWahl={zumBereich} />}</>}
       {!faZiel && bereichAktiv === "werkzeuge" && aktiv !== "funktionen" && <div className="pj-pfad no-print" data-anker="projektierung-pfad">
         <button type="button" className="pj-knopf zurueck" data-anker="projektierung-pfad-funktionen" onClick={() => setReiter("funktionen")}>{tt("Alle Funktionen")}</button>
         <span className="pj-pfad-titel">{tt(REITER_WORT[aktiv] || aktiv)}</span>
@@ -673,6 +683,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           <HerkunftMarke modell={dossier.modell} />
           {!speicher.fehler && speicher.stand && <span data-anker="projektierung-gespeichert">{tt("Gespeichert")}{speicher.stand.geaendert ? <>{" · "}<span className="tnum">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</span>}
           {lesung && lesung.unklar > 0 && <span className="pj-achtung">{tt("Kästchen nicht eindeutig lesbar")}: {lesung.unklar}</span>}
+          {hausNichtGelesen && <span className="pj-achtung" data-anker="projektierung-haus-nicht-gelesen">{tt("Die Rechenregeln des Hauses konnten nicht gelesen werden.")} {tt("Gerechnet wird mit den Standardwerten.")}</span>}
           {speicher.fehler && <span className="pj-achtung" data-anker="projektierung-nicht-gespeichert">{tt("nicht gespeichert")} · {tt(SPEICHER_SATZ[speicher.fehler] || SPEICHER_UNBEKANNT)}</span>}
         </div>} />}
 
@@ -697,7 +708,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
       {aktiv === "uebersicht" && !dossier && vorlage && <div className="pj-meldung no-print" data-anker="projektierung-vorlage">{tt("Vorlage gewählt")}: <b>{vorlage.nummer}</b>. {tt("Der nächste gelesene Sicherungsplan übernimmt ihre Einstellungen.")}{" "}
         <button className="linkbtn" onClick={() => setVorlage(null)}>{tt("Vorlage verwerfen")}</button></div>}
-      {aktiv === "uebersicht" && !dossier && <DossierListe zeilen={liste} aktivId={null} nurLesen={!akteur}
+      {aktiv === "uebersicht" && !dossier && <DossierListe zeilen={liste} aktivId={null} nurLesen={!akteur} nichtGelesen={listeNichtGelesen}
         onOeffnen={(z) => oeffnen(z.id)}
         onDuplizieren={async (z) => { const r = await projektierungRepository.laden(z.id); if (!r.fehler && r.dossier) setVorlage(r.dossier); else if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); }}
         onLoeschen={async (z, grund) => {
@@ -706,7 +717,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           if (r.fehler) { if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); }
           listeLaden();
         }}
-        onNeuAufbauen={async () => { const r = await projektierungRepository.indexNeuAufbauen({ akteur, rolle: drole || null }); if (!r.fehler) setListe(r.eintraege || []); }} />}
+        onNeuAufbauen={async () => { const r = await projektierungRepository.indexNeuAufbauen({ akteur, rolle: drole || null }); if (!r.fehler) { setListe(r.eintraege || []); setListeNichtGelesen(false); } else if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); }} />}
       {/* L'Abgleich der Besetzung : à l'accueil dès qu'un dossier existe, et comme fonction à part. */}
       {((aktiv === "uebersicht" && !dossier && liste.length > 0) || aktiv === "abgleich") && <BesetzungAbgleich weeks={weeks} eintraege={liste} qualis={qualis} heute={heute} oeffneZiel={oeffneZiel} onOeffnen={oeffnen} data={data} verf={verf} antraege={antraege} updateWeek={updateWeek} drole={drole} toast={toast} onErgebnis={heuteZuTunAn() ? abgleichErgebnisSetzen : undefined} />}
       {aktiv === "uebersicht" && !dossier && wochenplanTafel}

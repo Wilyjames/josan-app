@@ -4,6 +4,7 @@
 import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "./_app.js";
 import { datevZeilenOhnePnr, datevOhnePnrFragen } from "../../modules/lohn/datevOhnePnr.js";
+import { lohnKartePrueflinge } from "../../modules/lohn/lohnGruppeMaId.js";   // n°1029 : le bloc datev l'appelle (App.jsx l.16524) ; la vraie fonction, sous AUS = Object.keys(rows)
 
 const code = block("const datev=async()=>{", 'downloadText(lohnDateiname("DATEV_Lohn","grundlage",mk)');
 
@@ -16,7 +17,7 @@ async function datev({ zeilen, antwort }) {
   const fn = ausfuehren(`${code}\nreturn datev;`, {
     darfExport: true, rows: { "Person Eins": {}, "Person Zwei": {} }, sd: {}, einheit: { res: { marke: "res" } }, mk: "2026-11",
     tt: (x) => x, toast: (t, a) => { toasts.push([t, a]); }, oeffneZiel: () => {},
-    datevPnrPruefliste: () => [], datevPnrVerweigern: () => { throw new Error("Prüfliste vide : pas de refus"); },
+    lohnKartePrueflinge, datevPnrPruefliste: () => [], datevPnrVerweigern: () => { throw new Error("Prüfliste vide : pas de refus"); },
     frage: async (f) => { fragen.push(f); return antwort; },
     vermerkFuerExport: async () => "v", datevGrundlageZeilen: (res) => (res && res.marke === "res" ? zeilen : []),
     datevGrundlageCsv: () => "CSV", datevZeilenOhnePnr, datevOhnePnrFragen,

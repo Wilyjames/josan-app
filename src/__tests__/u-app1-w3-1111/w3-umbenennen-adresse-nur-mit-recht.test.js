@@ -10,11 +10,16 @@ import { darfBaustellenAdresseBearbeiten } from "../../modules/stammdaten/bauste
 import { adressSchluessel } from "../../lib/baustellen-adresse.js";
 
 const CODE = block("const titelSitzt=(bi,e)=>{", "const setAddr=(bi,v)=>{").replace(/\n\s*const setAddr=\(bi,v\)=>\{[\s\S]*$/, "");
-function umbenennen(drole) {
+// rot-g 10.12 (PIN) : AUDIT PLANUNG 08.12 (#12, clé planung:audit_fix_1208) — sous la clé AN, titelSitzt écrit l'adresse par
+// mutiereStammdaten (lecture fraîche) au lieu de setStammdaten. Le harnais fournit auditFix1208An et mutiereStammdaten ;
+// les deux chemins sont joués (AUS = le geste d'avant), la garde du droit doit tenir sur chacun.
+function umbenennen(drole, an = false) {
   const stamm = [], logs = [];
+  const data = { stammdaten: { baustellenAdr: { "Alt-Stelle": "Teststr. 1, 12345 Ort" } }, weeks: [] };
   const f = ausfuehren(`${CODE}\nreturn titelSitzt;`, {
+    auditFix1208An: () => an, mutiereStammdaten: (fn) => { stamm.push(fn(data.stammdaten)); return Promise.resolve(); },
     namensWache: { current: { blur: (bi, v) => ({ vorher: "Alt-Stelle", nachher: v, domaene: "plan", aktion: "kasten_umbenannt" }) } },
-    nurLesen: false, week: { tag: "2026-11-09" }, data: { stammdaten: { baustellenAdr: { "Alt-Stelle": "Teststr. 1, 12345 Ort" } }, weeks: [] },
+    nurLesen: false, week: { tag: "2026-11-09" }, data,
     setStammdaten: (v) => stamm.push(v), logEreignis: async (e) => { logs.push(e.aktion); },
     adresseNachUmbenennen: ({ adrBuch, neu }) => ({ adrBuch: { ...adrBuch, [neu]: adrBuch["Alt-Stelle"] }, kopiert: true }),
     darfBaustellenAdresseBearbeiten, adressSchluessel, drole, akteurPerson: () => "", verlaufAkteur: () => null, tt: (x) => x, toast: () => {},
@@ -24,16 +29,16 @@ function umbenennen(drole) {
 }
 
 describe("W3 — renommer un Kasten : l'adresse ne suit que pour qui peut l'écrire", () => {
-  it("sans le droit (kraftstoff, lohn, qm) : renommage tracé, AUCUNE écriture d'adresse", () => {
+  it.each([false, true])("sans le droit (kraftstoff, lohn, qm) : renommage tracé, AUCUNE écriture d'adresse (planung:audit_fix_1208 AN=%s)", (an) => {
     for (const d of ["kraftstoff", "lohn", "qm"]) {
       expect(darfBaustellenAdresseBearbeiten(d)).toBe(false);
-      const r = umbenennen(d);
+      const r = umbenennen(d, an);
       expect(r.logs).toContain("kasten_umbenannt");
       expect(r.stamm).toEqual([]);
     }
   });
-  it("avec le droit (master) : l'adresse suit le nouveau nom, comme avant", () => {
-    const r = umbenennen("master");
+  it.each([false, true])("avec le droit (master) : l'adresse suit le nouveau nom, comme avant (planung:audit_fix_1208 AN=%s)", (an) => {
+    const r = umbenennen("master", an);
     expect(r.stamm).toHaveLength(1);
     expect(r.stamm[0].baustellenAdr["Neu-Stelle"]).toBe("Teststr. 1, 12345 Ort");
   });

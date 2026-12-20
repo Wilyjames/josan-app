@@ -15,6 +15,7 @@
 //  (csvDownload) pour rester testable sans DOM.
 // ============================================================
 import { csvMitBom } from "./brand.js";
+import { dateiAusgeben } from "../dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 
 const two = (n) => String(n).padStart(2, "0");
 
@@ -377,9 +378,5 @@ export function buchungsstapelSaetze({ regRows = [], manuelle = [], usedNr = nul
 export function csvDownload(text, dateiname) {
   if (typeof document === "undefined") return;
   const blob = new Blob([csvMitBom(dateiname, text)], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = dateiname;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  dateiAusgeben({ blob, name: dateiname }).catch(() => {});   // MOBIL-B : au bureau, le lien `download` d'hier, synchrone
 }

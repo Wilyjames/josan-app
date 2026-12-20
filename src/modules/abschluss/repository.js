@@ -7,7 +7,7 @@
 //  inutile — il suffirait de rouvrir pour faire disparaître le passé.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { sperrLesen, sperreUnbekanntMelden, sperreFailClosedAn } from "../../lib/sperrLesung.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";   // D1 (13.11) : lohn:glocken_nur_lohn
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import "./lnDokumente1213.js";   // Z1 N3 (13.12) : la source des LN-documents de la porte (fix:abschluss_ln_dokumente_1213)
 import { herkunftFelder } from "../../lib/herkunft.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-25 (13.11) : interrupteur en fin de fichier (les numéros de ce fichier sont cités)
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussFehler, exportKanal, EXPORT_KANAELE, monatLaeuftNoch } from "./logic.js";
@@ -485,3 +485,8 @@ async function sperrStandVon(monat, { streng = false } = {}) {
 }
 /** Le stand du verrou, pour qui veut DIRE le doute (écran) au lieu de le taire. */
 abschlussRepository.sperrStand = sperrStandVon;
+/** 28.11.2026 (lohn:urlaub_mois_clos_fige_1128, AUS : le registre n'est pas posé) — chaque lecture de la carte du verrou
+ *  pose aussi les mois clos du congé (verwaltung/urlaubMonatZu.js). La lecture rendue ne change pas. */
+const _abschlussListeLesen = abschlussRepository.list;
+abschlussRepository.list = async (...a) => { const r = await _abschlussListeLesen(...a); try { urlaubMonateZuMerken(r, sperrSicher(ABSCHLUSS_KEY)); } catch { /* registre seul */ } return r; };   // une lecture tombée (repli {}) ne pose rien
+import { urlaubMonateZuMerken } from "../verwaltung/urlaubMonatZu.js"; import { sperrSicher } from "../../lib/sperrLesung.js";

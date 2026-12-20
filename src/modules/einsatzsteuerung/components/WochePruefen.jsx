@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { ZEILEN_STAND } from "../../../lib/zwilling/machbarkeit.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { wochePruefen, WOCHE_PRUEFEN_TEXT, zwillingWocheAn } from "../wochePruefen.js";
+import { wochePruefen, WOCHE_PRUEFEN_TEXT, zwillingWocheAn } from "../wochePruefen.js"; import WocheKonflikt1215 from "../wocheKonflikt1215.jsx"; import { libellDazu } from "../../v2/ansicht/libellen/LibellZeile.jsx"; import { machbarkeitAusErgebnis } from "../../v2/ansicht/libellen/modell.js";
 
 const STATUS_WORT = Object.freeze({
   [ZEILEN_STAND.GEDECKT]: "gedeckt",
@@ -27,10 +27,10 @@ export function WochePruefenErgebnis({ ergebnis }) {
   if (!e) return null;
   if (!e.gelesen) return <p className="jd-leer" data-anker="zwilling.woche.nicht-gelesen">{tt(WOCHE_PRUEFEN_TEXT.NICHT_GELESEN)}</p>;
   if (!e.zeilen.length) return <p className="jd-leer" data-anker="zwilling.woche.leer">{tt(WOCHE_PRUEFEN_TEXT.KEINE_OFFENEN)}</p>;
-  return (
+  return libellDazu((
     <div data-anker="zwilling.woche.ergebnis">
       <p className="kf-item-g" data-anker="zwilling.woche.summe">
-        <b>{e.posten}</b> {tt(e.posten === 1 ? "Posten offen" : "Posten offen")} · <b>{e.luecken}</b> {tt(e.luecken === 1 ? "Lücke" : "Lücken")}
+        <b>{e.posten}</b> {tt(e.posten === 1 ? "Posten offen" : "Posten offen")} · <b>{e.luecken}</b> {tt(e.luecken === 1 ? "Lücke" : "Lücken")}{e.fehlen != null ? <> · <b>{e.fehlen}</b> {tt(e.fehlen === 1 ? "Posten fehlt" : "Posten fehlen")}</> : null}
       </p>
       <ul className="jd-liste">
         {e.zeilen.map((z) => (
@@ -42,14 +42,14 @@ export function WochePruefenErgebnis({ ergebnis }) {
             <div className="kf-item-g">
               {tt("offen")} {z.offen} · {tt("fehlt")} {z.fehlt == null ? "—" : z.fehlt} · {tt("einsetzbar")} {z.mobilisierbar == null ? "—" : z.mobilisierbar}
               {z.zuBestaetigen ? <> · {tt("zu bestätigen")} {z.zuBestaetigen}</> : null}
-              {z.vorbehalt.length ? <> · {tt("nicht gelesen")}: {z.vorbehalt.map((q) => tt(q)).join(", ")}</> : null}
+              {z.vorbehalt.length ? <> · {tt("nicht gelesen")}: {z.vorbehalt.map((q) => tt(q)).join(", ")}</> : null}{z.zugeteilt || z.konflikt ? <WocheKonflikt1215 z={z} /> : null}
             </div>
           </li>
         ))}
       </ul>
       <p className="jd-leer">{tt("Eine Simulation: der Wochenplan ändert sich nicht.")}</p>
     </div>
-  );
+  ), machbarkeitAusErgebnis(e), { ort: "machbarkeit" });   // V2-TERRAIN 3b-2 : concept:v2_libellen_1218 AN → la ligne Machbarkeit au-dessus du résultat ; AUS : l'élément tel quel
 }
 
 /** La simulation, montée au clic : elle lit alors le dossier personnel. */

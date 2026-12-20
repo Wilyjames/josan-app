@@ -19,6 +19,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import { pdfZeigen } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { TEIL, dossierPdfBericht, teileVon } from "../dossierPdf.js";
 
 export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, haus, toast, onPdf, lf, zusatzTeile, bedarf }) {
@@ -35,9 +36,7 @@ export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, h
       const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
       const r = await dossierPdfBericht(pdfLib, { dossier, plan, modell, planBytes, firma, lf, zusatzTeile, bedarf },
         { teile: Object.fromEntries(teile.map((t) => [t.teil, !abgewaehlt[t.teil]])), haus });
-      const url = URL.createObjectURL(new Blob([r.bytes], { type: "application/pdf" }));
-      window.open(url, "_blank", "noopener");
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      pdfZeigen(r.bytes, r.dateiname || "Dossier.pdf");   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
       if (onPdf) onPdf(r.bytes, r.dateiname);
       if (r.ueberlaeufe.length && toast) toast(tt("Ein Text passt nicht in sein Feld und wurde im Dossier gekürzt, bitte prüfen."));
     } catch {

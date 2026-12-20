@@ -54,11 +54,11 @@ export default function GfLeitlinien({ stand, abteilungen = [], speichern, toast
         <div className="gf-kacheln">
           {abteilungen.map((ab) => (
             <label key={ab.rolle} className="kf-item">
-              <input type="checkbox" disabled={!darf} checked={s.schwerpunkte.includes(ab.rolle)}
+              <input type="checkbox" disabled={!darf} title={darf ? undefined : tt("Nur die Geschäftsführung kann das ändern")} checked={s.schwerpunkte.includes(ab.rolle)}
                 onChange={(e) => setze({ schwerpunkte: e.target.checked ? [...s.schwerpunkte, ab.rolle] : s.schwerpunkte.filter((r) => r !== ab.rolle) })} />
               {" "}{ab.ic} {tt(ab.titel)}
               <span className="hint"> · {tt("rot ab")} </span>
-              <input className="inp" type="number" min="0" style={{ width: 64 }} disabled={!darf} aria-label={tt("Ampel-Schwelle")}
+              <input className="inp" type="number" min="0" style={{ width: 64 }} disabled={!darf} title={darf ? undefined : tt("Nur die Geschäftsführung kann das ändern")} aria-label={tt("Ampel-Schwelle")}
                 value={s.schwellen[ab.rolle] || ""} onChange={(e) => {
                   const n = Math.floor(+e.target.value); const w = { ...s.schwellen };
                   if (Number.isFinite(n) && n > 0) w[ab.rolle] = n; else delete w[ab.rolle];

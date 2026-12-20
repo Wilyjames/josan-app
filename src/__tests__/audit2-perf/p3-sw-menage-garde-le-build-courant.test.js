@@ -55,7 +55,7 @@ function spiele(n, mitListe) {
 
 describe("audit2 perf P3 — le ménage du cache ne retire plus les fichiers du build courant", () => {
   it("TÉMOIN : sans la liste (règle d'avant), les fichiers stables du démarrage sont retirés en premier", () => {
-    const r = spiele(6, false);
+    const r = spiele(12, false); // 17.12.2026 : MAX_ASSETS 400 (6 builds = 323 fichiers ne dépassent plus)
     expect(r.verloren.length).toBeGreaterThan(0);
     expect(r.verloren[0].fehlt).toContain("/assets/vendor-start-AAAA.js");
   });

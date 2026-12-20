@@ -27,9 +27,10 @@ describe("C2 · la liste du bulletin suit le Lohn-Monat", () => {
     const sauber = [E(0, 0, 0, A), E(0, 1, 0, A)];
     expect(ohneDoppelzeilen(sauber)).toBe(sauber);
   });
+  // PIN 11.12 : bd391de374 (app:fix_tranche3_1208, AUS = maId3 null → gleicherName comme avant) a posé le choix par maId dans le filtre ; la liste passe toujours par ohneDoppelzeilen après ses filtres.
   it("le bulletin passe sa liste par ohneDoppelzeilen, après ses propres filtres ; App.jsx garde ses 22 520 lignes", () => {
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(app).toContain("const all=ohneDoppelzeilenBulletin(allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&gleicherName(e.name,name)&&monthKey(e.date)===mk&&(!bisK||zaehltMitBulletin(e,bisK,null))).sort((a,b)=>a.date-b.date));");
+    expect(app).toContain("const all=ohneDoppelzeilenBulletin(allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&(maId3?einsatzGehoert(e,{sd,name,maId:maId3}):gleicherName(e.name,name))&&monthKey(e.date)===mk&&(!bisK||zaehltMitBulletin(e,bisK,null))).sort((a,b)=>a.date-b.date));");
     expect(app).toContain('import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js";');
     expect(app.split("\n").length).toBe(22521);
   });

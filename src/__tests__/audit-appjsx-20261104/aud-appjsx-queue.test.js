@@ -103,7 +103,7 @@ describe("AUD-D01-G1-012 · la liste des comptes gardée 60 s", () => {
   });
   it("les deux écrans lisent le cache au montage et le remplissent à chaque lecture", () => {
     expect(APP.split('setKonten(kontenMerken(kontenSchl,d.profiles||[]))').length - 1).toBe(2);
-    expect(APP).toContain("const kontenAnfordern=useCallback(()=>{if(kontenAngefragt.current||!(isAdmin||kontenLesen))return;kontenAngefragt.current=true;const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();},[]);");   // AUD-D01-G1-012 (2e moitié, 04.11.2026) : même lecture (cache 60 s, droit isAdmin||kontenLesen), déclenchée à l'entrée en vue de TEAM & ROLLEN (SichtAnker) au lieu du montage
+    expect(APP).toContain("kontenJetzt.current={darf:isAdmin||kontenLesen,schl:kontenSchl,laden:loadKonten};const kontenAnfordern=useCallback(()=>{kontenGesehen.current=true;const j=kontenJetzt.current;if(!j.darf||kontenAngefragt.current===j.schl)return;kontenAngefragt.current=j.schl;const c=kontenAusCache(j.schl);if(c)setKonten(c);else{setKonten(null);j.laden();}},[]);");   // AUD-D01-G1-012 (2e moitié, 04.11.2026) : même lecture (cache 60 s, droit isAdmin||kontenLesen), déclenchée à l'entrée en vue de TEAM & ROLLEN (SichtAnker) au lieu du montage
     expect(APP).toContain("useEffect(()=>{if(isAdmin||darfEinladen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);");
     expect(APP).not.toContain("useEffect(()=>{if(isAdmin||kontenLesen)loadKonten(); },[]);");
   });

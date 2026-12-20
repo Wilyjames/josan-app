@@ -32,3 +32,5 @@ En staging, avec un profil MA :
 ## Bancs
 - `src/__tests__/t02-schaden/t02-schaden-jedes-fahrzeug.test.jsx` (règle, client, écran)
 - `src/__tests__/t02-schaden/t02-schaden-pglite.test.js` (porte serveur)
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).

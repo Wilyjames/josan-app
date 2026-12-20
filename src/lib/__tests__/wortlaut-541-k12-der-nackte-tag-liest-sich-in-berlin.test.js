@@ -46,6 +46,8 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 import process from "node:process";
 import { berlinTag, berlinTagPlus, revDate, isoDay, today0 } from "../dates.js";
 import { weekIndexForDate, packWeek } from "../woche.js";
+// umUhr pose l'horloge « à l'heure de la maison » par new Date(a, m, j, h) : l'heure LOCALE doit être celle de Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 /** Une semaine du plan, telle que la maison l'écrit : son lundi en jour nu. */
 const woche = (lundi) => ({ tag: "T", monday: isoDay(lundi), blocks: [] });

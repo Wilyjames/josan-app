@@ -119,6 +119,8 @@ export const PAPIERKORB_GRUND = {
   // 3.5.5 · Wochenplan (20261030340000)
   woche_fehlt: "Die Woche gibt es nicht mehr — nichts wiederhergestellt.",
   monat_geschlossen: "Der Lohnmonat dieser Woche ist abgeschlossen — nichts wiederhergestellt.",
+  // L8 (30.11.2026, C52) · 20261130140000 : un Zeitbefund d'un mois de paie clos (interrupteur papierkorb:zeitbefund_monat_zu_1130)
+  monat_geschlossen_zeitbefund: "Der Lohnmonat dieses Zeitbefunds ist abgeschlossen — zuerst den Monat wieder öffnen; nichts wiederhergestellt.",
   sid_vorhanden: "Eine Schicht dieses Kastens ist wieder im Plan — nichts überschrieben.",
   schicht_fehlt: "Der Kasten dieser Schicht ist nicht mehr im Plan.",
   tag_belegt: "Der Tag ist inzwischen wieder geplant — nichts überschrieben.",
@@ -138,3 +140,34 @@ export const PAPIERKORB_ZIEL_QK = Object.freeze({
   antraege: [["antraege"]], sonstige_antraege: [["sonstige_antraege"]], plan: [["plan"]],
 });
 export const papierkorbZielQk = (domaene) => PAPIERKORB_ZIEL_QK[domaene] || [];
+
+// ============================================================
+//  M9 (03.12.2026) · OF-1 « Offenbach » — UN BÜRO-PROJEKT NE REVIENT QUE PAR LA LEITUNG.
+//  La garde serveur trg_18d (20261203000700) refuse (42501) qu'un profil sans sonder.vollzugriff remette dans
+//  state:projekte un projet qui porte ln_modus ou unterschrift_vor_freigabe. L'écran le dit en clair : AVANT
+//  l'appel quand la ligne du Papierkorb porte l'un des deux champs (lus par papierkorbLesen), et APRÈS si le
+//  serveur a refusé quand même. Un projet sans ces champs, et tout autre domaine : rien ne change.
+// ============================================================
+export const PAPIERKORB_BUERO_PROJEKT_SATZ = "Nur die Leitung kann ein Büro-Projekt (Offenbach) wiederherstellen";
+/** La ligne brute du Papierkorb est-elle un projet qui porte un réglage LN (ln_modus / unterschrift_vor_freigabe) ? */
+export function papierkorbBueroProjekt(roh) {
+  return !!roh && roh.domaene === "projekte" && (roh.lnModus != null || roh.lnUnterschrift != null);
+}
+/** Le client refuse-t-il avant l'appel ? Büro-Projekt et profil sans sonder.vollzugriff (la Leitung). */
+export function papierkorbBueroGesperrt(roh, drole) {
+  return papierkorbBueroProjekt(roh) && !hatRecht("sonder.vollzugriff", drole, VOLL);
+}
+/** Le refus vient-il de la garde trg_18d (indice ou message) ? */
+export function papierkorbBueroVerweigert(e) {
+  return !!e && (e.hint === "ln:projekt_buero_1203" || String(e.message || "").includes("ln_projekt_buero_verweigert"));
+}
+
+// ============================================================
+//  AUDIT-FIX modB 08.12.2026 · B01 — CE QUE L'ÉCRAN DIT DE LA SUPPRESSION DÉFINITIVE.
+//  Depuis 20261111302000 (PK-7, décision n° 23 « on archive, jamais de DELETE »), les deux portes
+//  (`papierkorb_endgueltig_archivieren`, et `papierkorb_leeren` en repli) copient la ligne ENTIÈRE dans
+//  `papierkorb_verfallen` avant de la retirer. L'écran disait encore « dieser Griff schreibt keine Sicherung » :
+//  faux. Les deux phrases vivent ici (un composant n'exporte que des composants).
+// ============================================================
+export const PAPIERKORB_HINWEIS = "Gelöschte Einträge liegen hier zuerst. Nach 30 Tagen holt sie ein täglicher Lauf heraus und legt sie vorher in eine Sicherung. Der Administrator kann einen Eintrag ausdrücklich endgültig löschen — auch dann wird er vorher im Archiv gesichert, ist hier aber nicht mehr wiederherstellbar.";
+export const PAPIERKORB_ENDGUELTIG_DETAILS = "Dieser Eintrag verlässt den Papierkorb sofort. Er wird vorher vollständig im Archiv gesichert, kann hier aber nicht mehr wiederhergestellt werden — aus dem Papierkorb gibt es keinen Weg zurück.";

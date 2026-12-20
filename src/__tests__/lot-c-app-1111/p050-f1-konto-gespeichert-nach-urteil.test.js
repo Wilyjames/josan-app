@@ -15,6 +15,7 @@ import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // T44 ·
 // `startWahlSetzen` est la VRAIE fonction du module : si le code se mettait à
 // écrire la coche sans sa clé, ce banc tomberait.
 import { nameLeerUrteil } from "../../modules/konto/nameLeerHinweis.js";   // T44 konto:name_leer_hinweis : harnais complété — les trois noms neufs de saveInfo, clé ÉTEINTE (nameLeerUrteil lit la carte, AUS au banc). Aucune assertion touchée.
+import { isoDay } from "../../lib/dates.js";   // rot-i 11.12 : saveInfo lit FIX4()/isoDay (app:fix_tranche4_1208, 6528f3dd26) — harnais complété, clé ALLUMÉE comme en prod (même geste que rot-g d0d3e8edd4 / P060-F4/F5 5e4eb51d29). Aucune assertion touchée.
 
 const code = block("const saveInfo=()=>{if(!em){", 'toast&&toast(tt("Gespeichert"));');
 const STABLE = block("export const stableJson=(v)=>{", "try{return JSON.stringify(norm(v));}").replace("export const ", "const ") + "\n};";
@@ -25,7 +26,8 @@ async function saveInfo({ urteil, pTel = "0171 1234567", ohneSetter = false, pro
   const fn = ausfuehren(`${sauber}\nreturn saveInfo;`, { nameLeerUrteil, setKNameHinweis: () => {}, nameRef: { current: null }, em: "konto@beispiel.invalid", toast: (t, k) => toasts.push([t, k]), tt: (x) => x, normTel, stableJson, pTel, pName: " Test Konto ", pGeb: "", drole: "qm",
     account: { email: "konto@beispiel.invalid" }, dispoProfiles: profile || { "konto@beispiel.invalid": { tel: "0171 1234567", alt: 1 } },
     setDispoProfiles: ohneSetter ? null : (v) => { geschrieben.push(v); return urteil; },
-    qcmP1SchirmAn: () => false, startWahlSetzen, startPlanDa: false, pStartPlan: false });   // T44 · 41 P47b : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
+    qcmP1SchirmAn: () => false, startWahlSetzen, startPlanDa: false, pStartPlan: false,
+    FIX4: () => true, isoDay });   // rot-i 11.12 : read_from["app:fix_tranche4_1208"]="an" en prod   // T44 · 41 P47b : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
   fn();
   await new Promise((r) => setTimeout(r, 0));
   return { toasts, geschrieben };

@@ -38,7 +38,7 @@
 //  Ce banc ne lit que des fichiers. Aucun réseau, aucune écriture.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readdirSync, statSync, readFileSync, existsSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, statSync, readFileSync, existsSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,10 +47,14 @@ const RACINE = join(ICI, "..", "..");
 const SRC = join(RACINE, "src");
 const EDGE = join(RACINE, "supabase", "functions");
 
+// Ordre n°18 / règle 13:18Z : /lohn/i sur le chemin ENTIER (relatif au dépôt) écarte AVANT toute lecture ou stat — seules ces 2 exceptions exactes (« digita·lOhne », « signa·lOhne », pas de la paie) sont lues.
+const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const lohnEcarte = (p) => { const r = String(p).replace(RACINE, "").replace(/\\/g, "/").replace(/^\//, ""); return /lohn/i.test(r) && !LOHN_EXAKT.has(r); };
 function arbre(d, filtre, acc = []) {
   if (!existsSync(d)) return acc;
   for (const f of readdirSync(d)) {
     const p = join(d, f);
+    if (lohnEcarte(p)) continue;
     if (statSync(p).isDirectory()) { if (/^(__tests__|node_modules)$/.test(f)) continue; arbre(p, filtre, acc); }
     else if (filtre.test(f)) acc.push(p);
   }
@@ -163,7 +167,10 @@ const ETRANGERS = new Set([
   "features",       // GeoJSON du géocodeur photon
   "address",        // réponse Nominatim `addressdetails=1` (lib/geo.js#adresseAusNominatim, ced4a6a73)
   "user_metadata",  // session Supabase
+  "addedNodes",     // MutationRecord.addedNodes du DOM (NodeList) — lib/iphone17.js lit les mutations de son MutationObserver (10.12)
   "children",       // Element.children du DOM (HTMLCollection) — tutorial/hostGesten.js cherche le <summary> d'un <details>
+  "faehigkeiten",   // 15.12 · PLANSPIEL 1215 : champs des DONNÉES du concept de la ville (planspiel.gen.js, JSON embarqué
+  "anschluesse",    //  par scripts/planspiel-1215/app-bauen.mjs, clés entre guillemets) : écrits dans ce JSON, pas par la maison
   "andereFunktionen", // forme d'ENTRÉE de l'Excel Stundenzettel (kopf : funktionen, andereFunktionen…), contrat écrit à
                       // lohn/stundenzettelRegel.js#stundenzettelPruefen (en-tête) : l'objet vient de la feuille lue, pas de la maison
 ]);
@@ -185,6 +192,19 @@ const SERVEUR_SQL = new Map([
   // (lus par lib/backup.js et diagnose/wiederherstellungRueckfrage.js).
   ["monate_geoeffnet",   ["supabase/migrations/20261112431310_t25_wiederherstellung_spalten_benannt.sql", 72]],
   ["freigaben_entfernt", ["supabase/migrations/20261112431310_t25_wiederherstellung_spalten_benannt.sql", 72]],   // C.rel-cets m1 : la ligne de team_fuer_dich_lesen (l.421), pas celle de team_anforderungen_lesen (l.400)
+  // 28.11.2026 · M3 audit KV : `ersetzt_datei_ids` est une COLONNE de kraftstoff_beleg_stellvertretend (text[] NOT NULL,
+  // posée par kraftstoff_beleg_stellvertretend_protokollieren), lue par select("*") (belegStellvertretend.js#protokollLesen)
+  // et repliée sur [] dans BelegStellvertretend.jsx (lignes injectées : banc, démo). La preuve est la DÉFINITION de colonne.
+  ["ersetzt_datei_ids", ["supabase/migrations/20261127140000_kraftstoff_beleg_stellvertretend.sql", 73, "spalte"]],
+  // 01.12.2026 · M9 train63-bancs (demande M3) : `netz_zwilling_verlauf` rend, par fonction, `ohne_traeger` et
+  // `ohne_vertretung` (listes de jours, coalesce … '[]'), lus par lib/zwilling/reglerSimulation.js et
+  // tagesbericht/netzSteuerung.js. Repliés sur [] côté client pour la forme AUS (clé verlauf éteinte : pas de verlauf).
+  ["ohne_traeger",    ["supabase/migrations/20261201003000_netz_zwilling_verlauf.sql", 86]],
+  ["ohne_vertretung", ["supabase/migrations/20261201003000_netz_zwilling_verlauf.sql", 88]],
+  // 13.12.2026 · Z1 HF3 (relevé t3) : `zwilling_vertretung_last` rend `je_profil` (nombre de lignes par profil, coalesce
+  // … '{}'), que `zwilling_szenario_vorschau` renvoie sous `heute` et `simuliert` ; lu par leitstand/simulator.js,
+  // reglerPremium/modell.js et lib/assistent/wissen/szenario.js. Le repli {} côté client ne sert qu'à la forme d'un refus.
+  ["je_profil",       ["supabase/migrations/20261213090000_zwilling_regler.sql", 571]],
 ]);
 function preuveServeur(champ) {
   const p = SERVEUR_SQL.get(champ);
@@ -192,7 +212,25 @@ function preuveServeur(champ) {
   const chemin = join(RACINE, p[0]);
   if (!existsSync(chemin)) return false;
   const ligne = readFileSync(chemin, "utf8").split("\n")[p[1] - 1] || "";
+  if (p[2] === "spalte") return new RegExp("^\\s*" + champ + "\\s+[a-z]").test(ligne);   // colonne d'une table : « nom type … »
   return new RegExp("'" + champ + "'\\s*,").test(ligne);
+}
+
+/** Champs écrits par la PAIE : depuis C 1219d (gardeFsStreng), le banc écarte les fichiers paie par leur NOM avant
+ *  toute lecture, donc il ne peut plus moissonner ce qu'ils écrivent. Chacun est nommé ici avec une preuve HORS paie
+ *  — fichier et ligne qui nomment le champ comme sortie du calcul de paie — et la preuve est RELUE : une ligne qui ne
+ *  dit plus le champ fait tomber le banc. 19.12.2026 · K-ROUGES-C (App.jsx:16734, garde `v.katTage||{}` / `v.katJe||{}`). */
+const PAIE_ECRITS = new Map([
+  ["katTage", ["src/__tests__/vt-lns/welt/vt-lns-orakel.test.js", 663]],                                       // « gardées par `berechneLohnMonat` (`katTage`) »
+  ["katJe",   ["src/__tests__/agenten-konf2-S15-die-freigabe-verlor-den-ausgeschiedenen.test.js", 145]],   // expect(A.katJe.krank).toEqual(…) sur la sortie du calcul
+]);
+function preuvePaie(champ) {
+  const p = PAIE_ECRITS.get(champ);
+  if (!p || lohnEcarte(p[0])) return false;
+  const chemin = join(RACINE, p[0]);
+  if (!existsSync(chemin)) return false;
+  const ligne = readFileSync(chemin, "utf8").split("\n")[p[1] - 1] || "";
+  return new RegExp("\\b" + champ + "\\b").test(ligne);
 }
 
 function gardesSurChampFantome(ecrits) {
@@ -203,7 +241,7 @@ function gardesSurChampFantome(ecrits) {
       const t = l.trim();
       if (t.startsWith("//") || t.startsWith("*")) return;
       for (const m of l.matchAll(/\.\s*([a-zA-Z_$][\w$]*)\s*(?:\|\||\?\?)\s*(?:\{\s*\}|\[\s*\])/g)) {
-        if (ecrits.has(m[1]) || ETRANGERS.has(m[1]) || preuveServeur(m[1])) continue;
+        if (ecrits.has(m[1]) || ETRANGERS.has(m[1]) || preuveServeur(m[1]) || preuvePaie(m[1])) continue;
         out.push(court(f) + ":" + (i + 1) + " champ « " + m[1] + " » — " + t.slice(0, 90));
       }
     });
@@ -215,6 +253,17 @@ describe("AUDIT · les champs écrits par le serveur ont une preuve relue", () =
   it("chaque champ de SERVEUR_SQL est posé à la ligne nommée de sa migration", () => {
     const sans = [...SERVEUR_SQL.keys()].filter((c) => !preuveServeur(c));
     expect(sans, "preuve absente ou périmée : " + sans.join(", ")).toEqual([]);
+  });
+});
+
+describe("AUDIT · les champs écrits par la paie ont une preuve relue hors paie", () => {
+  it("chaque champ de PAIE_ECRITS est nommé à la ligne dite, dans un fichier qui n'est pas de la paie", () => {
+    const sans = [...PAIE_ECRITS.keys()].filter((c) => !preuvePaie(c));
+    expect(sans, "preuve absente ou périmée : " + sans.join(", ")).toEqual([]);
+  });
+  it("contre-épreuve : une preuve périmée ou un champ inconnu ne passent pas", () => {
+    expect(preuvePaie("katTageX")).toBe(false);
+    expect(PAIE_ECRITS.size).toBe(2);
   });
 });
 

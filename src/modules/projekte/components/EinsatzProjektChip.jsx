@@ -7,8 +7,11 @@ import { rechteDienst } from "../../../lib/dienste.js";
 import { zuSchirm } from "../../suche/ziel.js";
 import { NACHTRAG_TRACKER_SCHALTER, chipText, einsatzAusKasten, einsatzProjektLos } from "../einsatzProjekt.js";
 import { useWochenplanProjekte } from "../wochenplanProjekte.js";
+import { nachtragTerrainAn } from "../nachtragTerrain.js";   // M3 · NACHTRAG TERRAIN (08.12.2026) : « Mehrleistung melden » à côté de la pastille, sous projekte:nachtrag_terrain_1208 (AUS : le chemin d'hier, mot pour mot)
+import MehrleistungMelden from "./MehrleistungMelden.jsx";
 
 export default function EinsatzProjektChip(props) {
+  if (nachtragTerrainAn()) return <>{schalterAn(NACHTRAG_TRACKER_SCHALTER) && rechteDienst.darf("projekte", props.drole) ? <ChipAn {...props} /> : null}<MehrleistungMelden {...props} /></>;   // AN : la pastille garde ses deux conditions ; le geste porte les siennes (droit nachtrag_nachweis ou nachtrag)
   if (!schalterAn(NACHTRAG_TRACKER_SCHALTER)) return null;
   if (!rechteDienst.darf("projekte", props.drole)) return null;
   return <ChipAn {...props} />;

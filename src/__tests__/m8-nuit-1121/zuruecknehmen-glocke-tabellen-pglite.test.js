@@ -29,8 +29,16 @@ const KONTEN = {
   B: { id: "00000000-0000-4000-8000-0000f2b00001", email: "leitung@m8p.test", role: "disposition", drole: "einsatzleiter" },
   A: { id: "00000000-0000-4000-8000-0000f2b00003", email: "ma@m8p.test", role: "mitarbeiter", drole: null, maKv: "m8p-ma-1", maUuid: "00000000-0000-4000-8000-0000f2b0f001" },
 };
-const TAG = "23.11-29.11.26";
-const SNAP = { d: "2026-11-25", u: "07:00-15:00", b: "BST-BANK-NORD", t: "", f: "200 HELFER" };
+// 30.11.2026 (triage) — LA SEMAINE NE S'ÉCRIT PLUS EN DUR. Elle était « 23.11-29.11.26 » (Schicht du 25.11) :
+// passé le 25.11, le client (selbstAntwortErlaubt) et la garde serveur (conf2_vorbei_garde, now() de la base)
+// refusent la réponse du Mitarbeiter — « Die Schicht ist vorbei » —, et le banc mesurait l'horloge, pas la cloche.
+// now() du serveur ne se fixe pas dans PGlite : la semaine du banc est donc TOUJOURS À VENIR, celle qui commence
+// entre 8 et 14 jours après aujourd'hui (Schicht le mercredi), quel que soit le jour où l'on rejoue.
+const WOCHE_MO = (() => { const h = new Date(); const t = new Date(h.getFullYear(), h.getMonth(), h.getDate()); const wt = (t.getDay() + 6) % 7; return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 14 - wt); })();
+const TAG_PLUS = (n) => new Date(WOCHE_MO.getFullYear(), WOCHE_MO.getMonth(), WOCHE_MO.getDate() + n);
+const zwei = (n) => String(n).padStart(2, "0");
+const TAG = `${zwei(WOCHE_MO.getDate())}.${zwei(WOCHE_MO.getMonth() + 1)}-${zwei(TAG_PLUS(6).getDate())}.${zwei(TAG_PLUS(6).getMonth() + 1)}.${String(TAG_PLUS(6).getFullYear()).slice(2)}`;
+const SNAP = { d: `${TAG_PLUS(2).getFullYear()}-${zwei(TAG_PLUS(2).getMonth() + 1)}-${zwei(TAG_PLUS(2).getDate())}`, u: "07:00-15:00", b: "BST-BANK-NORD", t: "", f: "200 HELFER" };
 let G;
 const adapter = {};
 const lsMaps = {};
@@ -110,7 +118,7 @@ const woche = (W) => { const blocks = [];
       const row = { perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
       row.perDay[2] = { funktion: "200 HELFER", gemeldet: NAME, maId: MAID, abgerechnet: "", auto: "" }; b.pers.push(row); }
     blocks.push(b); }
-  return { tag: TAG, monday: new Date(2026, 10, 23).toISOString(), blocks }; };
+  return { tag: TAG, monday: WOCHE_MO.toISOString(), blocks }; };
 const leitung = async (fn) => { const B = await sitzung("B"); return im(B, async () => {
   B.V.setVerlaufAkteur({ art: "dispo", name: "Bank-Leitung", rolle: "disposition", drole: "einsatzleiter" });
   const r = await fn(B); await schlaf(400); return r; }); };
@@ -153,7 +161,10 @@ describe("NUIT 21.11 · zurücknehmen, chemin TABLES — la cloche « bitte best
     expect(vorher).toHaveLength(1); expect(vorher[0].zurueckgezogen_am).not.toBeNull();
     const res = await leitung((B) => B.F.rueckRepository.zuruecknehmen({ id, week: woche(B.W), entschiedenVon: "Bank-Leitung", grund: "Irrtum" }));
     expect(res.wiederhergestellt).toEqual([`b${BLOCK}:t2:p0`]);
-    const g = await beimMa();
+    // 30.11 (triage) : la cloche se repose APRÈS la réponse de zuruecknehmen (repository.js:803, `void import(…).then(…)`,
+    // sans attente) ; sous charge, la lire aussitôt mesurait la course, pas la cloche. On attend qu'elle paraisse (5 s au plus).
+    let g = await beimMa();
+    for (let i = 0; i < 100 && !g.length; i++) { await schlaf(50); g = await beimMa(); }
     expect(g).toHaveLength(1);
     expect(g[0].gelesen_am || null).toBeNull();
     expect(g[0].text).toBe("BST-BANK-NORD — bitte bestätigen.");

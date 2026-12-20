@@ -21,7 +21,7 @@
 //  même case « Heute » que l'écran Aufgaben.
 // ============================================================
 import { entscheidungenFuer } from "../../lib/entscheidungen.js";
-import { vorStichtag } from "../notifications/stichtag.js";
+import { vorStichtag } from "../notifications/stichtag.js"; import { chiffresC1217An, signalGewicht } from "../../lib/hotfixChiffresC1217.js";
 import { meineTodos, aufgabenZonen, deadlineTag } from "../todo/logic.js";
 
 /** Les indicateurs de chaque métier : l'identifiant d'une règle existante, et
@@ -84,7 +84,7 @@ export function metierKennzahlen(profil, welt) {
     for (const e of eigene) {
       if (e.nichtGemessen) continue;
       if (vorStichtag(e.tag || e.frist)) continue;   // comme la pastille (abStichtag)
-      wert += Number.isFinite(e.anzahl) && e.anzahl > 0 ? e.anzahl : 1;
+      wert += chiffresC1217An() ? signalGewicht(e.anzahl) : Number.isFinite(e.anzahl) && e.anzahl > 0 ? e.anzahl : 1;   // C8 17.12 C12 (hotfix:chiffres_c_1217) : anzahl 0 compte 0 ; AUS : 1
     }
     out.push({ regel: k.regel, wort: k.wort, ziel: erreichbar.get(k.regel), wert: stumm ? null : wert });
   }

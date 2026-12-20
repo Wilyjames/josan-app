@@ -198,7 +198,8 @@ describe("T45.5 · qui reçoit les outils : un DROIT, pas un nom de rôle", () =
 describe("T45.5 · l'hôte (App.jsx)", () => {
   it("monté une fois, avec le menu MONTRÉ (NAV), le profil et le même jeu de données que le GF-Cockpit", () => {
     const m = APP.match(/<GfAbteilungLeiste [^\n]*?\/>/g) || [];
-    expect(m.length).toBe(1);
+    expect(m.length).toBe(2);   // HF 22.11 (gf:abteilung_steuerung_unten_1122) : deux places EXCLUSIVES — en tête sous AUS, en bas sous AN ; une seule montée à l'exécution (banc m3-hf-gf-steuerung-unten-1122)
+    expect(m[0]).toBe(m[1]);
     for (const p of ["view={view}", "drole={drole}", "nav={NAV}", "data={data}", "goto={go}", "istErreichbar={(v)=>allow.includes(v)}"]) expect(m[0], p).toContain(p);
     expect(APP).toMatch(/import GfAbteilungLeiste from "\.\.\/modules\/koordination\/components\/GfAbteilungLeiste\.jsx";/);
   });

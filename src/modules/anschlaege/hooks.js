@@ -13,8 +13,8 @@ import {
   hatGueltigGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
   offeneLeser, dispoGelesenAnzahl, istGueltig, lesungGueltig, maGelesenAnzahl,
 } from "./logic.js";
-import { notificationsRepository } from "../notifications/repository.js";
-import { anschlagNotif } from "../notifications/ereignisse.js"; import { glockeImHintergrund } from "./glockeHintergrund.js"; import { gesehenerStand } from "./versionSigniert.js";   // NUIT 21.11 (n°87) : un geste n'attend pas sa cloche
+import { notificationsRepository } from "../notifications/repository.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";   // LOT 60 (vernetzung:pont_1218)
+import { anschlagNotif } from "../notifications/ereignisse.js"; import { glockeImHintergrund } from "./glockeHintergrund.js"; import { gesehenerStand } from "./versionSigniert.js"; import { aushangAnforderungSchliessen } from "./anforderungSchliessen.js";   // NUIT 21.11 (n°87) : un geste n'attend pas sa cloche
 
 // ------------------------------------------------------------
 //  05.09.2026 — S62 · LA RELANCE PART À L'ADRESSE DU PORTEUR, PAS À UNE
@@ -202,7 +202,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         // vise un RÔLE (dispo:<drole>) que d'autres porteurs n'ont peut-être
         // pas signé ; elle reste.
         if (!(L && L.istDispo)) {
-          const weg = anschlagGlockenIds(id, ["ma:" + id2], GLOCKEN_ARTEN); glockeImHintergrund("[anschlaege] Glocken zurückziehen", () => glockenZurueckziehen(weg));   // AUDIT2-1113 A2-gestes-12 : « Anschlag geändert » tombe aussi à la re-signature
+          const weg = anschlagGlockenIds(id, ["ma:" + id2], GLOCKEN_ARTEN); glockeImHintergrund("[anschlaege] Glocken zurückziehen", () => glockenZurueckziehen(weg)); glockeImHintergrund("[anschlaege] Anforderung", () => aushangAnforderungSchliessen({ anschlagId: id }));   // AUDIT2-1113 A2-gestes-12 : « Anschlag geändert » tombe aussi à la re-signature   // L7 v2 (C48) : clé anschlaege:anforderung_schliessen_1130, AUS = rien
         }
         await refetch();
       },
@@ -269,7 +269,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         const offen = offeneLeser(a, lesungen, Q || {});
         const notifs = erinnerungNotifs(a, offen);
         if (!notifs.length) return { erinnert: 0 };
-        await notificationsRepository.sendeAlle(notifs);
+        await notificationsRepository.sendeAlle(notifs); pontEnde("D2.anschlaege.erinnern", String(id));   // LOT 60 : le pont (clé AUS : rien)
         return { erinnert: notifs.length };
       },
       dispoGelesen: (id) => {

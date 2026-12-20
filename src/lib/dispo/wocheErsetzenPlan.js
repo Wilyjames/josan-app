@@ -394,6 +394,19 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber, { anlegen = true,
 //  Fiche : docs/schalter/dispo-import-alias-aus-daten.md
 // ============================================================
 export const IMPORT_NAMEN_KEY = "dispo:import_namen";
+// 11.12.2026 · dispo:g_projektnr_1211 (AUS) — l'outil woche-ersetzen-tabellen
+// lit l'interrupteur dans `app_config.read_from` du MONDE VISÉ (lecture seule),
+// puis le passe à `dispoLesen(wb, { …, gProjektnr })`. Pas de ligne, valeur
+// illisible ou ≠ « an » : AUS (le défaut de toute la carte).
+export const READ_FROM_SQL = "select value from public.app_config where key = 'read_from'";
+export const DISPO_G_PROJEKTNR_KEY = "dispo:g_projektnr_1211";
+export function gProjektnrAusReadFrom(zeilen) {
+  const z = Array.isArray(zeilen) ? zeilen[0] : null;
+  let karte = z ? z.value : null;
+  if (typeof karte === "string") { try { karte = JSON.parse(karte); } catch { karte = null; } }
+  return !!(karte && typeof karte === "object" && !Array.isArray(karte) && karte[DISPO_G_PROJEKTNR_KEY] === "an");
+}
+
 export const IMPORT_KONFIG_SQL = "select key, value from public.app_config where key = 'dispo:import_namen'";
 
 /** Les 4 tables : sous AUS les constantes (repli), sous EIN la donnée validée. */

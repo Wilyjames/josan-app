@@ -2,7 +2,7 @@
 // Frist, sonst setTimeout). Rückgabe : abbrechen. Banc : src/__tests__/r355-app-vorladen-maske.test.js
 export function imLeerlauf(fn, frist = 1500) {
   const w = typeof window !== "undefined" ? window : {};
-  if (typeof w.requestIdleCallback === "function") {
+  if (typeof w.requestIdleCallback === "function" && !w.requestIdleCallback.kompat) {   // HF-IOS 30.11 : le repli de lib/kompat.js (Safari) garde le setTimeout de 300 ms d'hier
     const id = w.requestIdleCallback(() => fn(), { timeout: frist });
     return () => { if (typeof w.cancelIdleCallback === "function") w.cancelIdleCallback(id); };
   }

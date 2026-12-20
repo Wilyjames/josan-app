@@ -1,0 +1,754 @@
+{
+ "fichiers": {
+  "src/modules/lohn/pruefassistent.js": {
+   "lignes": 671,
+   "tranches": [
+    [
+     1,
+     56,
+     "Importe, Schalter lohn:pruef_vertrag_volumen (Z.10, AUS-Lesung über backendFlag), vorschussAbzuegeVon (Rückwärtslesung alter Vorschüsse ohne abzuege-Array), ABWESEND_KATEGORIEN krank/urlaub aus dem Funktionskatalog, LOHN_PRUEF_REGELN_STANDARD (Zuschlag 40 %, AZK 20 h, 14 h/Tag) – reine Logik, schreibt nichts."
+    ],
+    [
+     57,
+     186,
+     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1."
+    ],
+    [
+     187,
+     235,
+     "lohnBlocker zählt hoch-Anomalien plus ohneSatz-Schichten (Z.192-198) — einzige Autorität des Freigabe-/Abschluss-Blockers; Beginn lohnAnomalien mit Ziel-Konvention view/lohnSeg (Klick führt zur Person), heute wird übergeben, nie geraten."
+    ],
+    [
+     236,
+     330,
+     "Regeln ⓪ Zukunft gezählt, Beginn=Ende (0 h), Überschneidung nur unter lohn:pruefassistent_mineurs (Z.277), ① ohne Durchführung, ② nicht bestätigt (mittel), ③ identische Doppelerfassung inkl. doppelzeilen und >14 h/Tag; alle hoch außer ② – Ergebnis nur Anzeige/Blocker, kein Schreiben."
+    ],
+    [
+     331,
+     407,
+     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke."
+    ],
+    [
+     408,
+     495,
+     "gemischteStunden (Büro/Baustelle getrennt gerechnet), lohnSimulation (Brutto, Vorschuss+Kraftstoff als Abzüge, voraussichtliche Auszahlung, Vormonatsvergleich, abschlussBereit = keine hoch-Anomalie) und lohnErklaerung (Stundensatz-Herleitung) – reine Rechnung ohne Schreibzugriff."
+    ],
+    [
+     496,
+     611,
+     "SMART-v2 Prüfassistent: PRUEF_URSACHE mit Verantwortlichen je Profil (einsatzleiter, lohn, verwaltung, chefin, kraftstoff), pruefPunkte (ohne_stundensatz ergänzt), pruefGruppen nach Ursache/Person, beifahrerKopf (Monat abschließbar ja/nein), abschlussAngabe – der Zwilling informiert nur (Stufe 1), keine Ausführung, kein Regler."
+    ],
+    [
+     612,
+     671,
+     "pruefGedaechtnis (wiederkehrende Ursachen über 3 Monate), schichtTag (Berliner Tag), vorschussImLohnMonat hinter lohn:pruef_vorschuss_faellig (AUS = jeder genehmigte Vorschuss zählt, Z.665) mit vorschussAbzugFehler aus antraege – reine Lesung."
+    ]
+   ]
+  },
+  "src/modules/lohn/rechnungsausgangImport.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     24,
+     "Recht rechnung.register.import; darfImportieren über hatRecht mit Rückfall [lohn] bzw. [lohn,lnb] unter Schalter ln:offenbach_signal_1208 (Z.19, AUS=gestern) – reine Rechteprüfung, Schreibweg liegt beim Aufrufer."
+    ],
+    [
+     25,
+     45,
+     "registerEinlesen: liest Excel, fragt per frageFn ob das Register ersetzt wird (EXT-05), liefert reg {stand, rows} und Meldungen zurück – schreibt selbst nichts; Ereignis app_eingabe Datei-Upload durch Profil lohn, Stufe 3 (nach Ja) hart verdrahtet über frageFn."
+    ]
+   ]
+  },
+  "src/modules/lohn/rechte.js": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     43,
+     "LOHN_STANDARD [master,chefin,lohn]; lohnSchreibRollen liest SCHREIB_BEREICHE, sonst Überschreibung aus schreibRechte, sonst Hausliste (Z.30-38); darfLohn – Rechtsquelle aller Lohn-Schreibgesten (Profil lohn/chefin/master)."
+    ],
+    [
+     44,
+     91,
+     "rechtEntzogenText und lohnRolleFehler (ohne Rolle → Fehler, sonst Liste der Berechtigten); NUR_SUIVI_ROLLEN einsatzleiter/qm sehen nur den Suivi – reine Rechtelogik, keine Schreibgeste, kein Autonomieregler."
+    ]
+   ]
+  },
+  "src/modules/lohn/repository.js": {
+   "lignes": 1143,
+   "tranches": [
+    [
+     1,
+     130,
+     "Kopf, Importe, lohnBackend immer kv; kv.konfig/konfigSetzen auf state:lohnkonfig; anwenden setzt ausfallBezahltZuschlaege im Lohnmotor (Z.125-129) – Konfig wirkt sofort auf lohnVoll."
+    ],
+    [
+     131,
+     265,
+     "Freigabe-Schlüssel state:lohnfreigabe, istFreigegeben/freigabeVeraltet (Brutto-Cent-Vergleich, Z.180), lohnSperrGrundText = verwaltung.sperrGrundText, Klärungs-Sperrtext – Vorbereitung der Gestensperren, keine Schreibung."
+    ],
+    [
+     266,
+     380,
+     "ohneSatz-Sperrtext, lohnZeilenVon (Identität vor Name, Homonym-Schutz), gearbeiteteFunktionen, Dokument-Sperrtext, freigabeSpur (logEreignis domaene lohn), freigabeMelde (notificationsRepository.sende), Invalidierung, Nachweis-Schlüssel."
+    ],
+    [
+     381,
+     484,
+     "VMA-Regeltext/normVmaRegel, Konditionen-Schlüssel state:lohnkonditionen, geschlossenGetroffen, Schalter lohn:vma_regel_geschlossen, lohn:freigabe_sperre_lesefehler, lohn:freigabe_sperre_401_1122 (Z.465); istLohnfreigabeMonatZu/freigabeServerRefus, freigabeNachAbschlussZurueck (setzt alten Stand zurück), monatZu über abschlussRepository.istGeschlossen (Z.477-483)."
+    ],
+    [
+     485,
+     580,
+     "Lesetüren ohne Wache: freigaben, freigabeSperre (Lesefehler/401 schließen nur unter Schalter, Z.499), dokumentSperre (liest Verwaltungsübersicht frisch, maPlanbar/maPlanbarFuerEinsaetze, wartet medizinische Antwort, Z.544), klaerungSperre (offeneFaelleLesen), ohneSatzSperre (lohnBlocker) – fünf Schutzriegel vor der Freigabe."
+    ],
+    [
+     581,
+     652,
+     "freigeben: Rolle lohn (lohnRolleFehler Z.584), Monat zu, Dokument-, Klärungs-, ohneSatz-Sperre, doppelte Freigabe; schreibt state:lohnfreigabe (Z.627) mit Doppelprüfung Monat zu, Verlauf lohn_freigegeben, zieht alte Glocken zurück, Glocke ma:<id> lohn_freigabe wichtig (Z.645). Kein Autonomieregler – nur App-Eingabe Profil lohn."
+    ],
+    [
+     653,
+     746,
+     "freigabeZuruecknehmen mit Pflichtgrund, Monat-zu-Sperre, Schreibung state:lohnfreigabe (Z.668), Verlauf lohn_freigabe_zurueckgenommen, Glocke an MA; konfigSetzen schreibt state:lohnkonfig und Verlauf lohn_konfig_geaendert mit Personenakteur (Z.706)."
+    ],
+    [
+     747,
+     815,
+     "vmaRegelSetzen: Recht darfLohnsaetzePflegen, unverändert-Rückgabe, Monat zu, unter lohn:vma_regel_geschlossen Tag-für-Tag-Prüfung geschlossener Monate (Z.765-777), schreibt state:lohnsaetze.vma (Z.786), Verlauf vma_regel_geaendert, Glocken dispo:chefin und dispo:lohn."
+    ],
+    [
+     816,
+     935,
+     "konditionen (liest state:lohnkonditionen, konditionenAnwenden), konditionenSetzen: Recht darfLohnsaetzePflegen, konditionFehler, Büro-Grundlohn gegen state:bueroabschluss, geschlossener Monat, Doppelklick, schreibt state:lohnkonditionen (Z.906), Verlauf lohn_kondition_gesetzt und Glocken chefin/lohn (bei buero als Nebenweg, Z.932)."
+    ],
+    [
+     936,
+     1041,
+     "konditionenZuruecknehmen (Pflichtgrund, Sperre geschlossener Monat, markiert statt löschen, Z.956, Verlauf+Glocken); nachweisErzeugt: Verlauf nachweis_erzeugt und Glocke ma:<id> Stundenzettel bereit (Z.1026), ohne Rollenprüfung."
+    ],
+    [
+     1042,
+     1143,
+     "lohnRepository = seriellesRepository mit torWache('lohn') und ohneWache-Leseliste (Z.1050-1055); freigabeZuruecknehmenRoh für Sammel-Rücknahme; seedeDemoLohn (Demo-Konfig + drei Demo-Klärungsfälle mit Fantasienamen); verwaltungCacheNachfuehren setzt Query-Cache."
+    ]
+   ]
+  },
+  "src/modules/lohn/sammelfreigabe.js": {
+   "lignes": 355,
+   "tranches": [
+    [
+     1,
+     84,
+     "Kopf Sammel-Freigabe (15-H1): dieselben fünf Sperren wie die Einzel-Freigabe; klaerungFuer (offeneFaelleFuerPerson falls vorhanden), dokumentGrund und ohneSatzGrund als reine Nachbauten von repository.dokumentSperre/ohneSatzSperre über eine gemeinsame Lesung."
+    ],
+    [
+     85,
+     156,
+     "pruefen: Monat zu (abschlussRepository.istGeschlossen Z.94), liest state:lohnfreigabe, Klärungsfälle und Verwaltungsübersicht (Vorschau aus 30-s-Cache, Schreiben frisch), wartet medizinische Serverantwort, sortiert Kandidaten in frei/draussen/schon (Brutto-veraltet erneut vorgeschlagen); sammelPruefen = reine Vorschau."
+    ],
+    [
+     157,
+     217,
+     "sammelFreigeben: Rolle lohn, frische Prüfung, nur bestätigte ids gehen (Z.167-173), EIN sSet auf state:lohnfreigabe (Z.195), Verlauf lohn_freigegeben je Person, Glocken zurückziehen und sendeAlle an ma:<id>. Abweichung zur Einzeltür: keine Monat-zu-Nachprüfung nach dem Schreiben (kein freigabeNachAbschlussZurueck) – Rennen mit der Monatsschließung bleibt offen."
+    ],
+    [
+     218,
+     303,
+     "sammelZuruecknehmen hinter lohn:sammelruecknahme (AUS = Tür existiert nicht, Z.261), Rolle lohn, Pflichtgrund, je Mann sequentiell freigabeZuruecknehmenRoh, Doppelte und Fehlschläge werden genannt; null Aufrufer laut Kommentar."
+    ],
+    [
+     304,
+     355,
+     "sammelRuecknahmeAn liest backendFlag-Schalter (Bank darf überstimmen), lohnSammelRepository mit torWache('lohn') und nurLesen sammelPruefen, freigabeFehler invalidiert Freigabe-Query bei CAS-Kollision."
+    ]
+   ]
+  },
+  "src/modules/lohn/sonderfall.js": {
+   "lignes": 145,
+   "tranches": [
+    [
+     1,
+     64,
+     "Kopf Sonderfall des 8-h-Mindestbodens, Magazin state:lohnsonderfall, Fehlertexte, karteLesen setzt setLohnSonderfaelle im Lohnmotor, lokale Kopie von monatZu über abschlussRepository.istGeschlossen (Z.57-63)."
+    ],
+    [
+     65,
+     110,
+     "setzen: Name+Tag Pflicht, Grund Pflicht, Monat-zu-Sperre, Schlüssel über lohnSonderfallNameSchreiben (Schalter lohn:gruppe_maid_1122), schreibt state:lohnsonderfall (Z.83), Verlauf lohn_sonderfall_gesetzt, Glocke ma:<id> nur wenn maId mitgegeben (Z.99) – App-Eingabe Profil lohn."
+    ],
+    [
+     111,
+     145,
+     "aufheben: Pflichtgrund, Monat zu, löscht Schlüssel (Z.126-127), Verlauf lohn_sonderfall_aufgehoben, aber KEINE Glocke an den Mitarbeiter (Asymmetrie zu setzen); sonderfallRepository mit torWache('lohn')."
+    ]
+   ]
+  },
+  "src/modules/lohn/sonderfallNamen.js": {
+   "lignes": 96,
+   "tranches": [
+    [
+     1,
+     66,
+     "Reine Funktionen sonderfaelleUmhaengen und freigabenUmhaengen: kopieren Sonderfall- bzw. namensbasierte Freigabe-Schlüssel nach Umbenennung unter den neuen Namen, ohne zu überschreiben oder zu löschen."
+    ],
+    [
+     67,
+     96,
+     "umhaengen (Demo-Rückfall des Server-RPC mitarbeiter_umbenennen): bei geteiltem Namen nichts, sonst d7BlobGeste-Schreibung state:lohnsonderfall und state:lohnfreigabe, Verlauf lohn_sonderfaelle_umbenannt/lohn_freigaben_umbenannt; Ereignis db_schreiben Stammdaten-Umbenennung, torWache('lohn')."
+    ]
+   ]
+  },
+  "src/modules/lohn/stammdatenRueckleser.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "L21-Rückprüfung: stammdatenRueckpruefen wartet die Schreibung ab, liest app:stammdaten über mindestStammdatenLesen neu und meldet ok/verloren/unpruefbar; geprueftSchreiben zeigt roten Toast und unterdrückt den Journal-Callback bei verlorener Schreibung – Schutz gegen stilles Server-Nichtschreiben."
+    ]
+   ]
+  },
+  "src/modules/lohn/stundenkontoGutschrift.js": {
+   "lignes": 175,
+   "tranches": [
+    [
+     1,
+     92,
+     "Kopf 03-M1/T45: Gutschrift genehmigter Abwesenheit im Stundenkonto; Schalter lohn:gutschrift_personentage (Z.66, AUS = Lun–Fr und ÷5), Bank-Override gutschriftPersonentageSetzen, Lesung über schalterKarte – reine Rechenregel, schreibt nichts."
+    ],
+    [
+     93,
+     147,
+     "montagVonTag, tageZwischen, tageDerPerson (Arbeitstage nach Regime des Montags), teilerVon (Arbeitstage der Person nur unter Schalter und mit Vertragsstunden), abwesenheitsTage aus Feiertagen und genehmigten Urlaub/Krank-Anträgen (abwesenheitInKraft, antragGehoertZu)."
+    ],
+    [
+     148,
+     175,
+     "stundenkontoGutschrift: je gedienter Woche h/teiler Minuten für jeden Abwesenheitstag ohne Schicht vor bis (Z.165-171); pure Funktion, Ereignis wäre Antrag genehmigt, keine Ausführung, kein Autonomieregler."
+    ]
+   ]
+  },
+  "src/modules/lohn/stundenlohnFeld.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "React-Komponente StundenlohnFeld: TarifFeld, das per useSyncExternalStore die wartende Eingabe aus stundenlohnTabelle zeigt und ohne Netz ‚wird gesendet‘ anzeigt; schreibt nichts, reiner Spiegel der Satz-Eingabe."
+    ]
+   ]
+  },
+  "src/modules/lohn/stundenlohnTabelle.js": {
+   "lignes": 175,
+   "tranches": [
+    [
+     1,
+     90,
+     "17-H1-Regel: geschlosseneMonate aus state:monatsabschluss und state:bueroabschluss, konditionFuerFeld (std/zusatz/fest), stundenlohnWegMitGrund entscheidet Grundbestand oder datierte Kondition (Gültig ab = erster Tag nach letztem geschlossenen Monat), stammdatenHeute, Leeren-Texte – reine Entscheidung, Schutz gegen rückwirkende Satzänderung."
+    ],
+    [
+     91,
+     138,
+     "stundenlohnSetzen: Betragsprüfung, Weg stammdaten → basis() (setLohnSatz/setMaZusatz des Schirms), sonst lohnRepository.konditionenSetzen mit drole aus verlaufAkteur (Z.102/127); stundenlohnAlteTabelle verdrahtet Lesungen und zeigt Ablehnung per frage-Dialog; beimVerlassen schreibt nur bei Feldverlassen. App-Eingabe Profil mit darfLohnsaetzePflegen."
+    ],
+    [
+     139,
+     175,
+     "P059-6 Wartemarke: WARTEND-Map je maId|feld, ohneNetz, Hörer-Abo für useSyncExternalStore, stundenlohnWartend/stundenlohnWartendAbo – reiner UI-Zustand, keine Persistenz."
+    ]
+   ]
+  },
+  "src/modules/lohn/stundensatz.js": {
+   "lignes": 125,
+   "tranches": [
+    [
+     1,
+     60,
+     "Kopf r363.4 (Stundenlöhne überschreibt alte Matrix), grundRoh, grundVersion (jüngste Grundlohn-Version ≤ Tag) – reine Lesung des datierten Barèmes, schreibt nichts."
+    ],
+    [
+     61,
+     125,
+     "stundensatzAm (Satz wie die Lohnrechnung am Tag, Quelle stundenlohn/matrix/kein_satz, ueberschreibt), matrixZelle (Anzeige Text/Klasse/Titel) und stundenlohnAbweichungen (ueberschrieben/bleibt) – nur lesend, kein Ereignis, kein Regler."
+    ]
+   ]
+  },
+  "src/modules/lohn/stundenzettelRegel.js": {
+   "lignes": 410,
+   "tranches": [
+    [
+     1,
+     124,
+     "Referenzregel LOHN-ALGO-OKT: STUNDENZETTEL_REGELN (Blätter) vs. APP_REGELN = REGELN_STANDARD (Produktion), regelGilt mit Stichtag, regelnAusStammdaten liest Code-Schalter PAUSE_AUS_SCHICHTMODELL, NZ_MAX_6H, FZ_GANZE_SCHICHT, WERKSTUDENT_OHNE_ZULAGEN, MINIJOB_REST_INS_AZK und Stichtage lnOptAb; ENTSCHEID_OFFEN und ABWEICHUNG_APP dokumentieren offene Inhaberentscheide. Reine Logik."
+    ],
+    [
+     125,
+     233,
+     "vertragAusStundenzettel (Minijob/Werkstudent/Teilzeit/Vollzeit aus Freitext), mitZulagen, hm, pauseMinuten, zeilenCode/zeilenArt, schichtRechnen (Netto, ÜZ>8 h, NZ 23–06 mit Deckel, SZ, FZ, Pause nach Mitternacht), zeitumstellungMinuten – reine Rechnung."
+    ],
+    [
+     234,
+     301,
+     "stundenzettelRechnen (Zeilen, VMA je Tag ≥ 8 h bzw. Außendienst, Funktionssummen, Kategorien, AZK, abgerechnete Stunden), azkRechnen (Soll 168, Aufbau/Abbau, NEU ≥ 0), abgerechneteStunden (Minijob-Rest verfällt/azk/bezahlt) – rein, ohne Magazin."
+    ],
+    [
+     302,
+     410,
+     "FEHLER-Katalog und stundenzettelPruefen (Std. von Hand, ohne Uhrzeit, Zulage fehlt/abweichend/ohne Recht, Kopf ≠ Summe, AZK-Kette/Vormonat), beleg und belegeSammeln als Beweis aus allen Blättern – reine Prüfung, kein Ereignis, kein Schreiben, keine Autonomie-Stufe."
+    ]
+   ]
+  },
+  "src/modules/lohn/uezEditorSperre.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "ÜZ-Editorsperre hinter lohn:uez_editor_sperre_1118 (lohnEntscheidAn): uezEditorVerweigert, uezEditorEntschaerfen speichert eine aktiv werdende Wochentag-Mo–So-ÜZ-Regel deaktiviert und meldet ‚Regel deaktiviert‘ einmal, uezAktivGesperrt graut die Aktiv-Box – Schutz gegen Zuschlag auf jede Stunde, reine Logik."
+    ]
+   ]
+  },
+  "src/modules/lohn/upStunden.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "upStundenStandard: Teilzeit-Mitarbeiter erhalten am UP-Tag die datierte Lohn-Einstellung up.teilzeit.stunden (lohnEinstellungWert, state:lohneinstellungen, Schalter lohn:einstellungen), gültig 0–24 h, sonst Standard des Rufers – reine Leseregel."
+    ]
+   ]
+  },
+  "src/modules/lohn/urlaubKuerzung.js": {
+   "lignes": 90,
+   "tranches": [
+    [
+     1,
+     44,
+     "B5 Urlaubskürzung als Vorschlag: Schlüssel state:urlaubkuerzung, Schalter lohn:urlaub_kuerzung_entscheidung (AUS = Schreibtüren lehnen ab, Bank-Override), Recht lohn.urlaubkuerzung_entscheiden mit Rückfall [lohn, master] (Z.37), kuerzungEntscheidung/kuerzungTage (0 ohne Entscheidung ‚anwenden‘) – App reduziert nie selbst."
+    ],
+    [
+     45,
+     90,
+     "kuerzungFehler (Entscheidung, Pflichtgrund, halbe Tage, höchstens Anspruch), kuerzungEintragen (keine zweite geltende Entscheidung, Historie im verlauf-Array) und kuerzungZuruecknehmen (Status zurueckgenommen, Grund Pflicht) – reine Magazinfunktionen."
+    ]
+   ]
+  },
+  "src/modules/lohn/urlaubKuerzungRepository.js": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     32,
+     "gardes: Schalter lohn:urlaub_kuerzung_entscheidung AUS → Ablehnung (Z.20), Recht darfKuerzungEntscheiden sonst zugriffVerweigert-Spur, Monat zu über abschlussRepository.istGeschlossen; neuLaden invalidiert Query."
+    ],
+    [
+     33,
+     78,
+     "entscheiden schreibt state:urlaubkuerzung, Verlauf urlaubkuerzung_entschieden, Glocke ma:<id> urlaub_kuerzung (info); zuruecknehmen schreibt Status zurueckgenommen und Verlauf, aber KEINE Glocke an den Mitarbeiter; Repository seriell mit torWache('lohn'). App-Eingabe Profil lohn/master, Stufe 3 (Mensch entscheidet)."
+    ]
+   ]
+  },
+  "src/modules/lohn/urlaubsentgelt.js": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     53,
+     "F1 Urlaubsentgelt § 11 BUrlG als Stammdaten-Option sd.urlaubsentgelt='13wochen' (Z.39), Schalter lohn:urlaubsentgelt_nur_bezahlt (L17, AUS), Hilfen datumVon und tageVor – Regler ist die Stammdaten-Option, die Lohnbuchhaltung stellt sie in Konditionen."
+    ],
+    [
+     54,
+     77,
+     "urlaubStundensatz: Durchschnitt (Grundlohn+Zuschläge)/Stunde der 13 Wochen vor dem Urlaub über lohnVoll, nur bezahlte Schichten unter Schalter, Boden = Grundlohn des Tages; rein, schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/lohn/useAzkAuszahlung.js": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     50,
+     "Schalter lohn:azk_lesefehler_sperre (AUS): gelesenOderFehler lässt Abfragen bei gefallener Lesung scheitern, damit azkDatevSperre den DATEV-Export sperrt; azkAuszahlungKetteLesen (state:nachweis, AZK-Korrekturen) und azkEinstellungenLesen – nur Lesungen."
+    ],
+    [
+     51,
+     73,
+     "useAzkAuszahlung und useAzkAuszahlungBuero: React-Query-Hooks bauen AZK-Geld je Mitarbeiter (azkAuszahlungBauer, Kategorien aus Anträgen und Schulungen) und die DATEV-Sperre – Anzeige/Export-Schutz, keine Schreibung."
+    ]
+   ]
+  },
+  "src/modules/lohn/useLohnAusgleich.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "useLohnAusgleich: Hook mit denselben Cache-Schlüsseln wie der Lohn-Monat (abschluss, antraege/lohn, verwaltung/uebersicht) baut über lohnAusgleichBauer das Ausgleichsgeld eines wieder geöffneten Monats für Nachbarschirme – reine Lesung, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/lohn/verlaufJahrSumme.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Schalter lohn:verlauf_jahr_monatssumme_1117 (lohnEntscheidAn); jahrGeldAusMonaten ersetzt in der Jahreszeile Grundlohn, Zuschläge, Mindestlohn, Kategorien und Brutto durch die Summe der Monatszeilen (Cent-Treue) – mutiert nur das übergebene Anzeigeobjekt."
+    ]
+   ]
+  },
+  "src/modules/lohn/vertragVerlaufNachtrag.js": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     54,
+     "Rekonstruktion des Vertragsverlaufs aus Journaleinträgen vertragsart_geaendert: vertragVerlaufAusJournal spielt je Fiche die Ereignisse über vertragWechsel nach, nur kohärente Ketten gehen in den plan, sonst konflikte – rein."
+    ],
+    [
+     55,
+     78,
+     "vertragVerlaufAnwenden (rein) und vertragVerlaufNachtragen: ohne anwenden nur Plan; mit anwenden nur unter Schalter lohn:vertrag_verlauf_nachtrag (Z.64), Recht stammGruppeDarf('lohn'), Schreibung app:stammdaten über stammdatenSchreiben in sSeriell (Z.71), Verlauf vertragsverlauf_nachgetragen; manueller Einmal-Lauf, kein Ereignis-Auslöser."
+    ]
+   ]
+  },
+  "src/modules/lohn/vertragsWochen.js": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     55,
+     "Stundenkonto-Soll nach Vertrag: Schalter lohn:wochenstunden_vertrag_am (L18, AUS), wochenstundenEintraege aus sd.vertragsWochenstunden, vertragsWochenstunden (eigen → Vertragsart ×12/52 → Standard 40 h mit fehlt) – reine Lesung, Regler ist die Lohnbuchhaltungs-Einstellung je Mitarbeiter."
+    ],
+    [
+     56,
+     103,
+     "stundenkontoSoll über gediente Wochen, wochenstundenSetzen liefert neue Stammdaten (Grenzen 0–168 h, Fehleingabe lässt alten Wert, Z.79), montagVonIsoWoche, wochenZiel für den Mitarbeiter-Verlauf – rein, das Schreiben macht der Aufrufer."
+    ]
+   ]
+  },
+  "src/modules/lohn/vormonatVergleich.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "vormonatVergleich: laufender oder künftiger Monat liefert {laeuft:true} statt einer irreführenden Prozentzahl, sonst die Veränderung aus lohnSimulation – reine Anzeigeentscheidung."
+    ]
+   ]
+  },
+  "src/modules/lohn/zeilenDerPerson.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "lohnZeilenDerPerson: filtert Prüfzeilen einer Person und trägt die nicht aufzählbare Meldung abgelehntMitIst mit – reine Hilfe für die Personenansicht (lib/smart/verbunden.js)."
+    ]
+   ]
+  },
+  "src/modules/lohn/zuschlagSaetze.js": {
+   "lignes": 292,
+   "tranches": [
+    [
+     1,
+     97,
+     "K3-Zuschlagssätze: Recht lohn.zuschlaege_bearbeiten über rechtOderStandard mit Rückfall master/chefin/lohn (+ jede Rolle mit lohnSchreibrecht, Z.52-55), Samstagszuschlag gesperrt (Inhaberentscheid), Konstanten Einheit %/€, versionenVon/versionAm wie die Lohnberechnung."
+    ],
+    [
+     98,
+     159,
+     "saetzeUebersicht (Zuschlag, ÜZ, VMA je heute und Historie), eingabePruefen (Bereiche 0–300 %, €/h-Maximum, VMA 0–100 €, Schwelle, Tagesreferenz), abDatumFehler (kein geschlossener Monat an/nach gültig ab), neueId – reine Prüfung."
+    ],
+    [
+     160,
+     217,
+     "satzAbDatum (neue Version ab Datum, gleiche Datum = Korrektur, schaltet ausgeschaltete Regel nicht ein), zuschlagSatzEintragen: Recht, Prüfung, schreiben(neuSd) des Aufrufers (state:lohnsaetze), optionaler Journal-Callback zuschlag_regel_geaendert/vma_regel_geaendert – KEINE Glocke an chefin/lohn (anders als vmaRegelSetzen im Repository)."
+    ],
+    [
+     218,
+     292,
+     "ÜZ-nach-8-h-Umwandlung: uezFalschAngelegt, uezAbloesung, uezVorschlagAb (erster offener Monat), uezNach8hUmwandeln legt eine datierte Version Typ ueberstunden an, uezUmwandelnEintragen mit Recht, Schreiben und Journal – App-Eingabe Profil lohn, keine Autonomie."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/lohnNeuMarke.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Schalter ma:lohn_neu_marke_1121 (AUS): profilGlockenTypen ergänzt lohn_abrechnung, lohnNeuFuer setzt die Marke ‚neu‘ je Lohnabrechnung anhand der ungelesenen Glocke lohn:<maId>:<monat>:<datei> – reine Anzeige im MA-Profil, Glocke wird anderswo (App.jsx LohnView) gesendet."
+    ]
+   ]
+  },
+  "src/modules/statistik/lohnPforte.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     30,
+     "lohnPforte: dieselbe Zähl-Pforte wie die Paie (zaehltMit mit nurBestaetigt, bisTag entfernt) für buildGeld; useLohnPforte liefert null solange Konfig/Bestätigungen nicht gelesen sind – nie eine Null-Euro-Pforte, die in state:lohnkosten abgelegt werden könnte."
+    ],
+    [
+     31,
+     53,
+     "lohnQuellenLesen (außerhalb React): liest state:ist, anwesen, durchfuehrung, antraege, conf, conf2, Zeitbefunde und lohnRepository.konfig, baut befund und lohnZaehlt (Ist gilt bestätigt unter lohn:ist_gilt_bestaetigt_1117); Lesefehler → null – nur Lesung."
+    ]
+   ]
+  },
+  "src/modules/statistik/lohnSichtbarkeit.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Konstanten ‚Lohn nicht sichtbar‘ und Kleine-Gruppe-Hinweis (< 3 Personen), istKleineGruppe – reine Anzeigeregel der Rentabilität, Datenschutzhinweis ohne Ausblenden."
+    ]
+   ]
+  },
+  "src/modules/statistik/lohnkosten.js": {
+   "lignes": 580,
+   "tranches": [
+    [
+     1,
+     93,
+     "Kopf Transport der Lohnkosten je Baustelle ohne Namen/Sätze; Schlüssel state:lohnkosten (fällt unter lohn.select), normLohnkosten verwirft alles außer Cent-Summen und _ts."
+    ],
+    [
+     94,
+     167,
+     "A17-Seaux #ohneBaustelle: (bezahlte Abwesenheit, Mindestlohn-Aufstockung) werden mittransportiert; seaueVon, istSeau, agregatVon (Baustelle → Cent, Seaux ohne Null), gleich (ohne _ts) – reine Funktionen."
+    ],
+    [
+     168,
+     206,
+     "hinterlegen: wartet nachLadefenster (erster Geste), schreibt state:lohnkosten nur bei Änderung mit ohneGeste (Z.185), Verlauf statistik/lohnkosten_hinterlegt ohne Beträge; lohnkostenRepository mit torWache('lohnkosten_ablage') still (Recht schreiben.lohnkosten_ablage: master/chefin/lohn) – Ereignis Bildschirm-Öffnung, kein Mensch-Geste."
+    ],
+    [
+     207,
+     274,
+     "lohnkostenAblegen: höchstens ein Versuch je Periode/Hash, Im-Flug-Dedupe, im Team-Modus Warten auf Rechte (20 s), abgelehnter Dépôt in sessionStorage gesperrt bis Stand-/Rechtewechsel; liefert {geschrieben, fehler} statt zu werfen – automatische Schreibung Stufe 4 hart verdrahtet."
+    ],
+    [
+     275,
+     364,
+     "mitLohnkosten: setzt bei Lesern ohne Sätze die abgelegte Summe ein, rechnet Kosten/Gewinn/Marge/Defizit/erloesFehlt/Kleine-Gruppe neu, markiert fehlende Zeilen unter statistik:teil_ablage_ehrlich_1122, Seaux nur in die Firmensumme – reine Rechnung."
+    ],
+    [
+     365,
+     422,
+     "ST-12 Schalter statistik:lohnkosten_server (nur Team-Modus): serverMonate, serverZeilenAgregat, lohnkostenLaden ruft RPC lohnkosten_je_baustelle je Monat und ersetzt die Ablage; Serverfehler werden geworfen – Lesung."
+    ],
+    [
+     423,
+     539,
+     "T41/A4 Schalter abschluss:lohnkosten_beim_abschluss (AUS): lohnkostenBeimAbschluss legt bei Monatsabschluss Monat und Jahr über lohnkostenAblegen ab (Z.472-486), abschlussPerioden, kategorienSpanne, abschlussAgregat (kein Teil-Aggregat), abschlussRechnerFuer berechnet Rentabilität mit buildGeld und lohnPforte – Folgeablauf des Monatsabschlusses, Profil lohn."
+    ],
+    [
+     540,
+     580,
+     "G15 Teil-Ablage ehrlich: Schalter statistik:teil_ablage_ehrlich_1122, lohnkostenFehlenAusSumme nimmt Zeilen ohne Lohnkosten aus Gewinn/Marge-Summen (idempotent) – reine Anzeige-Korrektur."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/vertretungQuelle.js": {
+   "lignes": 210,
+   "tranches": [
+    [
+     1,
+     67,
+     "Reine Projektionen der Vertretung (D3): Konstanten der Serverschranken (62 Tage, −7/+90), meineZeitraum, kontenNamen aus der Kontenliste; ausdrücklich ohne Lohn-Import – keine Lohnwirkung, nur Whitelist-Schutz gegen Statusleck."
+    ],
+    [
+     68,
+     128,
+     "meineProjizieren: Tage mit Rollen zu_vertreten / abgemeldet / nicht_dran und Fenster mit Vertretern je gehaltener Funktion, Übergaben leer; Whitelist ohne Status, ohne Namen vom Server – Anzeige, schreibt nichts."
+    ],
+    [
+     129,
+     210,
+     "planProjizieren (Zellen gehalten/vertreten/ungedeckt je Tag, Last je Person, Fenster mit quelle, Hinweise ungedeckt/konflikt/ohne_ende) und ungedecktJeFunktion für die Cockpit-Kachel – reine Projektion; kein Lohnablauf, Ereignis wäre Kann-nicht-Meldung, Erkennung ohne Signal."
+    ]
+   ]
+  },
+  "src/modules/verlauf/lohnMaske.js": {
+   "lignes": 129,
+   "tranches": [
+    [
+     1,
+     46,
+     "Verlauf-Maske: GEHALT_AKTIONEN buero_kondition(_entfernt), ohneBetrag ersetzt Fixgehalt/Skalare durch ‚—‘, gehaltMaskieren lässt Profile mit siehtLohnJePerson alles sehen, maskiert sonst Fixgehalt, Korrekturen und – unter verlauf:lohnsatz_maske – Stundensätze und Stundenlohn beim MA-Entfernen; reiner Lese-Schutz."
+    ],
+    [
+     47,
+     129,
+     "korrigiertGehalt/korrekturOhneBetrag (Richtigstellung erbt das Schweigen), Schalter verlauf:lohnsatz_maske (AUS), STUNDENSATZ_AKTIONEN inkl. lohn_kondition_gesetzt/zurueckgenommen, korrigiertStundensatz, satzOhneBetrag (details wert/std/feste/zusaetze/richtig) – Datenschutz der Anzeige, keine Schreibung."
+    ]
+   ]
+  },
+  "src/modules/zwillingZustand/lohnPruefung.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Zwilling-Sinn der Lohnprüfung hinter zwilling:lohn_pruefung_1213 (+ zwilling:alle_sinne_1213/gemeinsamer Zustand): lohnPruefFakten baut aus pruefPunkte nur Ursachencode, verantwortliche Rollen und gehashte Referenz monat:code; useLohnPruefMelden (vom PruefassistentPanel gerufen) meldet über useSinnMelden an die Zwilling-Warteschlange – Erkennung Stufe 1 (Informieren), Regel lohn_pruefung serverseitig geschützt."
+    ]
+   ]
+  },
+  "supabase/migrations/20260813120000_app_state_lohn_rollen.sql": {
+   "lignes": 123,
+   "tranches": [
+    [
+     1,
+     64,
+     "Kopfkommentar: Lohn-Schlüssel von app_state waren für jede Sitzung lesbar; Entscheidung lohn/geschaeftsfuehrung/administrator lesen, teamleiter/statistiker nicht; offen bleiben state:verwaltung, qualis, psaq, antraege, Plan."
+    ],
+    [
+     65,
+     123,
+     "Legt Permission lohn.select an (Z.67-71), app_state_ist_lohn (state:lohn% + nachweis/buero/buerokonfig/bueroabschluss/lohnklaerung, Z.76-83), app_state_lesbar über authorize('lohn.select'), Policies select/update/insert auf app_state an diese Funktion gebunden – Rechtsgrundlage (Profil lohn) aller Lohn-KV-Schreibungen."
+    ]
+   ]
+  },
+  "supabase/migrations/20260827140000_anon_execute_widerrufen.sql": {
+   "lignes": 202,
+   "tranches": [
+    [
+     1,
+     145,
+     "Kopfkommentar n°367: Funktionen blieben für anon ausführbar (PUBLIC-Default), ln_anfordern schrieb ohne Sitzung; Messung der Rechte in Produktion, Liste der drei security-definer-Funktionen ohne authorize (ln_anfordern, erinnerungen_verarbeiten, rechnung_vorschlag_generieren); kein Lohnablauf."
+    ],
+    [
+     146,
+     202,
+     "Grant rolle_v2 an authenticated/service_role und supabase_auth_admin (do-Block), revoke execute aller Funktionen von public/anon (Z.177-178), Default Privileges entzogen, Grants app_state_ist_lohn/app_state_lesbar an service_role (Z.196-197) – Schutz der Lohn-Lesepolicy vor anonymem Aufruf, keine Lohnschreibung."
+    ]
+   ]
+  },
+  "supabase/migrations/20260828070000_n370_lohnsaetze_geburt.sql": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "n°370 Geste 1: legt state:lohnsaetze als Kopie von loehne/zuschlaege/funktionsZusaetze aus app:stammdaten an (insert … on conflict do nothing, Z.53-62), Schutz automatisch über LIKE state:lohn% der Policy vom 13.08; Kommentar an app_state_ist_lohn – einmalige Datenmigration, kein Ablauf."
+    ]
+   ]
+  },
+  "supabase/migrations/20260828120000_n370_lohnsaetze_geste4_blob_raeumen.sql": {
+   "lignes": 94,
+   "tranches": [
+    [
+     1,
+     54,
+     "n°370 Geste 4 Kopfkommentar: Lohnsätze im ungeschützten Blob app:stammdaten waren für verwaltung lesbar; Regel ‚lieber Fehler als verlorener Satz‘, rejouierbar, nichts gelöscht außer den drei Feldern."
+    ],
+    [
+     55,
+     94,
+     "do-Block: entfernt loehne/zuschlaege/funktionsZusaetze aus app:stammdaten nur, wenn identisch in state:lohnsaetze vorhanden, sonst raise exception (Z.73-80); update app:stammdaten (Z.91) – einmalige Bereinigung, Schutz der Lohnsätze, kein Autonomieregler."
+    ]
+   ]
+  },
+  "supabase/migrations/20260912130000_demo_praefix_umgeht_lohn_und_personal_nicht_mehr.sql": {
+   "lignes": 106,
+   "tranches": [
+    [
+     1,
+     53,
+     "Kopfkommentar: demo:-Präfix umging die Lohn- und Personal-Sperre; app_state_grundschluessel entfernt das Präfix demo: (Z.43-49) – Schutzlücke geschlossen."
+    ],
+    [
+     54,
+     106,
+     "app_state_ist_lohn/app_state_ist_personal urteilen über den Grundschlüssel; app_state_lesbar (state:lohnsaetze → lohnsatz.select, Lohn → lohn.select, Personal → personal.select, Z.81-93) und app_state_schreibbar (Lohn-Schlüssel → lohn.write, Z.95-106) – Rechtszeile aller Lohn-KV-Schreibgesten (Profil lohn/Inhaber von lohn.write)."
+    ]
+   ]
+  },
+  "supabase/migrations/20260912170000_lohn_buero_prozesstabellen.sql": {
+   "lignes": 1474,
+   "tranches": [
+    [
+     1,
+     51,
+     "Kopf: elf KV-Schlüssel der Paie werden zu sechzehn Prozesstabellen (Kopfzeile nennt fälschlich den Dateinamen 20260912130000); nichts wird umgeschaltet, read_from bleibt lohn=kv."
+    ],
+    [
+     52,
+     147,
+     "Enums (lohn_freigabe_status, lohn_klaerung_status, lohn_satz_art, vma_modus, Export-Stand/Kanal, buero_lohn_modus, buero_zeit_kategorie, monatsstand), Brückenfunktion lohn_ma_uuid (source_key → id → Name) und ist_monat."
+    ],
+    [
+     148,
+     248,
+     "Tabellen lohn_abrechnungen (Lohnabrechnung je MA/Monat, Datei), lohn_abrechnungsstand (Häkchen abgerechnet mit zurueckgenommen_am) und lohn_konfig (ein Konfig-Wert je Zeile, vier zulässige Schlüssel) – Ersatz der KV-Blobs, bisher ohne Leser im Code."
+    ],
+    [
+     249,
+     384,
+     "Barème-Tabellen lohn_stundensaetze (grundlohn/funktionssatz/eigener_zusatz mit gueltig_ab), lohn_funktionszusaetze, lohn_zuschlagsregeln, lohn_feiertage, lohn_vma_regeln – datierte Sätze, Kollision zwischen Barèmes aufgehoben."
+    ],
+    [
+     385,
+     480,
+     "lohn_freigaben (Pflichtgrund bei zurückgenommen per Check, Z.417-418) und lohn_klaerungsfaelle (Status-Enum, verworfen mit Pflichtgrund, Index offener Fälle je Monat) – Tabellenform der Freigabe- und Klärungsabläufe."
+    ],
+    [
+     481,
+     561,
+     "lohn_exporte (höchstens eine aktuelle Pièce je Schlüssel per Partial-Unique-Index) und lohn_nachweis_azk (AZK-Vormonat je MA/Monat) – beschreibt Datenverlustgefahr des KV-Blobs state:nachweis bei Lesefehler."
+    ],
+    [
+     562,
+     731,
+     "Büro-Tabellen buero_zeiten (Korb als Spalte, Pflichtgründe, Abwesenheit einmal je Tag per Unique-Index), buero_konditionen (gueltig_ab Monat, fix braucht Fixgehalt), buero_monatsabschluss (geschlossen nur mit Schnappschuss) und buero_abschluss_verlauf."
+    ],
+    [
+     732,
+     873,
+     "Trigger updated_at/created_by/audit; buero_monat_offen verweigert Schreiben in geschlossenem Büro-Monat (Z.779-797), buero_freigabe_frei verweigert Büro-Stunden nach Lohn-Freigabe (Z.806-827), buero_tag_nicht_doppelt verbietet Abwesenheitstag bei Baustellen-Zuweisung (Z.844-872); Umgehung über josan.intern – Schutz Deckel 0 auf DB-Ebene, aber Tabellen noch ungenutzt."
+    ],
+    [
+     874,
+     1007,
+     "RLS: zwölf Paie-Tabellen lohn.select/lohn.write, fünf Barèmes zusätzlich lohnsatz.select, lohn_abrechnungen auch für den eigenen MA lesbar (Z.962-969); kein DELETE; Grants select/insert/update an authenticated, alles an service_role – Rechtszeile Profil lohn."
+    ],
+    [
+     1008,
+     1393,
+     "reprise_lohn_buero_aus_kv: idempotente Übernahme aller elf KV-Schlüssel (mit demo:-Präfix) in die Tabellen unter josan.intern, fehlende Gründe werden als ‚Grund nicht erfasst‘ markiert, geschlossene Büro-Monate ohne Foto werden offen übernommen; nur service_role (revoke Z.1390)."
+    ],
+    [
+     1394,
+     1474,
+     "reprise_lohn_buero_pruefen vergleicht Zählungen KV vs. Tabellen (security definer, an authenticated freigegeben ohne authorize – liest nur Zahlen, aber an RLS vorbei); app_config.read_from lohn=kv, buero=kv bleibt (Z.1468-1474) – keine Umschaltung."
+    ]
+   ]
+  },
+  "supabase/migrations/20260924070000_lohnklaerung_antwort_der_einsatzleitung.sql": {
+   "lignes": 314,
+   "tranches": [
+    [
+     1,
+     109,
+     "Kopf Bloc 13: Einsatzleitung beantwortet Klärungsfragen des Lohnbüros, scheiterte als ‚Kollision‘ an fehlendem lohn.write; neues enges Recht lohnklaerung.antworten, acht Prüfpunkte (Umbenennen, Löschen, service_role, Version, Nummer, Textlängen, Begründungen)."
+    ],
+    [
+     110,
+     260,
+     "Trigger-Funktion lohnklaerung_nur_die_antwort: auf state:lohnklaerung (auch demo:) darf ohne lohn.write genau EIN Fall von ‚Frage gesendet‘ zu ‚Antwort erhalten‘ mit nicht leerer Antwort wechseln (Z.231-256), keine Anlage/Löschung/Umbenennung, Version gleich oder +1, Fallnummer nur neu und eindeutig – Schutz der Klärungsfälle, Profil einsatzleiter."
+    ],
+    [
+     261,
+     314,
+     "Kommentar, revoke/grant der Funktion, Trigger trg_20 auf app_state (Z.277-280), role_permissions einsatzleiter → lohnklaerung.antworten (Z.283-285), app_state_schreibbar mit eigener Zweig für state:lohnklaerung (lohn.write oder lohnklaerung.antworten, Z.303-304) – Rechtszeile der Klärungsantwort."
+    ]
+   ]
+  }
+ }
+}

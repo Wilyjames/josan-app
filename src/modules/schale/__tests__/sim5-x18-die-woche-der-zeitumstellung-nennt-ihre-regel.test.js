@@ -45,6 +45,8 @@ import process from "node:process";
 import { describe, it, expect, beforeAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+// La semaine du changement d'heure n'existe qu'à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 const APP = lies("src/legacy/App.jsx");

@@ -11,7 +11,7 @@
 //  Et la règle qui donne son sens au reste : la notification disparaît
 //  quand le problème est RÉSOLU — pas quand elle a été lue.
 // ============================================================
-import { clean, euro, anzahlText } from "../lib/format.js";
+import { clean, euro, anzahlText } from "../lib/format.js"; import { berlinTag } from "./dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -184,8 +184,8 @@ export function meldungPrioritaet(meldung = {}, { heute = new Date() } = {}, reg
     if (tage < 0) { punkte += R.ueberfaelligPunkte; gruende.push(`${anzahlText(-tage, "Tag", "Tage")} überfällig`); }
     else if (tage <= 2) { punkte += R.faelligBaldPunkte; gruende.push(tage === 0 ? "heute fällig" : tage === 1 ? "morgen fällig" : `fällig in ${tage} Tagen`); }   // revue 11.11 (P027-8)
   }
-  if (tag(m.createdAt)) {
-    const tage = Math.round((new Date(h + "T12:00:00") - new Date(tag(m.createdAt) + "T12:00:00")) / 86400000);
+  if (berlinTag(c3oxUtc(m.createdAt))) {   // M3 c3ox (29.11) : le JOUR DE BERLIN de la création (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) ; `tag` reste pour faelligAm, un jour
+    const tage = Math.round((new Date(h + "T12:00:00") - new Date(berlinTag(c3oxUtc(m.createdAt)) + "T12:00:00")) / 86400000);   // M3 c3ox (29.11) : idem
     if (tage >= 7) {
       punkte += Math.min(R.alterMax, (tage / 7) * R.proWocheAlter);
       gruende.push(`${tage} Tage alt`);
@@ -343,3 +343,6 @@ export function naechsteAktion(meldungen = [], aufgaben = [], ctx = {}, regeln =
   return { ...beste, wort: "Als Nächstes",
     text: `${beste.titel}${beste.gruende.length ? " — " + beste.gruende.join(" · ") : ""}` };
 }
+
+// M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
+function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; }

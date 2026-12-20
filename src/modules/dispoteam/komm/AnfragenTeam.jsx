@@ -17,11 +17,11 @@ import { useAnfragen } from "../../mitteilungen/useAnfragen.js";
 import { ART_FARBE, hauptGeste } from "./anfragenTeam.js";
 import { ARTEN, filtereWarteschlange, gruppiereWarteschlange, initialen, warteKurz, wartetSeitText, datumDe } from "../../mitteilungen/warteschlange.js";
 
-const QUELLE_NAME = { sonstige: "Anträge", kraftstoff: "Kraftstoff", material: "Material", ln: "Leistungsnachweise", stellungnahmen: "Stellungnahmen", posteingang: "Postfach", unterkunft: "Unterkunft" };   /* 11.11 (rev H1) : die Quellen von useAnfragen (fehler) */ export function AnfragenListe({ q, wahl = null, onWahl, suche, setSuche, art, setArt }) {
+const QUELLE_NAME = { sonstige: "Anträge", kraftstoff: "Kraftstoff", material: "Material", ln: "Leistungsnachweise", stellungnahmen: "Stellungnahmen", posteingang: "Postfach", unterkunft: "Unterkunft" };   /* 11.11 (rev H1) : die Quellen von useAnfragen (fehler) */ export function AnfragenListe({ q, wahl = null, onWahl, suche, setSuche, art, setArt, weeks = null }) {
   const zahlen = q.zahlen || { gesamt: 0, jeArt: {} };
   const artGueltig = art === "alle" || (q.arten || []).includes(art) ? art : "alle";
   const sichtbar = useMemo(() => filtereWarteschlange(q.zeilen || [], { art: artGueltig, suche }), [q.zeilen, artGueltig, suche]);
-  const baender = useMemo(() => gruppiereWarteschlange(sichtbar), [sichtbar]);
+  const baender = useMemo(() => dispoBaender(gruppiereWarteschlange(sichtbar), weeks), [sichtbar, weeks]);
   const chips = [["alle", "Alle", zahlen.gesamt], ...(q.arten || []).map((a) => [a, ARTEN[a].label, zahlen.jeArt[a] || 0])].filter(([k, , n]) => k === "alle" || n > 0 || k === artGueltig);
   return <>
     <div className="lh"><h1>{tt("Anfragen")}</h1>{zahlen.dringend > 0 && <span className="km-anf-dringend" data-anker="team.anfragen.dringend">{zahlen.dringend} {tt("dringend")}</span>}</div>
@@ -31,14 +31,14 @@ const QUELLE_NAME = { sonstige: "Anträge", kraftstoff: "Kraftstoff", material: 
       {(q.fehler || []).length > 0 ? <div className="empty-l" role="alert" data-anker="team.anfragen.fehler">{tt("Nicht gelesen")}: {q.fehler.map((f) => tt(QUELLE_NAME[f] || f)).join(", ")} — {q.auffrischen ? <button type="button" className="chip" onClick={() => q.auffrischen()} data-anker="team.anfragen.erneut">{tt("Erneut versuchen")}</button> : tt("Bitte später erneut öffnen.")}</div> : q.laedt && <div className="empty-l" aria-busy="true">{tt("Wird geladen …")}</div>}{/* 11.11 (rev, H1 mitteilungen) : eine Quelle in der Panne ist kein « Wird geladen » ohne Ende — Team sagt sie */}
       {!q.laedt && !sichtbar.length && <div className="empty-l">{tt(suche ? "Nichts gefunden" : "Alles beantwortet — niemand wartet.")}</div>}
       {baender.map((g) => <Fragment key={g.id}>
-        <div className={"km-anf-band " + g.id} data-anker={"team.anfragen.band." + g.id}><b>{tt(g.titel)}</b><small>{g.zeilen.length}</small><span>{tt(g.unter)}</span></div>
+        <div className={"km-anf-band " + g.id} data-anker={"team.anfragen.band." + g.id}><b>{tt(g.titel)}</b><small>{g.zeilen.length}</small><span>{tt(g.unter)}{dispoBandText(g)}</span></div>
         {g.zeilen.map((z) => (
           <button key={z.id} type="button" className={"row km-anf-row" + (z.ungelesen ? " unread" : "")} aria-current={wahl === z.id ? "true" : "false"} style={{ "--c": ART_FARBE[z.art] }}
             onClick={() => onWahl(z)} data-anker={"team.anfragen." + z.id} data-prio={z.prioritaet}>
             <span className="av" style={{ "--ab": avatarFarbe(z.maName || z.id) }}>{initialen(z.maName)}</span>
             <span className="body">
               <span className="l"><span className="nm">{z.maName || tt("Unbekannt")}</span><span className="tm">{warteKurz(z.seit)}</span></span>
-              <span className="l"><span className="pv"><i className="km-anf-art">{tt(ARTEN[z.art].einzeln)}</i><span className="km-anf-txt">{tt(z.titel)}{z.detail ? " · " + datumDe(z.detail) : ""}</span></span>{z.ungelesen > 0 && <span className="c">{z.ungelesen}</span>}</span>
+              <span className="l"><span className="pv"><i className="km-anf-art">{tt(ARTEN[z.art].einzeln)}</i><span className="km-anf-txt">{tt(z.titel)}{z.detail ? " · " + datumDe(z.detail) : ""}{dispoStundenText(z)}</span></span>{z.ungelesen > 0 && <span className="c">{z.ungelesen}</span>}</span>
             </span>
           </button>))}
       </Fragment>)}
@@ -82,5 +82,5 @@ export default function AnfragenRubrik({ quelle, wahl = null, onWahl }) {
   const q = useAnfragen(quelle);
   const [suche, setSuche] = useState("");
   const [art, setArt] = useState("alle");
-  return <AnfragenListe q={q} wahl={wahl} onWahl={onWahl} suche={suche} setSuche={setSuche} art={art} setArt={setArt} />;
-}
+  return <AnfragenListe q={q} wahl={wahl} onWahl={onWahl} suche={suche} setSuche={setSuche} art={art} setArt={setArt} weeks={(quelle && quelle.data && quelle.data.weeks) || null} />;
+} import { dispoBaender, dispoStundenText, dispoBandText } from "../../zwillingRegler/verhalten/dispoNachStunden.js";

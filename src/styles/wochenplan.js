@@ -207,7 +207,7 @@ export const WOCHENPLAN_CSS = `
  [data-theme=dark] .wm .wm-blatt-offen>.wm-blatt-zu{background:var(--linie);color:var(--tinte)}
  /* r363.6 · FEHLER 123 : die zwei dunklen Knöpfe (Tag im Fokus, « ＋ Schicht ») bleiben im Dunkelmodus dunkel — mit Jetons statt C.ink */
  [data-theme=dark] .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus,[data-theme=dark] .wm .wm-band-tun .wm-schicht-tuer>.wm-tuer-kopf{background:var(--flaeche-hoch);border-color:var(--linie-stark);color:var(--tinte)}
- [data-theme=dark] .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus :is(b,span,i){color:var(--tinte)}
+ [data-theme=dark] .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus :is(b,span,i){color:var(--tinte)} [data-theme=dark] .wm .wm-tage-leiste .wm-tag-knopf:not(.wm-fokus) .wm-tag-zahl{color:var(--tx-muted)}   /* M9 04.12 (V-C2-5, équipe C de M10) : le compteur du jour gardait le C.slate du clair (2,4–2,8:1 sur le nuit) ; jeton muted du thème */
 }
 
 /* ---- r363.6 · Wochenplan am Rechner : ruhig und hochwertig ----

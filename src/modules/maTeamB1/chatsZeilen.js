@@ -156,7 +156,7 @@ export function chatsZahlen(zeilen) {
 // FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:31Z, point 7 « plus de couleur ») : un Hinweis prend la couleur et le pictogramme
 // de la Stelle dont il parle (même table que les Abteilungen) ; le titre décide d'abord, le texte ensuite ; rien de reconnu → la cloche.
 const HINWEIS_STELLE = [
-  [/schwarzes brett|aushang/i, "brett"], [/leistungsnachweis|(?<!\p{L})LN(?!\p{L})/iu, "ln"], [/lohn/i, "lohn"], [/tank|kraftstoff/i, "kraftstoff"],
+  [/schwarzes brett|aushang/i, "brett"], [/leistungsnachweis|(?:^|[^\p{L}])LN(?!\p{L})/iu, "ln"], [/lohn/i, "lohn"], [/tank|kraftstoff/i, "kraftstoff"],
   [/material/i, "material"], [/fahrzeug|fuhrpark|kfz/i, "fuhrpark"], [/unterkunft|hotel/i, "unterkunft"], [/fahrgemeinschaft/i, "fahrgemeinschaft"],
   [/unterweisung|sicherheit|qualit/i, "qualitaet"], [/schicht|einsatz|wochenplan|disposition/i, "disposition"], [/urlaub|krank|antrag|verwaltung/i, "verwaltung"],
 ];

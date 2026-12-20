@@ -14,7 +14,10 @@
 import { describe, it, expect, vi } from "vitest";
 import { createHash } from "node:crypto";
 
-const Z = vi.hoisted(() => ({ iso: 0 }));
+// Le sha256 épinglé a été calculé en heure de Berlin (nuit du 28.03, Silvester → Neujahr, fériés par jour) :
+// le fuseau est épinglé AU CHARGEMENT, avant tout import, comme les autres bancs datés (M13, 04.12 : rouge en UTC,
+// vert à Berlin). Aucun calcul touché.
+const Z = vi.hoisted(() => { process.env.TZ = "Europe/Berlin"; return { iso: 0 }; });
 vi.mock("../../lib/dates.js", async (orig) => { const o = await orig(); return { ...o, isoDay: (...a) => { Z.iso++; return o.isoDay(...a); } }; });
 import { zuschlaegeFuer, normSd, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 

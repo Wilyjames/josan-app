@@ -12,9 +12,9 @@
 //      → remonte à l'Überwachung du demandeur (Teamleiter/GF). Fil de
 //      messages bidirectionnel tout au long.
 // ============================================================
-import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js";   // GF-20 K23.13b (koordination:bericht_kennzahlen)
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { TodoIc } from "../todoIkon.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js"; import { tagesberichtAn, TAGESBERICHT_ANSICHT } from "../../tagesbericht/schalter.js"; import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import TagesberichtVorschlag from "../../zwillingRegler/verhalten/TagesberichtZwilling.jsx";   // GF-20 K23.13b (koordination:bericht_kennzahlen) ; A-ersatz (fiche TB.2 FICHE 1) : la clé du module (déjà dans la coque) ; le dépôt et la règle du module se chargent À LA DEMANDE, seulement sous la clé
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { vorratRuheVorschlaege } from "../../tagesbericht/vorratRuhe.js";   // C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : la même liste)
+import { tt } from "../../../i18n.js"; import { Suspense } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx"; import { todoAblaufZeigen } from "../../tagesbericht/ablaufSicht.js"; import { tagesberichtAblaufAn } from "../../tagesbericht/schalter.js";   // M3-AS (07.12) point 2 : cle tagesbericht:ablauf_sicht_1207 (AUS : rien de monte, rien de charge) ; sur une ligne existante (le banc tb-ersatz garde le nombre de lignes)
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
 // `aufgabeLoeschenMitFrage`.
 import { frage } from "../../../lib/frage.js";
@@ -58,7 +58,7 @@ import {
   deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel, nurDiePerson,
 } from "../logic.js";
 
-const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
+const rolleLabel = (r) => tt(DROLE_LABEL[r] || r); const MeineAblaufSchritte = faul(() => import("../../tagesbericht/components/MeineAblaufSchritte.jsx").catch(() => ({ default: () => null })), { still: true });   /* M3 dispo-verw-fix-1208 (audit2-f2) : faul() au lieu d'un lazy nu — même repli (module introuvable : rien), rien pendant le chargement */   // M3-AS point 2 : chargee a la demande, seulement sous la cle
 
 // ---------- Bericht an die Leitung (producteur — audit 23.07) ----------
 //  La vue GF « Berichte » agrège ce que les Abteilungen remontent : chaque
@@ -87,7 +87,7 @@ const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 //  fois. Le hint le dit à celui qui saisit, plutôt que de corriger sa date en
 //  silence.
 // ============================================================
-function BerichtBox({ drole, toast, akteur = "" }) {
+const KEIN_ERSATZ = Object.freeze({ ersatz: false, onGoto: null }); export const BerichtErsatzKontext = createContext(KEIN_ERSATZ); async function inKraftLesen(heute) { const [{ tagesberichtRepository, istFehler }, { inZuordnung }] = await Promise.all([import("../../tagesbericht/repository.js"), import("../../tagesbericht/logic.js")]); const b = await tagesberichtRepository.lesen({ profil: null, von: heute, bis: heute }); return !!b && !istFehler(b) && inZuordnung(heute, b.zuordnungen); } export const ersatzSchluessel = (heute) => ["tagesbericht", "bericht", "ich", heute || "", heute || "", "ersatz"]; export function useBerichtErsatz(haupt, onGoto) { const kandidat = haupt === true && tagesberichtAn(); const heute = isoDay(new Date()); const q = useQuery({ queryKey: ersatzSchluessel(heute), queryFn: () => inKraftLesen(heute), enabled: kandidat, retry: false }, queryClient); const ersatz = kandidat && q.data === true; const ziel = kandidat && typeof onGoto === "function" ? onGoto : null; return useMemo(() => (ersatz || ziel ? { ersatz, onGoto: ziel } : KEIN_ERSATZ), [ersatz, ziel]); }   /* Tagesbericht A-ersatz (fiche TB.2 FICHE 1, §0 Q2) : « Mein Tagesbericht » REMPLACE la période Tag du Bericht an die Leitung pour le profil principal d un compte bureau (tagesberichtHaupt = istHauptprofil, posé par la coque), sous tagesbericht:modul = an, et seulement s il a au moins une affectation en vigueur ce jour-là (décision TB.2 n° 1 : sans affectation, ou tant que la lecture n a pas répondu, le Tag reste). Clé AUS ou profil secondaire : aucune lecture (requête éteinte), KEIN_ERSATZ ; sous la clé, SON rapport du jour (tagesbericht_lesen, soi seul), le dépôt et logic.js du module chargés à la demande — le coin todo ne les embarque pas ; la clé de cache vit sous ["tagesbericht","bericht"] : chaque écriture du module la relit. Garde d ÉCRAN, pas de sécurité : la porte accepte toujours periode tag (anciens Berichte lisibles partout) */ export function BerichtBox({ drole, toast, akteur = "", ersatz: ersatzProp = null, onGoto: gotoProp = null }) { const tbErsatz = useContext(BerichtErsatzKontext) || KEIN_ERSATZ; const ersatz = ersatzProp == null ? tbErsatz.ersatz === true : ersatzProp === true; const onGoto = gotoProp || tbErsatz.onGoto || null;   // A-ersatz : par props (banc, autre montage) ou par le contexte de TodoEcke (la ligne du montage reste mot pour mot)
   // 05.09.2026 (09 h 05) — l'auteur DIT QUI IL EST : la porte lui rend SES
   // rapports (et ceux de son Abteilung), jamais ceux des autres — c'est la
   // moitié « l'auteur voit toujours SES Berichte » de l'ordre du matin.
@@ -155,10 +155,10 @@ function BerichtBox({ drole, toast, akteur = "" }) {
         <span className="sec-t">{tt("BERICHT AN DIE LEITUNG")}</span>
         <span className="grow" />
         {!f && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setF({ periode: "tag", datum: isoDay(new Date()), titel: "", text: "", baustelle: "", sid: "", anlagen: [] })}>＋ {tt("Bericht")}</button>}
+          onClick={() => setF({ periode: ersatz ? "woche" : "tag", datum: ersatz ? montagVon(isoDay(new Date())) : isoDay(new Date()), titel: "", text: "", baustelle: "", sid: "", anlagen: [] })}>＋ {tt("Bericht")}</button>}
       </div>
       {f && <div className="sec-b">
-        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} />{kzAn && <BerichtKennzahlenBand drole={drole} onGemessen={kennzahlenGemessen} />}
+        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} perioden={ersatz && f.periode !== "tag" ? ["woche"] : BERICHT_PERIODEN} onGoto={onGoto} />{kzAn && <BerichtKennzahlenBand drole={drole} onGemessen={kennzahlenGemessen} />}<TagesberichtVorschlag f={f} patch={patch} drole={drole} />{/* Z1 F5b (13.12) : Tagesbericht aus dem Tag, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
       </div>}
       {!f && !!meine.length && <div className="sec-b">
         <div className="hint">{tt("Meine Berichte")}</div>
@@ -189,7 +189,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
  *  RENDE (react-dom/server) au lieu de lire son texte source : « le choix de
  *  la période existe » et « il n'y a pas de destinataire » sont des faits
  *  d'écran, ils se mesurent à l'écran. */
-export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast }) {
+export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast, perioden = BERICHT_PERIODEN, onGoto = null }) {   // A-ersatz : `perioden` = les choix offerts (défaut : les deux, l objet d aujourd hui) ; un formulaire ouvert en tag garde ses deux choix
   const vorschau = { periode: f.periode,
     datum: f.periode === "woche" ? montagVon(f.datum) : f.datum };
   const pi = berichtPeriode(vorschau);
@@ -234,14 +234,14 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast }) {
       <div className="fp-form">
         <div>
           <span className="lbl">{tt("Zeitraum")} *</span>
-          <div className="seg2 no-print">
-            {BERICHT_PERIODEN.map((p) => (
+          {perioden.length > 1 ? <div className="seg2 no-print">
+            {perioden.map((p) => (
               <button key={p} type="button" className={f.periode === p ? "on" : ""}
                 onClick={() => waehle(p)}>
                 {p === "tag" ? "☀ " + tt("Tagesbericht") : "🗓 " + tt("Wochenbericht")}
               </button>
             ))}
-          </div>
+          </div> : <span className={"kf-chip " + (perioden[0] === "tag" ? "blau" : "grau")}>{perioden[0] === "tag" ? "☀ " + tt("Tagesbericht") : "🗓 " + tt("Wochenbericht")}</span>}{!perioden.includes("tag") && <div className="hint">{tt("Deinen Tagesbericht schreibst du jetzt in „Mein Tagesbericht“.")}{onGoto ? <>{" "}<button type="button" className="btn-ghost sm no-print" onClick={() => onGoto(TAGESBERICHT_ANSICHT)}>{tt("Zu „Mein Tagesbericht“")}</button></> : null}</div>}
         </div>
         {/* `inp` NU, et pas `inp w-zeit` : `.datum-anzeige` (styles.js l.4022)
             vit entre `left:12px` et `right:40px` avec une ellipse, et
@@ -379,7 +379,7 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
       // Einsatze eux-memes — il suffisait de les deplier.
       schichtUnbestaetigt: unbestDatiert,
     });
-    return neueVorschlaege(vorschlaegeFuer(drafts, drole), todos || []);
+    return neueVorschlaege(vorschlaegeFuer(vorratRuheVorschlaege(drafts), drole), todos || []);   // C4 : sans les 5 familles qui doublent la file
   // n154 : `ub.badge` a quitte cette liste avec son usage — la source est
 // desormais `ub.zeilen`, qui porte les Einsatze et donc leurs dates.
 }, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.zeilen, drole, todos]);
@@ -597,18 +597,18 @@ export function AufgabeKarte({ t, td, wer, toast }) {
         aria-expanded={detailOffen} aria-label={(t.titel || "") + " — " + tt("Details")}
         onClick={() => setDetailOffen((o) => !o)}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDetailOffen((o) => !o); } }}>
-        <b className="kf-item-t">{q.ic} {t.titel}</b>
+        <b className="kf-item-t"><TodoIc e={q.ic} />{t.titel}</b>
         <span className="grow" />
         <span className={"kf-chip " + prioInfo(t.prioritaet).farbe}>{tt(prioInfo(t.prioritaet).label)}</span>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
-        {ueber && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
+        {ueber && <span className="kf-chip rot"><TodoIc e="⏰" />{tt("überfällig")}</span>}
         <span className="td-karte-caret" aria-hidden="true">{detailOffen ? "▾" : "›"}</span>
       </div>
       <div className="kf-item-z">
-        <span>{q.ic} {tt(q.label)}{t.zugewiesenVon ? " · " + tt("von") + " " + rolleLabel(t.zugewiesenVon) : ""}</span>
-        {t.deadline && <span>📅 {tt("bis")} {tagLbl(t.deadline)}</span>}
+        <span><TodoIc e={q.ic} />{tt(q.label)}{t.zugewiesenVon ? " · " + tt("von") + " " + rolleLabel(t.zugewiesenVon) : ""}</span>
+        {t.deadline && <span><TodoIc e="📅" />{tt("bis")} {tagLbl(t.deadline)}</span>}
         {t.organisationStatus &&
-          <span>🗂 {tt("Organisation")}: {tt(t.organisationStatus)}{t.organisationDeadline ? ` (${tagLbl(t.organisationDeadline)})` : ""}</span>}
+          <span><TodoIc e="🗂" />{tt("Organisation")}: {tt(t.organisationStatus)}{t.organisationDeadline ? ` (${tagLbl(t.organisationDeadline)})` : ""}</span>}
       </div>
       {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
 
@@ -629,7 +629,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
       {/* Consigne explicite au profil destinataire (Wortlaut 18.07) */}
       {organisationMoeglich(t) && !t.organisationStatus &&
         <div className="hint" style={{ margin: "6px 0", borderLeft: "3px solid #B45A1B", background: "rgba(180,90,27,.08)" }}>
-          📌 {tt("Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine Organisation vor (wie & bis wann) und halte die Frist ein.")}
+          <TodoIc e="📌" />{tt("Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine Organisation vor (wie & bis wann) und halte die Frist ein.")}
         </div>}
 
       {/* Réponse à une tâche assignée : proposer une organisation (Deadline) */}
@@ -692,7 +692,7 @@ function SelbstFormular({ onSave, onClose, toast = null }) {
   const patch = (p) => setF((x) => ({ ...x, ...p }));
   return (
     <div className="kf-item blau" style={{ marginBottom: 10 }}>
-      <div className="kf-item-h"><b className="kf-item-t">✍️ {tt("Eigene Aufgabe")}</b></div>
+      <div className="kf-item-h"><b className="kf-item-t"><TodoIc e="✍" />{tt("Eigene Aufgabe")}</b></div>
       <div className="fp-form">
         <label className="lbl">{tt("Priorität")}
           <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
@@ -744,7 +744,7 @@ function SelbstFormular({ onSave, onClose, toast = null }) {
 // ============================================================
 //  Écran
 // ============================================================
-export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter, data = null }) {   // GF-20 : `data` (semaines + Stammdaten) pour les chiffres de la tuile
+export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter, data = null, tagesberichtHaupt = false, onGoto = null }) { const tbErsatz = useBerichtErsatz(tagesberichtHaupt, onGoto); const ablaufHier = todoAblaufZeigen({ haupt: tagesberichtHaupt, ablaufAn: tagesberichtAblaufAn() });   /* M3-AS point 2 : profil secondaire -> "Meine Ablauf-Schritte" ici (AUS : faux) */   // GF-20 : `data` (semaines + Stammdaten) pour les chiffres de la tuile ; A-ersatz : tagesberichtHaupt / onGoto posés par la coque (docs/tagesbericht/AERSATZ-APP-PATCH.md), absents = aucun remplacement
   const wer = useMemo(() => ({ rolle: drole, id: kontoId || null }), [drole, kontoId]);
   const td = useMeineTodos(wer);
   const vorschlaege = useVorschlaege({ drole, week, lnState, mitarbeiter, todos: td.alleTodos });
@@ -823,26 +823,26 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           <span className="sec-t">
             {bereich === "tag" ? tt("MEIN ARBEITSTAG")
               : bereich === "fristen" ? tt("FRISTEN — MEINE ZUSAGEN")
-                : tt("MEINE AUFGABEN")} — {rolleLabel(drole)}</span>
+                : tt("Meine Aufgaben")} — {rolleLabel(drole)}</span>
           <span className="grow" />
           {bereich === "meine" &&
             <div className="td-seg no-print">
-              <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}>📅 {tt("Kalender")}</button>
-              <button className={ansicht === "liste" ? "on" : ""} onClick={() => { setAnsicht("liste"); setSelIso(null); }}>≣ {tt("Liste")}</button>
+              <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}><TodoIc e="📅" />{tt("Kalender")}</button>
+              <button className={ansicht === "liste" ? "on" : ""} onClick={() => { setAnsicht("liste"); setSelIso(null); }}><TodoIc e="≣" />{tt("Liste")}</button>
             </div>}
           {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={() => setForm(true)}>＋ {tt("Aufgabe")}</button>}
         </div>
-        <div className="sec-b">
+        <div className="sec-b">{ablaufHier ? <Suspense fallback={null}><MeineAblaufSchritte nurSchritte /></Suspense> : null}{/* M3-AS point 2 : mes etapes de chaine (tous mes profils) ; sans etape : rien */}
           {/* Wortlaut 18.07 : « un bereich où les profils organisent leur journée
               de travail .. un autre où ils fixent les Frist à leur aufgabe reçue
               et s'organisent jusqu'à erledigen la tâche ». */}
           <div className="seg2 wide no-print" style={{ marginBottom: 10 }}>
             <button className={bereich === "meine" ? "on" : ""} onClick={() => setBereich("meine")}>
-              🗒️ {tt("Meine Aufgaben")}{zaehler.meine ? ` (${zaehler.meine})` : ""}</button>
+              <TodoIc e="🗒" />{tt("Meine Aufgaben")}{zaehler.meine ? ` (${zaehler.meine})` : ""}</button>
             <button className={bereich === "tag" ? "on" : ""} onClick={() => { setBereich("tag"); setSelIso(null); }}>
-              ☀ {tt("Mein Arbeitstag")}{zaehler.tag ? ` (${zaehler.tag})` : ""}</button>
+              <TodoIc e="☀" />{tt("Mein Arbeitstag")}{zaehler.tag ? ` (${zaehler.tag})` : ""}</button>
             <button className={bereich === "fristen" ? "on" : ""} onClick={() => { setBereich("fristen"); setSelIso(null); }}>
-              ⏳ {tt("Fristen")}{zaehler.fristen ? ` (${zaehler.fristen})` : ""}</button>
+              <TodoIc e="⏳" />{tt("Fristen")}{zaehler.fristen ? ` (${zaehler.fristen})` : ""}</button>
           </div>
           {bereich === "tag" && (
             <div className="hint" style={{ marginBottom: 8 }}>
@@ -857,7 +857,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           {bereich === "fristen" && (
             <div className="hint" style={{ marginBottom: 8 }}>
               {fristen.zuBeantworten.length
-                ? `📌 ${fristen.zuBeantworten.length} ${tt("warten auf deine Zusage — jemand rechnet damit.")} `
+                ? <><TodoIc e="📌" />{`${fristen.zuBeantworten.length} ${tt("warten auf deine Zusage — jemand rechnet damit.")} `}</>
                 : tt("Keine offene Zusage.") + " "}
               {fristen.laufend.length ? `${fristen.laufend.length} ${tt("laufend")}` : ""}
               {fristen.ueberfaellig.length
@@ -883,7 +883,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       {vorschlaege.length > 0 &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🤖")}</span>
-            <span className="sec-t">{tt("SYSTEM-VORSCHLÄGE")} ({vorschlaege.length})</span></div>
+            <span className="sec-t">{tt("System-Vorschläge")} ({vorschlaege.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Automatisch aus Anomalien erkannt (LN · Belege · Dokumente · Bestätigungen). Übernehmen, um sie im Kalender zu verfolgen.")}</div>
             <div className="kf-liste" style={{ marginTop: 8 }}>
@@ -899,15 +899,15 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
                 const spaet = istUeberfaellig({ ...d, status: "offen" });
                 return (
                 <div key={d.vorschlagKey} className={"kf-item " + prioInfo(d.prioritaet).farbe}>
-                  <div className="kf-item-h"><b className="kf-item-t">🤖 {d.titel}</b>
+                  <div className="kf-item-h"><b className="kf-item-t"><TodoIc e="🤖" />{d.titel}</b>
                     <span className="grow" />
                     <span className={"kf-chip " + prioInfo(d.prioritaet).farbe}>{tt(prioInfo(d.prioritaet).label)}</span>
-                    {spaet && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
+                    {spaet && <span className="kf-chip rot"><TodoIc e="⏰" />{tt("überfällig")}</span>}
                     <button className="btn-ghost sm no-print" onClick={() => uebernehmen(d)}>＋ {tt("Übernehmen")}</button>
                   </div>
                   {d.deadline &&
                     <div className="kf-item-z">
-                      <span>📅 {tt("bis")} {tagLbl(d.deadline)}</span>
+                      <span><TodoIc e="📅" />{tt("bis")} {tagLbl(d.deadline)}</span>
                       {/* Une echeance DEVINEE ne doit pas ressembler a une
                           echeance ancree — meme doctrine que `LAGE` (U0.3). */}
                       {d.fristAusEreignis === false &&
@@ -930,7 +930,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       {/* 05.09.2026 — `kontoId` est le NOM de l'auteur au sens de la maison
           (l'adresse du compte) : il signe son rapport, et la porte lui rend
           les siens même s'il change d'Abteilung. */}
-      <BerichtKachelKontext.Provider value={{ week, lnState, mitarbeiter, data }}><BerichtBox drole={drole} toast={toast} akteur={kontoId || ""} /></BerichtKachelKontext.Provider>
+      <BerichtKachelKontext.Provider value={{ week, lnState, mitarbeiter, data }}><BerichtErsatzKontext.Provider value={tbErsatz}><BerichtBox drole={drole} toast={toast} akteur={kontoId || ""} /></BerichtErsatzKontext.Provider></BerichtKachelKontext.Provider>
       {/* Wortlaut #22 : TROIS zones — la JOURNÉE (heute + überfällig), les
           Aufgaben MIT FRIST (jusqu'à erledigen), puis le reste (ohne Frist). */}
       {(() => {
@@ -951,7 +951,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
         const { heute, mitFrist, ohneFrist, erledigt, abgebrochen } = aufgabenZonen(liste, heuteIso);
         const zone = (n, titel, items, hint) => (
           <section className="sec">
-            <div className="sec-h"><span className="sec-n">{n}</span>
+            <div className="sec-h"><span className="sec-n">{secIkone(n)}</span>
               <span className="sec-t">{titel} ({items.length})</span>
               {gefiltert && <><span className="grow" /><button className="btn-ghost sm no-print" onClick={() => setSelIso(null)}>✕ {tt("Filter")}</button></>}
             </div>
@@ -961,12 +961,12 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
             </div>
           </section>
         );
-        if (gefiltert) return zone("•", tt("AUFGABEN AM") + " " + tagLbl(selIso), liste, tt("Keine Aufgabe an diesem Tag."));
+        if (gefiltert) return zone("•", tt("Aufgaben am") + " " + tagLbl(selIso), liste, tt("Keine Aufgabe an diesem Tag."));
         return (<>
-          {zone("☀️", tt("HEUTE ZU ERLEDIGEN (inkl. überfällig)"), heute, tt("Heute ist nichts fällig."))}
-          {zone("⏳", tt("MIT FRIST — BIS ZUM ERLEDIGEN"), mitFrist, tt("Keine Aufgabe mit kommender Frist."))}
-          {zone("•", tt("OHNE FRIST / SONSTIGE"), ohneFrist, tt("Nichts Offenes ohne Frist."))}
-          {erledigt.length > 0 && zone("✓", tt("ERLEDIGT"), erledigt, "")}{abgebrochen.length > 0 && zone("✕", tt("STORNIERT / VERWORFEN"), abgebrochen, "")}
+          {zone("☀️", tt("Heute zu erledigen (inkl. überfällig)"), heute, tt("Heute ist nichts fällig."))}
+          {zone("⏳", tt("Mit Frist — bis zum Erledigen"), mitFrist, tt("Keine Aufgabe mit kommender Frist."))}
+          {zone("•", tt("Ohne Frist / sonstige"), ohneFrist, tt("Nichts Offenes ohne Frist."))}
+          {erledigt.length > 0 && zone("✓", tt("Erledigt"), erledigt, "")}{abgebrochen.length > 0 && zone("✕", tt("Storniert / verworfen"), abgebrochen, "")}
         </>);
       })()}
     </div>

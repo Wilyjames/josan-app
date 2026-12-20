@@ -23,8 +23,14 @@ import process from "node:process";
 import { basisAufbauen, als, code } from "../droits-fuites/_basis.js";
 
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/manifest-produktion.json"), "utf8")).schema;
+// 25.11.2026 (manifeste de production relu 01:16Z, lecture seule) : un droit de colonne que la prod tient d'un
+// INTERRUPTEUR, et non d'une migration, est un écart ACCEPTÉ de manifest-abweichungen.json (sa raison y est dite :
+// fahrzeuge sous read_from["fuhrpark:fahrzeug_notiz_eng"] = "an", 20261113432910). Le décor rejoue les migrations,
+// clé absente : ces lignes-là ne sont pas l'attendu du décor ; on les écarte par leur clé exacte, rien d'autre.
+const AKZEPTIERT = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/manifest-abweichungen.json"), "utf8")).akzeptiert || {};
 const SOLL = {};
 for (const [k, v] of Object.entries(MANIFEST.spaltenrecht)) {
+  if (AKZEPTIERT["spaltenrecht:" + k]) continue;
   const [tc, rolle] = k.split(" ");
   const [tab, col] = tc.split(".");
   if (rolle === "authenticated" && /SELECT/.test(v)) (SOLL[tab] = SOLL[tab] || []).push(col);

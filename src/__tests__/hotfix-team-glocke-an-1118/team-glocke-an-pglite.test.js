@@ -12,6 +12,7 @@
 //  ③ l'adresse est celle du destinataire SEUL : aucun autre compte ne la reçoit.
 //  Tout est INVENTÉ.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, afterAll } from "vitest";
 import fs from "node:fs";
 import { weltAufbauen, als, KONTEN } from "../team-t2k/_welt.js";
@@ -22,6 +23,9 @@ export const HOTFIX = "20261118120000_hotfix_team_glocke_an_konto.sql";
 // ACTE DE REGISTRE 18.11 (HF-GLOCKE-ZIEL) : 20261118130000 reprend ces fonctions (avec « an ») — le constat « sans 120000 »
 // la retire aussi. Même assertion (an NULL, panneau vide).
 export const SUITEN = ["20261118130000_hotfix_team_glocke_ziel_tab.sql"];
+// 30.11 (audit A3, HF-GLOCKE-AN-ZENTRAL) : 20261130010000 pose « an » dans notification_upsert lui-même — le monde « sans 120000 »
+// la retire donc aussi (sinon la ligne naît déjà adressée).
+const ZENTRAL = "20261130010000_hf_glocke_an_zentral.sql";
 const id = (n) => KONTEN[n].sub;
 const schalter = (db) => db.query(
   "insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value",
@@ -47,7 +51,7 @@ afterAll(async () => { for (const db of offen) await db.close(); });
 describe("① la cloche de groupe / Alle arrive dans le panneau du destinataire", () => {
   it("constat sans 120000 : an NULL, le panneau du MA et du bureau l'écarte", async () => {
     expect(migrationsListe()).toContain(HOTFIX);
-    const { db } = await welt([HOTFIX, ...SUITEN.filter((f) => migrationsListe().includes(f))]); offen.push(db);
+    const { db } = await welt([HOTFIX, ...[...SUITEN, ZENTRAL].filter((f) => migrationsListe().includes(f))]); offen.push(db);
     const z = await zeilen(db, "eva");
     expect(z.map((x) => x.quelle_id.split(":")[0]).sort()).toEqual(["tan", "tgn"]);   // la ligne existe bien en table
     expect(z.map((x) => x.an)).toEqual([null, null]);
@@ -76,12 +80,12 @@ describe("① la cloche de groupe / Alle arrive dans le panneau du destinataire"
 
 describe("② reprise des lignes déjà écrites sans adresse", () => {
   it("seules les lignes tgn:/tan: sans « an » reçoivent konto:<destinataire> ; rien d'autre ne bouge ; aucun DELETE", async () => {
-    const { db } = await welt([HOTFIX, ...SUITEN.filter((f) => migrationsListe().includes(f))]); offen.push(db);
+    const { db } = await welt([HOTFIX, ...[...SUITEN, ZENTRAL].filter((f) => migrationsListe().includes(f))]); offen.push(db);
     // un avis voisin sans adresse, d'un autre typ : il ne doit pas bouger
     await db.query("insert into public.notifications (empfaenger_id, typ, prioritaet, titel, quelle_id) values ($1, 'anderes', 'info', 'X', 'tgn:fremd')", [id("eva")]);
     await db.query("update public.notifications set gelesen_am = '2026-11-18T08:00:00Z' where quelle_id like 'tan:%' and empfaenger_id = $1", [id("eva")]);
     const vor = (await db.query("select id, quelle_id, an, gelesen_am, created_at, absender_id, titel, text from public.notifications order by id")).rows;
-    await db.exec(fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8")));
     const nach = (await db.query("select id, quelle_id, an, gelesen_am, created_at, absender_id, titel, text from public.notifications order by id")).rows;
     expect(nach.map((z) => z.id)).toEqual(vor.map((z) => z.id));
     for (let i = 0; i < vor.length; i++) {
@@ -92,7 +96,7 @@ describe("② reprise des lignes déjà écrites sans adresse", () => {
     }
     expect((await panneau(db, "eva")).sort()).toEqual(["tan", "tgn"]);
     // rejouable : la 2e pose ne change rien
-    await db.exec(fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8")));
     expect((await db.query("select id, quelle_id, an, gelesen_am, created_at, absender_id, titel, text from public.notifications order by id")).rows).toEqual(nach);
   }, 600_000);
 });

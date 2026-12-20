@@ -239,6 +239,9 @@ const ansichtenStandard = (p) => DISPO_ALLOW[p] || [];
 export const SONDERRECHTE_HINTER_SCHALTER = Object.freeze([
   ["sonder.vertrag_kontingent_freigabe", "Planung", "Wochenkontingent überschreiten freigeben", "Gibt einen Mitarbeiter für eine Woche frei, wenn seine geplanten Stunden mehr als 15 % über dem Wochenkontingent seines Vertrags liegen und die Sperre an ist. Die Freigabe wird im Verlauf festgehalten (wer, wann, Woche, Mitarbeiter). Wirkt nur im Bildschirm.", ["master", "chefin", "einsatzleiter"], "planung:vertrag_kontingent_1119"],   // lecteur lib/planung/vertragsKontingent.js ; saat 20261119142000
   ["sonder.gf_abteilung_steuerung", "Rechte", "Steuerung je Abteilung (Geschäftsführung)", "Sieht oben in jedem Menü einer Abteilung (außer Disposition und Kommunikation) deren Lage, Aufgaben, Ziele und Berichte. Nur lesen. Wirkt erst mit dem Schalter gf:abteilung_steuerung_1119.", ["chefin"], "gf:abteilung_steuerung_1119"],   // T45.5 (19.11.2026) : lecteur modules/koordination/gfAbteilungSteuerung.js (darfGfSteuerung, rechtOderStandard) ; saat 20261119191000 ; AUS = écran des droits d'hier
+  ["sonder.tagesbericht_stand", "Qualität", "Tagesbericht-Stand sehen und erinnern", "Sieht je Büro-Person, welche Tage im Tagesbericht offen sind (nur Daten, nie Text, Status oder Uhrzeit), und erinnert die Person über das Dispo-Team. Wirkt erst mit den Schaltern tagesbericht:modul und tagesbericht:erinnerung.", ["master", "chefin", "qm"], "tagesbericht:erinnerung"],   // Tagesbericht lot 5 (A12, ordre direct du propriétaire 24.11.2026) : lecteur modules/tagesbericht/schalter.js (darfTagesberichtStand, rechtOderStandard) ; saat 20261124230000 (geschaeftsfuehrung, qualitaetsmanagement, administrator — décision écrite du propriétaire 25.11 « gf qm admin », TB.2) ; AUS = écran des droits d'hier ; droit neuf soumis à M3
+  ["sonder.tagesbericht_lernen_entscheiden", "Qualität", "Tagesbericht-Lernvorschläge entscheiden", "Entscheidet über die Vorschläge des Tagesberichts (ein Text, der in einer Funktion wiederkehrt): als feste Aufgabe übernehmen oder mit Grund ablehnen. Nur zusammen mit dem Vollzugriff der Leitung. Wirkt erst mit den Schaltern tagesbericht:modul und tagesbericht:lernen.", ["master", "chefin"], "tagesbericht:lernen"],   // Tagesbericht G3 (Lernen, concept v7 §4 G) : jugé par le serveur seul (tagesbericht_lernen_konto, hat_recht_fuer ; le client suit darf_entscheiden) ; saat 20261125230000 (geschaeftsfuehrung, administrator) ; remplace le nom de rôle en dur (Rechte-Regel ③, M8 12:05Z §5) ; AUS = écran des droits d'hier
+  ["sonder.ln_mail_senden", "Leistungsnachweise", "LN per E-Mail versenden", "Versendet freigegebene Leistungsnachweise per E-Mail (Microsoft) und ordnet unterschriebene Rückläufer zu. Nur freigegebene LN gehen raus. Wirkt erst mit dem Schalter ln:mail_ms_1203.", ["lnb", "chefin", "master"], "ln:mail_ms_1203"],   // M12 (03.12) OF-2 : 20261203001200
 ].map(([recht, gruppe, label, erklaerung, standard, schalter]) => Object.freeze({ recht, gruppe, label, erklaerung, standard, schalter })));
 export const RECHT_HINTER_SCHALTER = Object.freeze(Object.fromEntries(SONDERRECHTE_HINTER_SCHALTER.map((s) => [s.recht, s.schalter])));
 export function rechtImSchirm(recht) {
@@ -246,6 +249,22 @@ export function rechtImSchirm(recht) {
   if (!k) return true;
   try { return schalterAn(k) === true; } catch { return false; }
 }
+// 22.11.2026 · M8 n°998 (E2 de n°826 ; t41 VW-04 0e086a6f3a non repris) — un droit de LECTURE du serveur que le client lit
+//  (medizinSicht.liestGesundheit) sans l'avoir au catalogue du code : standardRollen() rendait null, rechteVorschau() et
+//  l'écran sans catalogue serveur l'oubliaient. Texte = 20261028030000 l.1268 (art lesen) ; standard = les porteurs du
+//  serveur (semis 040700 + 030100, baseline prod : administrator, geschaeftsfuehrung, verwaltung, teamleiter,
+//  einsatzleiter). Au catalogue SEULEMENT sous read_from["rechte:gesundheit_lesen_katalog_1122"] = "an" : AUS, le
+//  catalogue d'hier octet pour octet. HORS de RECHT_HINTER_SCHALTER : RechteMatrix montre déjà la ligne du serveur, AUS
+//  comme AN. Table lue : aucun droit effectif ne change. Table PAS lue (démarrage, échec) : sous AN, hatRecht retombe sur
+//  ce standard au lieu de GESUNDHEIT_REPLI (medizinSicht.js) — + teamleiter, einsatzleiter, comme le serveur. D'où la clé.
+//  Fiche : docs/schalter/rechte-gesundheit-lesen-katalog-1122.md.
+export const GESUNDHEIT_KATALOG_SCHALTER = "rechte:gesundheit_lesen_katalog_1122";
+export const LESERECHTE_HINTER_SCHALTER = Object.freeze([
+  Object.freeze({ recht: "personal.gesundheit_lesen", gruppe: "Personal & Kosten", label: "Gesundheitsunterlagen lesen",
+    erklaerung: "Liest die AU-Dateien der Krankmeldungen; medizinische Dokumente der Personalakte brauchen zusätzlich „Personal lesen“ (personal.select). Der Mitarbeiter liest seine eigene Datei immer.",
+    standard: Object.freeze(["master", "chefin", "verwaltung", "teamleiter", "einsatzleiter"]), schalter: GESUNDHEIT_KATALOG_SCHALTER }),
+]);
+const leserechtAn = (s) => { try { return schalterAn(s.schalter) === true; } catch { return false; } };
 /** Le catalogue complet, dans l'ordre de l'écran : sonder, schreiben, ansicht, lesen. */
 export function rechteKatalog() {
   const k = [];
@@ -274,6 +293,7 @@ export function rechteKatalog() {
       erklaerung: `Liest und schreibt Mitteilungen zum Thema „${label}“.`,
       standard: ALLE_PROFILE.filter((p) => (ROLE_TOPICS[p] || []).includes(t)), unentziehbar: [] });
   }
+  for (const s of LESERECHTE_HINTER_SCHALTER) if (leserechtAn(s)) k.push({ recht: s.recht, art: "lesen", gruppe: s.gruppe, label: s.label, erklaerung: s.erklaerung, standard: [...s.standard], unentziehbar: [] });   // n°998 : AUS = le catalogue d'hier
   return k;
 }
 

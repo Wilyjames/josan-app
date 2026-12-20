@@ -73,8 +73,10 @@ describe("trouvé JUSTE · lire/écrire les clés KV du domaine × 16 rôles (dr
     console.log("[juste] nachtraege créer/décider/rétrécir/retirer un genehmigt :", JSON.stringify(out));
     expect(wer(out.neu, (n) => n === 1)).toEqual(["chefin", "einsatzleiter", "master", "projektmanager", "teamleiter"]);
     expect(out.neu.statistiker).toBe("42501");
-    expect(wer(out.ent, (n) => n === 1)).toEqual(["chefin", "einsatzleiter", "master"]);
-    expect(wer(out.ent, (n) => n === "42501")).toEqual(["projektmanager", "statistiker", "teamleiter"]);
+    // n°1001 (22.11) : baseline = export prod du 22.11 (+71/−4 vs 03.11) ; [einsatzleiter, schreiben.nachtrag_entscheiden] fait
+    // partie des 4 retraits (l'écart signalé le 04.11 par 20261104070000 est fermé en prod) : l'Einsatzleitung ne décide plus.
+    expect(wer(out.ent, (n) => n === 1)).toEqual(["chefin", "master"]);
+    expect(wer(out.ent, (n) => n === "42501")).toEqual(["einsatzleiter", "projektmanager", "statistiker", "teamleiter"]);
     expect(wer(out.weg, (n) => n === 1)).toEqual([]);
     expect(wer(out.gen, (n) => n === true)).toEqual([]);
   });

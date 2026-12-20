@@ -9,7 +9,7 @@
 //    toast dit les jours rendus — jamais avant de savoir.
 //  · « Ablehnen » : le motif est obligatoire ; le congé reste tel quel.
 // ============================================================
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
@@ -25,12 +25,20 @@ export function offeneAenderungen(antraege) {
 export default function UrlaubAenderungen({ antraege, data = null, akteur = null, toast = null, schalter = null, nurLesen = false }) {
   const [erledigt, setErledigt] = useState({});
   const [laeuft, setLaeuft] = useState(false);
+  // M10-B4 (04.12.2026) : la garde du geste est un ref, synchrone — deux clics dans le même tour lisaient
+  // tous deux `laeuft === false` et envoyaient deux décisions (n°420, VerwaltungBereich.jsx). L'état ne sert
+  // qu'au rendu des boutons. Banc : b4-urlaub-aenderung-doppelklick-browser.
+  const imGang = useRef(false);
   if (!aenderungAn(schalter)) return null;
   const liste = offeneAenderungen(antraege).filter((a) => !erledigt[a.id]);
   if (!liste.length) return null;
   const meld = (t, a) => { if (toast) toast(t, a); };
   const tun = async (a, annehmen) => {
-    if (laeuft || nurLesen) return;
+    if (imGang.current || laeuft || nurLesen) return;
+    imGang.current = true;
+    try { await tunEinmal(a, annehmen); } finally { imGang.current = false; }
+  };
+  const tunEinmal = async (a, annehmen) => {
     let grund = "";
     if (!annehmen) {
       const z = await frage({ titel: tt("Änderung ablehnen?"), gefahr: true,
@@ -52,11 +60,11 @@ export default function UrlaubAenderungen({ antraege, data = null, akteur = null
   return (
     <section className="sec" data-anker="abw-urlaub-aenderungen">
       <div className="sec-h"><span className="sec-t">{tt("URLAUB — ÄNDERUNG BEANTRAGT")}</span></div>
-      <div className="sec-b">{liste.map((a) => {
+      <div className="sec-b" style={{ display: "grid", gap: "var(--sp-2)" }}>{liste.map((a) => {   /* M40-BV2 (04.12, porte visuelle) : les demandes ne se touchent plus */
         const ae = a.aenderung;
         return (
           <div key={a.id} className="kf-item" data-anker={"abw-urlaub-aenderung." + a.id}>
-            <b>{a.name}</b><div className="fns">{tt("Genehmigt")}: {berlinDatum(a.von)}→{berlinDatum(a.bis || a.von)}</div>{/* T40 : plus de « · » orphelin en tête de ligne */}
+            <b style={{ fontSize: "var(--fs-md)", fontWeight: "var(--fw-text)" }}>{a.name}</b>{/* M40-BV2 : titre de ligne sous le titre de carte (règle 1 : était plus gros et 800) */}<div className="fns">{tt("Genehmigt")}: {berlinDatum(a.von)}→{berlinDatum(a.bis || a.von)}</div>{/* T40 : plus de « · » orphelin en tête de ligne */}
             <div className="fns">{ae.art === "storno" ? tt("Ganz stornieren") : `${tt("Verkürzen auf")} ${berlinDatum(ae.von)}→${berlinDatum(ae.bis)}`} · {tt("Grund")}: {ae.grund}</div>
             {!nurLesen && <div className="kf-item-z no-print">
               <button type="button" className="btn sm" disabled={laeuft} data-anker={"abw-urlaub-aenderung-annehmen." + a.id} onClick={() => tun(a, true)}>✓ {tt("Annehmen")}</button>{" "}

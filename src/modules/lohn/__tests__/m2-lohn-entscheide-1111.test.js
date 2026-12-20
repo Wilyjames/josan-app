@@ -17,6 +17,11 @@ import { LOHN_ENTSCHEIDE_SCHALTER as S, lohnEntscheidSetzen, lohnEntscheidAn, lo
 import { nachweisMonat, azkVormonatAuto } from "../nachweis.js";
 import { bueroRepository, BUERO_KEY } from "../buero.js";
 
+// (C) prouve la nuit du changement d'heure (24./25.10.2026, 28./29.03.2026) : elle n'existe qu'en heure de BERLIN.
+// Le fuseau est épinglé au chargement, comme sur l'appareil réel ; en UTC la nuit n'a pas d'heure en plus et le banc
+// rougissait (« 450 > 450 ») sans que le calcul de paie, inchangé ici, soit en faute.
+process.env.TZ = "Europe/Berlin";
+
 const VZ = { id: "m2e-v", name: "Probe Vollzeit", vertrag: "vollzeit_168" };
 const WS = { id: "m2e-w", name: "Probe Werk", vertrag: "werkstudent_80" };
 const WM = { id: "m2e-wm", name: "Probe Werk Mit", vertrag: "werkstudent_80_mz" };

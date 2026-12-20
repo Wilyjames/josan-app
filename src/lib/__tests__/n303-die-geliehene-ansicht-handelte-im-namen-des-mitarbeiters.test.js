@@ -222,7 +222,8 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     // desormais exactement cela, par les positions.
     {
       const dep = APP.slice(APP.indexOf("const submit=async(typ,payload)=>{"));
-      const iSerrure = dep.indexOf("if(nurLesen)return sperrHinweis();");
+      // ma-audit-fix-1208 (revue, réserve 5) : la serrure rend maintenant un verdict (`sperrHinweis(),{ok:false}`) ; même place, même règle.
+      const iSerrure = dep.indexOf("if(nurLesen)return sperrHinweis(),{ok:false};");
       const iTry = dep.indexOf("try{");
       expect(iSerrure, "la serrure du depot a disparu").toBeGreaterThan(0);
       expect(iSerrure, "la serrure passe APRES le try : le fichier, le journal et la cloche seraient deja partis")
@@ -326,7 +327,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP).toMatch(/const a=maAnsichtAustritt\(viewAs\);/);
     expect(APP).toMatch(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/);
     // ③ le Schwarzes Brett garde SA garde — une seule règle pour un seul fait
-    expect(APP).toMatch(/<MaAnschlaege me=\{me\} istSakra=\{istSakra\(data,name\)\} toast=\{toast\} quittiert=\{quittiert\}\/>/);
+    expect(APP).toMatch(/<MaAnschlaege me=\{me\} istSakra=\{\(sakraAushangMaIdAn\(\)\?istSakraRolle\(data,name,me&&me\.id\):istSakra\(data,name\)\)\} toast=\{toast\} quittiert=\{quittiert\}\/>/);   // n°1051 (A) : n°1038 (098c4583f2) juge le Sakra au maId sous ma:sakra_aushang_maid_1122 ; AUS = istSakra(data,name), la garde d'avant ; quittiert reste celui de la vue (maAnsichtLesequittung)
     // ④ le LN du Sakra reste OUVRABLE en lecture : l'affichage ne se ferme pas.
     //
     //  23.10.2026 — CE POINT ÉPINGLAIT UNE SIGNATURE, PAS LA RÈGLE. Il exigeait
@@ -352,7 +353,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 
   it("⑱ LE MONTAGE — seul le montage `viewAs` porte le drapeau", () => {
     expect(APP).toMatch(/screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs/);
-    const k = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
+    const k = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={');   // M3 train-1208c : konto-fix G2 (l.3292) nomme la fiche ACTUELLE de session.maId avant le repli session.name — ancre sans le nom
     expect(k).toBeGreaterThan(0);
     expect(bisElementende(APP, k)).not.toMatch(/\bviewAs\b/);
   });

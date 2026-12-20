@@ -46,7 +46,7 @@ const FAELLE = [
   { datei: "src/modules/abschluss/components/MonatsAbschluss.jsx", vorher: { bg: C.lineSoft, fg: C.green }, neu: 'style={{ background: "var(--flaeche-tief)", color: "var(--st-ok)" }}', n: 2, name: "MonatsAbschluss geschlossen/bereit" },
   { datei: "src/modules/abschluss/components/MonatsAbschluss.jsx", vorher: { bg: C.lineSoft, fg: C.amber }, neu: 'style={{ background: "var(--flaeche-tief)", color: "var(--st-warn)" }}', n: 1, name: "MonatsAbschluss offen" },
   { datei: "src/modules/kraftstoff/components/LeitstandAnfragen.jsx", vorher: { bg: "#FFF6E9", fg: "#8A4B00" }, neu: 'style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}', n: 3, name: "LeitstandAnfragen notes", neuJeton: true },
-  { datei: "src/components/OfflineLeiste.jsx", vorher: { bg: C.lineSoft, fg: null }, neu: 'style={{ background: "var(--flaeche-tief)" }}', n: 1, name: "OfflineLeiste sicht-hinweis" },
+  { datei: "src/components/OfflineLeiste.jsx", vorher: { bg: C.lineSoft, fg: null }, neu: 'style={premium ? undefined : { background: "var(--flaeche-tief)" }}', n: 1, name: "OfflineLeiste sicht-hinweis" },
   { datei: "src/modules/dispoteam/komm/DispoGruppeProfil.jsx", vorher: { bg: "#fff", fg: null }, neu: 'backgroundPosition: "center", backgroundColor: "var(--flaeche)" }}', n: 1, name: "DispoGruppeProfil fond de l'avatar" },
 ];
 const werte = (f) => {

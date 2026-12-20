@@ -44,3 +44,4 @@ alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload confi
 ## À savoir
 - Une table créée **après** 424000 n'a pas la policy : rejouer `select public.konto_gueltig_sperre_setzen(true);` (service_role). Le banc nomme les tables qui manquent.
 - Porte AUS : le coût par requête est la lecture d'une ligne de `app_state_c15_schalter`.
+- Baseline (25.11.2026, relecture M8.ersatz-m3 S2) : `supabase/baseline/manifest-abweichungen.json` accepte les 265 policies `konto_gueltig_sperre` de la Production parce que la porte e42_40 y est scharf. Si la porte revient à AUS (`konto_gueltig_sperre_setzen(false)`), ces 265 lignes `akzeptiert` deviennent fausses : relire le manifeste de production (`node scripts/db-manifest.mjs produktion --schreiben`) et les retirer dans le même passage.

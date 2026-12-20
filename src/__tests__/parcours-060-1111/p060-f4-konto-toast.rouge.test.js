@@ -15,6 +15,7 @@ import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // T44 ·
 // clé est injectée ÉTEINTE, donc le corps mesuré est exactement celui d'avant
 // (`kNeu` vaut `kBasis`). `startWahlSetzen` est la VRAIE fonction du module :
 // si le code se mettait à écrire la coche sans sa clé, ce banc tomberait.
+import { isoDay } from "../../lib/dates.js";   // rot-e 10.12 : saveInfo lit FIX4()/isoDay (app:fix_tranche4_1208, anniversaire futur en date locale) — harnais complété, clé ALLUMÉE comme en prod
 import { nameLeerUrteil } from "../../modules/konto/nameLeerHinweis.js";   // T44 konto:name_leer_hinweis : harnais complété — les trois noms neufs de saveInfo, clé ÉTEINTE (nameLeerUrteil lit la carte, AUS au banc). Aucune assertion touchée.
 
 const ROH = block("const saveInfo=()=>{if(!em)", 'toast&&toast(tt("Gespeichert"));');
@@ -32,6 +33,7 @@ function spielen(antwort) {
     tt: (s) => s, normTel: (s) => String(s || ""), stableJson,
     toast: (t, art) => toasts.push([t, art]),
     setDispoProfiles: (x) => { schreibe.push(x); return antwort; },
+    FIX4: () => true, isoDay,   // rot-e 10.12 : read_from["app:fix_tranche4_1208"]="an" en prod ; pGeb vide ici, la branche ne change rien au verdict mesuré
     qcmP1SchirmAn: () => false, startWahlSetzen, startPlanDa: false, pStartPlan: false,   // T44 · 41 P47b : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
   });
   saveInfo();

@@ -47,6 +47,8 @@
 //  274 ms sont la consequence ; elles se relevent la ou elles ont ete vues.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+// Le jour LOCAL d'une entrée (④) est celui de l'appareil, à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const EVENTLOG_KEY = "state:eventlog";
 const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";

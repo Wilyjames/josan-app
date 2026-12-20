@@ -79,7 +79,8 @@ describe("T36 · E2 — MsgsView : même DOM pour les mêmes données", () => {
 
   for (const [name, props] of FAELLE) {
     it(`${name} : le HTML est celui de la base`, () => {
-      const html = rendern(props).replace(/<div class="sec" data-anker="statistiker-mitteilungen" data-wert="[^"]*">/, '<div class="sec">');   // ST-24 (41) : l ancre de banc posée exprès est retirée avant l empreinte (attributs seuls)
+      const html = rendern(props).replace(/<div class="sec" data-anker="statistiker-mitteilungen" data-wert="[^"]*">/, '<div class="sec">')
+        .replace(/<button class="btn-prim sendbtn" aria-label="Senden" title="Senden">/g, '<button class="btn-prim sendbtn">').replace(/<button class="linkbtn" aria-label="Abbrechen">✕<\/button>/g, '<button class="linkbtn">✕</button>');   // Q10 (13.12, ordre Z1) : le nom accessible de deux boutons à icône seule, retiré mot pour mot ; tout le reste = la base   // ST-24 (41) : l ancre de banc posée exprès est retirée avant l empreinte (attributs seuls)
       if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
       const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];
       if (sha(html) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-w3-e2-${name}.html`), html);   // l'écart se lit à côté

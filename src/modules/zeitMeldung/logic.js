@@ -107,16 +107,18 @@ export function reklamationPayload(f, { bezug = null, monatZu = false, fileAtt =
 }
 
 /** Le Mitarbeiter suit SES demandes : la liste, la plus récente d'abord. */
-export function meineZeitMeldungen(antraege, name) {
-  const wer = String(name || "").trim().toLowerCase();
-  if (!wer) return [];
+export function meineZeitMeldungen(antraege, name, maId = null) {   // ma-audit-fix-1208 CONFORT 8 : `maId` (donné seulement sous la clé) — la fiche d'abord, le nom pour une demande sans maId
+  const wer = String(name || "").trim().toLowerCase(); const id = String(maId || "").trim();
+  if (!wer && !id) return [];
+  const meine = (a) => (id && a.maId ? String(a.maId).trim() === id : !!wer && String(a.name || "").trim().toLowerCase() === wer);
   return (Array.isArray(antraege) ? antraege : [])
-    .filter((a) => a && istZeitMeldung(a.typ) && !a.deletedAt && !a.geloescht && String(a.name || "").trim().toLowerCase() === wer)
+    .filter((a) => a && istZeitMeldung(a.typ) && !a.deletedAt && !a.geloescht && meine(a))
     .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
 }
 /** Le statut en clair, pour le Mitarbeiter. */
 export function zeitMeldungStatus(a) {
   const s = String((a && a.status) || "").trim();
+  if ((s === "genehmigt" || s === "angenommen") && a.folge && a.folge.erledigtAm) return { text: "erledigt", c: "g" };   // M3 L2 vague 2 (C09) : la suite faite (folge.js, sous zeit:meldung_folge_1130 — sans elle, la marque n'existe pas)
   if (s === "genehmigt" || s === "angenommen") return { text: a.typ === REKLAMATION ? "angenommen — wird korrigiert" : "angenommen — wird eingeplant", c: "g" };
   if (s === "erledigt") return { text: "erledigt", c: "g" };
   if (s === "abgelehnt") return { text: "abgelehnt", c: "r", grund: (a && (a.entscheidGrund || a.grund)) || "" };

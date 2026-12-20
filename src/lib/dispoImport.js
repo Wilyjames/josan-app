@@ -50,6 +50,7 @@ import { emptyBlock, zusatzNormalisieren } from "./woche.js";
 // Wortlaut 254 : la marque du Kasten a UNE règle, celle de `zusatz.js`.
 import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js";
 import { funktionsCode, funktionenTeilen, normFunktion } from "./funktionen.js";
+import { schalterAn } from "./schalterKarte.js";   // dispo:g_projektnr_1211 (AUS)
 
 // ------------------------------------------------------------
 //  1. La grille mesurée (D1 §2.1)
@@ -312,6 +313,10 @@ const ANR_FORMEN = [
   ["STG", /\bSTG\s*-\s*\d+\b/i],
   ["sechs Ziffern", /\b\d{6}\b/],
 ];
+/** dispo:g_projektnr_1211 — la Projekt-Nr « G011513011 » / « G.016181911 »
+ *  (G majuscule, point facultatif, neuf chiffres). */
+export const G_PROJEKTNR = /\bG\.?\d{9}\b/;
+export const DISPO_G_PROJEKTNR_1211 = "dispo:g_projektnr_1211";
 /** Le texte se reconstruit-il depuis les deux champs, aux espaces près ? Les
  *  espaces ne comptent pas : le classeur écrit « FWD  A822635 » avec deux
  *  espaces, et recoller « FWD A822635 » n'a rien perdu. */
@@ -323,7 +328,7 @@ function istVerlustfrei(t, kunde, anr) {
  *  « Infrago A719293 » → `{ kunde: "Infrago", anr: "A719293" }`.
  *  Fonction PURE ; `roh` garde le texte d'origine.
  */
-export function kundeAnrTeilen(text) {
+export function kundeAnrTeilen(text, optionen = {}) {
   const roh = String(text == null ? "" : text);
   const t = clean(roh);
   if (!t) return { kunde: "", anr: "", roh, regel: "leer", verlustfrei: true };
@@ -333,6 +338,19 @@ export function kundeAnrTeilen(text) {
     const anr = clean(m[0]);
     const kunde = clean(`${t.slice(0, m.index)} ${t.slice(m.index + m[0].length)}`);
     return { kunde, anr, regel, verlustfrei: istVerlustfrei(t, kunde, anr), roh };
+  }
+  // 11.12.2026 · dispo:g_projektnr_1211 (AUS) — ordre de la propriétaire : dans
+  // « Infrago G011513011 », « Infrago » est le Kunde et « G011513011 » la
+  // PROJEKT-NR (elle tient la place de l'A-Nummer). Sans A-Nummer, le jeton
+  // G (9 chiffres, point permis : « G.016181911 ») va dans `pnr`, écrit tel
+  // quel ; le reste est le Kunde. AUS : la branche ne s'ouvre pas, rien ne change.
+  if (optionen && optionen.gProjektnr) {
+    const m = G_PROJEKTNR.exec(t);
+    if (m) {
+      const pnr = m[0];
+      const kunde = clean(`${t.slice(0, m.index)} ${t.slice(m.index + m[0].length)}`);
+      return { kunde, anr: "", pnr, regel: "G-Projektnr", verlustfrei: istVerlustfrei(t, kunde, pnr), roh };
+    }
   }
   return { kunde: t, anr: "", regel: "kein Aktenzeichen", verlustfrei: true, roh };
 }
@@ -638,7 +656,7 @@ function kopfZeile(ws, b, r, zellen, gemein) {
 
 /** La ligne de titre : offset 0 = chantier, 1-3 = `LN`/`LO`/`RE`, 4 = horaire,
  *  5 = Kunde ET A-Nr dans une seule cellule. */
-function titelZeile(ws, b, r, d, cur, zellen, gemein) {
+function titelZeile(ws, b, r, d, cur, zellen, gemein, optionen = {}) {
   if (!cur) return;
   const adr = (o) => zellAdresse(b + o, r);
   const titel = zellText(ws, b, r);
@@ -665,9 +683,20 @@ function titelZeile(ws, b, r, d, cur, zellen, gemein) {
   }
   const kunde = zellText(ws, b + 5, r);
   if (clean(kunde)) {
-    const t = kundeAnrTeilen(kunde);
+    const t = kundeAnrTeilen(kunde, optionen);
     cur.days[d].kunde = t.kunde;
     cur.days[d].anr = t.anr;
+    // dispo:g_projektnr_1211 : la Projekt-Nr du titre entre dans `pnr` si le
+    // jour n'en a pas ; une AUTRE déjà posée reste, et le jeton se garde en
+    // remarque — la même règle que les kennungen (« un champ rempli ne s'écrase pas »).
+    if (t.pnr) {
+      const tag = cur.days[d];
+      if (!clean(tag.pnr)) tag.pnr = t.pnr;
+      else if (clean(tag.pnr) !== t.pnr) {
+        zListe(zHolen(tag), "hinweise").push({ id: `dispo:${adr(5)}`, text: t.pnr,
+          geltung: "schicht", quelle: "import", roh: kunde, klassifizierung: "vorgeschlagen" });
+      }
+    }
     // « Le texte d'origine d'un import reste accessible à côté de ce qui en a
     // été classé. » Quand la découpe se recolle sans perte, les deux champs
     // SONT le texte d'origine et une copie n'ajouterait rien ; quand elle perd
@@ -677,7 +706,7 @@ function titelZeile(ws, b, r, d, cur, zellen, gemein) {
         kategorie: "organisation", geltung: "schicht", quelle: "import", roh: kunde });
     }
     zelleNotieren(zellen, { ...gemein, adresse: adr(5), wert: kunde, ziel: "tag", art: "titel",
-      feld: t.anr ? "kunde + anr" : "kunde", regel: `kunde-anr:${t.regel}` });
+      feld: t.anr ? "kunde + anr" : (t.pnr ? "kunde + pnr" : "kunde"), regel: t.pnr ? `kunde-pnr:${t.regel}` : `kunde-anr:${t.regel}` });
   }
 }
 
@@ -1394,7 +1423,7 @@ export function dispoTagGruppen(ws, montag) {
   return out.length ? out : fest;
 }
 
-function blattLesen(ws, erkannt) {
+function blattLesen(ws, erkannt, optionen = {}) {
   const zellen = [], absenzen = [];
   const montag = isoZuDatum(erkannt.montag);
   const week = { tag: erkannt.tag, monday: montag ? montag.toISOString() : null, blocks: [] };
@@ -1529,7 +1558,7 @@ function blattLesen(ws, erkannt) {
         baustelle: cur ? clean(cur.titles[d] || cur.titles.find(Boolean) || "") : "" };
       if (r === 1) { kopfZeile(ws, b, r, zellen, gemein); continue; }
       if (titelGruppen[g]) {
-        titelZeile(ws, b, r, d, cur, zellen, gemein);
+        titelZeile(ws, b, r, d, cur, zellen, gemein, optionen);
         for (const rv of vorTitel[g].splice(0)) inhaltsZeile(ws, b, rv, d, cur, zellen, gemein, karte);
         continue;
       }
@@ -1653,6 +1682,11 @@ function zeilenZuordnen(week) {
  */
 export function dispoLesen(workbook, fenster = {}) {
   const wb = workbook || {};
+  // dispo:g_projektnr_1211 (AUS) : `fenster.gProjektnr` le dit explicitement
+  // (l'outil woche-ersetzen-tabellen le lit dans read_from du monde visé) ;
+  // absent, la carte des interrupteurs de l'app (schalterKarte, lecteur pur —
+  // sans lecteur posé : AUS).
+  const optionen = { gProjektnr: fenster && typeof fenster.gProjektnr === "boolean" ? fenster.gProjektnr : schalterAn(DISPO_G_PROJEKTNR_1211) };
   // S050-2 — LES BORNES FAISAIENT UN ALLER-RETOUR DE FUSEAU POUR RIEN.
   // `revDate("2026-03-30")` rend MINUIT UTC ; `isoDay` relit ensuite ce meme
   // instant en heure LOCALE : a l'ouest d'UTC la borne reculait d'un jour, et
@@ -1674,7 +1708,7 @@ export function dispoLesen(workbook, fenster = {}) {
     if ((rahmen.bis && e.montag > rahmen.bis) || (rahmen.von && sonntag < rahmen.von)) {
       uebersprungen.push({ blatt: e.blatt, tag: e.tag, grund: "ausserhalb" }); continue;
     }
-    const w = blattLesen(wb.Sheets ? wb.Sheets[e.blatt] : null, e);
+    const w = blattLesen(wb.Sheets ? wb.Sheets[e.blatt] : null, e, optionen);
     wochen.push(w);
     for (const a of w.absenzen) absenzen.push({ ...a, blatt: e.blatt });
   }

@@ -29,11 +29,11 @@ import { schreibFehlerText } from "../../lib/storage.js";
 import { treffpunktLinkLabel, treffpunktRoute, treffpunktTeile } from "../../lib/treffpunkt.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
-import { buildICSWecker, funktionAnzeige, geplanteSchicht, isAbsent, nextShifts, sakraOf } from "../../lib/woche.js"; import { sakraBinIch, istIchZelle } from "../../lib/sakraMaId.js";   // n°148 (clé AUS)
+import { buildICSWecker, funktionAnzeige, geplanteSchicht, isAbsent, nextShifts, sakraOf } from "../../lib/woche.js"; import "../../lib/homonymRestMaId.js";   /* AUDIT A1 : la porte maId de l'ICS */ import { sakraBinIch, istIchZelle } from "../../lib/sakraMaId.js";   // n°148 (clé AUS)
 import { abschlussRepository } from "../abschluss/repository.js";
 import GanzeWocheLeiste from "../bestaetigung/components/GanzeWocheLeiste.jsx";
 import SchichtBestaetigung, { SPERRE as BST_SPERRE } from "../bestaetigung/components/SchichtBestaetigung.jsx";
-import { useBestaetigung } from "../bestaetigung/hooks.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { istMeineSchicht } from "../einsatzsteuerung/meineSchicht.js";
+import { useBestaetigung } from "../bestaetigung/hooks.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { istMeineSchicht } from "../einsatzsteuerung/meineSchicht.js"; import { nurIchAn, meineId, eigeneEinsaetze } from "../maHeute/nurIch1219.js";   /* I157c (19.12) */
 import { selbstAntwortErlaubt, wKey } from "../bestaetigung/logic.js"; import { antwortFehlerMeldung, wocheFehlerMeldung, antwortGehalten, gehaltenChatzeileAn } from "../bestaetigung/kollisionGehalten.js";
 import { CONF2_KEY } from "../bestaetigung/repository.js";
 import { istAbweichung, istMeldung } from "../durchfuehrung/differenz.js";
@@ -41,22 +41,22 @@ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 import { KLAERUNG_QK, klaerungRepository } from "../ln/klaerung.js";
 import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../ln/lnMonatSperre.js";
 import { lnKey, lnRecMitInhalt } from "../ln/logic.js";
-import { lohnKlaerungRepository } from "../lohn/klaerung.js";
+import { tagDeutsch } from "../zeitbefund/zeitTag.js";   // M3 08.12 (audit Lohn n°5) : mois clos → plus de `lohnKlaerungRepository.anlegen` (la Klärung refuse un cas neuf dans un mois CLOS, L08) ; la cloche dispo:lohn seule (jour, ziel lohnauto/monat) + Verlauf ; l'Ist ne bouge pas
 import { cbarKlasse, naechsteAktion, ohneEmoji, startZeit, wochenBlickTage } from "./maPlanLogik.js";
 import { MaErinnerungen, MaFreieTage, MaIcon, MaTreffpunkt } from "./maPlanSchirm.jsx";
 import { MaWocheKalender } from "./maWocheKalender.jsx";
 import { MQ2 } from "../maDesign2/mq.js";
 import { Plan } from "../maDesign2/plan/Plan.jsx";
-import { useLnDigitalAn } from "../maDesign2/plan/lnDigitalAn.js";
+// M3 08.12 : useLnDigitalAn retiré (« digital erfasst ✓ » n'existe plus)
 import * as MaCab from "../maHeute/cablage.js";
 import { maMeldungSenden } from "../notifications/maMeldung.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { SchichtUnterkunft } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { antraegeMaTeil } from "../zeitbefund/adapter.js";
-import { MA_IST_NICHT_ERFASST } from "../zeitbefund/maIstAnzeige.js";
+import { MA_IST_NICHT_ERFASST } from "../zeitbefund/maIstAnzeige.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { maIstHinweise } from "../zeitbefund/maIstHinweis.js";
 import { istGeleistet } from "../zeitbefund/maStundenZeitraum.js";
-import { istRueckfrage } from "../zeitbefund/zeiterfassung.js";
+import { istRueckfrage } from "../zeitbefund/zeiterfassung.js"; import { lnPlanVerbinden } from "../zwillingZustand/uploadsVerbunden1214.js";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214 (AUS : rien)
 import { C } from "../../styles.js"; import { dialogA11y } from "../../lib/dialogFokus.js"; import { zeTeamDesktopAttribute } from "../zeitbefund/zeTeamDesktop.js";   // M3.css 18.11 : ui:ze_team_desktop (AUS : rien)
 const {useEffect,useMemo,useRef,useState}=React;
 
@@ -68,7 +68,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   // les Schichten, l'équipe, le Treffpunkt, la PSA, les statuts restent lus.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
-  const[mcAuf,setMcAuf]=useState({});/* r363.8 · Tageskarten eingeklappt, Details je Karte (Schlüssel block-tag) */const lnFileRef=useRef();const[lnForm,setLnForm]=useState(null);const lnDigitalOk=useLnDigitalAn();/* P002-4 (décision n° 5) : « digital erfasst ✓ » seulement si la porte serveur l admet — même question que le Plan maDesign2 */const lnMonatZu=useGeschlosseneMonate(week&&week.monday?[0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}):[]);   // R3.5.1 L-B1 : mois clos de la semaine, lus une fois (même autorité que « digital erfasst »)
+  const[mcAuf,setMcAuf]=useState({});/* r363.8 · Tageskarten eingeklappt, Details je Karte (Schlüssel block-tag) */const lnFileRef=useRef();const[lnForm,setLnForm]=useState(null);/* M3 08.12 : plus de « digital erfasst ✓ » (ordre de la propriétaire) — ni question à la porte serveur, ni bouton */const lnMonatZu=useGeschlosseneMonate(week&&week.monday?[0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}):[]);   // R3.5.1 L-B1 : mois clos de la semaine, lus une fois (même autorité que « digital erfasst »)
   // Deep-link cloche (Wortlaut 18.07) : ouvrir/agrandir le Schicht concerné et
   // montrer avec qui je suis eingeplant (l'équipe est déjà rendue en temps réel).
   useEffect(()=>{if(!schichtZiel||schichtZiel.block==null)return;
@@ -97,7 +97,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
       const meta={st:"hochgeladen",fileId:fid,fname:pf.name,wer:name,quelle:"mitarbeiter",
         baustelle:lnForm.baustelle,anr:clean(lnForm.anr),von:vo,bis:bi2,tage,ts:new Date().toISOString()};
       const lnR=await rueckmeldung(setLnState(p=>{const nn={...(p||{})};tage.forEach(dd2=>{nn[lnKey(week.tag,lnForm.block,dd2)]=meta;});return nn;}),"state:ln");   // nuit 1121 · W1-f : refusé → le refus a déjà sa phrase ; en file hors ligne → WARTET_TEXT
-      if(lnR.ok&&lnR.wartet)toast(tt(WARTET_TEXT));else if(lnR.ok)toast(lnZuM?`${tt("LN hochgeladen")} · ${tt(lnLohnWirkungText(lnZuM))}`:tt("LN hochgeladen — Danke!"));}catch(err){toast(tt(err.message)+(err.datei?" · "+err.datei:""),"err");}
+      if(lnR.ok&&!lnR.wartet)lnPlanVerbinden({keys:tage.map(dd2=>lnKey(week.tag,lnForm.block,dd2)),meta,vorher:(lnState||{})[lnKey(week.tag,lnForm.block,tage[0])]||null});/* ULTRA 14.12 · zwilling:uploads_verbunden_1214 (AUS : rien) : Glocke ln_eingereicht + Anforderung, par les portes existantes ; posé sur la ligne du toast (790 lignes, banc j1) */if(lnR.ok&&lnR.wartet)toast(tt(WARTET_TEXT));else if(lnR.ok)toast(lnZuM?`${tt("LN hochgeladen")} · ${tt(lnLohnWirkungText(lnZuM))}`:tt("LN hochgeladen — Danke!"));}catch(err){toast(tt(err.message)+(err.datei?" · "+err.datei:""),"err");}
     lnLaeuft.current=false;setLnSendet(false);setLnForm(null);};
   // ============================================================
   //  04.09.2026 — S20 · L'IST-ZEIT D'UN MOIS CLOS NE MENT PLUS.
@@ -167,14 +167,14 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},
         okLabel:tt("Korrektur anfragen")});
       if(!a||!a.ok)return false;
-      try{
-        await lohnKlaerungRepository.anlegen({name,monat:mon,schicht:e.id,
-          grund:`${tt("Ist-Zeit-Korrektur nach Monatsabschluss")} · ${von}–${bis} (${tt("geplant")} ${fmtH(e.net)} h) — ${a.text}`},name);
+      try{const tagIso=isoDay(dd)||String(dd||e.date||"").slice(0,10);
         await notificationsRepository.sende({an:"dispo:lohn",typ:"lohn_klaerung",
           prioritaet:"wichtig",id:`ist-nach-abschluss:${e.id}`,
-          titel:tt("Ist-Zeit nach Monatsabschluss"),
-          text:`${name} · ${monthLabel(mon)} — ${a.text}`,ziel:{view:"lohn"}});
-        toast(tt("Korrektur angefragt — die Lohnabteilung meldet sich."));
+          titel:"Ist-Zeit nach Monatsabschluss",
+          text:`${name} · ${tagDeutsch(tagIso)} (${monthLabel(mon)}) · ${e.baustelle||"—"} · Ist ${von}–${bis} (geplant ${fmtH(e.net)} h) — ${a.text}`,ziel:{view:"lohnauto",tab:"monat",monat:mon}});
+        logEreignis({domaene:"lohn",aktion:"ist_korrektur_nach_abschluss",akteur:name,ref:{monat:mon,schicht:e.id,tag:tagIso||null,baustelle:e.baustelle||null,name},
+          nachher:`${von}–${bis}`,grund:a.text,details:{was:"ist_zeit",planMin:e.net}}).catch(err=>console.warn("[ma] Ist-Korrektur-Verlauf",err));
+        toast(tt("Korrektur an die Lohnabteilung gemeldet — deine Ist-Zeit bleibt unverändert, bis sie entscheidet."));
       }catch(err){toast(schreibFehlerText(err),"err");return false;}
       return;
     }
@@ -203,7 +203,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   // Schichten. Même asymétrie : `e.name` vient de la cellule (déjà `clean`),
   // `name` des Stammdaten (brut). Le banc n'aurait pas suffi — c'est le
   // rejeu à l'écran qui a montré que la famille n'était pas refermée.
-  const eins=useMemo(()=>all.filter(e=>maeClientAn()?istMeineSchicht(e,me,name):gleicherName(e.name,name)),[all,name,me]);   // LAUF 4 · D3 : maId d abord, nom sinon ; D5 (39) : sous mae:client
+  const eins=useMemo(()=>all.filter(e=>nurIchAn()?gleicherName(e.name,name)&&meineId(e.maId,me&&me.id):maeClientAn()?istMeineSchicht(e,me,name):gleicherName(e.name,name)),[all,name,me]);   /* I157c (ma:sicht_nur_ich_1219, AUS = rien) : AN, une case sans maId n est jamais la mienne */   // LAUF 4 · D3 : maId d abord, nom sinon ; D5 (39) : sous mae:client
   // ============================================================
   //  29.09.2026 · Z4 — SUIS-JE SAKRA AUJOURD'HUI, ET SUR QUEL CHANTIER ?
   //
@@ -307,10 +307,10 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   const[open,setOpen]=useState({});
   const[prob,setProb]=useState(null);const[ptxt,setPtxt]=useState("");
   const sendProblem=async()=>{if(nurLesen)return sperrHinweis();
-    const t=clean(ptxt);if(!t||!me||!prob||bstLaufend.current.has("problem"))return;bstLaufend.current.add("problem");   // H5 (11.11.2026) : deux taps avant le re-rendu = un seul message
+    const t=clean(ptxt);if(t&&prob&&!me)return toast(tt("Profil nicht gefunden — Problem nicht gemeldet. Bitte neu anmelden."),"err");   /* ma-audit-fix-1208 G9 : sans fiche, le geste se taisait */if(!t||!me||!prob||bstLaufend.current.has("problem"))return;bstLaufend.current.add("problem");   // H5 (11.11.2026) : deux taps avant le re-rendu = un seul message
     const dd=prob.date?` ${dateLabel(prob.date)}`:"";const m={id:uid(),maId:me.id,name,from:"ma",topic:"problem",
-      text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);
-    setProb(null);setPtxt("");let ok;try{ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text});}finally{bstLaufend.current.delete("problem");}
+      text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true};const gespeichert=setMsgs(p=>[...(p||[]),m]);
+    const merkProb=prob;setProb(null);setPtxt("");let ok;try{const urteil=await Promise.resolve(gespeichert).then(x=>x,()=>"fehler");if(urteil===false||urteil==="fehler"){setProb(merkProb);setPtxt(ptxt);if(urteil==="fehler")toast(tt("Problem NICHT gemeldet — die Meldung wurde nicht gespeichert. Bitte erneut versuchen."),"err");return;}ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text});}finally{bstLaufend.current.delete("problem");}   // AUDIT A1 (30.11) : le verdict de setMsgs est LU — refusé : ni cloche vers une Meldung absente, ni « gemeldet », la feuille et le texte restent · G2 (vague 4) : refusé (false), App.jsx l.1965 a dit le refus et retiré l'entrée (couche G2MSGS) → aucun second toast ici ; promesse rejetée (rien de dit) → le toast d'ici
     ok?toast(tt("Problem gemeldet — Einsatzleitung & Cockpit sind informiert")):toast(tt("Problem im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");};
   // ============================================================
   //  08.10.2026 · Wortlaut 477 et clause 460 — LE BOUTON « BROWSER-ERINNERUNG »
@@ -334,7 +334,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   // une clé de personne ne se fabrique plus qu'à un seul endroit.
   const key=week?wKey(week.tag,name):"";
   const total=eins.filter(e=>geplanteSchicht(e)&&(e.wirk.zaehlt||!istGeleistet({...e,date:dayDate(week.monday,e.tag)},new Date()))).reduce((s,e)=>s+e.net,0); /* W3 : « 1 Einsätze · 0:00 h » — une Schicht encore à confirmer reste PLANIFIÉE (woche.js:1066) ; la paie, elle, ne lit pas ce compteur */
-  const upcoming=useMemo(()=>nextShifts(data,name).filter(s=>!(abs&&isAbsent(abs,name,dayDate(s.monday,s.tag)))),[data,name,abs]);   // AUD-D06-G2-007 : un jour d'absence accordée n'est pas « nächste Schicht »
+  const upcoming=useMemo(()=>eigeneEinsaetze(nextShifts(data,name).filter(s=>!(abs&&isAbsent(abs,name,dayDate(s.monday,s.tag)))),me&&me.id),[data,name,abs,me]);   /* I157c : AN, idem pour « nächste Schicht » */   // AUD-D06-G2-007 : un jour d'absence accordée n'est pas « nächste Schicht »
   const next=upcoming[0];const now=new Date();
   // n°303 : même famille que les DEUX gardes existantes (`🔔 BENACHRICHTIGUNGEN`
   // et `✱ Passwort ändern`, absentes sous `viewAs`) — la permission demandée
@@ -433,7 +433,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         « Erinnerungen & Anfahrt » (maPlanSchirm.jsx MaErinnerungen) — drei schlichte Zeilen mit Strich-Icons,
         alles bleibt antippbar, dieselben Klassen und Wortlaute ; « Freie Tage » als dezente Zeile (MaFreieTage). */}
     <MaErinnerungen notif={notif} onNotif={askNotif} nurLesen={nurLesen} sperrwort={MA_ANSICHT_SPERRWORT}
-      onIcs={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICSWecker(name,data,hinweise),"text/calendar");toast(tt("Kalender geladen"));}}
+      onIcs={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICSWecker(name,data,hinweise,{maId:me&&me.id}),"text/calendar");toast(tt("Kalender geladen"));}}
       fahrzeugStart={me?.start&&eins.some(e=>e.auto)?me.start:null}/>
     {week&&(()=>{const freie=DAYS.map((day,d)=>({day,d,dd:dayDate(week.monday,d)}))
         .filter(x=>!eins.some(e=>e.tag===x.d)&&!isAbsent(abs,name,x.dd));
@@ -649,7 +649,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
                     try{if(rec.fileId&&!bleibt.length)await dateiEntfernen(rec.fileId);}catch(err){return toast(tt(schreibFehlerText(err)),"err");}entfernenAnkuendigen("state:ln",[...mitgehen,key]);setLnState(p=>{const nn={...(p||{})};mitgehen.forEach(k=>{delete nn[k];});delete nn[key];return nn;});if(zuE)logEreignis({domaene:"ln",aktion:"ln_entfernt",akteur:name,ref:key,vorher:rec.st||null,nachher:null,details:{key,nachAbschluss:mkL,vermerk:lnNachAbschlussText(mkL)}});toast(zuE?`${tt("LN entfernt")} · ${tt(lnNachAbschlussText(mkL))}`:tt("LN entfernt"));}}>{tt("entfernen")}</button>}
                   {(!rec||rec.st==="abgelehnt")&&<>
                     <button data-anker="mitarbeiter-ln" className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
-                    {lnDigitalOk&&<button className="linkbtn" {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();const mkL=dd?monthKey(dd):null;const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);setLnState(p=>({...(p||{}),[key]:{st:"digital",wer:name,quelle:"mitarbeiter",ts:new Date().toISOString()}}));if(zuL)toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mkL))}`);}}>{tt("digital erfasst ✓")}</button>}</>}{lnZuGrund&&<span className="fns" data-anker="ma-ln-monat-zu" style={{color:kvFarbe(C.amber)}}>🔒 {tt(lnZuGrund)}</span>}
+                    {/* M3 08.12 (ordre de la propriétaire) : « digital erfasst ✓ » retiré — digital n'existe plus, seul le dépôt d'un document vaut LN */}</>}{lnZuGrund&&<span className="fns" data-anker="ma-ln-monat-zu" style={{color:kvFarbe(C.amber)}}>🔒 {tt(lnZuGrund)}</span>}
                 </div>);})()}
               {dd&&dd<=new Date()&&e.wirk.zaehlt&&(()=>{const rec=ist[e.id];const zbAb=befund?(((befund.fuerEinsatz(e)||{}).abrechnung)||null):null; // 22.10, ordre de Proprietaire (volet 3) : le décompte du Lohn-Manager se VOIT ici, sans attendre un OK
                 // 05.09.2026, S04 — « L'écran doit afficher la DIFFÉRENCE :
@@ -659,18 +659,18 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
                 // tête son plan (13:00–23:00) pour savoir ce qu'il déclare.
                 // C'est ce chiffre-là qui part au Lohn — il se lit, il ne se
                 // calcule pas.
-                const abwIst=rec?istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis},datum:dd||null}):null;   // X18 : le meme jour que la cellule, deja gardé par `dd&&dd<=new Date()` au-dessus
+                const lage=maIstLage(rec,{name});/* 30.11 : « vom Lohn korrigiert » + case geprüft en lecture seule (maZeitFehler), affichage seul ; posé sur la ligne de abwIst (790 lignes, banc j1) */const abwIst=rec?istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis},datum:dd||null}):null;   // X18 : le meme jour que la cellule, deja gardé par `dd&&dd<=new Date()` au-dessus
                 return(<div className="mc-ln no-print" data-testid="mc-ln-ist">
                   <span className="fns mc-kopf" style={{fontWeight:800}}><MaIcon n="uhr2"/>{ohneEmoji(tt("🕒 Ist:"))}</span>
                   {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:kvFarbe(C.green),fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:kvFarbe(C.red)}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
-                    :<span className="fns">{tt(MA_IST_NICHT_ERFASST)}</span>}{zbAb&&<span className="wchip amber" data-anker="ma-ist-abgerechnet" title={(zbAb.label||zbAb.kategorie||"")+(zbAb.text?" — "+zbAb.text:"")}>{tt("Stunden vom Lohn-Manager abgerechnet")}: {fmtH(zbAb.minuten)} h</span>}
+                    :<span className="fns">{tt(MA_IST_NICHT_ERFASST)}</span>}{lage&&lage.korrektur&&<span className="wchip amber" data-anker="ma-ist-lohn-korrigiert">{tt(lage.korrektur.label)} · {tt(lage.korrektur.text)}</span>}{zbAb&&<span className="wchip amber" data-anker="ma-ist-abgerechnet" title={(zbAb.label||zbAb.kategorie||"")+(zbAb.text?" — "+zbAb.text:"")}>{tt("Stunden vom Lohn-Manager abgerechnet")}: {fmtH(zbAb.minuten)} h</span>}
                   {abwIst&&<span className={"wchip "+(abwIst.art==="gleich"?"green":"amber")}
                     title={`${tt("Differenz")}: ${tt("Ist")} / ${tt("geplant")}`}>{tt("Differenz")} {abwIst.text}</span>}
                   {/* n°303 : la saisie des Ist-Zeiten est une DÉCLARATION de
                       ses heures (elle part au Lohn). L'entrée est inerte ;
                       l'heure déjà déclarée reste lue juste à gauche. */}
-                  <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setIstOpen({...istOpen,[e.id]:!istOpen[e.id]});}}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>
-                  {istOpen[e.id]&&(()=>{const tipp=istTipp.current[e.id]||(istTipp.current[e.id]={});let v=tipp.von!=null?tipp.von:((rec&&rec.von)||e.von||"");let b2=tipp.bis!=null?tipp.bis:((rec&&rec.bis)||e.bis||"");
+                  {lage&&lage.geprueft?<span className="fns" data-anker="ma-ist-geprueft">{tt(lage.lesen||MA_IST_GEPRUEFT_LESEN)}</span>:<button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setIstOpen({...istOpen,[e.id]:!istOpen[e.id]});}}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>}
+                  {istOpen[e.id]&&!(lage&&lage.geprueft)&&(()=>{const tipp=istTipp.current[e.id]||(istTipp.current[e.id]={});let v=tipp.von!=null?tipp.von:((rec&&rec.von)||e.von||"");let b2=tipp.bis!=null?tipp.bis:((rec&&rec.bis)||e.bis||"");
                     return(<span className="ist-form" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
                       {/* 04.09.2026, règle (3) : ni <label> ni en-tête de colonne ici —
                           le placeholder était la SEULE étiquette, et il disparaît à
@@ -754,7 +754,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         navigator.geolocation.getCurrentPosition(async pos=>{
           const url=`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
           const m={id:uid(),maId:me?.id,name,from:"ma",topic:"problem",
-            text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text});
+            text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};let urteil;try{urteil=await setMsgs(p=>[...(p||[]),m]);}catch{urteil=false;}if(urteil===false)return toast(tt("Standort NICHT gespeichert — bitte erneut senden oder 112 anrufen"),"err");const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text});   // G2 (vague 4) : comme maDesign2 (planGesten.js standortSenden, PR-ma-c-04) — le verdict de setMsgs décide de la cloche
           ok?toast(tt("Standort an die Einsatzleitung gesendet")):toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}><MaIcon n="standort"/>{ohneEmoji(tt("📍 Meinen Standort senden"))}</button>
     </div></div>
     <input ref={lnFileRef} type="file" accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT} style={{display:"none"}} onChange={upLn}/>

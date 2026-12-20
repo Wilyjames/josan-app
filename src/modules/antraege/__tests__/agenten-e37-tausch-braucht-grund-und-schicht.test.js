@@ -204,7 +204,8 @@ describe("décision 37 ③ — les deux <select> refusent le vide", () => {
 
   it("le refus se lit dans le formulaire, à côté du bouton (n°124)", () => {
     // La règle est jugée AVANT le clic, avec la `schichtRef` de l'écran…
-    expect(ECRAN).toMatch(/const fehler = antragFehler\(\{ \.\.\.f, mitarbeiterId: me\.id, schichtRef: gewaehlt \}\);/);
+    // ma-audit-fix-1208 (revue, réserve 1) : la même règle reçoit aussi le jour (`{ heute }`, garde des dates passées, B2) — banc adapté sur son motif.
+    expect(ECRAN).toMatch(/const fehler = antragFehler\(\{ \.\.\.f, mitarbeiterId: me\.id, schichtRef: gewaehlt \}(, \{ heute: heuteIso\(\) \})?\);/);
     // …elle ferme le bouton…
     expect(ECRAN).toMatch(/disabled=\{!!fehler \|\| nurLesen \|\| sendet\}/);
     // …et elle se DIT, traduite, juste à côté de lui.

@@ -12,6 +12,11 @@ import BaustellenPostfach from "../components/BaustellenPostfach.jsx";
 import { zielBefund, postfachBaustellen } from "../logic.js";
 import { dateienRepository, BAUSTELLENFOTOS_KEY, FOTOS_PAPIERKORB_KEY, FOTOS_QK } from "../repository.js";
 
+// Les mondes de ce banc sont écrits en heure de BERLIN (« 22:00Z = minuit à Berlin », `monday` stocké comme le fait
+// packWeek depuis un appareil allemand) : le fuseau est épinglé ici, au chargement, comme dans les autres bancs datés —
+// sans lui, la machine en UTC lisait le lundi comme un dimanche et le banc rougissait sans faute du code.
+process.env.TZ = "Europe/Berlin";
+
 const WOCHE = { tag: "03.08-09.08.26", monday: "2026-08-02T22:00:00.000Z",
   blocks: [{ addr: "Gleis 4", titles: Array(7).fill("Nordbogen"), days: [{ uhrzeit: "07:00-15:00", anr: "A-100" }, { uhrzeit: "07:00-15:00", anr: "A-100" }], pers: [], mat: [] }] };
 const KEY = `${WOCHE.tag}|0`;

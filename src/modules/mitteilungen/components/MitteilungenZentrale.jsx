@@ -22,10 +22,10 @@
 //  und jede Entscheidung dort frischt diese Schlange von selbst auf.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js";
 import { queryClient } from "../../../data/queryClient.js";
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
-import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
+import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 (garde) */
 import { chatRepository } from "../../chat/repository.js";
 import { maFadenSichtbar } from "../../chat/logic.js"; import { tlOhneDispoFadenAn } from "../../chat/schalter.js";   // BA09-F2 (203)
 import { DispoFaden } from "../../chat/components/DispoChatFaeden.jsx";
@@ -174,19 +174,19 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
     }
   };
 
-  const satz = kopfSatz(zahlen, schlange.ungelesen.length);
+  const satz = kopfSatz(zahlen, schlange.ungelesen.length); const bandAn = !imTeam && enteteVueAn("msgs"); useModulBandMelden("msgs", bandAn ? { bereiche: MZ_BEREICHE, aktiv: bereich, onWahl: setBereich } : null);   // n°1058-c : garde défensive — `msgs` ouvre Team (App.jsx), cet écran n'est rendu que dans Team (imTeam, inchangé) ; s'il l'était seul sous AN, la bande porterait ses Bereiche
   // ANFR-1 : eine Reihe statt zweier — eine Art ohne Anfrage steht nicht im Weg
   // (sie kommt zurück, sobald sie wieder etwas hat) ; die gewählte bleibt immer sichtbar.
-  const chips = [{ id: "alle", label: "Alle", n: zahlen.gesamt }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))]
+  const teilGelesen = keinFalschesGruenAn() && schlange.ungelesen.length > 0; const gesamtText = teilGelesen ? (zahlen.gesamt ? `mind. ${zahlen.gesamt}` : "nicht gelesen") : zahlen.gesamt;   /* fix:kein_falsches_gruen_1219 : une source non lue → le compte n'est pas « 0 » */ const chips = [{ id: "alle", label: "Alle", n: gesamtText }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))]
     .filter((c) => c.id === "alle" || c.n > 0 || c.id === artGueltig);
   const versteckt = schlange.arten.length + 1 - chips.length;
 
   return (
     <section className="mz-zentrale rf-komm rf-komm-msgs" data-mz-bereich={bereich} data-anker="mitteilungen.zentrale" aria-label={tt(imTeam ? "Anfragen" : "Mitteilungen")}>
-      {!imTeam && <ModulKopf anker="mitteilungen" ueber={tt("Kommunikation")} titel="Mitteilungen" satz={satz}
-        kennzahl={{ wert: zahlen.gesamt, label: zahlen.gesamt === 1 ? "wartet" : "warten" }} />}
-      <ModulBereiche anker="mitteilungen" bereiche={MZ_BEREICHE} aktiv={bereich} reiterLabel={REITER_LABEL}
-        zahlen={{ anfragen: zahlen.anfragen, nachrichten: zahlen.ungeleseneNachrichten }} onWahl={setBereich} />
+      {!imTeam && !bandAn && <ModulKopf anker="mitteilungen" ueber={tt("Kommunikation")} titel="Mitteilungen" satz={satz}
+        kennzahl={{ wert: gesamtText, label: zahlen.gesamt === 1 && !teilGelesen ? "wartet" : "warten" }} />}
+      {bandAn ? null : <ModulBereiche anker="mitteilungen" bereiche={MZ_BEREICHE} aktiv={bereich} reiterLabel={REITER_LABEL}
+        zahlen={{ anfragen: zahlen.anfragen, nachrichten: zahlen.ungeleseneNachrichten }} onWahl={setBereich} />}
 
       {bereich === "anfragen" && (offen ? (
         <div className="mz-faden" data-anker="mitteilungen.faden">

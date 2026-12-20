@@ -6,7 +6,7 @@
 //  « Erledigt » — qui n'apparaît qu'une fois la réparation libérée.
 //  La règle vit au magasin (`reparaturFreigabe.js`) ; l'écran ne fait que la montrer.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { darfReparaturFreigeben } from "../reparaturFreigabe.js";
@@ -29,19 +29,19 @@ export default function ReparaturFreigabe({ e, drole = "", akteur = "", panneAkt
   };
   const wer = f ? [f.von, wann(f.am)].filter(Boolean).join(" · ") : "";
   if (e.panneStatus === "an_leitung") {
-    if (!darf) return <span className="fns" data-testid="fuhrpark-panne-wartet-freigabe">⏳ {tt("Wartet auf die Freigabe der Geschäftsführung")}</span>;
+    if (!darf) return <span className="fns" data-testid="fuhrpark-panne-wartet-freigabe">{fzI("⏳")}{tt("Wartet auf die Freigabe der Geschäftsführung")}</span>;
     return (<>
       <button className="btn-prim sm" data-testid="fuhrpark-panne-freigeben" data-id={e.id}
-        onClick={() => panneAktion(e.id, { panneStatus: "freigegeben", akteur })}>✓ {tt("Reparatur freigeben")}</button>
-      <button className="btn-ghost sm" data-testid="fuhrpark-panne-ablehnen" data-id={e.id} onClick={ablehnen}>✗ {tt("Ablehnen")}</button>
+        onClick={() => panneAktion(e.id, { panneStatus: "freigegeben", akteur })}>{fzI("✓")}{tt("Reparatur freigeben")}</button>
+      <button className="btn-ghost sm" data-testid="fuhrpark-panne-ablehnen" data-id={e.id} onClick={ablehnen}>{fzI("✗")}{tt("Ablehnen")}</button>
     </>);
   }
   if (e.panneStatus === "freigegeben") return (<>
-    {wer && <span className="fns" data-testid="fuhrpark-panne-freigabe-wer">✓ {tt("Freigegeben")}: {wer}</span>}
+    {wer && <span className="fns" data-testid="fuhrpark-panne-freigabe-wer">{fzI("✓")}{tt("Freigegeben")}: {wer}</span>}
     <button className="btn-ghost sm" data-testid="fuhrpark-panne-erledigt-knopf" data-id={e.id}
-      onClick={() => panneAktion(e.id, { panneStatus: "erledigt" })}>✓ {tt("Erledigt")}</button>
+      onClick={() => panneAktion(e.id, { panneStatus: "erledigt" })}>{fzI("✓")}{tt("Erledigt")}</button>
   </>);
   if (e.panneStatus === "abgelehnt" && f)
-    return <span className="fns" data-testid="fuhrpark-panne-abgelehnt-wer">✗ {tt("Abgelehnt")}: {wer}{f.grund ? " — " + f.grund : ""}</span>;
+    return <span className="fns" data-testid="fuhrpark-panne-abgelehnt-wer">{fzI("✗")}{tt("Abgelehnt")}: {wer}{f.grund ? " — " + f.grund : ""}</span>;
   return null;
 }

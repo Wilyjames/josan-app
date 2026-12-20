@@ -73,7 +73,7 @@ async function rechte() {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [DATEI] });   // la fonction de la PROD (3208db2310) : 20261122060000 ne la touche pas
+  db = await weltAufbauen({ ohne: [DATEI, "20261129960100_hf_b6bis_wkarte_maid_schluessel.sql"] });   // la fonction de la PROD (3208db2310) : 20261122060000 ne la touche pas   // M9 B6bis (29.11) : sans 960100 non plus, qui repose la définition ENTIÈRE (n°81 compris) (hier : DATEI seul, rien après ne redéfinissait la fonction)
   await setzen("app:stammdaten", STAMMDATEN);
   await setzen(`plan:week:${TAG}`, WOCHE_ROH);
   await setzen("plan:index", [TAG]);

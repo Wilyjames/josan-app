@@ -10,7 +10,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { berlinZeit } from "../../../lib/dates.js";
+import { berlinZeit } from "../../../lib/dates.js"; import { lnAuditFixAn } from "../auditFix1208.js"; import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";   // M3 GROS-3 n°27 (clé ln:audit_fix_1208) : la personne, pas le libellé du profil
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { nachrichtZiele } from "../kanal.js"; import { frage } from "../../../lib/frage.js";   // T49 : retirer demande confirmation
 import { useSakraKanal } from "../hooks.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { SAKRA_KANAL_KEY } from "../kanalRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
@@ -34,7 +34,7 @@ const ROLLE_LABEL = { lnb: "LN-Management", chefin: "Geschäftsführung", master
 const ROLLE_IC = { lnb: "✅", chefin: "💼", master: "👑", teamleiter: "🧭", sakra: "⭐", einsatzleiter: DROLE_IC.einsatzleiter };
 
 export default function SakraKanal({ data, mich, toast }) {
-  const kanal = useSakraKanal(data, mich); const zuruecknehmen = async (m) => { const a = await frage({ titel: tt("Nachricht zurücknehmen?"), text: String(m.text || "").slice(0, 120), details: tt("Alle sehen danach „Nachricht zurückgenommen“. Im Verlauf bleibt sie vermerkt."), eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zurücknehmen") }); if (!a || !a.ok) return; await kanal.zuruecknehmen(m.id, String(a.text || "").trim()).then(() => { toast && toast(tt("Nachricht zurückgenommen")); }, (e) => { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }); };   // T49 (promesse à deux issues : le banc l09 lit le bloc d’erreur de l’envoi, qui doit rester le premier du fichier)
+  const kanal = useSakraKanal(data, lnAuditFixAn() && mich ? { ...mich, name: akteurPerson(mich.name) || akteurPerson(verlaufAkteur()) || "" } : mich); const zuruecknehmen = async (m) => { const a = await frage({ titel: tt("Nachricht zurücknehmen?"), text: String(m.text || "").slice(0, 120), details: tt("Alle sehen danach „Nachricht zurückgenommen“. Im Verlauf bleibt sie vermerkt."), eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zurücknehmen") }); if (!a || !a.ok) return; await kanal.zuruecknehmen(m.id, String(a.text || "").trim()).then(() => { toast && toast(tt("Nachricht zurückgenommen")); }, (e) => { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }); };   // T49 (promesse à deux issues : le banc l09 lit le bloc d’erreur de l’envoi, qui doit rester le premier du fichier)
   const [txt, setTxt] = useState("");
   const [zeigeMitglieder, setZeigeMitglieder] = useState(false);
   const endRef = useRef(null);
@@ -198,7 +198,7 @@ export default function SakraKanal({ data, mich, toast }) {
                 </JosanWahl>
                 {ziele.map((z) => (
                   <span key={z.id || z.name} className="wchip">@ {z.name}
-                    <button className="linkbtn" style={{ marginLeft: 4 }}
+                    <button className="linkbtn" style={{ marginLeft: 4 }} aria-label={tt("Entfernen")}
                       onClick={() => { neueGeste();
                         setZiele((l) => l.filter((x) => (x.id || x.name) !== (z.id || z.name))); }}>✕</button></span>))}
                 {/* Bloc 8 : rattacher le message à une BAUSTELLE (sans Schicht précise). */}

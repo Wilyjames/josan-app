@@ -19,6 +19,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 
 vi.mock("@supabase/supabase-js", async () => {
   const m = globalThis.__m66kRest || (globalThis.__m66kRest = await import("../w4/_pglite-rest.js"));
@@ -110,7 +111,10 @@ afterAll(async () => {
   if (G && G.schliessen) await Promise.race([G.schliessen().catch(() => {}), ruhe(3000)]);
 });
 
-const TAG = "07.12-13.12.26";
+// Bombe de date (PIN 11.12) : la semaine 07.12-13.12.26 (future le 21.11) est PASSÉE — la garde serveur (now() vs fin de la
+// Schicht) refuse à juste titre « Die Schicht ist vorbei » au Mitarbeiter. Mêmes jours de semaine (lundi 07.12), en 2037,
+// comme 4e7890e36d (n°96) : la propriété mesurée (la 2e réponse gardée, les deux au serveur) reste la même.
+const TAG = "07.12-13.12.37";
 const WKEY = `${TAG}_${ANNA.name.toLowerCase()}`;   // la clé de ligne telle que la porte l'écrit (wKey)
 const CONF2 = () => ({ [WKEY]: { schichten: { "b0:t2:p1": { st: "offen" }, "b0:t3:p1": { st: "offen" } } }, [`${TAG}_${BERND.name}`]: { schichten: { "b0:t2:p0": { st: "offen" } } } });
 const status = (w) => { const k = Object.keys(w || {}).find((x) => x === WKEY); return Object.fromEntries(Object.entries((k && w[k].schichten) || {}).map(([s, e]) => [s, e && e.st])); };
@@ -194,7 +198,7 @@ describe("lot n°72 — la 2e réponse hors ligne (Kollision veraltet) est gard�
       expect(r.gehalten).toBe(true);
       expect(r.toast).toEqual([WARTET]);                                          // la phrase de la maison, toast neutre
       expect([r.andererStatus, r.andereSchicht]).toEqual([false, false]);         // la file ne porte pas CETTE réponse → pas « gardée »
-      expect(r.unbekannt).toEqual([false, ["Failed to fetch", "err"]]);           // erreur inconnue : sa phrase d'aujourd'hui
+      expect(r.unbekannt).toEqual([false, [fehlerKlartext("Failed to fetch"), "err"]]);   // erreur inconnue : la phrase que le toast montrait déjà (J2 13.12, Z1 d : par fehlerKlartext)
       expect(r.fileAlle).toEqual(["state:conf2=kollision", "state:notifv2=kollision"]);   // toute la file du tunnel : les réponses, et les cloches des DEUX (lot n°96 : avant, « state:notifv2=netz », la cloche de la 1re seule)
       expect(r.liste).toEqual(BEIDE);                                             // l'écran relit les deux réponses dans le tunnel
       expect(r.serveurImTunnel).toEqual({ "b0:t2:p1": "offen", "b0:t3:p1": "offen" });

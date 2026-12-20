@@ -24,7 +24,8 @@ export function ankunftLesen(hash = "", search = "") {
   const typ = p.get("type") || s.get("type") || "";
   const art = typ === "recovery" ? "recovery" : typ === "invite" ? "invite" : null;
   const code = p.get("error_code") || s.get("error_code") || p.get("error") || s.get("error") || null;
-  return { art, fehler: code ? String(code) : null };
+  const th = art ? (s.get("token_hash") || p.get("token_hash") || null) : null;
+  return th ? { art, fehler: code ? String(code) : null, th: String(th) } : { art, fehler: code ? String(code) : null };
 }
 
 function lager() {
@@ -37,6 +38,18 @@ export function ankunftGemerkt() {
   let alt;
   try { const l = lager(); alt = l ? JSON.parse(l.getItem(ANKUNFT_SCHLUESSEL) || "null") : null; } catch { alt = null; }
   return { art: jetzt.art || (alt && alt.art) || null, fehler: jetzt.fehler || (alt && alt.fehler) || null };
+}
+
+// 18.12.2026 · HOTFIX EINLADUNG (Proprietaire : « quand il clique sur le lien, on lui
+// dit toujours que le lien est abgelaufen »). L'e-mail part par Microsoft (OF-3) ;
+// le scanner de la messagerie ouvre le lien Supabase /verify AVANT la personne et
+// consomme le jeton à usage unique. Le lien porte désormais `?token_hash=…&type=…`
+// vers l'APP : un GET n'use rien. Le jeton n'est échangé (verifyOtp) qu'au clic
+// « Passwort speichern », par la personne. Retenu pour l'onglet comme l'arrivée.
+export function ankunftTokenHash() {
+  const jetzt = typeof window !== "undefined" ? ankunftLesen(window.location.hash, window.location.search) : {};
+  if (jetzt.th) return jetzt.th;
+  try { const l = lager(); const alt = l ? JSON.parse(l.getItem(ANKUNFT_SCHLUESSEL) || "null") : null; return (alt && alt.th) || null; } catch { return null; }
 }
 
 /** Une fois le mot de passe posé (ou l'erreur dite), l'onglet oublie. */

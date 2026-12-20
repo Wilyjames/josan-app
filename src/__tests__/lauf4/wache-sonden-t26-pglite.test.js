@@ -18,7 +18,7 @@
 //  ERFUNDENE DATEN : aucune donnée, le schéma seul.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -48,7 +48,7 @@ const gardeFn = async (db) => (await db.query(
 // gardes 152700 et 152900, posées APRÈS 192700 (train 25). Train 26 (A.t24, km66) : les
 // migrations du dépôt PAS ENCORE posées (les `ausstehend` de manifest-abweichungen.json, dont
 // 209800 gf03 qui réaligne lui-même la sonde) ne sont pas la prod et n'y entrent pas.
-const PROD_VERSIONEN = new Set(JSON.parse(fs.readFileSync("supabase/baseline/manifest-produktion.json", "utf8")).migrationen);
+const PROD_VERSIONEN = new Set(JSON.parse(fs.readFileSync("supabase/baseline/manifest-produktion-vor-c17.json", "utf8")).migrationen);   // C17 : registre du train 26 figé (référence d'avant 17.12)
 // RECALAGE NOMMÉ (hotfix rouges prod, 07.11.2026 ; décision de B, à contester par A) — 20261108209800 (gf03) et
 // 20261108209810 (pj02) réalignent LA SONDE EUX-MÊMES (`dokumente_probe_wachen_angleichen()`) et ont été posés en prod : le manifeste de la prod le porte (commit bfc4d101cb). La prod
 // d'AUJOURD'HUI n'a donc plus l'écart que ① décrit. Ce banc garde ce scénario comme MODÈLE de l'état d'avant (`ohneGf03` :
@@ -125,16 +125,17 @@ describe("train 26 · sondes trg_17_lohndroits sur dokumente_wache_probe", () =>
     expect(p.fehlt).toEqual([]);
     expect(p.zuviel).toEqual([]);
   });
-  // RECALAGE NOMMÉ (M2.chef-serveur-2, wagon m2/zero-flotte-1111, 11.11.2026) — deux migrations NON encore posées
-  // en prod GREFFENT ces deux gardes (pg_get_functiondef + replace, marque) : 20261111429400 (W-04, un appel
-  // kraftstoff_beleg_geldfelder_pruefen dans lohndroits_kraftstoff_konto_garde) et 20261111429430 (W-01, la branche
-  // « Folgemonat » et le mois nommé dans lohndroits_lohnabzug_monat_garde). Le monde NUMÉRIQUE les porte. ④ reste
-  // exact : le corps numérique, ces greffes NOMMÉES défaites mot pour mot (et seulement elles, chacune exactement une
-  // fois), est identique au corps de la prod ; toute autre différence fait toujours tomber ④.
-  // À RETIRER : dans le MÊME train qui pose 20261111429400 ou 20261111429430 en prod (le monde « prod » porte
-  // alors la greffe) — retirer l'entrée de cette migration de GREFFES_AUSSTEHEND ; liste vide → revenir à
-  // « expect(await gardeFn(numerisch)).toEqual(a) » et supprimer ce bloc. Validé par A (…vyt0, 12.11 00:08Z).
-  const GREFFES_AUSSTEHEND = [
+  // RECALAGE NOMMÉ (M2.chef-serveur-2, wagon m2/zero-flotte-1111, 11.11.2026) — deux migrations GREFFENT ces deux
+  // gardes (pg_get_functiondef + replace, marque) : 20261111429400 (W-04, un appel kraftstoff_beleg_geldfelder_pruefen
+  // dans lohndroits_kraftstoff_konto_garde) et 20261111429430 (W-01, la branche « Folgemonat » et le mois nommé dans
+  // lohndroits_lohnabzug_monat_garde). Validé par A (…vyt0, 12.11 00:08Z).
+  // SUITE (manifeste de production relu le 25.11 01:16Z, lecture seule) : 429400 et 429430 sont au registre de la
+  // prod. Les mondes « prod d'aujourd'hui » (prodHeute, prodMit) et le numérique portent donc les greffes ; seul le
+  // modèle d'AVANT gf03 (prodOhne, la prod du 07.11) ne les porte pas. ④ dit désormais : NEU ne touche pas les gardes
+  // (prodMit = prodHeute) ; le numérique = la prod d'aujourd'hui ; et la prod d'aujourd'hui, ces greffes POSÉES
+  // nommées défaites mot pour mot (et seulement elles, chacune exactement une fois), = le modèle d'avant gf03 ;
+  // toute autre différence fait toujours tomber ④.
+  const GREFFES_POSEES = [
     ["lohndroits_kraftstoff_konto_garde", "perform public.kraftstoff_beleg_geldfelder_pruefen(v_alt, v_neu); /* 429400 beleg_geldfelder_fest */\n  ", ""],
     ["lohndroits_lohnabzug_monat_garde", "elsif public.lohnabzug_folgemonat_ok(a, e, v_vor) /* 429430 folgemonat */ then\n      null;   -- P053-1 : Abzug auf Folgemonat buchen\n    elsif ((a ->> 'monat') is distinct from (e ->> 'monat')",
       "elsif ((a ->> 'monat') is distinct from (e ->> 'monat')"],
@@ -143,21 +144,39 @@ describe("train 26 · sondes trg_17_lohndroits sur dokumente_wache_probe", () =>
   ];
   const gardeText = async (db) => (await db.query(
     "select t.tgname, pg_get_functiondef(t.tgfoid) d from pg_trigger t where t.tgrelid = 'public.app_state'::regclass and t.tgname like 'trg_17_lohndroits%' order by 1")).rows;
-  it("④ les gardes lohndroits elles-mêmes sont identiques dans les trois mondes (le numérique : greffes en attente nommées défaites)", async () => {
+  it("④ les gardes lohndroits elles-mêmes : NEU n'y touche pas, numérique = prod d'aujourd'hui, et = la prod d'avant gf03 aux greffes posées nommées près", async () => {
     const a = await gardeFn(prodOhne);
     expect(a.map((r) => r.tgname)).toEqual(ZWEI);
-    expect(await gardeFn(prodMit)).toEqual(a);
-    const prodText = await gardeText(prodOhne);
-    const num = await gardeText(numerisch);
-    expect(num.map((r) => r.tgname)).toEqual(ZWEI);
-    for (const r of num) {
+    const heuteFn = await gardeFn(prodHeute);
+    expect(await gardeFn(prodMit)).toEqual(heuteFn);
+    // RECALAGE NOMMÉ (M3 KV2, 28.11.2026, à valider par le coordinateur) : 20261128400200 (clé kraftstoff:beleg_teilannahme_1128, AUS)
+    // GREFFE la garde L-D3 (pg_get_functiondef + replace, marque) — la Gutschrift du MA reste le rebooking exact d'un Nachreichen, admise
+    // aussi sur le reste ouvert d'une Teilannahme. Tant qu'elle n'est PAS au registre de la prod, le numérique la porte et la prod non :
+    // le numérique, CETTE greffe nommée défaite mot pour mot (exactement une fois), = la prod d'aujourd'hui ; toute autre différence tombe.
+    const AUSSTEHEND = PROD_VERSIONEN.has("20261128400200") ? [] : [["lohndroits_kraftstoff_konto_garde",
+      "if ob is null or nb is null or (coalesce(ob ->> 'status', '') <> 'eingereicht' and not public.kraftstoff_beleg_teil_nachreichen(ob, nb)) then /* 400200 teilannahme */",
+      "if ob is null or nb is null or coalesce(ob ->> 'status', '') <> 'eingereicht' then"]];
+    const heuteT = await gardeText(prodHeute);
+    for (const r of await gardeText(numerisch)) {
       let d = r.d;
-      for (const [fn, neu, alt] of GREFFES_AUSSTEHEND) {
+      for (const [fn, neu, alt] of AUSSTEHEND) {
+        if (!d.includes("FUNCTION public." + fn + "(")) continue;
+        expect(d.split(neu).length - 1, fn + " : greffe en attente présente une fois").toBe(1);
+        d = d.replace(neu, alt);
+      }
+      expect(d, "numérique = prod d'aujourd'hui : " + r.tgname).toBe(heuteT.find((x) => x.tgname === r.tgname).d);
+    }
+    const vorText = await gardeText(prodOhne);
+    const heute = await gardeText(prodMit);
+    expect(heute.map((r) => r.tgname)).toEqual(ZWEI);
+    for (const r of heute) {
+      let d = r.d;
+      for (const [fn, neu, alt] of GREFFES_POSEES) {
         if (!d.includes("FUNCTION public." + fn + "(")) continue;
         expect(d.split(neu).length - 1, fn + " : greffe nommée présente une fois").toBe(1);
         d = d.replace(neu, alt);
       }
-      expect(d, r.tgname).toBe(prodText.find((x) => x.tgname === r.tgname).d);
+      expect(d, r.tgname).toBe(vorText.find((x) => x.tgname === r.tgname).d);
     }
   });
   it("⑤ la migration ne fait QUE rejouer l'alignement, gardé et rejouable", () => {

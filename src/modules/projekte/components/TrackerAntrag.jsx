@@ -27,34 +27,37 @@ const menge = (x) => (x == null || !Number.isFinite(+x) ? "–" : String(Math.ro
  * @param nachtraege les Nachträge (pour retrouver celui de ce formulaire, une fois enregistré)
  */
 export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, losId = "", param = null, nachtraege = null,
-  akteur = null, darf = false, toast = null, onSchliessen = null, onGeaendert = null }) {
+  akteur = null, darf = false, toast = null, onSchliessen = null, onGeaendert = null, onUebernehmen = null, nrVorschau = null, onLos = null }) {   // onLos(id) optionnel : le Los choisi remonte (avertissement du modèle)
+  // M11 (NACHTRAG-MODELL-1203, D10) : `onUebernehmen({ antrag, los, nrKunde, crid })` (optionnel) écrit le Nachtrag à la place
+  // du nachtragErfassen d'ici et rend le Nachtrag ; `nrVorschau(losId, gespeichert)` (optionnel) = le n° NT-<Los>-NNN affiché.
   const projekt = pP && typeof pP === "object" ? pP : {};   // peint à vide sans contrat (banc audit-schirm-rendu)
   const lose = Array.isArray(lP) ? lP.filter((x) => x && x.los) : [];
   const [wahl, setWahl] = useState(losId || (lose[0] && lose[0].los.id) || "");
   const [eingaben, setEingaben] = useState({});
   const [nrKunde, setNrKunde] = useState("");
-  const [crid] = useState(() => "ntantrag-" + uid());          // un geste = un Nachtrag (double clic, file)
+  const [crid, setCrid] = useState(() => "ntantrag-" + uid());          // un geste = un Nachtrag (double clic, file)
   const [gespeichertId, setGespeichertId] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  const losWechseln = (id) => { setWahl(id); setEingaben({}); setGespeichertId(null); };   // D4 : changer de Los vide la saisie
+  const losWechseln = (id) => { setWahl(id); setEingaben({}); setGespeichertId(null); setCrid("ntantrag-" + uid()); /* M10-B3 : un Los = un geste — avant, le Los B reprenait l'identifiant du Los A (« Schon im Register », rien écrit) */ if (typeof onLos === "function") onLos(id); };   // D4 : changer de Los vide la saisie
 
   const eintrag = lose.find((x) => x.los.id === wahl) || lose[0] || null;
   const los = (eintrag && eintrag.los) || {};
   const gespeichert = (Array.isArray(nachtraege) ? nachtraege : []).find((n) => n && n.id === gespeichertId) || null;
   const heute = heuteIso();
   const eingang = eintrag ? ntAntragEingang(eintrag.los, eintrag.losT, param || {}) : { stand: {}, tracker: {} };
-  const a = ntAntrag({ projekt, los, ...eingang, eingaben, nachtrag: gespeichert, nrKunde, heute });
+  const nachtragNr = (nrVorschau && nrVorschau(los.id, gespeichert)) || "";   // M10-C5 D4 : le PDF porte le n° de l'écran (NT-<Los>-NNN sous le modèle)
+  const a = ntAntrag({ projekt, los, ...eingang, eingaben, nachtrag: gespeichert, nrKunde, heute, nachtragNr });
   const melde = (t, art) => { if (toast) toast(t, art); };
 
   const uebernehmen = async () => {
     if (!a.fertig || laeuft) return;
     setLaeuft(true);
     try {
-      const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: `lv:${los.id}`, typ: "budget",
+      const n = onUebernehmen ? await onUebernehmen({ antrag: a, los, nrKunde, crid }) : await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: `lv:${los.id}`, typ: "budget",
         betreff: `${tt("Nachtrags-Antrag")} ${a.kopf.los}`, betrag: a.summen.netto, menge: 0, einheit: "",
         positionen: ntAntragPositionen(a), begruendung: a.hinweis, nrKunde, clientRequestId: crid }, akteur);
       setGespeichertId(n.id);
-      melde(tt(n.schonVorhanden ? "Schon im Register." : "Nachtrag erfasst — er steht unten in der Liste zur Prüfung."));
+      melde(tt(n.schonVorhanden ? "Schon im Register." : onUebernehmen ? "Nachtrag beantragt — er steht im Register (Nachträge)." : "Nachtrag erfasst — er steht unten in der Liste zur Prüfung."));
       if (onGeaendert) onGeaendert(n);
     } catch (e) { melde(String((e && e.message) || e), "err"); }
     setLaeuft(false);
@@ -65,7 +68,7 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
     try {
       const { ntAntragPdf } = await import("../export.js");
       const { erzeugePremiumPdf } = await import("../../../lib/export/pdf.js");
-      await erzeugePremiumPdf(await ntAntragPdf({ projekt, los, ...eingang, eingaben, nachtrag: gespeichert, nrKunde, heute }, { akteur }));
+      await erzeugePremiumPdf(await ntAntragPdf({ projekt, los, ...eingang, eingaben, nachtrag: gespeichert, nrKunde, heute, nachtragNr }, { akteur }));
       if (gespeichert && !gespeichert.antragDatum && onGeaendert) onGeaendert(gespeichert);   // la date vient d'être figée (E11)
     } catch (e) { melde(String((e && e.message) || e), "err"); }
     setLaeuft(false);
@@ -74,7 +77,7 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
   return (
     <section className="sec" data-testid="nt-antrag">
       <div className="sec-h"><span className="sec-t">{tt("Nachtrags-Antrag")}</span>
-        {onSchliessen && <button type="button" className="btn-ghost sm no-print" style={{ minHeight: 44, minWidth: 44 }} data-testid="nt-antrag-zu" onClick={onSchliessen}>✕</button>}
+        {onSchliessen && <button type="button" className="btn-ghost sm no-print" style={{ minHeight: 44, minWidth: 44 }} data-testid="nt-antrag-zu" aria-label={tt("Schließen")} onClick={onSchliessen}>✕</button>}
       </div>
       <div className="sec-b">
         {!eintrag && <div className="hint">{tt("Noch kein LV. Mengenermittlung (xlsx) importieren: ein Blatt je Los.")}</div>}
@@ -88,7 +91,7 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
               <input className="inp" value={nrKunde} data-testid="nt-antrag-nrkunde" onChange={(e) => setNrKunde(e.target.value)} /></label>
           </div>
           <div className="fns" data-testid="nt-antrag-kopf">
-            {tt("Nachtrag-Nr.")} {a.kopf.nachtragNr || "—"} · {tt("Datum")} {a.kopf.datum.split("-").reverse().join(".")}{a.kopf.datumVorlaeufig ? ` (${tt("Entwurf")})` : ""}
+            {tt("Nachtrag-Nr.")} {(nrVorschau && nrVorschau(los.id, gespeichert)) || a.kopf.nachtragNr || "—"} · {tt("Datum")} {a.kopf.datum.split("-").reverse().join(".")}{a.kopf.datumVorlaeufig ? ` (${tt("Entwurf")})` : ""}
             {" · "}{tt("Budget bisher netto")} {euro(a.budget.bisher)} · {tt("Rest")} {euro(a.budget.rest)} ({pct(a.budget.restAnteil)}) · {tt("Budget neu (mit NT) netto")} {euro(a.budget.neu)}
           </div>
           <div style={{ overflowX: "auto" }}>

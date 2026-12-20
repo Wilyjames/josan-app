@@ -19,7 +19,7 @@
 //  ④ Aucun calcul neuf : `verbundenFuer` sert tel quel.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { gemI } from "../../gemeinsam/emojiGemeinsam.jsx";   // M12 lot 5 : ui:emoji_gemeinsam_1205 (AUS : « 🔗 Verbunden » d'hier)
 import { verbundenFuer } from "../../../lib/smart/verbunden.js";
 import VerbundenPanel from "./VerbundenPanel.jsx";
 import { verbundenAlleAn } from "../verbundenSchalter.js";
@@ -52,7 +52,7 @@ export default function VerbundenKnopf({
     <div className="vb-leiste" data-anker="verbunden" data-objekt={objekt.art}>
       <button type="button" className="btn-ghost sm" data-anker="verbunden-oeffnen"
         aria-expanded={offen} title={tt("Was mit diesem Objekt verbunden ist")}
-        onClick={() => setOffen((x) => !x)}>🔗 {tt("Verbunden")}</button>
+        onClick={() => setOffen((x) => !x)}>{gemI("🔗", { vor: true })}{tt("Verbunden")}</button>
       {offen && <OffenerVolet objekt={objekt} welt={welt} profil={profil} onGehZu={onGehZu} />}
     </div>
   );

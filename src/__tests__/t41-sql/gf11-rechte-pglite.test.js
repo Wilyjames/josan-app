@@ -29,6 +29,9 @@ const ohne = (rows, recht) => rows.filter((r) => r.recht !== recht && r.p !== re
 
 beforeAll(async () => {
   db = await weltAufbauen({ ohne: ["20261113433297_t41_gf11_reparatur_freigabe_recht.sql"] });   // A.mig : monde SANS le fichier, posé ensuite par le banc
+  // n°1001 (22.11) : la baseline est l'export prod du 22.11 (+71/−4 vs 03.11) ; 433297 y est posée, ses deux lignes
+  // [administrator|geschaeftsfuehrung, sonder.reparatur_freigeben] font partie des +71. Monde d'AVANT = baseline moins ces deux lignes.
+  await db.query("delete from public.role_permissions where permission = 'sonder.reparatur_freigeben'");
   M.perm0 = await perms();
   M.gf0 = await zeile("sonder.reparatur_freigeben");
   M.darf0 = { chefin: await darf("chefin", "sonder.reparatur_freigeben") };

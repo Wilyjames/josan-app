@@ -37,8 +37,8 @@ const SRC = readFileSync(
 const ZEILEN = SRC.split("\n");
 /** La ligne qui filtre les coupes carburant du Verlauf, retrouvée par son
  *  texte et non par son numéro : le numéro bouge, la règle non. */
-const KRAFTSTOFF_FILTER = ZEILEN.find((z) => z.includes("l.maName") && z.includes("continue"));
-const VORSCHUSS_FILTER = ZEILEN.find((z) => z.includes('a.typ !== "vorschuss"'));
+const KRAFTSTOFF_FILTER = ZEILEN.find((z) => z.includes('lohnVerlaufTrifft(verlaufSicht, l, "maName")') && z.includes("continue"));   // M3.w11b : la fiche du Verlauf ; AUS = gleicherName(l.maName, name), voir TRIFFT
+const VORSCHUSS_FILTER = ZEILEN.find((z) => z.includes('a.typ !== "vorschuss"')); const TRIFFT = readFileSync(`${process.cwd()}/src/modules/lohn/lohnGruppeZeile.js`, "utf8");
 
 describe("LOHNKERN · les deux portes des Abzüge du Verlauf", () => {
   it("le socle du scénario tient : les deux filtres existent dans la même source", () => {
@@ -47,7 +47,7 @@ describe("LOHNKERN · les deux portes des Abzüge du Verlauf", () => {
   });
 
   it("SAIN · la porte du Vorschuss passe par l'autorité des noms", () => {
-    expect(VORSCHUSS_FILTER).toContain("gleicherName(a.name, name)");
+    expect(VORSCHUSS_FILTER).toContain('lohnVerlaufTrifft(verlaufSicht, a, "name")'); expect(TRIFFT).toContain("if (!sicht || !sicht.fiche) return gleicherName(rec && rec[feld], name);");   // M3.w11b : même autorité, par la fiche
   });
 
   it("SAIN · l'autorité tient la promesse du n°345 sur ces trois graphies", () => {
@@ -59,7 +59,7 @@ describe("LOHNKERN · les deux portes des Abzüge du Verlauf", () => {
   // RÉPARÉ le 02.09.2026 — la seconde porte du même memo comparait des
   // chaînes nues ; elle appelle désormais la même autorité que sa voisine.
   it("la porte du Kraftstoff pose la même question que celle du Vorschuss", () => {
-    expect(KRAFTSTOFF_FILTER).toContain("gleicherName");
+    expect(KRAFTSTOFF_FILTER).toContain("lohnVerlaufTrifft");   // M3.w11b : la même porte que le Vorschuss (gleicherName sous AUS)
     expect(KRAFTSTOFF_FILTER).not.toContain("!== name");
   });
 

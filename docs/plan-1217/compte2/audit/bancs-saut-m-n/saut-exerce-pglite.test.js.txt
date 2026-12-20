@@ -1,0 +1,192 @@
+// C2-SAUT-EXERCE (C2, lot I118, 19.12.2026) — banc JETABLE (copie dans un arbre n d'essai seulement). PGlite seulement.
+// Arbre = pose n. Monde m = chaîne complète SANS les 16 du saut (cf. I114). Trois scénarios (EXERCE_SZENARIO) :
+//  A : monde m peuplé de cas limites (zwilling_auftraege : NULL, heures de bascule Berlin 2026-03-29 / 2026-10-25, umlauts ;
+//      zwilling_ablauf_stufe / zwilling_ablauf_deckel des 9 Abläufe de 600000), aller 16 → lignes « rueckgaengig_laeuft »
+//      posées comme le fait zwilling_auftrag_rueckgaengig_reservieren → inverse 16 → re-aller 16 ; md5 par table à chaque étape.
+//      EXERCE_SCHALTER=an : clé vernetzung:auto_max_1217 AN pendant tout le saut (le déclencheur de 202000 agit).
+//      EXERCE_INVERSE_581000=<fichier> : remplace l'inverse de 581000 par ce fichier (patch besoins/saut-m-n/01).
+//  V : verrous et durée de l'ALTER de 581000 (et de son inverse) sur 10k / 100k lignes, forme du dépôt et forme NOT VALID + VALIDATE.
+import fs from "node:fs";
+import { it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen } from "../m2-s-droits/_welt.js";
+
+const SAUT = fs.readFileSync(process.env.SAUT_LISTE, "utf8").split("\n").filter(Boolean);
+const SZ = process.env.EXERCE_SZENARIO || "A";
+const F581 = "20261218581000_vernetzung_rueckgaengig_reservieren.sql";
+let W;
+const q = async (s, p) => (await W.query(s, p)).rows;
+const mig = (f) => fs.readFileSync(`supabase/migrations/${f}`, "utf8");
+const inv = (f) => (f === F581 && process.env.EXERCE_INVERSE_581000)
+  ? fs.readFileSync(process.env.EXERCE_INVERSE_581000, "utf8")
+  : fs.readFileSync(`supabase/rollback/${f.replace(/\.sql$/, "")}_inverse.sql`, "utf8");
+async function zeilen() {
+  const o = {};
+  for (const r of await q(`select relname from pg_class where relnamespace='public'::regnamespace and relkind='r' order by 1`))
+    o[r.relname] = (await q(`select count(*)::int || ':' || coalesce(md5(string_agg(t::text, E'\\n' order by t::text)), '') n from public."${r.relname}" t`))[0].n;
+  return o;
+}
+// même empreinte, sans les colonnes dont le défaut est now() (horodatage de pose : change à chaque passage, par construction)
+async function zeilenOhneJetzt() {
+  const o = {};
+  for (const r of await q(`select c.relname, coalesce(array_agg(a.attname::text) filter (where pg_get_expr(d.adbin, d.adrelid) ~* 'now\\(\\)|current_timestamp'), '{}') jetzt
+      from pg_class c left join pg_attribute a on a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
+      left join pg_attrdef d on d.adrelid = a.attrelid and d.adnum = a.attnum
+      where c.relnamespace='public'::regnamespace and c.relkind='r' group by 1 order by 1`))
+    o[r.relname] = (await q(`select count(*)::int || ':' || coalesce(md5(string_agg((to_jsonb(t) - $1::text[])::text, E'\\n' order by (to_jsonb(t) - $1::text[])::text)), '') n from public."${r.relname}" t`, [r.jetzt]))[0].n;
+  return o;
+}
+const zdiff = (a, b) => Object.keys({ ...a, ...b }).filter((t) => a[t] !== b[t]).sort().map((t) => `${t}: ${a[t] ?? "—"} → ${b[t] ?? "—"}`);
+const NEUN = ["D2.bautagebuch.freigabe", "D2.dokumentation.erstellenSenden", "D2.ln.nachtragAbrechnen", "D2.projektierung.pflege",
+  "D2.projektierung.planErneuern", "D2.projektierung.planLesen", "D2.projektierung.pruefung", "D2.projektierung.tafelAufgaben",
+  "projekte.ablauf.nachtragKreislauf"];
+// ordres : [schluessel, status, stufe, geste, grund, ausgefuehrt_am, einspruch_bis, erstellt_von(null|1), ergebnis]
+const AUFTRAEGE = [
+  ["c2:a1", "ausgefuehrt", 2, "pj.bautagebuch.freigeben", "Übergabe Größe – Prüfung ÄÖÜäöüß", "2026-03-29 00:59:59.999999+00", null, null, '{"ok":true,"text":"Straße"}'],
+  ["c2:a2", "ausgefuehrt", 3, "ln.nachtrag", null, "2026-03-29 01:00:00+00", "2026-03-29 01:30:00+00", 1, null],
+  ["c2:a3", "ausgefuehrt", 4, "pj.dokumentation.senden", "Rücknahme läuft", "2026-10-25 00:30:00+00", null, null, null],
+  ["c2:a4", "ausgefuehrt", 2, "pj.plan.erneuern", "", "2026-10-25 01:30:00+00", null, 1, '{}'],
+  ["c2:a5", "ausgefuehrt", 2, "pj.pflege", "bleibt ausgeführt", "2026-10-25 01:00:00+00", null, null, null],
+  ["c2:a6", "ausgefuehrt", 3, "pj.pruefung", null, null, null, null, null],
+  ["c2:a7", "rueckgaengig", 2, "pj.tafel", "schon zurück – Ü", "2026-03-29 02:00:00+00", null, null, null],
+  ["c2:a8", "fehler", 2, "pj.tafel", "Fehler ä", "2026-10-25 02:00:00+00", null, null, null],
+  ["c2:a9", "einspruch_frist", 3, "pj.kreislauf", null, null, "2026-10-25 01:59:59+00", null, null],
+];
+const LAEUFT = ["c2:a1", "c2:a2", "c2:a3", "c2:a4"];   // posés « rueckgaengig_laeuft » après l'aller (a5, a6 restent ausgefuehrt)
+
+// EXERCE_PG_TZ=Europe/Berlin : fuseau de SESSION posé dans PGlite (TZ=Europe/Berlin du processus n'y arrive que comme Etc/GMT-1, sans heure d'été)
+beforeAll(async () => { W = await weltAufbauen({ ohne: SAUT }); if (process.env.EXERCE_PG_TZ) await W.exec(`set timezone to '${process.env.EXERCE_PG_TZ}'`); }, 1800000);
+afterAll(async () => { if (W) await W.close(); });
+
+async function schalter(an) {
+  if (!an) return;
+  const r = await q(`select 1 from public.app_config where key = 'read_from'`);
+  if (r.length) await W.exec(`update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"vernetzung:auto_max_1217":"an"}'::jsonb where key = 'read_from'`);
+  else await W.exec(`insert into public.app_config (key, value) values ('read_from', '{"vernetzung:auto_max_1217":"an"}'::jsonb)`);
+}
+async function weltPeuplieren() {
+  const u = (await q(`select id from auth.users order by id limit 1`))[0].id;
+  for (const a of AUFTRAEGE)
+    await W.query(`insert into public.zwilling_auftraege (schluessel, status, stufe, geste, grund, ausgefuehrt_am, einspruch_bis, erstellt_von, ergebnis,
+        erstellt_am, ablauf, schritt) values ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb, '2026-03-29 00:30:00+00', null, null)`,
+      [a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7] ? u : null, a[8]]);
+  // 600000 : les 9 Abläufe — niveaux au-dessus / au-dessous du plafond, NULL, bascules Berlin, umlauts ; un deckel absent
+  const kette = (await q(`select ablauf_id, paie from public.zwilling_ablauf_kette where ablauf_id = any($1)`, [NEUN]));
+  const stufen = [
+    [NEUN[0], 4, "eigen", u, "2026-03-29 01:30:00+00", "Größe – Übergabe ÄÖÜß"],
+    [NEUN[1], 3, "kette", null, "2026-10-25 00:30:00+00", null],
+    [NEUN[2], 5, "eigen", null, "2026-10-25 01:30:00+00", "Nachtrag läuft – Prüfung"],
+    [NEUN[3], 1, "eigen", u, "2026-03-29 00:59:59.999999+00", "unter dem Deckel"],
+    [NEUN[4], 2, "kette", null, "2026-10-25 01:00:00+00", ""],
+    // NEUN[5..8] : aucune ligne (vorher = null)
+  ];
+  for (const s of stufen) await W.query(`insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle, gesetzt_von, gesetzt_am, grund)
+      values ($1,$2,$3,$4,$5,$6) on conflict (ablauf_id) do update set stufe = excluded.stufe, quelle = excluded.quelle,
+      gesetzt_von = excluded.gesetzt_von, gesetzt_am = excluded.gesetzt_am, grund = excluded.grund`, s);
+  await W.query(`delete from public.zwilling_ablauf_deckel where ablauf_id = $1`, [NEUN[6]]);   // deckel absent avant 600000
+  await W.query(`update public.zwilling_ablauf_deckel set domaene = null where ablauf_id = $1`, [NEUN[7]]);   // domaene NULL
+  return { kette, stufen: stufen.length };
+}
+const etat = async () => ({
+  auftraege: await q(`select schluessel, status, ausgefuehrt_am::text, rueckgaengig_am::text, grund from public.zwilling_auftraege where schluessel like 'c2:%' order by 1`),
+  stufe: await q(`select ablauf_id, stufe, quelle, gesetzt_von is null ohne_von, gesetzt_am::text, grund from public.zwilling_ablauf_stufe where ablauf_id = any($1) order by 1`, [NEUN]),
+  deckel: await q(`select ablauf_id, deckel, domaene from public.zwilling_ablauf_deckel where ablauf_id = any($1) order by 1`, [NEUN]),
+});
+
+if (SZ === "A") it("A : m peuplé → aller → laeuft → inverse → re-aller", async () => {
+  const out = { tz: (await q("show timezone"))[0].TimeZone, schalter: process.env.EXERCE_SCHALTER || "aus",
+    inverse_581000: process.env.EXERCE_INVERSE_581000 || "dépôt" };
+  await schalter(process.env.EXERCE_SCHALTER === "an");
+  out.peuplement = await weltPeuplieren();
+  const zm = await zeilen(); out.etat_m = await etat();
+  out.ms_aller = {};
+  for (const f of SAUT) { const t0 = performance.now(); await W.exec(mig(f)); out.ms_aller[f] = Math.round(performance.now() - t0); }
+  const zn = await zeilen(); const jn = await zeilenOhneJetzt(); out.zeilen_aller = zdiff(zm, zn); out.etat_n = await etat();
+  // comme zwilling_auftrag_rueckgaengig_reservieren → vernetzung_auftrag_schritt(…, 'rueckgaengig_laeuft', null, null) : seul status change
+  await W.query(`update public.zwilling_auftraege set status = 'rueckgaengig_laeuft' where schluessel = any($1) and status = 'ausgefuehrt'`, [LAEUFT]);
+  const zl = await zeilen(); const jl = await zeilenOhneJetzt(); out.zeilen_laeuft = zdiff(zn, zl); out.etat_laeuft = await etat();
+  for (const f of SAUT.slice().reverse()) await W.exec(inv(f));
+  const z0 = await zeilen(); out.zeilen_inverse_gegen_m = zdiff(zm, z0); out.etat_inverse = await etat();
+  out.zeilen_inverse_gegen_laeuft = zdiff(zl, z0);
+  for (const f of SAUT) await W.exec(mig(f));
+  const z2 = await zeilen(); const j2 = await zeilenOhneJetzt(); out.ohne_now_realler_gegen_laeuft = zdiff(jl, j2); out.ohne_now_realler_gegen_n = zdiff(jn, j2);
+  out.zeilen_realler_gegen_laeuft = zdiff(zl, z2); out.zeilen_realler_gegen_n = zdiff(zn, z2);
+  out.etat_realler = await etat();
+  // aller → inverse → aller une 2e fois (sans laeuft) : stable ?
+  for (const f of SAUT.slice().reverse()) await W.exec(inv(f));
+  const z3 = await zeilen(); out.zeilen_inverse2_gegen_inverse1 = zdiff(z0, z3);
+  for (const f of SAUT) await W.exec(mig(f));
+  out.zeilen_realler2_gegen_realler1 = zdiff(z2, await zeilen()); out.ohne_now_realler2_gegen_realler1 = zdiff(j2, await zeilenOhneJetzt());
+  out.ohne_now_jetzt_spalten_betroffen = (await q(`select c.relname || '.' || a.attname k from pg_attribute a join pg_class c on c.oid = a.attrelid
+      join pg_attrdef d on d.adrelid = a.attrelid and d.adnum = a.attnum where c.relname in ('tabellen_klassen', 'zwilling_projekte_deckel_vorher')
+      and pg_get_expr(d.adbin, d.adrelid) ~* 'now|current_timestamp' order by 1`)).map((x) => x.k);
+  fs.writeFileSync(process.env.ESSAI_OUT, JSON.stringify(out, null, 1));
+  expect(SAUT).toHaveLength(16);
+}, 1800000);
+
+if (SZ === "V") it("V : verrous et durée, ALTER de 581000 sur 10k / 100k lignes", async () => {
+  const out = { tz: (await q("show timezone"))[0].TimeZone, mesures: [] };
+  for (const f of SAUT) await W.exec(mig(f));   // monde n
+  const fois = async (sql) => { const t0 = performance.now(); await W.exec(sql); return Math.round(performance.now() - t0); };
+  const AUS = `alter table public.zwilling_auftraege drop constraint if exists zwilling_auftraege_status_check;`;
+  const N_LISTE = `('vorschlag', 'wartet_ja', 'einspruch_frist', 'faellig', 'ausgefuehrt', 'fehler', 'abgelehnt', 'einspruch', 'rueckgaengig', 'verworfen', 'rueckgaengig_laeuft')`;
+  const M_LISTE = `('vorschlag', 'wartet_ja', 'einspruch_frist', 'faellig', 'ausgefuehrt', 'fehler', 'abgelehnt', 'einspruch', 'rueckgaengig', 'verworfen')`;
+  let deja = 0;
+  for (const n of [10000, 100000]) {
+    await W.exec(`insert into public.zwilling_auftraege (schluessel, geste, stufe, status, grund, ausgefuehrt_am)
+      select 'v:' || g, 'pj.geste', 2 + g % 3, (array['ausgefuehrt','fehler','rueckgaengig','vorschlag'])[1 + g % 4], 'Prüfung ' || g, now()
+      from generate_series(${deja + 1}, ${n}) g`);
+    deja = n;
+    const zahl = (await q(`select count(*)::int n from public.zwilling_auftraege`))[0].n;
+    const r = { lignes: zahl };
+    const rep = async (fn) => { const t = []; for (let i = 0; i < 3; i++) t.push(await fn()); return t.sort((a, b) => a - b)[1]; };   // médiane de 3
+    r.ms_alter_depot = await rep(() => fois(AUS + `alter table public.zwilling_auftraege add constraint zwilling_auftraege_status_check check (status in ${N_LISTE});`));
+    r.ms_add_not_valid = await rep(() => fois(AUS + `alter table public.zwilling_auftraege add constraint zwilling_auftraege_status_check check (status in ${N_LISTE}) not valid;`));
+    r.ms_validate = await rep(async () => { await W.exec(AUS + `alter table public.zwilling_auftraege add constraint zwilling_auftraege_status_check check (status in ${N_LISTE}) not valid;`);
+      return fois(`alter table public.zwilling_auftraege validate constraint zwilling_auftraege_status_check;`); });
+    // inverse (10 % des lignes « laeuft » ; remises à chaque essai)
+    r.ms_inverse_depot = await rep(async () => {
+      await W.exec(AUS + `alter table public.zwilling_auftraege add constraint zwilling_auftraege_status_check check (status in ${N_LISTE});
+        update public.zwilling_auftraege set status = 'rueckgaengig_laeuft' where schluessel like 'v:%' and substr(schluessel, 3)::int % 10 = 0;`);
+      return fois(`update public.zwilling_auftraege set status = 'ausgefuehrt' where status = 'rueckgaengig_laeuft';` + AUS
+        + `alter table public.zwilling_auftraege add constraint zwilling_auftraege_status_check check (status in ${M_LISTE});`);
+    });
+    r.laeuft_par_essai = Math.floor(n / 10);
+    // verrou réellement pris (pg_locks dans la transaction)
+    r.verrou_add = (await W.transaction(async (tx) => {
+      await tx.exec(AUS + `alter table public.zwilling_auftraege add constraint zwilling_auftraege_status_check check (status in ${N_LISTE}) not valid;`);
+      return (await tx.query(`select mode from pg_locks where relation = 'public.zwilling_auftraege'::regclass order by 1`)).rows.map((x) => x.mode);
+    }));
+    r.verrou_validate = (await W.transaction(async (tx) => {
+      await tx.exec(`alter table public.zwilling_auftraege validate constraint zwilling_auftraege_status_check;`);
+      return (await tx.query(`select mode from pg_locks where relation = 'public.zwilling_auftraege'::regclass order by 1`)).rows.map((x) => x.mode);
+    }));
+    out.mesures.push(r);
+  }
+  // remettre la forme du dépôt et vérifier la contrainte finale = celle de 581000
+  await W.exec(AUS + `alter table public.zwilling_auftraege add constraint zwilling_auftraege_status_check check (status in ${N_LISTE});`);
+  out.contrainte_finale = (await q(`select convalidated from pg_constraint where conname = 'zwilling_auftraege_status_check'`))[0];
+  fs.writeFileSync(process.env.ESSAI_OUT, JSON.stringify(out, null, 1));
+}, 1800000);
+
+// P2 : preuve du besoin saut-m-n/02 — 581000 avec NOT VALID (fichier EXERCE_P2_581000) + 581001 VALIDATE (EXERCE_P2_581001) dans le saut,
+// sur m peuplé ; la contrainte finale = celle de n (même définition, validée) ; inverse complet puis re-aller du dépôt = même contrainte.
+if (SZ === "P2") it("P2 : 581000 NOT VALID + 581001 VALIDATE", async () => {
+  const out = { tz: (await q("show timezone"))[0].TimeZone };
+  await weltPeuplieren();
+  const k = async () => (await q(`select pg_get_constraintdef(oid) d, convalidated v from pg_constraint where conname = 'zwilling_auftraege_status_check'`))[0];
+  for (const f of SAUT) {
+    if (f === F581) {
+      await W.exec(fs.readFileSync(process.env.EXERCE_P2_581000, "utf8")); out.nach_581000 = await k();
+      await W.exec(fs.readFileSync(process.env.EXERCE_P2_581001, "utf8")); out.nach_581001 = await k();
+    } else await W.exec(mig(f));
+  }
+  const zp = await zeilen();
+  for (const f of SAUT.slice().reverse()) { await W.exec(inv(f)); if (f === F581) await W.exec(fs.readFileSync(process.env.EXERCE_P2_581001_INV, "utf8")); }
+  out.nach_inverse = await k();
+  for (const f of SAUT) await W.exec(mig(f));
+  out.depot_n = await k();
+  out.zeilen_patch_gegen_depot = zdiff(zp, await zeilen());
+  fs.writeFileSync(process.env.ESSAI_OUT, JSON.stringify(out, null, 1));
+  expect(out.nach_581001).toEqual(out.depot_n);
+  expect(out.nach_581000.v).toBe(false);
+}, 1800000);

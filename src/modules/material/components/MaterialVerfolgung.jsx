@@ -8,10 +8,10 @@
 //    · Artikel     — grille QR, Ausgeben / Zurücknehmen, étiquettes.
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
-import { tt } from "../../../i18n.js"; import { uebergabeWort } from "../ausgabeArtWort.js";   // HOTFIX ausgabe-art (Inhaber 13.11.) : Persönlich / Abgelegt + Ort im Verlauf
-import { frage } from "../../../lib/frage.js";
+import { tt } from "../../../i18n.js"; import MaterialZwillingPanel from "../../zwillingRegler/verhalten/MaterialZwilling.jsx"; /* Z1 F5b (13.12) : Rückgaben am Baustellenende, clé zwilling:modul_verhalten_1213 (AUS : rien) */ import { uebergabeWort } from "../ausgabeArtWort.js"; import { keinFalscherNullAn } from "../../../lib/keinFalscherNull.js"; import NichtGelesenZustand from "../../../components/NichtGelesenZustand.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // HOTFIX ausgabe-art (Inhaber 13.11.) : Persönlich / Abgelegt + Ort im Verlauf
+import { frage } from "../../../lib/frage.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 // 04.09.2026, R7 — la matrice d'écriture, lue par l'écran (comme
 // UnterkunftHaeuser.jsx depuis la ronde 13) : le démenti d'une décision de
 // Rückgabe appartient au domaine `material`, pas à qui a le menu.
@@ -20,7 +20,7 @@ import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum, berlinZeit, berlinTag } from "../../../lib/dates.js"; import { abschlussRepository } from "../../abschluss/repository.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
-import { getFile, prepFile, saveFile } from "../../../lib/files.js";
+import { getFile, prepFile, saveFile } from "../../../lib/files.js"; import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";   // 18.11 lenteur : pièce AFFICHÉE au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
@@ -75,7 +75,7 @@ function PruefFoto({ fileId, name, onLoaded, onOpen }) {
   const [fehler, setFehler] = useState(false);
   useEffect(() => { let aktiv = true;
     if (!fileId) return undefined;
-    getFile(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
+    dateiFuerAnsicht(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
       .catch(() => { if (aktiv) setDatei(null); });
     return () => { aktiv = false; }; }, [fileId]);
   useEffect(() => { if (datei === null || fehler) onLoaded && onLoaded(); }, [datei, fehler, onLoaded]);
@@ -98,7 +98,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // encore : App.jsx ouvre déjà cet écran aux seuls MATERIAL_SCHREIBT.
   drole = "material", startTab = "uebersicht", eingebettet = false }) {   /* 03.11.2026 : eingebettet = im Reiter « QR-Verfolgung » des Moduls Material — dort trägt der Material-Kopf, hier keiner */
   const darfIchSchreiben = darfSchreiben("material", drole, schreibRechteAktuell());   /* 11-K1 : la surcharge Stammdaten, comme darfStorno */ const transferGrau = transferGrauAn(), transferAus = !darfIchSchreiben, transferZeigen = darfIchSchreiben || transferGrau;   /* MT-08 (R33) : sous la clé, « ⇄ Transferieren » se grise et dit pourquoi au lieu de disparaître ; AUS = l'écran d'aujourd'hui */ const bsDeep = bsQrTokenAusText(openIdRoh), openId = bsDeep ? null : openIdRoh; useEffect(() => { if (!bsDeep) return; queueMicrotask(() => { toast && toast(tt(baustellenQrAn() ? "Baustellen-QR-Code — die Ausgabe je Baustelle bucht der Mitarbeiter unter „Mein Material“" : BS_QR_AUS), "warn"); onOpenConsumed && onOpenConsumed(); }); }, [bsDeep]); // eslint-disable-line react-hooks/exhaustive-deps -- Meldung 11 : un QR de Baustelle n'est pas un article
-  const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
+  const inventar = useMemo(() => mat.inventar || [], [mat.inventar]); const lfMat = useLeseFehler(MATERIAL_KEY), mqFehler = !!mat.fehler || (!!lfMat && !inventar.length), mqLeer = keinFalscherNullAn() && (mat.gelesen === false || mqFehler);   // N4 (13.12, fix:kein_falscher_null_1213) : inventaire non lu ou en cours = aucun chiffre, l'écran le dit
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
   // ============================================================
@@ -252,15 +252,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <ZahlFeld className="inp w-menge" min="1" max={transfer.max}
             value={transfer.menge} onChange={(e) => setTransfer({ ...transfer, menge: e.target.value })} /></label>
         <label className="lbl">{tt("Empfänger")}
-        <select className="inp w-kurz" value={transfer.empfaenger}
+        <JosanWahl className="inp w-kurz" value={transfer.empfaenger}
           onChange={(e) => setTransfer({ ...transfer, empfaenger: e.target.value })}>
           <option value="">{tt("— Empfänger (Pflicht) —")}</option>
-          {geplant.length > 0 && <optgroup label={tt("Auf der Ziel-Baustelle eingeplant")}>
-            {geplant.map((n) => <option key={n} value={n}>✓ {n}</option>)}</optgroup>}
-          <optgroup label={tt("Andere (Grund Pflicht)")}>
+          {geplant.length > 0 && <><option value="__gruppe_geplant" disabled>{tt("Auf der Ziel-Baustelle eingeplant")}</option>
+            {geplant.map((n) => <option key={n} value={n}>✓ {n}</option>)}</>}
+          <option value="__gruppe_andere" disabled>{tt("Andere (Grund Pflicht)")}</option>
             {mitarbeiter.filter((m) => !geplant.some((n) => normName(n) === normName(m.name)))
-              .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}</optgroup>
-        </select></label>
+              .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
+        </JosanWahl></label>
         <label className="lbl">{tt("Zustand")}
         <JosanWahl className="inp w-kurz" value={transfer.zustand}
           onChange={(e) => setTransfer({ ...transfer, zustand: e.target.value })}>
@@ -833,8 +833,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     ["artikel", "📦 " + tt("Artikel")],
   ];
 
+  const modell = !eingebettet && enteteVueAn("matverfolgung");   // n°1058-a : AN (écran autonome) → ni scène ni ModulBereiche ; la bande porte les 3 Bereiche. Eingebettet : Material porte la bande, rien n'est annoncé.
+  useModulBandMelden("matverfolgung", modell ? { bereiche: MATQR_BEREICHE, aktiv: bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick"), onWahl: setTab, zahlReiter: { pruefen: [{ seg: "pruefung", n: offenePruefungen.length }, { seg: "vorschlaege", n: vorschlaege.length }], ueberblick: [{ seg: "uebersicht", n: kz.ueberfaellig || 0 }] } } : null);
   return (
-    <div data-anker="matverfolgung" className="ln-mgmt mat-verf" data-qr-zentrale={eingebettet ? undefined : "ja"} data-qr-gruppe={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")}><VerlustMelden weeks={weeks} toast={toast} /> {!eingebettet && <><ModulKopf anker="material-qr" ueber={tt("Material-QR")} titel="QR-Zentrale" satz={`${kz.artikelDraussen || 0} ${tt("Artikelarten draußen")} · ${mengeWortVon(kz)} · ${kz.baustellenMitMaterial || 0} ${tt("Baustellen")}${kz.ueberfaellig ? ` · ${kz.ueberfaellig} ${tt("überfällig")}` : ""}`} kennzahl={mengeRingVon(kz)} aktionen={[offenePruefungen.length > 0 && { text: `${offenePruefungen.length} ${tt(offenePruefungen.length === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setTab("pruefung"), anker: "material-qr.kopf-pruefung" }, vorschlaege.length > 0 && { text: `🤖 ${vorschlaege.length} ${vorschlagZahlWort(vorschlaege.length)}`, onClick: () => setTab("vorschlaege"), art: "ghost", anker: "material-qr.kopf-vorschlaege" }]} /><ModulBereiche anker="material-qr" bereiche={MATQR_BEREICHE} aktiv={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")} onWahl={setTab} reiterLabel={MATQR_REITER_LABEL} zahlen={{ pruefen: offenePruefungen.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }} /* G4 (P100) : la somme des n, et le clic ouvre le premier seg qui a n > 0 — « prüfen » additionne deux onglets. Sous la clé AUS, `zahlReiter` n'est pas lue. */ zahlReiter={{ pruefen: [{ seg: "pruefung", n: offenePruefungen.length }, { seg: "vorschlaege", n: vorschlaege.length }], ueberblick: [{ seg: "uebersicht", n: kz.ueberfaellig || 0 }] }} /></>}
+    <div data-anker="matverfolgung" className="ln-mgmt mat-verf" data-qr-zentrale={eingebettet ? undefined : "ja"} data-qr-gruppe={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")}>{!eingebettet && <MaterialZwillingPanel mat={mat} weeks={weeks} nurRueckgaben />}<VerlustMelden weeks={weeks} toast={toast} /> {!eingebettet && !modell && <><ModulKopf anker="material-qr" ueber={tt("Material-QR")} titel="QR-Zentrale" satz={`${kz.artikelDraussen || 0} ${tt("Artikelarten draußen")} · ${mengeWortVon(kz)} · ${kz.baustellenMitMaterial || 0} ${tt("Baustellen")}${kz.ueberfaellig ? ` · ${kz.ueberfaellig} ${tt("überfällig")}` : ""}`} kennzahl={mengeRingVon(kz)} aktionen={[offenePruefungen.length > 0 && { text: `${offenePruefungen.length} ${tt(offenePruefungen.length === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setTab("pruefung"), anker: "material-qr.kopf-pruefung" }, vorschlaege.length > 0 && { text: `🤖 ${vorschlaege.length} ${vorschlagZahlWort(vorschlaege.length)}`, onClick: () => setTab("vorschlaege"), art: "ghost", anker: "material-qr.kopf-vorschlaege" }]} {...(mqLeer ? { satz: tt(mqFehler ? "Inventar nicht gelesen" : "Wird geladen …"), kennzahl: { wert: "—", label: "draußen" } } : {})} /><ModulBereiche anker="material-qr" bereiche={MATQR_BEREICHE} aktiv={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")} onWahl={setTab} reiterLabel={MATQR_REITER_LABEL} zahlen={{ pruefen: offenePruefungen.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }} /* G4 (P100) : la somme des n, et le clic ouvre le premier seg qui a n > 0 — « prüfen » additionne deux onglets. Sous la clé AUS, `zahlReiter` n'est pas lue. */ zahlReiter={{ pruefen: [{ seg: "pruefung", n: offenePruefungen.length }, { seg: "vorschlaege", n: vorschlaege.length }], ueberblick: [{ seg: "uebersicht", n: kz.ueberfaellig || 0 }] }} /></>}{mqLeer ? <NichtGelesenZustand fehler={mqFehler} ikone="📦" anker="material-qr.nicht-gelesen" titel={tt("Material-Inventar nicht gelesen")} grund={tt("Die Daten konnten nicht gelesen werden — was draußen, offen oder überfällig ist, wird darum nicht gezählt.")} ladeGrund={tt("Inventar, Ausgaben und Rückgaben werden gelesen.")} onErneut={eingebettet ? null : mat.refresh} /> : <>
       {/* AUD-D09-302 (04.11.2026) : plus de retours que de sorties sur un couple article/Baustelle — une anomalie à corriger, jamais un zéro silencieux (même ligne : le fichier est cité par numéro) */}{(kz.ohneAusgabe || []).length > 0 && <div className="hint rot" role="alert" data-anker="material-rueckgabe-ohne-ausgabe">⚠ <b>{tt("Rückgabe ohne Ausgabe")}</b>: {kz.ohneAusgabe.map((x) => `${x.name} · ${x.baustelle}: ${String(x.menge).replace(".", ",")} ${tt("Stück")}`).join(" · ")} — {tt("mehr zurückgebucht als ausgegeben; bitte die Buchungen prüfen.")}</div>}{(kz.verbrauchOhneAusgabe || []).length > 0 && <div className="hint" data-anker="material-verbrauch-ohne-ausgabe">ⓘ <b>{tt("Verbrauch ohne Ausgabe")}</b>: {kz.verbrauchOhneAusgabe.map((x) => `${x.name} · ${x.baustelle}: ${String(x.menge).replace(".", ",")} ${tt("Stück")}`).join(" · ")}</div>}<div className="plan-toolbar no-print" style={{ flexWrap: "wrap", gap: 8 }}>
         <button className="btn-prim" data-anker="material-qr-scannen" onClick={() => setScan(true)}>📷 {tt("Scannen")}</button>
         <div className="seg2 wrap">{TABS.map(([k, l]) => (
@@ -970,15 +972,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               {baustellen.filter((b) => normName(b) !== normName(z.baustelle))
                                 .map((b) => <option key={b} value={b} />)}</datalist>
                             <label className="lbl">{tt("Empfänger")}
-                            <select className="inp sm w-kurz" value={a.empfaenger || ""}
+                            <JosanWahl className="inp sm w-kurz" value={a.empfaenger || ""}
                               onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, empfaenger: e.target.value } }))}>
                               <option value="">{tt("— Empfänger (Pflicht) —")}</option>
-                              {geplantDort.length > 0 && <optgroup label={tt("Auf der Ziel-Baustelle eingeplant")}>
-                                {geplantDort.map((n) => <option key={n} value={n}>✓ {n}</option>)}</optgroup>}
-                              <optgroup label={tt("Andere (Grund Pflicht)")}>
+                              {geplantDort.length > 0 && <><option value="__gruppe_geplant" disabled>{tt("Auf der Ziel-Baustelle eingeplant")}</option>
+                                {geplantDort.map((n) => <option key={n} value={n}>✓ {n}</option>)}</>}
+                              <option value="__gruppe_andere" disabled>{tt("Andere (Grund Pflicht)")}</option>
                                 {mitarbeiter.filter((m) => !geplantDort.some((n) => normName(n) === normName(m.name)))
-                                  .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}</optgroup>
-                            </select></label>
+                                  .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
+                            </JosanWahl></label>
                             {a.empfaenger && !istDortGeplant && (
                               <label className="lbl">{tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
                                 <input className="inp sm w-text"
@@ -1034,7 +1036,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           <b className="kf-item-t">📦 {o.name}</b>
                           <span className="grow" />
                           <span className="kf-chip blau">🚧 {o.baustelle}</span>
-                          {o.ueberfaellig && <span className="kf-chip rot" title={tt(ueberfaelligGrundLabel(o.grund))}>⏰ {tt("überfällig")}</span>}
+                          {o.ueberfaellig && <Hinweis className="kf-chip rot" title={tt(ueberfaelligGrundLabel(o.grund))}>⏰ {tt("überfällig")}</Hinweis>}
                           {(o.inPruefung || 0) > 0 && <span className="kf-chip orange">⏳ {o.inPruefung} {tt("in Prüfung")}</span>}
                           {/* 05.09.2026, S33 — « rien ne se rend tout seul ». Le
                               porteur a quitté la maison ; le matériel, lui, est
@@ -1049,8 +1051,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               qui nettoie les deux côtés et refuse de lire une
                               marque annulée depuis (storniert / fehlgeschlagen). */}
                           {empfaengerEntferntAuf(bewegungen, { artikelId: o.artikelId, baustelle: o.baustelle })
-                            && <span className="kf-chip rot" title={tt("Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.")}>
-                              🚪 {tt("Empfänger entfernt")}</span>}
+                            && <Hinweis className="kf-chip rot" title={tt("Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.")}>
+                              🚪 {tt("Empfänger entfernt")}</Hinweis>}
                           {/* 05.09.2026, S77 — LE CHANTIER A DISPARU, LE MATÉRIEL
                               EST RESTÉ. Même famille que la marque du S33 juste
                               au-dessus : rien n'a été rebooké, la position attend
@@ -1109,8 +1111,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           {traegerMitMa.map((t) => (t.ma && (t.ma.tel || t.ma.email)
                             ? <ContactActions key={t.name} name={t.ma.name} tel={t.ma.tel} mail={t.ma.email} size="sm" showLabel={false}
                               waMsg={tt("Hallo") + " " + (t.ma.name || "").split(" ")[0] + ", bitte bring „" + o.name + "“ von der Baustelle „" + o.baustelle + "“ zurück ins Lager. Danke!"} />
-                            : <span key={t.name} className="kf-chip orange" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
-                                📵 {t.name} — {tt("Keine Kontaktdaten hinterlegt")}</span>))}
+                            : <Hinweis key={t.name} className="kf-chip orange" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
+                                📵 {t.name} — {tt("Keine Kontaktdaten hinterlegt")}</Hinweis>))}
                           {ohneTraeger > 0 && (
                             <span className="kf-chip grau">{ohneTraeger} · {tt("Kein Träger erfasst — Ausgabe ohne Empfänger gebucht")}</span>
                           )}
@@ -1712,7 +1714,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           onClose={() => setScan(false)} />
       )}
       {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
-    </div>
+    </>}</div>
   );
 }
 

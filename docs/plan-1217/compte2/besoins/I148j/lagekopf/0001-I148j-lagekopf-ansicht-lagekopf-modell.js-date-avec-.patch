@@ -1,0 +1,96 @@
+From aa9756a629ae351c9f61b24941fcd2f33232a20c Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 08:57:47 +0100
+Subject: [PATCH] =?UTF-8?q?I148j=20lagekopf=20:=20ansicht/lagekopf/modell.?=
+ =?UTF-8?q?js=20=E2=80=94=20date=20avec=20ann=C3=A9e=20(TT.MM.JJJJ)=20sous?=
+ =?UTF-8?q?=20fix:v2=5Fdatum=5Fjahr=5Frest=5F1219=20;=20AUS=20=3D=20l'expr?=
+ =?UTF-8?q?ession=20d'hier=20;=20banc=20src/=5F=5Ftests=5F=5F/c2-datum-jah?=
+ =?UTF-8?q?r-rest-1219/lagekopf=20(AUS=20=3D=20r=C3=A9f=C3=A9rence=20du=20?=
+ =?UTF-8?q?code=20d'avant,=20AN=20=3D=20ann=C3=A9e,=20UTC+Berlin)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../c2-datum-jahr-rest-1219/lagekopf.ref.json |  5 +++
+ .../c2-datum-jahr-rest-1219/lagekopf.test.js  | 39 +++++++++++++++++++
+ src/modules/v2/ansicht/lagekopf/modell.js     |  3 +-
+ 3 files changed, 46 insertions(+), 1 deletion(-)
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/lagekopf.ref.json
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/lagekopf.test.js
+
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/lagekopf.ref.json b/src/__tests__/c2-datum-jahr-rest-1219/lagekopf.ref.json
+new file mode 100644
+index 0000000000..ff4d649960
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/lagekopf.ref.json
+@@ -0,0 +1,5 @@
++{
++ "wocheText(Math.floor(Date.parse(\"2026-12-18T20:05:00Z\") / 60000))": "KW 51 · Do 17.12. abgeschlossen",
++ "wocheText(Math.floor(Date.parse(\"2026-12-31T23:30:00Z\") / 60000))": "KW 53 · Do 31.12. abgeschlossen",
++ "kurz(\"2026-12-18\") (Helfer)": "18.12."
++}
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/lagekopf.test.js b/src/__tests__/c2-datum-jahr-rest-1219/lagekopf.test.js
+new file mode 100644
+index 0000000000..de0975c34d
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/lagekopf.test.js
+@@ -0,0 +1,39 @@
++// I148j (COMPTE 2, 19.12.2026) — fix:v2_datum_jahr_rest_1219 · lagekopf (src/modules/v2/ansicht/lagekopf/modell.js).
++//  ① AUS (absente, "aus", "AN", true) : chaque valeur === la référence relevée sur le code d'AVANT le patch (I148J_REF=1).
++//  ② AN : l'année est là (TT.MM.JJJJ, zeit/anzeigeDatum.js). Contre-épreuve : ② est rouge sur le code d'avant.
++//  Les fonctions non exportées sont lues dans la source (ligne exacte « const NOM = … ; ») et exécutées telles quelles.
++//  Ce banc n'ouvre ni n'importe aucun fichier de paie.
++import fs from "node:fs";
++import path from "node:path";
++import { it, expect, afterEach } from "vitest";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import * as JAHR from "../../modules/v2/datumjahr/schalter.js";
++import { wocheText } from "../../modules/v2/ansicht/lagekopf/modell.js";
++
++const QUELLE = fs.readFileSync(path.join(process.cwd(), "src/modules/v2/ansicht/lagekopf/modell.js"), "utf8");
++const zeile = (n) => { const m = QUELLE.match(new RegExp(`^\\s*const ${n} = (.*);\\s*(//.*)?$`, "m")); if (!m) throw new Error(`${n} introuvable`); return m[1]; };
++const DEPS = [];
++const helfer = (n) => new Function(...DEPS, "datumJahrRestAn", "tagMitJahr", `return (${zeile(n)});`)(...DEPS.map((d) => new Function(`return (${zeile(d)});`)()), JAHR.datumJahrRestAn || (() => false), JAHR.tagMitJahr || ((x) => x));
++const FAELLE = [
++  ['wocheText(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000))', () => wocheText(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000))],
++  ['wocheText(Math.floor(Date.parse("2026-12-31T23:30:00Z") / 60000))', () => wocheText(Math.floor(Date.parse("2026-12-31T23:30:00Z") / 60000))],
++  ['kurz("2026-12-18") (Helfer)', () => helfer("kurz")("2026-12-18")],
++];
++const REF = new URL("./lagekopf.ref.json", import.meta.url);
++const karte = (v) => { const k = {}; if (v !== undefined) k["fix:v2_datum_jahr_rest_1219"] = v; schalterLeserSetzen(() => k); };
++afterEach(() => schalterLeserSetzen(null));
++const wert = (f) => { try { return String(f()); } catch (e) { return `FEHLER ${(e && e.message) || e}`; } };
++
++if (process.env.I148J_REF === "1") {
++  it("référence (code d'avant)", () => { karte(undefined); fs.writeFileSync(REF, JSON.stringify(Object.fromEntries(FAELLE.map(([n, f]) => [n, wert(f)])), null, 1) + "\n"); });
++} else {
++  const ref = JSON.parse(fs.readFileSync(REF, "utf8"));
++  it.each([["absente", undefined], ["aus", "aus"], ["AN", "AN"], ["true", true]])("① AUS (%s) = le code d'avant, à l'octet", (_, v) => {
++    karte(v); for (const [n, f] of FAELLE) expect(wert(f), n).toBe(ref[n]);
++  });
++  it("② AN : l'année est là", () => {
++    karte("an"); let mitDatum = 0;
++    for (const [n, f] of FAELLE) { const a = wert(f); expect(a, n).not.toMatch(/^FEHLER/); if (/\d{2}\.\d{2}\./.test(ref[n])) { mitDatum++; expect(a, n).toMatch(/\d{2}\.\d{2}\.20\d{2}/); expect(a, n).not.toMatch(/\d{2}\.\d{2}\.(?!\d)/); } else expect(a, n).toBe(ref[n]); }
++    expect(mitDatum).toBeGreaterThan(0);
++  });
++}
+diff --git a/src/modules/v2/ansicht/lagekopf/modell.js b/src/modules/v2/ansicht/lagekopf/modell.js
+index f074e5102a..3d09f84828 100644
+--- a/src/modules/v2/ansicht/lagekopf/modell.js
++++ b/src/modules/v2/ansicht/lagekopf/modell.js
+@@ -8,9 +8,10 @@
+ //  Rien d'inventé : sans moment de référence → « nicht gelesen » ; un maillon non mesuré → « nicht gemessen ».
+ // ============================================================
+ import { berlinTeile, isoWoche, plusTage, istIsoTag } from "../../kern/index.js";
++import { datumJahrRestAn, tagMitJahr } from "../../datumjahr/schalter.js";   // I148j : fix:v2_datum_jahr_rest_1219 (AUS = l'expression d'hier)
+ 
+ const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+-const kurz = (iso) => { const [, m, d] = iso.split("-"); return `${d}.${m}.`; };
++const kurz = (iso) => { if (datumJahrRestAn()) return tagMitJahr(iso); const [, m, d] = iso.split("-"); return `${d}.${m}.`; };
+ const wochentag = (iso) => WT[new Date(`${iso}T12:00:00Z`).getUTCDay()];
+ 
+ /** ① « KW 51 · So 13.12. abgeschlossen » pour un moment de référence (minute) ; inconnu → « Woche nicht gelesen ». */
+-- 
+2.43.0
+

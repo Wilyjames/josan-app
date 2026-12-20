@@ -112,14 +112,14 @@ describe("invitation concurrente : un compte OUVERT apparaît sur la fiche penda
     expect(r.status).toBe(200);
     expect((await aufFiche("emil-e", await ficheVon("emil-e"))).filter((k) => k.aktiv).length).toBe(2);
   });
-  it("EIN : la base refuse, l'edge défait le compte Auth (400 profil_abgelehnt, zurueckgenommen)", async () => {
+  it("EIN : la base refuse, l'edge défait le compte Auth (409 akte_hat_konto, zurueckgenommen — M3 konto-fix 1208 : le 23505 est un motif)", async () => {
     await schalten(db, true);
     const dritt = "00000000-0000-4000-8000-0000000c0040";
     try {
       const vorher = (await db.query("select count(*)::int as n from auth.users")).rows[0].n;
       const r = await ruf(brueckenWelt({ beimEinladen: async () => konto(db, dritt, "frida.eins@g38.invalid", { mitarbeiter_id: "frida-f" }) }),
         { action: "invite", email: "frida.zwei@g38.invalid", role: "mitarbeiter", mitarbeiter_id: "frida-f" });
-      expect([r.status, r.body.grund, r.body.zurueckgenommen]).toEqual([400, "profil_abgelehnt", true]);
+      expect([r.status, r.body.grund, r.body.zurueckgenommen]).toEqual([409, "akte_hat_konto", true]);
       expect((await aufFiche("frida-f", await ficheVon("frida-f"))).map((k) => k.id)).toEqual([dritt]);
       expect((await db.query("select count(*)::int as n from auth.users")).rows[0].n).toBe(vorher + 1);   // seul le concurrent
     } finally { await schalten(db, false); }

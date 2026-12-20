@@ -102,3 +102,28 @@ export function sichtKapitelAlle(profil, sicht) {
   if (!s) return [];
   return kapitelFuerAlle(profil).filter((k) => k.sicht === s);
 }
+
+// ============================================================
+//  M3 · 08.12.2026 · audit modC — UN CHAPITRE NE S'OFFRE QUE SUR UNE VUE QUE
+//  LE MENU VIVANT OUVRE. Les chapitres sont posés sur la table FIGÉE du code
+//  (`DISPO_ALLOW`, domaenen.js `sichtFuer`, et les chapitres de `lib`) ; la
+//  matrice des droits (role_permissions, `ansichtenVon`) peut retirer une vue
+//  à un profil. Le chapitre restait offert : « Üben » rechargeait l'app,
+//  l'hôte cherchait 15 s une entrée de menu qui n'existe pas, puis retombait
+//  sur l'accueil sans un mot — proposé puis refusé. Même règle que
+//  `schale/startWahl.js` (P47b) : le menu VIVANT, jamais la table figée.
+//  Le Mitarbeiter (onglets, pas de menu de bureau) n'est pas filtré.
+// ============================================================
+import { ansichtenVon, istProfil } from "../../../lib/roles.js";
+
+/** Les chapitres de `liste` dont la vue est dans le menu vivant de `profil` (`schluessel` : sa clé, si l'écran l'a déjà). */
+export function imMenue(profil, liste, schluessel = null) {
+  const l = Array.isArray(liste) ? liste : [];
+  if (!istProfil(profil)) return l;
+  const menu = new Set(typeof schluessel === "string" ? schluessel.split(",").filter(Boolean) : (ansichtenVon(profil) || []));   // `schluessel` : menueSchluessel(profil), déjà lu par l'écran
+  const aus = l.filter((k) => k && menu.has(k.sicht));
+  return aus.length === l.length ? l : Object.freeze(aus);
+}
+
+/** Le menu vivant d'un profil, en clé (pour les mémos de l'écran). */
+export const menueSchluessel = (profil) => (istProfil(profil) ? (ansichtenVon(profil) || []).join(",") : "");

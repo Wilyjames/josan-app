@@ -160,8 +160,8 @@ describe("KETTE — semer, migrer par le vrai depot, purger", () => {
     expect(PANEL).toContain("sagen(`Personalakte purgiert: ${r.verwaltung} aus Verwaltung, ${r.personalakte} aus der Personalakte`);");
     expect(M4).toMatch(/\/\^Personalakte \.\* : 1 Dokument im alten Format\//);
     expect(M4).toMatch(/\/\^Personalakte purgiert:\//);
-    expect(SAAT).toContain("la piece de la semence est deja dans state:verwaltung");
-    expect(M4).toMatch(/\/deja dans state:verwaltung\//);
+    expect(SAAT).toContain("Das Saat-Dokument liegt schon in state:verwaltung");   // SPRACHE 1218 : le motif dit en allemand
+    expect(M4).toMatch(/\/schon in state:verwaltung\//);
     // ordre : semer, mesurer, purger
     const anker = M4.slice(M4.indexOf('"master-personalakte-trennen": async'));
     const i1 = anker.indexOf("akteSaatPosieren(page, o)"), i2 = anker.indexOf("personalakteMessen(page, o, saat)"), i3 = anker.indexOf("akteSaatRaeumen(page, o)");

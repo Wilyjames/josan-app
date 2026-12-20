@@ -27,7 +27,7 @@ import { queryClient } from "../../data/queryClient.js"; import { kontoFolgtPers
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
 import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { zelleAufStand, zelleAufStandAn } from "./plansperreFunktion.js"; import { bettenGesperrtZaehlenAn } from "./uk11BettenGesperrt.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js"; import { schulungZwischenMonate } from "./schulungMonatZu.js"; import { av02BestandsschutzErneuerungAn, ERNEUERT_FELD } from "./bestandsschutzErneuerung.js"; import { uebertragJahrFeld } from "./uebertragJahr.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // AD-2 : le report garde son année · AV-02 : la marque du renouvellement sans contrôle (interrupteur AUS) · AV-17 : les mois traversés (interrupteur AUS) · DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { freigabeGlockenRaeumen } from "./einsatzFreigabeGlocke.js";   // n°155 (21.11.2026) : une cloche par état de la Einsatz-Freigabe — clé AUS, même ligne (fichier cité par numéro)
-import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
+import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js"; import { psaArtikelAusgabeBuchenKv } from "./psaAusgabeBestand.js";   // M9 (30.11, psa:ausgabe_storno_bestand_1201) : le corps de psaArtikelAusgabeBuchen vit dans un fichier NEUF (ce fichier est cité par ligne)
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
@@ -215,9 +215,9 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel,
-  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
+  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { q2An } from "../zwillingRegler/q2/schalter.js"; import { anforderungErfuellen } from "../zwillingRegler/q2/anforderungErfuellt.js";   /* Z1 Q2 6.V2 */ import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js"; import { nichtPlanbarRueckzugAn, nichtPlanbarNachPruefung } from "./nichtPlanbarRueckzug.js";   // M10-B4 (04.12) : clé AUS verwaltung:nicht_planbar_rueckzug_1204
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
 // recopie pas sa règle : `state:sonstige_antraege` est le magasin de R18.
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
@@ -871,7 +871,7 @@ const kv = {
       vorher: heikel ? null : (alt ? (alt.ablaufAm || "—") : null), nachher: heikel ? "Nachweis erfasst" : (neu.ablaufAm || "—"),   // DROITS-FUITES B2 tour 2 : une pièce médicale ne dit au journal ni son échéance ni son type
       details: { mitarbeiterId: neu.mitarbeiterId, ...(heikel ? { medizinisch: true } : { typId: neu.typId }),
         fname: heikel ? null : sensibel.fname,
-        ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } }); if (anforderungErledigtAn()) void anforderungErledigen(neu, alt, notificationsRepository); anforderungErledigen.unterlage(neu, alt, S.maDokumente, notificationsRepository);   // nuit 21.11 : la pièce enregistrée solde « Dokument angefordert » chez le Mitarbeiter (anforderungGlocke.js), en tâche de fond
+        ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } }); if (q2An()) void anforderungErfuellen(neu, alt, S.maDokumente, { repo: notificationsRepository, spure, heikel }); else { if (anforderungErledigtAn()) void anforderungErledigen(neu, alt, notificationsRepository); anforderungErledigen.unterlage(neu, alt, S.maDokumente, notificationsRepository); }   /* Z1 Q2 6.V2 : la pièce ferme ses demandes ouvertes et le dit au Verlauf (AUS : l'appel d'hier) */   // nuit 21.11 : la pièce enregistrée solde « Dokument angefordert » chez le Mitarbeiter (anforderungGlocke.js), en tâche de fond
     return gesteFertig(dok, { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) });
   },
 
@@ -1308,7 +1308,7 @@ const kv = {
         id: `dok-pruefung:${id}`, prioritaet: "wichtig",
         titel: status === "ungueltig" ? "Dokument ungültig" : "Dokument unklar",
         text: `${pruefungNotiz || "Bitte bei der Verwaltung melden."}`,
-        ziel: { view: "konto" } }); if (pruefungGlockeErledigtAn()) void pruefungGlockeErledigen(alt, status, notificationsRepository);   // nuit 21.11 : le verdict repris solde la cloche du refus (pruefungGlocke.js, clé AUS)
+        ziel: { view: "konto" } }); if (pruefungGlockeErledigtAn()) void pruefungGlockeErledigen(alt, status, notificationsRepository); if (status === "geprueft" && alt.mitarbeiterId && nichtPlanbarRueckzugAn()) await nichtPlanbarNachPruefung(alt.mitarbeiterId, { ...S, maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, pruefung } : d)) }, notificationsRepository);   /* M10-B4 (04.12, clé AUS, décision 11) : contrôlée et plus bloquée → la cloche « nicht planbar » se retire (nichtPlanbarRueckzug.js) */   // nuit 21.11 : le verdict repris solde la cloche du refus (pruefungGlocke.js, clé AUS)
     await spure({ aktion: "dokument_" + status, akteur: akteur || null,
       vorher: (alt.pruefung && alt.pruefung.status) || "ungeprueft", nachher: status,
       grund: clean(notiz) || null, ref: { dokumentId: id, typId: alt.typId, mitarbeiterId: alt.mitarbeiterId },
@@ -2055,7 +2055,7 @@ const kv = {
     //  comportement : la saisie fait foi — c'est le seul sens possible quand
     //  on ne sait pas ce que l'appelant avait sous les yeux.
     // ------------------------------------------------------------
-    const basis = konto.basis || null; const opId = luAn(LU_SCHALTER.OP_ID_EINMAL) ? urlaubOpWahl(maId, zielJahr, basis, konto) : null; if (urlaubOpSchonGetan(bisher, opId)) return { ...bisher, schonGetan: true };   // P1 P43 (AN) · d3-19 : la même opération rejouée EN RETARD (A, B, puis A) ne s'applique pas deux fois
+    const basis = konto.basis || null; const opId = luAn(LU_SCHALTER.OP_ID_EINMAL) ? urlaubOpWahl(maId, zielJahr, basis, konto) : null; if (urlaubOpSchonGetan(bisher, opId)) return { ...bisher, schonGetan: true }; const opGd = opId ? luAn(LU_SCHALTER.OP_GEDAECHTNIS) : false; if (opGd && urlaubOpVeraltet(bisher, opId, basis)) throw new Error("Urlaubskonto veraltet, bitte neu laden");   // P1 P43 (AN) · d3-19 : la même opération rejouée EN RETARD (A, B, puis A) ne s'applique pas deux fois · M3.w7 (AN) · 1008b : plus ancien que la mémoire (20) → refus, jamais ré-appliqué en aveugle
     const zahlOderNull = (v) => (v == null || v === "" ? null : +v);
     const feld = (name, frisch) => {
       const saisie = zahlOderNull(konto[name]);
@@ -2114,7 +2114,7 @@ const kv = {
         : feld("genommen", (ueb.gewechselt ? ueb.konto : bisher).genommen),   // P1 P37 (AN) · 18-H4 : après un passage, la différence saisie − basis s'applique au compte de l'année QUI S'OUVRE
       uebertrag: feld("uebertrag", (ueb.gewechselt ? ueb.konto : bisher).uebertrag), ...(ueb.gewechselt ? { uebertragJahr: ueb.konto.uebertragJahr ?? null } : uebertragJahrFeld(bisher, ueb, feld("uebertrag", bisher.uebertrag))),   // AD-2 : la marque d'année du report suit la bascule, et tombe sur une saisie neuve
       jahr: zielJahr, ...(hinweisNeu ? { uebertragHinweise: hinweisNeu } : {}),
-      ...herkunftFelder(wer), ...urlaubOpMerken(bisher, opId), ...(urlaubSaisieFestAn() ? anspruchStempel(bisher.anspruch, anspruchStandard ? "" : feld("anspruch", bisher.anspruch)) : {}),   // fix congés ③ (EIN) : la date de la saisie du droit
+      ...herkunftFelder(wer), ...(opGd ? urlaubOpMerkenNr(bisher, opId) : urlaubOpMerken(bisher, opId)), ...(urlaubSaisieFestAn() ? anspruchStempel(bisher.anspruch, anspruchStandard ? "" : feld("anspruch", bisher.anspruch)) : {}),   // fix congés ③ (EIN) : la date de la saisie du droit
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
     await spure({ aktion: "urlaubkonto_korrigiert", akteur: wer,
@@ -3583,8 +3583,8 @@ const _verwaltungRepositoryRoh = {
   },
   async psaBestellungLoeschen(id, opts) { return kv.psaBestellungLoeschen(id, opts); },
   async psaBestellungWiederherstellen(a) { return kv.psaBestellungWiederherstellen(a); },
-  // 04.09.2026, ronde 7 — « geliefert » coché par erreur : les DEUX gestes se défont.
-  async psaLieferungStornieren(args) { return kv.psaLieferungStornieren(args); },
+  async psaArtikelAusgabeBuchen(a) { return psaArtikelAusgabeBuchenKv(a); },   // M9 (30.11, psa:ausgabe_storno_bestand_1201) : la sortie de stock d'une remise PSA et son retour au storno — même file, même garde torWache("verwaltung") que psaArtikelSpeichern (hier : aucune) ; corps dans psaAusgabeBestand.js — M9 (30.11) : sur sa propre ligne pour le registre gate-sweep (hier : à la fin de la l.3587, invisible du registre ; ici : le commentaire « ronde 7 », remonté au bout de la l.3587)
+  async psaLieferungStornieren(args) { return kv.psaLieferungStornieren(args); },   // 04.09.2026, ronde 7 — « geliefert » coché par erreur : les DEUX gestes se défont.
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

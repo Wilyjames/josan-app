@@ -1,0 +1,19 @@
+{
+ "_zweck": "Empreintes md5 du rendu serveur (vrai React) prises sur la BASE avec src/modules/tagesbericht/__tests__/_signal-schwelle-aus-render.js : Cockpit / Steuerung sur 35e5c3b641 (prod, avant les lots R et S), la carte du lot R sur 46bdc677da (lot R après la revue M3, avant le lot S).",
+ "basis_cockpit": "35e5c3b641",
+ "basis_karte": "46bdc677da",
+ "cockpit_leitung": "263f66e9d9accaffc5c6a6d8bc0e9318",
+ "cockpit_verwaltung": "1c5f08f4c3c3dca2d31cc07af4986fa4",
+ "steuerung": "8cf8097a2febe519f484768c6620a0f0",
+ "r_cockpit_leitung": "94759214e2b26109b3cc207a78ec0f76",
+ "r_karte": "a437259869db1216d4c5cb9bee3c1200",
+ "r_karte_schwelle": "c952c0ce5de4387cb0db229589ed2028",
+ "laengen": {
+  "cockpit_leitung": 22714,
+  "cockpit_verwaltung": 20919,
+  "steuerung": 2459,
+  "r_cockpit_leitung": 23299,
+  "r_karte": 2844,
+  "r_karte_schwelle": 1438
+ }
+}

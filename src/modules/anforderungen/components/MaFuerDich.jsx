@@ -7,7 +7,7 @@
 //  coche sur place et part par team_anforderung_antworten.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { glockeFrischAn, useFrischeLesung } from "../../../lib/glockeFrisch.js";   // Lot 1061-b
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { anforderungenRepository } from "../index.js";
 import { fuerDichAnsicht } from "../fuerDichAnsicht.js";
@@ -49,18 +49,21 @@ function stilEinsetzen() {
 }
 
 export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anforderungenRepository, tauschRepo = tauschAntragRepository }) {
-  const [tausch, setTausch] = useState([]);
+  const [tauschS, setTausch] = useState([]);   // Lot 1061-b : `tausch` / `ansicht` se lisent plus bas (AUS : ces états, comme hier)
   const laufend = useRef(new Set());              // ids im Versand : ein zweiter Tipp wird ignoriert (synchron, vor dem Rendern)
   const [sendet, setSendet] = useState({});       // dieselben ids für die Anzeige : Annehmen UND Ablehnen sind gesperrt
-  const [ansicht, setAnsicht] = useState(null);
+  const [ansichtS, setAnsicht] = useState(null);
   const [offen, setOffen] = useState(null);      // id der Checkliste, die gerade aufgeklappt ist
   const [haken, setHaken] = useState({});
 
   const [nachlauf, setNachlauf] = useState(0);   // zählt hoch, wenn neu gelesen werden soll
+  const [frisch] = useState(glockeFrischAn);   // Lot 1061-b : après les états d'hier (leur ordre ne bouge pas)
+  const fqA = useFrischeLesung({ an: frisch, aktiv: !nurLesen, schluessel: ["anforderungen", "fuer-dich"], lesen: () => Promise.resolve().then(() => repo.fuerDich()).then(fuerDichAnsicht, () => null), nachlauf });   // Lot 1061-b : AN = useQuery (geste, focus, 30 s)
+  const fqT = useFrischeLesung({ an: frisch, aktiv: !nurLesen, schluessel: ["anforderungen", "tausch-ma"], lesen: () => Promise.resolve().then(() => tauschRepo.lesen()).then((l) => tauschKarten(tauschFuerDich(l)), () => []), nachlauf });
 
   useEffect(() => {
     stilEinsetzen();
-    let tot = false;
+    let tot = false; if (frisch) return undefined;   // Lot 1061-b : AN = useQuery plus haut
     // Nur-Ansicht / viewAs : die RPC lesen auth.uid(), also das ANGEMELDETE Konto, nicht den angesehenen Mitarbeiter —
     // nichts davon lesen, nichts anzeigen (gleiche Regel wie k5).
     if (nurLesen) return undefined;
@@ -71,7 +74,7 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
       .then((l) => { if (!tot) setTausch(tauschKarten(tauschFuerDich(l))); })
       .catch(() => { if (!tot) setTausch([]); });
     return () => { tot = true; };
-  }, [repo, tauschRepo, nachlauf, nurLesen]);
+  }, [repo, tauschRepo, nachlauf, nurLesen, frisch]); const ansicht = frisch ? (fqA.data || null) : ansichtS; const tausch = frisch ? (fqT.data || []) : tauschS;
 
   const offenAnf = ansicht ? ansicht.offen : 0;
   if (nurLesen || (offenAnf === 0 && tausch.length === 0)) return null;

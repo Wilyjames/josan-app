@@ -38,7 +38,7 @@
 //  Block, keine Zahl. Icons am Strich (StartIcon), keine Emojis.
 // ============================================================
 import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetzen } from "../zieleStil.js";   // 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien)
-import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js";
+import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
 import Kompass from "../../../components/Kompass.jsx";
@@ -51,14 +51,20 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // 07.10.2026 · lot I (fenêtre « Tâches manquantes ») — LA HERKUNFT : chaque
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
-import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
+import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx"; import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
 import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)
+import StundenKette from "../../zwillingRegler/components/StundenKette.jsx"; import { stundenKetteAn } from "../../zwillingRegler/stundenKette.js"; import { berlinTag } from "../../../lib/dates.js";   // Z1 étape 3 (13.12)
+import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn, regelkreisRuhig } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12) ; correctif 13.12 : « ruhig » seulement si la boucle est vraie
+import Vorausblick from "../../zwillingRegler/etape6/components/Vorausblick.jsx";   // Z1 étape 6 (13.12) : même clé
+import AblaufKontrolle from "../../zwillingRegler/etape6/components/AblaufKontrolle.jsx";   // Z1 étape 6 (13.12) : clé zwilling:ablauf_kontrolle_1213 (AUS : rien rendu)
 import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut
 // SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
 import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js";
-import { useRadarLage, radarLageLesen } from "../radarRepository.js"; import { readFromKarte } from "../../../data/backendFlag.js"; import { ansichtenVon } from "../../../lib/roles.js";   // AUDIT2-1113 A2-outils-06 (posé sur une ligne existante : fichier cité par numéro)
+import { useRadarLage, radarLageLesen, radarRecht } from "../radarRepository.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import RadarKurzKarte from "../../zwillingRegler/r36/RadarKurzKarte.jsx";   /* Z1 raccordement 6 (13.12) : le Radar en carte courte, clé zwilling:raccord_36_1213 (AUS : la carte d'hier) */ import { readFromKarte } from "../../../data/backendFlag.js"; import { ansichtenVon } from "../../../lib/roles.js";   // AUDIT2-1113 A2-outils-06 (posé sur une ligne existante : fichier cité par numéro)
 import { useRelaisLage, relaisLageLesen } from "../relaisRepository.js";   // SMART CH4 (12.11) : le relais dans la Lage, derrière smart.staffelstab_lage (AUS : rien)
 import { profilWort } from "../../../lib/assistent/staffelstab.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)
+import { enteteVueAn } from "../../gemeinsam/enteteModell.js";   // n°1058-c · ui:entete_alle_1123 : sous AN, plus de gros entête (lage.kopf) ; AUS : le même
 // (06.11.2026, hotfix Proprietaire : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
 
 // SMART CH9 · 12.11.2026 — « Was wäre, wenn … » : depuis le « Warum ? » d'un
@@ -82,7 +88,7 @@ function Dimension({ d, lage, onGehZu }) {
           ? <span className="sm-chip lage-dim-zahl" data-anker="lage.dimension.zahl">{d.zahl}</span>
           : <span className="lage-dim-nicht" data-anker="lage.dimension.stumm" title={d.grund ? tt(d.grund) : ""}>{tt("nicht gemessen")}</span>}
         <Herkunft herkunft={herkunftVon("lage-dimension", { dimension: d.id, lage })} titel={tt(d.wort)}
-          onSimulation={wasWaereWenn(lage, onGehZu)} />
+          onSimulation={wasWaereWenn(lage, onGehZu)} {...(warumErstesAn() && DIM_FILE.includes(d.id) ? { erstes: () => erstesDerDimension(d.id, (zustandStand() || {}).fakten) } : {})} />
       </div>
       <p className="lage-dim-satz">{tt(d.satz)}</p>
       {!gemessen && d.grund ? <p className="lage-dim-grund">{tt(d.grund)}</p> : null}
@@ -135,9 +141,9 @@ function EntwuerfeWartend({ liste, onGehZu = null }) {
           <span className="sx-tun-ic sx-ton-info"><i className="sx-dot" aria-hidden="true" /></span>
           <span className="sx-tun-text">
             <b className="sx-tun-verb">{tt("Wartet auf dein Ja")}</b>
-            <span className="sx-tun-sub"><span>{e.titel}{e.seit ? ` · ${tt("seit")} ${anzeigeTag(String(e.seit).slice(0, 10))}` : ""}</span></span>
+            <span className="sx-tun-sub"><span>{e.titel}{e.seit ? ` · ${tt("seit")} ${anzeigeTag(c3oxUtc(e.seit)) /* M3 c3ox (29.11) : le JOUR DE BERLIN, anzeigeTag lit l'instant (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */}` : ""}</span></span>
           </span>
-          <StartIcon name="rechts" className="sx-chevron" groesse={18} />
+          {geh ? <StartIcon name="rechts" className="sx-chevron" groesse={18} /> : null}
         </>);
         return (
           <li key={e.id} className="sx-tun-li" data-anker="start.entwurf" data-entwurf={e.id}>
@@ -243,13 +249,13 @@ function Heute({ h, onPlan }) {
 }
 
 /** JETZT ERLEDIGEN — je Tür eine Zeile : Verb, Zahl, Tür. */
-function Erledigen({ zeilen, onGehZu }) {
-  const offen = zeilen.filter((z) => !z.fertig).length;
+function Erledigen({ zeilen, onGehZu, ruhig = null }) {
+  const offen = (ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1) + ungelesenVon(zeilen).length;   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — « Alles erledigt » seulement si TOUT est vrai (AUS : ruhig null, hier)
   return (
     <section className="sx-karte sx-erledigen" data-anker="start.erledigen" aria-labelledby="sx-erl-t">
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="sx-erl-t"><StartIcon name="blitz" />{tt("Jetzt erledigen")}</h3>
-        {offen === 0 ? <span className="sx-pille sx-pille-ok"><StartIcon name="haken" groesse={14} />{tt("Alles erledigt")}</span> : null}
+        {offen === 0 ? <span className="sx-pille sx-pille-ok"><StartIcon name="haken" groesse={14} />{tt("Alles erledigt")}</span> : ungelesenVon(zeilen).length ? <span className="sx-pille" data-anker="start.erledigen.ungelesen" title={tt(ungelesenText(ungelesenVon(zeilen)))}>{tt(NICHT_GELESEN)}</span> : null}
       </div>
       <ul className="sx-tun">
         {zeilen.map((z) => {
@@ -373,6 +379,7 @@ export default function Lage({
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
   dossiers = null, onDossiers = null, heute = null, erledigen = null,
   radarLaden = radarLageLesen, relaisLaden = relaisLageLesen, warnungen = null,
+  vorausblick = null,   // Z1 étape 6 (13.12) : les sources de l'hôte pour le Vorausblick (clé zwilling:ablauf_kontrolle_1213 ; absent : rien)
 }) {
   const radar = useRadarLage(drole, { laden: radarLaden });
   const relais = useRelaisLage({ laden: relaisLaden });
@@ -393,13 +400,19 @@ export default function Lage({
   const kw = startKw(zeit);
   const planTuer = onGehZu ? () => onGehZu({ view: "plan", anker: null }) : null;
   const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;
-  const nOffen = zeilen.filter((z) => !z.fertig).length;
+  // Z1 · étape 1 (clé zwilling:katalog_verteilung_1213) : une seule vérité — les portes du plan ET la file du Kompass ;
+  //  « Alles im grünen Bereich » / « Alles erledigt » seulement quand la file est lue, vide, et qu'aucune source ne se tait.
+  //  AUS : la ligne d'hier (les portes du plan seules).
+  const wahr = verteilungAn();
+  const nPlan = zeilen.filter((z) => !z.fertig).length;
+  const nOffen = wahr ? nPlan + (k && k.gelesen ? k.aufgaben.length : 0) : nPlan;
+  const ruhig = wahr ? nOffen === 0 && !!(k && k.gelesen) && !(Array.isArray(k.stumm) && k.stumm.length) && (!regelkreisAn() || regelkreisRuhig(drole, k, l.regelkreisLesen || null)) : null;
   const zuTun = nOffen > 0;
   const entwuerfe = handelnAn() && l.auftraege && l.auftraege.gelesen ? wartendeEntwuerfe(l.auftraege.liste) : null;   // G2
   const ma = lageMorgenAbend(drole, l, { jetzt: jetzt ? String(jetzt) : zeit.toISOString() });   // SMART CH11 : null quand smart.morgen_abend est AUS
   return (
     <section className="lage start-seite sx" data-anker="lage.schirm">
-      <header className="lage-kopf sx-kopf" data-anker="lage.kopf">
+      {enteteVueAn("lage") ? <EntlastenGruss name={vn} jetzt={zeit} /> : <><header className="lage-kopf sx-kopf" data-anker="lage.kopf">
         <div className="sx-kopf-text">
           <p className="sx-wo" data-anker="start.datum">
             <StartIcon name={nachts ? "mond" : "sonne"} groesse={16} />
@@ -410,20 +423,23 @@ export default function Lage({
           {heute && heute.plan && heute.schichten ? (
             <p className="sx-satz" data-anker="start.satz">
               {tt(heute.leute === 1 ? "Heute arbeitet" : "Heute arbeiten")} <b>{heute.leute}</b> {tt(heute.leute === 1 ? "Person" : "Leute")} {tt("auf")} <b>{heute.baustellen.length}</b> {tt(heute.baustellen.length === 1 ? "Baustelle" : "Baustellen")}.
-              {" "}{zuTun ? <><b>{nOffen}</b> {tt(nOffen === 1 ? "Punkt wartet auf dich." : "Punkte warten auf dich.")}</> : tt("Alles im grünen Bereich.")}
+              {" "}{zuTun ? <><b>{nOffen}</b> {tt(nOffen === 1 ? "Punkt wartet auf dich." : "Punkte warten auf dich.")}</> : ruhig === false || (lesbarAn() && (ungelesenVon(zeilen).length || !(k && k.gelesen))) ? tt("Noch nicht alles gemessen.") : tt("Alles im grünen Bereich.")}
             </p>
           ) : <p className="sx-satz">{tt("Hier siehst du, was heute ist und was jetzt zu tun ist.")}</p>}
         </div>
         <p className="sx-stand" data-anker="start.stand"><span className="sx-live" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
-      </header>
+      </header></>}
+      {heuteBueroDazu(drole, (drole === "chefin" || drole === "master") && leitstandAn() ? <Leitstand faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : stundenKetteAn() && (drole === "chefin" || drole === "master") ? <StundenKette faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : null)}{/* Z1 étape 3 (13.12) : clé zwilling:stundenkette_1213 — la chaîne de l'heure en tête du Leitstand (AUS : rien) ; zwilling:leitstand_voll_1213 AN : le Leitstand complet à sa place */}
       {/* 06.11.2026, hotfix Proprietaire : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
       {null}
+      <EntlastenGruppe><EntlastenFalte id="lage.regelkreis" titel={tt("Mein Regelkreis")}>{leitstandAn() ? <ProfilZieleVoll drole={drole} kompass={k} onGehZu={onGehZu} heute={berlinTag(zeit)} regelkreisLesen={l.regelkreisLesen || null} /> : regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} lesen={l.regelkreisLesen || null} onGehZu={onGehZu} /> : null}</EntlastenFalte>{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien ; zwilling:leitstand_voll_1213 AN : les objectifs du ch. 11 complets */}
+      <EntlastenFalte id="lage.mein-zwilling" titel={tt("Mein Zwilling")}>{raccord7An() ? <ZwillingAccueil drole={drole} kompass={k} onGehZu={onGehZu} /> : null}</EntlastenFalte></EntlastenGruppe>{/* Z1 raccordement 7 (13.12) : zwilling:raccord_7_1213 — Lage et Mein Zwilling, un seul accueil — AUS : rien */}
       {ma || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={ma} onGehZu={onGehZu} warnungen={Array.isArray(warnungen) ? warnungen : []} /> : null}
 
       {(heute || zeilen.length) ? (
         <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>
           {heute ? <Heute h={heute} onPlan={planTuer} /> : null}
-          {zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} /> : null}
+          {zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} {...(wahr ? { ruhig } : {})} /> : null}
         </div>
       ) : null}
 
@@ -457,7 +473,7 @@ export default function Lage({
               })}
             </ul>
           ) : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt("Keine offenen Aufgaben.")}</p>}
-        {entwuerfe && entwuerfe.length ? <EntwuerfeWartend liste={entwuerfe} onGehZu={onGehZu} /> : null}
+        {entwuerfe && entwuerfe.length ? <EntwuerfeWartend liste={entwuerfe} onGehZu={lageSichtErlaubt(drole, "assistent") ? onGehZu : null} /> : null}
         {/* AUD-D19-G1-014 (04.11.2026) : une règle dont la source s'est tue ne
             disparaît pas de l'accueil — elle se NOMME « nicht gemessen », hors
             du Kompass replié (où elle était seule à se dire). */}
@@ -481,15 +497,18 @@ export default function Lage({
         </details>
       </section>
 
-      {l.ketten ? <LageKetten ketten={l.ketten} onGehZu={onGehZu}
-        ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} /> : null}
-      {"fristKetten" in l ? <ErneuerungVorschlaege vorschlaege={l.fristKetten} drole={drole} von={name || null} /> : null}
+      <EntlastenGruppe><EntlastenFalte id="lage.ablauf-kontrolle" titel={tt("Ablauf-Kontrolle")}><AblaufKontrolle /></EntlastenFalte>{/* Z1 étape 6 : zwilling:ablauf_kontrolle_1213 — AUS : null */}
+      <EntlastenFalte id="lage.vorausblick" titel={tt("Die nächsten 4 Wochen")}><Vorausblick quellen={vorausblick} /></EntlastenFalte>{/* Z1 étape 6 : Vorausblick, même clé — AUS ou sans sources : null */}
 
-      <LageZiele drole={drole} onGehZu={onGehZu} />
+      <EntlastenFalte id="lage.ketten" titel={tt("Ketten")}>{l.ketten ? <LageKetten ketten={l.ketten} onGehZu={onGehZu}
+        ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} /> : null}</EntlastenFalte>
+      <EntlastenFalte id="lage.fristketten" titel={tt("Fristen, die eine Kette brauchen")}>{"fristKetten" in l ? <ErneuerungVorschlaege vorschlaege={l.fristKetten} drole={drole} von={name || null} /> : null}</EntlastenFalte>
 
-      <RelaisKarte r={relais} />
+      <EntlastenFalte id="lage.ziele" titel={tt("Ziele")}><LageZiele drole={drole} onGehZu={onGehZu} /></EntlastenFalte>
 
-      <RadarKarte r={radar} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} />
+      <EntlastenFalte id="lage.relais" titel={tt("Wartet auf dich")}><RelaisKarte r={relais} /></EntlastenFalte>
+
+      <EntlastenFalte id="lage.radar" titel={tt("Compliance-Radar")}>{r36An() ? <RadarKurzKarte r={radar} recht={radarRecht(drole)} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} /> : <RadarKarte r={radar} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} />}</EntlastenFalte></EntlastenGruppe>
 
       {/* MEHR : Vorschau, Dossiers, Dimensionen, Bilanz und Aufträge an Josan —
           unverändert, nur nicht mehr die erste Wand der Seite. */}
@@ -573,3 +592,9 @@ export function radarOeffnenErlaubt(drole, karte = null) {
   if (!an) return true;
   try { return ansichtenVon(drole).includes("projekte"); } catch { return false; }
 }
+
+// M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
+function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; } import { heuteBueroDazu } from "../../v2/ansicht/heuteBuero/HeuteBuero.jsx";   // K-HEUTE-BUERO (D9) : concept:v2_heute_buero_1219 + concept:v2_echte_daten_1217 (AUS : l'élément tel quel) — import en bas
+import { lageSichtErlaubt } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
+import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js"; import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
+import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas

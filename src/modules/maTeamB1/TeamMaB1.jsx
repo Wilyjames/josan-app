@@ -223,7 +223,7 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
   const dk = (links) => (breit ? <div className="mx-tdk mx-team-dk" data-anker="ma-team-b1.dk" ref={dkMarke}><div className="mx-tl">{links}</div>
     <div className="mx-tc">{fil || unterEl || <FuerDichRechts />}</div></div> : links);
   const gesendetAntrag=gesendetDetail&&Array.isArray(hostAntraege)?hostAntraege.find((a)=>a&&a.id===gesendetDetail.id)||null:null;   // T40 (ajout M4) : CET Antrag, pour le geste « Änderung beantragen »
-  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} offen={fd.daten && !fd.daten.laedt ? fd.daten.n : null} {...kopf} onOeffne={setGesendetDetail} />)}{blattEl}<GesendetBlatt eintrag={gesendetDetail} antrag={gesendetAntrag} name={name} toast={toast} nurLesen={nurLesen} tt={tt} onClose={() => setGesendetDetail(null)} /></>;
+  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} offen={fd.daten && !fd.daten.laedt ? fd.daten.n : null} {...kopf} onOeffne={setGesendetDetail} />)}{blattEl}<GesendetBlatt eintrag={gesendetDetail} antrag={gesendetAntrag} name={name} toast={toast} nurLesen={nurLesen} maId={me && me.id} tt={tt} onClose={() => setGesendetDetail(null)} /></>;
   if (ansicht === "todo") {
     return <>{dk(<TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
       status={<MeinStatus tt={tt} nurLesen={nurLesen} />}

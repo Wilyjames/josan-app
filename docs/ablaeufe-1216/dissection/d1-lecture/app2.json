@@ -1,0 +1,232 @@
+{
+ "lot": "app2",
+ "fichiers": {
+  "src/legacy/App.jsx": {
+   "lignes": 22520,
+   "plage": [
+    3132,
+    6745
+   ],
+   "tranches": [
+    [
+     3132,
+     3331,
+     "Fin du rendu racine de App : écran d'attente « Lädt … » (account sans session), puis l'arbre principal : OfflineLeiste, UnterschriftNachgesendetHinweis (écran ma), hôtes DateiAusgabe/HinweisTipp/Frage, modale ImportVorschau du classeur Dispo (onBestaetigen=dispoSchreiben l.3233, écriture du plan importé ; adaptation roh/unbekannt des cellules), TutorialLeiste/TutorialHost, barre Demo (DemoRolePicker → applyDemoRole, bouton ✕ setDemoMode(false) l.3260), WelcomeSplash, Login (porte PIN éteinte : onDispo renvoie un texte, onMA false), ProfilWahl, Dispo (onExport → exportWorkbook avec notfallkontakt selon darfNotfallkontaktLesen(drole), onImport), MA (nom de fiche résolu par maId), input fichier .xlsx → loadFile (l.3296), pile des toasts. Profils : tous (racine). Commentaire long sur la suppression d'OfflineBanner (n°117)."
+    ],
+    [
+     3332,
+     3531,
+     "Fin du commentaire n°117 ; composant Login (onglets Mitarbeiter/Disposition, sélecteurs nom/rôle, champs PIN désactivés de fait, boutons « Anmelden », « Disposition öffnen », « Excel importieren », « ☁ SharePoint », « Demo laden ») — aucune écriture propre, les rappels viennent de App ; KPI via gemerkt(). WeekPicker (‹/›/liste, archivAbrufen() aux bords = lecture réseau, setWi local). Constante NAVG (groupes de menu Dispo : SMART, GESCHÄFTSFÜHRUNG, KOORDINATION … SYSTEM, TEAM) ; PW_FAMILIEN et pwGruppiere() rangent les rôles par famille (reste → « Weitere »). Bug : l.3387/3385 repli « PIN falsch. » et placeholder l.3383 non traduits par tt ; l.3375 le bouton Anmelden affiche « Name oder PIN falsch. » alors que la porte PIN est éteinte (message trompeur)."
+    ],
+    [
+     3532,
+     3731,
+     "ProfilWahl (grille des profils par famille, tuile « eigene Akte » → onPickAkte, bouton « Abmelden ») ; DemoRolePicker (menu Demo : rôles Dispo, « Neuer Mitarbeiter (Einrichtung) », fiches MA → onPick) ; PasswordModal : save() valide longueur (6 ou 10 selon PASSWORT_MIN) et égalité, en démo simule, sinon écrit supabase.auth.updateUser({password}) l.3605 (bouton « Passwort speichern », tout profil connecté) ; MaViewSwitch (groupe « Mitarbeiter-Ansicht », chefin/master) ; exports toastText, TOAST_MS ; ablaufAmBootMelden l.3717 → verwaltungRepository.dokumentAblaufMelden (écriture au démarrage, signal d'expiration des documents) ; début de tauschAntwortFehler (garde stellvertretend via darfSchreiben('bestaetigung'))."
+    ],
+    [
+     3732,
+     3931,
+     "Fin de tauschAntwortFehler (refus sans darfSchreiben('bestaetigung'), sans grund/quelle, ou §3.4 selbstAntwortErlaubtAusSnap) ; dispoSitzung() pure : profil effectif face à droleList fraîche (repli KEIN_PROFIL), menu ansichtenVon+projektierungMenue, écran rendu, domaines `schreibt` via SCHREIB_BEREICHE/darfSchreiben ; EIGENE_VERLAUF_DOMAENEN (verwaltung) ; abmeldenGefragt() (question frage si file non vide) ; WarteschlangeFuss : comptage de la file (ausstehendeSchreibungen, ausstehendeFremdeKonten, verworfeneSchreibungen, bus aufSchreiben + tick 1,5 s), verwerfen → ausstandVerwerfen(key,grund,wer) l.3902 (corbeille, motif obligatoire), zurueckholen → ausstandWiederherstellen l.3907, abmelden avec question ; SitzungsWache (déconnexion auto 25 min). Aucune garde de rôle (file du compte). Doublon : abmeldenGefragt l.3829 recopie la logique de abmelden l.3911."
+    ],
+    [
+     3932,
+     4131,
+     "Rendu de WarteschlangeFuss : lignes retenues (haltZeile) avec, si trop gros, « Meine Version als Datei sichern » / « Version des Kollegen behalten » (ausstandDatei.dateiSichernUndBehalten|kollegenVersionBehalten l.3945), sinon « Verwerfen » et « Prüfen & senden » (ausstandDatei.pruefenUndSenden l.3947) ; Papierkorb dépliable avec « Wiederherstellen » ; comptes tiers garés ; bouton « Abmelden ». Début de Dispo : stammStartSetzen, hooks useVerwaltung/useNotation, réécriture de props.qualis/setQualis via nachweisSicht/qualisZumSchreiben (l.3993, setter persistant des qualifications), useAbweichungenWelt, Ctrl+K, auto-inscription annuaire neutralisée (l.4014, trigger serveur), sitzung=dispoSitzung + tagesberichtMenue, NAV filtré par allow (gfMenuGruppe, projektierungNav, Audit-Probe sous smart.radar_lage), tiroir ☰ (Échap, verrou overflow, piège de focus), états deep-link planZiel/personZiel/dcZiel/lnZiel/chatZiel/anfrZiel. Bug : l.4124 setView/setAnfrAuf appelés PENDANT le rendu (setState en phase de rendu, double rendu, anfrAuf incrémenté)."
+    ],
+    [
+     4132,
+     4331,
+     "Dispo (suite) : deep-links satzZiel ; QR matériel ?mat=/&unit= → setView matverfolgung|material ou toast « nicht freigegeben », nettoyage d'URL par history.replaceState (l.4158) ; QR Fahrzeug ?fz= → fzzuord (l.4166) ; openGrp ; menu de l'appareil menueGeraet/menueSetzen → lokalesMenueSchreiben (l.4194, stockage local josan:anzeige, par appareil) ; verlaufNutzungLesen(drole) en période creuse ou à l'ouverture du tiroir ; NAVS=gruppenOrdnen ; MOBBAR (2 ou 3 entrées + « Mehr » selon largeur ≤430px) ; effet de rappel à sitzung.start quand la vue n'est plus permise ; volets dfVolet/abwVolet ; lecture klaerungRepository.liste (useQuery) et zbKlaerungOeffnen → go('ln') + toast ; seesAntrag via istZeitMeldung/darfZeitMeldungEntscheiden/siehtAltAntrag ; début du commentaire ROLE_TOPICS. Pas d'écriture serveur."
+    ],
+    [
+     4332,
+     4531,
+     "Compteurs du menu : topics (ROLE_TOPICS/themenVon, repli Object.keys(TOPICS) pour un profil inconnu — tous les sujets, lohn compris, défaut avoué), sonstigeOffen/openA/openAEnt (Anträge), unread (Postfach+msgs), lnOffen (jours planifiés sans LN), ubBadge (useUnbestaetigt), préchargement Leitstand Kraftstoff, kfBadge (rechtOderStandard kraftstoff.bearbeiten), dokBadgeQ (offenePflicht), kundenOffen (LNW-Typ non réglé). Sources de la file unique : useDokumentAuffaelligkeiten, useLnMenueQuellen, useQmQuellen, useNkQuellen, matériel, Fuhrpark, Unterkunft/Distanz/Fahrgemeinschaft/Leitstand (useQuery). États SMART (aufschub tick, assistentStart, dossiers, useKoordination, useSmartMeldungen, Wörterbuch). ÉCRITURE au chargement : l.4492 vwSchale.standardTypenSicherstellen() (semis du catalogue des types de documents, garde pflegeErlaubt(drole)). radarMenue, pflichtMenue, ukFehltMenue, planTuerDarf (darfEingeplantWerden sur planungsKontext), planSaetze (Beifahrer, plan seulement), début de menueWeltBau (weltFuerKoordination)."
+    ],
+    [
+     4532,
+     4731,
+     "Fin du monde de la file (abwesenheitOffen dérivé des Anträge urlaub/krank ouverts croisant une Schicht, lnFehlt, lohn*, kraftstoffOffen/belegeFehlen, fahrtNachPlanaenderung, akten) ; menueWelt mémorisé + menueTaktFrage (tic minute) ; fileZaehler/fileUnvollstaendig ; lectures Lage (ketten, projekte en import dynamique) ; bilan : useBilanzWochen, verlaufFuerBilanz ; ÉCRITURE l.4616 bilanzW.vormerken (photo hebdomadaire state:smart-bilanz, une fois par semaine, garde BILANZ_GEFRAGT, profils sonder.josan_bilanz) ; altZaehler/zaehler/zaehlerWort (« Nicht gemessen … », « Teilweise gemessen … ») ; label ; rechtNochDa ; zumAnker (scroll instantané) ; go(v,ziel) : navigation gardée par allow+droleList, toast de refus (ansichtVerweigertText) et ÉCRITURE Verlauf l.4714 logEreignis(system/zugriff_verweigert) ; début d'oeffneZiel (dispoTeamOeffnen)."
+    ],
+    [
+     4732,
+     4911,
+     "oeffneZiel (suite) : go(z.view), matZielMerken (mémoire de module, pas persistante), résolution de semaine (weekTag ou wocheZuKonvId), deep-links planZiel/lnZiel/chatZiel/satzZiel/tabZiel/dossier. Adresse navigateur (clause 407) : ortStand/ortAbonnieren, ortObjekt, adresseBauen, ortSchreiben → history.pushState/replaceState (l.4808), objektSchliessen (ferme dossier/akte/kasten/person/datencenter), ortAnwenden (relecture d'adresse par go, « Diese Woche ist nicht mehr vorhanden. », « Nicht mehr vorhanden »), ortDossierAufloesen. Dossiers SMART : dossierSicht/dossierAkte/dossierUebersicht ; ÉCRITURE l.4902 smartDossiers.anlegen (création d'un dossier sur un fait, par profil) ; début de l'effet d'abgleich des dossiers (l.4908)."
+    ],
+    [
+     4912,
+     5061,
+     "Effet d'abgleich : dossiersAbgleichen (sonde pure) puis ÉCRITURE l.4915 smartDossiers.abgleichen (seuls les dossiers du profil). Lectures kettenRepository.liste/dossierStand pour la chaîne du dossier ; dossierTraeger ; dossierGeste(art) : ÉCRITURES smartDossiers.entscheiden/aufschieben/loesungBestaetigen/wiederOeffnen/weitergeben/ketteVermerken (l.4933-4939) puis go(f.ziel). Relecture de l'adresse au montage (?ort= retiré par replaceState l.4948), popstate, écriture d'historique par ortPfad ; linkKopieren (presse-papiers, « Link kopiert ») ; fil d'Ariane fadenSache/navFaden/fadenGeste ; sucheEntscheidungen ; récents/favoris : merkSetzen/zuletztNotieren → merkSchreiben (stockage local de l'appareil, l.5003/5006) ; raccourcis clavier tasteDeuten (G+lettre via go, history.back/forward) ; favoritGeste (« Höchstens sieben Favoriten… ») ; début de tauschAnwenden (l.5049) : semaine et collègue résolus, garde de mois clos zentralerMonatsStopp(monthKey) levée."
+    ],
+    [
+     5062,
+     5207,
+     "tauschAnwenden (suite, commentaires n°70/n°71/S38) : verdict pur tauschImPlan sur une copie, refus nommés (TAUSCH_REFUS abgerechnet/doppelt/TAUSCH_REFUS_TEXT), motif tauschGrund avec Zusage, porte tauschAntwortFehler (droit bestaetigung + schreibrechte) AVANT toute écriture ; tauschErfasstVon ; ÉCRITURE l.5207 props.updateWeek(r.weekTag, tauschImPlan…) (plan:week), attente planBestaetigungTuer.warten, tauschPlanWeiter, et retour arrière planZurueck (second updateWeek) si le serveur ne confirme pas. Profil : einsatzleiter/chefin/master (domaine bestaetigung). Doute : planEcht est posé DANS l'updater de updateWeek — le même risque « eager state » que le n°71 décrit, couvert seulement parce que l'attente planTuer.warten intervient avant la lecture."
+    ],
+    [
+     5208,
+     5357,
+     "Fin de tauschAnwenden : ÉCRITURE l.5208 bestaetigungRepository.antwort({status:'bestaetigt',quelle:'tausch',stellvertretend:true,erfasstVon}) (state:conf2), planZurueck si échec. bandUnten/beifahrerJetzt (bande Beifahrer, mélange bandSieben sous clé). Rendu de la coque Dispo : PhaseCTor (Akte/Dokument/Checkliste/Kontrolle, signataire unterzeichnerName, schreibRechte), aside tiroir (Échap, « Menü schließen », bouton « Suchen … » Ctrl K), bouton « Tutorial » (props.onTutorial), groupe FAVORITEN (ouvrir via ortOeffnen, « Nach oben » → merkSetzen(favoritHoch) l.5290, local), boucle NAVS en GemerkterTeil : en-tête de groupe (ouvre/ferme, menueSetzen si replié, l.5312), bouton punaise « Gruppe zugeklappt lassen — auf diesem Gerät » (menueSetzen l.5321, local), compteurs de groupe (gruppenZaehler, « Nicht gemessen … »), début des entrées (ohneKlammer, menueZentrale)."
+    ],
+    [
+     5358,
+     5507,
+     "Entrées du menu : bouton par vue (data-view, aria-label, pastille badge/badge-stumm) → go(zentraleZiel|id) puis fermeture du tiroir. Interrupteur « Nach Nutzung ordnen » → menueSetzen (l.5375, stockage local par appareil, « nicht gemessen » si journal vide). MaViewSwitch si istAdmin(drole) (onViewAsMa). Pied du tiroir : thème « Hell / Dunkel » setUi (l.5403), taille de police « Schrift kleiner/größer » setUi(fsProzent) (l.5407/5411), « Passwort ändern » (ouvre PasswordModal), sélecteur « Schriftart » (« Wie im Haus » → setUiWieImHaus('schrift'), sinon setUi) l.5455-5456 — préférences d'affichage par appareil (lib/ui-schrift.js) ; « Profil wechseln » (props.onProfilwahl) ; WarteschlangeFuss. Voile side-ov. Début de l'en-tête mainbar (commentaire burger)."
+    ],
+    [
+     5508,
+     5657,
+     "En-tête mainbar : burger ☰ (aria-expanded), titre d'écran (pjKopfTitel|label), WeekPicker pour plan/bilanz/wa/unbest/fuel/material/ln/durchfuehrung/msgs ; outils : TutorialAnstoss, SENTINELLES montées ici qui ÉCRIVENT des cloches au chargement : MaterialWaechter (l.5554, « Rückgabe fällig »), FuhrparkWaechter (l.5557, TÜV 2 mois/1 mois/1 semaine), NotifyAbweisung (toast), KraftstoffWaechter (l.5564, Tankbeleg 3/7/14 j, kraftstoffWaechterAktiv), AbwesenheitWaechter + UebertragVerfallWaechter (l.5568), UnterkunftWaechter (l.5571, candidats Unterkunft, unterkunftWaechterAktiv), KoordinationWaechter + DispoTeamKopf (l.5577) ; NotificationBell (onOpen → oeffneZiel(sicheresZiel)) ; boutons loupe, thème (setUi l.5585), mot de passe, « Abmelden » (abmeldenGefragt sous tranche1Fix). NavFaden (fil d'Ariane, « Link kopieren », favori). Tastenblatt ; GlobalSearch (écrans du profil + Papierkorb si darfPapierkorbLesen, onFragen → assistent, onNavigate : matDeep, semaine, Kasten, Akte phaseCOeffnen, dossier, personne). Début de .content : voile et tiroir Dossier (« Link kopieren »)."
+    ],
+    [
+     5658,
+     5747,
+     "Tiroir Dossier : « Alle Dossiers », « Zurück », DossierSchirm (onGeste=dossierGeste → écritures smartDossiers.*, onGehZu → go) ; liste DossierListe. ZentraleBand, ZwillingModulBand ; écran « lage » (LageSchirm sous MinutenTakt : warnungen vorwarnZeilen, dispoHeute, dispoErledigen avec `handeln` filtré par darfSchreiben bestaetigung/antraege, lageFuer, BilanzWoche si bilanzSichtbar) — ÉCRITURES locales SMART : onSpaeter/onVertagen → smartSpaeter(smartSpeicher()) (l.5692/5693), onAuftragAnnehmen/Verwerfen → smartAuftragSetzen ERLEDIGT/VERWORFEN (l.5694/5695) ; CockpitMetier. qmcockpit (QmUebersicht, anfragen bilanzLt), auditmappe (AuditMappe + KennzahlenSchirm). Bandeau « Noch keine Woche angelegt » si darfSchreiben('plan') : « Woche anlegen » → go('plan'), « Excel importieren (optional) ». GfAbteilungLeiste, DispoTeamLeiste, cockpit (CockpitKette, Cockpit), monat (PeriodeZwilling, MonatView), plan (PlanZwilling, PlanEdit avec JosanBand : smartSpaeter l.5727), quartal (QuartalView : zurQuartalsbilanz → periodeSchreiben sessionStorage l.5731 ; anlegen → props.addWeek si darfSchreiben('plan') l.5732), bilanz, fuel, material/matverfolgung (deep-link consommé), wa (WhatsAppExport), unbest (BestaetigungsStand + UnbestaetigtBoard avec schreibRechte)."
+    ],
+    [
+     5748,
+     5837,
+     "Écran durchfuehrung : onglets « Durchführungs-Board » / « Zeiterfassung » (setDfVolet local) ; DurchfuehrungBoard reçoit setIst/setAnwesen/mutiereAnwesen (écritures déléguées, domaine durchfuehrung via schreibRechte) ; Zeiterfassung sicht durchfuehrung (setMsgs, klaerungen, onKlaerung). Écran showroom (portail createPortal vers anfrZiel) : WeekPicker, MitteilungenZentrale imTeam avec nurLesen={false} codé en dur, DispoChatFaeden (me=dispoIch, fokusKonvId), DispoPosteingang, MsgsView (pultFaden). Écran antr : AntrZwilling, Antraege, SonstigeAntraegeBereich avec tauschAnwenden (l.5833 → écritures plan + conf2). Bug/incohérence : l.5810 le Team s'écrit sans garde de droit (« aucun domaine chat dans SCHREIB_BEREICHE », décision en attente) — tout profil ayant la vue showroom peut écrire."
+    ],
+    [
+     5838,
+     5967,
+     "Écran abwesenheiten : PersonalZwilling, onglets « Übersicht »/« Zeiterfassung », montage d'AbwesenheitenView (setAntraege, fichier paie non ouvert) et Zeiterfassung sicht lohn. Montages paie (non ouverts) : lohn (LohnView), lohnmonat (LohnkostenAblage, LohnMonatView), loehne (LohnSaetzeView sauf loehneOhneRecht), lohnauto (LohnBereich avec setRechnreg/setStammdaten/mutiereStammdaten). finanzen : FinanzenView reçoit updateWeek seulement si la clé lo_setzen_nur_schreiber est éteinte ou darfSchreiben plan|ln (l.5894). Statistik (statzuord/rentab/statkosten/defizit) : StatistikBereich avec setFin et schreibRechte. ln : LnManagementView + LnDossierMontage + LNView nurLesen. datencenter, speicher, postfach (BaustellenPostfach reçoit updateWeek et setLnState sans garde locale ici ; PlanVeraltetLeiste), diagnose (master plein ; qm/ansicht.diagnose en lecture seule), verlauf, dokumentation (DokumentationBereich, schreibRechte), début du commentaire assistent."
+    ],
+    [
+     5968,
+     6019,
+     "Écran assistent : AssistentFrage (ki=kiUmschreiben, monde ctxFuer/zeitbefunde/abschluesse/abweichungen) avec les PORTES d'écriture tueren=mitArbzgTor : sende → notificationsRepository.sende + logEreignis (l.5977), planSchreiben → planSchreibenTuer(updateWeek, darf=planTuerDarf, istGeschlossen, cloche) l.5989-5990, planZuruecknehmen → planZuruecknehmenTuer l.5994-5995, veilleSetzen → wacheMerken(smartSpeicher()) l.5996 (local), ketteStarten/unterkunftEntscheiden (navigation). KatalogSchirm (« Was kann ich dich fragen ? »). WoerterbuchSchirm (istAdmin) : smartWb.annehmen/ablehnen l.6009/6010 (state:woerterbuch, toasts « Nicht angenommen/abgelehnt »). NkRegister (abweichungen, schreibRechte). ProjekteBereich ; ProjektierungBereich reçoit props.updateWeek SANS garde darfSchreiben locale (l.6018, contrairement à FinanzenView l.5894) ; ProjektierungAnschluss. Ligne 6019 (1788 car., lue par morceaux) : Stammdaten — PlanungNachVertrag et WochenkontingentListe avec mutiere = props.mutiereStammdaten OU repli inline props.setStammdaten(mu(data.stammdaten)) (ÉCRITURE state:stammdaten, kontingent), ArbzgRegelungSchalter si arbzgRegelungRecht('sonder.arbzg_regelung'), écran Stammdaten (onExport/onImport/onZiel/startSuche)."
+    ],
+    [
+     6020,
+     6138,
+     "Stammdaten : VerlaufView borné à EIGENE_VERLAUF_DOMAENEN[drole] (verwaltung) si pas de vue verlauf. Montages de modules (écritures dans leurs fichiers) : FuhrparkBereich (11 vues fz* + fzteam), UnterkunftBereich (mutiereStammdaten), FahrgemeinschaftBereich (schreibRechte), VerwaltungBereich (dokumente…medizinisch, unterzeichner = nom entier, onVorschauAktion → oeffneZiel), TeamleiterBereich (koord/todosall/ziele/ueberwachung), GfCockpit (gfcockpit/berichte/entscheidungen, onDossier), AufgabeSchirm + TodoEcke (todos), MeinTagesbericht/TagesberichteTeam/TagesberichtStand, MeinZwilling, ZwillingReglerAnsicht ou StellungnahmeBereich (notation), KontoView (setUiStandard, setDispoProfiles), TeamChat nurLesen={false} codé en dur (l.6136, même absence de garde que l.5810). Incohérence n°159 : TeamleiterBereich (l.6076) et StellungnahmeBereich (l.6130) reçoivent akteur={drole} — le rôle signe au lieu de la personne."
+    ],
+    [
+     6139,
+     6140,
+     "Lignes très longues lues par morceaux (fold) : TeamChat (suite des props : go, glockeWer, anfr=setAnfrZiel, setMsgs, brettProps du Schwarzes Brett — leser via dispoLeser, darfVerwalten = darfSchreiben('anschlaege')), GfAbteilungLeiste en bas sous gf:abteilung_steuerung_unten, bande « Josan denkt mit » repliée en fin de page (DispoFalte) avec JosanBand kompakt : onSpaeter → smartSpaeter(smartSpeicher()) l.6140 (report local), onLage/onDossier."
+    ],
+    [
+     6141,
+     6290,
+     "Fin de Dispo : bouton/tiroir Josan (allow assistent, MinutenTakt, josanZahlHier) avec AssistentFrage et les mêmes portes d'écriture que l'écran assistent (sende, logEreignis, planSchreibenTuer, planZuruecknehmenTuer via props.updateWeek, l.6171-6176), onSpaeter → smartSpaeter l.6160 ; barre mobile MOBBAR (go(id), « Mehr » ouvre le tiroir) ; PasswordModal. Début de Cockpit (profils einsatzleiter/chefin/master) : semaine du jour (weekIndexForDate, berlinTageDiff), Einsätze du jour, trend Netto-h et Gewinn (useFirmenErgebnisse), confirmations par useBestaetigung/wochenBilanz (state:conf2), openA, avertissements : Doppelschicht, absent mais planifié, kritisch, Ausfall sans décision. Bug : l.6269 openA ne compte que status==='eingereicht' alors que le badge du menu (l.4334) compte abwesenheitUnentschieden (Rückfrage/in Prüfung inclus) — deux chiffres pour un même fait ; les phrases d'avertissement l.6274-6278 ne passent pas par tt()."
+    ],
+    [
+     6291,
+     6450,
+     "Cockpit (suite) : avertissements ArbZG (>10 h, <11 h de repos via arbzgMapGeregelt), Nachweise non lus / expirant (<30 j), problèmes et ABSAGE remontés, Schichten en statut Problem, conflits de Verfügbarkeit, anniversaires ; dédoublonnage ; oeffneWarnung → goto ou frage « Warnung ». Rendu : anneau « Leute bestätigt », KPI cliquables (Einsätze heute, Schichten/Netto-h Woche, Offene Anträge, Unbestätigt, Kritisch, Warnungen), « HEUTE IM EINSATZ », « WARNUNGEN & KONFLIKTE ». WOCHEN-ABSCHLUSS (sonder.wochenabschluss_sehen) : bouton « als abgerechnet markieren » / « abgerechnet zurücksetzen » (sonder.woche_abrechnen, master/chefin) → ÉCRITURE setAbschluss l.6418 (state:abschluss, motif obligatoire au retour). Ist-Zeiten bestätigen (sonder.ist_bestaetigen, master/chefin/einsatzleiter) : garde mois clos abschlussRepository.istGeschlossen, frage, ÉCRITURE setIst(st:'ok') + istEntscheidGlockeNach (cloche) l.6441 ; début de « ablehnen ». Incohérence : la question l.6438 calcule netMinutes(r.von,r.bis) sans date, l'affichage l.6429 avec la date du jour (nuit/changement d'heure)."
+    ],
+    [
+     6451,
+     6600,
+     "Fin d'Ist ablehnen : ÉCRITURE setIst(st:'abgelehnt',motiv) + istEntscheidGlockeNach l.6451. Trend (Spark Netto-Stunden, Gewinn si sonder.gewinn_sehen). wbStatus(D) (couleur de carte depuis kritisch/status). Début de WochenboardGrid : états nurLuecken/sprung/fokus, vue jour|semaine et densité mémorisées en localStorage (WOCHENPLAN_ANSICHT_KEY l.6488, WOCHENPLAN_DICHTE_KEY l.6497, préférence par appareil), tagFuer/zuTag (téléphone sur aujourd'hui), Ctrl+D → onDuplizieren(bi,d), mesure --wm-kopf-oben, dayActive=tagAmBoard, filtres matchCard (recherche, status, kunde, projekt, ma, funktion, auto), card() : équipe effective (effektiveZelle, farbe bestVon, ng, sperre, uk), warn (certificats expirés, ArbZG), luecken, kopiertVon, spur, nacht, matériel du jour, confd, ln/re/lo. Aucune écriture serveur (rappels du parent)."
+    ],
+    [
+     6601,
+     6745,
+     "WochenboardGrid (suite) : filterAn, spurZeile(bi) (cartes par jour actif, treffer/offen, titre/anr/kunde, personnes), linien via zeilenOrdnen (ordre manuel/semaine d'avant/création) avec couverture 24 h tagesDeckung pour les lignes « rund um die Uhr », totalMatch, unvollstaendig, springe() (saut à la prochaine Schicht incomplète), dates localisées fmt/fmtJahr (n°164), tagKlasse. karteVon : miniature cliquable (onOpen(bi,d), setGewaehlt), heure ou « ohne Uhrzeit », pastille de statut, marque « fehlt », boutons « Tag duplizieren » (onDuplizieren), « Zwilling » (onZwilling), « Schicht löschen » / cascade « Letzte Schicht dieses Kastens » (onDelSchicht) — écritures déléguées au parent PlanEdit, non logées ici ; équipe (NichtGesendetMarke, ⛔ sperre, 🚗, 🏠), matériel, pied LN/RE/LO, ⚠, compteur confirmés. linieAnker/zuLinie/zuRand ; début du rendu (.wm-head : KW, plage de dates, « Treffer »). Fin de la plage à la l.6745 (en plein JSX)."
+    ]
+   ]
+  }
+ },
+ "manques": [
+  {
+   "ort": "src/legacy/App.jsx:6019",
+   "ecrit": "kv:state:stammdaten (mitarbeiter[].planKontingentH via props.mutiereStammdaten, repli inline props.setStammdaten(mu(data.stammdaten)))",
+   "ecran": "Stammdaten › « Wochenkontingent ohne Vertrag » (WochenkontingentListe) et « Planung nach Vertrag » (PlanungNachVertrag/WochenKontingentFeld)",
+   "bouton": null,
+   "profil": "einsatzleiter",
+   "droit": "src/modules/stammdaten/WochenkontingentListe.jsx:25 (stammGruppeDarf('mitarbeiter') + darfSchreiben('plan')) ; src/modules/stammdaten/PlanungNachVertrag.jsx:43 (istAdmin | KONTINGENT_FREIGABE_RECHT)",
+   "proposition": {
+    "id": "stammdaten.wochenkontingentSetzen",
+    "titre_de": "Wochenkontingent ohne Vertrag erfassen",
+    "declencheur": "saisie",
+    "technique": false
+   }
+  },
+  {
+   "ort": "src/legacy/App.jsx:5554",
+   "ecrit": "repository:notificationsRepository.sendeAlle / raeumeAuf / zurueckziehenAlle (src/modules/material/components/MaterialWaechter.jsx:146-167)",
+   "ecran": "Sentinelle montée dans l'en-tête de la coque Dispo (aucun écran)",
+   "bouton": null,
+   "profil": "material",
+   "droit": "aucune garde de profil au montage (MaterialWaechter ne reçoit ni drole ni aktiv) ; seuls les ids déterministes évitent les doublons",
+   "proposition": {
+    "id": "material.rueckgabeFaelligMelden",
+    "titre_de": "Rückgabe fällig melden (Material-Wächter)",
+    "declencheur": "planifie:bei jedem Rendern der Dispo-Schale (Einsatz beendet, Material draußen)",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/legacy/App.jsx:5557",
+   "ecrit": "repository:notificationsRepository.sendeAlle / raeumeAuf (src/modules/fuhrpark/components/FuhrparkWaechter.jsx:94,102)",
+   "ecran": "Sentinelle TÜV montée dans l'en-tête de la coque Dispo",
+   "bouton": null,
+   "profil": "fuhrpark",
+   "droit": "src/modules/notifications/waechterTor.js:44 (porte de cadence, aucune garde de profil au montage App.jsx:5557)",
+   "proposition": {
+    "id": "fuhrpark.tuevFaelligMelden",
+    "titre_de": "TÜV-Fälligkeit melden (2 Monate / 1 Monat / 1 Woche)",
+    "declencheur": "planifie:täglich (useBerlinTag) in der Dispo-Schale",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/legacy/App.jsx:5564",
+   "ecrit": "repository:notificationsRepository.sendeAlle / raeumeAuf (src/modules/kraftstoff/components/KraftstoffWaechter.jsx:77,80)",
+   "ecran": "Sentinelle Tankbeleg montée dans l'en-tête de la coque Dispo",
+   "bouton": null,
+   "profil": "kraftstoff",
+   "droit": "src/lib/waechterGate.js:34 (kraftstoffWaechterAktiv)",
+   "proposition": {
+    "id": "kraftstoff.tankbelegMahnen",
+    "titre_de": "Fehlenden Tankbeleg anmahnen (3/7/14 Tage)",
+    "declencheur": "planifie:in der Dispo-Schale",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/legacy/App.jsx:5568",
+   "ecrit": "repository:verwaltungRepository.uebertragVerfallBuchen (via useVerwaltung, src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:42)",
+   "ecran": "Sentinelle sans écran, montée dans l'en-tête de la coque Dispo",
+   "bouton": null,
+   "profil": "verwaltung",
+   "droit": "aucune garde de profil au montage (UebertragVerfallWaechter ne reçoit que mitarbeiter) ; clé luAn(UEBERTRAG_VERFALL_WAECHTER) ; le serveur juge",
+   "proposition": {
+    "id": "verwaltung.urlaubUebertragVerfallBuchen",
+    "titre_de": "Verfall des Urlaubsübertrags buchen",
+    "declencheur": "planifie:einmal pro Jahr und Sitzung (verfallJetztBuchen)",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/legacy/App.jsx:5571",
+   "ecrit": "repository:notificationsRepository.sendeAlle / raeumeAuf (src/modules/unterkunft/components/UnterkunftWaechter.jsx:209-293)",
+   "ecran": "Sentinelle Unterkunft-Prüfung montée dans l'en-tête de la coque Dispo",
+   "bouton": null,
+   "profil": "unterkunft",
+   "droit": "src/lib/waechterGate.js:27 (unterkunftWaechterAktiv(drole, schreibRechte))",
+   "proposition": {
+    "id": "unterkunft.pruefungKandidatenMelden",
+    "titre_de": "Unterkunft-Prüfung: Kandidaten melden",
+    "declencheur": "planifie:in der Dispo-Schale (Hintergrundprüfung)",
+    "technique": true
+   }
+  }
+ ],
+ "bugs": [
+  "src/legacy/App.jsx:4124 — setView(\"showroom\") et setAnfrAuf(n=>n+1) appelés PENDANT le rendu de Dispo (setState en phase de rendu) : rendu supplémentaire à chaque cible msgs, compteur anfrAuf incrémenté hors effet.",
+  "src/legacy/App.jsx:5810 — MitteilungenZentrale (et TeamChat l.6136) montés avec nurLesen={false} en dur : aucune garde d'écriture pour le Team (« aucun domaine chat dans SCHREIB_BEREICHE »), tout profil ayant la vue showroom écrit.",
+  "src/legacy/App.jsx:6269 — le Cockpit compte « Offene Anträge » sur status===\"eingereicht\" seul, alors que la pastille du menu (l.4334) compte abwesenheitUnentschieden (Rückfrage/in Prüfung) : deux chiffres pour un même fait.",
+  "src/legacy/App.jsx:6018 — ProjektierungBereich reçoit props.updateWeek sans garde darfSchreiben locale, contrairement à FinanzenView (l.5894) qui ne le passe que si plan|ln est permis.",
+  "src/legacy/App.jsx:5568 — UebertragVerfallWaechter (écriture uebertragVerfallBuchen) et MaterialWaechter/FuhrparkWaechter (l.5554/5557) montés pour tout profil Dispo, sans aktiv/drole : seul le serveur ou la porte interne filtre.",
+  "src/legacy/App.jsx:6076 — TeamleiterBereich et StellungnahmeBereich (l.6130) reçoivent akteur={drole} : le rôle signe au lieu de la personne (règle n°159 appliquée ailleurs via akteurPerson).",
+  "src/legacy/App.jsx:6438 — la question « Ist-Zeiten bestätigen? » calcule netMinutes(r.von,r.bis) sans date alors que l'affichage l.6429 passe la date du jour : écart possible sur nuit/changement d'heure entre ce qu'on lit et ce qu'on confirme.",
+  "src/legacy/App.jsx:3387 — repli « PIN falsch. » (et placeholder l.3383) hors tt() ; l.3375 le bouton « Anmelden » du Login annonce « Name oder PIN falsch. » alors que la porte PIN est éteinte (onMA rend toujours false).",
+  "src/legacy/App.jsx:3829 — abmeldenGefragt recopie mot pour mot la question de WarteschlangeFuss.abmelden (l.3911) : deux textes à maintenir.",
+  "src/legacy/App.jsx:4333 — topics : un profil inconnu reçoit Object.keys(TOPICS), donc les six sujets dont lohn (défaut avoué dans le commentaire, non corrigé)."
+ ]
+}

@@ -34,6 +34,9 @@ import { tagStart, tagEnde } from "../dates.js";
 import { emptyBlock } from "../woche.js";
 import { mitStandardStammdaten } from "../stammdaten.js";
 
+// ② : la borne de période et la Schicht se comparent en jour de l'appareil (lib/dates.js n°252), l'appareil réel est à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
+
 const TAG = "10.08-16.08.26";
 const MONTAG = new Date(2026, 7, 10);
 

@@ -1,0 +1,31 @@
+diff --git a/src/modules/v2/personal/__tests__/antwort-wirkung-1219.test.js b/src/modules/v2/personal/__tests__/antwort-wirkung-1219.test.js
+index 569efa0f4e..69a733f11c 100644
+--- a/src/modules/v2/personal/__tests__/antwort-wirkung-1219.test.js
++++ b/src/modules/v2/personal/__tests__/antwort-wirkung-1219.test.js
+@@ -2,7 +2,8 @@
+ // acceptation et celui de son refus sont calculés sur copie. Clé concept:v2_antwort_1219 (AUS).
+ import { describe, it, expect, afterEach } from "vitest";
+ import { readFileSync, readdirSync, statSync } from "node:fs";
+-import { join } from "node:path";
++import { join, sep } from "node:path";
++import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // RÈGLE C1 07:44Z : nom testé AVANT stat/lecture
+ import { personalPruefen } from "../motor.js";
+ import { antwortWirkung, MAX_PERSONEN } from "../antwortWirkung.js";
+ import { antwortPruefen, V2_ANTWORT_SCHALTER } from "../antwortTor.js";
+@@ -10,6 +11,7 @@ import * as personalTor from "../index.js";
+ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+ import { NACHT, GELESEN, IMMER, person, bedarf } from "./_welt.js";
+ 
++const istPaie = (p) => { const r = p.split(sep).join("/"); return PAIE_NAME.test(r) || /(^|\/)lohn/i.test(r); };   // jamais vue, jamais lue
+ const eingabe = (x) => ({ quellen: GELESEN, ...x });
+ afterEach(() => schalterLeserSetzen(null));
+ 
+@@ -85,7 +87,7 @@ describe("clé concept:v2_antwort_1219 (AUS) — app identique à l'octet, moteu
+   });
+   it("aucun fichier hors de v2/personal n'importe antwortWirkung.js ni antwortTor.js", () => {
+     const fichiers = [];
+-    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") lauf(p); } else if (/\.(js|jsx)$/.test(n)) fichiers.push(p); } };
++    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (istPaie(p)) continue; if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") lauf(p); } else if (/\.(js|jsx)$/.test(n)) fichiers.push(p); } };
+     lauf("src");
+     const importeurs = fichiers.filter((f) => !f.includes(join("v2", "personal")) && /antwort(Wirkung|Tor)\.js/.test(readFileSync(f, "utf8")));
+     expect(importeurs).toEqual([]);

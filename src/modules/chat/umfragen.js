@@ -6,7 +6,7 @@
 //  que le serveur), la normalisation, l'id, le texte de repli du message,
 //  la carte du serveur, le geste de vote, les pourcentages.
 // ============================================================
-import { reaktionSchluessel } from "./reaktionen.js"; import { ganzSchnitt } from "./zeichen.js";
+import { reaktionSchluessel } from "./reaktionen.js"; import { ganzSchnitt } from "./zeichen.js"; import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js";
 
 export const UMFRAGE_FRAGE_MAX = 200;
 export const UMFRAGE_OPTION_MAX = 80;
@@ -86,7 +86,7 @@ async function rpc(name, args) {
 }
 
 export const umfragenRepository = Object.freeze({
-  lesen: (konvId) => rpc("ma_chat_umfragen_lesen", { p_schluessel: umfrageSchluessel(konvId) }),
+  lesen: (konvId) => vorabRuf("ma_chat_umfragen_lesen", REGEL.MA_KONTO, () => rpc("ma_chat_umfragen_lesen", { p_schluessel: umfrageSchluessel(konvId) })),
   anlegen: (konvId, id, u) => { const n = umfrageNormal(u); return rpc("ma_chat_umfrage_anlegen", { p_schluessel: umfrageSchluessel(konvId), p_id: id, p_frage: n.frage, p_optionen: n.optionen, p_mehrfach: n.mehrfach }); },
   abstimmen: (id, optionen) => rpc("ma_chat_umfrage_abstimmen", { p_id: id, p_optionen: optionen }),
   schliessen: (id) => rpc("ma_chat_umfrage_schliessen", { p_id: id }),

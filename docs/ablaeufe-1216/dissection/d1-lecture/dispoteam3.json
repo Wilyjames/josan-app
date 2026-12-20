@@ -1,0 +1,150 @@
+{
+  "lot": "dispoteam3",
+  "fichiers": {
+    "src/modules/dispoteam/komm/nachrichtenInfo.js": {
+      "lignes": 21,
+      "tranches": [
+        [1, 21, "Logique pure de la page « Nachrichteninfo » : infoZeit(iso) formate l'heure d'une ligne (Heute/Gestern/jour court/date) en heure LOCALE de l'appareil (pas Berlin, contrairement au correctif B10 de postfachAktionen) ; infoFarbe(name) choisit une couleur d'avatar stable par hachage dans une palette fixe. Aucune écriture, aucun droit, aucun signal."]
+      ]
+    },
+    "src/modules/dispoteam/komm/neueGruppe.js": {
+      "lignes": 30,
+      "tranches": [
+        [1, 30, "Logique pure de « Neue Gruppe » : gruppeKandidaten trie les candidats (team_gruppe_kandidaten, lu ailleurs) en deux blocs Dispo / Mitarbeiter, filtrés par nom normalisé ; neueGruppeFehler valide nom (vide, > GRUPPE_NAME_MAX) et au moins un membre. Le commentaire renvoie l'écriture à team_gruppe_anlegen (droit schreiben.chat_gruppen côté serveur) qui n'est pas dans ce fichier. Aucune écriture ici."]
+      ]
+    },
+    "src/modules/dispoteam/komm/postfachAktionen.js": {
+      "lignes": 150,
+      "tranches": [
+        [1, 150, "Client B4 « Postfach › Aktionen » : constantes RPC (B4), maSchluessel « ma:<id> », rpc()/lesen() supabase (l.28-34), copie démo komm en mémoire. Lectures team_checkin_protokoll (l.47), team_checkin_pruefung_offen (l.70), team_schulungen_lesen (l.95). ÉCRITURES rpc : team_checkin_korrigieren (l.64, Vorschlag avec Grund obligatoire), team_checkin_pruefung_entscheiden (l.89, uebernommen/verworfen, auteur exclu côté serveur 42501), team_schulung_zuweisen (l.104, puis cloche schulungZugewiesenLaeuten sous clé AUS), team_schulung_archivieren (l.110). Garde nurAnsicht (viewAs) sur chaque geste ; droits contrôlés serveur (migration 20261108270100). Helpers d'affichage protokollZeile/neuAm en heure de Berlin (B10), schulDatum, SCHNELL (raccourcis Aktionen). Toutes les écritures sont citées dans D1."]
+      ]
+    },
+    "src/modules/dispoteam/komm/postfachZahl.js": {
+      "lignes": 19,
+      "tranches": [
+        [1, 19, "Le chiffre « Postfach » d'un profil : postfachUngelesenZahl compte les fils d'Abteilung non archivés avec ungelesen > 0, en excluant sous la clé komm:alle_sehen (ALLE_SEHEN_SCHALTER, lib/schalterKarte) les fils seulement lus d'une autre Abteilung (nurGelesenVon) ; alias postfachUngelesen ; hook usePostfachUngelesen(drole, lesId) via useAbteilungPosteingang. Lecture seule, aucun signal."]
+      ]
+    },
+    "src/modules/dispoteam/komm/sakraFaden.js": {
+      "lignes": 19,
+      "tranches": [
+        [1, 19, "Le fil Sakra dans le Team du bureau : sakraImTeam = garde de droit darfSchreiben(\"sakra\", drole, schreibRechte) (roles.js, domaine sakra, state:sakrakanal), jamais sous nurLesen (viewAs) ; sakraMichBuero rend l'identité { name, drole } comme LN-Management. Pas d'écriture ici (les hooks useSakraKanal écrivent ailleurs)."]
+      ]
+    },
+    "src/modules/dispoteam/komm/schulungZuweisungGlocke.js": {
+      "lignes": 49,
+      "tranches": [
+        [1, 49, "Cloche « Schulung zugewiesen » (n°105) : clé schulung:zuweisung_glocke_1121 lue par data/backendFlag.schalterAn (AUS par défaut, échec = AUS) ; schulungZugewiesenNotif bâtit la notif (id schulung-zugewiesen:<sid>:ma:<id>, an ma:<id>, prioritaet wichtig, ziel tab chat, texte sans la Notiz) ; schulungZugewiesenLaeuten envoie en tâche de fond par notificationsRepository.sendeAlle (l.47, signal cité en signaux de dispoteam.schulungZuweisen), erreurs avalées. Profil : bureau (verwaltung/chefin) via postfachAktionen.js:104. Remarque : lecteur de clé différent (data/backendFlag) de celui des voisins (lib/schalterKarte)."]
+      ]
+    },
+    "src/modules/dispoteam/komm/teamFotos.js": {
+      "lignes": 39,
+      "tranches": [
+        [1, 39, "Photos des comptes Dispo dans Team : même clé que le profil de l'app (foto: + dpAvatarId(email)) lue en lot par lib/fotoLader avec cache module ; teamFotosVergessen vide la mémoire ; fotoGueltig n'accepte que data:image/ ; hook useTeamFotos(emails, takt) lit et compare JSON avant setFotos (état React local). Lecture seule, Team n'écrit aucune photo."]
+      ]
+    },
+    "src/modules/dispoteam/komm/teamNamen.js": {
+      "lignes": 124,
+      "tranches": [
+        [1, 124, "Noms complets dans Team : rpc() supabase (l.14-19, code d'erreur propagé) ; namenAus nettoie la réponse (jamais de '@') ; nameGueltig miroir de team_name_setzen (3-80 signes, deux mots). teamNamen.lesen lit team_namen_lesen (l.47, null en démo/komm sauf dispo_gruppe). ÉCRITURE teamNamen.setzen : rpc team_name_setzen (l.62, p_profil null = soi-même ; sinon sonder.vollzugriff côté serveur, 42501) ; en démo, mémoire DEMO_NAMEN du tab (l.59). Helpers gruppeMitNamen, nameJeAdresse, volleNamenFuerInfo, nameGuete, besserName, volleMitProfilen (fusion nom serveur / nom du profil state:dispoprofiles). Écriture citée dans D1 (anzeigenameSetzen / anzeigenameFuerAndere)."]
+      ]
+    },
+    "src/modules/dispoteam/komm/teamPremium.js": {
+      "lignes": 32,
+      "tranches": [
+        [1, 32, "HF6 « Team Dispo premium » : clés ui:teamdispo_premium_basis et une par menu (postfach, chats, meldungen, aufgaben, antraege, anforderung) lues par lib/schalterKarte (échec = AUS) ; teamPremiumAttribute rend les attributs data-tp-* de la racine #komm-maquette seulement si la base est allumée. CSS seulement, aucune écriture ni droit."]
+      ]
+    },
+    "src/modules/dispoteam/komm/usePlatzhalter.js": {
+      "lignes": 31,
+      "tranches": [
+        [1, 31, "Placeholder de la saisie : passt(el, text) mesure le texte sur un canvas avec la police calculée et la largeur utile (padding ôté) ; hook usePlatzhalter(ref, lang, kurz) rend la version courte si la longue ne tient pas, suivi par ResizeObserver. Pure UI, aucune écriture."]
+      ]
+    },
+    "src/modules/dispoteam/komm/vollbildWunsch.js": {
+      "lignes": 16,
+      "tranches": [
+        [1, 16, "Signal « Vollbild » de la Kopfleiste : constantes BUREAU (media query) et VERLANGT (komm:vollbild-verlangt), istBureau() via matchMedia protégé, vollbildVerlangen() émet un Event window. Aucune persistance (la mémoire de session a été retirée), aucun droit."]
+      ]
+    },
+    "src/modules/dispoteam/komm/weiterleiten.js": {
+      "lignes": 27,
+      "tranches": [
+        [1, 27, "« Weiterleiten / Kopieren » : marque WEITER_MARKE « ↪ Weitergeleitet », WEITER_MAX 5 ; weiterQuelle (vide si retiré), weiterText, weiterLesen (détecte la marque), weiterZiele filtre les fils cibles (team, alle si alleDarf, g:, dm:, non archivés sauf persönlich). Pure logique : l'envoi passe par le chemin normal du fil (kommServer.alleSenden / gruppe), rien n'est écrit ici."]
+      ]
+    },
+    "src/modules/dispoteam/kommServer.js": {
+      "lignes": 291,
+      "tranches": [
+        [1, 150, "Client RPC Team de la Dispo : pose teamBuendelEinbauen à l'import (hors test), rpc() (l.22-27, code propagé), still/leise (lecture silencieuse), leiseSchreiben (RPC absente → undefined), garde nurAnsicht (viewAs). alleTypisiert/alleAnzeige/alleInhalt/gruppeErledigbar (affichage), contrat KOMM_LIEST des champs lus. kommServer.statusLesen (dispo_status_lesen), ÉCRITURE gruppeGelesen team_gruppe_gelesen_setzen (l.129), début d'alleSenden : démo komm en mémoire, sinon team_alle_zitat_senden (l.146) pour une citation. Profil : comptes Dispo (droits serveur)."],
+        [151, 291, "Suite d'alleSenden : team_alle_senden typé (l.150) puis repli ancien (p_id, p_text) l.153 (jamais amputé). Lectures team_alle_zitate, team_reaktionen_lesen, dispo_chat_angeheftet_lesen, dispo_chat_termine_lesen, dispo_chat_umfragen_lesen. ÉCRITURES rpc : team_alle_erledigt_setzen (l.168), team_reaktion_setzen (l.186), dispo_gruppe_erledigt_setzen (l.193), dispo_gruppe_anheften / dispo_nachricht_anheften (l.202), dispo_chat_umfrage_anlegen (l.219), _abstimmen (l.233), _schliessen (l.239), dispo_chat_termin_zusagen (l.245). BUG : anheften (l.199) et terminZusagen (l.242) n'ont PAS la garde nurAnsicht que portent toutes les autres écritures (U2). Helpers terminAnzeige (heure locale appareil), GRUPPE_ANHANG_SERVER=false, umfrageFaden, umfrageAnzeige, umfrageWahl. Toutes les écritures sont citées dans D1."]
+      ]
+    },
+    "src/modules/dispoteam/kontenLeser.js": {
+      "lignes": 19,
+      "tranches": [
+        [1, 19, "dispoKontenLesen : lecture RPC dispo_team_konten (l.15, comptes Dispo avec « aktiv ») seulement en mode Team hors DEMO, sinon { konten:null, grund:'lokal' } ; erreur → grund 'fehler'. Lecture seule (citée en nonEcritures de D1)."]
+      ]
+    },
+    "src/modules/dispoteam/logic.js": {
+      "lignes": 826,
+      "tranches": [
+        [1, 170, "Logique pure du Dispo-Team : imports, NACHRICHTEN_KEY state:dispomsgs, PRAESENZ_KANAL, NACHRICHT_ARTEN (7 arts), AUFGABE_GEBER [chefin, teamleiter, master] + darfAufgabeGeben (garde locale de l'onglet Aufgabe), composerArten, limites TEXT/TITEL, DM_GLOCKE_TYP, Testkonto (@josan-test.invalid), initialen, vorname, anzeigeName (jamais d'adresse), praesenzNutzlast (nom sans '@'), praesenzAusKanal (présence → personnes par compte ou nom unique), kontoIdVon. Aucune écriture."],
+        [171, 340, "teamListe (online/offline, Testkonto invisible, entrées de canal sans adresse), suchePasst, letzteNachrichten (+ dringend), nachrichtVorschau (« Nachricht zurückgezogen »), aktiveAdressen (dispo_team_konten), teamGruppen (Gespräche/Online/Team/Ehemalige, comptes désactivés en lecture seule), gruppenFiltern, schnellwahl, leerTitel, offlineHinweis, liste(). Pure logique, aucune écriture ni signal."],
+        [341, 510, "kennungen (id puis e-mail), absender/empfaenger/trifft, adressieren (to + toIds), antwortenNorm, verweisNorm, nachrichtFehler (validation, Testkonto refusé), nachrichtBauen (forme d'un DM : readBy, fromId, art, titel, datei, frage, faellig, verweis, sichtbarAb, dringend, audio, kontext, zitat), zwischen, istVon, faden, selbstNotiz, geplant, sichtbarFuer, anzeigeArt, profilVon, aufgabeGueltig (serveur dispo_team_konten prioritaire, sinon registre), début d'antwortSetzen. Aucune écriture."],
+        [511, 670, "antwortSetzen fin, antwortOffen, antwortenGesehen, offeneAufgabeMit + aufgabeErledigtSetzen (une seule ligne très longue), istUngelesen (Stichtag), ungelesenJeAbsender, zuMarkieren, gelesenSetzen (readBy + gelesenAm/zugestellt), gelesenVom, nachrichtenZusammenfuehren (diff alt→neu sur la liste serveur, champ par champ), abgleichZahlen, absenderName, empfehlungAlsAufgabe, nachrichtAlsAufgabe, aufgabeVermerkt. BUG : nachrichtAlsAufgabe (l.649) appelle aufgabeGueltig sans `konten` : la règle mn1 (seule la lecture serveur compte) est contournée, le registre client décide. Aucune écriture directe (transformations pour nachrichtenRepository)."],
+        [671, 826, "dmGlocke (cloche DM vers konto:<id> seulement, jamais au texte, prioritaet kritisch si dringend, sichtbarAb pour Erinnerung), GLOCKE_TITEL, uhrzeit/zeitLabel (heure locale appareil), verweisKandidaten/verweisAufloesen (baustelle, schicht, mitarbeiter → vue bestaetigungen, fahrzeug, dokument), verweisPfad, baustellenKandidaten, verweisOeffnen (history.pushState + popstate, navigation sans persistance), dtZielFaden (gruppe:dispo, alle, sakra-kanal, g:, dm:), OEFFNEN_EREIGNIS + dispoTeamOeffnen (CustomEvent, cible en attente dtAusstehend), praesenzDiagnose. Pas d'écriture persistante."]
+      ]
+    },
+    "src/modules/dispoteam/modern.js": {
+      "lignes": 474,
+      "tranches": [
+        [1, 160, "Messagerie moderne (logique pure) : meinSchluessel, zugestelltAm/gelesenAm, zuzustellen, zugestelltSetzen, hakenStand (wartet/fehler/gesendet/zugestellt/gelesen), quittungText, zeitKartenVereinigen, aktivZustand/zustandVereinigen (aktiv/abwesend), tagUndZeit, anwesenheit, STATUS_* , statusBauen (« heute » = 23:59 de l'heure LOCALE appareil), statusGueltig, statusZeile, statusSetzen (mon entrée seule de state:dispoprofiles). Aucune écriture directe."],
+        [161, 320, "statusVon, REAKTIONEN_SCHNELL, reaktionUmschalten, reaktionenZusammenfuehren, reaktionenListe, neueReaktionen, reaktionGlockeId/reaktionGlocke (cloche « Reaktion von », prioritaet info, jamais à soi, jamais Testkonto), meineReaktionen, kennungsId (FNV-1a, plus d'e-mail sur l'appareil), reaktionsMarke, markeOhneKennung. ÉCRITURE localStorage josan.dispoteam.reaktionen.gesehen (gesehenMerken l.285, réécrite aussi à la lecture l.279 ; cité techniques dispoteam.reaktionenGesehen). statusSpeichern : garde « nur der eigene Status » puis rpc dispo_status_setzen (l.313) ou setter state:dispoprofiles en démo (l.320), cités (dispoteam.statusSetzen)."],
+        [321, 474, "meinStatusSpeichern (rpc puis vue locale), meinStatusAufruf, nurEmojis (Intl.Segmenter), SCHREIBT_* et schreibtFaellig/schreibtGerade (« schreibt… »), zitatBauen/zitatNorm/zitatName (jamais d'e-mail), zustellerBauen (une écriture à la fois, la dernière gagne), tagTrenner/mitTagen, textTeile (*gras* _italique_ ~barré~ `code` @mention, affichage seulement), TEAM_FILTER/teamFiltern, teamPushHinweisSichtbar. Aucune écriture ni signal."]
+      ]
+    },
+    "src/modules/dispoteam/nachrichtenRepository.js": {
+      "lignes": 281,
+      "tranches": [
+        [1, 150, "Repository des DM state:dispomsgs : spure (Verlauf logEreignis best-effort), konten()/glocken() (dmGlocke → notificationsRepository.sende l.53), lies (sGet), schreiben() : DEMO sSet state:dispomsgs (l.70) sinon gestes RPC dispo_nachricht_* issues de rpcAusDiff via dispoRpc (l.76). senden (anti-double-clic, cloche directe ou en tâche de fond sous glockeHintergrundAn, Verlauf l.102, Aufgabe par koordinationRepository.todoSpeichern l.107 + aufgabeVermerken), gelesen (still), uebernehmen (Showroom, Verlauf l.128), zuruecknehmen (absender seul, Grund obligatoire, bulle vidée, Verlauf l.146, retrait des cloches l.147). Écritures citées dans D1 (appels 70/76/107, signaux 53/102/128/146/147). Remarque : glocke vaut la chaîne \"hintergrund\" (l.100) au lieu d'un booléen."],
+        [151, 281, "zustellen (still), reagieren (diff + cloche réaction sende/zurueckziehenAlle l.177/179/182, Verlauf l.186), antworten (cloche au Fragenden l.198, Verlauf l.200), aufgabeErledigt (destinataire ou donneur seulement, Verlauf l.212), erinnerungAbsagen (supprime une Erinnerung planifiée, retrait cloche l.224, Verlauf l.226), aufgabeAbgelehnt (Verlauf seul l.230), aufgabeVermerken (Verlauf l.238). Toutes passent par schreiben (l.70/76). dispoNachrichtenRepository = seriellesRepository avec torWache(\"nachrichten\") (garde roles.js, gelesen/zustellen silencieux), sitzungsIch (session supabase), dispoRpc (l.278). Toutes les écritures/signaux sont cités dans D1."]
+      ]
+    },
+    "src/modules/dispoteam/praesenzSpeicher.js": {
+      "lignes": 86,
+      "tranches": [
+        [1, 86, "Mémoire de tab de la présence : praesenzJetzt/praesenzAbonnieren/praesenzSetzen (« zuletzt » calculé au départ), praesenzLeeren (déconnexion, mais n'annule pas les minuteries `uhren` en cours) ; « schreibt… » : schreibtEmpfangen (signal expirant après 6 s), schreibtSenderSetzen, schreibtMelden (broadcast Realtime au plus 1/3 s, jamais stocké), schreibtPruefen (émetteur présent, adressé à moi ou gruppe:dispo). Aucune écriture persistante (cité nonEcritures 22/54/62)."]
+      ]
+    },
+    "src/modules/dispoteam/repository.js": {
+      "lignes": 18,
+      "tranches": [
+        [1, 18, "Fichier-relais : en-tête expliquant que state:dispomsgs passe par seriellesRepository (CAS) et que la présence n'a pas de magasin ; réexporte seulement dispoNachrichtenRepository depuis nachrichtenRepository.js (isolé pour ne pas étendre une garde à la clé). Aucune écriture propre."]
+      ]
+    },
+    "src/modules/dispoteam/teamBuendel.js": {
+      "lignes": 157,
+      "tranches": [
+        [1, 157, "Regroupeur des lectures RPC de l'ouverture Team : clé lesen:team_buendel (AUS), liste fermée PORTEN de 20 RPC de lecture et leurs arguments, buendelbar (POST rest/v1/rpc, en-têtes, corps JSON), statusFuer (code SQL → statut HTTP), antwortFuer (Response par appel), teamBuendelFetch (fenêtre 30 ms, max 40, team_buendel_lesen, repli appel par appel, RPC absente → désactivé). teamBuendelEinbauen remplace supabase.rest.fetch (l.153, technique citée). Aucune écriture métier (aucune porte d'écriture). Faiblesse : après un vidage à MAX_AUFRUFE la minuterie déjà armée relance los() sur une file vide ou sur le lot suivant (TypeError avalé l.124)."]
+      ]
+    },
+    "src/modules/dispoteam/teamRail.js": {
+      "lignes": 8,
+      "tranches": [
+        [1, 8, "Constante TEAM_RAIL du rail Team (Chats, Aufgaben, Anforderungen), gelée ; Anträge et Mitteilungen volontairement absents. Pure donnée d'UI, aucune écriture ni droit."]
+      ]
+    }
+  },
+  "manques": [],
+  "bugs": [
+    "src/modules/dispoteam/kommServer.js:199 — anheften (dispo_gruppe_anheften / dispo_nachricht_anheften) n'a pas la garde nurAnsicht(o) : sous viewAs (Nur-Ansicht) l'épinglage écrit quand même, contrairement à toutes les autres écritures de kommServer (règle U2 / C.aud-droits).",
+    "src/modules/dispoteam/kommServer.js:242 — terminZusagen (dispo_chat_termin_zusagen) sans garde nurAnsicht : même trou que anheften, une Zusage peut partir en lecture seule.",
+    "src/modules/dispoteam/logic.js:649 — nachrichtAlsAufgabe appelle aufgabeGueltig(m, dispoProfiles) sans `konten` : la règle mn1 (seule la lecture serveur dispo_team_konten fait foi) est contournée, le registre state:dispoprofiles écrit par le client décide qui peut donner une Aufgabe (appelé par nachrichtenRepository.js:107).",
+    "src/modules/dispoteam/modern.js:138 — statusBauen « heute » fixe la fin à 23:59 de l'heure LOCALE de l'appareil, pas de Berlin (même défaut d'heure locale dans logic.js:711 uhrzeit/zeitLabel, kommServer.js:256 terminAnzeige, komm/nachrichtenInfo.js:9) alors que postfachAktionen a été corrigé en heure de Berlin (B10).",
+    "src/modules/dispoteam/nachrichtenRepository.js:100 — sous glockeHintergrundAn, `glocke` vaut la chaîne \"hintergrund\" au lieu d'un booléen : un appelant qui teste glocke === true se trompe.",
+    "src/modules/dispoteam/teamBuendel.js:138 — après un vidage à MAX_AUFRUFE, la minuterie armée au premier appel reste active et relance los() sur une file vide (erst undefined, TypeError avalé) ou vide prématurément le lot suivant.",
+    "src/modules/dispoteam/praesenzSpeicher.js:37 — praesenzLeeren (déconnexion) ne vide pas les minuteries `uhren` des signaux « schreibt » : elles survivent à la déconnexion et notifient encore les abonnés.",
+    "src/modules/dispoteam/komm/schulungZuweisungGlocke.js:14 — la clé est lue par data/backendFlag.schalterAn alors que les voisins (postfachZahl, teamPremium) lisent lib/schalterKarte.schalterAn : deux lecteurs de clés différents dans le même module (doute de cohérence)."
+  ]
+}

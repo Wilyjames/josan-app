@@ -28,8 +28,14 @@ beforeAll(async () => {
 }, 240000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
+// Monde daté : l'app de démo (?dev=dispo) bâtit ses semaines sur « aujourd'hui » du navigateur (Europe/Berlin). Le lundi, la
+// semaine neuve ne porte encore aucun bouton-icône au Postfach (rouge à 00:30 Berlin, vert à 23:30 la veille). Horloge du
+// navigateur posée sur un mercredi, 10:00 à Berlin, avant le chargement de la page ; le temps s'écoule ensuite normalement.
+const JETZT = new Date("2026-11-18T09:00:00.000Z");
+
 async function ziele(view, breite) {
   const ctx = await browser.newContext({ viewport: { width: breite, height: breite > 400 ? 800 : 844 }, deviceScaleFactor: 1, reducedMotion: "reduce", locale: "de-DE", timezoneId: "Europe/Berlin" });
+  await ctx.clock.install({ time: JETZT });
   const page = await ctx.newPage();
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + "/?dev=dispo");

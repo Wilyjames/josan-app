@@ -193,7 +193,7 @@ describe("les rapports WhatsApp partent dans la langue de qui les lit", () => {
     // Les destinataires copient ce texte tel quel : memes sauts de ligne,
     // memes puces, memes emojis, memes chiffres aux memes decimales.
     // AUD-D17-007 (04.11.2026) : mêmes décimales (une), virgule allemande — « 12,5 km », plus « 12.5 km ».
-    expect(APP).toContain('return`*JOSAN-BAHNBETRIEB · ${tt("Kraftstoff-Bericht")} KW ${String(kw).padStart(2,"0")}*\\n_${wt}_\\n\\n🚗 ${tt("Auto-Einsätze")}: ${rec.n}\\n↔ ${String(rec.km.toFixed(1)).replace(".",",")} km (${tt("Hin & Rück")})\\n⛽ ${String(rec.l.toFixed(1)).replace(".",",")} l · 💶 ${euro(rec.eur)}\\n(${tt("Verbrauch")} ${sd.verbrauch} l/100 km · ${tt("Preis")} ${euro(sd.preis)}/l)`');
+    expect(APP).toContain('return`*JOSAN-BAHNBETRIEB · ${tt("Kraftstoff-Bericht")} KW ${String(kw).padStart(2,"0")}*\\n_${wt}_\\n\\n🚗 ${tt("Auto-Einsätze")}: ${rec.n}\\n↔ ${String(rec.km.toFixed(1)).replace(".",",")} km (${tt("Hin & Rück")})\\n⛽ ${String(rec.l.toFixed(1)).replace(".",",")} l · 💶 ${euro(rec.eur)}\\n(${tt("Verbrauch")} ${ft3()?(+sd.verbrauch||8):sd.verbrauch} l/100 km · ${tt("Preis")} ${euro(sd.preis)}/l)`');
     expect(APP).toContain('(cmp!=null?`\\n${tt("Vergleich Vorwoche")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`:"")');
     expect(APP).toContain('(rec.fails?`\\n⚠ ${rec.fails} ${tt("Strecke(n) ohne Route — km ggf. unvollständig")}`:"")');
   });

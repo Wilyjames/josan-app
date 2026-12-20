@@ -19,6 +19,11 @@ imprimée au PDF (nachweisVorlage.js) et à l'écran (NachweisTab.jsx). Somme de
 Bancs : festsatz-zwei-saetze-eine-funktion.test.js, festsatz-zwei-saetze-papier.test.js. Avant tout allumage : capture du
 nouveau Nachweis montrée au propriétaire (document remis au salarié).
 
+HF P17 (19.11.2026) : avec `lohn:grundlohn_je_satz` (une ligne Grundlohn par taux), sous AN, les heures au taux fixe
+sortent aussi de `grundlohn.versionen` (vu en staging : « Grundlohn 24 h × 20,00 € » restait à côté de « 325 – BÜP 24 h × 20,00 € »).
+S'il reste moins de deux taux, une seule ligne Grundlohn. Somme des lignes = total ; aucun montant ne change ; AUS inchangé.
+Banc : `src/__tests__/hf-p17-festsatz-1119/p17-grundlohn-versionen-festsatz.test.js`.
+
 Document remis au Mitarbeiter : changement visible → livré AUS, décision du propriétaire.
 
 ## Compter avant (LECTURE SEULE)
@@ -34,6 +39,7 @@ select count(*) from public.app_state a, jsonb_each(coalesce(a.value::jsonb->'lo
 update public.app_config set value = value || '{"lohn_nachweis_festsatz_zeile": "an"}'::jsonb where key = 'read_from';
 ```
 ## Retour
+`schalterAn` ne vaut vrai que sur "an" : "aus" éteint. **Jamais de retrait de clé** (n°1065, M3 g18z / M8.ctrl t1ee).
 ```sql
-update public.app_config set value = value - 'lohn_nachweis_festsatz_zeile' where key = 'read_from';
+update public.app_config set value = value || '{"lohn_nachweis_festsatz_zeile": "aus"}'::jsonb where key = 'read_from';
 ```

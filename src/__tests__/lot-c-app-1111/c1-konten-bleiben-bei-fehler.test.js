@@ -15,7 +15,7 @@ describe("LOT C · C1 — une relecture des comptes ratée ne vide pas la table"
       const toasts = [];
       const code = `${APP[i]}\n${APP[i + 1]}\nreturn loadKonten;`;
       const loadKonten = ausfuehren(code, { drole: "master", demoOn: false, kontenCacheBinden: () => {}, supabase: {},
-        callAdmin: async () => { throw new Error("Failed to fetch"); }, kontenMerken: (_s, l) => l,
+        callAdmin: async () => { throw new Error("Failed to fetch"); }, kontenMerken: (_s, l) => l, kontenJetzt: { current: null },   /* M3 dispo-verw-fix-1208 (17) : la clé vivante, lue par loadKonten */
         setKonten: konten.setzen, setKontenFehler: fehler.setzen, klartextBreit, tt: (x) => x, toast: (t, a) => toasts.push([t, a]) });
       await loadKonten();
       expect(konten.wert.map((k) => k.id), "les comptes sont toujours là").toEqual(["u1", "u2"]);
@@ -25,11 +25,22 @@ describe("LOT C · C1 — une relecture des comptes ratée ne vide pas la table"
     it(`loadKonten n°${n + 1} : jamais lue (null) → [] avec l'erreur, pas « Lädt … » sans fin`, async () => {
       const konten = zustand(null); const fehler = zustand("");
       const loadKonten = ausfuehren(`${APP[i]}\n${APP[i + 1]}\nreturn loadKonten;`, { drole: "master", demoOn: false, kontenCacheBinden: () => {}, supabase: {},
-        callAdmin: async () => { throw new Error("Failed to fetch"); }, kontenMerken: (_s, l) => l,
+        callAdmin: async () => { throw new Error("Failed to fetch"); }, kontenMerken: (_s, l) => l, kontenJetzt: { current: null },   /* M3 dispo-verw-fix-1208 (17) : la clé vivante, lue par loadKonten */
         setKonten: konten.setzen, setKontenFehler: fehler.setzen, klartextBreit, tt: (x) => x, toast: () => {} });
       await loadKonten();
       expect(konten.wert).toEqual([]);
       expect(fehler.wert).toBe("Failed to fetch");
+    });
+    // M3 dispo-verw-fix-1208 (17) : la réponse d'une AUTRE clé (profil changé pendant la lecture) ne se pose pas
+    if (APP[i].includes("kontenJetzt.current.schl!==kontenSchl")) it(`loadKonten n°${n + 1} : la clé a changé pendant la lecture → rien n'est posé`, async () => {
+      const konten = zustand([{ id: "u1", name: "Testkonto Eins" }]); const fehler = zustand(""); const toasts = [];
+      const kontenJetzt = { current: { schl: "master|live" } };
+      const loadKonten = ausfuehren(`${APP[i]}\n${APP[i + 1]}\nreturn loadKonten;`, { drole: "master", demoOn: false, kontenCacheBinden: () => {}, supabase: {},
+        callAdmin: async () => { kontenJetzt.current = { schl: "chefin|live" }; return { profiles: [{ id: "fremd" }] }; }, kontenMerken: (_s, l) => l, kontenJetzt,
+        setKonten: konten.setzen, setKontenFehler: fehler.setzen, klartextBreit, tt: (x) => x, toast: (t, a) => toasts.push([t, a]) });
+      await loadKonten();
+      expect(konten.wert.map((k) => k.id)).toEqual(["u1"]);
+      expect(toasts).toEqual([]);
     });
   }
 });

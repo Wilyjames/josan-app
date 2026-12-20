@@ -1,0 +1,1103 @@
+{
+"src/lib/woche.js": {
+"noms": [
+"AUSLASTUNG_SEUIL_H",
+"BESTAETIGT_EIN_RICHTER_SCHALTER",
+"BESTAETIGUNG_PFLICHT_AB",
+"DOPPELFUNKTIONEN_STANDARD",
+"EINGEBAUTE_CODES",
+"FUNKTIONEN",
+"FUNKTIONS_KATALOG",
+"MAT_STATUS",
+"NICHT_DURCHGEFUEHRT",
+"STATUS",
+"STATUS_LABEL",
+"UNVOLLSTAENDIG_TEXT",
+"aktiveBaustellenNamen",
+"allEinsaetze",
+"auslastungStufe",
+"bestaetigtEinRichterQuelleSetzen",
+"bestaetigtEinRichterSetzen",
+"bestaetigungsStand",
+"bestaetigungsTorLesen",
+"blockDays",
+"blockHatEinsatz",
+"blockMitNeuenSids",
+"buildAbsences",
+"buildICS",
+"buildICSAltBereinigung",
+"buildICSWecker",
+"computeWeek",
+"durchfuehrungStatus",
+"effektiveZelle",
+"eigeneFunktionPruefen",
+"einsaetzeImZeitraum",
+"emptyBlock",
+"fingerprint",
+"funktionAnzeige",
+"funktionKurz",
+"funktionsCode",
+"funktionsKuerzel",
+"funktionsLabel",
+"geplanteSchicht",
+"gleicherFingerprint",
+"hinweisFuer",
+"isAbsent",
+"istAbgeleiteteSid",
+"istAtws",
+"istLetzteSchicht",
+"leererTag",
+"markenNormalisieren",
+"matAnzeige",
+"matNormalisieren",
+"nextShifts",
+"niemandVorOrt",
+"normFeld",
+"normOrt",
+"normZeit",
+"noteStufe",
+"packWeek",
+"problemSchichten",
+"ruheVerstoesse",
+"sakraOf",
+"schichtenVonQuelleSetzen",
+"schnappschuss",
+"setBestaetigungsTor",
+"setDurchfuehrung",
+"setEigeneFunktionen",
+"statusLabel",
+"tagAmBoard",
+"tagHatDaten",
+"teamHatSakra",
+"unpackWeek",
+"weekAuslastung",
+"weekEinsaetze",
+"weekEinsaetzeSichtbar",
+"weekIndexForDate",
+"wocheMitNeuenSids",
+"zeileUnvollstaendig",
+"zusatzLeer",
+"zusatzNormalisieren",
+"zusatzZusammenfassen"
+],
+"defaut": false
+},
+"src/lib/lohn.js": {
+"noms": [
+"AUSFALL_BEZAHLT_ZUSCHLAEGE",
+"LNW_BIS_2400",
+"LNW_ZUSCHLAEGE_WIE_PAIE",
+"LOHNART_GRUNDLOHN",
+"MINDEST_PFLICHT_AB",
+"PAUSENREGEL",
+"PAUSE_DEF",
+"RENTABILITAET_WIE_PAIE",
+"ZUSCHLAG_DEF",
+"ZUSCHLAG_TYP",
+"deutscheFeiertage",
+"einsatzAnzeigeTotal",
+"feiertageFuerJahr",
+"geldLinie",
+"gelebteMinuten",
+"grundlohnAm",
+"gueltigAbVon",
+"isSakraEinsatz",
+"isSakraFn",
+"istEinsatz",
+"istTagVersatz",
+"kategorienLohn",
+"konstatOffen",
+"lohnMonatSperrtKosten",
+"lohnRevueLib",
+"lohnRevueLibSetzen",
+"lohnSchalterAn",
+"lohnStamm",
+"lohnVoll",
+"lohnartFuerRegel",
+"lohnartKollisionen",
+"maByName",
+"mitFestenLohnarten",
+"mitUezTagesVorlauf",
+"naechsteFreieLohnart",
+"netMinutes",
+"normSd",
+"pauseMinFor",
+"rateFor",
+"regelGiltAm",
+"satzHerkunft",
+"setAusfallBezahltZuschlaege",
+"setPausenregel",
+"statusWirkung",
+"vmaRegelAm",
+"vmaTagesSatz",
+"zusatzFuer",
+"zuschlaegeFuer",
+"zuschlagPflicht",
+"zuschlagRegelnAm"
+],
+"defaut": false
+},
+"src/modules/lohn/logic.js": {
+"noms": [
+"ABZUG_LOHNARTEN",
+"NACHTRAG_SPALTE",
+"abzuegeJeMitarbeiter",
+"berechneLohnMonat",
+"bestaetigungsStandImMonat",
+"csvDatev",
+"csvLohnGesamt",
+"csvMonat",
+"csvVerlauf",
+"datevZeilen",
+"freigabeAuswahl",
+"freigabeVermerk",
+"istAusfallBezahlt",
+"lohnEinsatz",
+"lohnFreigabeId",
+"lohnSonderfall",
+"lohnSonderfallKey",
+"lohnkostenJeBaustelle",
+"maMonatDetail",
+"maVerlauf",
+"mindestAusGeld",
+"mindestJeTag",
+"mindestZeile",
+"mitAbzuegen",
+"monateVerfuegbar",
+"normLohnKonfig",
+"periodenKey",
+"periodenTitel",
+"rund2",
+"setLohnSonderfaelle",
+"statusMapAlle",
+"zaehltMit"
+],
+"defaut": false
+},
+"src/modules/lohn/pruefassistent.js": {
+"noms": [
+"LOHN_PRUEF_REGELN_STANDARD",
+"PRUEF_URSACHE",
+"PRUEF_VERTRAG_VOLUMEN_SCHALTER",
+"gemischteStunden",
+"lohnAnomalien",
+"lohnBlocker",
+"lohnErklaerung",
+"lohnSimulation",
+"lohnZeilenAus",
+"pruefGruppen"
+],
+"defaut": false
+},
+"src/lib/lohnsaetze.js": {
+"noms": [
+"KONFIG_FELDER_STRENG",
+"LOHNSAETZE_KEY",
+"LOHN_FELDER",
+"STAMMDATEN_KEY",
+"aufFelderVerworfen",
+"darfLohnsaetze",
+"darfLohnsaetzePflegen",
+"fichenRechtVergessen",
+"gemerkteLohnsaetze",
+"lohnBackend",
+"lohnRechtVergessen",
+"lohnTeil",
+"lohnsaetzeMerken",
+"lohnsaetzeVergessen",
+"ohneLohnTeil",
+"saetzeLesbar",
+"stammdatenAbgleichen",
+"stammdatenBackend",
+"stammdatenLesen",
+"stammdatenSchreiben",
+"verschmelzen"
+],
+"defaut": false
+},
+"src/modules/lohn/repository.js": {
+"noms": [
+"FREIGABE_LESEFEHLER_SCHALTER",
+"FREIGEGEBEN",
+"LOHN_FREIGABE_KEY",
+"LOHN_KONDITIONEN_KEY",
+"LOHN_KONFIG_KEY",
+"VMA_GESCHLOSSEN_SCHALTER",
+"freigabeSchluessel",
+"istFreigegeben",
+"lohnDokumentSperrText",
+"lohnRepository",
+"lohnSperrGrundText",
+"lohnZeilenVon",
+"seedeDemoLohn"
+],
+"defaut": false
+},
+"src/modules/lohn/bestaetigtRichter.js": {
+"noms": [
+"bestaetigtEinRichterSetzen"
+],
+"defaut": false
+},
+"src/modules/lohn/minijobMindest.js": {
+"noms": [
+"minijobBaustelleMindestSetzen"
+],
+"defaut": false
+},
+"src/modules/lohn/nachweis.js": {
+"noms": [
+"KATEGORIE_VORRANG",
+"NACHWEIS_SAETZE_STANDARD",
+"arbeitsTageVon",
+"azkJournalFuer",
+"azkMerkKey",
+"einTagEineKategorie",
+"istBueroKategorie",
+"istLeserFuer",
+"kategorienAusDaten",
+"kategorienVerlauf",
+"nachweisAufteilung",
+"nachweisMonat",
+"nachweisReihe",
+"nachweisSaetze",
+"vmaRegel"
+],
+"defaut": false
+},
+"src/modules/lohn/einheit.js": {
+"noms": [
+"LOHN_EINGAENGE",
+"lohnMonatEinheitlich"
+],
+"defaut": false
+},
+"src/modules/lohn/lohnMonatQuelle.js": {
+"noms": [
+"kategorienJeMaBauer",
+"lohnAusgleichBauer",
+"lohnEinsaetzeAus",
+"lohnMonatArgumente",
+"lohnMonatKonfig",
+"lohnZaehltMarkiert",
+"useLohnMonatQuellen"
+],
+"defaut": false
+},
+"src/modules/lohn/azkAuszahlungMonat.js": {
+"noms": [
+"azkAuszahlungBauer",
+"azkAuszahlungJeMa",
+"azkAuszahlungStatistik",
+"azkKetteSchirm"
+],
+"defaut": false
+},
+"src/modules/lohn/grundlageAusgleich.js": {
+"noms": [
+"GRUNDLAGE_AUSGLEICH_SCHALTER",
+"grundlageAusgleichAn",
+"grundlageAusgleichArgument",
+"useGrundlageAusgleich"
+],
+"defaut": false
+},
+"src/modules/lohn/__tests__/lot-k-welt.js": {
+"noms": [
+"ANTRAEGE",
+"AZK_KORREKTUR",
+"E",
+"KONFIG",
+"SD",
+"TZ",
+"oktoberWiederGeoeffnet",
+"referenz",
+"zeile"
+],
+"defaut": false
+},
+"src/modules/lohn/__tests__/e2b-welt.js": {
+"noms": [
+"MA_A",
+"MA_B",
+"SD",
+"WOCHE_TAG",
+"einsaetzeVon",
+"welt"
+],
+"defaut": false
+},
+"src/modules/lohn/components/nachweis/AussendienstKnopf.jsx": {
+"noms": [
+"AUSSENDIENST_MONATSSPERRE_SCHALTER",
+"aussendienstMonatSperre",
+"aussendienstMonatssperreAn"
+],
+"defaut": true
+},
+"src/modules/lohn/components/LohnBereich.jsx": {
+"noms": [
+"MonatTab",
+"kategorienJeMaBauer",
+"verschiebe",
+"vorMonat"
+],
+"defaut": false
+},
+"src/modules/lohn/buero.js": {
+"noms": [
+"BUERO_ABSCHLUSS_KEY",
+"BUERO_FREIGABE_TUEREN_SCHALTER",
+"BUERO_KEY",
+"BUERO_KONFIG_KEY",
+"BUERO_QK",
+"VIER_AUGEN_TEXT",
+"bueroAbwesenheitDazu",
+"bueroCsvDatev",
+"bueroDatevZeilen",
+"bueroKategorienJeMa",
+"bueroLohnMonat",
+"bueroLohnMonatVoll",
+"bueroMitFoto",
+"bueroRepository",
+"bueroSchnappschuss",
+"bueroSoll",
+"bueroStundenJeAbwesenheitstag",
+"bueroStundenkonto",
+"seedeDemoBuero",
+"vierAugenFehler"
+],
+"defaut": false
+},
+"src/modules/lohn/klaerung.js": {
+"noms": [
+"LOHN_KLAERUNG_KEY",
+"LOHN_KLAERUNG_QK",
+"fallNummerErledigt",
+"fallNummerVergeben",
+"lohnKlaerungRepository",
+"naechsteNummer",
+"nummerVomServer",
+"offeneFaelle",
+"offeneFaelleImMonat",
+"verworfeneFaelle"
+],
+"defaut": false
+},
+"src/modules/statistik/lohnkosten.js": {
+"noms": [
+"LOHNKOSTEN_BEIM_ABSCHLUSS_SCHALTER",
+"LOHNKOSTEN_FEHLEN_WORT",
+"LOHNKOSTEN_QK",
+"LOHNKOSTEN_SERVER_SCHALTER",
+"agregatVon",
+"istSeau",
+"lohnkostenAblegen",
+"lohnkostenBeimAbschluss",
+"lohnkostenBeimAbschlussAn",
+"lohnkostenFehlenAusSumme",
+"lohnkostenLaden",
+"lohnkostenRepository",
+"lohnkostenServerAn",
+"mitLohnkosten",
+"seaueVon",
+"serverMonate"
+],
+"defaut": false
+},
+"src/__tests__/lib/woche.js": {
+"noms": [
+"weekIndexForDate"
+],
+"defaut": false
+},
+"src/modules/statistik/lohnSichtbarkeit.js": {
+"noms": [
+"KLEINE_GRUPPE_HINWEIS",
+"LOHN_NICHT_SICHTBAR",
+"istKleineGruppe"
+],
+"defaut": false
+},
+"src/modules/lohn/lohnSperrenBaustelle.js": {
+"noms": [
+"lohnSperrenBaustelle"
+],
+"defaut": false
+},
+"src/modules/lohn/components/DatevPnrFeld.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/lohn/datevPnrUebernahme.js": {
+"noms": [
+"STATUS",
+"aktiveFiches",
+"datevPnrUebernehmen",
+"namensRang",
+"pnrListeLesen",
+"pnrVorschau",
+"uebernahmeAusfuehren"
+],
+"defaut": false
+},
+"src/modules/lohn/components/DatevPnrUebernahme.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/lohn/components/VertragsWochenstunden.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/lohn/bueroPersonal.js": {
+"noms": [
+"BUERO_PERSONAL_ROLLEN",
+"DISPO_VERZEICHNIS_KEY",
+"bueroFicheAendern",
+"bueroFicheFehler",
+"bueroPersonAnlegen",
+"bueroPersonalListe",
+"darfBueroAnlegen",
+"darfBueroKonditionen",
+"darfDatevPnr",
+"darfEinsatzbereich",
+"darfFicheAendern",
+"dispoProfile",
+"einsatzbereichSetzen",
+"siehtBueroPersonal"
+],
+"defaut": false
+},
+"src/modules/lohn/fuhrparkAbzug.js": {
+"noms": [
+"LOHNABZUG_FUHRPARK_KEY",
+"fuhrparkAbzugRepository"
+],
+"defaut": false
+},
+"src/modules/fuhrpark/lohnEntscheidung.js": {
+"noms": [
+"ENTSCHEID_STATUS_RPC",
+"lohnEntscheidungenLesen"
+],
+"defaut": false
+},
+"src/lib/lohnEntscheide1111.js": {
+"noms": [
+"LOHN_ENTSCHEIDE_SCHALTER",
+"lohnEntscheidAn",
+"lohnEntscheidSetzen",
+"lohnEntscheideQuelle"
+],
+"defaut": false
+},
+"src/modules/lohn/lohnabrechnungen.js": {
+"noms": [
+"lohnabrechnungenGruppen"
+],
+"defaut": false
+},
+"src/modules/lohn/abrechnungenGruppenSchalter.js": {
+"noms": [
+"ABRECHNUNGEN_GRUPPEN",
+"abrechnungenGruppenAn",
+"abrechnungenGruppenSetzen"
+],
+"defaut": false
+},
+"src/modules/verlauf/lohnMaske.js": {
+"noms": [
+"GEHALT_AKTIONEN",
+"KORREKTUR_AKTION",
+"LOHNSATZ_SCHALTER",
+"STUNDENSATZ_AKTIONEN",
+"betragVerdeckt",
+"gehaltMaskieren",
+"korrigiertGehalt",
+"lohnsatzMaskeAn"
+],
+"defaut": false
+},
+"src/modules/lohn/zuschlagSaetze.js": {
+"noms": [
+"ART_VMA",
+"ZS_FS",
+"ZS_NUR_LESEN",
+"darfZuschlaegeBearbeiten",
+"satzAbDatum"
+],
+"defaut": false
+},
+"src/modules/lohn/datevOhnePnr.js": {
+"noms": [
+"datevOhnePnrFragen",
+"datevZeilenOhnePnr"
+],
+"defaut": false
+},
+"src/modules/lohn/lohnGruppeMaId.js": {
+"noms": [
+"fichenMitNamen",
+"lohnGruppeMaIdAn",
+"lohnGruppeResolver",
+"lohnKarteFiche",
+"lohnKartePrueflinge",
+"lohnKarteZeile"
+],
+"defaut": false
+},
+"src/modules/lohn/klaerungNummer.js": {
+"noms": [
+"nummerWaehlen"
+],
+"defaut": false
+},
+"src/modules/lohn/lohnGruppeQuelle.js": {
+"noms": [
+"lohnGruppeQuelleSetzen"
+],
+"defaut": false
+},
+"src/modules/lohn/doppelzeile.js": {
+"noms": [
+"DOPPELZEILE_SCHALTER",
+"doppelzeilenUngeklaert",
+"doppelzeilenVon",
+"ohneDoppelzeilen"
+],
+"defaut": false
+},
+"src/modules/lohn/nachweisFiche.js": {
+"noms": [],
+"defaut": false
+},
+"src/modules/lohn/monatsende.js": {
+"noms": [
+"nachweisBaustelleFuer"
+],
+"defaut": false
+},
+"src/modules/lohn/istGilt.js": {
+"noms": [
+"IST_GILT_SCHALTER",
+"statusMapMitIst"
+],
+"defaut": false
+},
+"src/modules/lohn/abzugGlocke.js": {
+"noms": [
+"glockeHinweis"
+],
+"defaut": false
+},
+"src/modules/lohn/bueroNachweisExcel.js": {
+"noms": [
+"bueroNachweisExcelHerunterladen"
+],
+"defaut": false
+},
+"src/modules/abwesenheit/components/AbwesenheitenView.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/statistik/lohnPforte.js": {
+"noms": [
+"lohnPforte",
+"lohnQuellenLesen",
+"useLohnPforte"
+],
+"defaut": false
+},
+"src/modules/lohn/bueroNetz.js": {
+"noms": [
+"BUERO_OHNE_NETZ_TEXT",
+"bueroOhneNetzMelden"
+],
+"defaut": false
+},
+"src/modules/lohn/abzugBearbeiter.js": {
+"noms": [
+"abzugBearbeiter"
+],
+"defaut": false
+},
+"src/modules/lohn/abzugFolgeMonat.js": {
+"noms": [
+"abzugBestaetigenMitAusweg",
+"auswegAusMonatsRefus"
+],
+"defaut": false
+},
+"src/modules/lohn/components/PruefassistentPanel.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/lohn/bueroPlausi.js": {
+"noms": [
+"BUERO_STUNDEN_MAX",
+"bueroNetto",
+"bueroOhneSatzVerweigern",
+"bueroRueckfragen"
+],
+"defaut": false
+},
+"src/modules/lohn/abwesenheitHinweise.js": {
+"noms": [
+"urlaubKuerzungUnbezahlt"
+],
+"defaut": false
+},
+"src/modules/lohn/export.js": {
+"noms": [
+"mitarbeiterVerlaufDokument"
+],
+"defaut": false
+},
+"src/modules/lohn/konditionen.js": {
+"noms": [
+"funktionsZusaetzeAm",
+"konditionAm",
+"konditionSchluessel",
+"konditionSerien",
+"konditionTag",
+"konditionenAnwenden",
+"loehneAm",
+"lohnMotorNachziehen",
+"satzAm",
+"sdAm"
+],
+"defaut": false
+},
+"src/modules/lohn/einstellungen/repository.js": {
+"noms": [
+"darfLohnEinstellungen"
+],
+"defaut": false
+},
+"src/modules/lohn/urlaubKuerzung.js": {
+"noms": [
+"darfKuerzungEntscheiden"
+],
+"defaut": false
+},
+"src/modules/lohn/nachweisPdf.js": {
+"noms": [
+"damierGitter",
+"nachweisPdfErzeugen",
+"verlaufSeiten"
+],
+"defaut": false
+},
+"src/modules/dateien/lohnexport.js": {
+"noms": [
+"EXPORT_STAND",
+"EXPORT_TYPEN",
+"LOHNEXPORT_HERKUNFT",
+"LOHNEXPORT_KEY",
+"LOHNEXPORT_QK",
+"ersetztText",
+"exportBilanz",
+"exportKanalVon",
+"exportMann",
+"exportMonat",
+"exportPersonen",
+"exportSchluessel",
+"exportTyp",
+"gehalteneExporte",
+"glockenDateien",
+"lohnExportAblegen",
+"lohnExportEintrag",
+"lohnExportListe",
+"lohnExportName",
+"lohnExportRepository",
+"pruefsumme"
+],
+"defaut": false
+},
+"src/modules/lohn/nachweisVorlage.js": {
+"noms": [
+"nachweisVorlageDaten"
+],
+"defaut": false
+},
+"src/modules/lohn/stundenzettelRegel.js": {
+"noms": [
+"STUNDENZETTEL_REGELN"
+],
+"defaut": false
+},
+"src/lib/lohnMineurs.js": {
+"noms": [
+"LOHN_MINEURS",
+"lohnMineurAn",
+"lohnMineureAlleSetzen"
+],
+"defaut": false
+},
+"src/__tests__/m2-zero-lohn-srv/_lohn-srv-basis.js": {
+"noms": [
+"KONTEN_LSB",
+"lohnWeltAufbauen"
+],
+"defaut": false
+},
+"src/modules/lohn/useAzkAuszahlung.js": {
+"noms": [
+"AZK_LESEFEHLER_SPERRE_SCHALTER"
+],
+"defaut": false
+},
+"src/modules/lohn/azkVormonatGrund.js": {
+"noms": [
+"AZK_VORMONAT_FOLGEMONAT_SCHALTER"
+],
+"defaut": false
+},
+"src/modules/lohn/stundenkontoGutschrift.js": {
+"noms": [
+"abwesenheitsTage",
+"stundenkontoGutschrift"
+],
+"defaut": false
+},
+"src/modules/lohn/abrechnungGlocke.js": {
+"noms": [
+"lohnAbrechnungGlockeAus"
+],
+"defaut": false
+},
+"src/components/LohnAusgleichHinweis.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/lohn/components/LohnBetragHinweis.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/lib/lohnWocheSchaetzung.js": {
+"noms": [
+"wochenLohnSchaetzung"
+],
+"defaut": false
+},
+"src/modules/lohn/feiertagAltEditor.js": {
+"noms": [
+"altEditorFeiertagDazu"
+],
+"defaut": false
+},
+"src/modules/lohn/lnVersionenMarke.js": {
+"noms": [
+"mitLnMarkeNachLoeschen"
+],
+"defaut": false
+},
+"src/modules/lohn/uezEditorSperre.js": {
+"noms": [
+"UEZ_EDITOR_SPERRE_TEXT",
+"uezAktivGesperrt",
+"uezEditorEntschaerfen"
+],
+"defaut": false
+},
+"src/modules/lohn/components/ZuschlagRegelZusatz.jsx": {
+"noms": [
+"UezHinweis",
+"UezSchwelle",
+"ZuschlagEinheitWahl"
+],
+"defaut": false
+},
+"src/modules/lohn/lohnGruppeSonderfall.js": {
+"noms": [
+"mindestGruppen",
+"mindestJeTagSumme",
+"sonderfallMaId",
+"sonderfallZelle"
+],
+"defaut": false
+},
+"src/modules/lohn/components/EinsatzbereichFeld.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/lohn/sonderfallNamen.js": {
+"noms": [
+"freigabenUmhaengen",
+"sonderfaelleUmhaengen",
+"sonderfallNamenRepository"
+],
+"defaut": false
+},
+"src/modules/lohn/vertragsWochen.js": {
+"noms": [
+"stundenkontoSoll",
+"vertragsWochenstunden"
+],
+"defaut": false
+},
+"src/modules/lohn/datevGrundlage.js": {
+"noms": [
+"datevGrundlageCsv",
+"datevGrundlageZeilen"
+],
+"defaut": false
+},
+"src/modules/lohn/hooks.js": {
+"noms": [
+"useLohnSonderfaelle"
+],
+"defaut": false
+},
+"src/modules/lohn/components/StundensatzMatrix.jsx": {
+"noms": [
+"StundensatzAbweichungen"
+],
+"defaut": false
+},
+"src/modules/lohn/meineAbrechnungen.js": {
+"noms": [
+"abrechnungenAnzeigen",
+"meineLohnabrechnungen"
+],
+"defaut": false
+},
+"src/modules/lohn/rechte.js": {
+"noms": [
+"NUR_SUIVI_ROLLEN",
+"darfLohn",
+"lohnSchreibRollen",
+"rechtEntzogenText"
+],
+"defaut": false
+},
+"src/modules/lohn/farben.js": {
+"noms": [
+"AMBER_LESBAR"
+],
+"defaut": false
+},
+"src/modules/lohn/konditionenVorladen.js": {
+"noms": [
+"useKonditionenVorladen"
+],
+"defaut": false
+},
+"src/modules/lohn/stundenlohnTabelle.js": {
+"noms": [
+"beimVerlassen",
+"stammdatenHeute",
+"stundenlohnAlteTabelle"
+],
+"defaut": false
+},
+"src/modules/lohn/stundenlohnFeld.js": {
+"noms": [],
+"defaut": true
+},
+"src/lib/lohnEinstellungenWirkung.js": {
+"noms": [
+"lohnEinstellungWert",
+"lohnEinstellungenAnwenden"
+],
+"defaut": false
+},
+"src/lib/lohnKontoProfile.js": {
+"noms": [
+"istLohnRecht",
+"kontoProfile"
+],
+"defaut": false
+},
+"src/lib/lohnarten.js": {
+"noms": [
+"ABZUG_LOHNARTEN",
+"VMA_LOHNART"
+],
+"defaut": false
+},
+"src/modules/lohn/zeilenDerPerson.js": {
+"noms": [
+"lohnZeilenDerPerson"
+],
+"defaut": false
+},
+"src/lib/tutorial/kapitel/lohn.js": {
+"noms": [
+"KAPITEL_LOHN"
+],
+"defaut": false
+},
+"src/lib/vorschau/lohn.js": {
+"noms": [
+"monatAbschlussQuelle"
+],
+"defaut": false
+},
+"src/modules/lohn/lohnAusgleich.js": {
+"noms": [
+"abschlussVorher",
+"lohnAusgleich"
+],
+"defaut": false
+},
+"src/lib/lohnSchalter1117b1.js": {
+"noms": [
+"urlaubArbeitMitIstAn"
+],
+"defaut": false
+},
+"src/modules/antraege/lohnAuditFix1208.js": {
+"noms": [
+"loeschSperre",
+"vorschussSperrstandPruefen",
+"vorschussZielMonat"
+],
+"defaut": false
+},
+"src/modules/lohn/components/LohnSperrenBaustelle.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/dokumentation/buecher/lohn.js": {
+"noms": [
+"LOHN_DOMAENEN",
+"lohnbuch"
+],
+"defaut": false
+},
+"src/modules/lohn/rechnungsausgangImport.js": {
+"noms": [
+"LN_OFFENBACH_IMPORT_SCHALTER",
+"darfImportieren",
+"lnOffenbachImportAn"
+],
+"defaut": false
+},
+"src/modules/lohn/components/RechnungsausgangImport.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/ma-profil/lohnNeuMarke.js": {
+"noms": [
+"lohnNeuFuer",
+"profilGlockenTypen"
+],
+"defaut": false
+},
+"src/modules/zeitbefund/maLohnSicht.js": {
+"noms": [
+"MA_IST_GEPRUEFT_LESEN",
+"abrechnungGlocke",
+"geprueftNichtFrei",
+"korrekturGlocke",
+"korrekturGlockeWeg",
+"maIstLage",
+"maLohnGlockeSenden",
+"maLohnGlockeZurueckziehen"
+],
+"defaut": false
+},
+"src/modules/stammdaten/austrittLohnGlocke.js": {
+"noms": [
+"austrittLohnMelden"
+],
+"defaut": false
+},
+"src/modules/lohn/stammdatenRueckleser.js": {
+"noms": [
+"geprueftSchreiben"
+],
+"defaut": false
+},
+"src/modules/lohn/azk.js": {
+"noms": [
+"AZK_KORREKTUR_KEY"
+],
+"defaut": false
+},
+"src/modules/lohn/azkEinstellungenRegel.js": {
+"noms": [
+"AZK_EINSTELLUNGEN_KEY"
+],
+"defaut": false
+},
+"src/lib/lohnSchalter1117b1e.js": {
+"noms": [
+"bueroEinsaetzeFuer"
+],
+"defaut": false
+},
+"src/modules/lohn/lohnGruppeKategorien.js": {
+"noms": [
+"kategorienQuellenJeFiche"
+],
+"defaut": false
+},
+"src/modules/tagesbericht/vertretungQuelle.js": {
+"noms": [
+"HINWEIS_ARTEN",
+"VORAUS_TAGE",
+"kontenNamen",
+"meineProjizieren",
+"meineZeitraum",
+"planProjizieren",
+"ungedecktJeFunktion"
+],
+"defaut": false
+},
+"src/modules/lohn/bueroKalender.js": {
+"noms": [
+"ausnahmeSetzen",
+"eintraegeAus",
+"kalenderVorschlag"
+],
+"defaut": false
+},
+"src/modules/lohn/bueroUrlaubHalbtag.js": {
+"noms": [
+"halbeUrlaubTage",
+"halbtagZurueck",
+"halbtageVerbuchen"
+],
+"defaut": false
+},
+"src/modules/lohn/components/BueroPersonal.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/lohn/components/AbwesenheitHinweise.jsx": {
+"noms": [],
+"defaut": true
+},
+"src/modules/lohn/mindestGrund.js": {
+"noms": [
+"MINDEST_GRUND_HINWEIS",
+"MINDEST_OHNE_GRUND",
+"MINDEST_SD_QK",
+"mindestGrundFehler",
+"mindestGrundPflicht",
+"mindestGrundPruefen",
+"mindestStammdatenLesen"
+],
+"defaut": false
+},
+"src/modules/lohn/sonderfall.js": {
+"noms": [
+"LOHN_SONDERFALL_KEY"
+],
+"defaut": false
+},
+"src/modules/lohn/auditFix1208.js": {
+"noms": [
+"auditFix1208An"
+],
+"defaut": false
+},
+"src/styles/refonte/lohn.js": {
+"noms": [
+"REFONTE_LOHN_CSS"
+],
+"defaut": false
+}
+}

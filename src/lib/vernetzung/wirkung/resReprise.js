@@ -1,0 +1,242 @@
+// ============================================================
+//  VERNETZUNG V6.reprise · res (17.12.2026, B5) — LE PLAFOND D'UN PAS = CE QUE LE CODE PERMET (recadrage de la Chefin).
+//  Fahrgemeinschaft, Fuhrpark, Kraftstoff, Material, Unterkunft : chaque pas dont la porte prend des VALEURS SIMPLES (id,
+//  statut, motif, montant) reçoit son exécuteur — ≤ 4 quand la porte inverse existe (einsteigen ↔ aussteigen, löschen ↔
+//  wiederherstellen, geklärt ↔ wieder öffnen, Beleg prüfen ↔ Prüfung wieder öffnen, Miete archivieren ↔ wiederherstellen,
+//  Aufrechnung an ↔ aus, Abzug vorschlagen ↔ zurückziehen, Zuordnung beenden ↔ wieder öffnen), sinon ≤ 3 avec Ja.
+//  L'argent n'est plus une raison de plafond : le niveau réglé du Regler garde sa valeur d'aujourd'hui.
+//  Restent plafonnés, raison technique ou légale :
+//    - la porte prend un OBJET ENTIER de la vue (Fahrzeug, Vertrag, Formular, Vorschlag) : un brouillon (flach) ne porte que
+//      des valeurs simples → 2, le Zwilling propose ;
+//    - fait constaté sur place (Schaden, Panne, Ausgabe, Verbrauch, Rückgabe, Schlüssel, Führerschein, TÜV) ou fait du compte
+//      (Zahlung, Kaution, Rückzahlung eingegangen) → 1 ;
+//    - Datei (Beleg, Fahrzeugdokument), Schlüssel d'une API (Geheimnis), Dialog de la vue, Demodaten sans Vorführtermin → 1.
+//  Chargé seulement par res.js (clé vernetzung:wirkung_res_1217) : clé AUS → rien de neuf.
+// ============================================================
+import { fahrgemeinschaftRepository, fgVorschlagRepository, fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../../../modules/fahrgemeinschaft/repository.js";
+import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
+import { fuhrparkAbzugTuer } from "../../../modules/fuhrpark/abzugTuer.js";
+import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
+import { lexofficeAbgleichen, lexofficeFreigeben, lexofficeErneutFreigeben } from "../../../modules/kraftstoff/lexofficeStatus.js";
+import { materialRepository } from "../../../modules/material/repository.js";
+import { baustellenQrRepository } from "../../../modules/material/baustellenQr.js";
+import { unterkunftRepository, unterkunftZuordnungRepository, unterkunftVertragRepository, unterkunftZahlungRepository, unterkunftRegelnRepository,
+  unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository, unterkunftProblemUebernehmen, unterkunftProblemErledigen } from "../../../modules/unterkunft/repository.js";
+
+const txt = (v) => (v == null ? "" : String(v).trim());
+const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
+const WER = "Zwilling";
+const GRUND = "Vorschlag des Zwillings";
+const RUECK = "Rückgängig (Zwilling)";
+const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
+const r0 = (c) => txt(c.rolle) || null;
+
+export const RES_GRUENDE = Object.freeze({
+  OBJEKT: "Die Porte nimmt ein ganzes Objekt der Ansicht (Fahrzeug, Vertrag, Formular, Vorschlag): ein Entwurf trägt nur einfache Werte — der Zwilling schlägt vor",
+  VOR_ORT: "Ein Fakt vor Ort (Schaden, Panne, Ausgabe, Verbrauch, Rückgabe, Schlüssel, Führerschein, TÜV): nur wer dort war, stellt ihn fest",
+  KONTO: "Ob Geld eingegangen oder gezahlt ist, ist ein Fakt des Kontos: nur wer es sieht, trägt es ein",
+  DATEI: "Die Datei (Beleg, Dokument) wählt ein Mensch auf seinem Gerät",
+  GEHEIMNIS: "Einen Schlüssel (Geheimnis) einer Schnittstelle darf der Zwilling weder kennen noch setzen",
+  DIALOG: "Braucht den Dialog und die Repositories der offenen Ansicht: kein Schreibweg außerhalb",
+  DEMO: "Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an",
+  INHALT: "Den Inhalt kennt nur ein Mensch: der Zwilling legt einen Entwurf vor",
+});
+const G = RES_GRUENDE;
+const nur = (grund, deckel = 1) => ({ deckel, deckelGrund: grund });
+const drei = (entwurf, ausfuehren) => ({ entwurf, deckel: 3, deckelGrund: UNWIDERRUF, ausfuehren });
+/** Un champ d'un patch (aendern(id, patch)) : { id, feld, wert } → { [feld]: wert } ; jamais un champ vide. */
+const feld = (c) => ({ id: txt(c.id), feld: txt(c.feld), wert: c.wert == null ? "" : String(c.wert) });
+const patch = (e) => { if (!e.feld) throw new Error("Feld fehlt"); return { [e.feld]: e.wert }; };
+const paar = (entwurf, hin, zurueck) => ({ entwurf, ausfuehren: hin, rueckgaengig: zurueck });
+
+export const RES_REPRISE = Object.freeze({
+  // ================= Fahrgemeinschaft =================
+  "rs.fahrgemeinschaft.ablauf.einstellungen.setzen": drei(feld, async (e) => { await fgRegelnRepository.setzen(patch(e), WER); return { feld: e.feld }; }),
+  "rs.fahrgemeinschaft.ablauf.fahrerAusfall.fahrgemeinschaft.fahrerAusgefallen": nur(G.VOR_ORT),
+  "rs.fahrgemeinschaft.ablauf.fahrerAusfall.fahrgemeinschaft.fahrerZurueck": nur(G.VOR_ORT),
+  "rs.fahrgemeinschaft.ablauf.fahrten.anlegen": nur(G.OBJEKT, 2),
+  "rs.fahrgemeinschaft.ablauf.fahrten.einsteigen": paar((c) => ({ id: txt(c.id), maId: txt(c.maId), name: txt(c.name), rolle: r0(c) }),
+    async (e) => { await fahrgemeinschaftRepository.einsteigen(e.id, { maId: e.maId, name: e.name, rolle: e.rolle }, WER); return { id: e.id }; },
+    async (e) => { await fahrgemeinschaftRepository.aussteigen(e.id, e.maId || e.name, WER, { rolle: e.rolle }); }),
+  "rs.fahrgemeinschaft.ablauf.fahrten.aussteigen": paar((c) => ({ id: txt(c.id), maId: txt(c.maId), name: txt(c.name), rolle: r0(c) }),
+    async (e) => { await fahrgemeinschaftRepository.aussteigen(e.id, e.maId || e.name, WER, { rolle: e.rolle }); return { id: e.id }; },
+    async (e) => { await fahrgemeinschaftRepository.einsteigen(e.id, { maId: e.maId, name: e.name, rolle: e.rolle }, WER); }),
+  "rs.fahrgemeinschaft.ablauf.fahrten.fahrgemeinschaft.aendern": drei(feld, async (e) => { await fahrgemeinschaftRepository.aendern(e.id, patch(e), WER); return { id: e.id }; }),
+  "rs.fahrgemeinschaft.ablauf.fahrten.loeschen": paar((c) => ({ id: txt(c.id), rolle: r0(c) }),
+    async (e) => { await fahrgemeinschaftRepository.loeschen(e.id, WER, GRUND, { rolle: e.rolle }); return { id: e.id }; },
+    async (e) => { await fahrgemeinschaftRepository.wiederherstellen(e.id, WER, RUECK, { rolle: e.rolle }); }),
+  "rs.fahrgemeinschaft.ablauf.fahrten.wiederherstellen": paar((c) => ({ id: txt(c.id), rolle: r0(c) }),
+    async (e) => { await fahrgemeinschaftRepository.wiederherstellen(e.id, WER, GRUND, { rolle: e.rolle }); return { id: e.id }; },
+    async (e) => { await fahrgemeinschaftRepository.loeschen(e.id, WER, RUECK, { rolle: e.rolle }); }),
+  "rs.fahrgemeinschaft.ablauf.pflege.fahrgemeinschaften.aendern": drei(feld, async (e) => { await fahrgemeinschaftenRepository.aendern(e.id, patch(e), WER); return { id: e.id }; }),
+  "rs.fahrgemeinschaft.ablauf.pflege.durchgefuehrtSetzen": nur(G.VOR_ORT),
+  "rs.fahrgemeinschaft.ablauf.probleme.melden": nur(G.INHALT, 2),
+  "rs.fahrgemeinschaft.ablauf.probleme.geklaert": paar((c) => ({ id: txt(c.id) }),
+    async (e) => { await fgProblemRepository.geklaert(e.id, WER, GRUND); return { id: e.id }; },
+    async (e) => { await fgProblemRepository.wiederOeffnen(e.id, RUECK, WER); }),
+  "rs.fahrgemeinschaft.ablauf.probleme.wiederOeffnen": paar((c) => ({ id: txt(c.id) }),
+    async (e) => { await fgProblemRepository.wiederOeffnen(e.id, GRUND, WER); return { id: e.id }; },
+    async (e) => { await fgProblemRepository.geklaert(e.id, WER, RUECK); }),
+  "rs.fahrgemeinschaft.ablauf.start.demoSaeen": nur(G.DEMO),
+  "rs.fahrgemeinschaft.ablauf.storno.stornoKaskade": nur(G.OBJEKT, 2),
+  "rs.fahrgemeinschaft.ablauf.vorschlag.speichern": nur(G.OBJEKT, 2),
+  "rs.fahrgemeinschaft.ablauf.vorschlag.bestaetigen": nur(G.OBJEKT, 2),
+  "rs.fahrgemeinschaft.ablauf.vorschlag.entfernen": drei((c) => ({ id: txt(c.id) }), async (e) => { await fgVorschlagRepository.entfernen(e.id, WER, GRUND); return { id: e.id }; }),
+  // ================= Fuhrpark =================
+  "rs.fuhrpark.ablauf.anfrage.anfrageZuordnen": nur(G.OBJEKT, 2),
+  "rs.fuhrpark.ablauf.anfrage.fahrzeugAnfrageErledigen": drei((c) => ({ id: txt(c.id), antwort: txt(c.antwort), entscheidung: txt(c.entscheidung) || null, rolle: r0(c) }),
+    async (e) => { await fuhrparkRepository.fahrzeugAnfrageErledigen({ id: e.id, antwort: e.antwort, entscheidung: e.entscheidung, rolle: e.rolle }); return { id: e.id }; }),
+  "rs.fuhrpark.ablauf.einstellungen.einstellungenSpeichern": nur(G.OBJEKT, 2),
+  "rs.fuhrpark.ablauf.einstellungen.versicherungSpeichern": nur(G.OBJEKT, 2),
+  "rs.fuhrpark.ablauf.einstellungen.kfzKostenSpeichern": nur(G.OBJEKT, 2),
+  "rs.fuhrpark.ablauf.einstellungen.versicherungLoeschen": drei((c) => ({ id: txt(c.id), rolle: r0(c) }), async (e) => { await fuhrparkRepository.versicherungLoeschen({ id: e.id, grund: GRUND, rolle: e.rolle }); return { id: e.id }; }),
+  "rs.fuhrpark.ablauf.einstellungen.kfzKostenLoeschen": drei((c) => ({ id: txt(c.id), rolle: r0(c) }), async (e) => { await fuhrparkRepository.kfzKostenLoeschen({ id: e.id, grund: GRUND, rolle: e.rolle }); return { id: e.id }; }),
+  "rs.fuhrpark.ablauf.flotte.fuehrerscheinSetzen": nur(G.VOR_ORT),
+  "rs.fuhrpark.ablauf.flotte.speichern": nur(G.OBJEKT, 2),
+  "rs.fuhrpark.ablauf.flotte.fahrzeugDokumentAnlegen": nur(G.DATEI),
+  "rs.fuhrpark.ablauf.flotte.fahrzeugDokumentLoeschen": drei((c) => ({ id: txt(c.id), rolle: r0(c) }), async (e) => { await fuhrparkRepository.fahrzeugDokumentLoeschen({ id: e.id, grund: GRUND, rolle: e.rolle }); return { id: e.id }; }),
+  "rs.fuhrpark.ablauf.flotte.tuevNeuEintragen": nur(G.VOR_ORT),
+  "rs.fuhrpark.ablauf.flotte.protokollWiderrufen": drei((c) => ({ id: txt(c.id) }), async (e) => { await fuhrparkRepository.protokollWiderrufen(e.id, GRUND, WER); return { id: e.id }; }),
+  "rs.fuhrpark.ablauf.flotte.loeschen": drei((c) => ({ id: txt(c.id), rolle: r0(c) }), async (e) => { await fuhrparkRepository.loeschen(e.id, WER, { rolle: e.rolle, grund: GRUND }); return { id: e.id }; }),
+  "rs.fuhrpark.ablauf.reparaturAbschluss.panneStatusSetzen": nur(G.VOR_ORT),
+  "rs.fuhrpark.ablauf.reparaturFreigabe.reparaturFreigeben": drei((c) => ({ id: txt(c.id) }), async (e) => { await fuhrparkRepository.panneStatusSetzen(e.id, { panneStatus: "freigegeben", akteur: WER }); return { id: e.id }; }),
+  "rs.fuhrpark.ablauf.schaden.ereignisSpeichern": nur(G.VOR_ORT),
+  "rs.fuhrpark.ablauf.schaden.panneStatusSetzen": nur(G.VOR_ORT),
+  "rs.fuhrpark.ablauf.schaden.abzugVorschlagen": paar((c) => ({ ereignisId: txt(c.ereignisId), betrag: txt(c.betrag), monat: txt(c.monat), rolle: r0(c) }),
+    async (e) => { await fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.ereignisId, betrag: zahl(e.betrag), grund: GRUND, monat: e.monat, bearbeiter: WER, rolle: e.rolle }); return { ereignisId: e.ereignisId }; },
+    async (e) => { await fuhrparkAbzugTuer.abzugZurueckziehen({ ereignisId: e.ereignisId, grund: RUECK, bearbeiter: WER, rolle: e.rolle }); }),
+  "rs.fuhrpark.ablauf.schaden.abzugZurueckziehen": drei((c) => ({ ereignisId: txt(c.ereignisId), rolle: r0(c) }),
+    async (e) => { await fuhrparkAbzugTuer.abzugZurueckziehen({ ereignisId: e.ereignisId, grund: GRUND, bearbeiter: WER, rolle: e.rolle }); return { ereignisId: e.ereignisId }; }),
+  "rs.fuhrpark.ablauf.start.demoSaeen": nur(G.DEMO),
+  // ================= Kraftstoff =================
+  "rs.kraftstoff.ablauf.einstellungen.verbrauchRegelnSpeichern": drei((c) => ({ schwelleProzent: txt(c.schwelleProzent), rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.verbrauchRegelnSpeichern({ schwelleProzent: zahl(e.schwelleProzent), akteur: WER, rolle: e.rolle }); return { schwelleProzent: e.schwelleProzent }; }),
+  "rs.kraftstoff.ablauf.einstellungen.wegToleranzSpeichern": drei((c) => ({ wegToleranzProzent: txt(c.wegToleranzProzent), rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.wegToleranzSpeichern({ wegToleranzProzent: zahl(e.wegToleranzProzent), akteur: WER, rolle: e.rolle }); return { wegToleranzProzent: e.wegToleranzProzent }; }),
+  "rs.kraftstoff.ablauf.einstellungen.wochenBegruendungSpeichern": nur(G.INHALT, 2),
+  "rs.kraftstoff.ablauf.einstellungen.wocheArchivieren": nur(G.OBJEKT, 2),
+  "rs.kraftstoff.ablauf.leitstandBelegverfolgung.erinnern": drei((c) => ({ belegId: txt(c.belegId) }), async (e) => { await kraftstoffRepository.erinnern({ belegId: e.belegId }); return { belegId: e.belegId }; }),
+  "rs.kraftstoff.ablauf.leitstandBelegverfolgung.chatSenden": drei((c) => ({ transaktionId: txt(c.transaktionId), text: txt(c.text) }),
+    async (e) => { await kraftstoffRepository.chatSenden({ transaktionId: e.transaktionId, von: WER, name: WER, text: e.text }); return { transaktionId: e.transaktionId }; }),
+  "rs.kraftstoff.ablauf.leitstandBelegverfolgung.belegStellvertretend": nur(G.DATEI),
+  "rs.kraftstoff.ablauf.leitstandBelegverfolgung.belegverlustErfassen": nur(G.VOR_ORT),
+  "rs.kraftstoff.ablauf.leitstandEntscheidung.annehmen": drei((c) => ({ anfrageId: txt(c.anfrageId), betragFreigegeben: txt(c.betragFreigegeben) }),
+    async (e) => { await kraftstoffRepository.annehmen({ anfrageId: e.anfrageId, betragFreigegeben: zahl(e.betragFreigegeben), notiz: GRUND, bearbeiter: WER }); return { anfrageId: e.anfrageId }; }),
+  "rs.kraftstoff.ablauf.leitstandEntscheidung.freigabeKorrigieren": drei((c) => ({ anfrageId: txt(c.anfrageId), betragNeu: txt(c.betragNeu), rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.freigabeKorrigieren({ anfrageId: e.anfrageId, betragNeu: zahl(e.betragNeu), grund: GRUND, bearbeiter: WER, rolle: e.rolle }); return { anfrageId: e.anfrageId }; }),
+  "rs.kraftstoff.ablauf.leitstandEntscheidung.aufrechnungFreischalten": paar((c) => ({ maId: txt(c.maId), an: c.an === true, rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.aufrechnungFreischalten({ maId: e.maId, an: e.an, rolle: e.rolle }); return { maId: e.maId }; },
+    async (e) => { await kraftstoffRepository.aufrechnungFreischalten({ maId: e.maId, an: !e.an, rolle: e.rolle }); }),
+  "rs.kraftstoff.ablauf.leitstandPruefung.belegPruefen": paar((c) => ({ belegId: txt(c.belegId), betragFinal: txt(c.betragFinal), rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.belegPruefen({ belegId: e.belegId, betragFinal: zahl(e.betragFinal), ocrUebernommen: false, bearbeiter: WER, rolle: e.rolle }); return { belegId: e.belegId }; },
+    async (e) => { await kraftstoffRepository.pruefungWiederOeffnen({ belegId: e.belegId, grund: RUECK, bearbeiter: WER, rolle: e.rolle }); }),
+  "rs.kraftstoff.ablauf.leitstandPruefung.doppelbelegFreigeben": drei((c) => ({ versuchId: txt(c.versuchId), rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.doppelbelegFreigeben({ versuchId: e.versuchId, grund: GRUND, bearbeiter: WER, rolle: e.rolle }); return { versuchId: e.versuchId }; }),
+  "rs.kraftstoff.ablauf.leitstandPruefung.pruefungWiederOeffnen": drei((c) => ({ belegId: txt(c.belegId), rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.pruefungWiederOeffnen({ belegId: e.belegId, grund: GRUND, bearbeiter: WER, rolle: e.rolle }); return { belegId: e.belegId }; }),
+  "rs.kraftstoff.ablauf.lexoffice.lexofficeAbgleichen": drei(() => ({}), async () => { await lexofficeAbgleichen(); return {}; }),
+  "rs.kraftstoff.ablauf.lexoffice.lexofficeFreigeben": drei((c) => ({ belegId: txt(c.belegId), teilId: txt(c.teilId) || null }),
+    async (e) => { await lexofficeFreigeben(e.belegId, e.teilId); return { belegId: e.belegId }; }),
+  "rs.kraftstoff.ablauf.lexoffice.lexofficeErneutFreigeben": drei((c) => ({ belegId: txt(c.belegId), teilId: txt(c.teilId) || null }),
+    async (e) => { await lexofficeErneutFreigeben(e.belegId, e.teilId); return { belegId: e.belegId }; }),
+  "rs.kraftstoff.ablauf.lexofficeSchluessel.lexofficeSchluesselSetzen": nur(G.GEHEIMNIS),
+  "rs.kraftstoff.ablauf.nachfassen.nachfassen": nur(G.DIALOG),
+  "rs.kraftstoff.ablauf.papierkorb.tankbelegWiederherstellen": paar((c) => ({ belegId: txt(c.belegId), rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.tankbelegWiederherstellen({ belegId: e.belegId, grund: GRUND, bearbeiter: WER, rolle: e.rolle }); return { belegId: e.belegId }; },
+    async (e) => { await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: e.belegId, grund: RUECK, akteur: WER }); }),
+  "rs.kraftstoff.ablauf.postfachTankbeleg.tankbelegDirektAnlegen": nur(G.DATEI),
+  "rs.kraftstoff.ablauf.postfachTankbeleg.tankbelegDirektLoeschen": paar((c) => ({ belegId: txt(c.belegId), rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: e.belegId, grund: GRUND, akteur: WER }); return { belegId: e.belegId }; },
+    async (e) => { await kraftstoffRepository.tankbelegWiederherstellen({ belegId: e.belegId, grund: RUECK, bearbeiter: WER, rolle: e.rolle }); }),
+  "rs.kraftstoff.ablauf.rueckforderung.rueckzahlungAnfordern": drei((c) => ({ anfrageId: txt(c.anfrageId), maId: txt(c.maId), maName: txt(c.maName), betrag: txt(c.betrag) }),
+    async (e) => { await kraftstoffRepository.rueckzahlungAnfordern({ anfrageId: e.anfrageId, maId: e.maId, maName: e.maName, betrag: zahl(e.betrag), grund: GRUND, bearbeiter: WER }); return { anfrageId: e.anfrageId }; }),
+  "rs.kraftstoff.ablauf.rueckforderung.rueckzahlungErledigen": nur(G.KONTO),
+  "rs.kraftstoff.ablauf.rueckforderung.rueckzahlungWiederOeffnen": drei((c) => ({ id: txt(c.id), rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.rueckzahlungWiederOeffnen({ id: e.id, grund: GRUND, bearbeiter: WER, rolle: e.rolle }); return { id: e.id }; }),
+  "rs.kraftstoff.ablauf.rueckforderung.lohnabzugVorschlagen": drei((c) => ({ maId: txt(c.maId), maName: txt(c.maName), monat: txt(c.monat), rolle: r0(c) }),
+    async (e) => { await kraftstoffRepository.lohnabzugVorschlagen({ maId: e.maId, maName: e.maName, monat: e.monat, bearbeiter: WER, grund: GRUND, rolle: e.rolle }); return { maId: e.maId }; }),
+  "rs.kraftstoff.ablauf.system.demoSeeden": nur(G.DEMO),
+  // ================= Material =================
+  "rs.material.ablauf.ausgabe.vorschlagEntscheiden": nur(G.OBJEKT, 2),
+  "rs.material.ablauf.ausgabe.bewegungBuchen": nur(G.VOR_ORT),
+  "rs.material.ablauf.baustellen_qr.baustellenQrErzeugen": drei((c) => ({ baustelle: txt(c.baustelle), erwartet: txt(c.erwartet) || null, rolle: r0(c) }),
+    async (e) => { await baustellenQrRepository.baustellenQrErzeugen({ baustelle: e.baustelle, erwartet: e.erwartet, wer: WER, rolle: e.rolle }); return { baustelle: e.baustelle }; }),
+  "rs.material.ablauf.baustellen_qr.baustellenQrEntziehen": drei((c) => ({ baustelle: txt(c.baustelle), erwartet: txt(c.erwartet) || null, rolle: r0(c) }),
+    async (e) => { await baustellenQrRepository.baustellenQrEntziehen({ baustelle: e.baustelle, erwartet: e.erwartet, wer: WER, rolle: e.rolle }); return { baustelle: e.baustelle }; }),
+  "rs.material.ablauf.katalog.inventarSpeichern": nur(G.OBJEKT, 2),
+  "rs.material.ablauf.katalog.verbrauchsartSetzen": drei((c) => ({ id: txt(c.id), art: txt(c.art) }), async (e) => { await materialRepository.verbrauchsartSetzen(e.id, e.art); return { id: e.id, art: e.art }; }),
+  "rs.material.ablauf.katalog.inventarLoeschen": drei((c) => ({ id: txt(c.id) }), async (e) => { await materialRepository.inventarLoeschen(e.id, GRUND, WER); return { id: e.id }; }),
+  "rs.material.ablauf.miete.mieteSpeichern": nur(G.OBJEKT, 2),
+  "rs.material.ablauf.miete.mieteRueckgabeBestaetigen": nur(G.VOR_ORT),
+  "rs.material.ablauf.miete.mieteArchivieren": paar((c) => ({ id: txt(c.id), rolle: r0(c) }),
+    async (e) => { await materialRepository.mieteArchivieren({ id: e.id, grund: GRUND, wer: WER, rolle: e.rolle }); return { id: e.id }; },
+    async (e) => { await materialRepository.mieteWiederherstellen({ id: e.id, grund: RUECK, wer: WER, rolle: e.rolle }); }),
+  "rs.material.ablauf.miete.mieteWiederherstellen": paar((c) => ({ id: txt(c.id), rolle: r0(c) }),
+    async (e) => { await materialRepository.mieteWiederherstellen({ id: e.id, grund: GRUND, wer: WER, rolle: e.rolle }); return { id: e.id }; },
+    async (e) => { await materialRepository.mieteArchivieren({ id: e.id, grund: RUECK, wer: WER, rolle: e.rolle }); }),
+  "rs.material.ablauf.rueckgabe_pruefung.rueckgabeEntscheiden": nur(G.VOR_ORT),
+  "rs.material.ablauf.rueckgabe_pruefung.rueckgabeNeuEntscheiden": nur(G.VOR_ORT),
+  "rs.material.ablauf.rueckgabe_pruefung.defektErledigen": nur(G.VOR_ORT),
+  "rs.material.ablauf.system.demoSaeen": nur(G.DEMO),
+  "rs.material.ablauf.uebergabe_nachsorge.annahmeKorrigieren": nur(G.VOR_ORT),
+  "rs.material.ablauf.uebergabe_nachsorge.chefin.bewegungenLeeren": drei(() => ({}), async () => { await materialRepository.bewegungenLeeren(WER, GRUND); return {}; }),
+  "rs.material.ablauf.verbrauch.verbrauchBuchen": nur(G.VOR_ORT),
+  "rs.material.ablauf.verbrauch.verbrauchZuruecknehmen": drei((c) => ({ id: txt(c.id) }), async (e) => { await materialRepository.verbrauchZuruecknehmen(e.id, GRUND, WER); return { id: e.id }; }),
+  "rs.material.ablauf.verbrauch.nichtErhaltenZuruecknehmen": drei((c) => ({ id: txt(c.id) }), async (e) => { await materialRepository.nichtErhaltenZuruecknehmen(e.id, GRUND, WER); return { id: e.id }; }),
+  "rs.material.ablauf.verlust.verlustMaEntscheiden": drei((c) => ({ id: txt(c.id), entscheid: txt(c.entscheid), rolle: r0(c) }),
+    async (e) => { await materialRepository.verlustMaEntscheiden(e.id, { entscheid: e.entscheid, grund: GRUND, wer: WER, rolle: e.rolle }); return { id: e.id }; }),
+  "rs.material.ablauf.verlust.verlustFeststellen": nur(G.VOR_ORT),
+  "rs.material.ablauf.verlust.verlustNachtraeglichStornieren": drei((c) => ({ id: txt(c.id) }), async (e) => { await materialRepository.verlustNachtraeglichStornieren(e.id, WER, GRUND); return { id: e.id }; }),
+  // ================= Unterkunft =================
+  "rs.unterkunft.ablauf.belegung.unterkunftZuordnen": nur(G.OBJEKT, 2),
+  "rs.unterkunft.ablauf.belegung.befehle.unterkunftZuordnen": nur(G.OBJEKT, 2),
+  "rs.unterkunft.ablauf.belegung.belegen": drei((c) => ({ id: txt(c.id), maId: txt(c.maId), name: txt(c.name), von: txt(c.von), bis: txt(c.bis), bett: txt(c.bett) }),
+    async (e) => { await unterkunftRepository.belegen(e.id, { maId: e.maId, name: e.name, von: e.von, bis: e.bis, bett: e.bett, grund: GRUND }, WER); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.belegung.belegungAendern": drei((c) => ({ ...feld(c), belegungId: txt(c.belegungId) }),
+    async (e) => { await unterkunftRepository.belegungAendern(e.id, e.belegungId, patch(e), WER); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.belegung.nachfassBestaetigen": drei((c) => ({ id: txt(c.id), belegungId: txt(c.belegungId), rolle: txt(c.rolle) }),
+    async (e) => { await unterkunftRepository.nachfassBestaetigen(e.id, e.belegungId, { akteur: WER, rolle: e.rolle }); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.belegung.freigeben": drei((c) => ({ id: txt(c.id), belegungId: txt(c.belegungId), bis: txt(c.bis) }),
+    async (e) => { await unterkunftRepository.freigeben(e.id, e.belegungId, e.bis, WER); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.demo.demoSeeden": nur(G.DEMO),
+  "rs.unterkunft.ablauf.einstellungen.unterkunftRegeln.setzen": drei(feld, async (e) => { await unterkunftRegelnRepository.setzen(patch(e), WER); return { feld: e.feld }; }),
+  "rs.unterkunft.ablauf.einstellungen.parameterSetzen": drei(feld, async (e) => { await unterkunftEntscheidungRegelnRepository.parameterSetzen(patch(e), WER); return { feld: e.feld }; }),
+  "rs.unterkunft.ablauf.entscheidung.kandidatHinzufuegen": nur(G.OBJEKT, 2),
+  "rs.unterkunft.ablauf.entscheidung.entscheidungFesthalten": nur(G.OBJEKT, 2),
+  "rs.unterkunft.ablauf.entscheidung.schrittSetzen": drei((c) => ({ id: txt(c.id), schritt: txt(c.schritt) }),
+    async (e) => { await unterkunftEntscheidungRepository.schrittSetzen({ id: e.id, schritt: e.schritt, grund: GRUND, akteur: WER }); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.entscheidung.unterkunftZuordnung.anlegen": nur(G.OBJEKT, 2),
+  "rs.unterkunft.ablauf.entscheidung.rueckblickSetzen": nur(G.INHALT, 2),
+  "rs.unterkunft.ablauf.haus.unterkunftMitVertragAnlegen": nur(G.OBJEKT, 2),
+  "rs.unterkunft.ablauf.haus.unterkunft.aendern": drei(feld, async (e) => { await unterkunftRepository.aendern(e.id, patch(e), WER); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.haus.unterkunft.loeschen": drei((c) => ({ id: txt(c.id) }), async (e) => { await unterkunftRepository.loeschen(e.id, WER, GRUND); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.kautionSchluessel.kautionBuchen": nur(G.KONTO),
+  "rs.unterkunft.ablauf.kautionSchluessel.schluesselAusgeben": nur(G.VOR_ORT),
+  "rs.unterkunft.ablauf.kautionSchluessel.protokollAnlegen": nur(G.VOR_ORT),
+  "rs.unterkunft.ablauf.kautionSchluessel.schluesselZurueck": nur(G.VOR_ORT),
+  "rs.unterkunft.ablauf.problemBuero.problemUebernehmen": drei((c) => ({ id: txt(c.id), kommentar: txt(c.kommentar), drole: txt(c.drole) }),
+    async (e) => { await unterkunftProblemUebernehmen(e.id, { kommentar: e.kommentar || GRUND, akteur: WER, drole: e.drole }); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.problemBuero.problemErledigen": drei((c) => ({ id: txt(c.id), antwort: txt(c.antwort), drole: txt(c.drole) }),
+    async (e) => { await unterkunftProblemErledigen(e.id, { antwort: e.antwort, akteur: WER, drole: e.drole }); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.vertragZahlung.vertragZurFiche": nur(G.OBJEKT, 2),
+  "rs.unterkunft.ablauf.vertragZahlung.unterkunftVertrag.anlegen": nur(G.OBJEKT, 2),
+  "rs.unterkunft.ablauf.vertragZahlung.planErzeugen": drei((c) => ({ vertragId: txt(c.vertragId), bisMonat: txt(c.bisMonat) }),
+    async (e) => { await unterkunftZahlungRepository.planErzeugen(e.vertragId, e.bisMonat, WER); return { vertragId: e.vertragId }; }),
+  "rs.unterkunft.ablauf.vertragZahlung.erfassen": nur(G.KONTO),
+  "rs.unterkunft.ablauf.vertragZahlung.klaerung": drei((c) => ({ id: txt(c.id), an: c.an === true }),
+    async (e) => { await unterkunftZahlungRepository.klaerung(e.id, e.an, WER, GRUND); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.vertragZahlung.korrigieren": drei(feld, async (e) => { await unterkunftZahlungRepository.korrigieren(e.id, patch(e), GRUND, WER); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.vertragZahlung.unterkunftZahlung.loeschen": drei((c) => ({ id: txt(c.id) }), async (e) => { await unterkunftZahlungRepository.loeschen(e.id, WER, GRUND); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.vertragZahlung.unterkunftVertrag.aendern": drei(feld, async (e) => { await unterkunftVertragRepository.aendern(e.id, patch(e), WER); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.vertragZahlung.unterkunftVertrag.beenden": drei((c) => ({ id: txt(c.id), bis: txt(c.bis) }),
+    async (e) => { await unterkunftVertragRepository.beenden(e.id, e.bis, WER, GRUND); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.wochenplanBedarf.elMarkeSchalten": nur(G.DIALOG),
+  "rs.unterkunft.ablauf.wochenplanBedarf.sucheBeauftragen": nur(G.OBJEKT, 2),
+  "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.anlegen": nur(G.OBJEKT, 2),
+  "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.aendern": drei(feld, async (e) => { await unterkunftZuordnungRepository.aendern(e.id, patch(e), WER); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.beenden": paar((c) => ({ id: txt(c.id), bis: txt(c.bis) }),
+    async (e) => { await unterkunftZuordnungRepository.beenden(e.id, e.bis, WER, GRUND); return { id: e.id }; },
+    async (e) => { await unterkunftZuordnungRepository.wiederOeffnen(e.id, RUECK, WER); }),
+  "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.wiederOeffnen": drei((c) => ({ id: txt(c.id) }),
+    async (e) => { await unterkunftZuordnungRepository.wiederOeffnen(e.id, GRUND, WER); return { id: e.id }; }),
+});

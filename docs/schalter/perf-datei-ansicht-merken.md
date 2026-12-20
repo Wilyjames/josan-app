@@ -12,6 +12,12 @@ dans un effet de montage, sans rien garder. Revenir sur Team, rouvrir un fil, re
 chaque pièce redescend (en prod, des clés `file:*` de 1,5 à 2,9 Mo). Ces lectures occupent les six connexions
 que toutes les autres lectures de l'écran attendent.
 
+Lot 2 (même jour), même forme, même clé : la bulle audio (`dispoteam/audio/AudioBlase.jsx`, `dispoteam/komm/KommAudio.jsx`),
+la photo de l'Ablageort (`maB3/MaterialBlattFoto.jsx`), la photo de contrôle de la Rückgabe (`material/components/MaterialVerfolgung.jsx`,
+PruefFoto), la vignette d'un Mangel (`projekte/components/KontrolleErfassung.jsx`) et la vignette du Baustellen-Postfach
+(`dateien/components/BaustellenPostfach.jsx`, déjà lue seulement à l'entrée en vue).
+NON rangés ici, exprès : la Vorschau du LN-Postfach (pièce d'une décision d'acceptation) et tous les clics « öffnen ».
+
 ## Allumée ("an")
 1. La pièce lue pour être AFFICHÉE est gardée en mémoire 5 minutes, pour le compte connecté, 48 Mo au plus
    (les plus anciennes partent d'abord). Deux lecteurs au même instant partagent une lecture.

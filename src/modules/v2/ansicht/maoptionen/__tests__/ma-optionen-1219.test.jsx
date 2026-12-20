@@ -1,0 +1,190 @@
+// ============================================================
+//  C2-MA-OPTIONEN (compte 2, lot F15, 19.12) — concept 10.5 (l. 804) : « Verhinderung melden » et « Rückfrage stellen »
+//  comme options directes de la carte MA, chacune par son geste réel (Anträge : q.onTab("antr") ; Team-Chat : q.onChat()).
+//  ① clé AUS (absente, « aus », « AN », « true », vide, « ein ») : relais null ; carte terrain rendue à l'octet comme avant.
+//  ② clé AN : deux options, mot + icône, chacune appelle le geste réel ; geste absent → désactivée avec la raison.
+//  ③ vue empruntée (nurLesen) : rien.
+//  ④ gardes : aucun motif d'absence affiché, pas de <select>, pas de px hors 1px, cibles ≥ 2.75rem, aucune écriture ;
+//    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { describe, it, expect, afterEach, vi } from "vitest";
+import { createElement as h, Fragment } from "react";
+import { renderToStaticMarkup as r } from "react-dom/server";
+import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js";
+import { maOptionen, maOptionenDazu, MaOptionenKarte, ANTRAG_TAB, MAO_CSS } from "../MaOptionen.jsx";
+import { V2_ECRAN_TERRAIN } from "../../terrain/schalter.js";
+import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
+
+const WURZEL = path.resolve(__dirname, "../../../../../..");
+const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+const karte = (k) => schalterLeserSetzen(() => k);
+afterEach(() => schalterLeserSetzen(null));
+const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
+const ZEIT = new Date("2026-12-16T06:00:00Z");
+
+describe("concept 10.5 · ① clé AUS = app identique", () => {
+  it("toute valeur ≠ « an » : clé éteinte, relais null", () => {
+    for (const v of AUS_WERTE) {
+      karte(v === undefined ? {} : { [V2_MA_OPTIONEN]: v });
+      expect(maOptionenAn(), String(v)).toBe(false);
+      expect(maOptionenDazu({ q: { onTab: () => {}, onChat: () => {} } }), String(v)).toBe(null);
+    }
+  });
+  it("carte terrain AN, options AUS : rendu à l'octet comme le relais d'avant", () => {
+    for (const v of AUS_WERTE) {
+      karte({ [V2_ECRAN_TERRAIN]: "an", ...(v === undefined ? {} : { [V2_MA_OPTIONEN]: v }) });
+      const el = h("p", null, "Kopf");
+      const p = { q: { onTab: () => {}, onChat: () => {} }, name: "MA-T", zeit: ZEIT };
+      expect(r(v2TerrainHeld(el, p))).toBe(r(h(Fragment, null, el, h(V2TerrainMa, p))));
+    }
+  });
+  it("carte terrain AUS : l'hôte reçoit son élément, le MÊME objet, même avec les options AN", () => {
+    karte({ [V2_MA_OPTIONEN]: "an" });
+    const el = h("p", null, "Kopf");
+    expect(v2TerrainHeld(el, { q: { onTab: () => {} } })).toBe(el);
+  });
+});
+
+describe("concept 10.5 · ② clé AN : options directes par les gestes réels", () => {
+  it("« Verhinderung melden » ouvre les Anträge (onTab(\"antr\")), « Rückfrage stellen » le Team-Chat (onChat())", () => {
+    const q = { onTab: vi.fn(), onChat: vi.fn() };
+    const [v, f] = maOptionen(q);
+    expect([v.id, v.wort, f.id, f.wort]).toEqual(["verhinderung", "Verhinderung melden", "rueckfrage", "Rückfrage stellen"]);
+    v.geste(); expect(q.onTab).toHaveBeenCalledTimes(1); expect(q.onTab).toHaveBeenCalledWith(ANTRAG_TAB); expect(ANTRAG_TAB).toBe("antr");
+    f.geste(); expect(q.onChat).toHaveBeenCalledTimes(1); expect(q.onChat).toHaveBeenCalledWith();
+    expect(q.onTab).toHaveBeenCalledTimes(1);
+  });
+  it("rendu AN sous la carte terrain : deux boutons, mot + icône, ancre v2.ma.optionen", () => {
+    karte({ [V2_ECRAN_TERRAIN]: "an", [V2_MA_OPTIONEN]: "an" });
+    const html = r(v2TerrainHeld(h("p", null, "Kopf"), { q: { onTab: () => {}, onChat: () => {} }, name: "MA-T", zeit: ZEIT }));
+    expect(html).toContain('data-anker="v2.ma.optionen"');
+    expect(html.match(/data-geste="v2mao-/g)).toHaveLength(2);
+    expect(html).toContain("Verhinderung melden"); expect(html).toContain("Rückfrage stellen");
+    expect(html.match(/<svg viewBox="0 0 20 20" aria-hidden="true">/g).length).toBeGreaterThanOrEqual(2);
+    expect(html.indexOf("v2.terrain.ma")).toBeLessThan(html.indexOf("v2.ma.optionen"));   // sous la carte : zone du pouce
+  });
+  it("geste absent → bouton désactivé avec la raison ; rien n'est appelé", () => {
+    const html = r(h(MaOptionenKarte, { optionen: maOptionen({}) }));
+    expect(html.match(/disabled=""/g)).toHaveLength(2);
+    expect(html).toContain('title="Gerade nicht möglich"');
+    expect(maOptionen(null).every((o) => o.geste === null)).toBe(true);
+  });
+});
+
+describe("concept 10.5 · ③ vue empruntée", () => {
+  it("nurLesen (prop ou q) : rien", () => {
+    karte({ [V2_MA_OPTIONEN]: "an" });
+    expect(maOptionenDazu({ nurLesen: true, q: { onTab: () => {} } })).toBe(null);
+    expect(maOptionenDazu({ q: { nurLesen: true, onTab: () => {} } })).toBe(null);
+    karte({ [V2_ECRAN_TERRAIN]: "an", [V2_MA_OPTIONEN]: "an" });
+    const el = h("p", null, "Kopf");
+    expect(v2TerrainHeld(el, { nurLesen: true })).toBe(el);
+  });
+});
+
+describe("concept 10.5 · ④ gardes", () => {
+  const src = lies("src/modules/v2/ansicht/maoptionen/MaOptionen.jsx");
+  it("aucun motif d'absence affiché (rendu AN)", () => {
+    karte({ [V2_MA_OPTIONEN]: "an" });
+    const html = r(maOptionenDazu({ q: { onTab: () => {}, onChat: () => {} } }));
+    for (const w of ["krank", "Krank", "Urlaub", "Grund", "Arzt", "Kind", "privat"]) expect(html, w).not.toContain(w);
+  });
+  it("pas de <select>, pas de px hors 1px, cibles ≥ 2.75rem, « Std. » jamais « h »", () => {
+    expect(src).not.toMatch(/<select/);
+    expect(src.replace(/(^|[^0-9.])1px/g, "$1")).not.toMatch(/\d px|\dpx/);
+    expect(MAO_CSS).toMatch(/\.v2mao-k\{[^}]*min-height:2\.75rem/);
+  });
+  it("aucune écriture ni envoi : ni supabase, ni fetch, ni storage, ni repository", () => {
+    for (const w of ["supabase", "fetch(", "localStorage", "repository", "insert", "upsert", "rpc("]) expect(src, w).not.toContain(w);
+  });
+  it("hôte V2TerrainMa.jsx : même nombre de lignes, 2 lignes complétées ; MaHeute.jsx et App.jsx sans trace du lot", () => {
+    const p = "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx";
+    // C2-CODIERT-GETESTET (I77) : la pose n a modifié l'hôte et les deux écrans d'avant par d'autres lots (MaEcht, quellen, pose n) — la
+    // base figée 21031e1076 ne vaut plus. Preuve : nos deux compléments, une fois chacun ; l'hôte SANS eux n'a aucune trace du lot,
+    // autant de lignes, deux lignes différentes seulement ; MaHeute.jsx et App.jsx ne nomment pas le lot.
+    const b = lies(p);
+    const NOS = [[' import { maOptionenDazu } from "../maoptionen/MaOptionen.jsx";   // C2-MA-OPTIONEN (19.12) : concept:v2_ma_optionen_1219 — AUS : null', ""],
+      ["{maOptionenDazu(p)}</>;   // C2-MA-OPTIONEN : « Verhinderung melden » / « Rückfrage stellen » sous la carte (AUS : null)", "</>;"]];
+    let a = b;
+    for (const [x, y] of NOS) { expect(a.split(x).length - 1, x).toBe(1); a = a.replace(x, y); }
+    expect(a).not.toMatch(/maOptionen|MaOptionen|v2_ma_optionen/);
+    const al = a.split("\n"), bl = b.split("\n");
+    expect(bl.length).toBe(al.length);
+    // R3 (C3-BANCS-R1) : plus de nombre de lignes écrit (131) — il rougissait dès qu'un autre lot ajoutait une ligne à l'hôte. Le lot
+    // n'ajoute aucune ligne : bl.length === al.length ci-dessus, l'hôte sans les deux blocs ayant le même nombre de lignes que l'hôte testé.
+    const diff = bl.map((l, i) => (l === al[i] ? null : i)).filter((i) => i !== null);
+    expect(diff).toHaveLength(2);
+    expect(al[diff[0]]).toBe('import { V2T_CSS } from "./stil.js";');
+    // Plus de sha figé (C3-BANCS-R1) : l'ancienne assertion « les 2 lignes complétées existaient à 21031e1076 » faisait double emploi
+    // avec la preuve ci-dessus (l'hôte SANS les deux blocs du lot, chacun trouvé exactement 1 fois sinon échec, a 0 trace et autant
+    // de lignes). Ici : les deux lignes complétées, une fois les blocs retirés, sont EXACTEMENT les lignes d'avant le lot — la
+    // première (import du CSS) est testée plus haut, la seconde est le retour d'origine ; toute autre modification est rouge.
+    expect(al[diff[1]]).toBe("  return <>{el}<V2TerrainMa {...p} /></>;");
+    expect(al[diff[1]]).toMatch(/^ {2}return <>\{el\}<V2TerrainMa \{\.\.\.p\} \/><\/>;/);
+    const EPINGLES = ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"];
+    for (const q of EPINGLES) expect(lies(q), q).not.toMatch(/maOptionen|MaOptionen|v2_ma_optionen/);
+    // BASE CALCULÉE (C3-BANCS-R1, D2 de K-REVUE-4) — aucun sha figé : MaHeute.jsx a changé après la pose n par d'autres lots
+    // (dossier_audit, R-MA1, fusions de train) et l'ancienne égalité « à l'octet de 5b7489ad20 » était rouge pour une mauvaise raison.
+    // Ce que le banc prouve (et ce qu'il ne prouve pas) :
+    //  ① histoire complète exigée : clone superficiel → NON PROUVÉ ;
+    //  ② aucune modification non commitée de ces fichiers : une ligne non commitée ne s'attribue pas → NON PROUVÉ ;
+    //  ③ LOT = commits non-fusion qui touchent maoptionen/ : pour chacun, MaHeute.jsx et App.jsx sont inchangés (parent → commit) et l'hôte
+    //    V2TerrainMa.jsx garde autant de lignes (ajoutées = retirées) ;
+    //  ④ FENÊTRE M..HEAD, M = merge-base avec la référence NOMMÉE origin/reprise/pose-1218-n-essai (absente → NON PROUVÉ). Tout commit
+    //    de la fenêtre qui touche ces fichiers est examiné, FUSIONS COMPRISES (git log -m, diff contre chaque parent) : un commit
+    //    non-fusion y est inattribuable (NON PROUVÉ), sur la ligne principale ou apporté par le côté latéral d'une fusion ; une fusion qui
+    //    touche aussi maoptionen/ dans le MÊME diff contre un parent PORTEUR du lot l'est aussi ; les autres fusions (celles de train,
+    //    sans commit non-fusion sur ces fichiers) ne passent que par le contrôle ④bis ;
+    //  ⑤ aucune trace du lot par son nom (plus haut).
+    //  ④bis D4 : toute fusion de la fenêtre qui touche ces fichiers est comparée à la fusion AUTOMATIQUE de ses 2 parents
+    //    (git merge-tree --write-tree) : conflit sur ces fichiers, écart, ou plus de 2 parents → NON PROUVÉ.
+    // LIMITE écrite : le lot est déjà posé dans l'essai : ce qui s'y est passé AVANT M n'est couvert que par ③ et ⑤.
+    const git = (...a) => execFileSync("git", a, { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+    const LOT_DIR = "src/modules/v2/ansicht/maoptionen";
+    if (git("rev-parse", "--is-shallow-repository").trim() !== "false") throw new Error("NON PROUVÉ : clone superficiel (histoire incomplète)");
+    expect(git("diff", "--name-only", "HEAD", "--", ...EPINGLES, p).trim(), "MaHeute.jsx / App.jsx / hôte non commités : lignes inattribuables (NON PROUVÉ)").toBe("");
+    const lot = git("log", "--no-merges", "--format=%H", "--", LOT_DIR).split("\n").filter(Boolean);
+    if (lot.length === 0) throw new Error("NON PROUVÉ : aucun commit du lot trouvé dans l'histoire");
+    for (const c of lot) {
+      let eltern;
+      try { eltern = git("rev-parse", `${c}^`).trim(); } catch { throw new Error(`NON PROUVÉ : le commit ${c} du lot n'a pas de parent lisible`); }
+      expect(git("diff", "--name-only", eltern, c, "--", ...EPINGLES).trim(), `commit ${c} du lot : MaHeute.jsx / App.jsx inchangés`).toBe("");
+      // R3 : le lot n'ajoute aucune LIGNE à l'hôte (il en complète 2 : autant d'ajoutées que de retirées), calculé commit par commit
+      for (const z of git("diff", "--numstat", eltern, c, "--", p).split("\n").filter(Boolean)) { const [plus, minus] = z.split("\t"); expect(plus, `commit ${c} du lot : lignes ajoutées à l'hôte = lignes retirées`).toBe(minus); }
+    }
+    const REF = "origin/reprise/pose-1218-n-essai";
+    let M;
+    try { git("rev-parse", "--verify", "--quiet", `${REF}^{commit}`); M = git("merge-base", "HEAD", REF).trim(); } catch { throw new Error(`NON PROUVÉ : référence ${REF} (ou merge-base) introuvable`); }
+    const fenster = [...new Set(git("log", "-m", "--format=%H", `${M}..HEAD`, "--", ...EPINGLES).split("\n").filter(Boolean))];
+    for (const c of fenster) {
+      const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
+      // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté
+      // latéral d'une fusion, est inattribuable (autre lot ? lot ? ligne sans nom ?) → NON PROUVÉ. Voulu : une fusion honnête qui apporte
+      // MaHeute.jsx / App.jsx par un commit latéral est donc NON PROUVÉ aussi.
+      if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
+      if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
+      for (const par of eltern) {
+        const dateien = git("diff", "--name-only", par, c, "--", ...EPINGLES).trim();
+        if (dateien === "") continue;
+        // un parent SANS le lot (ex. la prod fusionnée au train) donne un diff qui contient tout le lot : il ne dit rien
+        try { git("cat-file", "-e", `${par}:${LOT_DIR}/MaOptionen.jsx`); } catch { continue; }
+        expect(git("diff", "--name-only", par, c, "--", LOT_DIR).trim(), `NON PROUVÉ : la fusion ${c} (parent ${par}) touche ${dateien.replace(/\n/g, ", ")} ET le lot dans le même diff`).toBe("");
+      }
+      // D4 (K-REVUE-4) : une fusion qui touche ces fichiers doit être la fusion AUTOMATIQUE de ses deux parents, sans une ligne écrite
+      // dedans : git merge-tree --write-tree p1 p2 ; un conflit sur ces fichiers (résolution à la main) ou un écart → NON PROUVÉ.
+      if (eltern.length === 2) {
+        let ausgabe = "", konflikt = false;
+        try { ausgabe = git("merge-tree", "--write-tree", "--name-only", eltern[0], eltern[1]); } catch (e) { if (e.status !== 1 || !e.stdout) throw new Error(`NON PROUVÉ : merge-tree de la fusion ${c} n'a pas répondu (${e.status})`); ausgabe = e.stdout.toString("utf8"); konflikt = true; }
+        const zeilen = ausgabe.split("\n"), baum = zeilen[0].trim();
+        const konfl = zeilen.slice(1).filter((z) => EPINGLES.includes(z.trim()));
+        if (konfl.length) throw new Error(`NON PROUVÉ : la fusion ${c} est en CONFLIT sur ${konfl.join(", ")} : résolution à la main, inattribuable`);
+        expect(/^[0-9a-f]{40,64}$/.test(baum), `arbre de fusion automatique de ${c} (${konflikt ? "conflit ailleurs" : "sans conflit"})`).toBe(true);
+        expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim(), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");
+      }
+    }
+  });
+});

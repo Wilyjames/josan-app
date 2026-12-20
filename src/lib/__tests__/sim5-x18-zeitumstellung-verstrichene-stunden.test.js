@@ -37,6 +37,8 @@ import { arbzgMap } from "../planungsAssistent.js";
 import { namensSchluessel } from "../format.js";
 import { arbzgMessung, ARBZG_MINUTEN } from "../arbzg.js";
 import { netMinutes } from "../lohn.js";
+// Le banc veut TZ=Europe/Berlin (sa garde le dit) : les nuits du changement d'heure n'existent qu'à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const OKT = new Date(2026, 9, 19);   // lundi 19.10.2026 — la semaine de la nuit de 25 h
 const MRZ = new Date(2026, 2, 23);   // lundi 23.03.2026 — la semaine de la nuit de 23 h

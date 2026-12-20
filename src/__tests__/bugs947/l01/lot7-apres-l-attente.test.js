@@ -114,20 +114,14 @@ describe("S025-4 — le LN d'un mois clos ne change plus d'etat", () => {
   // 28.10.2026 · Inhaber-Entscheid 14:5xZ (Rücknahmen erlaubt, ohne
   // Lohnwirkung) : « entfernen » ne refuse plus non plus ; il consulte la
   // clôture pour noter « nach Abschluss » (Verlauf + toast). Avant : `toBe(1)`.
-  it("les DEUX gestes consultent la cloture du mois, comme saveIst", () => {
+  // 08.12.2026 · M3 (ordre de la propriétaire : « digital n'existe plus ») : le geste « digital erfasst » est
+  // RETIRÉ ; seul « entfernen » consulte encore la clôture (pour noter « nach Abschluss »). Avant : zuL et zuE.
+  it("« entfernen » consulte la cloture du mois ; « digital erfasst » n'existe plus", () => {
     const n = APP.split("if(mkL&&await abschlussRepository.istGeschlossen(mkL))return toast(").length - 1;
     expect(n).toBe(0);
-    expect(APP).toContain("const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);");
     expect(APP).toContain("const zuE=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);");
-  });
-
-  it("le geste « digital erfasst » est devenu asynchrone pour pouvoir demander", () => {
-    const i = APP.indexOf("{tt(\"digital erfasst ✓\")}");
-    const l = APP.slice(APP.lastIndexOf("\n", i) + 1, APP.indexOf("\n", i));
-    expect(l).toContain("onClick={async()=>{if(nurLesen)return sperrHinweis();");
-    expect(l).toContain("const mkL=dd?monthKey(dd):null;");
-    // et son ecriture est fonctionnelle, puisqu'elle suit une attente :
-    expect(l).toContain("setLnState(p=>({...(p||{}),[key]:{st:\"digital\"");
+    expect(APP).not.toContain("{tt(\"digital erfasst ✓\")}</button>");
+    expect(APP).not.toContain("setLnState(p=>({...(p||{}),[key]:{st:\"digital\"");
   });
 
   it("le refus est dit, il n'est pas muet", () => {

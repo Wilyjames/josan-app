@@ -1,0 +1,15 @@
+// ============================================================
+//  V2 · ÉCRANS · ergebnis/schalter.js (fenêtre V2, R9.3, 18.12.2026) — la clé de l'écran « Ergebniskontrolle » :
+//  concept:v2_ergebnis_1218, livrée AUS (absente, illisible, toute valeur ≠ « an » → l'hôte rend null, rien n'est chargé).
+//  Fiche : docs/schalter/concept-v2-ergebnis-1218.md. Lecteur pur de la carte.
+// ============================================================
+import { schalterAn } from "../../../../lib/schalterKarte.js";
+
+export const V2_ERGEBNIS = "concept:v2_ergebnis_1218";
+export const v2ErgebnisAn = () => { try { return schalterAn(V2_ERGEBNIS) === true; } catch { return false; } };
+/** Le lien pour y mener (Steuerung, choix « Ergebniskontrolle ») : la vue de l'hôte et l'ancre de l'écran. */
+export const ERGEBNIS_ANKER = "v2.ergebnis";
+/** A8 (audit DOSSIER 7 · 15-01/15-13/16-07, 19.12) : concept:v2_ergebnis_echt_1219, livrée AUS. AN (avec données réelles) : les
+ *  dossiers stockés, leurs mesures et la chaîne hebdomadaire alimentent l'écran. AUS : l'écran d'avant, à l'octet. */
+export const V2_ERGEBNIS_ECHT = "concept:v2_ergebnis_echt_1219";
+export const v2ErgebnisEchtAn = () => { try { return schalterAn(V2_ERGEBNIS_ECHT) === true; } catch { return false; } };

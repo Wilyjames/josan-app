@@ -106,3 +106,7 @@
 .maapp .ma-c2-hote .mx-sub-aenderung{flex-direction:column;gap:var(--sp-2)}
 .maapp .ma-c2-hote .mx-sub-aenderung .btn-ghost{align-self:flex-start;min-height:var(--mx-ziel);padding:0 var(--sp-4);border:calc(var(--sp-1)/4) solid var(--linie);border-radius:var(--sp-3);background:transparent;color:var(--tx-body)}
 .maapp .ma-c2-hote .mx-sub-aenderung .btn-ghost:disabled{opacity:.5}
+/* ma-audit-fix-1208 (capture 1280, Vorschuss) : un refus long dans le pied (#wferr) écrasait le bouton d'envoi
+   (« Vorschuss beantragen » coupé sur deux lignes hors du bouton) ; le bouton garde sa largeur, le texte se replie. */
+.maapp .ma-c2-hote .mx-sh-f>#wferr:not([hidden]){flex:1 1 0;min-width:0}
+.maapp .ma-c2-hote .mx-sh-f>#wferr:not([hidden])+.mx-btn{flex:none}

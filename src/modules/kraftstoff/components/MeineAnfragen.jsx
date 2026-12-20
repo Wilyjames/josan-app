@@ -4,19 +4,21 @@
 //  la transaction (photo + montant saisi + OCR-Vorschlag lazy).
 //  Les DEUX montants (Vorschlag / freigegeben) restent visibles.
 // ============================================================
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { WARTET_AUF_NETZ } from "../offlineWartend.js";   // BA-05 E2E hors ligne
 import { tt } from "../../../i18n.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { euro, tsLabel, uid } from "../../../lib/format.js";
-import { prepFile, saveFile } from "../../../lib/files.js";
+import { dateienVorbereiten, ablehnungText, auswahlLauf, belegSendenGesperrt, dateienAblegen, VORBEREITUNG_TEXT, BELEG_WARTET_TEXT, BELEG_OHNE_NETZ_TEXT } from "../belegAuswahl.js";   // HOTFIX TANKBELEG 07.12 (H1/H2/H4)
 // 23.10.2026 · Wortlaut de Proprietaire — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le geste d ouverture
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import { AblehnungHinweis } from "./BelegAblehnen.jsx";   // M3 28.11 : kraftstoff:beleg_ablehnen
+import OffenOhneBeleg from "./OffenOhneBeleg.jsx"; import { belegTeilannahmeAn, teilOffen } from "../belegTeilannahme.js";   // M3 28.11 : le reste sans Tankbeleg (kraftstoff:beleg_teilannahme_1128, AUS : rien)
 import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../logic.js"; import { tagAbsageAn, fahrtenAbgesagtDer, absageText } from "../tagAbsage.js";   // T45.2 (AUS kraftstoff:tag_absage_grund_1119)
 import { belegTuerOffen, sendeKnopfGesperrt } from "../belegTuer.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
@@ -41,6 +43,16 @@ const BEWEGUNG_LABEL = {
   auszahlung: "Auszahlung",
 };
 
+// HOTFIX TANKBELEG 07.12 (H4) : le motif de fuhrpark/fotoAnhang.js — la première coupure (réseau faible,
+// navigator.onLine encore vrai) bascule dans la file hors ligne des fichiers, les suivants y vont
+// directement. Le Tankbeleg ne part jamais sans ses pièces : sans file (démo, poste seul), on le dit.
+async function belegDateienAblegen(ids, fotos, toast) {
+  const r = await dateienAblegen(ids, fotos);
+  if (r.ohneNetz) throw new Error(tt(BELEG_OHNE_NETZ_TEXT));
+  if (r.wartend) toast && toast(tt(BELEG_WARTET_TEXT), "warn");
+  return r;
+}
+
 export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
   // Wortlaut 47.2 : PLUSIEURS tickets par demande (Multitank) — chaque
   // photo est lue par l'OCR, la somme fait le Vorschlag.
@@ -51,6 +63,8 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
   const [ungelesen, setUngelesen] = useState([]); // fichiers dont AUCUN montant n'a pu être lu
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [vorbereitung, setVorbereitung] = useState(0);   // HOTFIX TANKBELEG 07.12 (H1) : sélections encore en préparation
+  const fotosJetzt = useRef(fotos); useEffect(() => { fotosJetzt.current = fotos; }, [fotos]);
   const [gesendet, setGesendet] = useState(false);
   const ref = useRef();
   // BUGS-947 S148-3 / S148-7 : le numero de la derniere lecture OCR lancee.
@@ -104,13 +118,18 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
     const files = [...(ev.target.files || [])];
     ev.target.value = "";
     if (!files.length) return;
+    // HOTFIX TANKBELEG 07.12 : (H2) chaque fichier seul, le refusé nommé (tt) ;
+    // (H1) l'envoi attend, et l'ajout part de l'état COURANT (plus `fotos` périmé).
+    setVorbereitung((n) => n + 1);
     try {
-      const neue = [];
-      for (const f of files) neue.push(await prepFile(f, 1600));
-      const alle = [...fotos, ...neue];
+      const { neue, abgelehnt } = await dateienVorbereiten(files);
+      if (abgelehnt.length) toast && toast(ablehnungText(abgelehnt, tt), "err");
+      if (!neue.length) return;
+      setFotos((alt) => [...alt, ...neue]);
+      const alle = [...fotosJetzt.current, ...neue]; fotosJetzt.current = alle;   // la liste que l'OCR lit : celle d'APRÈS l'ajout, même si deux sélections se chevauchent
       // BUGS-947 S149-1 : d autres fichiers sont un autre envoi.
       dateiIdsRef.current = null;
-      setFotos(alle); setOcr(null); setTickets([]); setUngelesen([]);
+      setOcr(null); setTickets([]); setUngelesen([]);
       // ============================================================
       //  BUGS-947 S148-7 — LA LECTURE QUI REVIENT EN DERNIER GAGNAIT.
       //
@@ -124,11 +143,12 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
       //  Un compteur de course : seule la derniere lancee a le droit d ecrire.
       // ============================================================
       lesen(alle);
-    } catch (err) { toast && toast(err.message, "err"); }
+    } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
   };
 
   const senden = async () => {
     if (!fotos.length) { toast && toast(tt("Zuerst den Beleg anhängen"), "warn"); return; }   // Audit 10.11.2026 (tank-fuhrpark M1) : pas de Tankbeleg sans pièce
+    if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // HOTFIX TANKBELEG 07.12 (H1)
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
     setBusy(true);
@@ -150,7 +170,7 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
       // Tous les tickets sont sauvés — le premier porte l'id historique,
       // les suivants voyagent dans dateiIds (multi-PDF du Bloc 4.2).
       const ids = dateiIds(fotos.length);
-      for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
+      await belegDateienAblegen(ids, fotos, toast);   // HOTFIX TANKBELEG 07.12 (H4)
       const r = await onEinreichen({
         transaktionId: anfrage.transaktion.id,
         dateiId: ids[0] || null, dateiIds: ids.slice(1),
@@ -221,9 +241,9 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
              illisible se dit ici, sinon la somme passe pour complète. */}
         {!ocrLaeuft && ungelesen.length > 0 && (
           <span className="kf-ocr warn">⚠️ {ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span>)}
-        <button className="btn-prim kf-beleg-send" disabled={sendeKnopfGesperrt({ busy, gesendet, fotos, betrag })}
+        <button className="btn-prim kf-beleg-send" disabled={sendeKnopfGesperrt({ busy, gesendet, fotos, betrag }) || vorbereitung > 0}
           title={!fotos.length ? tt("Zuerst den Beleg anhängen") : !String(betrag).trim() ? tt("Zuerst den Betrag eintragen") : undefined} onClick={senden}>
-          {busy ? tt("Wird gesendet …") : tt("Beleg senden")}
+          {busy ? tt("Wird gesendet …") : vorbereitung ? tt(VORBEREITUNG_TEXT) : tt("Beleg senden")}
         </button>
       </div>
       {/* Bloc 16 : les champs lus, ticket par ticket — l'incertain se dit
@@ -274,6 +294,9 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
   const [ungelesen, setUngelesen] = useState([]);
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [vorbereitung, setVorbereitung] = useState(0);   // HOTFIX TANKBELEG 07.12 (H1) : sélections encore en préparation
+  const fotosJetzt = useRef(fotos); useEffect(() => { fotosJetzt.current = fotos; }, [fotos]);
+  const lauf = useRef(null); if (lauf.current == null) lauf.current = auswahlLauf();
   const ref = useRef();
   // BUGS-947 S148-3 / S148-7 : le numero de la derniere lecture OCR lancee.
   const ocrLauf = useRef(0);
@@ -317,30 +340,36 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
     const files = [...(ev.target.files || [])];
     ev.target.value = "";
     if (!files.length) return;
+    setVorbereitung((n) => n + 1);   // HOTFIX TANKBELEG 07.12 (H1/H2) : même geste que BelegUpload
+    const ticket = lauf.current.ticket();
     try {
-      const neue = [];
-      for (const f of files) neue.push(await prepFile(f, 1600));
-      const alle = [...fotos, ...neue];
+      const { neue, abgelehnt } = await dateienVorbereiten(files);
+      if (abgelehnt.length) toast && toast(ablehnungText(abgelehnt, tt), "err");
+      if (!neue.length || !lauf.current.gueltig(ticket)) return;   // formulaire déjà refermé : rien n'y retombe
+      setFotos((alt) => [...alt, ...neue]);
+      const alle = [...fotosJetzt.current, ...neue]; fotosJetzt.current = alle;   // la liste que l'OCR lit : celle d'APRÈS l'ajout, même si deux sélections se chevauchent
       // BUGS-947 S148-5 : d autres fichiers sont un autre envoi.
       dateiIdsRef.current = null;
-      setFotos(alle); lesen(alle);
-    } catch (err) { toast && toast(err.message, "err"); }
+      lesen(alle);
+    } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
   };
 
   const zuruecksetzen = () => {
+    lauf.current.neuerEntwurf();
     dateiIdsRef.current = null;
     setOffen(false); setFotos([]); setBetrag("");
     setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(false);
   };
 
   const senden = async () => {
+    if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // HOTFIX TANKBELEG 07.12 (H1)
     if (!fotos.length) { toast && toast(tt("Beleg oder PDF hinzufügen"), "warn"); return; }
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
     setBusy(true);
     try {
       const ids = dateiIds(fotos.length);
-      for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
+      await belegDateienAblegen(ids, fotos, toast);   // HOTFIX TANKBELEG 07.12 (H4)
       const r = await onErgaenzen({
         transaktionId: anfrage.transaktion.id,
         dateiId: ids[0], dateiIds: ids.slice(1), clientRequestId: "ks-ergaenzen:" + ids.join("+"), // 27.10.2026 (défaut 2) : la clef d'envoi suit les ids gardés d'un essai à l'autre
@@ -390,11 +419,11 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
             manque, et le nomme DEUX FOIS (infobulle et ligne visible). Deux
             manques possibles, deux phrases : l'homme ne doit pas deviner
             lequel des deux champs le retient. */}
-        <button className="btn-prim kf-beleg-send" disabled={busy || !fotos.length || !String(betrag).trim()}
+        <button className="btn-prim kf-beleg-send" disabled={belegSendenGesperrt({ busy, fotos, betrag, vorbereitung })}
           title={!fotos.length ? tt("Zuerst den Beleg anhängen")
             : (!String(betrag).trim() ? tt("Zuerst den Betrag eintragen") : "")}
           onClick={senden}>
-          {busy ? tt("Wird nachgereicht …") : tt("Nachreichen")}
+          {busy ? tt("Wird nachgereicht …") : vorbereitung ? tt(VORBEREITUNG_TEXT) : tt("Nachreichen")}
         </button>
         <button className="linkbtn" disabled={busy} onClick={zuruecksetzen}>{tt("Abbrechen")}</button>
       </div>
@@ -409,7 +438,7 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
 //  Verlauf restent lus ; déposer ou compléter un justificatif au nom du
 //  salarié — de l'argent — ne se monte pas dans la vue empruntée.
 export default function MeineAnfragen({ me, toast, nurLesen = false }) {
-  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
+  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, belegTeilHinzufuegen, chatSenden } = useKraftstoff(me);   // M9 (01.12) kraftstoff-mehrere-belege (hier : belegTeilHinzufuegen)
   //  23.10.2026 · Wortlaut de Proprietaire — le Beleg que l homme a envoye, il doit
   //  pouvoir le REVOIR. Son propre justificatif de carburant lui revenait en
   //  telechargement muet.
@@ -417,7 +446,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
   const [verlaufOffen, setVerlaufOffen] = useState(false);
 
   return (
-    <div className="kf-liste">
+    <div className="kf-liste" {...kfDesignAttr()}>
       {/* ---- Mon saldo (dérivé des bewegungen, §2.3) ---- */}
       <div className={"kf-saldo" + (saldo < 0 ? " neg" : "")}>
         <div className="kf-saldo-l">
@@ -492,7 +521,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                   CLASSE (st.farbe) ne distingue pas tous les statuts entre
                   eux ; `data-status` porte la clé de `statusInfo`, jamais le
                   mot traduit — aucun changement visuel. */}
-              <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span>
+              <span className={"kf-chip " + st.farbe} data-status={st.key} style={st.farbe === "blau" ? blauDunkel() : undefined}>{tt(st.label)}</span>
               {a.offlineWartend && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.wartet-auf-netz">⏳ {tt(WARTET_AUF_NETZ)}</span>}
               {fehlt && <span className="kf-chip rot">🧾 {tt("Tankbeleg fehlt")}</span>}
               <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
@@ -505,7 +534,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
               {routenPunkte(a).map((p, i) => (
                 <div key={i} className={"kf-pt " + p.art}>
                   <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
-                  <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+                  <span>{p.adresse}{p.grund ? (kfDesignAn() ? <em>{p.grund}</em> : <em> — {p.grund}</em>) : null}</span>
                 </div>
               ))}
             </div>
@@ -520,8 +549,10 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
             </div>
             {tagAbsageAn() && fahrtenAbgesagtDer(a).length > 0 && <div className="kf-abl" data-testid="kf-tag-absage">✕ {tt("Abgesagt")}: {absageText(fahrtenAbgesagtDer(a))}</div>}{a.status === "abgelehnt" && a.ablehnungsgrund &&
               <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
+            <AblehnungHinweis beleg={a.beleg} />{/* M3 28.11 : « abgelehnt: <Grund> — Kommentar » (rien sans refus, kraftstoff:beleg_ablehnen) */}<OffenOhneBeleg anfrage={a} />{/* M3 28.11 : « Noch ohne Tankbeleg: … » (AUS : rien) */}
             {tuer && !nurLesen && <BelegUpload anfrage={a} faellig={fehlt} onEinreichen={belegEinreichen} toast={toast} />}
             {fehlt && nurLesen && <div className="hint">🧾 {tt("Beleg fehlt")} — {tt(MA_ANSICHT_SPERRWORT)}</div>}
+            {a.beleg && a.beleg.status !== "fehlt" && hatTeile(a.beleg) && <TeilbelegeMa anfrage={a} onTeilHinzufuegen={belegTeilHinzufuegen} toast={toast} nurLesen={nurLesen} oeffnen={ansicht.oeffnen} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : les tickets d'un Beleg à Teilbelegen ; sans Teile : rien, l'écran d'aujourd'hui) */}{/* M9 (02.12) css-feinschliff P4 : les Teilbelege AVANT le fil (hier : après le chat) — déplacement seul */}
             {/* Le fil du Tankbeleg — il n'existait que chez le gestionnaire.
                 Il s'ouvre tout seul quand il y a un message non lu de sa part. */}
             {a.transaktion && (
@@ -530,7 +561,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                 titel={tt("Nachrichten zum Tankbeleg")}
                 offenStandard={(chats || []).some((c) => c.transaktionId === a.transaktion.id && c.von !== "ma")} />
             )}
-            {a.beleg && a.beleg.status !== "fehlt" && (
+            {a.beleg && a.beleg.status !== "fehlt" && !hatTeile(a.beleg) && (
               <div className="kf-belegok">
                 🧾 {tt("Beleg")}: <b>{euro(a.beleg.belegBetrag)}</b>
                 {/* Bloc 16 : « consulter les pièces jointes après l'envoi » —
@@ -562,8 +593,8 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                   </div>))}
                 {/* n°249 : la porte du ticket retrouvé plus tard — ouverte tant
                      que le gestionnaire n'a pas tranché, fermée ensuite. */}
-                {a.beleg.status === "eingereicht" && !nurLesen &&
-                  <BelegNachreichen anfrage={a} onErgaenzen={belegErgaenzen} toast={toast} />}
+                {(a.beleg.status === "eingereicht" || (belegTeilannahmeAn() && teilOffen(a.beleg))) && !nurLesen &&
+                  <BelegNachreichen anfrage={a} onErgaenzen={belegErgaenzen} toast={toast} />}{/* M3 28.11 : + le reste ouvert d'une Teilannahme (AUS : comme avant) */}
               </div>
             )}
           </div>
@@ -576,4 +607,15 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </div>
   );
+}
+import { TeilbelegeMa } from "./Teilbelege.jsx"; import { hatTeile } from "../mehrereBelege.js"; import { kfDesignAn, kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css"; /* HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut) */   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé kraftstoff:mehrere_belege_1201, AUS)
+
+//  M9 (02.12) css-feinschliff P4 — LA PASTILLE BLEUE EN THÈME SOMBRE. `.kf-chip.blau` prend --st-info-fl, qui vaut #16212E en
+//  sombre (styles.js, non modifiable ici) : posée sur la carte #151B24, la pastille n'a plus de fond visible (un trou plus sombre
+//  que la carte). Ici, en ligne et en sombre SEULEMENT : light-dark() garde EXACTEMENT --st-info-fl en clair et prend en sombre
+//  18 % de --st-info dans --flaeche (variables existantes). Sans light-dark() (navigateur ancien) ni CSS (rendu serveur) : aucun
+//  style, la règle d'hier. Même cure que kvFarbe (legacy/App.jsx). Banc : css-feinschliff-1202-chromium.test.js.
+const BLAU_DUNKEL = Object.freeze({ background: "light-dark(var(--st-info-fl), color-mix(in srgb, var(--st-info) 18%, var(--flaeche)))" });
+function blauDunkel() {
+  return typeof CSS !== "undefined" && CSS && CSS.supports && CSS.supports("color", "light-dark(#000,#fff)") ? BLAU_DUNKEL : undefined;
 }

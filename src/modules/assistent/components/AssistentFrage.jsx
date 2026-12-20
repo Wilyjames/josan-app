@@ -25,19 +25,19 @@
 //  où la question part. La mémoire (historique, favoris) et l'accord de la
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
-import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
+import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js"; import { useWissenQuellen } from "../wissen/useWissenQuellen.js"; import { wissenAn } from "../../../lib/assistent/wissen/vertrag.js";   // JOSAN VOLL (Z1, 13.12.2026)
 import { relaisStellen } from "../../smart/relaisRepository.js"; import KiSchalter from "../../smart/components/KiSchalter.jsx";   // SMART CH4 (12.11) ; KiSchalter : SMART bouton « Assistent KI » (train 37, même ligne : ce fichier est cité par numéro, liens ⑦) — smart.ki_knopf + sonder.josan_ki ; AUS : rien
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { platzhalterFrageId } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
 import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
-import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
+import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { gesteVoll, mitVollTueren, szenarioNachrechnen } from "../vollHandelnTueren.js"; import { mitAuftragGesten, vollBefehl, auftragVorWissen } from "../../../lib/assistent/wissen/vollHandeln.js"; /* Z1 josan:voll_handeln_1213 (AUS : chaque appel rend son entrée) */ import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
 import { heuteLage } from "../../../lib/assistent/heute.js"; import { lesartSatz, korrigierteFrage, zeigtRueckmeldung, relaisErgebnis } from "../fadenRegeln.js";   // audit 11.11.2026
 import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
 } from "../../../lib/assistent/dauerauftraege.js";
-import AuftragKarte from "./AuftragKarte.jsx";
+import AuftragKarte from "./AuftragKarte.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 : icônes au trait au lieu de 🔊 🎤 ■ */
 import { frageLesbarEinsetzen } from "../frageLesbarStil.js"; import { bueroAuftraegeAn, BUERO_ZUSATZ } from "../../../lib/assistent/auftragKatalog.js"; import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen, antragArtenAn, entwurfNachLauf } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
 import HeuteReiter from "./HeuteReiter.jsx";
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
@@ -66,7 +66,7 @@ import {
 import AuftraegeListe from "./AuftraegeListe.jsx";
 import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx";
 import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11) : un seul stockage pour la coque et l'assistant
-import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js";
+import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatVerfuegbar, dikatErlaubt, dikatErlauben, diktieren,
@@ -177,7 +177,7 @@ const FELD_WORT = Object.freeze({
 function VerstandenLeiste({ eintrag, onKorrektur }) {
   const [offen, setOffen] = useState(null);
   const [wert, setWert] = useState("");
-  const liste = (eintrag && eintrag.e && Array.isArray(eintrag.e.verstanden)) ? eintrag.e.verstanden : [];
+  const liste = (eintrag && eintrag.e && Array.isArray(eintrag.e.verstanden)) ? eintrag.e.verstanden.filter((x) => !(eintrag.e.antwort && eintrag.e.antwort.art === "wissen" && ["verb", "objekt", "bedingung"].includes(x.feld))) : [];   // JOSAN VOLL (Z1, 13.12.2026) : une réponse de domaine ne montre pas « Gemeint: wo » ni « Thema: ln » (le domaine ne les lit pas) ; la date, la personne, le lieu restent
   if (!liste.length) return null;
 
   const korrigieren = (fall) => {
@@ -251,7 +251,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
           <button type="button" className={"ja-ic" + (spricht ? " ja-ic-an" : "")} data-anker="assistent.vorlesen"
             aria-pressed={spricht} title={tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen")}
             aria-label={tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen")} onClick={onLesen}>
-            <span aria-hidden="true">{spricht ? "■" : "🔊"}</span>
+            <span aria-hidden="true"><LinienIcon name={spricht ? "stopp" : "lautsprecher"} size={18} /></span>
           </button>
         ) : null}
       </header>
@@ -377,9 +377,9 @@ export default function AssistentFrage({
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
   // injectée (`jetzt`, pour le banc) y entre : « heute » et « morgen » se
   // résolvent alors à cette heure-là, et non à celle de la machine.
-  const weltJetzt = () => {
-    const w = typeof welt === "function" ? welt() : welt;
-    return jetzt && w && !w.jetzt ? { ...w, jetzt } : w;
+  const wissenQ = useWissenQuellen(kontext); const weltJetzt = () => {   // JOSAN VOLL (Z1, 13.12.2026, josan:wissen_voll_1213) : AUS → {} sans appel, le monde d'hier
+    const w0 = typeof welt === "function" ? welt() : welt; const w = jetzt && w0 && !w0.jetzt ? { ...w0, jetzt } : w0; if (!wissenAn()) return w; const file = typeof fileWelt === "function" ? fileWelt() : fileWelt;
+    return { ...(w || {}), file: file || (w && w.file) || null, ...(maWochen && !(w && w.maWochen) ? { maWochen } : {}), wissen: { ...((w && w.wissen) || {}), ...wissenQ } };   // JOSAN VOLL : + le monde de la file et ce que l'hôte a lu pour Josan
   };
   // 01.10.2026 · Wortlaut 324 et 331 (concept version 4, section 5 ①) — IL PARLE
   // LE PREMIER. À l'ouverture de son écran, l'assistant a déjà lu ce qui
@@ -443,12 +443,12 @@ export default function AssistentFrage({
   const kannLesen = vorlesenVerfuegbar() === true;
   const kannDiktieren = dikatVerfuegbar() === true;
 
-  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null } = {}) => {
+  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null, befehlStatt = null } = {}) => {   // Z1 josan:voll_handeln_1213 : `befehlStatt` = le befehl d'un geste de Josan voll, posé tel quel (attend « Ja »)
     const q = String(frage == null ? text : frage).trim();
     if (!q) return; if (!ersetzt && diktat.current && diktat.current.verwerfen) diktat.current.verwerfen();   // audit 11.11 : une question partie à la main ne repart pas une 2e fois par la dictée encore ouverte
     const w0 = weltJetzt();
     // SMART-JA09 — « meine nächste Schicht » et « was kommt » : lus dans le plan de l'hôte, pour cette personne seulement.
-    const maArt = maModus && !ersetzt ? maFrageArt(q) : null;
+    const maArt = maModus && !ersetzt && !befehlStatt ? maFrageArt(q) : null;
     if (maArt) {
       zaehler.current += 1;
       const fM = maAntwort(maArt, { wochen: maWochen, person: kontext.person, jetzt: jetzt || new Date(), sprache });
@@ -457,18 +457,18 @@ export default function AssistentFrage({
       return;
     }
     // G5 (12.11) — « Was kommt diese Woche? » pour un profil de bureau : les Fristen de SA file (Kompass), sous josan.dimensionen.
-    if (!maArt && !ersetzt && kontext && kontext.drole && dimensionenAn() && wasKommtFrage(q)) {
+    if (!maArt && !ersetzt && !befehlStatt && kontext && kontext.drole && dimensionenAn() && wasKommtFrage(q)) {
       zaehler.current += 1;
       const fV = wasKommtAntwort({ profil: kontext.drole, welt: fileWeltJetzt() || null, aufschuebe, jetzt: jetzt || new Date(), sprache });
       const eintragV = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fV, zeit: (jetzt || new Date()).toISOString() };
       setErgebnis(null); setFaden((alt) => (gross ? [...alt, eintragV] : [eintragV])); setText(""); setReiter("gespraech"); merken(q, fV, eintragV.zeit);
       return;
     }
-    const e = frageStellen(q, kontext, w0);
+    const e = befehlStatt ? { erkannt: true, frage: null, verstanden: [] } : mitAuftragGesten(frageStellen(q, kontext, w0), { kontext, welt: w0 });   // Z1 josan:voll_handeln_1213 : les Aufträge proposés par la réponse de domaine (AUS : `e` lui-même)
     // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
     // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
     // l'ordre attend son oui dans le fil, avec son aperçu.
-    const befehl = auftragAusSatz(q, { erkannt: !!e.erkannt, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString(), ...(antragArtenAn() ? { zusatz: ["antrag"] } : {}), ...(bueroAuftraegeAn() ? { zusatz: [...(antragArtenAn() ? ["antrag"] : []), BUERO_ZUSATZ] } : {}) });   // G3 : Krank et Material derrière josan.antrag_arten
+    const befehl = befehlStatt || vollBefehl(auftragAusSatz(q, { erkannt: !!e.erkannt && !auftragVorWissen(e, q), tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString(), ...(antragArtenAn() ? { zusatz: ["antrag"] } : {}), ...(bueroAuftraegeAn() ? { zusatz: [...(antragArtenAn() ? ["antrag"] : []), BUERO_ZUSATZ] } : {}) }), { welt: w0 });   // Z1 josan:voll_handeln_1213 : l'échelle d'autonomie de la ligne du catalogue (AUS : le befehl lui-même) ; G3 : Krank et Material derrière josan.antrag_arten
     if (befehl) {
       zaehler.current += 1;
       const eintragB = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
@@ -504,7 +504,7 @@ export default function AssistentFrage({
     //  Audit 11.11 : la réponse en retard de l'IA (`ersetzt`) remplace son attente et ne touche à rien d'autre —
     //  ni au champ où la personne tape déjà la suite, ni à l'onglet qu'elle a ouvert, ni à la lecture en cours.
     if (!ersetzt) { setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); }
-    merken(q, fH || f, eintrag.zeit);   // audit 11.11 : le Verlauf garde la réponse MONTRÉE (la citation du manuel, pas le refus qu'elle remplace)
+    merken(q, fH || f, eintrag.zeit); szenarioNachrechnen(e).then((e2) => { if (e2) fadenSetzen(eintrag.id, { e: e2, f: formulieren(e2, sprache) }); }, () => {});   /* Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> » — la lecture du simulateur commun (AUS : null, aucun appel) */ // audit 11.11 : le Verlauf garde la réponse MONTRÉE (la citation du manuel, pas le refus qu'elle remplace)
   };
   const merken = (q, f, zeit) => { const neu = verlaufMerken(sp, verlaufEintrag({ text: q, sprache, art: f.art, saetze: f.saetze, zeit })); if (neu && gross) setVerlauf(neu); };
 
@@ -525,7 +525,7 @@ export default function AssistentFrage({
     if (x.befehl.blockiert) return;   // SMART JA5 : un contrôle refuse — rien ne part
     setLaeuft(true);
     try {
-      const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text });
+      const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitVollTueren(tueren), speicher: sp, frage: x.text });   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
       fadenSetzen(x.id, { lauf, stand: "lauf" });
       if (x.entwurfId) entwurfNachLauf(sp, x.entwurfId, lauf);   // AUDIT2-1113 A2-outils-04 : la ligne prend l'état réel du lauf (SMART JA5 : le oui solde la ligne « wartet auf Ja »)
       if (gross) setAuftraege(auftraegeLesen(sp));
@@ -537,7 +537,7 @@ export default function AssistentFrage({
     if (laeuft || !x || !x.lauf) return;
     setLaeuft(true);
     try {
-      const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren, akteur: akteurJetzt() });
+      const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren: mitVollTueren(tueren), akteur: akteurJetzt() });   // Z1 josan:voll_handeln_1213
       fadenSetzen(x.id, { zurueck, stand: "zurueck" });
     } finally { setLaeuft(false); }
   };
@@ -640,7 +640,7 @@ export default function AssistentFrage({
     } finally { setLaeuft(false); }
   };
 
-  const ausfuehren = async (eintrag, g) => {
+  const ausfuehren = async (eintrag, g) => { if (g && g.art === "auftrag") { if (laeuft) return; const r = gesteVoll(g, { tueren, kontext, welt: weltJetzt() }); if (r.refus) setErgebnis({ ok: false, art: "auftrag", refus: r.refus }); else stellen(r.satz, { befehlStatt: r.befehl }); return; }   // Z1 josan:voll_handeln_1213 : un geste « auftrag » ne fait RIEN — il pose l'Auftrag dans le fil, qui attend « Ja » (n'existe que sous la clé)
     if (laeuft) return;
     setLaeuft(true);
     try {
@@ -720,7 +720,7 @@ export default function AssistentFrage({
       {maModus ? <MaVers jetzt={jetzt} /> : null}{gross ? <KiSchalter drole={kontext && kontext.drole} /> : null}{/* train 37 : même ligne (liens ⑦, lignes citées par numéro) */}
 
       {gross ? (
-        <nav className="ja-reiter" data-anker="assistent.reiter">
+        <nav className="ja-reiter" data-anker="assistent.reiter">{reiterUmbruch()}
           {[["heute", "Heute"], ["gespraech", "Unterhaltung"], ["auftraege", "Aufträge"], ["favoriten", "Favoriten"], ["verlauf", "Verlauf"]].map(([id, label]) => (
             <button key={id} type="button" className={"ja-reit" + (reiter === id ? " ja-reit-an" : "")}
               data-anker={"assistent.reiter-" + id} aria-pressed={reiter === id} onClick={() => setReiter(id)}>
@@ -825,7 +825,7 @@ export default function AssistentFrage({
               {/* FEHLER 26 — sous la carte d'un ordre « Öffnen und zeigen », la
                   citation des manuels quand il y en a une (`x.f`). Un ordre
                   sans citation reste exactement ce qu'il était. */}
-              {x.befehl && !x.f ? null : <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
+              {x.befehl && !x.f ? null : <AntwortPremium Standard={Antwort} eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
                 spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren}
                 onKorrektur={(neu) => stellen(neu)}
                 relais={relaisFuer(x)} onRelais={relaisSenden}
@@ -927,7 +927,7 @@ export default function AssistentFrage({
           <button type="button" className={"ja-ic ja-ic-gross" + (hoert ? " ja-ic-an" : "")} data-anker="assistent.mikro"
             aria-pressed={hoert} title={tt(hoert ? "Aufnahme beenden" : "Frage einsprechen")}
             aria-label={tt(hoert ? "Aufnahme beenden" : "Frage einsprechen")} onClick={mikro}>
-            <span aria-hidden="true">{hoert ? "■" : "🎤"}</span>
+            <span aria-hidden="true"><LinienIcon name={hoert ? "stopp" : "mikro"} size={18} /></span>
           </button>
         ) : null}
         <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.fragen"

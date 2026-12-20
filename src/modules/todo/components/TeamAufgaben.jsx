@@ -9,7 +9,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
-import { useMeineTodos } from "../hooks.js";
+import { useMeineTodos } from "../hooks.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { abteilungsUebernahme } from "../teamAufgabe.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../teamAufgabenAnsicht.js";
 
@@ -28,7 +28,7 @@ export default function TeamAufgaben({ ich, toast, go = null, darfModul = false,
       const lesen = async () => (typeof t.frischeTodos === "function" ? t.frischeTodos() : t.alleTodos);
       await abteilungsUebernahme({ id, ich: { kontoId: wer.id, name: (ich && ich.name) || "", drole: wer.rolle }, lesen, speichern: t.todoSpeichern });
       if (toast) toast(tt("Übernommen"));
-    } catch (e) { if (toast) toast((e && e.message) || tt("Nicht gespeichert")); } finally { setLaeuft(false); }
+    } catch (e) { if (toast) toast((e && e.message) || tt("Nicht gespeichert"), "err"); } finally { setLaeuft(false); }
   };
   return (
     <section className="dt-anforderungen dt-aufgaben" aria-label={tt("Aufgaben")} data-anker="team.aufgaben">
@@ -40,7 +40,8 @@ export default function TeamAufgaben({ ich, toast, go = null, darfModul = false,
           {tt(f.label)}{ansicht.zaehler[f.k] ? " · " + ansicht.zaehler[f.k] : ""}</button>)}
       </div>
       {t.laedt && <p className="dt-keine" aria-busy="true">{tt("Wird geladen …")}</p>}
-      {!t.laedt && !ansicht.zeilen.length && <p className="dt-keine" data-anker="team.aufgaben.leer">{tt("Keine Aufgabe.")}</p>}
+      {!t.laedt && t.leseFehler && <LeseFehlerHinweis fehler onErneut={t.refresh} className="dt-keine" text={tt("Aufgaben nicht gelesen — die Liste ist also nicht unbedingt leer.")} />}{/* M3 audit-fix 08.12 (11) */}
+      {!t.laedt && !t.leseFehler && !ansicht.zeilen.length && <p className="dt-keine" data-anker="team.aufgaben.leer">{tt("Keine Aufgabe.")}</p>}
       <ul className="dt-anf-liste">{ansicht.zeilen.map((z) => (
         <li key={z.id} className={"dt-anf" + (z.ueberfaellig ? " u" : "")} data-anker={"team.aufgabe." + z.id}>
           <div className="dt-anf-kopf" role="group" aria-label={z.titel}>

@@ -151,13 +151,15 @@ export const REFONTE_SIDE_CSS = `
       une ligne de la liste ; police 14 → 15 px quand la hauteur le permet ;
    ② quand 44 px par entrée ne tiennent pas, la liste DÉFILE comme en prod (on ne comprime pas) ; sous 820 px de haut le
       logo, la recherche, les espacements et le pied se resserrent pour en montrer le plus possible ;
+   ④ HOTFIX-NAV-4 (03.12, ordre de Proprietaire « les menus sont trop espacés ») : lignes FIXES de 44 px (le minimum
+      qu’elle a fixé le 11.11), sans écart entre elles : 60 px → 44 px par entrée ; la place restante reste sous la liste.
    ③ au doigt (pointer:coarse : iPad paysage 1024 / 1180) chaque cible de la barre garde 44 px. -- */
 @media (min-width:1021px){
- .side.no-print:not([data-mvs-grp]) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(2px,0.6vh,8px)}
+ .side.no-print:not([data-mvs-grp]) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:flex-start;gap:0}
  .side.no-print:not([data-mvs-grp]) .side-nav.side-nav:has(>:nth-child(15)){gap:0}
  .side.no-print:not([data-mvs-grp]) .side-nav>.side-grp:not(.nav-fav),.side.no-print:not([data-mvs-grp]) .side-nav>.side-grp:not(.nav-fav)>.side-grp-items{display:contents}
  .side.no-print:not([data-mvs-grp]) .side-nav>.side-ordnung{flex-shrink:0}
- .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{flex:0 1 auto;height:clamp(44px,6.2vh,52px);min-height:44px;max-height:52px;margin:0;font-size:14px}
+ .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{flex:0 1 auto;height:44px;min-height:44px;max-height:44px;margin:0;font-size:14px}
 }
 @media (min-width:1021px) and (min-height:860px){
  .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{font-size:14.5px}

@@ -6,16 +6,16 @@
 // lu à l'évaluation du module). App.jsx importe cet écran à la l.14839 et réexporte ce qu'il faut à la l.14840.
 // ============================================================
 import React from "react";
-import { C } from "../../styles.js";
+import { C } from "../../styles.js"; import { klartextBreit } from "../../lib/klartextBreit.js";   /* M3 11.12 : B07 message brut → texte clair (fehler:klartext_breit), même ligne pour ne pas décaler le fichier */
 import { QUALIS_UNGELESEN_TEXT, qualisMitDatei } from "../../lib/qualisStand.js";
 import { dateiEntfernen, getFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js";
 import { istAdmin } from "../../lib/roles.js";
 import { lnFreigabeDateien } from "../ln/speicherFreigabe.js";
-import { alleUploadsFreigeben } from "./speicherAlle.js";
+import { alleUploadsFreigeben, lnWocheFreigeben } from "./speicherAlle.js";
 import { sGet } from "../../lib/storage.js";
 import { tt } from "../../i18n.js";
-import { wirdVomCacheGeleert } from "../../lib/geraete-schluessel.js";
+import { wirdVomCacheGeleert } from "../../lib/geraete-schluessel.js"; import { SpeicherZwillingPanel } from "../zwillingRegler/verhalten/GedaechtnisZwilling.jsx";
 import { Empty, Kpi, Sec, kvFarbe } from "../../legacy/App.jsx";
 const {useState}=React;
 export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qualis,toast,drole}){
@@ -58,6 +58,7 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
         const b=Math.round(f.data.length*0.75);m[fid]=b;tot+=b;n++;
         if(!bekannt.has(fid)){sonstige++;sonstigeB+=b;}}
       m.__tot=tot;m.__n=n;m.__sonstige=sonstige;m.__sonstigeB=sonstigeB;setSizes(m);}
+    catch(e){toast(tt("Nicht gelesen")+": "+klartextBreit((e&&e.message)||String(e)),"err");}   /* AUDIT-FIX modB 08.12 (B07) : une lecture qui tombe se dit (avant : rejet muet) */
     finally{setBusy(false);}};
   const fmtB=(b)=>b>1048576?String((b/1048576).toFixed(1)).replace(".",",")+" MB":Math.round(b/1024)+" KB";
   const freigebenWoche=async(tag)=>{const list=wochenLN[tag]||[];
@@ -69,9 +70,9 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
     if(!await frage({titel:tt("LN-Dateien endgültig löschen?"),
       text:`${list.length} ${tt("Datei(en) der Woche")} ${tag}`,
       details:tt("Status & Namen bleiben erhalten."),wort:tt("LÖSCHEN")}))return;
-    const ns={};let fehler=null;
-    try{for(const id of lnFreigabeDateien(lnState,list.map(x=>x.k)).entfernen)await dateiEntfernen(id);   /* doku-d123 D-1 : un binaire partagé (perf-0311) par un autre LN reste */
-      for(const x of list)ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}catch(e){fehler=e;}
+    const ns={};const ts=new Date().toISOString();
+    const {lnFrei,fehler}=await lnWocheFreigeben({garde:lnFreigabeDateien(lnState,list.map(x=>x.k)),list,entfernen:dateiEntfernen});   /* doku-d123 D-1 : un binaire partagé (perf-0311) par un autre LN reste — AUDIT-FIX modB 08.12 (B06) : seul ce qui est VRAIMENT parti est marqué */
+    for(const x of list)if(lnFrei.includes(x.k))ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:ts};
     setLnState(p=>({...(p||{}),...ns}));if(fehler)toast(tt("Nicht gespeichert")+": "+((fehler&&fehler.message)||String(fehler)),"err");else toast(`Woche ${tag}: Speicher freigegeben`);};
   const freigebenAU=async()=>{if(!auAlt.length)return;
     if(!await frage({titel:tt("AU-Dateien endgültig löschen?"),text:`${auAlt.length} ${tt("Datei(en)")}`,
@@ -112,9 +113,9 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
     // promet que de vider un cache. Un cache est une copie de ce qui existe
     // ailleurs ; ces réglages là n'existent nulle part ailleurs. La règle, et
     // la raison, vivent dans `lib/geraete-schluessel.js`, où un banc les lit.
-    try{Object.keys(localStorage).forEach(k=>{if(wirdVomCacheGeleert(k))localStorage.removeItem(k);});}catch{}
-    location.reload();};
-  return(<div className="rf-verwaltung-speicher" data-anker="speicher">
+    let nicht=0;try{Object.keys(localStorage).forEach(k=>{if(!wirdVomCacheGeleert(k))return;try{localStorage.removeItem(k);}catch{nicht++;}});}catch{nicht=-1;}   /* N4 (13.12, app-B BAS) : un échec se DIT — on ne recharge pas en annonçant « vidé » */
+    if(nicht!==0){toast(nicht>0?`${nicht} ${tt(nicht===1?"Eintrag konnte nicht gelöscht werden — die Seite wurde nicht neu geladen.":"Einträge konnten nicht gelöscht werden — die Seite wurde nicht neu geladen.")}`:tt("Der App-Cache ist nicht zugänglich — nichts gelöscht, die Seite wurde nicht neu geladen."),"err");return;}location.reload();};
+  return(<div className="rf-verwaltung-speicher" data-anker="speicher"><SpeicherZwillingPanel lnState={lnState}/>
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."
       actions={<button className="linkbtn rf-verwaltung-speicher-messen" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>
       {sizes&&<div className="kpis rf-verwaltung-speicher-kpis"><Kpi l="Belegt (Dateien gesamt)" v={fmtB(sizes.__tot||0)} c={C.prim}/>

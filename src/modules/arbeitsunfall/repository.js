@@ -76,6 +76,8 @@ export const arbeitsunfallRepository = Object.freeze({
   krankVerknuepfen: (id, antragId) => rpc("arbeitsunfall_krank_verknuepfen", { p_id: id, p_antrag: antragId }),
   /** Verwaltung, Lohn (lesen.verbandbuch) : le registre. */
   verbandbuch: () => rpc("verbandbuch_lesen", {}).then((l) => (Array.isArray(l) ? l : [])),
+  /** Audit L6 (30.11) · C26 : bearbeitet, BG-Unfallanzeige erstattet (Datum) / nicht nötig (lesen.verbandbuch, arbeitsunfall:bearbeitung_1130). */
+  bearbeiten: (id, bg = null, bgAm = null) => rpc("verbandbuch_bearbeiten", { p_id: id, p_bg: bg, p_bg_am: bgAm }),
 });
 
 // Le retour du réseau rejoue la file du compte connecté (le module est chargé avec l'app MA : MaC2EinreichenBlatt, MaC2Antrag).

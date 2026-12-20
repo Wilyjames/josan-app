@@ -107,7 +107,7 @@ describe("K1-LOHN-AZK-CSS · Foto 5 — Urlaubsentgelt / Automatischer Lohn", ()
 describe("K1-LOHN-AZK-CSS · zeilenneutral", () => {
   it("styles.js 21440, App.jsx 22520, roles.js 1901 Zeilen", () => {
     const n = (rel) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8").split("\n").length - 1;
-    expect(n("../../../styles.js")).toBe(21440);
+    expect(n("../../../styles.js")).toBe(21441);   // rouges-1202 : 21 440 + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
     expect(n("../../../legacy/App.jsx")).toBe(22520);
     expect(n("../../../lib/roles.js")).toBe(1901);
   });

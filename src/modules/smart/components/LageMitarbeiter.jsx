@@ -38,7 +38,7 @@ import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
 import { vorname, grussFuer } from "../../../lib/assistent/lesart.js";
 import { startDatum, startNaechste, startStand, startKw } from "../../../lib/smart/startseite.js";
 import { maCountdown, maWoche } from "../../../lib/smart/startTag.js";
-import StartIcon from "./StartIcon.jsx";
+import StartIcon from "./StartIcon.jsx"; import { lesbarAn, maLageGelesen } from "../../../lib/lesbarErledigt1215.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
 // 07.11.2026 · LAUF 4 · fenêtre MA (maquette v22) : héros du jour + check-in, liste groupée, semaine Mo–So,
 // « Neu in Team », « Alles zur Schicht ». Sans `heuteQuellen` (bancs, Dispo), l'écran d'avant reste tel quel.
@@ -48,7 +48,7 @@ import { HeuteWoche, AllesZurSchicht } from "../../maHeute/components/HeuteKarte
 import HeuteFreiQuellen from "../../maHeute/components/HeuteFreiQuellen.jsx";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, ohneHomonymSchichten } from "../../maHeute/logic.js";
 import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
-import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx";
+import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx"; import MeinZwillingPlatz from "../../maHeute/components/MeinZwillingPlatz.jsx";   // K2 05.12 : Mein digitaler Zwilling au repli « ma.heute=alt » (zwilling:mein_zwilling_ma_1205 ; AUS : null), posé sur une ligne existante
 
 const MAX_PUNKTE = 3;
 
@@ -161,12 +161,12 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   // Les sources de la liste à faire, données telles quelles à la liste ET à « Heute frei » (un seul calcul : useHeuteAufgaben).
   const quellen = q ? { basis: tun, me: q.me, name, verf: q.verf, psaq: q.psaq, anwesen: q.anwesen, heute, mappe: q.mappe, istSakra: q.istSakra,
     jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge,
-    nurLesen: !!q.nurLesen, basisGelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) } : null;
+    nurLesen: !!q.nurLesen, basisGelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) && (!lesbarAn() || maLageGelesen(lage)) } : null;
   // 14.11.2026 · P104 (ORDRES-LOT-16 l.184, preuves-k4 ma-cablage-T2:48) : sans Schicht, Heute montrait DEUX
   // titres « Für dich » — celui de cette carte et celui de MaFuerDich (FuerDichPlatz, plus bas). « Für dich »
   // reste le seul titre de MaFuerDich ; la liste à faire garde le mot qu'elle porte déjà avec une Schicht.
   const tunTitel = q ? (s0 && vor ? "Vor deiner Schicht" : "Noch offen") : "Jetzt zu tun";
-  const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt) && hMonat && hMonat.nachweise && hMonat.nachweise.gelesen
+  const tunLeer = (!lesbarAn() || maLageGelesen(lage)) && zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt) && hMonat && hMonat.nachweise && hMonat.nachweise.gelesen
     ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." : "Deine Schichten sind bestätigt.";
   const naechsteInhalt = n ? (<>
     <span className="sx-eyebrow">
@@ -212,10 +212,10 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
             ? <button type="button" className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste" onClick={onPlan}>{naechsteInhalt}</button>
             : <div className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste">{naechsteInhalt}</div>}
           {q ? <HeuteAufgabenQuellen titel={tunTitel} leerText={tunLeer} {...quellen} />
-            : <AufgabenListe liste={tun} titel={tunTitel} leerText={tunLeer} />}
+            : <AufgabenListe liste={tun} titel={tunTitel} leerText={tunLeer} {...(lesbarAn() ? { gelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) && maLageGelesen(lage) } : {})} />}
         </div>
       ) : <p className="sx-leer" data-anker="start.ma.ohne-plan">{tt("Dein Plan wurde noch nicht geladen.")}</p>}
-      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}
+      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}{q ? <MeinZwillingPlatz nurLesen={q.nurLesen} /> : null}
       {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit, (q.me && q.me.id) || "")} onPlan={onPlan}
           onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
       {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && ohneHomonymSchichten(q.mappe.schichten, q.data, name, (q.me && q.me.id) || "")[0]

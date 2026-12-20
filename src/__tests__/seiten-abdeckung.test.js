@@ -56,7 +56,7 @@
 //  réécrit pas l'histoire.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { artefaktZiel, erzeugen } from "./_artefakt.js";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";

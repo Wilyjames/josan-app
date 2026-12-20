@@ -21,7 +21,7 @@ import { describe, it, expect, afterEach, afterAll, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-vi.useFakeTimers({ now: new Date("2026-11-11T04:00:00.000Z"), toFake: ["Date"] });   // mercredi 11.11, 05:00 à Berlin
+vi.useFakeTimers({ now: new Date(2026, 10, 11, 5, 0, 0), toFake: ["Date"] });   // mercredi 11.11, 05:00 à Berlin   // M9 (01.12) : heure murale locale, le monde est le même sous UTC et sous Berlin (hier : new Date("2026-11-11T04:00:00.000Z"), 04:00 sous UTC)
 afterAll(() => { vi.useRealTimers(); });
 
 const { weltFuerMa } = await import("../../modules/einsatzsteuerung/planSenden.js");
@@ -33,7 +33,7 @@ const { NACH_VERSAND_TEXT } = await import("../../modules/einsatzsteuerung/nachV
 
 const NAME = "Anna Muster";
 const TAG = "09.11-15.11.26";
-const MONTAG = "2026-11-08T23:00:00.000Z";
+const MONTAG = new Date(2026, 10, 9).toISOString();   // M9 (01.12) : minuit local du lundi 09.11, comme l'écrit le client de son fuseau ; sous UTC l'instant de Berlin tombait le dimanche 23:00 et décalait la semaine d'un jour (hier : "2026-11-08T23:00:00.000Z")
 const ENVOI = "2026-11-06T18:00:00.000Z";
 const HEUTE = "2026-11-11";
 const ws = { [wKey(TAG, NAME)]: ENVOI };

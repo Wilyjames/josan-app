@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../i18n.js";
 import { downloadDataUrl } from "../lib/files.js";
+import { dateiAusgeben, mobilGeraet } from "../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune
 import { dataUrlZuBlob } from "../lib/data-url.js";
 import PdfSeiten from "./PdfSeiten.jsx";
 // 02.11.2026 · HOTFIX : le PDF est peint par pdf.js (`PdfSeiten`), plus par
@@ -54,6 +55,10 @@ export default function DateiVorschau({ file, name, onClose }) {
 
   const neuerTab = () => {
     if (!objektUrl) return;
+    // MOBIL-B (30.11.2026) : au téléphone, une URL de Blob dans un onglet de la PWA iOS
+    // s'ouvre blanche (l'onglet n'a pas le Blob) — la fenêtre de partage à la place
+    // (« In Dateien sichern », Bücher, Drucken). Au bureau, l'onglet d'hier.
+    if (mobilGeraet()) { dateiAusgeben({ dataUrl: file.data, type: "application/pdf", name: titel }).catch(() => {}); return; }
     const w = window.open(objektUrl, "_blank");
     if (!w) downloadDataUrl(titel, file.data);
   };

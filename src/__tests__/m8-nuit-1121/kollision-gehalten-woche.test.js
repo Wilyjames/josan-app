@@ -42,6 +42,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { useBestaetigung } from "../../modules/bestaetigung/hooks.js";
 import { wKey, sKey } from "../../modules/bestaetigung/logic.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SCHALTER = "bestaetigung:kollision_gehalten_1121";
@@ -118,7 +119,7 @@ describe("lot n°97 · la semaine entière GARDÉE (vrai crochet useBestaetigung
       FILE.liste = []; FILE.eintrag = null; karte("an"); stellen();
       const r = await geste();
       expect([fall, r.fehler === tuer.fehler, r.danach, r.fehler.wocheGehalten === true]).toEqual([fall, true, ["offen", "offen"], false]);
-      expect([fall, wocheFehlerMeldung(r.fehler)]).toEqual([fall, [tuer.fehler.kollision ? PLAN_GEAENDERT : tuer.fehler.status === 403 ? FREMDE_SCHICHT : tuer.fehler.message, "err"]]);   // n°98 : les phrases au travailleur
+      expect([fall, wocheFehlerMeldung(r.fehler)]).toEqual([fall, [tuer.fehler.kollision ? PLAN_GEAENDERT : tuer.fehler.status === 403 ? FREMDE_SCHICHT : fehlerKlartext(tuer.fehler.message), "err"]]);   // n°98 : les phrases au travailleur · J2 13.12 (Z1 d) : l'erreur inconnue passe par fehlerKlartext (la phrase que le toast montrait déjà)
     }
   });
 });

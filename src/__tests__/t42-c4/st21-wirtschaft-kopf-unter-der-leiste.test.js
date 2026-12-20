@@ -94,7 +94,7 @@ describe("ST-21 · l'en-tête de Wirtschaft se pose sous la barre, il ne passe p
 
   it("④ styles.js n'est pas touché : .wis-kopf y garde son top:0 et le fichier ses 21440 lignes", () => {
     expect(STYLES, "la règle d'origine reste telle quelle").toContain(".wis-kopf{position:sticky;top:0;z-index:3;");
-    expect(STYLES.replace(/\n$/, "").split("\n").length, "aucune ligne ajoutée ni retirée").toBe(21440);
+    expect(STYLES.replace(/\n$/, "").split("\n").length, "aucune ligne ajoutée ni retirée").toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
   });
 
   it("⑤ TÉMOIN — la mesure : 57 px de recouvrement sans la ligne, 0 avec, et rien ne bouge ailleurs", () => {

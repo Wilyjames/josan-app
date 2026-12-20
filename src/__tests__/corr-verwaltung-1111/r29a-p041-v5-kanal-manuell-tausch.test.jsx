@@ -19,6 +19,8 @@ import { describe, it, expect } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import BestaetigungenTab from "../../modules/verwaltung/components/BestaetigungenTab.jsx";
+// La colonne « Tag » nomme le jour de Berlin de la Schicht, lu dans le fuseau de l'appareil. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const MA = [{ id: "ma-1", name: "Enno Sandmark" }];
 const WOCHE = { tag: "09.11-15.11.26", monday: "2026-11-08T23:00:00.000Z",

@@ -55,7 +55,7 @@
 //  Bank : src/__tests__/qcm/d11-plan-notizen-wochenwechsel.test.js
 // ============================================================
 import { zusatzNormalisieren, zusatzZusammenfassen } from "../woche.js";
-import { montagVonWeekTag, weekTagFor, isoDay, revDate } from "../dates.js";
+import { montagVonWeekTag, weekTagFor, isoDay, revDate, berlinTag } from "../dates.js";
 
 /** Der Schlüssel einer Tageszelle, so wie `weekToRows` ihn schreibt. */
 export const PLAN_SCHLUESSEL = /^plan:(.+):b(\d+):t([0-6])$/;
@@ -124,7 +124,7 @@ export function zelleLesen(row) {
   // Beifahrer (`v2kv.monday`, aus dem `rowsToWeek` die Woche wieder aufbaut).
   // Widerspricht der Beifahrer dem Schlüssel, liest sich die Woche anders, als
   // sie heisst — das gehört in den Befund, auch wenn es keine Notiz bewegt.
-  const monBeifahrer = v2kv ? montagVonDatum(isoDay(revDate(v2kv.monday))) : null;
+  const monBeifahrer = v2kv ? montagVonDatum(berlinTag(v2kv.monday)) : null;   // M10-B1 (04.12) : l'instant du lundi de Berlin, lu en Berlin (sous TZ=UTC isoDay le lisait au dimanche)
   const wocheDatum = monDatum ? weekTagFor(monDatum) : "";
   const tNeu = datum ? tagVonDatum(datum) : null;
   // OHNE DATUM KEIN URTEIL (dieselbe Regel wie D2 und O3): eine Zeile ohne

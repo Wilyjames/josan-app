@@ -32,7 +32,9 @@ describe("T-08 · la session Mitarbeiter désigne une fiche, pas un nom", () => 
     expect(sites.filter((s) => !/\b(maId|mitarbeiterId|id)\s*:/.test(s)), "points d'entrée sans id").toEqual([]);
   });
   it("la vue MA reçoit l'id de la session", () => {
-    expect(app).toMatch(/<MA \{\.\.\.shared\} name=\{session\.name\} kontoId=\{\(account&&account\.id\)\|\|null\} konto=\{account\|\|null\} maId=\{session\.maId\|\|null\}/);
+    // 10.12 : 00452f902d (konto-fix 1208 G2) — `name=` est le nom ACTUEL de la fiche désignée par session.maId (repli session.name) ; l'id passe toujours.
+    expect(app).toContain('<MA {...shared} name={(((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&session.maId&&x.id===session.maId)||{}).name||session.name/*');
+    expect(app).toMatch(/<MA \{\.\.\.shared\} name=\{[^\n]*?\|\|session\.name\/\*[^*]*\*\/\} kontoId=\{\(account&&account\.id\)\|\|null\} konto=\{account\|\|null\} maId=\{session\.maId\|\|null\}/);
     expect(app).toMatch(/function MA\(\{data:weltRoh,name,maId,/);
   });
   it("AN : l'homonyme b lit SA fiche", () => {

@@ -258,7 +258,7 @@ function Zeile({
           pastille, et les noms se lisent tels quels — un chantier ne se
           traduit pas. */}
       <div className="ef-e-kopf">
-        <span className="ef-ic" aria-hidden="true">{e.ic}</span>
+        <span className="ef-ic" aria-hidden="true">{({ blitz: "⚡", kette: "⛓", info: "ℹ" })[e.ic] || e.ic}</span>{/* Z1 N3 (13.12) : un fait du serveur porte le NOM de son pictogramme (zwillingZustand/zustand.js#faktAlsEintrag) — jamais « blitz » en clair */}
         <b className="ef-e-t">{tt(e.text)}</b>
         {e.anzahl > 1
           ? <span className="ef-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
@@ -324,7 +324,7 @@ function Zeile({
         <Paar dt="Frist"><Wert wert={e.frist ? tagText(e.frist) : ""} /></Paar>
         <Paar dt="Verantwortlich">
           <span className="ef-w">
-            {`${DROLE_IC[e.besitzer] || ""} ${tt(DROLE_LABEL[e.besitzer] || e.besitzer)}`.trim()}
+            {e.besitzer ? `${DROLE_IC[e.besitzer] || ""} ${tt(DROLE_LABEL[e.besitzer] || e.besitzer)}`.trim() : tt("noch niemand")}{/* Z1 N3 (13.12) : un fait du serveur n'a pas encore de Verantwortlich — jamais « null » */}
           </span>
         </Paar>
         <Paar dt="Nachweis">

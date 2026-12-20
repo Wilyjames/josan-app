@@ -26,3 +26,5 @@ update public.app_config set value = value || '{"planung:edit_monat_zu": "an"}':
 update public.app_config set value = value - 'planung:edit_monat_zu' where key = 'read_from';
 ```
 Der Client liest `read_from` alle fünf Minuten neu.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

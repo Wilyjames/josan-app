@@ -8,7 +8,7 @@
 //  Interrupteur « chat:tabellen_schutz » AUS = comportement d'avant. Tout est INVENTÉ.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { weltAufbauen, alsJwt, code, KONTEN as K, meine, schalter } from "./_welt.js";
+import { weltAufbauen, alsJwt, code, KONTEN as K, meine, vorOhne, schalter } from "./_welt.js";
 
 const M = ["20261111423210_s_komm_chat_tabellen_schutz.sql", "20261111423220_s_komm_ungelesen_paritaet.sql"];
 const W = {};
@@ -38,7 +38,7 @@ const text = async (db, id) => (await eins(db, "select text from public.nachrich
 
 beforeAll(async () => {
   expect(meine()).toEqual(expect.arrayContaining(M));
-  W.vor = await weltAufbauen({ ohne: meine() });
+  W.vor = await weltAufbauen({ ohne: vorOhne() });   // M9 (01.12) rouges-base-5 : + les migrations plus récentes qui touchent une fonction née dans la plage (hier : ohne: meine())
   W.nach = await weltAufbauen();
 }, 600000);
 afterAll(async () => { await W.vor?.close(); await W.nach?.close(); });

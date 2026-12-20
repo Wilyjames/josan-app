@@ -28,6 +28,8 @@ import process from "node:process";
 import { berlinTageDiff, berlinTag, isoDay, today0 } from "../dates.js";
 import { laufendeWocheFehlt, wocheNeuVerankern } from "../ladeplan.js";
 import { packWeek } from "../woche.js";
+// Les instants du banc sont posés à l'heure de la maison (heure LOCALE = Berlin) ; les tests qui changent de fuseau le rendent ensuite (TZ0). Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 /** Le lundi d'une semaine, écrit comme un INSTRUMENT l'écrit : en date seule.
  *  C'est la forme qui réveille les paires latentes. */

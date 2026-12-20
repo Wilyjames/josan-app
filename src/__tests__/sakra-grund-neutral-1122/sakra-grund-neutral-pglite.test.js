@@ -86,7 +86,7 @@ async function dispoLiest(name) {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [DATEI] });   // la fonction après n°81 (20261122080000), sans la greffe du motif neutre
+  db = await weltAufbauen({ ohne: [DATEI, "20261129960100_hf_b6bis_wkarte_maid_schluessel.sql"] });   // la fonction après n°81 (20261122080000), sans la greffe du motif neutre   // M9 B6bis (29.11) : sans 960100 non plus, qui repose la définition ENTIÈRE (motif neutre compris) (hier : DATEI seul, rien après ne redéfinissait la fonction)
   await setzen("app:stammdaten", STAMMDATEN);
   await setzen(`plan:week:${TAG}`, WOCHE_ROH);
   await setzen("plan:index", [TAG]);

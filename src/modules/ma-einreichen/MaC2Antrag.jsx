@@ -16,7 +16,9 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { antragVorlageNehmen, p57aAn } from "../../ma/profilHilfen.js";   // T44.9 P57 A ⑥ : le sonstiger Antrag s'ouvre rempli de son sujet (cle ma:profil_p57a, AUS)
 import { ARBEITSUNFALL_SCHALTER } from "../arbeitsunfall/logic.js"; import { krankDetail } from "./krankDatumDe.js";
 import { arbeitsunfallRepository } from "../arbeitsunfall/repository.js";
-import KrankUnfallFeld, { KRANK_UNFALL_WAEHLEN } from "../arbeitsunfall/components/KrankUnfallFeld.jsx";   // T01 (12.11) : la case « Arbeitsunfall », derrière read_from["ma:arbeitsunfall"]
+import KrankUnfallFeld, { KRANK_UNFALL_WAEHLEN } from "../arbeitsunfall/components/KrankUnfallFeld.jsx";
+import { meldungAngenommen, meldungFehler, auditFix1208An, OHNE_ANHANG_SENDEN } from "../ma/auditFix1208.js";   // ma-audit-fix-1208 : G1/G2 (sans clé), CONFORT 1 et 10 (clé ma:audit_fix_1208)
+import { useRueckTaste } from "../maB3/rueckTaste.js";   // T01 (12.11) : la case « Arbeitsunfall », derrière read_from["ma:arbeitsunfall"]
 
 
 const SICHT = { krank: C2Krank, gespraech: C2Gespraech, sonstige: C2Sonst, vorschuss: C2Vorschuss };
@@ -31,6 +33,10 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   const [textAnfang] = useState(() => (typ === "sonstige" && p57aAn() ? antragVorlageNehmen() : ""));
   const sendetRef = useRef(false);
   const [busy, setBusy] = useState(false);
+  // G2 : une pièce FACULTATIVE refusée (trop grande, illisible) ne bloque plus la demande — « Ohne Anhang senden » la renvoie sans elle.
+  const formRef = useRef(null); const [anhangFehlt, setAnhangFehlt] = useState(false);
+  // CONFORT 10 (clé) : le Retour du téléphone ferme la feuille, comme la feuille Einreichen (useRueckTaste) ; AUS : rien d'enregistré.
+  const [rueckAn] = useState(() => auditFix1208An()); const zuRueck = useRueckTaste(rueckAn, onClose || (() => {}));
   const [fehler, setFehler] = useState("");
   // Refus d'UN champ précis (charte premium, B 15:25Z) : le champ reçoit aria-invalid (anneau --st-gefahr, ma-c2-host.css) en plus du message #wferr ;
   // un refus global (envoi du fichier, serveur) garde #wferr seul. L'état s'efface dès qu'on retape le champ.
@@ -50,10 +56,11 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   }, [onClose]);
   if (!Sicht) return null;
 
-  const onAktion = ({ a }) => { if (a === "w-sheetx" || a === "w-sheet" || a === "hintergrund") onClose && onClose(); if (a === "w-sheet") zurueckMelden(); };   // A2-ma-20
-  const onSenden = async (form) => {
+  const onAktion = ({ a }) => { if (a === "w-sheetx" || a === "w-sheet" || a === "hintergrund") { if (rueckAn) zuRueck(); else onClose && onClose(); } if (a === "w-sheet") zurueckMelden(); };   // A2-ma-20
+  const onSenden = async (form, { ohneDatei = false } = {}) => {
+    formRef.current = form; if (anhangFehlt) setAnhangFehlt(false);
     setFehler(""); setFeld([]);
-    const { von, bis, detail, betrag, datei } = antragWerte(typ, form);
+    const { von, bis, detail, betrag, datei: gewaehlt } = antragWerte(typ, form); const datei = ohneDatei ? null : gewaehlt;   // G2 : « Ohne Anhang senden » renvoie la même demande sans la pièce
     if (typ === "krank" && !von) return refuse(tt("Bitte Datum wählen."), "wf-von");
     const dFehler = abwesenheitDatumFehler({ typ, von, bis: bis || von });
     if (dFehler) return refuse(datumFehlerWort(dFehler), dFehler.feld === "bis" ? "wf-bis" : "wf-von");
@@ -67,9 +74,9 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     let fileAtt;
     if (antragMitDatei(typ) && datei) {
       try { fileAtt = await prepFile(datei, 1400); }
-      catch (err) { sendetRef.current = false; setBusy(false); return setFehler(klartextBreit(err.message)); }
+      catch (err) { sendetRef.current = false; setBusy(false); setAnhangFehlt(true); return setFehler(klartextBreit(err.message)); }
     }
-    try { await onSubmit(typ, {   // revue 25 H4 : un envoi qui échoue ne laisse plus le bouton verrouillé
+    try { const verdikt = await onSubmit(typ, {   // revue 25 H4 : un envoi qui échoue ne laisse plus le bouton verrouillé
       entwurfId, erstellt,
       von: von || undefined, bis: bis || von || undefined,
       art: undefined,
@@ -78,11 +85,13 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
       detail: typ === "krank" ? krankDetail(von, bis, detail)   // n°156b : dates DE sous la clé einreichen:krank_datum_de_1121 (AUS = la forme ISO d'hier)
         : detail || ANTRAG_LABEL[typ],
     });
+    if (verdikt !== undefined && !meldungAngenommen(verdikt)) { if (auditFix1208An()) setFehler(klartextBreit(tt(meldungFehler(verdikt)))); sendetRef.current = false; setBusy(false); return; }   // G1 : la porte a refusé — la feuille reste (CONFORT 1, clé : le motif dans #wferr ; AUS : le toast de la porte) — une porte muette (undefined, contrat d'avant) n'est pas un refus
     // T01 : la Krankmeldung partie, la case la lie à SA déclaration (best-effort : la Krankmeldung ne tombe jamais pour le lien).
     if (unfallAn && unfall.an && unfall.id) { try { await arbeitsunfallRepository.krankVerknuepfen(unfall.id, entwurfId); } catch (e) { console.warn("[arbeitsunfall] Krankmeldung verknüpfen", e); } }
     } catch (err) { setFehler(klartextBreit(String((err && err.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen.")))); }
     sendetRef.current = false; setBusy(false);
   };
-  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} textAnfang={textAnfang} zusatz={unfallAn ? <KrankUnfallFeld wert={unfall} onWert={setUnfall} liste={unfaelle} /> : null} /></div>;
+  const ohneAnhang = anhangFehlt && formRef.current ? <button type="button" className="mx-btn line full" data-anker="antrag.ohne-anhang" disabled={busy} onClick={() => onSenden(formRef.current, { ohneDatei: true })}>{tt(OHNE_ANHANG_SENDEN)}</button> : null;
+  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} textAnfang={textAnfang} zusatz={unfallAn ? <KrankUnfallFeld wert={unfall} onWert={setUnfall} liste={unfaelle} /> : null} nachFehler={ohneAnhang} /></div>;
   return blatt;
 }

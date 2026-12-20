@@ -194,8 +194,11 @@ describe("④ la cloche : aux quatre profils nommés, et à l'homme", () => {
     }
     const muet = (await beiProfil("lohn")).filter((x) => x.typ === "kraftstoff_rueckzahlung_ausnahme");
     expect(muet, "les témoins, et personne d'autre").toHaveLength(0);
+    // M9 (02.12, demande M3 pour la propriétaire) : l'Einsatzleitung reçoit la cloche EN TÉMOIN — sans cible d'écran
+    // (elle n'a toujours pas la vue « fuel ») ; hier (voie A) : aucune cloche.
     const el = (await beiProfil("einsatzleiter")).filter((x) => x.typ === "kraftstoff_rueckzahlung_ausnahme");
-    expect(el, "voie A : pas d'avis vers un écran que l'Einsatzleitung ne peut pas ouvrir").toHaveLength(0);
+    expect(el, "l'Einsatzleitung, témoin par la cloche").toHaveLength(1);
+    expect(el[0].ziel == null, "pas de lien vers un écran qu'elle ne peut pas ouvrir").toBe(true);
   });
 
   it("chez l'homme, elle REMPLACE l'avis kritisch — et elle n'est pas kritisch", async () => {

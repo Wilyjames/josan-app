@@ -44,7 +44,7 @@
 //      permissions de lecture de la paie.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import {
   DISPO_ALLOW, DROLE_LABEL, DROLE_IC, DROLE_DESC, DROLE_ORDER, DROLE_START,
   ROLE_TOPICS, SCHREIB_BEREICHE, ALLE_PROFILE, startAnsicht, metierAnsicht, LAGE_ANSICHT, darfSchreiben,
@@ -112,7 +112,7 @@ const AUTRES = {
   einsatzleiter: [33, "cockpit"], unterkunft: [14, "unterkunft"],  // 33 et non 32 depuis le §0 bis l.278 (23 h 25) : « le einsatzleiter doit pouvoir voir les stammdaten » — un GAIN, pas une perte.
   fahrgemeinschaft: [16, "fahrgemeinschaft"], statistiker: [17, "rentab"],
   kraftstoff: [23, "fuel"], fuhrpark: [23, "fzliste"], verwaltung: [24, "dokumente"],
-  lohn: [20, "lohnauto"], material: [13, "material"], lnb: [13, "ln"],
+  lohn: [20, "lohnauto"], material: [13, "material"], lnb: [14, "ln"],   // lnb 13 → 14 : + projekte (04.12.2026, PROPRIÉTAIRE « oui c est neccessaire », DECISIONS-PROPRIETAIRE.md ; VOIR seulement, migration 20261204400000) ; son accueil de métier reste « ln »
   projektmanager: [13, "projekte"],
 };
 

@@ -4,7 +4,11 @@
 //  (oder nicht). COMPORTEMENT : welche Türen gerufen werden, und dass die
 //  Antwort von maDokumenteLesen in jedem Fall dieselbe ist wie über die alten.
 // ============================================================================
-import { describe, it, expect, beforeEach, vi } from "vitest";
+// MOTIF ALLUMAGE 08.12.2026 (M3) : `perf:ma_katalog_marke_sofort` (A4) est AN en prod — la première lecture d'un compte
+// passe d'emblée par la marque (portes *_seit), plus par les portes d'avant ; ce banc pose la clé AN et décrit cela.
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { perfStartLeserSetzen } from "../../lib/imLeerlauf.js";
+import { MARKE_SOFORT_SCHALTER } from "../../lib/dokument/maKatalogSeit.js";
 
 const S = vi.hoisted(() => ({ konto: "konto-a" }));
 vi.mock("../../lib/storage.js", async (orig) => ({ ...(await orig()), DEMO: false, istTeamModus: () => true,
@@ -53,16 +57,18 @@ beforeEach(async () => {
   S.konto = "konto-a";
   kat = await import("../../lib/dokument/maKatalog.js");
   kat._maKatalogVergessen();
+  perfStartLeserSetzen((n) => n === MARKE_SOFORT_SCHALTER);   // A4 AN, comme en prod
 });
+afterEach(() => { perfStartLeserSetzen(null); });
 
 describe("lot-f ① Client — Zeile lesbar (e16_01 AUS)", () => {
-  it("erste Lesung = die alten Türen ; danach Marke ; unverändert + gleiche Wurzeln → KEINE Ketten-Lesung, gleiche Antwort", async () => {
+  it("erste Lesung = gleich die Marke (A4) ; unverändert + gleiche Wurzeln → KEINE Ketten-Lesung, gleiche Antwort", async () => {
     const srv = server();
     const a = await lesen(srv, ["d-1", "d-3"]);
-    expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_lesen", "dokumente_ketten_lesen"]);
-    expect(ids(a)).toEqual(["d-1@1", "d-2@2", "d-3@1"]);
-    const b = await lesen(srv, ["d-1", "d-3"]);   // die erste Marke
     expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_seit", "dokumente_ketten_lesen"]);
+    expect(ids(a)).toEqual(["d-1@1", "d-2@2", "d-3@1"]);
+    const b = await lesen(srv, ["d-1", "d-3"]);   // schon mit Marke
+    expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_seit"]);
     const c = await lesen(srv, ["d-1", "d-3"]);
     expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_seit"]);
     expect(c).toEqual(a); expect(b).toEqual(a);
@@ -80,11 +86,11 @@ describe("lot-f ① Client — Zeile lesbar (e16_01 AUS)", () => {
     expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_seit", "dokumente_ketten_lesen"]);
     expect(ids(n)).toEqual(["d-1@1", "d-2@2", "d-4@3"]);
   });
-  it("Server ohne die neuen Türen : die alten, und nie wieder ein Versuch", async () => {
+  it("Server ohne die neuen Türen : ein Versuch, dann die alten, und nie wieder ein Versuch", async () => {
     const srv = server({ neu: false });
     const a = await lesen(srv);
     const b = await lesen(srv);
-    expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_lesen", "dokumente_ketten_lesen", "dokumente_wahlkoepfe_seit", "dokumente_wahlkoepfe_lesen", "dokumente_ketten_lesen"]);
+    expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_seit", "dokumente_wahlkoepfe_lesen", "dokumente_ketten_lesen", "dokumente_wahlkoepfe_lesen", "dokumente_ketten_lesen"]);
     const c = await lesen(srv);
     expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_lesen", "dokumente_ketten_lesen"]);
     expect(b).toEqual(a); expect(c).toEqual(a);
@@ -92,18 +98,18 @@ describe("lot-f ① Client — Zeile lesbar (e16_01 AUS)", () => {
 });
 
 describe("lot-f ① Client — Zeile verborgen (e16_01 EIN)", () => {
-  it("erste Lesung wie heute (drei Türen) ; danach OHNE den leeren Gang ; unverändert → EIN Aufruf statt drei", async () => {
+  it("erste Lesung über die Marken-Türen (A4) ; danach OHNE den leeren Gang ; unverändert → EIN Aufruf statt drei", async () => {
     const srv = server({ verborgen: true });
     const a = await lesen(srv, ["d-1", "d-3"]);
-    expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_lesen", "dokumente_ma_koepfe_lesen", "dokumente_ketten_der_ids"]);
+    expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_seit", "dokumente_ma_koepfe_seit", "dokumente_ketten_der_ids"]);
     expect(ids(a)).toEqual(["d-1@1", "d-2@2"]);   // d-3 : nicht ihre Kette, auch auf Verlangen nicht
     await lesen(srv, ["d-1", "d-3"]);
-    expect(srv.nimm()).toEqual(["dokumente_ma_koepfe_seit", "dokumente_ketten_der_ids"]);
+    expect(srv.nimm()).toEqual(["dokumente_ma_koepfe_seit"]);
     const c = await lesen(srv, ["d-1", "d-3"]);
     expect(srv.nimm()).toEqual(["dokumente_ma_koepfe_seit"]);
     expect(c).toEqual(a);
   });
-  it("der Plan ändert sich (Marke) → Köpfe und Ketten neu ; der Schalter geht AUS → von vorn über die alten Türen", async () => {
+  it("der Plan ändert sich (Marke) → Köpfe und Ketten neu ; der Schalter geht AUS → von vorn, gleich mit Marke", async () => {
     const srv = server({ verborgen: true });
     await lesen(srv); await lesen(srv); await lesen(srv); srv.nimm();
     srv.st.plan = 2;
@@ -111,15 +117,15 @@ describe("lot-f ① Client — Zeile verborgen (e16_01 EIN)", () => {
     expect(srv.nimm()).toEqual(["dokumente_ma_koepfe_seit", "dokumente_ketten_der_ids"]);
     srv.st.verborgen = false;
     const n = await lesen(srv, ["d-1", "d-3"]);
-    expect(srv.nimm()).toEqual(["dokumente_ma_koepfe_seit", "dokumente_wahlkoepfe_lesen", "dokumente_ketten_lesen"]);
+    expect(srv.nimm()).toEqual(["dokumente_ma_koepfe_seit", "dokumente_wahlkoepfe_seit", "dokumente_ketten_lesen"]);
     expect(ids(n)).toEqual(["d-1@1", "d-2@2", "d-3@1"]);
   });
-  it("ein anderes Konto erbt nichts : seine erste Lesung geht über die alten Türen", async () => {
+  it("ein anderes Konto erbt nichts : seine erste Lesung geht von vorn (Marken-Türen, Ketten neu)", async () => {
     const srv = server({ verborgen: true });
     await lesen(srv); await lesen(srv); await lesen(srv); srv.nimm();
     S.konto = "konto-b";
     await lesen(srv);
-    expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_lesen", "dokumente_ma_koepfe_lesen", "dokumente_ketten_der_ids"]);
+    expect(srv.nimm()).toEqual(["dokumente_wahlkoepfe_seit", "dokumente_ma_koepfe_seit", "dokumente_ketten_der_ids"]);
   });
   it("die Tür fällt aus (5xx) : der Katalog-Rückfall wie heute, nichts aus dem Gedächtnis", async () => {
     const srv = server({ verborgen: true });

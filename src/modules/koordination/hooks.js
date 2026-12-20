@@ -71,8 +71,8 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       // gardent leur repli `[]` et ne changent pas d'un caractère.
       // `q.data === undefined` couvre les deux cas où rien n'est revenu — la
       // première lecture et le refus (`q.isError`) — et ne ment dans aucun.
-      gelesen: q.data !== undefined,
-      todos: daten.todos || [],
+      gelesen: q.data !== undefined && !(q.data && q.data.leseFehler),   // N2 13.12 : une lecture TOMBÉE (sGet rend le repli, repository.leseFehler) n'est pas « lue » — chaque appelant montre alors « nicht gemessen », jamais « 0 offen »
+      todos: daten.todos || [], leseFehler: !!(q.data && q.data.leseFehler),
       ziele: daten.ziele || [],
       berichte: daten.berichte || [],
       // 29.09.2026 · D4 — les décisions NOMMÉES, telles que le magasin les

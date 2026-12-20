@@ -7,7 +7,7 @@
 //  « /* … */ » en fin de ligne, suivi d'une ligne qui continue le JSX (balise ou accolade), est du texte affiché.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 
 const SRC = new URL("../../", import.meta.url).pathname;
@@ -22,7 +22,7 @@ describe("HF19 · aucun commentaire de code dans l'image", () => {
     const s = readFileSync(join(SRC, "modules/dateien/components/DokumentAnsicht.jsx"), "utf8");
     expect(s).toContain(".version}</span>}{/* P80/G18 : le predecesseur se LIT par son id");
     expect(s).not.toMatch(/\.version\}<\/span>\}\s+\/\* P80\/G18/);
-    expect(s.split("\n").length - 1).toBe(1824);
+    expect(s.split("\n").length - 1).toBe(1828);   // M3 08.12 : DokumentAnsicht.jsx a grandi de 4 lignes en prod (aa6e8f8918) ; les deux gardes de contenu ci-dessus restent
   });
   it("aucune source .jsx ne pose un « /* … */ » nu entre deux enfants JSX", () => {
     const trouve = [];

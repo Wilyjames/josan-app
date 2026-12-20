@@ -1502,6 +1502,34 @@
    ],
    "kontrollen": [],
    "text": "Qualitätsmanagement ouvre l'écran « Abwesenheiten » et en consulte le contenu (droit de lecture de Wilfrid, roles.js e225035cc)."
+  },
+  {
+   "id": "2026-12-15|k10-lnb-projekte#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T17:00",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/projekte",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "projekte",
+     "anker": "projekte"
+    }
+   ],
+   "deckt": [
+    "ansicht:projekte"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Projekte & Nachträge » et en consulte le contenu, en lecture seule (décision propriétaire 04.12.2026, « oui c est neccessaire »)."
   }
  ]
 }

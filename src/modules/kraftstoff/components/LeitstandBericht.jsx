@@ -9,7 +9,7 @@ import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 import { berichtAggregat, anfragenImZeitraum, routenPunkte, auszahlungenOhneBeleg } from "../logic.js";
 import KraftstoffAbweichungen from "./KraftstoffAbweichungen.jsx";
-import KraftstoffBuchhaltung from "./KraftstoffBuchhaltung.jsx";
+import KraftstoffBuchhaltung from "./KraftstoffBuchhaltung.jsx"; import { kfDesignAn } from "../kfDesign1211.js";
 
 const PERIODEN_UI = [["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"], ["jahr", "Jahr"]];
 
@@ -62,7 +62,7 @@ function FahrtenDetail({ anfragen, periode, zeitKey }) {
             {routenPunkte(a).map((p, i) => (
               <div key={i} className={"kf-pt " + p.art}>
                 <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
-                <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+                <span>{p.adresse}{p.grund ? (kfDesignAn() ? <em>{p.grund}</em> : <em> — {p.grund}</em>) : null}</span>
               </div>
             ))}
             {a.hinRueck && <div className="kf-pt rueck"><i>↩</i><span>{tt("… und zurück")}</span></div>}

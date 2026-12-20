@@ -8,6 +8,7 @@
 //  Lecture : null quand le serveur refuse ou manque ; écriture : lève (l'écran dit l'échec, message du serveur).
 // ============================================================
 import { kommWelt } from "../../../lib/demo/kommWelt.js";
+import { berlinTeile, berlinInstant } from "../../../lib/dates.js";
 import { nurAnsicht } from "../kommServer.js"; import { schulungZuweisungGlockeAn, schulungZugewiesenLaeuten } from "./schulungZuweisungGlocke.js";   // M8 nuit 21.11 · n°105 (clé AUS)
 
 /** Les RPC et le nom de l'argument « personne » (270700). UN seul endroit à ajuster si B nomme autrement. */
@@ -110,8 +111,10 @@ export const postfachAktionen = {
   },
 };
 
-const uhrzeit = (iso) => { if (!iso) return "–"; const d = new Date(iso); return Number.isNaN(d.getTime()) ? "–" : String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
-const tag = (iso) => { const d = new Date(iso || ""); return Number.isNaN(d.getTime()) ? "" : ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."][d.getDay()] + ", " + String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "."; };
+// AUDIT-FIX modB 08.12 (B10) : l'heure MURALE de Berlin (lib/dates.js berlinTeile / berlinInstant), jamais celle de l'appareil.
+const zw = (n) => String(n).padStart(2, "0");
+const uhrzeit = (iso) => { if (!iso) return "–"; const t = berlinTeile(new Date(iso)); return !t ? "–" : zw(t.stunde) + ":" + zw(t.minute); };
+const tag = (iso) => { const t = berlinTeile(new Date(iso || "")); return !t ? "" : ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."][new Date(Date.UTC(t.jahr, t.monat - 1, t.tag)).getUTCDay()] + ", " + zw(t.tag) + "." + zw(t.monat) + "."; };
 /** Une ligne du protocole : « BS-014 · Fr., 06.11. » puis « Unterwegs 06:40 · Vor Ort 07:24 · Feierabend 16:02 » ;
  *  les valeurs sont les EFFECTIVES (dernière übernommen) ; un Vorschlag ouvert se dit à part, il ne remplace rien. */
 export function protokollZeile(z) {
@@ -125,7 +128,8 @@ export function neuAm(z, hhmm, feld = "") {
   const basis = new Date((z && (z.startAm || z.vorOrtAm || z.unterwegsAm)) || "");
   const m = /^(\d{2}):(\d{2})$/.exec(String(hhmm || ""));
   if (Number.isNaN(basis.getTime()) || !m) return null;
-  const ref = new Date((z && FELD_SPALTE[feld] && z[FELD_SPALTE[feld]]) || basis).getTime(), am = (n) => { const x = new Date(basis); x.setDate(x.getDate() + n); x.setHours(Number(m[1]), Number(m[2]), 0, 0); return x; };
+  const b = berlinTeile(basis);   // AUDIT-FIX modB 08.12 (B10) : le jour et l'heure saisis sont ceux de BERLIN (avant : l'appareil)
+  const ref = new Date((z && FELD_SPALTE[feld] && z[FELD_SPALTE[feld]]) || basis).getTime(), am = (n) => berlinInstant(b.jahr, b.monat, b.tag + n, Number(m[1]), Number(m[2]), 0, 0);
   return (FELD_SPALTE[feld] && !Number.isNaN(ref) ? [-1, 0, 1] : [0]).map(am).sort((a, b) => Math.abs(a - ref) - Math.abs(b - ref))[0].toISOString();
 }
 export { uhrzeit as aktionUhr }; /** 11.11 (audit D8) : l'heure actuelle du champ choisi, pour préremplir le formulaire ; vide si le champ n'a pas de valeur (jamais « – »). */ export const korrekturVorgabe = (z, feld) => uhrzeit(z && z[FELD_SPALTE[feld]]).replace("–", "");

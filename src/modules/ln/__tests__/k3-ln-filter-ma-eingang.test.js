@@ -101,7 +101,7 @@ describe("K3-LN-FILTER — les LN reçus des Mitarbeitern se filtrent", () => {
 
   it("le bouton « digital erfasst » du MaPlan écrit `quelle: mitarbeiter` ; un rec ancien sans quelle reste dehors", () => {
     const APP = quelle();
-    expect(APP).toContain('{st:"digital",wer:name,quelle:"mitarbeiter",ts:new Date().toISOString()}');
+    expect(APP).not.toContain('{st:"digital",wer:name,quelle:"mitarbeiter",ts:new Date().toISOString()}');   // M3 08.12 : le bouton est retiré ; les recs d'hier se lisent encore
     expect(appAllein().split("\n").length).toBe(22521);   // T36 MaPlan : le compte de lignes lit App.jsx SEUL   // 22520 lignes + la fin de fichier : zeilenneutral
     const welt = (r) => postfachRechnen({ dokumente: [], lnState: { [lnKey(TAG, 0, 1)]: r }, weeks: [WOCHE] }).lesung.dossiers;
     const neu = welt({ st: "digital", wer: "P-Mitarbeiter D", quelle: "mitarbeiter", ts: "2026-10-28T11:00:00.000Z" });

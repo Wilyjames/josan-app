@@ -61,12 +61,18 @@ export const POSTFACH_TELEFON_CSS = `
 
   /* ---- champs : 44 px de haut, pas plus ; 16 px de police (pas de zoom iOS) ---- */
   html[data-schirm-postfach] [data-anker="postfach"] input.inp,
-  html[data-schirm-postfach] [data-anker="postfach"] .jw.inp,
   html[data-schirm-postfach] [data-anker="postfach"] .datum-feld,
   html[data-schirm-postfach] [data-anker="postfach"] select.inp,
   html[data-schirm-postfach] [data-anker="postfach"] input[type=date],
   html[data-schirm-postfach] [data-anker="postfach"] input[type=text]{
     height:44px;min-height:44px;font-size:var(--fs-lg);padding-top:0;padding-bottom:0;line-height:44px}
+  /* HOTFIX 07.12.2026 (HF-PW) — le sélecteur JosanWahl (.jw.inp) SORT de la règle ci-dessus. Sous 620 px,
+     refonte/basis.js fait passer sa valeur (.jw-wert) à la ligne pour qu'on la lise en entier ; la hauteur
+     FIXE de 44 px et l'interligne de 44 px la faisaient déborder du cadre, centrée : 1re ligne sur l'étiquette
+     « 🗂 Baustelle », la fin sous le cadre (mesuré : lignes à 100 et 144 px pour un cadre 110–154). Le cadre
+     garde 44 px de MINIMUM et 16 px de police, mais grandit avec sa valeur, interligne normal. */
+  html[data-schirm-postfach] [data-anker="postfach"] .jw.inp{min-height:44px;font-size:var(--fs-lg);line-height:normal}
+  html[data-schirm-postfach] [data-anker="postfach"] .jw.inp>.jw-knopf{padding-top:6px;padding-bottom:6px;line-height:1.3}
 
   /* ---- boutons : 40 à 44 px, la zone de tap vient du ::after, jamais de la police ---- */
   html[data-schirm-postfach] [data-anker="postfach"] .btn-ghost,

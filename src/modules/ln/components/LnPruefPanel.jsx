@@ -24,6 +24,7 @@ import { klickbar } from "../../koordination/logic.js";
 // boîte de LECTURE (`gefahr: false`, un seul bouton « Schließen ») qui montre
 // les chiffres qui composent l'estimation.
 import { frage } from "../../../lib/frage.js";
+import { LnZwillingPanel } from "../../zwillingRegler/verhalten/LnZwilling.jsx"; /* Z1 F5b (13.12) : LN vorbereitet, geprüft, Rücklauf (AUS : rien) */ import { useAssistentMelden, useEreignisseMelden, lnPruefscoreKonstate, lnAbgelehntEreignisse } from "../../zwillingZustand/assistenten.js";   // Z1 étape 2b (zwilling:ein_zustand_1213, AUS : rien ne part)
 
 const STUFE_FARBE = { sauber: "gruen", kleine_abweichung: "grau",
   pruefen: "orange", kritisch: "rot", ungeprueft: "grau" };
@@ -70,6 +71,9 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
         unterschrift: (e.rec && e.rec.unterschrift) || "", dateiId: e.fileId },
       { baustelle: e.title, anr: e.anr, personen: e.team, stunden: e.stunden || 0 }) }))
     .filter((x) => x.s.unterschiede.length), [liste]);
+  // Z1 · étape 2b : le score part dans la file du Zwilling (une liste encore vide n'est pas une mesure) ; un LN abgelehnt est un événement.
+  useAssistentMelden("ln_pruefscore", lnPruefscoreKonstate, (liste || []).length ? scores : null);
+  useEreignisseMelden(lnAbgelehntEreignisse, liste);
 
   // ============================================================
   //  04.09.2026 — RÈGLE (2) DE PROPRIETAIRE · audit C-4.
@@ -110,10 +114,10 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
     okLabel: tt("Schließen"),
   });
 
-  if (!prioritaet.length && !potenzial.length && !scores.length) return null;
+  if (!prioritaet.length && !potenzial.length && !scores.length) return <LnZwillingPanel mgmt={{ liste, alleWochenListe: alleWochen }} />;   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 éteinte → null, comme hier */
 
   return (
-    <details className="sec ln-zuerst" data-anker="ln.womit-anfangen">{/* 03.11.2026 : repliable — le contenu reste rendu, la page s'ouvre sur la navigation */}
+    <><LnZwillingPanel mgmt={{ liste, alleWochenListe: alleWochen }} /><details className="sec ln-zuerst" data-anker="ln.womit-anfangen">{/* 03.11.2026 : repliable — le contenu reste rendu, la page s'ouvre sur la navigation */}
       <summary className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
         <span className="sec-t">{tt("WOMIT ANFANGEN")}</span><span className="wchip amber ln-zuerst-zahl">{prioritaet.length + scores.length + potenzial.length}</span></summary>
       <div className="sec-b">
@@ -201,6 +205,6 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
           </div>
         </>}
       </div>
-    </details>
+    </details></>
   );
 }

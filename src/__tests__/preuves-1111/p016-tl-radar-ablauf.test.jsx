@@ -32,9 +32,12 @@ vi.mock("../../modules/koordination/hooks.js", async (orig) => {
     { get: (t, k) => (k in t ? t[k] : (typeof k === "string" && /^[a-z]/.test(k) ? [] : undefined)) });
   return { ...o, useKoordination: () => leer };
 });
+const JETZT = "2026-11-02T06:00:00.000Z";   // lundi de la semaine démo 02.11-08.11.26 (monde inventé)
+// Horloge figée AVANT tout calcul : demoData() bâtit ses semaines sur « aujourd'hui » (demoData.js l.43) ; appelée au niveau du
+// module, elle tournait avant le beforeAll et lisait la vraie date (rouge le lundi à Berlin). Le gel du beforeAll reste.
+vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(JETZT));
 const { default: TeamleiterBereich } = await import("../../modules/koordination/components/TeamleiterBereich.jsx");
 
-const JETZT = "2026-11-02T06:00:00.000Z";   // lundi de la semaine démo 02.11-08.11.26 (monde inventé)
 const D = demoData();
 const MA = D.stammdaten.mitarbeiter;
 

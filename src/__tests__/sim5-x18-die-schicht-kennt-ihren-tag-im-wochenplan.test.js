@@ -39,6 +39,8 @@
 import { describe, expect, it } from "vitest";
 import { istAbweichung, istMeldung } from "../modules/durchfuehrung/differenz.js";
 import { quelle } from "./_quelle.js";
+// Le jour d'une Schicht au Wochenplan est le jour LOCAL de l'appareil, à Berlin (changement d'heure). Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 // T37 (M2.s-maplan37) : l'écran /plan (MaPlan) est sorti d'App.jsx vers src/modules/ma/MaPlan.jsx (T36),
 // corps octet pour octet (E1). Ses deux appels sont partis avec lui, inchangés. `quelle()` = App.jsx PUIS

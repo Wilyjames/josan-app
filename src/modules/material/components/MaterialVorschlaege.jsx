@@ -29,7 +29,7 @@ import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.js
 import { kundeFuerBaustelle, kastenFuerBaustelle } from "../../../lib/erfahrung/lesen.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // r3638 · K1-BAU-MATUX — die Plan-Liste der Baustelle in jeder Karte (radarPlan.js).
-import { planListeJeBaustelle, planListeFuer, REGEL_WORT } from "../radarPlan.js"; import { einheitZusatz } from "../materialName.js";   // §17.25 : le mot d'unité, une seule autorité
+import { planListeJeBaustelle, planListeFuer, REGEL_WORT } from "../radarPlan.js"; import WarumKette from "./MaterialWarumKette.jsx"; import { materialWarumAn } from "../vorschlagWarum.js"; import { mitWirkung, wirkungText } from "../vorschlagEffekt.js"; import { heuteIso } from "../../../lib/dates.js";   /* N4 ligne 208 (zwilling:material_warum_1213, AUS : rien) */ import { einheitZusatz } from "../materialName.js";   // §17.25 : le mot d'unité, une seule autorité
 
 /** Une date ISO du radar se lit JJ.MM.AAAA ; tout le reste passe tel quel. */
 const datumLesbar = (w) => (typeof w === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w)) ? `${w.slice(8, 10)}.${w.slice(5, 7)}.${w.slice(0, 4)}` : w;
@@ -42,7 +42,7 @@ const TYP_META = {
 
 export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [], wer, toast, kompakt = false, onAktion, darfSchreiben = true }) {   // P014-4 : un profil en lecture seule lit les Vorschläge, sans les commandes de décision
   const vorschlaege = useMemo(
-    () => materialVorschlaege(mat.inventar, mat.bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen, rueckgaben: mat.rueckgaben }),
+    () => mitWirkung(materialVorschlaege(mat.inventar, mat.bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen, rueckgaben: mat.rueckgaben }), { weeks, inventar: mat.inventar, bewegungen: mat.bewegungen, heute: heuteIso() }),   // N4 ligne 135 (zwilling:material_klassement_1213 ; AUS : la liste du radar telle quelle)
     [mat.inventar, mat.bewegungen, weeks, mat.vorschlagEntscheidungen, mat.rueckgaben]);
 
   // r3638 · K1-BAU-MATUX — EINE Rechnung für alle Karten, aus den Daten des Schirms (kein Request je Karte).
@@ -162,7 +162,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                   {(v.traeger || []).map((t, i) => (
                     <div key={`t-${t.empfaengerId ?? t.name}|${i}`} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}{einheitZusatz((mat.inventar || []).find((x) => x.id === v.artikelId))}</dd></div>))}
                 </dl>
-                {v.detail && <div className="mv-detail">{v.detail}</div>}
+                {v.detail && <div className="mv-detail">{v.detail}</div>}{"wirkung" in v && <div className="mv-wirkung" data-anker="material-radar-wirkung" data-stunden={v.wirkung ? v.wirkung.stunden : ""} style={{ marginTop: "var(--sp-2, 8px)", fontSize: "var(--fs-md)", fontWeight: 600, color: v.wirkung && v.wirkung.schichten ? "var(--tinte)" : "var(--tx-muted)" }}>⏱ {tt(wirkungText(v.wirkung))}</div>}{materialWarumAn() && <WarumKette v={v} bewegungen={mat.bewegungen} />}
                 {/* r3638 · K1-BAU-MATUX (Inhaber 01.11.) — was der Plan für DIESE
                     Baustelle vorsieht : Artikel, Menge, Einheit, Regel,
                     ausgegeben / zurück. Nur vorhandene Daten (radarPlan.js). */}

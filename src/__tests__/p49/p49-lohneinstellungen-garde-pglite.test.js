@@ -36,9 +36,12 @@ beforeAll(async () => { alt = await basisAufbauen({ ohne: [MIG] }); neu = await 
 afterAll(async () => { await alt?.close(); await neu?.close(); });
 
 describe("P49 · migration Lohn-Einstellungen : le droit, la clé, la garde", () => {
-  it("le droit neuf va au rôle lohn + administrator SEULEMENT ; avant la migration : personne", async () => {
+  it("le droit neuf va au rôle lohn + administrator SEULEMENT ; avant la migration : la baseline prod seule", async () => {
     expect(await recht(neu)).toEqual(["administrator", "lohn"]);
-    expect(await recht(alt)).toEqual([]);
+    // n°1001 (22.11) : la baseline est l'export prod du 22.11 (+71/−4 vs 03.11) ; la migration est posée en prod, ses deux
+    // lignes [administrator|lohn, lohn.einstellungen_pflegen] font partie des +71 — le monde « sans la migration » les porte
+    // donc par la baseline (03.11 : personne). La garde, elle, manque toujours à ce monde (voir MUTANT).
+    expect(await recht(alt)).toEqual(["administrator", "lohn"]);
   });
   it("lohn : écrit une version, puis en AJOUTE une ; la liste relue a les deux, dans l'ordre", async () => {
     await leeren(neu); await oeffnen(neu);

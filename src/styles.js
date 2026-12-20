@@ -83,7 +83,7 @@ export const css=`
  ${Object.entries(FS_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")};
  ${Object.entries(SEITE_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")}}
 *{box-sizing:border-box}body{margin:0}button{cursor:pointer;font-family:inherit}a{font-family:inherit;text-decoration:none}
-.app-bg{min-height:100vh;background:${C.paper};font-family:var(--jf);color:${C.ink};
+.app-bg{min-height:100vh;min-height:100dvh;background:${C.paper};font-family:var(--jf);color:${C.ink};
  background-image:radial-gradient(1100px 480px at 85% -8%,rgba(194,154,75,.06),transparent 60%),radial-gradient(900px 420px at -8% 2%,rgba(47,115,119,.05),transparent 55%)}
 /* Écran de chargement — premium (Wortlaut 18.07), cohérent avec #boot0. */
 .boot{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;font-family:var(--jf);
@@ -174,7 +174,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 @keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 
 /* ---------- Login ---------- */
-.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.login{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr}
 .lg-brand{background:${C.shell};position:relative;overflow:hidden;display:flex;align-items:center;padding:48px}
 .lg-deco{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(220,187,122,.05) 0 2px,transparent 2px 30px)}
 .lg-brand-in{position:relative;max-width:520px}
@@ -202,7 +202,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .lg-foot{margin-top:18px;color:${C.slate2};font-size:var(--fs-xs)}
 
 /* ---------- Dispo Shell ---------- */
-.shell{display:grid;grid-template-columns:var(--side-w) 1fr;min-height:100vh}
+.shell{display:grid;grid-template-columns:var(--side-w) 1fr;min-height:100vh;min-height:100dvh}
 /* Capture du 11.09.2026 : "le menu doit rester accessible meme en defilant".
    La coquille est deja pensee pour ca -- position:sticky + height:100vh ici,
    .side-nav plus bas garde son propre defilement interne (flex:1;
@@ -786,7 +786,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .param-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 
 /* ---------- MA App ---------- */
-.maapp{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:${C.paper}}
+.maapp{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:${C.paper}}
 .mahead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:${C.shell};position:sticky;top:0;z-index:20}
 .mahead-l{display:flex;gap:12px;align-items:center}
 .av{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,${C.prim},${C.primDeep});color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:var(--fs-lg)}
@@ -1842,8 +1842,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
     les 70 premiers pixels de l ecran : un voile gris le long du bord gauche
     de chaque page, a 768 comme a 375 px (mesure). */
  .side.no-print.open{box-shadow:26px 0 64px rgba(0,0,0,.5)}
- .side-brand{display:flex!important;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(194,154,75,.16);margin:0;flex:0 0 auto}
- .side-close{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-xl);cursor:pointer;flex:0 0 auto;padding:0;line-height:1}
+ .side-brand{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(194,154,75,.16);margin:0;flex:0 0 auto}
+ .side-close{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-xl);cursor:pointer;flex:0 0 auto;padding:0;line-height:1}
  .side-close:active{transform:scale(.93)}
  .side-nav{flex-direction:column!important;flex:1 1 auto!important;width:100%;overflow-x:hidden;overflow-y:auto;gap:0;padding:8px 10px 10px;-webkit-overflow-scrolling:touch}
  /* 12.09.2026, ordre de Proprietaire : « arrange bien l'espacement entre les
@@ -8763,7 +8763,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .dka-refus{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
  padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
 .dka-akt{display:flex;gap:8px;flex-wrap:wrap}
-.dka-akt>button{min-height:44px}
+.dka-akt>button{min-height:44px}.dka-akt>button{display:inline-flex;align-items:center;justify-content:center}.dka-akt .dka-ik{flex:none;margin-right:var(--sp-2)}
 /* 01.10.2026 . clause 311 . DEUX BANDES PLEINE LARGEUR COUPAIENT LA RANGEE EN
    TROIS. Mesure a 1440 px, document ouvert : onze boutons dans cette rangee,
    neuf en largeur naturelle de 101 a 221 px, et DEUX en 926 px, c est a dire
@@ -11659,7 +11659,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:var(--sp-2);border-top:1px solid ${C.line};min-width:0}
 .lnwb-zeile-leer{background:${C.lineSoft}}
 .lnwb-z-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
- color:${C.slate};font-size:var(--fs-xs)}
+ color:var(--tx-muted);font-size:var(--fs-xs)}
 .lnwb-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .lnwb-akt>button{min-height:44px}
 .lnwb-zu{gap:var(--sp-2)}
@@ -11696,7 +11696,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    cellule de la grille et sa cible au doigt tombe sous le minimum. */
 .lnp-nur{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
 .lnp-nur input{width:18px;height:18px;flex:none}
-.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}/* M13 04.12 format LN tour 2 : rangée essentielle (.lnp-kern), reste replié (.lnp-details) ; ajouté sur cette ligne, styles.js est zeilenneutral (ext08) */.lnp .lnp-kern{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}.lnp .lnp-details{min-width:0}.lnp .lnp-details-s{display:inline-flex;gap:var(--sp-1);align-items:center;min-height:var(--tap);cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm)}.lnp .lnp-details-s::before{content:"›"}.lnp .lnp-details[open]>.lnp-details-s::before{content:"⌄"}
 .lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}
 .lnp-g-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
@@ -12654,12 +12654,12 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  min-height:var(--tap);width:100%;
  background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;
  font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
- color:var(--tx-muted);border-radius:var(--r-s);padding:0 var(--sp-2);
+ color:var(--coque-tinte-2);border-radius:var(--r-s);padding:0 var(--sp-2);
  transition:color var(--tr-fix),background var(--tr-fix)}
 .side-ordnung-b:hover{color:var(--akzent)}
 .side-ordnung-b:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 .side-ordnung-b[aria-pressed=true]{color:var(--akzent)}
-.side-ordnung-h{font-style:normal;font-size:var(--t-mikro);color:var(--tx-muted);
+.side-ordnung-h{font-style:normal;font-size:var(--t-mikro);color:var(--coque-tinte-2);
  padding-left:var(--sp-2)}
 /* -- 5 · LA BARRE MOBILE EST REMPLIE, PAS REFAITE. .mobbar vient de P0 :
       elle est display:none sur ordinateur et collee en bas sous 430 px,
@@ -13026,7 +13026,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .kp-a>*{grid-column:1}
  .kp-a>.kp-akt{grid-column:2;grid-row:1/span 3;margin:0;padding:0;align-self:center}
  .kp-akt>.btn-prim{min-height:36px}
-}
+} @media(min-width:1920px){ /* N2 2560 : plus de carte etiree, colonnes */ .kp-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,720px),1fr));align-items:start} }
 
 /* ============================================================
    02.10.2026 - LA COLONNE DES ACTIONS MANGEAIT LE TEXTE DE LA CARTE.
@@ -14417,7 +14417,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  padding-bottom:var(--sp-3);border-bottom:1px solid var(--linie-weich)}
 .w4a-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0}
 .w4a-filter .chip-pick{min-height:var(--tap)}
-.w4a-seg{margin-bottom:0}
+.w4a-seg{margin-bottom:0}[data-theme="dark"] .w4a-seg .chip-pick.on{color:var(--nacht-elfenbein)}/* Q10 : onglet actif du Planungs-Assistent en sombre, fond --navy (.seg button.on) + encre sombre de .chip-pick.on = 1,1:1 */
 
 .w4a-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 
@@ -21437,4 +21437,5 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 517 ---- */
 ${CSS_RESPONSIVE_GESAMT}
-`+TABLET_CSS+QUALITAET_CSS;
+`+TABLET_CSS+QUALITAET_CSS+MOBIL_A_CSS;   // MOBIL-A (30.11.2026) : le téléphone, en tout dernier (styles/mobilA.js)
+import { MOBIL_A_CSS } from "./styles/mobilA.js";

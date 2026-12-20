@@ -1,0 +1,308 @@
+{
+ "lot": "koordination2",
+ "fichiers": {
+  "src/modules/koordination/components/entscheidungsfeldZielStil.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "Module de style injecté : constante CSS ENTSCHEIDUNGSFELD_ZIEL_CSS (zone de toucher 44 px du signe ⓘ du titre d'Entscheidungsfeld), STIL_ID, et stilEinsetzen(doc) qui crée une balise <style> dans <head> une seule fois (garde getElementById). Seule écriture : DOM (doc.head.appendChild l. 34), aucune écriture de données ni de droit ; pas de signal. Aucune anomalie, hormis que la ligne citée l. 34 par D1 est une écriture DOM et non métier."
+    ]
+   ]
+  },
+  "src/modules/koordination/eskalationServer.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Interrupteur pur : ESKALATION_SERVER_SCHALTER = « koordination:eskalation_server_1130 » et eskalationServerFuehrt() (schalterAn, false sur exception). Sous « an », la Wächter-Uhr serveur (aufgabe_eskalation_fuehren) pose/retire les cloches « aufgabe-eskal:* » et KoordinationWaechter se tait. Aucune écriture, aucun profil ni garde de droit ici."
+    ]
+   ]
+  },
+  "src/modules/koordination/faktenVerlauf.js": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     55,
+     "Logique pure du journal des faits du Morgen-Digest (GF-21 · K23.7) : gesehneFakten() nettoie {faktId,text,ziel} et écarte les faits sans id ; faktenVerlaufLauf() ajoute le jour au journal (wiederkehrTage), et au 3e jour distinct (istWiederkehrend) pousse le fait dans `faellig`, remet `tage` à zéro et date un `gemeldet`. Aucune écriture : rend une copie que repository.faktenGesehen écrit. Pas de garde de droit. Pas de bug visible ; `jetzt` est appelé une fois par fait franchi (horodatages possiblement différents dans un même passage)."
+    ]
+   ]
+  },
+  "src/modules/koordination/gfAbteilungSteuerung.js": {
+   "lignes": 122,
+   "tranches": [
+    [
+     1,
+     122,
+     "Steuerungsleiste GF par Abteilung (T45.5) : interrupteur gf:abteilung_steuerung_1119 (gfAbteilungSteuerungAn), droit sonder.gf_abteilung_steuerung via rechtOderStandard (standard chefin) dans darfGfSteuerung l. 40, tables GF_STEUERUNG_GRUPPEN (groupe NAVG → rolle), GF_STEUERUNG_OHNE (Disposition/Kommunikation exclus), GF_STEUERUNG_TITEL ; gruppeVon(), gfSteuerungZiel() (droit puis interrupteur) et gfAbteilungWerkzeuge() qui compte Aufgaben offen/überfällig/blockiert, Ziele offen/gemeldet, Berichte neu (null si non lu) et liste les gestes de navigation (todosall, ziele, berichte, entscheidungen). Lecture seule, aucune écriture, aucune cloche. Incohérence : ici le profil GF est un DROIT, alors que gfKontrolle.gfNav/gfMenuGruppe testent le nom de rôle « chefin » en dur ; et le groupe LOHN mappe vers la tuile lohn (paie) pour la GF."
+    ]
+   ]
+  },
+  "src/modules/koordination/gfKontrolle.js": {
+   "lignes": 222,
+   "tranches": [
+    [
+     1,
+     103,
+     "En-tête gf38 L1-L2, interrupteur gf:profil_v2 (gfProfilV2An), GF_KONTROLLE_VIEW (vues de détail qm/unterkunft/teamleiter/projektmanager), helpers zahl/summe, neueKachel() (tuile « nicht gemessen » si aucun chiffre, sinon rot/gruen selon alarmes), zusatzKacheln() pour QM, Unterkunft & Fahrten, Koordination, entscheidungenJeAbteilung() (Map besitzer → offen/rot/orange — l. 81 est un Map.set local, pas une écriture de magasin bien que cité dans D1), abteilungsAmpel() et AMPEL_RANG/AMPEL_TEXT. Logique pure, aucune écriture, aucun droit lu."
+    ],
+    [
+     104,
+     222,
+     "gfAbteilungsKontrolle() (tuiles triées par Ampel, Schwellen et Schwerpunkte de gfLeitlinien, Ampel globale), kachelAlarme(), gfAufgabenblick() (tâches de l'akteur non terminées triées overdue d'abord, file, Berichte neu, Ziele gemeldet ; null si non lu), puis le menu GF L6 : GF_NAV_GRUPPE, GF_NAV_BLEIBEN, GF_REITER (gfaufgaben/gfcockpit/gfkontrolle/gfsteuerung), gfReiterAktiv(), gfMenuGruppe(), gfNavKopf(), gfNav(), gfNavAlle(). Aucune écriture. Gardes par NOM de rôle « chefin » (l. 199, 206, 214) et non par droit. Le commentaire JSDoc de gfAbteilungsKontrolle (l. 104-108) est collé devant kachelAlarme (l. 109) : documentation mal placée."
+    ]
+   ]
+  },
+  "src/modules/koordination/gfLeitlinien.js": {
+   "lignes": 96,
+   "tranches": [
+    [
+     1,
+     96,
+     "Clé state:gfleitlinien (vision, Schwerpunkte, Schwellen, Verlauf ≤ 200) : leitlinienLesen() normalise, leitlinienAenderung() calcule le diff, leitlinienNeu() construit le nouvel état avec entrée de Verlauf. _roh.lesen (sGet l. 77) et _roh.speichern : sGet puis ÉCRITURE sSet(state:gfleitlinien) l. 82 et journal logEreignis(koordination/gf_leitlinien_geaendert) l. 84, emballés par seriellesRepository avec torWache(\"leitlinien\") l. 94 (domaine SCHREIB_BEREICHE leitlinien, standard master+chefin) et refus keine_berechtigung. Profil : chefin/master. Pas de cloche. Doute : `wer` (akteur du journal) vient de l'appelant sans vérification."
+    ]
+   ]
+  },
+  "src/modules/koordination/gfPeriode.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Interrupteur gf:cockpit_periode (gfCockpitPeriodeAn) et GF_COCKPIT_PERIODEN monat/quartal/jahr ; periodeSchritt(anker, periode, richtung) avance/recule d'un jour, d'une semaine, d'un mois, d'un quartal (3 mois, après setDate(1)) ou d'un an sur une copie de la date, rend aujourd'hui si illisible. Logique pure, aucune écriture, aucune garde de droit (le droit rentab est lu ailleurs)."
+    ]
+   ]
+  },
+  "src/modules/koordination/gfSteuerungUnten.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Interrupteur gf:abteilung_steuerung_unten_1122 (gfSteuerungUntenAn, === true) qui place la leiste GfAbteilungLeiste en bas de l'écran au lieu de l'en-tête ; n'agit que si gf:abteilung_steuerung_1119 est AN. Aucune écriture, aucun droit, aucune cloche."
+    ]
+   ]
+  },
+  "src/modules/koordination/glockeVerdikt.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Témoin de cloche (Audit A1) : neueGlocke() {ok:true}, mitGlockeFehler() copie la pièce et pose glockeFehler non énumérable si la cloche est tombée, GLOCKE_FEHLER_TEXT « Aufgabe gespeichert — Benachrichtigung nicht zugestellt », glockeToast() affiche l'avertissement « warn » ou le texte de succès. Concerne les signaux (cloches) des portes todoSpeichern/todoStatus/todoOrganisation ; aucune écriture de magasin, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/koordination/hooks.js": {
+   "lignes": 158,
+   "tranches": [
+    [
+     1,
+     158,
+     "Hook useKoordination({drole, akteur, schreibRechte}) : useQuery clé [koordination, uebersicht, drole, akteur, rechteKey] sur koordinationRepository.uebersicht (lecture filtrée berichte_lesen), drapeaux gelesen/leseFehler, listes todos/ziele/berichte/entscheidungen/entscheidungAufschuebe ; refresh invalide [koordination] (l. 59). Il expose toutes les portes d'ÉCRITURE emballées par aktion() : todoSpeichern, fadenEroeffnen (chatRepository.dispoSenden l. 96, sans refresh), todoStatus, todoOrganisation, faktenGesehen (l. 99), todoOrganisationAkzeptieren/Zurueckziehen, todoPruefungAufheben, todoNachricht, todoLoeschen (avec {rolle} sous koordination:loeschen_nur_poseur l. 105), zielSpeichern/Rueckmelden/Status/Loeschen, berichtSpeichern/Archivieren/Wiederherstellen/StatusSetzen/Gelesen/AlsGelesen/AnlageNachreichen/AnlageEntfernen/Loeschen, entscheidungSchliessen/Zuruecknehmen/Vertagen/Ablehnen/AufschubZuruecknehmen ; stabilerRechteSchluessel() sérialise les droits de façon triée. Toutes ces lignes sont citées dans D1. Les gardes sont dans le repository. Remarque : `akteur` entre dans la clé mais pas dans les deps du useMemo (inoffensif, les portes ne le capturent pas)."
+    ]
+   ]
+  },
+  "src/modules/koordination/index.js": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     85,
+     "Surface publique du module koordination : réexporte BerichtLeser, KoordinationWaechter, Entscheidungsfeld, EntscheidungsSicht/EntscheidungsZeile, les sichten (ancres D4, radar, digest, kachelRegel…), useKoordination, koordinationRepository/koordinationBackend/seedeDemoKoordination/KOORD_KEY, et une longue liste de fonctions et constantes de logic.js (statuts, droits darfZiel*/darfAufgabe*/darfBericht*, Bericht-Anlagen, wiederkehr, Leserbreite, kacheln, eskalationen). Aucune écriture, aucune garde ; TeamleiterBereich et GfCockpit volontairement non réexportés (chargement paresseux)."
+    ]
+   ]
+  },
+  "src/modules/koordination/kachelKennzahlen.js": {
+   "lignes": 107,
+   "tranches": [
+    [
+     1,
+     107,
+     "Kennzahlen jointes au Bericht (GF-20, interrupteur koordination:bericht_kennzahlen) : KACHEL_KENNZAHLEN par Abteilung, kachelKennzahlen() ne garde que les nombres finis, einsatzSchichtenWieKachel() (prévu sous gf:kachel_nicht_gemessen sinon computeWeek), berichtKachelWelt() assemble le monde des tuiles (einsatzleiter, kraftstoff, fuhrpark, verwaltung, lohn, lnb, material, statistiker). Aucune écriture, aucun droit. Bugs : avec les défauts lt={} / vw={} (non lus, laedt undefined) kraftstoff et verwaltung rendent des 0 mesurés au lieu de « absent », contredisant la règle K23.16 ; lohn.mitarbeiter fait `ma.length || undefined`, donc un vrai 0 devient « non mesuré »."
+    ]
+   ]
+  },
+  "src/modules/koordination/kostenAbteilung.js": {
+   "lignes": 218,
+   "tranches": [
+    [
+     1,
+     111,
+     "En-tête ordre n°1020/n°1065 (Kosten je Abteilung, sans paie), interrupteurs ueberwachung:kosten_abteilung_1122 et ueberwachung:kosten_material_1123, KOSTEN_PERIODEN tag/woche/monat, helpers de date UTC (p2, isoAus, datumAus, deTag) et kostenPeriode() qui calcule la fenêtre (KW ISO lundi-dimanche, mois civil), la clé periodenKey de kraftstoff et le libellé. Logique pure. Doute : periodenKey/periodenLabel de kraftstoff sont appelés avec l'art « tag » — si kraftstoff ne connaît pas « tag », la ligne Kraftstoff d'un jour ne trouvera jamais sa clé et rendra 0."
+    ],
+    [
+     112,
+     218,
+     "kostenPeriodeSchritt(), imFenster(), rund(), sommes par porte existante : kraftstoffKosten (berichtAggregat gesamtFreigegeben, rend 0 si la période n'a pas de ligne), unterkunftKosten (Soll de unterkunftNaechte), schulungKosten (kostenNachKategorie ausbildung), fuhrparkKosten (kfzKostenSumme), fensterTage(), materialKosten (mieteKostenInTagen, archivées écartées) ; KOSTEN_ABTEILUNGEN (vues fuel/unterkunft/kosten/fzkosten), KOSTEN_MATERIAL (geld:true) et kostenJeAbteilung() qui rend « nicht gemessen » pour kein_recht / geld_verborgen / nicht_gelesen. Garde : lesbar(view) fourni par l'appelant, droit material.miete_geld via geldSichtbar. Aucune écriture. Deux blocs JSDoc consécutifs (l. 190-199) pour une seule fonction."
+    ]
+   ]
+  },
+  "src/modules/koordination/quelleLabel.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Libellé des sources muettes du bandeau « Unvollständig gezählt » : quelleLabel() via ANSICHT_LABEL + tt, quellenSchweigenText() (vide sans source), interrupteur QUELLE_LABEL_SCHALTER entscheidungen:quelle_label et quellenRohText() (clés brutes). Aucune écriture, aucun droit. Incohérence : quellenRohText rend le préfixe « …schweigt: » même pour une liste vide, alors que quellenSchweigenText rend \"\"."
+    ]
+   ]
+  },
+  "src/modules/koordination/logic.js": {
+   "lignes": 2441,
+   "tranches": [
+    [
+     1,
+     200,
+     "En-tête du module pur, imports (clean/euro/anzahlText, isoWeek/berlinTag, schreibRollen/DROLE_LABEL de roles.js, periodenKey/periodenLabel de kraftstoff, rechtOderStandard, schalterAn de schalterKarte) ; KOORD_ROLLEN (cibles d'une tâche, dont chefin/master/unterkunft/fahrgemeinschaft/projektmanager/qm) ; TODO_STATUS (9 états dont unzureichend), TODO_QUELLE, TODO_PRIO, ORG_STATUS ; statusInfo/quelleInfo/prioInfo ; familles istOffen/istFertig/istAbgebrochen ; todoFehler() (titre, destinataire, rôle, prio, date, statut, source, Frist obligatoire K23.9 via fristPflichtFuerAuftrag) ; massgeblicheFrist() (Frist acceptée opposable, décision 22). Aucune écriture. Le commentaire l. 141 liste 4 statuts ouverts alors que istOffen en compte 5 (unzureichend)."
+    ],
+    [
+     201,
+     400,
+     "Bloc BUGS-947 « une échéance est un jour » : istTagesFrist, fristVorbei() (jour nu comparé en jours de Berlin), istUeberfaellig(), todosSortiert(), todosFiltern() (rolle, statut, source, prio, personne, fristVon/Bis sur la Frist opposable, création von/bis), todosNachRolle() (l. 326 = Map.set local, cité par D1 bien que non-écriture), todoZusammenfassung(), BEREICHE, meinArbeitstag() et l'helper isoTag (l. 397). Pur, aucune écriture ni garde. Incohérence : isoTag lit le jour LOCAL de l'appareil (getFullYear/getDate) alors que fristVorbei lit berlinTag — sur un appareil hors fuseau Berlin, « heute » et « überfällig » peuvent diverger."
+    ],
+    [
+     401,
+     600,
+     "offeneFristen() (zuBeantworten/laufend/überfällig/erledigt/abgebrochen des tâches zugewiesen), bereichZaehler(), ueberwachung() (drapeaux offen/überfällig/organisationOffen) ; cycle des Ziele : ZIEL_STATUS, ZIEL_URTEIL, ZIEL_MELDBAR, zielStatusInfo, ZIEL_POSEUR_STANDARD et zielPoseur(), DROITS darfZielMelden() l. 518 (droit sonder.koordination_ueber standard chefin/master, ou rolle visée, ou Ziel « dispo ») et darfZielPruefen() l. 528 (ueber ou poseur), zielFehler(), zieleDerPeriode(), zieleAusserhalbDerPeriode(), zielFortschritt(). Aucune écriture."
+    ],
+    [
+     601,
+     800,
+     "Berichte : BERICHT_PERIODEN tag/woche, istTagIso(), tagAusIso(), montagVon(), berichtPeriode() (Tagesbericht/Wochenbericht, KW et plage de jours, date de Berlin pour les anciens), GELD_SCHLUESSEL et kennzahlWert() (euro seulement si le nom dit l'argent), berichtFehler(), istArchiviert(), berichteVon(), archivierteBerichte(), letzteBerichte() (l. 785 Map.set local). Pur, aucune écriture. Doute : la regex GELD_SCHLUESSEL /eur|…|summe/ attrape aussi des noms non monétaires contenant « eur » ou « summe »."
+    ],
+    [
+     801,
+     1000,
+     "Droits de lecture des Berichte : BERICHT_LESER (chefin/master/teamleiter), berichtLeser() via schreibRollen(\"berichte_lesen\"), darfBerichteLesen() l. 830, darfBerichtArchivieren() l. 836 (exclut qm par NOM de rôle en dur l. 850) ; BERICHT_STATUS, BERICHT_STATUS_META, berichtStatus(), berichtStatusRoh(), istBerichtStatus(), berichtGelesenText() (jour de Berlin) ; Anlagen : berichtAnlagen() (forme unique, ancienne forme dateiId), aktiveAnlagen(), anlageGroesse() ; début du commentaire de anlageEntfernenRefus. Aucune écriture."
+    ],
+    [
+     1001,
+     1200,
+     "ANLAGE_ENTFERNEN_REFUS (4 motifs), anlageEntfernenRefus() (archivé, lu, plus neu, pas l'auteur ni son Abteilung), darfAnlageEntfernen() l. 1033 ; sichtbareBerichte() (qui a berichte_lesen voit tout, sinon ses rapports ; appelant anonyme voit tout), BERICHT_SORTIERUNG, berichteEingang() (filtre visibilité/archive/statut/Abteilung/période/recherche + 5 tris), berichteZaehler() ; long commentaire D3 et BERICHT_FELDER_NEU, berichtOrt(). Aucune écriture. Doute : sichtbareBerichte laisse passer TOUT à un appelant qui ne se nomme pas (garde déléguée à la porte/RLS)."
+    ],
+    [
+     1201,
+     1400,
+     "berichtText() (normalise ligne par ligne), berichtAbsaetze(), berichtKennzahlen(), istBerichtGelesen(), istBerichtBearbeitet(), histEintrag(), berichtLeseHistorie(), berichtBearbeitungsHistorie() (vollstaendig), BERICHT_ANLAGE_MAX 2 Mo, BERICHT_ANLAGE_TYPEN, anlageFehler(), DROIT darfAnlageNachreichen() l. 1348 (auteur, Abteilung, ou berichte_lesen), berichtAufgabeVorlage() (charge utile de todoSpeichern : besitzerRolle = Abteilung, refTabelle berichte, quelle zugewiesen, deadline saisie, clientRequestId bericht:<id>#n) ; constantes LESER_BREITE_KEY/MIN. Aucune écriture de magasin."
+    ],
+    [
+     1401,
+     1600,
+     "LESER_BREITE_MAX/STANDARD, leserBreiteKlemmen(), leserBreiteLesen(), ÉCRITURE appareil leserBreiteSchreiben() l. 1421 (localStorage app:berichtleser, sous try) ; berichtAufgabeVerweis() (renvoi id+refTabelle/refId sans titre ni porteur) ; BERICHT_ZIEL (chefin/master → berichte, teamleiter → koord), klickbar() ; SIGNAUX : berichtGemeldetNotifs() (cloche bericht_gemeldet « Neuer Bericht einer Abteilung » à dispo:<lecteur>, qm exclu l. 1547) et berichtAnlageNachgereichtNotifs() (cloche bericht_anlage_nachgereicht, aligné sur la première sous opt.wieBericht). Incohérence : un profil qui reçoit berichte_lesen par surcharge mais absent de BERICHT_ZIEL est envoyé vers la vue « berichte », peut-être hors de son allow ; le texte de cloche porte l'identifiant brut de l'Abteilung."
+    ],
+    [
+     1601,
+     1800,
+     "SIGNAL berichtGelesenNotif() (cloche bericht_gelesen « Dein Bericht wurde gelesen » vers dispo:<abteilung>, id sans lecteur, ziel todos) ; Zahlen-Cockpit : num(), gfKennzahlen() (Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung, postes non nuls), abteilungIc(), ABTEILUNG_VIEW, abteilungsKacheln() (tuiles einsatzleiter avec « nicht gemessen » sous GF-07, kraftstoff, fuhrpark, verwaltung, lohn, lnb, material, statistiker). Aucune écriture. Incohérence : seule la tuile Einsatzleitung honore nichtGemessen ; kraftstoff/fuhrpark/verwaltung/lnb/material affichent 0 vert pour un chiffre non lu ; abteilungIc ne connaît ni qm ni unterkunft (« • »)."
+    ],
+    [
+     1801,
+     2000,
+     "Fin de la tuile Statistiker (gewinn null → « nicht gemessen »), ajout lvKachel et view par ABTEILUNG_VIEW l. 1813 ; mitarbeiterDashboard() ; commentaires n°334/S74 ; ESK_NENN_MAX, eskalationsNamen(), eskalationen() (Problem-Schichten, LN fehlt dédupliqué, LN abgelehnt 2×, Bestätigungen, Kraftstoff, Belege, MA nicht planbar, überfällig ; tri rot/orange) ; KOORD_UEBER ; DROIT darfOrganisationZuruecknehmen() l. 1977 (sonder.koordination_ueber ou zugewiesenVon) ; AUFGABE_ENDZUSTAENDE, AUFGABE_WIEDEROEFFNEN_ZIELE, istEndzustand, début darfAufgabeWiederoeffnen. Aucune écriture. Incohérence : problemSchichten est compté en lignes alors que lnFehlt l'est en chantiers distincts."
+    ],
+    [
+     2001,
+     2219,
+     "darfAufgabeWiederoeffnen() (droit sonder.koordination_ueber), wiederoeffnenNr(), SIGNAL aufgabeWiedergeoeffnetNotifs() (cloche aufgabe_wiedergeoeffnet à porteur/zugewiesenVon/gesetztVon, id avec nr), DROIT darfPruefungAufheben() l. 2048 (ueber, sonder.pruefung_aufheben standard teamleiter/master, ou geprueftVon), aufgabePoseur() (gesetztVon seulement si c'est un profil connu), AUFGABE_ESKALATION_STUNDEN, ESKALATION_AB_UEBERGABE_SCHALTER et aufgabeEskalationAb(), naechsteEskalationsZeit(), eskalationsFaelligeAufgaben() (zugewiesen, ouverte, sans organisation, statut intact, > 24 h), DROITS darfAufgabeMelden() l. 2151 et darfAufgabePruefen() l. 2168 ; en-tête HOTFIX Nr. 3 et ZIEL_AN_ALLE/DISPO/ALLE_MA, zielAnAlleEmpfaenger(). Aucune écriture. BUG l. 2160 : une tâche sans besitzerRolle (besitzerId seul) peut être déclarée erledigt par N'IMPORTE quel rôle."
+    ],
+    [
+     2220,
+     2441,
+     "einmal(), zielEmpfaengerAufloesen() (dispo, rollen, alle MA, MA nommés ; refus Abteilung inconnue / sans destinataire), zielSendung() (voie simple ou empfaenger), zielAdresseLabel(), zielAnAllePlan() (dépliage idempotent par clientRequestId:<cible>, ne fait qu'un plan, l'écriture est dans repository.zielSpeichern) ; NUR_VORSCHLAG_ROLLEN [qm] et DROIT darfAufgabeZuweisen() l. 2300 (refus par nom de rôle qm) ; lvKachel() ; NICHT_GEMESSEN_KACHEL, KACHEL_NICHT_GEMESSEN_SCHALTER, KACHEL_GELD_DOMAENEN ; FRIST_PFLICHT_SCHALTER et fristPflichtFuerAuftrag() ; BEFUND_WIEDERKEHR_SCHALTER, befundWiederkehrAn(), WIEDERKEHR_*, wiederkehrTage(), istWiederkehrend(), wiederkehrendeFakten(), wiederkehrAufgabe() (tâche auto_vorschlag « Organisatorisches Problem klären » pour teamleiter). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/koordination/components/TeamleiterBereich.jsx": {
+   "lignes": 1913,
+   "tranches": [
+    [
+     1,
+     150,
+     "En-tête de l'écran Teamleiter (vues koord, todosall, ziele, ueberwachung) et imports (useKoordination, sichten, EntscheidungsSicht, Leitstand, Unbestaetigt, Verwaltung, LN, NK, BerichtLeser…) ; rolleLabel/tagLbl ; hook useKennzahlen() qui lit useLeitstand, useVerwaltung, useUnbestaetigt, medizinStand et calcule kraftstoffOffen, belegeFehlen, nichtPlanbar, lnFehlt, lnAbgelehnt (eskalierteLn, seuil LN_ESKALATION_SCHWELLE), todosUeberfaellig, todosBlockiert, nachweisLaeuftAb, pflichtVorEinsatz. Lecture seule, aucune écriture, aucune garde. Profil : teamleiter (et chefin/master qui ont les vues)."
+    ],
+    [
+     151,
+     300,
+     "Fin de useKennzahlen (bestaetigungOffen undefined tant que non lu) ; BerichteBlock : boîte des Berichte (filtres, zaehler, letzteBerichte, archive), ÉCRITURES lesen → berichtAlsGelesen/berichtGelesen l. 227, setzeStatus → berichtStatusSetzen l. 233 (toast « Bericht-Status geändert »), archivieren → berichtArchivieren l. 246, wiederherstellen → frage avec motif obligatoire puis berichtWiederherstellen l. 260 ; montage du BerichtLeser l. 271 avec berichtAnlageNachreichen l. 277, berichtAnlageEntfernen l. 280, todoSpeichern (Als Aufgabe übernehmen / Verknüpfen) l. 282-283 ; en-tête « BERICHTE DER ABTEILUNGEN » et bouton « Alle Berichte »/« Nur die letzten ». Gardes déléguées au repository. Incohérence : archivieren/wiederherstellen passent rolle: akteur alors que les autres portes passent rolle: drole ; letzteBerichte ignore les filtres f."
+    ],
+    [
+     301,
+     450,
+     "Rendu de la liste des Berichte (ligne cliquable klickbar → lesen, boutons « 📖 Lesen », BerichtStatusAktionen, « 🗂 Archivieren ») et de l'ARCHIV (« Aufklappen/Zuklappen », « ↩ Wiederherstellen ») ; début de KoordCockpit : zielFortschritt du jour/semaine, todoZusammenfassung, radar (radarSicht + radarNachEffekt), anfragenLage, bouton « ＋ Aufgabe zuweisen » gardé par istErreichbar(\"todosall\"), tuiles Ziele heute/Woche/Aufgaben offen/überfällig. Écritures déjà citées (via 227/246/260). Bugs : le bouton « Archivieren » l. 335 est rendu sans darfBerichtArchivieren et porte data-anker « bericht-status-setzen » (ancre d'un autre geste) ; « Wiederherstellen » l. 367 n'a pas d'ancre ; les compteurs Ziele/Aufgaben du cockpit affichent 0 sans tenir compte de ko.gelesen."
+    ],
+    [
+     451,
+     600,
+     "Fin de la ligne Anfragen, section « ESKALATIONEN & RADAR » (EntscheidungsSicht, bouton « Alle Entscheidungen » gardé par istErreichbar), montage de BerichteBlock ; LEER_TODO, WCHIP_FARBE, TAA_KPIS ; AufgabeFormular : save → onSave (todoSpeichern d'AlleAufgaben) avec quelle zugewiesen, zugewiesenVon = akteur, deadline ISO, mitwirkende ; champs An Abteilung *, Priorität, Deadline (étoile via fristPflichtFuerAuftrag), Titel, Beschreibung, Mitwirkende, Verantwortlich, Anhang (début du gestionnaire prepFile/saveFile). Écriture l. 530 citée dans D1. Profil teamleiter/chefin/master."
+    ],
+    [
+     601,
+     750,
+     "Fin de l'Anhang du formulaire : ÉCRITURE saveFile(file:todo-…) l. 601, ajout fonctionnel à dateien, toast d'erreur, vidage du champ ; boutons « Zuweisen »/« Abbrechen » ; aufgabeUnzureichendFrage() et aufgabeBlockierenFrage() (frage à motif obligatoire) ; AufgabeZeile : pruefungAufheben → todoPruefungAufheben l. 689 (frage « Ja, Prüfung aufheben »), setStatus → todoStatus l. 713 (rolle nommée seulement pour geprueft/unzureichend, glockeToast « Aufgabe aktualisiert »), zurueckgeben (unzureichend + nachbesserung), blockieren (blockGrund), unterSpeichern → todoSpeichern l. 736 ; méta de ligne. Écritures toutes citées. Doute : pruefungAufheben n'exige pas lui-même un motif non vide (seul le bouton est désactivé)."
+    ],
+    [
+     751,
+     900,
+     "Rendu d'AufgabeZeile : jetons statut/überfällig/kritisch/geprüft, pièces (DateiLink), nachbesserung, blockGrund, sous-tâches cochables (unterSpeichern(aufgabeUnterKreuz)), dernier pas du statusVerlauf en heure de Berlin ; boutons « ▶ In Bearbeitung », « ⛔ Blockiert », « ▶ Weiter », « ✓ Erledigt », « ✓ Abschließen (geprüft) », « ↩ Unzureichend », « ↺ Wieder öffnen », « ✕ Stornieren » (frage), « ↺ Prüfung » avec Begründung, « + Unteraufgabe » (aufgabeUnterDazu), « 💬 Kommentare », « 📎 Anhang » (ÉCRITURES saveFile l. 893 et todoSpeichern(aufgabeDateiDazu) l. 894), début de la corbeille. Bugs : les gestes de Prüfung (l. 831-839) s'affichent sans darfAufgabePruefen alors que ZielBlock consulte darfZielPruefen (règle A1 écran = porte) ; « Wieder öffnen » depuis erledigt part sans motif ; le champ fichier l. 885 n'est pas vidé après échec (le correctif S142-6 du formulaire n'est pas repris)."
+    ],
+    [
+     901,
+     1050,
+     "Corbeille → aufgabeLoeschenMitFrage → todoLoeschen l. 901 ; fil de commentaires → todoNachricht l. 925 (garde msgBusy ref) ; AlleAufgaben : états de filtres (rolle, statut, source, prio, personne, Frist von/bis, créé ab, recherche, überfällig), gefiltert/gruppen, tuiles KPI qui posent leur filtre, calendrier, clé d'envoi rufRef, save → todoSpeichern l. 998 avec clientRequestId (glockeToast « Aufgabe zugewiesen »), en-tête « ALLE AUFGABEN — ALLE ABTEILUNGEN », boutons « Kalender »/« Liste »/« Filter zurücksetzen »/« ＋ Aufgabe zuweisen », alerte N2 « Aufgaben nicht gelesen ». Écritures citées. BUG l. 1037 / TAA_KPIS l. 513-518 : la tuile « offen » compte tz.offen (5 statuts ouverts) mais filtre status === \"offen\" ; « erledigt » compte erledigt+geprüft mais filtre erledigt ; « kritisch » compte les ouvertes mais filtre toutes les kritisch : la tuile ne filtre pas ce qu'elle compte."
+    ],
+    [
+     1051,
+     1200,
+     "Barre de filtres d'AlleAufgaben (Abteilung, Status, Quelle, Priorität, Mitarbeiter, Suche, Frist von/bis, erstellt ab), Kalender, état vide, section « Aufgaben am … » du jour choisi, groupes par Abteilung avec jetons offen/überfällig/alle erledigt et AufgabeZeile ; LEER_ZIEL ; zielAbschliessenFrage() et zielUnzureichendFrage() ; début de zielLoeschenMitFrage(). Aucune écriture nouvelle dans la tranche (les lignes AufgabeZeile renvoient aux écritures 713/736/894/901/925)."
+    ],
+    [
+     1201,
+     1350,
+     "zielLoeschenMitFrage() : frage « Ziel löschen? » avec motif obligatoire puis tor(id, grund) = zielLoeschen l. 1204/1216 (toast « Ziel gelöscht ») ; ZielBlock : liste des Ziele, garde darfZielPruefen l. 1245, boutons « ✓ Abschließen », « ↩ Unzureichend », « ✓ erreicht », « ✗ verfehlt », « ↺ offen », corbeille 🗑 sans garde de rôle ; ZieleTab : clé zielRuf, tagZiele/wochenZiele/weitereZiele, save → zielSpeichern l. 1327 (zielSendung, gesetztVon = akteur, clientRequestId) ; début de setStatus. Écritures citées. Profil teamleiter/chefin/master (domaine ziele)."
+    ],
+    [
+     1351,
+     1500,
+     "setStatus → zielStatus l. 1351 (wer = personne de session, rolle = akteur, verdict booléen), abschliessen (erreicht), zurueckgeben (unzureichend + nachbesserung) ; rendu ZieleTab : bouton « ＋ Ziel anlegen », formulaire Periode/Datum/Abteilung (« — ohne Abteilung — », « Alle Abteilungen »)/ZielEmpfaengerWahl/Titel/Beschreibung, « Speichern »/« Abbrechen », trois ZielBlock ; OrganisationRuecknahme (garde darfOrganisationZuruecknehmen l. 1438, motif + frage « Ja, Übernahme zurücknehmen » puis onZurueck l. 1466) ; début d'UeberwachungTab (ueberwachung, abteilungsSicht). Écritures citées. Incohérence : l'option « — ohne Abteilung — » permet encore un Ziel sans destinataire, le défaut même que le HOTFIX Nr. 3 décrit."
+    ],
+    [
+     1501,
+     1650,
+     "UeberwachungTab : abteilungLesen (frage de lecture), abteilungOeffnen (vers todosall filtré si istErreichbar), akzeptieren → todoOrganisationAkzeptieren l. 1548 (toast « Organisation akzeptiert »), zurueckziehen → todoOrganisationZurueckziehen l. 1561 (glockeToast, verdict booléen) ; KraftstoffAbweichungen et KostenJeAbteilung (sous ueberwachung:kosten_abteilung_1122) ; tableau « ÜBERWACHUNG — ALLE ABTEILUNGEN » par todoZusammenfassung, colonne Entscheidungen filtre de la file. Écritures citées. Doute : akzeptieren ne transmet ni wer ni rolle — la porte ne peut pas juger QUI accepte une organisation."
+    ],
+    [
+     1651,
+     1790,
+     "Fin de la colonne Entscheidungen (« nicht gemessen » si la file n'est pas lue), panneau de faits de l'Abteilung choisie (EntscheidungsSicht, « Filter aufheben ») ; section « ÜBERWACHUNG — ZUGEWIESENE AUFGABEN » : jetons, Deadline, Organisation, bouton « ✓ Organisation akzeptieren » (→ akzeptieren), OrganisationRuecknahme ; KoordSkelett ; signature du composant par défaut TeamleiterBereich (view, akteur, person, weeks, qualis…). Aucune écriture nouvelle (renvoie à 1548/1561)."
+    ],
+    [
+     1791,
+     1913,
+     "useKoordination({ drole: akteur, akteur }) l. 1791, useKennzahlen, todosRolle, lecture NK (useQuery NK_QK → nichtkonformitaetenRepository.liste, nkOffeneSchritte), welt (weltFuerKoordination avec akten, sources mesurées seulement) ; squelette pendant ko.laedt ; routage todosall/ziele/ueberwachung/koord avec KoordZwillingPanel ; ZielEmpfaengerWahl : cases Dispo-Personal, Alle Mitarbeiter, Abteilungen, MA nommés (actifs), compte des Ziele qui partiront via zielSendung/zielEmpfaengerAufloesen. Aucune écriture (lectures seules). Doute : useKoordination est appelé sans schreibRechte — les surcharges de berichte_lesen de la GF ne s'appliquent pas à la lecture filtrée de cet écran."
+    ]
+   ]
+  }
+ },
+ "manques": [],
+ "bugs": [
+  "src/modules/koordination/components/TeamleiterBereich.jsx:1037 — tuiles KPI d AlleAufgaben (TAA_KPIS l. 513-518) : « offen » compte les 5 statuts ouverts mais filtre status === offen, « erledigt » compte erledigt+geprüft mais filtre erledigt, « kritisch » compte les ouvertes mais filtre toutes les kritisch — la tuile ne filtre pas ce qu elle compte.",
+  "src/modules/koordination/components/TeamleiterBereich.jsx:831 — gestes de Prüfung (« Abschließen (geprüft) », « Unzureichend », « Wieder öffnen », et l. 839) rendus sans darfAufgabePruefen, alors que ZielBlock (l. 1245) consulte darfZielPruefen : l écran offre des boutons que la porte refuse (règle A1).",
+  "src/modules/koordination/logic.js:2160 — darfAufgabeMelden rend true pour TOUT rôle quand la tâche n a pas de besitzerRolle (besitzerId seul) : n importe quel profil peut déclarer erledigt une tâche confiée à une personne.",
+  "src/modules/koordination/components/TeamleiterBereich.jsx:885 — le champ « 📎 Anhang » d une tâche existante n est pas vidé après échec (correctif S142-6 appliqué au seul formulaire l. 609) : re-choisir le même fichier ne déclenche rien.",
+  "src/modules/koordination/components/TeamleiterBereich.jsx:1548 — akzeptieren appelle todoOrganisationAkzeptieren({ id }) sans wer ni rolle : la porte ne peut pas juger qui accepte une organisation.",
+  "src/modules/koordination/components/TeamleiterBereich.jsx:335 — bouton « Archivieren » rendu sans darfBerichtArchivieren et portant data-anker koordination.koordination.bericht-status-setzen (ancre d un autre geste) ; « Wiederherstellen » l. 367 sans ancre.",
+  "src/modules/koordination/components/TeamleiterBereich.jsx:246 — archivieren/wiederherstellen (l. 246, 260) passent rolle: akteur alors que les autres portes de BerichteBlock passent rolle: drole.",
+  "src/modules/koordination/components/TeamleiterBereich.jsx:1396 — l option « — ohne Abteilung — » permet encore de poser un Ziel sans destinataire (rolle null, aucune cloche), le défaut que le HOTFIX Nr. 3 voulait fermer.",
+  "src/modules/koordination/components/TeamleiterBereich.jsx:1791 — useKoordination sans schreibRechte : la lecture filtrée par berichte_lesen ignore les surcharges de droits de la GF sur cet écran.",
+  "src/modules/koordination/kachelKennzahlen.js:83 — berichtKachelWelt : avec lt={} / vw={} (non lus) kraftstoff et verwaltung rendent des 0 « mesurés » (contraire de K23.16) ; l. 97 lohn.mitarbeiter fait ma.length || undefined, un vrai 0 devient « non mesuré ».",
+  "src/modules/koordination/logic.js:1702 — abteilungsKacheln : seule la tuile Einsatzleitung honore nichtGemessen ; Kraftstoff, Fuhrpark, Verwaltung, LN, Material affichent un 0 vert pour un chiffre non lu.",
+  "src/modules/koordination/logic.js:397 — isoTag lit le jour LOCAL de l appareil alors que fristVorbei/istUeberfaellig lisent le jour de Berlin : meinArbeitstag peut classer « heute » une tâche que le même écran dit überfällig hors fuseau Berlin.",
+  "src/modules/koordination/gfKontrolle.js:206 — gfMenuGruppe/gfNav/gfReiterAktiv (l. 199, 206, 214) testent le NOM de rôle « chefin » en dur, alors que gfAbteilungSteuerung.js:40 passe par le droit sonder.gf_abteilung_steuerung (Rechte-Regel ③).",
+  "src/modules/koordination/quelleLabel.js:30 — quellenRohText rend le préfixe « Unvollständig gezählt — mindestens eine Quelle schweigt: » même pour une liste vide, quand quellenSchweigenText rend \"\".",
+  "src/modules/koordination/kostenAbteilung.js:106 — periodenKey/periodenLabel de kraftstoff appelés avec l art « tag » : si kraftstoff ne connaît pas « tag », kraftstoffKosten d un jour ne trouve jamais sa ligne et rend 0 au lieu de « nicht gemessen » (doute, non vérifié hors lot)."
+ ]
+}

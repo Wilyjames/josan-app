@@ -123,7 +123,7 @@ describe("BUGS-947 L11 · Q1① — rejouer le meme fait ne sonne pas deux fois"
     const notifs = notifsDuWaechter();
     expect(notifs.length, "aucune escalade : le cas de mesure s'est evapore")
       .toBeGreaterThan(0);
-    expect(notifs.map((n) => n.id)).toContain(aufgabeEskalationId("t-eskal-1", "lnb"));
+    expect(notifs.map((n) => n.id)).toContain(aufgabeEskalationId("t-eskal-1", "lnb", "einsatzleiter"));   // F1 (30.11) : le porteur dans l'id
     for (const n of notifs) expect(n.id.startsWith(AUFGABE_ESKALATION_PRAEFIX)).toBe(true);
   });
 

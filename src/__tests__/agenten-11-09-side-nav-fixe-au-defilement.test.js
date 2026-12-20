@@ -66,7 +66,8 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
   it("la grille .shell reserve la colonne du menu — le contenu ne peut pas passer dessous", () => {
     // 08.10.2026 · charte du menu (181549454) : la colonne est un jeton, `--side-w`,
     // défini une fois avec ses deux variantes. La garde tient la grille, pas le chiffre.
-    expect(styles).toMatch(/\.shell\{display:grid;grid-template-columns:var\(--side-w\) 1fr;min-height:100vh\}/);
+    // M13, 04.12 : f0c191eabd (MOBIL-A, 30.11) ajoute le repli « ;min-height:100dvh » après 100vh — admis tel quel, rien d'autre.
+    expect(styles).toMatch(/\.shell\{display:grid;grid-template-columns:var\(--side-w\) 1fr;min-height:100vh(?:;min-height:100dvh)?\}/);
     expect(lire("src/styles/tokens.js")).toMatch(/"--side-w":\s*\d+/); // 26.10.2026 · P18 : SEITE_SKALA vit dans styles/tokens.js
   });
 

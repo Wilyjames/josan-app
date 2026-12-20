@@ -70,7 +70,7 @@ export function wochenMerkmale(tag) {
     sonntag: `${jahr}-${m[4]}-${m[3]}`,
     slug: m[0].replace(/[^a-z0-9]+/gi, "-"),
     pipe: `${m[0]}|`,
-    unterstrich: `${m[0]}_`,
+    unterstrich: `${m[0]}_`, raute: `${m[0]}#`,   // L1 · 30.11 (constat M9 B6bis a) : « <tag>#<maId> » (state:wa, HF B6bis) appartient aussi à la semaine
     doppelpunkt: `${m[0]}:`,
   };
 }
@@ -258,7 +258,7 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
     const alt = werte[key];
     if (!istObjekt(alt)) return familien.push(familie(key, "unveraendert", { motiv: "forme inattendue (pas un objet) : non touchée" }));
     const neu = {}; let entfernt = 0;
-    for (const [k, v] of Object.entries(alt)) { if (k.startsWith(praefix)) entfernt += 1; else neu[k] = v; }
+    for (const [k, v] of Object.entries(alt)) { if (k.startsWith(praefix) || (praefix === M.unterstrich && k.startsWith(M.raute))) entfernt += 1; else neu[k] = v; }   // L1 · 30.11 (M9 B6bis a) : la clé par maId part avec la semaine, jamais orpheline
     familien.push(familie(key, entfernt ? "entfernen" : "unveraendert", {
       vorher: anzahl(alt), entfernt, bleibt: anzahl(alt) - entfernt, neu: entfernt ? neu : undefined,
       motiv: `entrées ${was} de la semaine (clé commençant par « ${praefix} »)`,

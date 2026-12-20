@@ -24,7 +24,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // « ✕ Ablehnen » fermait la demande, sans que personne ne demande rien.
 import { frage } from "../../../lib/frage.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
-import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
+import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js"; import { useSinnMelden, plausibilitaetKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 import DateiLink from "./DateiLink.jsx";
 import { fahrzeugGeplant, motivInfo } from "../verbrauchSchaetzung.js"; import { datumKurz } from "../maNachtraeglich.js";   // Q13b (04.11.2026) : « kein Fahrzeug eingeplant » à l'Annahme, sans bloquer
 // WORTLAUT 269 — « Ce contrôle doit être fait avant de se mettre à
@@ -41,7 +41,7 @@ import { gleicherName } from "../../../lib/format.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
 import NachfassMarke from "../../audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../../audit/nachfassRegarde.js";
 import { antwortLage } from "../../../lib/antwortzeit.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FUELREQ_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { kfDesignAn } from "../kfDesign1211.js"; // AUD-D10-301 (04.11.2026)
 
 function fahrzeugLabel(a, fahrzeuge) {
   const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
@@ -327,7 +327,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         {routenPunkte(a).map((p, i) => (
           <div key={i} className={"kf-pt " + p.art}>
             <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
-            <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+            <span>{p.adresse}{p.grund ? (kfDesignAn() ? <em>{p.grund}</em> : <em> — {p.grund}</em>) : null}</span>
           </div>
         ))}
         {a.hinRueck && <div className="kf-pt rueck"><i>↩</i><span>{tt("… und zurück")}</span></div>}
@@ -636,7 +636,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   // et laissait ici tous les boutons armés. La surcharge descend maintenant
   // depuis l'hôte (App → KraftstoffLeitstand → ici) et vaut pour la révision
   // ET pour les deux décisions d'argent.
-  const rechte = schreibRechte || (lt && lt.schreibRechte) || null;
+  const rechte = schreibRechte || (lt && lt.schreibRechte) || null; useSinnMelden("kraftstoff_plausibilitaet", plausibilitaetKonstate, lt && Array.isArray(lt.anfragen) ? { anfragen: lt.anfragen, bewerte: (a) => plausibilitaet(a, { belegBetrag: a.belegBetrag ?? (a.beleg && a.beleg.belegBetrag), belegDatum: a.belegDatum ?? (a.beleg && a.beleg.createdAt), schichtDatum: (a.schichtInfo && a.schichtInfo.datum) || "", fahrzeugKraftstoff: ((fahrzeuge || []).find((f) => f.id === a.fahrzeugId) || {}).kraftstoff, ...plausiUmfeldAus(a, lt.anfragen, { schichtBestaetigt: a.schichtBestaetigt, fgFahrzeuge: a.fgFahrzeuge }) }) } : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien n'est bâti ni envoyé) : le score du module → file du Zwilling
   // R3.4 · F1 — le permis et les périodes du parc, par la MÊME requête (et le
   // même cache) que l'écran Fuhrpark. Non lu ou refusé → `null` : la carte ne
   // dit rien plutôt que « kein Führerschein » pour tout le monde.

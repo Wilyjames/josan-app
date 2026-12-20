@@ -1,0 +1,72 @@
+// ============================================================
+//  VERNETZUNG V6.reprise · terrain (17.12.2026, B5) — LE PLAFOND D'UN PAS = CE QUE LE CODE PERMET (recadrage de la Chefin).
+//  Exécuteurs : QM-Freigabe (erteilen ↔ zurückziehen, ≤ 4), l'interrupteur GF des Meldungen terrain (relu avant, ≤ 4),
+//  LN freigeben, Zustand, Archiv (dokumentAblage, sans rückweg : ≤ 3 avec Ja). La porte de l'Ablage REND un refus au lieu
+//  de lever : l'exécuteur le lève, pour que le Zwilling ne compte jamais un refus comme fait.
+//  Restent plafonnés, raison technique ou légale : Zeitbefund (fait constaté sur place ; Krankheit : Art. 9), Unterschrift
+//  et Abzeichnen (jamais vertreten), Akte/Checkliste/Kontrolle vorbereiten (rechnent sur le plan et les Kästen de la fenêtre,
+//  PhaseCSchirme), Versand et Rückgabe d'un Dokument (partent avec la Vorlage de la vue), Korrektur (contenu : brouillon, 2).
+//  Chargé seulement par terrain.js (clé vernetzung:wirkung_terrain_1217) : clé AUS → rien de neuf.
+// ============================================================
+import { qmFreigabeRepository } from "../../../modules/projekte/qmFreigabe.js";
+import { dokumentAblage } from "../../dokument/ablage.js";
+import { terrainMeldungGfSetzen, terrainMeldungGfLesen } from "../../../modules/maHeute/autopilotTerrain.js";
+
+const txt = (v) => (v == null ? "" : String(v).trim());
+const WER = "Zwilling";
+const GRUND = "Vorschlag des Zwillings";
+const RUECK = "Rückgängig (Zwilling)";
+const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
+const ohneRefus = (r) => { if (r && r.refus) throw new Error(txt(r.refus.code || r.refus.grund || r.refus.text) || "Refus der Ablage"); return r; };
+
+export const TERRAIN_GRUENDE = Object.freeze({
+  VOR_ORT: "Ein Fakt vor Ort (Anwesenheit, Ist-Zeit, Durchführung, Kontrolle): nur wer dort war, stellt ihn fest",
+  ZEITRAUM: "Eine Abwesenheit über einen Zeitraum ist ein Fakt; Krankheit sind Gesundheitsdaten (Art. 9 DSGVO): nur von Hand",
+  SELBST: "Läuft schon selbst (Folge einer genehmigten Nachmeldung, zeitMeldung/folge.js); der Zwilling stellt hier nichts zusätzlich an",
+  PHASE_C_FENSTER: "Rechnet auf dem Plan und den Kästen des offenen Fensters (PhaseCSchirme): kein Schreibweg ohne sie",
+  UNTERSCHRIFT: "Eine Unterschrift oder ein Abzeichnen wird nie vertreten",
+  VORLAGE: "Das Dokument geht mit seiner Vorlage (Gabarit) aus der Ansicht hinaus: kein Versand ohne sie",
+  INHALT: "Den Inhalt kennt nur ein Mensch: der Zwilling legt einen Entwurf vor",
+  MA: "Handlung des Mitarbeiters selbst",
+});
+const nur = (grund, deckel = 1) => ({ deckel, deckelGrund: grund });
+const G = TERRAIN_GRUENDE;
+
+export const TERRAIN_REPRISE = Object.freeze({
+  // --- Zeitbefund : fait constaté ---
+  ...Object.fromEntries(["praesenzQualifizieren.praesenzQualifizieren", "praesenzQualifizieren.ruecknahmeQualifizierung", "istErfassung.istSetzen",
+    "istErfassung.ruecknahmeNachPlan", "durchfuehrungBefund.durchfuehrungSetzen", "korrektur.korrigieren"].map((k) => [`te.zeitbefund.${k}`, nur(G.VOR_ORT)])),
+  "te.zeitbefund.abwesenheitZeitraum.abwesenheitEintragen": nur(G.ZEITRAUM),
+  "te.zeitbefund.abwesenheitZeitraum.ruecknahmeAbwesenheit": nur(G.ZEITRAUM),
+  "te.zeitMeldung.folge.folgeAufgabe": nur(G.SELBST),
+  "te.zeitMeldung.folge.folgeErledigen": nur(G.SELBST),
+  // --- Phase C ---
+  ...Object.fromEntries(["akteUndCheckliste.akteAnlegen", "akteUndCheckliste.checklisteMitAkteErzeugen", "akteUndCheckliste.checklisteEntwurfLegen",
+    "akteUndCheckliste.checklisteNachfuehren", "akteWaehlen.akteWaehlen", "kontrolle.kontrolleVorbereiten"].map((k) => [`te.phasec.${k}`, nur(G.PHASE_C_FENSTER)])),
+  "te.phasec.checklistePruefen.punktAbzeichnen": nur(G.UNTERSCHRIFT),
+  "te.phasec.dokumentVersand.dokumentUnterschreiben": nur(G.UNTERSCHRIFT),
+  "te.ma.psaAusgabe.psaAusgabeUnterschreiben": nur(G.UNTERSCHRIFT),
+  "te.phasec.kontrolle.kontrolleErfassen": nur(G.VOR_ORT),
+  "te.phasec.dokumentVersand.dokumentInAppSenden": nur(G.VORLAGE),
+  "te.phasec.dokumentVersand.lnZurueckAnManager": nur(G.VORLAGE),
+  "te.phasec.lnBuero.dokumentKorrigieren": nur(G.INHALT, 2),
+  "te.phasec.kontrolle.qmFreigabeErteilen": {
+    entwurf: (c) => ({ vorlage: txt(c.vorlage), version: txt(c.version), drole: txt(c.drole) || null }),
+    ausfuehren: async (e) => { await qmFreigabeRepository.freigabeErteilen({ vorlage: e.vorlage, version: e.version, von: WER, drole: e.drole }); return { vorlage: e.vorlage }; },
+    rueckgaengig: async (e) => { await qmFreigabeRepository.freigabeZurueckziehen({ vorlage: e.vorlage, grund: RUECK, von: WER, drole: e.drole }); } },
+  "te.phasec.lnBuero.lnwFreigeben": {
+    entwurf: (c) => ({ id: txt(c.id) }), deckel: 3, deckelGrund: UNWIDERRUF,
+    ausfuehren: async (e) => { ohneRefus(await dokumentAblage.freigeben(e.id, { von: WER, grund: GRUND })); return { id: e.id }; } },
+  "te.phasec.lnBuero.dokumentZustandSetzen": {
+    entwurf: (c) => ({ id: txt(c.id), nach: txt(c.nach) }), deckel: 3, deckelGrund: UNWIDERRUF,
+    ausfuehren: async (e) => { ohneRefus(await dokumentAblage.zustand(e.id, e.nach, { grund: GRUND, von: WER })); return { id: e.id, nach: e.nach }; } },
+  "te.phasec.dokumentArchiv.dokumentArchivieren": {
+    entwurf: (c) => ({ id: txt(c.id) }), deckel: 3, deckelGrund: UNWIDERRUF,
+    ausfuehren: async (e) => { ohneRefus(await dokumentAblage.archivieren(e.id, { grund: GRUND, von: WER })); return { id: e.id }; } },
+  // --- maHeute ---
+  "te.maHeute.autopilotEinspruch.autopilotEinspruch": nur(G.MA),
+  "te.maHeute.terrainEskalation.terrainEskalationGfSetzen": {
+    entwurf: (c) => ({ an: c.an === true }),
+    ausfuehren: async (e) => { const vorher = await terrainMeldungGfLesen(); const nachher = vorher === e.an ? vorher : await terrainMeldungGfSetzen(e.an); return { vorher, nachher }; },
+    rueckgaengig: async (e, ctx, ergebnis = {}) => { if (typeof ergebnis.vorher === "boolean" && ergebnis.vorher !== ergebnis.nachher) await terrainMeldungGfSetzen(ergebnis.vorher); } },
+});

@@ -26,6 +26,8 @@ import TeamAufgaben from "../components/TeamAufgaben.jsx";
 import ErinnerungenSenden from "../components/ErinnerungenSenden.jsx";
 import { erinnerungenAusloesen } from "../components/erinnerungenAusloesen.js";
 import { AufgabeKarte } from "../components/TodoEcke.jsx";
+// Les échéances se lisent au jour LOCAL de l'appareil, à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const holen = async (id) =>
   (await koordinationRepository.uebersicht()).todos.find((t) => t.id === id);
@@ -153,7 +155,7 @@ describe("MOD-TODO 3 · une tâche close n'est plus « HEUTE ZU ERLEDIGEN »", (
   it("l'écran range par cette fonction, et nomme le bac des abandonnées", () => {
     const quelle = readFileSync(new URL("../components/TodoEcke.jsx", import.meta.url), "utf8");
     expect(quelle).toContain("aufgabenZonen(liste, heuteIso)");
-    expect(quelle).toContain("STORNIERT / VERWORFEN");
+    expect(quelle).toContain("Storniert / verworfen");   // M13 05.12 (audit TODO) : même bac, même mots, en casse normale (règle « pas de MAJUSCULES » du cahier)
   });
 });
 

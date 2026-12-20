@@ -11,6 +11,7 @@
 //     (6 semaines, deux mois, deux années) — le Tankbeleg du jour 40 va au LN
 //     de SA période.
 // ============================================================
+import "../_tz-berlin.js";   // M9 (01.12) rouges-base-5 : fuseau de Berlin posé par le banc (hier : rouge sous TZ=UTC)
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";

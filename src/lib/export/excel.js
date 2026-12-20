@@ -6,6 +6,7 @@
 //  (auch vom Baukasten-Einsatzplan in lib/excel.js).
 // ============================================================
 import { FARBEN, FIRMA, argb, dateiName, exJetzt } from "./brand.js";
+import { dateiAusgeben } from "../dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 
 const NUMFMT = {
   euro: '#,##0.00" €"',
@@ -51,10 +52,7 @@ export function fusszeile(ws, zeile, spalten = 6) {
 
 function ladeBlob(buf, name) {
   const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  dateiAusgeben({ blob, name }).catch(() => {});   // MOBIL-B : au bureau, le lien `download` d'hier, synchrone
 }
 
 // ------------------------------------------------------------

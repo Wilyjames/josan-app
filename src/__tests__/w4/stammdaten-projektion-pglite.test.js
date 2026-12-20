@@ -36,7 +36,10 @@ const FICHE = (id, name, extra = {}) => ({ id, name, tel: "T-" + id, email: id +
 const WERT = { dispoPin: "DP", rollen: { teamleiter: "RP" }, chefTel: "C", urlaubTage: 26,
   mitarbeiter: [FICHE("ma-1", "Anna Muster"), FICHE("ma-2", "Bert Beispiel")] };
 const PERS = ["geburtstag", "notfallName", "notfallTel", "ausweisNr"];
-const LOHNF = ["steuerklasse", "vertrag", "urlaubTage"];
+const LOHNF = ["steuerklasse", "urlaubTage"];
+// HOTFIX 24.11 (20261124130000) : la Vertragsart (`vertrag`, un type, aucun montant) se lit aussi avec plan.anlegen —
+// l'Einsatzleiter planifie « nach Vertrag » et lisait « kein Vertrag ». steuerklasse et urlaubTage ne bougent pas.
+const VERTRAG_LESER = [...LOHNTEIL, "einsatzleiter"];
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -104,6 +107,7 @@ describe("W4 · app:stammdaten projetée", () => {
           setupOk: true, funktionen: ["sakra"] });
         for (const f of PERS) expect(m[f] !== undefined, `${d} ${f}`).toBe(PERSONAL.includes(d));
         for (const f of LOHNF) expect(m[f] !== undefined, `${d} ${f}`).toBe(LOHNTEIL.includes(d));
+        expect(m.vertrag !== undefined, `${d} vertrag`).toBe(VERTRAG_LESER.includes(d));
       }
     }
   });

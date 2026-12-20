@@ -10,7 +10,9 @@ import { block, zeile, ausfuehren, klammerAb } from "../lot-c-app-1111/_app.js";
 import { lohnabrechnungenGruppen } from "../../modules/lohn/lohnabrechnungen.js";   // P12 (train 41)
 import { abrechnungenGruppenAn, abrechnungenGruppenSetzen } from "../../modules/lohn/abrechnungenGruppenSchalter.js";   // T44 P12 : la cle lohn:abrechnungen_gruppen, AUS
 
-const upCode = block("const up=async()=>{const f=fRef.current?.files?.[0];", 'catch(err){toast(err.message,"err");}');
+// 10.12 : bd391de374 (app:fix_tranche3_1208 n°3) — le catch retire le fichier orphelin sous ft3 : la fin du bloc est la ligne du catch,
+// et ft3/dateiEntfernen sont injectés (ft3 → false : le chemin AUS, celui d'avant).
+const upCode = block("const up=async()=>{const f=fRef.current?.files?.[0];", 'catch(err){if(ft3()&&fid3)Promise.resolve(dateiEntfernen(fid3))');
 function welt({ type = "application/pdf", lohn = [], langsam = false } = {}) {
   const w = { toasts: [], glocken: [], dateien: [], schreibungen: [], frisch: lohn, upLaeuft: { current: false } };
   let nr = 0;
@@ -20,7 +22,7 @@ function welt({ type = "application/pdf", lohn = [], langsam = false } = {}) {
     prepFile: async (f) => { if (langsam) await new Promise((r) => setTimeout(r, 5)); return { name: f.name }; },
     uid: () => "u" + ++nr, saveFile: async (id) => { w.dateien.push(id); }, lohn, monat: "2026-11",
     setLohn: async (v) => { w.frisch = typeof v === "function" ? v(w.frisch) : v; w.schreibungen.push(w.frisch); return true; },
-    setFname: () => {}, notificationsRepository: { sende: (n) => { w.glocken.push(n); return Promise.resolve(); } }, monthLabel: (m) => "Monat " + m, console,
+    setFname: () => {}, ft3: () => false, dateiEntfernen: async () => {}, notificationsRepository: { sende: (n) => { w.glocken.push(n); return Promise.resolve(); } }, monthLabel: (m) => "Monat " + m, console,
   };
   w.up = ausfuehren(`${upCode}\nreturn up;`, w.namen);
   return w;
@@ -65,11 +67,11 @@ describe("u-app1-d · 056-3 — un geste = un bulletin = une cloche", () => {
     expect(w.frisch.map((x) => x.id)).toEqual(["inzwischen", "u2"]);
   });
   it("supprimer aussi : sur la valeur fraîche", async () => {
-    const delCode = block("const del=async(l)=>{", "await dateiEntfernen(l.fileId);lohnAbrechnungGlockeAus(notificationsRepository,l);};");
+    const delCode = block("const del=async(l)=>{", "lohnAbrechnungGlockeAus(notificationsRepository,l);};");   // 10.12 : bd391de374 (n°4) glisse un commentaire entre les deux appels
     let frisch = [{ id: "a" }, { id: "b" }, { id: "neu" }]; const fragen = [];
     const del = ausfuehren(`${delCode}\nreturn del;`, { lohnWache: "", toast: () => {}, tt: (x) => x, frage: async (o) => { fragen.push(o); return true; }, monthLabel: (m) => (m === "2026-11" ? "November 2026" : m),
       lohn: [{ id: "a" }, { id: "b" }], setLohn: (v) => { frisch = typeof v === "function" ? v(frisch) : v; }, dateiEntfernen: async () => {},
-      notificationsRepository: {}, lohnAbrechnungGlockeAus: () => {} });   // 9b07c78f48 : la cloche suit la suppression (clé AUS)
+      notificationsRepository: {}, lohnAbrechnungGlockeAus: () => {}, ft3: () => false });   // 9b07c78f48 : la cloche suit la suppression (clé AUS)
     await del({ id: "a", name: "Anna Beispiel", monat: "2026-11", fileId: "f" });
     expect(frisch.map((x) => x.id)).toEqual(["b", "neu"]);
     expect(fragen[0].text).toBe("Anna Beispiel · November 2026");   // 056-5

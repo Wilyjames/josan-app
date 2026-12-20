@@ -7,7 +7,7 @@
 import { tt } from "../../i18n.js";
 import { berlinTag, berlinDatum } from "../../lib/dates.js";
 import { tuevRufFeld } from "./ereignisIdempotentSchalter.js";
-import { tuevDatumLesen } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js";
+import { tuevDatumLesen } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js"; import { fz4Toast } from "./fzIkon.jsx";
 /** FZ-04 (train 41) : les bornes F-02 derrière read_from["fuhrpark:fz04_tuev_grenzen"] = "an" ; AUS (défaut, carte illisible) = comme avant. */
 export const FZ04_TUEV_GRENZEN_SCHALTER = "fuhrpark:fz04_tuev_grenzen";
 export function fz04TuevGrenzenAn() { try { return schalterAn(FZ04_TUEV_GRENZEN_SCHALTER); } catch { return false; } }
@@ -47,7 +47,7 @@ export async function tuevNeuEintragen(fp, f, text, toast, now = new Date()) {
     await fp.ereignisSpeichern({ fahrzeugId: f.id, typ: "tuev", datum: berlinTag(now),
       ...tuevRufFeld(f.id, iso, berlinTag(now)),
       beschreibung: `Neuer TÜV eingetragen — gültig bis ${berlinDatum(iso)}` });   // REV-FUHRPARK 3 (11.11.2026, F13) : TT.MM.JJJJ, plus l'ISO brut
-    toast && toast("✓ " + tt("Neuer TÜV eingetragen"));
+    toast && toast(fz4Toast("✓", tt("Neuer TÜV eingetragen")));
     return iso;
   } catch (e) {
     toast && toast(tt(e.message), "err");

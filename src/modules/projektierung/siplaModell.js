@@ -125,7 +125,7 @@ const ohneSchlusskomma = (text) => (text == null ? text : text.replace(/\s*,\s*$
 
 // (le reste du formulaire — 1.1, 1.5.1, 1.9, 2.4 à 2.7, 3.3, 3.7, 5.3 — se lit dans siplaWeitere.js, sous la même clé)
 /** Numéro de Sicherungsplan du SiPla-Workflow (la même forme que wochenplan.js) : AB1-26-00001. */
-const PLAN_NUMMER = /(?<![A-Za-z0-9])([A-Za-z]{2}\d)-(\d{2})-(\d{5})(?!\d)/g;
+const PLAN_NUMMER = /(?:^|[^A-Za-z0-9])([A-Za-z]{2}\d)-(\d{2})-(\d{5})(?!\d)/g;   // HF-IOS 30.11 : sans lookbehind (iOS < 16.4), mêmes groupes
 export const planNummernIn = (text) => [...new Set([...String(text || "").matchAll(PLAN_NUMMER)].map((m) => `${m[1].toUpperCase()}-${m[2]}-${m[3]}`))];
 
 /**

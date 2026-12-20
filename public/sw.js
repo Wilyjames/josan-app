@@ -35,7 +35,7 @@ const BUILD = "__BUILD__";
 //  dont l'onglet tourne encore sur le build précédent garde ainsi ses
 //  fichiers ; c'est le build d'il y a trois semaines qui part.
 // ---------------------------------------------------------------------------
-const MAX_ASSETS = 140; // 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
+const MAX_ASSETS = 400; // 17.12.2026 : relevée à 400 sur ordre de la Chefin (écrans V2) ; avant : 140. 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
 const BUILD_ASSETS = [] /*__BUILD_ASSETS__*/;   // audit2 perf P3 (10.11.2026) : les fichiers /assets/ de CE build, écrits au build (scripts/lib/ma-vorrat.mjs) — le ménage ne les retire qu'en dernier. Sans liste (dev, banc) : la règle d'avant, les plus anciens d'abord.
 /** Décision pure — quelles URL retirer pour repasser sous la borne. */
 function zuVielAssets(urls, max, behalten) {

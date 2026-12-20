@@ -38,7 +38,7 @@
 //     nombre-ci : chaque entree porte sa date et son banc de fond neutre.)
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -47,6 +47,7 @@ import { anfang, nachDemNeuladen } from "../../scripts/v10/schirm/proben/_vt2609
 import { naviZu } from "../../scripts/v10/schirm/proben/_a9-navi.mjs";
 import { bewaffneLadewache, istLadeSchreiben, beobachteSchreiben, liesKonstate } from "../lib/sentinelle.js";
 import { setDemo } from "../lib/storage.js";
+import { istPaieName } from "./_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -532,6 +533,7 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
     const parcours = (d) => {
       for (const f of readdirSync(d)) {
         const p = join(d, f);
+        if (istPaieName(relative(RACINE, p))) continue;   // C3 K-BANCS-ATTRAPE 19.12 : paie écartée par le NOM, ni parcourue ni lue (un écouteur posé par la paie : NON PROUVÉ)
         if (statSync(p).isDirectory()) { if (f !== "__tests__") parcours(p); continue; }
         if (/\.(js|jsx|mjs)$/.test(f)) fichiers.push(p);
       }
@@ -559,6 +561,17 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       "modules/pwa/neue-version.js": ["click"],
       // Pose seulement cloche ouverte ; le geste refuse quand `.nbell-panel` est la.
       "modules/notifications/components/NotificationBell.jsx": ["pointerdown"],
+      // 15.12.2026 · PLANSPIEL 1215 (concept:planspiel_1215, AUS : le module n est même pas chargé, chunk paresseux) : la ville
+      // générée (docs/planspiel-1215/plan/p*.js et stadt/*.js → app-bauen.mjs). Ses écouteurs de pointeur sont posés sur SES
+      // nœuds (svg de la carte, calque des étiquettes 3D, feuille, visite, page de la ville), sauf UN : un `click` en capture
+      // sur document (stadt/schicht-zeit.js : syncHook) qui LIT la cible (.zw-chip) et recale la vue 3D — aucun preventDefault, aucun
+      // stopPropagation. preventDefault seulement sur le contextmenu du calque 3D et la molette / les flèches DANS la carte.
+      // Fond neutre relu.
+      // 18.12.2026 · PLANSPIEL BAUSTELLEN 1218 (planspiel:baustellen_1218, AUS : rien n est posé) : un `click` de plus, sur la
+      // RACINE de la ville (window.PL_WURZEL, son propre nœud, docs/planspiel-1215/plan/p8-baustellen.js) : il LIT la cible
+      // ([data-bau], [data-bauwoche]) et ouvre la fiche ou change la KW de la ville — aucun preventDefault, aucun stopPropagation,
+      // rien sur window ni document. Fond neutre relu.
+      "modules/planspiel1215/host/planspiel.gen.js": ["click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "contextmenu", "dblclick", "pointerdown", "pointerdown", "pointerdown", "pointerdown", "pointermove", "pointermove", "pointermove", "pointerup", "pointerup"],
       // Poses seulement pendant le glisser de la poignee de la mosaique.
       "legacy/App.jsx": ["mousemove", "mouseup", "touchend"],
       // 14.11.2026 · couloir RAPPELS, FEHLER 14 (K3-PRUEFER-G #36 6525197971) : la tour des
@@ -620,6 +633,16 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // 10.11.2026 · KOMM-12 hotfix (7) 4b21ef05ea : la grille d émojis de la saisie MA (WaEmoji). Posé SEULEMENT
       // grille ouverte (effet gardé par `auf`), retiré à la fermeture ; `dehors` LIT `e.target` et ne fait que fermer.
       "modules/chat/components/WaEmoji.jsx": ["pointerdown"],
+      // 04.12.2026 · M9 : MOBIL-B (M3) + lot g-2 (M9 01.12). <Hinweis> pose, SEULEMENT bulle ouverte (effet gardé par
+      // `z.offen`), un `pointerdown` en capture (`aussen` : un toucher dehors ferme) ; et au pointerdown SUR la puce, un
+      // `pointerup`/`pointercancel` qui se retire lui-même au premier passage (`los` : oublie le pointerType au tour
+      // suivant). Ni l un ni l autre n arrête quoi que ce soit — relu ci-dessous.
+      "components/Hinweis.jsx": ["pointerdown", "pointerup"],
+      // 04.12.2026 · M9 : MOBIL-B (M3), HinweisTippHost, monté une fois. `runter` (pointerdown) LIT pointerType et la
+      // cible et n arrête rien. `klick` (click, capture) n arrête QUE le tap doigt/stylet sur une icône du plan à
+      // `title` (TIPP_HINWEIS_WAHL, hors bouton/lien/champ) : le tap est pour l information (bancs mobil-b). La souris
+      // et tout autre clic passent. Le pointerdown de la sentinelle n est jamais touché — relu ci-dessous.
+      "components/HinweisTippHost.jsx": ["click", "pointerdown"],
     });
     for (const rel of [["modules", "dispoteam", "komm", "BlasenMenue.jsx"], ["modules", "chat", "components", "WaEmoji.jsx"]]) {
       const t = readFileSync(join(SRC, ...rel), "utf8");
@@ -633,6 +656,25 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
     expect(weg).toContain('closest(".rk-leiste")');
     expect(weg).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
     expect(rk.slice(rk.indexOf("if (!offen) return undefined;"))).toMatch(/removeEventListener\("pointerdown", weg, true\)/);
+    const hw = readFileSync(join(SRC, "components", "Hinweis.jsx"), "utf8");
+    const aussen = hw.slice(hw.indexOf("const aussen = "), hw.indexOf("const taste = "));
+    expect(aussen.length).toBeGreaterThan(20);
+    expect(aussen).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    expect(hw).toMatch(/if \(!z\.offen[^\n]*return undefined;/);
+    expect(hw).toMatch(/removeEventListener\("pointerdown", aussen, true\)/);
+    const los = hw.slice(hw.indexOf("const los = "), hw.indexOf("document.addEventListener(\"pointerup\", los"));
+    expect(los).toMatch(/removeEventListener\("pointerup", los, true\)/);
+    expect(los).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    const th = readFileSync(join(SRC, "components", "HinweisTippHost.jsx"), "utf8");
+    const runter = th.slice(th.indexOf("const runter = "), th.indexOf("const fokus = "));
+    expect(runter.length).toBeGreaterThan(20);
+    expect(runter).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    const klick = th.slice(th.indexOf("const klick = "), th.indexOf("const taste = "));
+    //  l arrêt n arrive qu après la garde du doigt/stylet ET d une icône à title
+    expect(klick).toMatch(/^const klick = \(e\) => \{\s*if \(!tippen \|\|/);
+    expect(klick.indexOf("if (!el || !text) return;")).toBeGreaterThan(0);
+    expect(klick.indexOf("e.stopPropagation()")).toBeGreaterThan(klick.indexOf("if (!el || !text) return;"));
+    expect(th).toMatch(/removeEventListener\("click", klick, true\)/);
     const pad = readFileSync(join(SRC, "components", "padInSicht.js"), "utf8");
     const garde = pad.slice(pad.indexOf("export function padImBlick("));
     expect(garde).toMatch(/addEventListener\("touchstart", beruehrt, \{ capture: true, passive: true \}\)/);

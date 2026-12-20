@@ -87,6 +87,24 @@ export function meldungEmpfaenger(profile, darf) {
   return (ohne.length ? ohne : erlaubt).map((p) => `dispo:${p}`);
 }
 
+/** VAGUE 3 · F3 (C19) : l'adresse du compte nommé pour la Planprüfung (`pruefPerson.konto` de la ligne d'index), ou null. */
+export function pruefPersonAdresse(eintrag) {
+  const k = eintrag && eintrag.pruefPerson && typeof eintrag.pruefPerson.konto === "string" ? eintrag.pruefPerson.konto.trim().toLowerCase() : "";
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(k) ? `konto:${k}` : null;
+}
+
+/** VAGUE 4 · G2 (C19, réserve 2) : les comptes ACTIFS lus dans `dispo_team_konten` (dispoteam/kontenLeser.js), en Set
+ *  d'ids minuscules — ou null quand rien de sûr n'est lu (démo, échec, liste vide) : on ne juge alors personne. */
+export function aktiveKontenAus(lesung) {
+  const k = lesung && Array.isArray(lesung.konten) ? lesung.konten : null;
+  if (!k || !k.length) return null;
+  return new Set(k.filter((x) => x && x.aktiv === true && typeof x.id === "string").map((x) => x.id.trim().toLowerCase()));
+}
+/** G2 (C19) : une ligne d'index « zur_pruefung » nomme-t-elle un compte ? (sinon, rien à lire) */
+export function pruefPersonGebraucht(eintraege) {
+  return (Array.isArray(eintraege) ? eintraege : []).some((e) => e && e.zustand === "zur_pruefung" && !!pruefPersonAdresse(e));
+}
+
 const nachTag = (a, b) => String(a.datum).localeCompare(String(b.datum)) || a.wi - b.wi || a.bi - b.bi || a.tag - b.tag;
 const plural = (n) => (n === 1 ? "1 Schicht" : `${n} Schichten`);
 const ort = (s) => (s && s.baustelle ? ` (${s.baustelle})` : "");
@@ -110,9 +128,11 @@ function kopfVon(eintrag) {
  * @param {string[]} p.empfaenger      adresses de cloche (`meldungEmpfaenger`)
  * @param {number} [p.vorlaufTage]     une Schicht approche : dans au plus N jours
  * @param {number} [p.ablaufTage]      un plan expire bientôt : dans au plus N jours
+ * @param {boolean} [p.pruefPerson]   C19 (clé projektierung:pruefer_person_glocke_1130) : « pruefung » au compte nommé seul
+ * @param {Set<string>|null} [p.aktiveKonten]  G2 (C19, réserve 2) : les comptes actifs ; le compte nommé n'y est plus → les profils, comme avant (null : on ne juge pas)
  * @returns {{meldungen: Array, soll: string[], hinweise: Array<{code: string, nummer?: string}>}}
  */
-export function projektierungMeldungen({ weeks, eintraege, heute, empfaenger, vorlaufTage = VORLAUF_TAGE, ablaufTage = ABLAUF_TAGE } = {}) {
+export function projektierungMeldungen({ weeks, eintraege, heute, empfaenger, vorlaufTage = VORLAUF_TAGE, ablaufTage = ABLAUF_TAGE, pruefPerson = false, aktiveKonten = null } = {}) {
   const meldungen = [];
   const soll = [];
   const hinweise = [];
@@ -126,10 +146,10 @@ export function projektierungMeldungen({ weeks, eintraege, heute, empfaenger, vo
   const kommt = (s) => istTag(s.datum) && s.datum >= heute;
   const bald = (s) => kommt(s) && s.datum <= baldBis;
 
-  const leg = (art, schluessel, { nummer, dossierId = null, schicht = null, titel, text }) => {
+  const leg = (art, schluessel, { nummer, dossierId = null, schicht = null, titel, text, adressen = an }) => {
     const woche = schicht ? wochen[schicht.wi] : null;
     const ziel = { view: "plan", ...(woche && woche.tag ? { weekTag: woche.tag, bi: schicht.bi } : {}), nummer, ...(dossierId ? { dossierId } : {}) };
-    for (const adresse of an) {
+    for (const adresse of adressen) {   // `dispo:<profil>` ou (C19) `konto:<uuid>` : les deux préfixes ont 6 caractères
       const id = `${MELDUNG_PRAEFIX}${art}:${schluessel}:${adresse.slice(6)}`;
       soll.push(id);
       meldungen.push({ id, an: adresse, typ: MELDUNG_TYP, prioritaet: "wichtig", titel, text, ziel });
@@ -170,8 +190,10 @@ export function projektierungMeldungen({ weeks, eintraege, heute, empfaenger, vo
     if (eintrag.zustand === "zur_pruefung") {
       const seit = tagDe(berlinTag(eintrag.geaendert));
       const planer = eintrag.planer && eintrag.planer.name ? ` von ${eintrag.planer.name}` : "";
+      const genannt = pruefPerson ? pruefPersonAdresse(eintrag) : null;   // C19 : nommé → lui seul ; sinon les profils
+      const person = genannt && aktiveKonten instanceof Set && !aktiveKonten.has(genannt.slice(6)) ? null : genannt;   // G2 (réserve 2) : compte désactivé ou disparu → les profils, comme avant
       leg(MELDUNG_ART.PRUEFUNG, eintrag.id, {
-        nummer, dossierId: eintrag.id, schicht: kommende[0] || null,
+        nummer, dossierId: eintrag.id, schicht: kommende[0] || null, ...(person ? { adressen: [person] } : {}),
         titel: `Projektierung wartet auf die Planprüfung: Sicherungsplan ${nummer}`,
         text: `Zur Planprüfung gegeben${seit ? ` am ${seit}` : ""}${planer}. Die Planprüfung führt eine zweite Person durch.${kommende.length ? ` Nächste Schicht am ${tagDe(kommende[0].datum)}${ort(kommende[0])}.` : ""}`,
       });

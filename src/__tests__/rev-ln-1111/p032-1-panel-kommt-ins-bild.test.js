@@ -3,13 +3,10 @@
 // carte (.sec-b) : le tap semblait sans effet. Le panneau ouvert est amené à l'écran (`block: "nearest"` :
 // rien ne bouge s'il y est déjà).
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
 import { panelZeigen, PANEL_ATTR } from "../../modules/ln/panelZeigen.js";
+import { lmvQuelle } from "../../modules/ln/__tests__/_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
-const hier = dirname(fileURLToPath(import.meta.url));
-const VUE = readFileSync(join(hier, "../../modules/ln/components/LnManagementView.jsx"), "utf8");
+const VUE = lmvQuelle();
 afterEach(() => vi.useRealTimers());
 
 const doc = (els) => ({ querySelectorAll: (sel) => (sel === `.ln-panel[${PANEL_ATTR}]` ? els : []) });

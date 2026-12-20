@@ -17,7 +17,7 @@
 //  un refus se lit avec son motif, jamais un clic muet.
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { schalterAn as schalterAnKarte } from "../../../lib/schalterKarte.js";   // n°606 d3-22
 import { frage } from "../../../lib/frage.js";
 import { registerRepository } from "../registerRepository.js";
 import { vorschlaegeErzeugen } from "../vorschlagLauf.js"; import { vorschlagLaufMeldung } from "../meldungen.js";
@@ -30,7 +30,7 @@ import { schalterAn } from "../../../data/backendFlag.js";
 import { PLAN_ERLEDIGT_SCHALTER, planErledigtAnfang, planErledigtMerken } from "../planErledigt.js";   // B5 (14.11) : une etape faite reste faite, sous datencenter:plan_erledigt_bleibt
 import DatencenterAuffaelligkeiten from "./DatencenterAuffaelligkeiten.jsx";
 import DatencenterZuordnen from "./DatencenterZuordnen.jsx";
-import { berlinTag } from "../../../lib/dates.js";
+import { berlinTag } from "../../../lib/dates.js";   function zeigerZeileAn() { try { return schalterAnKarte("datencenter:zeiger_zeile_1123") === true; } catch { return false; } }   // clé datencenter:zeiger_zeile_1123 : AN = la ligne porte data-zeiger ; AUS = le rendu d'avant
 
 const tagLabel = (iso) => {
   const s = String(iso || "");
@@ -142,7 +142,7 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
             ? <div className="empty vw-leer">{tt("Noch keine Zuordnung zu bestätigen.")}</div>
             : <ul className="dc-liste" data-anker="datencenter.vorschlaege">
               {s.vorschlaege.map((v) => (
-                <li key={v.zeiger.id} className="dc-zeile" data-anker="datencenter.vorschlag">
+                <li key={v.zeiger.id} className="dc-zeile" data-anker="datencenter.vorschlag" data-zeiger={zeigerZeileAn() ? v.zeiger.id : undefined}>
                   <div className="dc-zeile-kopf">
                     <b className="dc-name">{v.eintrag ? v.eintrag.name : v.zeiger.wurzel}</b>
                     <span className="wchip">{tt("Vorschlag")}</span>

@@ -6,8 +6,8 @@
 //  OCR côte à côte (écart surligné — le gestionnaire tranche),
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
-import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { tt } from "../../../i18n.js"; import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
+import { Fragment, useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
 import { euro, tsLabel } from "../../../lib/format.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
@@ -21,7 +21,14 @@ import RevisionKnopf from "./RevisionKnopf.jsx";
 // Le fil vit maintenant dans son propre fichier : le MITARBEITER le voit aussi
 // (Wortlaut 25.07, 25). Un seul composant, donc un seul fil, dans les deux sens.
 import TransaktionsChat from "./TransaktionsChat.jsx";
+import { StellvertretendZeile, StellvertretendKontrolle } from "./BelegStellvertretend.jsx"; import { belegStellvertretendAn } from "../belegStellvertretend.js"; import { istAdmin } from "../../../lib/roles.js";   // M3 27.11 : kraftstoff:beleg_stellvertretend (AUS)
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) */ 
+import { BelegAblehnenKnopf, AblehnungHinweis, AblehnungVerlauf } from "./BelegAblehnen.jsx"; import { BelegTeilannahmeKnopf } from "./BelegTeilannahme.jsx";   // M3 28.11 : kraftstoff:beleg_ablehnen (AUS : aucun bouton ; la trace n'existe qu'après un refus)
+import LexofficeStatus from "./LexofficeStatus.jsx"; import { lexofficeStatusAn, lexofficeName } from "../lexofficeStatus.js";   // M9 (01.12) lexoffice-tankbeleg : kraftstoff:lexoffice_status_1201 (AUS : rien de monté)
+import { ZuschnittKnopf } from "./BelegZuschnitt.jsx"; import { belegZuschnittAn, pruefStandLesen, pruefStandMerken } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 (AUS : rien de monté)
+import LexofficeAbgleich from "./LexofficeAbgleich.jsx"; import { lexofficeSchonDaAn, darfFreigeben } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : rien de monté)
+import LexofficeVerweis from "./LexofficeVerweis.jsx";   // M3 12.12 kraftstoff:lexoffice_tab_1212 : sous AN, le renvoi vers l'onglet Lexoffice (AUS : jamais monté)
+import LexofficeSchluessel from "./LexofficeSchluessel.jsx"; import { lexofficeSchluesselAn } from "../lexofficeSchluessel.js";   // M9 (02.12) lexoffice-schluessel-app : lexoffice:schluessel_app_1202, GF / Admin (hier : rien de monté)
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
@@ -70,7 +77,7 @@ export function DoppelbelegChip({ doppelSig }) {
 }
 
 // ---------- Prüfung : saisie MA vs OCR côte à côte ----------
-function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen }) {
+function BelegPruefung({ a, belegPruefen, belegAblehnen = null, belegTeilAnnehmen = null, toast, drole, schreibRechte, anfragen }) {
   // BUGS-947 S147-1 : les boutons de Prüfung ne regardaient que `busy`. Un
   // homme a qui la surcharge des Stammdaten venait de retirer le droit
   // « Kraftstoff » pouvait encore corriger des montants et porter des dettes
@@ -88,10 +95,15 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
   // gestionnaire doit voir avant de trancher.
   const doppel = doppelbelegSignale(b, anfragen)[0] || null;
   const doppelSig = doppel ? doppelSignal(doppel, { tt }) : null;
-  const [korrektur, setKorrektur] = useState("");
-  const [korrOffen, setKorrOffen] = useState(false);
-  const [busy, setBusy] = useState(false); const [geoeffnet, setGeoeffnet] = useState(() => new Set()); const belegDateien = a.beleg ? (a.beleg.dateien && a.beleg.dateien.length ? a.beleg.dateien : [a.beleg.dateiId].filter(Boolean)) : []; const dateiGeprueft = belegDateien.every((id) => geoeffnet.has(id));   // P063-F4 : comme l'Anfrage — on décide pièce ouverte (sans pièce : la puce « Kein Beleg-Foto » suffit)
+  // M3 08.12 (2e passage) kraftstoff:beleg_zuschneiden_1208 — AN : ce que la Prüfung a déjà acquis (pièces vues, correction en
+  // cours) est repris au remontage de la carte et gardé ; AUS : l'état neuf d'hier (`merken` faux, l'effet ne fait rien)
+  const merken = belegZuschnittAn() && !!(b && b.id);
+  const [korrektur, setKorrektur] = useState(() => (merken ? pruefStandLesen(b.id).korrektur : ""));
+  const [korrOffen, setKorrOffen] = useState(() => (merken ? pruefStandLesen(b.id).korrOffen : false));
+  const [busy, setBusy] = useState(false); const [geoeffnet, setGeoeffnet] = useState(() => new Set(merken ? pruefStandLesen(b.id).gesehen : [])); const belegDateien = a.beleg ? (a.beleg.dateien && a.beleg.dateien.length ? a.beleg.dateien : [a.beleg.dateiId].filter(Boolean)) : []; const dateiGeprueft = belegDateien.every((id) => geoeffnet.has(id));   // P063-F4 : comme l'Anfrage — on décide pièce ouverte (sans pièce : la puce « Kein Beleg-Foto » suffit)
 
+  const pruefId = b && b.id;
+  useEffect(() => { if (merken) pruefStandMerken(pruefId, { gesehen: [...geoeffnet], korrektur, korrOffen }); }, [merken, pruefId, geoeffnet, korrektur, korrOffen]);
   const pruefe = async (args, meldung) => {
     setBusy(true);
     try {
@@ -166,6 +178,10 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
           // Le « — » de l'OCR dit qu'on n'a rien LU, pas qu'on n'a rien REÇU.
           if (!dateien.length)
             return <span className="kf-chip orange">⚠ {tt("Kein Beleg-Foto — nur die Angabe des Mitarbeiters")}</span>;
+          if (belegZuschnittAn())   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 : ✂ à côté de chaque pièce (AUS : la ligne d'hier, plus bas)
+            return dateien.map((id, i) => <Fragment key={id}><DateiLink dateiId={id}
+              name={`${tt("Beleg")} ${i + 1}`} onOpened={() => setGeoeffnet((g) => new Set([...g, id]))} /><ZuschnittKnopf dateiId={id} nummer={i + 1} darf={darf} toast={toast}
+              onGesehen={(g) => setGeoeffnet((alt) => (alt.has(g) ? alt : new Set([...alt, g])))} /></Fragment>);
           return dateien.map((id, i) => <DateiLink key={id} dateiId={id}
             name={`${tt("Beleg")} ${i + 1}`} onOpened={() => setGeoeffnet((g) => new Set([...g, id]))} />);
         })()}
@@ -214,6 +230,8 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
               pruefe({ betragFinal: v }, tt("Manuell korrigiert"));
             }}>✓ {euro(parseFloat(String(korrektur).replace(",", ".")) || 0)}</button>
         </>}
+        <BelegAblehnenKnopf a={a} drole={drole} schreibRechte={schreibRechte || null} gesperrt={busy || !dateiGeprueft} belegAblehnen={belegAblehnen} toast={toast} />
+        <BelegTeilannahmeKnopf a={a} drole={drole} schreibRechte={schreibRechte || null} gesperrt={busy || !dateiGeprueft} belegTeilAnnehmen={belegTeilAnnehmen} toast={toast} />{/* M3 28.11 : kraftstoff:beleg_teilannahme_1128 (AUS : rien) */}
       </div>
       <div className="hint">{tt("Der OCR-Wert ist nur ein Vorschlag — er wird nie automatisch übernommen. Liegt der geprüfte Betrag unter dem gesendeten, wird die Differenz dem Mitarbeiter-Konto belastet (bereits Verbuchtes wird korrigiert).")}</div>
     </div>
@@ -221,7 +239,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
 }
 
 // ---------- Une transaction dans la file ----------
-function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
+function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust, mitarbeiter = [], onLexoffice = null }) {   // mitarbeiter : M9 lexoffice-tankbeleg (D7, le nom par défaut)
   const tage = belegFehltSeitTagen(a);
   // 04.09.2026 (ronde 7) — le droit se lit dans la matrice, jamais dans une
   // liste recopiée à l'écran : réviser une décision de carburant est un acte
@@ -306,6 +324,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         {a.beleg && a.beleg.status !== "fehlt" && a.beleg.belegBetrag != null &&
           <span>🧾 {tt("Beleg")}: <b>{euro(a.beleg.belegBetrag)}</b></span>}
       </div>
+      <StellvertretendZeile a={a} phase={phase} optionen={(lt.anfragen || []).filter((x) => x && x.transaktion)} darf={darfRevidieren} wer={wer} toast={toast} />
       {/* §4.3 : une perte RECONNUE clot la chasse — plus de badge, plus de
           Mahnungen. La carte reste visible avec son Verlauf (qui, quand,
           pourquoi) : reconnaitre une perte n'est pas l'effacer. */}
@@ -374,20 +393,24 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       </div>}
       {phase === "beleg_erhalten" && a.beleg &&
         <RevisionsVerlauf beleg={a.beleg} />}
-      {phase === "beleg_erhalten" && a.beleg &&
-        <BelegPruefung a={a} belegPruefen={lt.belegPruefen} toast={toast}
+      {phase === "freigegeben" && a.beleg && <AblehnungHinweis beleg={a.beleg} />}
+      {phase === "beleg_erhalten" && a.beleg && <AblehnungVerlauf beleg={a.beleg} />}
+      {phase === "beleg_erhalten" && a.beleg && hatTeile(a.beleg) && <TeilbelegePruefung a={a} belegTeilPruefen={lt.belegTeilPruefen || null} belegTeilAblehnen={lt.belegTeilAblehnen || null} belegAbschliessen={lt.belegAbschliessen || null} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : Prüfung je Teilbeleg ; sans Teile : la Prüfung d'aujourd'hui) */}{phase === "beleg_erhalten" && a.beleg && !hatTeile(a.beleg) &&
+        <BelegPruefung a={a} belegPruefen={lt.belegPruefen} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast}
           drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} anfragen={lt.anfragen} />}
+      {lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && onLexoffice && <LexofficeVerweis huelle belegId={a.beleg.id} onOeffnen={onLexoffice} />}{lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && !onLexoffice && <LexofficeStatus huelle belegId={a.beleg.id} beleg={a.beleg} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg, revue M3 D2 : Teil geprüft avant la clôture, Prüfung rouverte, Beleg refusé — la ligne Lexoffice dès qu'un suivi existe (AUS : rien) */}
       {phase === "abgeschlossen" && a.beleg && (
         <div className="kf-belegok">
           ✓ {tt("geprüft")}{a.beleg.geprueftAm ? " · " + tsLabel(a.beleg.geprueftAm) : ""}
           {a.beleg.ocrStatus === "uebernommen" && " · " + tt("OCR übernommen")}
           {a.beleg.ocrStatus === "korrigiert" && " · " + tt("Eingabe/Korrektur des Prüfers")}
+          {lexofficeStatusAn() && onLexoffice && <LexofficeVerweis belegId={a.beleg.id} onOeffnen={onLexoffice} />}{lexofficeStatusAn() && !onLexoffice && <LexofficeStatus belegId={a.beleg.id} beleg={a.beleg} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg : la pastille « an Lexoffice gesendet » … (hier : rien ; AUS = rien de rendu) */}
           {/* 04.09.2026 — LA PRÜFUNG SE ROUVRE. « Der Tankbeleg ist bereits
               geprüft » fermait tout : le montant contrôlé fixe ce qui compte,
               et une erreur de lecture restait acquise — `freigabeKorrigieren`
               refusait à son tour. Rouvrir ne déplace pas un euro ; c'est la
               nouvelle Prüfung qui rebooke la différence. */}
-          <RevisionsVerlauf beleg={a.beleg} />
+          <RevisionsVerlauf beleg={a.beleg} />{hatTeile(a.beleg) && <TeilbelegeMa anfrage={a} nurLesen />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : les tickets restent lisibles après la clôture) */}
           <div className="kf-lt-akt no-print">
             <RevisionKnopf darf={darfRevidieren} toast={toast} anker="kraftstoff-pruefung-wieder-oeffnen" datenId={a.beleg.id}
               label="Prüfung wieder öffnen"
@@ -412,7 +435,7 @@ const PHASEN_UI = [
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
 
-export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole, mitarbeiter = [] }) {
+export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole, mitarbeiter = [], onLexoffice = null }) {   // onLexoffice : M3 12.12 kraftstoff:lexoffice_tab_1212 (AUS : jamais passé)
   const phasen = nachPhasen(lt.anfragen);
   const salden = saldenListe((() => { try { return schalterAn("kraftstoff:konto_verwaist_1119") === true; } catch { return false; } })() ? { ...lt, mitarbeiter } : lt);   // BA-05 (clé kraftstoff:konto_verwaist_1119, AUS = sans Stammdaten, comme avant) · INVARIANTS l.173 : le nom vient des Stammdaten, l'orphelin est dit
   const [verlaufVon, setVerlaufVon] = useState(null);
@@ -451,6 +474,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
   const verlustVon = new Map((lt.belegverluste || []).map((v) => [v.transaktionId, v]));
 
   return (<>
+    {belegStellvertretendAn() && istAdmin(drole) && <StellvertretendKontrolle namen={Object.fromEntries((mitarbeiter || []).map((m) => [m.id, m.name]))} karten={lt.anfragen || []} />}
     {PHASEN_UI.map(([phase, ic, titel]) => {
       const liste = phasen[phase] || [];
       if (phase === "eingereicht")
@@ -463,12 +487,14 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
         <section key={phase} className="sec" data-anker="kraftstoff.belege-phase">
           <div className="sec-h"><span className="sec-n">{ic}</span>
             <span className="sec-t">{tt(titel)} ({liste.length})</span></div>
-          {/* `sec-b` : la respiration commune a toutes les sections. */}
+          {/* `sec-b` : la respiration commune a toutes les sections. M9 (02.12) css-hotfix P2c : une phase qui porte un Beleg à
+               Teile prend `.kf-liste.ganz` (styles.js:3533) — pas de lucarne de 60 vh dans la page, « Beleg abschließen » reste
+               dans le défilement de la page ; sans Teile (clé AUS) : la classe d'aujourd'hui, à l'octet. */}
           <div className="sec-b">
             {liste.length
-              ? <div className="kf-liste">{liste.map((a) => (
+              ? <div className={"kf-liste" + (liste.some((a) => a.beleg && hatTeile(a.beleg)) ? " ganz" : "")}>{liste.map((a) => (
                   <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast}
-                    drole={drole} verlust={a.transaktion ? verlustVon.get(a.transaktion.id) : null} />
+                    drole={drole} verlust={a.transaktion ? verlustVon.get(a.transaktion.id) : null} mitarbeiter={mitarbeiter} onLexoffice={onLexoffice} />
                 ))}</div>
               : <div className="hint">{tt("Nichts in dieser Stufe.")}</div>}
           </div>
@@ -545,11 +571,11 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                   {z.sollVerbrauch != null &&
                     <span className="fns">{tt("laut Fahrzeug")}: {String(z.sollVerbrauch).replace(".", ",")}</span>}
                   {ab && ab.auffaellig &&
-                    <span className="kf-chip rot" title={tt("Bitte prüfen: Leck, Einspritzung, oder Fahrten, die nicht der Firma gehören.")}>
-                      ⚠ {ab.prozent > 0 ? "+" : ""}{String(ab.prozent).replace(".", ",")} %</span>}
+                    <Hinweis className="kf-chip rot" title={tt("Bitte prüfen: Leck, Einspritzung, oder Fahrten, die nicht der Firma gehören.")}>
+                      ⚠ {ab.prozent > 0 ? "+" : ""}{String(ab.prozent).replace(".", ",")} %</Hinweis>}
                   {z.verworfen > 0 &&
-                    <span className="kf-chip rot" title={tt("km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.")}>
-                      ⚠ {z.verworfen} {tt(z.verworfen === 1 ? "Abschnitt verworfen — km-Stand prüfen" : "Abschnitte verworfen — km-Stand prüfen")}</span>}
+                    <Hinweis className="kf-chip rot" title={tt("km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.")}>
+                      ⚠ {z.verworfen} {tt(z.verworfen === 1 ? "Abschnitt verworfen — km-Stand prüfen" : "Abschnitte verworfen — km-Stand prüfen")}</Hinweis>}
                   <span className="fns">{z.km} {tt("km")} · {euro(z.eur)}
                     {z.eurJe100 != null ? ` · ${euro(z.eurJe100)}/100 km` : ""}</span>
                   <span className="kf-bew-d">{z.messungen} {tt(z.messungen === 1 ? "Messung" : "Messungen")}</span>
@@ -632,5 +658,8 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       <div className="hint">{tt("Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — oder der Betrag wird der Lohnbuchhaltung als Abzug gemeldet. Erst deren Bestätigung setzt das Konto auf 0.")}</div>
       </div>
     </section>
+    {!onLexoffice && lexofficeSchluesselAn() && istAdmin(drole) && <LexofficeSchluessel toast={toast} />}
+    {!onLexoffice && lexofficeStatusAn() && lexofficeSchonDaAn() && darfFreigeben(drole, (lt && lt.schreibRechte) || null) && <LexofficeAbgleich toast={toast} />}{/* M3 08.12 kraftstoff:lexoffice_schon_da_1208 : « Mit Lexoffice abgleichen » (AUS : rien de monté) */}{/* M9 (02.12) lexoffice-schluessel-app : la clé API saisie dans l'app (hier : rien ; AUS = rien de rendu) */}
   </>);
 }
+import { TeilbelegePruefung, TeilbelegeMa } from "./Teilbelege.jsx"; import { hatTeile } from "../mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé kraftstoff:mehrere_belege_1201, AUS)

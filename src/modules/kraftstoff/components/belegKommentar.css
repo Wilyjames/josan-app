@@ -1,0 +1,14 @@
+/* ============================================================
+   M3 b15t/t42p (29.11.2026) — LE COMPLÉMENT DU LIBELLÉ « Kommentar * (mind. 10 Zeichen …) » DES DIALOGUES
+   « Beleg ablehnen » ET « Teilannahme », et de « Begründung * (mind. 10 Zeichen) » du dépôt stellvertretend.
+   PORTÉE : la <span class="hint kf-lbl-zusatz"> posée DANS le <label class="lbl"> du commentaire (ou de la Begründung)
+   de ces trois dialogues. Aucune autre `.hint` ne bouge, et styles.js n'est pas touché.
+   POURQUOI : `.hint` (styles.js l.160) est une BOÎTE de paragraphe, avec un fond, un padding de 10px 12px et un
+   margin-top de 8px. Placée en ligne dans le libellé, elle se coupait en deux morceaux de pastille à 320 px
+   (« (MIND. 10 » / « ZEICHEN) »). Comme `.frage-blk>.hint.frage-lbl` et `.hint.fn-liste` de la maison, le complément
+   perd ici la pastille et se lit comme la suite du libellé. Il ne se coupe plus : il tient sur la ligne du libellé, ou
+   passe ENTIER à la ligne suivante.
+   SPÉCIFICITÉ : 0,3,2. Elle bat `.hint` (0,1,0), `[data-theme=dark] .hint` (0,2,0) et la refonte du conteneur réel
+   `.shell .rf-kraft .hint{border:1px dashed …}` (src/styles/refonte/material.js:131, 0,3,0). D'où `border:0` (M3, NO-GO sur 3c74cc3414).
+   ============================================================ */
+label.lbl > span.hint.kf-lbl-zusatz{display:inline;background:transparent;border:0;padding:0;margin:0;border-radius:0;box-shadow:none;white-space:nowrap;font-size:inherit;line-height:inherit}

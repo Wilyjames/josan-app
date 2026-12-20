@@ -148,7 +148,7 @@ describe("S37 · le trou de réseau ne fabrique ni deux demandes ni une fausse h
     expect(APP, "le dépôt le REPREND au lieu d'en forger un neuf").toMatch(
       /const antragId=payload\.entwurfId\|\|\("a"\+Date\.now\(\)\);/);
     expect(APP, "et un id déjà déposé n'écrit pas de seconde ligne").toMatch(
-      /if\(antraege\.some\(x=>x&&x\.id===antragId\)\)\{setModal\(null\);return;\}/);
+      /if\(antraege\.some\(x=>x&&x\.id===antragId\)\)\{setModal\(null\);return\{ok:true,doppelt:true\};\}/);   // ma-audit-fix-1208 (B1/G1) : la porte rend un verdict ; le rejeu reste un succès sans seconde ligne
   });
 
   it("⑫ l'heure est celle du GESTE, pas celle de l'écriture", () => {
@@ -167,7 +167,7 @@ describe("S37 · le trou de réseau ne fabrique ni deux demandes ni une fausse h
     // Ce que ⑫ mesure — `erstellt` vient du GESTE, et `...payload` ne le
     // réécrit pas avec un `undefined` — est inchangé. La borne suit le code ;
     // elle ne se desserre pas d'un cran, et elle nomme sa nouvelle sortie.
-    expect(APP).toMatch(/erstellt:erstelltIso,\.\.\.payload\};/);
+    expect(APP).toMatch(/erstellt:erstelltIso,\.\.\.payload\}(?:,me\))?;/);   // 23.11 : HF 22.11 (d9e14eee70) emballe l'objet dans antragMitMaId(…,me)
     expect(APP, "et c'est CET objet-là qui part à la porte")
       .toMatch(/const tor=await abwesenheitTor\.erfassen\(\{neu,schreibe:setAntraege\}\);/);
   });

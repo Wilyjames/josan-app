@@ -23,7 +23,7 @@ import { sGet } from "../../lib/storage.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { sKey } from "./logic.js";
+import { sKey, wocheAnMaIdGesendet } from "./logic.js";
 import { SCHICHT_ANTWORT_TYPEN } from "../notifications/ereignisse.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { zuweisungAvise } from "../einsatzsteuerung/planStille.js";
@@ -65,13 +65,18 @@ export async function bitteBestaetigenWiederSetzen({ tag, name, schichtKeys = []
   try {
     const keys = new Set((schichtKeys || []).filter(Boolean));
     if (!tag || !clean(name) || !keys.size) return 0;
-    if (!schichtFreigegeben({ tag, name, waState: await sGet("state:wa", {}) })) return 0;
     let w = week;
     if (!w) { const { planungRepository } = await import("../../data/repositories/planung.js"); w = await planungRepository.readWeek(tag); }
     const eins = weekEinsaetze(w).filter((e) => gleicherName(e.name, name) && keys.has(sKey(e)));
     if (!eins.length) return 0;
     const maId = clean((eins.find((e) => clean(e.maId)) || {}).maId) || await einzigeFiche(name);
     if (!maId) return 0;
+    //  L1 · 30.11 (constat M9 B6bis b) : l'envoi se juge AUSSI à la maId de la case — « <tag>#<maId> »
+    //  (HF B6bis) — et plus au seul nom : une case réécrite sous une autre graphie après l'envoi gardait
+    //  sa semaine envoyée, et la cloche ne revenait pas. `maId` est passé au juge de la maison (qui le lit
+    //  sous la HF B6bis) ET relu ici, pour que la règle tienne avant comme après la pose de la HF.
+    const waState = await sGet("state:wa", {});
+    if (!schichtFreigegeben({ tag, name, maId, waState }) && !wocheAnMaIdGesendet(waState, tag, maId)) return 0;
     const posee = await repo.meldungenVomTyp(SCHICHT_ANTWORT_TYPEN);
     if (!Array.isArray(posee)) return 0;   // illisible : on ne repose rien plutôt que doubler une cloche
     const fehlt = eins.filter((e) => !glockeOffen(posee, { maId, weekTag: tag, block: e.block, tag: e.tag, pi: e.pi }));

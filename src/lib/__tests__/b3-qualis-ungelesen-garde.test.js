@@ -32,7 +32,7 @@
 //  tombe pas quand on casse ce qu'il surveille ne prouve rien.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { quelle, appAllein } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
@@ -74,6 +74,10 @@ const ERLAUBT = {
   // `[...qualis, neu]` APRÈS `Array.isArray(qualis)` : c'est la porte elle-même.
   "lib/qualisStand.js": ["ecrivain-sans-lecture"],
   "modules/einsatzsteuerung/saat.js": ["ecrivain-sans-lecture"],
+  // M9 L5-v2 C40 (`nachreichenZiel`, 9a4bccc773) : `[...qualis, neu]` n'est atteint que si `q` a été trouvé DANS
+  // `qualis`, et `q` n'est cherché que si `Array.isArray(qualis)` ; une liste non lue (null) prend le chemin d'hier
+  // (`qualisDateiNachgereicht`, qui rend null) — « pas lu » ne devient jamais « lu ». (M13, 03.12)
+  "modules/ma-profil/nachweisStand.js": ["ecrivain-sans-lecture"],
   // `sammleDokumente` est un AGRÉGAT : chaque source est optionnelle, et une
   // source illisible est NOMMÉE par `_stand.fehlendeQuellen` (K0). Un `[]` y
   // veut dire « rien à lister », pas « registre lu et vide » — c'est la

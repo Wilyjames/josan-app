@@ -128,7 +128,13 @@ describe("S20-KONF2 · ③ aucune barre des mois ne reste anonyme", () => {
     // elle n'a pas de cle a donner, et rien a nommer — elle est comptee, pas
     // exemptee en silence.
     expect(wieOft(APP, 'className="mp"'), "App.jsx tient trois barres .mp").toBe(3);
-    expect(wieOft(LOHN, 'className="mp"'), "le module en tient une").toBe(1);
+    // gros-1 n°10 (1304bed6b9, 08.12, clé stamm:fix_gros1_1208) : sous AN, un
+    // mois hors de la barre garde ses deux flèches — une DEUXIÈME barre dans le
+    // module, nommée comme la première (title + aria-label + mp-l titrée).
+    expect(wieOft(LOHN, 'className="mp"'), "le module en tient deux (la seconde : gros-1 n°10)").toBe(2);
+    expect(LOHN).toContain('<button title={nb.vor ? monthLabel(nb.vor) : undefined} aria-label={nb.vor ? monthLabel(nb.vor) : undefined}');
+    expect(LOHN).toContain('<button title={nb.nach ? monthLabel(nb.nach) : undefined} aria-label={nb.nach ? monthLabel(nb.nach) : undefined}');
+    expect(wieOft(LOHN, '<span className="mp-l" title={mk}>'), "les deux libellés du module portent leur clé").toBe(2);
     expect(APP).toContain('<div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>');
   });
 

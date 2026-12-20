@@ -1,0 +1,191 @@
+[
+ {
+  "modus": "aus",
+  "breite": 390,
+  "regler_menue": true,
+  "ablauf_reiter": true,
+  "regler": {
+   "sw": 390,
+   "iw": 390,
+   "erweitert": false,
+   "karten": []
+  },
+  "cockpit": {
+   "sw": 390,
+   "iw": 390,
+   "cockpit": true,
+   "hinweis": false,
+   "hinweis_experten": false,
+   "karten": [
+    "Automatik pausieren"
+   ]
+  },
+  "fremd": 0,
+  "fehler": [],
+  "dateien": [
+   "regler-uebersicht-aus-390.png",
+   "cockpit-aus-390.png"
+  ]
+ },
+ {
+  "modus": "aus",
+  "breite": 1440,
+  "regler_menue": true,
+  "ablauf_reiter": true,
+  "regler": {
+   "sw": 1440,
+   "iw": 1440,
+   "erweitert": false,
+   "karten": []
+  },
+  "cockpit": {
+   "sw": 1440,
+   "iw": 1440,
+   "cockpit": true,
+   "hinweis": false,
+   "hinweis_experten": false,
+   "karten": [
+    "Automatik pausieren"
+   ]
+  },
+  "fremd": 0,
+  "fehler": [],
+  "dateien": [
+   "regler-uebersicht-aus-1440.png",
+   "cockpit-aus-1440.png"
+  ]
+ },
+ {
+  "modus": "aus",
+  "breite": 2560,
+  "regler_menue": true,
+  "ablauf_reiter": true,
+  "regler": {
+   "sw": 2560,
+   "iw": 2560,
+   "erweitert": false,
+   "karten": []
+  },
+  "cockpit": {
+   "sw": 2560,
+   "iw": 2560,
+   "cockpit": true,
+   "hinweis": false,
+   "hinweis_experten": false,
+   "karten": [
+    "Automatik pausieren"
+   ]
+  },
+  "fremd": 0,
+  "fehler": [],
+  "dateien": [
+   "regler-uebersicht-aus-2560.png",
+   "cockpit-aus-2560.png"
+  ]
+ },
+ {
+  "modus": "an",
+  "breite": 390,
+  "regler_menue": true,
+  "ablauf_reiter": true,
+  "regler": {
+   "sw": 390,
+   "iw": 390,
+   "erweitert": true,
+   "karten": [
+    "tagesbericht.netz.steuerung",
+    "tagesbericht.netz.verbindungen",
+    "pause_fragt",
+    "funktion-regler",
+    "signal-kanal"
+   ]
+  },
+  "cockpit": {
+   "sw": 390,
+   "iw": 390,
+   "cockpit": true,
+   "hinweis": true,
+   "hinweis_experten": false,
+   "karten": [
+    "Kanal und Ruhezeiten"
+   ]
+  },
+  "fremd": 0,
+  "fehler": [],
+  "dateien": [
+   "regler-uebersicht-an-390.png",
+   "regler-erweitert-an-390.png",
+   "cockpit-an-390.png"
+  ]
+ },
+ {
+  "modus": "an",
+  "breite": 1440,
+  "regler_menue": true,
+  "ablauf_reiter": true,
+  "regler": {
+   "sw": 1440,
+   "iw": 1440,
+   "erweitert": true,
+   "karten": [
+    "tagesbericht.netz.steuerung",
+    "tagesbericht.netz.verbindungen",
+    "pause_fragt",
+    "funktion-regler",
+    "signal-kanal"
+   ]
+  },
+  "cockpit": {
+   "sw": 1440,
+   "iw": 1440,
+   "cockpit": true,
+   "hinweis": true,
+   "hinweis_experten": false,
+   "karten": [
+    "Kanal und Ruhezeiten"
+   ]
+  },
+  "fremd": 0,
+  "fehler": [],
+  "dateien": [
+   "regler-uebersicht-an-1440.png",
+   "regler-erweitert-an-1440.png",
+   "cockpit-an-1440.png"
+  ]
+ },
+ {
+  "modus": "an",
+  "breite": 2560,
+  "regler_menue": true,
+  "ablauf_reiter": true,
+  "regler": {
+   "sw": 2560,
+   "iw": 2560,
+   "erweitert": true,
+   "karten": [
+    "tagesbericht.netz.steuerung",
+    "tagesbericht.netz.verbindungen",
+    "pause_fragt",
+    "funktion-regler",
+    "signal-kanal"
+   ]
+  },
+  "cockpit": {
+   "sw": 2560,
+   "iw": 2560,
+   "cockpit": true,
+   "hinweis": true,
+   "hinweis_experten": false,
+   "karten": [
+    "Kanal und Ruhezeiten"
+   ]
+  },
+  "fremd": 0,
+  "fehler": [],
+  "dateien": [
+   "regler-uebersicht-an-2560.png",
+   "regler-erweitert-an-2560.png",
+   "cockpit-an-2560.png"
+  ]
+ }
+]

@@ -190,7 +190,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
             {ks && ks.status === "offen" && <label className="lbl mat-miete-check" data-anker="material-miete-rueckgabe-kaution">
               <input type="checkbox" checked={!!rueck.kaution} onChange={(e) => setRueck((r) => ({ ...r, kaution: e.target.checked }))} />
               {" "}{tt("Kaution erstattet")} ({euro(ks.betrag)})</label>}
-            {rueckFehler && <div className="hint">{tt(rueckFehler)}</div>}
+            {rueckFehler && <div className="hint rot">{tt(rueckFehler)}</div>}{/* M9 (29.11) : le motif qui bloque « Rückgabe bestätigen » est une ERREUR — .hint.rot, comme dans la maison (hier : .hint, note pointillée) */}
             <div className="mat-miete-knoepfe">
               <button type="button" className="btn-dark" disabled={!!rueckFehler || laeuft} title={rueckFehler ? tt(rueckFehler) : (laeuft ? tt("Wird gespeichert …") : undefined)}
                 data-anker="material-miete-rueckgabe-bestaetigen" onClick={() => bestaetigen(m)}>✓ {tt("Rückgabe bestätigen")}</button>
@@ -202,7 +202,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
           <div className="mat-miete-rueck" data-anker="material-miete-kaution-form">
             <label className="lbl">{tt("Kaution erstattet am")}
               <DatumFeld value={kautionForm.datum} max={heute} onChange={(e) => setKautionForm((f) => ({ ...f, datum: e.target.value }))} /></label>
-            {kautionFormFehler && <div className="hint">{tt(kautionFormFehler)}</div>}
+            {kautionFormFehler && <div className="hint rot">{tt(kautionFormFehler)}</div>}{/* M9 (29.11) : le motif qui bloque « Kaution erstattet » est une ERREUR — .hint.rot (hier : .hint, note pointillée) */}
             <div className="mat-miete-knoepfe">
               {/* S38 (FAUTE audit-knopf-ohne-grund, A.u-app1 le 11.11) : le bouton refuse ET DIT POURQUOI.
                   Le motif est celui que le formulaire affiche déjà au-dessus — une seule autorité, `kautionFormFehler`. */}
@@ -297,7 +297,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
             try { const pf = await prepFile(f, 1600); setEntwurf((x) => ({ ...x, _datei: pf })); } catch (err) { toast && toast(tt(err.message), "err"); }
           }} />
           <small>{entwurf._datei ? `✓ ${entwurf._datei.name}` : entwurf.anhangName ? `📎 ${entwurf.anhangName}` : tt("keine Datei")}</small></label>
-        {entwurfFehler && <div className="hint" data-anker="material-miete-formular-fehler">{tt(entwurfFehler)}</div>}
+        {entwurfFehler && <div className="hint rot" data-anker="material-miete-formular-fehler">{tt(entwurfFehler)}</div>}{/* M9 (29.11) : le motif qui bloque « Speichern » est une ERREUR — .hint.rot, comme dans la maison (hier : .hint, note pointillée) */}
         <div className="mat-miete-knoepfe">
           <button type="button" className="btn-dark" disabled={!!entwurfFehler || laeuft || !kannSchreiben}
             title={!kannSchreiben ? ohneRecht : entwurfFehler ? tt(entwurfFehler) : laeuft ? tt("Wird gespeichert …") : undefined}

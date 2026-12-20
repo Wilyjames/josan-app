@@ -12,6 +12,8 @@
 import { describe, it, expect } from "vitest";
 import { dispoHeute } from "../../lib/smart/startTag.js";
 import { kw42 } from "./_woche.js";
+// Les heures de la nuit (05:00, 00:30, 01:00) sont des heures de Berlin. Aucun calcul touché. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 describe("Parcours 071 · Lage « Heute im Einsatz » après minuit", () => {
   it("mardi 22:00 : la Nachtschicht de Dorian est comptée (déjà vrai)", () => {

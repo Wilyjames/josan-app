@@ -12,6 +12,7 @@
 //   ③ rejouable (marque) ; retour AUS = comportement d'avant.
 // Droits de PRODUCTION (supabase/baseline/rollenrechte-produktion.json, _basis.js).
 // DONNÉES INVENTÉES. Avant la migration (prod 32i @c15b37dde7), ② était ROUGE : S2_ROT=1 le rejoue.
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -154,7 +155,7 @@ describe("② EIN — personne ne décide son propre Vorschuss", () => {
 describe("③ rejouable, retour arrière", () => {
   it("la migration rejouée ne change rien (marque) ; la greffe est posée une fois", async () => {
     const avant = (await db.query("select pg_get_functiondef('public.app_state_vorschuss_garde()'::regprocedure) d")).rows[0].d;
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")));
     const nach = (await db.query("select pg_get_functiondef('public.app_state_vorschuss_garde()'::regprocedure) d")).rows[0].d;
     expect(nach).toBe(avant);
     expect(nach.split("/* 20261111429100").length).toBe(2);

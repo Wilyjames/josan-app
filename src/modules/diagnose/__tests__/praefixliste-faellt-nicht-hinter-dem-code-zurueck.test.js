@@ -23,7 +23,7 @@
 //  volontaire — il faut alors le regarder à la main, pas l'ignorer.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ERLAUBTE_PREFIXE, LEGACY_PREFIXE, diagnoseDaten } from "../sammler.js";
@@ -257,6 +257,14 @@ const DYNAMISCHE_STELLEN = [
   "modules/datencenter/zurueckstellung.js  k",
   "modules/datencenter/zurueckstellung.js  zurueckKey(",
   "modules/diagnose/components/DiagnoseView.jsx  k",
+  // 10.12.2026 (rot-b ; M3 gros-3 n°33, 13d3a44576, projekte:fix_gros3_1208) : les fonds et les marques de Team PAR COMPTE.
+  //  `kontoK(x)` = kontoSchluessel(x, ich.kontoId) (lib/fixGros31208.js) vaut « <x>:<kontoId> » sous la clé, sinon <x> tel quel ;
+  //  x n'est jamais que WAND_KEY « komm.team.wand », FADEN_WAND_KEY « komm.team.wand.faden » ou MARKE_KEY
+  //  « komm.team.ungelesen-markiert » — tous sous les préfixes admis « komm.team.wand » / « komm.team.ungelesen-markiert ».
+  //  `k` est le paramètre de wandLesen / fadenWandLesen / markeLesen / markeSchreiben, que seuls ces trois noms (ou leur kontoK) remplissent — lu, sain.
+  "modules/dispoteam/komm/KommTeam.jsx  k",
+  "modules/dispoteam/komm/KommTeam.jsx  kontoK(FADEN_WAND_KEY",
+  "modules/dispoteam/komm/KommTeam.jsx  kontoK(WAND_KEY",
   // 16.10.2026 (BUGS-947, L07) : la marque « lu » du fil d une transaction,
   //  par personne et par transaction, dans le localStorage — lu, sain.
   "modules/kraftstoff/components/TransaktionsChat.jsx  gelesenKey(von",
@@ -296,6 +304,24 @@ const DYNAMISCHE_STELLEN = [
   "modules/smart/gedaechtnisRepository.js  key",
   "modules/smart/gedaechtnisRepository.js  kontoSchluessel(key",
   "modules/smart/gedaechtnisRepository.js  lk",
+  // 25.11.2026 (Tagesbericht A4/A4e, lu par A10e) : les brouillons locaux du TagEditor (entwurfAblage.js).
+  //  `entwurfLesen(k)` / `entwurfSchreiben(k)` / `entwurfLoeschen(k)` ne touchent `k` que si
+  //  `k.startsWith(ENTWURF_PRAEFIX)` (istSchluessel) ; `k` vient de `entwurfSchluessel(profil, datum)`,
+  //  « tagesbericht:entwurf:<profil>:<datum> », et vaut null SANS profil (rien n'est lu ni écrit). Les
+  //  `removeItem(k)` de entwuerfeAufraeumen / alleEntwuerfeLoeschen balaient des clés DÉJÀ posées
+  //  (`a.key(i)`, filtrées par le même préfixe) ; aucun autre nom ne peut en sortir. Valeur : { am, wert },
+  //  14 jours au plus. Le préfixe « tagesbericht:entwurf: » manquait à ERLAUBTE_PREFIXE (sammler.js) :
+  //  l'écran Diagnose comptait un brouillon présent parmi les « Schlüssel außerhalb des Schemas ».
+  //  Ajouté le 25.11.2026 (A-ersatz, AX) ; cas nommé plus bas (« les brouillons du Tagesbericht »).
+  "modules/tagesbericht/entwurfAblage.js  k",
+  // 29.11.2026 (M9, relevé des rouges préexistants du train38) : la Schrift du lecteur (schrift.js, 26.11).
+  //  `lesen(key)` est l'aide de lecture du fichier ; ses SEULS appelants sont SCHRIFT_KEY (« tagesbericht:schrift »)
+  //  et GROESSE_KEY (« tagesbericht:schriftgroesse ») du même fichier, dans schriftLesen() — lu, sain.
+  //  Les deux noms eux-mêmes sont jugés par le cas « chaque clé que l'app écrit », pas ici.
+  "modules/tagesbericht/schrift.js  key",
+  // 13.12.2026 (Z1 fusion, Q6 l.166) : q6/weitere.js `setzen(k, v)` / `nehmen(k)` ne reçoivent que PROJEKT_KEY
+  //  « zwilling:projekt_vorlage » et NETZ_KEY « zwilling:netz_reiter » (sessionStorage, lus une fois puis ôtés) — lu, sain.
+  "modules/zwillingRegler/q6/weitere.js  k",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {
@@ -360,5 +386,20 @@ describe("Le contrôle des clés suit le code, pas une photo", () => {
     for (const k of schluessel) expect(ERLAUBTE_PREFIXE.some((p) => k.startsWith(p)), k).toBe(true);
     const b = (diagnose(diagnoseDaten({ schluessel })).befunde || []).find((x) => x.pruefung === "schluessel");
     expect(b.schwere, `il criait « ${b.text} : ${(b.betroffen || []).join(", ")} »`).toBe("hinweis");
+  });
+
+  it("les brouillons du Tagesbericht (« tagesbericht:entwurf: ») ne sont pas « außerhalb des Schemas » (25.11, A-ersatz)", async () => {
+    // Relevé par A10e : entwurfAblage.js range ses brouillons sous ENTWURF_PRAEFIX + <profil>:<datum>
+    // (une clé calculée, hors du relevé statique) ; c'est la constante elle-même, importée, qui dit la clé.
+    const { ENTWURF_PRAEFIX, entwurfSchluessel } = await import("../../tagesbericht/entwurfAblage.js");
+    expect(ENTWURF_PRAEFIX).toBe("tagesbericht:entwurf:");
+    expect(ERLAUBTE_PREFIXE, "le préfixe des brouillons manque à la liste").toContain(ENTWURF_PRAEFIX);
+    const k = entwurfSchluessel("kraftstoff", "2026-11-25");
+    expect(k.startsWith(ENTWURF_PRAEFIX)).toBe(true);
+    const b = (diagnose(diagnoseDaten({ schluessel: [k] })).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(b.schwere, `il criait « ${b.text} : ${(b.betroffen || []).join(", ")} »`).toBe("hinweis");
+    // le préfixe seul, pas tout « tagesbericht: » : une autre clé du module reste jugée
+    const fremd = (diagnose(diagnoseDaten({ schluessel: ["tagesbericht:irgendwas"] })).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(fremd.schwere).toBe("warnung");
   });
 });

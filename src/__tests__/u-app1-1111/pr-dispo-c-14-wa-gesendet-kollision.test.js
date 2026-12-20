@@ -6,6 +6,7 @@
 import { describe, it, expect } from "vitest";
 import { zeile, ausfuehren } from "./_app.js";
 import { frischerWert } from "../../lib/bugs947/frischerWert.js";
+import { waMaIdEinzeln } from "../../modules/einsatzsteuerung/planSenden.js";
 
 const KOLLISION = Object.assign(new Error("kollision"), { kollision: true });
 function magasin() {
@@ -22,7 +23,11 @@ function poste(c, m, curKey) {
   const quelle = `${zeile("const setWaState=(v)=>")}\n${zeile("const gesendet=()=>")}`;
   const frisch = { current: { waState: {} } };
   return ausfuehren(`${quelle}\nreturn gesendet;`, {
-    frisch, frischerWert, setWaStateS: () => {}, setMsgsS: () => {}, waState: {}, curKey, darfConf: true, darfSchreiben: () => true, drole: "einsatzleiter", data: null, mae: false,   // D5 (39) : interrupteur mae:client ÉTEINT (AUS = le 38)
+    frisch, frischerWert, setWaStateS: () => {}, setMsgsS: () => {}, waState: {}, curKey, darfConf: true, darfSchreiben: () => true, drole: "einsatzleiter", mae: false,
+    // M13, 04.12 : depuis M9 B6bis-2 (30.11), gesendet() (App.jsx:13024) écrit AUSSI les clés « <tag>#<maId> »
+    // par waMaIdEinzeln(week, eins, cur, data.stammdaten, curKey, t) : la vraie fonction, une semaine sans tag
+    // (aucune clé « # » ajoutée : ce banc mesure la collision des marques par nom), des Stammdaten vides.
+    waMaIdEinzeln, week: null, eins: [], cur: "MA Banc", data: { stammdaten: { mitarbeiter: [] } },   // D5 (39) : interrupteur mae:client ÉTEINT (AUS = le 38)
       // u-app1-d : P077-1 — un poste qui a le droit
     spiegelSchreiben: (k, v) => Promise.resolve(c.sSet(k, v)).then(() => true, () => { m.toasts += 1; return false; }),
     sSet: c.sSet, sGet: c.sGet, istKollision: (e) => !!(e && e.kollision), schreibMarkeVergessen: () => {},

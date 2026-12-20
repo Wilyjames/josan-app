@@ -122,7 +122,8 @@ describe("W1I.3 ④ der Schirm des Mitarbeiters zeigt sie wirklich", () => {
 
   it("er bekommt SEINE Kennung mitgegeben, nicht die ganze Liste (s'allume quand M4 a posé la ligne)", () => {
     const zeile = APP.split("\n").find((l) => l.includes("BESTÄTIGTE BÜROTAGE"));
-    expect(zeile).toMatch(/maId:\(maByName\(sd,name\)\|\|\{\}\)\.id/);
+    // konto-fix 1208 B4 (00452f902d) : la maId de la SESSION Mitarbeiter d'abord (homonymes), repli maByName — toujours UNE Kennung (.id)
+    expect(zeile).toContain('maId:((((a)=>a&&a.drole==="mitarbeiter"&&a.maId&&((sd&&sd.mitarbeiter)||[]).find(x=>x&&x.id===a.maId))(verlaufAkteur())||maByName(sd,name))||{}).id}');
   });
 });
 

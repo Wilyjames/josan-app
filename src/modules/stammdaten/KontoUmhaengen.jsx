@@ -18,11 +18,11 @@ import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <
 import { txt, umhaengZiele, zielLabel, kontoUmhaengenAusfuehren } from "./kontoUmhaengen.js";
 import "./stammFelderZiele.css";   // M3.css-cibles-app (12.11.2026, wagon W7) : champs et boutons des Stammdaten ≥ 44 px en tactile
 
-export default function KontoUmhaengen({ konto, von, mitarbeiter, konten, callAdmin, frage, toast, nachher, gesperrt = false }) {
+export default function KontoUmhaengen({ konto, von, mitarbeiter, konten, callAdmin, frage, toast, nachher, gesperrt = false, verborgen = false }) {
   const [offen, setOffen] = useState(false);
   const [wahl, setWahl] = useState("");
   const [busy, setBusy] = useState(false);
-  if (!konto || !konto.id || konto.role !== "mitarbeiter") return null;
+  if (verborgen || !konto || !konto.id || konto.role !== "mitarbeiter") return null;   // M3 konto-fix 1208 : `verborgen` — compte d'une fiche supprimée (Stammdaten : « Umhängen » direct)
   const heute = heuteIso(); const ziele = offen ? umhaengZiele(mitarbeiter, konten, von && von.id, heute) : [];   // D1 (n°25) : inactives/sorties en fin de liste, nommées
   const ziel = ziele.find((m) => txt(m.id) === wahl) || null;
   if (!offen)

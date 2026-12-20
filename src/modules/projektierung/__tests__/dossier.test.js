@@ -170,11 +170,11 @@ describe("⑤ ce qui a été contrôlé est ce qui sort", () => {
   it("la feuille : ENTWURF sans nom tant qu'un Hinweis est ouvert ; planification terminée, le Planer seul ; contrôlée, les deux noms et leurs dates, jamais de signature", () => {
     expect(blattOptionen(neu({ abschnitt1: { raeumzeit: "5 s" } }))).toEqual({ status: "entwurf", planer: null, pruefer: null });
     // 17.11.2026 : plus aucun Hinweis ouvert, la sortie est complète (ausgabeStatus.js) ; la case du Planprüfer reste à la 2e personne.
-    expect(blattOptionen(neu())).toEqual({ status: "vollstaendig", planer: { firma: "", name: "A. Planer", datum: "2026-03-01" }, pruefer: null });
+    expect(blattOptionen(neu())).toEqual({ status: "vollstaendig", planer: { firma: "", name: "A. Planer", datum: "01.03.2026" }, pruefer: null });   // M3 c3ox #14 : format allemand, comme le PDF principal
     expect(blattOptionen(geprueft(), { firma: "Banc GmbH" })).toEqual({
       status: "geprueft",
-      planer: { firma: "Banc GmbH", name: "A. Planer", datum: "2026-03-02" },
-      pruefer: { firma: "Banc GmbH", name: "B. Pruefer", datum: "2026-03-03" },
+      planer: { firma: "Banc GmbH", name: "A. Planer", datum: "02.03.2026" },
+      pruefer: { firma: "Banc GmbH", name: "B. Pruefer", datum: "03.03.2026" },
     });
   });
 });

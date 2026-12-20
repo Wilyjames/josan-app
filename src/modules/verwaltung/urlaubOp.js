@@ -58,3 +58,24 @@ export function urlaubOpWahl(maId, jahr, basis, saisie) {
   if (maId && j) return "uk:" + maId + ":t:" + j;
   return urlaubOpId(maId, jahr, basis, saisie);
 }
+
+// ============================================================
+//  22.11.2026 · M3.w7 (mesure 1008b de M8) — LA MÉMOIRE OUBLIE APRÈS 20.
+//  Sous `urlaub:op_gedaechtnis_1122` (AN) le compte porte un numéro
+//  d'opération `urlaubOpsNr` (+1 à chaque jeton retenu) ; l'écran envoie le
+//  numéro LU dans `basis.opsNr`. Un jeton INCONNU préparé avant plus de 20
+//  opérations a pu sortir de la mémoire : on ne sait plus s'il a été fait,
+//  donc on REFUSE (« veraltet, bitte neu laden ») au lieu de ré-appliquer en
+//  aveugle. Sans numéro (écran d'avant) : refus si la mémoire est pleine.
+//  AUS : ces deux fonctions ne sont pas appelées.
+// ============================================================
+export function urlaubOpVeraltet(konto, opId, basis) {
+  if (!opId || urlaubOpSchonGetan(konto, opId)) return false;
+  const v = basis && basis.opsNr;
+  if (v != null && v !== "" && Number.isFinite(+v)) return (+(konto && konto.urlaubOpsNr) || 0) - +v > 20;
+  return urlaubOpsListe(konto).length >= 20;
+}
+export function urlaubOpMerkenNr(konto, opId) {
+  if (!opId) return {};
+  return { ...urlaubOpMerken(konto, opId), urlaubOpsNr: (+(konto && konto.urlaubOpsNr) || 0) + 1 };
+}

@@ -27,7 +27,7 @@
 //    heute = « JJJJ-MM-TT », la date du jour, PASSÉE par l'appelant (sans elle, toute date de paiement valide compte).
 // ============================================================
 
-import { euro } from "../../lib/format.js";
+import { euro } from "../../lib/format.js"; import { verlaufEhrlichAn, PROJEKT_MINDEST_LN, projektVerlaufText } from "../../lib/zwilling/verlaufEhrlich.js"; import { rechnungMehrereLnAn } from "./trackerSchalter1204.js";   // M10-C5 pt 33 (AUS)
 
 export const TRACKER_STANDARD = Object.freeze({ alarm: 0.25, warn: 0.4, ziel: 0.5, mwst: 0.19 });
 /** Jours par mois du tableur (365,25 / 12). */
@@ -102,7 +102,7 @@ export function lnStatusProjekt(projekt, param, { heute = "" } = {}) {
   const P = trackerParameter(param); const heuteTag = tagNr(txt(heute)); const lose = (projekt && Array.isArray(projekt.lose) ? projekt.lose : []).filter(Boolean);
   const reZahl = new Map();
   for (const l of lose) for (const a of (l.abrufe || [])) { const k = schluessel(a && a.rechnungNr); if (k) reZahl.set(k, (reZahl.get(k) || 0) + 1); }
-  const out = new Map();
+  const out = new Map(); const reDoppelt = !rechnungMehrereLnAn();   // M10-C5 pt 33 : AN → une facture pour plusieurs LN n'est pas un doublon
   for (const l of lose) {
     const preis = new Map((l.positionen || []).filter(Boolean).map((p) => [txt(p.nr), num(p.preis)]));
     const lnZahl = new Map();
@@ -112,7 +112,7 @@ export function lnStatusProjekt(projekt, param, { heute = "" } = {}) {
       const bezTag = tagNr(txt(a && a.bezahltAm));
       if (zeileLeer(a)) status = LN_STATUS.LEER;
       else if (!txt(a.ln)) status = LN_STATUS.LN_FEHLT;
-      else if ((lnZahl.get(schluessel(a.ln)) || 0) > 1 || (txt(a.rechnungNr) && (reZahl.get(schluessel(a.rechnungNr)) || 0) > 1)) status = LN_STATUS.DOPPELT;
+      else if ((lnZahl.get(schluessel(a.ln)) || 0) > 1 || (reDoppelt && txt(a.rechnungNr) && (reZahl.get(schluessel(a.rechnungNr)) || 0) > 1)) status = LN_STATUS.DOPPELT;
       else if (!txt(a.rechnungNr) || num(a.rechnungBrutto) <= 0) status = LN_STATUS.RE_FEHLT;
       else if (bezTag !== null && (heuteTag === null || bezTag <= heuteTag)) status = LN_STATUS.BEZAHLT;
       else if (bezTag !== null) { status = LN_STATUS.RE_OFFEN; bezahltZukunft = true; }
@@ -154,6 +154,9 @@ export function losTracker(los, { ln, register = [], param, heute = "" } = {}) {
   const letzterTag = daten.length ? Math.max(...daten) : null;
   const beginn = tagNr(P.beginn), ende = tagNr(P.ende);
   const monateAbStart = letzterTag === null ? 0 : Math.max(1, beginn === null ? 1 : (letzterTag - beginn) / MOIS);
+  // Z1 V394 (13.12, clé zwilling:verlauf_ehrlich_1213) : moins de PROJEKT_MINDEST_LN LN payés datés → ni Reichweite, ni date
+  // d'épuisement, ni NT-Bedarf (une projection sans rythme) ; le kpi porte `prognoseVerlauf`. AUS : hier, aucun champ de plus.
+  const zuKurz = daten.length < PROJEKT_MINDEST_LN && verlaufEhrlichAn();
   const mengeAuf = (gruppe, nr) => gruppe.reduce((s, x) => s + num(((abrufe[x.index] || {}).mengen || {})[nr]), 0);
 
   const positionen = (L.positionen || []).filter(Boolean).map((p, zeile) => {
@@ -165,10 +168,10 @@ export function losTracker(los, { ln, register = [], param, heute = "" } = {}) {
     const inOffenenRE = mengeAuf(offen, nr);
     const ntVorschlag = istAlarm(status) ? Math.max(0, aufrunden(gesamt * P.ziel - rest)) : 0;
     const verbrauch = monateAbStart > 0 ? mengeBezahlt / monateAbStart : 0;
-    const reichweite = verbrauch > 0 ? rest / verbrauch : null;
-    const erschoepftAm = verbrauch > 0 ? isoVonTag(letzterTag + abrunden(reichweite * MOIS)) : null;
+    const reichweite = verbrauch > 0 && !zuKurz ? rest / verbrauch : null;
+    const erschoepftAm = verbrauch > 0 && !zuKurz ? isoVonTag(letzterTag + abrunden(reichweite * MOIS)) : null;
     const resteMonate = ende === null || letzterTag === null ? 0 : Math.max(0, (ende - letzterTag) / MOIS);
-    const ntBedarf = verbrauch > 0 ? Math.max(0, aufrunden(verbrauch * resteMonate - rest)) : 0;
+    const ntBedarf = verbrauch > 0 && !zuKurz ? Math.max(0, aufrunden(verbrauch * resteMonate - rest)) : 0;
     return { zeile, nr, kurztext: txt(p.kurztext), preis, mengeLV, mengeNT, gesamt, betragGesamt: preis * gesamt,
       mengeBezahlt, betragBezahlt: preis * mengeBezahlt, rest, betragRest: preis * rest, restAnteil, status,
       inOffenenRE, restNachOffenenRE: rest - inOffenenRE, jeBezahltemLN: bezahlt.length ? mengeBezahlt / bezahlt.length : 0,
@@ -195,6 +198,7 @@ export function losTracker(los, { ln, register = [], param, heute = "" } = {}) {
     letzterBezahlterLN: letzterTag === null ? null : isoVonTag(letzterTag), monateAbStart, reOffenAnzahl: offen.length,
     // C8 du tableur : FIXED(x, 0) & " € von " … ; écart déclaré (règle n91 de l'app) : les montants passent par euro(), au centime.
     balken: balken(restAnteil, 86), text: `${euro(restNetto)} von ${euro(budget)} netto` };
+  if (zuKurz) kpi.prognoseVerlauf = { ln: daten.length, mindest: PROJEKT_MINDEST_LN, text: projektVerlaufText(daten.length) };   // Z1 V394 (AN seulement)
   return { losId: L.id, titel: txt(L.titel), ln, positionen, summe, kpi, kachel: kachelText(kpi) };
 }
 

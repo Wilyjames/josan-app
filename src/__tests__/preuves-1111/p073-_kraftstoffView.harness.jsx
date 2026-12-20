@@ -11,7 +11,7 @@ import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { transformWithOxc } from "vite";
 import { darfSchreiben, stammGruppeDarf } from "../../lib/roles.js";
-import { monthKey, monthLabel, revDate } from "../../lib/dates.js";
+import { monthKey, monthLabel, revDate, berlinTag } from "../../lib/dates.js";
 import { wochenMonate } from "../../lib/bugs947/monatsgarde.js";
 import { clean, euro } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
@@ -50,6 +50,10 @@ export async function kraftstoffViewRendern({ drole, seg = "woche", data, fuelwk
     darfSchreiben, stammGruppeDarf, darfBaustellenAdresseBearbeiten, kastenKarte: readFromKarte, monthKey, monthLabel, revDate, wochenMonate, clean, euro, tt,
     allEinsaetze: (d) => d.__einsaetze || [], weekEinsaetze: () => [],
     JosanWahl: (p) => React.createElement("select", { "data-wert": p.value, className: p.className }, p.children),
+    // 10.12 — bd391de374 (n°29, app:fix_tranche3_1208, AUS = hier) : le mois proposé se lit par ft3Monat(ft3()). Absents
+    // de la portée, ils devenaient des ombres et le mois tombait à undefined. On fournit l'interrupteur à son défaut (AUS)
+    // et ft3Monat tel que lib/fixTranche3_1208.js l'écrit (AUS : monthKey(new Date()) ; AN : le mois de Berlin), sur l'horloge du banc.
+    ft3: () => false, ft3Monat: (an) => { const U = jetzt ? festeUhr(jetzt) : Date; return an ? berlinTag(new U()).slice(0, 7) : monthKey(new U()); },
     undefined: undefined, console, Math, String, Number, Object, Array, Date: jetzt ? festeUhr(jetzt) : Date, Map, Set, JSON,
     Promise, Boolean, isNaN, navigator: {}, window: {}, document: {},
   };

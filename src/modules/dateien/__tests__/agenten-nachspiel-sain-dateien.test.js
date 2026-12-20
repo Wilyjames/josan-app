@@ -39,6 +39,11 @@ import { postfachBaustellen, baustelleAusKey, postfachLn } from "../logic.js";
 import { dubletten, DUBLETTE_SICHER, DUBLETTE_WAHRSCHEINLICH } from "../qualitaet.js";
 import { dateienRepository, BAUSTELLENFOTOS_KEY } from "../repository.js";
 
+// Les mondes de ce banc sont écrits en heure de BERLIN (« 22:00Z = minuit à Berlin », `monday` stocké comme le fait
+// packWeek depuis un appareil allemand) : le fuseau est épinglé ici, au chargement, comme dans les autres bancs datés —
+// sans lui, la machine en UTC lisait le lundi comme un dimanche et le banc rougissait sans faute du code.
+process.env.TZ = "Europe/Berlin";
+
 const TAG = "15.02-21.02.27";
 const MONDAY = "2027-02-15";
 const MO = 0, DI = 1;

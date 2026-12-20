@@ -33,7 +33,7 @@ import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js"; import L
 import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
-import { ankunftGemerkt, ankunftVergessen } from "./lib/ankunft.js"; import { startseiteBeiAnmeldung, startseiteBeiAbmeldung } from "./lib/startAnsicht.js"; import { useStartWache } from "./components/StartWache.jsx"; import { START_WACHE_TEXT } from "./lib/startWache.js"; import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js"; import { schalterAn } from "./data/backendFlag.js"; /*C11-START*/ export const SPIEGEL_KONTO_SCHALTER = "lesen:spiegel_konto_marke"; export const SPIEGEL_KONTO_KEY = "spiegel-konto"; export function spiegelKontoPruefen(uid, { speicher = typeof localStorage === "undefined" ? null : localStorage, vergessen = () => { spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); }, an = null } = {}) { try { if (!uid || !speicher || !(an === null ? schalterAn(SPIEGEL_KONTO_SCHALTER) : an)) return false; const vorher = speicher.getItem(SPIEGEL_KONTO_KEY); if (vorher === uid) return false; if (vorher) vergessen(); speicher.setItem(SPIEGEL_KONTO_KEY, uid); return !!vorher; } catch { return false; } } /*C11-ENDE*/ /* eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source */   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
+import { ankunftGemerkt, ankunftVergessen, ankunftTokenHash } from "./lib/ankunft.js"; import { startseiteBeiAnmeldung, startseiteBeiAbmeldung } from "./lib/startAnsicht.js"; import { useStartWache } from "./components/StartWache.jsx"; import { START_WACHE_TEXT } from "./lib/startWache.js"; import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js"; import { schalterAn } from "./data/backendFlag.js"; /*C11-START*/ export const SPIEGEL_KONTO_SCHALTER = "lesen:spiegel_konto_marke"; export const SPIEGEL_KONTO_KEY = "spiegel-konto"; export function spiegelKontoPruefen(uid, { speicher = typeof localStorage === "undefined" ? null : localStorage, vergessen = () => { spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); }, an = null } = {}) { try { if (!uid || !speicher || !(an === null ? schalterAn(SPIEGEL_KONTO_SCHALTER) : an)) return false; const vorher = speicher.getItem(SPIEGEL_KONTO_KEY); if (vorher === uid) return false; if (vorher) vergessen(); speicher.setItem(SPIEGEL_KONTO_KEY, uid); return !!vorher; } catch { return false; } } /*C11-ENDE*/ /* eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source */   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
 // BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
 // module et jamais recopiees : un nom en dur divergerait au premier
 // renommage, et la demonstration survivrait de nouveau en silence.
@@ -51,7 +51,7 @@ import { kontoMelden } from "./lib/recht-gedaechtnis.js"; import { anzeigeBeiKon
 // lire sans DOM, sans React et sans Supabase.
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
 import { imLeerlauf } from "./lib/imLeerlauf.js";
-import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js";
+import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js"; import { alleEntwuerfeLoeschen } from "./modules/tagesbericht/entwurfAblage.js";   /* Tagesbericht A10 (TB.2 N2, A4) : les brouillons locaux du Tagesbericht partent au seul départ VOULU (signOut, clic sur Abmelden) ; une session expirée (SIGNED_OUT subi, 401) les garde */
 import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
 import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js"; const faulVorladen = () => { import("./lib/faulVorladen.js").then((m) => m.faulVorladen(), () => {}); };   // LENTEUR B-1 : chargé à la demande — un import statique ferait entrer les 14 écrans dans l'enveloppe du démarrage (chunk-plan HÜLLE → geteilt)
 
@@ -918,7 +918,7 @@ export default function AuthGate() {
     let abmeldeFehler;
     try { const r = await supabase.auth.signOut({ scope: "local" }); abmeldeFehler = (r && r.error) || null; }
     catch (e) { abmeldeFehler = e || new Error("Abmelden fehlgeschlagen"); }
-    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
+    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); alleEntwuerfeLoeschen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
     // ----------------------------------------------------------
     //  05.09.2026 · S70 — ET LE DÉPART A VRAIMENT LIEU.
     //
@@ -974,7 +974,7 @@ export default function AuthGate() {
     // 6, un client forge contourne cette ligne. Les deux doivent bouger.
     if (np.length < 10) { setErr(tt("Passwort: mindestens 10 Zeichen.")); return; } const pruef = neuesPasswortPruefen(np, np2); if (pruef) { setErr(pruef); return; }   // M1.ba-08 (31 #14) : puis deux saisies identiques
     setErr(""); setBusy(true);
-    const { error } = await supabase.auth.updateUser({ password: np });
+    const { error } = await (async () => { const th = !session && ankunftTokenHash(); if (th) { const v = await supabase.auth.verifyOtp({ token_hash: th, type: ankunftGemerkt().art === "recovery" ? "recovery" : "invite" }); if (v.error) return v; } return supabase.auth.updateUser({ password: np }); })();   // HOTFIX 18.12 : le jeton du lien n'est échangé qu'ici, au clic (lib/ankunft.js)
     if (error) { setBusy(false); setErr(neuesPasswortFehlerText(error)); return; }   // M1.ba-08 (31 #6) : jamais « E-Mail oder Passwort falsch » sur un écran sans E-Mail
     // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
@@ -1056,7 +1056,7 @@ export default function AuthGate() {
   if (session === undefined && sitzungStill) return sitzungStilleScreen(); if (session === undefined) return loadingScreen(tt("Lädt …"));   // W2 O02
 
   // 2) Retour d'un lien « mot de passe oublié » → définir un nouveau mot de passe
-  if (recovery && session) return (
+  if (recovery && (session || ankunftTokenHash())) return (
     <div className="jg-root" style={{ position: "relative", overflowX: "hidden", overflowY: "auto", background: "#0A1523", fontFamily: "var(--jf)" }}>
       <style>{CSS}</style>
       <ZugVideo aus={busy} className="jg-video" />

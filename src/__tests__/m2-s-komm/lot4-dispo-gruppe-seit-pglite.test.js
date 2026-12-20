@@ -4,7 +4,7 @@
 //  Vermerke. VOR = sans les migrations 423xxx, NACH = avec. Tout est INVENTÉ.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { weltAufbauen, als, KONTEN as K, meine } from "./_welt.js";
+import { weltAufbauen, als, KONTEN as K, meine, vorOhne } from "./_welt.js";
 
 const M = ["20261111423300_s_komm_dispo_gruppe_seit_rahmen.sql"];
 const NM = 5000;
@@ -33,7 +33,7 @@ const messen = async (fn) => { let b = Infinity; for (let i = 0; i < 4; i++) { c
 
 beforeAll(async () => {
   expect(meine()).toEqual(expect.arrayContaining(M));
-  W.vor = await weltAufbauen({ ohne: meine() });
+  W.vor = await weltAufbauen({ ohne: vorOhne() });   // M9 (01.12) rouges-base-5 : + les migrations plus récentes qui touchent une fonction née dans la plage (hier : ohne: meine())
   W.nach = await weltAufbauen();
   await decor(W.vor); await decor(W.nach);
   W.seit = new Date(Date.now() - 10 * 60 * 1000).toISOString();

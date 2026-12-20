@@ -10,7 +10,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { verwaltungRepository } from "./repository.js"; import { lesefehlerMelden } from "./leseFehlerUrteil.js";   // VW-17
-import { urlaubFreigabenLesen, freigabenSicht } from "./urlaubFreigabenLesen.js";
+import { urlaubFreigabenLesen, freigabenSicht } from "./urlaubFreigabenLesen.js"; import { personalLeseAn, personalLeseOptionen } from "./personalLeseReprise1122.js";
 
 const LEER = {
   dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
@@ -21,7 +21,7 @@ const LEER = {
 };
 
 export function useVerwaltung() {
-  const q = useQuery({
+  const leseAn = personalLeseAn(); const q = useQuery(leseAn ? personalLeseOptionen(["verwaltung", "uebersicht"], () => verwaltungRepository.uebersicht(), queryClient) : {   // n°145 : personal:lese_reprise_1122 AN = échéance 2,5 s, l'erreur se dit (personalLeseReprise1122.js) ; AUS = la requête d'avant, à l'identique
     queryKey: ["verwaltung", "uebersicht"],
     queryFn: () => verwaltungRepository.uebersicht(),
   });
@@ -32,7 +32,7 @@ export function useVerwaltung() {
   const fq = useQuery({ queryKey: ["verwaltung", "urlaubFreigaben"], queryFn: () => urlaubFreigabenLesen() });
   const fSicht = freigabenSicht({ data: fq.data, isError: fq.isError });
 
-  return useMemo(() => {
+  const vw = useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
     // r29b, 11.11.2026 — on relit AUSSI après un refus : « inzwischen geändert —
     // bitte neu öffnen » rouvrait sinon la même fiche périmée, sans fin.
@@ -41,7 +41,7 @@ export function useVerwaltung() {
       finally { refresh(); }
     };
     return {
-      laedt: q.isLoading, lesefehler: q.isError === true, fehler: q.isError ? (q.error || null) : null,   // VW-17 : l'échec de lecture se DIT ; sous AUS rien ne change pour qui ne le lit pas
+      laedt: q.isLoading, lesefehler: q.isError === true, fehler: q.isError ? (q.error || null) : null, ...(leseAn ? { leseOhneDaten: q.isError === true && q.data === undefined } : {}),   // VW-17 : l'échec de lecture se DIT ; sous AUS rien ne change pour qui ne le lit pas
       dokumentTypen: daten.dokumentTypen,
       maDokumente: daten.maDokumente,
       schulungen: daten.schulungen,
@@ -153,4 +153,13 @@ export function useVerwaltung() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading, fq.data, fq.isError]);
+  // M10-B4 (04.12.2026) — UNE RELECTURE TOMBÉE SE DIT. Une relecture qui échoue garde q.data et q.isLoading :
+  // le memo ci-dessus ne se refait pas, et l'objet rendu gardait lesefehler: false / fehler: null alors que
+  // react-query est en erreur (et que lesefehlerMelden(true) a levé le drapeau global). L'état de lecture est
+  // donc reposé ici, sur ses propres dépendances ; tout le reste est l'objet d'avant, inchangé.
+  // Banc : b4-verwaltung-lesefehler-refetch-browser.
+  const lesefehler = q.isError === true, fehler = q.isError ? (q.error || null) : null;
+  return useMemo(() => (vw.lesefehler === lesefehler && vw.fehler === fehler ? vw
+    : { ...vw, lesefehler, fehler, ...(leseAn ? { leseOhneDaten: lesefehler && q.data === undefined } : {}) }),
+  [vw, lesefehler, fehler, leseAn, q.data]);
 }

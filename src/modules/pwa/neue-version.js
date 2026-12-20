@@ -33,6 +33,11 @@ export function eingabeLaeuft() {
   return laufende.size > 0;
 }
 
+/** M9 (04.12) : vrai si CETTE saisie est inscrite (ex. « plan:schreiben:<tag> » tant que la semaine attend ou vole). */
+export function eingabeLaeuftFuer(id) {
+  return !!id && laufende.has(id);
+}
+
 export function beobachteEingaben(fn) {
   if (typeof fn !== "function") return () => {};
   hoerer.add(fn);

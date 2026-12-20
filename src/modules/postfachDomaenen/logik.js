@@ -16,7 +16,8 @@
 //  (absent ou toute autre valeur) : rien n'est monté, rien n'est lu, l'app
 //  est celle d'aujourd'hui. A l'allume après la preuve.
 // ============================================================
-import { isoWeek, berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { isoWeek, isoJahr, berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 
 export const POSTFACH_SCHALTER = "postfach:domaenen";
 
@@ -86,7 +87,7 @@ export async function quellenLesen(domaenen, quellen) {
     const q = quellen && quellen[d.id];
     if (typeof q !== "function") return quelleErgebnis(d.id, { ok: false, grund: "Quelle nicht angeschlossen" });
     try { return quelleErgebnis(d.id, await q()); }
-    catch (err) { return quelleErgebnis(d.id, { ok: false, grund: txt(err && err.message) || "Lesefehler" }); }
+    catch (err) { return quelleErgebnis(d.id, { ok: false, grund: txt(fehlerKlartext(err)) || "Lesefehler" }); }   // N4 (13.12, app-B MOYEN) : jamais le texte technique brut (TypeError …) à l'écran
   }));
 }
 
@@ -106,7 +107,7 @@ export function dringlichkeit(e, jetzt) {
   if (diff == null) return "spaeter";
   if (e.frist && diff < 0) return "ueberfaellig";
   if (diff <= 0) return "heute";
-  if (isoWeek(bezug) === isoWeek(jetzt) && berlinTag(bezug).slice(0, 4) === heute.slice(0, 4)) return "diese_woche";
+  if (isoWeek(bezug) === isoWeek(jetzt) && isoJahr(bezug) === isoJahr(jetzt)) return "diese_woche";   // AUDIT-FIX modB 08.12 (B02) : l'année ISO, pas l'année civile (29.12 et 01.01 dans la même KW 53)
   return "spaeter";
 }
 

@@ -24,7 +24,7 @@ import { pathToFileURL } from "node:url";
 import { join, relative, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
-import process from "node:process";
+import process from "node:process"; import { istPaie } from "../../scripts/paie-garde.mjs";   // garde de paie (C 19.12) : un fichier listé de paie est caché, jamais lu
 
 const WURZEL = process.cwd();
 function alle(dir) {
@@ -71,6 +71,7 @@ export const LESER = {
   "scripts/dispo/woche-ersetzen-tabellen.mjs": "T44 (16.11) : écrivait sa trace dans le texte de state:eventlog ; la trace passe désormais par verlaufAnhaengen (profil nommé, essai à blanc avant, secours sinon) ; nomme le journal en commentaire seulement — banc src/__tests__/t44/woche-ersetzen-tabellen-verlauf.test.js",
   "scripts/domaenen/bestand.mjs": "mesure : regroupe les clés state:eventlog* par famille (select)",
   "scripts/domaenen/verlauf-messung.mjs": "mesure du Verlauf : compte les clés state:eventlog* (select)",
+  "scripts/dossier-audit-1219/fv-faelle.mjs": "banc navigateur faux verts (aa4b24a4ab, 19.12) : le mot n'est qu'un motif de requête à couper (`schnitt: /eventlog|verlauf/`, réponse 500 simulée sur une base PGlite locale) ; aucune écriture du journal",
   "scripts/ext08-tarif/deeplink-druck-bank.mjs": "commentaire : le journal écrit par l'app après un geste",
   "scripts/k3-perf-lohn/lohn-messung.mjs": "commentaire (mot « Eventlog »)",
   "scripts/k4/duplikat-suche.mjs": "recherche en lecture seule (VERBOTEN refuse toute écriture)",
@@ -120,6 +121,8 @@ export const LESER = {
   "scripts/v10/schirm/proben/u-lnw-bearbeiten.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/u-machbarkeit.schirm.mjs": SCHIRM,
   "scripts/lib/verlaufSecours.mjs": "le fichier de secours du Verlauf (hors base, hors dépôt) ; NOMME state:eventlog pour dire qu'on n'y écrit jamais — la recopie passe par R6 --aus-secours",
   "scripts/w4/archiv-suche-bank.mjs": "banc LOCAL (PGlite) de la recherche dans l'archive",
+  "scripts/lenteur/1214/lage-messung.mjs": "banc LOCAL (PGlite, monde r33) de mesure du chargement de la Lage ; NOMME eventlog dans un commentaire seulement (écritures de premier démarrage du monde frais), n'y écrit jamais (V2-RACCORD, #172)",
+  "scripts/daten/kunde-infrago-fusion.mjs": "M3 (04.12) : NOMME state:eventlog* pour l'EXCLURE de la fusion (histoire, jamais réécrite) et le compter à l'inventaire (select) ; sa trace passe par verlauf_anhaengen (_daten.mjs)",
 };
 
 describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou lecteur listé", () => {
@@ -137,7 +140,7 @@ describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou le
   it("la liste est EXACTE dans les deux sens : chaque fichier qui nomme « eventlog » est fermé ou lecteur, et rien d'autre n'est listé", () => {
     const ohne = nennen.filter((p) => !GESCHLOSSEN.includes(p) && !Object.prototype.hasOwnProperty.call(LESER, p) && !Object.prototype.hasOwnProperty.call(NUR_STAGING, p));
     expect(ohne, `non classés (à fermer, ou à lister comme lecteur avec une raison) : ${ohne.join(", ")}`).toEqual([]);
-    const ueberfluessig = [...GESCHLOSSEN, ...Object.keys(LESER), ...Object.keys(NUR_STAGING)].filter((p) => !nennen.includes(p));
+    const ueberfluessig = [...GESCHLOSSEN, ...Object.keys(LESER), ...Object.keys(NUR_STAGING)].filter((p) => !nennen.includes(p) && !istPaie(p));   // paie : cachée au parcours, ni comptée ni lue
     expect(ueberfluessig, `listés mais ne nomment pas le journal (ou n'existent plus) : ${ueberfluessig.join(", ")}`).toEqual([]);
     expect(GESCHLOSSEN.filter((p) => Object.prototype.hasOwnProperty.call(LESER, p))).toEqual([]);
     expect([...GESCHLOSSEN, ...Object.keys(LESER)].filter((p) => Object.prototype.hasOwnProperty.call(NUR_STAGING, p))).toEqual([]);
@@ -159,8 +162,8 @@ describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou le
   });
 
   it("chaque fermé porte un appel RÉEL (pas en commentaire) ; aucun lecteur n'en porte", () => {
-    expect(GESCHLOSSEN.filter((p) => !geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
-    expect([...Object.keys(LESER), ...Object.keys(NUR_STAGING)].filter((p) => geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
+    expect(GESCHLOSSEN.filter((p) => !istPaie(p) && !geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
+    expect([...Object.keys(LESER), ...Object.keys(NUR_STAGING)].filter((p) => !istPaie(p) && geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
     expect(geschlossen('// historischGesperrt("x");')).toBe(false);
     expect(geschlossen(' * historischGesperrt("x");')).toBe(false);
     expect(geschlossen('  historischGesperrt("x");')).toBe(true);

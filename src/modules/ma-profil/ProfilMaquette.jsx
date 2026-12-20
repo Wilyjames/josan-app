@@ -19,12 +19,12 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt, ttSatz } from "../../i18n.js";
+import { tt, ttSatz } from "../../i18n.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js"; import { linkAussenOeffnen } from "../../lib/dateiAusgabe.js";   // MOBIL-B : lien externe mesuré, avec repli
 import { kontoOhneAkteMelden } from "../diagnose/kontoOhneAkte.js";   // T44 · 42 C10 : l'avis Diagnose, ÉTEINT
 import { supabase } from "../../supabase.js";
 import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { compressImage, prepFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
-import { nachweisPruefung, qualisDateiNachgereicht, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js"; import { angeforderteKarten } from "./anforderungKarte.js";
+import { nachweisPruefung, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js"; import { angeforderteKarten } from "./anforderungKarte.js"; import { nachweisEingangMelden } from "./nachweisEingangGlocke.js"; import { dateiNachreichenMoeglich, nachreichenZiel } from "./nachweisStand.js";   // M9 L5 (30.11) · C40 étape 2 · M9 L5-v2 : ma:nachreichen_unklar_1130
 import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { frage } from "../../lib/frage.js"; import { profilGlockenTypen, lohnNeuFuer } from "./lohnNeuMarke.js";   // nuit 21.11 : bulletin A, clé ma:lohn_neu_marke_1121 (AUS)
 import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
@@ -59,9 +59,9 @@ import { meineFgMeldungen } from "../fahrgemeinschaft/meineMeldungen.js";
 import { meineMeldungenProfilAn } from "./meineMeldungenSchalter.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
+import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx"; import { nachweisFolgenGemerkt, nachweisFolgeText, nachweisFolgenAn } from "./nachweisFolgen.js"; import { absageWeiterAn, eigeneAbsageWeiterText, kollegenAbsageWeiterText } from "../fahrgemeinschaft/absageWeiter.js";   // J2 13.12 (tableau C l. 101)
 import { BUERO_SPALTEN } from "./spalten.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
-import { PROFIL_STIL } from "./profilStil.js"; import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
+import { PROFIL_STIL } from "./profilStil.js"; import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   /* AUDIT 08.12 (C1, C2, G15, G16) : clé fuhrpark:audit_fix_1208 */ import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden, { MeineAbzuege } from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
 import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -155,7 +155,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false);
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
-  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null), refNach = useRef(null); const [panneFoto, setPanneFoto] = useState(null);   // BA-05 terrain (12.11, geste 2)
+  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null), refNach = useRef(null); const [panneFoto, setPanneFoto] = useState(null); const [panneFotoPrep, setPanneFotoPrep] = useState(false); const panneLauf = useRef(false);   // AUDIT 08.12 (G4) : photo en préparation, un envoi à la fois   // BA-05 terrain (12.11, geste 2)
   const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), fgSendetRef = useRef(new Set()), pwSendetRef = useRef(false);
   const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
   const fp = useFuhrpark();
@@ -241,7 +241,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (nurLesen) return sperrHinweis();
     rueckmeldung(updMe(extra), "app:stammdaten").then((r) => {
       if (r.ok) { toast(r.wartet ? tt(WARTET_TEXT) : tt(ok)); if (nachOk) { try { nachOk(r); } catch (err) { console.warn("[b9] startpunkt", err); } } } else toast(tt(NICHT_GESPEICHERT), "warn");   // REV 1111 D1 : refusé → la saisie RESTE dans le champ, le refus se dit
-    }).catch((e) => toast(tt((e && e.message) || NICHT_GESPEICHERT), "err"));
+    }).catch((e) => toast(tt(fehlerKlartext(e) || NICHT_GESPEICHERT), "err"));   // J2 (Z1 d) : le rohtext passe par fehlerKlartext
   };
   const feld = (ref, v) => { try { if (ref.current) ref.current.value = v; } catch { /* démonté */ } };
   // ------------------------------------------------------------
@@ -276,7 +276,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     setVerf({ ...(verf || {}), [me.id]: my });
   };
   // ---------- Nachweise (NW-01, NW-02) ----------
-  const meineQ = qualisVon(qualis, me.id);
+  const meineQ = qualisVon(qualis, me.id); const folgen = nachweisFolgenAn() && Array.isArray(meineQ) ? nachweisFolgenGemerkt({ qualis: meineQ, weeks: data && data.weeks, sd: data && data.stammdaten, name: nm, maId: me.id }) : null;   // J2 13.12 (tableau C l. 101) : les Schichten qu'il perdrait — ma:zwilling_einfach_1213 (AUS : null, rien)
   const addQuali = async () => {
     if (nurLesen) return sperrHinweis();
     if (qLaeuft.current) return;   // 006-F5 : le second tap n'écrit rien tant que le premier vole
@@ -287,10 +287,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       let fileId, fname, ohneDatei = false;
       // TERRAIN documents (ba-04, 12.11) : sans réseau la ligne part SANS le fichier (n°416, règle K1-OFFLINE) — nachweisStand.js ②
       if (qf) { const pf = await prepFile(qf, 1400); const id = uid(); const a = await anhangOderOhneNetz(id, pf); if (a.gespeichert) { fileId = id; fname = pf.name; } else ohneDatei = true; }
-      const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: uid(), maId: me.id, name: n, ablauf: qd || "", fileId, fname, ...(ohneDatei ? { dateiNachreichen: true } : {}) })), "state:qualis");
+      const qid = uid(); const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: qid, maId: me.id, name: n, ablauf: qd || "", fileId, fname, ...(ohneDatei ? { dateiNachreichen: true } : {}) })), "state:qualis");   // M9 L5 (30.11) : l'id du Nachweis est gardé pour la cloche de la Verwaltung (C40 étape 2)
       if (!r.ok) { if (fileId) dateiEntfernen(fileId).catch(() => {}); return; }
-      setQn(""); setQd(""); setQf(null); toast(ohneDatei ? tt(NACHWEIS_OHNE_NETZ_TEXT) : r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"), ohneDatei ? "warn" : undefined);
-    } catch (err) { toast(err.message, "err"); } finally { qLaeuft.current = false; }
+      nachweisEingangMelden({ nachweisId: qid, ma: me, senden: (m) => notificationsRepository.sende(m) }); setQn(""); setQd(""); setQf(null); toast(ohneDatei ? tt(NACHWEIS_OHNE_NETZ_TEXT) : r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"), ohneDatei ? "warn" : undefined);   // M9 L5 (30.11) · C40 : « Nachweis eingereicht » → dispo:verwaltung, sous verwaltung:nachweis_eingang_glocke_1130 (AUS = rien ; hier : aucune cloche)
+    } catch (err) { toast(tt(fehlerKlartext(err)), "err"); } finally { qLaeuft.current = false; }
   }; const dateiNachreichen = async (f) => {   // TERRAIN documents (ba-04) : le fichier d'une ligne partie sans réseau
     const id0 = nachId; setNachId(null);
     if (nurLesen) return sperrHinweis();
@@ -300,10 +300,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     try {
       const pf = await prepFile(f, 1400); const fileId = uid(); const a = await anhangOderOhneNetz(fileId, pf);
       if (!a.gespeichert) return toast(tt(DATEI_NACHREICHEN_OHNE_NETZ_TEXT), "warn");
-      const r = await rueckmeldung(setQualis(qualisDateiNachgereicht(qualis, id0, fileId, pf.name)), "state:qualis");
+      const nz = nachreichenZiel(qualis, id0, fileId, pf.name, { neuId: uid(), maId: me.id }); const r = await rueckmeldung(setQualis(nz.liste), "state:qualis");   // M9 L5-v2 (30.11) · C40 : AUS = qualisDateiNachgereicht comme hier ; sous ma:nachreichen_unklar_1130, le fichier d’une pièce contrôlée part en pièce nouvelle (sinon qualisZumSchreiben le perdait)
       if (!r.ok) { dateiEntfernen(fileId).catch(() => {}); return; }
-      toast(r.wartet ? tt(WARTET_TEXT) : tt(DATEI_NACHGEREICHT_TEXT));
-    } catch (err) { toast(err.message, "err"); } finally { qLaeuft.current = false; }
+      nachweisEingangMelden({ nachweisId: nz.nachweisId, ma: me, nachgereicht: true, senden: (m) => notificationsRepository.sende(m) }); toast(r.wartet ? tt(WARTET_TEXT) : tt(DATEI_NACHGEREICHT_TEXT));   // M9 L5 (30.11) · C40 : la même cloche (même id), « Datei nachgereicht »
+    } catch (err) { toast(tt(fehlerKlartext(err)), "err"); } finally { qLaeuft.current = false; }
   }; const nachweisEntfernen = async (q) => { if (nurLesen) return sperrHinweis(); if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn"); if (!await frage({ titel: tt("Nachweis entfernen?"), text: q.name || "", details: tt("Der Nachweis verschwindet aus deiner Liste und aus der Ablauf-Warnung der Disposition. Du kannst ihn jederzeit neu hinterlegen."), gefahr: true, okLabel: tt("Ja, entfernen") })) return; try { const r = await rueckmeldung(setQualis(qualisOhne(qualis, q.id)), "state:qualis"); if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); } };   // REV 1111 P006-F2 (TRANCHÉ : avec confirmation)
   const angefordert = angeforderteKarten(glocken);   // nuit 21.11 : sous ma:anforderung_karte_bis_dokument_1121 le carton reste jusqu'à la pièce (anforderungKarte.js) ; AUS = les cloches non lues, comme avant
   // ---------- Lohnabrechnungen (ST-03) ----------
@@ -378,7 +378,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const meins = (meinFahrzeug(fp, { id: me.id, name: me.name }) || {}).fahrzeug || null;
   const ruf = (ref) => (ref.current = ref.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const panneMelden = async (fz) => {
-    if (nurLesen) return sperrHinweis(); const foto = panneFoto;   // BA-05 terrain (12.11) : choisie AVANT le bouton, envoyée avec la panne
+    if (nurLesen) return sperrHinweis(); const foto = panneFoto; /* BA-05 terrain (12.11) : choisie AVANT le bouton, envoyée avec la panne */ if (panneFotoPrep) { toast(tt("Foto wird vorbereitet … bitte kurz warten"), "warn"); return; } if (panneLauf.current) return; panneLauf.current = true; try {   // AUDIT 08.12 (G4) : la panne ne part plus sans la photo en cours ; double appui — une seule boîte, un seul envoi
     panneRufRef.current = null;
     const a = await frage({ titel: tt("Panne melden"), gefahr: false,
       text: `${fz.kennzeichen || ""}${fz.name ? " · " + fz.name : ""}`.trim() || undefined, details: maAdacText(fz, dateLabel) || undefined,
@@ -388,8 +388,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     try {
       const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })(); const fa = foto ? await fotosAblegen([foto], `Panne-${fz.kennzeichen || fz.id}`) : { ids: [], ohneNetz: false };
       await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}), clientRequestId: ruf(panneRufRef) }); panneRufRef.current = null; setPanneFoto(null);
-      const wartet = (() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY, vorher); } catch { return false; } })(); const q = panneQuittung({ wartet, fotoOhneNetz: fa.ohneNetz, mitFoto: fa.ids.length > 0 }); toast(tt(q.text), q.art);
-    } catch (e) { toast(tt(e.message), "err"); }
+      const wartet = (() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY, vorher); } catch { return false; } })(); const q = panneQuittung({ wartet, fotoOhneNetz: fa.ohneNetz, mitFoto: fa.ids.length > 0, fotoWartet: !!fa.wartend }); toast(tt(q.text), q.art);
+    } catch (e) { toast(tt(fehlerKlartext(e)), "err"); } } finally { panneLauf.current = false; }
   };
   const fahrzeugAnfragen = () => { if (nurLesen) return sperrHinweis(); anfrageRufRef.current = null; setAnfrage({ fahrzeugId: "", grund: "", busy: false }); };
   const anfrageSenden = async () => {
@@ -400,7 +400,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       await fp.fahrzeugAnfrageStellen({ maId: me.id, maName: me.name, grund: g, fahrzeugId: anfrage.fahrzeugId || null, clientRequestId: ruf(anfrageRufRef) });
       anfrageRufRef.current = null; setAnfrage(null);
       toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));
-    } catch (e) { setAnfrage((x) => x && { ...x, busy: false }); toast(tt(e.message), "err"); }
+    } catch (e) { setAnfrage((x) => x && { ...x, busy: false }); toast(tt(fehlerKlartext(e)), "err"); }
   };
   // ---------- Unterkunft (UK-01, UK-02), comme MaUnterkunftPanel ----------
   const heute = isoDay(new Date()); const ukLeseFehler = () => !!(ukQ.isError || leseFehlerFuer(kleKey(ukRepo, "UNTERKUNFT_KEY")));   // REV 1111 D3 : lecture tombée ≠ « keine »
@@ -414,7 +414,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       await unterkunftProblemMelden({ unterkunftId: uh ? uh.unterkunft.id : null, text: `${nm}: ${text}`, viewAs: nurLesen }, nm);
       setUkText("");
       toast("✓ " + tt("Gemeldet — informiert:") + " " + UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
-    } catch (e) { toast(tt(e.message), "err"); }
+    } catch (e) { toast(tt(fehlerKlartext(e)), "err"); }
     finally { ukSendetRef.current = false; setUkSendet(false); }
   };
   // ---------- Fahrgemeinschaft (FG-01 … FG-05), comme MaFahrgemeinschaftPanel ----------
@@ -434,12 +434,12 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text: `${nm} (${f.baustelle} ${textTag(f.datum)}): ${a.text}` }, nm);
       if (meldAnMa && fgMeldQ && typeof fgMeldQ.refetch === "function") { try { fgMeldQ.refetch(); } catch { /* T44.9 FZ-08 (b) : le rafraîchissement n'est pas la livraison du signalement — et on n'ajoute pas un hook de plus à cet écran */ } }
       toast("✓ " + tt("Gemeldet — informiert:") + " " + FG_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
-    } catch (e) { toast(tt(e.message), "err"); }
+    } catch (e) { toast(tt(fehlerKlartext(e)), "err"); }
   };
   const fgKomme = async (f) => {
     if (nurLesen) return sperrHinweis();
     if (fgSendetRef.current.has(f.id)) return; fgSendetRef.current.add(f.id); try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast("✓ " + tt("Bestätigt — gute Fahrt!")); }   // REV 1111 : double tap = un envoi
-    catch (e) { toast(tt((e && e.message) || "Fehler"), "err"); } finally { fgSendetRef.current.delete(f.id); }
+    catch (e) { toast(tt(fehlerKlartext(e) || "Fehler"), "err"); } finally { fgSendetRef.current.delete(f.id); }
   };
   const fgZurueck = async (f) => {
     if (nurLesen) return sperrHinweis();
@@ -448,7 +448,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       eingabe: { label: tt("Warum kannst du doch nicht mitfahren? (Pflicht)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Zurückziehen") });
     if (!a || !a.ok) return;
     try { await fahrgemeinschaftenRepository.empfangZurueckziehen(f.id, { maId: me.id, name: nm }, a.text, nm); toast("✓ " + tt("Zusage zurückgezogen — der Fahrer ist informiert.")); }
-    catch (e) { toast(tt((e && e.message) || "Fehler"), "err"); }
+    catch (e) { toast(tt(fehlerKlartext(e) || "Fehler"), "err"); }
   };
   const fgAbsagen = async (f) => {
     if (nurLesen) return sperrHinweis();
@@ -457,12 +457,12 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       eingabe: { label: "Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)", pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
     if (!a.ok) return;
     try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id, { maId: me.id, name: nm }, a.text, nm); toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu")); }
-    catch (e) { toast(tt(e.message), "err"); }
+    catch (e) { toast(tt(fehlerKlartext(e)), "err"); }
   };
 
   const soc = (data.stammdaten && data.stammdaten.social) || {};
   const href = (u) => (/^https?:\/\//i.test(u) ? u : "https://" + u);
-  const oeffnen = (u) => { if (typeof window !== "undefined") window.open(href(u), "_blank", "noopener,noreferrer"); };
+  const oeffnen = (u) => { linkAussenOeffnen(href(u)); };   // MOBIL-B (30.11.2026) : sans `noopener` la réponse se mesure ; refusé (PWA iOS), la page suit le lien au lieu de ne rien faire
   const foto = fotos[me.id];
   const t0 = today0();
   const tage = Array.from({ length: 21 }, (_, i) => new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i));
@@ -589,8 +589,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </span>
             <span className={"mx-mst " + c}>{lab}</span>
             {pr && <span className={"mx-mst " + pr.c} data-anker="nachweis-pruefung">{tt(pr.lab)}</span>}
-            {pr && pr.grund && <small className="mx-prof-sm">{tt("Verwaltung")}: {pr.grund}</small>}
-            {q.dateiNachreichen && !q.fileId && !nurLesen && <button type="button" className="mx-mini" onClick={() => { setNachId(q.id); if (refNach.current && typeof refNach.current.click === "function") refNach.current.click(); }}>{tt("Datei nachreichen")}</button>}
+            {pr && pr.grund && <small className="mx-prof-sm">{tt("Verwaltung")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className="mx-prof-sm" data-anker="ma-profil.nachweis-folge">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}
+            {dateiNachreichenMoeglich(q, pr) && !nurLesen && <button type="button" className="mx-mini" onClick={() => { setNachId(q.id); if (refNach.current && typeof refNach.current.click === "function") refNach.current.click(); }}>{tt("Datei nachreichen")}</button>}   {/* M9 L5-v2 (30.11) · C40 : sous ma:nachreichen_unklar_1130, aussi sur une pièce « unklar » / « ungültig » (hier : seulement une ligne partie sans fichier) */}
             {q.fileId && <button type="button" className="mx-mini" onClick={() => maAnsehen(q.fileId, q.fname || q.name)}>{tt("ansehen")}</button>}
             {!nurLesen && !q.ausDokument && <button type="button" className="mx-mini" aria-label={tt("Nachweis entfernen")} onClick={() => nachweisEntfernen(q)}>×</button>}
           </div>;
@@ -614,7 +614,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </span>
           </button>}
           {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => { setQf(e.target.files?.[0] || null); e.target.value = ""; }} />}
-          {!nurLesen && Array.isArray(meineQ) && meineQ.some((q) => q && q.dateiNachreichen && !q.fileId) && <input type="file" accept="image/*,application/pdf" hidden ref={refNach} data-anker="nachweis-datei-nachreichen" onChange={(e) => { const f = e.target.files?.[0] || null; e.target.value = ""; return dateiNachreichen(f); }} />}
+          {!nurLesen && Array.isArray(meineQ) && meineQ.some((q) => q && dateiNachreichenMoeglich(q, verwMa ? nachweisPruefung(q, verwMa.verw, [...glocken, ...verwMa.eigene]) : null)) && <input type="file" accept="image/*,application/pdf" hidden ref={refNach} data-anker="nachweis-datei-nachreichen" onChange={(e) => { const f = e.target.files?.[0] || null; e.target.value = ""; return dateiNachreichen(f); }} />}
           {!nurLesen && <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" onClick={addQuali}>{tt("Speichern")}</button>}
         </div>
         {dokBlock}
@@ -780,7 +780,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {maAdacText(meins, dateLabel) && <p className="mx-hint2" data-anker="ma-fz-adac">{maAdacText(meins, dateLabel)}</p>}
             <div className="mx-fg-a">
               {!nurLesen && <button className="mx-btn line" onClick={() => setSheetFz(meins)}><PfIc d={PROTOKOLL} />{tt("Rückgabe / Protokoll")}</button>}
-              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>} {!nurLesen && <label className="mx-btn line" data-anker="fuhrpark-panne-foto-ma">📷 {panneFoto ? tt("Foto gewählt") : tt("Foto zur Panne")} <input type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return; try { const [v] = await fotosVorbereiten([f]); setPanneFoto(v); } catch (x) { toast(tt(x.message), "err"); } }} /></label>}
+              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>} {!nurLesen && <label className="mx-btn line" data-anker="fuhrpark-panne-foto-ma">📷 {panneFotoPrep ? tt("Foto wird vorbereitet …") : panneFoto ? tt("Foto gewählt") : tt("Foto zur Panne")} <input type="file" accept="image/*" hidden disabled={panneFotoPrep} onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return; setPanneFotoPrep(true); try { const [v] = await fotosVorbereiten([f]); setPanneFoto(v); } catch (x) { toast(tt(x.message), "err"); } finally { setPanneFotoPrep(false); } }} /></label>}
             </div>
           </> : <>
             <div className="mx-none">— kein Fahrzeug —</div>
@@ -791,7 +791,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {tt("Welches Fahrzeug? (optional)")}
             <JosanWahl id="faW" className="mx-inp2" value={anfrage.fahrzeugId} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, fahrzeugId: v }); }}>
               <option value="">— egal —</option>
-              {(fp.fahrzeuge || []).slice().sort((a, b) => String(a.kennzeichen || "").localeCompare(String(b.kennzeichen || "")))
+              {(fp.fahrzeuge || []).filter((f) => f && (!auditFix1208An() || f.status !== "stillgelegt")).slice().sort((a, b) => String(a.kennzeichen || "").localeCompare(String(b.kennzeichen || "")))
                 .map((f) => <option key={f.id} value={f.id}>{[f.kennzeichen, f.name, f.modell].filter(Boolean).join(" · ") || f.id}</option>)}
             </JosanWahl>
           </label>
@@ -811,10 +811,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         {!fp.laedt && !fp.fehler && meldAnMa && (meineMeld.pannen.length || meineMeld.anfragen.length)
           ? <div className="mx-prof-meld" data-anker="fuhrpark-meine-meldungen-ma">
               <div className="lbl">{tt("Meine Meldungen")}</div>
-              {meineMeld.pannen.map((x) => <div key={"p" + x.id} className="hint" data-id={x.id}>{"⚠ "}{tt("Panne")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.beschreibung ? " · " + x.beschreibung : ""}{" — "}<b>{tt(x.status)}</b></div>)}
-              {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
+              {meineMeld.pannen.map((x) => <div key={"p" + x.id} className="hint" data-id={x.id}>{"⚠ "}{tt(auditFix1208An() ? (x.art || "Panne") : "Panne")}{auditFix1208An() && x.datum ? " · " + dateLabel(x.datum) : ""}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.beschreibung ? " · " + x.beschreibung : ""}{" — "}<b>{tt(x.status)}</b></div>)}
+              {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(auditFix1208An() && x.entscheidung ? x.entscheidung : x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
             </div>
-          : null}
+          : null}{!fp.laedt && !fp.fehler && auditFix1208An() && <MeineAbzuege maId={me.id} />}{/* AUDIT 08.12 (G15, clé) : SA retenue Fuhrpark, statut et montant, lecture seule */}
       </div>
     </section>);
   const sUnterk = (
@@ -864,9 +864,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </div>
             <small>{[binFahrer ? tt("Mitfahrer") + ": " + ((f.mitfahrer || []).map((m) => m.name).join(", ") || "—") : tt("Fahrer") + ": " + ((f.fahrer || {}).name || "—"),
               (f.abfahrtZeit || f.uhrzeit) ? tt("Abfahrt") + " " + (f.abfahrtZeit || f.uhrzeit) : null, tp ? tt("Treffpunkt") + " " + tp.text : null, f.kennzeichen || null].filter(Boolean).join(" · ")}</small>
-            {eigeneAbsage && <small>{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
+            {eigeneAbsage && <small data-anker="ma-fg-absage-weiter">{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f, { maId: me.id, name: nm })) || "Die Einsatzleitung organisiert neu.")}</small>}
             {!eigeneAbsage && eigenZurueck && <small>{"↩ " + tt("Du hast deine Zusage zurückgezogen") + (eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
-            {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
+            {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt(absageWeiterAn() ? kollegenAbsageWeiterText(f, "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.") : "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
             {!binFahrer && <div className="mx-fg-a">
               {!nurLesen && !empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}
               {!nurLesen && empfangen && lebt && typeof fahrgemeinschaftenRepository.empfangZurueckziehen === "function" && <button className="mx-btn line sm2" onClick={() => fgZurueck(f)}>↩ {tt("Doch nicht mitfahren")}</button>}

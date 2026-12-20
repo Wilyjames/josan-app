@@ -1,0 +1,89 @@
+{
+ "fremd": [],
+ "zeilen": [
+  {
+   "name": "lage-390-clair",
+   "breite": 390,
+   "dunkel": false,
+   "mass": {
+    "prod": {
+     "h": 17318,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 17371,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "Guten Tag, MarenDienstag, 15. Dezember · KW 51",
+     "falten": 0
+    }
+   }
+  },
+  {
+   "name": "lage-390-sombre",
+   "breite": 390,
+   "dunkel": true,
+   "mass": {
+    "prod": {
+     "h": 17318,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 17326,
+     "sw": 390,
+     "iw": 390,
+     "gruss": "Guten Tag, MarenDienstag, 15. Dezember · KW 51",
+     "falten": 0
+    }
+   }
+  },
+  {
+   "name": "lage-1440-clair",
+   "breite": 1440,
+   "dunkel": false,
+   "mass": {
+    "prod": {
+     "h": 11151,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 11206,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "Guten Tag, MarenDienstag, 15. Dezember · KW 51",
+     "falten": 0
+    }
+   }
+  },
+  {
+   "name": "lage-1440-sombre",
+   "breite": 1440,
+   "dunkel": true,
+   "mass": {
+    "prod": {
+     "h": 11151,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "",
+     "falten": 0
+    },
+    "an": {
+     "h": 11206,
+     "sw": 1440,
+     "iw": 1440,
+     "gruss": "Guten Tag, MarenDienstag, 15. Dezember · KW 51",
+     "falten": 0
+    }
+   }
+  }
+ ]
+}

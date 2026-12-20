@@ -1,0 +1,1 @@
+src/lib/files.js supabase/migrations/20261113432750_app_state_datei_waise_marke.sql supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql

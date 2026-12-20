@@ -107,9 +107,11 @@ import { istEinsatz, zuschlaegeFuer, zuschlagPflicht, zuschlagRegelnAm, statusWi
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. `leser.js` est pur :
 // ce fichier reste sans I/O, comme son en-tête le promet.
 import { karteOder } from "../modules/zeitbefund/leser.js"; /** 26.10.2026 · Proprietaire : « le ln se fait avec les heures qui sont sur le wochenplan..les istzeiten c est pour le lohn ». Le Leistungsnachweis ne lit plus l'Ist (ni `ist`, ni la carte du Zeitbefund) : ses heures sont celles du Wochenplan, à l'écran comme dans le planFolger. Les paramètres `ist`/`befund` restent acceptés et sont ignorés. */ export const LNW_LIEST_IST = false; /** 26.10.2026 — le réglage du Kunde qui relie le LN aux Istzeiten (désactivé par défaut). */ export const lnwMitIstzeiten = (kunde) => !!(kunde && kunde.lnwMitIstzeiten === true);
-import { funktionsCode } from "./funktionen.js";
+import { funktionsCode } from "./funktionen.js"; import { gsmrJeSakraZeile } from "./sakraGsmr.js";   // M9 lot (9) 03.12 : plan:sakra_gsmr_auto_1203 (AUS) — GSM-R 1 sur chaque ligne Sakra
+import { lnwBueroWahl, mehrereBueroRefus, lnSchichtAus } from "../modules/ln/projektBuero.js"; import { lnwGabaritVariante } from "./lnwInfragoBuero.js"; import { LN_PROJEKT_FELD, LN_SCHICHT_FELD } from "../modules/ln/lnNummerKern.js";   // OF-1 (03.12, ln:projekt_buero_1203, AUS)
 import { lnwPauseDeklariertAn, lnwPauseEntscheid, LNW_PAUSE_TEXT } from "./lnwPauseDeklariert.js";   // n°723 (zeit:lnw_pause_deklariert_1122, AUS)
 import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
+import { lnBueroKopfAn, bueroKopfFuellen } from "./dokument/lnBueroKopf1212.js";   // 12.12 (ln:buero_kopf_1212, AUS) : la tête d'un LN Büro — Projekt-Nr sur chaque Blatt, `anr` remplacé
 import {
   LNW_FWD, LNW_FSG, LNW_INFRAGO, istMusterTyp, vordruckVon,
   PERIODE_STANDARD, periodizitaetFuer, rollenCodeFuer, ausfallEntscheidung, refusKunde,
@@ -778,7 +780,7 @@ export function lnwEntwurf({
   blaetter.forEach((bl, i) => {
     const n = i + 1;
     const p = (s) => `b${n}_${s}`;
-    tabellen[`blatt${n}`] = bl.zeilen.map((z, k) => zeileFuerTabelle(typ, z, k + 1, materialProTag));
+    tabellen[`blatt${n}`] = bl.zeilen.map((z, k) => gsmrJeSakraZeile(z, zeileFuerTabelle(typ, z, k + 1, materialProTag)));
 
     if (istFwd) {
       setze(p("sap"), txt(kopf.sapIh) || txt(kopf.sap), "plan");
@@ -956,6 +958,7 @@ export function lnwVorbereiten({
   befund = null, // 22.10, volet 1 : la carte des Befunds, jusqu'à la feuille
   sd = null, heute = null, // LN-ZUSCHLAG 30.10 : les Stammdaten (règles de Zuschlag, Feiertage) jusqu'à la ligne · LN-ZUKUNFT 12.11 : `heute` AAAA-MM-JJ (bancs), défaut = jour de Berlin
   lnZeitraum = null, // HOTFIX LN-ZEITRAUM 11.11 : le réglage de la Baustelle (lnZeitraum.js) ; absent = un seul Leistungszeitraum, comme avant
+  projekte = null, bueroProjektId = null, // OF-1 (03.12) : la liste des projets (ENTRÉE) et le choix du LN-Manager parmi plusieurs projets Büro ; absente = aujourd'hui
 } = {}) {
   const typ = txt(kunde && kunde.lnwTyp);
   if (!istMusterTyp(typ)) return { vorbereitungen: [], perioden: [], refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
@@ -966,6 +969,9 @@ export function lnwVorbereiten({
   const a = txt(von) || tage[0];
   const b = txt(bis) || tage[tage.length - 1];
   if (!a || !b) return { vorbereitungen: [], perioden: [], refus: refusLnw("keine_tage") };
+  // OF-1 : un seul projet Büro → la variante sur le gabarit ; plusieurs → on ne choisit pas (refus nommé, avec le choix).
+  const buero = Array.isArray(projekte) ? lnwBueroWahl({ kopf, einsaetze: alle }, projekte, { projektId: bueroProjektId }) : null;
+  if (buero && buero.mehrere.length) return { vorbereitungen: [], perioden: [], refus: mehrereBueroRefus(buero.mehrere), buero };
 
   const per = periodizitaetFuer(kunde);
   // Le réglage se LIT, il ne découpe plus : clause 237. `wirkt` le dit à
@@ -990,6 +996,10 @@ export function lnwVorbereiten({
     });
     if (r.refus) return { vorbereitungen: [], perioden, periodizitaet, refus: r.refus };
     vorbereitungen.push({ periode: p, ...r });
+  }
+  if (buero && buero.variante) {
+    const kopfAn = lnBueroKopfAn(), pnr1212 = txt(kopf && kopf.pnr) || alle.map((e) => txt(e && e.pnr)).find(Boolean) || txt(buero.projekt && buero.projekt.pnr); const kopf1212 = (e) => (kopfAn && txt(e.vorlage) === "LNW-INFRAGO" ? bueroKopfFuellen(e, { pnr: pnr1212 }) : {});   // 12.12 (ln:buero_kopf_1212) : la Projekt-Nr (la tête du plan, ses jours, sinon le projet Büro) sur chaque Blatt ; `anr` et b<n>_projektNr quittent zuErgaenzen. AUS : {} (rien)
+    const lnProjekt = String((buero.projekt && buero.projekt.id) || "").trim(); /* OF-1 : le projet (rec.lnProjekt) et l'équipe (rec.lnSchicht, M3) du LN Büro sur le LN lui-même, lus par OF-2 */ const schicht = (v) => lnSchichtAus(alle, { von: v.periode && v.periode.von, bis: v.periode && v.periode.bis, tage: v.periode && v.periode.einsatzTage }); return { vorbereitungen: vorbereitungen.map((v) => ({ ...v, gabarit: lnwGabaritVariante(v.gabarit, buero.variante), ...(lnProjekt && v.entwurf ? { entwurf: { ...v.entwurf, [LN_PROJEKT_FELD]: lnProjekt, [LN_SCHICHT_FELD]: schicht(v), ...kopf1212(v.entwurf) } } : {}) })), perioden, periodizitaet, refus: null, buero };
   }
   return { vorbereitungen, perioden, periodizitaet, refus: null };
 }

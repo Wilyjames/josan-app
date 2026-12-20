@@ -256,8 +256,10 @@ describe("R16 A12 · la date de fin d'un Aushang", () => {
   });
 
   it("le changement d'annee ne casse rien", () => {
-    expect(istGueltig({ gueltigBis: "2026-12-31" }, new Date(2026, 11, 31, 23, 59))).toBe(true);
-    expect(istGueltig({ gueltigBis: "2026-12-31" }, new Date(2027, 0, 1, 0, 0))).toBe(false);
+    // audit modA 08.12 : le jour est celui de BERLIN (lib/dates.js), plus celui de l'appareil — les instants se disent
+    // donc en UTC (23:59 et 00:00 à Berlin, heure d'hiver) : le banc ne dépend plus du fuseau qui le joue.
+    expect(istGueltig({ gueltigBis: "2026-12-31" }, new Date("2026-12-31T22:59:00Z"))).toBe(true);
+    expect(istGueltig({ gueltigBis: "2026-12-31" }, new Date("2026-12-31T23:00:00Z"))).toBe(false);
   });
 
   it("un horodatage complet en gueltigBis ne fait pas disparaitre l'annonce", () => {

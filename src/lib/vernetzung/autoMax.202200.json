@@ -1,0 +1,3363 @@
+{
+ "quelle": "src/lib/vernetzung/__tests__/auto-max-deckel.test.js (toutes clés AN, gesteDeckel max par Ablauf)",
+ "ablaeufe": {
+  "D1.abwesenheit.auMahnung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.abwesenheit.auNachreichen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.abwesenheit.entscheiden": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.abwesenheit.gespraechBestaetigen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.abwesenheit.gespraechTermin": {
+   "domaene": "plan",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.abwesenheit.krankAusDurchfuehrung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.abwesenheit.maAntragZurueckziehen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.abwesenheit.maUrlaubAenderung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.abwesenheit.urlaubAenderungEntscheiden": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.abwesenheitAbgleich": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.abwesenheitTelefon": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.aenderungUebertragen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.app.antragEntscheidung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.app.arbzgAusnahme": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.assistentMeldung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.assistentPlan": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.baustelleLoeschen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.baustellenAdressen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.bestaetigungRuecknahme": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.einsatzplanungEntfernen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.erloesZuordnen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.app.ersatzKette": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.ersterStart": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.excelImport": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.app.istZeitEntscheiden": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.josanHandeln": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.kastenAusstatten": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.app.kastenDuplizieren": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.kontingentFreigabe": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.kostenmodell": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.app.kraftstoffAuswertung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "pl.app.kraftstoffAuswertung.tankbelegZuordnen",
+    "pl.app.kraftstoffAuswertung.tankbelegZuordnungAufheben"
+   ]
+  },
+  "D1.app.kraftstoffWoche": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.krankmeldung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.laufendeWoche": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.lnDossier": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.lnEskalation": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.lnKlassisch": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.app.maAntragSonstige": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "pl.app.maAntragSonstige.vorschussBeantragen"
+   ]
+  },
+  "D1.app.maDispoChat": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.app.maErsteinrichtung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.maFahrgemeinschaft": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.app.maFahrzeug": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.maKrank": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.maMaterialNichtErhalten": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.maNachweise": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.maProfilPflegen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 7,
+   "paie": false
+  },
+  "D1.app.maSchichtAntwort": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.maUnterkunftProblem": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.maUrlaub": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.maVerfuegbarkeit": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.maZeitMeldung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.manuelleRechnung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.materialLager": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 5,
+   "paie": false
+  },
+  "D1.app.materialPlanen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.app.materialWoche": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.app.meinZugang": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.app.mitAutoPlanen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.mitarbeiterUmbenennen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.nachweisVerwaltung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.optimierung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.passwortAendern": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.personEntfernen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.planKonflikt": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.planMitAssistent": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 5,
+   "paie": false
+  },
+  "D1.app.planVersand": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.rechnungManuell": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.rechnungRegister": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.schichtLoeschen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.schichtStornieren": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.schichttausch": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.schreibrechte": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.tagDuplizieren": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.app.unterkunftBedarf": {
+   "domaene": "plan",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.app.wocheAbrechnen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.app.wocheAnlegen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.wocheKopieren": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.app.wochenplanAufbauen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 10,
+   "paie": false
+  },
+  "D1.app.zugangEntziehen": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.app.zugangVergeben": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.app.zwilling": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.befehle.durchfuehrung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.befehle.fahrgemeinschaft": {
+   "domaene": "plan",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.befehle.materialAusgabe": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.befehle.nachtragEinreichen": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.befehle.nachtragEntscheiden": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.befehle.schichtAendern": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.befehle.tankAnfrage": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.bestaetigung.ablehnungKorrigieren": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.bestaetigung.abwesenheitKonflikt": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.bestaetigung.einsatzleitungNimmtAuf": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.bestaetigung.erinnern": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.bestaetigung.istzeitNachholen": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true
+  },
+  "D1.bestaetigung.maAntwortet": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.bestaetigung.planUmbau": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.bestaetigung.umbenennen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.bestaetigung.wocheBestaetigen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.bestaetigung.wocheZuruecknehmen": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.dispoteam.alleMitarbeiter": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 6,
+   "paie": false
+  },
+  "D1.dispoteam.anfragen": {
+   "domaene": "komm",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.dispoteam.anheften": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.dispoteam.aufgabeErledigen": {
+   "domaene": "komm",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.dispoteam.aufgabeGeben": {
+   "domaene": "komm",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.dispoteam.chatOrdnen": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 7,
+   "paie": false
+  },
+  "D1.dispoteam.checkinKorrektur": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.dispoteam.checkinPruefung": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.dispoteam.direktnachricht": {
+   "domaene": "komm",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.dispoteam.direktnachrichtEmpfangen": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 5,
+   "paie": false
+  },
+  "D1.dispoteam.erinnerung": {
+   "domaene": "komm",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.dispoteam.ganzesTeam": {
+   "domaene": "komm",
+   "deckel": 3,
+   "gesten": 9,
+   "paie": false
+  },
+  "D1.dispoteam.mitarbeiterFaden": {
+   "domaene": "komm",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.dispoteam.namenVerwalten": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.dispoteam.profil": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.dispoteam.schulung": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.dispoteam.showroomUebernahme": {
+   "domaene": "komm",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.dispoteam.teamGruppe": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 6,
+   "paie": false
+  },
+  "D1.dispoteam.umfrage": {
+   "domaene": "komm",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.durchfuehrung.fahrerAusfallKaskade": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.durchfuehrung.feststellen": {
+   "domaene": "plan",
+   "deckel": 2,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.durchfuehrung.praesenzKontrolle": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.durchfuehrung.sakraMeldung": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.einsatzsteuerung.entfernungsMatrix": {
+   "domaene": "plan",
+   "deckel": 2,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.einsatzsteuerung.mitarbeiterUmbenannt": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.einsatzsteuerung.planPerWhatsapp": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.einsatzsteuerung.planungsregelnEinstellen": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.einsatzsteuerung.schichtDetailPflegen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 5,
+   "paie": false
+  },
+  "D1.einsatzsteuerung.steuerfall": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.einsatzsteuerung.wochePlanenUndSenden": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.koordination.aufgabeEskalation": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.koordination.aufgabePflegen": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 6,
+   "paie": false
+  },
+  "D1.koordination.aufgabeZuweisenUndPruefen": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.koordination.befundWiederkehr": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.koordination.berichtGfVerwalten": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.koordination.berichtHochmelden": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.koordination.berichtLesenUndBearbeiten": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 4,
+   "paie": false
+  },
+  "D1.koordination.entscheidungKorrigieren": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.koordination.entscheidungsfeld": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.koordination.gfSteuerung": {
+   "domaene": "plan",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.koordination.leserBreiteMerken": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.koordination.organisationAkzeptieren": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.koordination.organisationVorschlagen": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.koordination.zielRueckmelden": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.koordination.zielSetzenUndPruefen": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 7,
+   "paie": false
+  },
+  "D1.ma-einreichen.antragEinreichen": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.ma-profil.fahrgemeinschaft": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.ma-profil.fahrzeug": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.ma-profil.meineDaten": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.ma-profil.nachweise": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D1.ma-profil.unterkunft": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.ma.istZeit": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.ma.leistungsnachweis": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.ma.psaAusgabe": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.ma.schichtTag": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 5,
+   "paie": false
+  },
+  "D1.ma.wocheBestaetigen": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maB3.materialUebergabe": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maB3.tankAnfrage": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.maB3.tankBeleg": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "te.maB3.tankBeleg.tankBelegNachreichen",
+    "te.maB3.tankBeleg.tankBelegSenden"
+   ]
+  },
+  "D1.maB3.tankNotfall": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maDesign2.kannNicht": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maDesign2.planAntworten": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.maDesign2.zeitMeldung": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maHeute.autopilotEinspruch": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maHeute.fahrgemeinschaft": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maHeute.schichtDurchfuehren": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 5,
+   "paie": false
+  },
+  "D1.maHeute.terrainEskalation": {
+   "domaene": "terrain",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maTeamB1.dispoFaden": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.maTeamB1.fuerDich": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maTeamB1.pushProbeSenden": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maTeamB1.teamChat": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.maTeamB2.gruppe": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D1.maTeamB2.sakraKanal": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.maTeamB2.schwarzesBrett": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.anschlaege.aushangVeroeffentlichen": {
+   "domaene": "projekte",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.anschlaege.erinnern": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.anschlaege.lesebestaetigung": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.bautagebuch.eintrag": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.bautagebuch.freigabe": {
+   "domaene": "projekte",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.dokumentation.erstellenSenden": {
+   "domaene": "projekte",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.dokumentation.monatArchiv": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": true
+  },
+  "D2.ln.anfordern": {
+   "domaene": "ln",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.ln.dossierPhase": {
+   "domaene": "ln",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.ln.einreichung": {
+   "domaene": "ln",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.ln.erloes": {
+   "domaene": "ln",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.ln.kanal": {
+   "domaene": "ln",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D2.ln.klaerung": {
+   "domaene": "ln",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.ln.mahnen": {
+   "domaene": "ln",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.ln.nachtragAbrechnen": {
+   "domaene": "ln",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.ln.postfachWoche": {
+   "domaene": "ln",
+   "deckel": 4,
+   "gesten": 7,
+   "paie": false
+  },
+  "D2.ln.pruefung": {
+   "domaene": "ln",
+   "deckel": 4,
+   "gesten": 6,
+   "paie": false
+  },
+  "D2.ln.rechnung": {
+   "domaene": "ln",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "D2.ln.rechnungBestaetigen": {
+   "domaene": "ln",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D2.ln.selbstHochladen": {
+   "domaene": "ln",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": false
+  },
+  "D2.ln.tankbeleg": {
+   "domaene": "ln",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "ln.ln.tankbeleg.tankbelegAufheben",
+    "ln.ln.tankbeleg.tankbelegDateiLoeschen",
+    "ln.ln.tankbeleg.tankbelegDateiWiederherstellen",
+    "ln.ln.tankbeleg.tankbelegZuordnungFreigeben"
+   ]
+  },
+  "D2.ln.unterschrift": {
+   "domaene": "ln",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.ln.zahlungseingang": {
+   "domaene": "ln",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.ln.zeitraum": {
+   "domaene": "ln",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D2.notation.schuldfrage": {
+   "domaene": "notation",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D2.notation.stellungnahmeAnfordern": {
+   "domaene": "notation",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.notation.vorschlagEntscheiden": {
+   "domaene": "notation",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "D2.projektierung.besetzung": {
+   "domaene": "projekte",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.projektierung.dossierAblegen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.projektierung.erinnerungen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.projektierung.pflege": {
+   "domaene": "projekte",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.projektierung.planErneuern": {
+   "domaene": "projekte",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.projektierung.planLesen": {
+   "domaene": "projekte",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.projektierung.pruefung": {
+   "domaene": "projekte",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D2.projektierung.schichtAusPlan": {
+   "domaene": "projekte",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.projektierung.tafelAufgaben": {
+   "domaene": "projekte",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.projektierung.wochenplan": {
+   "domaene": "projekte",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": false
+  },
+  "D2.tagesbericht.ablaufFuehren": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D2.tagesbericht.netzEskalationEinstellen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 6,
+   "paie": false
+  },
+  "D4.anforderungen.anforderungStellen": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.anforderungen.fuerDichBeantworten": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.antraege.antragKorrigieren": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.antraege.checkin": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.antraege.checkinKorrigieren": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.antraege.entfallenKaskade": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.antraege.tauschBeantragen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.antraege.tauschEntscheiden": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.antraege.tauschKollegeZusage": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.arbeitsunfall.melden": {
+   "domaene": "verw",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.arbeitsunfall.verbandbuch": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.assistent.auftragMitJa": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.assistent.auftragsliste": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.assistent.dauerauftragGeraet": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.assistent.geste": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.assistent.lernen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.assistent.relais": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.assistent.szenario": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.audit.auditMappeVorbereiten": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 7,
+   "paie": false
+  },
+  "D4.audit.nkAbschlussTl": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.audit.nkBewertungQm": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.audit.nkErklaerungMa": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.audit.nkMassnahmeEinsatz": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.audit.nkMeldungMitarbeiter": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.audit.nkWirksamkeitQm": {
+   "domaene": "verw",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.audit.qmNachfassen": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.chat.abteilungPostfach": {
+   "domaene": "komm",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.chat.alleKanal": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.chat.alleModeration": {
+   "domaene": "komm",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.chat.alleProfil": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.chat.dispoAntwortet": {
+   "domaene": "komm",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.chat.faedenVerschieben": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.chat.faktFaden": {
+   "domaene": "komm",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.chat.gruppeBestaetigung": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.chat.gruppeUnterweisung": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.chat.maEingang": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.chat.maImFaden": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.chat.maKorrigiert": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.chat.maSchreibt": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.chat.maTeamHeute": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.dateien.auFreigeben": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.dateien.datencenterStatus": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.dateien.dokumentArchiv": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.dateien.dokumentAusgeben": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.dateien.dokumentKorrektur": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.dateien.dokumentSakra": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.dateien.fotoDossier": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": false
+  },
+  "D4.dateien.lnDigitalManager": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.dateien.lnPostfachAblage": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.dateien.lnRueckbau": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.dateien.speicherFreigeben": {
+   "domaene": "verw",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.dateien.tankbelegPostfach": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "dateien.tankbelegEntfernen",
+    "dateien.tankbelegHochladen"
+   ]
+  },
+  "D4.datencenter.auffaelligkeitBehandeln": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.datencenter.dokumentBearbeitung": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.datencenter.dokumentSchicht": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.datencenter.nachweisPaket": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.datencenter.pflichtDeckung": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.datencenter.registerNachfuehrung": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.datencenter.vorschlaegeSuchen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.datencenter.vorschlagKlaeren": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.datencenter.zeigerWiederOeffnen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.datencenter.zielZuordnen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.demo.globaleDemo": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.demo.werksReset": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.mitteilungen.anAlle": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.mitteilungen.fadenArchivieren": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.mitteilungen.maNachrichtBeantworten": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.notifications.austrittGlocken": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.notifications.demoSeed": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.notifications.glockeDispoBearbeiten": {
+   "domaene": "komm",
+   "deckel": 3,
+   "gesten": 6,
+   "paie": false
+  },
+  "D4.notifications.glockeMaQuittieren": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 5,
+   "paie": false
+  },
+  "D4.notifications.meldungAnDispo": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D4.notifications.pushEinrichten": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D4.notifications.quittungKorrigieren": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D4.notifications.schichtAvisEntscheiden": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.notifications.sitzungZustellung": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.papierkorb.endgueltig": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.papierkorb.zurueckholen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.pflichten.deckung": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.phasec.akteUndCheckliste": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D4.phasec.akteWaehlen": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.phasec.checklistePruefen": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.phasec.dokumentArchiv": {
+   "domaene": "terrain",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.phasec.dokumentVersand": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.phasec.kontrolle": {
+   "domaene": "terrain",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.phasec.lnBuero": {
+   "domaene": "terrain",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.rechte.jeKonto": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.rechte.rollenRechte": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.rueckgaengig.archivRueckgaengig": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.smart.bilanzWochenbild": {
+   "domaene": "geld",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.smart.dossierAbgleich": {
+   "domaene": "geld",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.smart.dossierFall": {
+   "domaene": "geld",
+   "deckel": 4,
+   "gesten": 7,
+   "paie": false
+  },
+  "D4.smart.kiSchalter": {
+   "domaene": "geld",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.smart.radarAblage": {
+   "domaene": "geld",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.smart.relaisAntwort": {
+   "domaene": "geld",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.smart.relaisFrage": {
+   "domaene": "geld",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.smart.woerterbuch": {
+   "domaene": "geld",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.stammdaten.arbzgRegelung": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.stammdaten.austritt": {
+   "domaene": "verw",
+   "deckel": 2,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "st.lohnMelden"
+   ]
+  },
+  "D4.stammdaten.baustelleArchivieren": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.stammdaten.baustellenAdressen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.stammdaten.funktionsKatalog": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.stammdaten.kontenPflegen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.stammdaten.kontenPruefen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.stammdaten.neueinstellung": {
+   "domaene": "verw",
+   "deckel": 2,
+   "gesten": 4,
+   "paie": false
+  },
+  "D4.stammdaten.parameter": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.stammdaten.planungNachVertrag": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.stammdaten.schreibrechte": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.stammdaten.sperrregel": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.stammdaten.vorschauHorizont": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.statistik.befund": {
+   "domaene": "geld",
+   "deckel": 4,
+   "gesten": 4,
+   "paie": false
+  },
+  "D4.statistik.datevEinstellungen": {
+   "domaene": "geld",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.statistik.eigeneKosten": {
+   "domaene": "geld",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.statistik.entscheidungUmsetzen": {
+   "domaene": "geld",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.statistik.entscheidungVorschlag": {
+   "domaene": "geld",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.statistik.kostenZuordnung": {
+   "domaene": "geld",
+   "deckel": 4,
+   "gesten": 4,
+   "paie": false
+  },
+  "D4.statistik.kostenmodell": {
+   "domaene": "geld",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.statistik.leistungszeitraum": {
+   "domaene": "geld",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.statistik.wirtschaftsAlarme": {
+   "domaene": "geld",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.statistik.zuordnungenZuruecksetzen": {
+   "domaene": "geld",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.todo.aufgabePruefen": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.todo.aufgabeWiederoeffnen": {
+   "domaene": "komm",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.todo.aufgabeZuweisen": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.todo.berichtAnDieLeitung": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.todo.selbstAufgabe": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.todo.vorschlagUebernehmen": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.todo.zugewieseneAufgabeBearbeiten": {
+   "domaene": "komm",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.verlauf.richtigstellen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.verwaltung.austritt": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.verwaltung.austrittDokumente": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.verwaltung.dokumentAblauf": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 5,
+   "paie": false
+  },
+  "D4.verwaltung.dokumentRegister": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 8,
+   "paie": false
+  },
+  "D4.verwaltung.dokumentTypen": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 9,
+   "paie": false
+  },
+  "D4.verwaltung.einsatzFreigabe": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true
+  },
+  "D4.verwaltung.funktionenZuordnen": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.verwaltung.kosten": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "D4.verwaltung.kundenStamm": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.verwaltung.medizinisch": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.verwaltung.nachweisAblauf": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 8,
+   "paie": false
+  },
+  "D4.verwaltung.neueinstellung": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 7,
+   "paie": false
+  },
+  "D4.verwaltung.personalakteDokument": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 5,
+   "paie": false
+  },
+  "D4.verwaltung.psaAusgabe": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.verwaltung.psaAusgabeUnterschrift": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.verwaltung.psaBestand": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 8,
+   "paie": false
+  },
+  "D4.verwaltung.schulung": {
+   "domaene": "verw",
+   "deckel": 4,
+   "gesten": 4,
+   "paie": false
+  },
+  "D4.verwaltung.sicherheitsrisiko": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.verwaltung.uebertragVerfall": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.verwaltung.urlaubAntragWirkung": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "D4.verwaltung.urlaubKonto": {
+   "domaene": "verw",
+   "deckel": 3,
+   "gesten": 7,
+   "paie": false
+  },
+  "D4.zeitMeldung.folge": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.zeitMeldung.nachmelden": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.zeitbefund.abwesenheitZeitraum": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.zeitbefund.durchfuehrungBefund": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.zeitbefund.istErfassung": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.zeitbefund.istFreigabe": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true
+  },
+  "D4.zeitbefund.korrektur": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.zeitbefund.lohnAbrechnung": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.zeitbefund.lohnAbrechnung.abrechnungSetzen",
+    "lo.zeitbefund.lohnAbrechnung.abrechnungZuruecknehmen"
+   ]
+  },
+  "D4.zeitbefund.namenUmhaengen": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.zeitbefund.praesenzQualifizieren": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.zeitbefund.sakraMeldung": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "D4.zeitbefund.stundenOhnePerson": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true
+  },
+  "D5.assistent.dauerauftragVorbereiten": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "DL.abwesenheit.auNachreichen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true
+  },
+  "DL.dateien.lohnExportAblegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.dateien.lohnExportAblegen.lohnExportHinterlegen"
+   ]
+  },
+  "DL.lohn.abrechnungAblegen": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.abrechnungAblegen.abgerechnetHaken",
+    "lo.DL.lohn.abrechnungAblegen.abrechnungLesen"
+   ]
+  },
+  "DL.lohn.abrechnungLoeschenGlocke": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.abrechnungLoeschenGlocke.abrechnungGlockeZurueckziehen"
+   ]
+  },
+  "DL.lohn.abwesenheitHinweise": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.abwesenheitHinweise.abwesenheitHinweisZeigen",
+    "lo.DL.lohn.abwesenheitHinweise.krankSiebteWocheHinweis"
+   ]
+  },
+  "DL.lohn.ausgleichFolgemonat": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.ausgleichFolgemonat.ausgleichRechnen"
+   ]
+  },
+  "DL.lohn.azkEinstellungenPflegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.azkEinstellungenPflegen.azkAuszahlungSetzen",
+    "lo.DL.lohn.azkEinstellungenPflegen.azkEinstellungSetzen",
+    "lo.DL.lohn.azkEinstellungenPflegen.azkModusSetzen"
+   ]
+  },
+  "DL.lohn.azkKorrektur": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.azkKorrektur.azkKorrekturZuruecknehmen",
+    "lo.DL.lohn.azkKorrektur.azkKorrigieren",
+    "lo.DL.lohn.azkKorrektur.azkVormonatGrundFragen",
+    "lo.DL.lohn.azkKorrektur.azkVormonatSetzen"
+   ]
+  },
+  "DL.lohn.azkMonatsentscheid": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 5,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.azkMonatsentscheid.azkEntscheiden",
+    "lo.DL.lohn.azkMonatsentscheid.azkMonatsentscheid",
+    "lo.DL.lohn.azkMonatsentscheid.azkSchlussauszahlung",
+    "lo.DL.lohn.azkMonatsentscheid.azkVorschlagAnwenden",
+    "lo.DL.lohn.azkMonatsentscheid.azkVorschlagRechnen"
+   ]
+  },
+  "DL.lohn.baustelleLoeschenLohnmonatSperre": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.baustelleLoeschenLohnmonatSperre.baustelleLoeschen"
+   ]
+  },
+  "DL.lohn.bueroDatevExport": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroDatevExport.bueroDatevExportieren"
+   ]
+  },
+  "DL.lohn.bueroKonditionSetzen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroKonditionSetzen.bueroKonditionEntfernen",
+    "lo.DL.lohn.bueroKonditionSetzen.bueroKonditionSetzen",
+    "lo.DL.lohn.bueroKonditionSetzen.bueroKonditionenSetzen"
+   ]
+  },
+  "DL.lohn.bueroMonatSchliessen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroMonatSchliessen.bueroMonatOeffnen",
+    "lo.DL.lohn.bueroMonatSchliessen.bueroMonatSchliessen"
+   ]
+  },
+  "DL.lohn.bueroMonatUebernehmen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroMonatUebernehmen.bueroKalenderVorschlag",
+    "lo.DL.lohn.bueroMonatUebernehmen.bueroMonatUebernehmen",
+    "lo.DL.lohn.bueroMonatUebernehmen.urlaubHalbtagVerbuchen"
+   ]
+  },
+  "DL.lohn.bueroPersonalPflegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroPersonalPflegen.bueroFicheAendern",
+    "lo.DL.lohn.bueroPersonalPflegen.bueroPersonAnlegen",
+    "lo.DL.lohn.bueroPersonalPflegen.bueroPersonLoeschen",
+    "lo.DL.lohn.bueroPersonalPflegen.bueroPersonWiederherstellen"
+   ]
+  },
+  "DL.lohn.bueroStundenErfassen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroStundenErfassen.bueroBearbeiten",
+    "lo.DL.lohn.bueroStundenErfassen.bueroEintragen",
+    "lo.DL.lohn.bueroStundenErfassen.bueroLoeschen",
+    "lo.DL.lohn.bueroStundenErfassen.bueroWiederherstellen"
+   ]
+  },
+  "DL.lohn.bueroStundenPruefen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.bueroStundenPruefen.bueroMonatPruefen",
+    "lo.DL.lohn.bueroStundenPruefen.bueroPruefen",
+    "lo.DL.lohn.bueroStundenPruefen.bueroPruefungAufheben"
+   ]
+  },
+  "DL.lohn.datevPnrPflegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.datevPnrPflegen.datevPnrSetzen",
+    "lo.DL.lohn.datevPnrPflegen.datevPnrUebernehmen"
+   ]
+  },
+  "DL.lohn.einsatzbereichUmstellen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.einsatzbereichUmstellen.einsatzbereichSetzen"
+   ]
+  },
+  "DL.lohn.einstellungSetzen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.einstellungSetzen.einstellungSetzen",
+    "lo.DL.lohn.einstellungSetzen.einstellungVersionAnlegen",
+    "lo.DL.lohn.einstellungSetzen.einstellungVorschau"
+   ]
+  },
+  "DL.lohn.feiertageListePflegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.feiertageListePflegen.feiertagListeAendern"
+   ]
+  },
+  "DL.lohn.freigabe": {
+   "domaene": "lohn",
+   "deckel": 4,
+   "gesten": 5,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.freigabe.freigabeMelden",
+    "lo.DL.lohn.freigabe.freigabeSperrenPruefen",
+    "lo.DL.lohn.freigabe.freigabeSpiegeln",
+    "lo.DL.lohn.freigabe.freigabeZuruecknehmen",
+    "lo.DL.lohn.freigabe.freigeben"
+   ]
+  },
+  "DL.lohn.freigabeZuruecknehmen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.freigabeZuruecknehmen.freigabeZuruecknehmen",
+    "lo.DL.lohn.freigabeZuruecknehmen.sammelZuruecknehmen"
+   ]
+  },
+  "DL.lohn.fuhrparkAbzugEntscheiden": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.fuhrparkAbzugEntscheiden.fuhrparkAbzugAblehnen",
+    "lo.DL.lohn.fuhrparkAbzugEntscheiden.fuhrparkAbzugBestaetigen",
+    "lo.DL.lohn.fuhrparkAbzugEntscheiden.fuhrparkAbzugGlocke",
+    "lo.DL.lohn.fuhrparkAbzugEntscheiden.lohnEntscheidungenLesen"
+   ]
+  },
+  "DL.lohn.istzeitFehltHinweis": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.istzeitFehltHinweis.istzeitFehltZeigen"
+   ]
+  },
+  "DL.lohn.klaerungFall": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 8,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.klaerungFall.klaerungAnlegen",
+    "lo.DL.lohn.klaerungFall.klaerungAntworten",
+    "lo.DL.lohn.klaerungFall.klaerungFragen",
+    "lo.DL.lohn.klaerungFall.klaerungFreigeben",
+    "lo.DL.lohn.klaerungFall.klaerungGeklaert",
+    "lo.DL.lohn.klaerungFall.klaerungNummerVergeben",
+    "lo.DL.lohn.klaerungFall.klaerungSpiegeln",
+    "lo.DL.lohn.klaerungFall.klaerungVerwerfen"
+   ]
+  },
+  "DL.lohn.klaerungRueckweg": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.klaerungRueckweg.klaerungFreigabeZuruecknehmen",
+    "lo.DL.lohn.klaerungRueckweg.klaerungVerwerfen",
+    "lo.DL.lohn.klaerungRueckweg.klaerungVerwerfenZuruecknehmen"
+   ]
+  },
+  "DL.lohn.klaerungUeberfaellig": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.klaerungUeberfaellig.klaerungUeberfaelligZeigen"
+   ]
+  },
+  "DL.lohn.konditionDatiertWirken": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.konditionDatiertWirken.konditionenAnwenden"
+   ]
+  },
+  "DL.lohn.konditionSetzen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.konditionSetzen.konditionenSetzen",
+    "lo.DL.lohn.konditionSetzen.konditionenZuruecknehmen",
+    "lo.DL.lohn.konditionSetzen.stundenlohnSetzen"
+   ]
+  },
+  "DL.lohn.konditionenPflegen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 7,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.konditionenPflegen.aussendienstMarkieren",
+    "lo.DL.lohn.konditionenPflegen.datevPnrUebernehmen",
+    "lo.DL.lohn.konditionenPflegen.konditionenSetzen",
+    "lo.DL.lohn.konditionenPflegen.konfigSetzen",
+    "lo.DL.lohn.konditionenPflegen.vmaRegelSetzen",
+    "lo.DL.lohn.konditionenPflegen.wochenstundenSetzen",
+    "lo.DL.lohn.konditionenPflegen.zuschlagSatzEintragen"
+   ]
+  },
+  "DL.lohn.kraftstoffAbzugEntscheiden": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 6,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.abzugBestaetigen",
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.abzugFolgemonat",
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.abzugVorschlagen",
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.lohnabzugAblehnen",
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.lohnabzugBestaetigen",
+    "lo.DL.lohn.kraftstoffAbzugEntscheiden.lohnabzugStornieren"
+   ]
+  },
+  "DL.lohn.kraftstoffNachreichenGutschrift": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.kraftstoffNachreichenGutschrift.belegNachreichen"
+   ]
+  },
+  "DL.lohn.lohnExport": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.lohnExport.datevExport",
+    "lo.DL.lohn.lohnExport.exportSpur"
+   ]
+  },
+  "DL.lohn.lohnRechnen": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.lohnRechnen.lohnVoll",
+    "lo.DL.lohn.lohnRechnen.weekEinsaetze"
+   ]
+  },
+  "DL.lohn.lohnmonatAbrechnen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 7,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.lohnmonatAbrechnen.abzuegeAnwenden",
+    "lo.DL.lohn.lohnmonatAbrechnen.abzuegeDatev",
+    "lo.DL.lohn.lohnmonatAbrechnen.abzuegeLesen",
+    "lo.DL.lohn.lohnmonatAbrechnen.datevExport",
+    "lo.DL.lohn.lohnmonatAbrechnen.freigabeRueckfrage",
+    "lo.DL.lohn.lohnmonatAbrechnen.lohnmonatBerechnen",
+    "lo.DL.lohn.lohnmonatAbrechnen.sammelNachweisPdf"
+   ]
+  },
+  "DL.lohn.mindestGrundPflicht": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.mindestGrundPflicht.mindestGrundPruefen"
+   ]
+  },
+  "DL.lohn.monatAbschluss": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 6,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.monatAbschluss.monatSchliessen",
+    "lo.DL.lohn.monatAbschluss.monatsabschlussOhnePersonen",
+    "lo.DL.lohn.monatAbschluss.monatsabschlussSpiegeln",
+    "lo.DL.lohn.monatAbschluss.monatsabschlussSpur",
+    "lo.DL.lohn.monatAbschluss.monatsbuecherArchivieren",
+    "lo.DL.lohn.monatAbschluss.vorschauMelden"
+   ]
+  },
+  "DL.lohn.monatsabschlussOeffnen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.monatsabschlussOeffnen.monatOeffnen",
+    "lo.DL.lohn.monatsabschlussOeffnen.monatSchluesselZuerst"
+   ]
+  },
+  "DL.lohn.monatsgrundlagenKorrigieren": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.monatsgrundlagenKorrigieren.azkVormonatSetzen",
+    "lo.DL.lohn.monatsgrundlagenKorrigieren.monatslistenSchreiben"
+   ]
+  },
+  "DL.lohn.nachweisAusgeben": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.nachweisAusgeben.nachweisErzeugt",
+    "lo.DL.lohn.nachweisAusgeben.nachweisSammelErzeugt"
+   ]
+  },
+  "DL.lohn.pruefAnomalien": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.pruefAnomalien.anomalienErkennen",
+    "lo.DL.lohn.pruefAnomalien.beifahrerKopf",
+    "lo.DL.lohn.pruefAnomalien.pruefungMelden"
+   ]
+  },
+  "DL.lohn.rechnungsausgangImport": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.rechnungsausgangImport.rechnungsausgangImportieren",
+    "lo.DL.lohn.rechnungsausgangImport.registerEinlesen"
+   ]
+  },
+  "DL.lohn.sammelFreigabe": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.sammelFreigabe.sammelFreigeben",
+    "lo.DL.lohn.sammelFreigabe.sammelPruefen",
+    "lo.DL.lohn.sammelFreigabe.sammelZuruecknehmen"
+   ]
+  },
+  "DL.lohn.sonderfaelleUmhaengen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.sonderfaelleUmhaengen.sonderfaelleUmhaengen"
+   ]
+  },
+  "DL.lohn.sonderfallAufheben": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.sonderfallAufheben.sonderfallAufheben"
+   ]
+  },
+  "DL.lohn.sonderfallSetzen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.sonderfallSetzen.sonderfallSetzen"
+   ]
+  },
+  "DL.lohn.stundenAbrechnen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.stundenAbrechnen.abrechnen"
+   ]
+  },
+  "DL.lohn.uezUmwandeln": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.uezUmwandeln.uezUmwandelnEintragen"
+   ]
+  },
+  "DL.lohn.urlaubKuerzungEntscheiden": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.urlaubKuerzungEntscheiden.urlaubKuerzungEntscheiden",
+    "lo.DL.lohn.urlaubKuerzungEntscheiden.urlaubKuerzungZuruecknehmen"
+   ]
+  },
+  "DL.lohn.vertragVerlaufNachtragen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.vertragVerlaufNachtragen.vertragVerlaufNachtragen"
+   ]
+  },
+  "DL.lohn.vorschussAbziehen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 5,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.vorschussAbziehen.abzugBestaetigenMitAusweg",
+    "lo.DL.lohn.vorschussAbziehen.abzugStornieren",
+    "lo.DL.lohn.vorschussAbziehen.abzugVerfuegbar",
+    "lo.DL.lohn.vorschussAbziehen.vorschussAbziehen",
+    "lo.DL.lohn.vorschussAbziehen.vorschussZielMonat"
+   ]
+  },
+  "DL.lohn.vorschussEntscheiden": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohn.vorschussEntscheiden.vorschussAbziehen",
+    "lo.DL.lohn.vorschussEntscheiden.vorschussAbzugMonatPruefen",
+    "lo.DL.lohn.vorschussEntscheiden.vorschussEntscheiden"
+   ]
+  },
+  "DL.lohnmonat.schreibversuchGeschlossen": {
+   "domaene": "lohn",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohnmonat.schreibversuchGeschlossen.monatOeffnen",
+    "lo.DL.lohnmonat.schreibversuchGeschlossen.sperreAuswerten"
+   ]
+  },
+  "DL.lohnsaetze.stundensaetzeSpeichern": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 9,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.blobSchreiben",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.loehneAusStammdatenEntfernen",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.saetzeSchreiben",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.satzSchreiben",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.satzSpiegeln",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.satzZeileSetzen",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.tabellenSpiegel",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.zuschlaegeSchreiben",
+    "lo.DL.lohnsaetze.stundensaetzeSpeichern.zuschlaegeSpiegeln"
+   ]
+  },
+  "DL.lohnsaetze.tabellenAbgleichen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.lohnsaetze.tabellenAbgleichen.fichenAbgleichen",
+    "lo.DL.lohnsaetze.tabellenAbgleichen.lohnAbgleichen"
+   ]
+  },
+  "DL.netz.lohnSchrittZuteilen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.netz.lohnSchrittZuteilen.ablaufSchreiben",
+    "lo.DL.netz.lohnSchrittZuteilen.verteilungUebernehmen"
+   ]
+  },
+  "DL.netz.monatsabschlussLohn": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.netz.monatsabschlussLohn.monatsabschlussLohn.lnAbgleich",
+    "lo.DL.netz.monatsabschlussLohn.monatsabschlussLohn.lohnjournal",
+    "lo.DL.netz.monatsabschlussLohn.monatsabschlussLohn.lohnzahlungen",
+    "lo.DL.netz.monatsabschlussLohn.monatsabschlussLohn.tankAbzuege"
+   ]
+  },
+  "DL.netz.vorschuss": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.netz.vorschuss.messungVorschuss",
+    "lo.DL.netz.vorschuss.vorschuss.auszahlen"
+   ]
+  },
+  "DL.statistik.lohnkostenAblegen": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.statistik.lohnkostenAblegen.lohnkostenHinterlegen"
+   ]
+  },
+  "DL.statistik.lohnkostenBeimAbschluss": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.statistik.lohnkostenBeimAbschluss.lohnkostenBeimAbschluss"
+   ]
+  },
+  "DL.statistik.lohnkostenJeBaustelle": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.statistik.lohnkostenJeBaustelle.lohnkostenLesen"
+   ]
+  },
+  "DL.tagesbericht.lohnSignalZuteilen": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.tagesbericht.lohnSignalZuteilen.signalSetzen"
+   ]
+  },
+  "DL.verwaltung.mitarbeiterUmbenennenLohnspur": {
+   "domaene": "lohn",
+   "deckel": 2,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.verwaltung.mitarbeiterUmbenennenLohnspur.mitarbeiterUmbenennen"
+   ]
+  },
+  "DL.vorschau.monatAbschlussFrist": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "lo.DL.vorschau.monatAbschlussFrist.lohnbuchAuffaelligkeit"
+   ]
+  },
+  "DL.zeitbefund.sakraMeldungFremd": {
+   "domaene": "lohn",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": true
+  },
+  "fahrgemeinschaft.ablauf.aktualitaet": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.austritt": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.autopilot": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.einstellungen": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.fahrerAusfall": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.fahrten": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 6,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.maAntwort": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.pflege": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.probleme": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.start": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.storno": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "fahrgemeinschaft.ablauf.vorschlag": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "fuhrpark.ablauf.anfrage": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "fuhrpark.ablauf.austritt": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "fuhrpark.ablauf.einstellungen": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 5,
+   "paie": false
+  },
+  "fuhrpark.ablauf.flotte": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 7,
+   "paie": false
+  },
+  "fuhrpark.ablauf.lesen": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "fuhrpark.ablauf.maFahrzeug": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "fuhrpark.ablauf.reparaturAbschluss": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "fuhrpark.ablauf.reparaturFreigabe": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "fuhrpark.ablauf.schaden": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "rs.fuhrpark.ablauf.schaden.abzugVorschlagen",
+    "rs.fuhrpark.ablauf.schaden.abzugZurueckziehen"
+   ]
+  },
+  "fuhrpark.ablauf.start": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "fuhrpark.ablauf.waechter": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "kraftstoff.ablauf.einstellungen": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": false
+  },
+  "kraftstoff.ablauf.leitstandBelegverfolgung": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": false
+  },
+  "kraftstoff.ablauf.leitstandEntscheidung": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "kraftstoff.ablauf.leitstandPruefung": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 3,
+   "paie": false
+  },
+  "kraftstoff.ablauf.lexoffice": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "kraftstoff.ablauf.lexofficeSchluessel": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "kraftstoff.ablauf.maAnfrage": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "kraftstoff.ablauf.maBeleg": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 2,
+   "paie": false
+  },
+  "kraftstoff.ablauf.nachfassen": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "kraftstoff.ablauf.papierkorb": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "rs.kraftstoff.ablauf.papierkorb.tankbelegWiederherstellen"
+   ]
+  },
+  "kraftstoff.ablauf.postfachTankbeleg": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 2,
+   "paie": true,
+   "lohnPas": [
+    "rs.kraftstoff.ablauf.postfachTankbeleg.tankbelegDirektAnlegen",
+    "rs.kraftstoff.ablauf.postfachTankbeleg.tankbelegDirektLoeschen"
+   ]
+  },
+  "kraftstoff.ablauf.rueckforderung": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 4,
+   "paie": true,
+   "lohnPas": [
+    "rs.kraftstoff.ablauf.rueckforderung.lohnabzugVorschlagen"
+   ]
+  },
+  "kraftstoff.ablauf.system": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "material.ablauf.ausgabe": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "material.ablauf.austritt": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "material.ablauf.baustellen_qr": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "material.ablauf.fehlschlag_automatisch": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "material.ablauf.katalog": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "material.ablauf.ma_rueckgabe": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "material.ablauf.ma_selbstbedienung": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "material.ablauf.ma_uebernahme": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "material.ablauf.miete": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 4,
+   "paie": false
+  },
+  "material.ablauf.rueckgabe_nachsenden": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "material.ablauf.rueckgabe_pruefung": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "material.ablauf.system": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 3,
+   "paie": false
+  },
+  "material.ablauf.uebergabe_nachsorge": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "material.ablauf.uebergabe_nachsorge.chefin": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "material.ablauf.verbrauch": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "material.ablauf.verlust": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "projekte.ablauf.nachtragKreislauf": {
+   "domaene": "projekte",
+   "deckel": 4,
+   "gesten": 5,
+   "paie": false
+  },
+  "unterkunft.ablauf.austritt": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "unterkunft.ablauf.belegung": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 6,
+   "paie": false
+  },
+  "unterkunft.ablauf.demo": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "unterkunft.ablauf.einstellungen": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "unterkunft.ablauf.entscheidung": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 5,
+   "paie": false
+  },
+  "unterkunft.ablauf.haus": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 3,
+   "paie": false
+  },
+  "unterkunft.ablauf.kautionSchluessel": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "unterkunft.ablauf.problemBuero": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 2,
+   "paie": false
+  },
+  "unterkunft.ablauf.problemMa": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "unterkunft.ablauf.vertragZahlung": {
+   "domaene": "res",
+   "deckel": 3,
+   "gesten": 9,
+   "paie": false
+  },
+  "unterkunft.ablauf.waechter": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 4,
+   "paie": false
+  },
+  "unterkunft.ablauf.wochenplanBedarf": {
+   "domaene": "res",
+   "deckel": 2,
+   "gesten": 2,
+   "paie": false
+  },
+  "unterkunft.ablauf.zuordnung": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 4,
+   "paie": false
+  }
+ }
+}

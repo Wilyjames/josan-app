@@ -19,7 +19,7 @@ describe("R3.5 · groupes de morceaux", () => {
     const g = config.build && config.build.rolldownOptions && config.build.rolldownOptions.output
       && config.build.rolldownOptions.output.codeSplitting && config.build.rolldownOptions.output.codeSplitting.groups;
     expect(Array.isArray(g)).toBe(true);
-    expect(g.map((x) => x.name)).toEqual(["vendor-start", "stil", "start", "vendor", "geteilt", "geteilt-ma", "geteilt-spaet", "demodata"]);   // 14.11.2026 · chunk-plan 39 (épingle RÉÉCRITE DÉCLARÉE, OUI M4 …8vy0, M2.chef-serveur-2) : + « demodata », dernier (priorité 5) : les semis de démo en un fichier, borne MAX_ASSETS 140 inchangée
+    expect(g.map((x) => x.name)).toEqual(["vendor-start", "stil", "start", "vendor", "geteilt", "geteilt-ma", "geteilt-spaet", "demodata", "faul-klein"]);   // 13.12.2026 · Q11 (épingle RÉÉCRITE DÉCLARÉE, demande Z1 : MAX_ASSETS 140 atteinte) : + « faul-klein », dernier (priorité 4) : 14 petits morceaux à la demande en un fichier, banc src/__tests__/q11-perf-1213/faul-klein.test.js   // 14.11.2026 · chunk-plan 39 (épingle RÉÉCRITE DÉCLARÉE, OUI M4 …8vy0, M2.chef-serveur-2) : + « demodata », dernier (priorité 5) : les semis de démo en un fichier, borne MAX_ASSETS 140 inchangée
     for (let i = 1; i < g.length; i++) expect(g[i - 1].priority).toBeGreaterThan(g[i].priority);
     const [, stil, , vendor, geteilt, ma, spaet, demo] = g; expect(demo.test("/home/u/josan-app/src/lib/demo/smart.demodata.js")).toBe(true); expect(demo.test("/home/u/josan-app/src/lib/rechte.js")).toBe(false); expect(demo.test("/home/u/josan-app/src/lib/demo/saatSitzung.js")).toBe(false);
     expect(ma.test("/home/u/josan-app/src/modules/maB3/MaterialMaEinstieg.jsx")).toBe(false); // ohne Graph : leer

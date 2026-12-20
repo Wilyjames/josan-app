@@ -26,6 +26,7 @@ import { LV_ALARM_PRAEFIX, LV_ALARM_TYP, LV_ALARM_EMPFAENGER } from "./lvLose.js
 import { STATUS as T_STATUS, LN_STATUS, statusVon } from "./tracker.js";
 import { trackerStand } from "./trackerDaten.js";
 import { trackerParameter } from "./trackerEinstellungen.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt, modellStand } from "./nachtragModell.js";   // M10-C5 D3 : un projet du Nachtrag-Modell sonne depuis le modèle
 
 export { TRACKER_SCHALTER, trackerAn } from "./trackerEinstellungen.js";
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -90,6 +91,7 @@ function block(tl, los, par, nachtraege = []) {
     ohneMenge: zeilen.filter((z) => !(z.gesamt > 0)).map((z) => z.nr),
     ln: tl.ln, abrufe: los.abrufe || [],
     posAlarm: k.posAlarm, posAchtung: k.posAchtung,
+    ...(k.prognoseVerlauf ? { prognoseVerlauf: k.prognoseVerlauf } : {}),   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : absent)
   };
 }
 
@@ -120,7 +122,7 @@ export function handlungsbedarf(lz) {
     return { score, zeile1: `${z.nr} ${clean(z.kurztext)}`, badge: p[2], zeile2: teile.join(" · "), nr: z.nr };
   }).filter((k) => k && k.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
   const positionen = kandidaten.length ? kandidaten
-    : [{ zeile1: "Keine kritischen Positionen", badge: "OK", zeile2: "Alle Positionen über der Warn-Schwelle, Prognose gedeckt" }];
+    : [{ zeile1: "Keine kritischen Positionen", badge: "OK", zeile2: lz.prognoseVerlauf ? "Alle Positionen über der Warn-Schwelle · keine Prognose: noch zu wenig Verlauf" : "Alle Positionen über der Warn-Schwelle, Prognose gedeckt" }];   // Z1 V394 : « Prognose gedeckt » serait faux sans prognose (AN seulement)
   // 4e ligne : la PREMIÈRE facture « RE offen » (statut LN de tracker.js, E2) dans l'ordre de saisie.
   const offen = (lz.ln || []).filter((x) => x.status === LN_STATUS.RE_OFFEN);
   let rechnung;
@@ -148,7 +150,10 @@ export function lvAlarmeTracker(projekte = [], ctx = {}) {
     meldungen.push({ id: mid, an, typ: LV_ALARM_TYP, prioritaet, titel, text, ziel: { view: "projekte" } });
   });
   (projekte || []).filter((p) => p && !p.geloescht && !p.archiviert && Array.isArray(p.lose) && p.lose.length).forEach((p) => {
-    alarmZentrale(p, ctx).forEach((lz) => {
+    const bloecke = schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(p)   // M10-C5 D3 : « le calcul suit UNIQUEMENT ce modèle » — mêmes blocs (modellLos.alarm), budget = Σ positions (D3 du modèle), doublon = 2e ligne (D4)
+      ? modellStand(p, { reg: ctx.reg || [], zuordnung: ctx.zuordnung || {}, nachtraege: ctx.nachtraege || [] }, { heute: tag(ctx.heute) || "" }).lose.map((l) => l.alarm)
+      : alarmZentrale(p, ctx);
+    bloecke.forEach((lz) => {
       const alarm = lz.zeilen.filter((z) => istAlarm(z.status));
       const budgetAlarm = istAlarm(lz.budget.status);
       const kopf = `${clean(p.titel)} · Los ${clean(lz.projektNr)}`;

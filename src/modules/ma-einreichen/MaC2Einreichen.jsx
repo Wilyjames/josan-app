@@ -1,7 +1,7 @@
 // AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c2-einreichen.json (conversion brute)
 // Source : maquettes/team.html#ma, 8 vues, conteneur #wsheet.
 import DatumFeld from "../../components/DatumFeld.jsx"; import { useState } from "react"; import { useC2Escape, dateiName, dateiLeeren } from "./c2Tasten.js";
-import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js"; import { antragEntscheiderWort } from "../antraege/logic.js";   // Proprietaire 09.11.2026 : le menu dit le routage (une seule table)
+import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js"; import { antragEntscheiderWort } from "../antraege/logic.js"; import { krankEmpfaengerText } from "./krankEmpfaenger.js";   // J2 13.12 (Z1 f) : la Krankmeldung dit ses vrais destinataires · Proprietaire 09.11.2026 : le menu dit le routage (une seule table)
 
 export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
   return (
@@ -52,8 +52,8 @@ export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
                 </svg>
               </span>
               <span>
-                <b>Krankmeldung</b>
-                <small>{"an " + einreichenAbteilungLabel("krank")}</small>
+                <b>Krank&shy;meldung</b>
+                <small>{"an " + krankEmpfaengerText()}</small>
               </span>
             </button>
             <button className="mx-c2-ok" onClick={(e) => tippe(e, onAktion)} data-a="w-form" data-v="urlaub">
@@ -168,7 +168,7 @@ export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
   );
 }
 
-export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", zusatz = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
+export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", zusatz = null, nachFehler = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -187,7 +187,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
             </span>
             <span>
               <b className="mx-xs">Krankmeldung (AU)</b>
-              <small>{"an " + einreichenAbteilungLabel("krank")}</small>
+              <small>{"an " + krankEmpfaengerText()}</small>
             </span>
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheetx" aria-label="Schließen">
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -200,7 +200,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" />
             </svg>
-            <span>{"Geht sofort an " + einreichenAbteilungLabel("krank") + ". Die Einsatzleitung bekommt sie auch, bestätigt sie und plant deine Schichten um."}</span>
+            <span>{"Geht sofort an " + krankEmpfaengerText() + ". Die Einsatzleitung bestätigt sie und plant deine Schichten um."}</span>
           </div>
           {" "}
           <form className="mx-sh-b" id="wform" noValidate onInput={(e) => onFeld && onFeld(e.target.id)} onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
@@ -250,6 +250,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
                 Nach Bestätigung im Plan als abwesend. Die AU kannst du auch später nachreichen.
               </span>
             </p>
+            {nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
           </form>
           <div className="mx-sh-f">
             <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
@@ -266,7 +267,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
   );
 }
 
-export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", textAnfang = "" }) {   /* T44.9 P57 A ⑥ : textAnfang = le sujet pre-rempli par « Änderung melden » ; vide = le formulaire d'aujourd'hui */ useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
+export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", textAnfang = "", nachFehler = null }) {   /* T44.9 P57 A ⑥ : textAnfang = le sujet pre-rempli par « Änderung melden » ; vide = le formulaire d'aujourd'hui */ useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -328,6 +329,7 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6v-2Z" /></svg>
               </span>}
             </label>
+            {nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
           </form>
           <div className="mx-sh-f">
             <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
@@ -403,7 +405,7 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = fa
   );
 }
 
-export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "" }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
+export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", nachFehler = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -478,6 +480,7 @@ export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], 
                 Genehmigt wird der Vorschuss am 15. vom Lohn abgezogen. Pro Tag ist ein offener Vorschuss-Antrag möglich.
               </span>
             </p>
+            {nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
           </form>
           <div className="mx-sh-f">
             <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>

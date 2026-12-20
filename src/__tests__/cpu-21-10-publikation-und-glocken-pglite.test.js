@@ -12,11 +12,13 @@
 //    dans son corps (la leçon du 16.10, que `safeupdate` fait payer par un
 //    mur sur toutes les écritures de l'API) ;
 //  ⑤ `notifications` ne porte plus qu'UNE policy SELECT ;
-//  ⑥ et elle montre exactement ce que les deux policies OU-ées montraient :
-//    la cloche à soi, la cloche de son canal, et rien d'autre ;
+//  ⑥ et elle montre la cloche à soi et la cloche de son canal SANS destinataire, et rien d'autre
+//    (Q7 13.12.2026, 20261213210100, constat N1 : la COPIE d'un autre compte adressée à mon canal
+//    — une cloche de rôle — n'est plus lue par moi ; avant, elle l'était) ;
 //  ⑦ la bascule (20261022000500) sort `app_state` de la publication ;
 //  ⑧ et elle REFUSE de se poser si le signal n'est pas publié.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -56,7 +58,7 @@ beforeAll(async () => {
   await db.exec(DECOR);
   // La bascule se joue à part, dans ⑦ : toutes les autres passent ici.
   for (const f of migrationsListe().filter((x) => x !== BASCULE)) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   await db.exec(`
     insert into auth.users (id, email) values
@@ -139,11 +141,14 @@ describe("CPU 21.10 ⑤ et ⑥ · une seule policy SELECT sur les cloches", () =
       .toMatch(/unnest|ANY \(\(\s*SELECT\s+(public\.)?eigene_meldungs_kanaele\(\)/i);   // PERF-0311 (20261103120400) : enveloppée en InitPlan, an = any(…)
   });
 
-  it("⑥ elle montre la cloche à soi et la cloche de son canal, et rien d'autre", async () => {
+  it("⑥ elle montre la cloche à soi et la cloche de son canal sans destinataire, et rien d'autre", async () => {
+    // Q7 (20261213210100) : la ligne « a mon canal » n'a pas de destinataire (forme canal) ; la copie
+    // d'un autre compte adressée à mon canal (« copie d un autre ») reste à ce compte.
     await db.exec(`
       insert into public.notifications (empfaenger_id, an, typ, titel, text) values
         ('${LOHN}', null,            'info', 'a moi',        'pour le compte lohn'),
-        ('${CHEF}', 'dispo:lohn',    'info', 'a mon canal',  'pour le role lohn'),
+        (null,      'dispo:lohn',    'info', 'a mon canal',  'pour le role lohn'),
+        ('${CHEF}', 'dispo:lohn',    'info', 'copie d un autre', 'la copie du chef d une cloche au role lohn'),
         ('${CHEF}', 'dispo:einsatzleiter', 'info', 'a un autre canal', 'pas pour lui'),
         ('${CHEF}', null,            'info', 'a quelqu un d autre', 'pas pour lui');
     `);
@@ -166,7 +171,7 @@ describe("CPU 21.10 ⑦ et ⑧ · la bascule, à part", () => {
   });
 
   it("⑦ posée, elle sort app_state de la publication et le signal y reste", async () => {
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, BASCULE), "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, BASCULE), "utf8"))));
     expect(await publiziert("app_state"), "app_state est sorti").toBe(false);
     expect(await publiziert("app_state_signal"), "le signal reste").toBe(true);
   });

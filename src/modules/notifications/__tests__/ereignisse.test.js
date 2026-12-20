@@ -163,7 +163,7 @@ describe("Todos — délégation à une Abteilung (notif + Organisation + Frist)
     expect(n).toMatchObject({ an: "dispo:fuhrpark", typ: "aufgabe_zugewiesen", prioritaet: "wichtig", ziel: { view: "todos" } });
     expect(n.text).toMatch(/Organisation vorschlagen/);
     expect(n.text).toMatch(/Frist einhalten/);
-    expect(n.text).toContain("2026-07-22");
+    expect(n.text).toContain("22.07.2026");   // AUDIT A3 (30.11) : la Frist à l'allemande
     // ciblage domaine : livré au Fuhrpark, pas à un autre profil
     expect(passtZuWho(n, { art: "dispo", drole: "fuhrpark" })).toBe(true);
     expect(passtZuWho(n, { art: "dispo", drole: "lohn" })).toBe(false);

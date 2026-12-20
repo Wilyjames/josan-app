@@ -93,7 +93,7 @@ describe("PERF 03.11 · wocheAendern — copie structurelle ciblée", () => {
   it("updateWeek passe par wocheAendern — plus de JSON.parse(JSON.stringify(semaine))", () => {
     const i = APP.indexOf("  const updateWeek=useCallback((i,mut)=>{setData(d=>{");
     const corps = APP.slice(i, i + 500);
-    expect(corps).toContain("const w=wocheAendern(weeks[ix],mut);weeks[ix]=w;saveWeekDebounced(w);");
+    expect(corps).toContain("const w=wocheAendern(weeks[ix],mut);{const ks=kontingentWocheSperre({alt:weeks[ix],neu:w,sd:d.stammdaten,tt});if(ks){toast(ks,\"err\");return d;}}weeks[ix]=w;saveWeekDebounced(w);");   // n°1051 (23.11) : 98d4283796 juge la Sperre entre wocheAendern et l'écriture ; c'est toujours w (wocheAendern) qui est posé et sauvé
     expect(corps).not.toContain("JSON.parse(JSON.stringify(weeks[ix]))");
     expect(APP).toContain('import { wocheAendern } from "../lib/wocheEntwurf.js";');
   });

@@ -31,3 +31,5 @@ La valeur lue par le code est `an` (`schalterAn`, `git grep UW_NUR_EIGENE_SCHALT
 update public.app_config set value = value - 'unterweisung:nur_eigene' where key = 'read_from';
 ```
 Rien n'est écrit sous AN : le retour rend l'écran d'avant.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).

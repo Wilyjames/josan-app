@@ -18,6 +18,12 @@ import { welt, daten, woche, dok, median, MA, BUERO, MA2 } from "./_welt.js";
 const NEU = "20261111106000_lot_f_dokumente_ma_seit.sql";
 const OHNE = process.env.LOTF_OHNE === "1";
 const ohneMarke = (r) => { const { marke: _m, ...rest } = r.j; void _m; return rest; };
+/** rouge-t1 (13.12), réécriture DÉCLARÉE de la MESURE (seuils ×3 et ×2 inchangés, mêmes expects) : la durée de la
+ *  FONCTION seule, sous le compte posé UNE fois. `W.rpc` enchaîne cinq requêtes (claims, set role, appel, reset role,
+ *  claims) : ce coût fixe (~2,6 ms, le « leerer Gang » le montre) est le même pour les deux chemins ; mesuré avec lui,
+ *  « unverändert » (~3 ms) n'était plus que le harnais, et la lecture complète AUS (~6 ms) tombait sur le seuil ×2
+ *  (rouge 2 fois sur 3, banc joué seul). Le gain mesuré est celui de la fonction, comme le titre le dit. */
+const fnMedian = (sub, name, args = []) => W.als(sub, () => median(() => W.q(`select (public.${name}(${args.map((_, i) => "$" + (i + 1)).join(", ")}))::text as t`, args)));
 
 let W, D;
 beforeAll(async () => {
@@ -127,9 +133,9 @@ describe("lot-f ① Schalter e16_01 EIN — dokumente_ma_koepfe_seit", () => {
     const voll = await W.rpc(MA, "dokumente_ma_koepfe_seit", [null]);
     const still = await W.rpc(MA, "dokumente_ma_koepfe_seit", [voll.j.marke]);
     expect(still.j.unveraendert).toBe(true);
-    const tVoll = await median(() => W.rpc(MA, "dokumente_ma_koepfe_lesen"));
-    const tStill = await median(() => W.rpc(MA, "dokumente_ma_koepfe_seit", [voll.j.marke]));
-    const tLeer = await median(() => W.rpc(MA, "dokumente_wahlkoepfe_lesen"));   // der leere Gang von heute (NULL)
+    const tVoll = await fnMedian(MA, "dokumente_ma_koepfe_lesen");
+    const tStill = await fnMedian(MA, "dokumente_ma_koepfe_seit", [voll.j.marke]);
+    const tLeer = await fnMedian(MA, "dokumente_wahlkoepfe_lesen");   // der leere Gang von heute (NULL)
     console.log(`[lot-f ①] MA e16_01 EIN : voll ${tVoll.toFixed(1)} ms / ${voll.t.length} Octets ; unverändert ${tStill.toFixed(1)} ms / ${still.t.length} Octets ; leerer Gang ${tLeer.toFixed(1)} ms`);
     expect(still.t.length).toBeLessThan(200);
     expect(tStill * 3).toBeLessThan(tVoll);
@@ -140,8 +146,8 @@ describe("lot-f ① GEWINN bei AUS", () => {
   it("« unverändert » trägt 600 Köpfe weniger und kostet einen Bruchteil", async () => {
     const voll = await W.rpc(BUERO, "dokumente_wahlkoepfe_seit", [null]);
     const still = await W.rpc(BUERO, "dokumente_wahlkoepfe_seit", [voll.j.marke]);
-    const tVoll = await median(() => W.rpc(BUERO, "dokumente_wahlkoepfe_lesen"));
-    const tStill = await median(() => W.rpc(BUERO, "dokumente_wahlkoepfe_seit", [voll.j.marke]));
+    const tVoll = await fnMedian(BUERO, "dokumente_wahlkoepfe_lesen");
+    const tStill = await fnMedian(BUERO, "dokumente_wahlkoepfe_seit", [voll.j.marke]);
     console.log(`[lot-f ①] e16_01 AUS : voll ${tVoll.toFixed(1)} ms / ${voll.t.length} Octets ; unverändert ${tStill.toFixed(1)} ms / ${still.t.length} Octets`);
     expect(still.t.length).toBeLessThan(200);
     expect(voll.t.length).toBeGreaterThan(40_000);

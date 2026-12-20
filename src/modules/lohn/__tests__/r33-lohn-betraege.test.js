@@ -113,6 +113,9 @@ describe("R3.3 ⑥ freigegebene Ist-Zeit in der Nacht der Zeitumstellung (25.10.
 import { readFileSync } from "node:fs";
 import { abzugKappung } from "../../antraege/timeline.js";
 
+// La nuit du changement d'heure (minutes vécues 495 contre 450) n'existe qu'en heure de Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin ; aucun calcul de paie touché).
+process.env.TZ = "Europe/Berlin";
+
 describe("R3.3 ③ Lohn › Abzüge: der Abzugsdeckel kennt die bezahlten Abwesenheiten", () => {
   const MA = { id: "M1", name: "Max Muster", vertrag: "vollzeit" };
   const sd = { mitarbeiter: [MA], loehne: { M1: { std: 18 } }, zuschlaege: ZUSCHLAG_DEF };

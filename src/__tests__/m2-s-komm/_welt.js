@@ -84,3 +84,20 @@ export async function fiche(db, name) {
   await db.query("update public.profiles set mitarbeiter_uuid = $1 where id = $2", [id, k.sub]);
   return id;
 }
+
+// M9 (01.12) rouges-base-5 — LE MONDE « AVANT » D'UN BANC DE LA PLAGE (hier : `ohne: meine()` seul).
+// Retirer la plage ne suffit plus dès qu'une migration PLUS RÉCENTE touche une fonction NÉE dans la plage :
+// 20261130230300 (team_tausch_archiviert) révoque team_tausch_lesen_seite, née en 423410 → le monde « avant »
+// ne se construisait plus (42883). On retire donc aussi ces migrations-là, et elles seules (même règle que
+// lot2-glocke#brauchtPlage). `nach` reste le dépôt entier.
+export const vorOhne = () => {
+  const plage = meine();
+  if (!plage.length) return [];
+  const lies = (x) => fs.readFileSync(`${process.cwd()}/supabase/migrations/${x}`, "utf8");
+  const namen = (x) => [...lies(x).matchAll(/create\s+(?:or\s+replace\s+)?function\s+public\.(\w+)/gi)].map((m) => m[1]);
+  const vorher = new Set(migrationsListe().filter((x) => x < plage[0]).flatMap(namen));
+  const neu = [...new Set(plage.flatMap(namen))].filter((n) => !vorher.has(n));
+  const spaeter = migrationsListe().filter((f) => f > plage[plage.length - 1] && !plage.includes(f))
+    .filter((f) => { const t = lies(f); return neu.some((n) => new RegExp(`public\\.${n}\\b`).test(t)); });
+  return [...plage, ...spaeter];
+};

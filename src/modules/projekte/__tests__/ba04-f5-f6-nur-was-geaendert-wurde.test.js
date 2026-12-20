@@ -61,8 +61,8 @@ describe("F6 · « Rechnungen erkennen an » n'écrit que si on l'a changé", ()
   const lauf = (vorher, nachher) => {
     const rufe = [];
     const code = blurAusQuelle();
-    const fn = new Function("onLos", "schl", "clean", "feldGeaendert", "s", `return (${code});`)((x) => rufe.push(x), nachher, (x) => String(x).trim(), feldGeaendert, { id: "los_1" });
-    if (LV.includes('onFocus={fokusMerken("lv.schluessel:" + s.id)}')) fokusMerken("lv.schluessel:los_1")({ target: { value: vorher } });
+    const fn = new Function("onLos", "schl", "clean", "feldGeaendert", "s", "losId", `return (${code});`)((x) => rufe.push(x), nachher, (x) => String(x).trim(), feldGeaendert, { id: "los_1" }, "los_1");   // train M3 04.12 : M11 a sorti le champ dans RechnungsSchluesselFeld({ losId }) ; même attente
+    if (LV.includes('onFocus={fokusMerken("lv.schluessel:" + s.id)}') || LV.includes('onFocus={fokusMerken("lv.schluessel:" + losId)}')) fokusMerken("lv.schluessel:los_1")({ target: { value: vorher } });
     fn({ target: { value: nachher } });
     return rufe;
   };

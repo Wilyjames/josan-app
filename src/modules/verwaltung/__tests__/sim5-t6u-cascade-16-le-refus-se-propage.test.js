@@ -261,7 +261,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // au jour pres), moins la variable `soll` du plan devenue morte contre le S-CHANTIER uk-07 du 41.
     // 2642 + 57 = 2699 lignes, mesure 2700. Les ancres de ce banc (verwaltung/repository.js l.1098 et
     // l.3488, App.jsx) ne sont pas touchees.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2700);   // 15.11.2026 (ASM-41-42, VW-02 au 41, ordre M6.ctrl rdrl) : épingle recalée sur l'arbre fondu du 41, compte à l'identique (pas une borne relevée) : +67 cascade du 40 @e90755a8e5 (ca3330b8cc), +34 C8 UK-11+UK-06 (0806d98f5f), +10 C8 UK-08 (43dcda6438). Mesure 2643. Ancres de ce banc (verwaltung/repository.js l.1098, l.3488) non touchées.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2703);   // M9 (01.12) : épingle recalée, compte à l'identique — +3 lignes de f6bcef93f8 (F4 ③ C17, cloche « In Klärung » sous unterkunft:zahlung_klaerung_1130 : 1 import, 2 lignes d'appel dans _zahlungenNeu, l.38 et l.1885-1886) ; ancres de ce banc (verwaltung/repository.js l.1098, l.3488, App.jsx) non touchées (hier : 2700). — 15.11.2026 (ASM-41-42, VW-02 au 41, ordre M6.ctrl rdrl) : épingle recalée sur l'arbre fondu du 41, compte à l'identique (pas une borne relevée) : +67 cascade du 40 @e90755a8e5 (ca3330b8cc), +34 C8 UK-11+UK-06 (0806d98f5f), +10 C8 UK-08 (43dcda6438). Mesure 2643. Ancres de ce banc (verwaltung/repository.js l.1098, l.3488) non touchées.
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),

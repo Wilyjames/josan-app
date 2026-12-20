@@ -34,6 +34,8 @@ import { join } from "node:path";
 // il tourne sous Node et le dit — sans cet import la Porte est ROUGE dès P1.
 import process from "node:process";
 import { monateVerfuegbar } from "../modules/lohn/logic.js";
+import { ft3Monat } from "../lib/fixTranche3_1208.js";
+import { heuteMonat, monthKey } from "../lib/dates.js";
 
 const lies = (...p) => readFileSync(join(process.cwd(), ...p), "utf8");
 const APP = lies("src", "legacy", "App.jsx");
@@ -54,7 +56,11 @@ describe("le mois dans lequel on vit s'ouvre (K-1417)", () => {
   it("① Monat & Statistik : la barre ajoute le mois courant à ceux qui portent des données", () => {
     const b = block(APP, "function MonatView(");
     expect(b).toMatch(/const monateMitDaten\s*=\s*useMemo/);
-    expect(b).toMatch(/const monatJetzt\s*=\s*monthKey\(new Date\(\)\)/);
+    // 10.12 — bd391de374 (n°29, app:fix_tranche3_1208) : l'horloge passe par ft3Monat — AUS = monthKey(new Date())
+    // comme hier, AN = le mois de Berlin. Les deux rendent LE MOIS COURANT : c'est ce qui est vérifié ici.
+    expect(b).toMatch(/const monatJetzt\s*=\s*ft3Monat\(ft3\(\)\)/);
+    expect(ft3Monat(false)).toBe(monthKey(new Date()));
+    expect(ft3Monat(true)).toBe(heuteMonat());
     expect(b).toMatch(/monateMitDaten\.includes\(monatJetzt\)\s*\?\s*monateMitDaten\s*:\s*\[\.\.\.monateMitDaten,\s*monatJetzt\]\.sort\(\)/);
   });
 

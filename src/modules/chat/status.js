@@ -5,7 +5,7 @@
 //  = soi seul ; lire = les membres du fil (app_state_lesbar). Ici : la liste,
 //  la clé du fil, la normalisation, l'échéance « heute », l'affichage court.
 // ============================================================
-import { reaktionSchluessel } from "./reaktionen.js"; import { ganzSchnitt } from "./zeichen.js";
+import { reaktionSchluessel } from "./reaktionen.js"; import { ganzSchnitt } from "./zeichen.js"; import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js";
 
 /** La liste fixe — la même que le CHECK du serveur (20261108220150). */
 // 🤒 retiré (t-1b, 20261108220150) : pas de donnée de santé affichée par le statut (Art. 9 DSGVO, remarque C.aud-droits).
@@ -76,5 +76,5 @@ export const statusRepository = Object.freeze({
     const n = statusNormal({ emoji, text });
     return rpc("ma_chat_status_setzen", { p_emoji: n.emoji, p_text: n.text, p_bis: n.emoji || n.text ? bis : null });
   },
-  lesen: (konvId) => rpc("ma_chat_status_lesen", { p_schluessel: statusSchluessel(konvId) }),
+  lesen: (konvId) => vorabRuf("ma_chat_status_lesen", REGEL.MA_KONTO, () => rpc("ma_chat_status_lesen", { p_schluessel: statusSchluessel(konvId) })),
 });

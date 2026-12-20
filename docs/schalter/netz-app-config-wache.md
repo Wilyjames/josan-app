@@ -1,4 +1,4 @@
-# Interrupteur `netz:app_config_wache` — T44.7 APPCONFIG-SANS-SESSION (M6.ASM-41-42, 16.11.2026, ordre M6 fx9r)
+# `netz:app_config_wache` — Interrupteur `netz:app_config_wache` — T44.7 APPCONFIG-SANS-SESSION (M6.ASM-41-42, 16.11.2026, ordre M6 fx9r)
 
 Code : `src/lib/ohneSitzungWache.js` (`APPCONFIG_WACHE_SCHALTER`, `appConfigWacheAn`, `istBewacht`, `ohneSitzungFetch`) ; `src/data/backendFlag.js` (`GEMERKTE_SCHALTER`).
 Banc : `src/__tests__/t44-appconfig/app-config-ohne-sitzung.test.js` (EIN : 401 local sans session, 200 avec session ; AUS : comme avant).

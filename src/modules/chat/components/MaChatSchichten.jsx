@@ -700,14 +700,14 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
           );
         }) : (
           <div className="hint" style={{ marginTop: 12 }}>
-            {art === "direkt"
+            {konv.gefallen ? tt("Nachrichten nicht gelesen.") : art === "direkt"
               ? tt("Noch keine Privatnachrichten — schreib die erste! 👋")
               : art === "abteilung"
                 ? tt("Noch keine Nachricht")
                 : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}
           </div>
         )),
-  [konv.list, michId, name, art, archiviert, nurLesen, rkFest, statusVon, umVon, umWaehlen, umSchliessen, terVon, terZusagen, terAbsagen, bearbeite, entwurf, tt, zieheZurueck, speichereKorrektur]);
+  [konv.list, konv.gefallen, michId, name, art, archiviert, nurLesen, rkFest, statusVon, umVon, umWaehlen, umSchliessen, terVon, terZusagen, terAbsagen, bearbeite, entwurf, tt, zieheZurueck, speichereKorrektur]);
 
   return (
     /* 14.10.2026, ANC3 — LE FIL PORTE LE NOM QUE LE LECTEUR LIT. Les bulles
@@ -817,7 +817,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
           <div className="chat-send-row">
             {/* Photo d'accès, LN, défaut matériel … directement depuis le chantier. */}
             <input ref={dateiRef} type="file" accept="image/*,application/pdf" capture="environment" style={{ display: "none" }}
-              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) { setAnhang(f); anhangRef.current = null; schluesselRef.current = null; } }} />
             {/* 07.11.2026 · T2-a (v13-4) : dans un chat, le ＋ est un trombone « Anhängen » — fichiers seulement, jamais d'Antrag. */}
             <SpracheAufnahme tt={tt} onSenden={spracheSenden} onPhase={setSprachPhase} />
             {!nimmtAuf && <>
@@ -831,7 +831,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
               <button type="button" role="menuitem" className="btn-ghost sm" data-anker="ma-chat.anhaengen.termin" onClick={() => { setAnhMenu(false); setTerminNeu(true); }}>📅 {tt("Termin")}</button>
             </span>}
             <span className="grow" />
-            <button className="btn-prim sendbtn" disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button>
+            <button className="btn-prim sendbtn" aria-label={tt("Senden")} title={tt("Senden")} disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button>
             </>}</div>
         </div>
       )}

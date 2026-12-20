@@ -50,6 +50,8 @@ import {
   ausgleichFenster, ARBZG_MINUTEN, ARBZG_URTEIL, ARBZG_TEXT, ARBZG_AUSNAHME_REFUS,
   ARBZG_AUSSAGE, AUSGLEICH_WAHL,
 } from "../arbzg.js";
+// Les nuits et les jours mesurés sont ceux de Berlin (minuits LOCAUX, changement d'heure). Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const MONTAG = new Date(2026, 7, 17);        // KW 34 · 17.08.2026
 const MO = 0, DI = 1, DO = 3;

@@ -219,8 +219,10 @@ describe("n°487 · le compte arrive jusqu'à la cloche — par ses trois portes
     //  `konto=null` APRÈS `kontoId=null` — l'épingle suit la liste exacte.
     expect(app, "la coquille MA reçoit le compte, null par défaut")
       .toMatch(/onProfilwahl=null,kontoId=null,konto=null\}\)\{/);
+    //  konto-fix 1208 G2 (00452f902d) : le nom est celui de la fiche ACTUELLE de la session (repli session.name) —
+    //  le compte, lui, passe toujours par kontoId.
     expect(app, "le VRAI écran salarié le reçoit (double casquette comprise)")
-      .toMatch(/\{screen==="ma"&&data&&<MA \{\.\.\.shared\} name=\{session\.name\} kontoId=\{\(account&&account\.id\)\|\|null\}/);
+      .toMatch(/\{screen==="ma"&&data&&<MA \{\.\.\.shared\} name=\{\(\(\(data\.stammdaten&&data\.stammdaten\.mitarbeiter\)\|\|\[\]\)\.find\(x=>x&&session\.maId&&x\.id===session\.maId\)\|\|\{\}\)\.name\|\|session\.name\/\*[^*]*\*\/\} kontoId=\{\(account&&account\.id\)\|\|null\}/);
     expect(app, "et la cloche le porte")
       .toMatch(/<NotificationBell who=\{\{art:"ma",id:me\.id,kontoId\}\}/);
     //  La vue empruntée, elle, n'en passe pas — c'est une absence VOULUE.

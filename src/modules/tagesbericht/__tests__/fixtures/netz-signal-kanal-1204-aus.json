@@ -1,0 +1,27 @@
+{
+ "basis": "ecb654f141",
+ "szenen": {
+  "cockpit": {
+   "md5": "c2528d50c2b6d2d121971f7267507c02",
+   "laenge": 27256
+  },
+  "cockpitNichtGelesen": {
+   "md5": "48cba1b2b1809a5d8e9c63ef271d1bdd",
+   "laenge": 20990
+  },
+  "tab": {
+   "md5": "8903589f61c51308b2e561155a13a7c5",
+   "laenge": 27317
+  }
+ },
+ "einsatzleiter": {
+  "cockpit": {
+   "md5": "35359bf01bc7fdce3d5ffb01c1e9a87c",
+   "laenge": 19587
+  },
+  "cockpitNichtGelesen": {
+   "md5": "d1d1217e77ce10fc6a17fbfbb37dc4a9",
+   "laenge": 18968
+  }
+ }
+}

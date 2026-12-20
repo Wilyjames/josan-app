@@ -32,16 +32,16 @@ import { berlinTag, dayDate, isoDay, montagVonWeekTag } from "../../../lib/dates
 import { ALLE_PROFILE } from "../../../lib/roles.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur, istVerweigerung } from "../../notifications/waechterTor.js";
-import { abgleichMeldenAn, kastenSiplaAn, projektierungDarf, projektierungModulAn } from "../schalter.js";
+import { abgleichMeldenAn, kastenSiplaAn, projektierungDarf, projektierungModulAn, prueferPersonAn } from "../schalter.js";   // prueferPersonAn : F3 C19 (30.11)
 import { STAND_WORT, nummernDerSchicht, nummernImPlan, schichtVerbindung, verbindungLaden } from "../verbindung.js";
-import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen } from "../meldungen.js";
+import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen, aktiveKontenAus, pruefPersonGebraucht } from "../meldungen.js"; import { dispoKontenLesen } from "../../dispoteam/kontenLeser.js";   // G2 (C19, réserve 2) : le compte nommé encore actif ?
 import { abgleichGesamt, abgleichKandidaten, besetzungMeldungen } from "../besetzungAbgleich.js";
 import { abgleichStandSetzen } from "../abgleichStand.js";
 import { useAbgleichDossiers } from "../abgleichAbfrage.js";
 import { verbindungText } from "../hinweisTextVerbindung.js";
 import { SPRUNG_ANSICHT, qualisGemerkt, qualisMerken, sprungAbonnieren, sprungAnfordern, sprungNehmen, sprungOhneZiel } from "../sprung.js";
 import { THEMA_WORT, abweichungenAufteilung, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
-import "../projektierung.css";
+import "../projektierung.css"; import { useSinnMelden, projektierungKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 
 const STAND_CHIP = { fehlt: "kf-chip orange", entwurf: "kf-chip grau", zur_pruefung: "kf-chip orange", geprueft: "kf-chip gruen", abgelaufen: "kf-chip orange" };
 const EINE_MINUTE = 60_000;
@@ -64,7 +64,8 @@ async function kontrollieren(id, eingabe) {
   const haus = r && !r.fehler && r.werte ? r.werte : {};
   const w = detailWoche({ ...eingabe, mat: materialAmTag(eingabe.planMaterial, eingabe.datum) });
   if (!w) return { fehler: "datum_unbekannt" };
-  return { kontrolle: schichtKontrolle({ dossier: d.dossier, schicht: w.schicht, weeks: w.weeks, qualis: eingabe.qualis, haus, heute: eingabe.heute }) };
+  return { kontrolle: schichtKontrolle({ dossier: d.dossier, schicht: w.schicht, weeks: w.weeks, qualis: eingabe.qualis, haus, heute: eingabe.heute }),
+    hausFehlt: !r || !!r.fehler || r.frisch === false };   // audit modA 08.12 : les réglages non lus se disent (le calcul garde les valeurs par défaut)
 }
 
 const URTEIL_CHIP = { entspricht: "kf-chip gruen", abweichung: "kf-chip orange", offen: "kf-chip grau" };
@@ -107,7 +108,7 @@ function Kontrolle({ id, version, eingabe }) {
   const q = useQuery({ queryKey: ["projektierung", "kontrolle", schluessel], queryFn: () => kontrollieren(id, eingabe), enabled: Boolean(id), staleTime: EINE_MINUTE });
   if (q.isLoading) return <div className="fns">{tt(kontrolleSatz({ code: "wird_geprueft" }))}</div>;
   if (!q.isSuccess || !q.data || q.data.fehler) return <div className="fns">{tt(kontrolleSatz({ code: (q.data && q.data.fehler) || "dossier_nicht_gelesen" }))}</div>;
-  return <KontrolleBlock kontrolle={q.data.kontrolle} />;
+  return <>{q.data.hausFehlt && <div className="fns" data-anker="projektierung.kontrolle.haus-fehlt"><span className="pj-achtung">{tt("Die Rechenregeln des Hauses konnten nicht gelesen werden.")}</span>{" "}{tt("Geprüft wurde mit den Standardwerten.")}</div>}<KontrolleBlock kontrolle={q.data.kontrolle} /></>;
 }
 
 /** Le jour de la Schicht, à partir de la clé de la Baustelle (`<weekTag>|<bi>`) et de l'index du jour. */
@@ -218,7 +219,7 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
   }, [frisch, kandidaten, gerechnet, weeks, heute, qualis, qa.data]);
   // Le Wochenplan lit ce rendu ; entre deux calculs il garde le précédent (pas de clignotement).
   useEffect(() => { if (abgleich && kastenSiplaAn()) abgleichStandSetzen({ heute, schichten: abgleichGesamt(abgleich.liste).schichten }); }, [abgleich, heute]);
-  useEffect(() => () => abgleichStandSetzen(null), []);
+  useEffect(() => () => abgleichStandSetzen(null), []); useSinnMelden("projektierung_besetzung", (a) => projektierungKonstate(abgleichGesamt(a.liste)), abgleich && abgleich.ganz ? abgleich : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien n'est bâti)
   useEffect(() => {
     // Jamais sur une source vide ou non lue (n°266) : un plan pas encore chargé
     // ou un index lu dans le miroir ressemblerait à « plus rien à signaler ».
@@ -232,7 +233,9 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
     if (!empfaenger.length) return undefined;
     let lebt = true;
     (async () => {
-      const erinnerungen = projektierungMeldungen({ weeks, eintraege: q.data.eintraege, heute, empfaenger });
+      const person = prueferPersonAn(); const aktiveKonten = person && pruefPersonGebraucht(q.data.eintraege) ? aktiveKontenAus(await dispoKontenLesen()) : null;   // G2 (C19, réserve 2) : lu seulement quand un compte est nommé
+      if (!lebt) return;
+      const erinnerungen = projektierungMeldungen({ weeks, eintraege: q.data.eintraege, heute, empfaenger, pruefPerson: person, aktiveKonten });   // F3 C19 : « pruefung » au compte nommé (clé AUS = les profils)
       const besetzung = melden && abgleich.liste.length ? besetzungMeldungen({ abgleiche: abgleich.liste, empfaenger, heute }) : { meldungen: [], soll: [] };
       if (!lebt) return;
       const meldungen = [...erinnerungen.meldungen, ...besetzung.meldungen];

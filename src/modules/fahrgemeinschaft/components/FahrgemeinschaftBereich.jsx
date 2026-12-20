@@ -10,10 +10,10 @@
 //  Géré à deux mains (Einsatzplanung + Fuhrpark) ; le Mitarbeiter voit SA
 //  Fahrgemeinschaft dans son app (§12), jamais les adresses privées.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { fgZahlReiter } from "../fgZahlReiter.js"; /* G4 (T42) : forme (b) dans son module (react-refresh) */   /* G4 (T42), forme (b) décidée par M4 : { [bereichId]: [ { seg, n }, … ] } — la pastille montre la somme des n, le clic ouvre le premier seg qui a n > 0 ; passé à la porte seulement sous ui:bereich_pastille_ziel AN */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { FG_BEREICHE, FG_REITER_LABEL } from "../fgBereiche.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { fgZahlReiter } from "../fgZahlReiter.js"; /* G4 (T42) : forme (b) dans son module (react-refresh) */   /* G4 (T42), forme (b) décidée par M4 : { [bereichId]: [ { seg, n }, … ] } — la pastille montre la somme des n, le clic ouvre le premier seg qui a n > 0 ; passé à la porte seulement sous ui:bereich_pastille_ziel AN */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { FG_BEREICHE, FG_REITER_LABEL } from "../fgBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1058-b · ui:entete_alle_1123
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, fahrgemeinschaftKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import FahrgemeinschaftZwillingPanel from "../../zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx";   /* Z1 F5b (13.12) : Gruppe neu bei Absage oder Planänderung, km-Kompromiss, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { fahrgemeinschaftRepository, FAHRG_QK, fgVorschlagRepository,
   fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../repository.js";
 import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
@@ -26,13 +26,14 @@ import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, berlinTag, heuteIso as heute } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
 import FgVorschlaege from "./FgVorschlaege.jsx";
+import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx";
 import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre, tagDe, FG_WER_FEHLT } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
-import { frage } from "../../../lib/frage.js";
-import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { frage } from "../../../lib/frage.js"; import ImVorschlag from "../../zwillingRegler/q3/ImVorschlag.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // T28 (12.11) : la panne n'est pas « rien »
 // 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
 import { darfSchreiben } from "../../../lib/roles.js"; import { baustellenPersonal, baustellenAuswahl } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal fährt nicht zur Baustelle
 
@@ -118,7 +119,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   const vorschlaege = useMemo(() => qV.data || [], [qV.data]);
   const fahrgemeinschaften = useMemo(() => qF.data || [], [qF.data]);
   const regeln = qR.data || FG_REGELN_STANDARD;
-  const probleme = useMemo(() => qP.data || [], [qP.data]);
+  const probleme = useMemo(() => qP.data || [], [qP.data]); useSinnMelden("fahrgemeinschaft_probleme", fahrgemeinschaftKonstate, qP.isSuccess && Array.isArray(qP.data) ? { probleme: qP.data, fahrgemeinschaften } : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part)
   const unterkuenfte = useMemo(() => qU.data || [], [qU.data]);
 
   const fahrten = useMemo(() => alle.filter((f) => f.datum === datum), [alle, datum]);
@@ -279,13 +280,13 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
     } catch (e) { toast && toast(e.message, "err"); }
   });
 
-  const offeneProbleme = probleme.filter((p) => p.status === "offen").length; const tagVorschlaege = vorschlaege.filter((v) => v.datum === datum).length; const fgGeladen = q.isSuccess && qV.isSuccess && qP.isSuccess; const fgGruppe = bereichVonSeg(FG_BEREICHE, seg, "planen");   // 03.11 · Ressort Fahrgemeinschaften : Kopf + Bereiche, nur schon gerechnete Zahlen
+  const offeneProbleme = probleme.filter((p) => p.status === "offen").length; const tagVorschlaege = vorschlaege.filter((v) => v.datum === datum).length; const fgGeladen = q.isSuccess && qV.isSuccess && qP.isSuccess; const fgGruppe = bereichVonSeg(FG_BEREICHE, seg, "planen"); const fgModell = enteteVueAn("fahrgemeinschaft"); const fgZiel = (() => { try { return schalterAn("ui:bereich_pastille_ziel"); } catch { return false; } })(); useModulBandMelden("fahrgemeinschaft", fgModell ? { bereiche: FG_BEREICHE, aktiv: fgGruppe, onWahl: (x) => setSeg(x), zahlReiter: fgZiel ? fgZahlReiter(tagVorschlaege, offeneProbleme) : null } : null);   // n°1058-b : sous AN, les Bereiche passent dans la bande du Ressort (modèle n°1055)   // 03.11 · Ressort Fahrgemeinschaften : Kopf + Bereiche, nur schon gerechnete Zahlen
 
   return (
     /* 05.09.2026, ronde PREMIUM — `fg-bereich` est la POIGNEE du territoire :
        `.uk-karte` et `.uk-akt` vivent aussi chez Lohn, Projekte et Statistik.
        Aucune classe existante ne bouge, aucune sonde ne perd sa prise. */
-    <div data-anker="fahrgemeinschaft" className="kf-lt fg-bereich rf-log rf-log-fg" data-fg-zentrale="ja" data-fg-gruppe={fgGruppe}><ModulKopf anker="fg" ueber={tt("Ressort")} titel="Fahrgemeinschaften" satz={fgGeladen ? [`${tagVorschlaege} ${tt(tagVorschlaege === 1 ? "Vorschlag" : "Vorschläge")}`, `${fahrten.length} ${tt(fahrten.length === 1 ? "Fahrt" : "Fahrten")}`, `${offeneProbleme} ${tt(offeneProbleme === 1 ? "offenes Problem" : "offene Probleme")}`].join(" · ") : tt("Wird geladen …")} kennzahl={fgGeladen ? { wert: tagVorschlaege, label: "Vorschläge" } : null} aktionen={[fgGeladen && tagVorschlaege > 0 && seg !== "vorschlaege" ? { text: `${tt("Vorschläge prüfen")} →`, onClick: () => setSeg("vorschlaege"), anker: "fg.kopf-vorschlaege" } : null, offeneProbleme > 0 ? { text: tt("Probleme"), art: "ghost", onClick: () => setSeg("probleme"), anker: "fg.kopf-probleme" } : { text: tt("Fahrten"), art: "ghost", onClick: () => setSeg("fahrten"), anker: "fg.kopf-fahrten" }]} /><ModulBereiche anker="fg" bereiche={FG_BEREICHE} aktiv={fgGruppe} zahlen={{ planen: tagVorschlaege, probleme: offeneProbleme }} {...((() => { try { return schalterAn("ui:bereich_pastille_ziel"); } catch { return false; } })() ? { zahlReiter: fgZahlReiter(tagVorschlaege, offeneProbleme) } : {})} onWahl={(x) => setSeg(x)} reiterLabel={FG_REITER_LABEL} />
+    <div data-anker="fahrgemeinschaft" className="kf-lt fg-bereich rf-log rf-log-fg" data-fg-zentrale="ja" data-fg-gruppe={fgGruppe}><FahrgemeinschaftZwillingPanel weeks={weeks} fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege} setSeg={setSeg} />{fgModell ? null : <><ModulKopf anker="fg" ueber={tt("Ressort")} titel="Fahrgemeinschaften" satz={fgGeladen ? [`${tagVorschlaege} ${tt(tagVorschlaege === 1 ? "Vorschlag" : "Vorschläge")}`, `${fahrten.length} ${tt(fahrten.length === 1 ? "Fahrt" : "Fahrten")}`, `${offeneProbleme} ${tt(offeneProbleme === 1 ? "offenes Problem" : "offene Probleme")}`].join(" · ") : tt("Wird geladen …")} kennzahl={fgGeladen ? { wert: tagVorschlaege, label: "Vorschläge" } : null} aktionen={[fgGeladen && tagVorschlaege > 0 && seg !== "vorschlaege" ? { text: `${tt("Vorschläge prüfen")} →`, onClick: () => setSeg("vorschlaege"), anker: "fg.kopf-vorschlaege" } : null, offeneProbleme > 0 ? { text: tt("Probleme"), art: "ghost", onClick: () => setSeg("probleme"), anker: "fg.kopf-probleme" } : { text: tt("Fahrten"), art: "ghost", onClick: () => setSeg("fahrten"), anker: "fg.kopf-fahrten" }]} /><ModulBereiche anker="fg" bereiche={FG_BEREICHE} aktiv={fgGruppe} zahlen={{ planen: tagVorschlaege, probleme: offeneProbleme }} {...((() => { try { return schalterAn("ui:bereich_pastille_ziel"); } catch { return false; } })() ? { zahlReiter: fgZahlReiter(tagVorschlaege, offeneProbleme) } : {})} onWahl={(x) => setSeg(x)} reiterLabel={FG_REITER_LABEL} /><ImVorschlag modul="fahrgemeinschaft" /></>}
       <div className="seg2 wide no-print" data-reiter="fg">
         <button className={seg === "vorschlaege" ? "on" : ""} data-gruppe="planen" data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}><LinienIcon name="ziel" size={16} />{tt("Vorschläge")}</button>
         <button className={seg === "fahrten" ? "on" : ""} data-gruppe="fahrten" data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}><LinienIcon name="auto" size={16} />{tt("Fahrten")}</button>
@@ -310,6 +311,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           <DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
       </div>
 
+      {seg === "vorschlaege" && <FgEcht r={fgEchtLesen({ profil: drole })} />}
       {seg === "vorschlaege" &&
         <FgVorschlaege datum={datum} weeks={weeks} mitarbeiter={mitarbeiter}
           unterkuenfte={unterkuenfte} fuehrerscheine={fpk.fuehrerscheine || {}}
@@ -523,7 +525,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                     <button className="btn-ghost sm" onClick={() => setBearbeiten(null)}>{tt("Abbrechen")}</button>
                     <button className="btn-prim fp-einst-btn"
                       onClick={() => einmal("speichern:" + f.id, () => fahrtSpeichern(f))}>{tt("Speichern")}</button>
-                  </div>
+                  </div><ImpaktVorschau geste="fahrt_aendern" daten={{ fahrt: f, neu: bearbeiten }} />
                 </div>}
             </div>))}
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}

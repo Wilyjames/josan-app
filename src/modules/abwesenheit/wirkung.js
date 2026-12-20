@@ -29,12 +29,28 @@ import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../
 import { tt, ttFor } from "../../i18n.js"; import { ansichtenVon } from "../../lib/roles.js"; import { urlaubKontoZiel } from "./urlaubGenehmigung.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung,
   krankMitAU } from "./logic.js";
+import { urlaubFeiertageEinstellungenAn, urlaubFeiertageStand, URLAUB_FEIERTAGE_UNGELESEN_TEXT, hausFeiertageLesen, hausFeiertageErsatz } from "./urlaubFeiertageQuelle.js";   // 28.11 (lohn:urlaub_feiertage_einstellungen_1128, AUS) : réglages non lus → le DIRE
 
 const stumm = () => {};
 const tag = (x) => String(x || "").slice(0, 10);
 const tagDe = (x) => (tag(x) ? berlinDatum(tag(x)) : "?");   // AUD-D05-G2-001
 
 /** Le Mitarbeiter d'un Antrag : par `maId` d'abord, par le nom sinon. */
+
+/** N4 (13.12, app-A MOYEN) — UNE CLOCHE TOMBÉE SE DIT. Les cloches Urlaub/Krank finissaient en
+ *  `.catch(() => {})` : l'Einsatzleitung, la Verwaltung ou le Lohn n'étaient pas prévenus, et qui avait
+ *  décidé n'en savait rien. Même construction que durchfuehrung/krankZurueck.js : le booléen « gesendet »,
+ *  et un avertissement à l'écran (`sage`) quand l'envoi est tombé. Rend les deux rappels de `.then`. */
+export const GLOCKE_WEM = { verwaltung: "die Verwaltung", lohn: "das Lohnbüro", einsatzleiter: "die Einsatzleitung" };
+export function glockeNichtGesendetText(wem) { return `⚠ ${tt("Benachrichtigung an")} ${tt(wem)} ${tt("nicht gesendet — bitte direkt Bescheid geben")}`; }
+export function glockeGesendet(sage, wem, id) {
+  return [() => true, (e) => {
+    console.warn("[abwesenheit] Glocke nicht gesendet", id, e);
+    try { (sage || stumm)(glockeNichtGesendetText(wem), "warn"); } catch { /* l'avertissement ne fait jamais tomber la décision */ }
+    return false;
+  }];
+}
+
 export function maVonAntrag(a, sd) {
   if (!a) return null;
   const liste = (sd && sd.mitarbeiter) || [];
@@ -47,7 +63,7 @@ export function feiertageZeitraum(sd, von, bis) {
   const v = tag(von), b = tag(bis || von);
   const j0 = +v.slice(0, 4), j1 = +b.slice(0, 4);
   if (!j0 || !j1 || j1 < j0) return [];
-  const eigene = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const eigene = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || hausFeiertageErsatz(sd) || [];   // 28.11 (lohn:urlaub_feiertage_einstellungen_1128, AUS = null) : sans state:lohnsaetze, la liste des réglages lue par urlaub_hausfeiertage_lesen
   const out = new Set();
   for (let j = j0; j <= j1 && j - j0 < 5; j++)
     for (const f of feiertageFuerJahr(eigene, j, sd)) {
@@ -67,6 +83,7 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
   const m = maVonAntrag(a, sd);
   if (!m) { sage(tt("Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht"), "err"); return { ok: false }; }
   const bis = a.bis || a.von;
+  const ersatz = urlaubFeiertageEinstellungenAn() && urlaubFeiertageStand(sd) === "ungelesen" ? await hausFeiertageLesen() : undefined;   // 28.11 (AUS : pas d appel) : qui accorde sans state:lohnsaetze lit la liste des réglages AVANT de décompter
   let r;
   try {
     // 27.10.2026 : la nature part avec la demande (« Unbezahlt frei » ne se
@@ -96,10 +113,12 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
       prioritaet: "wichtig", id: "einsatz-freigabe:" + a.id,
       titel: tt("Urlaub genehmigt — Einsatz freigeben?"),
       text: `${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${tagDe(a.von)} – ${tagDe(bis)}).`,
-      ziel: { view: "abwesenheiten" } }).catch(() => {});
+      ziel: { view: "abwesenheiten" } }).then(...glockeGesendet(sage, "die Einsatzleitung", "einsatz-freigabe:" + a.id));
     sage(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`, "warn");
   }
-  return { ok: true, tage: r.tage, schonGedeckt: !!r.schonGedeckt, schichten: betroffen.length };
+  const ungelesen = urlaubFeiertageEinstellungenAn() && urlaubFeiertageStand(sd) === "ungelesen" && ersatz === null && !r.schonGebucht && !r.nichtAngerechnet;   // 28.11 (AUS = rien) : la lecture des réglages a ÉCHOUÉ, le décompte a pris le calendrier codé — on le dit
+  if (ungelesen) sage(`⚠ ${tt(URLAUB_FEIERTAGE_UNGELESEN_TEXT)}`, "warn");
+  return { ok: true, tage: r.tage, schonGedeckt: !!r.schonGedeckt, schichten: betroffen.length, ...(ungelesen ? { feiertageUngelesen: true } : {}) };
 }
 
 /** n°111 — un Krank confirmé PAR-DESSUS un congé accordé : Verwaltung et
@@ -120,7 +139,7 @@ export function krankImUrlaubWirkung(a, { antraege = [], sage = stumm } = {}) {
     notificationsRepository.sende({ an: "dispo:" + rolle, typ: "krank_im_urlaub",
       prioritaet: "wichtig", id: `krank-im-urlaub:${rolle}:${a.id}${au ? ":au" : ""}`,
       titel: tt("Krank im genehmigten Urlaub — Urlaubskonto prüfen"),
-      text: txt, ...(urlaubKontoZiel(ansichtenVon(rolle)) ? { ziel: urlaubKontoZiel(ansichtenVon(rolle)) } : {}) }).catch(() => {});   // 18-H3 (W1-e) : die Glocke zeigt je Rolle auf einen Schirm, den die Rolle öffnen kann — sonst auf keinen (Zug r363.4s : seit QCM B7, `60220d982`, hat auch Lohn „Urlaub“ im Menü ; die Wahl trifft `urlaubKontoZiel`, nicht eine feste Liste)
+      text: txt, ...(urlaubKontoZiel(ansichtenVon(rolle)) ? { ziel: urlaubKontoZiel(ansichtenVon(rolle)) } : {}) }).then(...glockeGesendet(sage, GLOCKE_WEM[rolle] || rolle, "krank-im-urlaub:" + rolle));   // 18-H3 (W1-e) : die Glocke zeigt je Rolle auf einen Schirm, den die Rolle öffnen kann — sonst auf keinen (Zug r363.4s : seit QCM B7, `60220d982`, hat auch Lohn „Urlaub“ im Menü ; die Wahl trifft `urlaubKontoZiel`, nicht eine feste Liste)
   sage(`⚠ ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen")}`, "warn");
   return { tage, au };
 }
@@ -138,7 +157,7 @@ export function krankGeplantWirkung(a, { data = null, sage = stumm } = {}) {
   notificationsRepository.sende({ an: "dispo:einsatzleiter", typ: "antrag_neu", prioritaet: "kritisch",
     id: "antrag:" + a.id, titel: "Neu: Krankmeldung",
     text: `${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${tagDe(a.von)} – ${tagDe(bis)}).`,
-    ziel: { view: "antr" } }).catch(() => {});
+    ziel: { view: "antr" } }).then(...glockeGesendet(sage, "die Einsatzleitung", "antrag:" + a.id));
   sage(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) betroffen")}`, "warn");
   return { schichten: betroffen.length };
 }
@@ -156,7 +175,7 @@ export function krankZurueckWirkung(a, { data = null, sage = stumm } = {}) {
   notificationsRepository.sende({ an: "dispo:einsatzleiter", typ: "antrag_neu", prioritaet: "wichtig",
     id: "antrag:" + a.id, titel: tt("Krankmeldung zurückgenommen — wieder verfügbar"),
     text: `${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${tagDe(a.von)} – ${tagDe(bis)}).`,
-    ziel: { view: "antr" } }).catch(() => {});
+    ziel: { view: "antr" } }).then(...glockeGesendet(sage, "die Einsatzleitung", "antrag:" + a.id));
   sage(`${betroffen.length} ${tt("geplante Schicht(en) betroffen")}`, "warn");
   return { schichten: betroffen.length };
 }
@@ -281,6 +300,10 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
     out.storno = await urlaubStornoWirkung(a, { data, akteur, grund, korrektur });
     if (!out.storno.ok) sage(out.storno.fehler
       ? "Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert" : out.storno.satz, "err");
+  }
+  if (a.typ === "nachmeldung" || a.typ === "reklamation") {   // M3 L2 vague 2 (C09) : la tâche de la suite, sous zeit:meldung_folge_1130 (AUS : null, rien n'est posé)
+    const { zeitMeldungFolgeNachEntscheid } = await import("../zeitMeldung/folge.js");
+    out.zeitMeldungFolge = await zeitMeldungFolgeNachEntscheid({ vorher, nachher, glocke: notificationsRepository });
   }
   if (nachricht && typeof setMsgs === "function") {
     const msg = maNachricht(a, nachher ? nachher.status : "storniert",

@@ -1,0 +1,1225 @@
+{
+ "agent": "T-A",
+ "vague": 2,
+ "date": "2026-12-16",
+ "methode": "Lecture intégrale ligne 1 → fin par tranches (cat -n), constat par tranche ; paie exclue (lohn*, lohnsaetze, src/lib/lohn*, src/modules/lohn/**, AbwesenheitenView.jsx) : non ouverte.",
+ "exclus_paie": [
+  "src/lib/lohn*",
+  "src/modules/lohn/**",
+  "lohnsaetze*",
+  "AbwesenheitenView.jsx",
+  "src/lib/woche.js (mène à la paie, non lu, non importé)"
+ ],
+ "fichiers": {
+  "src/modules/v2/ausfuehrung/tore.js": {
+   "lignes": 121,
+   "tranches": [
+    [
+     1,
+     17,
+     "En-tête : ordre de vérification 14.6 en 6 points ; justifie la réécriture de la règle des clés (autopilot.js importe supabase dynamiquement l.44 → chaîne paie) ; inventaire ressources importé (pur)."
+    ],
+    [
+     18,
+     45,
+     "Import inventarVon/automatisierbar ; constantes V2_SCHALTER, copie AUTOPILOT_SCHALTER/DOMAENEN/REGEL, EINSPRUCH_MINUTEN=1440, MAX_GESTEN_PRO_LAUF=25 ; RES_MODULE ; WEITERE_GESTEN (tausch mensch, dokument/sicherheit verw stufe, lexoffice mensch, aufgabe mensch). CONSTAT : les renvois de ligne l.37 (dokumentAnfordernAuto.js:97-99) et l.41 (geldAutopilot1214.js:185) dépassent la longueur des fichiers (76 et 70 lignes) → corrigés après relecture des sources."
+    ],
+    [
+     46,
+     62,
+     "txt, regex PAIE (lohn/paie/gehalt/lohnsaetze en mot) ; autopilotLage : maîtresse ET domaine (netz = maîtresse seule), domaine hors liste → faux, niveau entier 1..5 sinon null ; darf(d, noetig=4)."
+    ],
+    [
+     63,
+     75,
+     "gesteBeschreiben : entrée d'inventaire → regel paie/mensch/netz/server/einspruch(auto_24h)/stufe, domaine res si module de RES_MODULE ; sinon WEITERE_GESTEN ; sinon unbekannt (geste inventé refusé)."
+    ],
+    [
+     76,
+     98,
+     "torPruefen étape 1 : paie → verboten ; lexoffice → mensch ; geld → mensch ; extern → mensch ; inconnu → verboten ; mensch/nurMensch → mensch ; netz → netz ; server → server. Les protections précèdent les clés : aucun niveau ne les lève."
+    ],
+    [
+     99,
+     121,
+     "Étapes 2-5 : droit non true → vorschlag ; version changée → vorschlag ; clé V2 non an → aus ; domaine éteint → vorschlag ; niveau null/≤2 → vorschlag ; niveau 3 exige Ja de la même version ; kritisch (kunde, unumkehrbar, auto_24h) → ankuendigen / Nein → mensch / avant +1440 min → warten_einspruch (bis) ; sinon allein."
+    ]
+   ]
+  },
+  "src/modules/v2/ausfuehrung/vorpruefung.js": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     18,
+     "En-tête 14.3/16.8 (gueltig, ungueltig, konflikt, nicht_gelesen ; libellé garde l'accord) ; import mandatPruefen ; WESENTLICH = preis, datum, person, rueckfall, verfuegbarkeit, recht, menge."
+    ],
+    [
+     19,
+     39,
+     "abhaengige : fermeture transitive des dépendants par point fixe (terminaison garantie, ensemble croissant borné) ; JSDoc de relesen (quellen, versionen, aenderungen, belegt, neuerBetrag)."
+    ],
+    [
+     40,
+     60,
+     "vorAnwendung : ops non finales ; sources non lues ; versionWechsel contre ausgang.versionen ; bezeichnung → hinweis seul ; art inconnue → hinweis puis traitée comme substantielle ; preis : mandatPruefen, im_rahmen garde, sinon invalide l'op ciblée (ou toutes si aucune cible) et ses dépendantes ; autres arts invalident cible + dépendantes."
+    ],
+    [
+     61,
+     73,
+     "Conflit si belegt[ziel] tenu par un autre dossier → invalide aussi ; sperre si source non lue → gueltig vide ; rend gueltig, ungueltig, konflikt, versionWechsel, hinweise, neueFreigabe, sperre, behalten (confirmées jamais défaites)."
+    ]
+   ]
+  },
+  "src/modules/v2/ausfuehrung/ausfuehren.js": {
+   "lignes": 92,
+   "tranches": [
+    [
+     1,
+     23,
+     "En-tête : même forme que autopilotRessourcen/ausfuehren.js (main injectée, clé = op.schluessel, erreur isolée, plafond) ; règle « avant de répéter » via nachsehen (da/nicht_da/unbekannt) ; codes porte ok/belegt/abgelehnt/hinfaellig ; exception = ohne_antwort. Imports entscheidung + tore, aucun réseau."
+    ],
+    [
+     24,
+     42,
+     "JSDoc deps ; max borné [0, 25] ; protokoll {op, schluessel, stand, grund} ; v2An lu dans la carte."
+    ],
+    [
+     43,
+     57,
+     "Phase ① même clé AUS : pour chaque op erst_pruefen, nachsehen ; da → antwortEmpfangen bestaetigt (antwortId #nachgesehen, aucun envoi) ; nicht_da → marqué renvoyable ; exception/autre → unklar. Puis clé AUS → lauf aus ; sans pruefung ou sperre → gesperrt."
+    ],
+    [
+     58,
+     75,
+     "Phase ② dans l'ordre du dossier : saute finales ; erst_pruefen seulement si nicht_da ; wartet ; neu_freigeben si invalidée ; nicht_geprueft si absente de gueltig ; torPruefen doit rendre allein ; sans main → ohne_hand ; plafond → naechster_lauf ; marque gesendet (versuche+1) avant l'appel."
+    ],
+    [
+     76,
+     85,
+     "Appel main {schluessel, geste, modul, ziel, entscheidung} ; exception → ohne_antwort (jamais échec affirmé) ; ok → bestaetigt ; belegt → abgelehnt KONFLIKT ; hinfaellig → storniert ; autre → abgelehnt. Rend lauf an + ausfuehrungsStand."
+    ],
+    [
+     86,
+     92,
+     "menschAntwort : réponse humaine bestaetigt/abgelehnt pour une op mensch/extern, antwortId déterministe par personne et statut (idempotente) ; autre statut refusé sans effet."
+    ]
+   ]
+  },
+  "src/modules/v2/ausfuehrung/wiederaufnahme.js": {
+   "lignes": 74,
+   "tranches": [
+    [
+     1,
+     24,
+     "En-tête 14.4 (garder la voiture, suspendre le dépendant, alternative ou renoncement = annulation documentée) ; ALTERNATIVE par module, unterkunft = Suchlinks/Suchfiche, « Josan bucht nie selbst »."
+    ],
+    [
+     25,
+     32,
+     "wasRueckgaengig : non confirmée → nichts ; unumkehrbar → korrektur_noetig ; vorbereitend/umkehrbar → wieder_frei, coût « nicht gemessen »."
+    ],
+    [
+     33,
+     55,
+     "teilStand : à partir de ausfuehrungsStand ; une alternative par échec (ohne_antwort → « erst beim Modul nachsehen, nicht erneut senden ») ; proposition verzicht avec stornos (réversibles) et bleibt (irréversibles)."
+    ],
+    [
+     56,
+     74,
+     "alternativePlanen : nouvelle op « alternative:<schritt> » extern (donc mensch), jamais renvoi de la même ; verzichten : stornoPlanen pour chaque confirmée réversible, irréversibles dans bleibt."
+    ]
+   ]
+  },
+  "src/modules/v2/ausfuehrung/wirkung.js": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     20,
+     "En-tête 14.7/12.3 : demandé, attesté, réponse, résultat ; clic sans exécution = aucun gain ; NIVEAUX et NIVEAU_TEXT allemands."
+    ],
+    [
+     21,
+     34,
+     "aktionUndErgebnis : aucune réponse gesendet/bestaetigt → keine_ausfuehrung ; non confirmée → angefragt ; sans relecture → attestiert ; ergebnis ≠ true → antwort ; sinon ergebnis_geprueft avec gain (seul niveau avec gain)."
+    ],
+    [
+     35,
+     54,
+     "verfolgung : par dossier distinct garde le meilleur niveau ; versuche = nombre de gesendet (tentatives hors dossiers) ; geschlossenMitBeleg seulement au rang 4 avec geschlossen."
+    ],
+    [
+     55,
+     63,
+     "tauschStand : offen / eingetragen (seule clôture) / neu_pruefen si la version du plan a changé / akzeptiert_einzutragen."
+    ],
+    [
+     64,
+     77,
+     "fgStand : FG_BASIS team, fahrer, fahrzeug, zeiten, plaetze ; sans analyse → nicht gestartet ; base changée → neu_berechnen (liste) ; gefahren exige bestaetigt ; proposition jamais confirmée d'elle-même ; déclencheur et instant rendus."
+    ]
+   ]
+  },
+  "src/modules/v2/ausfuehrung/index.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Barrel : SCHALTER concept:v2_ausfuehrung_1216 et ré-exports des cinq moteurs ; rappelle qu'aucun écran ne l'importe (clé AUS = app identique)."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/entscheidung.js": {
+   "lignes": 227,
+   "tranches": [
+    [
+     1,
+     19,
+     "En-tête L6/L7 (14.1-14.4, 16.3, 17.1) ; clé d'opération au format planer.sicher ; garde-fous paie/geld/Lexoffice/extern ; imports fnv64 et sicher (planer → inventar, purs) ; txt, frei = Object.freeze."
+    ],
+    [
+     20,
+     49,
+     "PHASEN (16), PHASE_TEXT allemands, UEBERGAENGE : finales abgelehnt/abgelaufen/abgeschlossen/verworfen sans sortie ; aenderung_erkannt → nouvelle décision (vorgeschlagen) ou verworfen ; teilweise peut repartir."
+    ],
+    [
+     50,
+     62,
+     "Identifiants stables : entscheidungsId exige objekt, verantwortlich, stichtag entier (TypeError sinon) ; variantenId ; operationsSchluessel v2:<ent>:<schritt> via sicher ; operationsId op-<fnv64>."
+    ],
+    [
+     63,
+     98,
+     "dossierOeffnen : phase uebung, kopie, mandat gelé, sources normalisées gelesen/nicht gelesen, fehlendeLesung triée, verlauf initial ; uebergang : refus sans exception (phase inconnue, transition non admise, in_ausfuehrung avec source non lue, autorisiert sans wahl)."
+    ],
+    [
+     99,
+     126,
+     "varianteHinzufuegen remplace par id, coût null → « nicht gemessen », uebung → variante ; waehlen fixe auteur, délai, plafond (sinon celui du mandat) puis vorgeschlagen ; mandatPruefen : montant non fini → zu_bestaetigen « Betrag nicht gemessen », sans plafond → zu_bestaetigen, dépassement → neue_freigabe avec l'écart en €."
+    ],
+    [
+     127,
+     156,
+     "OP_ARTEN, OP_STATUS, regex NIE (paie) et NUR_MENSCH (geld/lexoffice), RANG ; operationPlanen : refuse paie, art inconnue ; nurMensch si geld/lexoffice/extern, art forcée zustimmungspflichtig sauf unumkehrbar ; même schritt deux fois = aucun double ; tri par rang puis schritt."
+    ],
+    [
+     157,
+     173,
+     "antwortEmpfangen : idempotent (même antwortId ou même statut final déjà reçu → neu false) ; état final figé sauf storniert ; versuche +1 sur gesendet ; historique antworten conservé."
+    ],
+    [
+     174,
+     205,
+     "naechsterSchritt : finale → nichts ; gesendet/ohne_antwort → erst_pruefen (jamais second envoi aveugle) ; dépendance non confirmée → warten ; nurMensch → mensch. ausfuehrungsStand : propagation de suspension par point fixe, erfolgreich/gescheitert/ausgesetzt/offen, phase teilweise/wiederaufnehmen/in_ausfuehrung/ausgefuehrt."
+    ],
+    [
+     206,
+     227,
+     "stornoPlanen : refus si unumkehrbar ; nouvelle op storno:<schritt> zustimmungspflichtig dépendante de l'originale, coût « nicht gemessen », bleibt ; pruefungSetzen et folgeSetzen gèlent vérification et suite, valeurs absentes → « nicht gemessen »."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/beziehung.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     22,
+     "En-tête relation datée (5.3, 16.3) : forme, segment [von,bis) avec fin ouverte, bindung, pruefung, id stable bz-<fnv64> ; imports istSegment/ueberlappt et fnv64 ; constantes BINDUNGEN, PRUEFUNGEN, OFFEN_ENDE."
+    ],
+    [
+     23,
+     49,
+     "knoten <art>:<id> (vide si manque), knotenVon ; istRelSegment accepte bis null ; giltIn : fin ouverte prolongée jusqu'à la fenêtre ; giltAm par instant ; beziehungsId sur von|nach|typ|segment.von|quelle (pas la version : relecture = même id)."
+    ],
+    [
+     50,
+     67,
+     "pruefeBeziehung : liste d'erreurs allemandes (von/nach manquants ou identiques, typ, bindung, groupe d'alternatives, segment, quelle, pruefung, gelesenAm entier), aucune correction."
+    ],
+    [
+     68,
+     84,
+     "beziehung : défauts prudents (pflicht, unbekannt, fachbereich), normalisation texte, bis undefined → null, TypeError si invalide, objet gelé avec id."
+    ],
+    [
+     85,
+     101,
+     "neuesteJeId : une relation par id, version la plus récente (comparaison numérique de), puis gelesenAm ; les remplacées vont dans ersetzt, jamais effacées."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/graph.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     14,
+     "En-tête : index aller et retour construits une fois sur les mêmes relations, propagation sans boucle, filtre temporel, recette L1 ; import beziehung ; PFADE_MAX = 20."
+    ],
+    [
+     15,
+     41,
+     "graphBauen : déduplique par neuesteJeId, tri stable par id, Maps kanten/aus/ein ; nachbarKanten filtre par sens, fenêtre (giltIn) et filtre appelant."
+    ],
+    [
+     42,
+     69,
+     "abhaengigkeiten : BFS par couches, un nœud vu à une profondeur moindre n'est pas repris (pas de boucle), chemins les plus courts plafonnés à 20, kanten utilisées triées, erreicht trié par profondeur puis nom."
+    ],
+    [
+     70,
+     94,
+     "hinUndZurueck : aller jusqu'aux ressources terminales (fahrzeug, bett, artikel, buero), retour de chaque ressource vers le poste ; compare les ensembles d'ids → gleich, nurHin, nurRueck."
+    ],
+    [
+     95,
+     101,
+     "wasHaengtAb : parcours inverse depuis une ressource, garde les nœuds de l'art cible (posten) avec leurs chemins (5.2)."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/identitaet.js": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     17,
+     "En-tête 5.4/R11 : identifiants natifs réutilisés depuis objektSchluessel1213 (pur), copie = identité distincte, homonyme jamais fusionné ; txt, norm (minuscules, espaces)."
+    ],
+    [
+     18,
+     37,
+     "schichtIdentitaet : sid sinon chaîne semaine|bloc|jour, null si rien ; fahrzeug/projektIdentitaet ; kopieVon : id dérivé stable ~<8 hex>, lève si la copie reprend l'id original."
+    ],
+    [
+     38,
+     64,
+     "zuordnen : id natif unique → eindeutig, en double → nicht_zugeordnet ; nom seul unique → vorschlag zu_bestaetigen (texte « du ») ; plusieurs homonymes → nicht_zugeordnet avec pièce manquante et responsable ; sinon unbekannt."
+    ],
+    [
+     65,
+     76,
+     "mengenZuordnen : additionne seulement les eindeutig par nœud ; tout le reste (vorschlag compris) va dans nichtZugeordnet avec quantité et cas."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/segmente.js": {
+   "lignes": 140,
+   "tranches": [
+    [
+     1,
+     21,
+     "En-tête 6.3/6.7 : pourquoi un calcul au poste et à la minute (l'existant dédoublonne par Schicht et par cause) ; unités poste/signal ; direct vs étendu ; offen jamais ajouté ; gain par rejeu ; imports kern/zeit."
+    ],
+    [
+     22,
+     46,
+     "istTeilbar, teamVon (équipe seulement si indivisible) ; signaleEinmal (un signal par id, segment valide) ; stuecke : découpe aux bornes, chaque morceau porte causes et signaux actifs, morceaux sans cause omis."
+    ],
+    [
+     47,
+     104,
+     "zielPosten par postenId ou team ; exposition : exclusions ohneUrsachen/ohneSignale, signaux sans poste → offen (estimé à part), direct = union, jeUrsache/jeDienst = union par clé, extension d'équipe indivisible bornée au segment du poste, nurErweitert, sommes en minutes uniques."
+    ],
+    [
+     105,
+     129,
+     "bereitMinuten : fractionnable → durée moins exposé ; seul indivisible → tout ou rien ; équipe → somme seulement si aucun poste exposé ; gewinn = rejeu sans les causes levées, vorher/nachher/gewinn."
+    ],
+    [
+     130,
+     140,
+     "expositionZusammenfassung : gain par cause seule, gain toutes levées, meilleur gain ; texte allemand en « Std. » via stundenText, singulier/pluriel, « beide » pour deux causes."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/vorfall.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     28,
+     "En-tête 12.2/R22 : un dossier par vorfallId, association par cause ET objet, texte seul jamais ; un geste par résultat attendu ; imports fnv64 et exposition ; textAehnlich (Jaccard des mots > 3 lettres, seuil 0.5) ; vorfallDossierId."
+    ],
+    [
+     29,
+     60,
+     "vorfaelleBuendeln : même événement deux fois ignoré, tri par id ; neu crée un dossier ; aufnehmen ajoute sources, causes, objets, texte, et classe les rappels doublons du même erwartet dans doppelt."
+    ],
+    [
+     61,
+     80,
+     "① vorfallId fait foi ; ② sans id : même cause ET un objet commun → ids_gleich, sinon dossier propre « erstes » et, si le texte ressemble à un autre, entrée zuBestaetigen (texte « du ») ; nettoyage _text, tris."
+    ],
+    [
+     81,
+     97,
+     "vorfallStunden : exposition commune sur l'union (gemeinsamMinuten) et par incident séparément ; signaux sans vorfall regroupés sous « ohne »."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/einsatzDossier.js": {
+   "lignes": 130,
+   "tranches": [
+    [
+     1,
+     23,
+     "En-tête L1 : rassemble sans décider la faisabilité ; règles de verdict (source non lue jamais bereit, poste vide → fehlend, équipe empêchée, relation non vérifiée → zu_bestaetigen, nicht_moeglich seulement fourni) ; imports kern et modules purs ; DOMAENE dossier."
+    ],
+    [
+     24,
+     58,
+     "postenAusBedarf : « 3 SI » → trois postes id <eng>|<funktion>|<n>, équipe = team sinon l'engagement si indivisible ; bindungErfuellt : pflicht non vérifiée ou provisorisch → offen, alternativ satisfait si une vérifiée du groupe, fakultativ ignorée."
+    ],
+    [
+     59,
+     93,
+     "einsatzDossier : TypeError sans segment ; graphe, fenêtre, sources obligatoires ; par poste relations directes dans la fenêtre, personnes (person et person-unbestimmt comptent comme tenu), atteints, chemins, liens ouverts, hinUndZurueck."
+    ],
+    [
+     94,
+     121,
+     "Raisons : FEHLT par fonction avec Std., TEAM_UNVOLLSTAENDIG par équipe vide, BINDUNG_OFFEN compté par id unique, EXPONIERT (heures uniques), SIGNAL_OHNE_POSTEN, datenFehlen, unmoeglich transmis tel quel."
+    ],
+    [
+     122,
+     130,
+     "zustand : nicht_moeglich seulement si fourni, sinon zu_bestaetigen dès un manque, sinon bereit ; verdikt du kern (qui force zu_bestaetigen si source non lue) ; rend posten, exposition, kopie, abhaengigkeitenGleich."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/index.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Barrel des moteurs purs L1 avec SCHALTER concept:v2_dossier_1216 ; lesen/ volontairement non réexporté ; aucun écran ne l'importe."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/lesen/fuhrpark.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     16,
+     "En-tête : forme native fuhrpark/logic.js (jours inclus, bis null ouvert), conversion en intervalle Berlin sans importer logic.js (droit d'accès → réseau) ; imports kern/zeit, beziehung, identitaet ; QUELLE fuhrpark."
+    ],
+    [
+     17,
+     34,
+     "fuhrparkLesen : null → nicht gelesen ; sans fahrzeugId → fehlendeDaten ; sans mitarbeiterId → nichtZugeordnet ; dates illisibles ou fin avant début → fehlendeDaten ; sinon person → fahrzeug « faehrt » [von 00:00, bis+1 00:00) vérifiée."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/lesen/index.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     23,
+     "En-tête vague 2 : aucun import de l'app, chaque lecteur reçoit des lignes déjà lues (schichtenLesen, einsatzProjektLos, maisons, périodes véhicule) ; lager et buero sans lecteur (R-C) → nicht gelesen ; OHNE_LESER."
+    ],
+    [
+     24,
+     42,
+     "quellenSammeln : appelle les quatre lecteurs avec versions et instant, état par source, lager/buero forcés nicht gelesen, concatène relations, manques, non attribués ; nichtGelesen trié. Constat : fehlendeDaten ne reprend pas projekte (le lecteur projets n'en produit pas, il rend ohneProjekt, non exposé ici)."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/lesen/projekte.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     16,
+     "En-tête vague 2 : règle einsatzProjektLos de l'app (Los d'abord, mehrdeutig jamais deviné), plus importée (logic.js → paie) ; forme des résultats ; null → nicht gelesen ; import beziehung."
+    ],
+    [
+     17,
+     31,
+     "projekteLesen : mehrdeutig → nichtZugeordnet avec candidats et Projektmanager ; kein_projekt ou projet sans id → ohneProjekt ; los sans id → ohneProjekt ; sinon engagement → los:<p>#<l> ou projekt:<id> « gehoert_zu » vérifiée."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/lesen/unterkunft.js": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     19,
+     "En-tête : aucune API externe, Josan ne réserve jamais ; forme native (bornes incluses, nuitée d'un jour von = bis) ; une relation par nuit ; lit nommé vérifié, sans lit capacité offen, sans maId non attribué, annulé exclu ; STORNO, MAX_NAECHTE 400."
+    ],
+    [
+     20,
+     46,
+     "unterkunftLesen : null → nicht gelesen ; maison sans id ignorée ; statut annulé listé ; dates illisibles → fehlendeDaten ; sans maId → nichtZugeordnet ; bis vide → relation ouverte depuis la nuit de von ; fin avant début → fehlendeDaten ; sinon une relation par nuit (plafond 400)."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/lesen/wochenplan.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     25,
+     "En-tête vague 2 : reçoit les lignes de schichtenLesen (forme wochenplan.js:213-218, personal de besetzung), n'importe plus la chaîne paie ; ce qui est rendu ; imports schichtSegment/istIsoTag, beziehung, schichtIdentitaet ; regex UHR."
+    ],
+    [
+     26,
+     45,
+     "segmentVon : date ISO et heures hh:mm sinon null, exception de schichtSegment absorbée ; wochenplanLesen : null → nicht gelesen ; sans identité → fehlendeDaten ; entfaellt → entfallen (reste retrouvable) ; heure illisible → « Uhrzeit der Schicht … »."
+    ],
+    [
+     46,
+     65,
+     "Places = personnes posées + positions ouvertes avec fonction, triées par pi ; aucune fonction → fehlendeDaten ; Bedarf par fonction ; postes numérotés comme postenAusBedarf ; maId → person vérifiée, sinon person-unbestimmt offen + nichtZugeordnet."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/__tests__/dossier.test.js": {
+   "lignes": 157,
+   "tranches": [
+    [
+     1,
+     29,
+     "Imports kern/beziehung/graph/identitaet/einsatzDossier ; NACHT 22-06, FENSTER élargi à la nuit suivante, LIT ; fabrique b() ; welt() = P1 fictif du ch. 9.3 (A provisoire, B complet, C alternative mobilité non vérifiée, lits)."
+    ],
+    [
+     30,
+     48,
+     "Relation datée : id stable entre versions, fin ouverte valable à 10^9 ; pruefeBeziehung rend 3 erreurs (alternative sans groupe, boucle, segment vide) ; neuesteJeId garde v2, ancienne dans ersetzt."
+    ],
+    [
+     49,
+     81,
+     "L1 : aller-retour identique pour 5 postes ; wasHaengtAb V-R → deux postes de B ; lit hors fenêtre absent tant que la fenêtre ne l'inclut pas ; graphe cyclique sans boucle, deux chemins utiles en mode beide."
+    ],
+    [
+     82,
+     110,
+     "R11 : homonymes → nicht_zugeordnet avec candidats et Disposition ; id natif eindeutig ; nom seul → vorschlag ; quantités ambiguës à part ; kopieVon stable, distincte, lève sur id identique ; fahrzeug-id:V-R."
+    ],
+    [
+     111,
+     157,
+     "Dossier ch. 09 : postes et équipe ; B bereit et verdict valide ; A BINDUNG_OFFEN ; source lager non lue → zu_bestaetigen ; A sans SI → fehlend + texte « 16 Std. » ; C 16 Std. exposées une fois ; id de verdict stable ; nicht_moeglich seulement fourni."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/__tests__/entscheidung.test.js": {
+   "lignes": 139,
+   "tranches": [
+    [
+     1,
+     25,
+     "Imports, T16, dossier fictif mandat 470 €, quelle Testdaten ; bisAutorisiert : variante P1 465 €, choix, autorisiert, revalidierung."
+    ],
+    [
+     26,
+     57,
+     "Identifiants stables et clé v2:ent-1:fuhrpark_miete_V-L ; toutes les phases ont des transitions ; Übung abandonnée sans effet ; source non lue bloque in_ausfuehrung ; variante recalculée garde le parent, coût « nicht gemessen »."
+    ],
+    [
+     58,
+     68,
+     "R19/R60 : 465 − 55 + 70 = 480 → neue_freigabe de 10 € ; 465 im_rahmen ; null → « Betrag nicht gemessen »."
+    ],
+    [
+     69,
+     95,
+     "Ordre par rang, externe → zustimmungspflichtig nurMensch ; paie refusée, geld forcé humain (naechsterSchritt mensch) ; même étape planifiée deux fois = 4 opérations."
+    ],
+    [
+     96,
+     139,
+     "R18 réponse double sans second effet et erst_pruefen après ohne_antwort ; R56 deux tentatives une opération ; R17 partiel, véhicule gardé, info suspendue ; annulation = nouvelle op dépendante, « nicht gemessen »."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/__tests__/lesen.test.js": {
+   "lignes": 110,
+   "tranches": [
+    [
+     1,
+     25,
+     "Imports ; zeile() au format schichtenLesen (aucun import de wochenplan.js : banc keine-lohn) ; trois lignes fictives : sid-a (ma-1, nom sans maId, SA ouverte), sid-b Storniert, sid-c heure « nachts »."
+    ],
+    [
+     26,
+     49,
+     "wochenplanLesen : null → nicht gelesen ; Bedarf 22-06 Berlin, 3 postes, 2 relations, person-unbestimmt offen, 1 non attribué, sid-b dans entfallen, « Uhrzeit der Schicht sid-c (nachts) » ; dossier → fehlend 1 et zu_bestaetigen."
+    ],
+    [
+     50,
+     75,
+     "unterkunftLesen : une relation par nuit, lit nommé vérifié, sans lit 5 nuits capacité offen, annulation listée, sans maId non attribué ; R42 une nuit couverte sur cinq."
+    ],
+    [
+     76,
+     94,
+     "fuhrparkLesen jours inclus → [von 00:00, bis+1 00:00) et période ouverte, undefined → nicht gelesen ; projekteLesen mehrdeutig → candidats, los → los:p1#l1, kein_projekt → ohneProjekt, null → nicht gelesen."
+    ],
+    [
+     95,
+     110,
+     "quellenSammeln : nichtGelesen buero/lager/projekte, aller-retour poste → V-A identique ; banc statique : aucun insert/update/upsert/delete/rpc/fetch/localStorage dans lesen/."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/__tests__/reinheit.test.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     17,
+     "Pureté : reinheit() sur les 8 moteurs du dossier, aucun interdit et aucun fichier lesen/ dans la fermeture d'imports."
+    ],
+    [
+     18,
+     32,
+     "Aucun .jsx dans le lot ; correctif REPRISE daa857c87a appliqué : aucun fichier hors src/modules/v2 ne mentionne v2/dossier (les moteurs V2 entre eux peuvent l'importer)."
+    ]
+   ]
+  },
+  "src/modules/v2/dossier/__tests__/segmente.test.js": {
+   "lignes": 148,
+   "tranches": [
+    [
+     1,
+     14,
+     "Imports, NACHT 22-06 Berlin, um(), seg(), H = 60 ; poste fractionnable et poste indivisible."
+    ],
+    [
+     15,
+     45,
+     "Tableau 6.7 : deux signaux logement → 8 Std. et gain 8 ; deux causes plein poste → gain 0 ; 22-2 et 0-6 → 4+6−2 = 8, morceaux 2/2/4, gain 2 ; texte d'affichage exact en « Std. »."
+    ],
+    [
+     46,
+     63,
+     "Essai 4 : 8 Std., 2 blocages, 8 Std. par métier (jeDienst), un blocage levé laisse 8 ; R44 remontées identiques → 1 cause, 8 Std."
+    ],
+    [
+     64,
+     101,
+     "R45 fractionnable 2 Std. vs indivisible 0 ; R10 équipe 16 Std., gain d'une cause 0, des deux 16 ; direct 8 / étendu 16, bereit 0 ; deux personnes = deux contributions."
+    ],
+    [
+     102,
+     148,
+     "Signal sans poste estimé à part ; R22 un dossier, trois événements, un geste, deux doublons, ids_gleich, id stable dans l'autre ordre ; texte seul → zu bestätigen ; deux incidents : union 8, V1 8, V2 6."
+    ]
+   ]
+  },
+  "src/modules/v2/ausfuehrung/__tests__/_bank.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     15,
+     "Aide de banc : T16, LAGE (clés V2/maîtresse/res an, niveau res 4, jetzt T16+20), GELESEN pour trois sources."
+    ],
+    [
+     16,
+     32,
+     "modulTuer : porte métier simulée en mémoire, idempotente par clé (rejoue « ok » sans second effet), exclusivité par ressource (« belegt »), perte de réponse APRÈS écriture sur clés choisies, nachsehen da/nicht_da, journal des appels."
+    ],
+    [
+     33,
+     49,
+     "dossierBereit : dossier fictif mandat 470 €, variante 465 €, jusqu'à in_ausfuehrung ; opérations par défaut fahrzeug-c (geste inventaire res-fz-bedarf-zuordnen), bett-c (aufgabe extern), nachfassen-c dépendante du lit ; alleRechte."
+    ]
+   ]
+  },
+  "src/modules/v2/ausfuehrung/__tests__/ausfuehren.test.js": {
+   "lignes": 153,
+   "tranches": [
+    [
+     1,
+     15,
+     "Imports ausfuehren/menschAntwort, vorAnwendung, wiederaufnahme, operationPlanen, aide de banc ; lauf() câble mains, nachsehen, relecture, droits."
+    ],
+    [
+     16,
+     46,
+     "Banc 1 voiture confirmée puis lit refusé : lit = mensch, suite wartet ; refus humain → teilweise, voiture gardée, suite suspendue, alternative Suchlinks, verzicht avec storno ; second passage : une seule demande voiture, suite non tentée ; alternative humaine ; storno = nouvelle op zustimmungspflichtig."
+    ],
+    [
+     47,
+     81,
+     "Banc 2 double demande V-R par deux dossiers : clés distinctes, le premier confirmé, le second konflikt, un seul effet ; relecture voyant la réservation → konflikt et rien d'envoyé ; même clé rejouée → un effet."
+    ],
+    [
+     82,
+     111,
+     "Banc 3 réponse perdue après écriture : ohne_antwort puis nachsehen « da » → bestaetigt_nachgesehen, une seule demande ; absente → renvoi MÊME clé ; incertaine → unklar et aucun appel."
+    ],
+    [
+     112,
+     154,
+     "R15 V-L retiré invalide l'op et sa dépendante fg-c, seule V-R part ; R33 clé AUS : vérification permise, aucun nouvel envoi ; source non lue → gesperrt sans appel ; R20 dossier sérialisé repris ailleurs, un seul effet."
+    ]
+   ]
+  },
+  "src/modules/v2/ausfuehrung/__tests__/tore.test.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     8,
+     "Imports tore, lecture du texte source par readFileSync ; res() et mit() fabriquent opération et situation fictives."
+    ],
+    [
+     9,
+     30,
+     "Copie conforme : constantes comparées au texte exact de lib/autopilot/autopilot.js, plafond comparé à autopilotRessourcen/ausfuehren.js, 1440 min ; règle maîtresse+domaine, netz, niveau non lu, lohn hors domaines."
+    ],
+    [
+     31,
+     48,
+     "Inventaire : geste inventé verboten ; res-uk-buchen mensch, res-aufgabe-fakt netz, res-miete-glocken server ; niveaux 2/3 (Ja de la même version)/4."
+    ],
+    [
+     49,
+     67,
+     "Droit absent/refusé, clé V2 AUS, maîtresse AUS ; auto_24h et irréversible : annonce, attente, 24 Std., Nein → mensch ; tausch_umsetzen reste humain ; fournisseur externe humain."
+    ],
+    [
+     68,
+     83,
+     "R59 pour les niveaux 1 à 5 avec clé geld rallumée et annonce ancienne : Lexoffice et geld → mensch, lohn et res-bussgeld-abzug (classe paie) → verboten."
+    ]
+   ]
+  },
+  "src/modules/v2/ausfuehrung/__tests__/wirkung.test.js": {
+   "lignes": 86,
+   "tranches": [
+    [
+     1,
+     9,
+     "Imports wirkung, vorAnwendung, antwortEmpfangen, aide de banc ; op() par étape."
+    ],
+    [
+     10,
+     51,
+     "14.7 : R21 sans exécution aucun gain ; quatre niveaux successifs, gain seulement au résultat vérifié ; R56 deux relances = 2 tentatives 1 dossier 0 clôture ; tableau fictif 12/10/9/6/4."
+    ],
+    [
+     52,
+     72,
+     "R57 accepté · einzutragen, plan changé → neu_pruefen, inscrit → clôture ; R58 covoiturage : non lancé, proposition non confirmée avec déclencheur, conducteur changé → neu_berechnen, gefahren."
+    ],
+    [
+     73,
+     86,
+     "14.3/R19 : lit à 70 € → 480 > 470 invalide lit et suite (« 10 € ») ; 465 garde ; libellé garde ; personne changée invalide ; changement de version de wochenplan rapporté."
+    ]
+   ]
+  },
+  "src/modules/v2/ausfuehrung/__tests__/reinheit.test.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     19,
+     "Pureté des 6 moteurs L7 par reinheit() du kern : aucun supabase, réseau, stockage ni import non résolu, même transitif."
+    ],
+    [
+     20,
+     29,
+     "Aucun .jsx ; aucun fichier hors src/modules/v2 ne mentionne v2/ausfuehrung (clé AUS = app identique)."
+    ]
+   ]
+  },
+  "src/modules/v2/kern/index.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "Barrel du socle R-A : ré-exporte zeit, vertrag, verdikt ; aucun autre import (pur)."
+    ]
+   ]
+  },
+  "src/modules/v2/kern/verdikt.js": {
+   "lignes": 82,
+   "tranches": [
+    [
+     1,
+     12,
+     "En-tête R-A : id stable FNV-1a 64 bits, règle 1 (source non lue rétrograde bereit en zu_bestaetigen avec motif), bereit avec manques = erreur d'appel, kopie toujours true, textes allemands « du »/« Std. »."
+    ],
+    [
+     13,
+     23,
+     "Imports istSegment et ZUSTAENDE/pruefeVerdikt ; GRUND gelé (QUELLE_NICHT_GELESEN, DATEN_FEHLEN, FEHLT, TEAM_UNVOLLSTAENDIG) ; txt."
+    ],
+    [
+     24,
+     48,
+     "fnv64 en BigInt sur les octets UTF-8 (déterministe, sans crypto) ; stabileId v2-<hex> sur engagement|von|bis|domaine avec TypeError si une pièce manque ; quellenZustand ; datenFehlen « Daten fehlen: … » ou « unbekannt »."
+    ],
+    [
+     49,
+     73,
+     "verdikt : zustand inconnu → TypeError ; sources normalisées ; bereit + fehlend → Error ; source non lue → bereit rétrogradé et un motif par source (texte « du ») sans doublon ; pruefeVerdikt doit passer ; objet gelé."
+    ],
+    [
+     74,
+     82,
+     "RANG et schlechtester : nicht_moeglich > zu_bestaetigen > bereit ; liste vide ou inconnue → zu_bestaetigen (prudence)."
+    ]
+   ]
+  },
+  "src/modules/v2/kern/vertrag.js": {
+   "lignes": 109,
+   "tranches": [
+    [
+     1,
+     12,
+     "En-tête : les cinq formes (Segment, Bedarf, Ressource, Zuteilung, Verdikt), validateurs sans correction ni exception, teilbar absent = indivisible (décision R-A)."
+    ],
+    [
+     13,
+     28,
+     "Import zeit ; RESSOURCEN_TYPEN, ZUSTAENDE, QUELLEN_ZUSTAENDE, ZUSTAND_TEXT allemands ; helpers ergebnis/istObjekt ; pruefeSegment."
+    ],
+    [
+     29,
+     67,
+     "pruefeBedarf (engagementId, baustelle, segment, teilbar booléen, posten avec anzahl entier ≥ 1 et pflicht true) ; pruefeRessource (typ, id, verfuegbar liste de segments, eigenschaften) ; pruefeZuteilung."
+    ],
+    [
+     68,
+     84,
+     "zuteilungKonflikte : paires O(n²) de Zuteilungen valides sur la même ressource qui se recouvrent, y compris le même engagement (deux rôles) ; rend le segment commun."
+    ],
+    [
+     85,
+     109,
+     "pruefeVerdikt : id, zustand, gruende code+text, fehlend funktion|typ + segment + anzahl, quellen gelesen/nicht gelesen, kopie true, bereit interdit avec source non lue ou manque."
+    ]
+   ]
+  },
+  "src/modules/v2/kern/zeit.js": {
+   "lignes": 246,
+   "tranches": [
+    [
+     1,
+     26,
+     "En-tête : minutes epoch entières, [von,bis), calendrier Berlin par Intl (identique UTC/Berlin), heure sautée → +1 h, heure doublée frueh/spaet, Nacht(D) 18-06, nuitée anreise ≤ D < abreise ; constantes, regex, formateur en-GB h23 Europe/Berlin."
+    ],
+    [
+     27,
+     68,
+     "istSegment strict (entiers, von < bis), segment() lève, dauer, ueberlappt (contigus = non), schnitt, vereinigung triée qui fusionne contigus et chevauchants."
+    ],
+    [
+     69,
+     105,
+     "schnittListen (fusion par deux pointeurs), ohne (soustraction de listes), minutenEinmal = union jamais la somme, enthaelt via ohne."
+    ],
+    [
+     106,
+     152,
+     "istIsoTag avec contrôle de date réelle, isoTeile lève, plusTage en UTC (pas de dérive d'heure), tageZwischen [von, bis), isoWoche (année ISO du jeudi)."
+    ],
+    [
+     153,
+     191,
+     "berlinTeile via formatToParts, berlinVersatz 60/120, tagVon, berlinMinuten : 24:00 = lendemain 00:00, deux candidats d'offset, heure doublée frueh/spaet, heure sautée lokal − 60."
+    ],
+    [
+     192,
+     229,
+     "schichtSegment : fin ≤ début → lendemain, début frueh fin spaet (jamais raccourcie) ; tagSegment 1380/1440/1500 ; nacht(D) ; naechteVon ; aufenthaltNaechte arrivée incluse départ exclu. Constat : lesen/unterkunft.js compte, lui, les jours von..bis INCLUS, conformément à la forme native de l'app (nuitée d'un jour von = bis) — écart voulu et documenté là-bas."
+    ],
+    [
+     230,
+     246,
+     "tagesStuecke découpe par jour civil Berlin ; stundenText arrondi à une décimale, virgule, suffixe « Std. » (jamais « h »)."
+    ]
+   ]
+  },
+  "src/lib/autopilot/autopilot.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     20,
+     "En-tête AUTO-1214 : maîtresse zwilling:autopilot_1214 + domaine autopilot:<d>_1214, paie sans domaine ; import schalterAn (pur) ; constantes l.11-13 copiées dans tore.js ; leser remplaçable pour bancs ; an() avale les erreurs → faux."
+    ],
+    [
+     21,
+     30,
+     "autopilotMeisterAn ; autopilotAn : domaine hors liste (lohn, paie) → faux, netz = maîtresse seule, sinon maîtresse ET domaine — règle reproduite par tore.autopilotLage."
+    ],
+    [
+     31,
+     49,
+     "Niveaux 1-5 : AUTOPILOT_REGEL {2,3,4} l.37 ; autopilotStufenSetzen ; autopilotStufenLaden fait un import DYNAMIQUE de ../../supabase.js l.44 (RPC autopilot_stufen_lesen) → raison pour laquelle la V2 ne l'importe pas (chaîne réseau, banc keine-lohn)."
+    ],
+    [
+     50,
+     60,
+     "autopilotStufe : null si clé AUS, niveaux non lus ou hors 1..5 ; autopilotDarf exige aussi noetig entier 1..5. Constat : tore.darf ne vérifie pas noetig ∈ 1..5 (appelé seulement avec les constantes, sans effet)."
+    ],
+    [
+     61,
+     72,
+     "autopilotKarteGekommen : lecture des niveaux une fois au passage AN, oubli au passage AUS, rien hors navigateur ; état module karteAn. Hors périmètre V2 (la V2 reçoit les niveaux injectés)."
+    ]
+   ]
+  },
+  "src/lib/schalterKarte.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     15,
+     "En-tête T40 : lecteur PUR de la carte des interrupteurs, sans import ; le détenteur de la carte pose son lecteur ; sans lecteur → carte vide → tout AUS."
+    ],
+    [
+     16,
+     26,
+     "schalterLeserSetzen, readFromKarte (objet ou {} sur erreur), schalterAn = carte[k] === « an » — même contrat que tore (karte[k] === « an »)."
+    ]
+   ]
+  },
+  "src/modules/autopilotRessourcen/schalter.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     11,
+     "En-tête AUTO-RES : domaine res = maîtresse + autopilot:res_1214 + niveau ≥ 4 ; import du lecteur commun (donc chaîne supabase dynamique) ; constantes res."
+    ],
+    [
+     12,
+     21,
+     "autopilotRessourcenAn : autopilotDarf(res, ALLEIN) === true, toute erreur → faux. La V2 n'importe pas ce module (il tire autopilot.js) : tore reçoit karte/stufen."
+    ]
+   ]
+  },
+  "src/modules/autopilotRessourcen/ausfuehren.js": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     18,
+     "En-tête de l'exécuteur existant : seulement stunden 0, main injectée = porte du bouton, idempotence de la porte (clientRequestId = schluessel), trace Verlauf « automatisch », erreur isolée, clé AUS → rien, plafond ; MAX_GESTEN_PRO_LAUF = 25 l.16 (copié dans tore.js, comparé par banc)."
+    ],
+    [
+     19,
+     34,
+     "ressourcenAusfuehren : an via schalter sauf injecté, max borné, sert au plus max gestes, compte ausgefuehrt."
+    ],
+    [
+     35,
+     55,
+     "einGeste : main indexée par geste.art (et non par id d'inventaire), stunden > 0 → nicht_sofort (jamais d'Einspruch géré ici), erledigt par onglet, hinfaellig, trace jamais bloquante, exception → fehler. Constat : la V2 garde la même forme mais indexe ses mains par op.geste et gère l'annonce 24 Std. dans le dossier (ankuendigung injectée)."
+    ]
+   ]
+  },
+  "src/modules/autopilotRessourcen/haende.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     20,
+     "En-tête : mains retirées ① ② (portées par le Netz), seule ③ fg_analyse ; fgAnalyseHand appelle la fonction du bouton pour la Baustelle et le jour affichés, lève si autre ou non enregistrée, rend « ok »."
+    ],
+    [
+     21,
+     40,
+     "fgLage : einsaetze depuis l'écran, analyse « da » si une proposition existe déjà (idempotence métier) ; fgAdressenGeladen : prêt seulement si chaque départ connu est géocodé."
+    ]
+   ]
+  },
+  "src/modules/autopilotRessourcen/inventar.js": {
+   "lignes": 66,
+   "tranches": [
+    [
+     1,
+     13,
+     "En-tête inventaire : classes auto, auto_24h (personne hors bureau / irréversible → 24 h d'Einspruch), server, netz, mensch ; klasse paie jamais automatique."
+    ],
+    [
+     14,
+     36,
+     "Entrées auto/netz/server/auto_24h : res-aufgabe-fakt et -material netz, res-psa-mindest netz, res-fg-analyse auto, familles serveur, res-panne-werkstatt auto, res-uk-auszug auto_24h, res-uk-nachfassen auto, res-mieteende-projekt mensch, res-anfrage-zuordnen et res-fz-bedarf-zuordnen auto (seulement si unique), res-fg-bestaetigen auto_24h, res-versicherung-frist auto."
+    ],
+    [
+     37,
+     47,
+     "Restent humains : res-bussgeld-abzug, res-kaution-abzug, res-verlust-verschuldet (classe paie, profil lohn/verwaltung) ; réparation (argent), signature, retours matériel, res-uk-buchen (réservation humaine, argent au bailleur), plan-erkennung, caution, PSA livrée."
+    ],
+    [
+     48,
+     66,
+     "automatisierbar : ni paie, ni mensch, ni netz ; inventarVon par id (importé par tore.js) ; inventarZaehlen par classe. Module sans import : pur."
+    ]
+   ]
+  },
+  "src/modules/autopilotRessourcen/planer.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     13,
+     "En-tête planificateur pur (état déjà lu, clé déterministe = clientRequestId) ; import inventaire ; sicher l.13 remplace les caractères hors [A-Za-z0-9_:#./-] par _ et coupe à 200 — réutilisé par operationsSchluessel."
+    ],
+    [
+     14,
+     30,
+     "① retiré (Netz) ; INV par id ; geste() refuse ce qui n'est pas automatisable ; ② retiré du navigateur (Netz)."
+    ],
+    [
+     31,
+     60,
+     "fgAnalysenFaellig : demain seulement, une fois par Baustelle|jour, au moins 2 MA, pas si analyse déjà là, clé res:fg:analyse:<b>:<t> l.43 ; ressourcenPlanen trié par clé, vide si AUS."
+    ]
+   ]
+  },
+  "src/modules/autopilotPlanung/schalter.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     17,
+     "En-tête AUTO-PLAN : domaine plan, deux clés puis niveau (2 proposer, 4 seul), niveaux non lus → faux ; imports du lecteur commun ; constantes."
+    ],
+    [
+     18,
+     45,
+     "stufenNachladen une fois ; autopilotPlanungSchalterAn (deux clés) ; autopilotPlanungAn avec injection de banc, noetig 2 par défaut, déclenche une lecture si niveau null puis faux ; _fuerBank."
+    ]
+   ]
+  },
+  "src/modules/autopilotPlanung/tauschAuto.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     25,
+     "En-tête : inscrire un Tausch GENEHMIGT par le chemin du bouton ; seulement Schicht datée non passée ; trace autopilot_planung_spur ; TAUSCH_AUTO_FREIGEGEBEN = false l.21 (décision propriétaire) ; imports react, dates, i18n, schalter ; sb() importe supabase dynamiquement."
+    ],
+    [
+     26,
+     46,
+     "tauschAutoBereit pur (typ tausch, genehmigt, droit, pas d'erreur, date ≥ aujourd'hui) ; tauschAutoMelden RPC jamais bloquante."
+    ],
+    [
+     47,
+     65,
+     "tauschAutoUmsetzen : une tentative par Antrag et session, refus silencieux, trace, toast ; hook useTauschAutoUmsetzen éteint tant que TAUSCH_AUTO_FREIGEGEBEN = false. Constat : la V2 classe tausch_umsetzen en mensch (tore.WEITERE_GESTEN) et n'importe pas ce module (react + supabase)."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/autopilot/schalter.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Domaine verw : autopilotAn('verw') (maîtresse + autopilot:verw_1214), erreur → faux ; constantes VERW_DOMAENE, VERW_SCHALTER, MEISTER_SCHALTER."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/autopilot/sicherheit.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     16,
+     "En-tête canal Sicherheitsrisiko → GF seule, porte serveur verw_sicherheitsrisiko_melden ; constantes destinataire et objets admis, REF_OK."
+    ],
+    [
+     17,
+     30,
+     "echtesRpc importe supabase dynamiquement ; sicherheitsrisikoMelden l.25-30 : clé AUS → null, objet/ref invalides → {fehler, 22023}, erreur RPC → code, jamais d'exception."
+    ],
+    [
+     31,
+     59,
+     "Formatage Berlin (Intl) et sicherheitBefund pur : liste des risques ouverts, titre singulier/pluriel, compteurs heute/offen, lignes rouges ; textes allemands."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     25,
+     "En-tête voie A : vrai geste dokumentAnfordern du bouton, idempotent (« unveraendert »), une fois par (personne, type) et session ; niveau verw ≥ 4 et garde d'écriture ; pièces du dossier personnel seulement ; imports react, autopilot, schalter ; AUTO_AKTEUR."
+    ],
+    [
+     26,
+     50,
+     "anfordernAutoAn l.26-28 (clés ET niveau ≥ 4) ; anfordernKandidaten : documents non supprimés, quelle maDokument, type retrouvé, même personne, une demande par (maId, typ)."
+    ],
+    [
+     51,
+     76,
+     "gemacht par session ; anfordernAusfuehren : une tentative, erreur avalée (le bouton reste) ; hook useDokumentAnfordernAuto calcule seulement si clé, garde et fonction présentes."
+    ]
+   ]
+  },
+  "src/modules/kraftstoff/geldAutopilot1214.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     21,
+     "En-tête AUTO-GELD ; import schalterAn depuis data/backendFlag.js (chaîne magasin/supabase) et autopilotDarf ; geldAutopilotAn = maîtresse + autopilot:geld_1214 ; lecteur AUTO injecté."
+    ],
+    [
+     22,
+     37,
+     "geldAutopilotDarf(noetig 4) ; helpers zahl/text ; geldAutopilotKarte : délai 72 Std. affiché en jours, liste des pièces avec einspruch."
+    ],
+    [
+     38,
+     53,
+     "l.38 lexoffice_nie_automatisch (migration 20261214160200) force allein = false et la phrase « nie automatisch an Lexoffice » : fondement de tore (Lexoffice → mensch à tout niveau, banc R59)."
+    ],
+    [
+     54,
+     70,
+     "geldAutopilotLaden et geldLexofficeEinspruch : RPC via import dynamique de supabase, clé AUS → rien. La V2 n'appelle ni n'importe rien de ce module."
+    ]
+   ]
+  },
+  "src/modules/zwillingZustand/objektSchluessel1213.js": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     21,
+     "En-tête N3 : une chaîne canonique par objet (Schicht, véhicule, projet), jamais personne/paie ; import schalterKarte (pur) ; OS_SCHALTER et objektSchluesselAn ; str, ok (≤ 200)."
+    ],
+    [
+     22,
+     41,
+     "schichtKette l.23 (semaine|bloc|jour, bloc et jour numériques, jour ≤ 6) ; depuis la clé historique (découpe à droite) ; depuis une réconciliation b<bloc>:t<jour>, le poste tombe."
+    ],
+    [
+     42,
+     62,
+     "fahrzeugKette l.44 (refuse « : »), projektKette l.50, fahrzeugIdAusFakt (préfixe fahrzeug_tuev_laeuft_ab:). Réutilisés par v2/dossier/identitaet.js."
+    ]
+   ]
+  },
+  "src/modules/projekte/einsatzProjekt.js": {
+   "lignes": 143,
+   "tranches": [
+    [
+     1,
+     21,
+     "En-tête T51 : le Los d'abord, gehoertZuProjekt inchangé ; imports format.clean et ./logic.js (chaîne vers la paie selon keine-lohn → la V2 ne l'importe plus) ; NACHTRAG_TRACKER_SCHALTER ; norm."
+    ],
+    [
+     22,
+     36,
+     "einsatzAusKasten : pnr, anr, Baustelle d'une cellule, même règle que woche.js weekEinsaetze ; JSDoc des quatre résultats."
+    ],
+    [
+     37,
+     54,
+     "einsatzProjektLos : projets non archivés ; ① pnr égal au projektNr d'un seul Los → los, plusieurs → mehrdeutig ; ② gehoertZuProjekt : un → ohne_los, plusieurs → mehrdeutig ; sinon kein_projekt. Forme consommée par lesen/projekte.js."
+    ],
+    [
+     55,
+     100,
+     "facettenSchluessel, projektFilter (mémoïsé, clé inconnue ne laisse rien passer), facettenOptionen par semaine (projets, Lose, ohne Los, ohne Projekt, mehrdeutig). Constat : ligne 91 du fichier mal indentée (cosmétique)."
+    ],
+    [
+     101,
+     143,
+     "chipText (⚠ mehrdeutig liste les Lose), facetteSetzen (nouvel objet filters), trackerZielOeffnen : navigation DOM vers la liste Nachträge, AUS → false. Rien d'utilisé par la V2."
+    ]
+   ]
+  },
+  "src/modules/projektierung/wochenplan.js": {
+   "lignes": 451,
+   "tranches": [
+    [
+     1,
+     29,
+     "En-tête : lien Projektierung ↔ Wochenplan par z.sipla, calcul pur sans écriture, jamais d'écrasement ; imports zusatz, dates, format, tagMarken, lib/woche.js (emptyBlock — chaîne vers la paie) et besetzung.js."
+    ],
+    [
+     30,
+     90,
+     "NUMMER sans lookbehind (iOS) ; siplaNummern sans doublon ; isoVon ; geltung ; zitate parcourt chaque cellule citant un plan ; schichtenZumPlan avec imZeitraum et hinweise."
+    ],
+    [
+     91,
+     168,
+     "offeneSipla triée par premier jour ; meter ; wochenplanVorschlag (texte SiPla, Betra, Art der Arbeit, besoin par feuille) ; zusatzMitPlan : remplit le vide, laisse le même, conflit sinon."
+    ],
+    [
+     169,
+     224,
+     "schichtenLesen l.196-223 : ENTFAELLT = Storniert/Ausfallschicht ; jours planifiés ou citant un plan ; personal via personalDerSchicht ; ligne l.213-218 {wi, weekTag, bi, tag, sid, datum, baustelle, adresse, uhrzeit, von, bis, status, entfaellt, z, nummern, personal, atwsMaterial, treffpunkt} — forme reçue par v2 lesen/wochenplan.js."
+    ],
+    [
+     225,
+     300,
+     "gleisKurz ; projektierungKurz (ATWS, HFE, postes, AS, WG, FA) ; vorschlagFuerSchicht : la ligne calculée seulement d'un dossier geprueft/exportiert, sinon hinweis ; flach."
+    ],
+    [
+     301,
+     385,
+     "FELD_STATUS ; zusatzAbgleich (frei/gleich/nennt_plan/enthaelt/konflikt, jamais d'écrasement) ; wochenplanPatch ; wochenplanMutator refait la comparaison à l'écriture, refuse une cellule dont le sid a changé."
+    ],
+    [
+     386,
+     451,
+     "schichtAusPlan : refus motivés (numéro, exemple, droit, acteur, date, validité, passé, semaine) ; kastenAusPlan : un emptyBlock marqué geplant avec les champs du plan, aucune personne posée."
+    ]
+   ]
+  },
+  "src/modules/projektierung/besetzung.js": {
+   "lignes": 334,
+   "tranches": [
+    [
+     1,
+     36,
+     "En-tête : besoin du plan contre personnel posé ; table rôle ↔ code de fonction ; imports funktionen, lib/woche.js (effektiveZelle), lib/lohn.js (maByName), planungsAssistent, sipo425 — d'où la chaîne paie qui interdit à la V2 d'importer personalDerSchicht."
+    ],
+    [
+     37,
+     90,
+     "ROLLE, ROLLEN_FOLGE, ROLLEN_CODES (100 SI tient SIPO et ABSPERR), SICHERUNGS_CODES, sources normatives citées, STUFE ; rolleAus : anzahl null si une part manque (offen), jamais deviné."
+    ],
+    [
+     91,
+     167,
+     "bedarfVon : HFE par feuille, postes sans système, Überwachungsposten compté une fois (max plan/mesure), Absperrposten, Aufsicht et Bediener « mindestens », Bahnerder si caténaire coupée, hinweise bedarf_offen."
+    ],
+    [
+     168,
+     198,
+     "personalDerSchicht l.176-197 : effektiveZelle (abgerechnet prime), fonction sans nom → offenePositionen, nom sans fonction → ohneFunktion, personnes {pi, name, maId, funktion, code, zweitfunktion, zweitCode}. Constat : la V2 ne pose que la fonction principale (zweitfunktion ignorée, comme le compte de l'app)."
+    ],
+    [
+     199,
+     282,
+     "titel (registre des titres, maByName si pas de maId) ; besetzungPruefen : attribution par rôle, Sipo ⇒ 425, rôles ouverts, fehlt/vakant/status, titres échus ou non déposés = Abweichung."
+    ],
+    [
+     283,
+     334,
+     "Surplus, fonction sans besoin, deuxième fonction à regarder, personnel absent, positions sans nom, registre non lu, date absente ; compteurs et ok ; bedarfKurz et ROLLE_KURZ."
+    ]
+   ]
+  }
+ }
+}

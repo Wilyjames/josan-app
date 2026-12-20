@@ -3,17 +3,26 @@ import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js
 import * as Speicher from "./storage.js";   // F27 : `sGetStand` s'il existe (a/l-storage-1111), sans dépendre de l'ordre des wagons
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
 import { leseFehlerFuer } from "./leseFehler.js";   // F27 : la lecture tombée, déjà notée par sGet
-import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js"; import { schalterAn } from "../data/backendFlag.js";   // 01c (13.11) : interrupteur arbeitsunfall:unfall_ohne_fileindex (dateiIndexieren)
+import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js"; import { schalterAn } from "../data/backendFlag.js"; import { dateiAusgeben, ausgabeBlob as dateiAusgabeBlob } from "./dateiAusgabe.js";   // 01c (13.11) : interrupteur arbeitsunfall:unfall_ohne_fileindex (dateiIndexieren)
 
-export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
+export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});dateiAusgeben({blob:b,name:fn}).catch(()=>{});}   // MOBIL-B (30.11.2026) : la porte de sortie commune (lib/dateiAusgabe.js) — même Blob, même nom ; au bureau le lien `download` d'hier, synchrone ; au téléphone le partage
 // ---------- Dateien (Fotos, AU, Lohnabrechnungen) ----------
 export function readDataUrl(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});}
+// HF-IOS 30.11.2026 (iPhone, Tank- und Material-Fotos) : ① un format que Safari ne décode pas (HEIC sur un iOS ancien) rejetait
+// avec un Event — le toast disait « undefined » ; il dit maintenant quoi faire. ② Safari plafonne la mémoire TOTALE des canvas de
+// la page : getContext("2d") rend alors null (TypeError « null is not an object ») ou toDataURL rend « data:, » (une photo VIDE
+// partait au magasin). Le canvas est libéré après usage (largeur 0), et sans canvas utilisable la photo part telle quelle
+// (prepFile contrôle toujours la taille). Banc : src/__tests__/hf-ios/foto-canvas.test.js
+export const BILD_UNLESBAR="Foto konnte nicht gelesen werden — bitte als JPG/PNG (Kamera: „Maximale Kompatibilität“) oder als PDF senden";
 export async function compressImage(file,max=1600,q=0.82){const url=await readDataUrl(file);
-  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(BILD_UNLESBAR));i.src=url;});
   const sc=Math.min(1,max/Math.max(img.width,img.height));
   const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
-  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-  return c.toDataURL("image/jpeg",q);}
+  try{const ctx=c.getContext("2d");if(!ctx)return url;
+    ctx.drawImage(img,0,0,c.width,c.height);
+    const d=c.toDataURL("image/jpeg",q);
+    return typeof d==="string"&&d.startsWith("data:image/")&&d.length>"data:image/jpeg;base64,".length?d:url;}
+  finally{try{c.width=0;c.height=0;}catch{/* rien à libérer */}}}
 export { DATEI_DATA_URL_MAX }; export const DATEI_GROESSE_4MB_SCHALTER="datei:groesse_4mb"; /** HF20 (17.11.2026, propriétaire) : la borne de prepFile — ~4 Mo de fichier sous la clé "an", sinon celle d'hier. docs/schalter/datei-groesse-4mb.md */ export function dateiDataUrlMax(){try{return schalterAn(DATEI_GROESSE_4MB_SCHALTER)===true?DATEI_DATA_URL_MAX_4MB:DATEI_DATA_URL_MAX;}catch{return DATEI_DATA_URL_MAX;}} export function dateiZuGrossText(){return dateiDataUrlMax()===DATEI_DATA_URL_MAX_4MB?"Datei zu groß (max. ~4 MB)":"Datei zu groß (max. ~2,5 MB)";}   // la borne de prepFile (module feuille, 06.11 : partagée avec les Sprachnachrichten)
 // l-revue-b (11.11.2026) · P098-2 : `erlaubt` (facultatif) — la liste des types admis (« application/pdf », ou un préfixe « image/ »). Un type hors liste est refusé AVANT toute lecture ; sans `erlaubt`, rien ne change pour les autres appelants.
 export const DATEI_TYP_TEXT="Nur PDF oder Foto";
@@ -243,7 +252,7 @@ export async function dateiEmpreinte(id){
   if(stand==="nicht_lesbar")return{dateiId,sha256:null,gespeichert:null,stand:"nicht_lesbar"};
   return{dateiId,...(await empreinteBeurteilen(datei))};
 }
-export function downloadDataUrl(name,dataUrl){const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}
+export function downloadDataUrl(name,dataUrl){if(dateiAusgabeBlob({dataUrl})){dateiAusgeben({dataUrl,name:name||"datei"}).catch(()=>{});return;}const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}   // MOBIL-B : la pièce décodée part par la porte commune ; une data-URL illisible garde le lien d'hier
 
 /** Visuel lisible pour les documents de démonstration (remplace les anciens PNG 1×1). */
 export function demoPreviewDataUrl(titel="Dokument",untertitel="Vorschau",art="dokument"){
@@ -322,8 +331,8 @@ export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (ke
 /** La pièce jointe d'une Krankmeldung : `{ gespeichert: true }`, ou
  *  `{ gespeichert: false, ohneNetz: true }` quand le réseau manque. Tout
  *  autre échec lève, comme `saveFile`. */
-export async function anhangOderOhneNetz(id,f){
-  try{await saveFile(id,f);return{gespeichert:true};}
+export async function anhangOderOhneNetz(id,f,{einmal=false,nurIn=null}={}){   // ma-audit-fix-1208 CONFORT 3 : `einmal` (dépôt sans doublon, dateiAblegen) rend l'id sous laquelle le contenu est au magasin ; sans lui, rien ne change
+  try{if(einmal)return{gespeichert:true,id:await saveFile(id,f,{einmal:true,nurIn})};await saveFile(id,f);return{gespeichert:true};}
   catch(e){if(istNetzAusfall(e))return{gespeichert:false,ohneNetz:true};throw e;}
 }
 // ============================================================
@@ -342,6 +351,7 @@ export async function anhangOderOhneNetz(id,f){
 //  c'est-à-dire toujours, pour un Mitarbeiter.
 //  Banc : src/__tests__/lot-g-1111/p002-5-ln-entfernen.test.js
 // ============================================================
+// eslint-disable-next-line no-unused-vars -- préexistant (base 4de960805e) : plus appelé, gardé tel quel (HOTFIX 07.12 : eslint 0 sur le fichier touché)
 function indexRechtRefus(e){
   return !!e&&(String(e.code||"")==="42501"||Number(e.status)===403||/Keine Berechtigung|row-level security/i.test(String(e.message||"")));
 }
@@ -432,12 +442,19 @@ export function dateiWarteschlangeNachholen() {
       if (dateiOhneNetz()) break;
       const e = await l.get(id).catch(() => null);
       if (!e || !e.wert) { await l.del(id).catch(() => {}); continue; }
+      if (e.verweigert) continue;   // HOTFIX 07.12.2026 (M2) : refusée définitivement — gardée sur l'appareil, plus renvoyée en boucle
       try {
         await sSet("file:" + id, e.wert);
         const kopf = await sKopf("file:" + id), da = kopf ? kopf.da : !!((await sGet("file:" + id, null)) || {}).data;
-        if (!da) break;   // pas de reçu : on garde, on repassera
+        if (!da) continue;   // pas de reçu : on garde, on repassera — HOTFIX 07.12.2026 (M2) : la suivante est tentée quand même
         await l.del(id);
-      } catch { break; }
+      } catch (err) {
+        // HOTFIX 07.12.2026 (M2) : un refus DÉFINITIF (42501 / 403, `istVerweigert`) bloquait toutes les entrées suivantes à
+        // jamais. Il marque l'entrée en échec et on passe à la suivante ; une panne réseau arrête le passage, comme avant.
+        let definitiv; try { definitiv = Speicher.istVerweigert(err) === true; } catch { definitiv = false; }
+        if (!definitiv) break;
+        await l.set(id, { ...e, verweigert: { code: String((err && (err.code || err.status)) || ""), am: new Date().toISOString() } }).catch(() => {});
+      }
     }
     return ((await l.keys().catch(() => [])) || []).map(String);
   })();
@@ -448,4 +465,24 @@ export function dateiWarteschlangeNachholen() {
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("online", () => { dateiWarteschlangeNachholen(); });
   if (typeof navigator !== "undefined" && navigator && navigator.onLine !== false && typeof indexedDB !== "undefined") setTimeout(() => { dateiWarteschlangeNachholen(); }, 0);
+}
+
+// ============================================================
+//  AUDIT A2 (30.11.2026) — LE RÉSEAU QUI TOMBE PENDANT L'ENVOI.
+//  `saveFile` ne met le binaire dans la file IndexedDB (ci-dessus) que si l'appareil se SAIT hors ligne au départ
+//  (`navigator.onLine === false`). Quand le réseau tombe EN COURS d'envoi (navigateur encore « en ligne »), `saveFile`
+//  lève, `anhangOderOhneNetz` rend `ohneNetz`, et la photo du PV ou de la panne était abandonnée.
+//  Ici : le même binaire, sous la MÊME id, entre dans la même file ; la ligne d'index suit (ou est notée pour plus
+//  tard, BA06-T2) ; l'envoi repart au retour du réseau (« online », démarrage en ligne) comme une photo prise hors ligne.
+//  Rend true si la file l'a pris ; false en démo / poste seul / sans IndexedDB (l'appelant garde l'ancien chemin).
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro.
+// ============================================================
+export async function dateiNachNetzausfallWarten(id, f) {
+  if (!id || !f || !f.data) return false;
+  try { if (Speicher.DEMO || typeof Speicher.istTeamModus !== "function" || !Speicher.istTeamModus()) return false; } catch { return false; }
+  const roh = { ...f }; delete roh.sha256;
+  const sha256 = await sha256VonDatenUrl(roh.data);
+  try { await dateiWartet(id, sha256 ? { ...roh, sha256 } : roh); } catch { return false; }
+  try { await dateiIndexieren(id); } catch { indexNachholenMerken([id]); }
+  return true;
 }

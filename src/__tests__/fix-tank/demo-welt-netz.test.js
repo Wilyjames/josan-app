@@ -14,8 +14,12 @@ const SUPA = readFileSync(fileURLToPath(new URL("../../supabase.js", import.meta
 // sont plus forcément le SEUL membre `global`, donc l'expression admet `, auth: { storage: sitzungsSpeicher(…) }`
 // — et seulement lui, entre `global` et la fermeture : un second `global`, ou le câblage déplacé hors de `global`,
 // restent ROUGES (les deux mutants ajoutés plus bas le mesurent).
+// M13, 04.12 (016386a208, diag:fehler_zaehler, AUS) — le fetch du client est désormais enveloppé, AU-DEHORS, par
+// `fehlerZaehlerFetch(…)` (lib/fehlerZaehler.js) : un pur observateur — chaque requête appelle la fonction intérieure,
+// donc passe par demoWeltFetch ; son envoi (client_fehler_zaehlen) passe par supabase.rpc, donc par la même garde.
+// L'expression l'admet en option, comme frischeFetch ; la garde demoWeltFetch reste exigée au cœur, mot pour mot.
 const verdrahtet = (q) => /import \{ demoWeltFetch \} from "\.\/lib\/demoWeltNetz\.js";/.test(q)
-  && /createClient\(welt\.url, welt\.key, \{ global: \{ fetch: (?:frischeFetch\()?ohneSitzungFetch\(\(\) => demoWeltFetch\(globalThis\.fetch\)\)\)? \}(?:, auth: \{ storage: sitzungsSpeicher\(.*?\) \})? \}\)/.test(q);
+  && /createClient\(welt\.url, welt\.key, \{ global: \{ fetch: (?:fehlerZaehlerFetch\()?(?:frischeFetch\()?ohneSitzungFetch\(\(\) => demoWeltFetch\(globalThis\.fetch\)\)\)?\)? \}(?:, auth: \{ storage: sitzungsSpeicher\(.*?\) \})? \}\)/.test(q);
 
 async function sendetNachAussen(wrap, aktiv) {
   const echt = vi.fn(async () => new Response("[]", { status: 200 }));
@@ -51,8 +55,8 @@ describe("Demo-Welt palette · kein Netz", () => {
     expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
   });
   it("Mutant : le câblage déplacé hors de `global` → ROUGE", () => {
-    const mut = SUPA.replace("{ global: { fetch: frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))) }",
-      "{ global: { fetch: globalThis.fetch }, x: { fetch: frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))) }");
+    const mut = SUPA.replace("{ global: { fetch: fehlerZaehlerFetch(frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch)))) }",
+      "{ global: { fetch: globalThis.fetch }, x: { fetch: fehlerZaehlerFetch(frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch)))) }");
     expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
   });
   it("Mutant : une garde qui laisse passer → ROUGE", async () => {

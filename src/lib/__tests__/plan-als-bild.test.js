@@ -299,6 +299,8 @@ describe("l'écran WhatsApp : le bon chat, puis Strg+V", () => {
   it("la consigne reste affichée sous les boutons, et l'envoi pose la date d'envoi", () => {
     expect(APP).toMatch(/kopiertHinweis&&kopiertHinweis\.fuer===cur&&<div className="hint wax-kopiert no-print">/);
     expect(bild).toMatch(/gesendet\(\)/);
-    expect(APP).toMatch(/const gesendet=\(\)=>\{[^\n]*setWaState\(\{\.\.\.waState,\[curKey\]:new Date\(\)\.toISOString\(\)\}\)/);   // u-app1-d : P077-1 garde le droit devant, l écriture est la même
+    // u-app1-d : P077-1 garde le droit devant. B6bis-2 (30.11, 264be35ca3, banc hf-ma-sicht-1129/b6bis-app-einzeln) :
+    // la MÊME date d'envoi `t` part sous la clé par nom ET sous les clés « <tag>#<maId> » (waMaIdEinzeln) — forme exacte figée.
+    expect(APP).toMatch(/const gesendet=\(\)=>\{[^\n]*\{const t=new Date\(\)\.toISOString\(\);return setWaState\(\{\.\.\.waState,\[curKey\]:t,\.\.\.waMaIdEinzeln\(week,eins,cur,data\.stammdaten,curKey,t\)\}\);\}/);
   });
 });

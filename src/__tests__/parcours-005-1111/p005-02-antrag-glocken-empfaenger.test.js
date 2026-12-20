@@ -64,7 +64,7 @@ async function glocken(typ, payload = {}) {
   const S = {
     ...antraegeLogic, ...einreichenZiel,
     typ, name: "Test Person", antragId: "p005-a1", payload: { von: "2026-11-12", ...payload },
-    auOhneNetz: false, KRANK_AU_OHNE_NETZ_GLOCKE, notificationsRepository, luAn, LU_SCHALTER,
+    auOhneNetz: false, KRANK_AU_OHNE_NETZ_GLOCKE, notificationsRepository, luAn, LU_SCHALTER, dokOhneNetz: false, ANHANG_OHNE_NETZ_GLOCKE: "", glockenTag: (x) => x,   /* ma-audit-fix-1208 : le bloc lit aussi le jour lisible (CONFORT 2, clé AUS = le texte tel quel) et le mot « sans document » (G2) */
     tt: (s) => s, console: { ...console, warn: () => {} },
   };
   // sloppy mode exprès : `with` donne au bloc la même portée de noms que dans App.jsx

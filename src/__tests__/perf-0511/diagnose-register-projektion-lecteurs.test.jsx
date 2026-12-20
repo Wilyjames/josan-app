@@ -107,10 +107,11 @@
 //  NON COUVERT, À DESSEIN. Les évasions connues, relevées par les revues du
 //  05 et du 06.11 (tours 1 à 4), que ce banc NE VOIT PAS ; aucune n'est
 //  fermée ici, et la liste n'est pas close. Le test « connu-limité »
-//  (it.skip, à la fin du fichier) rejoue en mémoire l'exemple de chaque
+//  (à la fin du fichier) rejoue en mémoire l'exemple de chaque
 //  évasion nommée (H01 à H07, P01) — ceux des lecteurs contre ②, celui du
-//  plugin contre la mesure de la projection : joué sans skip, il rougit et
-//  les nomme toutes. Il servira le jour où l'on voudra les fermer.
+//  plugin contre la mesure de la projection — et VÉRIFIE qu'elles sont
+//  toutes encore ouvertes (19.12., règle « skipped = rouge » : plus de
+//  it.skip). Qui en ferme une le voit rougir et la retire de la liste.
 //  · H01 — une clé formée à l'exécution, passée à une aide qui indexe. ②
 //    épingle le texte de chaque accès calculé et la liaison de sa clé ;
 //    quand la clé est un paramètre de l'aide — funktionZustand(zeile,
@@ -285,6 +286,7 @@ import process from "node:process";
 import { parse } from "@babel/parser";
 import traverseModule from "@babel/traverse";
 import * as BT from "@babel/types";
+import { istPaieName } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 import {
   registerProjektionPlugin,
   GATE_WURZEL_WEG, GATE_TOR_WEG, ZELLE_WEG, ABDECKUNG_WURZEL_WEG, ZEILE_WEG, FOLGE_ZELLE_WEG, QUELLE_WEG,
@@ -296,6 +298,11 @@ const { diagnose } = await import("../../lib/diagnose.js");
 const { clean: CLEAN } = await import("../../lib/format.js");
 
 const ROOT = process.cwd();
+// C3 K-ROUGES-ESSAI-B (19.12) : PAIE jamais lue — un fichier de paie (prédicat de C, scripts/paie-garde.mjs, sur le NOM) n'est ni
+// recensé ni ouvert ; le recensement le note dans `paie` (noms seulement). Les imports PROPRES d'un module de paie restent donc hors
+// recensement (lire la paie est interdit) : dit dans le rendu, pas caché.
+const { istPaie } = await import("../../../scripts/paie-garde.mjs");
+const paieName = (rel) => istPaie(join(ROOT, rel)) || /lohn/i.test(rel);   // refus A9 (R2) : + « lohn » N'IMPORTE OÙ dans le chemin entier, sans casse (src/a/bLohnC.js)
 const lies = (p) => readFileSync(join(ROOT, p), "utf8");
 const html = (el) => renderToStaticMarkup(el);
 /** Les registres COMPLETS : le texte des fichiers, relu en JSON — ce que vitest sert pour leur import (le banc
@@ -1493,10 +1500,21 @@ const IMPORT_META = {
     "la même adresse d'asset, pour le gabarit LNW-FWD",
   "src/lib/dokument/original/laden.js : new URL(\"../../../assets/vorlagen/lnw-infrago.pdf\", import.meta.url)":
     "la même adresse d'asset, pour le gabarit LNW-Infrago",
-  "src/modules/ma-design/seedPalette.js : import.meta.glob(\"../**/seedPalette.*.js\")":
+  // 20.12.2026 (n°66, C3 NP-1220) : le motif a reçu l'exclusion de paie par le NOM (K-TROUS-FILS 28220fd272) ; même glob, deux négations en plus.
+  "src/modules/ma-design/seedPalette.js : import.meta.glob([\"../**/seedPalette.*.js\", \"!../**/*[lL][oO][hH][nN]*/**\", \"!../**/*[lL][oO][hH][nN]*\"])":
     "le SEUL glob de src/, et il charge des modules : l'assembleur des fragments de palette de démonstration. Son motif les nomme par leur fichier (seedPalette.<écran>.js) — mesuré : 11 fragments sous src/modules/, aucun registre (.json) et aucun lecteur ne peut y correspondre. Il est NON eager et sous `import.meta.env.DEV && paletteAktiv()` : en production la condition vaut false dès la compilation, le build n'en garde aucun morceau (le pavé de la l.90-93 dit pourquoi un glob eager, lui, partait dans dist/)",
   "src/main.jsx : import.meta.hot":
     "le crochet de rechargement du serveur de dev (il recharge la page) : undefined dans le build, et il ne nomme aucun module",
+  // 06.12.2026 (M40-W2, épinglé selon la règle du message du banc ; arrivé avec T8 SchrittSteuerung, 5f3ae891fe / 4b225a8b98) :
+  //  un glob « eager » sur UN fichier littéral, sans motif. Mesuré : sa fermeture (rejeuRechner.js → rejeuRechner.worker.js,
+  //  lib/zwilling/reglerSimulation.js) ne nomme ni diagnose/ ni un .json, et ces fichiers sont eux-mêmes recensés.
+  "src/modules/tagesbericht/components/SchrittSteuerung.jsx : import.meta.glob(\"../../zwillingRechner/rejeuRechner.js\", { eager: true })":
+    "un glob eager sur UN fichier littéral (le jumeau du lot R, rejeuRechner.js), pas un motif : pour Vite c'est un import statique de ce seul fichier ; sa fermeture (rejeuRechner.worker.js, lib/zwilling/reglerSimulation.js) ne charge ni registre ni lecteur, et chacun de ces fichiers est recensé ici comme les autres", "src/modules/zwillingRegler/selbst/SelbstWahl.jsx : import.meta.glob([\"../../*/autopilot*/selbst.js\", \"!../../*[lL][oO][hH][nN]*/**\", \"!../../*[lL][oO][hH][nN]*\"], { eager: true })": "AUTO-1214 lot 3g (14.12) : le point d'inscription des fenêtres autopilote (convention src/modules/<module>/autopilot*/selbst.js, chacune ajoute son interrupteur à la page Selbstständigkeit). Mesuré au 14.12 : AUCUN fichier ne répond au motif ; le motif ne peut nommer que des selbst.js, jamais diagnose/ ni un registre .json", "src/modules/v2/anschluss/laufHintergrund.js : new URL(\"./laufWorker.js\", import.meta.url)": "PERF-LAUF (18.12), épinglé par PLANSPIEL-3 sur ordre de COORD : l'adresse d'un Worker module (new Worker(new URL(…), { type: \"module\" })), clé perf:lauf_worker_1218 ; Vite en fait un chunk de laufWorker.js, dont la fermeture (v2/szenario/gesamt.js, lib/schalterKarte.js) est recensée ici comme le reste ; aucun registre ni lecteur chargé par cette adresse", "src/modules/v2/recette/werkzeug/recette-bericht.mjs : new URL(\"../../../../..\", import.meta.url)": "V2-RECETTE (18.12) : un OUTIL node (recette-bericht.mjs, lancé à la main par recette-lauf.sh) qui calcule la racine du dépôt pour lire les sorties de banc ; aucune source de l'app ne l'importe, le build n'en fait aucun module, et il ne charge ni registre ni lecteur",
+};
+/** 20.12.2026 (n°66, C3 NP-1220) : fichiers hors de src/ ou de bancs qu'un fichier de src/ atteint, chacun avec sa raison (liste EXACTE). */
+const AUSSERHALB = {
+  "src/__tests__/mod-gemeinsam-1111/_chromium.js":
+    "l'aide Chromium des bancs, importée par src/modules/v2/recette/cssverdict/buendelnOhnePaie.mjs (verdict CSS R2, 6a6fd767b4, 19.12) : un OUTIL de recette que seuls des bancs importent (aucun fichier de l'app hors __tests__ ne le nomme) ; il ne charge ni registre ni lecteur",
 };
 /** require : chacun avec sa raison. */
 const REQUIRE_NUTZUNG = {
@@ -1578,7 +1596,97 @@ const REQUIRE_NUTZUNG = {
 /** eval, Function : du code construit à l'exécution, que ni le build ni ce recensement ne lisent. Chacun avec sa raison. */
 const LAUFZEIT = {};
 /** Les chaînes et gabarits qui nomment diagnose/ ou un .json, hors des sources d'import : chacun avec sa raison. */
+const PLANSPIEL_PROVENANCE = "la ville générée du Planspiel (concept:planspiel_1215, chunk paresseux, clé AUS : jamais chargée) : citation de PROVENANCE dans ses données ou ses textes (fichier source d une fiche, d un registre, route citée) — du texte, jamais importé ; les .json que la ville lit sont embarqués (PL_DATEI), ses replis fetch de la page autonome ne servent pas dans l app";
 const PFADE = {
+  // 15.12.2026 (H1 intégration Planspiel 1215) — 45 citations de provenance du bundle généré planspiel.gen.js (app-bauen.mjs).
+  //  Régénérer le bundle peut changer ces extraits : relever à nouveau ce banc et repiquer la liste.
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"/diagnose\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"KATALOG-1213.json · Feld d\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"Konzept Kap. 17, stadt.json#konzept.schutz\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"P §5 ; listen.json#rattachement\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"daten.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/ZWILLING-1213/KATALOG-1213.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/planspiel-1215/stadt.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/planspiel-1215/zahlen-register.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"element-motor.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"katalog-1213.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"katalogModelle-1204.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"listen.json#rattachement (Konzept §5)\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"listen.json#rattachement ; P §5\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"netzKern.gen.json#register\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/lib/zwilling/katalogModelle-1204.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/lib/zwilling/katalogModelle.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/lib/zwilling/netzKern.gen.json · netzBasis.js\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/lib/zwilling/netzKern.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/modules/diagnose/clientFehler.js\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/modules/diagnose/components/DiagnoseView.jsx\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"src/modules/zwillingRegler/messung/schalterManifest.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"stadt.json#konzept.schritte, Audits A/B\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"stadt.json#konzept.schritte\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"stadt.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"zahlen-register.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…\":\"Zug : Karte der Prod (karte-prod-1215.json, 01:45Z) + hotfix:machbarkeit_paar…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…e seule du 28.11 (ablaeufe-prod-20261128.json) — ids, fonctions et délais seulem…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…e seule du 28.11 (ablaeufe-prod-20261128.json, sha256 10d3afec5d5745ab6e93390132…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…quelle\":\"docs/ZWILLING-1213/KATALOG-1213.json (ohne Spalte fr) = Seed 2026121303…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…quelle\":\"docs/ZWILLING-1213/KATALOG-1213.json (seed de supabase/migrations/20261…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/planspiel.gen.js : \"…src/lib/zwilling/katalogModelle-1204.gen.json\",\"funktion\":\"Vorlage · simuliereSi…\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/ablaeufe.js : \"src/modules/tagesbericht/profilVerteilungV2.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/fiche.js : \"fiche.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  // PLANSPIEL-2 D1b (18.12), épinglé par PLANSPIEL-3 sur ordre de COORD : le champ « quelle » du catalogue 1217, un texte
+  "src/modules/planspiel1215/lesen/katalog1217.js : \"docs/ablaeufe-1217/KATALOG.json (700, Steuerpult)\"": PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/katalog1217.js : \"lesen/ablaeufeV2_1216.gen.json (533)\"": PLANSPIEL_PROVENANCE,
+  // E8 (PLANSPIEL-3, 18.12) : la fiche sans maquette nomme sa source, la table élément → intérieur (texte de provenance, pas de lecture)
+  "src/modules/planspiel1215/lesen/fiche.js : \"innen/zuordnung.gen.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/fiche.js : \"src/modules/tagesbericht/profilVerteilungV2.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/geschichten.js : \"src/modules/tagesbericht/profilVerteilungV2.json\"":
+    PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/regelkreis.js : \"src/lib/zwilling/draht-entscheidungen-20261128.json\"":
+    PLANSPIEL_PROVENANCE,
+  // 13.12.2026 (Z1 F5b) — le registre des comportements du Zwilling nomme l'écran hôte de son panneau Diagnose.
+  "src/modules/zwillingRegler/verhalten/register.js : \"src/modules/diagnose/components/DiagnoseView.jsx\"":
+    "le chemin de l'écran hôte dans le registre des comportements (verhalten/register.js, champ montiert) : lu par les bancs et le script de liste, jamais importé ni chargé à l'exécution",
+  // 29.11.2026 (M9, relevé des rouges préexistants du train38) — DEUX NOMS DE TÉLÉCHARGEMENT DE PLUS, même famille
+  //  que storage.js et backup.js : le fichier « Meine Daten » du Tagesbericht que le navigateur enregistre.
+  "src/modules/tagesbericht/components/MeineDaten.jsx : \"tagesbericht-meine-daten-ueberblick.json\"":
+    "le nom du fichier « Überblick » de Meine Daten que le navigateur télécharge (MeineDaten.jsx, ueberblickDatei) : un nom de fichier, jamais un chemin de module ni un registre",
+  "src/modules/tagesbericht/components/MeineDaten.jsx : `tagesbericht-meine-daten-${…}.json`":
+    "le nom du fichier par année de Meine Daten que le navigateur télécharge (MeineDaten.jsx, datei(j)) : un nom de fichier, jamais un chemin de module ni un registre",
   // 14.11.2026 — DEUX NOMS DE TÉLÉCHARGEMENT DE PLUS, même famille que les deux
   //  premiers : ce sont les noms que le navigateur donne au fichier qu'il
   //  enregistre, assemblés à l'exécution. Aucun n'est un chemin de module, et
@@ -1600,7 +1708,7 @@ const PFADE = {
   "src/lib/backup.js : `josan-backup_${…}-${…}-${…}_${…}${…}.json`": "le nom du fichier de sauvegarde que le navigateur télécharge : jamais un chemin de module",
   "src/lib/dokument/nachweisPaket.js : `Nachweis-Paket_${…}-${…}_${…}_${…}.json`": "le nom du paquet de preuves que le navigateur télécharge : jamais un chemin de module",
   "src/modules/diagnose/components/DiagnoseView.jsx : \"application/json,.json\"": "l'attribut accept du champ de fichier de la restauration : un type de fichier, pas un chemin",
-  "src/styles.js : `…ERO DE LIGNE par LAUF-4 (HERITAGE-LAUF-4.json, PORTE-3, K16V, ANC2/ANC3 : l.1…`": "un commentaire de la feuille de styles (un gabarit CSS) qui nomme un fichier du cahier : du texte", "src/modules/projektierung/austauschCsv.js : `${…}${…}.json`": "le nom du fichier d'échange d'un dossier de Projektierung que le navigateur télécharge (austauschCsv.js:100, `<basis>[_anonym].json`) : un nom de fichier produit, jamais un chemin de module ni un registre", "src/modules/projektierung/components/AustauschAbschnitt.jsx : \".json,application/json\"": "l'attribut accept du champ de fichier de l'import d'un dossier de Projektierung (AustauschAbschnitt.jsx:91) : un type de fichier, pas un chemin, même famille que DiagnoseView",
+  "src/styles.js : `…ERO DE LIGNE par LAUF-4 (HERITAGE-LAUF-4.json, PORTE-3, K16V, ANC2/ANC3 : l.1…`": "un commentaire de la feuille de styles (un gabarit CSS) qui nomme un fichier du cahier : du texte", "src/modules/projektierung/austauschCsv.js : `${…}${…}.json`": "le nom du fichier d'échange d'un dossier de Projektierung que le navigateur télécharge (austauschCsv.js:100, `<basis>[_anonym].json`) : un nom de fichier produit, jamais un chemin de module ni un registre", "src/modules/projektierung/components/AustauschAbschnitt.jsx : \".json,application/json\"": "l'attribut accept du champ de fichier de l'import d'un dossier de Projektierung (AustauschAbschnitt.jsx:91) : un type de fichier, pas un chemin, même famille que DiagnoseView", "src/modules/projekte/components/LvDbPanel.jsx : \".json,application/json\"": "M3 LV DB (08.12) : l'attribut accept du champ de fichier « LV importieren (JSON) » : un type de fichier, pas un chemin, même famille qu'AustauschAbschnitt", "src/modules/v2/recette/werkzeug/recette-bericht.mjs : \".json\"": "V2-RECETTE (18.12) : l'outil node recette-bericht.mjs filtre les sorties JSON de banc (x.endsWith(\".json\")) dans un dossier de travail ; il n'est importé par aucune source de l'app et ne lit aucun registre de diagnose/",
 };
 
 /** Les extensions que Vite essaie (resolve.extensions par défaut). */
@@ -1608,6 +1716,7 @@ const ENDUNGEN = [".mjs", ".js", ".mts", ".ts", ".jsx", ".tsx", ".json"];
 const CODE = /\.[cm]?[jt]sx?$/;
 const DATEI = new Map();
 const istDatei = (rel) => {
+  if (paieName(rel)) return false;   // refus A3 (R2) : le NOM (non ancré, /lohn/i) AVANT tout statSync
   let v = DATEI.get(rel);
   if (v === undefined) { try { v = statSync(join(ROOT, rel)).isFile(); } catch { v = false; } DATEI.set(rel, v); }
   return v;
@@ -1625,6 +1734,7 @@ function aufloesen(vonRel, spec, extra = null) {
   const rein = spec.split(/[?#]/)[0];
   if (!rein.startsWith(".") && !rein.startsWith("/")) return null;
   const b = (rein.startsWith("/") ? rein.slice(1) : join(dirname(vonRel), rein)).replace(/\\/g, "/");
+  if (paieName(b)) return b;   // refus A3 (R2) : cible de paie NOMMÉE, jamais stat ni realpath (le recensement la range dans c.paie)
   const ts = b.match(/^(.*)\.([cm]?)js(x?)$/);
   const kandidaten = () => [b, ...ENDUNGEN.map((e) => b + e), ...(ts ? [`${ts[1]}.${ts[2]}ts${ts[3]}`] : []), ...ENDUNGEN.map((e) => `${b}/index${e}`)];
   const da = (k) => extra && Object.prototype.hasOwnProperty.call(extra, k);
@@ -1684,9 +1794,10 @@ function srcQuellen() {
     besucht.add(wirklich);
     for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
       const rel = `${dir}/${e.name}`;
+      if (paieName(rel)) continue;   // refus A9 (R2) : le NOM d'abord, avant tout stat, parcours ou lecture
       const st = e.isSymbolicLink() ? statSync(join(ROOT, rel)) : e;
       if (st.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(rel); continue; }
-      if (st.isFile() && CODE.test(e.name)) aus[rel] = readFileSync(join(ROOT, rel), "utf8");
+      if (st.isFile() && CODE.test(e.name) && !paieName(rel)) aus[rel] = readFileSync(join(ROOT, rel), "utf8");   // PAIE : écartée par son nom, avant lecture
     }
   };
   lauf("src");
@@ -1797,7 +1908,7 @@ function recensement(quellen, zusatz = {}) {
   for (const rel of Object.keys(quellen)) if (!istDatei(rel)) mehr[rel] = true;
   const extra = Object.keys(mehr).length ? mehr : null;
   const alle = new Map(Object.entries(quellen)); const offen = [...alle.keys()];
-  const c = { dateien: 0, bezug: {}, aufrufer: [], berechnet: [], meta: [], require: [], laufzeit: [], pfade: [], unbekannt: [], unaufgeloest: [], ausserhalb: [] };
+  const c = { dateien: 0, bezug: {}, aufrufer: [], berechnet: [], meta: [], require: [], laufzeit: [], pfade: [], unbekannt: [], unaufgeloest: [], ausserhalb: [], paie: [] };
   while (offen.length) {
     const rel = offen.pop();
     const z = zensusDatei(rel, alle.get(rel));
@@ -1808,13 +1919,14 @@ function recensement(quellen, zusatz = {}) {
       const ziel = aufloesen(rel, s, extra);
       if (!ziel) { c.unaufgeloest.push(`${rel} : ${s}`); continue; }
       if (ZIELE[ziel]) t.add(ZIELE[ziel]);
+      if (!(ziel in zusatz) && paieName(ziel)) { c.paie.push(ziel); continue; }   // PAIE : jamais ouverte (nom seulement)
       if (CODE.test(ziel) && !alle.has(ziel) && !ziel.split("/").includes("node_modules")) { alle.set(ziel, zusatz[ziel] ?? lies(ziel)); c.ausserhalb.push(ziel); offen.push(ziel); }
     }
     if (t.size) c.bezug[rel] = [...t].sort();
     if (z.nennt) c.aufrufer.push(rel);
     c.berechnet.push(...z.berechnet); c.meta.push(...z.meta); c.require.push(...z.require); c.laufzeit.push(...z.laufzeit); c.pfade.push(...z.pfade);
   }
-  for (const k of ["aufrufer", "berechnet", "meta", "require", "laufzeit", "pfade", "unbekannt", "unaufgeloest", "ausserhalb"]) c[k] = [...new Set(c[k])].sort();
+  for (const k of ["aufrufer", "berechnet", "meta", "require", "laufzeit", "pfade", "unbekannt", "unaufgeloest", "ausserhalb", "paie"]) c[k] = [...new Set(c[k])].sort();
   c.bezug = Object.fromEntries(Object.entries(c.bezug).sort(([a], [b]) => (a < b ? -1 : 1)));
   c.view = diagnoseView(alle.get(VIEW));
   return c;
@@ -2204,7 +2316,7 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     expect(r.anNichtLeser, "ce qu'un lecteur passe à un non-lecteur (JosanWahl, tt, clean, berlinZeit) : si rien du registre n'y part, épingle-le dans AN_NICHT_LESER").toEqual([...AN_NICHT_LESER].sort());
     // Les non-lecteurs, et tout ce qu'ils importent : aucune clé retirée nommée, même s'ils recevaient un objet du registre.
     const huelle = nichtLeserHuelle();
-    expect(Object.keys(huelle).sort(), "les non-lecteurs et ce qu'ils importent : un fichier de plus est vérifié ci-dessous ; ajoute-le ici").toEqual(["src/i18n.js", "src/lib/dates.js", "src/lib/format.js", "src/modules/gemeinsam/JosanWahl.jsx", "src/modules/gemeinsam/josanWahlOptionen.js"]);
+    expect(Object.keys(huelle).sort(), "les non-lecteurs et ce qu'ils importent : un fichier de plus est vérifié ci-dessous ; ajoute-le ici").toEqual(["src/i18n.js", "src/lib/dates.js", "src/lib/format.js", "src/lib/hotfixUhrzeitLesen1215.js", "src/lib/schalterKarte.js", "src/modules/gemeinsam/JosanWahl.jsx", "src/modules/gemeinsam/josanWahlOptionen.js"]);
     expect(Object.entries(huelle).flatMap(([d, code]) => { const x = releve(d, code); return [...x.zugriffe.map((z) => `${z.wo} : ${z.wer}`), ...x.nackt]; }), "un non-lecteur, ou ce qu'il importe, nomme une clé retirée").toEqual([]);
     // clean, la feuille sûre de ⑥ : une chaîne, quoi qu'on lui donne.
     expect([{}, [], null, undefined, 7, "a  b", GATE.tore[0]].map((x) => typeof CLEAN(x))).toEqual(Array(7).fill("string"));
@@ -2260,8 +2372,14 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     expect(c.pfade, "une chaîne ou un gabarit qui nomme diagnose/ ou un .json : épingle-le dans PFADE avec sa raison").toEqual(Object.keys(PFADE).sort());
     expect(c.unbekannt, "une source nue qui n'est pas un paquet installé (un alias, un module virtuel) : le recensement ne sait pas où elle mène").toEqual([]);
     expect(c.unaufgeloest, "une source relative qui ne se résout pas").toEqual([]);
-    expect(c.ausserhalb, "un fichier hors de src/ (ou d'un dossier de bancs) qu'un import de l'app atteint").toEqual([]);
-    for (const [k, warum] of Object.entries({ ...IMPORT_BERECHNET, ...IMPORT_META, ...REQUIRE_NUTZUNG, ...LAUFZEIT, ...PFADE })) expect(warum.length, k).toBeGreaterThan(30);
+    expect(c.ausserhalb, "un fichier hors de src/ (ou d'un dossier de bancs) qu'un import de l'app atteint : épingle-le dans AUSSERHALB avec sa raison").toEqual(Object.keys(AUSSERHALB).sort());
+    // C3 K-ROUGES-ESSAI-B : le filtre de paie mord (l'app importe bien des modules de paie) et ne retient QUE de la paie, jamais ouverte
+    expect(c.paie.length, "imports de l'app vers la paie, écartés par leur nom").toBeGreaterThan(0);
+    expect(c.paie.filter((r) => !paieName(r)), "seuls des noms de paie dans c.paie").toEqual([]);
+    // refus A9 (R2) — contre-épreuve sur des NOMS fabriqués (aucun fichier lu) : « lohn » partout dans le chemin, sans casse
+    expect(["src/a/bLohnC.js", "src/lohn/x.js", "src/modules/x/LOHNtabelle.jsx", "src/a/b/c-lohnsaetze.js"].map(paieName)).toEqual([true, true, true, true]);
+    expect(["src/a/b.js", "src/modules/v2/lage.js", "src/lib/l0hn.js"].map(paieName)).toEqual([false, false, false]);
+    for (const [k, warum] of Object.entries({ ...IMPORT_BERECHNET, ...IMPORT_META, ...AUSSERHALB, ...REQUIRE_NUTZUNG, ...LAUFZEIT, ...PFADE })) expect(warum.length, k).toBeGreaterThan(30);
     // DiagnoseView : la Tafel (export par défaut seul, sans prop), useRegister seul, `{ gate: GATE_SWEEP }` passé tel quel à ⑥.
     expect(c.view, "DiagnoseView ne fait que monter la Tafel et passer le Gate Sweep à ⑥").toEqual({
       importe: { "GateSweepTafel.jsx": ["default"], "registerLaden.js": ["useRegister"] },
@@ -2313,10 +2431,11 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
   //  ni ② ne la voient : celles des lecteurs appliquées EN MÉMOIRE à
   //  GateSweepTafel.jsx comme les mutants du garde ; celle du plugin (P01)
   //  appliquée à son texte, chargé d'un fichier temporaire, sa projection
-  //  mesurée comme ② la mesure. SKIP, et c'est la raison : elles sont
-  //  OUVERTES, ce test rougit tant qu'elles le sont. Joué une fois sans skip
-  //  (06.11, tour 5) : rouge, les neuf exemples nommés. Qui fermera l'une
-  //  d'elles retire le skip, et ce test dira celles qui restent.
+  //  mesurée comme ② la mesure. Elles sont OUVERTES (06.11, tour 5 : les neuf
+  //  exemples passent). 19.12. (PLANSPIEL-3, règle « skipped = rouge ») : le
+  //  test ne saute plus, il VÉRIFIE cette raison — exactement les neuf restent
+  //  ouvertes. Qui en ferme une voit ce test rougir : il la retire alors de
+  //  CONNU_OFFEN, avec sa preuve.
   // ------------------------------------------------------------
   const RANGEE_SA = `<tr key={z.anker} onClick={() => setDetail(detail === z.anker ? null : z.anker)}>`;
   const FUNKTION_SA = `<td><b>{z.funktion}</b></td>`;
@@ -2365,7 +2484,8 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
   const P01 = ["P01", "une règle du plugin qui dépend d'une valeur que ne portent ni les registres réels ni le squelette : une porte du module zz-neu perdrait sa porte",
     "la projection n'est mesurée que sur ces deux entrées (aucune porte de zz-neu) ; ① et le banc de projection ne lisent que les registres du jour",
     "scripts/lib/register-projektion.mjs", [["const tor = ohne(t, GATE_TOR_WEG);", "const tor = ohne(t, t && t.modul === \"zz-neu\" ? [...GATE_TOR_WEG, \"porte\"] : GATE_TOR_WEG);"]]];
-  it.skip("connu-limité : ce que ce banc ne voit pas — une clé formée à l'exécution passée à une aide qui indexe (H01, H02, H04, H06), un homonyme réaffecté (H03), une écriture dans le registre qui change un receveur de niveau (H07), un JSXMemberExpression (H05), une règle du plugin sur une valeur que ni les registres ni le squelette ne portent (P01) ; ① ne rend ni la vue combinée, ni les gestionnaires, ni les rappels que React n'appelle qu'au client (comparateur de memo, effets, refs), ni les branches que les données ne prennent pas", async () => {
+  const CONNU_OFFEN = ["H01", "H02", "H04", "H06 · memo", "H06 · useEffect", "H03", "H07", "H05", "P01"];
+  it("connu-limité (vérifié ouvert) : ce que ce banc ne voit pas — une clé formée à l'exécution passée à une aide qui indexe (H01, H02, H04, H06), un homonyme réaffecté (H03), une écriture dans le registre qui change un receveur de niveau (H07), un JSXMemberExpression (H05), une règle du plugin sur une valeur que ni les registres ni le squelette ne portent (P01) ; ① ne rend ni la vue combinée, ni les gestionnaires, ni les rappels que React n'appelle qu'au client (comparateur de memo, effets, refs), ni les branches que les données ne prennent pas", async () => {
     const echt = leserQuellen();
     const basis = pruefe(echt);
     for (const [name, was, warum] of [...CONNU_LIMITE, P01]) expect([was.length, warum.length].every((n) => n > 40), name).toBe(true);
@@ -2406,6 +2526,7 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     } finally {
       unlinkSync(tmp);
     }
-    expect(offen, "une évasion connue que ② laisse encore passer").toEqual([]);
+    // la raison du « connu-limité », vérifiée : chacune des neuf évasions nommées passe encore (aucune n'a été fermée en silence)
+    expect(offen.map((x) => x.split(" : ")[0]), "les évasions connues, toutes encore ouvertes").toEqual(CONNU_OFFEN);
   }, 120000);
 });

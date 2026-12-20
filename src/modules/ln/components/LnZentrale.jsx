@@ -23,7 +23,7 @@ import { KwSchalter } from "../../gemeinsam/ModulNavigation.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { quelleMeta } from "../logic.js";
 import { C } from "../../../styles.js";
-import KpiKachel from "../../../components/KpiKachel.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import { zentraleKopfAn, vonSatz, kennzahl } from "../../gemeinsam/zentraleKopf.js"; import { zentraleKopfKompaktAn } from "../../gemeinsam/zentraleKopfKompakt.js";   // T32 ; HF8 (ui:zentrale_kopf_kompakt)
+import KpiKachel from "../../../components/KpiKachel.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import { zentraleKopfAn, vonSatz, kennzahl } from "../../gemeinsam/zentraleKopf.js"; import { zentraleKopfKompaktAn } from "../../gemeinsam/zentraleKopfKompakt.js"; import { enteteVueAn } from "../../gemeinsam/enteteModell.js";   /* n°1058-c : sous ui:entete_alle_1123, plus de ModulKopf ici (la bande du Ressort le porte) */   // T32 ; HF8 (ui:zentrale_kopf_kompakt)
 import { LN_ZENTRALE_MENUES, lnZentrale, lnZentraleStart, boxStandChip } from "../arZentrale.js";
 import { lesbar } from "../../../lib/farbeLesbar.js"; import "../lnZentralePremium.css"; import { lnPremiumAttribute, lnZentralePremiumAn } from "../lnZentralePremium.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // HF9 (16.11) : sous ui:ln_zentrale_premium (AUS : rien)
 
@@ -58,7 +58,7 @@ export default function LnZentrale({ boxen = [], lnState = {}, nav, onKw, boxKar
 
   return (
     <div className="lnz rf-ln-eingang" data-anker="ln.zentrale" {...lnPremiumAttribute()}>
-      {zentraleKopfAn() && <ModulKopf anker="ln-zentrale" ueber={tt("Ressort")} titel="Leistungsnachweise" satz={vonSatz(vorab.zahlen["bearb-angenommen"], vorab.zahlen["ausgabe-alle"], "angenommen")} kennzahl={kennzahl(vorab.zahlen["eingang-neu"], "zu prüfen")} kompakt={zentraleKopfKompaktAn()} />}   {/* T32 : sous ui:zentrale_kopf (AUS : rien) */}
+      {zentraleKopfAn() && !enteteVueAn("ln") && <ModulKopf anker="ln-zentrale" ueber={tt("Ressort")} titel="Leistungsnachweise" satz={vonSatz(vorab.zahlen["bearb-angenommen"], vorab.zahlen["ausgabe-alle"], "angenommen")} kennzahl={kennzahl(vorab.zahlen["eingang-neu"], "zu prüfen")} kompakt={zentraleKopfKompaktAn()} />}   {/* T32 : sous ui:zentrale_kopf (AUS : rien) */}
       {/* Ordnung : KW · Baustelle · Suche — wie die Ordnungsleiste der Module */}
       <div className="lnz-ordnung rf-ln-werkzeuge no-print">
         {nav && <div className="wm-head" style={{ margin: 0, borderBottom: 0, paddingBottom: 0 }}><KwSchalter nav={nav} onKw={onKw} heuteText="Diese KW" /></div>}

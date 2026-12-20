@@ -75,6 +75,8 @@ describe("P90 · m-ws — sous EIN, une écriture concurrente n'est pas écrasé
     const ligne = APP.slice(i, APP.indexOf("\n", i));
     expect(ligne, "sous mae:client, c'est waGesendet").toMatch(/if\(mae\)\{waGesendet\(/);
     expect(ligne, "hors mae:client, la carte du 38 — et le témoin du lot C la lit")
-      .toContain("return setWaState({...waState,[curKey]:new Date().toISOString()});");
+      // M13, 04.12 : M9 B6bis-2 (30.11) — sous AUS, l'envoi individuel écrit AUSSI « <tag>#<maId> » avec la MÊME date
+      // (waMaIdEinzeln) ; forme exacte figée, comme plan-als-bild (0664011bf9). La copie du rendu reste celle du 38.
+      .toContain("{const t=new Date().toISOString();return setWaState({...waState,[curKey]:t,...waMaIdEinzeln(week,eins,cur,data.stammdaten,curKey,t)});}");
   });
 });

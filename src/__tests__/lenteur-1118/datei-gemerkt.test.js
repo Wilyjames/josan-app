@@ -88,12 +88,23 @@ describe("lenteur-1118 · la mémoire des pièces affichées", () => {
     await dateiFuerAnsicht("a", { lesen: l, an: true, kontoLesen: () => "k1" }); expect(l.n).toBe(4);   // « a » est partie
   });
 
-  it("⑩ les branchements : ChatAnhang et les deux photos du matériel MA lisent par la mémoire ; la clé a sa fiche", () => {
+  it("⑩ les branchements : les pièces AFFICHÉES au montage lisent par la mémoire, les gestes de décision relisent le magasin ; la clé a sa fiche", () => {
     const chat = fs.readFileSync("src/modules/chat/components/ChatAnhang.jsx", "utf8");
     expect(chat).toMatch(/dateiFuerAnsicht\(dateiId\)/);
     expect(chat).not.toMatch(/getFile\(dateiId\)/);
     const mat = fs.readFileSync("src/modules/material/components/MaterialMaBereich.jsx", "utf8");
     expect((mat.match(/dateiFuerAnsicht\(fileId\)/g) || []).length).toBe(2);
+    // lot 2 : les autres pièces lues ENTIÈRES au montage, rangées sous la même clé
+    const lit = (f) => fs.readFileSync(f, "utf8");
+    expect(lit("src/modules/dispoteam/audio/AudioBlase.jsx")).toMatch(/ladeDatei = dateiFuerAnsicht/);
+    expect(lit("src/modules/dispoteam/komm/KommAudio.jsx")).toMatch(/ladeDatei = dateiFuerAnsicht/);
+    expect(lit("src/modules/maB3/MaterialBlattFoto.jsx")).toMatch(/laden = dateiFuerAnsicht/);
+    expect(lit("src/modules/projekte/components/KontrolleErfassung.jsx")).toMatch(/dateiFuerAnsicht\(id\)/);
+    expect(lit("src/modules/material/components/MaterialVerfolgung.jsx")).toMatch(/dateiFuerAnsicht\(fileId\)\.then/);
+    expect(lit("src/modules/dateien/components/BaustellenPostfach.jsx")).toMatch(/fotoBeiSichtLaden\(knopf\.current, fileId, dateiFuerAnsicht, setDatei\)/);
+    // les gestes de décision relisent le magasin : « öffnen » du Postfach, « Foto öffnen » de la Rückgabe, la Vorschau du LN-Postfach
+    expect(lit("src/modules/dateien/components/BaustellenPostfach.jsx")).toMatch(/fotoOeffnen\(datei, fileId, getFile/);
+    expect(lit("src/modules/ln/components/LnPostfach.jsx")).toMatch(/Promise\.resolve\(id \? getFile\(id\) : null\)/);
     expect(DATEI_MERKEN_SCHALTER).toBe("perf:datei_ansicht_merken");
     expect(fs.existsSync("docs/schalter/perf-datei-ansicht-merken.md")).toBe(true);
   });

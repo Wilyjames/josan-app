@@ -10,12 +10,17 @@
 import { registerVergleich, registerErsatzFrage } from "../ln/registerErsatz.js";
 import { hatRecht } from "../../lib/rechte.js";
 import { euro } from "../../lib/format.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 
 export const IMPORT_RECHT = "rechnung.register.import";
 
 /** Le profil voit-il le bloc d'import ? La table des droits d'abord ; tant
  *  qu'elle n'est pas lue, le profil Lohn (le serveur reste le juge). */
-export const darfImportieren = (drole) => hatRecht(IMPORT_RECHT, drole, ["lohn"]);
+export const darfImportieren = (drole) => hatRecht(IMPORT_RECHT, drole, lnOffenbachImportAn() ? ["lohn", "lnb"] : ["lohn"]);   // M3-LN (08.12) : + « lnb » (ln_manager, que le serveur autorise déjà : 20260912160000) sous ln:offenbach_signal_1208 seulement (hier : ["lohn"])
+
+/** M3-LN (08.12) : la clé ln:offenbach_signal_1208 (AUS = hier) — l'import monté aussi dans LN-Management › Rechnungen. */
+export const LN_OFFENBACH_IMPORT_SCHALTER = "ln:offenbach_signal_1208";
+export function lnOffenbachImportAn() { try { return schalterAn(LN_OFFENBACH_IMPORT_SCHALTER) === true; } catch { return false; } }
 
 /** Lit le classeur et décide. Rend { status: "ok"|"nein"|"fehler", reg?, meldungen[] }.
  *  `frageFn(optionen)` → Promise<boolean> ; `excel` : le module lib/excel.js. */

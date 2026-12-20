@@ -1,0 +1,44 @@
+{
+ "fichiers": {
+  "src/modules/planspiel1215/host/quellen.js": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     73,
+     "Hôte Planspiel : LESER lit en parallèle soll/regler/selbst/meinZwilling/dossiers/modelle (+LESER_PLUS), chaque échec rendu null via sicher() (jamais de valeur inventée) ; modelle seulement pour chefin/master ; schalter lus localement ; rechteAus dérive les droits des réponses serveur ; schritteAus renvoie null si non lu. Aucune écriture en base. Défaut heute=\"\" passé aux lecteurs (leitstandLesen) si l'appelant l'oublie."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/quellenLeser.js": {
+   "lignes": 139,
+   "tranches": [
+    [
+     1,
+     139,
+     "Construit les quellen de chaque lecteur pur : LESER_PLUS (leitstandLesen, eskalation, draehte, netzVerlauf 28 j, verteilung, ereignisStarts, katalog, verteilungLesung) ; ketteAus appelle ketteVoll brut sur la semaine en cours (fensterFrei('woche')) sans ketteMitSollEngpass ni verlustAngleichen (B2 confirmé l.79) ; fiche.kette:null en dur l.121 (G17 confirmé) ; soll de la fiche filtre glied:6 ; wasWaere reçoit le code (sollJeGliederVoll, anteileAusHistorie, vorschauSatz) ; regelkreis reçoit ketteWoche=historie.zeilen (les faux zéros B1). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/schalter.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Clé concept:planspiel_1215 (AUS si absente), 15 profils du bureau PLANSPIEL_PROFILE (Mitarbeiter exclu), PLANSPIEL_LEITUNG = chefin et master ; planspielAn rend false sur exception. Aucun chiffre, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/spaet.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Point unique d'import() dynamique du Planspiel : réexporte appDatenLaden/quellenLesen/schritteAusLesen et les vues PlanspielAusnahmen/PlanspielEinstellen pour garder le découpage en morceaux. Pas de calcul ni d'écriture."
+    ]
+   ]
+  }
+ }
+}

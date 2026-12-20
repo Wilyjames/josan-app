@@ -119,7 +119,10 @@ afterAll(async () => {
   if (G && G.schliessen) await Promise.race([G.schliessen().catch(() => {}), ruhe(3000)]);
 });
 
-const TAG = "07.12-13.12.26";
+// Bombe de date (PIN 11.12) : la semaine du 07.12.2026 est PASSÉE — la garde serveur conf2_vorbei_garde
+// (now() vs fin de la Schicht, 20261129950000) refuse à juste titre « Die Schicht ist vorbei » au Mitarbeiter.
+// Même jours de semaine (lundi 07.12), en 2037 : la propriété mesurée (une cloche par réponse) reste la même.
+const TAG = "07.12-13.12.37";
 const WKEY = `${TAG}_${ANNA.name.toLowerCase()}`;   // la clé de ligne telle que la porte l'écrit (wKey)
 const CONF2 = () => ({ [WKEY]: { schichten: { "b0:t2:p1": { st: "offen" }, "b0:t3:p1": { st: "offen" } } }, [`${TAG}_${BERND.name}`]: { schichten: { "b0:t2:p0": { st: "offen" } } } });
 const status = (w) => { const k = Object.keys(w || {}).find((x) => x === WKEY); return Object.fromEntries(Object.entries((k && w[k].schichten) || {}).map(([s, e]) => [s, e && e.st])); };
@@ -212,7 +215,7 @@ describe("lot n°96 · chemin TABLES — la réponse GARDÉE sonne chez l'Einsat
       const g = await beiDispo();
       expect(kurz(g)).toEqual([[ID_OK, "NEU"], [ID_NEIN, "NEU"]]);
       const nein = g.find((n) => n.id === ID_NEIN);
-      expect([nein.titel, nein.text, nein.prioritaet]).toEqual([`${ANNA.name}: abgesagt`, `ERFUNDEN-NORD · Do 10.12.26 — ${ANNA.name} hat abgesagt (krank).`, "wichtig"]);
+      expect([nein.titel, nein.text, nein.prioritaet]).toEqual([`${ANNA.name}: abgesagt`, `ERFUNDEN-NORD · Do 10.12.37 — ${ANNA.name} hat abgesagt (krank).`, "wichtig"]);
     });
   }
 

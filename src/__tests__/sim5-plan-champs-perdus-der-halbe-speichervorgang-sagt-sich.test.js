@@ -98,7 +98,7 @@ describe("SIM5 · ABW-PLAN-CHAMPS-PERDUS-01 — le demi-enregistrement se dit", 
   // ---------------------------------------------------------- ②
   describe("② UN SEUL rapporteur, appelé avant le `return`", () => {
     it("le rappel passe par `planHinweiseMelden`, avec le tag et le toast", () => {
-      expect(PORTE).toContain("planHinweiseMelden(r&&r.hinweise,tag,toast);return r;");
+      expect(PORTE).toContain("planHinweiseMelden(r&&r.hinweise,tag,toast);planSchreibGemeldet(tag,null,r);return r;");   // n°1051 (23.11) : 3bda760fb0 (n°1021) ajoute le témoin planSchreibGemeldet (n'écrit rien) entre le rapporteur et le return
     });
     it("et l'écran ne REFAIT pas le jugement : il ne cite le code que pour le dire", () => {
       const sites = APP.split("kv_kopie_misslungen").length - 1;

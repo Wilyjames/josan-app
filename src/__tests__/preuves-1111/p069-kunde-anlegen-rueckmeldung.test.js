@@ -8,6 +8,7 @@
 // Banc de comportement dans un vrai navigateur : le composant est empaqueté
 // (rolldown, comme le build) et rendu par react-dom dans Chromium.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { einSkript } from "../mod-gemeinsam-1111/_chromium.js";   // LOT 3d : un seul morceau
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import process from "node:process";
@@ -28,10 +29,10 @@ beforeAll(async () => {
     writeFileSync(eintrag, `import { createElement } from ${JSON.stringify(path.join(WURZEL, "node_modules/react/index.js"))}; import { createRoot } from ${JSON.stringify(path.join(WURZEL, "node_modules/react-dom/client.js"))};
 import K from ${JSON.stringify(path.join(WURZEL, "src/modules/verwaltung/components/KundenStammdaten.jsx"))};
 window.__start = (stamm) => createRoot(document.getElementById("w")).render(createElement(K, { stammdaten: stamm, setStammdaten: () => {}, darfSchreiben: true, toast: () => {} }));`);
-    const { build } = await import("rolldown");
-    await build({ input: eintrag, cwd: WURZEL, platform: "browser", logLevel: "silent",
+    const { rolldown } = await import("rolldown");
+    writeFileSync(path.join(dir, "b.js"), await einSkript((zusatz) => rolldown({ input: eintrag, cwd: WURZEL, platform: "browser", logLevel: "silent",
       define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") },
-      moduleTypes: { ".js": "jsx" }, output: { file: path.join(dir, "b.js"), format: "iife" } });
+      moduleTypes: { ".js": "jsx" }, plugins: [...zusatz] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
     const { chromium } = await import("playwright");
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });

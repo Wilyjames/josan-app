@@ -1,0 +1,58 @@
+{
+ "buehne-chefin": [
+  "225147fde6fa9c54c953ff1e925be2faa024d1d7dd70db3661f480fe155cb734",
+  60
+ ],
+ "buehne-chefin-ausnahmen": [
+  "225147fde6fa9c54c953ff1e925be2faa024d1d7dd70db3661f480fe155cb734",
+  60
+ ],
+ "buehne-master": [
+  "225147fde6fa9c54c953ff1e925be2faa024d1d7dd70db3661f480fe155cb734",
+  60
+ ],
+ "buehne-master-ausnahmen": [
+  "225147fde6fa9c54c953ff1e925be2faa024d1d7dd70db3661f480fe155cb734",
+  60
+ ],
+ "buehne-einsatzleiter": [
+  "225147fde6fa9c54c953ff1e925be2faa024d1d7dd70db3661f480fe155cb734",
+  60
+ ],
+ "buehne-einsatzleiter-ausnahmen": [
+  "225147fde6fa9c54c953ff1e925be2faa024d1d7dd70db3661f480fe155cb734",
+  60
+ ],
+ "buehne-lohn": [
+  "225147fde6fa9c54c953ff1e925be2faa024d1d7dd70db3661f480fe155cb734",
+  60
+ ],
+ "buehne-lohn-ausnahmen": [
+  "225147fde6fa9c54c953ff1e925be2faa024d1d7dd70db3661f480fe155cb734",
+  60
+ ],
+ "tor-chefin": [
+  "6e6edbb9c6e02ab3c08a2870300ff1cf35dc573d8c17e19c90cd70938ba294ca",
+  497
+ ],
+ "tor-einsatzleiter": [
+  "6e6edbb9c6e02ab3c08a2870300ff1cf35dc573d8c17e19c90cd70938ba294ca",
+  497
+ ],
+ "tor-lohn": [
+  "6e6edbb9c6e02ab3c08a2870300ff1cf35dc573d8c17e19c90cd70938ba294ca",
+  497
+ ],
+ "tor-mitarbeiter": [
+  "c30b1feac40a9fdcc35086cf254798450df0591e4280056d38aa96f794459133",
+  77
+ ],
+ "tor-ohne": [
+  "c30b1feac40a9fdcc35086cf254798450df0591e4280056d38aa96f794459133",
+  77
+ ],
+ "tor-eingebettet": [
+  "c28c266090dc9430b6a53e6d004dee359257d9d59dec5d71cb1cfadbf5c4334f",
+  61
+ ]
+}

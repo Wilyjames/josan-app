@@ -303,7 +303,7 @@ export async function seedeDemoRest(d) {
 }
 async function seedeDemoRestOhneSitzung(d) {
   const l = lage(d);
-  if (!l.ma.length || !l.w1) return { fehler: ["demoData sans Mitarbeiter ou sans semaine"], stand: {} };
+  if (!l.ma.length || !l.w1) return { fehler: ["demoData ohne Mitarbeiter oder ohne Woche"], stand: {} };
   const schritte = { lohnsaetze, fahrgemeinschaften, unterkunft, durchfuehrung, personalakte, projekte, lohn, statistik, rechnungZuordnung };
   const stand = {}; const fehler = [];
   for (const [name, fn] of Object.entries(schritte)) {

@@ -33,7 +33,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { stornoGleicherMonat } from "./schalter.js";   // E1 (M1.ba-09)
+import { stornoGleicherMonat } from "./schalter.js"; import { vorschussZielMonat, vorschussSperrstandPruefen, loeschSperre } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
@@ -42,7 +42,7 @@ import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   // 05.09.2026 · décision 9 — « un Vorschuss par jour », jugé à CETTE porte
   // et non plus au brouillon (voir le bloc de timeline.js qui la porte).
   offenerVorschussAmTag, vorschussHeuteSchonText } from "./timeline.js";
-import { notationRepository } from "../notation/repository.js"; import { eigenerVorschussFehler } from "./vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : son propre Vorschuss se décide par une autre personne
+import { tauschPruefungAn } from "./tauschPruefung1213.js"; import { tauschZusageSperre, tauschGenehmigenSperre } from "./tauschPruefungLesen1213.js"; /* N3 Q2 (13.12) : le Tausch vérifié, clé n3:q2_reste_1213 — posé sur une ligne existante (bancs qui citent ce fichier par numéro de ligne) */ import { notationRepository } from "../notation/repository.js"; import { eigenerVorschussFehler } from "./vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : son propre Vorschuss se décide par une autre personne
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
 // garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
@@ -472,7 +472,7 @@ const kv = {
     if (!["ja", "nein"].includes(antwort)) throw new Error("Unbekannte Antwort");
     if (antwort === "nein" && !clean(grund))
       throw new Error("Eine Absage braucht einen Grund — sonst weiss niemand, was zu suchen ist");
-    const jetztIso = jetzt();
+    if (antwort === "ja" && tauschPruefungAn()) { const q2 = await tauschZusageSperre(a); if (q2) throw new Error(q2); } const jetztIso = jetzt();   // N3 Q2 (13.12) · clé n3:q2_reste_1213 : pas de Zusage d'un collègue sans la fonction de la case ou au Nachweis échu ce jour-là (AUS : rien lu)
     const neu = { ...a, kollegeAntwort: antwort, kollegeAm: jetztIso,
       kollegeGrund: clean(grund) || null, updatedAt: jetztIso,
       status: antwort === "ja" ? "beantragt" : "abgelehnt" };
@@ -500,7 +500,7 @@ const kv = {
   },
 
   /** Côté Dispo : traiter (genehmigt/abgelehnt + documentation). */
-  async antragBearbeiten({ id, status, notiz, bearbeitetVon, darfEntscheiden = true }) {
+  async antragBearbeiten({ id, status, notiz, bearbeitetVon, darfEntscheiden = true, einweisungBestaetigt = false }) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
@@ -564,7 +564,7 @@ const kv = {
     // 11.08 — on n'accorde pas un échange que le collègue n'a pas accepté.
     // Le bouton peut se cacher, le magasin doit refuser (leçon de S050).
     const kollegeFehler = tauschKollegeFehler(a, status);
-    if (kollegeFehler) throw new Error(kollegeFehler);
+    if (kollegeFehler) throw new Error(kollegeFehler); const q2Einweisung = a.typ === "tausch" && status === "genehmigt" && tauschPruefungAn() ? (einweisungBestaetigt === true ? { von: bearbeitetVon || null } : (a.einweisungBestaetigt || null)) : undefined; if (q2Einweisung !== undefined) { const q2 = await tauschGenehmigenSperre(a, { bestaetigt: q2Einweisung }); if (q2) throw new Error(q2); }   // N3 Q2 (13.12) · clé n3:q2_reste_1213 : le Tausch vérifié (fonction, Nachweis, Einweisung confirmée) — AUS : rien lu, rien écrit
     if (status === "rueckfrage" && !clean(notiz))
       throw new Error("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen"); if (a.status === "abgelehnt" && status === "pruefung" && !clean(notiz)) throw new Error("Grund ist Pflicht");   // PR-gf-c-10 (11.11.2026) : un refus motivé ne se défait pas d'un clic sans motif (écran périmé) — seul « Entscheidung zurücknehmen », motivé, rouvre
     // n°221 : la même règle, un cran plus haut — décision du 09.08, déjà
@@ -575,7 +575,7 @@ const kv = {
       throw new Error("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen");
     const jetztIso = jetzt();
     const neu = { ...a, status, bearbeitungNotiz: clean(notiz) || null,
-      bearbeitetVon: bearbeitetVon || null, updatedAt: jetztIso };
+      bearbeitetVon: bearbeitetVon || null, updatedAt: jetztIso }; if (q2Einweisung !== undefined && einweisungBestaetigt === true && !a.einweisungBestaetigt) neu.einweisungBestaetigt = { von: bearbeitetVon || null, am: jetztIso };   // N3 Q2 : la confirmation de l'Einweisung reste sur l'Antrag (qui, quand)
     // n°115 : un Vorschuss accordé porte AUSSITÔT sa date de coupe — le 15
     // de ce mois s'il est accordé jusqu'au 15, sinon le 15 du mois suivant.
     // « Le second accord déplace l'échéance de la coupe du Vorschuss » —
@@ -829,7 +829,7 @@ const kv = {
   //  de S19 : « un message générique qui ne nomme pas le droit »).
   // ============================================================
   async vorschussAbziehen({ id, abgezogenVon, monat = null, betrag = null,
-    aenderungsGrund = "", verfuegbar = null, rolle = null, schreibRechte = null }) {
+    aenderungsGrund = "", verfuegbar = null, rolle = null, schreibRechte = null, ausweg = false }) {   // M3 08.12 (n°2) : `ausweg` = le mois vient de « Auf <Folgemonat> buchen? »
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
@@ -840,10 +840,10 @@ const kv = {
     const jetztIso = jetzt();
     const faellig = a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt);
     // Le mois de paie visé : celui demandé, sinon l'échéance de ce Vorschuss.
-    const lohnMonat = String(monat || faellig || jetztIso).slice(0, 7);
+    const lohnMonat = await vorschussZielMonat(String(monat || faellig || jetztIso).slice(0, 7), a.mitarbeiterId, { ausweg: !!(ausweg && monat) });   // M3 08.12 (n°2 hors clé : mois du Ausweg ; n°16 sous lohn:audit_fix_1208) : un mois « freigegeben » pour cet homme est sauté ; AUS hors Ausweg : tel quel
     // ⑥ le mois de paie ARRÊTÉ ne reçoit plus d'argent retiré.
     if (/^\d{4}-\d{2}$/.test(lohnMonat)) {
-      let zu;
+      let zu; await vorschussSperrstandPruefen(lohnMonat, abschlussRepository);   // M3 08.12 (n°27, clé + lohn:sperre_failclosed) : verrou illisible → « Sperrstand nicht lesbar », jamais « abgeschlossen »
       try { zu = await abschlussRepository.istGeschlossen(lohnMonat); }
       catch { zu = false; } // magasin illisible : le doute ne fabrique pas un refus
       if (zu) throw new Error(`Monat ${lohnMonat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
@@ -897,7 +897,7 @@ const kv = {
       // Sans ce deplacement il resterait « ueberfaellig » pour toujours, et
       // l ecran reclamerait chaque jour une coupe que le mois ne peut pas
       // porter.
-      abzugFaellig: (kappe.gekappt && !nachher.vollstaendig)
+      abzugFaellig: !nachher.vollstaendig   // M3 08.12 (audit Lohn n°1) : aussi la coupe PARTIELLE voulue — sinon la tranche suivante, sans mois nommé, butait sur « bereits im Lohn … abgezogen »
         ? naechsteFaelligkeit(lohnMonat) : faellig,
       updatedAt: jetztIso };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
@@ -1255,7 +1255,7 @@ const kv = {
     // partout ») ; l'aller le taisait, et le décideur qui voyait disparaître
     // une demande de Vorschuss pendant son examen ne savait pas pourquoi.
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
-    const jetztIso = jetzt();
+    const jetztIso = jetzt(); loeschSperre(abzuegeVon(alt));   // M3 08.12 (n°22, lohn:audit_fix_1208) : AN, un Vorschuss déjà coupé ne part pas à la corbeille
     await sSet(SONSTIGE_KEY, { ...S,
       antraege: S.antraege.map((x) => (x.id === id && !x.geloescht
         ? { ...x, geloescht: true, deletedAt: jetztIso, updatedAt: jetztIso, loeschGrund: clean(grund) }

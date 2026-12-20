@@ -22,8 +22,8 @@
 //  Fiche : docs/schalter/fuhrpark-fahrzeug-akte.md
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { berlinTag } from "../../lib/dates.js";
-import { protokollWann } from "./protokollZeit.js";
+import { berlinTag, berlinDatum } from "../../lib/dates.js";
+import { stdEinheit } from "../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_std_1219, AUS = octet) */ import { protokollWann } from "./protokollZeit.js";
 
 export const FAHRZEUG_AKTE_SCHALTER = "fuhrpark:fahrzeug_akte";
 
@@ -150,8 +150,8 @@ export const artIkon = (p) => (p && p.art === "uebernahme" ? "➡" : "↩");
 export function dauerText(ms) {
   if (ms == null || !Number.isFinite(ms)) return "—";
   const min = Math.floor(ms / 60000), h = Math.floor(min / 60), t = Math.floor(h / 24);
-  if (t > 0) return `${t} T ${h % 24} h`;
-  if (h > 0) return `${h} h ${min % 60} min`;
+  if (t > 0) return `${t} T ${h % 24} ${stdEinheit()}`;
+  if (h > 0) return `${h} ${stdEinheit()} ${min % 60} min`;
   return `${min} min`;
 }
 
@@ -203,7 +203,7 @@ export function akteChronik({ fahrzeugId, protokolle = [], dokumente = [], ereig
   for (const z of zuordnungen || []) {
     if (!z || z.fahrzeugId !== fahrzeugId) continue;
     out.push({ typ: "zuordnung", wann: z.von || null, id: "z:" + (z.id || z.von), ref: z,
-      titel: "Zuordnung", text: [z.mitarbeiterName || z.maName || null, `${zeitText(s(z.von).slice(0, 10))} → ${z.bis ? zeitText(s(z.bis).slice(0, 10)) : "offen"}`].filter(Boolean).join(" · ") });
+      titel: "Zuordnung", text: [z.mitarbeiterName || z.maName || null, `${berlinDatum(z.von)} → ${z.bis ? berlinDatum(z.bis) : "offen"}`].filter(Boolean).join(" · ") });
   }
   for (const f of fahrten || []) {
     if (!f) continue;

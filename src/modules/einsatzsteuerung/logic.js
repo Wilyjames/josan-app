@@ -49,7 +49,7 @@ import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/f
 // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
 // `unbestaetigt` ; on le LIT, on ne le recalcule pas (loi du n°97).
 import { weekEinsaetze } from "../../lib/woche.js";
-import { schalterAn } from "../../lib/schalterKarte.js";   // P026-1 : interrupteur AUS de la porte (T40 B : lecteur pur, posé par backendFlag)
+import { schalterAn } from "../../lib/schalterKarte.js"; import { fuehrerscheineSicht } from "../../lib/befaehigungen.js"; import { isX } from "../../lib/format.js"; import { fahrzeugDesFahrersAm, tuevAbgelaufenAm } from "./fahrzeugTuevHinweis.js";   // audit L6 v2 (30.11) : le permis du Fahrer, couche B   // vague 3 F2 (30.11) : le TÜV du véhicule du Fahrer, couche B   // P026-1 : interrupteur AUS de la porte (T40 B : lecteur pur, posé par backendFlag)
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -384,7 +384,7 @@ export function abwesenheitAm(quelle, ma, iso) {
   return ((antraege || []).find((a) => {
     if (!a || !(a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") || !abwesenheitInKraft(a)) return false;
     if (!imZeitraum(iso, a.von, a.bis)) return false;
-    const aid = clean(a.mitarbeiterId);
+    const aid = clean(a.mitarbeiterId || a.maId);   // M10-B1 (04.12) : les Anträge portent `maId` (saisie bureau, krankAusDurchfuehrung, antragMitMaId) — même lecture que deckung.js
     // un enregistrement qui SAIT de qui il parle ne se laisse pas
     // rapprocher par le nom : c'est le repli qui rendrait l'homonyme.
     return aid ? aid === ma.id : norm(a.name) === n;
@@ -814,7 +814,19 @@ export const HINWEIS = {
   // blockiert, aber sie steht im Befund (Banner und Schicht-Schublade),
   // nicht nur als Chip in der Zelle.
   DOPPELT: "doppelt_eingeplant",
+  // AUDIT L6 v2 (30.11.2026) · C37 — le Fahrer de la Schicht (case « auto ») dont le permis est
+  // expiré au jour de la Schicht : un AVERTISSEMENT (couche B), jamais un blocage, rien sur
+  // Plansperre ni sur l'envoi. Interrupteur read_from["planung:fahrer_fuehrerschein_warnung_1130"], AUS.
+  FUEHRERSCHEIN: "fahrer_fuehrerschein",
+  // VAGUE 3 F2 (30.11.2026) · C36 — le véhicule du Fahrer de la Schicht (case « auto ») dont le TÜV est
+  // échu au jour de la Schicht : un AVERTISSEMENT (couche B), jamais un blocage, rien sur Plansperre ni
+  // sur l'envoi. Interrupteur read_from["planung:fahrzeug_tuev_warnung_1130"], AUS.
+  FAHRZEUG_TUEV: "fahrzeug_tuev",
 };
+export const FAHRER_FS_WARNUNG_SCHALTER = "planung:fahrer_fuehrerschein_warnung_1130";
+const fahrerFsWarnungAn = () => { try { return schalterAn(FAHRER_FS_WARNUNG_SCHALTER) === true; } catch { return false; } };
+export const FAHRZEUG_TUEV_WARNUNG_SCHALTER = "planung:fahrzeug_tuev_warnung_1130";
+const fahrzeugTuevWarnungAn = () => { try { return schalterAn(FAHRZEUG_TUEV_WARNUNG_SCHALTER) === true; } catch { return false; } };
 
 /** La réparation de chaque constat. Une par code, en un seul endroit —
  *  sinon la même situation recevrait deux conseils différents selon
@@ -838,6 +850,8 @@ export const REPARATUR = {
   // sa réponse — et de ne PAS conclure d'ici là. Pas d'alarme : rien n'est faux.
   [HINWEIS.QUALIS_UNGELESEN]: "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet",
   [HINWEIS.DOPPELT]: "Prüfen, ob beide Einsätze gewollt sind",
+  [HINWEIS.FUEHRERSCHEIN]: "Anderen Fahrer einteilen oder neuen Führerschein eintragen",
+  [HINWEIS.FAHRZEUG_TUEV]: "Anderes Fahrzeug zuordnen oder neuen TÜV eintragen",
 };
 
 /** Der Schluessel der Person einer Zelle fuer die Doppelbuchung: die
@@ -977,6 +991,24 @@ export function befund(kontext, entwurf) {
         b.push(item(EBENE.B, HINWEIS.ZERTIFIKAT, wer, z));
       }
     }
+    // L6 v2 : le Fahrer au permis expiré (la carte du Fuhrpark, fuehrerscheineSicht : la pièce de la
+    // Verwaltung d'abord). Seulement un permis DATÉ et échu au jour de la Schicht ; « kein Führerschein
+    // erfasst » ne dit rien (le doute n'avertit pas). Personne non résolue : rien.
+    if (iso && ma.id && pers.eindeutig !== false && isX(p.zelle && p.zelle.auto) && fahrerFsWarnungAn()) {
+      const fs = fuehrerscheineSicht(k.fuehrerscheine || null, { maDokumente: k.maDokumente || [] })[ma.id];
+      const bis = fs && typeof fs.gueltigBis === "string" ? fs.gueltigBis : "";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(bis) && bis < iso)
+        b.push(item(EBENE.B, HINWEIS.FUEHRERSCHEIN, wer, `Fahrer mit abgelaufenem Führerschein (seit ${bis.slice(8, 10)}.${bis.slice(5, 7)}.${bis.slice(0, 4)})`, { ablaufAm: bis }));
+    }
+    // Vague 3 F2 · C36 : le véhicule de ce Fahrer ce jour-là (période d'abord, sinon le conducteur courant,
+    // comme fuhrpark/planBedarf.js), au TÜV échu au jour de la Schicht. Sans flotte lue (`null`) : rien.
+    if (iso && ma.id && pers.eindeutig !== false && isX(p.zelle && p.zelle.auto) && Array.isArray(k.fahrzeuge) && fahrzeugTuevWarnungAn()) {
+      const fz = fahrzeugDesFahrersAm({ zuordnungen: k.fahrzeugZuordnungen || [], fahrzeuge: k.fahrzeuge, maId: ma.id, datum: iso });
+      const tb = tuevAbgelaufenAm(fz, iso);
+      if (tb) b.push(item(EBENE.B, HINWEIS.FAHRZEUG_TUEV, wer,
+        `Fahrzeug ${clean(fz.kennzeichen) || "—"} mit abgelaufenem TÜV (seit ${tb.slice(8, 10)}.${tb.slice(5, 7)}.${tb.slice(0, 4)})`,
+        { fahrzeugId: fz.id || null, tuevBis: tb }));
+    }
     // Pas de lit : seulement quand la Baustelle en demande un. Signaler
     // « pas d'Unterkunft » sur un chantier de proximité serait du bruit,
     // et le bruit finit par masquer les vrais manques.
@@ -1113,7 +1145,7 @@ export function planungsKontext(roh) {
     if (!a || !(a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") || !abwesenheitInKraft(a)) continue;
     // Doctrine U0.1 : l'identifiant d'abord, le nom pour les enregistrements
     // qui n'en portent pas (les anciens, et ceux saisis par téléphone).
-    const id = clean(a.mitarbeiterId);
+    const id = clean(a.mitarbeiterId || a.maId);   // M10-B1 (04.12) : `maId` aussi, comme le balayage
     if (id) { if (!abw.has(id)) abw.set(id, []); abw.get(id).push(a); }
     else { const n = norm(a.name); if (!abwName.has(n)) abwName.set(n, []); abwName.get(n).push(a); }
   }
@@ -1146,6 +1178,12 @@ export function planungsKontext(roh) {
     // pas cable les distances, le cockpit n'en parle pas ; `{}` = cable et
     // vide, donc il le DIT. Confondre les deux ferait taire un vrai trou.
     distanzMatrix: r.distanzMatrix || null,
+    // Vague 3 F2 (30.11) · C37 §5.8 : l'ancienne fiche Fuhrpark (state:fuhrpark.fuehrerscheine), repli de
+    // `fuehrerscheineSicht` quand la Verwaltung n'a pas de pièce — `befund` la lisait, personne ne la passait.
+    // · C36 : la flotte et ses périodes (state:fuhrpark), pour le TÜV du véhicule du Fahrer. `null` = pas lue.
+    fuehrerscheine: r.fuehrerscheine && typeof r.fuehrerscheine === "object" ? r.fuehrerscheine : null,
+    fahrzeuge: Array.isArray(r.fahrzeuge) ? r.fahrzeuge : null,
+    fahrzeugZuordnungen: Array.isArray(r.fahrzeugZuordnungen) ? r.fahrzeugZuordnungen : null,
     __index: Object.freeze({ abw, abwName, sch }),
   });
 }
@@ -1381,8 +1419,8 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // tait, et la lacune PERSON_UNKLAR plus bas dit déjà pourquoi.
   const abwesenheiten = (k.antraege || [])
     .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") && abwesenheitInKraft(a)
-      && (clean(a.mitarbeiterId)
-        ? clean(a.mitarbeiterId) === ma.id
+      && (clean(a.mitarbeiterId || a.maId)   // M10-B1 (04.12) : `maId` aussi
+        ? clean(a.mitarbeiterId || a.maId) === ma.id
         : (!nameGeteilt && norm(a.name) === norm(ma.name))))
     .map((a) => ({ art: a.typ === "krank" ? "Krank" : a.typ === "abwesend" ? "Abwesend" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
 

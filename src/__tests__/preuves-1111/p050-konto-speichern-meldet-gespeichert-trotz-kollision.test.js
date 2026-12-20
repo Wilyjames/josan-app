@@ -17,6 +17,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { normTel } from "../../lib/format.js";
 import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // T44 · 41 P47 : voir le harnais, plus bas
+import { isoDay } from "../../lib/dates.js";   // rot-g 10.12 : saveInfo lit FIX4()/isoDay (app:fix_tranche4_1208) — harnais complété, clé ALLUMÉE comme en prod (même geste que P060-F4/F5, 5e4eb51d29)
 import { nameLeerUrteil } from "../../modules/konto/nameLeerHinweis.js";   // T44 konto:name_leer_hinweis : voir le commentaire du harnais ci-dessous
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
@@ -39,10 +40,12 @@ function saveInfoBauen(setDispoProfiles, toasts) {
   //  Aucune assertion touchée.
   const fabrik = new Function("em", "account", "drole", "pName", "pTel", "pGeb", "dispoProfiles", "setDispoProfiles", "toast", "tt", "stableJson", "normTel",
     "qcmP1SchirmAn", "startWahlSetzen", "startPlanDa", "pStartPlan", "nameLeerUrteil", "setKNameHinweis", "nameRef",
+    "FIX4", "isoDay",   // rot-g 10.12 : app:fix_tranche4_1208, AN en prod ; pGeb vide ici, la branche anniversaire ne change rien au verdict mesuré
     KORPUS + "\nreturn saveInfo;");
   return fabrik("vera@bank.test", { email: "vera@bank.test" }, "verwaltung", "Vera Probe A", "", "", {},
     setDispoProfiles, (m, art) => toasts.push([m, art || "ok"]), (s) => s, stableJson, normTel,
-    () => false, startWahlSetzen, false, false, nameLeerUrteil, () => {}, { current: null });   // T44 · 41 P47 : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
+    () => false, startWahlSetzen, false, false, nameLeerUrteil, () => {}, { current: null },
+    () => true, isoDay);   // T44 · 41 P47 : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
 }
 const ruhe = () => new Promise((r) => setTimeout(r, 0));
 

@@ -12,10 +12,14 @@
 //  déjà référencés par la pièce (getFile), du Wochenplan (`data`) et des
 //  Kraftstoff-Anfragen que « Fahrten je Fahrzeug » lit déjà.
 // ============================================================
-import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
-import { allEinsaetze } from "../../../lib/woche.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { useMemo, useState } from "react"; import { fzI, fzS, fzSec } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { useQuery } from "@tanstack/react-query";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js";
+import { berlinTag } from "../../../lib/dates.js";
+import { verlaufListe } from "../../../lib/verlauf.js";
+import { aktionLabel } from "../../verlauf/aktionen.js";
+import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
+import { datumDe } from "../../unterkunft/logic.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fahrtenJeFahrzeug, fahrzeugNutzungssperre, fahrzeugWarnung } from "../logic.js";
 import {
@@ -24,15 +28,10 @@ import {
 } from "../fahrzeugAkte.js";
 import { Knopf, Modal, ProtokollAnsicht, PapierAnsicht } from "../protokollAnsicht.jsx";
 import { fahrzeugAkteStil } from "./fahrzeugAkteStil.js";
-
-/** Les Einsätze « mit Auto » du Wochenplan, comme « Fahrten je Fahrzeug ». */
-function planEinsaetze(data) {
-  if (!data || !data.weeks || !data.weeks.length) return [];
-  return allEinsaetze(data).filter((e) => e.auto).map((e) => {
-    const d = dayDate(e.monday, e.tag);
-    return { id: e.id, name: e.name, auto: true, baustelle: e.baustelle, uhrzeit: e.uhrzeit, datumIso: d ? isoDay(d) : null };
-  }).filter((e) => e.datumIso);
-}
+import {
+  planEinsaetze, akteJournalSichtbar, akteUnterkunftSichtbar, journalFuerFahrzeug, journalWert, ohneBetrag,
+  aktuellerHalter, halterUnterkunft, akteMitarbeiter,
+} from "../akteLot2.js";   // n°1065f (lot 2) : Journal, Unterkunft — chacun sous sa clé, AUS = rien de neuf
 
 // ------------------------------------------------------------
 //  ① La CARTE Übergabe/Rückgabe : dernier mouvement, écart, accès au Verlauf.
@@ -48,8 +47,8 @@ export function UebergabeKarteAkte({ f, fp, maName, onAkte }) {
         {letzte ? <><b>{artIkon(letzte)} {tt(artWort(letzte))}</b> · {letzte.maName || "—"} · {zeitText(letzte.wann)}{Number.isFinite(+letzte.km) ? ` · ${letzte.km} km` : ""}{letzte.tank ? ` · ${tt("Tank")} ${letzte.tank}` : ""}</>
           : <span className="fz-akte-leer">{tt("Noch kein Übergabe-Protokoll")}</span>}
       </div>
-      {abw && <div className="kf-abl kf-hinweis" data-anker="fp.akte-abweichung" data-art={abw.art}>⚠ {tt(abw.text)}</div>}
-      <Knopf className="btn-ghost sm" data-anker="fp.akte-verlauf" data-id={f.id} onClick={() => onAkte(f)}>🗂 {tt("Verlauf")} ({anzahl})</Knopf>
+      {abw && <div className="kf-abl kf-hinweis" data-anker="fp.akte-abweichung" data-art={abw.art}>{fzI("⚠")}{tt(abw.text)}</div>}
+      <Knopf className="btn-ghost sm" data-anker="fp.akte-verlauf" data-id={f.id} onClick={() => onAkte(f)}>{fzI("🗂")}{tt("Verlauf")} ({anzahl})</Knopf>
     </div>
   );
 }
@@ -58,14 +57,17 @@ export function UebergabeKarteAkte({ f, fp, maName, onAkte }) {
 //  ③ L'AKTE du véhicule : tête (détenteur, km, carburant, alertes),
 //     détenteurs successifs, plan contre réalité, chronologie filtrable.
 // ------------------------------------------------------------
-export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, onClose, toast, start = null }) {
+export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, onClose, toast, start = null, drole = "" }) {
   const [typ, setTyp] = useState("alle");
   const [offen, setOffen] = useState(start);
+  const [reiter, setReiter] = useState("akte");   // n°1065f ① : « akte » tant que l'onglet Journal n'existe pas (AUS / sans la vue Verlauf)
+  const journalDa = akteJournalSichtbar(drole), ukDa = akteUnterkunftSichtbar(drole);
   const lt = useLeitstand({ enabled: true });
+  const personal = akteMitarbeiter(data);   // n°1065f ④ : `[]` sous AUS fuhrpark:akte_wochenplan_1124 (l'Akte d'aujourd'hui)
   const fahrten = useMemo(() => {
-    const zeile = fahrtenJeFahrzeug({ fahrzeuge: [f], mitarbeiter: [], einsaetze: planEinsaetze(data), anfragen: lt.anfragen, zuordnungen: fp.zuordnungen, periode: "monat", ankerIso: null })[0];
+    const zeile = fahrtenJeFahrzeug({ fahrzeuge: [f], mitarbeiter: personal, einsaetze: planEinsaetze(data), anfragen: lt.anfragen, zuordnungen: fp.zuordnungen, periode: "monat", ankerIso: null })[0];
     return zeile ? zeile.fahrten : [];
-  }, [f, data, lt.anfragen, fp.zuordnungen]);
+  }, [f, data, lt.anfragen, fp.zuordnungen, personal]);
   const letzte = letzteBewegung(fp.protokolle, f.id);
   const halter = haltePerioden(fp.protokolle, f.id);
   const chronik = akteChronik({ fahrzeugId: f.id, protokolle: fp.protokolle, dokumente: fp.dokumente, ereignisse: fp.ereignisse, zuordnungen: fp.zuordnungen, fahrten });
@@ -76,14 +78,19 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
   const alarme = [fahrzeugNutzungssperre(f), fahrzeugWarnung(f), abw && abw.text, pannen.length ? `${pannen.length} offene Panne(n)` : null].filter(Boolean);
   const oeffne = (x) => setOffen(x);
   return (
-    <Modal titel={`🗂 ${f.kennzeichen}${f.name ? " · " + f.name : ""}`} onClose={onClose} breit>
+    <Modal titel={`${fzS("🗂")}${f.kennzeichen}${f.name ? " · " + f.name : ""}`} onClose={onClose} breit>
       <div className="fz-akte-kopf" data-anker="fp.akte" data-id={f.id}>
         <div className="fz-akte-kachel"><span>{tt("Fahrer laut Fuhrpark")}</span><b>{f.mitarbeiterId ? maName(f.mitarbeiterId) || "—" : tt("frei")}</b></div>
         <div className="fz-akte-kachel"><span>{tt("Letztes Protokoll")}</span><b>{letzte ? `${tt(artWort(letzte))} · ${letzte.maName || "—"}` : "—"}</b><small>{letzte ? zeitText(letzte.wann) : ""}</small></div>
         <div className="fz-akte-kachel"><span>{tt("Kilometerstand")}</span><b>{letzte && Number.isFinite(+letzte.km) ? `${letzte.km} km` : "—"}</b></div>
         <div className="fz-akte-kachel"><span>{tt("Tankstand")}</span><b>{(letzte && letzte.tank) || "—"}</b></div>
+        {ukDa && <AkteUnterkunftKachel f={f} fp={fp} maName={maName} />}
       </div>
-      {alarme.length > 0 && <div className="fz-akte-alarme" data-anker="fp.akte-alarme">{alarme.map((a) => <div key={a} className="kf-abl kf-hinweis">⚠ {tt(a)}</div>)}</div>}
+      {alarme.length > 0 && <div className="fz-akte-alarme" data-anker="fp.akte-alarme">{alarme.map((a) => <div key={a} className="kf-abl kf-hinweis">{fzI("⚠")}{tt(a)}</div>)}</div>}
+      {journalDa && <div className="fz-akte-filter" role="tablist" aria-label={tt("Akte")} data-anker="fp.akte-reiter">
+        {[["akte", "Akte"], ["journal", "Journal"]].map(([k, l]) => <Knopf key={k} role="tab" data-anker={"fp.akte-reiter-" + k} className={"kf-chip klickbar" + (reiter === k ? " blau" : " grau")} aria-selected={reiter === k} onClick={() => setReiter(k)}>{tt(l)}</Knopf>)}
+      </div>}
+      {journalDa && reiter === "journal" ? <AkteJournal f={f} maName={maName} /> : <>
 
       <h4 className="fz-akte-h">{tt("Fahrer im Verlauf")} ({halter.length})</h4>
       {halter.length ? <div className="table-scroll tbl-karten"><table className="tbl fz-akte-tbl" data-anker="fp.akte-halter"><thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Von")}</th><th>{tt("Bis")}</th><th>{tt("Dauer")}</th><th className="r">km</th></tr></thead>
@@ -109,6 +116,7 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
           </li>))}
         {!liste.length && <li className="hint">{tt("Keine Einträge")}</li>}
       </ol>
+      </>}
       {offen && offen.typ === "protokoll" && <ProtokollAnsicht p={offen.ref} fahrzeug={f} toast={toast} onClose={() => setOffen(null)} />}
       {offen && offen.typ === "papier" && <PapierAnsicht d={offen.ref} fahrzeug={f} toast={toast} onClose={() => setOffen(null)} />}
     </Modal>
@@ -116,6 +124,59 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
 }
 
 export { ProtokollAnsicht };
+
+// ------------------------------------------------------------
+//  n°1065f ② — L'UNTERKUNFT DU DÉTENTEUR, aujourd'hui (Berlin). Montée
+//  seulement sous `fuhrpark:akte_unterkunft_1124` ET pour un profil qui a la
+//  vue `unterkunft` (FahrzeugAkteSheet). Lecture par le chemin client
+//  existant (UNTERKUNFT_QK) ; maison et dates seulement, aucun montant.
+// ------------------------------------------------------------
+export function AkteUnterkunftKachel({ f, fp, maName = (id) => id, heute = null }) {
+  const q = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
+  const halter = aktuellerHalter(f, fp && fp.protokolle, maName);
+  const tag = heute || berlinTag(new Date());
+  const gelesen = q.isSuccess && Array.isArray(q.data);
+  const uk = gelesen ? halterUnterkunft(q.data, halter, tag) : null;
+  return (
+    <div className="fz-akte-kachel" data-anker="fp.akte-unterkunft" data-id={f.id}>
+      <span>{tt("Unterkunft des Fahrers")}</span>
+      <b>{!halter ? tt("kein Fahrer") : !gelesen ? tt("nicht gemessen") : uk ? uk.haus : tt("keine Unterkunft")}</b>
+      {halter && uk && <small>{halter.name || "—"} · {datumDe(uk.von)} → {uk.bis ? datumDe(uk.bis) : tt("offen")}</small>}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  n°1065f ① — LE JOURNAL D'AUDIT DU VÉHICULE (onglet « Journal »). Monté
+//  seulement sous `fuhrpark:akte_journal_1124` ET pour un profil qui lit
+//  déjà le Verlauf (vue `verlauf`) ; lu au clic de l'onglet, par
+//  `verlaufListe("fuhrpark")` (le serveur reste seul juge : verlauf_seite).
+//  Lecture seule ; aucun montant (« ••• »).
+// ------------------------------------------------------------
+export function AkteJournal({ f, maName = (id) => id }) {
+  const q = useQuery({ queryKey: ["eventlog", "fuhrpark"], queryFn: () => verlaufListe("fuhrpark") });
+  const alle = q.data;
+  const liste = journalFuerFahrzeug(alle, f.id);
+  return (<>
+    <h4 className="fz-akte-h">{tt("Journal")} ({q.isError && keinFalschesGruenAn() ? "—" : alle && alle.unvollstaendig && dossierAuditAn() ? (liste.length ? `${tt("mind.")} ${liste.length}` : "—") : liste.length})</h4>
+    {alle && alle.unvollstaendig && <p className="hint">{tt("Journal unvollständig — Quelle nur teilweise gelesen.")}</p>}
+    {q.isError && <p className="hint">{tt("nicht gemessen")}</p>}
+    <ol className="fz-akte-chronik" data-anker="fp.akte-journal" data-id={f.id}>
+      {liste.slice(0, 200).map((e, i) => {
+        const vor = journalWert(e.vorher, maName), nach = journalWert(e.nachher, maName);
+        return (
+          <li key={(e.id || "") + ":" + i} data-aktion={e.aktion || ""}>
+            <span className="fz-akte-zeit">{zeitText(e.ts)}</span>
+            <span className="fz-akte-titel">{aktionLabel(e.aktion, tt)}</span>
+            <span className="fz-akte-text">{[s2(e.akteur), vor || nach ? `${vor || "—"} → ${nach || "—"}` : null, e.grund ? `${tt("Grund")}: ${ohneBetrag(e.grund)}` : null].filter(Boolean).join(" · ")}</span>
+          </li>);
+      })}
+      {q.isSuccess && !liste.length && !(alle && alle.unvollstaendig && dossierAuditAn()) && <li className="hint">{tt("Keine Einträge")}</li>}
+      {q.isPending && <li className="hint">{tt("Lädt …")}</li>}
+    </ol>
+  </>);
+}
+const s2 = (x) => (x == null || typeof x === "object" ? "" : String(x).trim());
 
 // ------------------------------------------------------------
 //  ④ Le FAHRTENBUCH de la flotte : une ligne par détention, filtrable.
@@ -141,11 +202,11 @@ export function Fahrtenbuch({ fp, maName = (id) => id, onAkte, Eingabe }) {
   const F = Eingabe || "input";
   return (
     <section className="sec fz-fahrtenbuch" data-anker="fp.fahrtenbuch">
-      <div className="sec-h"><span className="sec-n">🗂</span><span className="sec-t">{tt("FAHRTENBUCH — WER HATTE WELCHES FAHRZEUG")} ({zeilen.length})</span></div>
+      <div className="sec-h"><span className="sec-n">{fzSec("🗂")}</span><span className="sec-t">{tt("FAHRTENBUCH — WER HATTE WELCHES FAHRZEUG")} ({zeilen.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Aus den unterschriebenen Protokollen: jede Zeile ist eine Übernahme bis zur Rückgabe oder Weitergabe. Widerrufene Protokolle zählen nicht.")}</div>
         {abweichungen.length > 0 && <div className="fz-akte-alarme" data-anker="fp.fahrtenbuch-abweichungen">
-          <b>⚠ {tt("Fahrer laut Fuhrpark ≠ letztes Protokoll")} ({abweichungen.length})</b>
+          <b>{fzI("⚠")}{tt("Fahrer laut Fuhrpark ≠ letztes Protokoll")} ({abweichungen.length})</b>
           {abweichungen.slice(0, 8).map(({ f, a }) => <div key={f.id} className="kf-abl kf-hinweis"><Knopf className="linkbtn" onClick={() => onAkte(f)}>{f.kennzeichen}</Knopf> — {tt(a.text)}</div>)}
           {abweichungen.length > 8 && <div className="hint">+ {abweichungen.length - 8}</div>}
         </div>}
@@ -176,12 +237,12 @@ export function Fahrtenbuch({ fp, maName = (id) => id, onAkte, Eingabe }) {
 
 /** L'ensemble pour l'onglet Übergabe : Fahrtenbuch + Akte ouverte au clic.
  *  `akte` = { f, start? } — `start` ouvre directement une pièce de la chronique. */
-export function UebergabeAkteBereich({ fp, data, maName, akte, setAkte, toast, Eingabe }) {
+export function UebergabeAkteBereich({ fp, data, maName, akte, setAkte, toast, Eingabe, drole = "" }) {
   if (!fahrzeugAkteAn()) return null;
   fahrzeugAkteStil();
   return (<>
     <Fahrtenbuch fp={fp} maName={maName} onAkte={(f) => setAkte({ f })} Eingabe={Eingabe} />
-    {akte && akte.f && <FahrzeugAkteSheet key={akte.f.id + (akte.start ? akte.start.id : "")} fahrzeug={akte.f} start={akte.start || null} fp={fp} data={data} maName={maName} toast={toast} onClose={() => setAkte(null)} />}
+    {akte && akte.f && <FahrzeugAkteSheet key={akte.f.id + (akte.start ? akte.start.id : "")} fahrzeug={akte.f} start={akte.start || null} fp={fp} data={data} maName={maName} toast={toast} drole={drole} onClose={() => setAkte(null)} />}
   </>);
 }
 

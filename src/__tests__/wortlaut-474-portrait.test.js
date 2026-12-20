@@ -176,7 +176,11 @@ describe("Wortlaut 474 ⑥ — la feuille", () => {
     // garde par r35-tablet-touch-und-satzmatrix.test.js) ; il ne compte pas comme bloc.
     // r363.6 (Auflage K1-PRÜFER-R7 6540393702 B1) : danach der Qualitäts-Anhang
     // (src/styles/qualitaet.js, bewacht in r35-tablet-touch-und-satzmatrix ⑥), ebenfalls kein Block.
-    const reste = CSS.slice(fin).replace("/* ---- fin WORTLAUT 474 ---- */", "").trim().replace(/`\+TABLET_CSS\+QUALITAET_CSS;$/, "`;");
+    // MOBIL-A (30.11, f0c191eabd) : troisième appendice, la feuille du téléphone, PAS un bloc — le gabarit se ferme
+    // sur `+TABLET_CSS+QUALITAET_CSS+MOBIL_A_CSS; (commentaire de ligne) et l'import de mobilA.js est la dernière ligne
+    // du fichier, exactement comme r35 ⑥ le garde depuis rouges-1202. Rien d'autre n'est admis après le gabarit.
+    const reste = CSS.slice(fin).replace("/* ---- fin WORTLAUT 474 ---- */", "").trim()
+      .replace(/`\+TABLET_CSS\+QUALITAET_CSS\+MOBIL_A_CSS;[ \t]*(\/\/[^\n]*)?\nimport \{ MOBIL_A_CSS \} from "\.\/styles\/mobilA\.js";$/, "`;");
     expect(reste.endsWith("`;")).toBe(true);
     const nummern = [...reste.matchAll(/^\s*WORTLAUT (\d+)\b/gm)].map((m) => Number(m[1]));
     if (reste !== "`;") expect(reste.startsWith("/*")).toBe(true);

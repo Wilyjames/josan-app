@@ -9,7 +9,7 @@ import { fgProblemRepository } from "../repository.js"; import { tagDe } from ".
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
 // 04.09.2026, constructeur R6 — rouvrir un cas est une ÉCRITURE.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // n°606 d3-23 : clé fahrgemeinschaft:geklaert_id_1123
 
 const TYP_WORT = {
   fahrer_ausgefallen: "Fahrer ausgefallen", fahrzeug_problem: "Fahrzeug-Problem",
@@ -22,7 +22,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
   // BUGS-947 S131-5 / S131-7 : le droit se juge avec la SURCHARGE, comme chez
   // le parent. Sans `schreibRechte`, un droit retire dans les Stammdaten
   // laissait l ecran ouvrir et rouvrir des cas.
-  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
+  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte); let geklaertIdAn = false; try { geklaertIdAn = schalterAn("fahrgemeinschaft:geklaert_id_1123") === true; } catch { geklaertIdAn = false; }   // n°606 d3-23 : AUS = la ligne sans id, comme avant
   const offen = probleme.filter((p) => p.status === "offen");
   const geklaert = probleme.filter((p) => p.status !== "offen"); const [alleGeklaert, setAlleGeklaert] = useState(false);   /* BA-05 · VT2609 AB2-6 : au-delà des 8 derniers, un cas clarifié reste réouvrable */
   const fgVon = (id) => fahrgemeinschaften.find((f) => f.id === id);
@@ -99,7 +99,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               `.drow.dim`. Et le jeton ne portait qu'un « ✓ » de 12 px : la
               colonne d'état changeait de largeur d'une liste à l'autre. */}
           {geklaert.length > 8 && <button className="linkbtn no-print" data-anker="fg-problem-alle-geklaert" onClick={() => setAlleGeklaert((x) => !x)}>{alleGeklaert ? tt("nur die letzten 8 zeigen") : `${tt("alle geklärten Fälle zeigen")} (${geklaert.length})`}</button>}{(alleGeklaert ? geklaert : geklaert.slice(-8)).slice().reverse().map((p) => (
-            <div key={p.id} className="drow dim">
+            <div key={p.id} className="drow dim" data-id={geklaertIdAn ? p.id : undefined}>
               <span className="w150 dchip"><span className="wchip green">✓ {tt("Geklärt")}</span></span>
               <span className="grow">{p.text}</span>
               {darfIchSchreiben &&

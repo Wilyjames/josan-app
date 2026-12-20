@@ -57,7 +57,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { istBuero } from "../einsatzbereich.js";
+import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -577,7 +577,7 @@ function werKannAntwort(p, welt) {
     gesten: [
       { id: "warum", art: "anzeigen", label: "Warum ansehen" },
       ...(vorschlag ? [ersatzGeste(vorschlag, anfrage, welt)] : []),
-      ...(zuFragen ? [frageGeste(zuFragen, anfrage)] : []),
+      ...(zuFragen ? [frageGeste(zuFragen, anfrage, welt)] : []),
     ],
   };
 }
@@ -601,14 +601,25 @@ function ersatzGeste(person, a, welt) {
 /** « Demander à <nom> » : une cloche au Mitarbeiter, adressée par son
  *  IDENTIFIANT. Sans identifiant, la geste se refuse en le disant : une cloche
  *  adressée à un nom n'atterrit chez personne. */
-function frageGeste(person, a) {
+function frageGeste(person, a, welt = null) {
   const base = { id: "fragen", art: "meldung", label: "{name} fragen", werte: { name: person.name }, person: person.name };
   if (!person.maId) {
     return { ...base, meldung: null,
       refus: { code: "ohne_kennung", text: "Ohne Personalkennung lässt sich niemand benachrichtigen." } };
   }
+  //  L1 · 30.11.2026 (audit des circuits, C25-VERF) — LA RÉPONSE DOIT ÊTRE POSSIBLE. Le Mitarbeiter
+  //  répond dans « Profil » (MEINE VERFÜGBARKEIT, App.jsx), qui ne montre QUE les 21 jours à partir
+  //  d'aujourd'hui (heute … heute + 20). Une question sur un jour passé ou plus lointain lui demandait
+  //  un geste que son écran n'offre pas : la geste se refuse en le disant.
+  //  Sous read_from["assistent:verfuegbarkeit_fenster_1130"] = "an" (AUS par défaut : la geste d'hier).
+  const heute = fensterSchalterAn() ? berlinTag((welt && welt.jetzt) || new Date()) : null;
+  const bis = heute ? berlinTagPlus(heute, VERFUEGBARKEIT_FENSTER_TAGE - 1) : null;
+  if (heute && a && a.datum && (String(a.datum) < heute || (bis && String(a.datum) > bis))) {
+    return { ...base, meldung: null,
+      refus: { code: "ausserhalb_fenster", text: "Die Verfügbarkeit lässt sich nur für heute und die nächsten drei Wochen eintragen." } };
+  }
   return { ...base, refus: null, meldung: {
-    id: `assistent:verfuegbarkeit:${person.maId}:${a.datum}`,
+    id: `assistent:verfuegbarkeit:${person.maId}:${a.datum}:${anfrageMarke(welt)}`,   // F1 (M3 vague 3, 30.11, C25) : l'INSTANT de la demande dans l'id — sous glocke:keine_auferstehung_1064, une 2e demande du même jour à l'id fixe (retirée par la réponse) n'arrivait jamais
     an: "ma:" + person.maId, typ: "verfuegbarkeit_anfrage", prioritaet: "info",
     titel: "Verfügbarkeit angefragt",
     text: "Die Disposition fragt, ob du an diesem Tag arbeiten kannst. Bitte trage deine Verfügbarkeit ein.",
@@ -619,10 +630,15 @@ function frageGeste(person, a) {
   } };
 }
 
+/** L1 · 30.11 (C25) : les jours que « MEINE VERFÜGBARKEIT » (Profil du Mitarbeiter, App.jsx) laisse saisir. */
+export const VERFUEGBARKEIT_FENSTER_TAGE = 21;
+export const VERFUEGBARKEIT_FENSTER_SCHALTER = "assistent:verfuegbarkeit_fenster_1130";
+function fensterSchalterAn() { try { return wochentagSchalterAn(VERFUEGBARKEIT_FENSTER_SCHALTER) === true; } catch { return false; } } function anfrageMarke(welt) { const t = welt && welt.jetzt ? new Date(welt.jetzt).getTime() : NaN; return String(Number.isFinite(t) ? t : Date.now()); }   // F1 (C25) : l'instant de la demande (ms), celui de la question posée
+
 function gestenFuerPerson(x, a, welt) {
   const g = [{ id: "warum", art: "anzeigen", label: "Warum ansehen", person: x.name }];
   if (x.situation === SITUATION.KOMPATIBEL) g.push(ersatzGeste(x, a, welt));
-  if (x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) g.push(frageGeste(x, a));
+  if (x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) g.push(frageGeste(x, a, welt));
   if (x.situation === SITUATION.DOKUMENT) {
     g.push({ id: "dokument_oeffnen", art: "navigation", label: "Nachweislücke öffnen", person: x.name,
       ziel: { view: "dokumente", maId: x.maId || null } });
@@ -1191,7 +1207,9 @@ export const FRAGEN = Object.freeze({
  *  c'est par elle que le relais entre profils trouve son porteur. */
 export const ansichtFuerFrage = (id) => {
   const d = FRAGEN[String(id || "")];
-  return d && d.ansicht ? d.ansicht : null;
+  if (d && d.ansicht) return d.ansicht;
+  const w = /^wissen:/.test(String(id || "")) ? [...ALLE_DOMAENEN, ...KETTE_DOMAENEN].find((x) => `wissen:${x.id}` === String(id)) : null;   // J2 : + les domaines de la chaîne ; JOSAN VOLL (Z1, 13.12.2026) : le Relais d'un domaine va au profil qui porte sa vue
+  return w && w.ansicht ? [].concat(w.ansicht)[0] : null;
 };
 
 /**
@@ -1259,7 +1277,7 @@ export function grammatikErkennen(text, welt = null) {
 export function frageStellen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
-  if (!txt(text)) return { ...leer, refus: REFUS.leer };
+  if (!txt(text)) return { ...leer, refus: REFUS.leer }; { const kz = zielFuerText(text, SMART_KATALOG); const kw = kz ? wissenStellenFuerDomain(kz.domain, text, kontext, welt) : null; if (kw) return { ...leer, ...kw, verstanden: [] }; }   /* Z1 14.12 josan:katalog_ziel_1214 : une question du catalogue va à SON lecteur (AUS : rien) */ const szenario = szenarioStellen(text, kontext, welt); if (szenario) return { ...leer, ...szenario };   // Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> ausfällt / <Baustelle> stoppt » (une personne nommée reste à FACH.SIMULATION) ; AUS : null, rien ne change
   //  K3/fn-assistent — COMPARER, SIMULER, AUFFÄLLIGKEITEN, SCHRITT FÜR SCHRITT.
   //  Des verbes étroits, jugés AVANT les motifs larges (une date dans
   //  « Vergleiche Oktober mit September » ne fait pas la journée). Lecture
@@ -1267,7 +1285,7 @@ export function frageStellen(text, kontext = null, welt = null) {
   //  quatre familles, et tout continue comme avant.
   //  LA GARDE « PLAN » VIENT AVANT TOUTE LECTURE du monde (même `woerterDerWelt`),
   //  puis le droit du registre (`def.darf`) ; chaque famille juge encore le sien.
-  const fachArt = fachFrageErkennen(text);
+  const fachArt = fachFrageErkennen(text); const wissenStatt = fachArt && fachArt.art === FACH.PROZEDUR && wissenAn() && !/schritt|prozedur|procedure|step|pas a pas/i.test(text) && domainErkennen(text) && (prozedurDarf(kontext) || ((r) => !!(r && r.refus))(fachFrageStellen(text, kontext, welt, woerterDerWelt(welt)))) ? wissenStellen(text, kontext, welt) : null; if (wissenStatt) return { ...leer, ...wissenStatt, verstanden: [] };   // JOSAN VOLL (Z1, 13.12.2026) : « Was blockiert den Monatsabschluss? » — sans procédure à mener pour ce profil, la question va au domaine (son droit, son Relais), plus au refus « Schrittfolge » qui ne nommait personne ; AUS : rien ne change
   if (fachArt) {
     const recht = (fachArt.art === FACH.PROZEDUR ? null : darfPlanLesen(kontext)) || FRAGEN[fachArt.art].darf(kontext);
     if (recht) return { ...leer, erkannt: true, frage: fachArt.art, spracheDerFrage: "de", refus: recht, verstanden: [] };
@@ -1292,7 +1310,19 @@ export function frageStellen(text, kontext = null, welt = null) {
     ? { id: ziel.familie, sprache: lesart.sprache, ausGrammatik: true, lesart } : null;
   const motiv = frageErkennen(text);
   const erk = (gram && (!motiv || (motiv.nurWortUndDatum && gram.id !== motiv.id))) ? gram : motiv;
-  if (!erk) return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
+  if (!erk) {
+    //  JOSAN VOLL (Z1, 13.12.2026, clé `josan:wissen_voll_1213`) — avant le refus, les domaines
+    //  de toute l'app (lib/assistent/wissen). AUS : le refus d'hier, mot pour mot.
+    const w = wissenAn() ? wissenStellen(text, kontext, welt) : null;
+    if (w) return { ...leer, ...w, verstanden: lesart.verstanden };
+    return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
+  }
+  //  JOSAN VOLL (Z1, 13.12.2026) — « fehlt / manque » attrapait toute phrase vers la Mappe de la Schicht.
+  //  Sous la clé, si la phrase NOMME un domaine de l'app (autre que la Schicht elle-même), elle va au domaine.
+  if (erk.id === FRAGE.WAS_FEHLT && wissenAn()) {
+    const dom = domainErkennen(text);
+    if (dom && dom.id !== "meine_schicht") { const w = wissenStellen(text, kontext, welt); if (w) return { ...leer, ...w, verstanden: lesart.verstanden }; }
+  }
   const def = FRAGEN[erk.id];
   const kopf = { ...leer, erkannt: true, frage: erk.id, spracheDerFrage: erk.sprache,
     //  Une LECTURE, jamais une décision : `verstanden` se montre, il n'entre

@@ -35,7 +35,7 @@ afterAll(async () => { if (browser) await browser.close(); if (server) await ser
 async function glocke(dunkel) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, reducedMotion: "reduce", locale: "de-DE", timezoneId: "Europe/Berlin" });
   await ctx.addInitScript((d) => { try { if (d) localStorage.setItem("josan:anzeige", JSON.stringify({ theme: "dunkel" })); } catch { /* stockage refusé */ } }, dunkel);
-  const page = await ctx.newPage();
+  const page = await ctx.newPage(); await page.clock.setFixedTime(new Date("2026-11-21T04:03:46+01:00"));   // n°1051 (23.11) : l'horloge de la page figée à l'heure du lot 8cd7321694 — la Stufe dépend de stundenBisStart (bereitschaft.js), la journée de démo à 87 % reste « Beobachten »
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + "/?dev=dispo");
   const profil = page.getByRole("button").filter({ hasText: /^Administrator/ }).first();

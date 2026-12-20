@@ -24,13 +24,12 @@ import { PGlite } from "../../node_modules/@electric-sql/pglite/dist/index.js";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 
 process.env.PGLITE_MODELL_BAU = "nie";   // la fabrique ne se relance pas elle-même
-const { MODELL_ORT, kettenStart, kettenGlied } = await import("./_pglite-modell.js");
+const { MODELL_ORT, kettenStart, kettenGlied, zeigerKurz } = await import("./_pglite-modell.js");
 const { DECOR, SEED, MIG, migrationsListe, supabaseTischrechte } = await import("./bugs947/l15/_pglite-dekor.js");
 const { ohneSupabaseExtension } = await import("../../scripts/lib/migrations-bootstrap.mjs");
-import { createHash } from "node:crypto";
 
 const SIG = "ext:pgcrypto";
-const sigKurz = createHash("sha256").update(SIG).digest("hex").slice(0, 12);
+const sigKurz = zeigerKurz(SIG);   // rouge-t1 (13.12) : par fuseau (voir modellZone, _pglite-modell.js)
 const ZEIGER = path.join(MODELL_ORT, `aktuell-${sigKurz}.json`);
 const SCHLOSS = path.join(MODELL_ORT, `bau-${sigKurz}.schloss`);
 const SCHLOSS_ALT_MS = 15 * 60 * 1000;
@@ -56,7 +55,14 @@ export function bildRaenge(nMig, nAlle) {
 }
 
 async function sitzungNackt(db) {
-  const r = (await db.query(`select current_user = session_user as rolle, coalesce(pg_my_temp_schema(), 0) = 0 as temp,
+  //  C24 (18.12) : « pas de table temporaire » se lit sur les OBJETS du schéma temporaire de la session (tables, fonctions,
+  //  types) ; le schéma lui-même reste nommé au catalogue une fois créé, même vidé (une migration qui pose puis retire
+  //  son aide pg_temp.* laisse la session nue).
+  const r = (await db.query(`select current_user = session_user as rolle,
+    coalesce(pg_my_temp_schema(), 0) = 0 or not exists (
+      select 1 from pg_class where relnamespace = pg_my_temp_schema()
+      union all select 1 from pg_proc where pronamespace = pg_my_temp_schema()
+      union all select 1 from pg_type where typnamespace = pg_my_temp_schema()) as temp,
     (select count(*) from pg_listening_channels()) = 0 as stumm`)).rows[0];
   return r.rolle && r.temp && r.stumm;
 }
@@ -110,7 +116,8 @@ export async function bauen({ leise = true } = {}) {
     const zeiger = { ordner, gebaut, start: kettenStart(SIG), raenge: bilder.map((b) => b.rang), texte: gut };
     fs.writeFileSync(ZEIGER + ".neu", JSON.stringify(zeiger)); fs.renameSync(ZEIGER + ".neu", ZEIGER);
     // les modèles d'avant ne servent plus à personne dès que leurs lecteurs ont fini : on garde le précédent, on retire les plus vieux
-    const alte = fs.readdirSync(MODELL_ORT).filter((n) => /^[0-9a-f]{16}-\d+$/.test(n) && n !== ordner).sort((a, b) => Number(b.split("-")[1]) - Number(a.split("-")[1]));
+    const gezeigt = new Set(fs.readdirSync(MODELL_ORT).filter((n) => /^aktuell-[0-9a-f]{12}\.json$/.test(n)).map((n) => { try { return JSON.parse(fs.readFileSync(path.join(MODELL_ORT, n), "utf8")).ordner; } catch { return null; } }));   // rouge-t1 (13.12) : l’image pointée par un autre fuseau reste
+    const alte = fs.readdirSync(MODELL_ORT).filter((n) => /^[0-9a-f]{16}-\d+$/.test(n) && n !== ordner && !gezeigt.has(n)).sort((a, b) => Number(b.split("-")[1]) - Number(a.split("-")[1]));
     for (const n of alte.slice(1)) fs.rmSync(path.join(MODELL_ORT, n), { recursive: true, force: true });
     sag(`modèle ${ordner} : ${gut}/${texte.length} textes, images aux rangs ${zeiger.raenge.join(", ")}, ${((Date.now() - gebaut) / 1000).toFixed(1)} s`);
     return zeiger;

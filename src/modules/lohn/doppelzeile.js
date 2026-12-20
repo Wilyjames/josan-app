@@ -8,7 +8,8 @@
 //  Rein : keine Lesung, kein Schreiben.
 // ============================================================
 import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
-import { namensSchluessel } from "../../lib/format.js";
+import { clean, namensSchluessel } from "../../lib/format.js";
+import { lohnGruppeMaIdAn, fichenMitNamen } from "./lohnGruppeMaId.js";   // M3.w10b · lohn:gruppe_maid_1122
 
 export const DOPPELZEILE_SCHALTER = "lohn:doppelzeile_einmal_1117";
 export function doppelzeileEinmalAn() { return lohnEntscheidAn(DOPPELZEILE_SCHALTER); }
@@ -17,17 +18,66 @@ const KASTEN = /^(.+_\d+_\d+)_(\d+)$/;   // Einsatz-id des Plans : `${weekTag}_$
 
 /** Die Zweitzeilen : Map `id → id der ersten Zeile` (kleinste Personenzeile desselben Kastens und Tages).
  *  `zaehlt(e)` : nur Einsätze, die die Paie überhaupt zählt, treten an. AUS : leere Map. */
-export function doppelzeilenVon(einsaetze, zaehlt = null) {
+export function doppelzeilenVon(einsaetze, zaehlt = null, sd = null) {
   const out = new Map();
   if (!doppelzeileEinmalAn()) return out;
-  const erste = new Map();
+  const erste = new Map(), fiche = ficheSchluessel(einsaetze, zaehlt, sd);
   for (const e of einsaetze || []) {
     const m = e && e.name && typeof e.id === "string" ? KASTEN.exec(e.id) : null;
     if (!m || (zaehlt && !zaehlt(e))) continue;
-    const k = namensSchluessel(e.name) + "|" + m[1], pi = +m[2], alt = erste.get(k);
+    const f = fiche ? fiche(e, m[1]) : "";
+    if (f === null) continue;   // lohn:gruppe_maid_1122 AN : cellule sans maId au nom partagé — ni Zweitzeile, ni première ligne
+    const k = namensSchluessel(e.name) + "|" + m[1] + f, pi = +m[2], alt = erste.get(k);
     if (!alt) { erste.set(k, { id: e.id, pi }); continue; }
     if (pi < alt.pi) { out.set(alt.id, e.id); for (const [z, ziel] of out) if (ziel === alt.id) out.set(z, e.id); erste.set(k, { id: e.id, pi }); }
     else if (e.id !== alt.id) out.set(e.id, alt.id);
+  }
+  return out;
+}
+
+// ============================================================
+//  22.11.2026 · M3.w10b (ARGENT) — lohn:gruppe_maid_1122. La clé « nom|Kasten » était prise AVANT le regroupement par
+//  fiche : deux homonymes (deux fiches) dans le même Kasten le même jour → le 2e passait pour une Zweitzeile, non payé.
+//  AN, et SEULEMENT pour un nom partagé (plusieurs maId dans ce Kasten, ou plusieurs fiches dans `sd` si donné) :
+//  la clé reçoit le maId de la cellule ; une cellule sans maId n'est ni Zweitzeile ni première ligne d'un autre
+//  (`doppelzeilenUngeklaert` la signale). AUS, ou nom d'une seule fiche : suffixe "" — la clé d'aujourd'hui, à l'octet.
+// ============================================================
+function ficheSchluessel(einsaetze, zaehlt, sd) {
+  if (!lohnGruppeMaIdAn()) return null;
+  const ids = new Map(), geteilt = new Map();
+  for (const e of einsaetze || []) {
+    const m = e && e.name && typeof e.id === "string" ? KASTEN.exec(e.id) : null;
+    if (!m || (zaehlt && !zaehlt(e))) continue;
+    const g = namensSchluessel(e.name) + "|" + m[1], id = clean(e.maId);
+    if (!ids.has(g)) ids.set(g, new Set());
+    if (id) ids.get(g).add(id);
+  }
+  const istGeteilt = (name, g) => {
+    if (ids.get(g).size > 1) return true;
+    if (!sd) return false;
+    const k = namensSchluessel(name);
+    if (!geteilt.has(k)) geteilt.set(k, fichenMitNamen(sd, name).length > 1);
+    return geteilt.get(k);
+  };
+  return (e, kasten) => {
+    const g = namensSchluessel(e.name) + "|" + kasten;
+    if (!istGeteilt(e.name, g)) return "";
+    const id = clean(e.maId);
+    return id ? "|#" + id : null;
+  };
+}
+
+/** lohn:gruppe_maid_1122 (AN) : les ids des cellules sans maId au nom partagé, que `doppelzeilenVon` laisse de côté
+ *  (jamais attribuées à un homonyme deviné). AUS (l'un ou l'autre interrupteur) : []. */
+export function doppelzeilenUngeklaert(einsaetze, zaehlt = null, sd = null) {
+  if (!doppelzeileEinmalAn()) return [];
+  const fiche = ficheSchluessel(einsaetze, zaehlt, sd);
+  if (!fiche) return [];
+  const out = [];
+  for (const e of einsaetze || []) {
+    const m = e && e.name && typeof e.id === "string" ? KASTEN.exec(e.id) : null;
+    if (!m || (zaehlt && !zaehlt(e))) continue;
+    if (fiche(e, m[1]) === null) out.push(e.id);
   }
   return out;
 }

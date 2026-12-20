@@ -137,7 +137,7 @@ describe("R3.2 · le client (fin de src/supabase.js)", () => {
     const S = { PRAEFIX_MAX: 20000, SEITE_MIN: 1000, SEITEN_MAX: 50 };
     S.getPraefixMit = async (p, j) => ({ zeilen: [{ key: p + "_regex", value: "[]" }], abgeschnitten: false, ueber: j });
     const supabase = { rpc: async (name, args) => { aufrufe.push({ name, args }); return antwort(args); } };
-    new Function("supabase", "mitStatus", "SUPABASE_SPEICHER", block)(supabase, (e) => e, S);
+    new Function("supabase", "mitStatus", "SUPABASE_SPEICHER", "fehlerZaehlerSenderSetzen", block)(supabase, (e) => e, S, () => {}); // 30.11 : la fin de supabase.js branche aussi le compteur (fehler-zaehler)
     return { S, aufrufe };
   }
   it("④ appelle app_state_praefix_marken avec les jetons", async () => {

@@ -14,15 +14,15 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // M13 (04.12) format LN tour 2 : la tuile de titre en icône au trait
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import { DAYS_S } from "../../../lib/dates.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js";
 import { frage } from "../../../lib/frage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { ausgangNummern } from "../rechnung.js";
-import { ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtenDerWoche, geldeingangJeBaustelle } from "../erloesSchicht.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
+import { sgetGefallen } from "../../../lib/sgetEhrlich1219.js"; import { ERLOES_SCHICHT_KEY, ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtenDerWoche, geldeingangJeBaustelle } from "../erloesSchicht.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 import { erloesSchichtRepository } from "../erloesSchichtRepository.js"; import { registerV5An } from "../registerV5.js"; import ErloesMehrfach from "./ErloesMehrfach.jsx";   // HOTFIX 13.11 (propriétaire) : plusieurs factures par Schicht / Baustelle, numéro tapé + fiche (interrupteur rechnung.register_v5)
 
 const eur = euroOderStrich;
@@ -46,7 +46,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
   const zuordnungQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });
   const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null), enabled: finProp === undefined });
   const fin = finProp === undefined ? finQ.data : finProp;
-  const zuordnung = useMemo(() => zuordnungQ.data || {}, [zuordnungQ.data]);
+  const zuordnung = useMemo(() => zuordnungQ.data || {}, [zuordnungQ.data]);   const kfg = keinFalschesGruenAn(), zuordnungUngelesen = (kfg && !zuordnungQ.isSuccess) || (!!zuordnungQ.isSuccess && sgetGefallen(ERLOES_SCHICHT_KEY)), ausgangUngelesen = kfg && (rechnreg == null || !!leseFehlerFuer("state:rechnreg")), geldUngelesen = zuordnungUngelesen || ausgangUngelesen || (kfg && finProp === undefined && (!finQ.isSuccess || !!leseFehlerFuer("state:finanzen")));   // fix:kein_falsches_gruen_1219 : non lu ≠ « kein Rechnungsausgang » / « nicht zugeordnet » / 0 €
   const darf = !!drole && darfSchreiben(ERLOES_BEREICH, drole, schreibRechte);
   const ausgang = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
   const schichten = useMemo(() => schichtenDerWoche(week), [week]);
@@ -80,7 +80,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
 
   return (
     <section className="sec" data-anker="erloes-schirm">
-      <div className="sec-h"><span className="sec-n">€</span><span className="sec-t">{tt("Erlös je Schicht — Rechnungsausgang → Schicht, Geldeingang → Baustelle")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span><span className="sec-t">{tt("Erlös je Schicht — Rechnungsausgang → Schicht, Geldeingang → Baustelle")}</span></div>
       <div className="sec-sub">{tt("Die Nummer kommt immer aus dem Rechnungsausgang. Der Geldeingang der Rechnung geht an die Baustelle der Schicht.")}</div>
       <div className="sec-b">
         {!weekProp && weeks.length > 1 &&
@@ -88,8 +88,8 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
             {weeks.map((w, i) => <option key={w.tag || i} value={i}>{`${tt("Woche")} ${w.tag || i + 1}`}</option>)}
           </JosanWahl>}
         {!darf && <div className="hint">{tt("Nur lesen: das Recht „Erlös-Zuordnung (Rechnung → Schicht)“ fehlt.")}</div>}
-        {darf && !ausgang.length && <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
-        {!schichten.length
+        {ausgangUngelesen ? <div className="hint" role="status" data-anker="erloes-ausgang-nicht-gelesen">{tt("Rechnungsausgang nicht gelesen.")}</div> : darf && !ausgang.length && <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
+        {zuordnungUngelesen ? <div className="hint" role="status" data-anker="erloes-zuordnung-nicht-gelesen">{tt(zuordnungQ.isError || zuordnungQ.isSuccess ? "Erlös-Zuordnung nicht gelesen — keine Schicht wird als nicht zugeordnet gezeigt." : "Erlös-Zuordnung wird gelesen …")}</div> : !schichten.length
           ? <div className="hint">{tt("Keine Schicht in dieser Woche.")}</div>
           : mehrfach ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang} darf={darf} busy={busy} onZuordnen={(keys, nr, baustelle) => setzen({ key: keys[0], keys, baustelle }, nr)} onEntfernen={(s, nr) => setzen(s, "", nr)} /> : <div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten">
               <thead><tr>
@@ -116,7 +116,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
                 })}
               </tbody>
             </table></div>}
-        {geld && geld.zeilen.length > 0 &&
+        {geldUngelesen && geld && geld.zeilen.length > 0 ? <div className="hint" role="status" data-anker="erloes-geld-nicht-gelesen">{tt("Geldeingang je Baustelle nicht berechnet — Rechnungsausgang, Finanzen oder Zuordnung nicht gelesen.")}</div> : geld && geld.zeilen.length > 0 &&
           <div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten" data-anker="erloes-geldeingang-je-baustelle">
             <thead><tr>
               <th>{tt("Baustelle")}</th><th>{tt("Schichten mit Nummer")}</th><th>{tt("Rechnungen")}</th><th>{tt("Geldeingang")}</th>

@@ -5,6 +5,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import PflichtListe from "../../modules/ln/components/PflichtListe.jsx";
+import { lmvVorA } from "../../modules/ln/__tests__/_ln-struktur-a.js"; import { lmvVorC } from "../../modules/ln/__tests__/_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR A
 
 const p = (feld, label, pflicht = true) => ({ feld, label, pflicht, grund: "…" });
 const dok = (id, x = {}) => ({ id, wurzel: id, version: 1, vorgaenger: null, vorlage: "LNW-INFRAGO-2026", zustand: "zu ergänzen",
@@ -48,7 +49,8 @@ describe("HF15 · l'écran", () => {
   it("lecture seule : aucun appel d'écriture dans l'écran ni dans la logique ; monté sous la clé ; lignes gardées", () => {
     const S = (f) => readFileSync(new URL("../../" + f, import.meta.url), "utf8");
     for (const f of ["modules/ln/components/PflichtListe.jsx", "modules/ln/pflichtListe.js"]) expect(S(f)).not.toMatch(/sSet\(|\.rpc\(|mutiere|updateWeek|nachfuehren\(|\.insert\(|\.update\(/);
-    const V = S("modules/ln/components/LnManagementView.jsx");
+    const V = lmvVorA();   // M9 (03.12) LN-STRUKTUR A : la vue d'avant l'extraction neutre, reconstruite à l'octet depuis la vue et ses deux cartes (banc ln-struktur-a-extraktion ①) — le compte de lignes reste EXACT
+    expect(lmvVorC(S("modules/ln/components/LnManagementView.jsx")).split("\n").length - 1).toBe(1263);   /* M9 (03.12) LN-STRUKTUR C : la vue d'avant C (paires exactes, banc ln-struktur-c) */   // et la vue elle-même : 1854 − les deux cartes (EintragKarte.jsx, BoxKarte.jsx) ; une ligne ajoutée rougit encore
     expect(V).toContain('{seg === "lnw" && pflichtListeAn() && <PflichtListe');
     expect(V.split("\n").length - 1).toBe(1854);   // 17.11.2026 · acte de registre (M6.DIAG, hf/1125e @788bb2dd00) : 1851 → 1854 = P74 2dd7d74147 (+3 : import LnMenagePanel/menageSichtbar, commentaire, montage sous ln:menage). Le compte reste EXACT, et les 3 lignes sont nommées ci-dessous : une autre ligne ajoutée rougit encore.
     expect(V).toContain('import LnMenagePanel from "./LnMenagePanel.jsx"; import { menageSichtbar } from "../menageSchalter.js";');

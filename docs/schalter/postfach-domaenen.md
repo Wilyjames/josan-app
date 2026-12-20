@@ -56,3 +56,5 @@ Le cache `read_from` se relit toutes les 5 minutes. Aucun déploiement n'est né
 update public.app_config set value = value - 'postfach:domaenen' where key = 'read_from';
 ```
 Effet en 5 minutes au plus. Rien n'a été écrit, donc il n'y a rien à défaire.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „datencenter“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5931` (`view==="datencenter"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

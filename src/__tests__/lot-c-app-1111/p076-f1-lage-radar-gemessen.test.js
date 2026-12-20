@@ -63,7 +63,7 @@ describe("LOT C · P076-F1 / 046-2 / P086-1 — la coque pose les trois sources 
     const o = await jsxAusfuehren(`({${zeile("...matMenue,pflichtVorEinsatz:pflichtMenue,").trim()}${APP.find((l) => l.startsWith("    unterkunftFehlt:ukFehltMenue,")).trim()}})`,
       { matMenue: {}, pflichtMenue: 0, radarMenue: { maNichtPlanbar: 2, nachweisLaeuftAb: [] }, ukFehltMenue: 0, dokVeilleSchale: ["x"] });
     expect(o).toMatchObject({ maNichtPlanbar: 2, nachweisLaeuftAb: [], dokumentAuffaelligkeiten: ["x"] });
-    expect(zeile("koSchale.gelesen,koSchale.entscheidungen,qmMenue,minuteTick]);")).toContain("dokVeilleSchale,radarMenue,koSchale.gelesen");
+    expect(zeile("koSchale.gelesen,koSchale.entscheidungen,qmMenue,minuteTick,c2Menue]);")).toContain("dokVeilleSchale,radarMenue,koSchale.gelesen");
   });
   it("la veille des documents n'est lue que pour les profils qui en ont la règle", () => {
     const z = zeile("const dokVeilleSchale=useDokumentAuffaelligkeiten(");

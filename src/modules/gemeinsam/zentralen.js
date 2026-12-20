@@ -19,6 +19,8 @@
 //  Pur : la table et les règles ; la bande ne fait que les lire.
 // ============================================================
 
+import { navOrdnungAn, navOrdnen, ZENTRALE_TITEL_NEU } from "../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 (AUS : rien ne bouge)
+
 export const ZENTRALEN = Object.freeze([
   // Inhaber 03.11 : « tu ne peux pas mettre Fahrzeug et Kfz-Kosten dans
   // Kraftstoff, ce sont deux profils différents ». Le profil Kraftstoff ne
@@ -205,14 +207,24 @@ const navSchluessel = (nav) => {
 const GEMERKT = new Map();   // "art|view|navSchluessel" → Antwort (eine Handvoll NAV je Sitzung)
 function gemerkt(art, view, nav, rechnen) {
   if (!nav) return rechnen();
-  const k = art + "|" + view + "|" + navSchluessel(nav);
+  const k = art + (navOrdnungAn() ? "+1214" : "") + "|" + view + "|" + navSchluessel(nav);   // hotfix 14.12 : le nom de la Zentrale suit la clé nav:ordnung_premium_1214 (AUS : la clé d'hier)
   if (!GEMERKT.has(k)) { if (GEMERKT.size > 2000) GEMERKT.clear(); GEMERKT.set(k, rechnen()); }
   return GEMERKT.get(k);
 }
 const kopie = (z) => (z && typeof z === "object" ? { ...z, ...(Array.isArray(z.glieder) ? { glieder: [...z.glieder] } : {}) } : z);
 
+/** HOTFIX 14.12 (clé nav:ordnung_premium_1214, lib/navOrdnungPremium1214.js) — AN : la Zentrale porte son nouveau nom
+ *  (« Assistenz » → « Cockpit ») partout où on la nomme (barre, bande, fil d'Ariane, loupe) ; id, vues, droits inchangés.
+ *  AUS : l'objet de ZENTRALEN, le même. */
+const UMBENANNT = new Map(ZENTRALEN.filter((z) => ZENTRALE_TITEL_NEU[z.id]).map((z) => [z.id, Object.freeze({ ...z, titel: ZENTRALE_TITEL_NEU[z.id] })]));
+const mitTitel = (z) => (z && UMBENANNT.has(z.id) && navOrdnungAn() ? UMBENANNT.get(z.id) : z);
+
 /** Die Zentrale eines Schirms, oder null. */
-export function zentraleVon(view, nav) { return gemerkt("von", view, nav, () => zentraleVonRoh(view, nav)); }
+export function zentraleVon(view, nav) { return mitTitel(gemerkt("von", view, nav, () => zentraleVonRoh(view, nav))); }
+
+/** HOTFIX 14.12 — le menu rangé par sections (lib/navOrdnungPremium1214.js), chaque entrée à la section de SA Zentrale.
+ *  Clé AUS : le tableau reçu, le même. */
+export function navPremium(nav) { return navOrdnen(nav, (v) => { const z = zentraleVon(v, nav); return z ? z.id : null; }); }
 function zentraleVonRoh(view, nav) {
   const kandidaten = ZENTRALEN.filter((z) => z.glieder.some((g) => g.view === view));
   if (kandidaten.length < 2 || !nav) return kandidaten.find((z) => !z.glieder.find((g) => g.view === view).ersatz) || kandidaten[0] || null;

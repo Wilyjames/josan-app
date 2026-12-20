@@ -1,0 +1,109 @@
+{
+ "_regel": "B3 (17.12) — verdicts ajoutés par la session B pour les anciens ids qu'aucune dissection n'avait tranchés, et apports D1/D3. ersetzt : ids du catalogue ; veraltet : aucun geste (git grep sur src/ et supabase/, hors tests). nicht_loeschen : fichiers où l'id apparaît sans être l'Ablauf (mot d'une liste, thème de démo) — à ne pas toucher à l'effacement.",
+ "ersetzt": {
+  "fahrzeug_rueckgabe": {
+   "durch": [
+    "fuhrpark.ablauf.maFahrzeug"
+   ],
+   "grund": "Mein Fahrzeug : zurückgeben"
+  },
+  "material_qr": {
+   "durch": [
+    "material.ablauf.baustellen_qr",
+    "material.ablauf.ma_selbstbedienung",
+    "material.ablauf.ma_rueckgabe"
+   ],
+   "grund": "QR je Baustelle, scannen et mitnehmen, zurückgeben"
+  },
+  "tank_beleg_fehlt": {
+   "durch": [
+    "kraftstoff.ablauf.leitstandBelegverfolgung",
+    "kraftstoff.ablauf.rueckforderung"
+   ],
+   "grund": "Beleg fehlt verfolgen, Rückforderung"
+  },
+  "unterkunft_einzug": {
+   "durch": [
+    "unterkunft.ablauf.belegung"
+   ],
+   "grund": "Einquartieren"
+  },
+  "unterkunft_auszug": {
+   "durch": [
+    "unterkunft.ablauf.belegung",
+    "unterkunft.ablauf.kautionSchluessel",
+    "unterkunft.ablauf.vertragZahlung"
+   ],
+   "grund": "Auszug, Kaution et Schlüssel, Vertragsende"
+  },
+  "unterkunft_problem": {
+   "durch": [
+    "unterkunft.ablauf.problemMa",
+    "unterkunft.ablauf.problemBuero"
+   ],
+   "grund": "Problem melden puis übernehmen"
+  },
+  "fahrgemeinschaft_problem": {
+   "durch": [
+    "fahrgemeinschaft.ablauf.probleme",
+    "fahrgemeinschaft.ablauf.maAntwort"
+   ],
+   "grund": "Problem gemeldet → geklärt"
+  },
+  "wochenbedarf": {
+   "durch": [
+    "unterkunft.ablauf.wochenplanBedarf",
+    "fuhrpark.ablauf.waechter",
+    "material.ablauf.verbrauch"
+   ],
+   "grund": "Bedarf Unterkunft, Fahrzeug, Material"
+  },
+  "wochenplan_bestaetigung": {
+   "durch": [
+    "D1.bestaetigung.wocheBestaetigen",
+    "D1.bestaetigung.erinnern"
+   ],
+   "grund": "D1 porte l'envoi et la Bestätigung (D2 l'avait renvoyé à D1)"
+  },
+  "abwesenheit_ersatz": {
+   "durch": [
+    "D1.app.ersatzKette",
+    "D1.app.krankmeldung"
+   ],
+   "grund": "D1 porte le Ersatz (D4 l'avait renvoyé à D1)"
+  },
+  "schicht_tausch": {
+   "durch": [
+    "D1.app.schichttausch"
+   ],
+   "grund": "le Eintrag du Tausch dans le plan (D1)"
+  },
+  "einstufung_funktionen": {
+   "durch": [
+    "D2.tagesbericht.stammPflegen"
+   ],
+   "grund": "Zuordnungen des fonctions (tagesbericht) en plus de D4"
+  }
+ },
+ "veraltet": {
+  "strafzettel": "aucun geste : le mot n'est qu'un terme d'une liste de mots « Geld » (tagesbericht/rejeuReglage.js:30), et des fichiers de répartition V2/V3",
+  "inventur": "aucun geste : aucun fichier de l'app hors tests",
+  "qm_jahresbewertung": "aucun geste : proposition E2 (drahtVorschlaege.js) et répartition V2 seulement",
+  "prozess_verbesserung": "aucun geste : cible F24 de drahtVorschlaege.js et répartition V2 seulement",
+  "eingangsrechnung": "aucun geste : répartition V2 seulement",
+  "jahresabschluss": "aucun geste : thème de démonstration (tagesbericht/demo.js:103) et répartition V2/V3",
+  "rechnung_verfolgung": "aucun geste : aucune relance d'Ausgangsrechnung dans l'app (EXTRA_ABLAEUFE, répartition V2/V3)",
+  "storno_ausgangsrechnung": "aucun geste : répartition V2 seulement",
+  "ust_bwa": "aucun geste : répartition V2/V3 seulement",
+  "steuer_finanzamt": "aucun geste : répartition V2/V3 seulement"
+ },
+ "nicht_loeschen": {
+  "strafzettel": [
+   "src/modules/tagesbericht/rejeuReglage.js",
+   "src/modules/tagesbericht/zwillingLernen.js"
+  ],
+  "jahresabschluss": [
+   "src/modules/tagesbericht/demo.js"
+  ]
+ }
+}

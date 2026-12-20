@@ -26,7 +26,21 @@ export function satzAblegen(text) {
   briefkasten = t;
   const s = sitzung();
   if (s) { try { s.setItem(SCHLUESSEL, t); } catch { /* la mémoire suffit pour cet onglet */ } }
+  for (const fn of [...hoerer]) { try { fn(); } catch { /* un auditeur qui lève ne retient pas la phrase */ } }
   return true;
+}
+
+// REPRISE 18.12 (fix:planungspanel_1218) — LE PANNEAU DÉJÀ MONTÉ. Le Planungsassistent ne retirait la phrase qu'à
+// son montage : ouvert depuis la page du plan elle-même, l'Assistent déposait une phrase que personne ne lisait avant
+// le montage suivant. Sous la clé (AN), le panneau monté s'inscrit ici et, prévenu d'un dépôt, RETIRE lui-même la
+// phrase par `satzAbholen` : un seul retrait, jamais deux (le second auditeur trouve la boîte vide). Clé AUS :
+// personne ne s'inscrit, la liste reste vide, la boîte se comporte comme hier.
+const hoerer = new Set();
+/** Inscrit `fn` (appelée sans argument après chaque dépôt) ; rend la désinscription. */
+export function satzHoeren(fn) {
+  if (typeof fn !== "function") return () => {};
+  hoerer.add(fn);
+  return () => { hoerer.delete(fn); };
 }
 
 /** Retire la phrase déposée (une seule fois), ou rend "". */

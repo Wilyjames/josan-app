@@ -1,0 +1,69 @@
+diff --git a/src/modules/signale1216/__tests__/signalPlan-1216.test.js b/src/modules/signale1216/__tests__/signalPlan-1216.test.js
+index 9203f6da11..ba6da29a8b 100644
+--- a/src/modules/signale1216/__tests__/signalPlan-1216.test.js
++++ b/src/modules/signale1216/__tests__/signalPlan-1216.test.js
+@@ -241,10 +241,33 @@ describe("⑧ le Planspiel lit la source sous la clé, AUS à l'octet", async ()
+   });
+ });
+ 
++const EVENTS_FACTURES = "concept:v2_events_factures_1219";
++describe("⑨bis C2 sg-05/06 : rechnung_offen et auftrag_geaendert sous concept:v2_events_factures_1219 (AUS par défaut)", () => {
++  const C2 = ["rechnung_offen", "auftrag_geaendert"];
++  it("clé AUS (absente, « aus », « AN ») : aucune lecture ne les voit", () => {
++    for (const v of [undefined, "aus", "AN", "ein"]) {
++      const k = v === undefined ? AN : { ...AN, [EVENTS_FACTURES]: v };
++      for (const t of C2) {
++        expect(kanalFuer(t, k)).toBeNull();
++        expect(planspielPlan(k).map((z) => z.typ)).not.toContain(t);
++        for (const p of BUERO) expect(signaleFuerProfil(p, k).map((x) => x.typ)).not.toContain(t);
++      }
++    }
++  });
++  it("clé AN : still, sans Frist ni pas (Projekte/Rechnungen : manuell) ; destinataires exacts", () => {
++    const k = { ...AN, [EVENTS_FACTURES]: "an" };
++    expect(C2.map((t) => kanalFuer(t, k))).toEqual(["still", "still"]);
++    expect(C2.map((t) => signalVon(t).ablauf ?? null)).toEqual([null, null]);
++    expect(signalVon("rechnung_offen").an).toEqual(["projektmanager", "statistiker"]);
++    expect(signalVon("auftrag_geaendert").an).toEqual(["einsatzleiter", "projektmanager", "lnb"]);
++  });
++});
++
+ describe("⑨ C8 K7 : les trous de K6 sous hotfix:signal_trous_1217 (AUS par défaut)", () => {
+   const MIT = { ...AN, [TROUS_SCHALTER]: "an" };
+   it("seul assistent_relais porte la clé ; le pas d4 existe ; aucune source d'avant reprise (la cloche reste telle quelle)", () => {
+-    expect(SIGNALE.filter((s) => s.schalter).map((s) => [s.typ, s.schalter])).toEqual([["assistent_relais", TROUS_SCHALTER], ["entscheidung_auftrag", "concept:v2_ausfuehrung_1218"]]);   // + R4 (18.12) : voir ⑩
++    // C2-INDEX-TROUS (sg-05/06) : deux types du compte 2 portent AUSSI une clé, la leur — liste FERMÉE (rien d'autre ne passe).
++    expect(SIGNALE.filter((s) => s.schalter).map((s) => [s.typ, s.schalter])).toEqual([["rechnung_offen", EVENTS_FACTURES], ["auftrag_geaendert", EVENTS_FACTURES], ["assistent_relais", TROUS_SCHALTER], ["entscheidung_auftrag", "concept:v2_ausfuehrung_1218"]]);   // + R4 (18.12) : voir ⑩
+     const s = signalVon("assistent_relais");
+     expect([s.ablauf, s.an, s.kanal, s.vorher]).toEqual(["d4_smart_relais_antwort#1", ["traeger"], "sofort", undefined]);
+     expect(schrittVon(s.ablauf).profil).toBe("teamleiter");
+diff --git a/src/modules/signale1216/signalPlan.js b/src/modules/signale1216/signalPlan.js
+index f148b84c5f..8c834d5477 100644
+--- a/src/modules/signale1216/signalPlan.js
++++ b/src/modules/signale1216/signalPlan.js
+@@ -211,6 +211,12 @@ export const SIGNALE = Object.freeze([
+     { moment: { art: "nach_ereignis", werktage: 1 }, frist: { wt: 2 }, vorher: ["regel:rechnung_fehlt"], grund: "Kam schon in der laufenden Woche, bevor eine Rechnung entstehen kann (C.1) ; master fällt weg." }),
+   T("rechnung_ueberfaellig", "Rechnung überfällig", "d1_app_manuelle_rechnung#1", ["chefin"], "digest", "Wenn eine erfasste Rechnung über das Zahlungsziel ist",
+     { moment: { art: "nach_frist", werktage: 0 }, eigene: true, vorher: ["regel:rechnung_ueberfaellig"], grund: "Die GF setzt laut Code bezahlt/offen: ihre eigene Entscheidung. Jetzt im Register." }),
++  // C2-EVENTS-FACTURES (compte 2, concept 12.1) : la facture rendue lisible ; MANUELL (Projekte, auf Wunsch des Chefs) :
++  // ni frist, ni palier utile, ni son. Sous concept:v2_events_factures_1219 (AUS).
++  T("rechnung_offen", "Rechnung offen", null, ["projektmanager", "statistiker"], "still", "Wenn eine Rechnung offen gelesen wird",
++    { moment: { art: "ereignis" }, schalter: "concept:v2_events_factures_1219",
++      ohneAblauf: "Projekte und Rechnungen bleiben manuell (Wunsch des Chefs): nur zur Kenntnis, kein Schritt des Zwillings.",
++      grund: "Die Zeile „Rechnung“ des Katalogs (concept 12.1) hatte keinen Leser: jetzt sichtbar für die Geld-Profile, ohne Ton, ohne Erinnerung." }),
+ 
+   // ---- Projektmanager, Statistiker, GF --------------------------------------------------------------------------------------
+   T("lv_alarm", "Leistungsverzeichnis fast aufgebraucht", "d1_befehle_nachtrag_einreichen#1", ["projektmanager"], "digest", "Einmal am Morgen, wenn Rest/Soll unter der Schwelle ist",
+@@ -223,6 +229,12 @@ export const SIGNALE = Object.freeze([
+     { moment: { art: "ereignis" }, frist: { wt: 3 }, eigene: true, vorher: ["glocke:nachtrag_eingereicht"], grund: "Unverändert: die Entscheidung der GF." }),
+   T("nachtrag_entschieden", "Nachtrag entschieden", "d1_befehle_nachtrag_einreichen#1", ["projektmanager"], "sofort", "Bei der Entscheidung",
+     { moment: { art: "ereignis" }, vorher: ["glocke:nachtrag_entschieden"], grund: "Unverändert." }),
++  // C2-EVENTS-FACTURES (compte 2, concept 12.1) : le changement de commande rendu lisible ; MANUELL (Projekte) : ni frist,
++  // ni son. Sous concept:v2_events_factures_1219 (AUS).
++  T("auftrag_geaendert", "Auftrag geändert", null, ["einsatzleiter", "projektmanager", "lnb"], "still", "Wenn eine Änderung des Auftrags gelesen wird",
++    { moment: { art: "ereignis" }, schalter: "concept:v2_events_factures_1219",
++      ohneAblauf: "Projekte und Aufträge bleiben manuell (Wunsch des Chefs): nur zur Kenntnis, kein Schritt des Zwillings.",
++      grund: "Die Zeile „Auftrag geändert“ des Katalogs (concept 12.1) hatte keinen Leser: Einsatzleitung, Projekt und LN sehen sie, ohne Ton, ohne Erinnerung." }),
+   T("statistik_daten_unvollstaendig", "Daten für die Statistik unvollständig", "d4_statistik_befund#1", ["statistiker"], "digest", "Einmal in der Woche",
+     { moment: { art: "daten" }, vorher: ["glocke:statistik_daten_unvollstaendig"], grund: "Ging an master und chefin, nie an den Statistiker." }),
+   T("bericht_kritisch", "Kritischer Bericht", "d1_koordination_bericht_lesen_und_bearbeiten#1", ["teamleiter"], "sofort", "Wenn ein Bericht als kritisch gemeldet wird",

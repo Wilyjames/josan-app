@@ -12,6 +12,7 @@
 //  Größen je Schlüssel lassen sich mit GROESSEN (JSON-Datei, key → Bytes)
 //  auf eine Staging-Liste eichen: node bank.mjs --groessen <datei>.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -69,10 +70,10 @@ export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null
   await db.exec(SUPABASE_DEKOR);
   await db.exec(SUPABASE_STANDARDRECHTE);
   for (const f of await migrationsReihenfolge(MIG)) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f}: ${String(e.message || e).split("\n")[0]}`); }
   }
-  await db.exec(fs.readFileSync(path.join(ROOT, "supabase", "seed.sql"), "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(path.join(ROOT, "supabase", "seed.sql"), "utf8")));
   log(`Migrationen + Seed: ${Math.round(performance.now() - t0)} ms`);
 
   const d = demoData();

@@ -7,9 +7,10 @@ const rpc = vi.fn(async () => []);
 vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => rpc(...a).then((data) => ({ data, error: null })) } }));
 let welt = null;
 vi.mock("../../../lib/demo/kommWelt.js", () => ({ kommWelt: () => welt }));
+import { berlinInstant } from "../../../lib/dates.js";
 const { postfachAktionen: A, B4, KORREKTUR_FELDER, protokollZeile, neuAm, maSchluessel, _demoVergessen } = await import("../komm/postfachAktionen.js");
 
-const iso = (h, m) => new Date(2026, 10, 6, h, m).toISOString();
+const iso = (h, m) => berlinInstant(2026, 11, 6, h, m).toISOString();   // AUDIT-FIX modB 08.12 (B10) : l'heure murale de Berlin, quel que soit le fuseau du banc
 const seed = () => ({ postfachAktionen: {
   protokoll: { m13: [{ ref: "c1", baustelle: "BS-014", startAm: iso(7, 0), unterwegsAm: iso(6, 40), vorOrtAm: iso(7, 24), feierabendAm: iso(16, 2), korrigiert: false, korrekturen: [],
     vorschlag: { unterwegs: null, feierabend: null, vor_ort: { korrektur: "k1", neu: iso(7, 2), wer: "MA-4", am: iso(9, 0) } } }] },

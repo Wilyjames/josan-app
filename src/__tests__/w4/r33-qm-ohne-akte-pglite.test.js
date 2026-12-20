@@ -10,6 +10,7 @@
 //       Maßnahmen (nichtkonformitaet, _massnahme, _melden), Audit-Mappe und
 //       Nachfassen — und die anderen 14 Profile behalten `akte`.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll } from "vitest";
 import { w4Datenbank, ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
@@ -71,7 +72,7 @@ describe("R3.3 · QM ohne schreiben.akte", () => {
   it("④ rejouable: die Migration ein zweites Mal ändert nichts", async () => {
     const vorher = await q("select rolle::text, permission from public.role_permissions order by 1, 2");
     const fs = await import("node:fs");
-    await db.exec(fs.readFileSync("supabase/migrations/20261029144000_r33_qm_ohne_akte.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/20261029144000_r33_qm_ohne_akte.sql", "utf8")));
     expect(await q("select rolle::text, permission from public.role_permissions order by 1, 2")).toEqual(vorher);
   });
 });

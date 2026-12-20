@@ -9,6 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
+import { startAbweichungText } from "./startAbweichung.js";   // HOTFIX 10.12
 import { clean, euro } from "../../lib/format.js"; import { mitVollHinweis } from "./k3Hinweise.js";   // KS-08 · 10-K4 (fichier à part : logic.js est cité par ligne)
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
@@ -659,7 +660,7 @@ export function belegDifferenz(belegBetrag, betragGesendet) {
 //  La forme neuve : rien ne colle a gauche, les groupes de milliers sont
 //  reconnus comme tels, et leurs points tombent avant la lecture.
 // ============================================================
-const BETRAG_RE = /(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d{1,4})[.,](\d{2})(?!\d)/g;
+const BETRAG_RE = /(?:^|[^\d.,])(\d{1,3}(?:\.\d{3})*|\d{1,4})[.,](\d{2})(?!\d)/g;   // HF-IOS 30.11 : sans lookbehind (SyntaxError sur iOS < 16.4) — mêmes groupes 1 et 2 (banc hf-ios)
 const KEYWORD_RE = /(summe|gesamt|total|betrag|zu zahlen|brutto|zahlen|eur|€)/i;
 const ZAHLUNG_RE = /\b(bar|gegeben|r(?:ü|ue)ckgeld|wechselgeld|zur(?:ü|ue)ck)\b/i;   // BA-05 / K-07
 
@@ -769,7 +770,7 @@ export function ocrFelderAusText(text) {
 export function routenPunkte(entwurf) {
   const e = entwurf || {};
   const pts = [];
-  if (clean(e.startAdresse)) pts.push({ art: "start", adresse: clean(e.startAdresse) });
+  if (clean(e.startAdresse)) { const sa = startAbweichungText(e); pts.push(sa ? { art: "start", adresse: clean(e.startAdresse), grund: `${tt("Start ≠ Wohnadresse")}: ${tt(sa)}` } : { art: "start", adresse: clean(e.startAdresse) }); }   // HOTFIX 10.12 : le Grund d'un départ ≠ Wohnadresse (clé kraftstoff:start_abweichung_grund_1210)
   for (const u of e.umwege || [])
     if (umwegGueltig(u)) pts.push({ art: "umweg", adresse: clean(u.adresse), grund: clean(u.grund) });
   if (clean(e.zielAdresse)) pts.push({ art: "ziel", adresse: clean(e.zielAdresse) });
@@ -920,7 +921,7 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     if (tage == null) continue;
     // L'étage le plus haut atteint — pas tous les étages franchis, sinon le
     // Mitarbeiter recevrait trois messages le quatorzième jour.
-    const stufe = [...MAHN_STUFEN].reverse().find((s) => tage >= s.tage);
+    const stufe0 = [...MAHN_STUFEN].reverse().find((s) => tage >= s.tage); const stufe = stufe0 && stufe0.prioritaet === "normal" && ksBadgeAn() ? { ...stufe0, prioritaet: "wichtig" } : stufe0;   // Z1 N3 (13.12) : fix:ks_glocken_badge_1213 — le 1er rappel (J+3) compte (AUS : l'étage d'hier)
     if (!stufe) continue;
     const beleg = a.beleg;
     const belegId = (beleg && beleg.id) || a.id;
@@ -928,11 +929,11 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     // n°453 — `tage` CHOISIT l'étage, donc l'identifiant ; il n'entre PLUS
     // dans le message. Le fait, lui, a UN jour, et ce jour ne bouge jamais.
     const seit = belegFehltSeit(a, jetzt);
-    const seitWort = seit ? berlinDatum(seit) : null;
+    const seitWort = seit ? berlinDatum(seit) : null; const abl = beleg && Array.isArray(beleg.ablehnungen) && beleg.ablehnungen.length ? beleg.ablehnungen[beleg.ablehnungen.length - 1] : null; const ablFeld = abl ? { abgelehntAm: abl.am || null } : {};   // 28.11.2026 · M3 audit KV : après un refus (kraftstoff:beleg_ablehnen), la relance du MÊME Beleg porte la date du refus — sinon glocke_senden la jugeait identique à celle retirée au dépôt (glocke:keine_auferstehung_1064) et personne n'était relancé ; sans refus : {} (rien ne change)
     if (a.maId) {
       soll.push(key);
       meldungen.push(mitVollHinweis(beleg, {   // KS-08 · 10-K4 : la Freigabe entièrement compensée se dit
-        id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
+        id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung", ...ablFeld,
         prioritaet: stufe.prioritaet,
         titel: stufe.titel,
         text: seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text,
@@ -943,7 +944,7 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     if (stufe.tage >= 14) {
       soll.push(key + ":kf");
       meldungen.push({
-        id: key + ":kf", an: "dispo:kraftstoff", typ: "tankbeleg_mahnung",
+        id: key + ":kf", an: "dispo:kraftstoff", typ: "tankbeleg_mahnung", ...ablFeld,
         prioritaet: "wichtig",
         titel: "Tankbeleg seit zwei Wochen offen",
         text: seitWort
@@ -2335,3 +2336,9 @@ export function fahrtenFreigabeAbweichung(a) {
   const t = fahrtenText(frei, { immer: true });
   return t && t !== fahrtenText(fahrtenDerAnfrage(a), { immer: true }) ? t : null;
 }
+
+/** Z1 N3 (13.12) : read_from["fix:ks_glocken_badge_1213"] = "an" — les deux cloches d'action du Kraftstoff comptent au badge
+ *  (1er rappel Tankbeleg J+3 au MA ; « Tankbeleg eingereicht — bitte prüfen » au Kraftstoff-Manager). AUS : hier. */
+export const KS_BADGE_SCHALTER = "fix:ks_glocken_badge_1213";
+export function ksBadgeAn() { try { return (readFromKarteLeser() || {})[KS_BADGE_SCHALTER] === "an"; } catch { return false; } }
+import { readFromKarte as readFromKarteLeser } from "../../lib/schalterKarte.js";   // Z1 N3 : import en bas (aucune ligne citée ne bouge)

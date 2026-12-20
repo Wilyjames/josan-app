@@ -25,6 +25,23 @@ export const DESIGN_STAMM_5_TEXT = [
   { neu: '{rechteOffen?<div className="table-scroll ts-karten"><table className="tbl tbl-karten tbl-schreibrechte">{/* HOTFIX 21.11 (M8) : vide au téléphone (min-width:max-content) → cartes sous 620 px */}', alt: '{rechteOffen?<div className="table-scroll"><table className="tbl">', anzahl: 1 },
   { neu: '<td data-lbl={tt("Rollen")}><div style={{display:"flex",flexWrap:"wrap",gap:8}}>', alt: '<td><div style={{display:"flex",flexWrap:"wrap",gap:8}}>', anzahl: 1 },
   { neu: '<td data-lbl="">{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>', alt: '<td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>', anzahl: 1 },
+  // lenteur-1118 (18.11.2026, M3.lent) : perf:stamm_ma_zeilen (AUS) enveloppe chaque ligne du tableau Mitarbeiter dans StammMaZeile
+  // (éteinte : les enfants tels quels, même DOM — E2 le juge) et annonce la fiche neuve ; les trois endroits, et seulement eux, ramenés ici.
+  { neu: '!maPasst(m,maSuche)?null:(<StammMaZeile key={m.id||i} rang={i} id={m.id}>{[<tr key={m.id||i} data-ma=', alt: '!maPasst(m,maSuche)?null:([<tr key={m.id||i} data-ma=', anzahl: 1 },
+  { neu: '</td></tr>):null]}</StammMaZeile>))}</tbody></table></div>', alt: '</td></tr>):null]))}</tbody></table></div>', anzahl: 1 },
+  // hf-lenteur-2-7 (19.11) : l'annonce de la fiche neuve se fait au seul appel de neueFicheZeigen (même ordre, même effet), pour
+  // laisser intacte la ligne de neueFicheZeigen que NOMS-4 ramène.
+  { neu: 'stammMaZeileSofort(m.id);neueFicheZeigen(m.id);};', alt: 'neueFicheZeigen(m.id);};', anzahl: 1 },
+  // Z1 audit-fix 13.12 (audit B HAUT 2) : la trace « mitarbeiter_entfernt » n'emporte plus le Stundenlohn ; la ligne, et seulement elle, ramenée ici (aucun DOM).
+  { neu: '/* Z1 audit-fix 13.12 (audit B HAUT 2) : plus de stundenlohn dans la trace — le journal n\'emporte pas de donnée de paie */}}).catch(()=>{});', alt: 'stundenlohn:(m&&m.id&&sd.loehne&&sd.loehne[m.id])?sd.loehne[m.id].std??null:null}}).catch(()=>{});', anzahl: 1 },
+  // L8 v2 (30.11.2026, C50) : lohn:austritt_glocke_1130 (AUS) — l'Austritt prévient la paie (stammdaten/austrittLohnGlocke.js) ;
+  // les deux lignes ajoutées après la trace « mitarbeiter_entfernt », et seulement elles, retirées ici.
+  { neu: 'null:null}}).catch(()=>{});\n      // L8 v2 (30.11, C50) : sous lohn:austritt_glocke_1130 (AUS), la Lohnbuchhaltung apprend l\'Austritt (jour, mois, alerte mois clos) — austrittLohnGlocke.js\n      if(m&&m.id)austrittLohnMelden({maId:m.id,name:m.name||null,datum:stichtag}).catch(e=>console.warn("[stamm] Austritt-Glocke Lohn",e));\n', alt: 'null:null}}).catch(()=>{});\n', anzahl: 1 },
+  // F4 vague 3 (30.11.2026, C50) : verwaltung:onboarding_checkliste_1130 (AUS) — la checklist d'onboarding (stammdaten/OnboardingCheckliste.jsx,
+  // rendue à côté de FicheLueckenHinweis ; AUS : null, même DOM — E2 le juge) ; l'élément ajouté, et seulement lui, retiré ici.
+  { neu: '<OnboardingCheckliste sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()} kontoStand={(isAdmin||darfEinladen)?einladeStand:null}/>{/* F4 vague 3 (30.11, C50) : la checklist d\'onboarding, sous verwaltung:onboarding_checkliste_1130 (AUS : rien) */}', alt: "", anzahl: 1 },
+  // Z1 F5b (13.12.2026) : zwilling:modul_verhalten_1213 (AUS) — le panneau des Stammdaten (zwillingRegler/verhalten/PersonalZwilling.jsx, AUS : null, même DOM — E2 le juge) ; l'élément ajouté, et seulement lui, retiré ici.
+  { neu: '<StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>', alt: '', anzahl: 1 },
 ];
 
 /** E2 : le DOM. Les trois champs Kraftstoff, dans leur ordre d'écran ; `alt(wert)` = la balise d'avant pour la

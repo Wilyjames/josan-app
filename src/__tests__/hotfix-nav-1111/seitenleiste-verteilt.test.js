@@ -70,10 +70,11 @@ describe("HOTFIX-NAV · la barre latérale occupe sa hauteur (profils sans Mitar
     const m = await page.evaluate(MESS);
     expect(m.ecart, `écart de ${m.ecart} px entre deux entrées`).toBe(0);
     expect(m.zeileMin).toBeGreaterThanOrEqual(44);
-    // 12 entrées à 1080 tiennent : l'écart régulier y reste
+    // HOTFIX-NAV-4 (03.12, « trop espacé ») : 11 entrées à 1080 tiennent, lignes fixes de 44 px, aucun écart
     await page.setContent(seite(11, false));
     const k = await page.evaluate(MESS);
-    expect(k.scroll).toBeLessThanOrEqual(0); expect(k.ecart).toBeGreaterThan(0);
+    expect(k.scroll).toBeLessThanOrEqual(0); expect(k.ecart).toBe(0);
+    expect(k.zeileMin).toBe(44); expect(k.zeileMax).toBe(44);
   }, 30000);
   it("1366×768, 9 entrées : la liste ne défile pas, groupée en haut", async (ctx) => {
     if (!page) { ctx.skip(); return; }

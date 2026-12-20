@@ -28,7 +28,7 @@
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -364,7 +364,13 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     expect(r.bestaetigt).toBe(1);
     expect(r.txMs).toBeGreaterThanOrEqual(11 * 60 * 1000);
     const arten = r.warnungen.map((w) => w.art + ":" + (w.tabelle || "")).sort();
-    expect(arten).toEqual(["T18_TABELLE_GROSS:event_log", "T18_TX_LANG:"]);
+    // N5 13.12.2026 : la liste figée ["event_log"] était devenue fausse — zwilling_katalog (semé le 13.12 par
+    //   20261213030000, 0,89 Mo) dépasse aussi le seuil de banc de 500 000 octets, et le Worker l'avertit À JUSTE
+    //   TITRE. Même exigence, sans liste figée : event_log averti, CHAQUE avertie au-dessus du seuil, T18_TX_LANG là.
+    expect(arten, JSON.stringify(r.warnungen)).toContain("T18_TABELLE_GROSS:event_log");
+    expect(arten).toContain("T18_TX_LANG:");
+    for (const w of r.warnungen.filter((x) => x.art === "T18_TABELLE_GROSS")) expect(w.bytes, w.tabelle).toBeGreaterThan(500000);
+    expect(arten.filter((a) => !a.startsWith("T18_TABELLE_GROSS:"))).toEqual(["T18_TX_LANG:"]);
     const m = JSON.parse(new TextDecoder().decode(f.o.get(schluessel3Fuer("2026-11-26").taeglich.manifest).b));
     expect([m.tx_ms, m.warnungen]).toEqual([r.txMs, r.warnungen]);
     expect(fs.readFileSync("workers/sicherung/src/index.js", "utf8")).toMatch(/x\.art === "T18_TABELLE_GROSS" \|\| x\.art === "T18_TX_LANG"/);

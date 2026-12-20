@@ -11,17 +11,17 @@
 //  Banc : src/modules/abwesenheit/__tests__/k3-ma-antraege-schirm.test.jsx
 // ============================================================
 import { tt } from "../../../i18n.js";   // B10 (15.11.2026) : un bouton qui refuse dit pourquoi — banc src/__tests__/audit-knopf-ohne-grund.test.js ; phrase de la maison pour ce meme nurLesen (dispoteam/komm/NeueGruppe.jsx l.58, komm/MaFaden.jsx l.48, chat/alleProfil.js l.42)
-import { maGrundText } from "../maAntragListe.js";
+import { maGrundText } from "../maAntragListe.js"; import GespraechTerminMaZeile from "./GespraechTerminMaZeile.jsx"; import { gespraechTerminMaZeigen } from "../gespraechTermin.js";   // M9 C24 (30.11) : le Gesprächstermin du MA, sous antraege:gespraech_termin_ma_1130 (AUS : rien)
 
 export default function MaAntragAktionen({ antrag, nurLesen = false, zumChat = null }) {
   if (!antrag) return null;
   const grund = maGrundText(antrag);
   const rueckfrage = antrag.status === "rueckfrage";
-  if (!grund && !(rueckfrage && zumChat)) return null;
+  if (!grund && !(rueckfrage && zumChat)) return gespraechTerminMaZeigen(antrag, nurLesen) ? <div className="ma-antrag-aktionen" data-anker="ma-antrag-aktionen" onClick={(ev) => ev.stopPropagation()}><GespraechTerminMaZeile antrag={antrag} nurLesen={nurLesen} /></div> : null;   // M9 C24 (30.11) : un Gespräch accordé sans motif montre son Termin (clé AUS : null, comme hier)
   return (
     <div className="ma-antrag-aktionen" data-anker="ma-antrag-aktionen" onClick={(ev) => ev.stopPropagation()}>
       {grund && <div className="hint" data-anker="ma-antrag-grund">
-        <b>{tt(rueckfrage ? "Rückfrage" : "Begründung")}:</b> {grund}</div>}
+        <b>{tt(rueckfrage ? "Rückfrage" : "Begründung")}:</b> {grund}</div>}<GespraechTerminMaZeile antrag={antrag} nurLesen={nurLesen} />
       {rueckfrage && zumChat && <button type="button" className="btn-ghost sm" data-anker="ma-antrag-antworten" title={nurLesen ? tt("In der Ansicht nur lesen") : ""}
         disabled={nurLesen} onClick={() => zumChat(antrag)}>💬 {tt("Antworten")}</button>}
     </div>

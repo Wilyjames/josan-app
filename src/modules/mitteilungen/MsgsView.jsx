@@ -17,13 +17,13 @@ import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { dispoLeser } from "../anschlaege/logic.js";
 import { chatRepository } from "../chat/repository.js";
 import { pultAntwortSenden, pultAntwortZiel, pultFadenInhaber } from "../chat/pultAntwort.js";
-import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import MsgsZwillingPanel from "../zwillingRegler/verhalten/MsgsZwilling.jsx"; import { AnfrageAufgabenZwilling } from "../zwillingRegler/verhalten/AufgabenZwilling.jsx";
 import { mitteilungNotif } from "../notifications/ereignisse.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { INVITE_AN_MITARBEITER, themenSatz } from "../schale/mitteilung-themen.js";
 import { sortiereChatListe } from "./chatListe.js";
 import { ChatLeer, MaTon } from "./components/MitteilungenChatTeile.jsx";
-import { eigeneNachricht } from "./eigeneNachricht.js";   // A3-app-T5-03, sous interrupteur AUS
+import { eigeneNachricht } from "./eigeneNachricht.js"; import { quittungAuto } from "../../lib/quittungAuto.js";   // A3-app-T5-03, sous interrupteur AUS · G4.8 : la quittance refusée hors ligne ne boucle plus (komm:quittung_einmal_1130, même ligne : les numéros de ligne restent)
 import { Avatar, Empty, I, SchwarzesBrett } from "../../legacy/App.jsx";
 const {useEffect,useRef,useState}=React;
 
@@ -60,9 +60,9 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
     );   // Inhaber 04.11 : wer Nachrichten hat, steht oben (chatListe.js)
   const thread=msgs.filter(m=>m.maId===sel&&vis(m)).sort((a,b)=>a.ts.localeCompare(b.ts));
   const selMa=mas.find(m=>m.id===sel);
-  useEffect(()=>{if(!sel)return;if(mobV!=="thread"&&typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:820px)").matches)return;/* R33 · Etappe 3 : am Telefon zeigt die Listen-Ansicht keinen Faden — nichts als gelesen markieren, was nicht gezeigt wurde */
-    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))
-      setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
+  const quittRef=useRef(null);useEffect(()=>{if(!sel)return;if(mobV!=="thread"&&typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:820px)").matches)return;/* R33 · Etappe 3 : am Telefon zeigt die Listen-Ansicht keinen Faden — nichts als gelesen markieren, was nicht gezeigt wurde */
+    if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m))){const gelesen=m=>(m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m);   /* G4.8 : sous komm:quittung_einmal_1130, une quittance refusée (hors ligne) ne se rejoue pas en boucle ; AUS = comme avant */
+      quittungAuto(quittRef,"msgs:"+sel,msgs,msgs.map(gelesen),()=>setMsgs(p=>(p||[]).map(gelesen)));}
   },[sel,msgs,mobV]);
   useEffect(()=>{const b=endRef.current&&endRef.current.parentElement;if(b)b.scrollTop=b.scrollHeight;},[thread.length,sel]);   // Inhaber 04.11 : nur der Faden rollt ans Ende, nicht die ganze Seite (scrollIntoView zog die Seite mit)
   // 04.09.2026 (20 h 05) — PROPRIETAIRE : « les profils ne reçoivent pas de
@@ -113,7 +113,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
   const brettRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
   const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});
   let lastDay="";
-  return(<div className="rf-komm rf-komm-msgs">
+  return(<div className="rf-komm rf-komm-msgs"><MsgsZwillingPanel msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} oeffnen={(id)=>{setSel(id);setMobV("thread");}}/><AnfrageAufgabenZwilling msgs={msgs} mitarbeiter={mas} weeks={data.weeks} sichtbar={vis} drole={drole} schreibRechte={brettRechte} toast={toast}/>
     {!allTopics&&<div className="mc-themen">
       {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>tt(TOPICS[t])).join(" · ")}.</div>}
     <div className="msg-toolbar mc-filter no-print">
@@ -199,7 +199,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
           {editId===m.id
             ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={editTxt} onChange={e=>setEditTxt(e.target.value)}/>
               <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
-              <button className="linkbtn" onClick={()=>setEditId(null)}>✕</button></span>
+              <button className="linkbtn" aria-label={tt("Abbrechen")} onClick={()=>setEditId(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
           <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{tt(TOPICS[msgTopic(m)])}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
@@ -214,7 +214,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
           {allowed.length>1&&<JosanWahl className="inp tsel" value={topic} onChange={e=>setTopic(e.target.value)}>
             {allowed.map(t=><option key={t} value={t}>{tt(TOPICS[t])}</option>)}</JosanWahl>}
           <span className="grow"/>
-          <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
+          <button className="btn-prim sendbtn" aria-label={tt("Senden")} title={tt("Senden")} onClick={send}>{I.send}</button>
         </div>
       </div>
       {pultInhaber?<div className="chat-note" role="status">↪ {tt("Antwort geht in den Faden von")} {pultInhaber.name}</div>:(!sel?<div className="chat-note" role="status">{tt("Bitte MA wählen")}</div>:null)}<div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>

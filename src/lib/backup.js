@@ -280,6 +280,7 @@ export const ZUSATZ_BACKUP_KEYS = [
   // Konzept Statistik 07.08 : décisions suivies (§K) et seuils réglables (§H).
   "state:statistik_entscheidungen", "state:statistik_wirtschaftregeln",
   "state:projekte", "state:nachtraege", "state:kundenkataloge",
+  "state:mehrleistungen",   // 10.12.2026 (rot-f) : les Mehrleistungen du terrain (1b269350b1, projekte:nachtrag_terrain_1208) entrent dans la photo
   // n°370 (28.08) — LES TAUX HORAIRES ONT DÉMÉNAGÉ, LA SAUVEGARDE SUIT.
   //  `loehne`, `zuschlaege` et `funktionsZusaetze` ont quitté `app:stammdaten`
   //  pour `state:lohnsaetze`, du bon côté de la serrure de la paie. Sans cette
@@ -2290,7 +2291,7 @@ const t25Tor = {   // train 35 (gate-sweep GARDE) : la vérification T25 est une
   async monateVorher(obj, monateBestaetigt) { const id = obj && obj.tabellenSicherungId;
   if (!id || DEMO || istGlobalDemo()) return false;
   if (monateBestaetigt || (t25BestaetigtFuer && t25BestaetigtFuer === id)) return true;
-  const { supabase } = await import("../supabase.js");
+  fix403Tor.wiederherstellungPruefen(); const { supabase } = await import("../supabase.js");   // ROUGES 403 (18.12) : clé fix:403_rest_1218, garde client (src/lib/fix403.js)
   if (!supabase) return false;
   const { data, error } = await supabase.rpc("wiederherstellung_pruefen", { p_sicherung_id: id });
   if (error) {
@@ -2305,3 +2306,4 @@ const t25Tor = {   // train 35 (gate-sweep GARDE) : la vérification T25 est une
     { monateWiederOffen: data, sicherungId: id });
   },
 };
+import { fix403Tor } from "./fix403.js";   // ROUGES 403 (18.12) — import en bas (aucune ligne du haut ne bouge)

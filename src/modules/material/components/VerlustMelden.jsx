@@ -9,7 +9,7 @@
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";   import "./verlustHint.css";   // le complément « auch abgeschlossene und vergangene » du libellé Baustelle, sans pastille (règle propre à Material, mat-lbl-zusatz)
 import { clean } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { anhangOderOhneNetz } from "../../../lib/files.js";
@@ -23,6 +23,7 @@ import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import DatumFeld from
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { verlustNachtraeglichAn, verlustBaustellen, verlustLage, verlustEmpfaengerVorschlag, verlustNachtraeglichFehler,
   verlustText, VERLUST_TEXTE, verlustMaAn, offeneVerlustMaMeldungen, VERLUST_MA_TEXTE } from "../verlustNachtraeglich.js";
+import { verlustVerschuldetAn, verlustVerschuldetMelden } from "../verlustVerschuldet.js"; import { notificationsRepository } from "../../notifications/repository.js";   // M3 L2 vague 2 (C14) : la perte « verschuldet » → Verwaltung, sous material:verlust_verschuldet_1130 (AUS : ni case ni cloche)
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "vl-" + Date.now().toString(36);
 
@@ -47,6 +48,8 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
   const [feststellung, setFeststellung] = useState(clean(vg.feststellungsDatum) || heute), [vermutet, setVermutet] = useState("");
   const [grund, setGrund] = useState(clean(vg.grund)), [empf, setEmpf] = useState(null), [foto, setFoto] = useState(null);
   const [fehler, setFehler] = useState(""), [busy, setBusy] = useState(false), [erfolg, setErfolg] = useState("");
+  const [vorbereitung, setVorbereitung] = useState(false);   // AUDIT 08.12 (G6) : l'envoi attend la photo en préparation
+  const [verschuldet, setVerschuldet] = useState(false); const verschuldetFrage = verlustVerschuldetAn();   // C14 (vague 2)
   const baustellen = useMemo(() => verlustBaustellen({ bewegungen, weeks, verluste }), [bewegungen, weeks, verluste]);
   const artikel = inventar.find((a) => a.id === artikelId) || null;
   const lage = verlustLage(artikel, bewegungen, bs, { verbrauch: d.verbrauch || null });
@@ -57,6 +60,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
 
   const senden = async () => {
     if (busy) return;
+    if (vorbereitung) { setFehler(tt("Datei wird vorbereitet …")); return; }   // G6
     const f = weg === "ausgabe" ? (!clean(grund) ? VERLUST_TEXTE.grundPflicht : null)
       : verlustNachtraeglichFehler({ artikel, baustelle: bs, menge, grund, imLager: lage.imLager, feststellung, vermutet, heute });
     if (f) { setFehler(tt(f)); return; }
@@ -70,10 +74,12 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
         empfaengerId: vorschlag && normName(empfName) === normName(vorschlag.name) ? vorschlag.id : null,
         fotoId, fotoName: foto ? foto.name : null, meldungId: vg.id || null }); if (onGebucht) await onGebucht(r);   // MA-04 : la clef de la reprise
       queryClient.invalidateQueries({ queryKey: ["material"] });
+      const verwaltung = await verlustVerschuldetMelden({ an: verschuldetFrage, verschuldet, ref: (r && r.eintrag && r.eintrag.id) || neueId(),   // C14 (vague 2) : après la perte écrite, best-effort
+        artikel, menge, baustelle: bs, traeger: clean(empfName), grund, gemeldetVon: akteur.name || "", glocke: notificationsRepository });
       const wort = (r.weg === "ausgabe" ? "✓ " + tt("Verlust gebucht — Bestand abgeschrieben") : "✓ " + tt("Verlust nachträglich gebucht — Bestand abgeschrieben"))
-        + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
+        + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "") + (verwaltung ? " · " + tt("Verwaltung informiert") : "");
       if (toast) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }
-      else { setErfolg(wort); setGrund(""); setFoto(null); }   // Lage n'a pas de toast : la feuille le dit elle-même
+      else { setErfolg(wort); setGrund(""); setFoto(null); setVerschuldet(false); }   // Lage n'a pas de toast : la feuille le dit elle-même
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }
     finally { setBusy(false); }
   };
@@ -91,7 +97,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
       <div className="modal mat-aktion-sheet" data-anker="material-verlust-blatt" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>⚠ {tt(VERLUST_TEXTE.titel)}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
-          <label className="lbl">{tt("Baustelle")} * <span className="hint">{tt("auch abgeschlossene und vergangene")}</span>
+          <label className="lbl">{tt("Baustelle")} * <span className="hint mat-lbl-zusatz">{tt("auch abgeschlossene und vergangene")}</span>
             <input className="inp" list="material-verlust-bs" value={bs} onChange={(e) => { setBs(e.target.value); setEmpf(null); }} placeholder={tt("Baustelle suchen …")} data-anker="material-verlust-baustelle" />
             <datalist id="material-verlust-bs">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>
           <label className="lbl">{tt("Artikel")} *
@@ -106,10 +112,11 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
           <label className="lbl">{tt("Vermutetes Verlustdatum (optional)")}<DatumFeld className="inp" max={heute} value={vermutet} onChange={(e) => setVermutet(e.target.value)} /></label>
           <label className="lbl">{tt("Grund des Verlusts (Pflicht)")}<textarea className="inp ta" rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-anker="material-verlust-grund" /></label>
           <label className="lbl">{tt("Empfänger (optional)")}<input className="inp" value={empfName} onChange={(e) => setEmpf(e.target.value)} placeholder={vorschlag ? vorschlag.name : ""} /></label>
-          <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} />
+          {verschuldetFrage && clean(empfName) && <label className="lbl" data-anker="material-verlust-verschuldet"><input type="checkbox" checked={verschuldet} onChange={(e) => setVerschuldet(e.target.checked)} /> {tt("Verschuldet — an die Verwaltung zur Entscheidung (mit Wert, kein automatischer Lohnabzug)")}</label>}
+          <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} vorbereitung={vorbereitung} onVorbereitung={setVorbereitung} />
           {erfolg && <div className="hint" role="status" data-anker="material-verlust-erfolg">{erfolg}</div>}
           {fehler && <div className="hint rot" role="alert" data-anker="material-verlust-fehler">{fehler}</div>}
-          <button type="button" className="btn-prim" disabled={busy} data-anker="material-verlust-senden" onClick={senden}>{tt("Verlust buchen")}</button>
+          <button type="button" className="btn-prim" disabled={busy || vorbereitung} title={vorbereitung ? tt("Datei wird vorbereitet …") : undefined} data-anker="material-verlust-senden" onClick={senden}>{tt("Verlust buchen")}</button>
           {meineVerluste.length > 0 && <div className="hint" data-anker="material-verlust-liste"><b>{tt("Zuletzt nachträglich gemeldet")}</b>
             {meineVerluste.map((v) => <div key={v.id}>{v.artikel} · {v.baustelle} · {v.menge} — {v.grund}
               <button type="button" className="linkbtn" data-anker="material-verlust-storno" onClick={() => stornieren(v)}>{tt("Stornieren")}</button></div>)}</div>}

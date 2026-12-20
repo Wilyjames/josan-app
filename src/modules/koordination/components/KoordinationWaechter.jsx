@@ -40,6 +40,7 @@ import { eskalationsFaelligeAufgaben, aufgabePoseur, AUFGABE_ESKALATION_STUNDEN,
 import { aufgabeEskalationNotifikationen, AUFGABE_ESKALATION_PRAEFIX,
   AUFGABE_ESKALATION_TYP } from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung, waechterTor } from "../../notifications/waechterTor.js"; import { fristErinnerungTour, msBisMorgen, aufErsteGeste } from "../../todo/erinnerungsWaechter.js"; import LvWaechter from "../../projekte/components/LvWaechter.jsx";   // lv-lose L4
+import { eskalationServerFuehrt } from "../eskalationServer.js";   // L7 (C43) : sous koordination:eskalation_server_1130, le serveur mène l'escalade
 
 export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUNDEN }) {
   const ko = useKoordination();
@@ -85,6 +86,7 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
     // le bon champ chez `koSchale` dans App.jsx:4538/4564) distingue « lu, et
     // vide » de « rien n'est revenu » ; lui seul protège contre ce cas.
     if (!ko.gelesen) return;
+    if (eskalationServerFuehrt()) return;   // L7 (C43) : le serveur mène la famille — ni pose ni retrait ici
     const signatur = notifs.map((n) => n.id + "|" + n.text).join(";");
     if (signatur === zuletzt.current) return;
     zuletzt.current = signatur;

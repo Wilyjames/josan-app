@@ -18,6 +18,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { APP, ausfuehren } from "../u-app1-1111/_app.js";
 import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // rejeu 1119 sur e27d61b295 : saveInfo lit aussi les quatre noms de la coche F15 (T44 · 41 P47), clé ÉTEINTE — même geste que les harnais voisins
+import { isoDay } from "../../lib/dates.js";   // rot-g 10.12 : saveInfo lit FIX4()/isoDay (app:fix_tranche4_1208) — harnais complété, même geste que P060-F4/F5 (5e4eb51d29)
 import { nameLeerUrteil, kontoNameLeerHinweis, kontoNameLeerSetzen,
   KONTO_NAME_LEER_TEXT, KONTO_NAME_LEER_SCHALTER, nameIstLeer } from "../../modules/konto/nameLeerHinweis.js";
 
@@ -41,6 +42,7 @@ function saveInfo({ name = "Erfunden Eins", tel = "+49 170 000000", geb = "1990-
     drole: "einsatzleiter", stableJson, setDispoProfiles: (v) => { schreib.push(v); return true; },
     nameLeerUrteil, setKNameHinweis: (h) => hinweise.push(h), nameRef: { current: { focus: () => { fokus += 1; } } },
     qcmP1SchirmAn: () => false, startWahlSetzen, startPlanDa: false, pStartPlan: false,
+    FIX4: () => true, isoDay,   // rot-g 10.12 : read_from["app:fix_tranche4_1208"]="an" en prod ; le Name vide est jugé AVANT, et la date de naissance 1990 reste au passé
   });
   f();
   return new Promise((r) => setTimeout(() => r({ toasts, schreib, hinweise, fokus }), 0));

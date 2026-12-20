@@ -15,8 +15,6 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { baseAufbauen, setzen, aendern, lesen } from "../w4/_ma-schreiben.js";
-import { setDemo } from "../../lib/storage.js";
-import { lnDigital } from "../../modules/maDesign2/plan/planGesten.js";
 import { lnMaDigitalErlaubt, lnMaDigitalCacheLeeren } from "../../modules/ln/maDigital.js";
 import { U } from "../w4/_ma-schreiben.js";
 
@@ -41,12 +39,10 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 /** Ce que le bouton produit : la valeur que `setLnState` reçoit (Plan.jsx → planGesten.lnDigital). */
+// M3 08.12 : le bouton (planGesten.lnDigital) est RETIRÉ côté client (ordre de la propriétaire : « digital n'existe
+// plus ») ; la porte serveur reste mesurée avec l'écriture qu'il produisait, octet pour octet.
 async function wasDerKnopfSchreibt() {
-  setDemo(true);
-  let fn = null; const toasts = [];
-  await lnDigital({ key: KEY, dd: new Date(2026, 9, 20), name: "Anna Arndt", setLnState: (f) => { fn = f; }, toast: (t) => toasts.push(t) });
-  setDemo(false);
-  return fn;
+  return (p) => ({ ...(p || {}), [KEY]: { st: "digital", wer: "Anna Arndt", quelle: "mitarbeiter", ts: new Date().toISOString() } });
 }
 
 describe("Parcours 002 · « digital erfasst ✓ » du Mitarbeiter passe la porte state:ln", () => {

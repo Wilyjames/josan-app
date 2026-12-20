@@ -26,7 +26,7 @@
 //   KETTE — l ecran → App.jsx → la porte, lus a la source.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { fileURLToPath } from "node:url";
 import { dirname, join, relative, sep } from "node:path";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
@@ -283,7 +283,9 @@ describe("KETTE · le volet « 🛠 Zuordnung » du Leitstand jusqu a la porte",
   it("⑮ chaque profil a qui le Leitstand s ouvre (`kann`) peut poser ET defaire a la porte — l ecran ne promet plus ce que la porte refuse", () => {
     // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
     //  Chaque profil du STANDARD de `kann` tient les deux droits : poser ET défaire.
-    const m = new RegExp("function KraftstoffFuelView\\(props\\)\\{[\\s\\S]{0,200}?" + /const kann=darfSchreiben\("tankbeleg_zuordnung",drole\|\|"",null\)&&darfSchreiben\("dateien",drole\|\|"",null\);/.source).exec(APP);
+    // rot-j 10.12 : sous app:fix_tranche3_1208 (ft3, bd391de374) la matrice enregistrée des Stammdaten est lue ; AUS = null
+    //  comme avant — mêmes deux droits, même porte darfSchreiben (le calcul ci-dessous joue le Standard, rückfall null).
+    const m = new RegExp("function KraftstoffFuelView\\(props\\)\\{[\\s\\S]{0,200}?" + /const kann=darfSchreiben\("tankbeleg_zuordnung",drole\|\|"",ft3\(\)\?\(\(props\.data\.stammdaten\|\|\{\}\)\.schreibrechte\|\|null\):null\)&&darfSchreiben\("dateien",drole\|\|"",ft3\(\)\?\(\(props\.data\.stammdaten\|\|\{\}\)\.schreibrechte\|\|null\):null\);/.source).exec(APP);
     expect(m, "`kann` de KraftstoffFuelView est lisible").toBeTruthy();
     const kann = ALLE_PROFILE.filter((p) => darfSchreiben("tankbeleg_zuordnung", p, null) && darfSchreiben("dateien", p, null));
     expect(kann).toContain("kraftstoff");

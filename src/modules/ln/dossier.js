@@ -44,7 +44,7 @@ import { lnwPerioden, datumDeutsch } from "../../lib/lnw.js";
 // `mapStatus` n'est PAS importé ici, et c'est délibéré : le dossier a sa
 // propre lecture (`dossierStatusVonRec`, plus stricte sur `planX`). Le banc
 // UNIT, lui, importe les deux et prouve que l'ancien lecteur ne bouge pas.
-import { lnKey, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js";
+import { lnKey, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js"; import { lnRecZaehltNicht } from "./digitalOhneDokument.js";   // M3 08.12
 import { boxKey } from "./management.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -222,7 +222,7 @@ export function dossierStatusVonRec(rec, { planX = false } = {}) {
   const phase = angenommen && PHASE_VOR_ANNAHME.includes(rohPhase) ? "" : rohPhase;
   if (phase && statusBekannt(phase)) return phase;
   if (phase) return phase; // inconnu : rendu tel quel, `dossierMeta` le nomme
-  if (!r || r.st == null || r.st === "") return planX ? "eingereicht" : "angefordert";
+  if (!r || r.st == null || r.st === "" || lnRecZaehltNicht(r)) return planX ? "eingereicht" : "angefordert";   // M3 08.12 : « digital » sans document = rien de remis
   if (r.st === "rueckgabe") return "rueckgabe_erhalten";
   if (r.st === "abgelehnt") return r.korrekturFrist ? "in_korrektur" : "abgelehnt";
   if (LN_AKZEPTIERT_ST.includes(r.st)) return "akzeptiert";

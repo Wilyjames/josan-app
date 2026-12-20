@@ -16,11 +16,15 @@ describe("LOT C · F10d — le tiroir connaît l'adresse du chantier et le seuil
   it("planungsKontext reçoit ukRegeln, et le contexte se recalcule quand le seuil change", () => {
     const code = block("const planKontext=useMemo(()=>planungsKontext({", "unterkuenfte,ukRegeln,distanzMatrix]);");
     const ukRegeln = { bedarfAbStufe: "mittel" };
+    const fpk = { fuehrerscheine: { m1: { gueltigBis: "2020-01-01" } }, fahrzeuge: [{ id: "f1" }], zuordnungen: [{ id: "z1" }] };
     let roh = null, deps = null;
     ausfuehren(`const qualisPlan=null;${code.slice(code.indexOf("const planKontext="))}\nreturn planKontext;`, {
       useMemo: (f, d) => { deps = d; return f(); }, planungsKontext: (r) => { roh = r; return r; }, data: { stammdaten: {} }, vw: {},
-      antraege: [], verf: {}, qualis: [], arbzg: {}, unterkuenfte: [], ukRegeln, distanzMatrix: null });
+      antraege: [], verf: {}, qualis: [], arbzg: {}, unterkuenfte: [], ukRegeln, distanzMatrix: null, fpk });
     expect(roh.ukRegeln).toBe(ukRegeln);
     expect(deps).toContain(ukRegeln);
+    // vague 3 F2 (30.11, couche F2FLOTTE) : la fiche du permis et la flotte du Fuhrpark entrent aussi, et dans les dépendances
+    expect([roh.fuehrerscheine, roh.fahrzeuge, roh.fahrzeugZuordnungen]).toEqual([fpk.fuehrerscheine, fpk.fahrzeuge, fpk.zuordnungen]);
+    for (const x of [fpk.fuehrerscheine, fpk.fahrzeuge, fpk.zuordnungen]) expect(deps).toContain(x);
   });
 });

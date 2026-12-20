@@ -20,6 +20,9 @@ const schalter = new Set();
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.has(d) }));
 const sSetSpy = vi.fn(async () => true);
 vi.mock("../../../lib/storage.js", async (orig) => ({ ...(await orig()), sSet: (...a) => sSetSpy(...a) }));
+// ma-audit-fix-1208 (B1) : la feuille Reklamieren prépare la pièce (prepFile, 1400 px) avant la porte — le banc la simule (pas de FileReader sous node)
+const prepAus = (f) => ({ name: f.name, type: "image/jpeg", data: "data:image/jpeg;base64,QQ==" });
+vi.mock("../../../lib/files.js", async (orig) => ({ ...(await orig()), prepFile: async (f) => prepAus(f) }));
 
 const { Stunden, TagBlatt } = await import("../../maDesign2/stunden/Stunden.jsx");
 const { stundenPalette } = await import("../../maDesign2/seedPalette.stunden.js");
@@ -106,7 +109,7 @@ describe("T05 ① — un jour non planifié n'est jamais payé avant validation"
     expect(L.nachmeldungFehler({ ...ok, datum: "2026-02-30" }, "2026-11-09")).toMatch(/gültiges Datum/);
   });
   it("le geste : une seule demande « nachmeldung » à la porte d'Antrag, rien écrit ailleurs", async () => {
-    const onMeldung = vi.fn(async () => {}); const onFertig = vi.fn(); const st = {};
+    const onMeldung = vi.fn(async () => ({ ok: true })); const onFertig = vi.fn(); const st = {};   // ma-audit-fix-1208 (G1) : la porte rend un verdict ; la feuille ne se ferme que sur { ok: true }
     const props = { heuteIso: "2026-11-09", monatZu: (iso) => iso.startsWith("2026-10"), onMeldung, onFertig };
     let el = flach(NachmeldenForm, props, st);
     for (const [id, v] of [["nachmelden-datum", "2026-10-20"], ["nachmelden-baustelle", "BS-9 · Hilfe"], ["nachmelden-stunden", "8"], ["nachmelden-motiv", "Kolonne Süd ausgeholfen"]]) {
@@ -155,7 +158,7 @@ describe("T05 ② — mois clos : réclamation acceptée, aucune écriture direc
     expect(onMeldung).toHaveBeenCalledTimes(1);
     const [typ, p] = onMeldung.mock.calls[0];
     expect(typ).toBe("reklamation");
-    expect(p).toMatchObject({ von: "2026-10-05", monatAbgeschlossen: true, zaehltNicht: true, fileAtt: datei, bezug: { einsatzId: "e7", baustelle: "BS-1 · Nord", quelle: "ist", netMin: 480 } });
+    expect(p).toMatchObject({ von: "2026-10-05", monatAbgeschlossen: true, zaehltNicht: true, fileAtt: prepAus(datei), bezug: { einsatzId: "e7", baustelle: "BS-1 · Nord", quelle: "ist", netMin: 480 } });
     expect(sSetSpy).not.toHaveBeenCalled();
   });
   it("le module n'écrit rien lui-même (ni storage, ni repository) ; la décision va au Lohn / à la Dispo", () => {

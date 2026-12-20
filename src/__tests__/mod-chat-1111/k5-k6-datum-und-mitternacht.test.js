@@ -15,7 +15,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { miniReact, reactErsetzen, textVon } from "./_mini.js";
 import { emptyBlock } from "../../lib/woche.js";
 
-afterEach(() => { vi.useRealTimers(); vi.resetModules(); vi.doUnmock("react"); vi.doUnmock("../../modules/chat/hooks.js"); });
+afterEach(() => { vi.useRealTimers(); vi.resetModules(); vi.doUnmock("react"); vi.doUnmock("../../modules/chat/hooks.js"); vi.doUnmock("@tanstack/react-query"); });
 
 describe("K5 · Posteingang : das Datum steht deutsch da", () => {
   it("04.03. bleibt 04.03. — auch wenn der Browser englisch eingestellt ist", async () => {
@@ -25,6 +25,9 @@ describe("K5 · Posteingang : das Datum steht deutsch da", () => {
     const fil = { konvId: "a_lohn_jonas-probe", abteilungId: "lohn", abteilung: { id: "lohn", label: "Lohnbuchhaltung", ikone: "💶" },
       wer: "Jonas Probe", maId: "ma-1", anzahl: 2, ungelesen: 1, letzteTs: "2025-03-04T10:15:00", letzterText: "Frage zur Abrechnung", vomBuero: false, archiviert: false };
     vi.doMock("../../modules/chat/hooks.js", async (orig) => ({ ...(await orig()), useAbteilungPosteingang: () => [fil] }));
+    // K-PREEX-5 (20.12) : depuis fix:dossier_audit_3_1219 (30f6256a3f), DispoPosteingang appelle useQueryClient (AUS compris) ; le vrai
+    //  react-query lit le React d'origine, pas miniReact → null. Un client neutre (getQueryState : rien), comme un cache vide.
+    vi.doMock("@tanstack/react-query", async (orig) => ({ ...(await orig()), useQueryClient: () => ({ getQueryState: () => undefined }) }));
     const { default: DispoPosteingang } = await import("../../modules/chat/components/DispoPosteingang.jsx");
     mini.start();
     const text = textVon(DispoPosteingang({ drole: "lohn", michId: "d:lohn", michName: "Lena Probe" }));

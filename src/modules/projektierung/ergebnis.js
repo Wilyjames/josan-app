@@ -11,6 +11,7 @@ import { blattPdf } from "./blatt.js";
 import { lageplanAnlage } from "./blattLageplan.js";
 import { bedarfListen } from "./dossierPdfTeile.js";
 import { qualifikationVon } from "./planKontrolle.js";
+import { dateiAusgeben } from "../../lib/dateiAusgabe.js";
 
 /** Les octets de la feuille : les mêmes que « Blatt als PDF ». */
 export async function blattBytes(pdfLib, { dossier, plan, datei, angaben }) {
@@ -19,13 +20,22 @@ export async function blattBytes(pdfLib, { dossier, plan, datei, angaben }) {
   return blattPdf(pdfLib, plan.blaetter, { ...angaben, handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
 }
 
-/** Remet un fichier au navigateur sous son nom : un vrai téléchargement, pas un onglet. */
-export function dateiSpeichern(bytes, name) {
-  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-  const a = document.createElement("a");
-  a.href = url; a.download = name; a.rel = "noopener";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
+/** Remet un fichier au navigateur sous son nom : un vrai téléchargement, pas un onglet.
+ *  MOBIL-B (30.11.2026) : par la porte de sortie commune (`lib/dateiAusgabe.js`) —
+ *  au téléphone la fenêtre de partage (« In Dateien sichern »), au bureau le même
+ *  lien `download` qu'hier, synchrone. Mêmes octets, même nom. */
+export function dateiSpeichern(bytes, name, { type = "application/pdf" } = {}) {
+  return dateiAusgeben({ bytes, type, name });
+}
+
+/** MOBIL-B (30.11.2026) — Le PDF « à voir » (les boutons « … als PDF »), fabriqué
+ *  APRÈS un `await`. Hier : `window.open(url, "_blank", "noopener")`, que la PWA
+ *  iOS refuse sans un mot après l'attente (et `noopener` rendait `null` même au
+ *  succès : aucun repli). Maintenant la porte commune : partage au téléphone,
+ *  sinon le lecteur intégré ; au bureau l'onglet d'hier, et le lecteur si le
+ *  navigateur le bloque. */
+export function pdfZeigen(bytes, name) {
+  return dateiAusgeben({ bytes, type: "application/pdf", name: name || "Projektierung.pdf", ansehen: true });
 }
 
 /** Ce à quoi la Projektierung est reliée dans l'app. `ziel` : une vue de la coque ; `seg` : un écran du module. */

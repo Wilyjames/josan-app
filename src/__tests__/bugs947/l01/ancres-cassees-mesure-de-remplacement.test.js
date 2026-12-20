@@ -99,7 +99,8 @@ describe("③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes", (
   const iThrow = APP.indexOf("if(torFehler)throw new Error(torFehler);");
   const iMagasin = APP.indexOf("await bestaetigungRepository.antwort({");
   // SIM5 T4 : depuis O1 0c3febb74 le plan s'ecrit par le TAG de la semaine (`updateWeek(r.weekTag,…)`) et non plus par sa place `i` ; meme ecriture, meme ordre. Les reperes suivent la source, sans s'elargir.
-  const iPlan = APP.indexOf("props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});");
+  // M3 dispo-verw-fix-1208 (08.12, constat 5) : le plan s'écrit avec le 4e argument ; le repère suit la source.
+  const iPlan = APP.indexOf("planEcht=tauschImPlan(w,r,ma.name,{maId:ma.id,vonName:a.name,vonMaId:a.mitarbeiterId});");
 
   it("les quatre reperes existent", () => {
     for (const [n, i] of [["verdikt", iVerdikt], ["porte", iTor],
@@ -114,16 +115,15 @@ describe("③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes", (
   });
 
   it("le plan ne s'ecrit qu'a UN endroit, donc l'ordre veut encore dire quelque chose", () => {
-    expect(APP.split("props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});").length - 1).toBe(1);
+    expect(APP.split("planEcht=tauschImPlan(w,r,ma.name,{maId:ma.id,vonName:a.name,vonMaId:a.mitarbeiterId});").length - 1).toBe(1);
   });
 
-  it("CE QUI A CHANGE, ET POURQUOI : le plan attend que le magasin ait ecrit", () => {
-    // S028-5 : le plan changeait de main AVANT que la confirmation soit
-    // ecrite. Si `antwort` jetait (reseau, conflit), le plan montrait la
-    // personne echangee alors que le magasin ne portait rien.
-    expect(iMagasin).toBeLessThan(iPlan);
-    // Et il est bien ATTACHE a la fin du `await`, donc un jet l'empeche :
-    expect(APP).toMatch(/\}\);props\.updateWeek\(r\.weekTag,w=>\{tauschImPlan\(w,r,ma\.name\);\}\);/);
+  // M3 dispo-verw-fix-1208 (08.12) : la coordination a tranché l'inverse (constat 5) — plan d'abord, confirmé, puis le magasin ;
+  // un refus du magasin remet la case (planZurueck). L'intention de S028-5 (jamais un échange montré sans confirmation) tient.
+  it("CE QUI A CHANGE (08.12) : le magasin attend le plan CONFIRMÉ, et son refus remet le plan", () => {
+    expect(iPlan).toBeLessThan(iMagasin);
+    expect(APP.indexOf("await planTuer.warten(r.weekTag,planSeit)")).toBeLessThan(iMagasin);
+    expect(APP).toMatch(/\}\)\.catch\(e=>\{planZurueck\(\);throw e;\}\);\};/);
   });
 
   it("LA QUESTION POUR LA COORDINATION est nommee, pas enterree", () => {
@@ -135,7 +135,8 @@ describe("③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes", (
     // MENT A L'ECRAN, tandis que celle qu'il ouvre (magasin ecrit, plan
     // non rafraichi) se corrige a la lecture suivante. Si la coordination
     // tranche l'inverse, le geste est d'une ligne et je le refais.
-    expect(iMagasin < iPlan).toBe(true);
+    // 08.12 (M3, constat 5) : la coordination a tranché l'inverse — mesuré dans le nouveau sens.
+    expect(iPlan < iMagasin).toBe(true);
   });
 });
 

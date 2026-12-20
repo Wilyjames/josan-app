@@ -44,7 +44,7 @@ import { PARAMETER_WEITERE, regelwerkWeitere } from "./weitereProjektierungen.js
 import { PARAMETER, regelwerk } from "./regelwerk.js";
 import { prueflisteAuswerten } from "./pruefliste.js";
 import { BEDARF_HINWEIS_ART } from "./hinweisTextBedarf.js";
-import { STATUS_VOLLSTAENDIG } from "./ausgabeStatus.js";
+import { STATUS_VOLLSTAENDIG } from "./ausgabeStatus.js"; import { berlinTag } from "../../lib/dates.js";
 
 export const ZUSTAND = Object.freeze({ ENTWURF: "entwurf", ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", EXPORTIERT: "exportiert" });
 
@@ -294,6 +294,39 @@ export function ausgabeStatus(dossier, optionen) {
   catch { return dossier.zustand || ZUSTAND.ENTWURF; }
 }
 
+// ── VAGUE 3 · F3 (C19, 30.11.2026) : le compte nommé pour la Planprüfung (clé projektierung:pruefer_person_glocke_1130) ──
+// `pruefPerson` = { konto: <uuid du compte> } : l'adresse de la cloche, jamais un nom. Le dossier ne le porte que
+// pendant que le Planer l'a nommé à la remise ; une remise sans nom l'efface. Il ne juge rien : la règle des quatre
+// yeux reste celle de `pruefungAbschliessen` et du serveur (planKonten).
+const KONTO_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Le dossier avec le compte nommé (`konto` valide), ou sans (vide, hors forme). Sans changement : le MÊME objet. */
+export function pruefPersonSetzen(dossier, konto) {
+  if (!dossier) return dossier;
+  const k = String(konto == null ? "" : konto).trim().toLowerCase();
+  if (KONTO_ID.test(k)) return dossier.pruefPerson && dossier.pruefPerson.konto === k ? dossier : { ...dossier, pruefPerson: { konto: k } };
+  if (!("pruefPerson" in dossier)) return dossier;
+  const { pruefPerson: _weg, ...ohne } = dossier;   // eslint-disable-line no-unused-vars
+  return ohne;
+}
+
+/**
+ * Les comptes qu'on peut nommer : actifs, d'un profil qui écrit le Wochenplan (`darf`), jamais le sien, ni (G2, réserve 1)
+ * un compte qui a planifié ce dossier dans le cycle en cours (`planKonten` de l'enveloppe, tenu par le serveur) : le
+ * serveur le refuserait comme Prüfer (règle des quatre yeux, 20261130120000 ②).
+ * @param {Array<{id,email,drole,aktiv}>} konten  `dispo_team_konten` (20261106140100)
+ * @param {string[]} [planKonten]  les comptes qui planifient (ids), à écarter
+ * @returns {Array<{konto:string, drole:string, email:string}>}
+ */
+export function pruefKandidaten(konten, darf, ichId, planKonten = []) {
+  const ich = String(ichId || "").toLowerCase();
+  const planer = new Set((Array.isArray(planKonten) ? planKonten : []).map((k) => String(k == null ? "" : k).trim().toLowerCase()).filter(Boolean));
+  return (Array.isArray(konten) ? konten : [])
+    .filter((k) => k && k.aktiv === true && KONTO_ID.test(String(k.id || "")) && String(k.id).toLowerCase() !== ich && !planer.has(String(k.id).toLowerCase()) && typeof darf === "function" && darf(k.drole) === true)
+    .map((k) => ({ konto: String(k.id).toLowerCase(), drole: String(k.drole || ""), email: String(k.email || "") }))
+    .sort((a, b) => a.drole.localeCompare(b.drole) || a.email.localeCompare(b.email));
+}
+
 export function zurPruefungGeben(dossier, { akteur, zeit }, optionen) {
   if (!wer(akteur)) return { fehler: "akteur_fehlt" };
   if (dossier.zustand !== ZUSTAND.ENTWURF) return { fehler: "falscher_zustand" };
@@ -408,7 +441,7 @@ function zeileMitUnterschrift(basis, eintrag) {
 
 /** Ce que la feuille imprime dans le cadre des signatures : Planer et Planprüfer d'après le déroulement
  *  du dossier, et par-dessus ce qui a été saisi et signé dans l'app (`unterschriftSetzen`). */
-export function blattOptionen(dossier, { firma = "", datum = (zeit) => String(zeit || "").slice(0, 10), haus, status } = {}) {
+export function blattOptionen(dossier, { firma = "", datum = (zeit) => (zeit ? (berlinTag(c3oxUtc(zeit)) || "").split("-").reverse().join(".") : ""), haus, status } = {}) {   // M3 c3ox (29.11) : le JOUR DE BERLIN de l'acte, au format allemand « JJ.MM.AAAA » comme le PDF principal (dossierPdf.js:124) et DossierAblauf.jsx:256 — défaut M3 (#14) ; il ne sert plus qu'au PDF « weitere Seiten » (ProjektierungBereich.jsx:815) (hier : le jour UTC, en ISO)
   const zeile = (p, zeit) => (p ? { firma, name: p.name, datum: datum(zeit) } : null);
   const planZeit = [...(dossier.spur || [])].reverse().find((s) => s.aktion === "zur_pruefung");
   const stand = status || ausgabeStatus(dossier, { haus });
@@ -980,3 +1013,6 @@ export function kopfAngaben(dossier) {
     ...(Array.isArray(kopf.bezugPlaene) && kopf.bezugPlaene.length ? { bezugPlaene: kopf.bezugPlaene.map(String) } : {}),
   };
 }
+
+// M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
+function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; }

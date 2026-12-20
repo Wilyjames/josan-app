@@ -49,7 +49,7 @@ describe("MA-DESIGN-2b · un bouton désactivé dit pourquoi (Plan, Stunden)", (
     expect(PLAN).toContain(GESPERRT);
     expect(PLAN.split("disabled={!!gesperrt} title={gesperrt}").length - 1).toBe(5); expect(PLAN.split("disabled={!!okSperre} title={okSperre}").length - 1).toBe(2); expect(PLAN.split('const okSperre = bst.sperre === "nach_versand" && !gesperrt ? tt(NACH_VERSAND_TEXT) : gesperrt;').length - 1).toBe(2);   // 22.11 (n°559) : les deux « Bestätigen » (carte, feuille) prennent okSperre = gesperrt, ou le motif du refus serveur après l'envoi
     expect(PLAN).toContain('const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");');
-    expect(PLAN.split("disabled={nurLesen} title={lesenGrund(nurLesen)}").length - 1).toBeGreaterThanOrEqual(15);
+    expect(PLAN.split("disabled={nurLesen} title={lesenGrund(nurLesen)}").length - 1).toBeGreaterThanOrEqual(14);   // 15 → 14 : « digital erfasst ✓ » (SchichtBlatt) RETIRÉ, ordre de la propriétaire (1e26debdf9, 08.12) — le bouton, pas son motif ; ① prouve qu'aucun disabled n'est resté sans title
     expect(PLAN).toContain('title={wi === 0 ? tt("Keine frühere Woche im Plan") : tt("Vorherige Woche")}');   // 2c : actif, la flèche dit où elle mène
     expect(STUNDEN).toContain('disabled={mi <= 0} title={mi <= 0 ? tt("Kein früherer Monat") : tt("Vormonat")}');
     // Stunden, feuille du jour, Plan injoignable : le bouton désactivé porte son motif

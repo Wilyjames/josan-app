@@ -166,6 +166,11 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-q-std-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}
 .maapp .mx-q-std-leer-t b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
 .maapp .mx-q-std-leer-t small{font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.45}
+/* M9 (02.12) Stundenkonto erklärt r2 (hier : feuille « Welche Wochen? », clé stunden:konto_erklaerung_1202 — pas de style en ligne, mq2-keine-px) :
+   la petite ligne Soll · Ist · Gutschrift passe à la ligne au lieu d'être coupée (.mx-srow small = nowrap + ellipse) ;
+   le titre de la feuille ne se coupe pas (.maapp b = hyphens:auto). Rien d'autre ne porte ces classes. */
+.maapp .mx-srow .mx-tx small.mx-q-umbruch{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.maapp .mx-sh-h .mx-q-ohne-trennung{hyphens:none;-webkit-hyphens:none}
 /* 09.11 MA-DESIGN-2c (A, audit de parité) — « Deine Lage » revient dans Heute : carte repliable, rangées palette. */
 .maapp .mx-q-lage>summary{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--mx-ziel);padding:var(--sp-3) var(--sp-4);cursor:pointer;list-style:none}
 .maapp .mx-q-lage>summary::-webkit-details-marker{display:none}

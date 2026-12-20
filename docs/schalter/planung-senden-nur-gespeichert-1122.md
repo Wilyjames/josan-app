@@ -14,7 +14,7 @@ L'envoi d'hier, au caractère près : rien n'est lu (banc : la base n'est pas co
 ## AN
 Avant la question « Einsatzplan an alle Eingeplanten senden? », l'écran est comparé à la semaine que cette page tient du serveur (`planBasis` : lue du serveur ou écrite avec succès). Une Schicht de l'écran (case + personne) absente de cette base, encore après environ 3 s d'attente :
 - rien ne part (ni message, ni cloche, ni copie d'envoi) ;
-- message : « Der Plan ist noch nicht gespeichert — es wurde nichts gesendet. N Schichten fehlen auf dem Server: Name (Tag), … Bitte die Seite neu laden und die Planung prüfen. »
+- message : « Der Plan ist noch nicht gespeichert — es wurde nichts gesendet. N Schichten sind auf dem Server noch nicht gespeichert: Name (Tag), … Bitte die Seite neu laden und die Planung prüfen. »
 Base inconnue (semaine pas encore lue du serveur, démo) ou lecture tombée : on envoie comme hier — jamais un blocage inventé. Une Schicht du serveur absente de l'écran ne bloque pas.
 
 ## Le serveur est relu (22.11, 8)

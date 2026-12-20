@@ -1,0 +1,117 @@
+--- a/src/modules/v2/szenario/__tests__/echt-r33-i160d-1219.test.js
++++ b/src/modules/v2/szenario/__tests__/echt-r33-i160d-1219.test.js
+@@ -11,7 +11,7 @@
+ //  À lancer en TZ=UTC ET TZ=Europe/Berlin.
+ // ============================================================
+ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+-import { readFileSync, readdirSync } from "node:fs"; import { createHash } from "node:crypto";
++import { readFileSync, readdirSync } from "node:fs"; import { createHash } from "node:crypto"; import process from "node:process";
+ import { join, dirname } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { createElement as h } from "react";
+@@ -542,3 +542,105 @@
+     expect(empreinte({ g: l.g, p: l.pruef, q: l.a.quellen, w: l.welt })).toBe(AUS_R09);
+   });
+ });
++
++// =====================================================================================================================
++//  I160H (C2, 19.12.2026) — R01 et R08 sous deux clés AUS neuves : fix:v2_doppelt_posten_1219 (anschluss/doppeltPosten1219.js)
++//  et fix:v2_fahrzeug_arbitrage_1219 (ressourcen/fahrzeug.js fahrzeugDoppelt, posée par gesamtEcht.js). Clés AUS : les constats
++//  R01 et R08 ci-dessus restent vrais, à l'octet (empreinte prise sur la pose + I160e, SANS I160H).
++// =====================================================================================================================
++const AUS_I160H = "e09db88653f3eed5";   // pose acc4708ade + I160e SANS I160H, UTC et Berlin
++const R01 = () => relais([kasten("Nord", [0], "22:00-06:00", [P[0]]), kasten("Süd", [0], "22:00-06:00", [P[0]])]);
++const R08 = () => relais([kasten("Nord", [0], "22:00-06:00", [P[4]]), kasten("Süd", [0], "22:00-06:00", [P[5]])], fuhrpark([zu("z1", "e05"), zu("z2", "e06")]));
++
++describe("I160H · R01 corrigé (clé fix:v2_doppelt_posten_1219 AN) — le poste perdu par la double affectation est compté", () => {
++  it("AN : un seul poste perdu, dans le fehlend de la Schicht où MA-01 n'est pas gardé ; l'autre Schicht n'en porte pas", () => {
++    karte({ "fix:v2_doppelt_posten_1219": "an" });
++    const l = R01();
++    const vs = l.g.personal.verdikte;
++    const verloren = vs.flatMap((v) => v.fehlend.filter((f) => f.grund === "DOPPELT_EINGEPLANT").map((f) => [v.engagementId, f.funktion, f.anzahl]));
++    expect(verloren).toHaveLength(1);
++    const gehalten = l.g.personal.zuteilungen.filter((z) => z.ressourceId === "e01").map((z) => z.engagementId);
++    expect(gehalten).toHaveLength(1);
++    expect(verloren[0][0]).not.toBe(gehalten[0]);
++    const rolle = l.welt.personal.zuteilungen.find((z) => z.ressourceId === "e01" && z.engagementId === verloren[0][0]).rolle;
++    expect(verloren[0].slice(1)).toEqual([rolle, 1]);   // la fonction du plan, comme tout autre poste manquant
++    expect(l.g.personal.summe.postenVerlorenDoppelt).toBe(1);
++    for (const v of vs) expect(v.gruende.map((g) => g.code)).toContain("DOPPELT_EINGEPLANT");
++    expect(vs.find((v) => v.engagementId === verloren[0][0]).zustand).not.toBe("bereit");
++  });
++  it("AN, à l'écran (Wochenplan V2, einsatzleiter) : « 1 × <Funktion> » dans la seule Schicht perdue ; ni motif, ni ville, ni identifiant", () => {
++    karte({ "fix:v2_doppelt_posten_1219": "an" });
++    R01();
++    alsProfil("einsatzleiter");
++    const s = verdikteSicht(echteVerdikte(appStand(), { heute: H }), aktuellerLeser());
++    expect(s.map((v) => v.fehlend.length).sort()).toEqual([0, 1]);
++    expect(s.flatMap((v) => v.fehlend)[0]).toMatch(/^1 × \S+$/);
++    const t = JSON.stringify(s);
++    expect(t).not.toMatch(/"e0\d"|krank|Urlaub|Berlin|Hamburg/);
++  });
++  it("AN, profil mitarbeiter : aucun verdict V2 (droits inchangés)", () => {
++    karte({ "fix:v2_doppelt_posten_1219": "an" });
++    R01();
++    alsProfil("mitarbeiter");
++    expect(aktuellerLeser().darf.plan).toBe(false);
++  });
++  it("contre-épreuve : clé AUS → fehlend vide (ROUGE pour R01)", () => {
++    expect(R01().g.personal.verdikte.flatMap((v) => v.fehlend)).toEqual([]);
++  });
++});
++
++describe("I160H · R08 corrigé (clé fix:v2_fahrzeug_arbitrage_1219 AN) — F1 zugeordnet à deux équipes la même nuit", () => {
++  it("AN : arbitrage — une équipe reçoit F1, l'autre « alle vergeben » + fehlend ; la double Zuordnung est signalée sur les deux", () => {
++    karte({ "fix:v2_fahrzeug_arbitrage_1219": "an" });
++    const l = R08();
++    const vs = vonDomaene(l, "fahrzeug");
++    expect(l.g.fahrzeug.zuteilungen).toHaveLength(1);
++    expect(l.g.fahrzeug.zuteilungen[0].ressourceId).toBe("F1");
++    expect(vs.map((v) => [v.baustelle, v.zustand])).toEqual([["Nord", "zu_bestaetigen"], ["Süd", "nicht_moeglich"]]);
++    for (const v of vs) expect(v.gruende.map((g) => g.code)).toContain("FZ_DOPPELT_ZUGEORDNET");
++    for (const v of vs) expect(v.gruende.map((g) => g.code)).not.toContain("FZ_BELEGT");
++    expect(vs[1].gruende.map((g) => g.code)).toContain("FZ_ALLE_VERGEBEN");
++    expect(vs[1].fehlend).toEqual([expect.objectContaining({ typ: "fahrzeug", anzahl: 1 })]);
++    expect(vs[0].gruende.find((g) => g.code === "FZ_DOPPELT_ZUGEORDNET").text).toMatch(/^XX-1: /);
++  });
++  it("AN : une Zuordnung hors du lot (personne dans aucune Schicht ce jour-là) bloque comme hier (FZ_BELEGT)", () => {
++    karte({ "fix:v2_fahrzeug_arbitrage_1219": "an" });
++    const l = relais([kasten("Nord", [0], "22:00-06:00", [P[4]])], fuhrpark([zu("z1", "e05"), zu("z2", "e06")]));
++    expect(vonDomaene(l, "fahrzeug").map((v) => v.gruende.map((g) => g.code)).flat()).toContain("FZ_BELEGT");
++  });
++  it("AN : deux véhicules, chacun à son équipe → aucun arbitrage, aucun signal (R02 inchangé)", () => {
++    karte({ "fix:v2_fahrzeug_arbitrage_1219": "an" });
++    const f2 = [FZ1(), { id: "F2", kennzeichen: "XX-2", status: "verfuegbar", sitze: 5 }];
++    const zwei = () => relais([kasten("Nord", [0], "22:00-06:00", [P[4]]), kasten("Süd", [0], "22:00-06:00", [P[5]])], fuhrpark([zu("z1", "e05", "F1"), zu("z2", "e06", "F2")], f2));
++    const l = zwei();
++    const vs = vonDomaene(l, "fahrzeug");
++    karte(); _appStandLeeren(); _laufLeeren();
++    expect(vs).toEqual(vonDomaene(zwei(), "fahrzeug"));   // AN = AUS, à la valeur
++    expect(l.g.fahrzeug.zuteilungen.map((z) => z.ressourceId).sort()).toEqual(["F1", "F2"]);
++    for (const v of vs) expect(v.gruende.map((g) => g.code)).not.toContain("FZ_DOPPELT_ZUGEORDNET");
++  });
++  it("AN, à l'écran (fuhrpark) : le texte de la double Zuordnung, sans personne ni identifiant", () => {
++    karte({ "fix:v2_fahrzeug_arbitrage_1219": "an" });
++    R08();
++    alsProfil("fuhrpark");
++    const t = JSON.stringify(verdikteSicht(echteVerdikte(appStand(), { heute: H }), aktuellerLeser()));
++    expect(t).toContain("zwei Teams zugeordnet");
++    expect(t).not.toMatch(/"e0\d"|MA-0\d/);
++  });
++  it("contre-épreuve : clé AUS → les deux bloquées (FZ_BELEGT), aucune équipe n'a F1 (ROUGE pour R08)", () => {
++    const vs = vonDomaene(R08(), "fahrzeug");
++    expect(vs.map((v) => v.zustand)).toEqual(["nicht_moeglich", "nicht_moeglich"]);
++  });
++});
++
++describe("I160H · AUS à l'octet — les deux clés éteintes, les sorties d'hier", () => {
++  it("R01 (personal) et R08 (fahrzeug) : empreinte identique à la pose + I160e sans I160H", () => {
++    const a = R01();
++    const x = { p: a.g.personal.verdikte, s: a.g.personal.summe };
++    _appStandLeeren(); _laufLeeren(); _werkzeugeLeeren();
++    const b = R08();
++    const y = { f: b.g.fahrzeug, p: b.pruef };
++    if (process.env.I160H_DUMP) console.log(`I160H_EMPREINTE ${empreinte({ x, y })}`);
++    expect(empreinte({ x, y })).toBe(AUS_I160H);
++  });
++});

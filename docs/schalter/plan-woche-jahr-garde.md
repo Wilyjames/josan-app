@@ -18,3 +18,10 @@ n'est pas redemandée dans la même session. Les années hors de 2000–2099 res
 
 ## Retour arrière
 Retirer la valeur.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Schutz vor Tippfehlern im Jahr (Woche > 12 Monate entfernt wird nachgefragt); einschaltender Wert ist « ein », nicht « an ».
+- **Profil** : Profile, die im Wochenplan eine Woche anlegen (Disposition).
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

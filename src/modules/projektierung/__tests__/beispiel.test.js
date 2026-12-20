@@ -8,15 +8,11 @@
 //  (DGUV Regel 101-024, 4.5.9, Anhang 4.1/4.3 — voir szenarien.test.js).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { BEISPIELE, BEISPIEL_NUMMER, SCHRITTE, beispielModell, beispielVon, istBeispiel, schrittNummer, schrittStand } from "../beispiel.js";
+import { BEISPIELE, BEISPIEL_NUMMER, beispielModell, beispielVon, istBeispiel } from "../beispiel.js";
 import { HINWEIS_ART, OPTION_FELDER, dossierAnlegen, hinweisArt, korrigieren, optionSetzen, planVon } from "../dossier.js";
 import { siplaModell } from "../siplaModell.js";
 import { schulfall } from "./siplaFixture.js";
 import { planMit } from "./szenarienFixture.js";
-import { BeispielWahl } from "../components/BeispielWahl.jsx";
-import { ErsteSchritte } from "../components/ErsteSchritte.jsx";
 
 const PLANER = { id: "u-planer", name: "Planung Banc" };
 const ZEIT = "2026-03-02T08:00:00.000Z";
@@ -223,102 +219,5 @@ describe("exemples · chacun produit ce que sa phrase annonce", () => {
 });
 
 // ---- écran -----------------------------------------------------------------
-const html = (komponente, props) => renderToStaticMarkup(createElement(komponente, props));
-/** Les classes de la maison que la règle 5 permet (src/styles.js). */
-const KLASSEN = ["sec", "sec-h", "sec-n", "sec-t", "sec-b", "sec-act", "tbl", "table-scroll", "fgrid", "kpis", "kpi", "ka", "kv", "kl", "seg", "btn-prim", "btn-ghost", "linkbtn", "kf-chip", "orange", "grau", "gruen", "wchip", "hint", "fns", "tnum", "no-print"];
-const klassenVon = (text) => [...new Set([...text.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean))];
-/** Tous les éléments d'un arbre React (sans le peindre) qui passent le filtre. */
-function elemente(knoten, filter, aus = []) {
-  if (Array.isArray(knoten)) { for (const k of knoten) elemente(k, filter, aus); return aus; }
-  if (!knoten || typeof knoten !== "object" || !knoten.props) return aus;
-  if (filter(knoten)) aus.push(knoten);
-  return elemente(knoten.props.children, filter, aus);
-}
-
-describe("BeispielWahl · les cartes de l'état vide", () => {
-  it("une carte par exemple : titre, phrase, numéro fictif, bouton", () => {
-    const text = html(BeispielWahl, { onWahl: () => {} });
-    expect(text).toContain('data-anker="projektierung-beispiele"');
-    expect(text).toContain("OHNE EIGENES DOKUMENT AUSPROBIEREN");
-    expect(text).toContain("wird nicht in den Wochenplan geschrieben");
-    expect(text.match(/data-beispiel="/g)).toHaveLength(BEISPIELE.length);
-    expect(text.match(/>Beispiel öffnen</g)).toHaveLength(BEISPIELE.length);
-    for (const b of BEISPIELE) {
-      expect(text).toContain(`data-beispiel="${b.id}"`);
-      expect(text).toContain(b.titel);
-      expect(text).toContain(b.modell.kopf.nummer);
-      expect(text).toContain(`data-anker="projektierung-beispiel-${b.id}"`);
-    }
-    expect(text).toContain("620 m Absperrung");
-    expect(text).not.toContain("disabled");
-  });
-
-  it("le bouton remet une copie du modèle, le titre et l'exemple", () => {
-    const rufe = [];
-    const baum = BeispielWahl({ onWahl: (...a) => rufe.push(a) });
-    const knoepfe = elemente(baum, (k) => k.type === "button");
-    expect(knoepfe).toHaveLength(BEISPIELE.length);
-    knoepfe[5].props.onClick();
-    expect(rufe).toHaveLength(1);
-    const [modell, titel, beispiel] = rufe[0];
-    expect(titel).toBe("Absteigende Kilometrierung mit Langsamfahrstelle");
-    expect(beispiel).toBe(BEISPIELE[5]);
-    expect(beispiel.optionen).toEqual({ planKmAbsteigend: true });
-    expect(modell).toEqual(BEISPIELE[5].modell);
-    expect(modell).not.toBe(BEISPIELE[5].modell);
-    expect(modell.beispiel).toBe(true);
-    expect(dossierAnlegen({ id: "d", modell, datei: { name: titel }, akteur: PLANER, zeit: ZEIT }).fehler).toBeUndefined();
-  });
-
-  it("sans `onWahl` : les boutons sont éteints, un clic ne casse rien ; liste vide : rien", () => {
-    const text = html(BeispielWahl, {});
-    expect(text.match(/disabled=""/g)).toHaveLength(BEISPIELE.length);
-    expect(() => elemente(BeispielWahl({}), (k) => k.type === "button")[0].props.onClick()).not.toThrow();
-    expect(html(BeispielWahl, { onWahl: () => {}, beispiele: [] })).toBe("");
-  });
-});
-
-describe("ErsteSchritte · les quatre étapes en une bande", () => {
-  it("le rang d'une étape : numéro, clé, borné ; rien de reconnu → 1", () => {
-    expect(SCHRITTE.map((s) => s.id)).toEqual(["lesen", "pruefen", "projektieren", "ausgabe"]);
-    expect([1, 2, 3, 4].map(schrittNummer)).toEqual([1, 2, 3, 4]);
-    expect(SCHRITTE.map((s) => schrittNummer(s.id))).toEqual([1, 2, 3, 4]);
-    expect([0, -3, 9, "3", undefined, null, "", "quatsch", NaN].map(schrittNummer)).toEqual([1, 1, 4, 3, 1, 1, 1, 1, 1]);
-    expect([1, 2, 3].map((n) => schrittStand(n, 2))).toEqual(["erledigt", "jetzt", "offen"]);
-  });
-
-  it("quatre étapes dans l'ordre, l'étape en cours marquée « jetzt »", () => {
-    const text = html(ErsteSchritte, { schritt: 2 });
-    expect(text).toContain('data-anker="projektierung-erste-schritte"');
-    expect(text).toContain("ERSTE SCHRITTE");
-    expect([...text.matchAll(/data-schritt-id="([a-z]+)" data-stand="([a-z]+)"/g)].map((m) => [m[1], m[2]])).toEqual([["lesen", "erledigt"], ["pruefen", "jetzt"], ["projektieren", "offen"], ["ausgabe", "offen"]]);
-    const stelle = ["Lesen", "Prüfen und quittieren", "Projektieren", "Wochenplan und PDF"].map((w) => text.indexOf(`<strong>${w}</strong>`));
-    expect(stelle.every((s) => s >= 0)).toBe(true);
-    expect([...stelle].sort((a, b) => a - b)).toEqual(stelle);
-    expect(text).toContain("2/4");
-    expect(text.match(/>jetzt</g)).toHaveLength(1);
-  });
-
-  it("sans `schritt` : la première étape ; par sa clé : la même bande que par son numéro", () => {
-    expect(html(ErsteSchritte, {})).toContain('data-schritt-id="lesen" data-stand="jetzt"');
-    expect(html(ErsteSchritte, { schritt: "ausgabe" })).toBe(html(ErsteSchritte, { schritt: 4 }));
-  });
-
-  it("repliable : <details> ouvert par défaut, fermé sur demande ; hors impression", () => {
-    const offen = html(ErsteSchritte, { schritt: 1 });
-    expect(offen).toMatch(/^<details class="sec no-print" open=""/);
-    expect(offen).toContain("<summary");
-    expect(html(ErsteSchritte, { schritt: 1, offen: false })).toMatch(/^<details class="sec no-print" data-anker/);
-  });
-
-  it("dossier d'exemple : la dernière étape dit qu'il ne part pas dans le Wochenplan", () => {
-    expect(html(ErsteSchritte, { schritt: 4, beispiel: true })).toContain("wird aber nicht in den Wochenplan geschrieben");
-    expect(html(ErsteSchritte, { schritt: 4 })).not.toContain("wird aber nicht in den Wochenplan geschrieben");
-  });
-
-  it("les deux composants n'emploient que les classes de la maison", () => {
-    const klassen = [...klassenVon(html(BeispielWahl, { onWahl: () => {} })), ...[1, 2, 3, 4].flatMap((n) => klassenVon(html(ErsteSchritte, { schritt: n })))];
-    expect(klassen.length).toBeGreaterThan(8);
-    for (const k of klassen) expect(KLASSEN, k).toContain(k);
-  });
-});
+// audit modA 08.12 : BeispielWahl et ErsteSchritte, démontés le 17.11 (« Pas d'exemples », f5446c1964), n'avaient plus
+// d'écran : fichiers orphelins retirés avec leurs bancs. schritte.test.js garde la preuve qu'ils ne sont plus à l'écran.

@@ -21,8 +21,8 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
 import { statusMelden as statusMeldenEcht } from "../../antraege/checkinStatus.js";
 import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { abZeit } from "../../maHeute/logic.js";
-import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.js";
-import { dateiEntfernen } from "../../../lib/files.js";
+import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.js"; import { lnAuditFixAn } from "../../ln/auditFix1208.js";   // M3 GROS-3 n°2
+import { dateiEntfernen } from "../../../lib/files.js"; import { anwesenGehoertZu } from "../../zeitbefund/adapter.js";   // AUDIT A1 : la présence suit la personne (lecture seule)
 import { entfernenAnkuendigen } from "../../../lib/schrumpfRefus.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { schreibFehlerText } from "../../../lib/storage.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; import { WARTET_TEXT, rueckmeldung } from "../../../lib/ehrlicheRueckmeldung.js";   // nuit 1121 (n°69) : les gestes LN lisent le verdict
@@ -99,9 +99,9 @@ async function praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, sta
   } catch (err) { r = { ok: false, fehler: err && err.message }; } if (erstServer && !(r && !r.ok && r.fehler === ERST_VOR_ORT)) schreibe();
   if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler || "Status nicht gespeichert"), "warn"); }
 
-/** Sakra meldet sein Team (PR-04) — gleiche Schlüssel wie die Präsenz-Kontrolle. */
+/** AUDIT A1 (30.11.2026) : la présence de CETTE personne sur sa case — sous zeitbefund:anwesen_folgt_person_1121, l'entrée qui nomme l'ancien occupant d'un poste réattribué est tue (même règle que le Zeitbefund, `anwesenGehoertZu`) ; l'écho local d'une Meldung Sakra (`von: "sakra"`, que la relecture du serveur remplace) reste lu. */ export function anwesenVon(anwesen, e) { const roh = anwesen && e ? anwesen[e.id] : undefined; if (roh && typeof roh === "object" && roh.von === "sakra") return roh; return anwesenGehoertZu(roh, e) ? roh : undefined; }   /** Sakra meldet sein Team (PR-04) — gleiche Schlüssel wie die Präsenz-Kontrolle. */
 export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen, toast = null }) { /* AUDIT2-1113 A2-ma-10 : le refus de la Sakra-Meldung (Durchführung) se dit — state:anwesen le disait déjà (App) */ const nichtGespeichert = (err) => { if (err && err.message !== "Demo" && toast) toast(tt("Status nicht gespeichert"), "warn"); };
-  const a2 = anwesen && anwesen[k2.id];
+  const a2 = anwesenVon(anwesen, k2);   // AUDIT A1 : pas le motif ni le « vorher » de l'ancien occupant
   const vorher2 = (a2 && typeof a2 === "object") ? a2 : null;
   mutiereAnwesen(k2.id, { st: s, ts: jetzt(), name, von: "sakra",
     grund: (s === "abwesend" && vorher2 && vorher2.grund) || null },
@@ -112,13 +112,7 @@ export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwes
     .catch((err) => { console.warn("[ma] Sakra-Meldung", err); nichtGespeichert(err); });
 }
 
-/** LN « digital erfasst ✓ ». */
-export async function lnDigital({ key, dd, name, setLnState, toast }) {
-  const mk = dd ? monthKey(dd) : null;
-  const zu = mk && await abschlussRepository.istGeschlossen(mk).catch(() => false);
-  const r = await rueckmeldung(setLnState((p) => ({ ...(p || {}), [key]: { st: "digital", wer: name, quelle: "mitarbeiter", ts: jetzt() } })), "state:ln");   // W1-f : refusé → silence (le refus a déjà sa phrase) ; en file → WARTET_TEXT
-  if (r.ok && r.wartet) toast(tt(WARTET_TEXT)); else if (r.ok && zu) toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mk))}`);
-}
+// M3 08.12 (ordre de la propriétaire) : le geste « digital erfasst ✓ » (lnDigital) est retiré — digital n'existe plus.
 
 /** LN entfernen (Wort LÖSCHEN, wie MaPlan). */
 export async function lnEntfernen({ e, d, dd, key, rec, lnState, setLnState, name, toast }) {

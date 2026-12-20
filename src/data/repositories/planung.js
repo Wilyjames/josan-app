@@ -24,7 +24,7 @@
 import { tagGeplant } from "../../lib/tagMarken.js"; import { demoWeltOhneNetz } from "../../lib/demoWeltNetz.js";   // FIX-TANK 08.11
 import { sGet, sSet, DEMO, dualSchreiben, istTeamModus, schreibungVormerken, sSeriell, frischGelesen,
   ausstehendeSchreibungen } from "../../lib/storage.js";
-import { torWache, mitWache } from "../../lib/torwache.js";
+import { torWache, mitWache } from "../../lib/torwache.js"; import { fondLesenOhneCasAn, fondLesen, fondUebernehmen } from "./planFondCas.js";   // M10-B1 (04.12, planung:fond_lesen_ohne_cas_1204, AUS) : une lecture de fond n'avance pas les empreintes CAS
 import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren, markenNormalisieren } from "../../lib/woche.js";
 // S1 (29.09.2026, clause 231) : la porte unique du Nachweis de Kasten et la
 // lettre du gabarit. Les tables sont le SECOND chemin d'enregistrement de la
@@ -127,7 +127,7 @@ function ladeAppConfigFlag({ erzwingen = false, frist = 3000 } = {}) {
       const supabase = await sb(); const geteilt = await (await import("../backendFlag.js")).appConfigZeilen().catch(() => undefined);   // K4-WELLE 30.10 (Audit 34 Nr. 6) : la lecture groupée de backendFlag (une requête au démarrage, pas deux) ; sans elle, la nôtre comme avant
       // Clé unique 'read_from' = objet par domaine (§6), seedée par seed.sql :
       // { "planung": "kv" | "dual" | "tables", ... }.
-      const { data, error } = geteilt ? { data: geteilt.find((z) => z && z.key === "read_from") || null, error: null } : !(await sitzungDa(supabase.auth)) ? { data: null, error: { message: "keine Sitzung (L-REFUS : app_config sans GRANT anon, pas de requête)" } } : await supabase
+      const { data, error } = geteilt ? { data: geteilt.find((z) => z && z.key === "read_from") || null, error: null } : !(await sitzungDa(supabase.auth)) ? { data: null, error: { message: "keine Sitzung (L-REFUS: app_config ohne GRANT für anon, keine Abfrage)" } } : await supabase
         .from("app_config").select("value").eq("key", "read_from").maybeSingle();
       const v = data && data.value && data.value.planung;
       archivSchalter = !!(data && data.value && data.value.archive_auf_abruf === true);   // R3.5.5 EXT-27 P17 : même ligne, aucune lecture de plus
@@ -798,7 +798,7 @@ function basisMerken(tag, week, { vomServer = false } = {}) {
 /** 09.10.2026 : l'écran qui ADOPTE une semaine lue avec `{ basis: false }`
  *  (temps réel, vague de chargement) la retient comme base, et seulement
  *  celle-là. Même garde de fraîcheur que la lecture. */
-export function planBasisUebernehmen(tag, week) { basisMerken(tag, week); }
+export function planBasisUebernehmen(tag, week) { if (week === undefined) return; if (fondLesenOhneCasAn()) fondUebernehmen(_fondKarten(), _fondBeiseite, tag); basisMerken(tag, week); }   // M10-B1 (04.12) : `undefined` = lecture tombée (App.jsx `.catch(() => undefined)`) : la base ne bouge pas ; `null` = semaine supprimée, inchangé
 /** Remettre la base EXACTEMENT où elle était. Sert quand une écriture
  *  fusionnée n'aboutit pas : la relecture qu'elle a faite en chemin a déplacé
  *  la base, et repartir de cette base-là ferait passer les changements du
@@ -896,7 +896,7 @@ const _planungRepositoryRoh = {
     }
     // Wortlaut 532 : la semaine relue des tables (et ses empreintes, gardées
     // pour l'écriture suivante). Une semaine pas encore dans les tables se lit
-    const tabellenLesen = tabellenLesenOderGeraet;   // au KV : la première écriture l'y déposera en entier. K1-OFFLINE G35 : sans réseau, la lecture rend la marque GERAETE_KOPIE → la copie de l'appareil (fin du fichier)
+    const tabellenLesen = (!basis && fondLesenOhneCasAn()) ? (t) => fondLesen(_fondKarten(), _fondBeiseite, [t], () => tabellenLesenOderGeraet(t)) : tabellenLesenOderGeraet;   // M10-B1 (04.12, AUS = tabellenLesenOderGeraet seul)   // au KV : la première écriture l'y déposera en entier. K1-OFFLINE G35 : sans réseau, la lecture rend la marque GERAETE_KOPIE → la copie de l'appareil (fin du fichier)
     const kvProbieren = ohneKv && planSchreibenEineLesungAn() && !_kvOffen.has(tag);   // P122 (lenteur 3.2) : AUS par defaut ; voir planSchreibenEineLesungAn
     let w, ausKv, kvUebergehen = false;   /* a2-droits ① : on ne saute la copie KV QUE si les tables ont vraiment rendu la semaine ; sinon elle est lue comme avant (sans elle, une semaine absente des tables rendrait null et la sauvegarde pourrait l'ecraser) */
     if (kvProbieren) { const [tw, kvKopf] = await Promise.all([tabellenLesen(tag), _elKopf(tag)]); w = tw; if (w && _elRapprochiert(tag, kvKopf)) { ausKv = null; kvUebergehen = true; } else { ausKv = await kv.readWeek(tag); } }   /* P122 v2 (19.11, M6.perf) : la copie KV n'est sautée que si SA tête (sKopf) porte la version déjà rapprochée ; sinon relue et rapprochée comme AUS (fin du fichier) */
@@ -1306,7 +1306,7 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
   if (!liste.length || liste.length > 60 || DEMO || !istTeamModus()) return einzeln();
   const tables = (await planungBackendBereit()) === "tables";
   const kvRoh = sGetViele(liste.map((t) => "plan:week:" + t), null).catch(() => null);
-  const ausTab = tables ? await tabellenLesenViele(liste).catch(() => null) : null;
+  const ausTab = tables ? await ((!basis && fondLesenOhneCasAn()) ? fondLesen(_fondKarten(), _fondBeiseite, liste, () => tabellenLesenViele(liste)) : tabellenLesenViele(liste)).catch(() => null) : null;   // M10-B1 (04.12, AUS = tabellenLesenViele seul)
   const kvWerte = await kvRoh;
   if (!kvWerte || (tables && !ausTab)) return einzeln();
   const je = new Map();
@@ -2224,3 +2224,62 @@ function _efLesenStart(tag) { return planEineInFlugAn() ? (_efGen.get(tag) || 0)
 function _efUeberholt(tag, g) { return g !== null && g !== undefined && (_efGen.get(tag) || 0) !== g; }
 /** Banc : files et compteurs vidés ; `ms` = la borne d'attente. */
 export function _efFuerBank(ms) { _efGesten.clear(); _efFluege.clear(); _efGen.clear(); if (ms != null) _efWarteMs = ms; }
+// M10-B1 (04.12.2026) — planFondCas.js : les cartes d'empreintes de la page, et celles des lectures de fond mises de côté.
+function _fondKarten() { return [_gelesen, _gelesenRoh, _k0311Woche]; }
+const _fondBeiseite = new Map();
+
+// ============================================================
+//  06.12.2026 · M10-P (mission 21, point 3 ; défaut transmis par B1, audit des
+//  circuits du 04.12, GRAND-CHANTIER/B/plan-dispo.md ligne 15) —
+//  « WOCHE HINZUFÜGEN » / « KOPIEREN » N'EFFACE PLUS UNE SEMAINE NON LUE DE L'INDEX.
+//  App.jsx `persistAll` écrit `writeIndex(d.weeks.map(w => w.tag))` : l'index
+//  ENTIER réécrit avec les seules semaines que l'écran tient. Une semaine dont
+//  la lecture a échoué au démarrage (`wochenLesen` → null, filtrée) ou pas
+//  encore hydratée en sortait au prochain ajout / copie de semaine : les autres
+//  navigateurs la retiraient, la sauvegarde (backup.js) l'oubliait.
+//  AN, et seulement quand l'appelant le demande (`writeIndex(tags, { vereinigen: true })`,
+//  les écritures PARTIELLES de persistAll — `nur` —, App.jsx l.2286, oui de principe M3 06:00Z) :
+//  l'index du serveur est relu ; ses semaines que l'écran ne tient pas restent,
+//  après celles de l'écran (dans l'ordre d'hier). Index illisible : refus, comme
+//  la suite F23. Les écritures ENTIÈRES (import, démo, « alles entfernen »)
+//  restent un remplacement : elles ne passent pas `vereinigen`.
+//  INTERRUPTEUR : `read_from["planung:index_vereinigen_1206"] = "an"`.
+//  AUS (défaut, carte illisible comprise), ou sans `vereinigen` : l'app d'hier.
+//  Fiche : docs/schalter/planung-index-vereinigen-1206.md
+//  Banc : src/data/__tests__/m10p-index-vereinigen-1206.test.js
+// ============================================================
+import { schalterAn as _ivSchalterAn } from "../../lib/schalterKarte.js";
+export const PLAN_INDEX_VEREINIGEN_SCHALTER = "planung:index_vereinigen_1206";
+export function planIndexVereinigenAn() { try { return _ivSchalterAn(PLAN_INDEX_VEREINIGEN_SCHALTER) === true; } catch { return false; } }
+{
+  const _ivWriteIndex = planungRepository.writeIndex;
+  planungRepository.writeIndex = function writeIndex(tags, opts) {
+    if (!(opts && opts.vereinigen === true) || !planIndexVereinigenAn()) return _ivWriteIndex.call(this, tags);   // AUS : l'appel d'hier, tel quel (même promesse)
+    return _ivVereinigt.call(this, tags);
+  };
+  async function _ivVereinigt(tags) {
+    const { wert, gefallen } = await sGetStand("plan:index", null);
+    if (wert == null && gefallen) {
+      const e = indexPanne(gefallen); kvPanneMerken("plan:index", e);
+      e.message = "Das Wochenverzeichnis konnte nicht gelesen werden — es wird nicht überschrieben. Bitte erneut versuchen.";
+      throw e;
+    }
+    kvPanneMerken("plan:index", null);
+    const eigene = Array.isArray(tags) ? tags : [];
+    const server = Array.isArray(wert) ? wert : [];
+    return _ivWriteIndex.call(this, [...eigene, ...server.filter((t) => !eigene.includes(t))]);
+  }
+}
+
+// ============================================================
+//  18.12.2026 · R7-FIX (b) — fix:wochenplan_gleichzeitig_1218 (AUS par défaut).
+//  Mesuré à sec : la frappe déposée au dernier souffle repart au chargement suivant (`rejeuInDieTabellen`) et arrive
+//  au serveur — mais l'onglet rouvert garde la semaine lue AVANT ce renvoi : le Kasten montre l'ancien nom, la
+//  saisie semble perdue. Sous AN : une semaine renvoyée par la file est RELUE par l'écran (la relecture ciblée
+//  d'App, `zustandNeuLesen`, posée par leseFehlerRelesenSetzen), après la fenêtre anti-écho (kuerzlichGeschrieben,
+//  1600 ms). Seulement après un renvoi réussi (planGeschriebenMelden suit rejeuInDieTabellen) ; AUS : rien.
+// ============================================================
+import { wochenplanGleichzeitigAn } from "../../lib/wochenplanGleichzeitig.js"; import { zustandNeuLesen } from "../../lib/leseFehler.js";
+const _r7Rejeu = new Set();
+aufRejeu((key) => { const k = String(key || ""); if (k.startsWith("plan:week:") && wochenplanGleichzeitigAn()) _r7Rejeu.add(k.slice("plan:week:".length)); });
+planGeschriebenAbonnieren((tag) => { if (!_r7Rejeu.delete(tag)) return; setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); });

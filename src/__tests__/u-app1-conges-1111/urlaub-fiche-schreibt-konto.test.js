@@ -17,7 +17,10 @@ vi.mock("../../modules/verwaltung/repository.js", () => ({
 }));
 const { urlaubAnspruchAusFiche } = await import("../../modules/verwaltung/urlaubSaisieFest.js");
 
-const z = APP.find((l) => l.includes('onCommit={(v)=>{upd(m.id,"urlaubTage",zahlWert(v));'));
+// gros-1 1304bed6b9 (n°13, stamm:fix_gros1_1208) : la ligne commence par la branche AN (fiche d'abord, compte ensuite) ;
+// stammSchalterAn injecté AUS — la suite de la ligne est le chemin d'avant, mot pour mot.
+const z = APP.find((l) => l.includes('onCommit={(v)=>{if(stammSchalterAn(FIX_GROS1)){upd(m.id,"urlaubTage",zahlWert(v))') && l.includes('/* gros-1 n°13 : AN = la fiche d abord, le compte ensuite */upd(m.id,"urlaubTage",zahlWert(v));urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>console.warn("[urlaub] Konto",e));}}'));
+const AUS = { stammSchalterAn: () => false, FIX_GROS1: "stamm:fix_gros1_1208", toast: () => {}, tt: (x) => x };
 const onCommit = (() => {
   const s = z.slice(z.indexOf("onCommit={") + 10);
   let t = 0;
@@ -28,7 +31,7 @@ const onCommit = (() => {
 async function eingeben(wert) {
   const fiche = [];
   const f = ausfuehren(`return (${onCommit});`, {
-    upd: (id, feld, v) => fiche.push([id, feld, v]), zahlWert, urlaubAnspruchAusFiche, m: { id: "m1" },
+    ...AUS, upd: (id, feld, v) => fiche.push([id, feld, v]), zahlWert, urlaubAnspruchAusFiche, m: { id: "m1" },
     console: { warn: () => {} },
   });
   f(wert);
@@ -59,7 +62,7 @@ describe("congés — « Urlaub/J. » de la fiche et le compte Urlaub", () => {
     karte.wert = { "verwaltung:urlaub_saisie_fest": "ein" };
     const warn = [];
     const f = ausfuehren(`return (${onCommit});`, {
-      upd: () => {}, zahlWert, m: { id: "m1" }, console: { warn: (...a) => warn.push(a) },
+      ...AUS, upd: () => {}, zahlWert, m: { id: "m1" }, console: { warn: (...a) => warn.push(a) },
       urlaubAnspruchAusFiche: () => Promise.reject(new Error("42501")),
     });
     expect(() => f("30")).not.toThrow();

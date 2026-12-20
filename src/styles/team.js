@@ -528,7 +528,7 @@ export const TEAM_CSS = `/* ====================================================
 @keyframes slide{from{transform:translateX(var(--sp-5));opacity:.001}to{transform:none;opacity:1}}
 .teamapp .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:color-mix(in srgb,var(--tm-tinte2) 90%,var(--tm-sand));color:var(--tm-auf-nacht);padding:var(--sp-3) 22px;border-radius:var(--sp-2);font-size:var(--fs-lg);z-index:95;box-shadow:var(--pop);white-space:nowrap}
 .teamapp .modal{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--tm-auf-nacht) 75%,transparent);display:grid;place-items:center;padding:var(--sp-4)}
-.teamapp .dialog{width:min(480px,100%);max-height:calc(100vh - var(--sp-6));display:flex;flex-direction:column;background:var(--panel);border-radius:var(--sp-1);box-shadow:0 17px 50px color-mix(in srgb,var(--tm-nacht) 19%,transparent),0 var(--sp-3) 15px color-mix(in srgb,var(--tm-nacht) 24%,transparent);overflow:hidden}
+.teamapp .dialog{width:min(480px,100%);max-height:calc(100vh - var(--sp-6));max-height:calc(100dvh - var(--sp-6));display:flex;flex-direction:column;background:var(--panel);border-radius:var(--sp-1);box-shadow:0 17px 50px color-mix(in srgb,var(--tm-nacht) 19%,transparent),0 var(--sp-3) 15px color-mix(in srgb,var(--tm-nacht) 24%,transparent);overflow:hidden}
 .teamapp .dialog .dh{height:60px;display:flex;align-items:center;gap:20px;padding:0 var(--sp-4);background:var(--green-d);color:var(--tm-auf-nacht);font-size:var(--fs-xl);flex:none}
 .teamapp .dialog .dh .ib{color:var(--tm-auf-nacht)}
 .teamapp .dialog .db{padding:20px var(--sp-5);display:flex;flex-direction:column;gap:14px;overflow-y:auto;min-height:0}
@@ -891,7 +891,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp{-webkit-font-smoothing:antialiased;font-feature-settings:'cv11'}
 .teamapp .host{box-shadow:0 1px 0 var(--line),0 2px var(--sp-3) color-mix(in srgb,var(--tm-nacht) 4%,transparent);position:relative;z-index:2}
 .teamapp .phoneWrap{background:color-mix(in srgb,var(--flaeche) 95%,var(--st-ok))}
-.teamapp .device{position:relative;box-sizing:border-box;width:412px;height:min(852px,calc(100vh - 150px));min-height:560px;max-width:100%;padding:11px;border-radius:62px;flex:none;background:color-mix(in srgb,var(--grund) 55%,var(--st-info-fl));box-shadow:0 50px 90px -30px color-mix(in srgb,var(--tm-nacht) 55%,transparent),0 18px 36px -18px color-mix(in srgb,var(--tm-nacht) 35%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--tm-auf-nacht) 50%,transparent),0 0 0 1px color-mix(in srgb,var(--tinte) 28%,transparent)}
+.teamapp .device{position:relative;box-sizing:border-box;width:412px;height:min(852px,calc(100vh - 150px));height:min(852px,calc(100dvh - 150px));min-height:560px;max-width:100%;padding:11px;border-radius:62px;flex:none;background:color-mix(in srgb,var(--grund) 55%,var(--st-info-fl));box-shadow:0 50px 90px -30px color-mix(in srgb,var(--tm-nacht) 55%,transparent),0 18px 36px -18px color-mix(in srgb,var(--tm-nacht) 35%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--tm-auf-nacht) 50%,transparent),0 0 0 1px color-mix(in srgb,var(--tinte) 28%,transparent)}
 .teamapp .device::before{content:'';position:absolute;inset:3px;border-radius:59px;background:color-mix(in srgb,var(--tinte) 75%,var(--auf-akzent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tm-auf-nacht) 6%,transparent)}
 .teamapp .device::after{content:'';position:absolute;inset:11px;border-radius:51px;z-index:30;pointer-events:none;background:color-mix(in srgb,var(--tm-auf-nacht) 7%,transparent)}
 .teamapp .device .hw{position:absolute;width:var(--sp-1);border-radius:2px;background:color-mix(in srgb,var(--tinte) 75%,var(--st-ok-fl));z-index:0}
@@ -1180,11 +1180,11 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .rail .rb.me[aria-current="true"] .av{box-shadow:0 0 0 2px var(--flaeche),0 0 0 3px color-mix(in srgb,var(--akzent) 55%,var(--st-warn))}
 .teamapp.embed{background:var(--flaeche);overflow:hidden}
 .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .host, .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed #app, .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .phcap, .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .hw, .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .ph-sb, .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .phoneWrap>:not(.device){display:none}
-.teamapp .embed .shell{height:100vh}
+.teamapp .embed .shell{height:100vh;height:100dvh}
 .teamapp .embed .phoneWrap{position:fixed;inset:0;background:var(--flaeche);display:block}
 .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .phoneWrap{padding:0}
 .teamapp .embed .device{max-width:none}
-.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .device{width:100%;height:100vh;min-height:0;padding:0;border-radius:0;box-shadow:none;background:none}
+.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .device{width:100%;height:100vh;height:100dvh;min-height:0;padding:0;border-radius:0;box-shadow:none;background:none}
 .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .device::before, .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .device::after{display:none}
 .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .embed .device .phone{border-radius:0;border:0;box-shadow:none;width:100%;height:100%;min-height:0}
 .teamapp .embed .ph-nav.top{border:0;background:transparent;padding:0 14px var(--sp-2);gap:6px;justify-content:flex-start;flex:none}

@@ -30,7 +30,7 @@ import { arbzgRegelungAn } from "./arbzgRegelung.js";   // HOTFIX 13.11 : Arbeit
 import { auditKennzahlen } from "../../lib/audit/kennzahlen.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { namensSchluessel } from "../../lib/format.js";
-import { HERKUNFT_STAND } from "../../lib/smart/herkunft.js";
+import { HERKUNFT_STAND } from "../../lib/smart/herkunft.js"; import { berlinTag } from "../../lib/dates.js";
 
 /** Les natures de fait qui préviennent. */
 export const VORWARN_ART = Object.freeze({
@@ -148,7 +148,7 @@ export function vorwarnungen({ drole = null, week = null, kennzahlenQuellen = nu
     const rs = kennzahlen.messungen.find((m) => m.schluessel === "rueckstaende");
     const n = rs && !rs.nichtGemessen ? Number(rs.anzahl) || 0 : 0;
     if (rs && !rs.nichtGemessen && n > 0 && zielFuer(VORWARN_ART.RUECKSTAND, drole)) {
-      saetze.push(satz(VORWARN_ART.RUECKSTAND, "rueckstaende", { ...opts, anzahl: n, filter: [{ feld: "stichtag", wert: zeit.slice(0, 10) }] }));
+      saetze.push(satz(VORWARN_ART.RUECKSTAND, "rueckstaende", { ...opts, anzahl: n, filter: [{ feld: "stichtag", wert: berlinTag(c3oxUtc(zeit)) }] }));   // M3 c3ox (29.11) : le JOUR DE BERLIN, le même Stichtag que kennzahlen.js l.159 (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
     }
   }
 
@@ -167,3 +167,6 @@ export function vorwarnungen({ drole = null, week = null, kennzahlenQuellen = nu
   }
   return { saetze, kennzahlen };
 }
+
+// M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
+function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; }

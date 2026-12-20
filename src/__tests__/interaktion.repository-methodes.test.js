@@ -18,7 +18,7 @@
 //  appelée existe bien sur le repository correspondant. Une méthode renommée
 //  ou mal orthographiée devient une erreur de test, pas une liste vide.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
@@ -68,6 +68,7 @@ function methodenAusQuelle(src, nomRepo) {
   // g8 methodenVonObjekt, corrigé par kopfRest). Seul le premier membre après `= {` est lu, sync ou async.
   for (const m of def.s.matchAll(/=\s*\{\s*(?:async\s+)?(\w+)\s*\([^()]*\)\s*\{/g))
     if (!["if", "for", "while", "switch", "catch", "function", "return"].includes(m[1])) noms.add(m[1]);
+  for (const m of def.s.matchAll(/\}\s*,\s*(?:\/\*(?:(?!\*\/)[\s\S])*\*\/\s*)?async\s+(\w+)\s*\(/g)) noms.add(m[1]);   // M9 (01.12) : la méthode async qui suit `},` (et sa doc /** … */) sur la MÊME ligne — af0bb2a3a2 pose `}, /** L3 v2 (C12) … */ async bezahltSetzen({…})` dans ln/rechnungRepository.js l.408 ; fantôme à tort (hier : seule la passe ancrée en début de ligne)
   for (const m of def.s.matchAll(/^\s*(\w+)\s*:\s*async\s*\(/gm)) noms.add(m[1]);
   for (const m of def.s.matchAll(/^\s*(\w+)\s*:\s*\(/gm)) noms.add(m[1]);
   // PROPRIÉTÉS ABRÉGÉES. Un repository peut exposer une fonction importée

@@ -231,6 +231,9 @@ export function ketteDefinition(d) {
     label: txt(d.label) || code,
     schritte: Object.freeze(schritte),
     kern: kerne[0].code,
+    // G2 (Tagesbericht, clé tagesbericht:ablauf) : une chaîne SÉQUENTIELLE le déclare (`folge: true`). Absent
+    // de toute autre définition — ni clé, ni valeur : les chaînes d'hier restent les mêmes objets.
+    ...(d.folge === true ? { folge: true } : null),
   });
 }
 
@@ -312,7 +315,7 @@ export function freigabe({ von = null, rolle = null, am = null, rang = 0, sammel
  *
  * → { freigegeben: [codes], eigenesJa: [codes], ohneRecht: [codes] }
  */
-export function sammelFreigabe(def, { darfBereich = null, sammelErlaubt = SAMMEL_JA_ERLAUBT } = {}) {
+export function sammelFreigabe(def, { darfBereich = null, sammelErlaubt = SAMMEL_JA_ERLAUBT, hand = null } = {}) {   // Z1 fix 4 : `hand` (zwilling:alle_sinne_1213, eineHand.js) ; null = hier
   const freigegeben = [], eigenesJa = [], ohneRecht = [];
   for (const s of liste(def && def.schritte)) {
     const darf = typeof darfBereich === "function" ? !!darfBereich(s.bereich) : false;
@@ -322,7 +325,7 @@ export function sammelFreigabe(def, { darfBereich = null, sammelErlaubt = SAMMEL
     // même quand le oui collectif sera ouvert : « les autorisations des autres
     // responsables restent nécessaires » (§10, dernière phrase).
     if (s.zugewiesen) { eigenesJa.push(s.code); continue; }
-    (sammelErlaubt ? freigegeben : eigenesJa).push(s.code);
+    (sammelErlaubt || handDeckt(hand, def, s) ? freigegeben : eigenesJa).push(s.code);   // Z1 fix 4 : la ligne du catalogue au niveau 3+ couvre l'étape (une seule main)
   }
   return { freigegeben, eigenesJa, ohneRecht };
 }
@@ -431,7 +434,7 @@ export function ketteZaehler(kette) {
  * → { ok: true } | { refus: { code, text, … } }
  */
 export function schrittAusfuehrbar(def, kette, code, {
-  vorbedingungen = null, frischeBasis = null, darfBereich = null,
+  vorbedingungen = null, frischeBasis = null, darfBereich = null, vorgaenger = null,
 } = {}) {
   const d = schrittVon(def, code);
   if (!d) return schrittRefus("unbekannt");
@@ -453,6 +456,13 @@ export function schrittAusfuehrbar(def, kette, code, {
     if (ab.ungelesen) return schrittRefus("basis_veraendert", { ungelesen: true, geaendert: [] });
     if (!ab.gleich) return schrittRefus("basis_veraendert", { ungelesen: false, geaendert: ab.geaendert });
   }
+  // ③bis G2 (Tagesbericht, clé tagesbericht:ablauf) — LE REFUS `vorgaenger_offen`, ENFIN EMPLOYÉ, et
+  // SEULEMENT pour une chaîne qui se déclare séquentielle (`def.folge`, posé par la seule chaîne
+  // `funktion_folge`, qui n'existe que sous la clé) : l'étape n ne part pas tant que l'étape n − 1 n'est pas
+  // FAITE. `vorgaenger` vient de l'appelant (relu sur la tâche) ; `null` = non lu = bloqué (piège ③).
+  // Toute autre chaîne ne passe jamais ici : son verdict est celui d'hier, au bit près.
+  if (def && def.folge === true && d.nr > 1 && vorgaenger !== true)
+    return schrittRefus("vorgaenger_offen", { vorgaenger: d.nr - 1, ungelesen: vorgaenger !== false });
   // ④ LES PRÉCONDITIONS, RELUES. `null` = non lu = bloqué, avec son nom.
   const offen = [], ungelesen = [];
   for (const v of d.vorbedingungen) {
@@ -519,8 +529,8 @@ export function schrittWiederholbar(def, kette, code) {
  *     sammel: { freigegeben, eigenesJa, ohneRecht, erlaubt },
  *     unumkehrbar: [codes], ohneRecht: [codes], label }
  */
-export function kettenVorschau(def, { darfBereich = null, sammelErlaubt = SAMMEL_JA_ERLAUBT } = {}) {
-  const sammel = sammelFreigabe(def, { darfBereich, sammelErlaubt });
+export function kettenVorschau(def, { darfBereich = null, sammelErlaubt = SAMMEL_JA_ERLAUBT, hand = null } = {}) {   // Z1 fix 4 : `hand` (null = hier)
+  const sammel = sammelFreigabe(def, { darfBereich, sammelErlaubt, hand });
   const frei = new Set(sammel.freigegeben);
   const schritte = liste(def && def.schritte).map((s) => ({
     nr: s.nr, code: s.code, label: s.label, wirkung: s.wirkung,
@@ -529,7 +539,7 @@ export function kettenVorschau(def, { darfBereich = null, sammelErlaubt = SAMMEL
     umkehrbar: s.umkehrbar, grundOhneUmkehr: s.grundOhneUmkehr,
     traeger: s.traeger, mitTraeger: [...(s.mitTraeger || [])], zugewiesen: s.zugewiesen, kern: s.kern,
     vorbedingungen: [...s.vorbedingungen],
-    braucht_eigenes_ja: !frei.has(s.code),
+    braucht_eigenes_ja: !frei.has(s.code), ...handVermerk(hand, def, s, frei.has(s.code)),   // Z1 fix 4 : AUS → {} (l'aperçu d'hier)
   }));
   return {
     kette: def && def.code, label: def && def.label,
@@ -580,3 +590,6 @@ export function dossierAbschluss(def, kette, { beobachtet = null } = {}) {
   }
   return { fertig: !offen.length && !ungelesen.length, offen, ungelesen };
 }
+
+// Z1 · fix 4 (13.12.2026) — « une seule main » : import EN FIN de fichier (hissé), aucune ligne au-dessus ne bouge.
+import { handDeckt, handVermerk } from "./eineHand.js";

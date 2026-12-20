@@ -5,7 +5,7 @@
 //  quand, qui, ancien → nouveau, motif. Écritures sérialisées.
 // ============================================================
 import { sGet, sSet, seriellesRepository, aufSchreiben } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";   // LOT 57 : le pont (clé vernetzung:pont_1218, AUS : rien)
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -33,8 +33,9 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe } from "./logic.js";   // UK-05 : planSollImMonat
-import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt, bettGlockeTraeger } from "./bettGlocke.js";
-import { schalterAn } from "../../data/backendFlag.js"; import { meldenOhneHausPruefen } from "./meldenNurMitHaus.js";   // UK-11 : unterkunft:austritt_monat_zu
+import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt, bettGlockeTraeger } from "./bettGlocke.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
+import { zahlungKlaerungMelden } from "./zahlungKlaerung.js";   // F4 (vague 3, C17) : Klärung → décideur (AUS)
+import { schalterAn } from "../../data/backendFlag.js"; import { meldenOhneHausPruefen } from "./meldenNurMitHaus.js"; import { belegungZwilling, zahlungZwilling } from "./zweiKlicks.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
 // une seule valeur, une seule autorité (voir _entscheidungRegeln.lesen).
@@ -50,7 +51,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
 import { abschlussRepository } from "../abschluss/repository.js"; import { planKontext, monateSperrePruefenMit, zahlungenPlanenMehrereMit } from "./planSammel.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm, anlegenMonate, sperrRat, ZEITRAUM_RAT, kostenPatchMonate, loeschenMonate } from "./monatsTore.js";
 
-export const UNTERKUNFT_KEY = "state:unterkunft";
+export const UNTERKUNFT_KEY = "state:unterkunft";   /* n°606 d3-05 → */ import { schalterAn as schalterAnKarte } from "../../lib/schalterKarte.js"; function ukLeereEingabeAn() { try { return schalterAnKarte("unterkunft:leere_eingabe_1123") === true; } catch { return false; } }   /* n°606 d3-04 → */ import { schalterAn as schalterAnKarteTag } from "../../lib/schalterKarte.js"; function ukTagHausFehltAn() { try { return schalterAnKarteTag("unterkunft:tag_haus_fehlt_1123") === true; } catch { return false; } }   // clé unterkunft:leere_eingabe_1123 : AN = à vide, le refus écrit (« Beginn (von) ist Pflicht. », « Monat ist Pflicht. ») ; AUS = le TypeError d'avant
 export const UNTERKUNFT_QK = ["unterkunft"];
 
 /** 03.09.2026, agents (R13) — la borne de debut d'une Belegung, lue comme
@@ -179,10 +180,10 @@ const _roh = {
     return u;
   },
 
-  async aendern(id, patch, akteur) {
+  async aendern(id, patch, akteur, gzOpt = null) {
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
-    if (!u) throw new Error("Unterkunft nicht gefunden.");
+    if (!u) throw new Error("Unterkunft nicht gefunden."); if (gzOpt && gzOpt.basis && gleichzeitigAn()) { const behalten = new Set(gzOpt.behalten || []); const gz = gleichzeitigeFelder({ felder: Object.keys(patch || {}).filter((k) => !behalten.has(k)), vorher: gzOpt.basis, meins: patch, aktuell: u }); if (gz.length) throw gleichzeitigFehler(gz, u); }   /* fix:fuhrpark_gleichzeitig_1218 (AUS = rien lu) : la même maison changée dans deux onglets → rien ne s'écrit, l'écran demande */
     const neu = { ...u, ...patch, id: u.id, belegungen: u.belegungen, zahlungen: u.zahlungen || [] };
     const fehler = unterkunftFehler(("vertragsBeginn" in (patch || {}) || "vertragsEnde" in (patch || {})) ? neu : { ...neu, vertragsEnde: "" }); if (!fehler) { let bekannt; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of kostenPatchMonate({ alt: u, neu, vertraege: await _vertraege.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft ändern"); } // TRAIN 5 · porte ⑭ : un mois clos qui RELIRAIT la fiche (repli kostenMonat de monatsKostenAm, aucun contrat ne couvre) est demandé — calcul : monatsTore.js ; la forme d'abord, pour que chaque refus nomme sa faute ; un magasin illisible vaut ouvert
     if (fehler) throw new Error(fehler);
@@ -339,7 +340,7 @@ const _roh = {
   },
 
   /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
-  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null, grund = "" }, akteur) {   // RETEST 3.5 B1 : `grund` = la confirmation « trotzdem zuordnen », portée au Verlauf
+  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null, grund = "" } = (ukLeereEingabeAn() ? {} : undefined), akteur) {   // RETEST 3.5 B1 : `grund` = la confirmation « trotzdem zuordnen », portée au Verlauf
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
     // ============================================================
     //  BUGS-947 · S199-6 — UNE FIN AVANT SON DÉBUT N'EST PAS UN SÉJOUR.
@@ -385,7 +386,7 @@ const _roh = {
     //  re-sonne : la cloche du premier geste est deja partie.
     // ============================================================
     const ruf = clean(clientRequestId) || null;
-    const schon = ruf && (u.belegungen || []).find((x) => x && x.clientRequestId === ruf);
+    const schon = ruf ? (u.belegungen || []).find((x) => x && x.clientRequestId === ruf) : belegungZwilling(u, { maId, name, von, bis, bett });   // n°606 d3-20 : SANS clef seulement, la même occupation est rendue ; une clef neuve est un geste neuf (revue M3 ; AUS unterkunft:zwei_klicks_ein_eintrag_1123)
     if (schon) {
       const kSchon = bettKonflikte(u, schon, { ausser: schon.id });
       const hSchon = hausKonflikte(alt, schon, { ausserHaus: id, ausser: schon.id });
@@ -597,7 +598,7 @@ const _roh = {
     if (!datum) throw new Error("Datum ist Pflicht.");
     const wer = (b) => (maId && b.maId === maId) || (name && gleicherName(b.name, name));
     const alt = await _roh.liste(); for (const m of tagSetzenMonate({ liste: alt, maId, name, datum, unterkunftId })) await monatSperrePruefen(m, "Tag im Plan setzen"); // SIM5 O6 : la colonne deplace des NUITS — le meme verrou que belegen (l.460), bornes changees comme chez belegungPatchen
-    const aktionen = [];
+    if (unterkunftId && ukTagHausFehltAn() && !alt.some((u) => u && u.id === unterkunftId)) throw new Error("Unterkunft nicht gefunden."); const aktionen = [];   // n°606 d3-04 : clé unterkunft:tag_haus_fehlt_1123 — une maison introuvable est refusée, pas tue (AUS : `[]` en silence, comme avant)
     // n°359 (Wortlaut 168) : ce geste est la SEULE autre porte qui fasse
     // disparaître une occupation — on note lesquelles partent entières
     // (leur cloche « ohne Konto » part avec) et lesquelles NAISSENT sans
@@ -662,7 +663,7 @@ const _roh = {
   },
 
   // ---------- Le suivi des paiements (Wortlaut 45) ----------
-  async zahlungErfassen(id, { monat, betrag, bezahltAm = "", notiz = "", clientRequestId = null }, akteur) {
+  async zahlungErfassen(id, { monat, betrag, bezahltAm = "", notiz = "", clientRequestId = null } = (ukLeereEingabeAn() ? {} : undefined), akteur) {
     if (!monat) throw new Error("Monat ist Pflicht.");
     if (!(+betrag > 0)) throw new Error("Betrag muss positiv sein.");
     const alt = await _roh.liste();
@@ -694,7 +695,7 @@ const _roh = {
     //  fait » d'un geste que la maison n'autorise plus.
     // ============================================================
     const ruf = clean(clientRequestId) || null;
-    const schon = ruf && (u.zahlungen || []).find((x) => x && x.clientRequestId === ruf);
+    const schon = ruf ? (u.zahlungen || []).find((x) => x && x.clientRequestId === ruf) : zahlungZwilling(u, { monat, betrag, bezahltAm: bezahltAm || heuteIso(), notiz });   // n°606 d3-20 : SANS clef seulement, le même paiement est rendu ; deux locataires, deux clefs = deux loyers (revue M3 ; AUS unterkunft:zwei_klicks_ein_eintrag_1123)
     if (schon) return schon;
     const z = { id: rid(), clientRequestId: ruf, monat, betrag: +betrag,
       bezahltAm: bezahltAm || heuteIso(), notiz, akteur: akteur || "Verwaltung" };
@@ -929,13 +930,13 @@ const _roh = {
     if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length, ...(gesperrt.length ? { gesperrt: gesperrt.length } : {}) }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture
     if (!offen.length) { await ukAustrittGesperrtMelden(maId, gesperrt); return { belegungen: 0, haeuser: 0, gesperrt: gesperrt.length }; }   // UK-11 : tout est gardé — aucune écriture, mais la cloche part
     const betroffeneHaeuser = new Set(offen.map((x) => x.u.id));
-    await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
+    const neuL = alt.map((u) => (betroffeneHaeuser.has(u.id)   // M3 audit UK 28.11 : la liste écrite est gardée — le retrait des avis de doublon la relit (l.954)
       ? { ...u, belegungen: (u.belegungen || []).filter((b) => !(b && offen.some((o) => o.b === b) && kuenftig(b))).map((b) => ((b && offen.some((o) => o.b === b))
         ? { ...b, bis: bisFuer(b), beendetGrund: "Mitarbeiter entfernt",
             beendetVon: (typeof akteur === "string" ? akteur : (akteur && akteur.name) || null),
             beendetAm: new Date().toISOString() }
         : b)) }
-      : u)) });
+      : u)); await sSet(UNTERKUNFT_KEY, { unterkuenfte: neuL });
     for (const { u, b } of offen)
       await logEreignis({ domaene: "unterkunft", aktion: "belegung_beendet", akteur,
         ref: u.id, grund: "Mitarbeiter entfernt",
@@ -951,7 +952,7 @@ const _roh = {
         + (kuenftig(b) ? ` künftiger Aufenthalt ${datumDe(tagVon(b))}→${b.bis ? datumDe(b.bis) : "offen"} gestrichen` : ` frei ab ${datumDe(bisFuer(b))}`)).join(" · ")
         + ` — ${offen[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
       ziel: { view: "unterkunft" } });
-    await ukAustrittGesperrtMelden(maId, gesperrt);   // UK-11 : et la cloche des lits gardés, à côté
+    await ukAustrittGesperrtMelden(maId, gesperrt); for (const { u, b } of offen) { const uNeu = neuL.find((x) => x && x.id === u.id) || null; await raeumeHausDoppelt(neuL, u.id, b.id, hausKonflikte(alt, b, { ausserHaus: u.id, ausser: b.id })); imHintergrund(() => raeumeBettDoppelt(u, uNeu, b.id), "[unterkunft] Bett-doppelt zurückziehen"); }   // UK-11 : et la cloche des lits gardés, à côté · M3 audit UK 28.11 (après les cloches du départ, même file) : l'Austritt borne ou retire le séjour comme `freigeben` — l'avis « Bett doppelt » / « zweimal Miete » meurt avec son conflit (n°315), des deux côtés
     return { belegungen: offen.length, haeuser: betroffeneHaeuser.size, ...(gesperrt.length ? { gesperrt: gesperrt.length } : {}) };   // UK-11 : `gesperrt` n'apparaît QUE s'il y en a — les épingles d'avant (K14, porte ⑯) lisent la même forme
   },
 };
@@ -1026,7 +1027,7 @@ async function meldeAlle(liste) { try { imHintergrund(() => unterwegsMerken((lis
 async function melde(n, ausser = null) {
   try { imHintergrund(async () => { if (ausser && await ausser()) return; await unterwegsMerken(n && n.id, notificationsRepository.sende(n)); }, "[unterkunft] notification"); }   // NUIT 21.11 (n°158) · règle du train n°1 : la cloche part en tâche de fond (file ordonnée, voir imHintergrund) — une cloche muette figeait le geste ET la file du magasin ; `ausser` : la lecture « déjà là ? » (UK-10) se fait à la place de la cloche dans la file, derrière celles qui la précèdent
   catch (e) { console.warn("[unterkunft] notification", e); }
-} /* NUIT 21.11 (n°158, n°212) — LA FILE DES CLOCHES DU MODULE vit dans glockenReihe.js : UNE file pour repository.js, aufenthaltEntfernen.js, elPrime.js et kautionSchluessel.js (deux files perdraient l'ordre entre elles). */ import { imHintergrund, unterwegsMerken, nachUnterwegs } from "./glockenReihe.js"; export { UK_GLOCKE_FRIST_MS, _ukGlockenRuhe } from "./glockenReihe.js";
+} function ukZieheZurueck(ids) { if (!glockeErledigtRaeumtAn()) return; for (const id of ids) { try { imHintergrund(() => nachUnterwegs(id, () => notificationsRepository.zurueckziehen(id)), "[unterkunft] zurückziehen"); } catch (e) { console.warn("[unterkunft] zurückziehen", e); } } }   /* n°1061-a · même file que l'émission, après elle (nachUnterwegs) ; AUS : rien */ /* NUIT 21.11 (n°158, n°212) — LA FILE DES CLOCHES DU MODULE vit dans glockenReihe.js : UNE file pour repository.js, aufenthaltEntfernen.js, elPrime.js et kautionSchluessel.js (deux files perdraient l'ordre entre elles). */ import { imHintergrund, unterwegsMerken, nachUnterwegs } from "./glockenReihe.js"; export { UK_GLOCKE_FRIST_MS, _ukGlockenRuhe } from "./glockenReihe.js";
 /** AUDIT-KOSTEN K10/K10b — la cloche de l'homme (même id que `belegen` : remplacée, jamais doublée). */
 async function meldeBelegungMa(u, b, titel) {
   await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId, typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
@@ -1332,7 +1333,7 @@ const _zuordnungen = {
     invalidiere();
     await pruefeKapazitaet(z.unterkunftId, neu);
     for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
-      await melde({ an: "dispo:" + drole, typ: "unterkunft_zuordnung_geaendert", prioritaet: "info",
+      await melde({ ...glockeIdWennAn(`uk-zuordnung-angelegt:${drole}:${z.id}`), an: "dispo:" + drole, typ: "unterkunft_zuordnung_geaendert", prioritaet: "info",   // n°1061-a : sous AN, un id (Zuordnung + destinataire), retiré quand elle se termine
         titel: `Unterkunft zugeordnet: ${z.baustelle}`,
         text: `${z.geplant} Mitarbeiter geplant, ${String(z.von || "").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1")} → ${z.bis ? String(z.bis).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1") : "offen"}.`,   // P027-2
         ziel: { view: "unterkunft" } });
@@ -1425,7 +1426,7 @@ const _zuordnungen = {
     //  écraserait le premier et un seul profil recevrait quoi que ce soit
     //  (la leçon de `uk-kap:`, n°60).
     // ------------------------------------------------------------
-    for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
+    ukZieheZurueck(UNTERKUNFT_ZUORDNUNG_EMPFAENGER.flatMap((drole) => [`uk-zuordnung-angelegt:${drole}:${nz.id}`, `uk-zuordnung-offen:${drole}:${nz.id}`])); /* n°1061-a · glocke:erledigt_raeumt_1123 : beendet → « zugeordnet » et « wieder offen » s'éteignent */ for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
       await melde({ id: `uk-zuordnung-beendet:${drole}:${nz.id}`, an: "dispo:" + drole,
         typ: "unterkunft_zuordnung_beendet", prioritaet: "wichtig",
         titel: `Unterkunft-Zuordnung beendet: ${nz.baustelle}`,
@@ -1486,7 +1487,7 @@ const _zuordnungen = {
     // et c'est le seul chemin qui le crée sans passer par `anlegen`/`aendern`.
     await pruefeKapazitaet(nz.unterkunftId, neu);
     for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
-      await melde({ an: "dispo:" + drole, typ: "unterkunft_zuordnung_wieder_geoeffnet",
+      await melde({ ...glockeIdWennAn(`uk-zuordnung-offen:${drole}:${nz.id}`), an: "dispo:" + drole, typ: "unterkunft_zuordnung_wieder_geoeffnet",   // n°1061-a : idem
         prioritaet: "wichtig", titel: `Unterkunft-Zuordnung wieder offen: ${nz.baustelle}`,
         text: `${datumDe(nz.von)} → ${nz.bis ? datumDe(nz.bis) : "offen"} — ${clean(grund)}.`,
         ziel: { view: "unterkunft" } });
@@ -1609,7 +1610,7 @@ const _vertraege = {
     // contrat, jamais l'UUID) — le fait est démenti auprès des mêmes gens.
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
     for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
-      await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_wieder_geoeffnet",
+      await melde({ ...glockeIdWennAn(`uk-vertrag-offen:${drole}:${v.id}`), an: "dispo:" + drole, typ: "unterkunft_vertrag_wieder_geoeffnet",   // n°1061-a : sous AN, un id, retiré quand le Vertrag finit
         prioritaet: "wichtig", titel: "Unterkunft-Vertrag wieder geöffnet",
         text: `${vertragBezeichnung(v, haus)}: wieder aktiv — ${clean(grund)}.`,
         ziel: { view: "unterkunft" } });
@@ -1670,7 +1671,7 @@ const _vertraege = {
     // n°328, même famille : l'avis nommait le seul `partner`, et retombait sur
     // l'UUID quand il est vide — alors que la maison, elle, est toujours là.
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
-    for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+    ukZieheZurueck(UNTERKUNFT_VERTRAG_EMPFAENGER.map((drole) => `uk-vertrag-offen:${drole}:${v.id}`)); /* n°1061-a : beendet → « wieder geöffnet » s'éteint */ for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_beendet", prioritaet: "info",
         titel: "Unterkunft-Vertrag beendet",
         text: `${vertragBezeichnung(v, haus)}: beendet zum ${datumDe(ende)}.`, ziel: { view: "unterkunft" } });
@@ -1696,7 +1697,7 @@ const _vertraege = {
       grund: clean(grund), ref: id, vorher: `${v.status || "Aktiv"} · ab ${v.von}`, nachher: VERTRAG_STORNIERT });
     await _zahlungenNeu.planAbgleichen(nv, akteur); invalidiere();   // MOD-1111 : ses échéances ouvertes partent avec lui, comme à `beenden`
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
-    for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+    ukZieheZurueck(UNTERKUNFT_VERTRAG_EMPFAENGER.map((drole) => `uk-vertrag-offen:${drole}:${v.id}`)); /* n°1061-a : storniert → idem */ for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_storniert", prioritaet: "info",
         titel: "Unterkunft-Vertrag storniert",
         text: `${vertragBezeichnung(v, haus)}: vor Beginn (${datumDe(v.von)}) storniert — ${clean(grund)}.`,
@@ -1881,6 +1882,8 @@ const _zahlungenNeu = {
     await logEreignis({ domaene: "unterkunft", aktion: an ? "zahlung_in_klaerung" : "zahlung_klaerung_aufgehoben",
       akteur, grund: grund || null, ref: id, details: { monat: z.monat } });
     invalidiere();
+    await zahlungKlaerungMelden({ an, zahlung: nz, grund, hausLesen: async () => (await _roh.liste()).find((u) => u && u.id === nz.unterkunftId) || null,   // F4 (vague 3, C17) : la Klärung sonne chez le décideur, « geklärt » la retire — unterkunft:zahlung_klaerung_1130 (AUS), zahlungKlaerung.js
+      senden: (n) => melde(n), zurueckziehen: async (gid) => imHintergrund(() => nachUnterwegs(gid, () => notificationsRepository.zurueckziehen(gid)), "[unterkunft] zurückziehen") });
     return nz;
   },
 
@@ -2586,7 +2589,7 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
     await melde({ ...(p ? { id: ukProblemGlockenId(p.id, drole) } : {}), an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
       titel, text: clean(text), ziel: { view: "unterkunft" } }, schonDa);
   }
-  if (p) queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK }); return p || true;
+  if (p) queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK }); pontEnde("unterkunft.ablauf.problemMa", p && p.id, p); return p || true;
 }
 
 // ------------------------------------------------------------
@@ -2640,7 +2643,7 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
 //  les profils du domaine Unterkunft lisent et ferment tout).
 // ------------------------------------------------------------
 export { UK_PROBLEM_KEY, UK_PROBLEM_SCHALTER, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe, ukMeineMeldungen } from "./problemFall.js";
-import { UK_PROBLEM_KEY, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe } from "./problemFall.js";
+import { gleichzeitigAn, gleichzeitigeFelder, gleichzeitigFehler } from "../fuhrpark/gleichzeitig.js"; import { UK_PROBLEM_KEY, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe } from "./problemFall.js";
 async function ukMaIdVonName(name) {
   try { const sd = await sGet("app:stammdaten", {}); const m = ((sd && sd.mitarbeiter) || []).find((x) => gleicherName(x.name, name));
     return m && m.id != null ? String(m.id) : null; } catch { return null; }

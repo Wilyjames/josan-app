@@ -20,15 +20,15 @@ export default function TrackerMengeGenehmigt({ n, value, onChange }) {
     <div className="kf-item" data-tracker="menge-genehmigt">
       <b className="kf-item-t">{tt("Menge genehmigt")}</b>
       <div className="tbl-wrap">
-        <table className="tbl"><thead><tr>
+        <table className="tbl tbl-mg"><thead><tr>
           <th>{tt("Position")}</th><th>{tt("Kurztext")}</th><th>{tt("Menge beantragt")}</th><th>{tt("Menge genehmigt")}</th>
         </tr></thead><tbody>
           {(n.positionen || []).map((p) => {
             const nr = String(p.nr || "").trim();
             return (
               <tr key={nr} data-position={nr}>
-                <td>{nr}</td><td>{p.kurztext || "?"}</td><td>{p.menge}</td>
-                <td><input className="inp" inputMode="decimal" value={mengen[nr]} onChange={(e) => onChange && onChange({ ...mengen, [nr]: e.target.value })} /></td>
+                <td data-lbl={tt("Position")}>{nr}</td><td data-lbl={tt("Kurztext")}>{p.kurztext || "?"}</td><td data-lbl={tt("Menge beantragt")}>{p.menge}</td>
+                <td data-lbl={tt("Menge genehmigt")}><input className="inp" inputMode="decimal" aria-label={tt("Menge genehmigt") + " " + nr} value={mengen[nr]} onChange={(e) => onChange && onChange({ ...mengen, [nr]: e.target.value })} /></td>
               </tr>);
           })}
         </tbody></table>

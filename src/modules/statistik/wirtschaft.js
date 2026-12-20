@@ -15,8 +15,9 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { 
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
-import { isoWeek } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
+import { isoWeek, isoDay, tagStart } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
 import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
+import { VERLAUF_EHRLICH_SCHALTER, WIRTSCHAFT_MINDEST_TAGE, wirtschaftVerlaufText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213, lue par le lecteur de la carte (AUS : la ligne d'hier)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -416,12 +417,15 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
     const qualitaet = datenQualitaet({ fehlend: hol(fehlendBy, k, z.baustelle) || [] });
     // La Prognose ne compte comme signal que si elle a une vraie base
     // (temps restant connu ou Erlöse/Restkosten ouverts renseignés).
-    const prognoseAktiv = !!zeit || erloesOffen > 0 || restKosten > 0;
+    // Z1 V394 (13.12, clé zwilling:verlauf_ehrlich_1213) : un rythme couru sur moins de WIRTSCHAFT_MINDEST_TAGE jours n'est pas
+    // projeté — ni chiffre, ni signal rouge/orange tiré de lui ; la ligne porte `prognoseVerlauf` (la base réelle). AUS : hier.
+    const zuKurz = !!zeit && (+zeit.tageRest || 0) > 0 && (+zeit.tageGelaufen || 0) < WIRTSCHAFT_MINDEST_TAGE && wirtSchalterAn(VERLAUF_EHRLICH_SCHALTER);
+    const prognoseAktiv = !zuKurz && (!!zeit || erloesOffen > 0 || restKosten > 0);
     const status = baustellenStatus({ marge: z.marge,
       prognoseMarge: prognoseAktiv ? prognose.marge : null,
       datenQualitaet: qualitaet.prozent, regeln: R, lohnVorlaeufig: (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0) }); const lohnVorlaeufig = (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0);   // ba-07 F7
     const offen = offeneJeBaustelle.get(k) || { anzahl: 0, potenzial: 0 };
-    return { ...z, status, prognose: prognoseAktiv ? prognose : null,
+    return { ...z, status, prognose: prognoseAktiv ? prognose : null, ...(zuKurz ? { prognoseVerlauf: { tage: +zeit.tageGelaufen || 0, mindest: WIRTSCHAFT_MINDEST_TAGE, text: wirtschaftVerlaufText(+zeit.tageGelaufen || 0) } } : {}),
       erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl, lohnVorlaeufig };   // ba-07 F7 : la ligne porte le compte, l'alarme le lit
   });
   const rang = { rot: 0, orange: 1, unvollstaendig: 2, gruen: 3 };
@@ -1405,7 +1409,7 @@ export function erloesBewegungen(geld, forderungen = [], baustelle = "") {
   const out = [];
   for (const r of serienRechnungen(geld, forderungen)) {
     const q = rechnungsAnteil(r, baustelle);
-    const datum = String(r.datum || r.von || "").slice(0, 10);
+    const roh = r.datum || r.von || "", t = roh ? tagStart(roh) : null, datum = t ? isoDay(t) : "";   // M10-B2 (04.12) : le jour LOCAL d'un horodatage d'import (« 01.12.2026 » rangé « 2026-11-30T23:00Z »), pas ses 10 caractères
     if (!(q > 0) || !datum) continue;
     const fakturiert = R2((+r.netto || 0) * q);
     if (fakturiert > 0)

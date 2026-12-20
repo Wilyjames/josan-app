@@ -11,15 +11,15 @@
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
 import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js"; import { schalterAn } from "../../../data/backendFlag.js";   // P85 (T41)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, notationKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
+import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // P85 (T41)
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
 // 05.09.2026 — S65 : toute date de la maison passe par le champ de la maison.
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { useNotation } from "../hooks.js";
-import { notationRepository } from "../repository.js";
+import { notationRepository } from "../repository.js"; import { q2An } from "../../zwillingRegler/q2/schalter.js"; import NotationFakten from "../../zwillingRegler/q2/NotationFakten.jsx"; import NotationZwilling from "../../zwillingRegler/verhalten/NotationZwilling.jsx";   // Z1 Q2 6.V4 (AUS : rien) · ligne 202 : aussi sous zwilling:modul_verhalten_1213
 import {
   noteStufe100, NOTE_FARBE, notationFuerMa, offeneStellungnahmen,
   objektivAktionen, quelleLabel, schuldStand, offeneSchuldfragen,
@@ -340,7 +340,7 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort, nurLesen 
         title={antwort ? tt("Stellungnahme beantwortet") : tt("Antwort steht aus")}>
         {antwort ? "💬 " + tt("beantwortet") : "💬 " + tt("Antwort steht aus")}</span>
       {stand.delta != null && <span className="kf-chip rot">{stand.delta}</span>}
-      {stand.widerspruch && <span className="kf-chip orange" title={tt("Entscheidung und Note stimmen nicht überein")}>⚠</span>}
+      {stand.widerspruch && <Hinweis label={tt("Entscheidung und Note stimmen nicht überein")} className="kf-chip orange" title={tt("Entscheidung und Note stimmen nicht überein")}>⚠</Hinweis>}
       {stand.begruendung && <span className="fns">— {stand.begruendung}</span>}
       {stand.entschiedenVon && <span className="fns">({stand.entschiedenVon}, {tagLbl(stand.entschiedenAm)})</span>}
       <span className="grow" />
@@ -572,8 +572,8 @@ export function VorschlagZeile({ v, name, onEntscheiden, nurLesen = false }) {
           n'est décidé, la note de cet homme n'a pas bougé d'un point. */}
       <span className={"kf-chip " + (delta > 0 ? "gruen" : "rot")}>
         {delta > 0 ? "+" + delta : delta}</span>
-      <span className="kf-chip orange" title={tt("Check-in")}>
-        {minuten > 0 ? "+" + minuten + "′" : "0′"}</span>
+      {v.quelle && v.quelle !== "puenktlichkeit" ? <span className="fns">{v.notiz}</span> : <span className="kf-chip orange" title={tt("Check-in")}>
+        {minuten > 0 ? "+" + minuten + "′" : "0′"}</span>}{/* Z1 Q2 6.V4 : un fait proposé dit son fait, pas un check-in (ponctualité : la ligne d'hier) */}
       {v.baustelle && <span className="fns">{v.baustelle}</span>}
       <span className="fns">{tagLbl(v.am || v.createdAt)}</span>
       <span className="grow" />
@@ -655,7 +655,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   // 05.09.2026 — décision n°20 : ce que la machine a constaté et que personne
   // n'a encore tranché. La règle de tri vit dans `logic.js` (les plus récentes
   // d'abord) — l'écran ne s'en refait pas une seconde.
-  const offeneVs = useMemo(() => offeneVorschlaege(no.notenVorschlaege), [no.notenVorschlaege]);
+  const offeneVs = useMemo(() => offeneVorschlaege(no.notenVorschlaege), [no.notenVorschlaege]); useSinnMelden("notation", notationKonstate, no.laedt === false ? { vorschlaege: offeneVs, stellungnahmen: offen } : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien ne part ; seuls des nombres partent)
   // Le barème réglé par l'entreprise — toujours complété par le standard.
   const regeln = useMemo(() => notationRegelnMitStandard(no.regeln), [no.regeln]);
   const aktionen = useMemo(() => objektivAktionen(regeln), [regeln]);
@@ -878,7 +878,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           sont devenues des points de note et se reprennent là où les points se
           reprennent (`NotenPosten`, ↺ Zurücknehmen), jamais deux portes pour
           le même geste. ============================================================ */}
-      {offeneVs.length > 0 && (
+      {q2An() ? <NotationFakten notation={no} mitarbeiter={mitarbeiter} darf={darf} toast={toast} /> : <NotationZwilling notation={no} mitarbeiter={mitarbeiter} darf={darf} toast={toast} />}{offeneVs.length > 0 && (
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
             <span className="sec-t">{tt("Notenpunkt vorgeschlagen")} ({offeneVs.length})</span>

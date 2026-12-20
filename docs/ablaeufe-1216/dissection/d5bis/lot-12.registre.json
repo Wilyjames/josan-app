@@ -1,0 +1,689 @@
+{
+  "fichiers": {
+    "supabase/migrations/20261203001200_ln_mail.sql": {
+      "lignes": 799,
+      "tranches": [
+        [
+          1,
+          59,
+          "Kopf OF-2 LN-Mail; legt Sonderrecht sonder.ln_mail_senden im rechte_katalog an (Standard lnb/chefin/master) und saet es einmalig an ln_manager/geschaeftsfuehrung/administrator in role_permissions."
+        ],
+        [
+          60,
+          146,
+          "Schalter ln_mail_an() liest app_config read_from ln:mail_ms_1203='an'; ln_mail_leser() = hat_recht ln_mail_senden oder vollzugriff; Tabellen ln_mail_absender, ln_mail_einstellungen (Zeile '*' aktiv=true), Adresspruefung, Verlaufstabelle."
+        ],
+        [
+          147,
+          260,
+          "Tabellen ln_mail_versand (Idempotenz ueber inhalt_schluessel ausser art=erneut, Marke josan-ln-vN), versand_ln (Version eines LN nur einmal), eingang/eingang_datei, uhr; RLS: Lesen fuer ln_mail_leser, Einstellungen schreiben nur mit vollzugriff UND Schalter AN."
+        ],
+        [
+          261,
+          354,
+          "Trigger protokolliert jede Aenderung an Absender/Einstellungen in ln_mail_einstellungen_verlauf (vorher/nachher, jwt sub); ln_mail_lns liest state:dokumente aus app_state, LNW-Dokumente mit letzter Freigabe-Entscheidung der Version, nicht abgelehnt/archiviert, keine neuere Version = freigegeben (Goldene Regel), nur service_role."
+        ],
+        [
+          355,
+          444,
+          "ln_mail_versand_beginnen (service_role): Schalter AUS -> 55000, jedes LN muss per ln_mail_lns freigegeben mit gleicher datei_id sein sonst 22023, Wiederaufnahme eines fehler-Versands setzt laeuft/versuche+1, sonst Insert versand+versand_ln (23505 schon_gesendet); ln_mail_versand_ergebnis setzt gesendet/fehler."
+        ],
+        [
+          445,
+          523,
+          "ln_mail_freigabe_pruefen prueft unmittelbar vor Graph-Versand erneut die Freigabe, sonst status fehler nicht_mehr_freigegeben; ln_mail_haengende_aufraeumen setzt laeuft>15 Min auf fehler zeitueberschreitung; ids_setzen nach Lesen der Gesendeten Elemente; testmail_ergebnis setzt Absender-Teststatus. Alle nur service_role."
+        ],
+        [
+          524,
+          591,
+          "ln_mail_eingang_ablegen (service): legt gelesenen PDF-Ruecklauf mit vorgeschlagener Zuordnung (status vorschlag/zuordnen) ab, nie Schreiben in den LN; ln_mail_eingang_erledigen: menschliche Entscheidung bestaetigt/verworfen, Recht ln_mail_senden + Schalter AN, Profil lnb/chefin/master."
+        ],
+        [
+          592,
+          661,
+          "ln_mail_ticken: Schalter AUS -> 'aus'; Sperre 8 Min; ohne edge_url/pg_net/Vault-Schluessel nur letzter_grund; sonst net.http_post an Edge-Funktion ln-mail mit aktion faellig. Postfach-Cursor ln_mail_postfach_stand + ln_mail_eingang_seit (nur vorwaerts)."
+        ],
+        [
+          662,
+          767,
+          "ln_mail_termin_lauf (gelaufen/verpasst/nachgeholt) und termin_markieren (nur verpasst->nachgeholt); ln_mail_glocke schreibt notifications an glocke_empfaenger('dispo:lnb') Typen ln_mail_fehlt/fehler/erinnerung/nachholen, dedupliziert per quelle_id, nur bei Schalter AN; glocke_zurueck zieht zurueck. Keine Stufenabfrage."
+        ],
+        [
+          768,
+          799,
+          "pg_cron-Job ln-mail zu Minute 3,13,23,33,43,53 ruft ln_mail_ticken (Profil system); Einordnung der zehn Tabellen in tabellen_klassen (betrieb/system)."
+        ]
+      ]
+    },
+    "supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql": {
+      "lignes": 185,
+      "tranches": [
+        [
+          1,
+          107,
+          "_fz_tuev60_soll: reine Regel der TUeV-60-Stufe aus state:fuhrpark (31..60 Tage bis tuevBis, Berliner Tag, stillgelegt ausgenommen), Empfaenger dispo:fuhrpark, dispo:chefin und Fahrer der letzten Uebernahme (ma:), Prio info, Titel TUeV-Termin planen, quelle fz-tuev:<fz>:<bis>:60:<an>; fuer niemanden ausfuehrbar."
+        ],
+        [
+          108,
+          175,
+          "fuhrpark_tuev60_ticken (system): Schalter read_from fuhrpark:tuev_60_server_1204 AUS -> lauf aus; nur 06 Uhr Berlin beim Job; waechter_uhr.aktiv=false -> uhr_aus; schreibt notifications typ fz_tuev on conflict do nothing (idempotent, keine Wiederbelebung), Deckel 500 pro Lauf, misst dauer_ms; keine Autonomiestufe abgefragt."
+        ],
+        [
+          176,
+          185,
+          "pg_cron-Job fuhrpark-tuev-60 um 04:19/05:19 UTC ruft fuhrpark_tuev60_ticken(now(), true), einer davon trifft 06:19 Berlin."
+        ]
+      ]
+    },
+    "supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql": {
+      "lignes": 177,
+      "tranches": [
+        [
+          1,
+          89,
+          "Vorbedingung _fz_fs_karte muss existieren; _fz_fs60_soll: Regel der Fuehrerschein-60-Stufe (31..60 Tage bis gueltigBis aus state:verwaltung.maDokumente ueber _fz_fs_karte), Name aus zuordnungen/fahrzeugAnfragen/protokolle, zwei Glocken je MA: dispo:fuhrpark (view fzfuehrerschein) und ma:<id> (tab profil), Prio info."
+        ],
+        [
+          90,
+          166,
+          "fuhrpark_fs60_ticken (system): doppelter Schalter fuhrpark:fuehrerschein_60_server_1204 und fuhrpark:fz02_fristen_glocken, nur 06 Uhr Berlin, waechter_uhr.aktiv; liest state:fuhrpark und state:verwaltung, schreibt notifications typ fz_fuehrerschein on conflict do nothing, Deckel 500; keine Stufe/kein Regler."
+        ],
+        [
+          167,
+          177,
+          "pg_cron-Job fuhrpark-fs-60 '27 4,5 * * *' ruft fuhrpark_fs60_ticken(now(), true)."
+        ]
+      ]
+    },
+    "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql": {
+      "lignes": 332,
+      "tranches": [
+        [
+          1,
+          106,
+          "Vorbedingung tagesbericht_netz_ereignisse_fuhrpark; _fz_adac_soll: Regel ADAC-Schutzende aus state:fuhrpark (adac wahr, adacBis lesbar, nicht stillgelegt), Stufen 30 (info) / 7 / 0 / abgelaufen (wichtig), Fakt-Id fz-adac:<fz>:<bis>:<stufe>, Text ohne ADAC-Nummer, ziel view fzadac."
+        ],
+        [
+          107,
+          190,
+          "fuhrpark_adac_ticken (system): Schalter fuhrpark:adac_frist_1204, 06 Uhr Berlin, waechter_uhr; Empfaenger = Tagestraeger der Funktion lager_fuhrpark via netz_motor_traeger (konto:<uuid>), sonst dispo:fuhrpark; ein Fakt klingelt nur einmal (Pruefung quelle_id nicht zurueckgezogen), notifications typ fz_adac, Deckel 500. Keine Stufe abgefragt."
+        ],
+        [
+          191,
+          264,
+          "tagesbericht_netz_ereignisse_fuhrpark neu definiert (service_role): Netzschalter tagesbericht_netz_an und Einzelschalter; CTE Fahrzeuge, Ereignisse, Versicherungen, Protokolle mit Mangel-Signatur (Formular-Kaestchen oder normalisierter Text, Leerformeln = kein Mangel), lag() gegen kopierten Vormangel."
+        ],
+        [
+          265,
+          322,
+          "Neue CTE fz_adac und Fakt fuhrpark:adac_faellig (Objekt <fz>.<AAAAMMJJ>, -30..+30 Tage) neben wartung/versicherung/bussgeld/tuev/rueckgabe_mangel; liefert nur {typ, objekt}-Liste, schreibt nichts; Kommentar erwaehnt ADAC nicht (veraltet)."
+        ],
+        [
+          323,
+          332,
+          "pg_cron-Job fuhrpark-adac '39 4,5 * * *' ruft fuhrpark_adac_ticken(now(), true) (06:39 Berlin)."
+        ]
+      ]
+    },
+    "supabase/migrations/20261204200130_material_miete_ende_server.sql": {
+      "lignes": 192,
+      "tranches": [
+        [
+          1,
+          98,
+          "_mat_miete_soll: Regel Mietende aus state:material.miete (offen = nicht zurueckgegeben/archiviert, gueltige id und rueckgabeGeplant), Stufen 3 Tage (info), 0 und ueberfaellig (wichtig), Fakt mat-miete:<id>:<datum>:<stufe>, Text nur Bezeichnung und Baustelle, keine Betraege; ziel view material."
+        ],
+        [
+          99,
+          182,
+          "material_miete_ende_ticken (system): Schalter material:miete_ende_server_1204, 06 Uhr Berlin, waechter_uhr; Empfaenger Tagestraeger material_logistik (netz_motor_traeger) sonst dispo:material; ein Fakt = eine Glocke, notifications typ mat_miete_ende, Deckel 500; Rueckgabe an Vermieter wird nur gemeldet, nie ausgefuehrt; keine Stufe."
+        ],
+        [
+          183,
+          192,
+          "pg_cron-Job material-miete-ende '49 4,5 * * *' ruft material_miete_ende_ticken(now(), true) (06:49 Berlin)."
+        ]
+      ]
+    },
+    "supabase/migrations/20261204200140_material_bestand_niedrig_server.sql": {
+      "lignes": 329,
+      "tranches": [
+        [
+          1,
+          78,
+          "Vorbedingung _mat_menge/_uk_js_clean; _mat_js_zahl bildet JS Number() fuer JSON-Werte nach (Zahl, Bool, leerer String=0, Infinity, 0x-Hex, Arrays mit einem Element, sonst NULL=NaN)."
+        ],
+        [
+          79,
+          172,
+          "_mat_bestand_soll Teil 1: gruppiert bewegungen je artikelId einmal, cached Baustellen-Normnamen und Mengen, liest Verbrauchszeilen; je Artikel mit mindest und id: Ausgaenge/Rueckgaben je Baustelle, defekt aus zustand (ohne Transfer-Rueckgabe), Verbrauchssaldo bei verbrauchsart verbrauchbar."
+        ],
+        [
+          173,
+          196,
+          "_mat_bestand_soll Teil 2: imLager = max(0, bestand - draussen - defekt); wenn imLager < mindest: quelle material-bestand:<artId>, Prio kritisch bei 0 sonst wichtig, Titel Material nicht verfuegbar / Mindestbestand unterschritten, Text bitte nachbestellen; keine Preise."
+        ],
+        [
+          197,
+          248,
+          "material_bestand_ticken (system) Kopf: Schalter material:bestand_niedrig_server_1204, waechter_uhr, state:material lesbar, leeres Inventar -> leer ohne Schreiben (Nr. 266); liest Schalter glocke:keine_auferstehung_1064."
+        ],
+        [
+          249,
+          319,
+          "Empfaenger Tagestraeger material_logistik sonst dispo:material; bestehende offene Glocke wird in place aktualisiert, neue per insert, zurueckgezogene nur wiederbelebt wenn 1064 AUS; Ausgang: nicht mehr faellige material_bestand_niedrig-Glocken werden zurueckgezogen (kein DELETE); Deckel 500. Bestellung wird nie ausgeloest, keine Stufe."
+        ],
+        [
+          320,
+          329,
+          "pg_cron-Job material-bestand '47 * * * *' stuendlich ruft material_bestand_ticken(now())."
+        ]
+      ]
+    },
+    "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql": {
+      "lignes": 221,
+      "tranches": [
+        [
+          1,
+          120,
+          "fuhrpark_adac_ticken neu (Basis byte-gleich) plus Schalter fuhrpark:glocke_lot2_1205: sammelt Soll-quelle_ids, zieht bei nichtleerer Fahrzeugliste alle offenen fz_adac-Glocken ausserhalb des Solls zurueck (zurueckgezogen_am, kein DELETE), Ergebnis mit zurueckgezogen; Profil system, keine Stufe."
+        ],
+        [
+          121,
+          221,
+          "material_miete_ende_ticken neu mit gleichem D1-Ausgang unter fuhrpark:glocke_lot2_1205: offene mat_miete_ende-Glocken ausserhalb des Solls werden zurueckgezogen wenn miete-Liste nicht leer; sonst unveraendert (Tagestraeger material_logistik, ein Fakt eine Glocke, Deckel 500)."
+        ]
+      ]
+    },
+    "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql": {
+      "lignes": 168,
+      "tranches": [
+        [
+          1,
+          90,
+          "material_bestand_ticken neu (Basis 20261205100400): unter fuhrpark:glocke_lot2_1205 Empfaenger immer dispo:material statt Tagestraeger (D4), Nachtruhe D6: v_ab = naechstes 06:00 Berlin wenn Lauf zwischen 20 und 6 Uhr, sonst NULL."
+        ],
+        [
+          91,
+          168,
+          "Bestehende Glocke: bei steigender Prio (wichtig->kritisch) Wiedereroeffnung (ungelesen, Push zurueckgesetzt) und sichtbar_ab=v_ab, dann In-place-Update; neue/wiederkehrende Zeile erhaelt sichtbar_ab; 1064 erlaubt Rueckkehr nur bei geaendertem Inhalt; Ausgang zieht nicht mehr faellige zurueck. Profil system, Nachbestellung nie automatisch, keine Stufe."
+        ]
+      ]
+    },
+    "supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql": {
+      "lignes": 223,
+      "tranches": [
+        [
+          1,
+          118,
+          "fuhrpark_tuev60_ticken neu (Basis byte-gleich) plus D7 unter fuhrpark:glocke_lot2_1205: ma:<ref> ohne Konto wird an dispo:verwaltung umgeleitet (Name aus mitarbeiter via ma_von_source, Text '· ohne App-Konto —', ziel view dokumente, daten umgeleitet_von), gleiche quelle_id, Ergebnis mit umgeleitet; Profil system."
+        ],
+        [
+          119,
+          223,
+          "fuhrpark_fs60_ticken neu mit gleichem D7-Block: Fuehrerschein-60-Glocke an MA ohne App-Konto geht an dispo:verwaltung statt verloren; Doppelschalter tuev/fz02, 06 Uhr, waechter_uhr bleiben; keine Autonomiestufe."
+        ]
+      ]
+    },
+    "supabase/migrations/20261205100920_fuhrpark_glocke_lot2_d10.sql": {
+      "lignes": 131,
+      "tranches": [
+        [
+          1,
+          80,
+          "fuhrpark_fs60_ticken neu (Basis D7): neuer D10-Block unter fuhrpark:glocke_lot2_1205 ersetzt fehlendes/ungueltiges state:verwaltung.maDokumente durch leere Liste, damit _fz_fs_karte die alte Fiche state:fuhrpark.fuehrerscheine allein liest; unlesbar bleibt nicht_gelesen."
+        ],
+        [
+          81,
+          131,
+          "Rest des Ticks unveraendert: notifications typ fz_fuehrerschein on conflict do nothing, D7-Umleitung ma: ohne Konto an dispo:verwaltung, Deckel 500, Ergebnis mit umgeleitet; Profil system, keine Stufe."
+        ]
+      ]
+    },
+    "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql": {
+      "lignes": 152,
+      "tranches": [
+        [
+          1,
+          86,
+          "fuhrpark_fristen_ticken neu (system): 06 Uhr Berlin; waechter_uhr aus -> aus (fehlt die Tabelle, laeuft er weiter); drei Schalter fz02_fristen_glocken, versicherung_frist_glocke_1130, an_leitung_erinnerung_1130; D10 unter fuhrpark:glocke_lot3_1205: fehlendes maDokumente -> leere Liste, alte Fiche gelesen."
+        ],
+        [
+          87,
+          152,
+          "Fuehrerschein-Glocken 30/7/abgelaufen (_fz_fs_soll, typ fz_fuehrerschein), Versicherungsende (_fz_vers_soll, fz_versicherung), Leitungs-Erinnerung offene Pannenrechnung (_fz_leitung_soll, fz_panne) on conflict do nothing; Erinnerungen zu nicht mehr an_leitung stehenden Ereignissen werden zurueckgezogen; ohne Deckel 500; keine Stufe."
+        ]
+      ]
+    },
+    "supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql": {
+      "lignes": 107,
+      "tranches": [
+        [
+          1,
+          40,
+          "Kopf und Wache: Migration bricht mit 42883 ab wenn kraftstoff_lexoffice_ticken fehlt, mit 55000 wenn der vorhandene Koerper (md5) weder der von 20261201005100 noch der eigene ist; nichts geschrieben."
+        ],
+        [
+          41,
+          107,
+          "kraftstoff_lexoffice_ticken (system, Job aus 005110): Schalter kraftstoff_lexoffice_an; nur wenn wartet/fehler-Belege faellig; Sperre 4 Min; unter kraftstoff:lexoffice_tick_trocken_1206 hoechstens ein Aufruf pro Stunde wenn nur Testlaeufe (trocken_am) warten und kein echter POST seit 60 Min; sonst net.http_post an Edge-Funktion Tankbeleg-Lexoffice mit menge 10 und Vault-Schluessel; schreibt nur kraftstoff_lexoffice_uhr; keine Stufe."
+        ]
+      ]
+    },
+    "supabase/migrations/20261208003400_ln_offenbach_signal.sql": {
+      "lignes": 347,
+      "tranches": [
+        [
+          1,
+          100,
+          "Vorbedingung ln_mail; ln_offenbach_signal_an liest read_from ln:offenbach_signal_1208; ln_offenbach_signal_glocke schreibt notifications an dispo:lnb oder dispo:chefin, nur Typen ln_ruecklauf_eingegangen/bestaetigt/ln_kw_fehlt, on conflict do nothing, josan.intern auf Eingangswert zurueck."
+        ],
+        [
+          101,
+          158,
+          "Trigger ln_mail_eingang_signal_trg (AFTER INSERT / UPDATE OF status auf ln_mail_eingang): INSERT -> Glocke 'Ruecklauf eingegangen — zuordnen' (wichtig, nur Nummern, nie Dateiname/Adresse); bestaetigt/verworfen -> Ankunftsglocke zurueckgezogen; bestaetigt -> Fakt ln_ruecklauf_bestaetigt ln-ruecklauf-ok:<dok> (info); best-effort mit warning; keine Stufe."
+        ],
+        [
+          159,
+          247,
+          "Vorbedingung Plan-Hilfen; ln_offenbach_js_clean; ln_offenbach_ln_fehlt_kaesten: Projekte mit ln_modus infrago_buero, geplante und besetzte Tage aus plan_wochen/plan_bloecke/schichten/schicht_zeilen (nicht storniert), Zuordnung per Projekt-Nr/A-Nr/Baustellenname, nicht abgedeckt durch geborenes LNW-Dokument (Zeitraum, einsatzTage)."
+        ],
+        [
+          248,
+          322,
+          "ln_offenbach_ln_fehlt_pruefen (service_role): Doppelschalter ln:offenbach_signal_1208 und ln:projekt_buero_1203; fuer abgelaufene KW je Kasten Glocke 'LN der KW n noch nicht erzeugt' an dispo:lnb UND dispo:chefin (ln_kw_fehlt, wichtig); 7 KW rueckwirkend neu bewertet, abgedeckte Glocken zurueckgezogen. LN wird nie automatisch erzeugt."
+        ],
+        [
+          323,
+          347,
+          "ln_offenbach_ln_fehlt_ticken (system): Schalter AUS -> aus, sonst pruefen, Fehler als warning 'fehler'; pg_cron-Job ln-offenbach-ln-fehlt montags '30 5 * * 1' UTC."
+        ]
+      ]
+    },
+    "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql": {
+      "lignes": 210,
+      "tranches": [
+        [
+          1,
+          56,
+          "Vorbedingung Hilfsfunktionen; _n3_lv_zahl (JS num(): endliche Zahl sonst 0) und _n3_lv_de1 (eine Dezimalstelle mit Komma), fuer niemanden ausfuehrbar."
+        ],
+        [
+          57,
+          136,
+          "_n3_lv_verbrauch_soll: je Projekt (nicht geloescht/archiviert) und Los Verbrauch = Summe aller Abruf-Mengen je Position, Soll = mengeLV + max(mengeNT, mengeNTManuell, genehmigte/abgerechnete Nachtraege lv:<losId>); Alarm wenn Rest/Soll <= Schwelle (tracker.alarm, lvSchwelle, sonst 0,25), kritisch bei Rest <= 0; Titel 'Nachtrag beantragen/pruefen'."
+        ],
+        [
+          137,
+          201,
+          "n3_lv_verbrauch_ticken (system): Schalter business:lv_alarm_server_1213, waechter_uhr, state:projekte nicht leer, state:nachtraege; Glocken lv_alarm an dispo:projektmanager und dispo:chefin, In-place-Update, Wiederkehr zurueckgezogener, Ausgang zieht nicht mehr faellige zurueck, Deckel 500. Fehler: v_upd wird je Schleife ueberschrieben (aktualisiert zaehlt nur letzten), v_neu zaehlt jede Paarung. Nachtrag nie automatisch."
+        ],
+        [
+          202,
+          210,
+          "pg_cron-Job n3-lv-verbrauch '23 5 * * *' taeglich ruft n3_lv_verbrauch_ticken(now())."
+        ]
+      ]
+    },
+    "supabase/migrations/20261213200200_n3_bg_frist.sql": {
+      "lignes": 91,
+      "tranches": [
+        [
+          1,
+          31,
+          "Kopf und Vorbedingung: Tabelle arbeitsunfaelle mit Spalte bg_anzeige muss existieren (sonst 42883); Ziel BG-Unfallanzeige binnen 3 Tagen (Paragraph 193 SGB VII)."
+        ],
+        [
+          32,
+          83,
+          "n3_bg_frist_ticken (system): Schalter business:bg_unfallanzeige_frist_1213, waechter_uhr; je nicht archiviertem, arbeitsunfaehigem Unfall ohne bg_anzeige Glocke arbeitsunfall_bg_frist an dispo:verwaltung (wichtig, nach Frist kritisch), ab Tag+3 zusaetzlich dispo:chefin (kritisch); ohne medizinische Details; Ausgang zieht nach Entscheidung/Archiv zurueck. Anzeige wird nie selbst erstattet, keine Stufe."
+        ],
+        [
+          84,
+          91,
+          "pg_cron-Job n3-bg-frist '17 6 * * *' taeglich ruft n3_bg_frist_ticken(now())."
+        ]
+      ]
+    },
+    "supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql": {
+      "lignes": 66,
+      "tranches": [
+        [
+          1,
+          21,
+          "Kopf: Problem, dass fuhrpark_glocken_ticken TUeV-Glocken nie zurueckzieht; nur Ausgang, keine Emission; Schalter business:fz_tuev_sortie_1213."
+        ],
+        [
+          22,
+          58,
+          "n3_fz_tuev_aufraeumen (system): Schalter, waechter_uhr, state:fuhrpark mit nichtleerer fahrzeuge-Liste; gueltige Praefixe fz-tuev:<id>:<tuevBis>: fuer nicht stillgelegte Fahrzeuge; offene fz_tuev-Glocken ohne gueltigen Praefix werden zurueckgezogen (kein DELETE); keine Stufe."
+        ],
+        [
+          59,
+          66,
+          "pg_cron-Job n3-fz-tuev-sortie '20 4,5 * * *' ruft n3_fz_tuev_aufraeumen(now())."
+        ]
+      ]
+    },
+    "supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql": {
+      "lignes": 182,
+      "tranches": [
+        [
+          1,
+          32,
+          "Kopf: Netz 'LN der KW fehlt' auch fuer Kaesten ausserhalb infrago_buero; Schalter business:ln_kw_fehlt_alle_modi_1213; keine Tabelle, kein DELETE, keine Lohn-Daten."
+        ],
+        [
+          33,
+          97,
+          "n3_ln_kw_fehlt_alle_kaesten: gleiche Tagesregel wie Buero-Netz (geplant, besetzt, nicht storniert), schliesst Buero-Projekte aus; Abdeckung durch LN-Kreuz roh[3]='X', Eintrag in state:ln fuer box/Tag (ausser abgelehnt) oder Dokument mit passender sid (netz_plan_sid); gruppiert je Block."
+        ],
+        [
+          98,
+          154,
+          "n3_ln_kw_fehlt_alle_pruefen (service_role): Schalter, Basis-Pruefung (ohne_basis); fuer abgelaufene KW Glocke ln_kw_fehlt 'LN der KW n noch nicht erzeugt' via ln_offenbach_signal_glocke an dispo:lnb und dispo:chefin, quelle ln-kw-fehlt-alle:<KW>:b<bloc>; 7 KW rueckwirkend, abgedeckte zurueckgezogen. LN wird nie erzeugt."
+        ],
+        [
+          155,
+          182,
+          "n3_ln_kw_fehlt_alle_ticken (system) mit Schalter und warning bei Fehler; pg_cron-Job n3-ln-kw-fehlt-alle montags '35 5 * * 1'."
+        ]
+      ]
+    },
+    "supabase/migrations/20261213500100_n5_sicherung_schlank.sql": {
+      "lignes": 354,
+      "tranches": [
+        [
+          1,
+          51,
+          "Kopf N5 und Spalten sicherungen.ausgelassen (text[]) und ausgelassen_grund (jsonb): welche Tabellen eine schlanke Sicherung nicht enthaelt und warum (journal/budget)."
+        ],
+        [
+          52,
+          114,
+          "sicherung_tabellen_schreiben_schlank (service_role): sichert alle Tabellen der Klassen betrieb/gemischt ausser event_log in Budget 256 MB (josan.sicherung_schlank_budget), kleinste zuerst; buero_monatsabschluss und lohn_freigaben immer (Lohn-Bezug); schreibt ausgelassen, ausgelassen_grund, gewicht_bytes."
+        ],
+        [
+          115,
+          158,
+          "sicherung_schlank_rotieren: leert per UPDATE (zeilen=[], anzahl=0, geleert_am, archiviert_am) schlanke taegliche Sicherungen ohne R2-Nachweis ausserhalb 7 Tage + erste Sicherung je Monat der letzten 2 Monate; kein DELETE; bewusste Abweichung: ungeprueftes R2 wird trotzdem geleert."
+        ],
+        [
+          159,
+          192,
+          "sicherung_taeglich: legt Sicherung art taeglich mit source_key taeglich|<tag> an (idempotent), schreibt schlank, markiert Aufbewahrung, rotiert; Rechte service_role und sicherung_robot; Profil system."
+        ],
+        [
+          193,
+          260,
+          "wiederherstellung_tabellen (authenticated mit authorize config.write): verweigert geleerte Sicherung und unvollstaendige Teile (23514), Pruefung mit Bestaetigung bei wiedergeoeffneten Monaten/Lohnfreigaben (55000), loescht Tabellen betrieb/gemischt ausser ausgelassenen in bis zu 8 Runden."
+        ],
+        [
+          261,
+          334,
+          "Wiedereinspielen per jsonb_populate_recordset (ganze Tabelle oder Teile), Monatsabschluss/Lohnfreigaben zuletzt, FK-Runden, Restfehler 23503; danach audit_kette-Glied reprise mit Hash; Rechte authenticated/service_role. Menschlicher Vorgang, keine Stufe."
+        ],
+        [
+          335,
+          354,
+          "Cron: Job sicherung-taeglich wird wieder aktiviert (cron.alter_job oder Update cron.job), fehlt er, neu angelegt '17 1 * * *'."
+        ]
+      ]
+    },
+    "supabase/migrations/20261213500300_n5_waisen_vorfilter.sql": {
+      "lignes": 208,
+      "tranches": [
+        [
+          1,
+          52,
+          "app_state_datei_muster (service_role): baut eine Regex-Alternation aller offenen Datei-Ids (Sonderzeichen escaped), NULL bei leer, >1000, leerer Id oder nicht kompilierbar -> kein Vorfilter."
+        ],
+        [
+          53,
+          126,
+          "Wache per md5 (nur Ersatz des erwarteten Koerpers, sonst warning) und neuer Koerper app_state_datei_waisen_berechnen Teil a: Kandidaten file:* aelter 1 h, jede app_state-Zeile einmal gelesen, Regex-Vorfilter ueberspringt Werte ohne Treffer, sonst strpos je offene Id."
+        ],
+        [
+          127,
+          165,
+          "Teil b/c/d: je Tabelle (kv_lese_quellen, kv_zeilen, Spalten mit Datei-Namen, kv-Tabellen) eine dynamische Abfrage ueber alle Kandidatenspalten mit Vorfilter $2 und strpos, Ausschluss file:<id> selbst; Treffer aus offenen Ids entfernt."
+        ],
+        [
+          166,
+          208,
+          "Markiert verbleibende als Waisen in app_state_datei_waise (Autor aus ma_dateiautor oder storage owner, seit behalten), entmarkiert per UPDATE ohne DELETE; Rechte nur service_role; kein Autonomiebezug, Wartungsfunktion (Profil system)."
+        ]
+      ]
+    },
+    "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql": {
+      "lignes": 85,
+      "tranches": [
+        [
+          1,
+          23,
+          "Kopf Z1 Q7b-3: Server misst nichts, mahnt nur fehlende abgeschlossene Kettenwoche in zwilling_kette_woche; Schalter zwilling:leitstand_voll_1213; Edge-Funktion (Variante A) ausdruecklich spaeter."
+        ],
+        [
+          24,
+          76,
+          "zwilling_kette_woche_mahnen (system): Schalter, waechter_uhr; fehlt die Vorwoche (Montag Berlin) in zwilling_kette_woche, Glocke zwilling_kette_woche_fehlt 'Kettenwoche nicht gesichert' an dispo:chefin und dispo:master (quelle kette-woche:<montag>:<profil>, wichtig, ziel view lage); sonst/aelter zurueckgezogen. Woche wird nie selbst gesichert; keine Stufe."
+        ],
+        [
+          77,
+          85,
+          "pg_cron-Job zwilling-kette-woche-mahnen '23 6 * * 1-5' (Mo-Fr) ruft zwilling_kette_woche_mahnen(now())."
+        ]
+      ]
+    },
+    "supabase/migrations/20261214130000_autopilot_planung.sql": {
+      "lignes": 224,
+      "tranches": [
+        [
+          1,
+          34,
+          "Kopf AUTO-PLAN; autopilot_planung_an() = autopilot_darf('plan', 2) (Hauptschalter zwilling:autopilot_1214 + autopilot:plan_1214 + Bereichsstufe >= 2), fehlt der Leser -> false; nur service_role."
+        ],
+        [
+          35,
+          59,
+          "Tabelle autopilot_planung_spur (append-only Spur 'automatisch': art, grund, profil, anzahl, objekt), RLS ohne Policy, keine Rechte fuer authenticated; Einordnung tabellen_klassen system."
+        ],
+        [
+          60,
+          91,
+          "autopilot_planung_heute (authenticated, nur aktives Profil Rolle disposition sonst 42501): Karte 'Heute automatisch erledigt' mit Summe, je art und letzten 5 Spurzeilen des Berliner Tages; Autopilot AUS -> {an:false}."
+        ],
+        [
+          92,
+          160,
+          "planungsfall_offen_erinnern neu (nur wenn vorhanden): laeuft bei eigenem Schalter bestaetigung:planungsfall_erinnerung_1130 ODER autopilot_planung_an (Stufe >= 2); nicht nachts (7-21 Uhr), liest state:planungsfaelle (NUL bereinigt), offene Faelle, Seit-Datum und Schicht-Text."
+        ],
+        [
+          161,
+          224,
+          "Je offenem Fall Tagesglocke abwesenheit_konflikt 'Planungsfall offen' an dispo:einsatzleiter (planungsfall-offen:<fall>:<tag>), Upsert mit 1064-Garde, Vortage und geschlossene Faelle zurueckgezogen; nur bei Autopilot-Lauf Spurzeile planungsfall_erinnert. Stufen 3-5 bewirken nichts Zusaetzliches; Fall wird nie selbst geloest."
+        ]
+      ]
+    },
+    "supabase/migrations/20261214140000_autopilot_terrain.sql": {
+      "lignes": 387,
+      "tranches": [
+        [
+          1,
+          69,
+          "Kopf AUTO-TERRAIN; autopilot_terrain_1214_an = Hauptschalter zwilling:autopilot_1214 UND autopilot:terrain_1214; Journal autopilot_terrain_1214_journal (art, ref, empfaenger, grund, stand erledigt/einspruch/zurueckgenommen/hinfaellig, faellig_am; unique art+ref), RLS ohne Policy, tabellen_klassen system."
+        ],
+        [
+          70,
+          117,
+          "Grenzen aus netz_motor_einstellungen.werte (glocken_pro_lauf 10, glocken_pro_empfaenger_tag 3, aktionen_pro_lauf 25); Regeltabelle terrain:<geste> mit noetig (anforderung_absender 1, anforderung_schliessen 4 mit Einspruch 24 Std., meldung_eskalation/checkin/feierabend 1); _darf ruft autopilot_darf('terrain', noetig), fehlt der Leser -> true (Stufe ignoriert)."
+        ],
+        [
+          118,
+          170,
+          "autopilot_terrain_1214_lauf (service_role) Teil A2-Vollzug: abgelaufene Einspruchsfrist -> team_anforderung.zurueckgezogen_am, team_anforderung-Glocken zurueckgezogen, Verlauf zurueckgezogen, Journal erledigt (sonst hinfaellig). Fehler: beim Vollzug wird die Stufe (noetig 4) nicht erneut geprueft, nur die Schalter."
+        ],
+        [
+          171,
+          203,
+          "A1: Anforderungen der Typen aushang_lesebestaetigung/checkliste/verfuegbarkeit_abfragen mit Frist >24 Std. vorbei (<7 Tage) und offenen Empfaengern -> einmalige Info-Glocke an das Absender-Profil (team_dispo_konto) via notification_upsert, Journal erledigt; Deckel je Lauf und je Empfaenger/Tag; erfordert Stufe >= 1."
+        ],
+        [
+          204,
+          245,
+          "A2-Ankuendigung (Stufe >= 4): Frist 7 Tage vorbei, 7 Tage keine Antwort/Erinnerung -> Journal einspruch mit faellig_am +24 Std. und Info-Glocke 'wird in 24 Std. geschlossen' an Absender; Rueckgabe schritte/glocken/gekappt. Stufe 3 (Ja abwarten) hat keinen Pfad."
+        ],
+        [
+          246,
+          303,
+          "autopilot_terrain_1214_einspruch (authenticated, nur Empfaenger selbst, vor Fristende) setzt Journal zurueckgenommen; autopilot_terrain_1214_heute liefert eigene erledigte Zahl des Tages und wartende Einsprueche; beide 55000 bei Schalter AUS."
+        ],
+        [
+          304,
+          387,
+          "autopilot_terrain_1214_takt ruft lauf und (falls vorhanden) lauf_b je in Fehlerblock; team_anforderung_auto_erinnern byte-gleich (Erinnerung an MA 2 Std. vor und nach Frist, Verlauf) plus Aufruf des Takts am Ende (Job 15 Min); Tabellenkommentar."
+        ]
+      ]
+    },
+    "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql": {
+      "lignes": 499,
+      "tranches": [
+        [
+          1,
+          93,
+          "Kopf AUTO-GELD Lot 1; geld_autopilot_an = zwilling:autopilot_1214 UND autopilot:geld_1214; geld_autopilot_darf(n) ruft autopilot_darf('geld', n) dynamisch, fehlt der Leser -> false; beide fuer niemanden ausfuehrbar."
+        ],
+        [
+          94,
+          170,
+          "Tabellen geld_autopilot_verlauf (Spur automatisch/Einspruch), geld_lexoffice_einspruch (aufgehoben_am statt Loeschen), geld_lexoffice_hinweis (gewarnt_am, letzter_hinweis_am, abdruck md5), geld_lexoffice_frist (frist_ab); RLS Lesen nur kraftstoff.bearbeiten oder sonder.vollzugriff; tabellen_klassen betrieb."
+        ],
+        [
+          171,
+          237,
+          "geld_lexoffice_frist_stunden = 72 (einzige Stelle der Einspruchsfrist, kein Regler); Trigger trg_97_geld_lexoffice_frist (AFTER UPDATE kraftstoff_lexoffice_belege) setzt frist_ab bei erneuter Pruefung oder Aenderung materieller Spalten, nur bei Schalter AN; frist_ab, Abdruck (md5 Status+Spalten inkl. vorschau), gueltige Ankuendigung nur bei gleichem Abdruck nach frist_ab."
+        ],
+        [
+          238,
+          303,
+          "auto_reif: wartet_freigabe, nicht zurueckgezogen, kein Voucher, kein pruefen_grund, Name nicht abweichend, Betrag > 0, kein offener Einspruch, ggf. Abgleich (lexoffice_schon_da_1208) ohne Treffer; freigabe_um = Ankuendigung + 72 Std.; Empfaenger dispo:kraftstoff wenn Traeger (zwilling_hp_konten) sonst dispo:chefin; geld_autopilot_glocke mit Deckel max_glocken_pro_empfaenger_tag (3)."
+        ],
+        [
+          304,
+          340,
+          "geld_lexoffice_auto_freigeben (system) Kopf: Schalter AUS -> aus, kraftstoff_lexoffice_an AUS -> lexoffice_aus; Stufe < 4 (1, 2 und 3 identisch): nur eine Tagesglocke 'Tankbelege warten auf deine Freigabe', nichts freigegeben, keine Ankuendigung (modus vorschlag)."
+        ],
+        [
+          341,
+          407,
+          "Stufe >= 4: Ankuendigung neuer Einheiten und letzte Erinnerung 24 Std. vorher in einer Tagesglocke, hinweis nur gespeichert wenn Glocke ging; Freigabe nach 72 Std. ohne Einspruch und mit gleichem Abdruck: status wartet, betrag_gesendet, freigegeben_von NULL, Deckel 25, Spur im Verlauf, Tagesglocke 'automatisch freigegeben'. Stufe 5 ohne Zusatzwirkung."
+        ],
+        [
+          408,
+          449,
+          "geld_lexoffice_einspruch_setzen (authenticated, Tor kraftstoff_lexoffice_tor: Kraftstoff-Manager/Leitung): Einspruch setzen/aufheben solange wartet_freigabe, idempotent, Spur im Verlauf; Schalter AUS -> 55000."
+        ],
+        [
+          450,
+          499,
+          "geld_autopilot_heute (kraftstoff.bearbeiten/vollzugriff): Karte mit allein (Stufe>=4), Frist, heute automatisch, wartet_auf_dich, demnaechst, Liste mit Freigabezeit; pg_cron-Job geld-lexoffice-auto-freigabe '4,19,34,49 * * * *'."
+        ]
+      ]
+    },
+    "supabase/migrations/20261214160100_geld_autopilot_lot2.sql": {
+      "lignes": 255,
+      "tranches": [
+        [
+          1,
+          49,
+          "Kopf AUTO-GELD Lot 2 (Zuordnung Tankbeleg->Baustelle und Wochenarchiv laufen im Client geldAutopilotLauf1214.js, Server gibt Reservierung; Abgleich Lexoffice taeglich); Constraint von geld_autopilot_verlauf.art um lexoffice_abgleich, zuordnung_tankbeleg, woche_archiviert erweitert."
+        ],
+        [
+          50,
+          91,
+          "Tabelle geld_autopilot_vormerkung (art, ref, von, am, erledigt_am; PK art+ref), RLS ohne Client-Rechte, tabellen_klassen betrieb; geld_autopilot_recht: angemeldet und sonder.vollzugriff oder kraftstoff.bearbeiten fuer beide Gesten."
+        ],
+        [
+          92,
+          129,
+          "geld_autopilot_vormerken (authenticated): Stufe geld < 4 oder Leser fehlt -> leere Liste (still); unbekannte Art 22023, ohne Recht 42501; reserviert hoechstens 25 Refs, neu oder >1 Std. erfolglos reserviert; erledigte nie wieder (keine Rueckkehr nach menschlicher Aufhebung)."
+        ],
+        [
+          130,
+          189,
+          "geld_autopilot_zuordnung_glocke: eine gebuendelte Tagesglocke geld_autopilot_zuordnung 'N Tankbelege zugeordnet' mit Update der Zahl; geld_autopilot_erledigt (authenticated, nur eigene Reservierung): erledigt_am, Spur automatisch mit Servertext, bei Zuordnung Glocke. Prueft nur Schalter, nicht die Stufe."
+        ],
+        [
+          190,
+          255,
+          "geld_lexoffice_auto_abgleichen (system): Schalter AUS -> aus; Lexoffice/Abgleich AUS -> abgleich_aus; zaehlt abgleichbare Einheiten, Sperre 2 Min, net.http_post an Edge-Funktion aktion abgleichen (nur Lesen bei Lexware), letzter_abgleich, eine Spurzeile je Tag; keine Stufenpruefung; pg_cron-Job geld-lexoffice-auto-abgleich '52 4 * * *'."
+        ]
+      ]
+    },
+    "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql": {
+      "lignes": 100,
+      "tranches": [
+        [
+          1,
+          35,
+          "Hotfix nach Vorfall 14.12 21:49Z (15 Tankbelege angekuendigt, 12 schon in Lexoffice): geld_lexoffice_gewarnt_am und geld_lexoffice_freigabe_um liefern immer NULL -> keine Ankuendigung mehr gueltig, keine automatische Freigabezeit; Spuren in geld_lexoffice_hinweis bleiben inert."
+        ],
+        [
+          36,
+          64,
+          "geld_lexoffice_auto_freigeben neu (system): auf jeder Stufe nur Vorschlag, eine Tagesglocke geld_autopilot_lexoffice_bereit 'Tankbelege warten auf deine Freigabe', nichts freigegeben; Stufen 4/5 wirkungslos fuer Lexoffice (fester Schutz, kein Regler)."
+        ],
+        [
+          65,
+          100,
+          "geld_autopilot_heute neu (kraftstoff.bearbeiten/vollzugriff): allein immer false, lexoffice_nie_automatisch true, freigabe_um null, Liste der bereiten Belege; Einspruch-Funktion bleibt ohne Gegenstand; Trigger trg_97 schreibt frist_ab weiter (ungenutzt)."
+        ]
+      ]
+    },
+    "supabase/migrations/20261214190000_komm_autopilot_1214.sql": {
+      "lignes": 527,
+      "tranches": [
+        [
+          1,
+          95,
+          "Kopf AUTO-KOMM; Spurtabelle komm_autopilot_1214_spur (art, grund, anzahl, bezug ohne Namen), RLS ohne Zugriff, tabellen_klassen system; komm_autopilot_1214_an = autopilot:komm_1214 UND zwilling:autopilot_1214; spur_schreiben nur bei anzahl > 0."
+        ],
+        [
+          96,
+          134,
+          "Regeltabelle komm:<geste> mit noetig: vertretung_glocke 2, glocke_erloeschen 2, weitergabe_abwesend 4, weitergabe_erinnern 3 (Takt 24 Std., 3 Glocken/Tag), weitergabe_uebernehmen 4 (72 Std.), quittung_erinnern 2, rueckgabe_erinnern 2 (168 Std.); regel_an ruft autopilot_darf('komm', noetig), ohne Leser nur Schalter."
+        ],
+        [
+          135,
+          189,
+          "A1 komm_autopilot_1214_vertretung (Stufe >= 2 + Tagesbericht-Schalter modul/vertretung/uebergabe): ruft tagesbericht_uebergabe_glocken(true) (Traeger/Leitung bei ungedeckter Funktion), Spur; A2 glocken_erloeschen (Stufe >= 2): zieht tb:wg-Glocken entschiedener oder vergangener Weitergaben zurueck, netz:motor-Glocken nicht mehr."
+        ],
+        [
+          190,
+          232,
+          "A3 Kopf: Einspruchsstunden aus Regel (72, begrenzt 1..168); komm_autopilot_1214_weitergaben liest Stufe 4 (allein uebernehmen) und Stufe 3 (erinnern), Takt, Tagesdeckel; nur mit tagesbericht_dialog_an. Kommentar sagt 'niveau 2' fuer uebernehmen, Code verlangt 4."
+        ],
+        [
+          233,
+          312,
+          "Je angebotener Weitergabe: abwesend (tagesbericht_abwesend_am) und Stufe >= 4 -> abgelehnt; >= 72 Std. und Stufe >= 4 -> angenommen oder abgelehnt wenn schon vorhanden; < 72 Std. und Stufe >= 3 -> Erinnerung je 24-Std.-Stufe (Deckel 3/Tag); Entscheid schreibt tagesbericht_weitergaben.status, loescht Glocken, Glocke an Anbieter und ggf. Empfaenger, Spur. Fehler: abwesend bei Stufe 3 bekommt weder Ablehnung noch Erinnerung."
+        ],
+        [
+          313,
+          372,
+          "A4/A5 komm_autopilot_1214_tb_zusatz: Zeilen 'Uebergabe von <Funktion> lesen und bestaetigen' fuer Vertretungstraeger ohne Quittung der aktuellen Version (Stufe >= 2, tagesbericht:uebergabe_quittung) und 'Rueckgabe-Notiz schreiben' nach beendetem Fenster binnen 7 Tagen (Stufe >= 2, tagesbericht:rueckgabe); Fehler -> leere Liste."
+        ],
+        [
+          373,
+          464,
+          "komm_autopilot_1214_uebergabe_glocke: eigene Glocke 'Uebergabe offen' (komm:uebergabe-erinnerung, tagesbericht_erinnerung, wichtig) fuer aktive Disposition die den Tagesbericht schreibt; nichts offen -> zurueckgezogen; hoechstens einmal taeglich erneut, nur werktags 7-19 Uhr, sonst Text nachgezogen; Spur; uebergabe_glocken laeuft ueber alle Dispositionsprofile."
+        ],
+        [
+          465,
+          527,
+          "komm_autopilot_1214_ticken (system): Reihenfolge Weitergaben, Glocken erloeschen, Vertretung, Uebergabe; komm_autopilot_1214_heute (nur aktive Disposition): Zahl automatisch heute je Art, wartende eigene Weitergaben, Einspruchsstunden; pg_cron-Job komm-autopilot-1214 '11,41 * * * *'."
+        ]
+      ]
+    }
+  }
+}

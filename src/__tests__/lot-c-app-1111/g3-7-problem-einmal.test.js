@@ -15,18 +15,21 @@ function welt() {
   return { msgs, gesendet, frei, sendProblem };
 }
 
+// AUDIT A1 (30.11.2026) : la cloche attend désormais le verdict de setMsgs (quelques micro-tâches) — on attend qu'elle soit demandée.
+const bis = async (w, n) => { for (let i = 0; i < 50 && w.frei.length < n; i++) await Promise.resolve(); };
+
 describe("LOT C · groupe 3 n°7 — un Problem, un message", () => {
   it("deux taps dans le même rendu → un seul message, une seule cloche", async () => {
     const w = welt();
     const a = w.sendProblem(); const b = w.sendProblem();
-    w.frei.forEach((f) => f()); await Promise.all([a, b]);
+    await bis(w, 1); w.frei.forEach((f) => f()); await Promise.all([a, b]);
     expect(w.msgs.wert).toHaveLength(1);
     expect(w.gesendet).toEqual(["id1"]);
   });
   it("après l'envoi, un NOUVEAU Problem part bien", async () => {
     const w = welt();
-    const a = w.sendProblem(); w.frei[0](); await a;
-    const b = w.sendProblem(); w.frei[1](); await b;
+    const a = w.sendProblem(); await bis(w, 1); w.frei[0](); await a;
+    const b = w.sendProblem(); await bis(w, 2); w.frei[1](); await b;
     expect(w.msgs.wert).toHaveLength(2);
   });
 });

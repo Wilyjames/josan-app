@@ -73,3 +73,29 @@ export function zellEintrag(conf2, tag, zellName, maId) {
   }
   return { ...fiche, ...zelle, schichten };
 }
+
+/** 1059-F (M8.r2, 23.11) — la règle de `zellEintrag` appliquée à une entrée DÉJÀ lue (`basis`, ex. la lecture A22) :
+ *  sous `bestaetigung:zellname_fiche_1121` AN, l'entrée écrite sous la fiche pour CETTE cellule (même maId, même nom de
+ *  cellule, `zelleFiche: true`) se fusionne Schicht par Schicht, la plus récente vaut, à égalité `basis`. AUS, ou sans
+ *  maId, ou sans entrée de fiche : `basis` tel quel. Avant, la lecture A22 REMPLAÇAIT zellEintrag au lieu de s'y ajouter. */
+export function mitFicheEintrag(basis, conf2, tag, zellName, maId) {
+  if (!zellnameFicheAn() || !id(maId)) return basis;
+  const karte = conf2 || {};
+  let fiche = null;
+  try {
+    const praefix = `${tag}_`, zn = namensSchluessel(zellName), m = id(maId);
+    for (const kk of Object.keys(karte)) {
+      if (!kk.startsWith(praefix)) continue;
+      const e = karte[kk];
+      if (e && e !== basis && typeof e === "object" && e.zelleFiche === true && id(e.maId) === m && namensSchluessel(e.zelle) === zn) { fiche = e; break; }
+    }
+  } catch { return basis; }
+  if (!fiche) return basis;
+  if (!basis) return fiche;
+  const schichten = { ...((fiche && fiche.schichten) || {}) };
+  for (const [s, e] of Object.entries((basis && basis.schichten) || {})) {
+    const f = schichten[s];
+    if (!f || String((e && e.ts) || "") >= String((f && f.ts) || "")) schichten[s] = e;
+  }
+  return { ...fiche, ...basis, schichten };
+}

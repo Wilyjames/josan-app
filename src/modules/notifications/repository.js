@@ -22,7 +22,7 @@
 import { sGet, sSet, sSeriell, DEMO, dualSchreiben, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer, edgeFehler, kvAus, konfigWarten } from "../../data/backendFlag.js"; const konfigBereit = () => { try { return konfigWarten(); } catch { return null; /* banc sans konfigWarten : comme avant */ } };   // PERF-0311 (ligne neutre)
-import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
+import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js"; import { glockeErledigtRaeumtAn, stabileGlockeId } from "./erledigtRaeumt.js";   // n°1061-a
 import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
@@ -34,7 +34,7 @@ import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
-import { wKey } from "../bestaetigung/logic.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2
+import { wochenEintrag } from "../../lib/wochenEintrag.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2 (HF 19.11 : maId d'abord sous A22, le nom sinon — wKey)
 import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
@@ -1940,7 +1940,7 @@ function serverUnveraendert(srv) {
  *  (même forme d'id, même défauts), sans la copie. */
 function ohneKvMeldung(n) {
   return {
-    id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    id: (glockeErledigtRaeumtAn() && stabileGlockeId(n)) || "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),   // n°1061-a · glocke:erledigt_raeumt_1123 : sous AN, l'id naît de l'élément (gx:<typ>:<an>:<ref>) — retirable ; sans référence, ou sous AUS, l'id aléatoire d'aujourd'hui
     created_at: new Date().toISOString(),
     prioritaet: "info",
     ...n,
@@ -2216,7 +2216,7 @@ const _notificationsRepositoryRoh = {
     if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
-};
+}; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn); import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh);   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
 // 17.09.2026 — domaine `meldungen` : la cloche appartient a tout le monde,
 // et c'est ecrit une fois pour toutes plutot que suppose par chaque module.
 // Les trois lectures restent libres — on ne refuse a personne de LIRE ses
@@ -2293,7 +2293,7 @@ async function sammelGlockenPruefen(posee, gueltig, direkt) {
     if (!jetzt.some(({ z: g }) => liste.some((s) => gleicheSchicht(g, s)))) continue;
     const c = await conf2Lesen();
     if (!c) continue;
-    const woche = z.name ? (c[wKey(z.weekTag, z.name)] || {}) : {};
+    const woche = z.name ? (wochenEintrag(c, z.weekTag, z.name, String(n.an || "").startsWith("ma:") ? String(n.an).slice(3) : null) || {}) : {};   // HF 19.11 (homonym-lesen) : la clé A22 par maId se lit aussi ; AUS : c[wKey(tag, nom)]
     const proSchicht = (woche && woche.schichten) || {};
     const beantwortet = (s) => jetzt.some(({ z: g }) => gleicheSchicht(g, s))
       || [proSchicht[`b${s.block}:t${s.tag}:p${s.pi == null ? 0 : s.pi}`], proSchicht[`b${s.block}:t${s.tag}`]]

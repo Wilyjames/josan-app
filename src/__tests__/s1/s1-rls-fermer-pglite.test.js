@@ -289,7 +289,9 @@ const VERLUST_ERWARTET = {
   "state:ist": ["unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "verwaltung", "qm"],
   "state:kaskade_journal": ["fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "qm"],
   "state:psaq": ["unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "qm"],
-  "state:rechnreg": ["unterkunft", "fahrgemeinschaft", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "qm"],
+  // n°1001 (22.11) : baseline = export prod du 22.11 (+71/−4 vs 03.11) ; [lohn, rechnung.register.import] fait partie des +71 —
+  // or ce droit ouvre state:rechnreg sous EIN (20261103180000:182) : lohn ne perd plus rechnreg (03.11 : il le perdait).
+  "state:rechnreg": ["unterkunft", "fahrgemeinschaft", "projektmanager", "kraftstoff", "fuhrpark", "verwaltung", "material", "qm"],
   "state:unterkunft:elmarke": ["fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "material", "qm"],
   "state:wa": ["unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "qm"],
   "zz:unbekannt": DROLES,

@@ -38,6 +38,7 @@ import { mapStatus, lnRecAkzeptiert, LN_AKZEPTIERT_ST } from "../logic.js";
 import { boxKey } from "../management.js";
 import { lnManagementRepository } from "../managementRepository.js";
 import LnManagementView from "../components/LnManagementView.jsx";
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 vi.mock("../../notifications/repository.js", async (orig) => {
   const echt = await orig();
@@ -92,7 +93,7 @@ describe("UNIT · les états d'un rec qui SONT une acceptation", () => {
   });
 
   it("Nach Tag : les deux boutons de reprise sont gardés par le rec, pas par la peinture", () => {
-    const VIEW = lies("modules/ln/components/LnManagementView.jsx");
+    const VIEW = lmvQuelle();
     expect(VIEW).toContain("zurueckZiel !== e.key && lnRecAkzeptiert(e.rec) &&");
     expect(VIEW).toContain('entkZiel !== e.key && !!e.rec && e.rec.st === "geprueft" &&');
   });
@@ -223,8 +224,10 @@ describe("KETTE · l'écran « Nach Tag »", () => {
     const html = rendre({ [KEY]: HOCHGELADEN, [boxKey(TAG, 0)]: BOX_BESTAETIGT });
     expect(html, "la carte est rendue").toContain("Frankfurt-Probe");
     // C'est bien le cas du staging : la box peint le jour « Akzeptiert »…
-    expect(html, "la pastille verte de la box").toMatch(/wchip green[^>]*>\s*✓\s*Akzeptiert/);
-    expect(html, "et le rec, lui, n'est pas accepté").not.toMatch(/wchip blue[^>]*>\s*⏳\s*Eingereicht/);
+    // M13 (04.12) format LN, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règle 9), décision M3 : la puce de statut ne porte
+    // plus l'emoji de son statut (✓ ⏳) — même puce, même couleur, même mot. Le négatif suit, sinon il passerait à vide.
+    expect(html, "la pastille verte de la box").toMatch(/wchip green[^>]*>\s*Akzeptiert/);
+    expect(html, "et le rec, lui, n'est pas accepté").not.toMatch(/wchip blue[^>]*>\s*Eingereicht/);
     // …et aucune porte qui refuserait ne s'offre.
     expect(html).not.toContain("Entscheidung zurücknehmen");
     expect(html).not.toContain("entkoppeln");

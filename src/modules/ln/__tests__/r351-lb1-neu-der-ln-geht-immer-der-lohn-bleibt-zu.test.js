@@ -23,9 +23,6 @@
 //  geschlossen — keine Lohnwirkung » (pas d'erreur, pas de « Danke! » muet).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { ABSCHLUSS_KEY } from "../../abschluss/repository.js";
@@ -36,7 +33,8 @@ import { lnLohnWirkungText, lnLohnMonatZu, ersterZuMonat } from "../lnMonatSperr
 import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const APP = quelle();
-const LNM = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/components/LnManagementView.jsx"), "utf8");
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
+const LNM = lmvQuelle();
 
 // KW 40/2026 : lundi 28.09 → dimanche 04.10 ; jour 3 = jeudi 01.10.2026.
 const TAG = "28.09-04.10.26";
@@ -153,11 +151,11 @@ function upLn() {
   if (a < 0) return "";
   return APP.slice(a, APP.indexOf("setLnForm(null);};", a));
 }
-/** Les deux boutons « hochladen » / « digital erfasst ✓ » de la carte du Mitarbeiter. */
+/** Le bouton « hochladen » de la carte du Mitarbeiter (« digital erfasst ✓ » est retiré : M3 08.12, ordre de la propriétaire). */
 function maKnoepfe() {
   const i = APP.indexOf("setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});");
   if (i < 0) return "";
-  return APP.slice(APP.lastIndexOf("<button", i), APP.indexOf("{tt(\"digital erfasst ✓\")}</button>", i));
+  return APP.slice(APP.lastIndexOf("<button", i), APP.indexOf("{tt(\"hochladen\")}</button>", i));
 }
 
 // App.jsx ne se monte pas ici : la mesure lit la source, comme S158-4 et
@@ -175,12 +173,12 @@ describe("R3.5.1 · L-B1-neu — la carte du Mitarbeiter dépose toujours, et le
     expect(k).toMatch(/toast\(lnZuM\?`\$\{tt\("LN hochgeladen"\)\} · \$\{tt\(lnLohnWirkungText\(lnZuM\)\)\}`:tt\("LN hochgeladen — Danke!"\)\)/);
   });
 
-  it("« hochladen » et « digital erfasst » ne sont jamais fermés par le mois clos", () => {
+  it("« hochladen » n'est jamais fermé par le mois clos ; « digital erfasst » n'existe plus (M3 08.12)", () => {
     const k = maKnoepfe();
     expect(k).not.toBe("");
     expect(k).not.toMatch(/lnZuGrund\?\{disabled:true/);
-    expect(k, "« digital erfasst » ne refuse plus le mois clos").not.toContain("Monat abgeschlossen: keine Änderung mehr möglich.");
-    expect(k).toContain("lnLohnWirkungText(mkL)");
+    expect(k).not.toContain("Monat abgeschlossen: keine Änderung mehr möglich.");
+    expect(APP).not.toContain("{tt(\"digital erfasst ✓\")}</button>");
   });
 
   it("le LN d'un mois clos porte le mot, chez le Mitarbeiter et sur la tafel (lnb/lohn)", () => {

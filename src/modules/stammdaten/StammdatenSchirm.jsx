@@ -19,14 +19,14 @@ import FicheLueckenHinweis from "./FicheLueckenHinweis.jsx";
 import GeduldigesFeld from "../../components/GeduldigesFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import { KOMBINATIONEN_STANDARD, kombinationAngelegtEreignis, kombinationEntferntEreignis, kombinationGrund, kombinationKollisionEreignis, kombinationenVon, standardFunktion } from "../../lib/funktionen.js";
-import KontoUmhaengen from "./KontoUmhaengen.jsx";
+import KontoUmhaengen from "./KontoUmhaengen.jsx"; import { kontoUmhaengenAusfuehren, zielZustand } from "./kontoUmhaengen.js"; import { emailWarnungen, kontoFixAn, kontoFixPerMail, kontoVerwaist, lebendeIds, nichtVerknuepft } from "./kontoFix1208.js"; import KontenPruefung from "./KontenPruefung.jsx"; import { appNichtVerknuepft, kontenFehlerText, kontenHotfixAn, kontenPruefung, kontoAnzeige } from "./kontenHotfix1213.js";   /* Z1 HOTFIX 5 (13.12) : verwaltung:konten_hotfix_1213 (AUS = l écran d hier) */   // M3 konto-fix 1208 (B2 · B3 · G3 · G4 · G5 ; G7 · G11 · C6 · C7 sous verwaltung:konto_fix_1208)
 import ModuleJeProfil from "../rechte/ModuleJeProfil.jsx";
 import { NUR_SUIVI_ROLLEN } from "../lohn/rechte.js";
 import { PSA, PSA_BASE, SAFE, SAFE_BASE } from "../../lib/psa.js";
 import React from "react";
 import RechteMatrix from "../rechte/RechteMatrix.jsx";
 import { STAMM_ORDNUNG, zielStundenNormal } from "./stammSchirm.js";
-import StammFaulBlock from "./StammFaulBlock.jsx";
+import StammFaulBlock from "./StammFaulBlock.jsx"; import StammMaZeile from "./StammMaZeile.jsx"; import { stammMaZeileSofort } from "./stammMaZeilenSchalter.js";   // 18.11 LENTEUR : perf:stamm_ma_zeilen (AUS) — les lignes Mitarbeiter loin de l'écran attendent
 import StammKopf from "./StammKopf.jsx";
 import { StundensatzAbweichungen } from "../lohn/components/StundensatzMatrix.jsx";
 import { URLAUB_NICHT_ERFASST, urlaubAnspruchAusFiche, urlaubSaisieFestAn } from "../verwaltung/urlaubSaisieFest.js";
@@ -41,8 +41,8 @@ import { akteurPerson, logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean, formatTel, normTel, uid } from "../../lib/format.js";
 import { darfDokumentRegel, dokumentRegelSetzen, verwaltungRepository } from "../verwaltung/repository.js";
 import { distanzRepository } from "../einsatzsteuerung/repository.js";
-import { eintrittFehler, eintrittInFrappe, eintrittMax } from "./eintritt.js";
-import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../verwaltung/mitarbeiterAnlegen.js";
+import { eintrittFehler, eintrittFixAn, eintrittInFrappe, eintrittMax } from "./eintritt.js"; import EintrittFeld from "./EintrittFeld.jsx";   // hotfix 11.12 : stammdaten:eintritt_fix_1211 (AUS)
+import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../verwaltung/mitarbeiterAnlegen.js"; import { LINK_ERSETZT, ausstehendAbwarten, ausstehendMerken, einladenSperre, ficheNachSchreiben, maAnlageAn } from "./maAnlage.js"; import MaNameFeld from "./MaNameFeld.jsx"; import GeburtstagFeld from "./GeburtstagFeld.jsx"; import MaEntwurf from "./MaEntwurf.jsx"; /* 18.12 PRIORITÄT 1 : stammdaten:ma_anlage_1218 (AUS) — maAnlage.js */
 import { frage } from "../../lib/frage.js";
 import { funktionenRepository } from "../verwaltung/funktionenRepository.js";
 import { heuteIso } from "../../lib/dates.js";
@@ -51,17 +51,20 @@ import { kontenAusCache, kontenCacheBinden, kontenMerken } from "../../lib/konte
 import { maPasst } from "../../lib/maSuche.js";
 import { mitarbeiterEntfernen } from "../../lib/stammdaten.js";
 import { notificationsRepository } from "../notifications/repository.js";
+import { austrittLohnMelden } from "./austrittLohnGlocke.js";   // L8 v2 (30.11, C50)
+import OnboardingCheckliste from "./OnboardingCheckliste.jsx";   // F4 vague 3 (30.11, C50) : verwaltung:onboarding_checkliste_1130 (AUS)
 import { rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
 import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js";
 import { stammNeueFiche } from "../verwaltung/neueFiche.js";
 import { schalterAn as stammSchalterAn } from "../../data/backendFlag.js";
+import { FIX_GROS1, kaskadeFehlerText, schichtenMitFunktion } from "../../lib/fixGros1.js"; import { geprueftSchreiben } from "../lohn/stammdatenRueckleser.js";   // gros-1 (08.12) : interrupteur read_from["stamm:fix_gros1_1208"], AUS = comme avant
 import { stammVorladen } from "./stammVorladen.js";
 import { standardRollen } from "../../lib/rechteKatalog.js";
 import { supabase } from "../../supabase.js";
 import { tempPasswort } from "../../lib/bugs947/zufall.js";
 import { usePasstPlatzhalter } from "../../lib/feldPassung.js";
-import { useVerwaltung } from "../verwaltung/hooks.js";
+import { useVerwaltung } from "../verwaltung/hooks.js"; import { StammZwilling } from "../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
 import { vertragsAnspruch } from "../../lib/vertrag.js";
 import { zahlUrteil, zahlWert } from "../../lib/eingabeUrteil.js";
 import { BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug, rechteGesten } from "../../legacy/App.jsx";   // T36 : déclarations restées dans App.jsx (exportées sur leur ligne) — import en cycle, lues seulement au rendu
@@ -188,7 +191,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       okLabel:tt("Regel ändern")}))return;
     try{
       const res=await dokumentRegelSetzen(r,{drole,stammdaten:sd,
-        schreiben:async(sdNeu)=>{setStammdaten(sdNeu);return true;}});
+        schreiben:async(sdNeu)=>{if(stammSchalterAn(FIX_GROS1))return (await geprueftSchreiben(setStammdaten(sdNeu),(f)=>dokumentRegel(f)===r))!=="verloren";/* gros-1 n°9 : AN = la Sperrregel relue avant « neu gesperrt » */setStammdaten(sdNeu);return true;}});
       if(res.neuGesperrt.length)
         toast(`${res.neuGesperrt.length} ${tt("Mitarbeiter neu gesperrt")}`,"warn");
     }catch(e){toast(tt(e&&e.message)||tt("Nicht möglich"),"err");}
@@ -306,7 +309,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
   // une CLÉ, et `aktionRepli` (repli append-only de K-1676) déplie déjà `_` en
   // espace — les deux formes désignaient le même acte. Le libellé lisible est
   // dans AKTION_LABEL ; l'ancienne clé y reste, marquée « historique ».
-  const pauseVorherRef=React.useRef({});
+  const pauseVorherRef=React.useRef({}); const[maEntwurf,setMaEntwurf]=useState(null);const maAnlage=maAnlageAn();const maAnlageKlick=(e)=>{const b=e.target&&e.target.closest&&e.target.closest("button");if(!b||b.disabled||b.textContent.trim()!==tt("+ Mitarbeiter"))return;e.preventDefault();e.stopPropagation();setMaEntwurf("");};const maEinladenKlick=(m)=>(e)=>{const b=e.target&&e.target.closest&&e.target.closest("button");if(!b||b.disabled||b.getAttribute("data-anker")!=="master-einladen")return;e.preventDefault();e.stopPropagation();einladenNachSchreiben(m);};const einladenNachSchreiben=async(m)=>{await ausstehendAbwarten();const f=ficheNachSchreiben(m);const sp=einladenSperre(f);if(sp)return toast&&toast(tt(sp),"warn");return inviteMA(f);};const updM=(id,f,v)=>ausstehendMerken(upd(id,f,v),{id,feld:f,wert:f==="tel"?normTel(v):v});const anlegenMitName=(name)=>{const m=neuerMitarbeiterMitSpur();if(!m)return null;const alt=m.name;m.name=name;setMaSuche("");const p=ausstehendMerken(stammNeueFiche.schreiben(m,()=>mitarbeiterSchreiben(frisch=>({...frisch,mitarbeiter:(frisch.mitarbeiter||[]).some(x=>x&&x.id===m.id)?(frisch.mitarbeiter||[]).map(x=>x&&x.id===m.id&&x.name===alt?{...x,name}:x):[...(frisch.mitarbeiter||[]),m]}))).then(()=>true,e=>{toast(tt(schreibFehlerText(e)),"err");return false;}),{id:m.id,feld:"name",wert:name});p.then(ok=>{if(ok&&alt!==name)Promise.resolve(logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_geaendert",ref:m.id,vorher:alt,nachher:name,details:{feld:"name",name}})).catch(()=>{});});stammMaZeileSofort(m.id);neueFicheZeigen(m.id);setMaEntwurf(null);return p;}; /* 18.12 PRIORITÄT 1 : stammdaten:ma_anlage_1218 (AUS) — maAnlage.js */
   const pauseJournal=(aktion,ref,vorher,nachher)=>{
     const a=vorher==null||vorher===""?"—":String(vorher);
     const b=nachher==null||nachher===""?"—":String(nachher);
@@ -325,7 +328,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     const alt=aktuell[f];const wert=f==="tel"?normTel(v):v;
     if((alt??"")===(wert??""))return;
     try{await mitarbeiterSchreiben(fr=>({...fr,mitarbeiter:(fr.mitarbeiter||[]).map(x=>
-      x&&x.id===id?{...x,[f]:wert}:x)}));}catch(e){toast(tt(schreibFehlerText(e)),"err");return;}
+      x&&x.id===id?{...x,[f]:wert}:x)}));}catch(e){toast(tt(schreibFehlerText(e)),"err");return false;}
     // U4.3 · UNE ADRESSE QUI CHANGE PERIME SES DISTANCES.
     // Tant que la matrice etait vide, ca ne se voyait pas. Maintenant qu'elle
     // se remplit, une adresse modifiee laisserait derriere elle des trajets
@@ -355,7 +358,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     {const a0=alt==null||alt===""?"—":String(alt);const b0=wert==null||wert===""?"—":String(wert);
       if(a0!==b0)logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_geaendert",
         ref:id||"",vorher:a0,nachher:b0,
-        details:{feld:f,name:aktuell.name||""}}).catch(()=>{});}};
+        details:{feld:f,name:aktuell.name||""}}).catch(()=>{});}return true;};
   // 17.09.2026 — UN VERROU ANTI DOUBLE-CLIC A ETE POSE ICI, PUIS RETIRE.
   // Le constat etait juste sur le fond (deux clics rapides creent deux fiches
   // vides, tracees deux fois, indiscernables a l'ecran), mais il venait d'une
@@ -368,7 +371,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
   // double-clic doit etre ferme un jour, c'est le bouton qui se desactive
   // pendant l'ecriture, pas la forme de ce geste qui change.
   const add=()=>{const m=neuerMitarbeiterMitSpur();setMaSuche("");stammNeueFiche.schreiben(m,()=>mitarbeiterSchreiben(frisch=>({...frisch,   // STAMM-NEUE-FICHE-ZWEIMAL : la file rejoue le rappel entier (mitWiederholung, 10 fois) — une fiche DEJA posee ne se repose pas, sinon deux fiches portent le MEME id ; et la recherche se vide, sinon la carte neuve naitrait derriere le filtre
-    mitarbeiter:(frisch.mitarbeiter||[]).some(x=>x&&x.id===m.id)?(frisch.mitarbeiter||[]):[...(frisch.mitarbeiter||[]),m]})).catch(e=>toast(tt(schreibFehlerText(e)),"err")));neueFicheZeigen(m.id);};   // K4-BUERO-NAME : läuft das Schreiben DIESER Fiche schon (Doppelklick), wird es nicht wiederholt   // la carte se montre AUSSITOT (la pose optimiste l a deja rendue), pas au retour du reseau : un geste qui attend trois secondes avant de montrer quoi que ce soit se reclique
+    mitarbeiter:(frisch.mitarbeiter||[]).some(x=>x&&x.id===m.id)?(frisch.mitarbeiter||[]):[...(frisch.mitarbeiter||[]),m]})).catch(e=>toast(tt(schreibFehlerText(e)),"err")));stammMaZeileSofort(m.id);neueFicheZeigen(m.id);};   // K4-BUERO-NAME : läuft das Schreiben DIESER Fiche schon (Doppelklick), wird es nicht wiederholt   // la carte se montre AUSSITOT (la pose optimiste l a deja rendue), pas au retour du reseau : un geste qui attend trois secondes avant de montrer quoi que ce soit se reclique
   // 02.09.2026, agents — « Créer un Mitarbeiter n'entre pas au journal » :
   // A3 (« un homme : créé, complété, actif, retiré ») n'avait pas de première
   // borne. La fiche apparaît aussitôt dans le plan, la paie et l'Unterkunft ;
@@ -501,7 +504,9 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           // plus l'être par l'homme, et sans une Bestätigung stellvertretend
           // elles ne paraîtront jamais au Lohn-Monat.
           unbestaetigt:offeneZusagen.length,
-          stundenlohn:(m&&m.id&&sd.loehne&&sd.loehne[m.id])?sd.loehne[m.id].std??null:null}}).catch(()=>{});
+          /* Z1 audit-fix 13.12 (audit B HAUT 2) : plus de stundenlohn dans la trace — le journal n'emporte pas de donnée de paie */}}).catch(()=>{});
+      // L8 v2 (30.11, C50) : sous lohn:austritt_glocke_1130 (AUS), la Lohnbuchhaltung apprend l'Austritt (jour, mois, alerte mois clos) — austrittLohnGlocke.js
+      if(m&&m.id)austrittLohnMelden({maId:m.id,name:m.name||null,datum:stichtag}).catch(e=>console.warn("[stamm] Austritt-Glocke Lohn",e));
       // n°430 : ses Dokumente partent avec lui — archivés (deletedAt) et tracés,
       // jamais orphelins (l'alarme redescend, le Dokumenttyp redevient supprimable).
       // 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi (c) de la vague 3) : ON RELIT
@@ -523,7 +528,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt")
         .then(()=>sGet("state:qualis",null))
         .then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})
-        .catch((e)=>console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message));}};
+        .catch((e)=>{console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message);if(stammSchalterAn(FIX_GROS1))toast(tt(kaskadeFehlerText(e)),"err");});}};   // gros-1 n°2 : AN = l échec de la cascade se DIT
 
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
   const isAdmin=istAdmin(drole);
@@ -556,7 +561,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
   const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
     catch(e){setKonten(k=>k||[]);setKontenFehler(klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden.")));if(!(typeof konten!=="undefined"&&konten===null))toast&&toast(e.message,"warn");}};   /* A1 anciens-39 (14.11) : la lecture d'OUVERTURE (liste encore jamais lue : konten === null) ne lance plus de toast par-dessus l'écran (il couvrait « Baustelle → Büro umstellen » à 390) ; son échec se lit à sa place (l.1193). Une relecture ratée, liste déjà là, garde son toast (C1). `typeof` : les bancs qui découpent loadKonten (lot-c C1, k4 ⑧) ne passent pas `konten` — ils gardent le toast d'avant. */
   useEffect(()=>{if(isAdmin||darfEinladen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);
-  const accOf=(m)=>kontoDerAdresse((konten||[]).filter(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&mailGleich(p.email,m.email))),m);   // R29A-6 (11.11) : la clé de la maison (trim + NFKC + casse), comme inviteMA · r33 : apres une adresse corrigee, deux comptes portent la fiche — celui de l adresse ACTUELLE d abord (verwaltung/logic.js)
+  const accOf=(m)=>kontoDerAdresse((konten||[]).filter(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&mailGleich(p.email,m.email))||kontoFixPerMail(p,m,lebend)),m);const lebend=lebendeIds(sd.mitarbeiter);   // M3 konto-fix 1208 (B2 · B3/G5) : aussi par e-mail le compte d'une fiche SUPPRIMÉE (Wiedereintritt) et le compte Disposition sans fiche — modules/stammdaten/kontoFix1208.js   // R29A-6 (11.11) : la clé de la maison (trim + NFKC + casse), comme inviteMA · r33 : apres une adresse corrigee, deux comptes portent la fiche — celui de l adresse ACTUELLE d abord (verwaltung/logic.js)
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
       // n°169 — même acte, même trace : l'écran des Stammdaten invite aussi.
@@ -567,7 +572,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       toast&&toast(result?.delivery==="smtp_accepted"
         ? "Einladung an den E-Mail-Server übergeben: "+m.email+" · Bitte auch den Spam-Ordner prüfen."
         : "Einladung gesendet an "+m.email);
-      await loadKonten();}catch(e){toast&&toast(e.message,"warn");if(e&&e.frist)loadKonten();}setBusyK("");};   // K4-BUERO-NAME : nach der Frist sagt die neu gelesene Liste, ob das Konto doch entstand
+      await loadKonten();}catch(e){toast&&toast(e.message,"warn");if(e&&(e.frist||e.grund==="konto_besteht"))loadKonten();}setBusyK("");};   // M3 konto-fix 1208 (G6) : « konto_besteht » relit la liste — le compte existant (gesperrt, verwaist, Dispo) se montre et ses gestes avec   // K4-BUERO-NAME : nach der Frist sagt die neu gelesene Liste, ob das Konto doch entstand
   // ============================================================
   //  07.10.2026 · Wortlaut 391 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI INVITÉ
   //  PLUSIEURS MITARBEITER À LA FOIS... ÇA DOIT ÊTRE DE NOUVEAU DISPONIBLE...
@@ -596,6 +601,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     if(!m.email||!clean(m.email))return{st:"ohne_mail",wort:"keine E-Mail"};
     if(kontenFehler||konten===null)return{st:"unbekannt",wort:kontenFehler||tt("Wird geladen …")};
     const a=accOf(m);
+    if(!a&&zielZustand(m,heuteIso()))return{st:"ausgetreten",wort:tt("Einladen"),titel:tt("Die Personalakte ist deaktiviert oder ausgetreten — sie erhält kein Konto.")};   // M3 konto-fix 1208 (G3) : le serveur refuse aussi (akte_ausgetreten)
     if(!a){const dop=mailAndererTraeger(m,sd.mitarbeiter);return dop?{st:"doppelt",wort:tt("Einladen"),titel:`${tt("Diese E-Mail steht auch bei")} ${dop.name||"—"} — ${tt("ein Konto gehört zu genau einem Mitarbeiter. Bitte die doppelte E-Mail korrigieren.")}`}:{st:"einladbar",wort:tt("Einladen")};}
     if(a.aktiv===false)return{st:"gesperrt",wort:"⛔",acc:a};
     if(a.confirmed)return{st:"aktiv",wort:tt("✓ Aktiv"),acc:a};
@@ -614,11 +620,22 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       await loadKonten();
     }catch(e){toast&&toast(e.message,"warn");}
     setBusyK("");};
+  // M3 konto-fix 1208 (B2 · G4) — RÉACTIVER d'ici. Un compte ⛔ n'avait, à cet écran, que Reset
+  // et Löschen ; le Wiedereintritt finissait dans l'impasse. Le serveur refuse une fiche sortie.
+  const kontoAktivieren=async(a)=>{if(!a||!a.id)return;
+    if(!await frage({titel:tt("Konto wieder aktivieren?"),text:a.email||"",gefahr:false,
+      details:tt("Die Person kann sich danach wieder anmelden — mit ihren bisherigen Rechten."),okLabel:tt("Aktivieren")}))return;
+    setBusyK(a.email);try{await callAdmin({action:"setActive",userId:a.id,aktiv:true});toast&&toast(tt("Zugang aktiviert ✓"));await loadKonten();}
+    catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  // M3 konto-fix 1208 (B2) — le compte rattaché par e-mail (fiche supprimée) se RELIE à cette fiche.
+  const kontoHierher=async(a,m)=>{setBusyK(a.email);
+    try{await kontoUmhaengenAusfuehren({konto:a,von:{id:a.mitarbeiter_id||"",name:tt("gelöschte Personalakte")},ziel:m,callAdmin,frage,toast,nachher:loadKonten,heute:heuteIso()});}
+    finally{setBusyK("");}};
   // Ceux à qui il reste quelque chose à envoyer : jamais un compte actif,
   // jamais un compte désactivé (le rouvrir est un autre geste), jamais un
   // homme sans adresse — et rien du tout tant que la liste n'est pas lue.
-  const einladbare=(sd.mitarbeiter||[]).filter(m=>["einladbar","erneut"].includes(einladeStand(m).st));
-  const[sammelLauf,setSammelLauf]=useState(null); // {gesamt,fertig,name} pendant l'envoi
+  const einladbare=(sd.mitarbeiter||[]).filter(m=>["einladbar","erneut"].includes(einladeStand(m).st)&&!(maAnlage&&einladenSperre(m)));
+  const[sammelLauf,setSammelLauf]=useState(null); const khfAn=kontenHotfixAn()&&(isAdmin||darfEinladen);const khfPruefung=useMemo(()=>(khfAn&&Array.isArray(konten)&&!kontenFehler?kontenPruefung({konten,mitarbeiter:sd.mitarbeiter,heute:heuteIso()}):null),[khfAn,konten,kontenFehler,sd.mitarbeiter]);const khfVerknuepfen=async(a,m)=>{if(!a||!a.id||!m)return false;if(!await frage({titel:tt("Konto mit Personalakte verknüpfen?"),text:`${kontoAnzeige(a)} → ${m.name}`,details:tt("Das Konto trägt danach den Namen dieser Personalakte und sieht ihre Schichten. Die Änderung steht im Verlauf (wer, wann, vorher, nachher)."),okLabel:tt("Verknüpfen")}))return false;setBusyK(a.id);try{if(demoOn)setKonten(k=>(k||[]).map(p=>p.id===a.id?{...p,mitarbeiter_id:m.id}:p));else{const{error}=await supabase.rpc("konto_akte_verknuepfen",{p_profil:a.id,p_akte:m.id});if(error)throw error;await loadKonten();}toast&&toast(`${tt("Verknüpft")}: ${kontoAnzeige(a)} → ${m.name}`);return true;}catch(e){toast&&toast(kontenFehlerText(e),"warn");if(!demoOn)loadKonten();return false;}finally{setBusyK("");}};const khfDeaktivieren=async(a,akte)=>{if(!a||!a.id)return;if(!await frage({titel:tt("Konto deaktivieren?"),text:a.email||kontoAnzeige(a),details:`${tt("Zweites Konto derselben Akte")}${akte&&akte.name?" ("+akte.name+")":""}. ${tt("Das Konto kann sich danach nicht mehr anmelden; das andere Konto bleibt aktiv. Gelöscht wird nichts.")}`,gefahr:true,okLabel:tt("Deaktivieren")}))return;setBusyK(a.id);try{if(demoOn)setKonten(k=>(k||[]).map(p=>p.id===a.id?{...p,aktiv:false}:p));else{const{error}=await supabase.rpc("konto_zweitkonto_deaktivieren",{p_profil:a.id});if(error)throw error;await loadKonten();}toast&&toast(tt("Konto deaktiviert ✓"));}catch(e){toast&&toast(kontenFehlerText(e),"warn");if(!demoOn)loadKonten();}finally{setBusyK("");}}; // {gesamt,fertig,name} pendant l'envoi   /* Z1 HOTFIX 5 (13.12) : verwaltung:konten_hotfix_1213 — Konten prüfen (RPC 20261213680000) */
   // ============================================================
   //  SMART · LOT E (§2.4) — « VERBUNDEN » SUR LA PERSONNE.
   //
@@ -734,7 +751,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       meldeZugangEntzug(acc.id,acc.name||acc.email||"",verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
-  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
+  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/><StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
     {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" ordnung={STAMM_ORDNUNG.demo} sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
       <div className="rowbtns">
         {demoOn
@@ -787,7 +804,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           onSpeichern={v=>setStammdaten({...sd,social:{...(sd.social||{}),instagram:v}})}/></label>
         <label className="lbl">TikTok<StammTextFeld className="inp" wert={sd.social?.tiktok||""} placeholder="https://tiktok.com/@…"
           onSpeichern={v=>setStammdaten({...sd,social:{...(sd.social||{}),tiktok:v}})}/></label></fieldset></Sec>
-    <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sprung="regeln" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}><div className="hint" role="note" data-testid="stamm-pause-nur-lesen" style={{marginBottom:8}}>🔒 {tt("Nur lesen — die Pausenregel wird unter Lohn (automatisch) › Konditionen geändert.")}{onZiel&&ansichtenVon(drole).includes("lohnauto")&&!NUR_SUIVI_ROLLEN.includes(drole)&&<button type="button" className="btn-ghost sm" style={{marginLeft:8}} data-testid="stamm-pause-zum-editor" onClick={()=>onZiel({view:"lohnauto",tab:"konditionen"})}>{tt("Zu den Konditionen")}</button>}</div><fieldset disabled className="nur-lesen" data-testid="stamm-pause-feld">
+    <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sprung="regeln" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}><div className="hint" role="note" data-testid="stamm-pause-nur-lesen" style={{marginBottom:8}}>🔒 {tt("Nur lesen — die Pausenregel wird unter Lohn (automatisch) › Konditionen geändert.")}{onZiel&&ansichtenVon(drole).includes("lohnauto")&&!NUR_SUIVI_ROLLEN.includes(drole)&&<button type="button" className="btn-ghost sm" style={{marginLeft:8}} data-testid="stamm-pause-zum-editor" onClick={()=>onZiel({view:"lohnauto",tab:"konditionen"})}>{tt("Zu den Konditionen")}</button>}</div><fieldset disabled className="nur-lesen" data-testid="stamm-pause-feld">{/* gros-1 n°30 (08.12) : ce fieldset est TOUJOURS désactivé — les gestionnaires d écriture ci-dessous ne partent jamais (code mort, gardé tel quel) ; seul Lohn › Konditionen écrit la Pausenregel */}
       {/* 03.09 (16 h) : les deux `pauseSpur(…)` portaient « pausenregel
           geaendert » ; la clé souligné existait déjà (module Konditionen).
           Le balayage lit désormais `spur`/`pauseSpur`. */}
@@ -842,7 +859,14 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
               <td data-lbl={tt("Bezeichnung")}><input className="inp cell" value={f.name||""} placeholder={tt("Bezeichnung")}
                 onChange={e=>schreib({...f,name:e.target.value})}/></td>
               <td data-lbl={tt("Herkunft")}><span className="fns">{kollision?tt("Code ist schon vergeben"):gueltig?tt("aktiv"):tt("unvollständig — wirkt noch nicht")}</span></td>
-              <td data-lbl={tt("Entfernen")}><button className="edp-del" title={tt("Funktion entfernen")} onClick={()=>{
+              <td data-lbl={tt("Entfernen")}><button className="edp-del" title={tt("Funktion entfernen")} onClick={async()=>{
+                if(stammSchalterAn(FIX_GROS1)){const n=schichtenMitFunktion(data&&data.weeks,f.code,funktionsCode);/* gros-1 n°12 : AN = une question qui nomme le code et ses Schichten, le catalogue et le journal APRÈS l écriture relue */
+                  if(!(await frage({titel:tt("Funktion entfernen?"),text:`${f.code||""} ${f.kuerzel||""}`.trim()||tt("Funktion"),gefahr:true,okLabel:tt("Entfernen"),
+                    details:`${n} ${tt("Schicht(en) im Plan tragen diese Funktion.")} ${tt("Ohne Code wird sie aus importierten Plänen entfernt.")}`})))return;
+                  const nr=arr.filter((_,j)=>j!==i);const codes=(l)=>JSON.stringify((l||[]).map(x=>String((x&&x.code)||"")));
+                  const st=await geprueftSchreiben(setStammdaten({...sd,funktionen:nr}),(fr)=>codes(fr.funktionen)===codes(nr),{toast,was:tt("Funktion entfernen")});
+                  if(st==="verloren")return;setEigeneFunktionen(nr);
+                  logEreignis({domaene:"stammdaten",aktion:"funktion_entfernt",ref:String(f.code||""),vorher:`${f.code||""} ${f.kuerzel||""}`,nachher:"—"}).catch(()=>{});return;}
                 const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,funktionen:nr});setEigeneFunktionen(nr);
                 logEreignis({domaene:"stammdaten",aktion:"funktion_entfernt",ref:String(f.code||""),
                   vorher:`${f.code||""} ${f.kuerzel||""}`,nachher:"—"}).catch(()=>{});}}>{tt("×")}</button></td></tr>);})}
@@ -1051,9 +1075,14 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     {darfRegelnAendern&&<Sec n="📅" t="Vorschau — Horizont"
       sub="Wie weit nach vorn sucht die Vorschau nach Nachweisen, die vor einer geplanten Schicht ablaufen?">
       <label className="lbl">{tt(VORSCHAU_HORIZONT_LABEL)}
-        <input className="inp" type="number" min={VORSCHAU_HORIZONT_MIN} max={VORSCHAU_HORIZONT_MAX}
+        {stammSchalterAn(FIX_GROS1)?<GeduldigesFeld className="inp" type="number" min={VORSCHAU_HORIZONT_MIN} max={VORSCHAU_HORIZONT_MAX} ankerName="stamm-vorschau-horizont" value={vorschauHorizont(sd)}
+          pruefen={(v)=>zahlUrteil(v,{min:VORSCHAU_HORIZONT_MIN,max:VORSCHAU_HORIZONT_MAX,ganz:true})}
+          onCommit={(v)=>{const w=zahlWert(v);const n=w===""?VORSCHAU_HORIZONT_STANDARD:Math.trunc(w);const vorher=vorschauHorizont(sd);if(n===vorher)return;/* gros-1 n°31 : AN = une écriture à la sortie, relue, puis le Verlauf */
+            geprueftSchreiben(setStammdaten({...sd,vorschauHorizontTage:n}),(f)=>vorschauHorizont(f)===n,{toast,was:tt(VORSCHAU_HORIZONT_LABEL),
+              ok:()=>logEreignis({domaene:"stammdaten",aktion:"regeln_geaendert",ref:"vorschauHorizontTage",vorher:String(vorher),nachher:String(n),details:{feld:"vorschauHorizontTage"}}).catch(()=>{})});}}/>
+        :<input className="inp" type="number" min={VORSCHAU_HORIZONT_MIN} max={VORSCHAU_HORIZONT_MAX}
           value={vorschauHorizont(sd)}
-          onChange={(e)=>{const s=String(e.target.value).trim();if(s===""){setStammdaten({...sd,vorschauHorizontTage:VORSCHAU_HORIZONT_STANDARD});return;}const n=Math.trunc(+s);if(!Number.isFinite(n)||n<VORSCHAU_HORIZONT_MIN||n>VORSCHAU_HORIZONT_MAX)return;setStammdaten({...sd,vorschauHorizontTage:n});}}/>
+          onChange={(e)=>{const s=String(e.target.value).trim();if(s===""){setStammdaten({...sd,vorschauHorizontTage:VORSCHAU_HORIZONT_STANDARD});return;}const n=Math.trunc(+s);if(!Number.isFinite(n)||n<VORSCHAU_HORIZONT_MIN||n>VORSCHAU_HORIZONT_MAX)return;setStammdaten({...sd,vorschauHorizontTage:n});}}/>}
       </label></Sec>}
     {/* 03.09.2026 — LA PORTE DE LA CLAUSE DU WORTLAUT (§14.2 ; voir
         `rechteSetzen` en tête de ce composant). Treize domaines, la même
@@ -1104,15 +1133,15 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           d'origine, inchangee, colonne pour colonne.
           ============================================================ */}
       {(()=>{const n=(sd.mitarbeiter||[]).filter(m=>maPasst(m,maSuche)).length;const alle=(sd.mitarbeiter||[]).length;
-        return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}}>
+        return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}} onClickCapture={maAnlage?maAnlageKlick:undefined}>
           <input className="inp" type="search" data-anker="stammdaten.mitarbeiter-suche" value={maSuche} onChange={e=>setMaSuche(e.target.value)}
             placeholder={maSuchePh} ref={maSucheFeld} title={maSucheTitel} aria-label={tt("Mitarbeiter suchen")}
             style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""} data-anker="verwaltung-stamm-nouveau-mitarbeiter" onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Proprietaire) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
-          {maSuche.trim()?<span className="muted" style={{fontSize:"var(--fs-md)"}}>{n} / {alle}</span>:null}
+          {maAnlage&&maEntwurf!=null?<MaEntwurf anlegen={anlegenMitName} abbrechen={()=>setMaEntwurf(null)}/>:null}{maSuche.trim()?<span className="muted" style={{fontSize:"var(--fs-md)"}}>{n} / {alle}</span>:null}
           {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:"var(--fs-md)"}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
         </div>;})()}
-      <FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()}/>{/* AUD-D02-G1-003 (05.11.2026) : la fiche active incomplète se dit, champs nommés */}<BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben} schreibRechte={sd.schreibrechte||null} urlaubKonto={vwFn.laedt?null:vwFn.urlaubKonto}/><div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
+      <FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()}/>{/* AUD-D02-G1-003 (05.11.2026) : la fiche active incomplète se dit, champs nommés */}<OnboardingCheckliste sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()} kontoStand={(isAdmin||darfEinladen)?einladeStand:null} maDokumente={(vwFn.laedt||vwFn.lesefehler)?null:vwFn.maDokumente} qualis={qualis}/>{/* F4 vague 3 (30.11, C50) : la checklist d'onboarding, sous verwaltung:onboarding_checkliste_1130 (AUS : rien) */}{khfPruefung&&<KontenPruefung pruefung={khfPruefung} busyK={busyK} sammelLauf={sammelLauf} einladeStand={einladeStand} onVerknuepfen={khfVerknuepfen} onDeaktivieren={khfDeaktivieren} onEinladen={inviteMA}/>}{/* Z1 HOTFIX 5 (13.12) : verwaltung:konten_hotfix_1213 (AUS : rien) */}<BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben} schreibRechte={sd.schreibrechte||null} urlaubKonto={vwFn.laedt?null:vwFn.urlaubKonto}/><div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
         <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>{tt("Eintritt")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{(isAdmin||darfEinladen)&&<th>{tt("Konto")}</th>}<th>{tt("Einsatzbereich")}</th><th/></tr></thead>{/* 25.10 (Proprietaire) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
         {/* ============================================================
             06.09.2026 · S75/KONF2 — LA LIGNE QU'AUCUN INSTRUMENT NE SAVAIT
@@ -1130,19 +1159,19 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             même geste que `.ma-ohne-note` posé pour S75 la veille. Il ne
             change rien pour l'œil ; il rend la ligne DÉSIGNABLE.
             ============================================================ */}
-        <tbody>{sd.mitarbeiter.map((m,i)=>!maPasst(m,maSuche)?null:([<tr key={m.id||i} data-ma={m.name||""} data-ma-id={m.id||""} onFocus={()=>setMaFokus(m.id)}>
-          <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} disabled={!maDarf||!personalaktenDarf} onSpeichern={v=>upd(m.id,"name",v)}/><BearbeitetGerade art="mitarbeiter" id={m.id} ich={maDarf&&maFokus===m.id}/></td>
+        <tbody>{sd.mitarbeiter.map((m,i)=>!maPasst(m,maSuche)?null:(<StammMaZeile key={m.id||i} rang={i} id={m.id}>{[<tr key={m.id||i} data-ma={m.name||""} data-ma-id={m.id||""} onFocus={()=>setMaFokus(m.id)}>
+          {maAnlage?<td data-lbl={tt("Name")}><MaNameFeld wert={m.name} darf={maDarf&&personalaktenDarf} speichern={v=>updM(m.id,"name",v)} melden={t=>toast(tt(t),"warn")}/><BearbeitetGerade art="mitarbeiter" id={m.id} ich={maDarf&&maFokus===m.id}/></td>:<td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} disabled={!maDarf||!personalaktenDarf} onSpeichern={v=>upd(m.id,"name",v)}/><BearbeitetGerade art="mitarbeiter" id={m.id} ich={maDarf&&maFokus===m.id}/></td>}
           <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" disabled={!maDarf} wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
           <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" disabled={!maDarf} inputMode="tel" autoComplete="tel" wert={m.tel||""}
             anzeigen={formatTel} normalisieren={normTel} placeholder="+49 …" onSpeichern={v=>upd(m.id,"tel",v)}/></td>
-          <td data-lbl={tt("Geburtstag")}><DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""} onChange={e=>upd(m.id,"geburtstag",e.target.value)}/></td><td data-lbl={tt("Eintritt")} data-anker="stamm.ma-eintritt"><DatumFeld className="inp cell" disabled={!maDarf} value={m.eintritt||""} max={eintrittMax(heuteIso())} onChange={e=>{const v=e.target.value;if(eintrittInFrappe(v))return;const fe=eintrittFehler(v,heuteIso());if(fe){toast(tt(fe),"err");return;}upd(m.id,"eintritt",v);}}/></td>{/* 05.11.2026 · lot E2 : Eintritt — même chemin, mêmes droits, même Verlauf que les autres champs (modules/stammdaten/eintritt.js) */}
-          <td data-lbl="E-Mail"><StammTextFeld className="inp cell" type="email" disabled={!emailDarf} wert={m.email||""} title={m.email||undefined} placeholder="—" onSpeichern={v=>upd(m.id,"email",v)}/></td>
+          <td data-lbl={tt("Geburtstag")}>{maAnlage?<GeburtstagFeld className="inp cell" disabled={!maDarf} wert={m.geburtstag} heute={heuteIso()} melden={fe=>toast(tt(fe),"err")} schreiben={v=>updM(m.id,"geburtstag",v)}/>:<DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""} onChange={e=>upd(m.id,"geburtstag",e.target.value)}/>}</td>{eintrittFixAn()?<td data-lbl={tt("Eintritt")} data-anker="stamm.ma-eintritt"><EintrittFeld className="inp cell" disabled={!maDarf} wert={m.eintritt} heute={heuteIso()} melden={fe=>toast(tt(fe),"err")} schreiben={v=>upd(m.id,"eintritt",v)}/></td>/* hotfix 11.12 : stammdaten:eintritt_fix_1211 — brouillon local, l année tapée n est plus effacée (EintrittFeld.jsx) */:<td data-lbl={tt("Eintritt")} data-anker="stamm.ma-eintritt"><DatumFeld className="inp cell" disabled={!maDarf} value={m.eintritt||""} max={eintrittMax(heuteIso())} onChange={e=>{const v=e.target.value;if(eintrittInFrappe(v))return;const fe=eintrittFehler(v,heuteIso());if(fe){toast(tt(fe),"err");return;}upd(m.id,"eintritt",v);}}/></td>}{/* 05.11.2026 · lot E2 : Eintritt — même chemin, mêmes droits, même Verlauf que les autres champs (modules/stammdaten/eintritt.js) */}
+          <td data-lbl="E-Mail"><StammTextFeld className="inp cell" type="email" disabled={!emailDarf} wert={m.email||""} title={m.email||undefined} placeholder="—" onSpeichern={async v=>{const w=kontoFixAn()?emailWarnungen({m,neu:v,konto:accOf(m),mitarbeiter:sd.mitarbeiter}):[];if(w.length&&!await frage({titel:tt("E-Mail trotzdem ändern?"),text:m.name||"",details:w.join("\n"),gefahr:true,okLabel:tt("Ja, ändern")}))return;(maAnlage?updM:upd)(m.id,"email",v);}}/></td>
           {/* 26.10.2026 — la colonne « Sprache » (S21) est partie : la maison ne parle plus qu'allemand ; `m.sprache` reste en base, l'écran l'ignore. */}
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
           <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" disabled={!maDarf} ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={urlaubSaisieFestAn()?tt(URLAUB_NICHT_ERFASST):(vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m)))} title={urlaubSaisieFestAn()?tt("Urlaubsanspruch pro Jahr — leer = nicht erfasst (kein Wert aus dem Vertrag)"):tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
-            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>{upd(m.id,"urlaubTage",zahlWert(v));urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>console.warn("[urlaub] Konto",e));}}/></td>{/* 25.10 (Proprietaire) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
-          {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;if(stand.st==="doppelt")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);
+            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>{if(stammSchalterAn(FIX_GROS1)){upd(m.id,"urlaubTage",zahlWert(v)).then((ok)=>{if(ok===false)return;urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>{console.warn("[urlaub] Konto",e);toast(`${tt("Urlaubskonto nicht aktualisiert")}: ${klartextBreit((e&&e.message)||String(e))}`,"err");});});return;}/* gros-1 n°13 : AN = la fiche d abord, le compte ensuite */upd(m.id,"urlaubTage",zahlWert(v));urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>console.warn("[urlaub] Konto",e));}}/></td>{/* 25.10 (Proprietaire) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
+          {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")} onClickCapture={maAnlage?maEinladenKlick(m):undefined}>{(()=>{const stand=einladeStand(m);const a=stand.acc;if(stand.st==="doppelt")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);if(stand.st==="ausgetreten")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);   /* M3 konto-fix 1208 (G3) */
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
             // (401 mesuré le 04.09) → `accOf` ne trouve personne → l'écran
             // proposait « Einladen » sur CHAQUE ligne, y compris pour des gens
@@ -1152,20 +1181,27 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
               return(<button className="btn-ghost sm" title={stand.titel||kontenFehler||(stand.st==="ohne_mail"?tt("Zuerst E-Mail eintragen"):undefined)}
                 disabled>{tt("Einladen")}</button>);
             if(stand.st==="einladbar")
-              return(<button className="btn-ghost sm" disabled={busyK===m.id||!!sammelLauf}
-                title={busyK===m.id?tt("Die Einladung läuft gerade."):sammelLauf?tt("Ein Sammelversand läuft gerade — bitte abwarten."):stand.titel}
+              return(<button className="btn-ghost sm" disabled={busyK===m.id||!!sammelLauf||!!(maAnlage&&einladenSperre(m))}
+                title={maAnlage&&einladenSperre(m)?tt(einladenSperre(m)):busyK===m.id?tt("Die Einladung läuft gerade."):sammelLauf?tt("Ein Sammelversand läuft gerade — bitte abwarten."):stand.titel}
                 data-anker="master-einladen" data-id={m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);
             // 07.10.2026 — LE CHEMIN DE RETOUR. Un compte invité et jamais
             // confirmé n'avait que « Reset » et « Löschen » : pour renvoyer un
             // courriel perdu il fallait détruire l'accès. Le renvoi est ici,
             // à côté de l'état qui le réclame — et il reste ouvert au profil
             // qui invite, puisque c'est le même geste.
-            return(<span className="konto-st">{stand.wort}
+            const verwaist=kontoVerwaist(a,m,lebend);   // M3 konto-fix 1208 (B2)
+            return(<span className="konto-st" title={verwaist?tt("Dieses Konto hängt noch an einer gelöschten Personalakte (gleiche E-Mail)."):undefined}>{stand.wort}
+              {kontoFixAn()&&!verwaist&&(khfAn?appNichtVerknuepft(a,sd.mitarbeiter):nichtVerknuepft(a))&&<span className="fns" data-anker="stammdaten.konto-nicht-verknuepft" title={tt("Am Server ist dieses Konto mit keiner Personalakte verknüpft (Glocke, eigene Daten).")}> ⚠ {tt("nicht verknüpft")}</span>}{khfPruefung&&a&&khfPruefung.zweitkonto.has(a.id)&&<span className="khf-marke khf-marke-zeile" data-anker="stammdaten.konto-zweitkonto">{tt("Zweites Konto derselben Akte")}</span>}
+              {isAdmin&&verwaist&&<button className="linkbtn" data-anker="stammdaten.konto-hierher" disabled={busyK===a.email||!!sammelLauf}
+                title={tt("Dieses Konto an diese Personalakte hängen")} onClick={()=>kontoHierher(a,m)}>{tt("Umhängen")}</button>}
+              {isAdmin&&stand.st==="gesperrt"&&<button className="linkbtn" data-anker="stammdaten.konto-aktivieren" disabled={busyK===a.email||!!sammelLauf||verwaist||!!zielZustand(m,heuteIso())}
+                title={verwaist?tt("Zuerst „Umhängen“ — das Konto hängt noch an der gelöschten Personalakte."):zielZustand(m,heuteIso())?tt("Die Personalakte ist deaktiviert oder ausgetreten."):tt("Konto wieder aktivieren")}
+                onClick={()=>kontoAktivieren(a)}>{tt("Aktivieren")}</button>}
               {stand.st==="erneut"&&<button className="linkbtn" disabled={busyK===m.id||!!sammelLauf}
-                title={tt("Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.")}
+                title={maAnlage?tt(LINK_ERSETZT):tt("Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.")}
                 onClick={()=>reinviteMA(m)}>{busyK===m.id?"…":tt("Erneut senden")}</button>}
               {isAdmin&&a&&<button className="linkbtn" disabled={busyK===a.email} onClick={()=>resetPw(a)}>Reset</button>}
-              {isAdmin&&a&&<button className="linkbtn del" style={{color:"var(--st-gefahr)"}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}{isAdmin&&a&&<KontoUmhaengen konto={a} von={m} mitarbeiter={sd.mitarbeiter} konten={konten} callAdmin={callAdmin} frage={frage} toast={toast} nachher={loadKonten} gesperrt={busyK===a.email||!!sammelLauf}/>}</span>);})()}</td>}
+              {isAdmin&&a&&<button className="linkbtn del" style={{color:"var(--st-gefahr)"}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}{isAdmin&&a&&<KontoUmhaengen konto={a} von={m} mitarbeiter={sd.mitarbeiter} konten={konten} callAdmin={callAdmin} frage={frage} toast={toast} nachher={loadKonten} gesperrt={busyK===a.email||!!sammelLauf} verborgen={verwaist/* M3 konto-fix 1208 (B2) : le compte d une fiche supprimée s umhängt par « Umhängen » direct, ci-dessus */}/>}</span>);})()}</td>}
           {/* SMART · lot E (§2.4) — le volet s'ouvre SOUS la ligne de l'homme :
               il répond de LUI, et une réponse posée loin de sa question oblige
               à se souvenir de qui on parlait. Un seul tiroir à la fois. */}
@@ -1176,9 +1212,9 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           <td data-anker="verwaltung-stamm-mitarbeiter-entfernen"><button className="edp-del" onClick={()=>del(i)} disabled={!maDarf||!personalaktenDarf} title={!maDarf||!personalaktenDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""}>{tt("×")}</button></td></tr>,
           verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
             <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
-              <VerbundenTiroir name={clean(m.name)} welt={verbundenWelt} profil={drole}/>
-            </td></tr>):null]))}</tbody></table></div>
-      {maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}
+              <VerbundenTiroir name={clean(m.name)} welt={verbundenWelt} profil={drole} maId={m.id||""}/>
+            </td></tr>):null]}</StammMaZeile>))}</tbody></table></div>
+      {maDarf?(x=>maAnlage?<span style={{display:"contents"}} onClickCapture={maAnlageKlick}>{x}</span>:x)(<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>):null}
       {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
           QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste
           à envoyer : ni les comptes actifs, ni les comptes désactivés, ni
@@ -1193,7 +1229,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         {kontenFehler?<span className="fns" role="status" data-testid="stamm-konten-fehler">⚠ {kontenFehler}</span>:!einladbare.length&&konten!==null&&
           <span className="fns">{tt("Alle eingeladen — niemand offen.")}</span>}
       </div>}
-      {(isAdmin||darfEinladen)&&<div className="hint" style={{marginTop:8}}>{tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}
+      {(isAdmin||darfEinladen)&&<div className="hint" style={{marginTop:8}}>{kontoFixAn()?tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Das Konto hängt an dieser Personalakte (nicht am Namen); ein späterer Namenswechsel ändert nichts. Hängt ein Konto nur über die E-Mail an der Akte, zeigt die Liste es an — dann „Umhängen“ bzw. „Verknüpfen“."):tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}
         {" "}{tt("Erreicht der Versand sein Limit, hält der Sammelversand an und nennt, wer noch offen ist — dieselbe Schaltfläche nimmt die Übrigen später auf.")}</div>}</Sec>
     {/* ============================================================
         01.10.2026 · W7 (Wortlaut 259 et 372) — « LES NOMS NE SONT PAS ENCORE

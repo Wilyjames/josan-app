@@ -37,7 +37,7 @@ export const ILLISIBLE_ZURUECK_SCHALTER = "zahlfeld:illisible_zurueck";
 const illisibleZurueckAn = () => { try { return schalterAn(ILLISIBLE_ZURUECK_SCHALTER) === true; } catch { return false; } };
 
 export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlur, onWert, onGueltig, nachkomma = 2, geld = false,
-  punktIstDezimal = false, min, max, className = "", ...rest }) {
+  punktIstDezimal = false, min, max, vorherExakt = false, className = "", ...rest }) {   // M9 (01.12) R2 : + vorherExakt (hier : sans)
   delete rest.type; delete rest.step; delete rest.inputMode;
   const opt = { nachkomma, punktIstDezimal, min: min === "" || min == null ? null : Number(min), max: max === "" || max == null ? null : Number(max) };
   const kontrolliert = value !== undefined;
@@ -54,7 +54,7 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
       <input className={className || undefined} {...rest} type="text" inputMode="decimal" autoComplete="off" lang="de"
         value={lokal}
         aria-invalid={fehler ? "true" : undefined} title={fehler ? tt(fehler) : rest.title}
-        onFocus={(e) => { fokus.current = true; vorher.current = punkt(lokal).p ?? ""; if (onFocus) onFocus(ereignis(e, punkt(lokal).p ?? "")); }}
+        onFocus={(e) => { fokus.current = true; vorher.current = vorherExakt && kontrolliert && lokal === extern ? String(zahlAusWert(value) ?? "") : punkt(lokal).p ?? ""; if (onFocus) onFocus(ereignis(e, punkt(lokal).p ?? ""));  /* M9 (01.12) R2 (urlaub:nicht_negativ_1201) : avec vorherExakt (cases Urlaub seulement), la valeur d'avant est la valeur STOCKÉE exacte — un refus (hors bornes, blur HF4) ne réémet jamais l'affichée arrondie (hier : punkt(lokal).p, « -0.123457 » pour -0.1234567) ; sans la prop : à l'identique */ }}
         onChange={(e) => {
           const t = e.target.value;
           setLokal(t);

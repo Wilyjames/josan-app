@@ -100,7 +100,7 @@
 // ============================================================
 import { clean } from "./format.js";
 import { dayDate } from "./dates.js";
-import { weekEinsaetze, zusatzNormalisieren } from "./woche.js";
+import { zusatzNormalisieren } from "./woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "./weekEinsaetzeCache.js";   // VITESSE 1218 : une fois par semaine et par état du monde (copies), même résultat
 // La marque du Baustellenkasten (Wortlaut 254) : sa règle vit avec celle du
 // jour, dans le contrat du Zusatz — une seule définition de « inconnu ».
 import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js";

@@ -17,7 +17,7 @@ import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/anf
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 import { psaFuer } from "../../lib/psa.js";
 import { belegFehltSeitTagen } from "../kraftstoff/logic.js";
-import { gruppenServer } from "../chat/gruppen.js";
+import { gruppenServer } from "../chat/gruppen.js"; import { lesbarAn } from "../../lib/lesbarErledigt1215.js";
 import { lnRepository } from "../ln/repository.js";
 import { usePaletteSaatBereit } from "../ma-design/paletteSaat.js";
 
@@ -91,7 +91,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
   const lnQ = useQuery({ queryKey: ["ln", "state"], queryFn: () => lnRepository.list() });
   // A 13:44Z (DEV palette seulement) : les documents du monde palette se sèment après le montage ; toujours vrai ailleurs.
   const saatBereit = usePaletteSaatBereit();
-  const gelesen = !!basisGelesen && saatBereit && lnQ.isSuccess && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);
+  const gelesen = (!lesbarAn() || nurLesen || gruppenQ.data != null) && !!basisGelesen && saatBereit && lnQ.isSuccess && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);
   const { liste, erledigt } = useMemo(() => {
     // L'ordre de la palette (heute-*.png), le même dans chaque groupe : les documents, la Schicht (PSA, Einweisung,
     // Präsenz), les LN manquants, puis Unterweisung, Fahrgemeinschaft, Tankbeleg, et les Schichten à confirmer.

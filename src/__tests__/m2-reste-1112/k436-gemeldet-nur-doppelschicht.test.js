@@ -18,6 +18,15 @@ import { describe, it, expect } from "vitest";
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
+//  Paie JAMAIS lue (règle C1 07:44Z, I146e 19.12) : PAIE_AUSSCHLUSS dans git ls-files, PAIE_NAME testé AVANT readFileSync.
+//  Listes de C recopiées à l'identique (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:15-18) ; PAIE_NAME est aussi
+//  appliqué sans casse, comme le surveillant (paie-garde PAIE_REGEL /i : LohnAusgleichHinweis.jsx…).
+export const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
+  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
+  ":(exclude,glob)**/maLohnSicht.js"];
+export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const istPaie = (f) => PAIE_NAME.test(f) || new RegExp(PAIE_NAME.source, "i").test(f);
+
 /** Les lignes qui lisent `.gemeldet` hors forme admise (commentaires et écritures exclus). */
 export function treffer(text) {
   const out = [];
@@ -51,7 +60,7 @@ const ERLAUBT = {
   //  même ; le détecteur, ligne à ligne, ne voit pas `abgerechnet` sur la ligne du repli.
   "src/lib/planung/bestaetigteSchichtSchutz.js": [1, "zellPerson : le repli sur « gemeldet » APRÈS abgerechnet (ab ? … : …), la règle d'effektiveZelle — la personne effective d'une case pour la question de protection"],
   "src/lib/planung/wochenVorschlag.js": [2, AUTRE_SENS],
-  "src/lib/woche.js": [1, "effektiveZelle : le repli APRÈS abgerechnet (la règle même)"],
+  //  src/lib/woche.js (effektiveZelle, le repli APRÈS abgerechnet) : paie, plus jamais lu ici (I146e 19.12, règle C1 07:44Z).
   "src/modules/antraege/logic.js": [2, "Tausch (écriture de la colonne : vorher) ; checkinPlanName après abMaId/abgerechnet"],
   "src/modules/dateien/components/DokumentAnsicht.jsx": [2, AUTRE_SENS],
   //  Entrées du 15.11 (plan-b, commit 695dfa59b7 au 41) — L'ÉCRAN « ERSATZ ».
@@ -66,6 +75,11 @@ const ERLAUBT = {
   "src/modules/einsatzsteuerung/components/NachweisPanel.jsx": [2, AUTRE_SENS],
   "src/modules/einsatzsteuerung/ersatzListe.js": [1, "le compteur « für N Kollegen » de la phrase au-dessus de la liste (ersatzSatz) : COMBIEN de personnes planifiées ont été remplacées. Un dénombrement pour une phrase, rien d'autre n'en dépend"],
   "src/modules/einsatzsteuerung/logic.js": [1, "la personne de la colonne gemeldet quand on ÉCRIT cette colonne"],
+  //  Entrée du 10.12 (rot-g ; M3 konto-fix 1208 B4, 00452f902d) : weltFuerMa, `fremd` (planSenden.js:249) lit
+  //  `n === z.gemeldet ? z.maId : z.abMaId` — l'appariement nom → maId de la MÊME colonne (gemeldet ↔ maId,
+  //  abgerechnet ↔ abMaId) pour écarter la case d'un HOMONYME. Le nom `n` vient de [gemeldet, abgerechnet] (l.267),
+  //  les deux colonnes sont lues à égalité : aucune indication n'est fondée sur « gemeldet » seul.
+  "src/modules/einsatzsteuerung/planSenden.js": [1, "weltFuerMa/fremd : quelle maId va avec quel nom (gemeldet → maId, abgerechnet → abMaId) — identité de la case, pas une indication"],
   "src/modules/einsatzsteuerung/saat.js": [1, "semis de démonstration"],
   //  Entrée du 15.11 (ee0ba7a072, GF-21 K23.7) : faktenVerlauf.js:49 lit `alt.gemeldet`,
   //  la LISTE DATÉE des signalements d'un fait (tableau de dates, l.41) — rien de la cellule du plan.
@@ -73,6 +87,11 @@ const ERLAUBT = {
   "src/modules/ln/components/LnwVorbereitung.jsx": [2, AUTRE_SENS],
   "src/modules/maDesign2/stunden/Stunden.jsx": [1, AUTRE_SENS],
   "src/modules/material/nichterhalten.js": [1, AUTRE_SENS],
+  //  Entrées du 20.12 (K-CORR-PREEX-A) — PLANSPIEL, lecture seule des cellules du plan : le Planspiel ne lit JAMAIS perDay.abgerechnet
+  //  (liste blanche en tête de wochenplan.js et _schichten.js : colonne de paie). « gemeldet » y est le NOM de la personne planifiée,
+  //  repli de l'identifiant quand maId manque (9f6a7ec25c PLANSPIEL-2 C2-SICHT-MA ; 5b91f0027e F43 B4 homonymes).
+  "src/modules/planspiel1215/lesen/innen/_schichten.js": [1, "nom de la personne planifiée → identifiant (maId d'abord), abgerechnet jamais lu (paie)"],
+  "src/modules/planspiel1215/lesen/innen/wochenplan.js": [2, "nom de la personne planifiée → identifiant (maId d'abord) et libellé, abgerechnet jamais lu (paie)"],
   "src/modules/smart/gedaechtnisRepository.js": [1, AUTRE_SENS + " (josan-g18 : la cloche de la veille ne sonne qu'une fois ; OUI M1 10:01Z)"],
 };
 
@@ -82,9 +101,14 @@ describe("436 · « gemeldet » ne fonde aucune indication hors Doppelschicht", 
     expect(treffer("const n = pd.abgerechnet || pd.gemeldet;\nzelle.gemeldet = name;\n// pd.gemeldet\n * pd.gemeldet")).toEqual([]);
     expect(treffer("if (z.gemeldet === name) x();")).toEqual([1]);
   });
+  it("⓪ la paie n'est jamais lue : PAIE_NAME filtre avant la lecture (avec et sans casse)", () => {
+    for (const f of ["src/lib/woche.js", "src/lib/lohn.js", "src/modules/lohn/x.js", "src/components/LohnAusgleichHinweis.jsx", "a/AbwesenheitenView.jsx"]) expect(istPaie(f)).toBe(true);
+    for (const f of ["src/lib/kopieTuer.js", "src/modules/planspiel1215/lesen/innen/wochenplan.js"]) expect(istPaie(f)).toBe(false);
+  });
   it("② src/ ne porte que les lectures nommées ici, au même nombre", () => {
-    const files = execSync("git ls-files 'src/*.js' 'src/*.jsx'", { encoding: "utf8" }).split("\n")
-      .filter((f) => f && !f.includes("__tests__") && !/\.test\./.test(f));
+    const spec = ["src/*.js", "src/*.jsx", ...PAIE_AUSSCHLUSS].map((x) => `'${x}'`).join(" ");
+    const files = execSync(`git ls-files -- ${spec}`, { encoding: "utf8" }).split("\n")
+      .filter((f) => f && !istPaie(f) && !f.includes("__tests__") && !/\.test\./.test(f));
     const ist = {};
     for (const f of files) { const n = treffer(readFileSync(f, "utf8")).length; if (n) ist[f] = n; }
     const soll = Object.fromEntries(Object.entries(ERLAUBT).map(([f, [n]]) => [f, n]));

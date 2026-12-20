@@ -6,7 +6,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { tsLabel } from "../../../lib/format.js";
-import { lnEinreichungen, quelleText } from "../lnTafelStand.js";   // R3.5.1 L-B2 : la provenance, une fonction (Postfach = tafel)
+import { lnEinreichungen, quelleText } from "../lnTafelStand.js"; import { mitQuelleIkon } from "./LnIkon.jsx";   // R3.5.1 L-B2 : la provenance, une fonction (Postfach = tafel)
 
 export default function LnEinreichungen({ box, lnState, onOeffnen }) {
   const liste = lnEinreichungen(box, lnState);
@@ -17,7 +17,7 @@ export default function LnEinreichungen({ box, lnState, onOeffnen }) {
         return (
           <div key={e.fileId || e.key} data-anker="lnb-box-einreichung" data-quelle={e.quelle}>
             {i === 0 ? <b>{tt("Neueste Einreichung")}: </b> : `${tt("Frühere Einreichung")}: `}
-            {tt(quelleText(e.quelle))}
+            {mitQuelleIkon(tt(quelleText(e.quelle)))}   {/* M13 (04.12) format LN : l'emoji de la source devient l'icône du module */}
             {e.wer ? ` · ${e.wer}` : ""}{e.ts ? ` · ${tsLabel(e.ts)}` : ""}
             {e.fileId && typeof onOeffnen === "function" && (
               <> · <button type="button" className="linkbtn" data-anker="lnb-box-einreichung-oeffnen"

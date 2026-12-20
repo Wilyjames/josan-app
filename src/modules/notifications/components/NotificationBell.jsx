@@ -11,7 +11,7 @@ import { useState, useRef, useEffect } from "react"; import { createPortal } fro
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
-import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { usePostfach } from "../postfach.js";
+import { zaehleUngelesen as zaehleRoh, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { navZiel } from "../navZiel.js"; import { buendelAn, zaehleBuendel } from "../tagesBuendel1213.js"; const zaehleUngelesen = (l) => (buendelAn() ? zaehleBuendel(l) : zaehleRoh(l));   /* N3 Q2 (13.12) point 1 — la pastille (l.65, ligne gardée au caractère près) : clé n3:q2_reste_1213 AN = une par sujet et par jour (kritisch : une par glocke) ; AUS = zaehleUngelesen de logic.js, le compte d'hier */ import { usePostfach } from "../postfach.js";
 import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository, notifKey } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
@@ -60,7 +60,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   const wrapRef = useRef(null); const panelNeu = schalterAn(GLOCKE_PANEL_SCHALTER); const panelRef = usePanelLage(open && panelNeu, wrapRef); const huelle = (x) => (panelNeu && typeof document !== "undefined" && document.body ? createPortal(x, document.body) : x);   /* HOTFIX CLOCHE : EIN = le panneau dans un portail sur <body>, au-dessus de tout ; AUS = à sa place d'avant */const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen: gelesenRoh, markAlleGelesen: alleGelesenRoh, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
-    ablehnungGrundKorrigieren, lesemarkierungOffen } =
+    ablehnungGrundKorrigieren, lesemarkierungOffen, fehler: leseFehler } =
     useNotifications(who, { userId, lesemarkierung: open && quittiert }); const markGelesen = (id) => leise(gelesenRoh(id));   // audit 11.11 : la marque « lu » d'un clic qui ouvre ne devient jamais un rejet non attrapé
   const anzahl = zaehleUngelesen(list);
 
@@ -177,7 +177,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
     if (aktion.kind === "nav") {
       if (quittiert && !n.gelesen_am) markGelesen(n.id);
       setOpen(false);
-      if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: aktion.ziel } : n);
+      if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: navZiel(n.ziel, aktion.ziel) } : n);   // M10-B1 (04.12) : le weekTag de la cloche « Unbestätigt » survit au bouton (navZiel.js)
       return;
     }if (!quittiert) return; return einmal(n.id, () => schreibe(n, aktion, opt)); }; const schreibe = async (n, aktion, opt) => { // 24.10 : consulter n'est pas muter. `nav` est passé au-dessus — ouvrir un écran est une LECTURE ; tout ce qui suit ÉCRIT (bestaetigen, ablehnen, erinnern, antworten), et aucune de ces portes ne vérifie le destinataire : `erinnern` déplace la Frist par id SEUL et trace une ligne au nom du lecteur. Vue empruntée (n°302) et boîte étrangère : rien.
     // Audit 23.07 : Bestätigen/Ablehnen d'une notif de SCHICHT doit écrire la
@@ -316,7 +316,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
           <div className="nbell-panel" data-gl2={panelNeu ? "" : undefined} ref={panelRef} data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
             <PushErreichbarkeit aktiv={open && !!who && who.art === "dispo" && quittiert} />
             <AnrufStammdaten.Provider value={who && who.art === "ma" ? null : stammdaten}><NotificationCenter
-              list={pf.liste || list} laedt={laedt || pf.laedt}
+              list={pf.liste || list} laedt={laedt || pf.laedt} nichtGelesen={!bereit && !!leseFehler && !pf.liste} onErneut={refresh}   /* N1 (13.12) : premier chargement en panne = « nicht gelesen », jamais « Keine Benachrichtigungen » */
               onOeffnen={oeffne}
               onAktion={handleAktion}
               onAlleGelesen={quittiert ? markAlleGelesen : null}

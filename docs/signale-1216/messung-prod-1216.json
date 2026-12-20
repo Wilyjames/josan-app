@@ -1,0 +1,2706 @@
+{
+ "_quelle": "node scripts/signale-1216/messung.mjs --ref prod --json (lecture seule, agrégats ; types « lohn » exclus du SQL) ; après = simulieren() avec la source et 20261216300000_signale_v2",
+ "am": "2026-12-16T09:02",
+ "schalter": [
+  {
+   "k": "concept:signale_v2_1216",
+   "wert": "(absent)"
+  },
+  {
+   "k": "netz:signal_einmal_1204",
+   "wert": "an"
+  },
+  {
+   "k": "kraftstoff:lexoffice_1201",
+   "wert": "an"
+  },
+  {
+   "k": "fix:nur_hauptprofil_1213",
+   "wert": "an"
+  }
+ ],
+ "glocken_30_tage": {
+  "vor": {
+   "chefin": 1659,
+   "einsatzleiter": 1774,
+   "master": 2953,
+   "mitarbeiter": 2553,
+   "lohn": 243,
+   "teamleiter": 94,
+   "qm": 140,
+   "verwaltung": 616,
+   "material": 371,
+   "lnb": 494,
+   "projektmanager": 100
+  },
+  "nach": {
+   "einsatzleiter": 622,
+   "mitarbeiter": 2034,
+   "chefin": 149,
+   "lohn": 14,
+   "teamleiter": 10,
+   "verwaltung": 499,
+   "material": 355,
+   "lnb": 479,
+   "projektmanager": 13,
+   "master": 528,
+   "qm": 18,
+   "fuhrpark": 17,
+   "kraftstoff": 105,
+   "statistiker": 5,
+   "unterkunft": 19
+  }
+ },
+ "push_30_tage": {
+  "vor": 10997,
+  "nach": 2960
+ },
+ "gruppen": [
+  {
+   "typ": "abwesenheit_konflikt",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 144,
+   "gelesen": 0,
+   "faelle": 72,
+   "tage": 34
+  },
+  {
+   "typ": "abwesenheit_konflikt",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 124,
+   "gelesen": 0,
+   "faelle": 62,
+   "tage": 30
+  },
+  {
+   "typ": "abwesenheit_konflikt",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 124,
+   "gelesen": 13,
+   "faelle": 62,
+   "tage": 30
+  },
+  {
+   "typ": "abwesenheit_konflikt",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 1
+  },
+  {
+   "typ": "antrag_entschieden",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 3,
+   "gelesen": 1,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "chefin",
+   "konto_profil": "chefin",
+   "n": 24,
+   "gelesen": 0,
+   "faelle": 8,
+   "tage": 18
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "verwaltung",
+   "konto_profil": "verwaltung",
+   "n": 17,
+   "gelesen": 0,
+   "faelle": 8,
+   "tage": 14
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "chefin",
+   "konto_profil": "master",
+   "n": 16,
+   "gelesen": 8,
+   "faelle": 8,
+   "tage": 12
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "master",
+   "konto_profil": "master",
+   "n": 16,
+   "gelesen": 8,
+   "faelle": 8,
+   "tage": 12
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "teamleiter",
+   "konto_profil": "master",
+   "n": 16,
+   "gelesen": 8,
+   "faelle": 8,
+   "tage": 12
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "verwaltung",
+   "konto_profil": "master",
+   "n": 16,
+   "gelesen": 8,
+   "faelle": 8,
+   "tage": 12
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "lohn",
+   "konto_profil": "master",
+   "n": 14,
+   "gelesen": 7,
+   "faelle": 7,
+   "tage": 10
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "teamleiter",
+   "konto_profil": "lohn",
+   "n": 8,
+   "gelesen": 0,
+   "faelle": 8,
+   "tage": 6
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "verwaltung",
+   "konto_profil": "lohn",
+   "n": 8,
+   "gelesen": 0,
+   "faelle": 8,
+   "tage": 6
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "verwaltung",
+   "konto_profil": "qm",
+   "n": 8,
+   "gelesen": 1,
+   "faelle": 8,
+   "tage": 6
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "lohn",
+   "konto_profil": "lohn",
+   "n": 7,
+   "gelesen": 0,
+   "faelle": 7,
+   "tage": 5
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 4
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 4
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 4,
+   "gelesen": 2,
+   "faelle": 2,
+   "tage": 4
+  },
+  {
+   "typ": "antrag_neu",
+   "an_profil": "teamleiter",
+   "konto_profil": "teamleiter",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "lnb",
+   "konto_profil": "lnb",
+   "n": 198,
+   "gelesen": 0,
+   "faelle": 66,
+   "tage": 33
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "lnb",
+   "konto_profil": "master",
+   "n": 132,
+   "gelesen": 0,
+   "faelle": 66,
+   "tage": 22
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "lnb",
+   "konto_profil": "einsatzleiter",
+   "n": 66,
+   "gelesen": 0,
+   "faelle": 66,
+   "tage": 11
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "lnb",
+   "konto_profil": "projektmanager",
+   "n": 66,
+   "gelesen": 0,
+   "faelle": 66,
+   "tage": 11
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "material",
+   "n": 51,
+   "gelesen": 19,
+   "faelle": 51,
+   "tage": 6
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 22,
+   "gelesen": 0,
+   "faelle": 11,
+   "tage": 22
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 22,
+   "gelesen": 0,
+   "faelle": 11,
+   "tage": 22
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 22,
+   "gelesen": 0,
+   "faelle": 11,
+   "tage": 22
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "verwaltung",
+   "n": 18,
+   "gelesen": 0,
+   "faelle": 18,
+   "tage": 2
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "einsatzleiter",
+   "n": 7,
+   "gelesen": 1,
+   "faelle": 7,
+   "tage": 5
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "fuhrpark",
+   "konto_profil": "material",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "projektmanager",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "aufgabe_eskaliert",
+   "an_profil": "chefin",
+   "konto_profil": "chefin",
+   "n": 90,
+   "gelesen": 0,
+   "faelle": 30,
+   "tage": 6
+  },
+  {
+   "typ": "aufgabe_eskaliert",
+   "an_profil": "chefin",
+   "konto_profil": "master",
+   "n": 60,
+   "gelesen": 11,
+   "faelle": 30,
+   "tage": 4
+  },
+  {
+   "typ": "aufgabe_eskaliert",
+   "an_profil": "master",
+   "konto_profil": "master",
+   "n": 60,
+   "gelesen": 11,
+   "faelle": 30,
+   "tage": 4
+  },
+  {
+   "typ": "aufgabe_rueckmeldung",
+   "an_profil": "master",
+   "konto_profil": "master",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "aufgabe_zugewiesen",
+   "an_profil": "fuhrpark",
+   "konto_profil": "master",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "aufgabe_zugewiesen",
+   "an_profil": "fuhrpark",
+   "konto_profil": "material",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "baustelle_storniert",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 11,
+   "gelesen": 1,
+   "faelle": 11,
+   "tage": 7
+  },
+  {
+   "typ": "bestaetigung_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 63,
+   "gelesen": 6,
+   "faelle": 63,
+   "tage": 63
+  },
+  {
+   "typ": "bestaetigung_offen",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 152,
+   "gelesen": 0,
+   "faelle": 76,
+   "tage": 40
+  },
+  {
+   "typ": "bestaetigung_offen",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 120,
+   "gelesen": 0,
+   "faelle": 60,
+   "tage": 34
+  },
+  {
+   "typ": "bestaetigung_offen",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 120,
+   "gelesen": 26,
+   "faelle": 60,
+   "tage": 34
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "chefin",
+   "konto_profil": "chefin",
+   "n": 12,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 6
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 8,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "master",
+   "n": 8,
+   "gelesen": 4,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "master",
+   "konto_profil": "master",
+   "n": 8,
+   "gelesen": 3,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "material",
+   "konto_profil": "material",
+   "n": 8,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "fuhrpark",
+   "konto_profil": "material",
+   "n": 7,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 3
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "chefin",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 6,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "fuhrpark",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "material",
+   "konto_profil": "einsatzleiter",
+   "n": 6,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "material",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "teamleiter",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "einsatzleiter",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "lnb",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "verwaltung",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "teamleiter",
+   "konto_profil": "teamleiter",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 2
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "teamleiter",
+   "konto_profil": "lohn",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 1
+  },
+  {
+   "typ": "chat_nachricht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "material",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "dispo_nachricht",
+   "an_profil": "person",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 6,
+   "faelle": 6,
+   "tage": 3
+  },
+  {
+   "typ": "dispo_nachricht",
+   "an_profil": "person",
+   "konto_profil": "material",
+   "n": 5,
+   "gelesen": 4,
+   "faelle": 5,
+   "tage": 3
+  },
+  {
+   "typ": "dispo_nachricht",
+   "an_profil": "person",
+   "konto_profil": "verwaltung",
+   "n": 5,
+   "gelesen": 0,
+   "faelle": 5,
+   "tage": 5
+  },
+  {
+   "typ": "dispo_nachricht",
+   "an_profil": "person",
+   "konto_profil": "einsatzleiter",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "dispo_nachricht",
+   "an_profil": "person",
+   "konto_profil": "qm",
+   "n": 3,
+   "gelesen": 1,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "dispo_nachricht",
+   "an_profil": "person",
+   "konto_profil": "chefin",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "dispo_nachricht",
+   "an_profil": "person",
+   "konto_profil": "lnb",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "dispo_nachricht",
+   "an_profil": "person",
+   "konto_profil": "lohn",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "dispo_nachricht",
+   "an_profil": "person",
+   "konto_profil": "projektmanager",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "dispo_nachricht",
+   "an_profil": "person",
+   "konto_profil": "teamleiter",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "dokument_ablauf",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 1379,
+   "gelesen": 69,
+   "faelle": 1379,
+   "tage": 860
+  },
+  {
+   "typ": "dokument_ablauf",
+   "an_profil": "verwaltung",
+   "konto_profil": "verwaltung",
+   "n": 240,
+   "gelesen": 0,
+   "faelle": 81,
+   "tage": 18
+  },
+  {
+   "typ": "dokument_ablauf",
+   "an_profil": "verwaltung",
+   "konto_profil": "master",
+   "n": 162,
+   "gelesen": 81,
+   "faelle": 81,
+   "tage": 14
+  },
+  {
+   "typ": "dokument_ablauf",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 154,
+   "gelesen": 0,
+   "faelle": 154,
+   "tage": 8
+  },
+  {
+   "typ": "dokument_ablauf",
+   "an_profil": "verwaltung",
+   "konto_profil": "lohn",
+   "n": 81,
+   "gelesen": 0,
+   "faelle": 81,
+   "tage": 7
+  },
+  {
+   "typ": "dokument_ablauf",
+   "an_profil": "verwaltung",
+   "konto_profil": "qm",
+   "n": 81,
+   "gelesen": 0,
+   "faelle": 81,
+   "tage": 7
+  },
+  {
+   "typ": "eskalation_dokument_ablauf",
+   "an_profil": "teamleiter",
+   "konto_profil": "teamleiter",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "fahrzeug_entzogen",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 8,
+   "gelesen": 2,
+   "faelle": 8,
+   "tage": 8
+  },
+  {
+   "typ": "fahrzeug_tuev",
+   "an_profil": "fuhrpark",
+   "konto_profil": "master",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "fahrzeug_tuev",
+   "an_profil": "fuhrpark",
+   "konto_profil": "material",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "fahrzeug_zugeordnet",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 14,
+   "gelesen": 2,
+   "faelle": 14,
+   "tage": 13
+  },
+  {
+   "typ": "fz_bedarf",
+   "an_profil": "chefin",
+   "konto_profil": "chefin",
+   "n": 33,
+   "gelesen": 0,
+   "faelle": 11,
+   "tage": 3
+  },
+  {
+   "typ": "fz_bedarf",
+   "an_profil": "chefin",
+   "konto_profil": "master",
+   "n": 22,
+   "gelesen": 0,
+   "faelle": 11,
+   "tage": 2
+  },
+  {
+   "typ": "fz_bedarf",
+   "an_profil": "fuhrpark",
+   "konto_profil": "master",
+   "n": 22,
+   "gelesen": 0,
+   "faelle": 11,
+   "tage": 2
+  },
+  {
+   "typ": "fz_bedarf",
+   "an_profil": "fuhrpark",
+   "konto_profil": "material",
+   "n": 22,
+   "gelesen": 11,
+   "faelle": 11,
+   "tage": 2
+  },
+  {
+   "typ": "fz_protokoll",
+   "an_profil": "fuhrpark",
+   "konto_profil": "master",
+   "n": 46,
+   "gelesen": 23,
+   "faelle": 23,
+   "tage": 16
+  },
+  {
+   "typ": "fz_protokoll",
+   "an_profil": "fuhrpark",
+   "konto_profil": "material",
+   "n": 46,
+   "gelesen": 9,
+   "faelle": 23,
+   "tage": 16
+  },
+  {
+   "typ": "fz_protokoll",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 22,
+   "gelesen": 5,
+   "faelle": 22,
+   "tage": 13
+  },
+  {
+   "typ": "fz_tuev",
+   "an_profil": "chefin",
+   "konto_profil": "chefin",
+   "n": 18,
+   "gelesen": 0,
+   "faelle": 6,
+   "tage": 12
+  },
+  {
+   "typ": "fz_tuev",
+   "an_profil": "chefin",
+   "konto_profil": "master",
+   "n": 12,
+   "gelesen": 0,
+   "faelle": 6,
+   "tage": 8
+  },
+  {
+   "typ": "fz_tuev",
+   "an_profil": "fuhrpark",
+   "konto_profil": "master",
+   "n": 12,
+   "gelesen": 0,
+   "faelle": 6,
+   "tage": 8
+  },
+  {
+   "typ": "fz_tuev",
+   "an_profil": "fuhrpark",
+   "konto_profil": "material",
+   "n": 12,
+   "gelesen": 2,
+   "faelle": 6,
+   "tage": 8
+  },
+  {
+   "typ": "fz_tuev",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "fz_tuev",
+   "an_profil": "person",
+   "konto_profil": "material",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "geld_autopilot_lexoffice_hinweis",
+   "an_profil": "kraftstoff",
+   "konto_profil": "material",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "geld_autopilot_lexoffice_hinweis",
+   "an_profil": "kraftstoff",
+   "konto_profil": "verwaltung",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "ist_abweichung",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 112,
+   "gelesen": 0,
+   "faelle": 56,
+   "tage": 12
+  },
+  {
+   "typ": "ist_abweichung",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 112,
+   "gelesen": 0,
+   "faelle": 56,
+   "tage": 12
+  },
+  {
+   "typ": "ist_abweichung",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 112,
+   "gelesen": 6,
+   "faelle": 56,
+   "tage": 12
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "an_profil": "kraftstoff",
+   "konto_profil": "master",
+   "n": 190,
+   "gelesen": 16,
+   "faelle": 95,
+   "tage": 52
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "an_profil": "kraftstoff",
+   "konto_profil": "verwaltung",
+   "n": 106,
+   "gelesen": 0,
+   "faelle": 106,
+   "tage": 28
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "an_profil": "kraftstoff",
+   "konto_profil": "einsatzleiter",
+   "n": 95,
+   "gelesen": 0,
+   "faelle": 95,
+   "tage": 26
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "an_profil": "kraftstoff",
+   "konto_profil": "lnb",
+   "n": 95,
+   "gelesen": 1,
+   "faelle": 95,
+   "tage": 26
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "an_profil": "kraftstoff",
+   "konto_profil": "material",
+   "n": 84,
+   "gelesen": 13,
+   "faelle": 84,
+   "tage": 19
+  },
+  {
+   "typ": "kraftstoff_anfrage_abgelehnt",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 4,
+   "gelesen": 1,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "kraftstoff_anfrage_angenommen",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 111,
+   "gelesen": 12,
+   "faelle": 104,
+   "tage": 87
+  },
+  {
+   "typ": "kraftstoff_aufrechnung",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "an_profil": "chefin",
+   "konto_profil": "chefin",
+   "n": 312,
+   "gelesen": 0,
+   "faelle": 104,
+   "tage": 66
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "an_profil": "statistiker",
+   "konto_profil": "master",
+   "n": 196,
+   "gelesen": 92,
+   "faelle": 104,
+   "tage": 42
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "an_profil": "chefin",
+   "konto_profil": "master",
+   "n": 184,
+   "gelesen": 92,
+   "faelle": 92,
+   "tage": 40
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "an_profil": "teamleiter",
+   "konto_profil": "master",
+   "n": 184,
+   "gelesen": 92,
+   "faelle": 92,
+   "tage": 40
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "an_profil": "teamleiter",
+   "konto_profil": "lohn",
+   "n": 92,
+   "gelesen": 0,
+   "faelle": 92,
+   "tage": 20
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "an_profil": "teamleiter",
+   "konto_profil": "teamleiter",
+   "n": 73,
+   "gelesen": 0,
+   "faelle": 73,
+   "tage": 13
+  },
+  {
+   "typ": "kraftstoff_freigabe_korrigiert",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 5,
+   "gelesen": 2,
+   "faelle": 5,
+   "tage": 5
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 4
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "einsatzleiter",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "lnb",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "material",
+   "n": 3,
+   "gelesen": 2,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "verwaltung",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "ln_abgelehnt",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "an_profil": "projektmanager",
+   "konto_profil": "master",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "an_profil": "projektmanager",
+   "konto_profil": "einsatzleiter",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "an_profil": "projektmanager",
+   "konto_profil": "projektmanager",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "ln_abrechenbar",
+   "an_profil": "lnb",
+   "konto_profil": "lnb",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 3
+  },
+  {
+   "typ": "ln_abrechenbar",
+   "an_profil": "lnb",
+   "konto_profil": "master",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "ln_abrechenbar",
+   "an_profil": "lnb",
+   "konto_profil": "einsatzleiter",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "ln_abrechenbar",
+   "an_profil": "lnb",
+   "konto_profil": "projektmanager",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "ln_akzeptiert",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 6,
+   "gelesen": 1,
+   "faelle": 6,
+   "tage": 4
+  },
+  {
+   "typ": "ln_digital_zurueckgesetzt",
+   "an_profil": "lnb",
+   "konto_profil": "lnb",
+   "n": 9,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "ln_digital_zurueckgesetzt",
+   "an_profil": "lnb",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "ln_digital_zurueckgesetzt",
+   "an_profil": "lnb",
+   "konto_profil": "einsatzleiter",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 1
+  },
+  {
+   "typ": "ln_digital_zurueckgesetzt",
+   "an_profil": "lnb",
+   "konto_profil": "projektmanager",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 1
+  },
+  {
+   "typ": "ln_eingereicht",
+   "an_profil": "lnb",
+   "konto_profil": "lnb",
+   "n": 12,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 9
+  },
+  {
+   "typ": "ln_eingereicht",
+   "an_profil": "lnb",
+   "konto_profil": "master",
+   "n": 8,
+   "gelesen": 3,
+   "faelle": 4,
+   "tage": 6
+  },
+  {
+   "typ": "ln_eingereicht",
+   "an_profil": "lnb",
+   "konto_profil": "einsatzleiter",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 3
+  },
+  {
+   "typ": "ln_eingereicht",
+   "an_profil": "lnb",
+   "konto_profil": "projektmanager",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 3
+  },
+  {
+   "typ": "ma_absage",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 18,
+   "gelesen": 0,
+   "faelle": 9,
+   "tage": 4
+  },
+  {
+   "typ": "ma_absage",
+   "an_profil": "chefin",
+   "konto_profil": "chefin",
+   "n": 9,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "ma_absage",
+   "an_profil": "chefin",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "ma_absage",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 6,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "ma_absage",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "ma_absage",
+   "an_profil": "master",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "ma_checkin_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 47,
+   "gelesen": 6,
+   "faelle": 47,
+   "tage": 46
+  },
+  {
+   "typ": "ma_checkin_fehlt",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 16,
+   "gelesen": 0,
+   "faelle": 16,
+   "tage": 11
+  },
+  {
+   "typ": "ma_checkin_fehlt",
+   "an_profil": "person",
+   "konto_profil": "einsatzleiter",
+   "n": 14,
+   "gelesen": 0,
+   "faelle": 7,
+   "tage": 6
+  },
+  {
+   "typ": "ma_feierabend_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 6,
+   "gelesen": 1,
+   "faelle": 6,
+   "tage": 6
+  },
+  {
+   "typ": "material_ausgegeben",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "material_geplant",
+   "an_profil": "material",
+   "konto_profil": "einsatzleiter",
+   "n": 12,
+   "gelesen": 0,
+   "faelle": 6,
+   "tage": 10
+  },
+  {
+   "typ": "material_geplant",
+   "an_profil": "material",
+   "konto_profil": "master",
+   "n": 12,
+   "gelesen": 0,
+   "faelle": 6,
+   "tage": 10
+  },
+  {
+   "typ": "material_geplant",
+   "an_profil": "material",
+   "konto_profil": "material",
+   "n": 12,
+   "gelesen": 3,
+   "faelle": 6,
+   "tage": 10
+  },
+  {
+   "typ": "material_rueckgabe_akzeptiert",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 7,
+   "gelesen": 1,
+   "faelle": 7,
+   "tage": 4
+  },
+  {
+   "typ": "material_rueckgabe_faellig",
+   "an_profil": "material",
+   "konto_profil": "einsatzleiter",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "material_rueckgabe_faellig",
+   "an_profil": "material",
+   "konto_profil": "master",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "material_rueckgabe_faellig",
+   "an_profil": "material",
+   "konto_profil": "material",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "material_rueckgabe_faellig",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "material_vorschlag_entschieden",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 12,
+   "gelesen": 0,
+   "faelle": 6,
+   "tage": 4
+  },
+  {
+   "typ": "material_vorschlag_entschieden",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 12,
+   "gelesen": 0,
+   "faelle": 6,
+   "tage": 4
+  },
+  {
+   "typ": "material_vorschlag_entschieden",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 12,
+   "gelesen": 6,
+   "faelle": 6,
+   "tage": 4
+  },
+  {
+   "typ": "nachweis_eingereicht",
+   "an_profil": "verwaltung",
+   "konto_profil": "verwaltung",
+   "n": 21,
+   "gelesen": 0,
+   "faelle": 7,
+   "tage": 9
+  },
+  {
+   "typ": "nachweis_eingereicht",
+   "an_profil": "verwaltung",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 3,
+   "faelle": 3,
+   "tage": 2
+  },
+  {
+   "typ": "nachweis_eingereicht",
+   "an_profil": "verwaltung",
+   "konto_profil": "lohn",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 1
+  },
+  {
+   "typ": "nachweis_eingereicht",
+   "an_profil": "verwaltung",
+   "konto_profil": "qm",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 1
+  },
+  {
+   "typ": "nachweis_erzeugt",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 11,
+   "gelesen": 3,
+   "faelle": 11,
+   "tage": 11
+  },
+  {
+   "typ": "netz_motor",
+   "an_profil": "person",
+   "konto_profil": "material",
+   "n": 36,
+   "gelesen": 4,
+   "faelle": 20,
+   "tage": 20
+  },
+  {
+   "typ": "netz_motor",
+   "an_profil": "person",
+   "konto_profil": "einsatzleiter",
+   "n": 33,
+   "gelesen": 0,
+   "faelle": 21,
+   "tage": 16
+  },
+  {
+   "typ": "netz_motor",
+   "an_profil": "person",
+   "konto_profil": "chefin",
+   "n": 28,
+   "gelesen": 0,
+   "faelle": 12,
+   "tage": 15
+  },
+  {
+   "typ": "netz_motor",
+   "an_profil": "person",
+   "konto_profil": "master",
+   "n": 27,
+   "gelesen": 22,
+   "faelle": 27,
+   "tage": 10
+  },
+  {
+   "typ": "netz_motor",
+   "an_profil": "person",
+   "konto_profil": "lnb",
+   "n": 11,
+   "gelesen": 0,
+   "faelle": 5,
+   "tage": 11
+  },
+  {
+   "typ": "netz_motor",
+   "an_profil": "person",
+   "konto_profil": "verwaltung",
+   "n": 5,
+   "gelesen": 0,
+   "faelle": 5,
+   "tage": 4
+  },
+  {
+   "typ": "netz_motor",
+   "an_profil": "person",
+   "konto_profil": "qm",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 4
+  },
+  {
+   "typ": "netz_motor",
+   "an_profil": "person",
+   "konto_profil": "projektmanager",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "notenvorschlag_offen",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 30,
+   "gelesen": 0,
+   "faelle": 15,
+   "tage": 24
+  },
+  {
+   "typ": "notenvorschlag_offen",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 22,
+   "gelesen": 0,
+   "faelle": 11,
+   "tage": 20
+  },
+  {
+   "typ": "notenvorschlag_offen",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 22,
+   "gelesen": 11,
+   "faelle": 11,
+   "tage": 20
+  },
+  {
+   "typ": "plan_lv",
+   "an_profil": "projektmanager",
+   "konto_profil": "master",
+   "n": 26,
+   "gelesen": 0,
+   "faelle": 13,
+   "tage": 2
+  },
+  {
+   "typ": "plan_lv",
+   "an_profil": "projektmanager",
+   "konto_profil": "projektmanager",
+   "n": 14,
+   "gelesen": 0,
+   "faelle": 14,
+   "tage": 2
+  },
+  {
+   "typ": "plan_lv",
+   "an_profil": "projektmanager",
+   "konto_profil": "einsatzleiter",
+   "n": 13,
+   "gelesen": 0,
+   "faelle": 13,
+   "tage": 1
+  },
+  {
+   "typ": "push_fehlt",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 137,
+   "gelesen": 12,
+   "faelle": 4,
+   "tage": 137
+  },
+  {
+   "typ": "push_fehlt",
+   "an_profil": "person",
+   "konto_profil": "verwaltung",
+   "n": 8,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 8
+  },
+  {
+   "typ": "push_fehlt",
+   "an_profil": "person",
+   "konto_profil": "einsatzleiter",
+   "n": 7,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 7
+  },
+  {
+   "typ": "push_fehlt",
+   "an_profil": "person",
+   "konto_profil": "qm",
+   "n": 7,
+   "gelesen": 1,
+   "faelle": 4,
+   "tage": 7
+  },
+  {
+   "typ": "push_fehlt",
+   "an_profil": "person",
+   "konto_profil": "material",
+   "n": 5,
+   "gelesen": 1,
+   "faelle": 4,
+   "tage": 5
+  },
+  {
+   "typ": "push_fehlt",
+   "an_profil": "person",
+   "konto_profil": "lnb",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "push_fehlt",
+   "an_profil": "person",
+   "konto_profil": "lohn",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "push_fehlt",
+   "an_profil": "person",
+   "konto_profil": "master",
+   "n": 4,
+   "gelesen": 3,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "push_fehlt",
+   "an_profil": "person",
+   "konto_profil": "projektmanager",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "push_fehlt",
+   "an_profil": "person",
+   "konto_profil": "chefin",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "push_probe",
+   "an_profil": "andere",
+   "konto_profil": "mitarbeiter",
+   "n": 6,
+   "gelesen": 0,
+   "faelle": 5,
+   "tage": 6
+  },
+  {
+   "typ": "schicht_abgelehnt_ohne_ersatz",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 26,
+   "gelesen": 0,
+   "faelle": 13,
+   "tage": 14
+  },
+  {
+   "typ": "schicht_abgelehnt_ohne_ersatz",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 16,
+   "gelesen": 0,
+   "faelle": 8,
+   "tage": 10
+  },
+  {
+   "typ": "schicht_abgelehnt_ohne_ersatz",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 16,
+   "gelesen": 2,
+   "faelle": 8,
+   "tage": 10
+  },
+  {
+   "typ": "schicht_aenderung",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "schicht_entfernt",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 84,
+   "gelesen": 17,
+   "faelle": 84,
+   "tage": 37
+  },
+  {
+   "typ": "schicht_erfasst",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 118,
+   "gelesen": 21,
+   "faelle": 118,
+   "tage": 38
+  },
+  {
+   "typ": "schicht_ohne_ersatz_eskalation",
+   "an_profil": "teamleiter",
+   "konto_profil": "master",
+   "n": 8,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 8
+  },
+  {
+   "typ": "schicht_ohne_ersatz_eskalation",
+   "an_profil": "teamleiter",
+   "konto_profil": "teamleiter",
+   "n": 8,
+   "gelesen": 0,
+   "faelle": 8,
+   "tage": 7
+  },
+  {
+   "typ": "schicht_ohne_ersatz_eskalation",
+   "an_profil": "teamleiter",
+   "konto_profil": "lohn",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 4,
+   "tage": 4
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 156,
+   "gelesen": 28,
+   "faelle": 156,
+   "tage": 144
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "an_profil": "verwaltung",
+   "konto_profil": "verwaltung",
+   "n": 36,
+   "gelesen": 0,
+   "faelle": 12,
+   "tage": 12
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "an_profil": "verwaltung",
+   "konto_profil": "master",
+   "n": 18,
+   "gelesen": 9,
+   "faelle": 9,
+   "tage": 6
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "an_profil": "verwaltung",
+   "konto_profil": "lohn",
+   "n": 9,
+   "gelesen": 0,
+   "faelle": 9,
+   "tage": 3
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "an_profil": "verwaltung",
+   "konto_profil": "qm",
+   "n": 9,
+   "gelesen": 0,
+   "faelle": 9,
+   "tage": 3
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "an_profil": "kraftstoff",
+   "konto_profil": "master",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "an_profil": "kraftstoff",
+   "konto_profil": "einsatzleiter",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "an_profil": "kraftstoff",
+   "konto_profil": "lnb",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "an_profil": "kraftstoff",
+   "konto_profil": "material",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "an_profil": "kraftstoff",
+   "konto_profil": "verwaltung",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "statistik_daten_unvollstaendig",
+   "an_profil": "chefin",
+   "konto_profil": "chefin",
+   "n": 15,
+   "gelesen": 0,
+   "faelle": 5,
+   "tage": 6
+  },
+  {
+   "typ": "statistik_daten_unvollstaendig",
+   "an_profil": "chefin",
+   "konto_profil": "master",
+   "n": 10,
+   "gelesen": 5,
+   "faelle": 5,
+   "tage": 4
+  },
+  {
+   "typ": "statistik_daten_unvollstaendig",
+   "an_profil": "statistiker",
+   "konto_profil": "master",
+   "n": 10,
+   "gelesen": 5,
+   "faelle": 5,
+   "tage": 4
+  },
+  {
+   "typ": "tagesbericht_braucht_gf",
+   "an_profil": "andere",
+   "konto_profil": "chefin",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "lnb",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 3
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "verwaltung",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 3
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "einsatzleiter",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "material",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "qm",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "lohn",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "master",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "projektmanager",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "an_profil": "person",
+   "konto_profil": "teamleiter",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "tankbeleg_abgelehnt",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "tankbeleg_differenz",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 11,
+   "gelesen": 0,
+   "faelle": 9,
+   "tage": 10
+  },
+  {
+   "typ": "tankbeleg_doppelt",
+   "an_profil": "kraftstoff",
+   "konto_profil": "master",
+   "n": 4,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 4
+  },
+  {
+   "typ": "tankbeleg_doppelt",
+   "an_profil": "kraftstoff",
+   "konto_profil": "einsatzleiter",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "tankbeleg_doppelt",
+   "an_profil": "kraftstoff",
+   "konto_profil": "lnb",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "tankbeleg_doppelt",
+   "an_profil": "kraftstoff",
+   "konto_profil": "verwaltung",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "tankbeleg_doppelt",
+   "an_profil": "kraftstoff",
+   "konto_profil": "material",
+   "n": 1,
+   "gelesen": 1,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "tankbeleg_doppelt_freigegeben",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "tankbeleg_doppelt_verworfen",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "master",
+   "n": 140,
+   "gelesen": 24,
+   "faelle": 70,
+   "tage": 44
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "verwaltung",
+   "n": 73,
+   "gelesen": 0,
+   "faelle": 73,
+   "tage": 24
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "einsatzleiter",
+   "n": 70,
+   "gelesen": 0,
+   "faelle": 70,
+   "tage": 22
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "lnb",
+   "n": 70,
+   "gelesen": 0,
+   "faelle": 70,
+   "tage": 22
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "an_profil": "kraftstoff",
+   "konto_profil": "material",
+   "n": 53,
+   "gelesen": 9,
+   "faelle": 53,
+   "tage": 17
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "an_profil": "kraftstoff",
+   "konto_profil": "master",
+   "n": 10,
+   "gelesen": 3,
+   "faelle": 5,
+   "tage": 8
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "an_profil": "kraftstoff",
+   "konto_profil": "einsatzleiter",
+   "n": 5,
+   "gelesen": 0,
+   "faelle": 5,
+   "tage": 4
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "an_profil": "kraftstoff",
+   "konto_profil": "lnb",
+   "n": 5,
+   "gelesen": 0,
+   "faelle": 5,
+   "tage": 4
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "an_profil": "kraftstoff",
+   "konto_profil": "verwaltung",
+   "n": 5,
+   "gelesen": 0,
+   "faelle": 5,
+   "tage": 4
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "an_profil": "kraftstoff",
+   "konto_profil": "material",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "tankbeleg_fehlt",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 26,
+   "gelesen": 1,
+   "faelle": 26,
+   "tage": 20
+  },
+  {
+   "typ": "tankbeleg_geprueft",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 79,
+   "gelesen": 11,
+   "faelle": 74,
+   "tage": 52
+  },
+  {
+   "typ": "tankbeleg_korrektur",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 18,
+   "gelesen": 0,
+   "faelle": 16,
+   "tage": 13
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 62,
+   "gelesen": 2,
+   "faelle": 62,
+   "tage": 49
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "an_profil": "kraftstoff",
+   "konto_profil": "material",
+   "n": 8,
+   "gelesen": 2,
+   "faelle": 8,
+   "tage": 5
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "an_profil": "kraftstoff",
+   "konto_profil": "master",
+   "n": 6,
+   "gelesen": 2,
+   "faelle": 3,
+   "tage": 6
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "an_profil": "kraftstoff",
+   "konto_profil": "verwaltung",
+   "n": 6,
+   "gelesen": 0,
+   "faelle": 6,
+   "tage": 5
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "an_profil": "kraftstoff",
+   "konto_profil": "einsatzleiter",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "an_profil": "kraftstoff",
+   "konto_profil": "lnb",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "an_profil": "verwaltung",
+   "konto_profil": "verwaltung",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 2
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 84,
+   "gelesen": 15,
+   "faelle": 84,
+   "tage": 84
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "lnb",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "verwaltung",
+   "n": 3,
+   "gelesen": 0,
+   "faelle": 3,
+   "tage": 3
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "chefin",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "einsatzleiter",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "material",
+   "n": 2,
+   "gelesen": 1,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "qm",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "lohn",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "master",
+   "n": 1,
+   "gelesen": 1,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "projektmanager",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "team_nachricht",
+   "an_profil": "person",
+   "konto_profil": "teamleiter",
+   "n": 1,
+   "gelesen": 0,
+   "faelle": 1,
+   "tage": 1
+  },
+  {
+   "typ": "unterkunft_abgewaehlt",
+   "an_profil": "unterkunft",
+   "konto_profil": "lnb",
+   "n": 10,
+   "gelesen": 0,
+   "faelle": 5,
+   "tage": 8
+  },
+  {
+   "typ": "unterkunft_abgewaehlt",
+   "an_profil": "unterkunft",
+   "konto_profil": "master",
+   "n": 10,
+   "gelesen": 5,
+   "faelle": 5,
+   "tage": 8
+  },
+  {
+   "typ": "unterkunft_abgewaehlt",
+   "an_profil": "unterkunft",
+   "konto_profil": "einsatzleiter",
+   "n": 5,
+   "gelesen": 0,
+   "faelle": 5,
+   "tage": 4
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "an_profil": "verwaltung",
+   "konto_profil": "verwaltung",
+   "n": 51,
+   "gelesen": 0,
+   "faelle": 19,
+   "tage": 20
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 38,
+   "gelesen": 0,
+   "faelle": 19,
+   "tage": 16
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 38,
+   "gelesen": 0,
+   "faelle": 19,
+   "tage": 16
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 38,
+   "gelesen": 19,
+   "faelle": 19,
+   "tage": 16
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "an_profil": "unterkunft",
+   "konto_profil": "lnb",
+   "n": 38,
+   "gelesen": 0,
+   "faelle": 19,
+   "tage": 16
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "an_profil": "unterkunft",
+   "konto_profil": "master",
+   "n": 38,
+   "gelesen": 19,
+   "faelle": 19,
+   "tage": 16
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "an_profil": "verwaltung",
+   "konto_profil": "master",
+   "n": 38,
+   "gelesen": 19,
+   "faelle": 19,
+   "tage": 16
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "an_profil": "unterkunft",
+   "konto_profil": "einsatzleiter",
+   "n": 19,
+   "gelesen": 0,
+   "faelle": 19,
+   "tage": 8
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "an_profil": "verwaltung",
+   "konto_profil": "lohn",
+   "n": 19,
+   "gelesen": 0,
+   "faelle": 19,
+   "tage": 8
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "an_profil": "verwaltung",
+   "konto_profil": "qm",
+   "n": 19,
+   "gelesen": 0,
+   "faelle": 19,
+   "tage": 8
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "an_profil": "person",
+   "konto_profil": "mitarbeiter",
+   "n": 35,
+   "gelesen": 4,
+   "faelle": 35,
+   "tage": 27
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "an_profil": "verwaltung",
+   "konto_profil": "verwaltung",
+   "n": 6,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 3
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "an_profil": "verwaltung",
+   "konto_profil": "master",
+   "n": 4,
+   "gelesen": 2,
+   "faelle": 2,
+   "tage": 2
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "an_profil": "verwaltung",
+   "konto_profil": "lohn",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 1
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "an_profil": "verwaltung",
+   "konto_profil": "qm",
+   "n": 2,
+   "gelesen": 0,
+   "faelle": 2,
+   "tage": 1
+  },
+  {
+   "typ": "unterkunft_pruefung_kandidat",
+   "an_profil": "unterkunft",
+   "konto_profil": "lnb",
+   "n": 18,
+   "gelesen": 0,
+   "faelle": 9,
+   "tage": 2
+  },
+  {
+   "typ": "unterkunft_pruefung_kandidat",
+   "an_profil": "unterkunft",
+   "konto_profil": "master",
+   "n": 18,
+   "gelesen": 0,
+   "faelle": 9,
+   "tage": 2
+  },
+  {
+   "typ": "unterkunft_pruefung_kandidat",
+   "an_profil": "unterkunft",
+   "konto_profil": "einsatzleiter",
+   "n": 9,
+   "gelesen": 0,
+   "faelle": 9,
+   "tage": 1
+  },
+  {
+   "typ": "zuweisung_status",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "einsatzleiter",
+   "n": 658,
+   "gelesen": 0,
+   "faelle": 329,
+   "tage": 54
+  },
+  {
+   "typ": "zuweisung_status",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "chefin",
+   "n": 624,
+   "gelesen": 0,
+   "faelle": 312,
+   "tage": 50
+  },
+  {
+   "typ": "zuweisung_status",
+   "an_profil": "einsatzleiter",
+   "konto_profil": "master",
+   "n": 624,
+   "gelesen": 311,
+   "faelle": 312,
+   "tage": 50
+  }
+ ]
+}
