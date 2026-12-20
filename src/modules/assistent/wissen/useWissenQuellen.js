@@ -11,7 +11,7 @@ import { QUELLEN as BETRIEB } from "./quellen-betrieb.js";
 import { QUELLEN as RESSOURCEN } from "./quellen-ressourcen.js";
 import { QUELLEN as KAUFMAENNISCH } from "./quellen-kaufmaennisch.js";
 import { QUELLEN as ZWILLING } from "./quellen-zwilling.js";
-import { dossierQuelleDazu } from "../../v2/gedaechtnis/nachDossierQuelle1220.js";   // LOT concept:v2_assistent_dossier_1220 : AUS = la même liste
+import { dossierQuelleDazu } from "../../v2/anschluss/nachDossierQuelle1220.js";   // LOT concept:v2_assistent_dossier_1220 : AUS = la même liste
 
 export const ALLE_QUELLEN = Object.freeze({ ...ZWILLING, ...BETRIEB, ...RESSOURCEN, ...KAUFMAENNISCH });
 

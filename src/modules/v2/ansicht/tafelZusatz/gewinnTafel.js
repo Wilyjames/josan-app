@@ -86,7 +86,7 @@ export function gewinnTafel(stand, { heute, suche = sucheFuer() } = {}) {
     const g = gewinnMarginalVoll(rechne, [], a);
     const mit = rechne([a]);
     const verlagert = g.jeOrt.filter((x) => x.nach < x.vor).map((x) => `${x.ort} ${vz(x.nach - x.vor)} Std.`);
-    return { label: a.label, verworfen: g.verworfen === true, verlagert,
+    return { label: a.label, netto: g.netto, verworfen: g.verworfen === true, verlagert,
       text: `${a.label}: ohne ${de(summe(ohne))} Std. · mit ${de(summe(mit))} Std. bereit · ${g.text}` };
   });
   // gain combiné : toutes ensemble ; une action est NÉCESSAIRE si la retirer fait perdre des heures ; dernière condition =
