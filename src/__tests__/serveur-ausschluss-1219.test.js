@@ -123,7 +123,7 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
     expect(() => expect(rot).toEqual([])).toThrow();
   });
 
-  it("⑥ D2 (K-REVUE-4) : la preuve d'exception n'est pas falsifiable — 4 MUTANTS du texte du banc, chacun ROUGE", () => {
+  it("⑥ D2 + L2 (K-REVUE-4) : la preuve d'exception n'est pas falsifiable — 8 MUTANTS du texte du banc, chacun ROUGE", () => {
     const f = AUSNAHMEN[0]; const t = fs.readFileSync(path.join(WURZEL, f), "utf8");
     expect(ausnahmeBeweis(t), f).toBe(true);
     const zeile = t.split("\n").find((l) => l.startsWith("const OHNE_DEPS_OPT = "));
@@ -134,7 +134,13 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
       "⑩ dans it.skipIf(true)": ersetze('it("⑩', 'it.skipIf(true)("⑩'),
       "OHNE_DEPS_OPT retiré des 2 serveurs": ersetze("plugins: [...plugins, OHNE_DEPS_OPT]", "plugins: [...plugins]"),
       "crochet vidé, littéral gardé en commentaire": ersetze(zeile, `const OHNE_DEPS_OPT = { name: "ohne-deps-optimierung-1219", enforce: "post" };   // ${zeile}`),
+      // L2 (K-REVUE-4 00:13Z) : ⑩ sous une condition
+      "⑩ sous if (ligne d'avant)": ersetze('  it("⑩', '  if (process.env.JAMAIS)\n  it("⑩'),
+      "⑩ sous if (même ligne)": ersetze('  it("⑩', '  if (process.env.JAMAIS) it("⑩'),
+      "⑩ sous &&": ersetze('  it("⑩', '  process.env.JAMAIS &&\n  it("⑩'),
+      "⑩ dans un bloc if { }": ersetze('  it("⑩', '  if (process.env.JAMAIS) {\n  it("⑩').replace(/\n\}\);\s*$/, "\n}\n});\n"),
     };
+    expect(Object.keys(mutanten).length).toBe(8);
     for (const [n, m] of Object.entries(mutanten)) { expect(m).not.toBe(t); expect(ausnahmeBeweis(m), n).toBe(false); }
   });
 

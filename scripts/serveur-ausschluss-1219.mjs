@@ -317,12 +317,13 @@ export function lanceurNormal(text) {
 }
 /** Le code SEUL (sans commentaires) : contenu des chaînes, gabarits (hors \${…}) et regex littérales remplacé par des espaces, même longueur. */
 export function nurCode(src, schonOhneKommentare = false) {
-  const t = schonOhneKommentare ? src : ohneKommentare(src); let out = "", i = 0, s = null, tpl = 0; const n = t.length;
+  const t = schonOhneKommentare ? src : ohneKommentare(src); let out = "", i = 0, s = null; const tpl = []; const n = t.length;   // tpl : profondeur d'accolades de chaque ${…} ouvert
   const regexDarf = () => /[(,=:[!&|?{};+\-*%<>~^]$|^$|\b(?:return|typeof|case|in|of|delete|void|throw|new|else)$/.test(schwanz(out));
   while (i < n) {
     const c = t[i], d = t[i + 1];
-    if (s) { if (c === "\\") { out += c === "\n" ? c : " "; out += d === "\n" ? "\n" : " "; i += 2; continue; } if (s === "`" && c === "$" && d === "{") { out += "${"; i += 2; tpl++; s = null; continue; } if (c === s) { out += c; s = null; i++; continue; } out += c === "\n" ? "\n" : " "; i++; continue; }
-    if (c === "}" && tpl > 0) { tpl--; out += c; s = "`"; i++; continue; }
+    if (s) { if (c === "\\") { out += c === "\n" ? c : " "; out += d === "\n" ? "\n" : " "; i += 2; continue; } if (s === "`" && c === "$" && d === "{") { out += "${"; i += 2; tpl.push(0); s = null; continue; } if (c === s) { out += c; s = null; i++; continue; } out += c === "\n" ? "\n" : " "; i++; continue; }
+    if (c === "{" && tpl.length) tpl[tpl.length - 1]++;
+    if (c === "}" && tpl.length) { if (tpl[tpl.length - 1] > 0) tpl[tpl.length - 1]--; else { tpl.pop(); out += c; s = "`"; i++; continue; } }
     if (c === '"' || c === "'" || c === "`") { s = c; out += c; i++; continue; }
     if (c === "/" && d !== "/" && d !== "*" && regexDarf()) { let k = i + 1, kl = false; while (k < n && t[k] !== "\n") { const x = t[k]; if (x === "\\") { k += 2; continue; } if (x === "[") kl = true; else if (x === "]") kl = false; else if (x === "/" && !kl) break; k++; } if (t[k] === "/") { out += "/" + " ".repeat(k - i - 1) + "/"; i = k + 1; continue; } }
     out += c; i++;
@@ -512,8 +513,20 @@ export const AUSNAHME_VERBOT = /\b(?:it|test|describe|suite|bench)\s*\.\s*(?:ski
  *  chaque morceau de AUSNAHME_BEWEIS EXACTEMENT 1 fois, AUSNAHME_ZAHL au compte exact, 0 AUSNAHME_VERBOT. */
 export const ausnahmeBeweis = (text) => {
   const c = ohneKommentare(String(text)); const zahl = (b) => c.split(b).length - 1;
-  return AUSNAHME_BEWEIS.every((b) => zahl(b) === 1) && AUSNAHME_ZAHL.every(([b, n]) => zahl(b) === n) && !AUSNAHME_VERBOT.test(c);
+  return AUSNAHME_BEWEIS.every((b) => zahl(b) === 1) && AUSNAHME_ZAHL.every(([b, n]) => zahl(b) === n) && !AUSNAHME_VERBOT.test(c) && zehnFrei(c);
 };
+/** L2 (K-REVUE-4 00:13Z) : « it("⑩ » commence SA ligne (espaces seulement devant), au niveau du describe (profondeur : 1 parenthèse,
+ *  1 accolade, 0 crochet, chaînes et regex vidées), et la ligne de code précédente finit par « ; » ou « { » : ni if, ni &&, ni ?, ni bloc
+ *  conditionnel autour. */
+function zehnFrei(c) {
+  const i = c.indexOf('it("⑩'); if (i < 0) return false;
+  const zeilenAnfang = c.lastIndexOf("\n", i - 1) + 1;
+  if (!/^[ \t]*$/.test(c.slice(zeilenAnfang, i))) return false;
+  const leer = nurCode(c, true).slice(0, i); const z = (x) => leer.split(x).length - 1;
+  if (z("(") - z(")") !== 1 || z("{") - z("}") !== 1 || z("[") - z("]") !== 0) return false;
+  const davor = leer.slice(0, zeilenAnfang).trimEnd();
+  return /[;{]$/.test(davor) && !/\b(?:if|else|while|for|switch|case)\s*(?:\([^)]*\))?\s*\{$/.test(davor);
+}
 export const ausschluss = (K) => [...new Set([...K.A, ...K.B, ...K.C, ...K.D, ...K.N, ...(K.P || [])])].filter((f) => !AUSNAHMEN.includes(f)).sort();
 export const jsonAus = (pfade) => `${JSON.stringify({ regel: "n°52 + D4/D5 (COORD3 23:10Z) — NON PROUVÉ (serveur : bouchon, scan natif de vite) : TOUS les bancs à serveur hors suite par défaut, sauf exceptions prouvées (AUSNAHMEN)", quelle: LISTE_TXT, anzahl: pfade.length, pfade }, null, 1)}\n`;
 
