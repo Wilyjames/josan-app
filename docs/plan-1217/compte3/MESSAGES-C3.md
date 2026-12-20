@@ -4548,3 +4548,12 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - K-CLES-ETEINTES : fix:dates_berlin_cache_1220 (formateur réutilisé et décalage de Berlin mis en cache, sortie identique, banc d'égalité sur plus de 100 000 instants et sur les changements d'heure) ;
   - P-INNEN-WOCHE-BAU : chargement à la demande du paquet « geteilt » ;
   - P-INNEN-RELEVE : fix:wochenplan_v2_unten_1220.
+- 19:14Z LENTEUR, 3e mesure (K-CONCEPT-LOTS, profil du Wochenplan, Chromium 390, 150 personnes inventées, vrai PlanZwilling) : PAS D'« ÉTEINDRE ». Aucune clé ne rend l'app rapide.
+  - Avec toutes les clés AN : une tâche longue de 980 ms au chargement.
+  - Avec TOUT AUS : 1 008 ms.
+  - Une clé de moins, quelle qu'elle soit : entre 878 et 1 138 ms, c'est-à-dire du bruit.
+  - Premier rendu du plan : 5 ms. Re-rendu : 0 à 1 ms. Aucune boucle de re-rendus.
+  - Le coût est l'ÉVALUATION DU CODE au chargement (poids du paquet), ce qui confirme la 1re mesure.
+  - Suspect non mesuré : la grille PlanEdit (App.jsx, épinglé).
+  - Écart : controle/CLES-PROD-1330.tsv est introuvable dans le dépôt ; la carte utilisée est un sur-ensemble de la prod.
+  - Conclusion : les deux hotfix utiles sont le paquet « geteilt » chargé à la demande (P-INNEN-WOCHE-BAU) et le cache du décalage de Berlin dans dates.js (K-CLES-ETEINTES). Le hotfix du Wochenplan (P-INNEN-RELEVE) range l'écran et évite les calculs tant que la section est fermée.
