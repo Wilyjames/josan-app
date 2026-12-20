@@ -13,7 +13,8 @@ vi.mock("../signale.js", async (orig) => {
   const m = await orig();
   return { ...m, v2Signale: (...a) => { const x = m.v2Signale(...a); const zb = globalThis.__ZB; return zb ? { ...x, dossiers: x.dossiers.map((d) => ({ ...d, zuBestaetigen: zb })) } : x; } };
 });
-const { SignalMarken, zuordnungBestaetigen, zuordnungStandZuruecksetzen } = await import("../SignalMarken.jsx");
+const { SignalMarken } = await import("../SignalMarken.jsx");
+const { zuordnungBestaetigen, zuordnungStandZuruecksetzen } = await import("../ZuordnungBestaetigen1220.jsx");
 const { dossiersBilden, textVorschlaege, vorschlaegeFuerDossier, V2_ZUORDNUNG_BESTAETIGEN } = await import("../../propagation/dossier.js");
 const { zuordnungFuer } = await import("../../propagation/sichtbarkeit.js");
 

@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["concept:v2_zuordnung_bestaetigen_1220"] = "an"` — AUS par défaut (absente). Client seulement
 (`propagation/dossier.js` : `dossiersBilden` ajoute `zuBestaetigen` à chaque dossier ; `propagation/sichtbarkeit.js` : `zuordnungFuer` ;
-`anschluss/SignalMarken.jsx` : le bouton). Il faut AUSSI `concept:v2_signal_zustaende_1218` (déjà AN en prod) : sans elle, le bloc de signal n'est pas monté.
+`anschluss/ZuordnungBestaetigen1220.jsx` : le bouton, monté par `anschluss/SignalMarken.jsx` (ligne complétée)). Il faut AUSSI `concept:v2_signal_zustaende_1218` (déjà AN en prod) : sans elle, le bloc de signal n'est pas monté.
 
 **Profil** : Geschäftsführung et Einsatzleitung (die Leitung, § 16.5 — comme `concept:v2_signale_1218`). Autres profils : rien.
 
@@ -28,7 +28,7 @@ demanderait un stockage serveur : **BESOIN COORD2** (pas de migration ici).
 **Empfehlung: an** — client seul, AUS = octet. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
 
 ## Fichiers
-`propagation/dossier.js`, `propagation/sichtbarkeit.js`, `anschluss/SignalMarken.jsx`, ligne dans `pilot/plan.js`.
+`propagation/dossier.js`, `propagation/sichtbarkeit.js`, `anschluss/SignalMarken.jsx` (2 lignes complétées), `anschluss/ZuordnungBestaetigen1220.jsx` (neuf), ligne dans `pilot/plan.js`.
 
 ## Bancs (UTC et Europe/Berlin)
 `src/modules/v2/anschluss/__tests__/zuordnung-bestaetigen-1220.test.jsx` (+ `.gold.json`).
