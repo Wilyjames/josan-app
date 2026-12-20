@@ -654,3 +654,16 @@
   - Bancs, UTC et Berlin, 0 refus : tafel-reserve-soll-1220 14/14, tafel-distinkt-klick-1220 15/15, tafel-1219 15/15, a06-6 5/5, frische 6/6, datum-anzeige-1219 9/9, audit06-1219 18/18, chiffres-1219 25/25, audit54 19/19, c2-cles-2bis 198/198, rechte-c2-ecrans 15/15, datenwahl-repli 9/9.
   - Rouges, les mêmes qu'à la base : tafel-quellen-frische 60/130, design.klassen 1/9, zufuhr-a61 1/5, app-tor-a61 1/5.
   - Effet dans le train : les 3 rouges laissés par l'ancien T2 (datum-anzeige-1219, audit06-1219, chiffres-1219) doivent repasser au vert.
+- C3 03:12Z PRÊT (train 6) c3/v2-prognose-ist-1220 @c0370a7d03 (C-DIVERS lot 2). Empilé sur le lot 1 3a505e149c, base 437ee538df, 1 commit de plus, 8 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_prognose_ist_1220 (AUS), à allumer avec concept:v2_echte_daten_1217 ; fiche docs/schalter/concept-v2-prognose-ist-1220.md, 1 ligne dans le plan des clés.
+  - Changements :
+    - Vorausblick.jsx, 2 lignes : import et {null} quand la clé est AUS ;
+    - bildschirme.js : paramètre einheit, dont le défaut « Std. » redonne la sortie d'hier au caractère près ;
+    - banc bildschirme-1219 : 1 appelant nommé de plus ;
+    - nouveaux q2rest/prognoseBasen.js et PrognoseBasen.jsx. PrognoseIstKarte.jsx : 0 octet changé.
+  - AN : sous la carte d'hier, « Zwei Vergleichsbasen » montre 2 comparaisons séparées, jamais additionnées : le plan relu plus tard, et l'exécution documentée. Unités honnêtes : Schichten et Personen, aucune heure inventée.
+  - NICHT GELESEN : l'exécution documentée par semaine, car aucun lecteur n'existe à cet endroit. BESOIN : un lecteur (décision COORD2).
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6, T3' et les lots concept PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : prognose-basen-1220 22/22, prognose-klar-1216 5/5, bildschirme-1219 13/13, echt-i149e 17/17, pilot-173-174 17/17, population-1219 46/46, population-porte-1219 13/13, ablaeufe-dossier-1220 23/23.
+  - 4-prognose-ist (n3-q2-1213) : 5 rouges sur 13, identiques à la prod (vérifié sur la prod), donc déjà là.
+  - RÉSERVE : la preuve AUS fait un git show de la prod dans un processus fils.
