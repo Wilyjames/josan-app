@@ -195,6 +195,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_signal_kreislauf_1219", phase: "vorbereitung", sieht: PLAN, was: "Signal-Kreislauf: wer und wann je Zustand, „nicht gelesen“" },   // K-R4 (compte 3)
   { key: "concept:v2_stammqualitaet_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter", "verwaltung"]), was: "Vom Büro zu erfassen" },
   { key: "concept:v2_wahrheit06_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Wahrheit der Kennzahlen in der Tafel" },
+  { key: "concept:v2_messwert_art_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Art jedes Werts in der Tafel: gemessen, geschätzt, simuliert, unbekannt" },   // K-CONCEPT-TAFEL (compte 3)
   { key: "concept:v2_zeit_audit13_1219", phase: "vorbereitung", sieht: PLAN, was: "Zeitschnitt, Quellenstand, Prognosefehler" },
   { key: "concept:v2_audit_10_4_1219", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling: Heute zuerst (Audit 10.4)" },
   { key: "concept:v2_audit_10_4_suite_1219", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling: Heute zuerst, Fortsetzung (Audit 10.4)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20)
