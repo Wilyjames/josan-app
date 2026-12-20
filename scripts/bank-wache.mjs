@@ -31,7 +31,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { syncBuiltinESMExports } from "node:module";
 import cp from "node:child_process";
 import wt from "node:worker_threads";
-import { Readable } from "node:stream";
+import { Readable, PassThrough } from "node:stream";
 import { istPaie, istOhneAusnahme, PaieGelesen, gardeKind, journalPfad, refusJournal, refusZahl } from "./paie-garde.mjs";
 
 const SELBST = fileURLToPath(import.meta.url);
@@ -462,7 +462,7 @@ for (const n of ["exec", "execSync"]) {
 }
 // K-REVUE-3 D8 : les API ASYNCHRONES ne lèvent jamais un refus (paie, PGlite, natif — de cette garde OU de gardeKind) : exec / execFile
 // avec callback → callback(err) au tick suivant ; sans callback, et spawn / fork → un ChildProcess qui émet « error » au tick suivant
-// (comme un ENOENT de Node). L'original n'est PAS appelé. Une erreur qui n'est pas un refus (TypeError d'arguments) est levée telle quelle.
+// (comme un ENOENT de Node : tubes stdin / stdout / stderr présents, vides, puis « close »). L'original n'est PAS appelé. Une erreur qui n'est pas un refus (TypeError d'arguments) est levée telle quelle.
 // L'enveloppe reste la PLUS EXTÉRIEURE : une couche posée plus tard (setup-paie-wache) est ré-enveloppée à l'affectation.
 {
   const istRefus = (e) => e instanceof Error && (e.code === "PAIE" || e.code === "NATIF" || e.code === "PGLITE");
@@ -472,7 +472,8 @@ for (const n of ["exec", "execSync"]) {
       try { return f.apply(this, r); } catch (e) {
         if (!istRefus(e)) throw e;
         const c = new cp.ChildProcess(); const cb = (n === "exec" || n === "execFile") && typeof r[r.length - 1] === "function" ? r[r.length - 1] : null;
-        process.nextTick(() => { if (cb) cb(e, "", ""); else c.emit("error", e); });
+        c.stdin = new PassThrough(); c.stdout = new PassThrough(); c.stderr = new PassThrough(); c.stdio = [c.stdin, c.stdout, c.stderr];   // comme un ENOENT : des tubes vides, fermés
+        process.nextTick(() => { if (cb) cb(e, "", ""); else c.emit("error", e); for (const t of c.stdio) t.destroy(); c.emit("close", null, null); });
         return c;
       }
     };
