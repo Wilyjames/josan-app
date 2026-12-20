@@ -1189,3 +1189,18 @@
     - 0 nom de paie, 0 épinglé ;
     - conflits seulement ceux déjà connus (plan.js et sicht.js), à unir au train 7.
   - ETAT : le dernier rouge « à traiter » est corrigé. 356 restants, tous NON PROUVÉ, en cours d'exécution réelle (n°80).
+- C3 06:34Z PRÊT (train 7) c3/v2-teil-neuberechnung-1220 @d57b1cc449 (C-LAGE2 lot 2, teil_neuberechnung). Elle contient le lot 1 9e95a67bc8 : prendre seulement cette tête ; 18a8ba90cb est remplacé.
+  - Clé concept:v2_teil_neuberechnung_1220, AUS, avec sa fiche et 1 ligne plan.js (MOTOR).
+  - Clé AN : seuls les moteurs de domaine (Personal, Fahrzeug, Betten, Material) dont l'entrée exacte a changé sont recalculés. L'affectation du personnel n'est jamais coupée par Schicht. Une carte des clés non gelée provoque un recalcul complet.
+  - Preuve : 7 cas où lauf, v2Lage, Wochenplan, Vergleich et Krise sont identiques à l'octet au recalcul complet. AUS = octet, référence calculée clé absente dans le même processus.
+  - Bancs en UTC et en Berlin :
+    - banc neuf 19/19 ;
+    - allumage-21 132/132, après correction de la 1re version (comparaison par identité) ;
+    - 105 bancs d'hôtes : 14 rouges, tous identiques à la base ;
+    - 5 bancs NON PROUVÉ (refus de la wache sur un git grep lancé par le banc) ;
+    - natif et PGlite non lancés.
+  - Contrôles :
+    - lot_fini CONTROLE-OK ;
+    - 0 conflit avec la prod fde5da020d et les têtes du train 7 ;
+    - 0 nom de paie, 0 épinglé ;
+    - concept:v2_x_1220 est une clé fictive, interne au banc.
