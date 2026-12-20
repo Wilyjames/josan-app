@@ -20,6 +20,7 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 import { darfInnen } from "../lesen/innen/_innen.js";
 import { finanzenLesenAn, JE_FINANZEN_1220 } from "./innenFinanzenLesen1220.js";
 import { antraegeLesenAn, JE_ANTRAEGE_1220 } from "./innenAntraegeLesen1220.js";
+import { kommunikationLesenAn } from "./schalter.js";   // PS-C3 1220 (fix:planspiel_innen_kommunikation_lesen_1220, AUS)
 
 export const INNEN_QUELLEN_SCHALTER = "planspiel:innen_quellen_1218";
 
@@ -49,6 +50,13 @@ export const JE_DOMAENE = Object.freeze({
   qm: {
     nichtkonformitaeten: () => import("../../../lib/audit/nichtkonformitaeten.js").then((m) => m.nichtkonformitaetenRepository.liste()),
   },
+});
+
+/** PS-C3 1220 : la lecture de Kommunikation (en-têtes seulement, fils de la personne connectée — host/kommunikationQuelle.js). N'existe
+ *  pour innenQuellenJe que sous fix:planspiel_innen_kommunikation_lesen_1220 AN ; JE_DOMAENE (ci-dessus) reste inchangé. */
+export const JE_KOMMUNIKATION = Object.freeze({
+  nachrichten: () => import("./kommunikationQuelle.js").then((m) => m.quelleLesen("nachrichten")),
+  faeden: () => import("./kommunikationQuelle.js").then((m) => m.quelleLesen("faeden")),
 });
 
 /** Les sources du relevé qui ne sont PAS lues ici (elles restent « nicht gelesen ») et pourquoi — la fiche les reprend. */
@@ -82,12 +90,13 @@ const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || istFeh
  * @param {object} basis
  * @param {{ mod?: object, rechte?: string[], an?: Function, jetzt?: () => string, je?: object }} o
  */
-export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE } = {}) {
+export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE, kommunikation = JE_KOMMUNIKATION } = {}) {
   let ein = false; try { ein = an(INNEN_QUELLEN_SCHALTER) === true; } catch { ein = false; }
   if (!ein) return basis;
   let plan = je[domaene];
   if (!istObj(plan) && domaene === "finanzen" && je === JE_DOMAENE && finanzenLesenAn(an)) plan = JE_FINANZEN_1220;   // PS-C2 (fix:planspiel_innen_finanzen_lesen_1220, AUS : plan absent, comme hier)
   if (!istObj(plan) && domaene === "antraege" && je === JE_DOMAENE && antraegeLesenAn(an)) plan = JE_ANTRAEGE_1220;   // PS-C1 (fix:planspiel_innen_antraege_lesen_1220, AUS : plan absent, comme hier)
+  if (!istObj(plan) && domaene === "kommunikation" && kommunikationLesenAn(an)) plan = kommunikation;   // PS-C3 1220 : clé AUS = rien d'ajouté
   if (!istObj(plan)) return basis;
   const ansichten = mod && Array.isArray(mod.ANSICHTEN) ? mod.ANSICHTEN : null;
   if (!ansichten || !darfInnen(rechte, ansichten)) return basis;
