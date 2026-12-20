@@ -25,7 +25,7 @@
 //   planspiel:ablauf_innen_1218 est AN (lesen/innen/ablauf.js#ablaufZiel) ; chaque ligne « Abläufe » porte alors
 //   « Ablauf öffnen » → onZiel(« ablauf:<id> »). Absent (clé AUS) : aucun bouton, rien ne change.
 // ============================================================
-import { innenCss } from "./stil.js";   import { form1220 } from "./innenForm1220.js";   export { form1220 };   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { keineEintraege1220 } from "../../../../../lib/fixPlanspielInnenQuellen1220.js";   /* P-INNEN-QUELLEN 1220 : source des objets LUE et vide → « Keine Einträge. » (AUS : null) */   // fix:planspiel_null_1218 (AUS : null → comme avant)
+import { innenCss } from "./stil.js";   import { form1220 } from "./innenForm1220.js";   export { form1220 };   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { keineEintraege1220 } from "../../../../../lib/fixPlanspielInnenQuellen1220.js";   import { ablaeufeZahl1220 } from "../../../../../lib/fixPlanspielAblaeufeZahl1220.js";   /* P-INNEN-BAU-LESEN C : « N laufen · M im Katalog » (AUS : le nombre) */   /* P-INNEN-QUELLEN 1220 : source des objets LUE et vide → « Keine Einträge. » (AUS : null) */   // fix:planspiel_null_1218 (AUS : null → comme avant)
 import { nichtGelesenAnzeige } from "../quelleWort.js";   import { innenTexteAn, zustandKlar, nichtGelesenKlar } from "../../../../../lib/fixPlanspielInnenTexte1219.js";   // une clé de source → son mot allemand (19.12) ; TEXTE 1219 : fix:planspiel_texte_1219 (AUS = hier)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
@@ -448,7 +448,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {nachObjekten}
 
-            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || laufendNichtGelesen(I, ablaeufe) || ablaeufe.length} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || (laufendNichtGelesen(I, ablaeufe) ? "Abläufe: nicht gelesen." : "Keine Abläufe.")} kinder={ablaeufe.length ? (
+            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || laufendNichtGelesen(I, ablaeufe) || ablaeufeZahl1220(ablaeufe.length, laufendNichtGelesen(I, laufend) || laufendNG || zahlText(laufend.length))} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || (laufendNichtGelesen(I, ablaeufe) ? "Abläufe: nicht gelesen." : "Keine Abläufe.")} kinder={ablaeufe.length ? (
               <>
                 {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} onZiel={onZiel} ablaufZiel={ablaufZiel} /></div>}
                 {laufend.length > 0 ? <AblaufListe liste={laufend} onZiel={onZiel} ablaufZiel={ablaufZiel} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}
