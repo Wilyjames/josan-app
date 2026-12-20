@@ -467,3 +467,8 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 ## n°61 — COORD2 23:35Z — TRAIN 5 SUR STAGING
 - Staging = c3/train-essai-5 @437ee538df : 32 migrations appliquées sur staging seulement (20261218540200 → 20261219693000, aucune n'allume de clé, aucune destruction), build factice 0/0, pose staging, smoke 8/8. PROD INCHANGÉE (2fc9b21219, migrations prod 20261218540100).
 - La prod attend le classement n°60 (383 rouges → PRÉEXISTANT / NOUVEAU) avant 00:30Z. 0 NOUVEAU (ou NOUVEAU jugé sans effet par COORD2) → pose prod dans la nuit.
+
+## n°62 — COORD2 00:35Z — GRANDE MISE À JOUR FAITE
+- PROD = **437ee538df** (train 5, index-RC8QdwZs) : 32 migrations appliquées en prod (aucune n'allume de clé), pose produktion, smoke 8/8. Décision sur le classement n°60 : 0 NOUVEAU (A), 0 (K) ; 2 (S) + warum-1218 rouges jusqu'au train 6 (corrections bancs-prod-t5 cb39f6c937, serveur-bouchon 927a36d24d).
+- ESSAI reprise/pose-1218-n-essai = 437ee538df (avance rapide). Base de tout nouveau lot et du train 6 : 437ee538df.
+- SUITE : COORD2 allume les clés nouvelles une par une (CLES-APRES-POSE-N + n°50 : D4, D6), smoke 8/8 après chacune ; Rückweg immédiat si défaut. C3 : signaler tout défaut d'écran vu en prod.
