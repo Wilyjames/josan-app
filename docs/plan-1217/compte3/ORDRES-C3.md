@@ -561,3 +561,8 @@ Une fenêtre (Sonnet), tout de suite :
 - FAIT : prod **499e94f188** (P-PROJEKTE-KETTEN, relu COORD2, lot_fini OK), staging puis prod, smoke 8/8. Clés fix:planspiel_ketten_einzeln_1220 puis planspiel:pupitre_motor_1217 AN.
 - Décision COORD2 sur vernetzung:kette_1217 (écran Regler) : reste **an** en attendant P-REGLER-KETTEN. Raison : zwilling_ablauf_stufe ne contient AUCUNE ligne « kette » en prod (168 lignes « eigen », dernière 19.12 02:12Z) : ce chemin n'a jamais servi ; il faut un clic de la GF. P-REGLER-KETTEN en PRÊT HOTFIX PROD dès que prêt, base = prod 499e94f188.
 - RÈGLE : tout HOTFIX (dont c3/ps-hotfix-1220, n°74) part désormais de **499e94f188**.
+
+## Ordre n°76 — COORD2, 20.12.2026 03:32Z
+- FAIT : prod **fd902cdaa3** (P-REGLER-KETTEN, relu COORD2), smoke 8/8, clé fix:regler_ketten_einzeln_1220 AN. Plus aucun chemin ne règle une Kette avec Projekte d'un clic (Steuerpult + écran Regler).
+- Tout HOTFIX part désormais de **fd902cdaa3** (ps-hotfix-1220, PS-TEXTE). Le train 6 doit la contenir.
+- destinations : R1b, R5 (train 6, contenus) ; ecrans-etat, reste-concept-a = rapports recopiés.

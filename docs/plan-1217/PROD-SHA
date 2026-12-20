@@ -1,4 +1,5 @@
-499e94f1886f609073ad708c1d62a11f5aaa8e97
+fd902cdaa34b2afe3fc9bab3a967b093cfda0328
+# date prod 20.12.2026 03:30Z COORD2 : P-REGLER-KETTEN fd902cdaa3 (index-DpHVz4Nr), smoke 8/8 ; clé fix:regler_ketten_einzeln_1220 AN
 # date prod 20.12.2026 03:10Z COORD2 : P-PROJEKTE-KETTEN 499e94f188 (index-ChS8wkr2), smoke 8/8 ; clés ketten_einzeln + pupitre_motor AN (motor était aus 02:34Z-03:12Z)
 # date prod 20.12.2026 02:15Z COORD2 : P-PROJEKTE-MAX 9cd6658adf (index-DrhUkqGv), smoke 8/8 ; clés max_ohne_projekte + pupitre_regeln + pupitre_motor AN
 # 2026-12-20T00:33Z GRANDE MISE À JOUR : prod 437ee538df = TRAIN 5 (essai 8246c9bf7d + 423 commits, contient prod 2fc9b21219), index-RC8QdwZs ; 32 migrations appliquées en prod (20261218540200 → 20261219693000) ; classement n°60 : 0 NOUVEAU (A/K), 2 NOUVEAU (S) corrigés au train 6, 39 NON PROUVÉ (paie/PGlite) ; staging puis prod smoke 8/8 ; essai poussé en avance rapide sur 437ee538df. Clés nouvelles : AUS, allumage une par une ensuite.
