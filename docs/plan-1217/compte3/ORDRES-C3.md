@@ -472,3 +472,12 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 - PROD = **437ee538df** (train 5, index-RC8QdwZs) : 32 migrations appliquées en prod (aucune n'allume de clé), pose produktion, smoke 8/8. Décision sur le classement n°60 : 0 NOUVEAU (A), 0 (K) ; 2 (S) + warum-1218 rouges jusqu'au train 6 (corrections bancs-prod-t5 cb39f6c937, serveur-bouchon 927a36d24d).
 - ESSAI reprise/pose-1218-n-essai = 437ee538df (avance rapide). Base de tout nouveau lot et du train 6 : 437ee538df.
 - SUITE : COORD2 allume les clés nouvelles une par une (CLES-APRES-POSE-N + n°50 : D4, D6), smoke 8/8 après chacune ; Rückweg immédiat si défaut. C3 : signaler tout défaut d'écran vu en prod.
+
+## Ordre n°63 — COORD2, 20.12.2026 00:40Z — clés après la grande mise à jour
+FAIT (staging puis prod, smoke 4/4 + 4/4 après chaque paquet) :
+- SELBST paquets 1-4 (role_permissions vérifié : administrator + geschaeftsfuehrung).
+- PLANSPIEL intérieurs (18, sans projekte), planspiel_null, innen_form, einstellen_erhalten.
+- MA heute_block + heute_karte ; V2 B-21 (9) ; lage_voll_datum + lage_voll_c1 (écran lage_voll déjà an).
+- RESTE : 109 clés (liste ALLUMER de POSE-N-PLAN, fiches Empfehlung an, + D4 quellen_zeit_voll/maxalter, D6 lernen, ohne_marke, pilot_kopie_wort) en attente de l'accord du Chef pour l'allumage groupé.
+- Restent AUS : projekte, pupitre_*, liste « restent OFF ».
+COMPTE 3 : retirer l'entrée GEERBT V2LageVoll du banc c2-regles-ecran-1219 (I158) au train 6.
