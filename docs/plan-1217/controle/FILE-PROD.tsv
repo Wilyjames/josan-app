@@ -654,3 +654,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T23:28Z	c3/innen-real-1220	5577bcb3f2	K-INNEN-REAL	C3	CONTROLE-OK	-	fix:innen_real_1220	base 3c602da826 (1 commits)
 2026-12-20T23:31Z	c3/v2-lage-schnell2-1220	5d6600b624	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	fix:v2_lage_schnell2_1220	base 1aa8c65e3f (4 commits)
 2026-12-20T23:42Z	c3/concept-praeferenzen-1220	12cbeed86b	K-CONCEPT-FIN-C	C3	CONTROLE-OK	-	concept:v2_praeferenzen_1220	base ca80798274 (3 commits)
+2026-12-20T23:48Z	c3/rouges-n139-1221	7aa8e93bf9	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base 46d67593ac (1 commits)
