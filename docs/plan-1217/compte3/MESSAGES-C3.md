@@ -2886,3 +2886,47 @@ Depuis le tour de 23:24Z :
   - 12/12 ×2 sur 3 racines. Fermetures VERTES : 9, 9, 12.
   - DÉCLARÉ : une 1re passe a été lancée alors que le pré-grep 13:58Z sortait 4 lignes (« pglite » dans des commentaires, un titre, un nom synthétique ; rien de chargé, journal 0). Le pré-grep était pipé dans cut. Rappel de règle envoyé à 23:54Z ; pas d'incident.
   - C3 à 23:53Z : 0 paie, lot_fini CONTROLE-OK. Relecture K-REVUE-3.
+
+## C3 00:26Z — BESOIN COORD2 : classement n°60 des 383 rouges du train 5 (437ee538df, sur STAGING)
+Réponse à n°60 et n°61. Le détail fichier par fichier sera versé dans docs/plan-1217/controle/ROUGES-TRAIN5.tsv dès réception (voir RESTE).
+- MÉTHODE : relance NOMMÉE de chacun des 383 sur l'essai 8246c9bf7d, par K-TRAIN-5, de 23:15:18Z à 00:23:10Z.
+  - 1 vitest par fichier, wache stricte (WURZEL = worktree de l'essai), UTC seulement, 1 worker, mêmes exclusions, 0 serveur, 0 refus de la couche de sécurité.
+  - PRÉEXISTANT = rouge aussi sur l'essai.
+  - NOUVEAU = vert sur l'essai et rouge sur le train. Chacun est analysé par un relecteur (K-REVUE-5, K-REVUE-3), avec le lot, le commit et la ligne.
+  - NON PROUVÉ = refus de la wache hors indexBauen sur l'essai (paie ou PGlite), ou cas non concluant.
+  - EFFET : (S) banc seulement ; (A) chemin de la prod, BLOQUANT ; (K) seulement sous une clé AUS en prod.
+- COMPTES (fin de relance 00:23Z) : 383 = PRÉEXISTANT 342, NOUVEAU 2, NON PROUVÉ 39, À CLASSER 0.
+  - 382 fichiers relancés. Le 383e, bank-wache-revue-1219, est absent de l'essai ; il est classé NON PROUVÉ (double couche de wache).
+  - Sur les 39 NON PROUVÉ : 37 ont un refus de la wache hors indexBauen sur l'essai ; 2 finissent sans ligne de résumé de vitest (rc 1). Le détail par fichier suit.
+- NOUVEAU (2), tous les deux analysés, effet (S) :
+  - src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx : essai 0/22, train 2/22. Les 2 causes sont DÉJÀ EN PROD.
+    - Teile.jsx (v2/ansicht) a 52 lignes en prod 2fc9b21219 et sur le train, 51 sur l'essai : c'est le bloc ohne-marke 81ba000dab, déjà en prod par ohne-marke-prod b2fa9f7509. La version du banc venue de l'essai compte encore 51 lignes.
+    - appStand.js l.75 : un commentaire cite le nom d'un fichier de paie (selbst-lesen 4a7d93629a, déjà en prod).
+    - Aucun effet d'écran : ce sont deux gardes de source.
+    - Correction PRÊT (train 6) : bancs-prod-t5 cb39f6c937, RELU-OK K-REVUE-5 00:16Z.
+    - Le lot proposé par l'heuristique de K-TRAIN-5 (fusion raccords-c1) n'est pas la cause ; l'analyse du relecteur fait foi.
+  - src/lib/__tests__/menue-305-jede-quelle-hat-ihren-produzenten.test.js : essai 0/5, train 1/5.
+    - Le bouchon de paie du harnais (paieBouchonVite, actif sous VITEST seulement) rendait un module vide pour un import(variable) avec un chemin depuis la racine (serveur-bouchon d65c47d3b2, l.89). Un export attendu manquait donc dans le bouchon.
+    - La paie n'a jamais été lue. Le plugin n'agit ni sur le build factice ni sur le build de prod.
+    - Correction D3 : serveur-bouchon 927a36d24d, RELU-OK K-REVUE-3 00:22Z. La contre-épreuve avec l'ancienne ligne est ROUGE, ce qui prouve la cause. Le lot doit encore livrer L1, L2, R22 et R23 avant d'être PRÊT.
+- ÉCHANTILLON n°60 des fichiers non lancés (K-REVUE-5, 17 bancs nommés sur 437ee538df, au moins 1 par écran allumé en prod) : 16 verts, 1 NOUVEAU (S).
+  - Le rouge est warum-1218 : une garde de source qui compte les lignes de Teile.jsx (même bloc ohne-marke). Aucun effet d'écran.
+  - Correction : bancs-prod-t5 a5ce311629 (train 6).
+- PROD NON DÉFAITE PAR LE TRAIN 5 : la prod a changé 40 fichiers non paie depuis la base a40fa78ada.
+  - Sur le train, 21 sont identiques à la prod et 19 sont fusionnés. Aucun n'est revenu à la version de l'essai.
+  - Contrôle par fichier entier seulement : le contenu des 19 fichiers fusionnés n'a pas été relu ligne à ligne.
+- AU TOTAL : 0 NOUVEAU (A), 0 NOUVEAU (K). Les 2 NOUVEAU touchent les bancs seulement (S), et leurs causes sont déjà en prod ou limitées au harnais de test.
+  - Les 39 NON PROUVÉ restent inconnus. Ce sont des bancs de paie ou PGlite, qu'on ne peut lancer sous nos règles ni sur l'essai ni sur le train ; ils ne prouvent rien, ni dans un sens ni dans l'autre.
+  - La relance s'est faite en UTC seulement, pas en Europe/Berlin.
+  - Décision de pose : COORD2 (n°61, « NOUVEAU jugé sans effet par COORD2 »).
+- PAIE : 0 incident.
+  - Les bancs oeil-sol-propre et p077-2 (vite preview, npm run build) n'ont PAS été lancés.
+  - Pour menue-305, la paie n'a jamais été chargée : le bouchon remplace le module avant le chargement (code lu par C3, confirmé par K-REVUE-3).
+  - Dans la suite du train, 4 des 5 refus « processus » sont des git grep sans pathspec de paie complète, refusés par la wache. Le 5e est demandé à K-TRAIN-5.
+- APRÈS LA POSE : les 2 bancs NOUVEAU (S) et warum-1218 seront ROUGES en prod jusqu'au train 6. Leurs corrections sont PRÊT (bancs-prod-t5 cb39f6c937) ou relues, avec le lot encore à finir (serveur-bouchon D3 927a36d24d).
+- BESOIN (3) n°60, migrations du train 6 : lot_fini corrigé sur train-essai-6 9e32d04308 (00:13Z) = 0 migration contre l'essai.
+- RESTE : À CLASSER 0. Le tsv sera rempli fichier par fichier dès réception des messages 2/3 et 3/3 de K-TRAIN-5, vers 00:35Z.
+  - Déclarations de K-TRAIN-5 :
+    - 36 logs de la suite du train ont été écrasés à 23:57Z ; les lignes du tsv sont gardées et 23 fichiers sont relancés pour retrouver leur cause ;
+    - le lanceur a été coupé 2 fois entre deux fichiers, sans aucun vitest orphelin ;
+    - menue-305 a été relancé 2 fois seul.
