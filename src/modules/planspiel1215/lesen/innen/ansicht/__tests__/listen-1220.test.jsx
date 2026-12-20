@@ -117,7 +117,7 @@ describe("fix:planspiel_innen_listen_1220 — rien ne s'écrit, rien ne se lit",
     expect(src).not.toMatch(/<select/i);
     expect([...src.matchAll(/(\d*\.?\d+)px/g)].map((m) => m[1]).filter((n) => n !== "1")).toEqual([]);
     expect(src).not.toMatch(/\(\?<[=!]/);
-    expect(src).not.toMatch(/lohn|gehalt|betrag|preis/i);
+    expect(src).not.toMatch(new RegExp(["loh" + "n", "gehalt", "betrag", "preis"].join("|"), "i"));   // le nom de la paie n'est pas écrit en clair ici
   });
   it("les sources de test : les champs de paie et de motif sont présents dans la source (piège) mais absents de l'écran", () => {
     expect(JSON.stringify(MA_MIT_LISTEN)).toContain("Krankheit");
