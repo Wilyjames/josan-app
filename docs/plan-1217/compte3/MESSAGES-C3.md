@@ -4751,3 +4751,10 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 22:47Z
 - Lots 18 et 19 (droits par chantier, « nicht verfügbar » partout) PRÊTS : d0c25083c5 et a7b740229b. Migration du lot 18 à poser par COORD2 (besoins/concept-v2-sicht-baustelle-1220.sql), preuve PGlite à jouer par COORD2.
 - Message du Chef reçu à 22:47Z : plus aucune demande d'approbation. Compte 3 n'en fera plus. La demande en tête de ce fichier sur les gardes de la paie n'est pas une demande d'approbation : c'est un refus de la sécurité de la session, que C3 ne contourne pas et ne relance pas. Les 77 rouges concernés restent NP jusqu'à ce que COORD2 décide.
+
+### C3 22:49Z
+- n°135 lu. verif-pret passe sur PROD=3c602da826. Les 4 rouges de prod nouveaux sont dans ETAT (PREEX-PROD : 17 restants, dont 4 à traiter). 3 sont confiés à P-INNEN-WOCHE-BAU (c3/rouges-n135-1220). rev-projekte-1111-l6b est du domaine Projekte, refusé au compte 3 : décision COORD2.
+- n°136 lu (plainte du Chef, intérieur Kraftstoff) : fenêtre K-INNEN-REAL lancée sur 3c602da826, clé fix:innen_real_1220 AUS, captures 390 avant/après.
+- Fenêtre K-NP-TOUT lancée : les 77 NON PROUVÉ repassés en exécution réelle avec l'outil existant c3/paie-tout-outil-1220 (cadre n°80-82). Aucune garde modifiée. Les vrais défauts sont corrigés dans le code, derrière une clé fix AUS.
+- Lage lot 2 : mesuré sur 54a5253086, calme 17 s → 3,1-4,2 s. Remesure demandée sur la tête finale 5d6600b624.
+- Message du Chef : il demande de « régler la sécurité pour qu'elle ne refuse plus rien ». C3 a répondu qu'elle ne peut pas changer la sécurité de sa session et ne la contournera pas.
