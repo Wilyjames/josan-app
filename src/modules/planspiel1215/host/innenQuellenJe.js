@@ -18,6 +18,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { darfInnen } from "../lesen/innen/_innen.js";
+import { verwaltungLesenAn, JE_NEU_1220 } from "./verwaltungLesen1220.js";   // PS-C4 (fix:planspiel_innen_verwaltung_lesen_1220, AUS : rien de plus n'est lu)
 
 export const INNEN_QUELLEN_SCHALTER = "planspiel:innen_quellen_1218";
 
@@ -80,11 +81,14 @@ const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || istFeh
  * @param {object} basis
  * @param {{ mod?: object, rechte?: string[], an?: Function, jetzt?: () => string, je?: object }} o
  */
-export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE } = {}) {
+export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE, jeNeu = JE_NEU_1220 } = {}) {
   let ein = false; try { ein = an(INNEN_QUELLEN_SCHALTER) === true; } catch { ein = false; }
   if (!ein) return basis;
-  const plan = je[domaene];
-  if (!istObj(plan)) return basis;
+  // PS-C4 : les lectures ajoutées (clé fix:planspiel_innen_verwaltung_lesen_1220) ; AUS, `zusatz` est null et le plan est celui d'avant
+  const zusatz = verwaltungLesenAn(an) && istObj(jeNeu) && istObj(jeNeu[domaene]) ? jeNeu[domaene] : null;
+  const plan0 = je[domaene];
+  if (!istObj(plan0) && !zusatz) return basis;
+  const plan = zusatz ? { ...(istObj(plan0) ? plan0 : {}), ...Object.fromEntries(Object.entries(zusatz).map(([n, f]) => [n, () => f({ rechte })])) } : plan0;
   const ansichten = mod && Array.isArray(mod.ANSICHTEN) ? mod.ANSICHTEN : null;
   if (!ansichten || !darfInnen(rechte, ansichten)) return basis;
   const namen = Object.keys(plan);
