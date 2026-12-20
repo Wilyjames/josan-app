@@ -4087,3 +4087,42 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - Ce sont les têtes PRÊT (train 7) qui attendent leur ligne dans destinations.tsv, fichier de COORD2.
   - Branches « OUBLIÉES » déjà couvertes par une tête PRÊT : f27440b3a2 (dans cf666f97d3), 4888a6e47f et 9030746539 (dans 1b2779b14c).
   - Têtes elles-mêmes PRÊT : b8ed3df217 et 9e95a67bc8.
+
+## C3 06:35Z — POINT URGENT intérieurs (n°87) et décision du Chef
+- 06:25Z K-TRAIN-6b : suite UTC terminée sur fde5da020d (05:04Z → 06:24Z).
+  - Résultats : 9 352 fichiers lancés, 7 139 verts, 2 213 rouges (dont 272 en échec de chargement) ; 83 226 tests, 72 239 verts. 3 564 refus au journal, tous bloquants, 0 lecture de paie.
+  - Classement en cours :
+    - 346 rouges sont dans ROUGES-TRAIN5 (base classée) ;
+    - 1 867 n'y sont pas, car la suite de base ne lançait que 1 094 fichiers. Ils sont relancés sur la base 437ee538df pour un diff fichier par fichier ; fin vers 06:45Z.
+  - Bancs de réserve sur le train 6 :
+    - verts : bildschirme-1219, kataloge-vergleich-1220 ;
+    - pilot-173-174 : 2 rouges, couverts par f2a04a24a3 et la RÉSERVE 6 ;
+    - ueberwachung-r8 : 1 rouge, base en cours.
+  - Le COMPLÉMENT du TRAIN-PRÊT 6 sera écrit après ce diff.
+- 06:26Z PRÊT (train 7) K-D6-VOIE-B 2f655be215 : ablaeufe-v2-1216 22/22 ; migration delta et inverse à poser par COORD2. ETAT : 356 restants, 0 à traiter.
+- 06:26Z K-D6-VOIE-B archivée (rien de non poussé). 12 fenêtres ouvertes.
+- 06:30Z K-PAIE-R5R6 : 34 fichiers sur 74 ; 33 verts dans les 2 fuseaux ; 1 rouge, ablaeufe-v2-1216 20/22 (corrigé par D6 2f655be215, train 7).
+- 06:33Z DÉCISION DU CHEF, dans la session COORD3 (verbatim) : « Tu as droit a tout pour corriger tous les rouges. »
+  - Pour les bancs des rouges seulement, sont levés : PGlite, le build natif, le banc navigateur et le serveur local (avec ou sans le bouchon de paie).
+  - Restent en vigueur :
+    - jamais prod, staging ni Supabase ; le réseau reste coupé vers eux ;
+    - jamais un montant, un nom de salarié ni un motif d'absence dans le bus, un commit ou un message ;
+    - jamais .skip, .only, un test retiré ni une attente affaiblie ;
+    - une correction du code de paie suit toujours le cadre n°81 : clé AUS, relecture Opus avec montants identiques, ligne au Chef avant l'allumage. C3 le garde parce qu'il protège les salaires.
+  - Mise en œuvre : une fenêtre opus K-PAIE-TOUT prépare l'outil, puis lance les bancs NON LANCÉS (serveur, natif, PGlite) une fois les 4 passes K-PAIE finies.
+- 06:33Z Lancé K-PAIE-TOUT (opus). 13 fenêtres ouvertes.
+- 06:33Z PAIE, totaux :
+  - R7R8NP : 35 fichiers sur 113 ; 57 lignes vertes, 14 rouges (environ 7 fichiers).
+  - R1R2 : 27 fichiers sur 122 ; 23 verts, 4 rouges.
+  - R5R6 : 34 fichiers sur 74 ; 33 verts, 1 rouge (corrigé par D6).
+  - R3R4 : à 06:19Z, 21 passes sur 148, toutes vertes.
+  - 0 non lancé à ce stade.
+- 06:34Z PRÊT (train 7) C-LAGE2 lot 2 teil_neuberechnung d57b1cc449 (remplace 18a8ba90cb). Lot 3 en cours.
+- 06:35Z INTÉRIEURS (n°87), PISTE PRINCIPALE pour COORD2, à vérifier en prod par une lecture seule :
+  - P-INNEN-QUELLEN-A a mesuré : avec le code de prod et des dépôts qui répondent, Kraftstoff reçoit bien leitstand et fahrzeuge, si la clé planspiel:innen_quellen_1218 est AN et si le profil a la vue.
+  - AUDIT-CLES.md et CLES-APRES-POSE-N.md marquent les clés planspiel:innen_*_1218 « absente » en prod. CLES-AN-PROD.txt (19.12) n'en contient aucune. Les lectures 1220 (antraege, finanzen, kommunikation, verwaltung, qm, listen) sont livrées derrière des clés fix:planspiel_innen_*_1220 AUS.
+  - Cause probable : les clés d'intérieur n'ont jamais été allumées en prod, ou pas toutes.
+  - DEMANDE à COORD2 : lire l'état de ces clés dans app_config, read_from (select seulement).
+  - P-INNEN-CAUSE prépare la liste d'allumage (ordre, prérequis, preuve AUS) et le select exact.
+  - Autres causes en cours : Baustelle n'exporte pas ANSICHTEN ; une lecture qui échoue en silence donne null.
+  - ALERTE : materialRepository.uebersicht() est annotée « nurLesen mais écrit (semis Stammdaten) » ; elle est déjà lue par l'hôte des intérieurs. À trancher.
