@@ -18,7 +18,7 @@ import { kwText } from "../InnenAnsicht.jsx";
 import { Karte } from "./karte.jsx";
 import { universModell } from "./universModell.js";
 import UniversBild, { TON_FARBE, TON_ICON, TON_WORT } from "./UniversBild.jsx";
-import { knopfGrund } from "../../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */   import { nurBildAn } from "./universSchalter.js";
+import { knopfGrund } from "../../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */   import { nurBildAn } from "./universSchalter.js";   import { kastenLinks1220 } from "../../../../../../lib/fixPlanspielInnenLiensKasten1220.js";
 import { QuartierPanel, quartierVoll, nurBildSchritt } from "./nurBild.jsx";
 
 export const UNIVERS_CSS = `
@@ -79,7 +79,7 @@ function Fiche({ wahl, innen, onZiel, ablaufZiel, zurListe, zu, ohneListe = fals
   const { art, item } = wahl;
   let inhalt;
   if (art === "objekt") {
-    const links = (Array.isArray(innen.links) ? innen.links : []).filter((l) => l && l.von === item.o.id);
+    const links = kastenLinks1220(innen, (Array.isArray(innen.links) ? innen.links : []).filter((l) => l && l.von === item.o.id));   // P-INNEN-LIENS-KASTEN (AUS : le même tableau)
     inhalt = <Karte innen={innen} o={item.o} onZiel={onZiel} links={links} treffer={false} />;
   } else if (art === "ablauf") {
     let ziel = null;
