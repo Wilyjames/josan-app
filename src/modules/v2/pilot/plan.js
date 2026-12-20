@@ -119,6 +119,7 @@ export const SCHLUESSEL = Object.freeze([
   // C2-ROUGES-BASE (19.12) : les clés livrées après la vague 2 (une fiche docs/schalter chacune). Moteurs sans écran → Referenz.
   { key: "concept:v2_antwort_1219", phase: "referenz", sieht: MOTOR, was: "Motor Antwort" },
   { key: "concept:v2_audit_14_15_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 14–15 (Motor)" },
+  { key: "concept:v2_assistent_option_gueltig_1220", phase: "referenz", sieht: MOTOR, was: "Assistent: Kosten und Gültigkeit der Option (Motor)" },
   { key: "concept:v2_audit_18_20_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 18–20 (Motor)" },
   { key: "concept:v2_audit11_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 11 (Motor)" },
   { key: "concept:v2_bildschirme_1219", phase: "referenz", sieht: MOTOR, was: "Motor Bildschirme" },
