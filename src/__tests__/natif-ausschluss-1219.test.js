@@ -82,9 +82,23 @@ describe("(3) R9 : « bin/vite » borné ; (4) classe A de la liste serveur enti
     for (const t of ["node ./bin/vite", 'x("./bin/vite")', "npx bin/vite-node x"]) expect(NATIF_GREP.test(t), t).toBe(true);
     expect(NATIF_GREP.test("node node_modules/.bin/vitest run x")).toBe(false);
   });
-  it("chaque banc de la classe A (docs/c3/serveur-bouchon-1219-bancs.txt, réf. git NOMMÉE) présent ici figure dans le .json, sinon ROUGE avec son nom", () => {
-    const ref = process.env.NATIF_SERVEUR_REF || "origin/c3/serveur-bouchon-1219";
-    const text = cp.execFileSync("git", ["show", `${ref}:docs/c3/serveur-bouchon-1219-bancs.txt`], { cwd: WURZEL, encoding: "utf8" });
+  // R3 (K-REVUE-3, 00:46Z) : la liste est lue D'ABORD dans l'ARBRE ; la réf. nommée n'est qu'un repli ; ni l'un ni l'autre → ROUGE.
+  const LISTE = "docs/c3/serveur-bouchon-1219-bancs.txt";
+  const klasseAText = (wurzel, ref) => {
+    const p = path.join(wurzel, LISTE);
+    if (fs.existsSync(p)) return { quelle: "arbre", text: fs.readFileSync(p, "utf8") };
+    try { return { quelle: `réf ${ref}`, text: cp.execFileSync("git", ["show", `${ref}:${LISTE}`], { cwd: wurzel, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }) }; }
+    catch { throw new Error(`classe A introuvable : ni ${LISTE} dans l'arbre, ni la réf ${ref} — ROUGE`); }
+  };
+  it("R3 contre-épreuves : (a) fichier dans l'arbre, réf absente → lu par l'arbre ; (b) ni fichier ni réf → ROUGE", () => {
+    const REF_ABSENTE = "refs/heads/n-existe-pas-1219";
+    expect(() => klasseAText(T, REF_ABSENTE)).toThrow(/introuvable.*ROUGE/);   // (b)
+    const p = path.join(T, LISTE); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, "## A\nsrc/__tests__/a.test.js\n");
+    try { expect(klasseAText(T, REF_ABSENTE)).toEqual({ quelle: "arbre", text: "## A\nsrc/__tests__/a.test.js\n" }); }   // (a)
+    finally { fs.unlinkSync(p); for (const d of ["docs/c3", "docs"]) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide */ } }
+  });
+  it("chaque banc de la classe A (docs/c3/serveur-bouchon-1219-bancs.txt : arbre, sinon réf. git NOMMÉE) présent ici figure dans le .json, sinon ROUGE avec son nom", () => {
+    const { text } = klasseAText(WURZEL, process.env.NATIF_SERVEUR_REF || "origin/c3/serveur-bouchon-1219");
     const a = []; let inA = false;
     for (const l of text.split("\n")) { if (l.startsWith("## ")) inA = l.trim() === "## A"; else if (inA && l.trim() && !l.startsWith("#")) a.push(l.trim().split(/\s/)[0]); }
     expect(a.length, "classe A vide : liste illisible").toBeGreaterThan(200);
