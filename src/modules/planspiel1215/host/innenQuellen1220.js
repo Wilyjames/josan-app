@@ -43,6 +43,15 @@ export function tankanfragenFlach(L) {
     .map((a) => ({ ma: String(a.maId).trim(), datum: tagVon(a.schichtInfo && a.schichtInfo.datum) || tagVon(a.createdAt), status: a.status == null ? null : String(a.status) }));
 }
 
+const ABWESENHEIT = /urlaub|krank|abwesen|arzt|kur\b|elternzeit|mutterschutz|pflege|sonderurlaub|freistell|beurlaub|^frei/i;   // = lesen/innen/mitarbeiter.js : un motif d'absence ne sort jamais
+const tag10 = (v) => { const t = v == null ? "" : String(v).trim(); return /^\d{4}-\d{2}-\d{2}/.test(t) ? t.slice(0, 10) : null; };
+/** state:sonstige_antraege (déjà sans paie, champs permis : antraegeAufbereiten) → [{ ma, art, status, datum }] ; une absence s'écrit « Abwesenheit » (jamais le motif) ; ni montant, ni nom, ni zielMitarbeiter. */
+export function antraegeFlach(liste) {
+  if (!Array.isArray(liste)) return null;
+  return liste.filter((a) => istObj(a) && a.mitarbeiterId != null && String(a.mitarbeiterId).trim())
+    .map((a) => ({ ma: String(a.mitarbeiterId).trim(), art: ABWESENHEIT.test(String(a.typ == null ? "" : a.typ)) ? "Abwesenheit" : String(a.typ == null ? "" : a.typ), status: a.status == null ? null : String(a.status), datum: tag10(a.createdAt) }));
+}
+
 /** Une lecture d'une clé du magasin : null si la lecture de `key` est tombée (lib/leseFehler.js, la même règle que l'écran). */
 async function ohneLeseFehler(key, wert) {
   try { const m = await import("../../../lib/leseFehler.js"); return m.leseFehlerFuer(key) ? null : wert; } catch { return null; }
@@ -100,15 +109,6 @@ export const JE_QUELLEN_1220 = Object.freeze({
       return Array.isArray(f) ? f : null;
     },
   }),
-  mitarbeiter: Object.freeze({
-    // = la même lecture kraftstoffRepository.leitstand(), à plat ; seulement avec l'écran Kraftstoff (fuel), comme l'écran Leitstand
-    tankanfragen: async ({ rechte = null } = {}) => {
-      if (!Array.isArray(rechte) || !rechte.includes("fuel")) return null;
-      const m = await import("../../kraftstoff/repository.js");
-      const L = await m.kraftstoffRepository.leitstand();
-      return ohneLeseFehler(m.FUELREQ_KEY, tankanfragenFlach(L));
-    },
-  }),
   // P-INNEN-QUELLEN-A : Berichte et Fuhrpark (lecture seule, le droit de l'écran)
   berichte: Object.freeze({
     // = tagesberichtRepository.standLesen({ von, bis }) (RPC tagesbericht_stand, QM / Leitung : le serveur refuse les autres) ; seulement avec la vue « berichte »
@@ -137,6 +137,22 @@ export const JE_QUELLEN_1220 = Object.freeze({
       const m = await import("../../../lib/audit/nichtkonformitaeten.js");
       const l = await m.nichtkonformitaetenRepository.liste();
       return ohneLeseFehler(m.NK_KEY, nkAuszug(l, m.nkStatus));
+    },
+  }),
+  mitarbeiter: Object.freeze({
+    // = la même lecture kraftstoffRepository.leitstand(), à plat ; seulement avec l'écran Kraftstoff (fuel), comme l'écran Leitstand
+    tankanfragen: async ({ rechte = null } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("fuel")) return null;
+      const m = await import("../../kraftstoff/repository.js");
+      const L = await m.kraftstoffRepository.leitstand();
+      return ohneLeseFehler(m.FUELREQ_KEY, tankanfragenFlach(L));
+    },
+    // P-INNEN-QUELLEN-A : = state:sonstige_antraege (KV, la clé de l'écran Anträge) par sGet — PAS sonstigeAntraegeRepository.uebersicht() (Schicht-Abgleich qui écrit) ; seulement avec la vue « antr »
+    antraege: async ({ rechte = null } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("antr")) return null;
+      const [S, A] = await Promise.all([import("../../../lib/storage.js"), import("./innenAntraegeLesen1220.js")]);
+      const roh = await S.sGet(A.ANTRAEGE_KEY, null);
+      return ohneLeseFehler(A.ANTRAEGE_KEY, antraegeFlach(A.antraegeAufbereiten(roh)));
     },
   }),
 });
