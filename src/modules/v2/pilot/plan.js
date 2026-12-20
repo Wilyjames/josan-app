@@ -103,6 +103,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:planspiel_innen_univers_1220", phase: "vorbereitung", sieht: PLAN, was: "Planspiel: das Innere als Bild (Kraftstoff zuerst), Liste als zweiter Reiter" },   // C3 20.12 (ordre n°92, P-INNEN-UNIVERS)
   { key: "concept:v2_antwort_ecran_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: Antworten offen, Wirkung von Zusage und Absage" },   // C3 20.12 (RESTE-CONCEPT l.506)
   { key: "concept:v2_dossier_wirkung_felder_1220", phase: "vorbereitung", sieht: PLAN, was: "Entscheidung anlegen: lokale und übergreifende Auswirkung, Vorbehalte je Option" },   // C3 20.12 (RESTE-CONCEPT 14-05)
+  { key: "concept:v2_dossier_statistik_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Entscheidung anlegen: Kette Entscheidung → Ausführung → Menge → wirtschaftlicher Nachweis" },   // c3 lot 12 (20.12) : §16.2, fiche concept-v2-dossier-statistik-1220.md
   { key: "concept:v2_gesten_natur_1220", phase: "vorbereitung", sieht: PLAN, was: "Entscheidung anlegen: Art jedes Schritts (vorbereitend, umkehrbar, zustimmungspflichtig, nicht umkehrbar), Bestätigung vor der Ausführung" },   // C3 20.12 (RESTE-CONCEPT 14-10)
   { key: "concept:v2_ueberwachung_server_1219", phase: "vorbereitung", sieht: MOTOR, was: "Überwachung auf dem Server: Lücken ohne offenen Browser" },
   { key: "concept:v2_ueberwachung_server_ansicht_1219", phase: "vorbereitung", sieht: GF, was: "Überwachung: vom Server gemeldete Lücken sehen" },
