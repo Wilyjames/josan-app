@@ -20,3 +20,6 @@ export const gesteNachweisAn = (karte = schalterAn) => an(karte, GESTE_NACHWEIS_
 /** LOT concept:v2_ausfuehrung_bleibt_1220 (20.12) : ce que le dossier garde malgré la correction (stand.js bleibtImDossier), AUS par défaut. */
 export const AUSFUEHRUNG_BLEIBT_SCHALTER = "concept:v2_ausfuehrung_bleibt_1220";
 export const ausfuehrungBleibtAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_BLEIBT_SCHALTER);
+/** LOT concept:v2_ausfuehrung_basis_1220 (20.12) : avant Ja / Nein / Einspruch / Verwerfen / Rückgängig, l'état présent du dossier est relu (basis1220.js), AUS par défaut. */
+export const AUSFUEHRUNG_BASIS_SCHALTER = "concept:v2_ausfuehrung_basis_1220";
+export const ausfuehrungBasisAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_BASIS_SCHALTER);
