@@ -561,3 +561,8 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T14:30Z	c3/v2-ordnung-regel-1220	caf6ed0af8	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	concept:v2_ordnung_regel_1220	base 99b9508554 (3 commits)
 2026-12-20T14:34Z	c3/v2-vertrag-alle-1220	e17c0ea62a	K-LOT-10	C3	CONTROLE-OK	-	concept:v2_vertrag_alle_1220	base 81f759f832 (5 commits)
 2026-12-20T14:36Z	c3/train7-1220	e847a24d2c	K-CONCEPT-LOTS	C3	CONTROLE-OK	20261220060000_jumeau_katalog_lernen_d6.sql	-	base 81f759f832 (167 commits)
+2026-12-20T14:46Z	c3/p-innen-meldungen-1220	1a461edcb9	K-CLES-ETEINTES	C3	CONTROLE-OK	-	-	base 81f759f832 (5 commits)
+2026-12-20T14:46Z	c3/v2-signal-doppel-1220	1a9428185e	K-CLES-ETEINTES	C3	CONTROLE-OK	-	-	base 81f759f832 (4 commits)
+2026-12-20T14:46Z	c3/v2-neubewerten-einheit-1220	8b28fc62f4	K-CLES-ETEINTES	C3	CONTROLE-OK	-	fix:v2_neubewerten_einheit_1220	base 81f759f832 (4 commits)
+2026-12-20T14:46Z	c3/v2-variante-neu-1220	554ef99ea8	K-CLES-ETEINTES	C3	CONTROLE-OK	-	concept:v2_variante_neu_1220	base 81f759f832 (5 commits)
+2026-12-20T14:46Z	c3/v2-lv-ursache-1220	e88459e370	K-CLES-ETEINTES	C3	CONTROLE-OK	-	concept:v2_lv_ursache_1220	base 81f759f832 (4 commits)

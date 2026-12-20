@@ -184,3 +184,8 @@ reprise/c2-hotfix-sd-1220	d427e8be69	DÉPLOYÉ (prod)	n°111
 c3/v2-variante-neu-1220	cb2907e9aa	RENVOYÉ À C3 (4 conflits avec le train 7 : V2ZeitBand.jsx, zeitluecken1220/dazu.js + 2 bancs)	n°111
 c3/v2-vertrag-alle-1220	e17c0ea62a	HOTFIX PROD (PRÊT C3, n°105 lot 10)	n°105
 c3/train7-1220	e847a24d2c	train 7 (TRAIN-PRÊT C3, remplace 99b9508554, contient prod 81f759f832)	n°109
+c3/p-innen-meldungen-1220	1a461edcb9	HOTFIX PROD (PRÊT C3, n°102 L2+L3, remplace 64ae15531c)	n°102
+c3/v2-signal-doppel-1220	1a9428185e	HOTFIX PROD (PRÊT C3, n°105 lot 1, remplace 5563edfa0c)	n°105
+c3/v2-neubewerten-einheit-1220	8b28fc62f4	HOTFIX PROD (PRÊT C3, n°105 lot 6, remplace c6ff29ffa0)	n°105
+c3/v2-variante-neu-1220	554ef99ea8	HOTFIX PROD (PRÊT C3, n°105 lots 4+5, remplace cb2907e9aa)	n°105
+c3/v2-lv-ursache-1220	e88459e370	HOTFIX PROD (PRÊT C3, n°105 lot 20, remplace 56a2a943c3)	n°105
