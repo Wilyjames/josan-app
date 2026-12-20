@@ -189,6 +189,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_dossier_1217", phase: "pilot", sieht: LEITUNG, was: "Dossier aus der Lage" },
   { key: "concept:v2_ecran_lage_1217", phase: "pilot", sieht: LEITUNG, was: "Lage-Zeile" },
   { key: "concept:v2_ecran_lage_voll_1218", phase: "pilot", sieht: LEITUNG, was: "Lage vollständig" },
+  { key: "concept:v2_fuenf_fragen_1220", phase: "pilot", sieht: LEITUNG, was: "Lage vollständig: fünf Fragen (blockiert, zu prüfen, fragil, bereit)" },   // CORRIGÉ inter-lots (4) : L1 619cc978b2 (K-LOTS-LAGE), fiche concept-v2-fuenf-fragen-1220.md ; phase et profil de l'hôte concept:v2_ecran_lage_voll_1218
   { key: "concept:v2_lage_komplett_1219", phase: "pilot", sieht: LEITUNG, was: "Lage: Einordnung mit Grund, Kette je Einsatz, Was du entscheiden kannst" },
   { key: "concept:v2_warum_1218", phase: "pilot", sieht: LEITUNG, was: "Warum? zu einem Verdikt" },
   { key: "concept:v2_liste_karte_1219", phase: "pilot", sieht: LEITUNG, was: "Liste oder Karte in der Lage" },   // C2-ROUGES-BASE ef0ec17eb0 (partiel, I142) : fiche dans n, seule clé « pilot » du bloc
@@ -201,6 +202,9 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_wochenplan_1217", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan-Band" },
   { key: "concept:v2_team_ecran_1219", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan: Karte „Neue Baustelle“ (Team, Termine, Nächte; Simulation)" },
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
+  { key: "concept:v2_distinkt_klick_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: bedrohte Stunden einmal gezählt, je Dienst beim Klick" },   // CORRIGÉ inter-lots (4) : T2 ce13bffb5b (K-LOTS-TAFEL), fiche concept-v2-distinkt-klick-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
+  { key: "concept:v2_reserve_soll_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: was die Reserve kostet (Varianten, Änderungen, Personen, Stunden), mit Recht « plan »" },   // CORRIGÉ inter-lots (4) : T3' b58558cbcf (K-LOTS-TAFEL), fiche concept-v2-reserve-soll-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
+  { key: "concept:v2_gewinn_marginal_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: Grenzgewinn je Maßnahme, heute und morgen, mit Recht « plan »" },   // CORRIGÉ inter-lots (4) : T5 234c77f4f0 (K-LOTS-TAFEL), fiche concept-v2-gewinn-marginal-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
   { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle auf echten Daten (nur mit Ergebniskontrolle und Echte Daten an)" },   // QUELLEN 19.12 : fiche 85fa90b5cb (A8) — lit le réel, agit seulement si v2_ergebnis_1218 (vorbereitung) ET v2_echte_daten_1217 (pilot) AN : même phase et même population que l'écran hôte
   { key: "concept:v2_tausch_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Tausch-Anträge aus den echten Daten (R57), von keinem Bildschirm gerufen" },   // I158g : fiche I161d (fusion I161e e810b64385) absente du plan → liste exacte rouge

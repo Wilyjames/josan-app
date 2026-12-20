@@ -22,7 +22,7 @@ import { mitAnwendung } from "./assistentAnwendung1220.js";   // 15-26 : avant t
 import { mitUebung } from "./assistentUebung1220.js";   // 15-24 : l'assistant prépare un exercice pour les cinq types calculés (clé concept:v2_assistent_typen_1220, AUS : même objet)
 import { mitOption } from "./assistentOption1220.js";   // 15-21 : coût et validité de l'option (clé concept:v2_assistent_option_gueltig_1220, AUS : même objet)
 import { mitRahmenLeser } from "../gedaechtnis/rahmenLeser.js";   // A5 (C2-APPELANTS-A) : le cadre 15.3 affiché sous concept:v2_audit_14_15_1219 (AUS : même réponse)
-import { nachDossierDomaenen } from "../gedaechtnis/nachDossier1220.js";   // LOT concept:v2_assistent_dossier_1220 : AUS = []
+import { nachDossierDomaenen } from "./nachDossier1220.js";   // LOT concept:v2_assistent_dossier_1220 : AUS = []
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const PLAN = { view: "plan" };
