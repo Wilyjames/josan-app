@@ -26,7 +26,7 @@ while read b s; do s=${s#@}; git cat-file -e "$s^{commit}" 2>/dev/null || { act 
   echo "$EXCLU" | grep -qx "$b" && continue
   grep -qP "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv && continue
   # PRÊT (train 6 …) avec lot_fini CONTROLE-OK sur ce sha = placé au train 6
-  grep -qE "PR[ÊE]T \(train 6[^)]*\) $b @${s:0:10}" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && continue
+  grep -qE "PR[ÊE]T \(train [67][^)]*\) $b @${s:0:10}" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && continue
   # train 6 : un PRÊT (train 6) contenu dans le dernier train 6 annoncé est placé
   T6=$(grep -P "^c3/train-essai-6\t" docs/plan-1217/controle/destinations.tsv | tail -1 | cut -f2)
   [ -n "$T6" ] && git merge-base --is-ancestor $s $T6 2>/dev/null && continue
@@ -50,7 +50,7 @@ for r in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/c3/)
   # n°47-7 : lot du train 5 dont C3 a lui-même fait le lot_fini OK sur CE sha → placé (pas de double contrôle)
   grep -qE "PR[ÊE]T \(train 5[^)]*\) $b @" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && continue
   # n°77 : idem pour un PRÊT (train 6) sur CE sha avec lot_fini CONTROLE-OK : placé (en attente de fusion par K-TRAIN-6)
-  grep -qE "PR[ÊE]T \(train 6[^)]*\) $b @${s:0:10}" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && { info "PRÊT train 6, à fusionner : $b ${s:0:10}"; continue; }
+  grep -qE "PR[ÊE]T \(train [67][^)]*\) $b @${s:0:10}" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && { info "PRÊT train 6/7, à fusionner : $b ${s:0:10}"; continue; }
   grep -qE "$b.*(REMPLAC|ABANDON|EXCLU|NON PROUV|ÉCART)" $SRC docs/plan-1217/compte3/ORDRES-C3.md && continue   # verdict définitif écrit
   age=$(( ( $(date +%s) - $(git log -1 --format=%ct $s) ) / 60 ))
   if [ $age -lt 90 ]; then info "en cours (${age} min) : $b ${s:0:10}"; continue; fi   # travail actif : pas oublié
