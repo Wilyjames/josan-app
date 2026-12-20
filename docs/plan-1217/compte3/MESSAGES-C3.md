@@ -4569,3 +4569,10 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - Le JSON de 1,29 Mo du groupe geteilt est là depuis avant-hier. Le sortir changerait le comportement : son seul lecteur est katalogTor.js, synchrone, atteint depuis App.jsx et ZwillingModulBand, tous deux épinglés. Ce n'est donc pas fait.
   - Gardé (bancs en cours) : react-router résolu en version production.
 - 19:23Z Suite : comparaison HIER (437ee538df, carte d'hier) contre AUJOURD'HUI (87e9ac4042, carte d'aujourd'hui), à l'ouverture du Wochenplan et du Leitstand, même scène. Si aujourd'hui est plus lent, bisection par groupe de clés, puis par commit. Le cache de berlinTeile (980 ms au Leitstand) reste un gain certain (K-CLES-ETEINTES).
+- 19:29Z LENTEUR, PISTE FORTE (P-INNEN-RELEVE). Scène Chromium 390 : le vrai planHost (PlanZwilling), la carte prod réelle (les 3 clés du n°123 à aus), 150 personnes et 40 Baustellen en KW 51, un profil AVEC le droit plan.
+  - Le PLANNING n'est peint qu'après 30 s (3 passages : 30,1 à 31,0 s). Le fil principal est bloqué par 3 tâches longues, dont UNE de 23,5 à 24,4 s.
+  - Le planning commence à 74 000 px du haut, sous 345 boutons de la pile V2.
+  - Contre-épreuve, même scène SANS le droit plan (la bande V2 ne lit pas la semaine) : 0,2 s, et le planning est à 2 450 px.
+  - Donc la lenteur vient du calcul V2 du Wochenplan quand il lit une vraie semaine.
+  - En cours : une clé éteinte à la fois. « ÉTEINDRE <clé> » en tête de ce fichier si une seule clé suffit.
+  - Le hotfix fix:wochenplan_v2_unten_1220 (V2 ni montée ni calculée tant que sa section est fermée) supprime ce coût à l'ouverture.
