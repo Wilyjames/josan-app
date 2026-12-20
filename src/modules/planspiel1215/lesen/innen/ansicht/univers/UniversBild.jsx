@@ -64,14 +64,14 @@ function Quader({ x, y, w, h, l = "#1F3D52", r = "#132A3B", t = "#2F5870", saat 
 }
 
 /** Le sol d'un quartier : deux losanges (comme les places de la ville). */
-const Sol = ({ x, y, la, lb }) => (
+export const Sol = ({ x, y, la, lb }) => (
   <g>
     <path d={`M${x - la} ${y}L${x} ${y - lb}L${x + la} ${y}L${x} ${y + lb}z`} fill="#1B2A33" />
     <path d={`M${x - la + 8} ${y}L${x} ${y - lb + 4}L${x + la - 8} ${y}L${x} ${y + lb - 4}z`} fill="#24343D" />
   </g>
 );
 
-function Knopf({ label, onWahl, wahl, children }) {
+export function Knopf({ label, onWahl, wahl, children }) {
   const los = () => { if (typeof onWahl === "function") onWahl(wahl); };
   return (
     <g role="button" tabIndex={0} aria-label={label} onClick={los}
@@ -83,7 +83,7 @@ function Knopf({ label, onWahl, wahl, children }) {
 }
 
 /** Une maison (objet), une tour (Ablauf en cours) ou une balise (Signal actif). */
-function Haus({ x, y, art, item, saat, onWahl }) {
+export function Haus({ x, y, art, item, saat, onWahl }) {
   if (art === "ablauf") {
     const label = `Ablauf: ${item.titel} · ${item.laufend.toLocaleString("de-DE")} laufend`;
     return (
@@ -126,17 +126,33 @@ export function quartiere(modell) {
   return q;
 }
 
-function Quartier({ q, x, y, qi, onWahl }) {
+function Quartier({ q, x, y, qi, onWahl, nurBild = false }) {
   const pos = q.haeuser.map((item, i) => {
     const c = i % 4, r = Math.floor(i / 4);
     return { item, i, x: x + (c - 1.5 - (r - 1)) * 23, y: y + (c - 1.5 + (r - 1)) * 11.5 };
   }).sort((a, b) => a.y - b.y || a.x - b.x);
   return (
     <g data-quartier={q.schluessel}>
-      <Sol x={x} y={y} la={100} lb={50} />
+      {nurBild ? (
+        // P-INNEN-NUR-BILD : le sol du quartier l'ouvre aussi (au clic ; au clavier, c'est son nom, plus bas)
+        <g onClick={() => { if (typeof onWahl === "function") onWahl({ art: "quartier", schluessel: q.schluessel, seite: 0 }); }} style={{ cursor: "pointer" }} aria-hidden="true">
+          <Sol x={x} y={y} la={100} lb={50} />
+        </g>
+      ) : <Sol x={x} y={y} la={100} lb={50} />}
       {pos.map((p) => <Haus key={`${q.schluessel}-${p.i}`} x={p.x} y={p.y} art={q.art} item={p.item} saat={qi * 31 + p.i} onWahl={onWahl} />)}
-      <text className="pu-q" x={x} y={y + 74} textAnchor="middle">{`${q.titel} · ${q.anzahl.toLocaleString("de-DE")}`}</text>
-      {q.mehr > 0 && (
+      {nurBild ? (
+        <Knopf label={`Quartier öffnen: ${q.titel} · ${q.anzahl.toLocaleString("de-DE")}`} onWahl={onWahl} wahl={{ art: "quartier", schluessel: q.schluessel, seite: 0 }}>
+          <text className="pu-q" x={x} y={y + 74} textAnchor="middle">{`${q.titel} · ${q.anzahl.toLocaleString("de-DE")}`}</text>
+          <rect className="pu-fokus" x={x - 90} y={y + 60} width="180" height="20" rx="4" />
+        </Knopf>
+      ) : <text className="pu-q" x={x} y={y + 74} textAnchor="middle">{`${q.titel} · ${q.anzahl.toLocaleString("de-DE")}`}</text>}
+      {q.mehr > 0 && nurBild && (
+        <Knopf label={`${q.titel}: ${q.mehr.toLocaleString("de-DE")} weitere im Bild zeigen`} onWahl={onWahl} wahl={{ art: "quartier", schluessel: q.schluessel, seite: 0 }}>
+          <text className="pu-m" x={x} y={y + 94} textAnchor="middle">{`+${q.mehr.toLocaleString("de-DE")} weitere`}</text>
+          <rect className="pu-fokus" x={x - 50} y={y + 80} width="100" height="20" rx="4" />
+        </Knopf>
+      )}
+      {q.mehr > 0 && !nurBild && (
         <Knopf label={`${q.titel}: ${q.mehr.toLocaleString("de-DE")} weitere in der Liste`} onWahl={onWahl} wahl={{ art: "liste", schluessel: q.schluessel }}>
           <text className="pu-m" x={x} y={y + 94} textAnchor="middle">{`+${q.mehr.toLocaleString("de-DE")} weitere`}</text>
           <rect className="pu-fokus" x={x - 50} y={y + 80} width="100" height="20" rx="4" />
@@ -178,25 +194,27 @@ export function lage(n, breit) {
   return { W, H: rows ? 395 + rows * 190 - 60 : 340, mitte: [cx, cy], pos };
 }
 
-function Szene({ modell, breit, onWahl }) {
+function Szene({ modell, breit, onWahl, nurBild = false }) {
   const qs = quartiere(modell);
   const { W, H, mitte, pos } = lage(qs.length, breit);
   return (
     <svg className={breit ? "pu-breit" : "pu-schmal"} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Bild: ${modell.titel}`}>
       {qs.map((q, i) => <Strasse key={`s${q.schluessel}`} von={mitte} nach={pos[i]} />)}
       <Mitte modell={modell} x={mitte[0]} y={mitte[1]} />
-      {qs.map((q, i) => <Quartier key={q.schluessel} q={q} x={pos[i][0]} y={pos[i][1]} qi={i} onWahl={onWahl} />)}
+      {qs.map((q, i) => <Quartier key={q.schluessel} q={q} x={pos[i][0]} y={pos[i][1]} qi={i} onWahl={onWahl} nurBild={nurBild} />)}
     </svg>
   );
 }
 
-export default function UniversBild({ modell, onWahl }) {
+/** `nurBild` (clé fix:planspiel_innen_nur_bild_1220) : le nom de chaque quartier et son sol l'ouvrent (→ onWahl({ art: "quartier" })),
+ *  « +n weitere » aussi ; sans `nurBild`, le dessin d'hier à l'octet. */
+export default function UniversBild({ modell, onWahl, nurBild = false }) {
   if (!modell) return null;
   return (
     <div className="pu-bild" data-objekte={modell.objekteZahl}>
       <style>{UNIVERS_BILD_CSS}</style>
-      <Szene modell={modell} breit onWahl={onWahl} />
-      <Szene modell={modell} breit={false} onWahl={onWahl} />
+      <Szene modell={modell} breit onWahl={onWahl} nurBild={nurBild} />
+      <Szene modell={modell} breit={false} onWahl={onWahl} nurBild={nurBild} />
     </div>
   );
 }

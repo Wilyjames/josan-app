@@ -128,13 +128,17 @@ export const BILD_QUELLEN = Object.freeze({
   profil: Object.freeze(["dossiers", "schirme"]),   // austausch (dossiers) et schirme seulement
 });
 
+// P-INNEN-NUR-BILD (ordre n°96) : Projekte, dessiné seulement clés planspiel:innen_projekte_1218 ET univers AN. Les maisons viennent des
+// deux sources d'objets que lit déjà lesen/innen/projekte.js (projekte, nachtraege) ; à part de BILD_QUELLEN (la table des 17 reste exacte).
+export const PROJEKTE_BILD_QUELLEN = Object.freeze(["projekte", "nachtraege"]);
+
 /** Vide : « Keine Einträge. » si la source des objets est lue (ou rien n'est dit non lu) ; « Objekte: nicht gelesen. » sinon. */
 export function leerText(I, domaene) {
   const k = keineEintraege1220(I, []);
   if (k) return k;
   const ng = (Array.isArray(I.nichtGelesen) ? I.nichtGelesen : []).map((n) => n && n.id).filter(Boolean);
   const st = istObj(I.stand) && istObj(I.stand.quellen) ? I.stand.quellen : null;
-  const qs = (Object.prototype.hasOwnProperty.call(BILD_QUELLEN, domaene) && BILD_QUELLEN[domaene]) || OBJEKT_QUELLEN[domaene];
+  const qs = (Object.prototype.hasOwnProperty.call(BILD_QUELLEN, domaene) && BILD_QUELLEN[domaene]) || (domaene === "projekte" ? PROJEKTE_BILD_QUELLEN : null) || OBJEKT_QUELLEN[domaene];
   const unlesbar = qs ? qs.some((q) => ng.includes(q) || !st || st[q] !== "gelesen") : ng.length > 0;
   return unlesbar ? OBJEKTE_NG : KEINE_EINTRAEGE;
 }
@@ -143,7 +147,7 @@ export function leerText(I, domaene) {
  * Le modèle dessiné. `null` si l'intérieur n'a pas de liste d'objets que le socle sache lire (alors : la Liste seule).
  * gruppen : une par sorte d'objet, dans l'ordre de lecture ; chaque maison porte l'objet lu (`o`) tel quel.
  */
-export function universModell(innen, { domaene = null, adapter = ADAPTER } = {}) {
+export function universModell(innen, { domaene = null, adapter = ADAPTER, alle = false } = {}) {
   const I = istObj(innen) ? innen : null;
   if (!I || I.verweigert) return null;
   const d = txt(domaene) || txt(I.domaene);
@@ -159,7 +163,9 @@ export function universModell(innen, { domaene = null, adapter = ADAPTER } = {})
     if (!g) { g = { art, titel: label(ART_TEXT, art), alle: [] }; gruppen.push(g); }
     g.alle.push({ id: txt(o.id) || null, titel: form1220(umlautText(txt(o.titel) || txt(o.anzeige) || label(ART_TEXT, art))), ton: tonVon(o.zustand), zustandText: zustandWort(o), o });
   }
-  for (const g of gruppen) { g.anzahl = g.alle.length; g.objekte = g.alle.slice(0, HAEUSER_MAX); g.mehr = Math.max(0, g.anzahl - HAEUSER_MAX); delete g.alle; }
+  // `alle` (P-INNEN-NUR-BILD) : garde aussi la liste ENTIÈRE de chaque quartier (g.alle, ablaeufeAlle, signaleAlle) pour le panneau
+  // d'un quartier ; sans `alle`, le modèle est celui d'hier, champ pour champ.
+  for (const g of gruppen) { g.anzahl = g.alle.length; g.objekte = g.alle.slice(0, HAEUSER_MAX); g.mehr = Math.max(0, g.anzahl - HAEUSER_MAX); if (!alle) delete g.alle; }
   const ablaeufe = (Array.isArray(I.ablaeufe) ? I.ablaeufe : []).filter((a) => istObj(a) && istZahl(a.laufend) && a.laufend > 0)
     .map((a) => ({ id: txt(a.ablaufId || a.id) || null, titel: umlautText(txt(a.name) || txt(a.ablaufId) || "Ablauf"), laufend: a.laufend, a }));
   const signale = (Array.isArray(I.signale) ? I.signale : []).filter((s) => istObj(s) && istZahl(s.anzahl) && s.anzahl > 0)
@@ -175,5 +181,6 @@ export function universModell(innen, { domaene = null, adapter = ADAPTER } = {})
     signale: signale.slice(0, HAEUSER_MAX), signaleMehr: Math.max(0, signale.length - HAEUSER_MAX),
     objekteZahl: gruppen.reduce((s, g) => s + g.anzahl, 0),
     leer: gruppen.length === 0 ? leerText(I, d) : null,
+    ...(alle ? { ablaeufeAlle: ablaeufe, signaleAlle: signale } : {}),
   };
 }
