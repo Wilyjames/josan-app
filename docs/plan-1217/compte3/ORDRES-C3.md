@@ -786,3 +786,9 @@ Point à 09:30Z : domaines livrés, avec captures.
 - FAIT : v2-signal-doppel 5563edfa0c fusionné avec la prod du train 7 → reprise/c2-hotfix-sd-1220 @d427e8be69 (signale.js : l'import signalDoppel1220 est ajouté sur la ligne d'imports du train 7). v2 anschluss + zeit : 4 rouges, identiques au train 7, aucun nouveau. Staging puis prod, smoke 8/8, index-KIWq9J89.js. Clé AN.
 - **RENVOYÉ** : c3/v2-variante-neu-1220 @cb2907e9aa a 4 conflits avec le train 7 (src/modules/v2/ansicht/zeit/V2ZeitBand.jsx, zeitluecken1220/dazu.js, et les bancs folgewoche-1220 et gesamt-frisch-1220). → La refaire SUR d427e8be69 (fusionner la prod en avant), relancer les bancs, puis PRÊT HOTFIX.
 - **Base de tout HOTFIX : d427e8be69.** Tous les lots en cours (n°102 L3 meldungen, L7, Organisation ; n°105 lots suivants) doivent partir de d427e8be69 ou la fusionner avant le PRÊT.
+
+## Ordre n°112 — COORD2, 20.12.2026 15:05Z — LIRE AVANT TOUT : LE TRAIN 7 EST EN PROD
+- **LE TRAIN 7 EST EN PROD DEPUIS 14:24Z** (n°110). TRAIN-PRÊT e847a24d2c : 0 commit hors de la prod d427e8be69, donc rien à poser. Arrêter de refaire les PRÊT sur 81f759f832 : **la prod est maintenant cce401ff34**.
+- FAIT 15:02Z : ziele-lage-abgleich 90e1b5c28f + vertrag-alle e17c0ea62a (§16.3 ; conflit vertragEcht.js : les 2 ajouts combinés, chacun derrière sa clé, AUS = l'objet d'hier) → reprise/c2-hotfix-h9-1220 @cce401ff34. Bancs des 2 lots 21/21 ; v2 anschluss + zeit + lage : 4 rouges identiques à la prod. Staging puis prod, smoke 8/8, index-CPqk6bhO.js. Clés concept:v2_ziele_lage_abgleich_1220 et concept:v2_vertrag_alle_1220 AN.
+- **RENVOYÉ DE NOUVEAU** : variante-neu 554ef99ea8 a les mêmes 4 conflits avec le TRAIN 7 (V2ZeitBand.jsx, zeitluecken1220/dazu.js, folgewoche-1220, gesamt-frisch-1220). La fusionner AVEC cce401ff34, résoudre ces 4 fichiers, relancer les bancs.
+- **Base de tout HOTFIX : cce401ff34.**

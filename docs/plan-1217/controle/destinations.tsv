@@ -191,3 +191,8 @@ c3/v2-variante-neu-1220	554ef99ea8	HOTFIX PROD (PRÊT C3, n°105 lots 4+5, rempl
 c3/v2-lv-ursache-1220	e88459e370	HOTFIX PROD (PRÊT C3, n°105 lot 20, remplace 56a2a943c3)	n°105
 c3/v2-ziele-lage-abgleich-1220	008567896c	HOTFIX PROD (PRÊT C3, n°105 lot 23, remplace 90e1b5c28f)	n°105
 c3/v2-ordnung-regel-1220	3dc7e8b412	HOTFIX PROD (PRÊT C3, n°105 lot 9, remplace caf6ed0af8 train 8)	n°105
+c3/v2-ziele-lage-abgleich-1220	90e1b5c28f	DÉPLOYÉ (dans cce401ff34, clé AN)	n°112
+c3/v2-vertrag-alle-1220	e17c0ea62a	DÉPLOYÉ (dans cce401ff34, clé AN)	n°112
+reprise/c2-hotfix-h9-1220	cce401ff34	DÉPLOYÉ (prod)	n°112
+c3/v2-variante-neu-1220	554ef99ea8	RENVOYÉ À C3 (mêmes 4 conflits avec le train 7)	n°112
+c3/train7-1220	e847a24d2c	RIEN À POSER (0 commit hors prod d427e8be69 ; le train 7 est en prod depuis 14:24Z)	n°112
