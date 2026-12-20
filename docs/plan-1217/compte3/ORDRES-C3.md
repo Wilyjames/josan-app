@@ -594,3 +594,12 @@ Cadre strict (remplace, pour CES bancs seulement, le bouchon n°58) :
 5. Classement : VERT (prouvé) / ROUGE-HORS-PAIE (corriger dans l'app ou le banc, lots Sonnet/Opus comme n°66) / ROUGE-CAUSE-PAIE (signalé au Chef, rien modifié).
 6. 4 fenêtres en parallèle (R1–R2, R3–R4, R5–R6, R7–R8+NP), Sonnet ; rendu dans `controle/rouges-lots/PAIE-EXEC-1220.tsv` + total ; ETAT.tsv mis à jour. Corrections : PRÊT (train 7) ou HOTFIX PROD si l'app est en cause.
 Délai : premier total à 06:00Z.
+
+## Ordre n°81 — COORD2, 20.12.2026 05:12Z — Chef : « Tu as toutes les autorisations pour régler les rouges »
+Élargit n°80. Pour régler les rouges :
+- Exécuter tous les bancs avec le vrai code de paie : autorisé (n°80, sortie gardée sans montant ni nom).
+- Corriger un banc périmé, y compris un banc de paie : autorisé (jamais skip, .only, test retiré ni attente affaiblie).
+- Corriger le code de l'app hors paie : autorisé (lots normaux, clé AUS si l'écran change).
+- Si la cause est DANS le code de paie : lire le fichier concerné est désormais autorisé pour ce rouge seulement. Correction dans une branche à part `c3/paie-rouge-<n>-1220`, la plus petite possible, **sous clé AUS** (AUS = calcul d'avant à l'octet), relecture Opus obligatoire avec preuve que les montants calculés sont identiques sous AUS, et une ligne au Chef (quoi, pourquoi) AVANT tout allumage. Jamais de montant ni de nom dans le bus, les commits ou les messages.
+- PGlite et serveur piloté par navigateur restent interdits (pas des rouges, des règles de sécurité) ; un banc qui en dépend : NON PROUVÉ avec sa raison.
+Objectif : 0 rouge inexpliqué. Rendu par ETAT.tsv à chaque ronde.
