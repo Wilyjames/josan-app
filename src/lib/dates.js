@@ -434,7 +434,7 @@ const BERLIN_TEILE_FMT=new Intl.DateTimeFormat("en-CA",{timeZone:BERLIN_TZ,hourC
   year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
 /** Les six nombres de l'heure MURALE de Berlin pour un instant donne, ou
  *  `null` si l'instant est illisible. */
-export function berlinTeile(x){const d=revDate(x);if(!d||isNaN(d))return null;
+export function berlinTeile(x){const d=revDate(x);if(!d||isNaN(d))return null;if(datesBerlinCacheAn()){const c=berlinTeileSchnell(d);if(c)return c;}   /* fix:dates_berlin_cache_1220 (AUS : rien ne change) */
   const p={};for(const t of BERLIN_TEILE_FMT.formatToParts(d))if(t.type!=="literal")p[t.type]=t.value;
   return {jahr:+p.year,monat:+p.month,tag:+p.day,stunde:+p.hour%24,minute:+p.minute,sekunde:+p.second};}
 /** Decalage Berlin <-> UTC, en millisecondes, a un instant donne. Prive :
@@ -753,3 +753,10 @@ function minutenSeitBasisBerlin(b, t, m) {
 export const wochenImJahr=(jahr)=>isoWeek(new Date(jahr,11,28,12));
 /** La KW existe-t-elle dans cette année ? Sans année, on ne tranche pas. */
 export const kwGibtEs=(kw,jahr)=>!(kw==null||jahr==null)&&kw>=1&&kw<=wochenImJahr(jahr);
+// fix:dates_berlin_cache_1220 (20.12.2026, hotfix c3/dates-berlin-cache-1220) — `berlinTeile` refaisait Intl.formatToParts à CHAQUE appel (profil Leitstand, 160 personnes : 980 ms sur 1,2 s). AN : le décalage de Berlin gardé PAR HEURE UTC, pris seulement quand il est le même au début et à la fin de l'heure (sinon, et hors 1900–2199 : l'ancien chemin) ; les six nombres se lisent alors en UTC sur l'instant décalé — sortie identique. AUS (défaut) : rien ne change. Fiche : docs/schalter/fix-dates-berlin-cache-1220.md
+export const DATES_BERLIN_CACHE = "fix:dates_berlin_cache_1220"; function datesBerlinCacheAn() { return datesSchalterAn("fix:dates_berlin_cache_1220"); } var BERLIN_STUNDE = null;
+function berlinOffsetRoh(d) { const p = {}; for (const t of BERLIN_TEILE_FMT.formatToParts(d)) if (t.type !== "literal") p[t.type] = t.value; return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - Math.floor(d.getTime() / 1000) * 1000; }
+function berlinStundenOffset(h) { if (!BERLIN_STUNDE) BERLIN_STUNDE = new Map(); let o = BERLIN_STUNDE.get(h); if (o === undefined) { const a = h * 3600000; const oa = berlinOffsetRoh(new Date(a)), ob = berlinOffsetRoh(new Date(a + 3599000)); o = oa === ob ? oa : null; if (BERLIN_STUNDE.size >= 100000) BERLIN_STUNDE.clear(); BERLIN_STUNDE.set(h, o); } return o; }
+const BERLIN_SCHNELL_VON = Date.UTC(1900, 0, 1), BERLIN_SCHNELL_BIS = Date.UTC(2200, 0, 1);
+/** Les six nombres de `berlinTeile` par le décalage gardé ; `null` quand l'heure n'est pas sûre (l'appelant prend alors l'ancien chemin). */
+export function berlinTeileSchnell(d) { const ms = d.getTime(); if (!(ms >= BERLIN_SCHNELL_VON && ms < BERLIN_SCHNELL_BIS)) return null; const o = berlinStundenOffset(Math.floor(ms / 3600000)); if (o === null) return null; const w = new Date(Math.floor(ms / 1000) * 1000 + o); return { jahr: w.getUTCFullYear(), monat: w.getUTCMonth() + 1, tag: w.getUTCDate(), stunde: w.getUTCHours(), minute: w.getUTCMinutes(), sekunde: w.getUTCSeconds() }; }
