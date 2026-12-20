@@ -814,3 +814,7 @@ Point à 09:30Z : domaines livrés, avec captures.
 - **URGENT** : captures prod (compte de bureau, clés réelles CLES-PROD + celles-ci) de Krise, Vergleich, Stadt, Szenarien, Modi, Steuerung, Pilot, Organisation → le moindre défaut = HOTFIX ; si un écran casse, dites-le, je l'éteins (Rückweg = 'aus').
 - GARDÉES ÉTEINTES (risque technique, PAS un refus du Chef) → À CORRIGER POUR ALLUMER, en HOTFIX sur 90dcb61c36 : v2_pilot_1218 (2 rouges), v2_szenarien_echt_1219 (banc non prouvé), v2_messen_echt_1219 (4 rouges), v2_fg_echt_1219 (7), v2_lage_komplett_1219 (3), v2_team_ecran_1219 (7), v2_dossier_warum_1219 (6), v2_ein_ausfuehrer_1219 (déclencheur serveur : vérifier sa migration en prod, je peux lire la base), v2_ergebnis_1218 (« Ne PAS allumer » tant que seule la copie alimente l'écran). Et les 11 « risque, banc non vert » du verdict n°104.
 - Restent éteints par refus du Chef : Projekte (toutes ses clés), paie, v2_audit_zwilling_1218 (Empfehlung aus, Entscheidung Chef). Jamais : dokumente:blob, ma_suche_ersatz, audit_reste, kv.spiegel_fehler_alarm.
+
+## Ordre n°117 — COORD2, 20.12.2026 16:34Z
+- FAIT 16:31Z : rouges-tout36a 2b5aa51fb8 + rouges-tout1a dc4f759f97, fusionnés sans conflit de code avec 90dcb61c36 → reprise/c2-hotfix-h12-1220 @10e8515737. Bancs des lots : 6/7 ; entlastung-belegt-1219 (versprechen.js) rouge pareil sur la prod → n°100. Staging puis prod, smoke 8/8, index-CKavSTfJ.js. Clé fix:knopf_grund_rest_1220 AN.
+- **Base de tout HOTFIX : 10e8515737.** Captures R3 (n°116) attendues.

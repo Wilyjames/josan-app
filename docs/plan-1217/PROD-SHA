@@ -1,4 +1,5 @@
-90dcb61c360e2fac3f3bd61fa93db35cdebf9185
+10e8515737bcf21fa97fcbf89cbb19489ed4fa38
+# date prod 20.12.2026 16:31Z COORD2 : intégration reprise/c2-hotfix-h12-1220 10e8515737 = prod 90dcb61c36 + rouges-tout36a 2b5aa51fb8 + rouges-tout1a dc4f759f97 (index-CKavSTfJ.js), smoke 8/8 ; clé fix:knopf_grund_rest_1220 AN 16:33Z ; page de connexion 0 erreur
 # date prod 20.12.2026 16:02Z COORD2 : intégration reprise/c2-hotfix-h11-1220 90dcb61c36 = prod ef68217194 + rouges-tout4a 841c434880 + rouges-tout4b 03884bc853 + p-innen-organisation 44f36aa97a (index-DnVmp3qZ.js), smoke 8/8 ; clé fix:planspiel_innen_organisation_1220 AN 16:04Z (sans effet tant que concept:v2_zwilling_echt_1218 reste AUS)
 # date prod 20.12.2026 15:33Z COORD2 : intégration reprise/c2-hotfix-h10-1220 ef68217194 = prod cce401ff34 + ordnung-regel 3dc7e8b412 (§6.5) + pilot-befunde 63e483b6e4 (§17.3) + pilot-abweichung 47b61a21a3 (§17.4) + rouges-preex5-c 8dbc1520e1 + v2-texte 5d0c626515 + rouges-tout1b 9dfd113e2c (index-BM87umqP.js), smoke 8/8 ; clés v2_texte, pilot_befunde, pilot_abweichung, ordnung_regel AN 15:35-15:37Z
 # date prod 20.12.2026 15:02Z COORD2 : intégration reprise/c2-hotfix-h9-1220 cce401ff34 = prod d427e8be69 + ziele-lage-abgleich 90e1b5c28f (n°105 lot 23) + vertrag-alle e17c0ea62a (§16.3 ; vertragEcht.js : les 2 ajouts combinés) (index-CPqk6bhO.js), smoke 8/8 ; 2 clés AN 15:04Z
