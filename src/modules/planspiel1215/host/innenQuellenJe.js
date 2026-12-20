@@ -22,6 +22,7 @@ import { finanzenLesenAn, JE_FINANZEN_1220 } from "./innenFinanzenLesen1220.js";
 import { antraegeLesenAn, JE_ANTRAEGE_1220 } from "./innenAntraegeLesen1220.js";
 import { kommunikationLesenAn } from "./schalter.js";   // PS-C3 1220 (fix:planspiel_innen_kommunikation_lesen_1220, AUS)
 import { verwaltungLesenAn, JE_NEU_1220 } from "./verwaltungLesen1220.js";   // PS-C4 (fix:planspiel_innen_verwaltung_lesen_1220, AUS : rien de plus n'est lu)
+import { qmLesenAn, JE_QM_1220 } from "./qmLesen1220.js";   // PS-C5 (fix:planspiel_innen_qm_lesen_1220, AUS : rien de plus n'est lu)
 
 export const INNEN_QUELLEN_SCHALTER = "planspiel:innen_quellen_1218";
 
@@ -91,17 +92,20 @@ const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || istFeh
  * @param {object} basis
  * @param {{ mod?: object, rechte?: string[], an?: Function, jetzt?: () => string, je?: object }} o
  */
-export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE, kommunikation = JE_KOMMUNIKATION, jeNeu = JE_NEU_1220 } = {}) {
+export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE, kommunikation = JE_KOMMUNIKATION, jeNeu = JE_NEU_1220, jeQm = JE_QM_1220 } = {}) {
   let ein = false; try { ein = an(INNEN_QUELLEN_SCHALTER) === true; } catch { ein = false; }
   if (!ein) return basis;
-  // PS-C4 : les lectures ajoutées (clé fix:planspiel_innen_verwaltung_lesen_1220) ; AUS, `zusatz` est null et le plan est celui d'avant
-  const zusatz = verwaltungLesenAn(an) && istObj(jeNeu) && istObj(jeNeu[domaene]) ? jeNeu[domaene] : null;
+  // PS-C4 / PS-C5 : les lectures ajoutées (clés fix:planspiel_innen_verwaltung_lesen_1220 et fix:planspiel_innen_qm_lesen_1220) ; AUS, `zusatz` est null et le plan est celui d'avant
+  const zusatz = {};
+  if (verwaltungLesenAn(an) && istObj(jeNeu) && istObj(jeNeu[domaene])) Object.assign(zusatz, jeNeu[domaene]);
+  if (qmLesenAn(an) && istObj(jeQm) && istObj(jeQm[domaene])) Object.assign(zusatz, jeQm[domaene]);
+  const hatZusatz = Object.keys(zusatz).length > 0;
   let plan0 = je[domaene];
   if (!istObj(plan0) && domaene === "finanzen" && je === JE_DOMAENE && finanzenLesenAn(an)) plan0 = JE_FINANZEN_1220;   // PS-C2 (fix:planspiel_innen_finanzen_lesen_1220, AUS : plan absent, comme hier)
   if (!istObj(plan0) && domaene === "antraege" && je === JE_DOMAENE && antraegeLesenAn(an)) plan0 = JE_ANTRAEGE_1220;   // PS-C1 (fix:planspiel_innen_antraege_lesen_1220, AUS : plan absent, comme hier)
   if (!istObj(plan0) && domaene === "kommunikation" && kommunikationLesenAn(an)) plan0 = kommunikation;   // PS-C3 1220 : clé AUS = rien d'ajouté
-  if (!istObj(plan0) && !zusatz) return basis;
-  const plan = zusatz ? { ...(istObj(plan0) ? plan0 : {}), ...Object.fromEntries(Object.entries(zusatz).map(([n, f]) => [n, () => f({ rechte })])) } : plan0;
+  if (!istObj(plan0) && !hatZusatz) return basis;
+  const plan = hatZusatz ? { ...(istObj(plan0) ? plan0 : {}), ...Object.fromEntries(Object.entries(zusatz).map(([n, f]) => [n, () => f({ rechte })])) } : plan0;
   const ansichten = mod && Array.isArray(mod.ANSICHTEN) ? mod.ANSICHTEN : null;
   if (!ansichten || !darfInnen(rechte, ansichten)) return basis;
   const namen = Object.keys(plan);
