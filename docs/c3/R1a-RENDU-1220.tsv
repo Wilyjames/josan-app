@@ -1,0 +1,45 @@
+# R1a — rendu 20.12.2026 (ordre n°66, train 6) — branche c3/rouges-R1a-1220, base 437ee538df4
+
+Wache : scripts/bank-wache.mjs (preuve : un nom fabriqué à paie-nom et readdir refusés, témoin lu, sonde dans un worker vitest journalisée), BANK_AUSSCHLUSS, 1 worker, UTC et Europe/Berlin, 0 refus sur toutes les passes.
+Pré-grep 13:58Z / NATIF / serveur : 0 ligne sur les 35 fichiers.
+
+Cause dominante des NON PROUVÉ : vite.config.js monte paieBouchonVite en vitest ; tout module de paie importé par un banc est servi en BOUCHON (exports indéfinis). 32 bancs sur 35 importent de la paie (compte par le nom) : leurs rouges viennent du bouchon, pas du banc. Rien à corriger sans lire la paie : « source = paie, non lue ».
+
+chemin	classe	avant r/t (UTC / Berlin)	commit	raison
+src/__tests__/seiten-abdeckung.test.js	NON PROUVÉ (paie bouchonnée)	1/39 / 1/39	inchangé	-	registre dérivé de preuves de paie ; déjà NON PROUVÉ (paie) à 14:17Z
+src/__tests__/szenario.27b-P14-alltag.test.js	NON PROUVÉ (paie bouchonnée)	37/100 / 37/100	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/gate-sweep.test.js	NON PROUVÉ (paie bouchonnée)	5/41 / 5/41	inchangé	-	portes du module de paie absentes du balayage (exclu par le nom) : verts perdus / module sans porte
+src/__tests__/szenario.27b-P15-grenzen.test.js	NON PROUVÉ (paie bouchonnée)	26/100 / 26/100	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/s1.nachweis-modell.test.js	NON PROUVÉ (paie bouchonnée)	13/72 / 13/72	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/lauf500.querschnitt.test.js	NON PROUVÉ (paie bouchonnée)	42/69 / 42/69	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/szenario.17-assistent-suche-offline.test.js	NON PROUVÉ (paie bouchonnée)	7/15 / 7/15	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/agenten-r06-das-entzogene-recht-wartet-auf-morgen.test.js	NON PROUVÉ (paie bouchonnée)	1/15 / 1/15	inchangé	-	darfSchreiben du domaine de paie lit une table de profils de paie (bouchon) ; source = paie, non lue
+src/__tests__/szenario.27b-P03-mitarbeiter.test.js	NON PROUVÉ (paie bouchonnée)	17/50 / 17/50	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/szenario.27b-P02-einsatzleitung.test.js	NON PROUVÉ (paie bouchonnée)	34/50 / 34/50	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/szenario.15-grenzfaelle.test.js	NON PROUVÉ (paie bouchonnée)	4/7 / 4/7	inchangé	-	les aides de paie-2 viennent de paie-2 (bouchon)
+src/__tests__/szenario.16-gleichzeitig.test.js	NON PROUVÉ (paie bouchonnée)	5/9 / 5/9	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/update1-kombinationen-302-sas-be.test.js	NON PROUVÉ (paie bouchonnée)	11/43 / 11/43	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js	NON PROUVÉ (paie bouchonnée)	1/27 / 1/27	inchangé	-	repository de Klärung de paie indéfini (bouchon) ; source = paie, non lue
+src/__tests__/sollist.familie01.test.js	NON PROUVÉ (paie bouchonnée)	33/55 / 33/55	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/agenten-konf2-S15-die-freigabe-verlor-den-ausgeschiedenen.test.js	NON PROUVÉ (paie bouchonnée)	19/21 / 19/21	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/lauf500.familie17.test.js	NON PROUVÉ (paie bouchonnée)	1/40 / 1/40	inchangé	-	idem : darfSchreiben du domaine de paie pour le Master ; source = paie, non lue
+src/__tests__/szenario.27b-P04-kraftstoff.test.js	NON PROUVÉ (paie bouchonnée)	4/50 / 4/50	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/sim5-teamleiter-nur-lesen.test.js	NON PROUVÉ (paie bouchonnée)	2/31 / 2/31	inchangé	-	idem : darfSchreiben du domaine de paie (échantillon par Bereich) ; source = paie, non lue
+src/__tests__/szenario.27b-P10-statistiker.test.js	NON PROUVÉ (paie bouchonnée)	23/50 / 23/50	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/n158-kein-akt-ohne-spur.test.js	CORRIGÉ-ENV	1/8 / 1/8	→ 0/8 / 0/8	16aeaf22f7f	dispense figée du module de paie non jugée (exclue par le nom, 1)
+src/__tests__/sim5-unterkunft-el-prime.test.js	NON PROUVÉ (paie bouchonnée)	1/5 / 1/5	inchangé	-	effektiveZelle vient de paie-2 (bouchon) via planBedarf.js:59 ; source = paie, non lue
+src/__tests__/sollist.f01-komplett.test.js	NON PROUVÉ (paie bouchonnée)	25/57 / 25/57	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/szenario.01-mitarbeiter.test.js	NON PROUVÉ (paie bouchonnée)	2/2 / 2/2	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/q10-sombre-a11y-1213.test.js	CORRIGÉ-ENV	1/41 / 1/41	→ 0/41 / 0/41	b81e3bf8c6b	relevé figé d'un fichier de paie non comparé (exclu par le nom, 1)
+src/__tests__/lauf500.familie10.test.js	NON PROUVÉ (paie bouchonnée)	41/56 / 41/56	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/wortlaut-249-keine-eingabe-schreit-buchstabenweise.test.js	NON PROUVÉ (paie bouchonnée)	1/30 / 1/30	inchangé	-	le relevé lit la source d'un composant de paie (exclu par le nom) ; source = paie, non lue
+src/__tests__/sim5-t11-decisions.test.js	NON PROUVÉ (paie bouchonnée)	1/19 / 1/19	inchangé	-	le droit « taux horaire » de paie indéfini (bouchon) ; source = paie, non lue
+src/__tests__/lauf500.familie09.test.js	NON PROUVÉ (paie bouchonnée)	8/58 / 8/58	inchangé	-	statusWirkung vient de paie-3 (bouchon), appelé par src/modules/ln/rechnung.js:81 ; source = paie, non lue
+src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js	NON PROUVÉ (paie bouchonnée)	2/25 / 2/25	inchangé	-	weekEinsaetze vient de paie-2 (bouchon) ; source = paie, non lue
+src/__tests__/sollist.familie02.test.js	NON PROUVÉ (paie bouchonnée)	42/52 / 42/52	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/design.klassen-existieren.test.js	CORRIGÉ-BANC	1/9 / 1/9	→ 0/9 / 0/9	5e02de7c54d	1 feuille de style non lue par le banc (K-DOSSIER-WARUM b841ab01ee5)
+src/__tests__/lauf500.familie02.test.js	NON PROUVÉ (paie bouchonnée)	23/34 / 23/34	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/szenario.14-dispo-untereinander.test.js	NON PROUVÉ (paie bouchonnée)	2/3 / 2/3	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+src/__tests__/lauf500.familie12.test.js	NON PROUVÉ (paie bouchonnée)	4/54 / 4/54	inchangé	-	les bancs écrivent/lisent via paie-2 (emptyBlock, weekEinsaetze…) ou un module de paie bouchonné ; source = paie, non lue
+
+Total : avant 35 fichiers rouges / 441 tests rouges sur 1337 (UTC = Berlin) ; après 32 fichiers / 438 tests rouges.
