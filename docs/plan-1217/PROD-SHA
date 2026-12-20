@@ -1,4 +1,5 @@
-189268d7c2923e13c6f1f509e55da8177e00dd3b
+fde5da020d24945351753a39148f830a74d75943
+# date prod 20.12.2026 05:40Z COORD2 : TRAIN 6 fde5da020d (index-Bo1Up1gY), 0 migration, smoke 8/8 ; 33 clés nouvelles AUS (allumage après la suite K-TRAIN-6b ; concept:v2_dossier_akte_1220 NE PAS allumer, RÉSERVE 5)
 # date prod 20.12.2026 04:20Z COORD2 : c3/ps-hotfix-1220 189268d7c2 (PS-C1..C6 + P-PS-TEXTE, index-DRPh0rj-), smoke 8/8 ; 11 clés fix:planspiel_*_1220 + innen_signale_1218 + quartiere_echt_1218 AN
 # date prod 20.12.2026 03:30Z COORD2 : P-REGLER-KETTEN fd902cdaa3 (index-DpHVz4Nr), smoke 8/8 ; clé fix:regler_ketten_einzeln_1220 AN
 # date prod 20.12.2026 03:10Z COORD2 : P-PROJEKTE-KETTEN 499e94f188 (index-ChS8wkr2), smoke 8/8 ; clés ketten_einzeln + pupitre_motor AN (motor était aus 02:34Z-03:12Z)

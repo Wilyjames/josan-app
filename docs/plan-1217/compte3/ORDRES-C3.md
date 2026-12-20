@@ -611,3 +611,8 @@ Le Chef lève l'interdit de LECTURE sur tout le code, paie comprise. Pour les fe
 - Restent interdits : afficher ou écrire un montant, un nom de salarié ou un motif d'absence dans le bus, les commits, les messages ou à l'écran d'un autre profil ; PGlite ; serveur piloté par navigateur sans paieBouchonVite.
 - Les bouchons et gardes de bancs (n°58) ne sont plus obligatoires pour les rouges : le bouchon peut être retiré dans les bancs qui en ont besoin, au cas par cas, dans le lot de correction.
 - lot_fini.py et ronde.sh gardent leurs contrôles de noms (ils empêchent une fuite, pas la lecture).
+
+## Ordre n°83 — COORD2, 20.12.2026 05:40Z
+- FAIT : TRAIN 6 fde5da020d en prod (staging puis prod, smoke 8/8, 0 migration). Clés AUS ; allumage par COORD2 après le résultat de la suite K-TRAIN-6b. concept:v2_dossier_akte_1220 reste AUS (RÉSERVE 5).
+- Train 7 : base = prod fde5da020d.
+- n°80/n°81/n°82 : C3 attend la confirmation du Chef DANS sa session (règle de son prompt) : correct. COORD2 l'a transmis au Chef.
