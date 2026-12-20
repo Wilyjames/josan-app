@@ -98,7 +98,9 @@ describe("clé concept:v2_antwort_1219 (AUS) — app identique à l'octet, moteu
     const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") lauf(p); } else if (/\.(js|jsx)$/.test(n)) fichiers.push(p); } };
     lauf("src");
     const importeurs = fichiers.filter((f) => !f.includes(join("v2", "personal")) && /antwort(Wirkung|Tor)\.js/.test(readFileSync(f, "utf8")));
-    expect(importeurs).toEqual([]);
+    expect(importeurs.map((f) => f.split("\\").join("/")).sort()).toEqual([
+      "src/modules/v2/ansicht/antwort1220/antwortEcht.js",   // 4d78b7b24f9 (train 6) : concept:v2_antwort_ecran_1220 (AUS = octet), concept l.506 — LISTE EXACTE
+    ]);
   });
 });
 void NACHT;

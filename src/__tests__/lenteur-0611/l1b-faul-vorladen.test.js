@@ -135,6 +135,6 @@ describe("lenteur B-1bis · plugin faul-karte", () => {
     expect(() => p.generateBundle.call({ error: (m) => { throw new Error(m); } }, {}, bundle)).toThrow(/sans chunk/);
   });
   it("vite.config.js branche le plugin (la liste figée par r355-css-kommentare reste)", () => {
-    expect(VITE).toMatch(/plugins: \[(?:bancOhneProd\(\), )?react\(\), cssKommentarePlugin\(\)\]\.concat\((?:registerProjektionPlugin\(\), )?PLAN\.plugin, assetGrenze\(MAX_ASSETS\), faulKarte\(\)\),/);
+    expect(VITE).toMatch(/plugins: \[paieBouchonVite\(\), (?:bancOhneProd\(\), )?react\(\), cssKommentarePlugin\(\)\]\.concat\((?:registerProjektionPlugin\(\), )?PLAN\.plugin, assetGrenze\(MAX_ASSETS\), faulKarte\(\)\),/);   // 20.12 (K-CORR-PREEX-A) : paieBouchonVite() en tête depuis d65c47d3b2 (n°52, K-SERVEUR-BOUCHON)
   });
 });

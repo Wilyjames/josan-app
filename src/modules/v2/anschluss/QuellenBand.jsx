@@ -38,8 +38,7 @@ export function zusatzAnstossen({ an = v2EchteDatenAn, sofort = false } = {}) {
 export const heuteIso = () => tagVon(Math.floor(Date.now() / 60000));
 export const useAppStand = () => useSyncExternalStore(appStandAbonnieren, appStand, appStand);
 /** LOT 4e : le refus (sans profil, sans droit plan, ou droits pas lus) : une phrase, aucun chiffre, aucun lieu. */
-export const Verweigert = ({ L }) => <p className="v2e-leise" data-v2-verweigert="">{tt(verweigertText(L))}</p>;
-const SELBST_SATZ = `Noch kein Wochenplan geöffnet: Wochenplan nicht gelesen (${NICHT_SELBST[0].grund}) Die übrigen Quellen liest die V2 selbst, nur lesend.`;   // fix:v2_selbst_lesen_1219
+export const Verweigert = ({ L }) => <p className="v2e-leise" data-v2-verweigert="">{tt(verweigertText(L))}</p>; const SELBST_SATZ = `Noch kein Wochenplan geöffnet: Wochenplan nicht gelesen (${NICHT_SELBST[0].grund}) Die übrigen Quellen liest die V2 selbst, nur lesend.`;   // fix:v2_selbst_lesen_1219
 const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit", "Mitarbeiter-Dokumente", "Schulungen"];   // les deux dernières : lues par le relais (LOT 4c) ; non lues, elles empêchent « bereit »
 
 /** PERF-LAUF (clé perf:lauf_worker_1218 AN) : tant que le calcul n'est pas en cache, le bandeau se lit en deux tranches
@@ -56,12 +55,10 @@ function useVorab(stand, L, q0) {
   return an && x && x.stand === stand ? x.q : null;
 }
 
-import { messwertLueckenAn, sollIstAusLauf } from "./messwertLuecken1220.js"; import { MesswertBand } from "./MesswertBand1220.jsx";   // fix:v2_messwert_luecken_1220 (concept 19.2 ; AUS : le bandeau d'avant, à l'octet)
-export function QuellenBand() {
+import { messwertLueckenAn, sollIstAusLauf } from "./messwertLuecken1220.js"; import { MesswertBand } from "./MesswertBand1220.jsx";   /* fix:v2_messwert_luecken_1220 (concept 19.2 ; AUS : le bandeau d'avant, à l'octet) */ export function QuellenBand() {
   const stand = useAppStand();
   const L = useLeser();
-  useEffect(() => { if (stand && L.darf.plan) zusatzAnstossen(); }, [stand, L]);
-  const selbst = useSelbstStand(stand, L);   // fix:v2_selbst_lesen_1219 AN, sans plan : les sources lues par la V2 elle-même (le Wochenplan reste non lu)
+  useEffect(() => { if (stand && L.darf.plan) zusatzAnstossen(); }, [stand, L]); const selbst = useSelbstStand(stand, L);   // fix:v2_selbst_lesen_1219 AN, sans plan : les sources lues par la V2 elle-même (le Wochenplan reste non lu)
   const q0 = useMemo(() => (selbst ? { ...echtLesen(selbst, { heute: heuteIso() }), gelesen: false, selbst: true } : L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L, selbst]);
   const vorab = useVorab(stand, L, q0);   // PERF-LAUF AN : la lecture sans le gros calcul, en tranches, hors du rendu
   const q = q0 || vorab;
@@ -74,8 +71,7 @@ export function QuellenBand() {
       {q.gelesen ? null : <p>{tt(q.selbst ? SELBST_SATZ : "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}</p>}
       {v2QuellenZeitAn() ? (quellenZeitVollAn() ? <QuellenZeitVoll q={q} stand={stand} L={L} anstossen={zusatzAnstossen} /> : <QuellenZeit q={q} stand={stand} L={L} />) : <div className="v2e-quellen" aria-label={tt("Quellen")}>
         {ZEIGEN.map((k) => { const s = qs[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
-      </div>}
-      {messwertLueckenAn() && v2QuellenZeitAn() && L.darf.plan && q.von ? <MesswertBand {...sollIstAusLauf(q.gelesen && !q.selbst ? laufBereit(stand, { heute: heuteIso() }) : null, { von: q.von, bis: q.bis, gelesen: ZEIGEN.filter((k) => qs[k] === "gelesen"), wochenplanGelesen: qs.Wochenplan === "gelesen" })} /> : null}
+      </div>}{messwertLueckenAn() && v2QuellenZeitAn() && L.darf.plan && q.von ? <MesswertBand {...sollIstAusLauf(q.gelesen && !q.selbst ? laufBereit(stand, { heute: heuteIso() }) : null, { von: q.von, bis: q.bis, gelesen: ZEIGEN.filter((k) => qs[k] === "gelesen"), wochenplanGelesen: qs.Wochenplan === "gelesen" })} /> : null}
       {domaenenAlleAn() ? null : <p className="v2e-leise" data-v2-nicht-geprueft="">{tt(q.nichtGeprueft)}</p>}{/* K-R5b : AN, les lignes par domaine le disent (dont la V1 Machbarkeit) */}
       {domaenenAlleAn() ? null : <p className="v2e-leise" data-v2-v1="">{tt(q.v1)}</p>}{domaenenAlleAn() ? <DomaenenZeilen zeilen={domaenenUebersicht(laufBereit(stand, { heute: heuteIso() }), { werkzeuge: v2Werkzeuge(), L })} /> : null}{/* K-R5 : clé concept:v2_domaenen_alle_1219, AUS = rien */}
     </div>

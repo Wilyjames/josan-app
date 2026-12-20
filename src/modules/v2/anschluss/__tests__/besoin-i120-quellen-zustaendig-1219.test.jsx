@@ -20,8 +20,11 @@ const T0 = Math.floor(Date.UTC(2026, 11, 15, 7, 30) / 60000);
 afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); _zusatzLeeren(); });
 const bild = (k) => { schalterLeserSetzen(() => k); appStandMelden(echtStand(), { an: AN, jetzt: () => T0 }); const x = r(h(QuellenBand)); _appStandLeeren(); return x; };
 const sha = (x) => createHash("sha256").update(x).digest("hex");
-// Empreintes du bandeau sur la tête 436faa2846 (avant le patch) : R3 AN, puis R3 AUS.
-const HIER = ["33fba912a9ca79fe9257bc2f29d6cf0661a767134e30a68ab79ed6f20d774b65", "9417fb5215a24a91cfc41b9ac117289fae2f88cb52d141c49b261dec6005f41e"];
+// Empreintes du bandeau sur la tête 436faa2846 (avant le patch) : R3 AN, puis R3 AUS — 33fba912a9…, 9417fb5215….
+// K-CORR-PREEX-C (20.12) : V2 R2 R-2 (c88bbb7330, puis 1a81538f91 dans echt.js) écrit « Fahrzeug: nicht geprüft (Fahrzeuge nicht
+// gelesen) » au lieu de « Fahrzeug: 0 von 5 Schichten geprüft (…) ». Recalcul : l'ancien rendu (echt.js de c88bbb7330^, mêmes
+// empreintes qu'avant) avec cette seule substitution donne À L'OCTET le rendu de la tête ; rien d'autre ne change.
+const HIER = ["dbf014977d5f858de06e357932297f519e37c09250b29badec7d89fb895aa816", "fe3cb539bc21675cf809e52c51a2da6cdf2c28919ca52c1122419fd8a71f8da2"];
 const BASIS = { "concept:v2_echte_daten_1217": "an", [V2_QUELLEN_ZEIT]: "an" };
 
 describe("BESOIN I120 (02) · QuellenBand : service responsable (13.6)", () => {

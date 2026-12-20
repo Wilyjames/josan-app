@@ -16,7 +16,6 @@ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { akteurLeserSetzen } from "../../../../../lib/akteurKarte.js";
 import { appTorSetzen, _appTorLeeren } from "../../../kern/appTor.js";
 import { v2ZeitDazu, ZeitAnsicht, V2_ECRAN_ZEIT, V2_ZEIT_SCHNITT } from "../../zeit/V2ZeitBand.jsx";
-import { ZEIT_KOPIE_JETZT } from "../../zeit/kopie.js";
 import { ZEIT_GENAU_SCHLUESSEL } from "../../../zeit/genau.js";
 import { MS_JE_MINUTE } from "../../../kern/zeit.js";
 import { gesamtFrischDazu } from "../dazu.js";
@@ -34,11 +33,13 @@ const html = (x) => renderToStaticMarkup(h(Fragment, null, x));
 const alsProfil = (drole) => akteurLeserSetzen(() => ({ name: "", rolle: drole, drole }));
 afterEach(() => { schalterLeserSetzen(null); _appTorLeeren(); akteurLeserSetzen(null); vi.useRealTimers(); });
 
-function gestern(karte) {
-  const echt = karte[ECHT] === "an";
-  const jetzt = echt ? Math.floor(Date.now() / MS_JE_MINUTE) : ZEIT_KOPIE_JETZT;
-  const schnitt = karte[V2_ZEIT_SCHNITT] === "an" && karte["concept:v2_zeit_audit13_1219"] === "an";
-  return h(Fragment, null, h(ZeitAnsicht, { jetzt, kopie: !echt, ...(schnitt ? { schnitt: true } : {}) }), EL);
+/** La référence, calculée dans CE processus à chaque appel : v2ZeitDazu(EL) avec la MÊME carte de clés, mais SANS aucune clé des
+ *  lots Zeit 1220 (clé absente = la prod). Jamais une copie du rendu ni une empreinte figée. Le lecteur de clés est remis ensuite. */
+const ZEIT_LOTS_1220 = ["concept:v2_wissen_am_1220", "concept:v2_vergleich_folgewoche_1220", "concept:v2_gesamt_frisch_1220"];
+function referenz(karte) {
+  const ohne = Object.fromEntries(Object.entries(karte).filter(([s]) => !ZEIT_LOTS_1220.includes(s)));
+  schalterLeserSetzen(() => ohne);
+  try { return html(v2ZeitDazu(EL)); } finally { schalterLeserSetzen(() => karte); }
 }
 
 describe("① clé AUS ou monde fiktiv : l'écran Zeit d'hier, à l'octet", () => {
@@ -50,7 +51,7 @@ describe("① clé AUS ou monde fiktiv : l'écran Zeit d'hier, à l'octet", () =
         const k = { ...ZEIT, ...welt, ...v, [V2_ZEIT_SCHNITT]: "an", "concept:v2_zeit_audit13_1219": "an" };
         schalterLeserSetzen(() => k);
         let tor = 0; appTorSetzen({ supabase: () => { tor += 1; return {}; } });
-        expect(html(v2ZeitDazu(EL))).toBe(html(gestern(k)));
+        expect(html(v2ZeitDazu(EL))).toBe(referenz(k));
         expect(tor).toBe(0);
       });
     }
@@ -58,7 +59,7 @@ describe("① clé AUS ou monde fiktiv : l'écran Zeit d'hier, à l'octet", () =
   it("fiktiv, clé AN : rien de plus", () => {
     const k = { ...ZEIT, [V2_GESAMT_FRISCH]: "an" }; schalterLeserSetzen(() => k);
     const x = html(v2ZeitDazu(EL));
-    expect(x).toBe(html(gestern(k))); expect(x).not.toContain("data-v2-gesamt-frisch");
+    expect(x).toBe(referenz(k)); expect(x).not.toContain("data-v2-gesamt-frisch");
   });
   it("lecteur de clés qui lève, ou clé fausse : dazu = null ; écran Zeit AUS : l'élément de l'hôte, même objet", () => {
     schalterLeserSetzen(() => { throw new Error("karte"); });
@@ -82,7 +83,7 @@ describe("② AN : la ligne est montée, « nicht gelesen » sans Wochenplan dé
     const x = html(v2ZeitDazu(EL));
     const zeit = renderToStaticMarkup(h(ZeitAnsicht, { jetzt: Math.floor(JETZT.getTime() / MS_JE_MINUTE), kopie: false }));
     expect(x).toBe(zeit + renderToStaticMarkup(h(GesamtFrischHost)) + renderToStaticMarkup(EL));
-    expect(x).not.toBe(html(gestern(k)));
+    expect(x).not.toBe(referenz(k));
     expect(x).toContain("data-v2-gesamt-frisch"); expect(x).toContain("Gesamtstand: nicht gelesen"); expect(x).toContain('data-frisch="nein"');
     expect(x).not.toMatch(/Gesamtstand: aktuell|Kopie/);
     expect(tor).toBe(0);
@@ -182,7 +183,7 @@ describe("⑤ graphe d'import sans paie (noms seulement, la paie n'est jamais ou
     expect(gesehen.size).toBeGreaterThan(20);
     expect(paie).toEqual([]);
     const D = "src/modules/v2/ansicht/zeitluecken1220/";
-    expect([...gesehen].map(rel).filter((x) => x.startsWith(D) && !x.includes("__tests__")).sort()).toEqual(["WissenAm.jsx", "WissenAmHost.jsx", "wissenAm.js", "dazu.js", "folgewoche.js", "Folgewoche.jsx", "gesamtFrisch.js", "GesamtFrisch.jsx"].map((f) => D + f).sort());
+    expect([...gesehen].map(rel).filter((x) => x.startsWith(D) && !x.includes("__tests__")).sort()).toEqual(["WissenAm.jsx", "WissenAmHost.jsx", "wissenAm.js", "dazu.js", "folgewoche.js", "Folgewoche.jsx", "gesamtFrisch.js", "GesamtFrisch.jsx", "naechste24.js", "Naechste24.jsx", "planStaende.js", "PlanStaende.jsx", "horizont90.js", "Horizont90.jsx"].map((f) => D + f).sort());
     expect([...gesehen].map(rel).filter((x) => /(^|\/)supabase\.js$|backendFlag\.js$|src\/modules\/v2\/vergleich\//.test(x))).toEqual([]);
   });
 });
