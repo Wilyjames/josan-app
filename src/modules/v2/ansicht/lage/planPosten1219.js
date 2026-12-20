@@ -10,7 +10,7 @@
 //  PUR : aucune I/O ; import : le lecteur de clés seulement.
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
-import { berlinTeile } from "../../kern/index.js";
+import { berlinTeile } from "../../kern/zeit.js";
 
 export const planPostenAn = () => { try { return schalterAn("concept:v2_echte_daten_1217") === true; } catch { return false; } };
 

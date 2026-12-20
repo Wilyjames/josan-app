@@ -98,7 +98,8 @@ describe("④ echte AUS : == base 7b38b5827d à l'octet", () => {
 describe("⑤ source : le mode « szenarien » est fermé sous echte AN", () => {
   it("garde sur la liste des boutons et sur le rendu du mode", () => {
     const q = fs.readFileSync(path.join(WURZEL, "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"), "utf8");
-    expect(q).toMatch(/const sichtbar = kopieGesperrt\(\) \? MODI\.filter\(\(x\) => x\.id === "unternehmen" \|\| x\.id === "karte"\) : MODI;/);
+    expect(q).toMatch(/const sichtbar = kopieGesperrt\(\) \? MODI\.filter\(\(x\) => x\.id === "unternehmen" \|\| x\.id === "karte" \|\| \(org && x\.id === "organisation"\)\) : MODI;/);   // c3 V2-PROFILE15 : « organisation » seulement sous org (clé concept:v2_profile15_ecran_1220 AN + echte AN + profil du bureau) ; « szenarien » reste fermé
+    expect(q).toMatch(/const org = kopieGesperrt\(\) && v2Profile15EcranAn\(\) && organisationErlaubt\(\);/);
     expect(q).toMatch(/\{sichtbar\.map\(\(x\) => <button/);
     expect(q).toMatch(/\{modus === "szenarien" && !kopieGesperrt\(\) \?/);
     expect(q).toMatch(/if \(kopieGesperrt\(\) && !v2ZwillingReelAn\(\)\) return null;/);

@@ -11,6 +11,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { INNEN_SCHALTER, INNEN_MODULE, innenWas, innenLesen, innenMotorAn, innenDomaeneAn } from "./innen.js";
+import { innenMeldungenAn, sitzungsWer } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : rien)
 import { InnenSchicht } from "./innenSchicht.jsx";
 import { ansichtenVon } from "../../../lib/roles.js";
 // MONTAGES 1218 (host/montagen.js) : la Zentrale E6, les Quartiere E5, le tampon QUELLEN — chacun sous sa clé (AUS : rien)
@@ -54,7 +55,7 @@ const istGelesen = (v) => { const t = txt(v); return t === "gelesen" || /^\d+ ge
 const istVerweigert = (v) => { const t = txt(v); return t === "verweigert" || t === "nicht erlaubt"; };
 /** ZEIT 1218 : la feuille de la ligne de la semaine dans un intérieur (rem seulement, 1px pour le trait), posée AVEC elle. */
 export const ZEIT_ZEILE_CSS = `
-.ps1215 .pli-zeit{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:.75rem .75rem 0;padding:.5rem .75rem;border:1px solid var(--st-warn);border-radius:.875rem;background:linear-gradient(var(--st-warn-fl),var(--st-warn-fl)),var(--flaeche-hoch);color:var(--tx-body);font-size:.8125rem;line-height:1.35}
+.ps1215 .pli-zeit{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:.75rem .75rem 0;padding:.5rem .75rem;border:1px solid var(--st-warn);border-radius:.875rem;background:linear-gradient(var(--st-warn-fl),var(--st-warn-fl)),var(--flaeche-hoch);color:var(--tx-body);font-size:var(--fs-md);line-height:1.35}
 .ps1215 .pli-zeit[data-art="vorschau"]{border-color:var(--st-info);background:linear-gradient(var(--st-info-fl),var(--st-info-fl)),var(--flaeche-hoch)}
 .ps1215 .pli-zeit i{font-style:normal;color:var(--st-warn)}
 .ps1215 .pli-zeit[data-art="vorschau"] i{color:var(--st-info)}
@@ -65,7 +66,7 @@ export const ZEIT_ZEILE_CSS = `
 export const QUELLEN_CSS = `
 .ps1215 .pli-quellen{display:flex;flex-wrap:wrap;gap:.25rem .375rem;margin:.375rem 0 0}
 .ps1215 .pli-quellen .v2e-quellstempel{display:inline-flex;align-items:center;max-width:100%}
-.ps1215 .pli-quellen .v2e-chip{display:inline-block;padding:.125rem .5rem;border:1px solid var(--ps-rand2,#2A4A61);border-radius:999rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);font-size:.75rem;line-height:1.4}
+.ps1215 .pli-quellen .v2e-chip{display:inline-block;padding:.125rem .5rem;border:1px solid var(--ps-rand2,#2A4A61);border-radius:999rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);font-size:var(--fs-sm);line-height:1.4}
 .ps1215 .pli-quellen .v2e-quellstempel:not([data-zustand="gelesen"]) .v2e-chip{border-style:dashed;color:var(--tx-muted,#8FA6B8)}
 `;
 export function standZusatzAus(modell, { minute = null, an = quellenStempelAn, jetzt = null } = {}) {
@@ -151,7 +152,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
       if (roh) for (const [k, v] of [["ablaufStufen", roh.ablaufStufen], ["autopilotStufen", roh.autopilot], ["auftraege", roh.auftraege], ["netzVerlauf", roh.netzVerlauf]]) if (v != null) quellen[k] = v;
       return gelesenUm(await innenLesen(r, { profil, heute, quellen, kw: app._innenKw || null, an }));
     }
-    return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an });
+    return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an, ...(innenMeldungenAn(an) ? { meldungenWer: sitzungsWer(profil) } : {}) });   // P-INNEN-MELDUNGEN 1220 (AUS : l'appel d'hier)
   };
   const standZusatz = (modell) => {
     try {

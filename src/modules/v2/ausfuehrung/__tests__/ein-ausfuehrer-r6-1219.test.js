@@ -1,5 +1,5 @@
 // V2 · K-R6 (compte 3, 19.12.2026) — banc client « un seul exécuteur » (concept 14.1-14.3, 12.2 ; LISTE-RESTE-V2 R6).
-// ① clé AUS (absente, « aus », « ja », carte absente) : ausfuehren() rend EXACTEMENT ce que rend la base e47cec2c41 (copie
+// ① clé AUS (absente, « aus », « ja », carte absente) : ausfuehren() rend EXACTEMENT ce que rend la base du lot (copie
 //    du fichier de base chargée à côté, mêmes scénarios) ; source = base + deux compléments de ligne ;
 // ② contre-épreuve AN : aucune main n'est appelée, chaque opération ouverte → « ueber_vernetzung » ; la vérification de ce
 //    qui est déjà parti (R33) reste ;
@@ -7,23 +7,38 @@
 // ④ migration écrite (inverse, liste NACH), fiche, règles de code. Données INVENTÉES. TZ=UTC et TZ=Europe/Berlin, sous surveillant.
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { ausfuehren } from "../ausfuehren.js";
 import { vorAnwendung } from "../vorpruefung.js";
 import { einAusfuehrerAn, nurVernetzung, AUSFUEHRUNGS_WEGE, EIN_AUSFUEHRER_SCHALTER, UEBER_VERNETZUNG } from "../einAusfuehrer.js";
 import { dossierBereit, modulTuer, LAGE, GELESEN, alleRechte } from "./_bank.js";
+import { essaiDiff, diffFremd, ESSAI_REF } from "../../ansicht/ueberwachung/__tests__/_komplemente.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
-const BASIS = "e47cec2c41";   // tête de reprise/pose-1218-n-essai au départ de K-R6
+// Le code d'avant SANS sha figé (refus A6 19.12 : un sha figé tombe dès que l'essai avance) : liste FERMÉE des deux compléments
+// de ligne de K-R6 dans ausfuehren.js, [aujourd'hui, avant]. Chacun EXACTEMENT une fois ; le reste du fichier tel quel.
+// Vérifié une fois à la pose, hors banc : la reconstruction = la base du lot à l'octet.
+const KOMPLEMENTE = Object.freeze([
+  [' import { einAusfuehrerAn, nurVernetzung } from "./einAusfuehrer.js";   /* K-R6 : concept:v2_ein_ausfuehrer_1219 (AUS : rien) */', ""],
+  [" if (einAusfuehrerAn(lage.karte)) return nurVernetzung(d, protokoll, ausfuehrungsStand(d));   /* K-R6 : un seul exécuteur (Vernetzung) */", ""],
+]);
+const vorher = (text) => {
+  let t = text;
+  for (const [neu, alt] of KOMPLEMENTE) {
+    const n = t.split(neu).length - 1;
+    if (n !== 1) throw new Error(`complément trouvé ${n} fois (attendu 1) : ${neu.slice(0, 60)}`);
+    t = t.replace(neu, () => alt);
+  }
+  return t;
+};
 const QUELLE = "src/modules/v2/ausfuehrung/ausfuehren.js";
 const KOPIE = path.join(WURZEL, "src/modules/v2/ausfuehrung/_basis_r6_banc_tmp.js");
 const PAIE = /(^|\/)lohn/i;
 let basis;
 
 beforeAll(async () => {
-  fs.writeFileSync(KOPIE, execFileSync("git", ["show", `${BASIS}:${QUELLE}`], { cwd: WURZEL, encoding: "utf8" }));
+  fs.writeFileSync(KOPIE, vorher(lies(QUELLE)));
   basis = (await import(/* @vite-ignore */ KOPIE)).ausfuehren;
 });
 afterAll(() => { try { fs.unlinkSync(KOPIE); } catch { /* déjà retiré */ } });
@@ -49,13 +64,20 @@ describe("① clé AUS : la sortie de la base, à l'identique", () => {
       expect(await szenarien(ausfuehren, karte)).toEqual(await szenarien(basis, karte));
     });
   }
-  it("source : la base + deux compléments de ligne (aucune ligne ajoutée)", () => {
-    const alt = execFileSync("git", ["show", `${BASIS}:${QUELLE}`], { cwd: WURZEL, encoding: "utf8" });
+  it("source : la base + deux compléments de ligne (aucune ligne ajoutée), liste fermée sans sha ; contre-épreuve", () => {
     const neu = lies(QUELLE);
-    expect(neu.split("\n")).toHaveLength(alt.split("\n").length);
-    const zurueck = neu.replace(' import { einAusfuehrerAn, nurVernetzung } from "./einAusfuehrer.js";   /* K-R6 : concept:v2_ein_ausfuehrer_1219 (AUS : rien) */', "")
-      .replace(" if (einAusfuehrerAn(lage.karte)) return nurVernetzung(d, protokoll, ausfuehrungsStand(d));   /* K-R6 : un seul exécuteur (Vernetzung) */", "");
-    expect(zurueck).toBe(alt);
+    const alt = vorher(neu);
+    expect(neu.split("\n")).toHaveLength(alt.split("\n").length);   // compléments EN FIN de ligne : aucune ligne ajoutée
+    expect(alt).not.toMatch(/K-R6|einAusfuehrer|nurVernetzung/);        // plus aucune trace du lot après retrait
+    const [k] = KOMPLEMENTE[0];
+    expect(() => vorher(neu.replace(k, () => k.slice(0, -3)))).toThrow(/trouvé 0 fois/);
+    expect(() => vorher(neu + "\n" + k)).toThrow(/trouvé 2 fois/);
+  });
+  it("réserve A6 : chaque ligne ajoutée/retirée depuis le départ commun avec l'essai est un complément connu ; réf absente = NON PROUVÉ ; contre-épreuve", () => {
+    const d = essaiDiff(WURZEL, QUELLE);
+    expect(d, `NON PROUVÉ : réf ${ESSAI_REF} absente (fetch par nom)`).not.toBeNull();
+    expect(diffFremd(d, KOMPLEMENTE)).toEqual([]);
+    expect(diffFremd(`${d}\n+export const X = 1;`, KOMPLEMENTE)).toEqual(["+ export const X = 1;"]);
   });
 });
 

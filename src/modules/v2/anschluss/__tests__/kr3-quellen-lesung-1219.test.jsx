@@ -1,7 +1,9 @@
 // K-R3-RESTE (compte 3) — clé concept:v2_quellen_lesung_1219 (AUS) : concept 13.3 l.949-958 (relecture horodatée, source
 // contradictoire, échec de lecture) et 13.6 l.984-986 (une source contradictoire suspend les conclusions qui en dépendent :
 // constat affiché, « Abgleich nötig »).
-//  ① AUS = la base à l'octet, CALCULÉE (K-EMPREINTES : merge-base avec c3/r3-quellen-zeit-1219, rendue au moment du banc ; aucune empreinte figée) + contre-épreuves.
+//  ① AUS = la base à l'octet, CALCULÉE sur l'arbre TESTÉ (HEAD : train, essai ou branche) moins les blocs du lot (_kr3LesungLot.js, liste
+//     fermée), rendue au moment du banc ; aucun sha, aucune empreinte figée (rouge d'outil du train-essai 4 : l'ancienne base était le
+//     merge-base avec c3/r3-quellen-zeit-1219, absente de l'essai) + contre-épreuves.
 //  ② relecture sans changement ; ③ échec de lecture ; ④ « widerspruch » sur constat ; ⑤ gardes.
 // Données INVENTÉES ; aucune paie ; aucun motif d'absence à l'écran.
 import fs from "node:fs";
@@ -9,15 +11,18 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import process from "node:process";
 import { describe, it, expect, beforeEach, afterEach, beforeAll, vi } from "vitest";
-import { basisAbdruck } from "./_basisAbdruck.js";
+import { execFileSync } from "node:child_process";
+import { basisAbdruck, vorherLot } from "./_basisAbdruck.js";
+import { LOT_DATEIEN } from "./_kr3LesungLot.js";
 import { zeigen, SZENEN } from "./_kr3LesungSzenen.jsx";
 import { standardZeilen } from "./_rechte.js";
 const LZ = await import("../lesung.js");
 // K-EMPREINTES : lesung.js n'existe pas sur la base ; le « avant » est rendu dans le worktree de la base (_basisAbdruck.js), où il reste absent
 
 const WURZEL = process.cwd();
-// le « avant » = le code de la branche du lot PARENT (c3/r3-quellen-zeit-1219 : le bandeau complet, sans la relecture), calculé par merge-base sur le NOM de la branche
-const PARENT = "origin/c3/r3-quellen-zeit-1219";
+// le « avant » = l'arbre TESTÉ (HEAD) moins le lot, bloc par bloc (liste fermée _kr3LesungLot.js ; lesung.js ôté) : le bandeau complet, sans la relecture
+const BASIS_REF = "HEAD";
+const kopf = () => execFileSync("git", ["rev-parse", "--verify", "HEAD^{commit}"], { cwd: WURZEL, encoding: "utf8" }).trim();
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const LESUNG = "concept:v2_quellen_lesung_1219";
 const stellen = (ms) => vi.setSystemTime(new Date(ms));
@@ -31,9 +36,10 @@ afterEach(() => { vi.useRealTimers(); if (LZ) LZ._lesungLeeren(); });
 
 describe("① clé AUS = la base (CALCULÉE) à l'octet ; contre-épreuves", () => {
   let F;
-  beforeAll(() => { F = basisAbdruck({ wurzel: WURZEL, ref: PARENT, szenen: "_kr3LesungSzenen.jsx" }); }, 900000);   // base introuvable → NON PROUVÉ (rouge)
-  it("la base est CALCULÉE (merge-base avec le NOM de la branche du lot parent, aucun sha dans le banc) et rend les 9 scènes", () => {
+  beforeAll(() => { F = basisAbdruck({ wurzel: WURZEL, ref: BASIS_REF, szenen: "_kr3LesungSzenen.jsx", lot: LOT_DATEIEN }); }, 900000);   // base ou bloc introuvable → NON PROUVÉ (rouge)
+  it("la base est CALCULÉE (l'arbre testé HEAD moins les blocs du lot, aucun sha dans le banc) et rend les 9 scènes", () => {
     expect(F.sha).toMatch(/^[0-9a-f]{40}$/);
+    expect(F.sha).toBe(kopf());
     expect(Object.keys(F.html).sort()).toEqual(Object.keys(SZENEN).sort());
   });
   for (const n of Object.keys(SZENEN)) {
@@ -54,7 +60,7 @@ describe("① clé AUS = la base (CALCULÉE) à l'octet ; contre-épreuves", () 
     for (const n of ["voll", "voll48", "mitarbeiter", "vollAus", "lesungEinmal"]) expect(sha(await bild(n, { [LESUNG]: "an" })), n).toBe(sha(F.html[n]));
   });
   it("CONTRE-ÉPREUVE : un écart injecté dans le code de la base (QuellenBand.jsx du worktree) → la comparaison est ROUGE", async () => {
-    const M = basisAbdruck({ wurzel: WURZEL, ref: PARENT, szenen: "_kr3LesungSzenen.jsx", mutation: (dir) => {
+    const M = basisAbdruck({ wurzel: WURZEL, ref: BASIS_REF, szenen: "_kr3LesungSzenen.jsx", lot: LOT_DATEIEN, mutation: (dir) => {
       const f = path.join(dir, "src/modules/v2/anschluss/QuellenBand.jsx"); const alt = fs.readFileSync(f, "utf8");
       const satz = 'tt("Echte Daten · nur lesen")';
       if (alt.split(satz).length - 1 !== 1) throw new Error("NON PROUVÉ : phrase de repère absente de la base");
@@ -66,7 +72,28 @@ describe("① clé AUS = la base (CALCULÉE) à l'octet ; contre-épreuves", () 
     for (const n of Object.keys(SZENEN)) if (!mitBand.includes(n)) expect(await bild(n), n).toBe(M.html[n]);
   }, 900000);
   it("base introuvable → Error « NON PROUVÉ » (jamais un vert)", () => {
-    expect(() => basisAbdruck({ wurzel: WURZEL, ref: "origin/reprise/gibt-es-nicht-1219", szenen: "_kr3LesungSzenen.jsx" })).toThrow(/^NON PROUVÉ/);
+    expect(() => basisAbdruck({ wurzel: WURZEL, ref: "origin/reprise/gibt-es-nicht-1219", szenen: "_kr3LesungSzenen.jsx", lot: LOT_DATEIEN })).toThrow(/^NON PROUVÉ/);
+    // un fichier « créé par le lot » absent de l'arbre testé → NON PROUVÉ, pas un vert
+    expect(() => basisAbdruck({ wurzel: WURZEL, ref: BASIS_REF, szenen: "_kr3LesungSzenen.jsx", lot: { "src/modules/v2/anschluss/gibtEsNicht1219.js": null } })).toThrow(/^NON PROUVÉ/);
+  }, 900000);
+  it("CONTRE-ÉPREUVE : une ligne du lot changée, ôtée ou doublée → bloc introuvable → ROUGE ; témoin : l'arbre testé passe", () => {
+    let bloecke = 0;
+    for (const [f, liste] of Object.entries(LOT_DATEIEN)) {
+      if (liste === null) { expect(fs.existsSync(path.join(WURZEL, f)), f).toBe(true); continue; }
+      const heute = fs.readFileSync(path.join(WURZEL, f), "utf8");
+      const vor = vorherLot(heute, liste, f);   // témoin : chaque bloc une fois
+      expect(vor, f).not.toBe(heute);
+      expect(vor, f).not.toMatch(/lesung\.js|quellen_lesung_1219/);   // plus rien du lot dans le code d'avant
+      for (const [neu] of liste) {
+        bloecke++;
+        const mitte = Math.floor(neu.length / 2);
+        const mutiert = heute.replace(neu, () => `${neu.slice(0, mitte)}X${neu.slice(mitte)}`);   // une ligne du lot changée
+        expect(() => vorherLot(mutiert, liste, f), `${f} mutation`).toThrow(/^NON PROUVÉ/);
+        expect(() => vorherLot(heute.replace(neu, () => ""), liste, f), `${f} ôtée`).toThrow(/^NON PROUVÉ/);
+        expect(() => vorherLot(heute.replace(neu, () => neu + neu), liste, f), `${f} doublée`).toThrow(/^NON PROUVÉ/);
+      }
+    }
+    expect(bloecke).toBe(16);
   });
 });
 

@@ -11,12 +11,13 @@ ligne approximative d'aujourd'hui. Les chemins de paie ne sont jamais ouverts.
 qu'une clé est allumée, ni qu'une migration est appliquée à une base, ni qu'un geste produit son résultat : ces niveaux
 restent suivis séparément par le registre (`docs/v2-1216/REGISTRE-LIVRAISON.md`).
 
-Total : 114 références · Auszug teilweise : 1 · vorhanden : 113
+Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 
 ## Références disparues ou changées
 
 | Réf. | Section | Chemin | Statut | Indice |
 |---|---|---|---|---|
+| N08 | 20.6 | `src/modules/zwillingRegler/leitstand/kette.js` · L311-L326 | Auszug teilweise | an derselben Stelle · 5/11 Ankerzeilen |
 | N16 | 20.6 | `src/modules/zwillingRegler/selbst/selbst.js` · L42-L51 | Auszug teilweise | an derselben Stelle · 4/9 Ankerzeilen |
 
 ## 20.1 · Photographie de travail
@@ -138,7 +139,7 @@ Total : 114 références · Auszug teilweise : 1 · vorhanden : 113
 | N05 | `src/modules/zwillingRegler/q3/VorausO2.jsx` · L52-L54 | vorhanden | an derselben Stelle · 2/3 Ankerzeilen |
 | N06 | `src/modules/projekte/eingabe.js` · L25-L39 | vorhanden | an derselben Stelle · 13/13 Ankerzeilen |
 | N07 | `src/lib/zwilling/machbarkeit.js` · L570-L598 | vorhanden | an derselben Stelle · 21/25 Ankerzeilen |
-| N08 | `src/modules/zwillingRegler/leitstand/kette.js` · L311-L326 | vorhanden | an derselben Stelle · 9/11 Ankerzeilen |
+| N08 | `src/modules/zwillingRegler/leitstand/kette.js` · L311-L326 | Auszug teilweise | an derselben Stelle · 5/11 Ankerzeilen |
 | N09 | `src/modules/zwillingRegler/q6/wirkung.js` · L26-L47 | vorhanden | an derselben Stelle · 17/18 Ankerzeilen |
 | N10 | `src/modules/zwillingRegler/q6/WirktAuf.jsx` · L11-L15 | vorhanden | an derselben Stelle · 4/5 Ankerzeilen |
 | N11 | `src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx` · L130-L157 | vorhanden | an derselben Stelle · 22/23 Ankerzeilen |

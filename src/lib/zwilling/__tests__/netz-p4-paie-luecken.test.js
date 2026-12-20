@@ -31,10 +31,12 @@ const PAIE_IDS = ["S05", "S06", "S08", "S09", "S47", "F01", "F02", "F19", "R37",
 const AN_7 = ["S05", "S08", "S09", "F01", "F02", "R37", "B05"]; const OFFEN = [...AN_P6, ...AN_7];   // M9 (30.11) : Inhaberin « oui les 7 » : les 7 liens dont le schutz paie est retiré ; S06 et F19 restent paie (hier : AN_P6 seuls ouverts)   // M9 P6 (30.11) : les deux liens de paie dont le schutz est retiré (Inhaberin « alles an », recadrage coordination)
 const sqlCode = (t) => t.split("\n").map((l) => l.replace(/--.*$/, "")).join("\n");
 const jsCode = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((l) => l.replace(/(^|[^:"'])\/\/.*$/, "$1")).join("\n");
-const NETZ_SQL = [
+const NETZ_SQL_ALLE = [
   ...fs.readdirSync(path.join(RACINE, "supabase/migrations")).filter((n) => /_netz_.*\.sql$/.test(n)).map((n) => `supabase/migrations/${n}`),
   ...fs.readdirSync(path.join(RACINE, "supabase/rollback")).filter((n) => /_netz_.*\.sql$/.test(n)).map((n) => `supabase/rollback/${n}`),
 ];
+// n°66 (C3 NP-1220) : une migration ou un inverse dont le NOM est de la paie n'est jamais lu (exclu par le nom AVANT la lecture, compté).
+const NETZ_SQL = NETZ_SQL_ALLE.filter((p) => !/lohn/i.test(p));
 
 describe("① FEHLENDE_SIGNALE cohérent", () => {
   it("chaque entrée : un `von` d'Ereignis, ce qui manque, et AU PLUS un statut (geliefert ou ausserhalb)", () => {
@@ -64,8 +66,11 @@ describe("① FEHLENDE_SIGNALE cohérent", () => {
 
 describe("② un signal hors app n'est fourni par aucune migration", () => {
   it("aucune migration ni aucun inverse n'émet un fait `ausserhalb`", () => {
-    const alle = [...fs.readdirSync(path.join(RACINE, "supabase/migrations")).map((n) => `supabase/migrations/${n}`),
+    const alleMitPaie = [...fs.readdirSync(path.join(RACINE, "supabase/migrations")).map((n) => `supabase/migrations/${n}`),
       ...fs.readdirSync(path.join(RACINE, "supabase/rollback")).map((n) => `supabase/rollback/${n}`)].filter((p) => p.endsWith(".sql"));
+    const alle = alleMitPaie.filter((p) => !/lohn/i.test(p));   // n°66 : paie exclue par le nom AVANT la lecture
+    expect(alleMitPaie.length - alle.length, "migrations et inverses de paie exclus par le nom (limite déclarée, n°66)").toBe(81);
+    expect(NETZ_SQL_ALLE.length - NETZ_SQL.length, "migrations netz de paie exclues par le nom (limite déclarée, n°66)").toBe(2);
     for (const f of FEHLENDE_SIGNALE.filter((x) => x.ausserhalb)) {
       const typ = f.von.slice("ereignis:".length);
       for (const p of alle) expect(sqlCode(lies(p)).includes(`'${typ}'`), `${p} : ${typ}`).toBe(false);
@@ -89,15 +94,18 @@ describe("③ la proposition des liens de paie : ≤ 1, jamais appliquée", () =
     for (const id of PAIE_IDS) expect(ENTSCHEIDUNGEN.entscheidungen[id], id).toEqual({ entscheidung: "ja", stufe: 0 });
     for (const id of PAIE_IDS) expect(stufeVon(DRAHT_VORSCHLAEGE.find((d) => d.id === id), { [id]: V.vorschlag[id] }).stufe, id).toBe(OFFEN.includes(id) ? STUFE.VORSCHLAGEN : STUFE.AUS);   // M9 (30.11) : Inhaberin « oui les 7 » : les 7 suivent aussi la proposition (1) ; S06 et F19 coupés (hier : AN_P6 seuls)   // M9 P6 (30.11) : S47 et R38 suivent la décision (1), les 9 autres restent coupés (hier : tous coupés)
     const leser = [];
+    let paieAusgeschlossen = 0;   // n°66 (C3 NP-1220) : un nom de paie n'est ni ouvert ni parcouru (exclu par le nom AVANT la lecture, compté)
     const gehen = (dir) => {
       for (const e of fs.readdirSync(path.join(RACINE, dir), { withFileTypes: true })) {
         const p = `${dir}/${e.name}`;
+        if (/lohn/i.test(p)) { paieAusgeschlossen++; continue; }
         if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehen(p); continue; }
         if (/\.(js|jsx|ts|mjs|sql|json)$/.test(e.name) && lies(p).includes("PAIE-LIENS-VORSCHLAG")) leser.push(p);
       }
     };
     for (const d of ["src", "supabase", "scripts"]) gehen(d);
     expect(leser).toEqual([]);
+    expect(paieAusgeschlossen, "noms de paie exclus du parcours (limite déclarée, n°66)").toBe(83);
   });
 });
 

@@ -123,6 +123,10 @@ describe("④ hôtes : lignes existantes complétées, aucune ligne ajoutée", (
       // (mutation montages-stamm-retire VERTE) → chaque appel posé par le montage 7c62bc90a8 (« w( ») est encore appelé, au moins autant de fois.
       for (const w of ["v2SichtbarFuerIch", "stammDazu", "maxAlterFuer"]) {
         const n = (t) => t.split(`${w}(`).length - 1, am = (c) => { try { return execFileSync("git", ["show", `${c}:${p}`], { cwd: WURZEL, encoding: "utf8" }); } catch { return ""; } };
+        // A7 (compte 3, réserve K-REVUE) : am() rend "" si le commit est absent (clone superficiel, objet manquant) → gesetzt = 0 et la garde
+        // se taisait. Les 6 hôtes existent à 7c62bc90a8 ET à son parent : un texte vide est donc une lecture impossible, jamais un « rien posé ».
+        expect(am("7c62bc90a8"), `${p} : git show 7c62bc90a8 vide — historique absent (clone superficiel ?) : git fetch --unshallow, la garde ${w}( ne peut pas mesurer`).not.toBe("");
+        expect(am("7c62bc90a8^"), `${p} : git show 7c62bc90a8^ vide — historique absent (clone superficiel ?) : git fetch --unshallow, la garde ${w}( ne peut pas mesurer`).not.toBe("");
         const gesetzt = n(am("7c62bc90a8")) - n(am("7c62bc90a8^"));
         if (gesetzt > 0) expect(n(lies(p)) - n(am("7c62bc90a8^")), `${p} ${w}( appelé`).toBeGreaterThanOrEqual(gesetzt);
       }

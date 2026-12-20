@@ -41,3 +41,9 @@ export const v2ZwillingReelAn = () => an(V2_ZWILLING_REEL);
 export const V2_ZWILLING_GRAPHE_SCHALTER = "concept:v2_zwilling_graphe_1219";   // nom en …_SCHALTER : compté par messung-schalter-manifest
 export const V2_ZWILLING_GRAPHE = V2_ZWILLING_GRAPHE_SCHALTER;
 export const v2ZwillingGrapheAn = () => an(V2_ZWILLING_GRAPHE);
+
+// V2-PROFILE15 (compte 3, 20.12) — clé livrée AUS : le mode « Organisation » du Digitaler Zwilling devient le tableau des quinze
+// profils du bureau (concept §11, l. 831 / 859 / 868), rapproché des droits réellement configurés. Agit seulement sous
+// concept:v2_echte_daten_1217 AN ; l'hôte (V2Modi) exige concept:v2_zwilling_reel_1219. AUS : le mode d'hier, à l'octet.
+export const V2_PROFILE15_ECRAN_SCHALTER = "concept:v2_profile15_ecran_1220";
+export const v2Profile15EcranAn = () => an(V2_PROFILE15_ECRAN_SCHALTER);

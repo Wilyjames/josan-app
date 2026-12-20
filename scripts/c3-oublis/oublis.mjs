@@ -5,7 +5,8 @@
 //
 //  Pour chaque branche origin/* dont le dernier commit est ≥ --depuis (défaut 2026-12-12) :
 //    · ancêtre de la prod ? de l'essai ?  (si oui : dedans, rien à faire)
-//    · git cherry vs essai (commits « + » = absents de l'essai par leur contenu de patch)
+//    · commits hors essai (git rev-list --count essai..branche : aucun contenu lu ; git cherry écarté, ordre COORD2 n°14 :
+//      son patch-id porte sur le diff ENTIER, paie comprise)
 //    · fichiers ≠ essai : parmi les fichiers que la branche change (hors paie), combien diffèrent encore de l'essai
 //    · croisement avec les registres du bus (lus par `git show <bus>:<fichier>`) :
 //        compte3/VERDICTS-OUBLIES.md + compte3/verdicts/*.md (colonne verdict non vide)
@@ -127,9 +128,7 @@ export function listerBranches(git, depuis, exclues) {
 export function analyserBranche(git, b, { prod, essai }) {
   const r = { ...b, prod: !!prod && estAncetre(git, b.sha, prod), essai: estAncetre(git, b.sha, essai) };
   if (r.prod || r.essai) return r;
-  const ch = lignes(git(["cherry", essai, b.sha], { ok: true }));
-  r.cherryPlus = ch.filter((l) => l.startsWith("+")).length;
-  r.cherryMoins = ch.filter((l) => l.startsWith("-")).length;
+  r.horsEssai = Number((git(["rev-list", "--count", "--no-merges", `${essai}..${b.sha}`], { ok: true }) || "0").trim());
   const mb = (git(["merge-base", essai, b.sha], { ok: true }) || "").trim();
   const touches = mb ? sansPaie(lignes(git(["diff", "--name-only", mb, b.sha, "--", ".", ...EXCLUSIONS]))) : [];
   const diff = new Set(sansPaie(lignes(git(["diff", "--name-only", essai, b.sha, "--", ".", ...EXCLUSIONS]))));
@@ -189,13 +188,13 @@ export function rendre(res, { md = false, tous = false } = {}) {
   const sans = res.lignes.filter((l) => l.etat === "SANS-VERDICT");
   const perimes = res.lignes.filter((l) => l.etat === "PERIME");
   const out = [];
-  const det = (l) => `cherry +${l.cherryPlus ?? "?"} · fichiers ≠ essai ${l.fichiersDiff ?? "?"}/${l.fichiers ?? "?"}`;
+  const det = (l) => `commits hors essai ${l.horsEssai ?? "?"} · fichiers ≠ essai ${l.fichiersDiff ?? "?"}/${l.fichiers ?? "?"}`;
   out.push(`# oublis.mjs — ${res.heure} · prod ${court10(res.prod)} · essai ${court10(res.essai)} · bus ${court10(res.bus)} · depuis ${res.depuis}`);
   if (md) {
-    out.push("", `## SANS VERDICT — ${sans.length}`, "", "| branche | sha | date | cherry + | fichiers ≠ essai |", "|---|---|---|---|---|");
-    for (const l of sans) out.push(`| ${l.nom} | ${court10(l.sha)} | ${l.date.slice(0, 16)} | ${l.cherryPlus} | ${l.fichiersDiff}/${l.fichiers} |`);
-    out.push("", `## PÉRIMÉS (branche bougée après son verdict) — ${perimes.length}`, "", "| branche | sha actuel | sha du verdict | source | cherry + | fichiers ≠ essai |", "|---|---|---|---|---|---|");
-    for (const l of perimes) out.push(`| ${l.nom} | ${court10(l.sha)} | ${l.shaVerdict} | ${[...new Set(l.verdicts.map((v) => v.source))].join(", ")} | ${l.cherryPlus} | ${l.fichiersDiff}/${l.fichiers} |`);
+    out.push("", `## SANS VERDICT — ${sans.length}`, "", "| branche | sha | date | commits hors essai | fichiers ≠ essai |", "|---|---|---|---|---|");
+    for (const l of sans) out.push(`| ${l.nom} | ${court10(l.sha)} | ${l.date.slice(0, 16)} | ${l.horsEssai} | ${l.fichiersDiff}/${l.fichiers} |`);
+    out.push("", `## PÉRIMÉS (branche bougée après son verdict) — ${perimes.length}`, "", "| branche | sha actuel | sha du verdict | source | commits hors essai | fichiers ≠ essai |", "|---|---|---|---|---|---|");
+    for (const l of perimes) out.push(`| ${l.nom} | ${court10(l.sha)} | ${l.shaVerdict} | ${[...new Set(l.verdicts.map((v) => v.source))].join(", ")} | ${l.horsEssai} | ${l.fichiersDiff}/${l.fichiers} |`);
     if (tous) {
       out.push("", "## TOUTES", "", "| branche | sha | état | détail |", "|---|---|---|---|");
       for (const l of res.lignes) out.push(`| ${l.nom} | ${court10(l.sha)} | ${l.etat} | ${l.etat.startsWith("DEDANS") ? "" : det(l)} |`);

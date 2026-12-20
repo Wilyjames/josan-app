@@ -43,7 +43,11 @@ const gestesDeRecours = () => TAGE.flatMap((t) => gestenDesTages(t).filter((g) =
 
 /** Les fichiers de recours sur le disque, leur source brute. */
 const RECOURS = [...new Set(Object.values(FREI_REZEPTE).map((r) => r.rezept))];
+// n°66 (C3 NP-1220) : une recette dont le NOM est de la paie n'est jamais ouverte (exclue par le nom, AVANT la lecture ; 1 recette, comptée).
+const PAIE_NOM = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$|maLohnSicht|lohnPruefung/i;
+const ohnePaie = (liste) => liste.filter((r) => !PAIE_NOM.test(r));
 const sourceDe = (rezept) => {
+  if (PAIE_NOM.test(rezept)) return null;   // jamais lue
   for (const nom of [`${rezept}.schirm.mjs`, `${rezept}.mjs`]) {
     try { return readFileSync(join(PROBEN, nom), "utf8"); } catch { /* l'autre nom */ }
   }
@@ -216,7 +220,8 @@ describe("LAUF 3 · aucun corps de recours n'écrit une date de l'ancienne fenê
 
   it("témoin positif — pas une date de septembre ni d'octobre 2026 dans le CODE des recours vivants", () => {
     const fautes = [];
-    for (const rezept of VIVANTS) {
+    expect(VIVANTS.length - ohnePaie(VIVANTS).length, "recettes de paie exclues par le nom (limite déclarée, n°66)").toBe(1);
+    for (const rezept of ohnePaie(VIVANTS)) {
       const src = sourceDe(rezept);
       expect(src, `${rezept} absent du disque`).toBeTruthy();
       for (const { n, texte } of lignesDeCode(src)) {
@@ -269,8 +274,9 @@ describe("LAUF 3 · aucun corps de recours n'écrit une date de l'ancienne fenê
   });
 
   it("témoin positif — tout recours que le câblage nomme existe sur le disque et déclare sa table", () => {
+    expect(RECOURS.length - ohnePaie(RECOURS).length, "recettes de paie exclues par le nom (limite déclarée, n°66) : présence sur le disque non prouvée").toBe(1);
     for (const rezept of RECOURS) {
-      expect(sourceDe(rezept), `${rezept} absent du disque`).toBeTruthy();
+      if (!PAIE_NOM.test(rezept)) expect(sourceDe(rezept), `${rezept} absent du disque`).toBeTruthy();
       expect(Object.prototype.hasOwnProperty.call(SOUS_FAITS, rezept), `${rezept} sans table de sous-faits`).toBe(true);
     }
   });

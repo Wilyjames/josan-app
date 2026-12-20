@@ -36,7 +36,10 @@ const AUSSCHLUSS = [...String(process.env.BANK_AUSSCHLUSS || '').split(',').map(
       '**/node_modules/**', '**/dist/**', '**/cypress/**',
       '**/.{idea,git,cache,output,temp}/**',
       '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
-      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**'
+      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**',
+      'scripts/couverture-1218/cles.test.mjs',   // K-PREEX-5 (20.12) : banc node:test (« node --test », 3/3 vert), pas un banc vitest — ramassé par erreur (« No test suite found »)
+      ...JSON.parse(fs.readFileSync(new URL('./scripts/pglite-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°48 (19.12) : bancs PGlite hors suite, TOUJOURS (liste générée, NON PROUVÉ (PGlite) ; la garde les refuse si on les lance)
+      ...JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°52 (19.12) : NON PROUVÉ (serveur sans bouchon, n°52) — toutes les classes A, B, C, D, N, sauf exceptions prouvées (P « serveur possible » comprise), liste générée (scripts/serveur-ausschluss-1219.mjs)
 ]
 
 // 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : un seul plan, partagé par le plugin et les groupes.
@@ -48,6 +51,8 @@ const MAX_ASSETS = maxAssetsAus(fs.readFileSync(new URL('./public/sw.js', import
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [paieBouchonVite(), bancOhneProd(), react(), cssKommentarePlugin()].concat(registerProjektionPlugin(), PLAN.plugin, assetGrenze(MAX_ASSETS), faulKarte()),   // 12.11 · GARDE NAVIGATEUR : aucun serveur vite de banc ne parle à un Supabase réel ; 05.11 : registerProjektionPlugin (build seulement) sert les registres Diagnose sans les champs que l'app ne lit pas
+  // HOTFIX chunk-geteilt-leger (20.12.2026) : react-router 7 n'exporte que dist/development (avertissements, contrôles de dev) ; au seul `vite build`, la copie dist/production du MÊME paquet (même API). Jamais sous vitest ni sous le serveur de dev.
+  ...(!process.env.VITEST && process.argv.includes('build') ? { resolve: { alias: [{ find: /^react-router$/, replacement: fileURLToPath(new URL('./node_modules/react-router/dist/production/index.mjs', import.meta.url)) }] } } : {}),
 
   // ----------------------------------------------------------------
   //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.

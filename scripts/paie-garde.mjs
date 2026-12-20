@@ -24,6 +24,15 @@ export const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src
 export const PAIE_REGEL_ENG = PAIE_REGEL;
 
 const norm = (p) => String(p && p.href ? new URL(p.href).pathname : p).split(path.sep).join("/");
+// K-GARDE-ABS 1219 : une URL file:// (objet URL OU chaîne « file:///… ») devient un CHEMIN (fileURLToPath, %XX décodés) ; tout autre
+// argument reste tel quel. Sert à l'exception exacte (relative à WURZEL) et, EN PLUS de norm, au refus (jamais à sa place).
+const enPfad = (p) => {
+  const s = p && typeof p === "object" && typeof p.href === "string" ? p.href : Buffer.isBuffer(p) ? p.toString() : String(p);
+  if (/^file:/i.test(s)) { try { return fileURLToPath(s); } catch { return s; } }
+  return s;
+};
+/** K-GARDE-ABS 1219 : le chemin (relatif → contre process.cwd(), absolu, ou URL file://) rendu RELATIF à la racine du dépôt (WURZEL), en « / ». */
+export const relZurWurzel = (p) => path.relative(WURZEL, path.resolve(enPfad(p))).split(path.sep).join("/");
 
 // ---------- C2 1219e (ordre COORD2 13:30Z/13:38Z) : « lohn » N'IMPORTE OÙ dans le chemin = paie (refus de lecture) ----------
 // L'ancienne règle ne prenait qu'un nom qui COMMENCE par lohn (bLohnC.js, x-lohn-y.md, austrittLohnGlocke.js passaient).
@@ -47,17 +56,35 @@ const lohnBreit = (n) => {
 //   · seules les barres doublées sont fondues (« src//modules/… ») ;
 //   · un chemin relatif se résout contre process.cwd() ; le résultat, relatif à WURZEL, doit ÉGALER une entrée de OHNE_AUSNAHMEN ;
 //   · aucun « lohn » dans les dossiers du chemin brut.
+// K-GARDE-ABS 1219 (relecture K-REVUE-2 D1) : les 2 vérifications (aucun segment « . »/« .. », aucun « lohn » dans les dossiers) portent sur
+// la chaîne BRUTE (href ou chaîne reçue), sur sa forme %-décodée, ET sur le chemin converti — AVANT toute normalisation par fileURLToPath
+// (qui effaçait « xLohnY/.. » ou « %6Cohn/.. »). « %2e » compte comme un point.
+const vorPruefungOk = (t) => {
+  const u = String(t).split("\\").join("/");
+  if (u.split("/").some((x) => /^(\.|%2e){1,2}$/i.test(x))) return false;
+  return !LOHN_BREIT.test(u.slice(0, u.lastIndexOf("/") + 1));
+};
 export const istOhneAusnahme = (n) => {
-  const roh = String(n);
-  if (roh.split("/").some((s) => s === "." || s === "..")) return false;
-  if (LOHN_BREIT.test(roh.slice(0, roh.lastIndexOf("/") + 1))) return false;
+  const brut = n && typeof n === "object" && typeof n.href === "string" ? n.href : Buffer.isBuffer(n) ? n.toString() : String(n);
+  let dekodiert = brut; try { dekodiert = decodeURIComponent(brut); } catch { return false; }
+  if (!vorPruefungOk(brut) || !vorPruefungOk(dekodiert)) return false;
+  const roh = enPfad(n).split(path.sep).join("/");   // K-GARDE-ABS 1219 : une URL file:// est d'abord un chemin (sinon « file:/… » se résolvait sous cwd = refus à tort)
+  if (!vorPruefungOk(roh)) return false;
   const z = roh.replace(/\/{2,}/g, "/");
-  const abs = path.resolve(z);
-  const rel = path.relative(WURZEL, abs).split(path.sep).join("/");
-  return OHNE_AUSNAHMEN.includes(rel);
+  return OHNE_AUSNAHMEN.includes(relZurWurzel(z));   // relatif à WURZEL, puis égalité EXACTE (casse comprise) ; hors racine → « ../… » ≠ exception
 };
 /** Le chemin (absolu ou relatif) est-il de la paie ? Par le nom seul : ancienne règle OU « lohn » n'importe où (règle large). */
-export const istPaie = (p) => { const n = norm(p); return PAIE_REGEL.test(n) || lohnBreit(n); };
+export const istPaie = (p) => { const n = norm(p); const d = enPfad(p).split(path.sep).join("/"); return PAIE_REGEL.test(n) || lohnBreit(n) || PAIE_REGEL.test(d) || lohnBreit(d); };   // K-GARDE-ABS : + la forme décodée d'une URL file:// (« %6Cohn » = lohn) — un test DE PLUS, aucun retiré
+/** K-GARDE-ABS 1219 — refus STRICT (règle 13:08Z/13:18Z) pour les copies locales strictes de la wache : istPaie, OU « lohn » (toute casse)
+ *  n'importe où dans le chemin ENTIER tel que reçu (et décodé s'il est une URL file://), migrations comprises, SAUF les 2 chemins exacts de
+ *  OHNE_AUSNAHMEN comparés APRÈS passage en relatif à WURZEL (un absolu qui désigne exactement ce fichier sous la racine = le même chemin ;
+ *  hors racine, jamais). */
+export const istPaieStrikt = (p) => {
+  if (istPaie(p)) return true;
+  const roh = p && typeof p === "object" && typeof p.href === "string" ? p.href : Buffer.isBuffer(p) ? p.toString() : String(p);
+  if (!LOHN_BREIT.test(roh) && !LOHN_BREIT.test(enPfad(p))) return false;
+  return !istOhneAusnahme(p);
+};
 /** L'ancienne règle étroite seule (exemption « banc de paie » du setup ; jamais pour un refus de lecture). */
 export const istPaieEng = (p) => PAIE_REGEL_ENG.test(norm(p));
 
@@ -274,3 +301,48 @@ export function gardeFsStreng(fs, { migrationen = false } = {}) {   // migration
 /** Filtre vitest `test.onStackTrace` : un cadre de pile dont le fichier est de la paie (istPaieStreng) est RETIRÉ ; vitest n'en imprime
  *  donc ni la ligne ni le cadre de code (5 lignes du fichier). Rend false pour retirer. */
 export const paieStackFilter = (_err, frame) => !istPaieStreng(String((frame && frame.file) || "").replace(/^file:\/\//, ""));
+
+// ---------- PGlite REFUSÉ (ordre n°46 COORD2, lot K-GARDE-ABS / c3/garde-pglite-1219) ----------
+// Aucun banc PGlite : il applique les migrations « …lohn… ». Deux niveaux, en PLUS de tout le reste (rien n'est relâché) :
+//   (1) RÉSOLUTION : spécifieur « @electric-sql/pglite » ou « @electric-sql/pglite/… » (ou une résolution qui aboutit sous
+//       node_modules/@electric-sql/pglite) → PgliteRefus. Node : module.registerHooks (synchrone, import ET require, par fil :
+//       fil principal, workers et fils, qui chargent la wache) ; vite/vitest : resolveId du plugin paie-bouchon.
+//   (2) LECTURE / OUVERTURE d'un chemin qui contient « node_modules/@electric-sql/pglite » (wasm, data) → PgliteRefus.
+// Chaque refus : exception « garde : PGlite refusé (n°46) » + ligne de journal (spécifieur ou chemin, et pile ; jamais de contenu).
+export const PGLITE_SPEC = /^@electric-sql\/pglite(\/|$)/i;
+export const PGLITE_PFAD = /(^|\/)node_modules\/@electric-sql\/pglite(\/|$)/i;
+/** Le chemin (chaîne, Buffer, URL ou chaîne file://, %-encodé ou non) est-il sous node_modules/@electric-sql/pglite ? */
+export const istPglitePfad = (p) => {
+  if (typeof p === "number" || p == null) return false;
+  const formen = [norm(p), enPfad(p)];
+  for (const f of [...formen]) { try { formen.push(decodeURIComponent(f)); } catch { /* forme brute gardée */ } }
+  // durcissement K-REVUE-3 : chemin RELATIF résolu contre cwd (cwd sous node_modules/@electric-sql) ; LIEN symbolique résolu par
+  // realpathSync.native (résolution de NOM, jamais de contenu) quand le chemin existe. Échec de realpath : les formes brutes restent.
+  // Jamais de realpath sur un nom de paie (« lohn » n'importe où, ou istPaie) : ce nom est refusé ailleurs, sans toucher au disque.
+  const brut = enPfad(p);
+  try { formen.push(path.resolve(brut)); } catch { /* formes brutes */ }
+  if (!LOHN_BREIT.test(brut) && !LOHN_BREIT.test(norm(p)) && !istPaie(p)) { try { formen.push(fsRoh.realpathSync.native(brut)); } catch { /* absent ou illisible : formes brutes */ } }
+  return formen.some((f) => PGLITE_PFAD.test(String(f).split("\\").join("/")));
+};
+/** Le spécifieur d'import désigne-t-il PGlite (nom de paquet, ou chemin/URL sous node_modules/@electric-sql/pglite) ? */
+export const istPgliteSpez = (s) => PGLITE_SPEC.test(String(s)) || istPglitePfad(s);
+export class PgliteRefus extends Error {
+  constructor(was, art = "pglite") { const w = String(was && was.href ? was.href : was); super(`garde : PGlite refusé (n°46) (${w})`); this.code = "PGLITE"; refusJournal(art, w, this); }
+}
+const PGLITE_HOOKS = Symbol.for("paie-garde.pglite-hooks");
+/** Pose (une fois par fil) le hook de résolution Node qui refuse PGlite. Rend true si posé (ou déjà posé). */
+export function pgliteHooksSetzen() {
+  if (globalThis[PGLITE_HOOKS]) return true;
+  const m = process.getBuiltinModule("node:module");
+  if (typeof m.registerHooks !== "function") return false;
+  m.registerHooks({
+    resolve(spec, ctx, next) {
+      if (istPgliteSpez(spec)) throw new PgliteRefus(spec, "pglite-resolution");
+      const r = next(spec, ctx);
+      if (r && typeof r.url === "string" && istPglitePfad(r.url)) throw new PgliteRefus(r.url, "pglite-resolution");
+      return r;
+    },
+  });
+  globalThis[PGLITE_HOOKS] = true;
+  return true;
+}

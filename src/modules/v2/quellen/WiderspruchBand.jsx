@@ -4,7 +4,7 @@
 //  sources avec leur heure de lecture, puis la conclusion « ausgesetzt ». Jetons et unités de la V2 (rem, 1px), aucun menu déroulant.
 // ============================================================
 const CSS = `.v2e .v2w{display:flex;flex-direction:column;gap:.375rem;margin:.5rem 0 0;padding:.5rem .75rem;border:1px solid var(--st-warn,#B7791F);border-left-width:.25rem;border-radius:.5rem;background:var(--fl-warn,transparent)}
-.v2e .v2w p{margin:0;overflow-wrap:anywhere;font-size:.875rem;line-height:1.4}
+.v2e .v2w p{margin:0;overflow-wrap:anywhere;font-size:var(--fs-md);line-height:1.4}
 .v2e .v2w [data-v2w-schluss]{color:var(--tx-muted,inherit)}`;
 
 /** @param befunde { befunde: [{ text, schluss: { text } }], weitere } | null */

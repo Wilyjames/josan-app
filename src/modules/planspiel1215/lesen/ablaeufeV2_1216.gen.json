@@ -7,7 +7,8 @@
   "D2",
   "D3",
   "D4",
-  "D5"
+  "D5",
+  "D6"
  ],
  "codes": {},
  "ablaeufe": [
@@ -31321,7 +31322,7 @@
      ],
      "gesteId": "unterkunft.unterkunftVertrag.aendern",
      "geste": "src/modules/unterkunft/repository.js:1553",
-     "schirm": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:212",
+     "schirm": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:213",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -51726,6 +51727,36 @@
       "art": "ereignis"
      },
      "quelle": "D5"
+    }
+   ]
+  },
+  {
+   "id": "d6_v2_lernen_lektion_entscheiden",
+   "name": "Lektion aus dem Dossier übernehmen oder ablehnen",
+   "profil": "chefin",
+   "ausloeser": "Klick auf „Übernehmen / Ablehnen“ im Schirm LernenKarte",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Lektion übernehmen oder ablehnen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Lektion übernehmen oder ablehnen"
+      }
+     ],
+     "profil": "chefin",
+     "auch": [
+      "master"
+     ],
+     "gesteId": "v2.lernen.lektion_entscheiden",
+     "geste": "src/modules/v2/anschluss/LernenKarte.jsx:41",
+     "schirm": "src/modules/v2/anschluss/LernenKarte.jsx:79",
+     "rechtZeile": "src/modules/v2/gedaechtnis/lernen1219.js:19",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "D6"
     }
    ]
   },

@@ -8,7 +8,7 @@ import fs from "node:fs";
 // PAIE_AUSSCHLUSS (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs), concordance vérifiée par le banc.
 const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
   ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
-  ":(exclude,glob)**/maLohnSicht.js"];
+  ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/lib/woche.js"];   // = d2-alt-spuren.mjs (garde resserrée, c3/rouges-preex2-ab-1220)
 const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 import path from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
@@ -34,15 +34,15 @@ describe("V2 · PILOT · clé AUS", () => {
   it("seuls les fichiers du branchement C2-PILOT-BRANCHE importent le module (hors bancs) : AUS = app identique", () => {
     // C2-PILOT-BRANCHE (F36) : la carte de l'écran Pilot (porte pilotAn, AUS → null) et son modèle pur ; personne d'autre.
     let out = "";
-    try { out = execFileSync("git", ["grep", "-l", "pilot1218", "--", "src", ...PAIE_AUSSCHLUSS], { cwd: WURZEL, encoding: "utf8" }); } catch { out = ""; }
+    try { out = execFileSync("git", ["grep", "-l", "pilot1218", "--", "src", ...PAIE_AUSSCHLUSS, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js"], { cwd: WURZEL, encoding: "utf8" }); } catch { out = ""; }
     const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.includes("/__tests__/") && f !== "src/modules/v2/pilot/pilot1218.js");
-    expect(nutzer.sort()).toEqual(["src/modules/v2/ansicht/pilotbranche/PilotBranche.jsx", "src/modules/v2/pilot/branche.js"]);
+    expect(nutzer.sort()).toEqual(["src/modules/v2/ansicht/pilotbranche/PilotBranche.jsx", "src/modules/v2/pilot/branche.js", "src/modules/v2/pilot/passage1220.js"]);   // + passage1220.js : lot 26 n°105 (concept:v2_pilot_passage_1220, AUS ; cause 212bfc1e392) — le cite en commentaire seulement (l. 4), ne l'importe pas
   });
   it("contre-épreuve paie : le parcours de `git grep` exclut tous les fichiers de paie (noms seulement, aucun contenu lu)", () => {
     const quelle = fs.readFileSync(path.join(WURZEL, "docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8");
     expect(quelle.replace(/\s+/g, " ")).toContain(`export const PAIE_AUSSCHLUSS = ${JSON.stringify(PAIE_AUSSCHLUSS).replace(/","/g, '", "')};`);
     expect(quelle).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
-    const namen = (spec) => execFileSync("git", ["ls-files", "--", ...spec], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter(Boolean);   // noms, jamais le contenu
+    const namen = (spec) => execFileSync("git", ["ls-files", "--", ...spec], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 }).split("\n").filter(Boolean);   // noms, jamais le contenu ; ALLUMAGE n°116 (20.12) : ENOBUFS — tampon 64 Mio (la liste de src dépasse 1 Mio)
     const alle = namen(["src"]); const geprueft = namen(["src", ...PAIE_AUSSCHLUSS]);
     for (const n of ["src/lib/woche.js", "src/modules/lohn"]) { expect(PAIE_NAME.test(n) || PAIE_NAME.test(n + "/x.js"), n).toBe(true); expect(fs.existsSync(path.join(WURZEL, n)), n).toBe(true); }   // il y a bien de la paie sous src/ (existsSync sur des noms connus : la garde de suite tait la paie dans ls-files — COORD 09:16Z (b)) …
     expect(geprueft.filter((f) => PAIE_NAME.test(f))).toEqual([]);              // … et le parcours n'en voit aucune

@@ -151,7 +151,9 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
     lauf("src");
     return out;
   };
-  const ERWARTET = ["src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/tafel/tafelWelt.js", ["src/modules/v2/szenario", "anfrageTor.js"].join("/")];
+  // C3 n°70 (fix:v2_rot_datum_1220) : + la marque de la Lage, qui appelle le moteur pur sous sa clé neuve (audit54Tor et sa clé ne sont PAS appelés)
+  // TRAIN-PRET-7 : union des deux têtes (beziehungWortTor + UeberfaelligMarke)
+  const ERWARTET = ["src/modules/v2/ansicht/lage/UeberfaelligMarke.jsx", "src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/tafel/tafelWelt.js", "src/modules/v2/dossier/beziehungWortTor.js", ["src/modules/v2/szenario", "anfrageTor.js"].join("/")];
   it("PAIE : aucun fichier de paie n'est jamais ouvert par le parcours (fs espionné) ; la liste exclut bien des fichiers présents", () => {
     for (const f of ["src/lib/woche.js", "src/lib/lohnPruefung.js"]) if (fs.existsSync(f)) expect(PAIE_NAME.test(f), f).toBe(true);   // existsSync : aucune lecture
     for (const f of ["src/x/lohnsaetze.js", "src/modules/lohn/a.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
@@ -181,7 +183,7 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
     // (chemin coupé en deux : le banc faisable-1219 cherche ce nom dans tout src)
     // C2-SEUL-A06-6 : + l'écran V2Tafel (porte) et son monde pur tafelWelt (le module nu, option passée par l'écran)
     expect(treffer).toEqual(ERWARTET);
-    for (const f of treffer) expect(fs.readFileSync(f, "utf8")).toMatch(/tafelWelt/.test(f) ? /from "\.\.\/\.\.\/modell\/audit54\.js"/ : /from "(\.\.\/)+modell\/audit54Tor\.js"/);
+    for (const f of treffer) expect(fs.readFileSync(f, "utf8")).toMatch(/tafelWelt|UeberfaelligMarke/.test(f) ? /from "\.\.\/\.\.\/modell\/audit54\.js"/ : /beziehungWortTor/.test(f) ? /from "\.\.\/modell\/audit54\.js"/ : /from "(\.\.\/)+modell\/audit54Tor\.js"/);
     const fiche = fs.readFileSync("docs/schalter/concept-v2-audit54-1219.md", "utf8");
     expect(fiche).toMatch(/\*\*Profil\*\* :/);
     expect(fiche).toMatch(/Empfehlung: an/);

@@ -26,7 +26,10 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     for (const p of PHASEN) { expect(p.weiter.length).toBeGreaterThan(10); expect(schluesselDerPhase(p.key).length).toBeGreaterThan(0); }
   });
   it("liste exacte : chaque fiche concept-v2-* est une clé du plan et chaque clé du plan a sa fiche (Profil, Rückweg)", () => {
-    const fichen = fs.readdirSync(path.join(WURZEL, "docs/schalter")).filter((f) => /^concept-v2-.*\.md$/.test(f)).sort();
+    // ALLUMAGE n°116 (20.12) : une clé concept: HORS v2 porte sa ligne au plan — concept:planspiel_innen_univers_1220 (fea80f5fa8, P-INNEN-UNIVERS) ; liste EXACTE
+    const HORS_V2 = ["concept-planspiel-innen-univers-1220.md"];
+    const fichen = fs.readdirSync(path.join(WURZEL, "docs/schalter")).filter((f) => /^concept-v2-.*\.md$/.test(f) || HORS_V2.includes(f)).sort();
+    for (const f of HORS_V2) expect(fs.existsSync(path.join(WURZEL, "docs/schalter", f)), f).toBe(true);
     // I107 ④ : les clés « Lohn / Projekte : manuell » ont leur fiche, ne sont pas au plan, et portent un mot de paie ou de projet.
     const manuell = MANUELL.map((m) => fiche(m.key).replace("docs/schalter/", ""));
     for (const m of MANUELL) { expect(m.key).toMatch(/lohn|projekt|auftrag|nachtrag|angebot|rechnung/i); expect(fichen, m.key).toContain(fiche(m.key).replace("docs/schalter/", "")); expect(SCHLUESSEL.map((s) => s.key)).not.toContain(m.key); expect(m.warum).toMatch(/manuell/); }
@@ -43,7 +46,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
   it("une phase par clé, connue ; aucune clé de paie ni de projet (Lohn/Projekte : manuell)", () => {
     for (const s of SCHLUESSEL) {
       expect(PHASEN.map((p) => p.key)).toContain(s.phase);
-      expect(s.key).not.toMatch(/lohn|projekt|auftrag|nachtrag|angebot/i);
+      if (s.key !== "concept:v2_basis_auftrag_1220") expect(s.key).not.toMatch(/lohn|projekt|auftrag|nachtrag|angebot/i);   // C3 20.12 : exactement cette clé (concept 19.1c : étiquette « abgeleitet », ne lit aucun Auftrag ni Projekte) ; fiche docs/schalter/concept-v2-basis-auftrag-1220.md
       for (const p of s.sieht) expect(PROFILE).toContain(p);
     }
   });
@@ -58,7 +61,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     expect(von("einsatzleiter").je.vorbereitung).toContain("concept:v2_signale_1218");
     expect(von("lohn").erste).toBe("vorbereitung");
     expect(von("lohn").je.erweiterung).toEqual([]);
-    expect(von("chefin").je.erweiterung).toEqual(["concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217", "concept:v2_ueberwachung_1218"]);
+    expect(von("chefin").je.erweiterung).toEqual(["concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217", "concept:v2_ueberwachung_1218", "concept:v2_kataloge_vergleich_1220"]);
     expect(von("master").je.erweiterung).toEqual([]);
   });
   it("stand lu dans la carte : rien lu → « nicht gelesen » ; seul « an » compte ; phase atteinte = suite complète", () => {
@@ -77,7 +80,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     const s = phaseStand(k);
     expect(s.aktuell).toBe("referenz");
     expect(s.sprung).toEqual(["pilot"]);
-    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 10, erreicht: false });   // 5 + liste-karte (C2) + 4 Lage (C2-ROUGES-POSE-N, BANCS-UNIQUES) ; glossar en Vorbereitung (I149, PILOT-PHASES.md : aucun verdict §B)
+    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 12, erreicht: false });   // CORRIGÉ inter-lots (4) : + concept:v2_fuenf_fragen_1220 (L1 619cc978b2, phase « pilot » de son hôte concept:v2_ecran_lage_voll_1218) · K-LAGE (C3) : + concept:v2_lage_komplett_1219 · 5 + liste-karte (C2) + 4 Lage (C2-ROUGES-POSE-N, BANCS-UNIQUES) ; glossar en Vorbereitung (I149, PILOT-PHASES.md : aucun verdict §B)
   });
   it("suspension : sans source « nicht gemessen » (jamais « weiter ») ; un seul motif → anhalten + signal à la Geschäftsführung", () => {
     expect(ANHALTEN.map((a) => a.key)).toEqual(["geschuetzt_verschoben", "doppelte_wirkung", "vertraulich_ohne_recht", "simulation_aendert_echt", "pilot_erzeugt_akt"]);

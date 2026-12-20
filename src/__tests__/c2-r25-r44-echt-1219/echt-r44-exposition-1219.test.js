@@ -21,6 +21,8 @@ import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
 const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
   ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
   ":(exclude,glob)**/maLohnSicht.js"];
+// C3 K-ROUGES-ESSAI-B (19.12, règle PAIE COORD2 11:42Z) : + pathspecs insensibles à la casse (LohnAusgleichHinweis.jsx…) — plus strict.
+const PAIE_ICASE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];
 import { expositionEchtLesen, expositionAusLauf, V2_EXPOSITION_ECHT, NICHT_GELESEN_TEXT } from "../../modules/v2/ansicht/exposition/expositionEcht.js";
 
 const ECHT = "concept:v2_echte_daten_1217";
@@ -54,7 +56,11 @@ describe("R44 · exposition réelle — AUS = octet", () => {
     }
   });
   it("aucun fichier de l'app n'importe le lecteur (seul son banc le lit) : l'App est identique à l'octet", () => {
-    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "expositionEcht", "--", "src", ":!*__tests__*", ...PAIE_AUSSCHLUSS], { encoding: "utf8" }).trim().split("\n").sort();
+    // C3 K-ROUGES-ESSAI-B : un IMPORTEUR = une vraie clause d'import du module (static, dynamique, re-export, require) OU l'usage d'un de
+    // ses noms exportés ; la simple chaîne « expositionEcht.js » (LAUF_LESER de anschluss/sicht.js:199, liste de noms) n'en est pas un.
+    expect(PAIE_ICASE.length).toBe(5);
+    const MUSTER = String.raw`(from|import\s*\(|require\s*\()\s*['"][^'"]*expositionEcht(\.js)?['"]|\b(expositionEchtLesen|expositionEchtAn|expositionAusLauf)\b`;
+    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", MUSTER, "--", "src", ":!*__tests__*", ...PAIE_AUSSCHLUSS, ...PAIE_ICASE, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js"], { encoding: "utf8" }).trim().split("\n").sort();   // K-TOUT-4a (20.12) : exclusions littérales de la règle de paie (comme 345cbadc5d)
     expect(importeure).toEqual(["src/modules/v2/ansicht/exposition/expositionEcht.js"]);
   });
 });

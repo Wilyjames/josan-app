@@ -21,7 +21,11 @@ import { zustand09, mandat09 } from "./_kapitel09.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const istPaie = (rel) => PAIE_NAME.test(rel) || /lohn/i.test(rel);
-const lies = (rel) => { if (istPaie(rel)) throw new Error(`paie : ${rel}`); return fs.readFileSync(path.join(WURZEL, rel), "utf8"); };
+//  RÈGLE COORD3 13:18Z (K-REVUE-2, refus léger sur K-INFO-WERT-ECHT) : 2 faux positifs « …lOhn… », liste FERMÉE par égalité EXACTE du
+//  chemin relatif (rien d'autre). Sans elle, un import de infoWert.js dans l'un des deux échapperait au parcours de ⑤.
+const AUSNAHMEN_1318 = Object.freeze(new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]));
+const ueberspringen = (rel) => istPaie(rel) && !AUSNAHMEN_1318.has(rel);
+const lies = (rel) => { if (ueberspringen(rel)) throw new Error(`paie : ${rel}`); return fs.readFileSync(path.join(WURZEL, rel), "utf8"); };
 const zeilen = (r) => r.fragen.map((f) => [f.wirkung, f.frage]);
 const IDS = /\b(R-[ABC]|S[12]|E-[AB]|V-[ABRL]|Bett-C[12])\b/;
 
@@ -97,18 +101,29 @@ describe("⑤ clé, app inchangée, code, fiche", () => {
     expect(infoWertAn((k) => k === INFO_WERT_SCHALTER)).toBe(true);
     for (const k of [undefined, null, "an", () => false, () => "an", () => { throw new Error("x"); }]) expect(infoWertAn(k)).toBe(false);
   });
-  it("aucun fichier de src (hors bancs) n'importe infoWert.js : clé AUS = app identique", () => {
+  //  K-INFO-WERT-ECHT (c3, 19.12, déclaré) : UN importeur, en liste FERMÉE — l'écran szenarien-echt, derrière sa propre clé AUS
+  //  concept:v2_info_wert_echt_1219 (AUS = octet prouvé par src/__tests__/c3-info-wert-echt-1219, ②). Tout autre importeur reste rouge.
+  it("aucun fichier de src (hors bancs) n'importe infoWert.js, sauf l'écran szenarien-echt derrière sa clé AUS : clé AUS = app identique", () => {
     const treffer = [];
     const lauf = (dir) => {
       for (const e of fs.readdirSync(path.join(WURZEL, dir), { withFileTypes: true })) {
         const rel = `${dir}/${e.name}`;
-        if (istPaie(rel)) continue;   // paie : écartée par le chemin entier AVANT lecture
+        if (ueberspringen(rel)) continue;   // paie : écartée par le chemin entier AVANT lecture (sauf les 2 exceptions exactes 13:18Z)
         if (e.isDirectory()) { if (e.name !== "__tests__") lauf(rel); }
         else if (/\.(js|jsx|mjs)$/.test(e.name) && rel !== "src/modules/v2/ziel/infoWert.js" && /infoWert(\.js)?["']/.test(lies(rel))) treffer.push(rel);
       }
     };
     lauf("src");
-    expect(treffer).toEqual([]);
+    expect(treffer).toEqual(["src/modules/v2/ansicht/szenarienEcht/infoWertEcht.js"]);
+  });
+  it("contre-épreuve du parcours : les 2 exceptions 13:18Z sont LUES (égalité exacte), tout autre chemin « lohn » est écarté", () => {
+    const exakt = ["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"];   // écrits en dur : la liste n'est pas sa propre preuve
+    expect([...AUSNAHMEN_1318].sort()).toEqual([...exakt].sort());
+    for (const rel of exakt) { expect(ueberspringen(rel), rel).toBe(false); expect(typeof lies(rel), rel).toBe("string"); }
+    for (const rel of ["src/modules/ln/xdigitalOhneDokument.js", "src/a/bLohnC.js", "SRC/modules/ln/digitalOhneDokument.js", "x/src/modules/ln/digitalOhneDokument.js", "src/modules/ln/digitalOhneDokument.jsx"]) {
+      expect(ueberspringen(rel), rel).toBe(true);
+      expect(() => lies(rel), rel).toThrow(/paie/);
+    }
   });
   it("pur : imports du lot ziel seulement ; aucune écriture, aucune paie, aucun lookbehind, aucun px", () => {
     const s = lies("src/modules/v2/ziel/infoWert.js");
@@ -119,5 +134,16 @@ describe("⑤ clé, app inchangée, code, fiche", () => {
     const t = lies("docs/schalter/concept-v2-info-wert-1219.md");
     expect(t.split("\n")[0]).toMatch(/^# `concept:v2_info_wert_1219` — /);
     for (const m of ["**Profil**", "**Rückweg**", "Empfehlung: an", "Lohn/Projekte : manuell, auf Wunsch des Chefs", "Standardwerte"]) expect(t, m).toContain(m);
+  });
+});
+
+describe("⑥ porte ziel-haus-1219 : la recherche est reçue (option `suche`), défaut zielSuche = octet identique", () => {
+  it("sans option : même sortie qu'avec zielSuche passé à la main ; avec un espion : il est appelé (1 + une fois par dépendance)", () => {
+    const a = infoWert(mandat09(), zustand09());
+    expect(JSON.stringify(infoWert(mandat09(), zustand09(), { suche: zielSuche }))).toBe(JSON.stringify(a));
+    let n = 0;
+    const b = infoWert(mandat09(), zustand09(), { suche: (...x) => { n += 1; return zielSuche(...x); } });
+    expect(JSON.stringify(b)).toBe(JSON.stringify(a));
+    expect(n).toBeGreaterThan(1);
   });
 });

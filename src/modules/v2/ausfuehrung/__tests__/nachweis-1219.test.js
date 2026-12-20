@@ -123,11 +123,21 @@ describe("concept 14.7 · clé concept:v2_niveau4_1219 AUS : même sortie qu'ava
     expect(Object.keys(AUSF).sort()).toEqual(["ALTERNATIVE", "AUTOPILOT_DOMAENEN", "AUTOPILOT_REGEL", "AUTOPILOT_SCHALTER", "EINSPRUCH_MINUTEN", "MAX_GESTEN_PRO_LAUF", "NIVEAUX", "NIVEAU_TEXT", "SCHALTER", "V2_SCHALTER", "VERNETZUNG_AUSFUEHRER", "VERNETZUNG_DOMAENEN", "VERNETZUNG_MEISTER", "WEITERE_GESTEN", "WESENTLICH", "abhaengige", "aktionUndErgebnis", "alternativePlanen", "ausfuehren", "autopilotDomaeneSchalter", "autopilotLage", "fgStand", "gesteBeschreiben", "menschAntwort", "tauschStand", "teilStand", "torPruefen", "verfolgung", "vernetzungSchluessel", "verzichten", "vorAnwendung", "wasRueckgaengig"]);
     const SRC = resolve(__dirname, "../../../..");
     const alle = (d, o = []) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alle(p, o); } else if (/\.(js|jsx)$/.test(n)) o.push(p); } return o; };
-    expect(alle(SRC).filter((f) => /ausfuehrung\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8")) || (f.includes("/v2/ausfuehrung/") && /["']\.\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8"))))).toEqual([]);
+    expect(alle(SRC).filter((f) => /ausfuehrung\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8")) || (f.includes("/v2/ausfuehrung/") && /["']\.\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8")))).map((f) => f.slice(resolve(SRC, "..").length + 1).split("\\").join("/")).sort()).toEqual([
+      "src/modules/v2/ansicht/ausfuehrung/nachweisAnzeige.js",   // 54f6551b5a4 (train 6) : concept:v2_geste_nachweis_1220 AUS, concept 14.7 — LISTE EXACTE
+    ]);
   });
   it("pur : aucun import ; ne contient aucun appel réseau ni écriture", () => {
     const t = readFileSync(resolve(__dirname, "../nachweis.js"), "utf8");
-    expect(t).not.toMatch(/^\s*import\s/m);
+    // K-ROUGES-ESSAI-A (c3, 19.12) : I163e (4833e8cb99, fix:datum_anzeige_1219) a ajouté UN import, le lecteur de clés
+    // src/lib/schalterKarte.js. « Pur » reste prouvé : ce seul import est permis, nommé, et schalterKarte.js n'importe RIEN
+    // et ne touche ni réseau ni stockage (pureté transitive) ; tout autre import rougit.
+    const imports = t.split("\n").filter((z) => /^\s*import\s/.test(z));
+    expect(imports.map((z) => (z.match(/from\s+["']([^"']+)["']/) || [])[1])).toEqual(["../../../lib/schalterKarte.js"]);
+    expect(imports[0]).toMatch(/^import \{ schalterAn \} from "\.\.\/\.\.\/\.\.\/lib\/schalterKarte\.js";/);
+    const karte = readFileSync(resolve(__dirname, "../../../../lib/schalterKarte.js"), "utf8");
+    expect(karte).not.toMatch(/^\s*import\s|\bimport\(|\brequire\(/m);
+    expect(karte.replace(/\/\/.*$/gm, "")).not.toMatch(/fetch\(|supabase|\.rpc\(|localStorage|sessionStorage/);
     expect(t).not.toMatch(/fetch\(|supabase|\.rpc\(|localStorage/);
   });
 });

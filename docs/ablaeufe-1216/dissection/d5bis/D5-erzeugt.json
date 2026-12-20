@@ -750,7 +750,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:178",
-    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:97",
+    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:99",
     "src/modules/zwillingRegler/leitstand/laden.js:56",
     "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:119",
     "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:62"
@@ -1826,8 +1826,8 @@
    "notiz": "src/modules/autopilotPlanung/tauschAuto.js:21 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
    "aktiv": false,
    "wo": [
-    "src/modules/autopilotPlanung/tauschAuto.js:39",
-    "src/modules/autopilotPlanung/tauschAuto.js:49"
+    "src/modules/autopilotPlanung/tauschAuto.js:40",
+    "src/modules/autopilotPlanung/tauschAuto.js:50"
    ]
   },
   {
@@ -4421,12 +4421,12 @@
    "titel": "Planspiel : moteur d'exercice local (planspiel.gen.js MOTOR, localStorage)",
    "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja)",
    "wo": [
-    "src/modules/planspiel1215/host/planspiel.gen.js:4003",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15163",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15241",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16384",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16389",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16857"
+    "src/modules/planspiel1215/host/planspiel.gen.js:4013",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15191",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15269",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16511",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16516",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16984"
    ]
   },
   {

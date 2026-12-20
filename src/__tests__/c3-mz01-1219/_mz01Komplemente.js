@@ -10,6 +10,12 @@ export const MZ_KOMPLEMENTE = Object.freeze([
   [" import { mitKopf } from \"../mzRechte/rechteUngelesen.js\";   // c3 mz01 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : l'en-tête quand la lecture est incomplète (§10.2)", ""],
   ["return mitKopf({", "return {"],
   ["  });", "  };"],   // la fin du même objet (voir MZ_BLOCK : ce « }); » est celui du return mitKopf, une seule fois)
+  // compléments du lot K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219, AUS : à l'octet) dans le même fichier ; origine prouvée par git log -S
+  // (commits K-OHNE-ID-NULL : import + ligne n0, puis import étendu à kennungText + les 2 lignes `kurz`). Chacun trouvé exactement 1 fois.
+  ["import { ohneIdNullAn, eigeneOhneProfil, kennungText } from \"../ohneIdNull.js\"; import { v2Audit104An } from \"../../audit104/schalter.js\"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ ", ""],
+  ["verdiktId: v.id, kurz: kennungText(v.kurz), zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || \"\", team:", "verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || \"\", team:"],
+  ["verdiktId: v.id, kurz: kennungText(v.kurz), zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || \"\", was:", "verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || \"\", was:"],
+  ["eigeneOhneProfil(nullStatt0({ gelesen, meine, geteilt: imBlick.length }, () => v2Audit104An() || ohneIdNullAn()), { meine, aufgaben: alleAufgaben.length })", "nullStatt0({ gelesen, meine, geteilt: imBlick.length })"],
 ].map((p) => Object.freeze(p)));
 // le bloc entier, une seule fois : « return mitKopf({ … }); » à la fin de mzModell
 export const MZ_BLOCK = /\n  return mitKopf\(\{\n[\s\S]*?\n  \}\);\n\}/g;
@@ -18,4 +24,10 @@ export const HZ_KOMPLEMENTE = Object.freeze([
   [" import { useMitRechten } from \"../ansicht/mzRechte/useRechte.js\";   // I161g (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : droits non lus → « nicht gelesen », jamais « keine … offen » ·", "   //"],
   ["useMitRechten(useVerdikte(kopieVerdikte, suite ? { heute, runde, voll: true, heuteWoche: warumAn() } : { heute, runde, voll: true }))",
     "useVerdikte(kopieVerdikte, suite ? { heute, runde, voll: true, heuteWoche: warumAn() } : { heute, runde, voll: true })"],
+  // compléments du lot fix:v2_mz_pflicht_alarm_1220 (compte 3, 20.12.2026, AUS : `mitPflichtAlarm` rend l'objet reçu) : import,
+  // les 2 calculs du schirm (bloc d'hier, bloc SUITE) et la ligne « Pflicht-Alarme » du bloc SUITE. Chacun trouvé exactement 1 fois.
+  ["import { mitPflichtAlarm } from \"./pflichtAlarm.js\";   /* fix:v2_mz_pflicht_alarm_1220 (AUS : même objet) */ ", ""],
+  ["mitPflichtAlarm(ersterSchirm({ mz, daten, heute, gemeinsam }), daten, heute)", "ersterSchirm({ mz, daten, heute, gemeinsam })"],
+  ["mitPflichtAlarm(ersterSchirm({ mz: mitFristTag(mz), daten, heute, gemeinsam: null }), daten, heute)", "ersterSchirm({ mz: mitFristTag(mz), daten, heute, gemeinsam: null })"],
+  ["{s.pflichtText ? <p className=\"v2hz-leise\" data-v2hz=\"pflicht\">{tt(s.pflichtText)}</p> : null}", ""],
 ].map((p) => Object.freeze(p)));

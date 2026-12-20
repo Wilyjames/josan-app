@@ -4,7 +4,7 @@
 // Sections : « Meine Abläufe », « Beteiligt », « Laufend · Kommend · Erledigt », Austausch, Schirme, Schwerpunkt.
 // Paie : objekte.lohn n'est JAMAIS affiché ; un Ablauf ou un pas de paie n'est pas nommé (seulement « bleibt in der
 // Lohnbuchhaltung », avec leur nombre). Lecture seule. Clé planspiel:innen_ansicht_1218 (AUS), lue par l'hôte.
-import InnenAnsicht, { label, umlautText, schrittText, WERT_TEXT } from "./InnenAnsicht.jsx";
+import InnenAnsicht, { form1220, label, umlautText, schrittText, WERT_TEXT } from "./InnenAnsicht.jsx";
 import { pfadOder, SPEZIAL_CSS, tagKurz, liste, gelesen, NICHT_GELESEN } from "./_spezial.js";
 
 const ZEIGEN = 24;   // au-delà, le reste est replié (même seuil que OFFEN_MAX de la vue générique)
@@ -91,7 +91,7 @@ export function ProfilTeile({ innen }) {
             <table className="p3a-gitter">
               <thead><tr><th scope="col">Mit</th><th scope="col">{label(WERT_TEXT, "gibt")}</th><th scope="col">{label(WERT_TEXT, "bekommt")}</th><th scope="col">{label(WERT_TEXT, "meldet")}</th></tr></thead>
               <tbody>{liste(O.austausch).map((x, i) => (
-                <tr key={x.mit || i}><th scope="row">{t(x.name || x.mit)}</th><td>{x.gibt ?? NICHT_GELESEN}</td><td>{x.bekommt ?? NICHT_GELESEN}</td><td>{x.meldet ?? NICHT_GELESEN}</td></tr>
+                <tr key={x.mit || i}><th scope="row">{t(form1220(x.name || x.mit))}</th><td>{x.gibt ?? NICHT_GELESEN}</td><td>{x.bekommt ?? NICHT_GELESEN}</td><td>{x.meldet ?? NICHT_GELESEN}</td></tr>
               ))}</tbody>
             </table>
           </div>

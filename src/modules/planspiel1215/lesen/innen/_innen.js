@@ -27,6 +27,21 @@ export const NICHT_GELESEN = "nicht gelesen";
  *  rend ce qu'il lit, sinon « nicht gelesen ». Lue dans quellen.karte (readFromKarte, passée par l'hôte à chaque lecteur). */
 export const GESTEN_NULL_SCHALTER = "fix:planspiel_gesten_null_1219";
 export const gestenNullAn = (q) => !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[GESTEN_NULL_SCHALTER] === "an");
+// HOTFIX 20.12. (ordre n°68/71, relecture K-REVUE-7) : l'intérieur Ablauf montrait « Bildschirm : src/…jsx:231 » (chemin de code du
+// catalogue). Clé fix:planspiel_ablauf_ohne_pfad_1220 : AN = ni chemin, ni nom de fichier, ni numéro de ligne à l'écran ; la ligne
+// « Bildschirm » disparaît (aucun nom allemand d'écran n'existe dans le code : rien n'est inventé). Absente / illisible / ≠ "an" = AUS = d'avant.
+export const ABLAUF_OHNE_PFAD_SCHALTER = "fix:planspiel_ablauf_ohne_pfad_1220";
+export const ablaufOhnePfadAn = (q) => !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[ABLAUF_OHNE_PFAD_SCHALTER] === "an");
+/** Un texte qui porte un chemin de code, un nom de fichier ou « fichier:ligne » (une heure comme « 16:00 » n'en est pas un). */
+export const PFAD_IM_TEXT = /src\/|\.m?jsx?\b|[A-Za-z_)]:\d+/;
+/** Le titre d'un Ablauf (`x.name`, `x.schritte[].titel`) : clé fix:planspiel_ablauf_ohne_pfad_1220 AN (`ohnePfad`), un titre qui porte un nom
+ *  de fichier prend le titre de son premier pas sans chemin (texte du catalogue), sinon « Ablauf » ; sinon le titre tel quel. */
+export const ablaufTitelVon = (x, ohnePfad) => {
+  const n = txt(x && x.name);
+  if (!ohnePfad || !PFAD_IM_TEXT.test(n)) return n;
+  const s = liste(x.schritte).map((y) => txt(y && y.titel)).find((t) => t && !PFAD_IM_TEXT.test(t));
+  return s || "Ablauf";
+};
 /** La Leitung (chefin, master). */
 export const LEITUNG = Object.freeze(["chefin", "master"]);
 export { BUERO };

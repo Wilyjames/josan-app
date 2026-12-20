@@ -118,11 +118,13 @@ describe("pureté, paie, clé AUS", () => {
       expect(v2BildschirmeAn()).toBe(an);
     }
   });
-  it("AUS = l'app identique à l'octet : aucun fichier de src n'importe bildschirme/ (hors ce banc)", () => {
+  it("AUS = l'app identique à l'octet : aucun fichier de src n'importe bildschirme/ (hors ce banc et la liste APPELANTS)", () => {
     const alle = [];
     const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n)) alle.push(p); } };
     lauf(SRC);
-    const importeure = alle.filter((p) => p !== fileURLToPath(import.meta.url) && !p.startsWith(MOD + "/bildschirme.js") && !p.startsWith(join(MOD, "schalter.js"))
+    // 20.12 (C3, lot concept:v2_ablaeufe_dossier_1220) : UN appelant sous sa PROPRE clé AUS (ablaeufeNeu/dossier.js, ablaeufeNachDossier) ; sa clé éteinte, il n'est jamais atteint (banc ablaeufe-dossier-1220)
+    const APPELANTS = [join(SRC, "modules/zwillingRegler/ablaeufeNeu/dossier.js"), join(SRC, "modules/zwillingRegler/q2rest/prognoseBasen.js"), join(SRC, "modules/zwillingRegler/q2rest/__tests__/prognose-basen-1220.test.jsx"), join(SRC, "modules/v2/ansicht/selbst/katalogVergleich.js")];   // 20.12 (C3, lot concept:v2_kataloge_vergleich_1220) : katalogeVergleichen sous sa PROPRE clé AUS (selbst/katalogVergleich.js ; banc kataloge-vergleich-1220)   // + concept:v2_prognose_ist_1220 (prognoseBasen.js et son banc)
+    const importeure = alle.filter((p) => p !== fileURLToPath(import.meta.url) && !APPELANTS.includes(p) && !p.startsWith(MOD + "/bildschirme.js") && !p.startsWith(join(MOD, "schalter.js"))
       && /from\s+["'][^"']*\/bildschirme\/(bildschirme|schalter)(\.js)?["']/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p));
     expect(importeure).toEqual([]);
   });

@@ -12,7 +12,7 @@ import { reinheit } from "../../kern/__tests__/reinheit.js";
 
 const lot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const quellen = readdirSync(lot).filter((f) => f.endsWith(".js")).map((f) => join(lot, f));
-const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*"];   // I173 : tout en icase (+ *lohn* partout)
+const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];   // I173 : tout en icase (+ *lohn* partout)
 const OHNE_TESTS = [":(exclude,glob)**/__tests__/**", ":(exclude,glob)**/*.test.js", ":(exclude,glob)**/*.test.jsx"];
 const PAIE = /(^|\/)lohn[^/]*$|lohnsaetze|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView|woche\.js$|vertretungQuelle|lohnPruefung/i;
 
@@ -31,11 +31,12 @@ describe("concept 11 · C2-EQUIPES · Schlüssel AUS und Reinheit", () => {
       catch (e) { if (e.status === 1) return []; throw e; } };
     const treffer = [...probe("v2/arbeit", "src"), ...probe("[./]arbeit/(index|profile15|schalter)", "src/modules/v2")]
       .filter((f) => !f.startsWith("src/modules/v2/arbeit/"));
-    expect(treffer).toEqual([]);
+    // c3 V2-PROFILE15 (20.12) : UN seul importeur, nommé : l'écran « Organisation » (clé concept:v2_profile15_ecran_1220, AUS = à l'octet, banc profile15-ecran-1220).
+    expect(treffer).toEqual(["src/modules/v2/ansicht/zwilling/OrganisationEcht.jsx"]);
   });
   it("PAIE : le pathspec de git grep exclut tout fichier de paie (git ls-files, mêmes pathspecs : des NOMS seulement, rien n'est lu)", () => {
     const root = join(lot, "../../../..");
-    const ls = (...spec) => execFileSync("git", ["ls-files", "--", ...spec], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+    const ls = (...spec) => execFileSync("git", ["ls-files", "--", ...spec], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 })   /* K-TOUT-1b (20.12) : ENOBUFS — la liste de src dépasse le tampon par défaut (1 Mio) */.split("\n").filter(Boolean);
     const alle = ls("src"), gesucht = ls("src", ...OHNE_PAIE, ...OHNE_TESTS);
     const istPaie = (f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f);
     expect(gesucht.length).toBeGreaterThan(100);

@@ -140,3 +140,42 @@ export const FAKEZAHLEN_SCHALTER = "fix:planspiel_keine_fakezahlen_1219";
 export function ohneFakezahlenAn(an = schalterAn) {
   try { return an(FAKEZAHLEN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  HOTFIX 20.12. · fix:planspiel_max_ohne_projekte_1220 (ordre n°68, ORDRE DU CHEF) — les gestes « … auf Maximum » du Steuerpult
+//  (« Alles auf Maximum », « <Bereich>: auf Maximum », « Alle Ketten auf Maximum ») montent aussi les Abläufe du Bereich Projekte :
+//  or Projekte reste manuel, comme la paie. Clé AN : ces gestes excluent Projekte (aperçu ET pose : « außer Lohn und Projekte »).
+//  Un Ablauf de Projekte se règle toujours un par un, Geschäftsführung seule, avec la Probe. Clé absente, illisible ou ≠ "an" = AUS :
+//  les gestes d'avant, à l'octet. Fiche : docs/schalter/fix-planspiel-max-ohne-projekte-1220.md.
+// ============================================================
+export const MAX_OHNE_PROJEKTE_SCHALTER = "fix:planspiel_max_ohne_projekte_1220";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function maxOhneProjekteAn(an = schalterAn) {
+  try { return an(MAX_OHNE_PROJEKTE_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  PS-C3 1220 · fix:planspiel_innen_kommunikation_lesen_1220 — l'intérieur « Kommunikation » reçoit la LECTURE des Nachrichten et
+//  des Fäden (host/kommunikationQuelle.js) : EN-TÊTES SEULEMENT (art, Datum, dringend, Aufgabe offen/erledigt, Zahl), jamais le
+//  corps ; seulement les fils de la personne connectée. N'agit que si planspiel:innen_quellen_1218 est AN. Clé absente, illisible ou
+//  ≠ "an" = AUS : innenQuellenJe rend l'objet reçu tel quel, l'intérieur d'avant, à l'octet. Aucune écriture.
+//  Fiche : docs/schalter/fix-planspiel-innen-kommunikation-lesen-1220.md.
+// ============================================================
+export const KOMMUNIKATION_LESEN_SCHALTER = "fix:planspiel_innen_kommunikation_lesen_1220";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function kommunikationLesenAn(an = schalterAn) {
+  try { return an(KOMMUNIKATION_LESEN_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  HOTFIX 20.12. · fix:planspiel_ketten_einzeln_1220 (ordres n°68 et n°72, ORDRE DU CHEF) — suite de fix:planspiel_max_ohne_projekte_1220.
+//  « Motor einstellen » : une ligne de Kette qui compte un Ablauf du Bereich bleibt sans bouton de Stufe (le serveur règle la Kette
+//  entière, membres compris) ; le Bereich se lit dans le fichier généré du Steuerpult, un membre inconnu compte comme fermé ;
+//  les textes de « … auf Maximum » disent la vérité. N'agit que si fix:planspiel_max_ohne_projekte_1220 est AUSSI « an ».
+//  Clé absente, illisible ou ≠ "an" = AUS : le Steuerpult du hotfix, à l'octet. Fiche : docs/schalter/fix-planspiel-ketten-einzeln-1220.md.
+// ============================================================
+export const KETTEN_EINZELN_SCHALTER = "fix:planspiel_ketten_einzeln_1220";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function kettenEinzelnAn(an = schalterAn) {
+  try { return an(KETTEN_EINZELN_SCHALTER) === true; } catch { return false; }
+}

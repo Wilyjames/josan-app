@@ -3,6 +3,7 @@
 //  la MÊME population, et le registre des différences. ① cas chiffrés (pur) ; ② semaine réelle inventée (_echtWelt.js) avec
 //  la vraie réponse V1 (wochePruefen) ; ③ clé AUS = octet, pureté.
 // ============================================================
+import "../../../../__tests__/_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
 // I163j (C2-WACHE-TRANSITIF, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
 // de paie atteints (rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.
@@ -59,7 +60,16 @@ const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
 // un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
 // retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
 const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
-const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
+// R7 (n°66, wache 18:33Z : REFUSER, jamais FILTRER) : un parcours récursif descend dossier par dossier (readdir NON récursif) et teste le NOM de chaque entrée AVANT d'y entrer ; un dossier de paie n'est jamais listé. Même résultat qu'avant (chemins relatifs, dossiers compris), paie exclue par le nom.
+const __ohnePaie = (d, o) => {
+  const wurzel = d instanceof URL ? d.pathname : String(d);
+  const ohne = (dir, e) => !__istPaie(__join(dir, typeof e === "string" ? e : e.name));
+  if (!o || !o.recursive) return __readdir(d, o).filter((e) => ohne(wurzel, e));
+  const aus = [];
+  const gehe = (rel) => { for (const e of __readdir(__join(wurzel, rel), { withFileTypes: true })) { const r = rel ? __join(rel, e.name) : e.name; if (!ohne(wurzel, r)) continue; aus.push(r); if (e.isDirectory()) gehe(r); } };
+  gehe("");
+  return aus;
+};
 const readdirSync = __ohnePaie;
 
 const H = "2026-12-16";

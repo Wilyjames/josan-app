@@ -1,5 +1,5 @@
 // K-R3-RESTE (compte 3) — les scènes de la clé concept:v2_quellen_lesung_1219, rendues côté serveur. N'importe QUE des modules
-// présents sur la base (la branche du lot parent c3/r3-quellen-zeit-1219, base CALCULÉE par merge-base) : le même
+// présents sur la base (l'arbre testé moins les blocs du lot, _kr3LesungLot.js ; base CALCULÉE au moment du banc) : le même
 // fichier enregistre l'empreinte AUS sur la base et la compare ici. Toutes les scènes ont le bandeau complet (quellen_zeit_voll) AN.
 // Données INVENTÉES (_echtWelt.js) ; aucune paie, aucun motif d'absence affiché.
 //  Scènes « lesung » : la lecture dédiée (zusatz.js v2ZusatzMelden) avec une porte `lesen` du banc qui rend TOUJOURS les mêmes

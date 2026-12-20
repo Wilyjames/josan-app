@@ -111,7 +111,7 @@ export function quellenBaum(wurzel = join(RACINE, "src")) {
   const gehe = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const p = join(d, e.name);
-      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehe(p); continue; }
+      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules" && !/lohn/i.test(e.name)) gehe(p); continue; }   // R6 : un dossier de paie n'est jamais listé (nom testé AVANT le listage) ; les fichiers étaient déjà exclus par le nom
       if (!/\.(jsx|js)$/.test(e.name)) continue;
       const rel = p.slice(RACINE.length + 1).split("\\").join("/");
       if (PAIE_NAME.test(rel) || /lohn/i.test(rel)) continue;

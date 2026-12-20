@@ -31,7 +31,7 @@ import { zustand09, mandat09 } from "./_kapitel09.js";
 // LohnAusgleichHinweis.jsx, app-audit-lohn-*) et les noms de PAIE_NAME sont exclus par pathspec, AVANT toute lecture.
 import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
 import { execFileSync as __execFile } from "node:child_process";
-const __OHNE_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"];
+const __OHNE_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/lohn*", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];   // n°66 (C3 NP-1220) : + **/lohn*, src/modules/lohn, src/lib/woche.js (pathspec 12:06Z complète)
 
 const N = 600;                                   // 200 tirages par calendrier
 const TIRAGES = Array.from({ length: N }, (_, i) => ({ seed: i + 1, satz: SATZ_NAMEN[i % 3] }));

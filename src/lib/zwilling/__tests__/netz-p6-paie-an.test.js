@@ -100,7 +100,10 @@ describe("③ G2 : pas de groupe « antrag »", () => {
   it("aucune migration ni l'edge n'appelle ou ne définit un groupe « antrag »", () => {
     const sql = [...fs.readdirSync(path.join(RACINE, "supabase/migrations")).map((n) => `supabase/migrations/${n}`),
       ...fs.readdirSync(path.join(RACINE, "supabase/rollback")).map((n) => `supabase/rollback/${n}`)].filter((p) => p.endsWith(".sql"));
-    for (const p of sql) expect(sqlCode(lies(p)), p).not.toMatch(/tagesbericht_netz_ereignisse_antrag/);
+    // n°66 (C3 NP-1220) : une migration ou un inverse dont le NOM est de la paie n'est jamais lu (exclu par le nom AVANT la lecture, compté).
+    const sqlOhneLohn = sql.filter((p) => !/lohn/i.test(p));
+    expect(sql.length - sqlOhneLohn.length, "migrations et inverses de paie exclus par le nom (limite déclarée, n°66)").toBe(81);
+    for (const p of sqlOhneLohn) expect(sqlCode(lies(p)), p).not.toMatch(/tagesbericht_netz_ereignisse_antrag/);
     const edge = lies("supabase/functions/netz-vorschlaege/index.ts");
     expect(edge).toContain("for (const gruppe of NETZ_EREIGNIS_GRUPPEN)");
     expect(edge).not.toMatch(/ereignisse_antrag/);

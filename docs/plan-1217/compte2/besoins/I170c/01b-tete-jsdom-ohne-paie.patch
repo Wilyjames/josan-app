@@ -1,0 +1,24 @@
+diff --git a/src/lib/__tests__/fix-planspiel-null-1218.test.jsx b/src/lib/__tests__/fix-planspiel-null-1218.test.jsx
+index 29c50144384..36f2b9d1ad3 100644
+--- a/src/lib/__tests__/fix-planspiel-null-1218.test.jsx
++++ b/src/lib/__tests__/fix-planspiel-null-1218.test.jsx
+@@ -2,6 +2,7 @@
+ // ① AUS : chaque fonction rend null et chaque appel dans les vues est « f(…) || ancien » / « f(…) ? nouveau : ancien » → l'ancien
+ //    rendu, à l'octet ; ② AN, intérieur SANS source (18 domaines, chefin) : plus aucun 0 affiché, « nicht gelesen » à la place ;
+ // ③ AN, listes LUES et vides : 0 et « niemand » restent ; ④ le Wochenplan. DONNÉES INVENTÉES.
++import "../../__tests__/c2-vsk-1219/_ohnePaie.js";   // I170c (C2) : EN PREMIER — la paie remplacée par des attrappes, jamais lue (banc prouvable sous paie-garde.wache)
+ import { describe, it, expect, afterEach } from "vitest";
+ import fs from "node:fs";
+ import path from "node:path";
+diff --git a/src/modules/planspiel1215/host/einstellen/__tests__/probe-fest-1219.test.jsx b/src/modules/planspiel1215/host/einstellen/__tests__/probe-fest-1219.test.jsx
+index 22ca9f34b78..fb9701321d0 100644
+--- a/src/modules/planspiel1215/host/einstellen/__tests__/probe-fest-1219.test.jsx
++++ b/src/modules/planspiel1215/host/einstellen/__tests__/probe-fest-1219.test.jsx
+@@ -8,6 +8,7 @@
+ //    (avant : stand « geste » ; après : « grau ») ; une ligne netz.signal.* réglable (tausch_offen) garde son stand.
+ // ④ source : steuerung.js — même nombre de lignes que la prod, 2 lignes complétées (import + le retour « geste »), l'expression d'avant dedans.
+ // ⑤ gardes : ni paie lue, ni réseau, ni écriture ; fiche.
++import "../../../../../__tests__/c2-vsk-1219/_ohnePaie.js";   // I170c (C2) : EN PREMIER — la paie remplacée par des attrappes, jamais lue (banc prouvable sous paie-garde.wache)
+ import { describe, it, expect, afterEach, vi } from "vitest";
+ import fs from "node:fs";
+ import path from "node:path";

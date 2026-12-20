@@ -56,7 +56,7 @@ describe("fix:planspiel_laufend_null_1219", () => {
     const alt = execFileSync("git", ["show", `${VUE_BASIS}:${VIEW}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
     const neu = fs.readFileSync(path.join(WURZEL, VIEW), "utf8").split("\n");
     expect(neu.length).toBe(alt.length);
-    const geaendert = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b && !/fixPlanspielNull1218\.js/.test(a) && !/NichtGelesen\(/.test(a) && !/innenTexteAn|zustandKlar|nichtGelesenKlar|fixPlanspielInnenTexte1219/.test(a));   // fusion prod → essai (SELBST 19.12) : les lignes du lot TEXTE de la prod (fix:planspiel_texte_1219, 1693844e41/231b359e5f/156991ab7d), nommées
+    const geaendert = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b && !/fixPlanspielNull1218\.js/.test(a) && !/NichtGelesen\(/.test(a) && !/innenTexteAn|zustandKlar|nichtGelesenKlar|form1220|fixPlanspielInnenTexte1219/.test(a) && !/kastenLinks1220|fixPlanspielInnenLiensKasten1220/.test(a) && !/knopfGrundRest\(!zurueck, "Schon auf der obersten Ebene"\)|fixKnopfGrundRest1220/.test(a));   // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220) : ses 2 lignes (import, title de Zurück), nommées   // P-INNEN-LIENS-KASTEN (n°102, L1) : ses 2 lignes (import, linksVon), nommées   // fusion prod → essai (SELBST 19.12) : les lignes du lot TEXTE de la prod (fix:planspiel_texte_1219, 1693844e41/231b359e5f/156991ab7d), nommées
     expect(geaendert).toHaveLength(1);
     expect(geaendert[0][0]).toContain("laufendZeilen(I, Array.isArray(I.ablaeufe) ? I.ablaeufe.filter(Boolean) : [])");
     expect(geaendert[0][1]).toContain("const ablaeufe = Array.isArray(I.ablaeufe) ? I.ablaeufe.filter(Boolean) : [];");

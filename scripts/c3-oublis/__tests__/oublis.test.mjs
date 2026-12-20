@@ -4,7 +4,7 @@
 //   ① classement : DEDANS-ESSAI, SANS-VERDICT, VERDICT (VERDICTS-OUBLIES / LOTS-OUBLIES INTÉGRÉ / PRETS / LIVRAISON §A / FILE-PROD.tsv),
 //      PÉRIMÉ (verdict sur l'ancien sha), branche trop vieille ignorée ;
 //   ② ce qui n'est PAS un verdict : colonne verdict vide, LOTS-OUBLIES « À VÉRIFIER », une ligne de LIVRAISON §B ;
-//   ③ cherry et « fichiers ≠ essai » ; un fichier de paie de la branche n'est ni compté ni nommé ;
+//   ③ commits hors essai et « fichiers ≠ essai » ; un fichier de paie de la branche n'est ni compté ni nommé ;
 //   ④ --cles : clé absente signalée, clé de §B / de fiche (nom ou texte) non signalée, bancs ignorés, paie jamais lue ;
 //   ⑤ --md : tableaux ; ⑥ contre-épreuves : on pose le verdict manquant → SANS VERDICT tombe à 0 ; on met la pointe
 //      à jour dans le registre → le PÉRIMÉ disparaît ; la clé d'un fichier de paie n'apparaît jamais ; le banc exige le surveillant (NODE_OPTIONS).
@@ -57,7 +57,7 @@ function bus({ verdictOubli = "", shaBouge = null } = {}) {
 }
 
 beforeAll(() => {
-  expect(process.env.NODE_OPTIONS || "", "le banc doit tourner SOUS le surveillant de paie").toMatch(/paie-garde\.wache\.mjs/);
+  expect(process.env.NODE_OPTIONS || "", "le banc doit tourner SOUS le surveillant de paie").toMatch(/paie-garde\.wache\.mjs|bank-wache\.mjs/);   // K-TOUT-4a (20.12) : scripts/bank-wache.mjs (K-WACHE-FILS 70c0d03fd5) REMPLACE paie-garde.wache.mjs et le transmet aux fils par NODE_OPTIONS
   R = fs.mkdtempSync(path.join(os.tmpdir(), "c3-oublis-"));
   g(["init", "-q", "-b", "main"]); g(["config", "user.name", "banc"]); g(["config", "user.email", "banc@local"]);
   const base = commit({ "src/a.js": "export const a = 1;\n", "docs/schalter/concept-fiche-1219.md": "# fiche\n", "docs/schalter/autre.md": "cite `perf:citee_1219`\n" }, "base", "2026-12-12");   // borne : ≥ --depuis (12.12) compte
@@ -118,11 +118,11 @@ describe("A5 · oublis.mjs", () => {
     expect(etat(res, "seulementb-1219").etat).toBe("SANS-VERDICT");    // cité seulement dans §B
     expect(etat(res, "copie-1219").etat).toBe("SANS-VERDICT");
   });
-  it("③ cherry, fichiers ≠ essai, paie ni comptée ni nommée", () => {
+  it("③ commits hors essai, fichiers ≠ essai, paie ni comptée ni nommée", () => {
     const res = lancer({ repo: R });
-    expect(etat(res, "oubli-1219")).toMatchObject({ cherryPlus: 1, fichiers: 1, fichiersDiff: 1 });
-    expect(etat(res, "copie-1219")).toMatchObject({ cherryPlus: 0, cherryMoins: 1, fichiers: 1, fichiersDiff: 0 });
-    expect(etat(res, "bouge-1219")).toMatchObject({ cherryPlus: 2 });
+    expect(etat(res, "oubli-1219")).toMatchObject({ horsEssai: 1, fichiers: 1, fichiersDiff: 1 });
+    expect(etat(res, "copie-1219")).toMatchObject({ horsEssai: 1, fichiers: 1, fichiersDiff: 0 })   // contenu déjà dans l'essai par un autre sha : 0 fichier ≠;
+    expect(etat(res, "bouge-1219")).toMatchObject({ horsEssai: 2 });
     const txt = rendre(res, { md: true, tous: true });
     expect(txt).not.toMatch(/lohn|geheim/i);
     expect(estPaie("src/modules/lohn/geheim.js") && estPaie("src/lib/woche.js") && estPaie("docs/schalter/lohn-x.md") && estPaie("dist/assets/LohnView-1.js") && estPaie("src/x/AbwesenheitenView.jsx")).toBe(true);

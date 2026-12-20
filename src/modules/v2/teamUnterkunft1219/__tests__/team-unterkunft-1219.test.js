@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { teamZeitraum, tageVonBis } from "../teamZeitraum.js";
 import { naechteJePerson } from "../naechteJePerson.js";
-import { teamUnterkunftPruefen, NACHT_PREIS_ENTSCHIEDEN, TEAM_UNTERKUNFT } from "../index.js";
+import { teamUnterkunftPruefen, NACHT_PREIS_ENTSCHIEDEN, NACHT_PREIS_ALARM_AB, TEAM_UNTERKUNFT } from "../index.js";
 import { BUERO, nennen, EINE_PERSON } from "../namen.js";
 import { gemeinsameTage, naechteDecken } from "../../l0/regeln.js";
 
@@ -106,7 +106,7 @@ describe("R42 · nuits par personne", () => {
     expect(r.texte[0]).toBe("Unterkünfte nicht gelesen — 4 Personennächte nicht geprüft.");
     expect([r.nachgewiesen, r.offen, r.doppelt]).toEqual([null, null, null]);   // jamais 0 ni « offen = soll » sans lecture
     expect(r.personen.every((p) => p.nachgewiesen === null && p.offen === null && p.fehlt === null && p.nichtGelesen === 2)).toBe(true);
-    const mitPreis = naechteJePerson({ team, anreise: "2026-12-14", abreise: "2026-12-16", unterkuenfte: null, nachtPreis: 50, akteur: BUERO_AKT });
+    const mitPreis = naechteJePerson({ team, anreise: "2026-12-14", abreise: "2026-12-16", unterkuenfte: null, nachtPreis: 55, akteur: BUERO_AKT });
     expect(mitPreis.kosten.offen).toBe(null);
   });
   it("Belegung sans lit nommé → nachgewiesen, lit « Bett nicht gelesen »", () => {
@@ -144,20 +144,73 @@ describe("R43 · lit double, annulation, chambre sans nom", () => {
   });
 });
 
-describe("prix de la nuit : décision du Chef", () => {
-  it("sans décision → « nicht gemessen » ; aucun € inventé", () => {
+describe("prix de la nuit : décision D3 (55 € « simuliert », alerte à 70 €, R19)", () => {
+  // La décision change (null → 55) : ce n'est pas un affaiblissement du banc.
+  const un = (extra = {}) => ({ team: [team[0]], anreise: "2026-12-01", abreise: "2027-03-01", unterkuenfte: [], akteur: BUERO_AKT, ...extra });
+  it("sans prix passé à naechteJePerson → « nicht gemessen » ; aucun € inventé", () => {
     const r = naechteJePerson({ team: [team[0]], naechte: ["2026-12-14"], unterkuenfte: [], akteur: BUERO_AKT });
     expect(r.kosten).toEqual({ gemessen: false, text: "Preis je Nacht: nicht gemessen" });
     expect(alle(r)).not.toMatch(/€/);
-    expect(NACHT_PREIS_ENTSCHIEDEN).toBe(null);
   });
-  it("R07 (simulation, prix passé explicitement) : 90 nuits à 50 € → 4 500 €", () => {
-    const r = naechteJePerson({ team: [team[0]], anreise: "2026-12-01", abreise: "2027-03-01", unterkuenfte: [], nachtPreis: 50, akteur: BUERO_AKT });
-    expect(r.soll).toBe(90); expect(r.kosten.gesamt).toBe(4500); expect(r.kosten.offen).toBe(4500);
+  it("la décision : 55 € ; l'alerte = 55 + 15 (R19) = 70", () => {
+    expect(NACHT_PREIS_ENTSCHIEDEN).toBe(55);
+    expect(NACHT_PREIS_ALARM_AB).toBe(NACHT_PREIS_ENTSCHIEDEN + 15);
+    expect(NACHT_PREIS_ALARM_AB).toBe(70);
   });
-  it("la porte ignore un prix venu de l'appelant", () => {
-    const r = teamUnterkunftPruefen({ team, naechte: ["2026-12-14"], unterkuenfte: [], nachtPreis: 50, akteur: BUERO_AKT }, { an: () => true });
-    expect(r.unterkunft.kosten.gemessen).toBe(false);
+  it("R07 : 90 nuits × 55 € = 4 950 € (l'ancien banc, à 50 €, donnait 4 500 €)", () => {
+    const r = naechteJePerson(un({ nachtPreis: 55 }));
+    expect(r.soll).toBe(90); expect(r.kosten.gesamt).toBe(4950); expect(r.kosten.offen).toBe(4950);
+    const p = teamUnterkunftPruefen(un(), { an: () => true }).unterkunft;
+    expect(p.soll).toBe(90); expect(p.kosten.jeNacht).toBe(55); expect(p.kosten.gesamt).toBe(4950); expect(p.kosten.gesamt).not.toBe(4500);
+  });
+  it("la porte : 55 € affiché « simuliert »", () => {
+    const p = teamUnterkunftPruefen(un(), { an: () => true }).unterkunft;
+    expect(p.kosten).toMatchObject({ gemessen: true, jeNacht: 55, alarm: false, text: "Preis je Nacht: 55 € (simuliert)" });
+    expect(p.texte).toContain("Preis je Nacht: 55 € (simuliert).");
+    expect(p.texte.some((t) => /Kosten offen \(simuliert\): 4950 € bei 55 € je Nacht/.test(t))).toBe(true);
+    expect(p.texte).not.toContain("Preis je Nacht: nicht gemessen");
+  });
+  it("alerte à 70 €/nuit et pas à 69", () => {
+    const ab = (x) => teamUnterkunftPruefen(un({ nachtPreis: x }), { an: () => true }).unterkunft;
+    expect(ab(69).kosten.alarm).toBe(false);
+    expect(ab(69.99).kosten.alarm).toBe(false);
+    expect(ab(70).kosten.alarm).toBe(true);
+    expect(ab(80).kosten.alarm).toBe(true);
+    expect(ab(55).kosten.alarm).toBe(false);
+    expect(ab(70).texte).toContain("Achtung: ab 70 € je Nacht ist eine neue Freigabe nötig.");
+    expect(ab(69).texte.some((t) => /Achtung/.test(t))).toBe(false);
+    expect(ab(70).kosten.jeNacht).toBe(55);   // le prix affiché reste la décision, jamais celui de l'appelant
+  });
+  it("rien lu / aucune entrée → aucun montant inventé (gesamt et offen = null)", () => {
+    const nl = teamUnterkunftPruefen({ ...un(), unterkuenfte: null }, { an: () => true }).unterkunft;
+    expect(nl.zustand).toBe("nicht gelesen"); expect(nl.kosten.gesamt).toBe(null); expect(nl.kosten.offen).toBe(null);
+    const ke = teamUnterkunftPruefen({ team: [team[0]], unterkuenfte: [], akteur: BUERO_AKT }, { an: () => true }).unterkunft;
+    expect(ke.zustand).toBe("keine_eingabe"); expect(ke.kosten.gesamt).toBe(null);
+  });
+  it("keine_eingabe avec Unterkünfte lues ([]) → kosten.offen null, aucun « 0 € » affiché", () => {
+    const zwei = teamUnterkunftPruefen({ team, unterkuenfte: [], akteur: BUERO_AKT }, { an: () => true }).unterkunft;   // 2 personnes, sans dates
+    const leer = teamUnterkunftPruefen({ team: [], anreise: "2026-12-14", abreise: "2026-12-16", unterkuenfte: [], akteur: BUERO_AKT }, { an: () => true }).unterkunft;   // dates, sans équipe
+    for (const u of [zwei, leer]) {
+      expect(u.zustand).toBe("keine_eingabe");
+      expect(u.kosten.offen).toBe(null); expect(u.kosten.gesamt).toBe(null);
+      expect(u.texte.some((t) => /0 €/.test(t))).toBe(false);
+      expect(u.texte.some((t) => /Kosten offen/.test(t))).toBe(false);
+    }
+  });
+  it("prix observé invalide (Infinity, « abc ») → pas d'alerte ; le prix affiché reste 55 « simuliert »", () => {
+    for (const x of [Infinity, "abc"]) {
+      const k = teamUnterkunftPruefen(un({ nachtPreis: x }), { an: () => true }).unterkunft.kosten;
+      expect(k.alarm).toBe(false); expect(k.jeNacht).toBe(55); expect(k.text).toBe("Preis je Nacht: 55 € (simuliert)");
+    }
+  });
+  it("aucun montant de paie, aucun mot Lohn à l'écran", () => {
+    const p = teamUnterkunftPruefen(un({ nachtPreis: 70 }), { an: () => true }).unterkunft;
+    expect(alle(p)).not.toMatch(/lohn|gehalt|gutschrift/i);
+  });
+  it("Unterkünfte non lues + prix : kosten.offen null, aucun « null € »", () => {
+    const p = teamUnterkunftPruefen({ ...un(), unterkuenfte: null }, { an: () => true }).unterkunft;
+    expect(p.kosten.offen).toBe(null);
+    expect(p.texte.some((t) => /null/.test(t))).toBe(false);
   });
 });
 
@@ -209,8 +262,11 @@ describe("clé AUS · règles", () => {
     tour(racine); return out;
   };
   const MOTIF = /teamUnterkunft1219/;
-  it("aucun importeur hors du dossier (src/)", () => {
-    expect(importeurs("src", MOTIF)).toEqual([]);
+  // K-TEAM-ECRAN (C3 19.12) : l'écran est le SEUL importeur admis — il a sa propre clé AUS (concept:v2_team_ecran_1219) et prouve
+  // l'octet AUS du Wochenplan réel (ansicht/teamEcran1219/__tests__/team-ecran-1219.test.jsx). Liste exacte : tout autre importeur rougit.
+  const ERLAUBT = ["src/modules/v2/ansicht/teamEcran1219/modell.js"];
+  it("aucun importeur hors du dossier (src/), sauf l'écran nommé", () => {
+    expect(importeurs("src", MOTIF)).toEqual(ERLAUBT);
   });
   it("contre-épreuve : le même parcours trouve un importeur planté, et un importeur réel d'un module voisin", () => {
     const d = mkdtempSync(join(tmpdir(), "k-r40-"));

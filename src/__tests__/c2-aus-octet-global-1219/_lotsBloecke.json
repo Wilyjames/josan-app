@@ -1,0 +1,751 @@
+[
+ {
+  "lot": "K-ROUGES-T6 personal ohne id (fix:v2_personal_ohne_id_1220)",
+  "marker": "docs/schalter/fix-v2-personal-ohne-id-1220.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "import { textOhneIds } from \"./personalKeineId1220.js\";   // fix:v2_personal_ohne_id_1220 (AUS : le texte du moteur, même chaîne)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "satz: textOhneIds(t.text, a.eingabe.bedarfe)",
+    "vorher": "satz: t.text"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/datenFehlen.js",
+    "nachher": "import { bedarfDoppeltOhneId } from \"./personalKeineId1220.js\";   // fix:v2_personal_ohne_id_1220 (AUS : le même grund)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/datenFehlen.js",
+    "nachher": "bedarfDoppeltOhneId({ ...g }, anschluss)",
+    "vorher": "({ ...g })"
+   }
+  ]
+ },
+ {
+  "lot": "K-SELBST-LESEN (fix:v2_selbst_lesen_1219)",
+  "marker": "docs/schalter/fix-v2-selbst-lesen-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": " import { useSelbstStand, selbstQuellen } from \"../../anschluss/selbstHook.js\";   /* fix:v2_selbst_lesen_1219 */",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": "  const selbst = useSelbstStand(stand, leser);   // fix:v2_selbst_lesen_1219 AN, sans plan : l'état des sources lues par la V2 elle-même (AUS : null)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": "(selbst && selbstQuellen(selbst, leser, { heute: tag })) || ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": "eser, selbst]);\n",
+    "vorher": "eser]);\n"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/QuellenBand.jsx",
+    "nachher": " import { useSelbstStand } from \"./selbstHook.js\"; import { NICHT_SELBST } from \"./selbstLesen.js\";   /* fix:v2_selbst_lesen_1219 (AUS : null, rien lu) */",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/QuellenBand.jsx",
+    "nachher": "const SELBST_SATZ = `Noch kein Wochenplan geöffnet: Wochenplan nicht gelesen (${NICHT_SELBST[0].grund}) Die übrigen Quellen liest die V2 selbst, nur lesend.`;   // fix:v2_selbst_lesen_1219\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/QuellenBand.jsx",
+    "nachher": "  const selbst = useSelbstStand(stand, L);   // fix:v2_selbst_lesen_1219 AN, sans plan : les sources lues par la V2 elle-même (le Wochenplan reste non lu)\n  const q0 = useMemo(() => (selbst ? { ...echtLesen(selbst, { heute: heuteIso() }), gelesen: false, selbst: true } : ",
+    "vorher": "  const q0 = useMemo(() => ("
+   },
+   {
+    "datei": "src/modules/v2/anschluss/QuellenBand.jsx",
+    "nachher": "d, L, selbst]);\n",
+    "vorher": "d, L]);\n"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/QuellenBand.jsx",
+    "nachher": "q.selbst ? SELBST_SATZ : ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/appStand.js",
+    "nachher": "// fix:v2_selbst_lesen_1219 (AUS : jamais rempli → `appStandSelbst()` rend null, `appStand()` inchangé) — ce que la V2 a lu\n// ELLE-MÊME (selbstLesen.js : Stammdaten, Verfügbarkeit, Abwesenheiten, Qualifikationen, par sGet, lecture seule) quand\n// aucun Wochenplan n'a été ouvert. JAMAIS mêlé au plan : `appStand()` reste null tant que le relais du plan n'a rien\n// déposé (les écrans qui calculent des verdicts disent donc toujours « nicht gelesen ») ; seules les bandes des sources\n// le lisent. `weeks` reste null : le Wochenplan ne se lit que par la planification de l'app (le fichier de la semaine, interdit ici).\nconst SELBST_FELDER = [\"sd\", \"verf\", \"antraege\", \"qualis\"];\nlet SELBST = null;\nlet SELBST_MIT = null;\nexport function appStandSelbstMelden(t, { an = v2EchteDatenAn, jetzt = uhr } = {}) {\n  if (!an() || !t || typeof t !== \"object\") return false;\n  const neu = Object.fromEntries(SELBST_FELDER.map((k) => [k, t[k] ?? null]));\n  if (SELBST && SELBST_FELDER.every((k) => SELBST[k] === neu[k])) return false;\n  zeitenSetzen(SELBST, neu, SELBST_FELDER, jetzt());\n  SELBST = Object.freeze(neu);\n  SELBST_MIT = null;\n  VERSION += 1;\n  wecken();\n  return true;\n}\n/** L'état lu par la V2 elle-même (+ les parts des autres hôtes), sans plan : `weeks` et `week` null, `selbst: true`. */\nexport const appStandSelbst = () => {\n  if (!SELBST) return null;\n  if (!SELBST_MIT || SELBST_MIT.teil !== TEIL) SELBST_MIT = { teil: TEIL, wert: Object.freeze({ weeks: null, week: null, ...SELBST, ...(TEIL || {}), selbst: true }) };\n  return SELBST_MIT.wert;\n};\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/appStand.js",
+    "nachher": "SELBST = null; SELBST_MIT = null; ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/zusatz.js",
+    "nachher": " import { selbstMelden } from \"./selbstLesen.js\";   /* fix:v2_selbst_lesen_1219 (AUS : rien lu) */",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/zusatz.js",
+    "nachher": " selbstMelden(lesen, { sofort });   // fix:v2_selbst_lesen_1219 : sans plan, la même porte lit aussi Stammdaten, Verfügbarkeit, Abwesenheiten, Qualifikationen (AUS : false, rien lu)",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219)",
+  "marker": "docs/schalter/concept-v2-ohne-id-null-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": "import { kennungText as kennungTextOhne } from \"../ohneIdNull.js\"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": ", { ungelesen: !lageGelesen }), [q, lageGelesen",
+    "vorher": "), [q"
+   },
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": "import { kennungText, kennungTitel } from \"./ohneIdNull.js\"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": "kennungTitel(v.id)}>{kennungText(v.kurz)",
+    "vorher": "v.id}>{v.kurz"
+   },
+   {
+    "datei": "src/modules/v2/ansicht/V2Dossier.jsx",
+    "nachher": "import { kennungText, kennungTitel } from \"./ohneIdNull.js\"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/V2Dossier.jsx",
+    "nachher": "kennungTitel(v.id)}>{kennungText(v.kurz)",
+    "vorher": "v.id}>{v.kurz"
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/modell.js",
+    "nachher": "import { ortStattKennung, dokumentUngelesen, postenOffenText } from \"../ohneIdNull.js\"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/modell.js",
+    "nachher": "${postenOffenText(offen, `Posten offen: ${offen}`)",
+    "vorher": "Posten offen: ${offen"
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/modell.js",
+    "nachher": ", { ungelesen = false } = {}",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/modell.js",
+    "nachher": "...dokumentUngelesen(ungelesen, { ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/modell.js",
+    "nachher": "is: \"\" }) }];\n  con",
+    "vorher": "is: \"\" }];\n  con"
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/modell.js",
+    "nachher": "ortStattKennung(v, ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/modell.js",
+    "nachher": "trim()))),   // R",
+    "vorher": "trim())),   // R"
+   },
+   {
+    "datei": "src/modules/v2/ansicht/karte/ListeKarte.jsx",
+    "nachher": "import { ortStattKennung } from \"../ohneIdNull.js\"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/karte/ListeKarte.jsx",
+    "nachher": "ortStattKennung(v, v.kurz || v.id)",
+    "vorher": "v.kurz || v.id"
+   },
+   {
+    "datei": "src/modules/v2/ansicht/warum/Warum.jsx",
+    "nachher": "import { kennungText, kennungTitel } from \"../ohneIdNull.js\"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/warum/Warum.jsx",
+    "nachher": "kennungTitel(v.id)}>{kennungText(baum.kurz)",
+    "vorher": "v.id}>{baum.kurz"
+   },
+   {
+    "datei": "src/modules/v2/ansicht/warum/DossierWarum.jsx",
+    "nachher": "import { kennungText, kennungTitel } from \"../ohneIdNull.js\"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/warum/DossierWarum.jsx",
+    "nachher": "kennungTitel(v ? v.id : \"\")}>{kennungText(v ? v.kurz : \"\")",
+    "vorher": "v ? v.id : \"\"}>{v ? v.kurz : \"\""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/warum/DossierWarum.jsx",
+    "nachher": "kennungTitel(p.schicht)}>{kennungText(p.kurz)",
+    "vorher": "p.schicht}>{p.kurz"
+   },
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_ohne_id_null_1219\", phase: \"vorbereitung\", sieht: PLAN, was: \"Keine technische Kennung, „nicht gelesen“ statt 0 (V2-Schirme)\" },   // K-OHNE-ID-NULL (ORDRE N°12, compte 3) : Profil de la fiche (Büro-Profile der V2-Schirme)\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-LAGE (lage-komplett) (concept:v2_lage_komplett_1219)",
+  "marker": "docs/schalter/concept-v2-lage-komplett-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": " import { komplettStilDazu, komplettZeileDazu, komplettVoletDazu, kennungText, kennungAttr } from \"../lagekomplett/LageKomplett.jsx\";   /* K-LAGE (concept:v2_lage_komplett_1219 ; AUS : rien, à l'octet) */",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": "{komplettStilDazu()}",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": "{komplettZeileDazu(v, { einsaetze, jetzt: q.jetzt })}",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": "{komplettVoletDazu({ v: gewaehlt, einsaetze, jetzt: q.jetzt, dossierAn, setDossier, onGehZu })}",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_lage_komplett_1219\", phase: \"pilot\", sieht: LEITUNG, was: \"Lage: Einordnung mit Grund, Kette je Einsatz, Was du entscheiden kannst\" },\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-LAGE (lage-komplett) + K-OHNE-ID-NULL (concept:v2_lage_komplett_1219+concept:v2_ohne_id_null_1219)",
+  "marker": [
+   "docs/schalter/concept-v2-lage-komplett-1219.md",
+   "docs/schalter/concept-v2-ohne-id-null-1219.md"
+  ],
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": " {...kennungAttr(v.id)}>{kennungText(kennungTextOhne(v.kurz))",
+    "vorher": ">{v.kurz"
+   },
+   {
+    "datei": "src/modules/v2/ansicht/lage/V2LageVoll.jsx",
+    "nachher": " {...kennungAttr(e.id)}>{kennungText(kennungTextOhne(e.kurz))",
+    "vorher": ">{e.kurz"
+   }
+  ]
+ },
+ {
+  "lot": "K-R5 (domaenen-alle) (concept:v2_domaenen_alle_1219)",
+  "marker": "docs/schalter/concept-v2-domaenen-alle-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/anschluss/QuellenBand.jsx",
+    "nachher": ".js\"; import { domaenenAlleAn, domaenenUebersicht } from \"./domaenenAlle1219.js\"; import { DomaenenZeilen } from \"./DomaenenZeilen1219.jsx\"; import { v2Werkzeuge } from \"./werkzeugTor",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/QuellenBand.jsx",
+    "nachher": ") ; K-R5 (concept:v2_domaenen_alle_1219, AUS : jamais monté",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/QuellenBand.jsx",
+    "nachher": ">}\n      {domaenenAlleAn() ? null : <p clas",
+    "vorher": ">}\n      <p clas"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/QuellenBand.jsx",
+    "nachher": "}{/* K-R5b : AN, les lignes par domaine le disent (dont la V1 Machbarkeit) */}\n      {domaenenAlleAn() ? null :",
+    "vorher": "\n     "
+   },
+   {
+    "datei": "src/modules/v2/anschluss/QuellenBand.jsx",
+    "nachher": "}{domaenenAlleAn() ? <DomaenenZeilen zeilen={domaenenUebersicht(laufBereit(stand, { heute: heuteIso() }), { werkzeuge: v2Werkzeuge(), L })} /> : null}{/* K-R5 : clé concept:v2_domaenen_alle_1219, AUS = rien */}",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/lage.js",
+    "nachher": " import { fehlDomaenen, domaenenAlleAn, domaenenUebersicht } from \"./domaenenAlle1219.js\"; import { v2Werkzeuge } from \"./werkzeugTor.js\";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : rien de changé)",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/lage.js",
+    "nachher": "allèle\n\nconst ZU",
+    "vorher": "allèle\n\nconst DOMAENEN = [\"personal\"];\nconst ZU"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/lage.js",
+    "nachher": "fehlDomaenen()",
+    "vorher": "DOMAENEN"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/lage.js",
+    "nachher": "...(domaenenAlleAn() ? { domaenen: domaenenUebersicht(l, { werkzeuge: v2Werkzeuge() }) } : {}), ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "import { fehlDomaenen, domaenenAlleAn, mittelGruende } from \"./domaenenAlle1219.js\";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : [\"personal\"] comme hier)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": ", domaenenAlleAn()",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": ", mittel: mittelGruende(l, v.engagementId) }) : v;   // K-R5b : AUS → []",
+    "vorher": " }) : v;"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "nd, fehlend: fehlendeQuellen(a, fehlDomaenen()), nichtGeprueft: nichtGeprueftT",
+    "vorher": "nd, fehlend: fehlendeQuellen(a, DOMAENEN), nichtGeprueft: nichtGeprueftT"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "(a, fehlDomaenen()) };",
+    "vorher": "(a, DOMAENEN) };"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": " }, fehlend: fehlendeQuellen(a, fehlDomaenen()), nichtGeprueft: nichtGeprueftT",
+    "vorher": " }, fehlend: fehlendeQuellen(a, DOMAENEN), nichtGeprueft: nichtGeprueftT"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/gesamtEcht.js",
+    "nachher": "import { ungeleseneDomaenen, weltOhneIds, artikelErsatz } from \"./domaenenAlle1219.js\";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : rien de changé)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/gesamtEcht.js",
+    "nachher": "weltOhneIds(",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/gesamtEcht.js",
+    "nachher": "\n  });   // K-R5 ④ : AUS → le même objet",
+    "vorher": "  };"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/gesamtEcht.js",
+    "nachher": "artikelErsatz() || `Artikel ${f.artikelId}`;   // K-R5 ④ : AN « ein Artikel »",
+    "vorher": "`Artikel ${f.artikelId}`;"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/gesamtEcht.js",
+    "nachher": ", mittel = [] } = {}) {   // K-R5b : `mittel` (domaenenAlle1219.js mittelGruende), AUS : []",
+    "vorher": " } = {}) {"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/gesamtEcht.js",
+    "nachher": "  for (const g of liste(mittel)) gruende.push({ ...g });\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/gesamtEcht.js",
+    "nachher": ", ...ungeleseneDomaenen(p)];   // K-R5 ② : AN, un domaine non lu bloque « bereit » ; AUS : []",
+    "vorher": "];"
+   },
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_domaenen_alle_1219\", phase: \"vorbereitung\", sieht: PLAN, was: \"Quellenband: eine Zeile je Bereich (Personal, Fahrzeug, Unterkunft, Material, Büro), V2 und V1 (nur mit Echte Daten an)\" },   // K-R5 (compte 3) : fiche concept-v2-domaenen-alle-1219.md (pilot-173-174 ①)\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-ROUGES-C q9-textes-garde ② (sans clé)",
+  "marker": "src/modules/v2/ansicht/zwilling/kostenText.js",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/quellen/WiderspruchBand.jsx",
+    "nachher": "var(--fs-md)",
+    "vorher": ".875rem"
+   }
+  ]
+ },
+ {
+  "lot": "K-TEAM-ECRAN (concept:v2_team_ecran_1219)",
+  "marker": "docs/schalter/concept-v2-team-ecran-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/anschluss/EchtAnsicht.jsx",
+    "nachher": " import NeueBaustelleKarte from \"../ansicht/teamEcran1219/NeueBaustelleKarte.jsx\";   // K-TEAM-ECRAN (C3 19.12) : concept:v2_team_ecran_1219 AUS → null, rien calculé ni rendu",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/EchtAnsicht.jsx",
+    "nachher": "<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_team_ecran_1219\", phase: \"vorbereitung\", sieht: PLAN, was: \"Wochenplan: Karte „Neue Baustelle“ (Team, Termine, Nächte; Simulation)\" },\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-EXPERTE (concept:v2_experte_1219)",
+  "marker": "docs/schalter/concept-v2-experte-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/anschluss/EchtAnsicht.jsx",
+    "nachher": "\"; import { v2ExperteAn } from \"../ansicht/experte/schalter.js\"; import { Experte } from \"../ansicht/experte/Experte.jsx\"; import { lauf } from \"./echt.js",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/EchtAnsicht.jsx",
+    "nachher": "   // K-EXPERTE (concept:v2_experte_1219 ; AUS : rien de rendu, rien de calculé)",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/EchtAnsicht.jsx",
+    "nachher": "{v2ExperteAn() ? <Experte l={lauf(stand, { heute: heuteIso() })} engagementId={z.id} zeiten={appStandZeiten()} jetzt={Math.floor(Date.now() / 60000)} L={L} funktion={funktionR2} /> : null}",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_experte_1219\", phase: \"vorbereitung\", sieht: PLAN, was: \"Wie gerechnet: Fassungen, Regeln, Lesezeiten\" },\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-RACCORDS-C1 (n° 19 neuberechnen, stammqualitaet)",
+  "marker": "docs/c3/RACCORDS-C1-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": " import { neuBewertungMerken, neuberechnenEinrichten, V2_NEUBERECHNEN } from \"../zeit/neuBewertung168.js\"; import * as NEUBERECHNEN_MOTOR from \"./neuberechnen.js\"; import { schalterAn as schalterAn168 } from \"../../../lib/schalterKarte.js\"; neuberechnenEinrichten({ an: () => schalterAn168(V2_NEUBERECHNEN) === true, motor: NEUBERECHNEN_MOTOR });   // RACCORD C1 n° 19 (concept:v2_neuberechnen_1219 ; AUS : rien gardé, sortie de `lauf` identique)\n",
+    "vorher": "\n"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": " neuBewertungMerken(wert);   // n° 19 : chaque calcul NEUF est comparé au précédent (16.8) ; AUS → null, rien gardé",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/zusatz.js",
+    "nachher": "import { stammQualitaetAn } from \"../stammqualitaet/schalter.js\";   // RACCORD C1 n° 27 = C2-BESOINS 16 : Führerscheine pour « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : rien)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/zusatz.js",
+    "nachher": ", fuehrerscheineMit = stammQualitaetAn",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/zusatz.js",
+    "nachher": ", ...(fuehrerscheineMit() === true && objekt(fp.fuehrerscheine) ? { fuehrerscheine: fp.fuehrerscheine } : {})",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-LERNEN-ECRAN (concept:v2_lernen_ecran_1219)",
+  "marker": "docs/schalter/concept-v2-lernen-ecran-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/anschluss/SignalMarken.jsx",
+    "nachher": " import { lernenDazu } from \"./LernenKarte.jsx\";   /* K-LERNEN-ECRAN (concept:v2_lernen_ecran_1219 ; AUS : null, le dossier d'avant) */",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/SignalMarken.jsx",
+    "nachher": "{lernenDazu({ stand, dossierId: sig.dossierId, engagementId, profil, jetzt })}",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_lernen_ecran_1219\", phase: \"vorbereitung\", sieht: PLAN, was: \"Lektion eines ähnlichen Falls im Dossier; Übernehmen/Ablehnen nur Geschäftsführung oder Administrator\" },   // K-LERNEN-ECRAN (compte 3)\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-R4 (signal-kreislauf) (concept:v2_signal_kreislauf_1219)",
+  "marker": "docs/schalter/concept-v2-signal-kreislauf-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/anschluss/SignalMarken.jsx",
+    "nachher": "import { v2SignalKreislaufAn, KREISLAUF_SPALTEN, kreislaufMerken, kreislaufStand, kreislaufSelbst, kreislaufSelbstSetzen, kreislaufSchritte, kreislaufKonten, kreislaufKontenSetzen, NICHT_GELESEN } from \"./kreislauf.js\"; import { namenTafel, BUERO } from \"./namenSicht.js\";   // K-R4 (concept:v2_signal_kreislauf_1219, AUS = rien)\n/** K-R4 : les noms des comptes du bureau (comptes sans fiche Mitarbeiter), par la RPC déjà lue par Team (team_namen_lesen\n *  'dispo_gruppe'), appelée sur le client de la PORTE V2 (kern/appTor.js, A61) : aucun import de dispoteam/komm/teamNamen.js\n *  (qui tire supabase.js → la paie ; keine-paie). Une fois, au bureau seulement. Refus, porte vide ou migration absente :\n *  rien → « eine Person ». Seules les chaînes non vides sont gardées (même rangement que namenAus). */\nfunction kontenAus(m) { const o = {}; if (m && typeof m === \"object\") for (const k of Object.keys(m)) { const v = m[k]; if (k && typeof v === \"string\" && v.trim() && !v.includes(\"@\")) o[k] = v.trim(); } return o; }\nasync function kontenLesen(profil, supabase) { try { if (kreislaufKonten() || !BUERO.includes(profil) || !supabase || typeof supabase.rpc !== \"function\") return; const { data, error } = await supabase.rpc(\"team_namen_lesen\", { p_quelle: \"dispo_gruppe\", p_gruppe: null }); if (error || !data || !data.mitglieder) return; kreislaufKontenSetzen(kontenAus(data.mitglieder)); } catch { /* « eine Person » */ } }\n/** K-R4 : le compte connecté (pour « Du »), lu une fois. */\nasync function selbstLesen(supabase) { try { if (kreislaufSelbst() || !supabase.auth || typeof supabase.auth.getUser !== \"function\") return; const r = await supabase.auth.getUser(); kreislaufSelbstSetzen(r && r.data && r.data.user ? r.data.user.id : null); } catch { /* « eine Person » */ } }\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/SignalMarken.jsx",
+    "nachher": "kl = v2SignalKreislaufAn(); if (kl) { await selbstLesen(supabase); await kontenLesen(profil, supabase); } let { data, error } = await supabase.from(\"v2_signal_marken\").select(kl ? KREISLAUF_SPALTEN : SPALTEN).eq(\"profil\", profil); if (kl && error) (",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/SignalMarken.jsx",
+    "nachher": "); if (error) throw error; if (kl) kreislaufMerken(profil, data || []); return data || []; },   // K-R4 : sous la clé, + qui par état (migration 20261219681900 ; non posée → les colonnes de R4, « wer » = « nicht gelesen », rien d'inventé)",
+    "vorher": "; if (error) throw error; return data || []; },"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/SignalMarken.jsx",
+    "nachher": "  const kl = v2SignalKreislaufAn();   // K-R4\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/SignalMarken.jsx",
+    "nachher": "kl && sig.zustand === \"neu\" ? NICHT_GELESEN : ",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/SignalMarken.jsx",
+    "nachher": "      {kl ? <ul className=\"v2e-stapel\" data-v2-kreislauf=\"\" aria-label={tt(\"Verlauf des Signals\")} style={{ gap: \".125rem\", margin: 0, paddingLeft: \"1rem\" }}>{kreislaufSchritte(kreislaufStand()[`${sig.dossierId}|${profil}`], m, { profil, selbstUid: kreislaufSelbst(), tafel: (() => { try { return namenTafel(stand); } catch { return null; } })(), konten: kreislaufKonten(), glockeIds: v1, glocke: v2Glocke() }).map((s) => <li key={s.art} className=\"v2e-leise\" data-v2-schritt={s.art} data-gesetzt={s.gesetzt ? \"ja\" : \"nein\"}>{tt(s.text)}</li>)}</ul> : null}\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/signaleTor.js",
+    "nachher": "import { v2SignalKreislaufAn, kreislaufZeilen, kreislaufStand, kreislaufSelbst, kreislaufKonten } from \"./kreislauf.js\"; import { namenTafel } from \"./namenSicht.js\";   // K-R4 (19.12) : clé concept:v2_signal_kreislauf_1219, AUS = l'appel d'hier\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/signaleTor.js",
+    "nachher": ", kreislauf = v2SignalKreislaufAn",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/signaleTor.js",
+    "nachher": "const zeilen =",
+    "vorher": "return"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/signaleTor.js",
+    "nachher": ";\n    return (zu && kreislauf() === true ? kreislaufZeilen(zeilen, { profil, details: kreislaufStand(), marken: m, selbstUid: kreislaufSelbst(), tafel: namenTafel(s), konten: kreislaufKonten(), glocke: glocke() }) : zeilen)",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/signaleTor.js",
+    "nachher": "   // K-R4 (concept:v2_signal_kreislauf_1219) : qui/quand par état, « nicht gelesen », un fait = une ligne ; AUS : l'appel d'hier",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_signal_kreislauf_1219\", phase: \"vorbereitung\", sieht: PLAN, was: \"Signal-Kreislauf: wer und wann je Zustand, „nicht gelesen“\" },   // K-R4 (compte 3)\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-TEILBAR-REGEL (fix:v2_teilbar_regel_1219)",
+  "marker": "docs/schalter/fix-v2-teilbar-regel-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/szenario/gesamt.js",
+    "nachher": "import { teilbarRegelAn } from \"../personal/teilbarSchalter.js\"; import { teilbarkeit } from \"../personal/teilbarRegel.js\";   // K-TEILBAR-REGEL (clé fix:v2_teilbar_regel_1219 ; AUS : rien de plus)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/szenario/gesamt.js",
+    "nachher": "  const tr = teilbarRegelAn();   // K-TEILBAR-REGEL : AN → une règle inconnue est marquée « zu prüfen » (calcul inchangé, indivisible)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/szenario/gesamt.js",
+    "nachher": "(e) => (tr && teilbarkeit(e).teilbar === null ? { ...personalBedarf(e), teilbarZuPruefen: true } : personalBedarf(e))",
+    "vorher": "personalBedarf"
+   },
+   {
+    "datei": "src/modules/v2/personal/motor.js",
+    "nachher": "quelle: \"Personal\",\n              // K-TEILBAR-REGEL (fix:v2_teilbar_regel_1219, `teilbarZuPruefen` posé par szenario/gesamt.js) : règle inconnue ET équipe\n              // en partie couverte → les deux lectures ; sinon (AUS, règle connue, rien de couvert) : la phrase d'avant, à l'octet.\n              text: b.teilbarZuPruefen === true && leer.length < t.slots.length\n                ? `Team nicht vollständig: ${teil} fehlt. Teilbarkeit zu prüfen (keine Regel für diese Leistung): als unteilbar gerechnet kann das ganze Team nicht arbeiten (${teamStd} betroffen); falls teilbar, sind ${std(dauerMin * (t.slots.length - leer.length))} von ${teamStd} besetzbar.`\n                ",
+    "vorher": "text"
+   },
+   {
+    "datei": "src/modules/v2/personal/motor.js",
+    "nachher": "offen).` }\n     ",
+    "vorher": "offen).`, quelle: \"Personal\" }\n     "
+   }
+  ]
+ },
+ {
+  "lot": "croisement r6×r8 (ueberwachung-server) (concept:v2_ueberwachung_server_1219)",
+  "marker": "docs/schalter/concept-v2-ueberwachung-server-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_ueberwachung_server_1219\", phase: \"vorbereitung\", sieht: MOTOR, was: \"Überwachung auf dem Server: Lücken ohne offenen Browser\" },\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "croisement r6×r8 (ueberwachung-server-ansicht) (concept:v2_ueberwachung_server_ansicht_1219)",
+  "marker": "docs/schalter/concept-v2-ueberwachung-server-ansicht-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_ueberwachung_server_ansicht_1219\", phase: \"vorbereitung\", sieht: GF, was: \"Überwachung: vom Server gemeldete Lücken sehen\" },\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-KRISE-ECHT (concept:v2_krise_echt_1219)",
+  "marker": "docs/schalter/concept-v2-krise-echt-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_krise_echt_1219\", phase: \"vergleich\", sieht: LEITUNG, was: \"Krise: 16:40 auf einem echten Entscheidungsdossier\" },   // K-KRISE-ECHT (compte 3) : fiche concept-v2-krise-echt-1219.md ; Preise « nicht festgelegt » ; indépendante de krise_voll\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-MESSEN-ECHT (concept:v2_messen_echt_1219)",
+  "marker": "docs/schalter/concept-v2-messen-echt-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_messen_echt_1219\", phase: \"vergleich\", sieht: LEITUNG, was: \"Nutzen: echte Quellen der Messung (Autopilot, Entscheidungsregister)\" },\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-ENTLASTUNG-BELEGT (concept:v2_entlastung_belegt_1219)",
+  "marker": "docs/schalter/concept-v2-entlastung-belegt-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_entlastung_belegt_1219\", phase: \"vergleich\", sieht: LEITUNG, was: \"Strategie mit dem echten Plan: welche Schichten eine Option bereit macht (Prüfhinweis)\" },   // C3 K-ENTLASTUNG-BELEGT (concept 1.4)\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-LERNEN (r9) (concept:v2_lernen_1219)",
+  "marker": "docs/schalter/concept-v2-lernen-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_lernen_1219\", phase: \"vorbereitung\", sieht: MOTOR, was: \"Lektionen aus geprüften Fällen (r9), Motor und Tabelle\" },   // K-LERNEN-ECRAN : fiche r9 (merge cf92b3c0eb) absente du plan → pilot-173-174 ① rouge sur essai+r9\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-KONTINUITAET (concept:v2_kontinuitaet_experte_1219)",
+  "marker": "docs/schalter/concept-v2-kontinuitaet-experte-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_kontinuitaet_experte_1219\", phase: \"vorbereitung\", sieht: PLAN, was: \"Rückkehr, Suche und Für Fachleute im Digitalen Zwilling\" },   // K-KONTINUITAET (C3, F38)\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-SZENARIEN-ECHT (concept:v2_szenarien_echt_1219)",
+  "marker": "docs/schalter/concept-v2-szenarien-echt-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_szenarien_echt_1219\", phase: \"vorbereitung\", sieht: PLAN, was: \"Szenarien auf der echten Woche: Ausfall, Fahrzeug weg\" },   // c3 K-SZENARIEN-ECHT : fiche concept-v2-szenarien-echt-1219.md\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-LN-RUECKLAUF (concept:v2_ln_ruecklauf_1219)",
+  "marker": "docs/schalter/concept-v2-ln-ruecklauf-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_ln_ruecklauf_1219\", phase: \"vorbereitung\", sieht: MOTOR, was: \"Rücklauf der Leistungsnachweise: Leistungswoche, Eingang, Median je Horizont\" },   // K-LN-RUECKLAUF (C3, 19.12) : lecteur + calcul, aucun écran\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-INFO-WERT-ECHT (concept:v2_info_wert_echt_1219)",
+  "marker": "docs/schalter/concept-v2-info-wert-echt-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/pilot/plan.js",
+    "nachher": "  { key: \"concept:v2_info_wert_echt_1219\", phase: \"vorbereitung\", sieht: PLAN, was: \"Szenarien: welche Auskunft entscheidet, wenn jemand ausfällt\" },   // c3 K-INFO-WERT-ECHT : fiche concept-v2-info-wert-echt-1219.md\n",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-CSS (css:v2_feinschliff_1219)",
+  "marker": "docs/schalter/css-v2-feinschliff-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": " import { feinDazu } from \"./feinschliff1219.js\";   /* css:v2_feinschliff_1219 (AUS : \"\") */",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": " + feinDazu()",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-OHNE-MARKE (css:v2_ohne_marke_1219)",
+  "marker": "docs/schalter/css-v2-ohne-marke-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": "import { ohneDazu, ohneMarkeAn } from \"./ohneMarke1219.js\";   /* css:v2_ohne_marke_1219 (AUS : rien) */\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": " + ohneDazu()",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": "ohneMarkeAn() ? null : ",
+    "vorher": ""
+   }
+  ]
+ },
+ {
+  "lot": "K-ROUGES-T6 dossier ohne id (fix:v2_dossier_ohne_id_1220)",
+  "marker": "docs/schalter/fix-v2-dossier-ohne-id-1220.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "import { grundOhneId } from \"./dossierOhneId1220.js\";   // fix:v2_dossier_ohne_id_1220 (AUS : le texte du moteur, même chaîne)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "grundOhneId(g, a.eingabe.bedarfe, segmentText)",
+    "vorher": "g.text"
+   }
+  ]
+ }
+]

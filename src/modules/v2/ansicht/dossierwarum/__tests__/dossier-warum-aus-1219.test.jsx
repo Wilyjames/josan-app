@@ -22,7 +22,12 @@ import { fallLink } from "../../warum/modell.js";
 import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
 import { alsProfil, rechteLeeren } from "../../../anschluss/__tests__/_rechte.js";
 import { vorher, essaiDiff, diffFremd, ESSAI_REF } from "../../ueberwachung/__tests__/_komplemente.js";   // outil K-R8 (copie à l'octet)
-import { ECHT_DATEI, ECHT_KOMPLEMENTE } from "../../../anschluss/__tests__/_echtKomplemente.js";
+import { ECHT_DATEI, ECHT_KOMPLEMENTE, LOS_KOMPLEMENTE, essaiBasisText, diffListe } from "../../../anschluss/__tests__/_echtKomplemente.js";
+// K-TRAIN5-ROUGES (19.12) : K-DOSSIER-WARUM (et mz01/X1, K-R48) peuvent être DANS la base de l'essai ; leurs compléments ne sont plus
+// dans ECHT_KOMPLEMENTE. Le code d'avant retire TOUJOURS la liste complète (sinon il garderait useDossierWarum et ne prouverait plus
+// CE lot) ; le contrôle du diff porte sur diffListe, dont la base est LUE (basisLage), jamais supposée.
+const LOSE = ["mz01", "r48", "dossierWarum"];
+const VOLL = Object.freeze([...ECHT_KOMPLEMENTE, ...LOSE.flatMap((l) => LOS_KOMPLEMENTE[l])]);
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const KEY = "concept:v2_dossier_warum_1219";
@@ -71,8 +76,10 @@ describe("concept:v2_dossier_warum_1219 AUS : le Wochenplan réel rend comme le 
     const neu = readFileSync(path.join(WURZEL, ECHT_DATEI), "utf8");
     const d = essaiDiff(WURZEL, ECHT_DATEI);
     if (d === null) throw new Error(`NON PROUVÉ : ${ESSAI_REF} absente`);
-    if (diffFremd(d, ECHT_KOMPLEMENTE).length) throw new Error("EchtAnsicht.jsx porte un écart hors de la liste fermée : le code d'avant ne peut pas être calculé");
-    Vorher = await vorherLaden(vorher(neu, ECHT_KOMPLEMENTE, "EchtAnsicht.jsx"), "alt");
+    if (diffFremd(d, diffListe(essaiBasisText(WURZEL, ECHT_DATEI), LOSE)).length) throw new Error("EchtAnsicht.jsx porte un écart hors de la liste fermée : le code d'avant ne peut pas être calculé");
+    const altText = vorher(neu, VOLL, "EchtAnsicht.jsx");
+    if (/useDossierWarum|DossierWarum/.test(altText)) throw new Error("NON PROUVÉ : le code d'avant garde du code de K-DOSSIER-WARUM");
+    Vorher = await vorherLaden(altText, "alt");
     REF = releve(BASIS, Vorher);
   });
   it("le relevé couvre 2 × 4 profils × 4 adresses, et la ligne du lien est bien ouverte (bloc de verdict)", () => {
@@ -92,7 +99,7 @@ describe("concept:v2_dossier_warum_1219 AUS : le Wochenplan réel rend comme le 
   });
   it("contre-épreuve : un écart de rendu injecté dans le code d'avant → la comparaison est ROUGE", async () => {
     const neu = readFileSync(path.join(WURZEL, ECHT_DATEI), "utf8");
-    const alt = vorher(neu, ECHT_KOMPLEMENTE, "EchtAnsicht.jsx");
+    const alt = vorher(neu, VOLL, "EchtAnsicht.jsx");
     // la phrase du Wochenplan (le premier texte tt("Tippe …") du code d'avant), lue — pas écrite en dur : elle suit l'essai
     const satz = (alt.match(/tt\("(Tippe ein Verdikt an[^"]*)"\)/) || [])[1];
     expect(satz, "phrase « Tippe ein Verdikt an » absente du code d'avant").toBeTruthy();

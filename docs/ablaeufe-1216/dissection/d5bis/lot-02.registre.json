@@ -301,12 +301,12 @@
       ]
     },
     "src/modules/autopilotPlanung/tauschAuto.js": {
-      "lignes": 65,
+      "lignes": 67,
       "tranches": [
         [
           1,
-          65,
-          "Auto-Plan Lot 2: genehmigter Schichttausch soll ohne zweiten Klick in den Plan (sa.tauschUmsetzen -> tauschAnwenden, Spur RPC autopilot_planung_melden p_art tausch_umgesetzt); tauschAutoBereit nur typ tausch, genehmigt, datiert, nicht vergangen; eine Versuch je Antrag/Sitzung. ABER TAUSCH_AUTO_FREIGEGEBEN = false (Z.21) und useTauschAutoUmsetzen verlangt es (Z.57): Autopilot-Stufe 4 plan wirkt fuer den Tausch nie, Bug/Regler ohne Wirkung."
+          67,
+          "Auto-Plan Lot 2: genehmigter Schichttausch soll ohne zweiten Klick in den Plan (sa.tauschUmsetzen -> tauschAnwenden, Spur RPC autopilot_planung_melden p_art tausch_umgesetzt); tauschAutoBereit nur typ tausch, genehmigt, datiert, nicht vergangen; eine Versuch je Antrag/Sitzung. ABER TAUSCH_AUTO_FREIGEGEBEN = false (Z.21) und useTauschAutoUmsetzen verlangt es (Z.57): Autopilot-Stufe 4 plan wirkt fuer den Tausch nie, Bug/Regler ohne Wirkung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): K-ROUGES-C n°39 (76df20093c) : nach dem automatischen Tausch wird die Abfrage « autopilot-planung-heute » invalidiert (queryClient.invalidateQueries, try/catch hors React) ; kein neuer Schreibaufruf, Zeilen verschoben (+1 Import)."
         ]
       ]
     },

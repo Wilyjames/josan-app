@@ -17,7 +17,7 @@ import { terrainAn } from "./schalter.js";
 import { v2LageAn, v2WochenplanAn } from "../schalter.js";
 import { heuteKarten, zaehlungText } from "./leitungModell.js"; import { useKennungNamen } from "./kennungNamen.js";   /* A25 (fix:v2_leitung_kennung_1219 ; AUS : null, rien chargé) */
 import { useOnline } from "./netz.js";
-import { V2T_CSS } from "./stil.js"; import { stempelDazu } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+import { kennungText, kennungTitel } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { V2T_CSS } from "./stil.js"; import { stempelDazu } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const ORTE = {
   lage: { wort: "In der Lage", sel: (id) => `[data-anker="v2.lage.kopf"] [data-verdikt="${id}"]`, an: v2LageAn },
@@ -53,7 +53,7 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
           <div className="v2t-karten">
             {karten.karten.map((k) => (
               <article key={k.id} className="v2t-vk" data-zustand={k.zustand} data-verdikt-karte={k.id}>
-                <div className="v2t-vk-kopf"><VerdiktChip v={k} /><span className="v2e-id" title={k.id}>{k.kurz}</span></div>
+                <div className="v2t-vk-kopf"><VerdiktChip v={k} /><span className="v2e-id" title={kennungTitel(k.id)}>{kennungText(k.kurz)}</span></div>
                 <h4>{tt("Baustelle")} {k.baustelle}</h4>
                 {k.zeit || k.team ? <p className="v2e-leise">{[k.zeit, k.team && tt(k.team)].filter(Boolean).join(" · ")}</p> : null}
                 <p className="v2t-satz">{tt(k.satz)}{k.weitere ? <span className="v2e-leise"> · {k.weitere} {tt(k.weitere === 1 ? "weiterer Grund" : "weitere Gründe")}</span> : null}</p>

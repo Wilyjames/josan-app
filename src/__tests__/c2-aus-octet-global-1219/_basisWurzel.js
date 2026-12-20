@@ -1,5 +1,5 @@
 // K-EMPREINTES (compte 3, 19.12.2026) — racines de base CALCULÉES pour aus-octet-global (aucun sha écrit dans le banc).
-//  essaiBasis()  : `git merge-base HEAD origin/reprise/pose-1218-n-essai` (le NOM de la branche) ;
+//  essaiBasis()  : `git merge-base HEAD origin/reprise/pose-1218-n-essai` (le NOM de la branche) ; train posé → vorherBasis (b) ;
 //  prodBasis()   : première ligne de docs/plan-1217/PROD-SHA lue sur origin/reprise/plan-1217 (le fichier de la prod, pas un sha du banc) ;
 //  Chaque base est posée dans un worktree détaché (hors du dépôt, node_modules en lien) le temps du banc, puis ôtée.
 //  Une référence absente, un sha illisible, un worktree impossible → Error « NON PROUVÉ » : jamais un vert.
@@ -13,9 +13,31 @@ export const PROD_REF = "origin/reprise/plan-1217";
 const git = (wurzel, args) => execFileSync("git", args, { cwd: wurzel, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 }).trim();
 const nonProuve = (was, e) => new Error(`NON PROUVÉ : ${was} — ${String((e && e.message) || e).split("\n")[0]}`);
 
-export function essaiBasis(wurzel, ref = ESSAI_REF) {
-  try { git(wurzel, ["rev-parse", "--verify", "-q", `${ref}^{commit}`]); return git(wurzel, ["merge-base", "HEAD", ref]); }
+export function essaiBasis(wurzel, ref = ESSAI_REF) { return vorherBasis(wurzel, ref).sha; }
+/** K-AUS-GLOBAL-FIX (D1 de K-REVUE-4) — l'« avant » NOMMÉ, jamais HEAD :
+ *  (a) merge-base(HEAD, ref) ≠ HEAD → ce merge-base (« merge-base ») ;
+ *  (b) merge-base == HEAD (le train est posé dans `ref`) → la 1re fusion M sur le chemin HEAD..ref dont le 1er parent ne contient pas
+ *      HEAD : l'« avant » est merge-base(HEAD, M^1) (« 1er parent de la fusion du train ») ;
+ *  sinon (HEAD = ref, ou HEAD entré par avance rapide) → NON PROUVÉ. Référence absente → NON PROUVÉ. Aucun sha écrit ici. */
+export function vorherBasis(wurzel, ref = ESSAI_REF) {
+  let kopf, mb;
+  try { git(wurzel, ["rev-parse", "--verify", "-q", `${ref}^{commit}`]); kopf = git(wurzel, ["rev-parse", "HEAD"]); mb = git(wurzel, ["merge-base", "HEAD", ref]); }
   catch (e) { throw nonProuve(`la référence ${ref} est absente (merge-base impossible)`, e); }
+  if (mb !== kopf) return { sha: mb, art: "merge-base", ref };
+  const fusionen = git(wurzel, ["rev-list", "--merges", "--ancestry-path", "--reverse", `HEAD..${ref}`]).split("\n").filter(Boolean);
+  for (const m of fusionen) {
+    const p1 = git(wurzel, ["rev-parse", `${m}^1`]);
+    let drin = true; try { git(wurzel, ["merge-base", "--is-ancestor", "HEAD", p1]); } catch { drin = false; }
+    if (drin) continue;
+    const v = git(wurzel, ["merge-base", "HEAD", p1]);
+    if (v && v !== kopf) return { sha: v, art: `1er parent de la fusion ${m.slice(0, 10)} du train dans ${ref}`, ref };
+  }
+  throw nonProuve(`le train est posé (merge-base avec ${ref} = HEAD) et aucun « avant » nommé hors de HEAD n'est trouvé`, "pas de fusion du train sur le chemin HEAD..ref");
+}
+/** L'arbre testé = HEAD du dépôt de `wurzel` (rien d'écrit en dur) ; illisible → NON PROUVÉ. */
+export function kopfSha(wurzel) {
+  try { const s = git(wurzel, ["rev-parse", "--verify", "-q", "HEAD^{commit}"]); if (!/^[0-9a-f]{40}$/.test(s)) throw new Error("HEAD illisible"); return s; }
+  catch (e) { throw nonProuve("l'arbre testé (HEAD) est illisible", e); }
 }
 export function prodBasis(wurzel, ref = PROD_REF) {
   try {

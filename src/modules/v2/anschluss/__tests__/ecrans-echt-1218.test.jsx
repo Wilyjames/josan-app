@@ -250,11 +250,43 @@ const APP_R7 = (p) => execFileSync("git", ["show", `7c9d345f77:${p}`], { cwd: WU
 const basisVon = (p) => (p === "src/legacy/App.jsx" ? APP_R7(p) : basis(p));
 import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../__tests__/_leitstandErgaenzungen.js";   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
 const WC = (s) => (s.match(/\n/g) || []).length;
+// K-BANCS-PROD-T5 (COORD3 00:01Z, même cause que warum-1218) : LISTE FERMÉE des blocs des lots postérieurs à la base qui touchent ces
+// écrans, retirés AVANT le compte de lignes (« nachher » → « vorher ») ; chaque bloc trouvé EXACTEMENT une fois, sinon NON PROUVÉ.
+// css:v2_ohne_marke_1219 (K-OHNE-MARKE 81ba000dab, AUS → rien) : 1 ligne d'import AJOUTÉE à Teile.jsx + 2 lignes complétées.
+const LOT_ZEILEN = Object.freeze({
+  "Teile.jsx": [
+    ['import { ohneDazu, ohneMarkeAn } from "./ohneMarke1219.js";   /* css:v2_ohne_marke_1219 (AUS : rien) */\n', ""],
+    [" + ohneDazu()}</style>;", "}</style>;"],
+    ["export const NeuMarke = () => ohneMarkeAn() ? null : <span", "export const NeuMarke = () => <span"],
+  ],
+});
+const zeilenDazu = (f) => (LOT_ZEILEN[f] || []).reduce((n, [nach, vor]) => n + ((nach.match(/\n/g) || []).length - (vor.match(/\n/g) || []).length), 0);
+function ohneLotZeilen(f, quelle) {
+  let out = quelle;
+  for (const [nach, vor] of LOT_ZEILEN[f] || []) {
+    const n = out.split(nach).length - 1;
+    if (n !== 1) throw new Error(`NON PROUVÉ : bloc trouvé ${n} fois (attendu 1) : ${f} ${JSON.stringify(nach.slice(0, 60))}`);
+    out = out.replace(nach, () => vor);
+  }
+  return out;
+}
 describe("⑤ gardes", () => {
   it("écrans de v2/ansicht : aucune ligne ajoutée (lignes existantes complétées)", () => {
     for (const f of ["Teile.jsx", "V2LageKopf.jsx", "V2WochenplanBand.jsx", "V2Dossier.jsx", "V2Vergleich.jsx", "V2Krise.jsx", "planHost.jsx"]) {
       const p = `src/modules/v2/ansicht/${f}`;
-      expect(WC(lies(p)), f).toBe(WC(basis(p)));
+      const q = lies(p); const zurueck = ohneLotZeilen(f, q);
+      expect(WC(q), f).toBe(WC(basis(p)) + zeilenDazu(f));   // lignes ajoutées : seulement celles de la liste fermée
+      expect(WC(zurueck), f).toBe(WC(basis(p)));
+    }
+  });
+  it("contre-épreuves : une ligne INCONNUE dans une copie de Teile.jsx → ROUGE ; un bloc doublé ou absent → NON PROUVÉ", () => {
+    const p = "src/modules/v2/ansicht/Teile.jsx"; const q = lies(p);
+    const inkonnu = q.replace("export const NeuMarke", "export const UNBEKANNT = 1;\nexport const NeuMarke");
+    expect(WC(inkonnu)).not.toBe(WC(basis(p)) + zeilenDazu("Teile.jsx"));
+    expect(WC(ohneLotZeilen("Teile.jsx", inkonnu))).not.toBe(WC(basis(p)));
+    for (const [nach] of LOT_ZEILEN["Teile.jsx"]) {
+      expect(() => ohneLotZeilen("Teile.jsx", q.replace(nach, () => nach + nach))).toThrow(/NON PROUVÉ.*2 fois/);
+      expect(() => ohneLotZeilen("Teile.jsx", q.replace(nach, ""))).toThrow(/NON PROUVÉ.*0 fois/);
     }
   });
   it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
@@ -267,6 +299,14 @@ describe("⑤ gardes", () => {
     expect((r7.match(/\n/g) || []).length).toBe((vorher.match(/\n/g) || []).length);
     const a = vorher.split("\n"); const b = r7.split("\n");
     expect(a.map((z, i) => (z === b[i] ? null : i + 1)).filter(Boolean)).toEqual([96, 9892, 22457]);
+  });
+  it("contre-épreuve (COPIE en mémoire, jamais le vrai fichier) : le nom du fichier de la semaine remis dans le commentaire de appStand.js → la garde de paie est ROUGE", () => {
+    const echt = lies("src/modules/v2/anschluss/appStand.js");
+    const SATZ = "(le fichier de la semaine, interdit ici)";
+    expect(echt.split(SATZ).length - 1).toBe(1);
+    const kopie = echt.replace(SATZ, `(${"woche"}.js, interdit ici)`);
+    expect(/supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle/i.test(kopie)).toBe(true);
+    expect(/supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle/i.test(echt)).toBe(false);
   });
   it("anschluss : textes (pas de <select>, pas de px hors 1px, « Std. » jamais « h ») ; aucune paie ni supabase", () => {
     for (const f of ["EchtAnsicht.jsx", "QuellenBand.jsx", "echt.js", "appStand.js"]) {

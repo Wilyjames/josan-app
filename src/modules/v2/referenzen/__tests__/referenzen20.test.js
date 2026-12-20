@@ -72,9 +72,11 @@ describe("concept 20 — références vérifiables", () => {
 
   // C2 I154c : N16 (selbst.js L42-L51) a deux lignes de commentaire corrigées par 0fec36947a (A23, exemples 661/104/765) :
   // l'extrait n'est plus qu'en partie là (« Auszug teilweise »), le document le déclare. Toutes les autres : vorhanden.
-  it("concept 20.6 — N01–N31 : extraits retrouvés (ligne approximative), N16 en partie (0fec36947a)", () => {
+  // K-CORR-PREEX-B (20.12) : N08 (kette.js L311-L326) n'est plus qu'en partie là — f05f4bc6e6 (K-Q6, Q6 corrigé dans le Regler,
+  // fix:v2_q6_korrelation_1219) a réécrit L309-L322, exprès ; 5/11 Ankerzeilen. Document régénéré par scripts/referenzen-20/referenzen.mjs.
+  it("concept 20.6 — N01–N31 : extraits retrouvés (ligne approximative), N08 (f05f4bc6e6) et N16 (0fec36947a) en partie", () => {
     const rs = pruefeSektion("20.6", 31);
-    expect(rs.filter((r) => r.status !== "vorhanden").map((r) => [r.id, r.status])).toEqual([["N16", "Auszug teilweise"]]);
+    expect(rs.filter((r) => r.status !== "vorhanden").map((r) => [r.id, r.status])).toEqual([["N08", "Auszug teilweise"], ["N16", "Auszug teilweise"]]);
     if (!io.flach) for (const r of rs.filter((x) => x.von && x.status === "vorhanden")) expect(r.hinweis).toMatch(/Ankerzeilen|kein eindeutiger Anker/);
   });
 

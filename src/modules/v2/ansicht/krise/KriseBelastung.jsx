@@ -4,11 +4,11 @@
 //  inapplicables sont dits « veraltet » ; aucune décision n'est prise, rien n'est envoyé.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js";
+import { tt as ttRoh } from "../../../../i18n.js"; import { euroAn, euroText, euroImText } from "../euro1219.js"; const tt = (s, ...r) => euroImText(ttRoh(s, ...r));   /* fix:n91_euro_1219 : AUS = ttRoh à l'octet */
 import { NeuMarke } from "../Teile.jsx";
 import { STOERUNGEN, belastung } from "./uebung.js"; import { belastungFinition } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */
 
-const eur = (n) => `${Number(n).toLocaleString("de-DE")} €`;
+const eur = (n) => (euroAn() ? euroText(n) : `${Number(n).toLocaleString("de-DE")} €`);   /* fix:n91_euro_1219 */
 
 export function KriseBelastung({ start = "ea-weg" } = {}) {
   const [id, setId] = useState(start);

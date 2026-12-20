@@ -3,7 +3,7 @@
 //  La Lage (V2LageKopf.jsx:22, V2LageVoll.jsx:36/:145, code du compte 1) lit le maillon 3 « Bestätigt » de la chaîne
 //  `leitstandRechnen` (zwillingRegler/leitstandPremium/modell.js:23) → `ketteVoll` (zwillingRegler/leitstand/kette.js) dont
 //  `wocheMessenVoll` compte `bestaetigt = geplant && !e.unbestaetigt` (kette.js:120) sur `weekEinsaetze(week)` (kette.js:108 ;
-//  import kette.js:21 `import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js"` — fichier de paie, NON ouvert).
+//  import kette.js:21, qui tire weekEinsaetze et geplanteSchicht de lib/woche.js — fichier de paie, NON ouvert).
 //  `unbestaetigt` n'est posé que si la PORTE DE CONFIRMATION est chargée (setBestaetigungsTor, appelée par
 //  modules/bestaetigung/repository.js:163 ; lue par bestaetigungsTorLesen). Porte non chargée (null) → aucune Schicht
 //  « unbestaetigt » → tout le plan compte comme confirmé : 68,5 von 68,5 Std., 100 %. Porte chargée et vide → 0 Std. (banc).

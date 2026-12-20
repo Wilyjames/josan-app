@@ -1,20 +1,7 @@
 // K-R40 (compte 3, 19.12.2026) · LA PORTE. Clé concept:v2_team_unterkunft_1219 AUS (ou concept:v2_echte_daten_1217 AUS) →
 //  null, rien n'est calculé. Aucun écran n'importe encore ce dossier : l'app est identique à l'octet (banc aus-octet).
-//  Le prix de la nuit est une décision du Chef : tant qu'elle n'est pas prise, NACHT_PREIS_ENTSCHIEDEN = null et l'écran dit
-//  « nicht gemessen » (proposition chiffrée : docs/plan-1217/compte3/DECISIONS-A-PRENDRE.md, portée par COORD3).
-import { teamUnterkunftAn } from "./schalter.js";
-import { teamZeitraum } from "./teamZeitraum.js";
-import { naechteJePerson } from "./naechteJePerson.js";
-
-export const NACHT_PREIS_ENTSCHIEDEN = null;
+//  Décision D3 (adoptée par COORD2 sur délégation du Chef, sous la clé existante du lot R40) : la nuit de logement coûte
+//  55 € par personne et par nuit, affichée « simuliert ». Alerte à 55 + 15 = 70 € par nuit : la règle R19 dit que +15 €
+//  demande un nouvel accord. Aucune autre valeur n'est inventée.
+export { NACHT_PREIS_ENTSCHIEDEN, NACHT_PREIS_AUFSCHLAG_R19, NACHT_PREIS_ALARM_AB, teamUnterkunftPruefen } from "./pruefen.js";   // la porte vit dans pruefen.js (chemin direct de l'écran)
 export { TEAM_UNTERKUNFT, teamUnterkunftAn } from "./schalter.js";
-
-/** { zeitraum, unterkunft } | null. `an` : lecteur de clé (banc) ; absent → la carte de l'app. */
-export function teamUnterkunftPruefen(e = {}, { an } = {}) {
-  if (!teamUnterkunftAn(an)) return null;
-  const { nachtPreis, ...rest } = e || {};   // aucun prix venu de l'appelant : seule la décision du Chef compte
-  return Object.freeze({
-    zeitraum: teamZeitraum(rest),
-    unterkunft: naechteJePerson({ ...rest, nachtPreis: NACHT_PREIS_ENTSCHIEDEN }),
-  });
-}

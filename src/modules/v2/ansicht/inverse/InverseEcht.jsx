@@ -13,8 +13,8 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → l'Übung GF devient « nicht gelesen » ; AUS : à l'octet */
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
 import { v2InverseReelAn, betragRolle, v2InverseSichtAn } from "./reelSchalter.js"; import { aktuellerLeser } from "../../anschluss/sicht.js";   /* I150k : fix:v2_inverse_sicht_1219 (AUS : à l'octet) */
-import { v2AbwaegungRangAn } from "../rang/schalter.js";
-import { zielEcht, strategieReal, ECHT_OPTIONEN, GRUNDLAGE, datumText } from "./reelWelt.js";
+import { v2AbwaegungRangAn } from "../rang/schalter.js";   import { knopfGrundRest } from "../../../../lib/fixKnopfGrundRest1220.js";   // fix:knopf_grund_rest_1220 (AUS : à l'octet)
+import { zielEcht, strategieReal, ECHT_OPTIONEN, GRUNDLAGE, datumText } from "./reelWelt.js"; import { EntlastungBelegt } from "./EntlastungBelegt.jsx";   /* C3 K-ENTLASTUNG-BELEGT : concept:v2_entlastung_belegt_1219 (+ echte_daten) ; AUS : rend null, à l'octet */
 
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const ZUSTAND = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
@@ -42,11 +42,11 @@ function Strategie({ stand, heute, rolle, funktion }) {
           <div key={o.id} className="v2e-vgl-zeile" data-option={o.id}>
             <span>{tt(o.label)} · {tt("ab")} {datumText(o.verfuegbarAb)}</span>
             <span><b data-gewinn={o.gewonnenMinuten}>{o.text.split(" mehr")[0]}</b> {tt("mehr")} · {tt("Kosten")}: {o.kosten.betrag == null ? tt("nicht gemessen") : o.kosten.text}</span>
-            <span className="v2e-leise">{o.annahmen.map((a) => tt(a)).join(" ")}</span>
+            <span className="v2e-leise">{o.annahmen.map((a) => tt(a)).join(" ")}</span><EntlastungBelegt stand={stand} heute={heute} horizontTage={horizont} option={{ id: o.id, art: o.art, anzahl: r.anzahl, verfuegbarAb: o.verfuegbarAb }} funktion={s.funktion} />
             <span className="v2e-wahl" role="group" aria-label={tt("Annahme ändern")}>
-              <button type="button" data-schritt="ab-" disabled={!r.ab} onClick={() => aendern(o.id, "ab", -7)}>{tt("7 Tage früher")}</button>
+              <button type="button" data-schritt="ab-" disabled={!r.ab} title={knopfGrundRest(!r.ab, "Schon der früheste Termin")} onClick={() => aendern(o.id, "ab", -7)}>{tt("7 Tage früher")}</button>
               <button type="button" data-schritt="ab+" onClick={() => aendern(o.id, "ab", 7)}>{tt("7 Tage später")}</button>
-              <button type="button" data-schritt="n-" disabled={r.anzahl <= 1} onClick={() => aendern(o.id, "anzahl", -1)}>{tt("eine weniger")}</button>
+              <button type="button" data-schritt="n-" disabled={r.anzahl <= 1} title={knopfGrundRest(r.anzahl <= 1, "Mindestens eine")} onClick={() => aendern(o.id, "anzahl", -1)}>{tt("eine weniger")}</button>
               <button type="button" data-schritt="n+" onClick={() => aendern(o.id, "anzahl", 1)}>{`${tt("eine mehr")} (${r.anzahl})`}</button>
             </span>
           </div>

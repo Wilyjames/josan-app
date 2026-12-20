@@ -26,6 +26,12 @@ import { berlinTeile } from "../../v2/kern/zeit.js";
 export const DOMAENE = "quartiere";
 export const QUARTIERE_ECHT_SCHALTER = "planspiel:quartiere_echt_1218";
 export const INNEN_SCHLUESSEL = QUARTIERE_ECHT_SCHALTER;
+// HOTFIX 20.12. (ordres n°68/71, K-REVUE-7) : tant qu'aucun Wochenplan n'a été ouvert, les 6 tuiles disaient « Daten fehlen: Wochenrechnung (lauf) »
+// (un nom de fonction, et le manque n'était pas écrit « nicht gelesen ») ; le titre de repli du Katalog pouvait être un id.
+// Clé fix:planspiel_quartiere_text_1220 : AN = « Wochenrechnung: nicht gelesen », « nicht gelesen: <Quellen> » au lieu de « Daten fehlen: … »,
+// repli du Katalog « Katalogeintrag ». Absente / illisible / ≠ "an" = AUS = les textes d'avant, à l'octet. À allumer AVANT planspiel:quartiere_echt_1218.
+export const QUARTIERE_TEXT_SCHALTER = "fix:planspiel_quartiere_text_1220";
+export const quartiereTextAn = (q) => !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[QUARTIERE_TEXT_SCHALTER] === "an");
 /** L'étude exige AUSSI les données réelles V2 : l'hôte n'allume les quartiers que si les DEUX clés sont AN. */
 export const V2_ECHTE_DATEN_SCHALTER_NAME = "concept:v2_echte_daten_1217";
 
@@ -58,7 +64,7 @@ const quelleStand = (a, namen) => Object.fromEntries(namen.map((n) => {
   const s = liste(a && a.stand).find((x) => x && x.quelle === n);
   return [n, s ? s.stand : NICHT_GELESEN];
 }));
-const fehltText = (q) => { const f = Object.entries(q).filter(([, v]) => v !== "gelesen").map(([n]) => n); return f.length ? `Daten fehlen: ${f.join(", ")}` : null; };
+const fehltText = (q, textAn = false) => { const f = Object.entries(q).filter(([, v]) => v !== "gelesen").map(([n]) => n); return f.length ? `${textAn ? "nicht gelesen" : "Daten fehlen"}: ${f.join(", ")}` : null; };
 
 function leer(q, titel, tag, kw, quellen, grund) {
   return { domaene: q.id, titel, stand: { heute: tag || NICHT_GELESEN, kw, quellen }, objekte: [], links: [], ablaeufe: [], signale: [], gesten: [],
@@ -200,11 +206,11 @@ function rathaus(L) {
 }
 
 /** ⑥ Katalog : une ligne par entrée (niveau d'autonomie) — Leitung seulement. */
-function katalog(L) {
+function katalog(L, ctx = {}) {
   const { a } = L;
   const q = quelleStand(a, ["Zwilling-Katalog"]);
   const z = a && a.katalog && Array.isArray(a.katalog.zeilen) ? a.katalog.zeilen : null;
-  const objekte = (z || []).filter((x) => istObj(x) && txt(x.id)).map((x) => ({ id: `katalog:${txt(x.id)}`, art: "katalogzeile", titel: txt(x.titel || x.name) || txt(x.id),
+  const objekte = (z || []).filter((x) => istObj(x) && txt(x.id)).map((x) => ({ id: `katalog:${txt(x.id)}`, art: "katalogzeile", titel: txt(x.titel || x.name) || (ctx.textAn ? "Katalogeintrag" : txt(x.id)),
     zustand: Number.isInteger(x.stufe) ? `Stufe ${x.stufe}` : NICHT_GELESEN, zustandText: Number.isInteger(x.stufe) ? `Stufe ${x.stufe}` : NICHT_GELESEN,
     stand: NICHT_GELESEN, werte: { stufe: Number.isInteger(x.stufe) ? x.stufe : NICHT_GELESEN }, innen: null }));
   return { objekte, links: [], zz: null, q, gelesen: !!z };
@@ -223,16 +229,17 @@ export function lesenQuartiere(quellen = {}, { profil = null, heute = null, rech
   const L = istObj(qn.lauf) && istObj(qn.lauf.a) ? qn.lauf : null;
   const N = namenRegel(profil, { selbst, mitarbeiter: qn.mitarbeiter });
   const maNamen = new Map(liste(qn.mitarbeiter).filter((m) => istObj(m) && txt(m.id)).map((m) => [txt(m.id), txt(m.name)]));
-  const ctx = { N, bauId: baustellenIndex(qn.baustellen), maName: (id) => maNamen.get(txt(id)) || "" };
+  const textAn = quartiereTextAn(qn);
+  const ctx = { N, textAn, bauId: baustellenIndex(qn.baustellen), maName: (id) => maNamen.get(txt(id)) || "" };
   const leitung = rechtOderListe1219("sonder.vollzugriff", txt(profil), LEITUNG);
   const quartiere = QUARTIERE.map((Q) => {
     const darf = Q.ansichten ? darfInnen(rechte, Q.ansichten) : leitung;
     const basis = { id: Q.id, schluessel: Q.k, titel: Q.titel, darf };
     if (!darf) return { ...basis, zaehler: null, fehlt: null, innen: { domaene: Q.id, verweigert: true } };
-    if (!L) return { ...basis, zaehler: null, fehlt: "Daten fehlen: Wochenrechnung (lauf)", innen: leer(Q, Q.titel, tag, kw, {}, "die Wochenrechnung wurde nicht übergeben") };
+    if (!L) return { ...basis, zaehler: null, fehlt: textAn ? "Wochenrechnung: nicht gelesen" : "Daten fehlen: Wochenrechnung (lauf)", innen: leer(Q, Q.titel, tag, kw, {}, "die Wochenrechnung wurde nicht übergeben") };
     const r = BAUER[Q.k](L, ctx);
-    const fehlt = fehltText(r.q);
-    if (r.gelesen === false) return { ...basis, zaehler: null, fehlt: fehlt || "Daten fehlen", innen: leer(Q, Q.titel, tag, kw, r.q, r.grund || fehlt || NICHT_GELESEN) };
+    const fehlt = fehltText(r.q, textAn);
+    if (r.gelesen === false) return { ...basis, zaehler: null, fehlt: fehlt || (textAn ? NICHT_GELESEN : "Daten fehlen"), innen: leer(Q, Q.titel, tag, kw, r.q, r.grund || fehlt || NICHT_GELESEN) };
     const innen = {
       domaene: Q.id, titel: Q.titel,
       stand: { heute: tag || NICHT_GELESEN, kw, quellen: r.q, woche: { von: txt(L.von) || NICHT_GELESEN, bis: txt(L.bis) || NICHT_GELESEN },

@@ -18,8 +18,8 @@ import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echt
 import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx";
 import { useLeser } from "./leserHook.js"; import { mitRechten } from "../ansicht/mzRechte/rechteUngelesen.js";   // c3 mz01 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : droits non lus → « nicht gelesen », hors V2MeinZwilling (épinglé)
 import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
-import { MitFortschritt } from "./Fortschritt.jsx";
-import { SignalMarken } from "./SignalMarken.jsx"; import SeitSimulation from "./SeitSimulation.jsx"; import { bestandDazu } from "./bestandHost.jsx";   /* K-R48 : stock commun (concept:v2_bestand_gemeinsam_1219, AUS : null) */   // V2-MZ Lot C·D (concept:v2_warum_1218, AUS : null) ;   // R4 : les quatre gestes du signal V2 de la Schicht (clé AUS : rien)
+import { MitFortschritt } from "./Fortschritt.jsx"; import NeueBaustelleKarte from "../ansicht/teamEcran1219/NeueBaustelleKarte.jsx";   // K-TEAM-ECRAN (C3 19.12) : concept:v2_team_ecran_1219 AUS → null, rien calculé ni rendu
+import { SignalMarken } from "./SignalMarken.jsx"; import SeitSimulation from "./SeitSimulation.jsx"; import { v2ExperteAn } from "../ansicht/experte/schalter.js"; import { Experte } from "../ansicht/experte/Experte.jsx"; import { lauf } from "./echt.js"; import { bestandDazu } from "./bestandHost.jsx";   /* K-R48 : stock commun (concept:v2_bestand_gemeinsam_1219, AUS : null) */   // V2-MZ Lot C·D (concept:v2_warum_1218, AUS : null) ;   // R4 : les quatre gestes du signal V2 de la Schicht (clé AUS : rien)   // K-EXPERTE (concept:v2_experte_1219 ; AUS : rien de rendu, rien de calculé)
 
 /** Lage : les verdicts réels (clé AN) ou la copie (`fiktiv`, clé AUS : exactement l'appel d'avant). */
 export function useV2Verdikte(fiktiv, { heute = null, runde = 0, voll = false, heuteWoche = false } = {}) {   // pose l (V2MeinZwilling) : jour lu, « Erneut prüfen », choix entier ; défauts = l'appel d'avant
@@ -67,7 +67,7 @@ export function EchtWochenplan() {
           <VerdiktBlock v={z.verdikt} titel={`${z.baustelle} · ${z.zeit}`}>
             <span className="v2e-id" data-v2-kennung={z.verdikt.id} />{/* R2 R-3 (19.12) : plus de « Dieselbe Kennung wie in der Lage » à l'écran ; SELBST (19.12) : la Kennung seulement en attribut, jamais en texte */}
             {z.verdikt.v1 ? <p className="v2e-leise" data-v2-v1="">{tt(z.verdikt.v1)}</p> : null}
-            <SignalMarken stand={stand} engagementId={z.id} profil={L.profil} />{D ? D.knopf(z) : null}
+            <SignalMarken stand={stand} engagementId={z.id} profil={L.profil} />{D ? D.knopf(z) : null}{v2ExperteAn() ? <Experte l={lauf(stand, { heute: heuteIso() })} engagementId={z.id} zeiten={appStandZeiten()} jetzt={Math.floor(Date.now() / 60000)} L={L} funktion={funktionR2} /> : null}
           </VerdiktBlock>
         ) : d.zeilen.length && !d.verweigert ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund und Quellen.")}</p> : null}{D ? D.ansicht : null}
         {d.buero && d.buero.verdikte && d.buero.verdikte.length ? (
@@ -75,7 +75,7 @@ export function EchtWochenplan() {
             <summary>{tt("Büro · Funktion je Tag")}</summary>
             <div className="v2e-stapel">{d.buero.verdikte.map((v) => <p key={v.id} className="v2e-leise" data-zustand={v.zustand}>{v.tag} · {tt(v.team)}: {tt(v.zeile)}</p>)}</div>
           </details>
-        ) : d.buero && d.buero.text ? <p className="v2e-leise" data-v2-buero="">{tt(d.buero.text)}</p> : null}{bestandDazu()}
+        ) : d.buero && d.buero.text ? <p className="v2e-leise" data-v2-buero="">{tt(d.buero.text)}</p> : null}<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}{bestandDazu()}
       </div>
     </section>
   );

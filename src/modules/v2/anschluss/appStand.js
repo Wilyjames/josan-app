@@ -68,9 +68,34 @@ export const appStand = () => {
   if (!MIT || MIT.plan !== STAND) MIT = { plan: STAND, wert: Object.freeze({ ...STAND, ...TEIL }) };
   return MIT.wert;
 };
+// fix:v2_selbst_lesen_1219 (AUS : jamais rempli → `appStandSelbst()` rend null, `appStand()` inchangé) — ce que la V2 a lu
+// ELLE-MÊME (selbstLesen.js : Stammdaten, Verfügbarkeit, Abwesenheiten, Qualifikationen, par sGet, lecture seule) quand
+// aucun Wochenplan n'a été ouvert. JAMAIS mêlé au plan : `appStand()` reste null tant que le relais du plan n'a rien
+// déposé (les écrans qui calculent des verdicts disent donc toujours « nicht gelesen ») ; seules les bandes des sources
+// le lisent. `weeks` reste null : le Wochenplan ne se lit que par la planification de l'app (le fichier de la semaine, interdit ici).
+const SELBST_FELDER = ["sd", "verf", "antraege", "qualis"];
+let SELBST = null;
+let SELBST_MIT = null;
+export function appStandSelbstMelden(t, { an = v2EchteDatenAn, jetzt = uhr } = {}) {
+  if (!an() || !t || typeof t !== "object") return false;
+  const neu = Object.fromEntries(SELBST_FELDER.map((k) => [k, t[k] ?? null]));
+  if (SELBST && SELBST_FELDER.every((k) => SELBST[k] === neu[k])) return false;
+  zeitenSetzen(SELBST, neu, SELBST_FELDER, jetzt());
+  SELBST = Object.freeze(neu);
+  SELBST_MIT = null;
+  VERSION += 1;
+  wecken();
+  return true;
+}
+/** L'état lu par la V2 elle-même (+ les parts des autres hôtes), sans plan : `weeks` et `week` null, `selbst: true`. */
+export const appStandSelbst = () => {
+  if (!SELBST) return null;
+  if (!SELBST_MIT || SELBST_MIT.teil !== TEIL) SELBST_MIT = { teil: TEIL, wert: Object.freeze({ weeks: null, week: null, ...SELBST, ...(TEIL || {}), selbst: true }) };
+  return SELBST_MIT.wert;
+};
 export const appStandVersion = () => VERSION;
 /** R3 : { [feld]: minute } — quand le relais a reçu la référence actuelle de chaque champ (même objet tant que rien ne change). */
 export const appStandZeiten = () => ZEITEN;
 export function appStandAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }
 /** Bancs seulement. */
-export function _appStandLeeren() { STAND = null; TEIL = null; MIT = null; ZEITEN = Object.freeze({}); VERSION += 1; }
+export function _appStandLeeren() { STAND = null; TEIL = null; MIT = null; SELBST = null; SELBST_MIT = null; ZEITEN = Object.freeze({}); VERSION += 1; }

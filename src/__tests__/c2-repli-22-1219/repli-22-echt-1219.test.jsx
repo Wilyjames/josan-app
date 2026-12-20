@@ -177,7 +177,8 @@ describe("I166 · R35 : indisponibilité signalée", () => {
 
 describe("I166 · personne n'importe ; graphe d'import sans paie", () => {
   it("aucun fichier de l'app n'importe les lecteurs ni l'écran (app identique à l'octet)", () => {
-    let roh = ""; try { roh = execFileSync("git", ["grep", "--untracked", "-lE", "(from|import\\()\\s*[\"'][^\"']*repli22/", "--", "src", ":!*__tests__*", ":!*lohn*", ...PAIE_AUSSCHLUSS], { encoding: "utf8" }); } catch (e) { if (e.status !== 1) throw e; }   // git grep : 1 = aucun fichier trouvé (personne n'importe)
+    let roh = ""; try { roh = execFileSync("git", ["grep", "--untracked", "-lE", "(from|import\\()\\s*[\"'][^\"']*repli22/", "--", "src", ":!*__tests__*", ":!*lohn*", ...PAIE_AUSSCHLUSS,
+      ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"], { encoding: "utf8" }); } catch (e) { if (e.status !== 1) throw e; }   // git grep : 1 = aucun fichier trouvé ; n°66 (C3 NP-1220) : + pathspec 12:06Z complète (personne n'importe)
     const importeure = roh.trim() ? roh.trim().split("\n").sort() : [];
     expect(importeure.every((f) => /\/repli22\//.test(f)), importeure.join()).toBe(true);
   });

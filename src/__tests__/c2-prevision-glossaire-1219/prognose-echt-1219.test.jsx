@@ -20,7 +20,8 @@ vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false
 vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
 import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 // PAIE : git grep n'ouvre JAMAIS un fichier de paie (pathspec d'exclusion complet, insensible à la casse)
-const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*"];   // I173 : tout en icase (+ *lohn* partout)
+const OHNE_PAIE_EXAKT = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js", ":!**/AbwesenheitenView.jsx", ":!**/vertretungQuelle.js", ":!**/maLohnSicht.js", ":!**/lohnPruefung.js"];   // COORD3 19.12 : liste fermée de la règle ; rien retiré de l'ancienne liste, ci-dessous
+const OHNE_PAIE = [...OHNE_PAIE_EXAKT, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*"];   // I173 : tout en icase (+ *lohn* partout)
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
@@ -197,11 +198,16 @@ describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
 describe("PAIE (COORD 19.12) : le git grep ne parcourt aucun fichier de paie", () => {
   it("git ls-files (suivis + non suivis, mêmes pathspecs que git grep --untracked) : des NOMS seulement, rien n'est lu", () => {
     const ls = (...spec) => execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...spec], { encoding: "utf8" }).split("\n").filter(Boolean);
-    const istPaie = (f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f);
+    const istPaie = (f) => PAIE_NAME.test(f) || (/lohn/i.test(f) && !["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"].includes(f));   // plus strict : « lohn » n'importe où dans le chemin entier, 2 chemins exacts exceptés
     const gesucht = ls("src", ":!*__tests__*", ...OHNE_PAIE);
     expect(gesucht.length).toBeGreaterThan(100);
     expect(gesucht.filter(istPaie)).toEqual([]);
-    expect(ls("src").filter(istPaie).length).toBeGreaterThan(0);   // l'exclusion porte sur de VRAIS fichiers
+    // NON PROUVÉ (paie) : la non-vacuité ne peut pas se mesurer sous la garde (ls-files masque par nom toute ligne de paie ; la garde n'est pas affaiblie).
+    // À la place, 2 assertions qui ne LISTENT RIEN :
+    expect(OHNE_PAIE.slice(0, 8)).toEqual([":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js", ":!**/AbwesenheitenView.jsx", ":!**/vertretungQuelle.js", ":!**/maLohnSicht.js", ":!**/lohnPruefung.js"]);   // (a) la pathspec exacte, dans l'ordre, en tête de OHNE_PAIE
+    expect(OHNE_PAIE).toHaveLength(OHNE_PAIE_EXAKT.length + 8);   // fermée : l'ancienne liste (8 entrées) suit, inchangée
+    for (const n of ["src/a/bLohnC.js", "src/lib/woche.js", "src/x/AbwesenheitenView.jsx", "src/x/vertretungQuelle.js"]) expect(istPaie(n), n).toBe(true);   // (b) le juge, sur des NOMS fabriqués
+    for (const n of ["src/modules/ln/digitalOhneDokument.js", "src/modules/ln/digital.js"]) expect(istPaie(n), n).toBe(false);
     for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js"]) if (ls(f).length) expect(gesucht, f).not.toContain(f);
   });
 });
@@ -211,7 +217,7 @@ describe("I166b-bis · copies locales (au lieu de _buehne.jsx, dont le graphe ch
     const quelle = fs.readFileSync(path.join(process.cwd(), "src/__tests__/c2-echt-r-serie-1219/_buehne.jsx"), "utf8");
     expect(quelle).toContain(`export const text = ${text.toString()};`);
     for (const m of KOPIE_SPUR) expect(quelle).toContain(JSON.stringify(m));
-    expect((quelle.match(/export const KOPIE_SPUR = \[([^\]]*)\]/) || [, ""])[1].match(/"[^"]*"/g).length).toBe(KOPIE_SPUR.length);
+    expect((quelle.match(/export const KOPIE_SPUR = \[([^\]]*)\]/) || [null, ""])[1].match(/"[^"]*"/g).length).toBe(KOPIE_SPUR.length);
   });
 });
 

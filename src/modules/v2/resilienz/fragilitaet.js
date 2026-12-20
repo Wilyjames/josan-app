@@ -12,6 +12,23 @@
 import { minutenEinmal, dauer, ueberlappt, stundenText, verdikt, GRUND, schlechtester } from "../kern/index.js";
 import { DOMAENE, liste, unbrauchbar, gemeinsameAbhaengigkeit, engagementsVon, hauptSegment, ungelesen } from "./modell.js";
 import { besteZuteilung, postenVon } from "./ersatz.js";
+import { zuteilungKonflikte, berlinTeile } from "../kern/index.js"; import { fragilitaetDoppelAn } from "./doppelSchalter.js";   // FRAGILITAET-DOPPEL (c3, fix:fragilitaet_doppel_1219)
+
+const WT_DOPPEL = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];   // FRAGILITAET-DOPPEL
+/** FRAGILITAET-DOPPEL : les doubles affectations déjà présentes dans le plan, en CONSTAT lisible — personne + jour, aucun id. */
+export function bestehendeDoppelbelegung(welt = {}, zuteilungen = []) {
+  const name = new Map(liste(welt.ressourcen).map((r) => [r.id, String((r.eigenschaften && r.eigenschaften.anzeige) || "").trim()]));
+  const out = new Map();
+  for (const k of zuteilungKonflikte(liste(zuteilungen))) {
+    const t = berlinTeile(k.segment.von), [, m, d] = t.tag.split("-");
+    const tag = `${WT_DOPPEL[new Date(`${t.tag}T12:00:00Z`).getUTCDay()]} ${d}.${m}.`;
+    const roh = name.get(k.ressourceId) || "";   // `anzeige` = le Kürzel, ou l'id quand la personne n'en a pas : l'id n'est JAMAIS rendu
+    const person = roh && roh !== String(k.ressourceId) && !/^name:/.test(roh) && !/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(roh) ? roh : "Person ohne Namen";
+    const text = `Bereits doppelt eingeteilt: ${person} (${tag})`;
+    if (!out.has(text)) out.set(text, { person, tag, text });
+  }
+  return [...out.values()].sort((a, b) => (a.text < b.text ? -1 : a.text > b.text ? 1 : 0));
+}
 
 
 /** Heures distinctes d'un engagement : l'union des segments de ses postes, poste par poste (deux personnes = deux contributions). */
@@ -81,6 +98,7 @@ export function entfernen(welt = {}, plan = {}, { ohne = [], geschuetzt = [] } =
     ohne: liste(ohne), ausgeschlossen: [...weg.entries()].map(([id, warum]) => ({ id, warum })), gemeinsamAusgeschlossen: [...geteilt.keys()].sort(),
     betroffen, unberuehrt: [...new Set(unberuehrt.map((x) => x.engagementId))].filter((e) => !umbau.some((u) => u.engagementId === e)).sort(), umbau,
     kosten: rep ? rep.kosten : { bekannt: 0, posten: [], nichtGemessen: [] }, abgebrochen: !!(rep && rep.abgebrochen),
+    ...(fragilitaetDoppelAn() ? { bestehendeDoppelbelegung: bestehendeDoppelbelegung(welt, z) } : {}),   // FRAGILITAET-DOPPEL : AUS, aucun champ de plus
   };
 }
 

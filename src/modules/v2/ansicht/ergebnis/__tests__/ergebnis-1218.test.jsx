@@ -2,7 +2,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { V2_ERGEBNIS, v2ErgebnisAn, ERGEBNIS_ANKER } from "../schalter.js";
@@ -18,6 +18,8 @@ const sichtbar = (t) => t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<svg
 // (6a23345da8, docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:18, recopiée ici à l'identique), le dossier modules/lohn n'est
 // pas même parcouru. `lies` = la lecture (readFileSync en vrai ; un espion dans la contre-épreuve).
 export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+// C3 K-ROUGES-ESSAI-B (19.12) : le prédicat du filtre de la marche, nommé pour être éprouvé seul (même code, aucune règle relâchée).
+export const paieWeg = (r) => PAIE_NAME.test(r) || /lohn/i.test(r);
 export function importeure(src, lies) {
   const treffer = [], paie = [];
   const rel = (p) => `src/${p.slice(src.length + 1)}`;
@@ -25,7 +27,7 @@ export function importeure(src, lies) {
     const p = resolve(d, n.name);
     if (n.isDirectory()) { if (n.name !== "node_modules" && !p.includes("/v2/ansicht/ergebnis") && !/^src\/modules\/lohn$/.test(rel(p))) lauf(p); else if (/^src\/modules\/lohn$/.test(rel(p))) paie.push(rel(p)); continue; }
     if (!/\.(jsx?|mjs)$/.test(n.name)) continue;
-    if (PAIE_NAME.test(rel(p)) || /lohn/i.test(rel(p))) { paie.push(rel(p)); continue; }   // jamais ouvert ; V2-RECETTE 19.12 (garde) : + tout chemin contenant « lohn », casse ignorée (LohnAusgleichHinweis.jsx, app-audit-lohn-*)
+    if (paieWeg(rel(p))) { paie.push(rel(p)); continue; }   // jamais ouvert ; V2-RECETTE 19.12 (garde) : + tout chemin contenant « lohn », casse ignorée (LohnAusgleichHinweis.jsx, app-audit-lohn-*)
     if ([...lies(p).matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g)].some((m) => (m[1].startsWith(".") ? resolve(d, m[1]) : m[1]).includes("/v2/ansicht/ergebnis"))) treffer.push(p);   // un import (statique ou dynamique, relatif résolu) qui mène dans ergebnis/ ; lire la feuille (design.klassen lit ergebnis/stil.js) n'est pas importer
   } };
   lauf(src);
@@ -44,11 +46,15 @@ describe("① clé AUS = rien", () => {
   it("A8 · contre-épreuve : la recherche n'ouvre AUCUN fichier de paie (lecture espionnée), et la paie existe bien dans l'arbre", () => {
     const src = resolve(__dirname, "../../../../..");
     const gelesen = [];
-    const { treffer, paie } = importeure(src, (p) => { gelesen.push(`src/${p.slice(src.length + 1)}`); return readFileSync(p, "utf8"); });
+    const { treffer } = importeure(src, (p) => { gelesen.push(`src/${p.slice(src.length + 1)}`); return readFileSync(p, "utf8"); });
     expect(gelesen.filter((r) => PAIE_NAME.test(r) || /^src\/modules\/lohn\//.test(r))).toEqual([]);
     expect(gelesen.length).toBeGreaterThan(1000);   // la recherche a bien lu l'arbre
-    expect(paie.some((r) => /(^|\/)woche\.js$/.test(r))).toBe(true);   // la paie était là, écartée par son chemin
-    expect(paie).toContain("src/modules/lohn");
+    // C3 K-ROUGES-ESSAI-B (19.12) : la suite CACHE la paie aux parcours (setup-paie-wache.mjs, décision COORD 07:38Z) — la marche
+    // ne la voit donc plus. La paie est bien dans l'arbre : prouvé par le NOM (existsSync = stat, aucune lecture) ; et le filtre de
+    // la marche (paieWeg, le même code) écarte des noms de paie fabriqués, sans aucun accès au disque.
+    expect(existsSync(resolve(src, "lib/woche.js")) && existsSync(resolve(src, "modules/lohn"))).toBe(true);
+    expect(["src/lib/woche.js", "src/modules/lohn/x.js", "src/components/LohnAusgleichHinweis.jsx", "src/x/app-audit-lohn-1.js", "src/modules/v2/ansicht/x.jsx"]
+      .filter((r) => !paieWeg(r))).toEqual(["src/modules/v2/ansicht/x.jsx"]);
     expect(treffer.length).toBeGreaterThan(0);
     // le filtre mord : sans lui, la même marche aurait ouvert ces fichiers (noms seulement, jamais lus)
     expect(PAIE_NAME.test("src/lib/woche.js") && PAIE_NAME.test("src/modules/abwesenheit/AbwesenheitenView.jsx") && PAIE_NAME.test("src/lib/lohnsaetze.js")).toBe(true);

@@ -34,7 +34,13 @@ import { appStandMelden, _appStandLeeren } from "src/modules/v2/anschluss/appSta
 import { _laufLeeren } from "src/modules/v2/anschluss/echt.js";
 import { echtStand } from "src/modules/v2/anschluss/__tests__/_echtWelt.js";
 import { appTorTeil } from "src/modules/v2/kern/appTor.js";
-window.__porte = () => ({ faul: typeof appTorTeil("faul"), h: typeof appTorTeil("h"), hatRecht: appTorTeil("hatRecht"), meineProfile: appTorTeil("meineProfile") });
+// C3 K-R3-C (20.12) : la LECTURE DE CONTRÔLE de la porte par la scène se fait sous window.__a61LeerErlaubt (posé puis retiré ici
+// seulement) : elle constate le vide voulu (07:44Z) sans déclencher a61Bewachen ; toute lecture vide par l'ÉCRAN, avant elle,
+// reste dénoncée (la garde n'est jamais coupée pendant le rendu). Le rendu non vide est exigé à part (texte > 100).
+window.__porte = () => { const avant = window.__a61LeerErlaubt; window.__a61LeerErlaubt = true;
+  try { return { faul: typeof appTorTeil("faul"), h: typeof appTorTeil("h"), hatRecht: appTorTeil("hatRecht"), meineProfile: appTorTeil("meineProfile") }; }
+  finally { window.__a61LeerErlaubt = avant; } };
+window.__porteRoh = () => appTorTeil("hatRecht");   // contre-épreuve K-R3-C : lecture vide HORS de __porte → la garde doit mordre
 window.__zeigen = (relais, fix) => {
   const karte = { "concept:v2_echte_daten_1217": "an", "fix:v2_sans_kopie_1219": "an", "concept:v2_ecran_vergleich_1217": "an", ...(fix ? { "fix:v2_vergleich_nicht_gelesen_1219": fix } : {}) };
   schalterLeserSetzen(() => karte);
@@ -82,18 +88,34 @@ describe("Vergleich réel dans Chromium — Schichten non lues", () => {
     expect(b.kopie).toBe(0);
     expect(b.anfragen).toEqual([]); expect(b.fehler).toEqual([]);
   }, 60000);
+  it("C3 K-R3-C · contre-épreuve : hors de la lecture de contrôle, une lecture vide de la porte fait toujours rougir (a61Bewachen vivant)", async () => {
+    expect(c.browser, c.grund).toBeTruthy();
+    const ctx = await c.browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await ctx.route(/^https?:\/\//, (q) => q.abort());
+    const page = await ctx.newPage();
+    await page.setContent('<!doctype html><html lang="de"><body><div id="wurzel"></div></body></html>');
+    await page.addScriptTag({ content: skript });
+    await page.evaluate(() => window.__zeigen("leer", "an"));
+    expect(await page.evaluate(() => window.__porte())).toEqual({ faul: "object", h: "object", hatRecht: null, meineProfile: null });
+    expect(await page.evaluate(() => window.__a61LeerErlaubt)).toBe(undefined);   // le drapeau est retiré après la lecture de contrôle
+    expect(await page.evaluate(() => window.__porteRoh())).toBe(null);
+    await expect(ctx.close()).rejects.toThrow(/\[A61\] ctx\.close : porte A61 vide.*hatRecht/);
+  }, 60000);
   it("07:44Z : le paquet de la scène ne contient aucun module de paie (régions du bundler, lues sur le texte assemblé)", () => {
     const regionen = (skript.match(/\/\/#region [^\n]+/g) || []).map((x) => x.slice(10));
     expect(regionen.length).toBeGreaterThan(50);
     expect(regionen.filter((x) => /lohn|lib\/woche\.js|vertretungQuelle|Abwesenheiten|roles\.js|backendFlag|styles\.js/i.test(x))).toEqual([]);
   });
   for (const breite of [390, 1280]) {
-    it(`Breite ${breite} · ① relais vide, clé AN : ${STRENG ? "« Wochenplan nicht gelesen. », jamais « Alle Schichten bereit. »" : "tête sans le patch : le constat mesuré"}`, async () => {
+    it(`Breite ${breite} · ① relais vide, clé AN : ${STRENG ? "« Wochenplan nicht gelesen. », jamais « Alle Schichten bereit. »" : "tête (R2) : « Keine Schicht gelesen. »"}`, async () => {
       const b = await zeigen("leer", "an", breite);
       if (STRENG) {
         expect(b.text).toContain("Wochenplan nicht gelesen.");
         for (const f of FALSCH) expect(b.text, f).not.toContain(f);
-      } else expect(b.text).toContain("Alle Schichten bereit.");
+      } else {   // 19.12 : tête = prod R2 (97862c5632)
+        expect(b.text).toContain("Keine Schicht gelesen.");
+        for (const f of FALSCH) expect(b.text, f).not.toContain(f);
+      }
     }, 60000);
   }
   it("② relais plein : les vrais chiffres, clé AN comme AUS (le correctif ne masque rien)", async () => {
@@ -102,9 +124,10 @@ describe("Vergleich réel dans Chromium — Schichten non lues", () => {
     expect(an.text).not.toContain("Wochenplan nicht gelesen.");
     expect((await zeigen("voll", undefined)).text).toBe(an.text);
   }, 60000);
-  it("③ clé AUS (absente, « aus ») : le texte de la tête — le constat d'origine, dans les deux modes", async () => {
+  it("③ clé AUS (absente, « aus ») : le texte de la tête (R2), dans les deux modes", async () => {
     const a = await zeigen("leer", undefined);
-    expect(a.text).toContain("Alle Schichten bereit.");
+    expect(a.text).toContain("Keine Schicht gelesen.");   // 19.12 : le texte de la tête depuis R2 (97862c5632)
+    for (const f of FALSCH) expect(a.text, f).not.toContain(f);
     expect((await zeigen("leer", "aus")).text).toBe(a.text);
   }, 60000);
 });

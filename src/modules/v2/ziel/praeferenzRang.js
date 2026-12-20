@@ -12,7 +12,7 @@
 //  PUR : importe seulement ../modell/ressourcen.js et ../kern (purs).
 // ============================================================
 import { praeferenzen, ungenutzteNaechte, PRAEFERENZ_REIHE } from "../modell/ressourcen.js";
-import { tagVon } from "../kern/index.js";
+import { tagVon } from "../kern/zeit.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const eig = (r) => (r && r.eigenschaften) || {};

@@ -87,7 +87,7 @@ describe("① Lage complète : guillemets allemands", () => {
 describe("gardes", () => {
   // I158b (19.12) : une seule ligne nette venue d'ailleurs, nommée — le hotfix de prod 0cfa530676 (REPRISE,
   // fix:v2_lage_null_1219) ajoute à lage/modell.js l'import de lageNull1219.js (+4 −3 = +1). Rien d'autre n'est admis.
-  const GENEHMIGT = { "src/modules/v2/ansicht/lage/modell.js": { commit: "0cfa530676", netto: 1 } };
+  const GENEHMIGT = { "src/modules/v2/ansicht/lage/modell.js": { commit: "0cfa530676", netto: 1 }, "src/modules/v2/ansicht/lage/V2LageVoll.jsx": { commit: "4a7d93629a", netto: 1 } };   // V2LageVoll : C3 n°70 (COORD3 02:41Z) : +1 par 4a7d93629a (K-SELBST-LESEN, fix:v2_selbst_lesen_1219)
   const netto = (c, p) => { const [plus, minus] = execFileSync("git", ["diff", "--numstat", `${c}^`, c, "--", p], { cwd: WURZEL, encoding: "utf8" }).trim().split(/\s+/).map(Number); return plus - minus; };
   const erwartet = (p) => amBasis(p).split("\n").length + (GENEHMIGT[p] ? GENEHMIGT[p].netto : 0);
   it("aucune ligne ajoutée aux quatre hôtes (sauf la ligne nommée du hotfix 0cfa530676)", () => {

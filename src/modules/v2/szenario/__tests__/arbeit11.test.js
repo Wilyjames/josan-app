@@ -122,12 +122,12 @@ describe("concept 11 · clé concept:v2_audit11_1219 AUS = app identique", () =>
     expect(tor.rechte({ istProfil, ansichtenVon })).toEqual(rechteAbgleich({ istProfil, ansichtenVon }));
     expect(tor.kapazitaet(null, { profile: ["chefin"] })).toEqual({ chefin: null });
   });
-  it("aucun fichier de l'app n'importe arbeit11 ; fiche avec Profil et Empfehlung", () => {
+  it("aucun fichier de l'app n'importe arbeit11 (sauf arbeit/organisation.js, c3 V2-PROFILE15, clé concept:v2_profile15_ecran_1220) ; fiche avec Profil et Empfehlung", () => {
     const treffer = [];
     const lauf = (d) => { for (const e of __ohnePaie(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(p); }
-      else if (/\.(js|jsx)$/.test(e.name) && !/szenario[\\/]arbeit11(Tor)?\.js$/.test(p) && /arbeit11/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);
+      else if (/\.(js|jsx)$/.test(e.name) && !/szenario[\\/]arbeit11(Tor)?\.js$/.test(p) && !/arbeit[\\/]organisation\.js$/.test(p) && /arbeit11/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);
     } };
     lauf("src");
     expect(treffer).toEqual([]);

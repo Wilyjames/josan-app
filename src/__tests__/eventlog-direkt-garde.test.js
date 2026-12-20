@@ -71,6 +71,7 @@ export const LESER = {
   "scripts/dispo/woche-ersetzen-tabellen.mjs": "T44 (16.11) : écrivait sa trace dans le texte de state:eventlog ; la trace passe désormais par verlaufAnhaengen (profil nommé, essai à blanc avant, secours sinon) ; nomme le journal en commentaire seulement — banc src/__tests__/t44/woche-ersetzen-tabellen-verlauf.test.js",
   "scripts/domaenen/bestand.mjs": "mesure : regroupe les clés state:eventlog* par famille (select)",
   "scripts/domaenen/verlauf-messung.mjs": "mesure du Verlauf : compte les clés state:eventlog* (select)",
+  "scripts/dossier-audit-1219/fv-faelle.mjs": "banc navigateur faux verts (aa4b24a4ab, 19.12) : le mot n'est qu'un motif de requête à couper (`schnitt: /eventlog|verlauf/`, réponse 500 simulée sur une base PGlite locale) ; aucune écriture du journal",
   "scripts/ext08-tarif/deeplink-druck-bank.mjs": "commentaire : le journal écrit par l'app après un geste",
   "scripts/k3-perf-lohn/lohn-messung.mjs": "commentaire (mot « Eventlog »)",
   "scripts/k4/duplikat-suche.mjs": "recherche en lecture seule (VERBOTEN refuse toute écriture)",

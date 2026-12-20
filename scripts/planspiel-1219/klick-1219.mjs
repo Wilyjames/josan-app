@@ -16,7 +16,9 @@ const DEPOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."
 const W = path.resolve(typeof ARG.wurzel === "string" ? ARG.wurzel : DEPOT);
 const BREITEN = (typeof ARG.breiten === "string" ? ARG.breiten : "390,1280").split(",").map(Number);
 
-const server = await createServer({ root: W, configFile: path.join(W, "vite.config.js"), server: { port: 0, host: "127.0.0.1" }, logLevel: "error", clearScreen: false });
+const { paieAttrappe } = await import(path.join(W, "scripts/paie-attrappe/vite-plugin.mjs"));   // C3 K-BANCS-ATTRAPE 19.12 : la paie servie par son NOM, jamais lue (comme c3/rebase-planspiel-relais-boden)
+
+const server = await createServer({ root: W, plugins: [paieAttrappe()], configFile: path.join(W, "vite.config.js"), server: { port: 0, host: "127.0.0.1" }, logLevel: "error", clearScreen: false });
 await server.listen();
 const basis = `http://127.0.0.1:${server.httpServer.address().port}`;
 const browser = await chromium.launch();

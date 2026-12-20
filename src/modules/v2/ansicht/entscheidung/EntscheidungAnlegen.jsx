@@ -17,12 +17,13 @@ import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus, ZpAbschnitt } from "../../../zwillingRegler/premium/Teile.jsx";
 import { appSupabase, appTorTeil, appHatRecht } from "../../kern/appTor.js";   // A61 (DOSSIER) : la base, le droit et les gestes par la porte commune (plus supabase.js, rechte.js ni ausfuehren.js)
 import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js";   // A44 : la garde du RPC frère (profil du bureau, jamais un MA) ; A63 : la liste du bureau, injectée dans speicher.js (pur)
-import { gestenAlle } from "../../../../lib/vernetzung/gesten.js";
+import { gestenAlle } from "../../../../lib/vernetzung/gesten.js"; import { naturAn, mitNatur } from "../../dossier/gestenNatur1220.js"; import { NaturWaehlen } from "./GestenNatur1220.jsx";   /* C3 20.12 : concept:v2_gesten_natur_1220 (AUS : rien) */
 const torGesten = () => appTorTeil("vernetzungGesten");   // déposés par lib/vernetzung/ausfuehren.js (chargé par l'hôte MeinZwillingD1 → ZwillingAuftraege) ; porte vide → { lief: false }
 import { dossierSpeichern, dossierLesen, entscheiden, vorpruefen, vorpruefungAn, neuPruefenText } from "../../dossier/speicher.js";
 import { anlegenAn, ANLEGEN_RECHT } from "./schalter.js";
 import { dossierBauen, gestenWahl, versionenAus, grundText, WIRKUNG_TEXT, MAX_OPTIONEN } from "./modell.js";
-import { dossierVerlauf } from "./dossierVerlauf.js";   // I120b n° 03 (14-13, 14-18) : versions et conflit, lecture seule, clé concept:v2_audit_14_15_1219
+import { dossierVerlauf } from "./dossierVerlauf.js"; import { wirkungAn } from "./wirkungFelder1220.js"; import { WirkungEingabe, WirkungAnzeige } from "./WirkungFelder1220.jsx";   // I120b n° 03 (14-13, 14-18) : versions et conflit, lecture seule, clé concept:v2_audit_14_15_1219 · C3 20.12 : concept:v2_dossier_wirkung_felder_1220 (AUS : rien)
+import { abweichungMehr } from "./abweichung1220.jsx"; import { statistikAn, bezuegeLesen } from "../../dossier/speicher.js"; import { KetteAbschnitt } from "./StatistikKette1220.jsx";   /* LOT 12 (concept:v2_dossier_statistik_1220, §16.2) : AUS = rien lu, rien monté */   // LOT concept:v2_vorpruefung_abweichung_1220 : AUS = l'élément d'avant, tel quel
 
 // La feuille de l'écran, posée en <style> avec lui seulement (clé AUS : rien de plus dans le DOM). rem seulement.
 const CSS = ".v2a-form{display:flex;flex-direction:column;gap:.5rem;min-width:0}.v2a-form label{display:flex;flex-direction:column;gap:.25rem;min-width:0}"
@@ -88,12 +89,12 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
   const [meldung, setMeldung] = useState(null);
   const [pruefung, setPruefung] = useState({});   // id → phrase de la pré-vérification
   const [laeuft, setLaeuft] = useState(false);
-  const [befund, setBefund] = useState({});   // id → rendu brut de la pré-vérification (I120b, lu seulement par verlaufBlock)
+  const [befund, setBefund] = useState({}); const [kette, setKette] = useState(null);   /* LOT 12 (concept:v2_dossier_statistik_1220) : AUS = reste null, rien rendu */   // id → rendu brut de la pré-vérification (I120b, lu seulement par verlaufBlock)
   const wahl = gestenWahl(dienste.gesten());
   const g7 = vorpruefungAn(karte);
   const lesen = async () => {
     const r = await dossierLesen(null, { rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
-    setListe(r.lief ? r.dossiers.filter((d) => d && d.phase === "gespeichert") : { fehler: true });
+    setListe(r.lief ? r.dossiers.filter((d) => d && d.phase === "gespeichert") : { fehler: true }); if (statistikAn(karte)) { const ent = r.lief ? r.dossiers.filter((d) => d && d.phase === "entschieden").slice(0, 20) : []; setKette({ dossiers: ent, bezuege: await bezuegeLesen(ent.map((d) => d.id), { rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile }) }); }   // LOT 12
   };
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f) => { setLaeuft(true); try { await f(); } finally { setLaeuft(false); } };
@@ -101,7 +102,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
 
   const speichern = () => tun(async () => {
     const anschluss = await dienste.lesung();
-    const b = dossierBauen(form, { stichtag: Math.floor(dienste.jetzt() / 60000), verantwortlich: "Büro", anschluss, erlaubt: wahl.map((g) => g.id) });
+    const b = dossierBauen(form, { stichtag: Math.floor(dienste.jetzt() / 60000), verantwortlich: "Büro", anschluss, erlaubt: wahl.map((g) => g.id), wirkung: wirkungAn(karte) });
     if (!b.ok) { setMeldung({ fehler: true, text: b.fehler }); return; }
     const r = await dossierSpeichern(b.dossier, { gesten: b.gesten, rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
     if (!r.lief) { setMeldung({ fehler: true, text: grundText(r) }); return; }
@@ -124,7 +125,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
   });
 
   const titel = tt("Entscheidung anlegen");
-  const gesteText = (id) => { const g = wahl.find((x) => x.id === id); return g ? g.text : tt("Nur lesen"); };
+  const gesteText = (id) => { const g = wahl.find((x) => x.id === id); return naturAn(karte) && id ? mitNatur(g ? g.text : tt("Unbekannter Schritt"), id, dienste.gesten()) : g ? g.text : tt("Nur lesen"); };
   return (
     <ZpKarte anker="v2-entscheidung-anlegen" label={titel}>
       <style>{CSS}</style>
@@ -135,11 +136,11 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
           <label>{tt("Objekt")}<input type="text" value={form.objekt} maxLength={300} data-feld="objekt" onChange={(e) => setForm((f) => ({ ...f, objekt: e.target.value }))} /></label>
           {form.optionen.map((o, i) => (
             <div key={i} className="v2a-option" data-option={i}>
-              <label>{`${tt("Option")} ${i + 1}`}<input type="text" value={o.name} maxLength={120} data-feld={`option-${i}`} onChange={(e) => option(i, { name: e.target.value })} /></label>
+              <label>{`${tt("Option")} ${i + 1}`}<input type="text" value={o.name} maxLength={120} data-feld={`option-${i}`} onChange={(e) => option(i, { name: e.target.value })} /></label>{wirkungAn(karte) ? <WirkungEingabe o={o} i={i} option={option} /> : null}
               <div className="v2a-gesten" role="group" aria-label={`${tt("Geste für Option")} ${i + 1}`}>
                 <button type="button" className="v2e-knopf" aria-pressed={o.geste == null} data-geste-wahl="" onClick={() => option(i, { geste: null })}>{tt("Nur lesen")}</button>
                 {wahl.map((g) => (
-                  <button key={g.id} type="button" className="v2e-knopf" aria-pressed={o.geste === g.id} data-geste-wahl={g.id} onClick={() => option(i, { geste: g.id })}>{tt(g.text)}</button>
+                  <button key={g.id} type="button" className="v2e-knopf" aria-pressed={o.geste === g.id} data-geste-wahl={g.id} onClick={() => option(i, { geste: g.id })}>{naturAn(karte) ? mitNatur(tt(g.text), g.id, dienste.gesten()) : tt(g.text)}</button>
                 ))}
               </div>
             </div>
@@ -154,21 +155,21 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
         {!liste ? <ZpLeer titel={tt("Wird geladen …")} neutral /> : liste.fehler ? <ZpFehler titel={tt("Dossiers nicht gelesen")} onErneut={lesen} /> : !liste.length ? <ZpLeer titel={tt("Kein offenes Dossier")} neutral /> : (
           <ZpListe>
             {liste.map((d) => (
-              <ZpZeile key={d.id} titel={d.objekt} data-dossier={d.id} mehr={verlaufBlock(d, befund[d.id], karte)}
+              <ZpZeile key={d.id} titel={d.objekt} data-dossier={d.id} mehr={abweichungMehr(d, befund[d.id], karte, wirkungAn(karte) ? <>{verlaufBlock(d, befund[d.id], karte)}<WirkungAnzeige d={d} /></> : verlaufBlock(d, befund[d.id], karte), { erlaubt: wahl.map((g) => g.id), laeuft, uebernehmen: (f) => { setForm(f); setMeldung({ fehler: false, text: "Optionen übernommen. Bitte prüfen und speichern." }); } })}
                 meta={[pruefung[d.id] ? tt(pruefung[d.id]) : "", ...(d.optionen || []).map((o) => `${o.name} (${gesteText(o.geste)})`)].filter(Boolean).join(" · ")}
                 rechts={(
                   <>
                     <ZpStatus stand="ungemessen">{tt("Offen")}</ZpStatus>
                     {g7 ? <ZpAktion art="sek" disabled={laeuft} data-v2a="pruefen" onClick={() => neuPruefen(d)}>{tt("Quellen neu prüfen")}</ZpAktion> : null}
                     {(d.optionen || []).filter((o) => o && o.geste).map((o) => (
-                      <ZpAktion key={o.id} disabled={laeuft} data-v2a="waehlen" data-option-id={o.id} onClick={() => waehlen(d, o)}>{`${tt("Wählen")}: ${o.name}`}</ZpAktion>
+                      naturAn(karte) ? <NaturWaehlen key={o.id} d={d} o={o} laeuft={laeuft} gesten={dienste.gesten} waehlen={waehlen} /> : <ZpAktion key={o.id} disabled={laeuft} data-v2a="waehlen" data-option-id={o.id} onClick={() => waehlen(d, o)}>{`${tt("Wählen")}: ${o.name}`}</ZpAktion>
                     ))}
                   </>
                 )} />
             ))}
           </ZpListe>
         )}
-      </ZpAbschnitt>
+      </ZpAbschnitt>{kette ? <KetteAbschnitt dossiers={kette.dossiers} bezuege={kette.bezuege} /> : null}
     </ZpKarte>
   );
 }

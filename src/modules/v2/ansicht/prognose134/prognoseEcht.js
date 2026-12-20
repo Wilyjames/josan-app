@@ -114,7 +114,7 @@ export function prognosenBewerten(zeilen, heute) {
   const hz = new Map([...HORIZONTE.map((h) => h.key), "jenseits"].map((k) => [k, { ausgegeben: 0, faellig: 0 }]));
   const zeilenAus = [];
   let faellig = 0, festgelegt = 0;
-  for (const [k, liste] of [...gruppen.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+  for (const [, liste] of [...gruppen.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
     liste.sort((a, b) => (a.am < b.am ? -1 : a.am > b.am ? 1 : 0));
     const erste = liste[0], letzte = liste[liste.length - 1];
     const vergleich = tagePlus(erste.montag, 7);

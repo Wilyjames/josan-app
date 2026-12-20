@@ -30,7 +30,8 @@ const SEITE = "/src/__tests__/hotfix-fuhrpark-kw-1111/browser/kw.html";
 let server, browser, basis;
 
 beforeAll(async () => {
-  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error",
+  const { paieAttrappe } = await import(path.join(WURZEL, "scripts/paie-attrappe/vite-plugin.mjs"));   // C3 K-BANCS-ATTRAPE 19.12 : la paie servie par son NOM, jamais lue
+  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", plugins: [paieAttrappe()],
     server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
   await server.listen();
   basis = "http://127.0.0.1:" + server.httpServer.address().port;

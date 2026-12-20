@@ -4,12 +4,16 @@ import fs, { readdirSync, statSync } from "node:fs";   // fs.readFileSync : espi
 import { join, resolve } from "node:path";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { PAIE } from "../../__tests__/_paieSpur.js";   // PAIE (COORD 19.12) : même liste que PAIE_NAME (d2-alt-spuren), prise DANS v2 (règle vague 2 : les tests du lot n'importent que v2), appliquée AVANT toute lecture
+// C3 K-BANCS-ATTRAPE : copie EN LIGNE de istPaieName (règle vague 2 : les tests du lot n'importent que v2). « lohn » n'importe où dans le chemin, casse ignorée, sauf les 2 chemins EXACTS de la règle 13:18Z.
+const istPaieName = (p) => { const r = String(p).split("\\").join("/"); if (LOHN_EXAKT.has(r)) return false; return /lohn/i.test(r) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(r); };
 
 const V2 = resolve(__dirname, "../..");
 const SRC = resolve(__dirname, "../../../..");
 const WURZEL = resolve(SRC, "..");
 const PAIE_NAME = { test: (r) => PAIE.test(`/${r}`) };   // chemins relatifs à la racine (src/…), comme PAIE_NAME
-const paie = (p) => { const r = p.slice(WURZEL.length + 1).split("\\").join("/"); return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
+// Ordre n°18 / règle 13:18Z : /lohn/i sur le chemin ENTIER (relatif au dépôt) écarte AVANT toute lecture ou stat ; seules ces 2 exceptions exactes (« digita·lOhne », « signa·lOhne », pas de la paie) sont lues.
+const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const paie = (p) => { const r = p.slice(WURZEL.length + 1).split("\\").join("/"); return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`) || (/lohn/i.test(r) && !LOHN_EXAKT.has(r)); };
 const TEST_DATEI = (p) => /\/__tests__\/|\.test\.jsx?$/.test(p);   // I145b / COORD 19.12 : une chaîne de banc n'est pas un import
 const readFileSync = (f, enc) => fs.readFileSync(f, enc);
 

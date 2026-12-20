@@ -13,6 +13,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path"; import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { istPaieName } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 
 const M = "src/modules/";
 const CAS = [
@@ -32,7 +33,11 @@ const CAS = [
 const lire = (f) => readFileSync(resolve(process.cwd(), f), "utf8");
 
 describe("ANC · décision A : aucune racine d'écran posée par le lot", () => {
-  for (const c of CAS) {
+  // C3 K-BANCS-ATTRAPE 19.12 : un fichier de PAIE (par son NOM) n'est jamais lu — son cas est NON PROUVÉ, déclaré au rapport.
+  it("paie : un seul cas écarté par le nom (lohn-verlauf-exports), aucun autre", () => {
+    expect(CAS.filter((c) => istPaieName(c.datei)).map((c) => c.anker)).toEqual(["lohn-verlauf-exports"]);
+  });
+  for (const c of CAS.filter((x) => !istPaieName(x.datei))) {
     it(`${c.anker} : ${c.fois} fois dans ${c.datei.split("/").pop()}`, () => {
       const n = lire(c.datei).split(`data-anker="${c.anker}"`).length - 1;
       expect(n).toBe(c.fois);

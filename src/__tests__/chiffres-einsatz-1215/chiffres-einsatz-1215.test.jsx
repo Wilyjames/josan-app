@@ -21,6 +21,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js"; import { istPaieCode } from "./_paieCode.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
+import { istPaieName, geaendertSeit, skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
 
 vi.setConfig({ testTimeout: 240000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -371,7 +372,19 @@ describe("④ fuseau : Berlin, frontière dimanche/lundi", () => {
 
 describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
   it("fichiers épinglés et fichiers interdits", () => {
-    const gleich = (f) => expect(lies(f), f).toBe(basis(f));
+    // K-ROUGES-CODE (20.12) : KommTeam.jsx a changé APRÈS la base par UN seul commit voulu, K-DOSSIER-AUDIT-3 30f6256a3f
+    // (fix:dossier_audit_3_1219 AUS, fiche docs/schalter/fix-dossier-audit-3-1219.md). Même précision, à l'octet et en chaîne :
+    // la version d'avant ce commit = la base, la tête = ce commit, et aucun autre commit ne touche le fichier depuis la base.
+    const NACH_BASIS = { "src/modules/dispoteam/komm/KommTeam.jsx": "30f6256a3f" };
+    const an = (ref, f) => execFileSync("git", ["show", `${ref}:${f}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+    const gleich = (f) => {
+      const c = NACH_BASIS[f];
+      if (!c) { expect(lies(f), f).toBe(basis(f)); return; }
+      expect(an(`${c}^`, f), f).toBe(basis(f));
+      expect(lies(f), f).toBe(an(c, f));
+      const voll = execFileSync("git", ["rev-parse", `${c}^{commit}`], { cwd: WURZEL }).toString().trim();
+      expect(execFileSync("git", ["rev-list", `${BASIS_SHA}..HEAD`, "--", f], { cwd: WURZEL }).toString().trim().split("\n"), f).toEqual([voll]);
+    };
     for (const f of [`${VZ}/planZwilling.js`, `${VZ}/abdeckungBefund1214.js`, `${VZ}/appZwilling.js`, `${VZ}/ZwillingBefund.jsx`, "src/styles.js", "src/modules/assistent/components/AssistentFrage.jsx",
       "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx"]) gleich(f);
     const zeilen = (f) => lies(f).split("\n").length;
@@ -399,7 +412,7 @@ describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
     const fiche = lies("docs/schalter/hotfix-chiffres-einsatz-1215.md");
     expect(fiche).toContain("hotfix:chiffres_einsatz_1215"); expect(fiche).toContain("Rückweg");
     expect(lies("src/modules/zwillingRegler/leitstand/fichenIndex.json")).toContain("\"hotfix:chiffres_einsatz_1215\":true");
-    for (const [s, a] of [["scripts/messung-schalter-manifest.mjs", "--pruefen"], ["scripts/zwilling-fichen-index.mjs", "--pruefen"], ["scripts/echtzeit-karte.mjs", "--check"]]) execFileSync("node", [s, a], { cwd: WURZEL });
+    for (const [s, a] of [["scripts/messung-schalter-manifest.mjs", "--pruefen"], ["scripts/zwilling-fichen-index.mjs", "--pruefen"], ["scripts/echtzeit-karte.mjs", "--check"]]) skriptLauf(s, [a], WURZEL);
   });
 });
 const wcL = (f) => (lies(f).match(/\n/g) || []).length;

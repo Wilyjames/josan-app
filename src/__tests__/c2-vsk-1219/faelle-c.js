@@ -42,20 +42,25 @@ export const FAELLE = [
       /Los B · Mo 14\.12\., 22–6 Uhr: 1 × Fahrzeug: zulässiges Fahrzeug/, /Los C · Mo 14\.12\., 22–6 Uhr: 1 × 100, 1 × Unterkunft: Bett/,   // expliquée, par domaine
       /Fahrzeug: V-A: Im selben Zeitraum schon für einen anderen Einsatz vergeben/,   // mobilisable localement ≠ affectation de la semaine
       /Fahrzeug: 2 von 3 Schichten geprüft \(kein Fahrzeug für dieses Team zugeordnet\) · Unterkunft: 1 von 3 Schichten geprüft/,   // réponse incomplète : domaine
-      /nichts wird gespeichert, niemand wird benachrichtigt · 2026-12-14 – 2026-12-20/,   // période
+      // c0e9a2eb3e7 (fix:v2_r2_datum_1219) et concept:v2_quellen_zeit_voll_1219 / concept:v2_quellen_zeit_1218 : dates TT.MM.JJJJ à l'écran
+      /nichts wird gespeichert, niemand wird benachrichtigt · 14\.12\.2026 – 20\.12\.2026/,   // période
     ] }],
     fehlt: [{ stand: null, heute: HEUTE, schirme: ["vergleich", "krise", "lageVoll"], muss: [...LEER_ECHT, ...LEER_LAGE] },
-      { stand: ohneFuhrpark, teil: true, heute: HEUTE, schirme: ["krise"], muss: [/Fahrzeug: 0 von 3 Schichten geprüft \(Fahrzeuge nicht gelesen\)/] }],
+      { stand: ohneFuhrpark, teil: true, heute: HEUTE, schirme: ["krise"], muss: [
+        // 1a81538f91c (V2 R2 R-2) : inconnu ≠ 0 — « nicht geprüft (… nicht gelesen) », jamais « 0 von 3 » quand la source manque
+        /Fahrzeug: nicht geprüft \(Fahrzeuge nicht gelesen\) · Unterkunft: 1 von 3 Schichten geprüft/] }],
   },
   {
     id: "§9.1", titel: "État de départ (trois sites la même nuit, équipes indivisibles, V-B en panne, un seul lit à C)",
     echt: [{ stand: weltC, heute: HEUTE, schirme: ["wochenplan", "krise", "lageVoll"], muss: [
-      /Los A · Mo 14\.12\., 22–6 Uhr 150 · MA-01 100 · offen zu bestätigen/,
-      /Los B · Mo 14\.12\., 22–6 Uhr 150 · MA-02 100 · offen nicht möglich/,
-      /Los C · Mo 14\.12\., 22–6 Uhr 150 · offen 100 · offen nicht möglich/,
+      // d35194252ff (V2 R2, arbitrage COORD) : fonctions dans l'écriture officielle (« 150 SA », « 100 SI »)
+      /Los A · Mo 14\.12\., 22–6 Uhr 150 SA · MA-01 100 SI · offen zu bestätigen/,
+      /Los B · Mo 14\.12\., 22–6 Uhr 150 SA · MA-02 100 SI · offen nicht möglich/,
+      /Los C · Mo 14\.12\., 22–6 Uhr 150 SA · offen 100 SI · offen nicht möglich/,
       /Dienst-Std\. im Plan \(alle Posten\) 48 Std\. Std\. möglich, wenn bestätigt 16 Std\. Teams vollständig 2 von 3/,   // 3 × 2 × 8 Std.
       /Fahrzeug: V-B: Fahrzeug in der Werkstatt \(Panne\)/,
-      /blockiert 2 nicht möglich Baustelle Los B Mo 14\.12\., 22–6 Uhr · Team 150 \+ 100 .{0,20}nicht möglich Baustelle Los C/,
+      // d35194252ff (« 150 SA + 100 SI ») et 6155fb07649 (concept:v2_lage_komplett_1219 : raison et chaîne par Einsatz) — chaîne EXACTE, sans .{0,20}
+      /blockiert 2 nicht möglich Baustelle Los B Mo 14\.12\., 22–6 Uhr · Team 150 SA \+ 100 SI blockiert · Team nicht vollständig: 1 × Fahrzeug: zulässiges Fahrzeug fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × Fahrzeug: zulässiges Fahrzeug nicht möglich Baustelle Los C/,
       /Quellen: 8 gelesen · 7 nicht gelesen/,
     ] }],
     fehlt: [{ stand: null, heute: HEUTE, schirme: ["wochenplan", "krise", "lageVoll"], muss: [...LEER_ECHT, ...LEER_LAGE, /Diese Woche: nicht gelesen\./] }],

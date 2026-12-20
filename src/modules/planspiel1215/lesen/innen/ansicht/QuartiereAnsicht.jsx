@@ -8,7 +8,7 @@
 //  (planspiel:quartiere_echt_1218 ET concept:v2_echte_daten_1217) avant de monter cette vue.
 //  PROPS : quartiere (sortie de lesenQuartiere), auswahl, onAuswahl(id), onZiel(ziel), onZurueck(), pfad, thema, nacht, aktionen.
 // ============================================================
-import InnenAnsicht, { kwText, datumText } from "./InnenAnsicht.jsx";
+import InnenAnsicht, { kwText, datumText } from "./InnenAnsicht.jsx";   import { knopfGrund } from "../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */
 import { innenCss } from "./stil.js";   import { objekteNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // HOTFIX 1219 (PLANSPIEL-3, COORD 09:19) : fix:planspiel_null_1218
 
 export { QUARTIERE_ECHT_SCHALTER } from "../../quartiere.js";
@@ -71,7 +71,7 @@ export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl,
       <style>{".pi-innen .pi-kachel{font:inherit;text-align:left;cursor:pointer;color:inherit;min-height:2.75rem}.pi-innen .pi-kachel:hover{border-color:var(--pi-akzent)}.pi-innen .pi-kachel:focus-visible{outline:.1875rem solid var(--pi-akzent);outline-offset:.125rem}"}</style>
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
-          <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
+          <button type="button" className="pi-knopf" disabled={!zurueck} title={knopfGrund(!zurueck, "Schon auf der obersten Ebene")} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
           <ol className="pi-pfad">
             {basisPfad.map((p, i) => (
               <li key={`${i}${p.titel}`} style={{ display: "contents" }}>

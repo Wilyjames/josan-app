@@ -22,8 +22,11 @@ export const FAELLE = [
     id: "§1.1", titel: "Ce que Josan doit pouvoir décider (premier écran : assurer, tenir ensemble, premier obstacle)",
     echt: [{ stand: weltA, schirme: ["lageVoll", "vergleich"], muss: [
       /Umfang: alle Baustellen alle Baustellen Baustelle Nord Baustelle Ost Baustelle Süd Baustelle West/,   // 1 · que devons-nous assurer
-      /Posten offen: 1 · Teams vollständig: 4 von 5/,                                                         // 2 · tenir ensemble
-      /Ausgewählte Entscheidung nicht möglich Baustelle Ost v2·400e Zeit Mi 16\.12\., 6–14 Uhr Offene Rolle 1 × 150/,   // 3 · premier obstacle + heure
+      // 27865921481 (V2 R2 R-6, FAUX-VERTS F2, sous concept:v2_echte_daten_1217) : le maillon 2 compte les postes du PLAN (posten[].fest),
+      // plus les verdicts (fehlend) — l'ancien « Posten offen: 1 · Teams vollständig: 4 von 5 » était le faux vert.
+      /2 · Geplant nicht gemessen Posten offen: 3 · Teams vollständig: 2 von 5 3 · Bestätigt/,              // 2 · tenir ensemble
+      // e8321f49d3d (concept:v2_ohne_id_null_1219) et 6155fb07649 (concept:v2_lage_komplett_1219) : plus de Kennung (v2·400e) à l'écran
+      /Ausgewählte Entscheidung nicht möglich Baustelle Ost Zeit Mi 16\.12\., 6–14 Uhr Offene Rolle 1 × 150/,   // 3 · premier obstacle + heure
       /Team nicht vollständig: 1 × 150 fehlt\. Ohne diese Funktion kann das ganze Team nicht arbeiten \(16 Std\. betroffen\)/,
       /P1 · mit Verstärkung je offenem Posten Verdikt zu bestätigen 5 von 5 Schichten nicht bereit\. Std\. möglich, wenn bestätigt 81 Std\./,   // 4 · que change l'option
     ], fest: [/Fenster 2026-12-14 – 2026-12-20/, /Ein Team ist unteilbar: fehlt eine Funktion, ist das ganze Team verhindert/] }],
@@ -53,7 +56,10 @@ export const FAELLE = [
   {
     id: "§2.3", titel: "« −53 » et « 6 offen · machbar » coexistent (Deckung, Machbarkeit, heures : trois calculs distincts)",
     echt: [{ stand: weltA, schirme: ["lageVoll", "krise"], muss: [
-      /Bedarfsdeckung 80,2 % Basis Plan/,
+      // 27865921481 (V2 R2 R-6, FAUX-VERTS F2, planZugeteilt) : Bedarfsdeckung « Basis Plan » = heures des Schichten dont le PLAN tient tous
+      // les postes. L'ancien 80,2 % (verdicts) était le faux vert ; valeur réelle mesurée, lue dans la ligne Kennzahlen (source : Wochenplan).
+      // 772441fbd5 (concept:v2_basis_auftrag_1220, concept 19.1c, A1) : la scène met toutes les clés AN ; la base dit « Plan (abgeleitet) ».
+      /Kennzahlen Stand 10:00 · Wochenplan Bedarfsdeckung 40,7 % Basis: Plan \(abgeleitet\) · Auftrag nicht gelesen Einsatzbereitschaft/,
       /Einsatzbereitschaft 0 %/,
       /Dienst-Std\. im Plan \(alle Posten\) 81 Std\. Std\. möglich, wenn bestätigt 65 Std\. Teams vollständig 4 von 5/,
     ], fest: [/Stunden werden einmal gezählt \(Vereinigung der Zeitfenster\)/] }],
@@ -62,11 +68,20 @@ export const FAELLE = [
   {
     id: "§4.2", titel: "Parcours à conserver (le même maillon, la même Kennung de la Lage au Wochenplan et au dossier)",
     echt: [{ stand: weltA, schirme: ["lageVoll", "wochenplan", "dossier"], muss: [
-      /Baustelle Ost v2·400e/,
-      /Ost · Mi 16\.12\., 6–14 Uhr 100 · MA-04 150 · offen nicht möglich/,
-      /v2·400e · Ost · Mi 16\.12\., 6–14 Uhr/,
-      /Nord · Mo 14\.12\., 22–6 Uhr v2·512c MA-01 ist im Plan zur selben Zeit zweimal eingeteilt/,
-    ], fest: [/Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage\./,
+      // e8321f49d3d / 6155fb07649 (ohne_id_null, lage_komplett) : la Kennung n'est plus affichée ; « même maillon » prouvé par `ident` ci-dessous
+      /Ausgewählte Entscheidung nicht möglich Baustelle Ost Zeit Mi 16\.12\., 6–14 Uhr/,
+      // d35194252ff (V2 R2, arbitrage COORD) : fonctions dans l'écriture officielle (« 100 SI », « 150 SA »)
+      /Ost · Mi 16\.12\., 6–14 Uhr 100 SI · MA-04 150 SA · offen nicht möglich/,
+      // 97862c56321 (V2 R2, arbitrage COORD) : Experte « Objekte » sans Kennung
+      /Objekte der Rechnung Nord · Mo 14\.12\., 22–6 Uhr Süd · Mo 14\.12\., 22–6 Uhr Nord · Di 15\.12\., 22–6 Uhr Ost · Mi 16\.12\., 6–14 Uhr West · Do 17\.12\., 8–16:30 Uhr/,
+      // e8321f49d3d (ohne_id_null) : le dossier sans Kennung
+      /Nord · Mo 14\.12\., 22–6 Uhr MA-01 ist im Plan zur selben Zeit zweimal eingeteilt/,
+    ],
+    // aucune Kennung à l'écran (ni forme courte ni longue) — concept:v2_ohne_id_null_1219
+    nie: [/v2·[0-9a-f]{4}/, /\bv2-[0-9a-f]{16}\b/],
+    // le même maillon, par l'identité NON affichée : Lage (volet) → Wochenplan ; Dossier → Wochenplan
+    ident: [{ von: ["lageVoll", "data-v2l-volet"], zu: [["wochenplan", "data-verdikt-id"]] }, { von: ["dossier", "data-verdikt"], zu: [["wochenplan", "data-verdikt-id"]] }],
+    fest: [/Tippe ein Verdikt an: Grund und Quellen\./,   // e8321f49d3d (ohne_id_null) : la phrase ne promet plus de Kennung (identité : `ident`)
       /Niemand wurde gefragt, niemand eingeteilt\. Die Entscheidung bleibt im Wochenplan\./] }],
     fehlt: [{ stand: null, schirme: ["lageVoll", "wochenplan", "dossier"], muss: [...LEER_LAGE, ...LEER_ECHT] }],
   },

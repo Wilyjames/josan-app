@@ -87,6 +87,11 @@ const ERLAUBT = {
   "src/modules/ln/components/LnwVorbereitung.jsx": [2, AUTRE_SENS],
   "src/modules/maDesign2/stunden/Stunden.jsx": [1, AUTRE_SENS],
   "src/modules/material/nichterhalten.js": [1, AUTRE_SENS],
+  //  Entrées du 20.12 (K-CORR-PREEX-A) — PLANSPIEL, lecture seule des cellules du plan : le Planspiel ne lit JAMAIS perDay.abgerechnet
+  //  (liste blanche en tête de wochenplan.js et _schichten.js : colonne de paie). « gemeldet » y est le NOM de la personne planifiée,
+  //  repli de l'identifiant quand maId manque (9f6a7ec25c PLANSPIEL-2 C2-SICHT-MA ; 5b91f0027e F43 B4 homonymes).
+  "src/modules/planspiel1215/lesen/innen/_schichten.js": [1, "nom de la personne planifiée → identifiant (maId d'abord), abgerechnet jamais lu (paie)"],
+  "src/modules/planspiel1215/lesen/innen/wochenplan.js": [2, "nom de la personne planifiée → identifiant (maId d'abord) et libellé, abgerechnet jamais lu (paie)"],
   "src/modules/smart/gedaechtnisRepository.js": [1, AUTRE_SENS + " (josan-g18 : la cloche de la veille ne sonne qu'une fois ; OUI M1 10:01Z)"],
 };
 

@@ -30,6 +30,7 @@
 //  le Mitarbeiter lui-même (betrachter « mitarbeiter », option `selbst` = son id) → lui seul ; sinon { verweigert: true }.
 // ============================================================
 import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
+import { ablaufOeffnenAn } from "../../../../lib/fixPlanspielInnenAblaufOeffnen1220.js";   // P-INNEN-ABLAUF-OEFFNEN (AUS : rien)
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 // BUERO = la même liste que la BUERO_LISTE du lecteur RPC de la Vernetzung (le banc compare les deux) ; leserRpc.js n'est pas
 // importé : il tire Supabase (garde H4 ④).
@@ -98,6 +99,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche gewählt: die Woche ist nicht gelesen." });
   const Q = Object.fromEntries(QUELLEN.map((k) => [k, quelle(q, k)]));
+  const AO = ablaufOeffnenAn(q);   // P-INNEN-ABLAUF-OEFFNEN (fix:planspiel_innen_ablauf_oeffnen_1220, AUS : faux, le modèle d'avant)
   for (const k of QUELLEN) if (!Q[k]) nichtGelesen.push({ id: k, text: nichtGelesenText(k) });
 
   // qui : la liste des MA (Stammdaten), sinon les ids vus dans les sources ; ordre des ids (jamais un rang)
@@ -163,7 +165,8 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
         const name = abw ? ABWESENHEIT_TITEL : txt(folge.modell && folge.modell.name) || "Ablauf";
         ablaeufe.push({ ketteId: txt(k.id), name, lohn: /lohn/i.test(mid) || undefined,
           schritt: jetzt && !/lohn/i.test(mid) ? (abw ? ABWESENHEIT_SCHRITT : txt(jetzt.titel)) : null, frist,
-          fertig: lage.filter((z) => z.stand === "erledigt").length, gesamt: lage.length });
+          fertig: lage.filter((z) => z.stand === "erledigt").length, gesamt: lage.length,
+          ...(AO && !abw && !/lohn/i.test(mid) && mid ? { ablaufId: mid, laufend: jetzt ? 1 : 0 } : {}) });   // P-INNEN-ABLAUF-OEFFNEN : AN, l'id du modèle (ni paie, ni absence)
       }
     }
 

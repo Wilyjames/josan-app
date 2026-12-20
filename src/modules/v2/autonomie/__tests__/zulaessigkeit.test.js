@@ -181,7 +181,15 @@ describe("R33 · module désactivé / clés indisponibles : aucun nouveau geste,
     expect(reinheit(resolve(__dirname, "../index.js"), { erlaubtUnter: V2 }).verboten).toEqual([]);
     const SRC = resolve(__dirname, "../../../..");
     const alle = (d, o = []) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) alle(p, o); else if (/\.(js|jsx)$/.test(n)) o.push(p); } return o; };
-    expect(alle(SRC).filter((f) => !f.startsWith(V2) && /v2\/autonomie/.test(readFileSync(f, "utf8")))).toEqual([]);
+    // K-ROUGES-ESSAI-A (c3, 19.12, R33) : « aucun ÉCRAN » = aucun fichier de l'APP ; un banc (dossier __tests__ ou *.test.*) qui
+    // importe le lot n'est pas un écran (ex. src/__tests__/c2-vsk-reste-1219/r59-stufen-echt-1219.test.jsx, I163g).
+    const istBanc = (f) => /(^|\/)__tests__\//.test(f) || /\.test\.[jm]?jsx?$/.test(f);
+    const importeure = alle(SRC).filter((f) => !f.startsWith(V2) && /v2\/autonomie/.test(readFileSync(f, "utf8")));
+    expect(importeure.filter((f) => !istBanc(f))).toEqual([]);
+    // contre-épreuve : le parcours voit bien les importeurs (le banc r59 en est un), et le tri ne retire QUE des bancs
+    expect(importeure.some((f) => f.endsWith("src/__tests__/c2-vsk-reste-1219/r59-stufen-echt-1219.test.jsx"))).toBe(true);
+    expect(["src/lib/x.js", "src/modules/v2/ansicht/X.jsx"].filter(istBanc)).toEqual([]);
+    expect(["src/__tests__/a/b.test.jsx", "src/modules/x/__tests__/y.js"].every(istBanc)).toBe(true);
   });
 });
 

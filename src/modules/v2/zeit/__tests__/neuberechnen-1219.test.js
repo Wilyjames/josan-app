@@ -143,7 +143,7 @@ describe("concept 16.8 · clé AUS = app identique (aucun fichier de l'app n'imp
       else if (/\.(jsx?|mjs)$/.test(f.name) && !p.endsWith("neuBewertung168.js") && /neuBewertung168/.test(fs.readFileSync(p, "utf8"))) treffer.push(path.relative(racine, p));
     } };
     lauf(racine);
-    expect(treffer.filter((f) => f !== "src/modules/v2/anschluss/echt.js")).toEqual([]);
+    expect(treffer).toEqual(["modules/v2/anschluss/echt.js"]);   // RACCORD C1 n° 19 : le seul point de branchement (racine = src/)
   });
 });
 

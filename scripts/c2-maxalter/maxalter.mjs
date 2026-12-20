@@ -40,7 +40,7 @@ export const BELEGE = Object.freeze({
   vertretungNichtGelesen: { ort: "src/modules/v2/anschluss/zusatz.js:11", muss: "Vertretungsplan (Büro) : non lu", sagt: "le Vertretungsplan n'est pas lu par la V2 (sa source passe par la paie)" },
   schulungRelais: { ort: "src/modules/v2/anschluss/quellen.js:17", muss: "Daten noch nicht im Relais", sagt: "Schulungen : données pas encore dans le relais" },
   zeitStempel: { ort: "src/modules/v2/anschluss/appStand.js:26", muss: "alt[k] !== neu[k]", sagt: "l'heure de lecture n'avance que si la RÉFÉRENCE change" },
-  neuLesen: { ort: "src/modules/v2/anschluss/zusatz.js:21", muss: "NEU_LESEN_MS = 5 * 60 * 1000", sagt: "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min." },
+  neuLesen: { ort: "src/modules/v2/anschluss/zusatz.js:22",   /* :21 → :22 : ligne d'import ajoutée par d1c4f8e6b4 (RACCORD C1 n° 27) */ muss: "NEU_LESEN_MS = 5 * 60 * 1000", sagt: "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min." },
 });
 
 // La proposition : une ligne par source, DANS L'ORDRE du registre quellen.js.

@@ -9,7 +9,15 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, afterEach } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
+import { describe, it, expect, afterEach, vi } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
+// I170b (C2, 19.12.2026) : banc PROUVABLE sous scripts/paie-garde.wache.mjs — lib/roles.js importe kontoProfile de lib/lohnKontoProfile.js
+// (paie, jamais lue) ; fabrique par nom, le vrai fichier n'est pas chargé. roles.js ne l'appelle que pour le domaine « lohn »
+// (darfSchreiben, bereich === "lohn"), que ce banc n'interroge pas. data/backendFlag.js (via lib/frische.js) dépose deux sources de paie
+// au chargement (lohnEntscheideQuelle, lohnGruppeQuelleSetzen) : fabriques vides, lohnEntscheidAn = AUS (le standard). Mêmes comptes
+// qu'au bus (pilot-profil 27/27, ma-optionen 11/11), UTC et Berlin, « [wache] 0 paie ».
+vi.mock("../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (drole) => [drole] }));
+vi.mock("../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheideQuelle: () => {}, lohnEntscheidAn: () => false }));
+vi.mock("../../../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";

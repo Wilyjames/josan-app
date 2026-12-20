@@ -17,9 +17,7 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { appStandMelden, appStandTeilMelden, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js";
 import { akteurLeserSetzen } from "../../lib/akteurKarte.js";
-import { setRechteZeilen, DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
-import { standardRollen } from "../../lib/rechteKatalog.js";
-import { VERLAUF_RECHT } from "../../modules/v2/anschluss/sicht.js";
+import { setRechteZeilen } from "../../lib/rechteSpeicher.js";   // C3 K-ROUGES-ESSAI-B : plus de rechteKatalog/sicht (copie de la table I163k, sans paie)
 import { V2LageKopf } from "../../modules/v2/ansicht/V2LageKopf.jsx";
 import { V2LageVoll } from "../../modules/v2/ansicht/lage/V2LageVoll.jsx";
 import { V2WochenplanBand } from "../../modules/v2/ansicht/V2WochenplanBand.jsx";
@@ -32,11 +30,33 @@ import { c2Schluessel } from "./_schluessel.js";   // la liste des clés et la g
 export { PAIE_NAME, istPaie, c2Schluessel } from "./_schluessel.js";
 
 // --- copie de anschluss/__tests__/_rechte.js ---
+const STANDARD_TABELLE = Object.freeze([
+  ["ansicht.plan", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "materialwirtschaft", "ln_manager", "projektmanager", "qualitaetsmanagement"]],
+  ["ansicht.antr", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "verwaltung", "lohn", "qualitaetsmanagement"]],
+  ["ansicht.abwesenheiten", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "verwaltung", "lohn", "qualitaetsmanagement"]],
+  ["ansicht.dokumente", ["administrator", "geschaeftsfuehrung", "verwaltung", "qualitaetsmanagement"]],
+  ["ansicht.schulungen", ["administrator", "geschaeftsfuehrung", "verwaltung", "qualitaetsmanagement"]],
+  ["ansicht.urlaubverw", ["administrator", "geschaeftsfuehrung", "verwaltung", "lohn", "qualitaetsmanagement"]],
+  ["ansicht.psakleidung", ["administrator", "geschaeftsfuehrung", "verwaltung", "qualitaetsmanagement"]],
+  ["ansicht.kosten", ["administrator", "geschaeftsfuehrung", "verwaltung", "qualitaetsmanagement"]],
+  ["ansicht.fzliste", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "fahrgemeinschaft", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
+  ["ansicht.fzzuord", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "fahrgemeinschaft", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
+  ["ansicht.fzprotokoll", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
+  ["ansicht.fzpostfach", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
+  ["ansicht.fzfuehrerschein", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
+  ["ansicht.fzadac", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
+  ["ansicht.fzwartung", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
+  ["ansicht.fzereignis", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
+  ["ansicht.fzfahrten", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
+  ["ansicht.fzversicherung", ["administrator", "geschaeftsfuehrung", "kraftstoff", "fuhrpark", "verwaltung", "qualitaetsmanagement"]],
+  ["ansicht.fzkosten", ["administrator", "geschaeftsfuehrung", "kraftstoff", "fuhrpark", "verwaltung", "qualitaetsmanagement"]],
+  ["ansicht.unterkunft", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "verwaltung", "qualitaetsmanagement"]],
+  ["ansicht.material", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "materialwirtschaft", "qualitaetsmanagement"]],
+  ["ansicht.matverfolgung", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "materialwirtschaft", "qualitaetsmanagement"]],
+].map((z) => Object.freeze([z[0], Object.freeze(z[1])])));
 export function standardZeilen() {
   const z = [];
-  for (const recht of [...new Set(Object.values(VERLAUF_RECHT).flat())]) {
-    for (const d of standardRollen(recht) || []) if (DROLE_ZU_ROLLE[d]) z.push({ rolle: DROLE_ZU_ROLLE[d], permission: recht });
-  }
+  for (const [permission, rollen] of STANDARD_TABELLE) for (const rolle of rollen) z.push({ rolle, permission });
   return z;
 }
 export function alsProfil(drole, zeilen = standardZeilen()) {
