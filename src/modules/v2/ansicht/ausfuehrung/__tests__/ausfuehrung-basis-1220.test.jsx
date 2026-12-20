@@ -2,18 +2,18 @@
 //  LOT concept:v2_ausfuehrung_basis_1220 (20.12.2026, compte 3) — concept 13.1, l. 937 : « Les actes réels retrouvent
 //  obligatoirement l'état présent avant toute exécution. »
 //  ① pur : basisPruefen (même état / état changé / illisible), ausfuehrungsBezug (heure de Berlin, TT.MM.JJJJ) ;
-//  ② clé AUS : l'écran est celui de la base du lot. Référence « avant » CALCULÉE À L'EXÉCUTION, sans git : le fichier
-//     V2Ausfuehrung.jsx relu, moins ses lignes marquées « basis1220 » (le lot n'ajoute QUE ces lignes, 0 ligne retirée),
-//     posé à côté de l'écran le temps du banc. Arbre, texte et appels comparés avant/après un geste ; identité (toBe) des
-//     services et de l'ordre passé au geste ;
+//  ② clé AUS : référence = l'écran rendu clé du lot ABSENTE, dans le même processus ; les variantes « aus », « AN », « true » et
+//     un lecteur de clés qui lève lui sont identiques (arbre, texte, appels, 4 parcours). Rien n'est écrit ni importé de plus :
+//     le TEXTE de V2Ausfuehrung.jsx est lu pour compter ses lignes marquées « basis1220 » (le lot n'ajoute QUE ces lignes, 0
+//     retirée). Identité (toBe) des services et de l'ordre passé au geste ;
 //  ③ clé AN : relecture avant Ja et avant Rückgängig ; état changé → rien fait ; lecture en échec → « nicht gelesen », rien fait ;
 //     aucune écriture hors des gestes de l'exécuteur.
 //  Données inventées pour le banc seulement. Rejoué en UTC et Europe/Berlin.
 // ============================================================
-import { readFileSync, writeFileSync, unlinkSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, it, expect, vi, beforeAll, afterAll, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 vi.mock("react", async (orig) => (await import("../../../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
 import { createElement } from "react";
 import { zeichnen, abbauen, ruhe } from "../../../../einsatzsteuerung/__tests__/mod-1111-mini.js";
@@ -25,22 +25,20 @@ import { V2Ausfuehrung } from "../V2Ausfuehrung.jsx";
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SCHIRM = join(HIER, "..", "V2Ausfuehrung.jsx");
-const REF = join(HIER, "..", "V2Ausfuehrung.vor-basis-1220.jsx");
 const MARKE = "/*basis1220*/";
-let Vorher, marken = 0;
-beforeAll(async () => {
-  const zeilen = readFileSync(SCHIRM, "utf8").split("\n");
-  const ohne = zeilen.filter((l) => !l.includes(MARKE));
-  marken = zeilen.length - ohne.length;
-  writeFileSync(REF, ohne.join("\n"));
-  Vorher = (await import(/* @vite-ignore */ REF)).V2Ausfuehrung;
-});
-afterAll(() => { if (existsSync(REF)) unlinkSync(REF); });
+/** Le TEXTE de l'écran seulement (rien écrit, rien importé) : le lot n'y ajoute que ses lignes marquées. */
+const marken = readFileSync(SCHIRM, "utf8").split("\n").filter((l) => l.includes(MARKE)).length;
 afterEach(() => abbauen());
 
 const BASIS = [AUSFUEHRUNG_SCHALTER, SPEICHER_SCHALTER];
 const karte = (an) => (k) => an.includes(k);
-const AUS = karte(BASIS), AN = karte([...BASIS, AUSFUEHRUNG_BASIS_SCHALTER]);
+const AUS = karte(BASIS);   // la référence : la clé du lot ABSENTE, même processus
+/** Les variantes qui doivent rendre la référence à l'octet : valeur « aus », « AN », « true » (texte), lecteur qui lève. */
+const VARIANTEN = Object.freeze({ aus: "aus", AN: "AN", true: "true" });
+const variante = (w) => (k) => (k === AUSFUEHRUNG_BASIS_SCHALTER ? w : BASIS.includes(k));
+const LEVE = (k) => { if (k === AUSFUEHRUNG_BASIS_SCHALTER) throw new Error("illisible"); return BASIS.includes(k); };
+const AUS_VARIANTEN = [...Object.values(VARIANTEN).map(variante), LEVE];
+const AN = karte([...BASIS, AUSFUEHRUNG_BASIS_SCHALTER]);
 const JETZT = Date.UTC(2026, 11, 20, 3, 10);   // So 20.12.2026 04:10 Berliner Zeit
 const grund = { objekt: "Baustelle B-7", phase: "entschieden", gewaehlt: "var-a", mandat: { ziel: "Schicht B besetzt" },
   optionen: [{ id: "var-a", name: "Erinnern" }], entschieden_am: "2026-12-18T20:05:00Z", diagnose: { quellen: { wochenplan: "gelesen" }, fehlendeLesung: [] }, verlauf: [] };
@@ -102,7 +100,8 @@ describe("① pur", () => {
 });
 
 describe("② clé AUS = l'écran de la base du lot", () => {
-  it("la référence « avant » est le fichier moins ses 3 lignes marquées ; clé absente / illisible → AUS", () => {
+  it("le TEXTE de l'écran ne porte que les 3 lignes marquées du lot ; clé absente / « aus » / « AN » / « true » / illisible → AUS", () => {
+    for (const k of AUS_VARIANTEN) expect(ausfuehrungBasisAn(k)).toBe(false);
     expect(marken).toBe(3);
     expect(ausfuehrungBasisAn(AUS)).toBe(false);
     expect(ausfuehrungBasisAn(() => { throw new Error("x"); })).toBe(false);
@@ -111,18 +110,21 @@ describe("② clé AUS = l'écran de la base du lot", () => {
   });
   it("identité : services reçus rendus tels quels, aucune ligne", () => {
     const d = welt([[D_JA()]]).dienste;
-    expect(basisDienste(AUS, d, { lesen: () => { throw new Error("jamais"); } })).toBe(d);
+    for (const k of [AUS, ...AUS_VARIANTEN]) expect(basisDienste(k, d, { lesen: () => { throw new Error("jamais"); } })).toBe(d);
     expect(basisZeile(AUS, D_JA(), ["ja", "nein"], { a1: "x" })).toBe("");
   });
   it("arbre, texte et appels identiques ; Ja et Rückgängig reçoivent le MÊME ordre (toBe)", async () => {
     const daten = () => [D_JA(), D_AUSG(), D_FEHLER()];
     for (const klicks of [[], ["Ja, ausführen"], ["Rückgängig …"], ["Rückgängig …", "Ja, zurücknehmen"]]) {
-      const v = await szene(Vorher, AUS, [daten()], klicks);
-      const n = await szene(V2Ausfuehrung, AUS, [daten()], klicks);
-      expect(n.stufen).toEqual(v.stufen);
-      expect(n.aufrufe).toEqual(v.aufrufe);
-      expect(n.gesten.map(([g, a]) => [g, a.id, a.status])).toEqual(v.gesten.map(([g, a]) => [g, a.id, a.status]));
-      expect(n.aufrufe.filter((x) => x === "zwilling_entscheidungen_lesen").length).toBe(v.aufrufe.filter((x) => x === "zwilling_entscheidungen_lesen").length);
+      const v = await szene(V2Ausfuehrung, AUS, [daten()], klicks);   // référence : clé du lot absente
+      for (const k of AUS_VARIANTEN) {
+        const n = await szene(V2Ausfuehrung, k, [daten()], klicks);
+        expect(n.stufen).toEqual(v.stufen);
+        expect(n.aufrufe).toEqual(v.aufrufe);
+        expect(n.gesten.map(([g, a]) => [g, a.id, a.status])).toEqual(v.gesten.map(([g, a]) => [g, a.id, a.status]));
+      }
+      expect(v.stufen[0].text).not.toContain("Vor jeder Ausführung");
+      expect(v.aufrufe.filter((x) => x === "zwilling_entscheidungen_lesen").length).toBe(1 + klicks.filter((x) => x !== "Rückgängig …").length);   // aucune relecture de plus que l'écran d'avant
     }
     const eine = [D_JA()];
     const n = await szene(V2Ausfuehrung, AUS, [eine], ["Ja, ausführen"]);

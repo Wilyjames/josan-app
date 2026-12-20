@@ -3,15 +3,16 @@
 //  ce qui tient, suspendre ce qui dépend de la partie tombée, proposer une autre option) et l. 1045 (un message déjà reçu
 //  demande une correction EXPLICITE, jamais un retrait silencieux).
 //  ① pur : teilStandAusDossiers, korrekturStattRueckzug (wiederaufnahme1220.js), les lignes de l'écran (wieder1220.js) ;
-//  ② clé AUS : l'écran est celui de la base du lot. Référence « avant » CALCULÉE À L'EXÉCUTION, sans git : V2Ausfuehrung.jsx relu,
-//     moins ses lignes marquées « wieder1220 » (le lot n'ajoute QUE ces lignes), posé à côté de l'écran le temps du banc ;
+//  ② clé AUS : référence = l'écran rendu clé du lot ABSENTE, même processus ; « aus », « AN », « true » et un lecteur qui lève lui
+//     sont identiques (arbre, texte, appels). Le TEXTE de V2Ausfuehrung.jsx est seulement lu pour compter ses lignes marquées
+//     « wieder1220 » (le lot n'ajoute QUE ces lignes) ; rien n'est écrit ni importé de plus ;
 //  ③ clé AN : la ligne de reprise, la correction à envoyer (montrée, JAMAIS envoyée) ; aucun appel de plus que clé AUS.
 //  Données inventées pour le banc seulement. Rejoué en UTC et Europe/Berlin.
 // ============================================================
-import { readFileSync, writeFileSync, unlinkSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, it, expect, vi, beforeAll, afterAll, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 vi.mock("react", async (orig) => (await import("../../../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
 import { createElement } from "react";
 import { zeichnen, abbauen, ruhe } from "../../../../einsatzsteuerung/__tests__/mod-1111-mini.js";
@@ -23,22 +24,20 @@ import { V2Ausfuehrung } from "../V2Ausfuehrung.jsx";
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SCHIRM = join(HIER, "..", "V2Ausfuehrung.jsx");
-const REF = join(HIER, "..", "V2Ausfuehrung.vor-wieder-1220.jsx");
 const MARKE = "/*wieder1220*/";
-let Vorher, marken = 0;
-beforeAll(async () => {
-  const zeilen = readFileSync(SCHIRM, "utf8").split("\n");
-  const ohne = zeilen.filter((l) => !l.includes(MARKE));
-  marken = zeilen.length - ohne.length;
-  writeFileSync(REF, ohne.join("\n"));
-  Vorher = (await import(/* @vite-ignore */ REF)).V2Ausfuehrung;
-});
-afterAll(() => { if (existsSync(REF)) unlinkSync(REF); });
+/** Le TEXTE de l'écran seulement (rien écrit, rien importé) : le lot n'y ajoute que ses lignes marquées. */
+const marken = readFileSync(SCHIRM, "utf8").split("\n").filter((l) => l.includes(MARKE)).length;
 afterEach(() => abbauen());
 
 const BASIS = [AUSFUEHRUNG_SCHALTER, SPEICHER_SCHALTER];
 const karte = (an) => (k) => an.includes(k);
-const AUS = karte(BASIS), AN = karte([...BASIS, WIEDERAUFNAHME_SCHALTER]);
+const AUS = karte(BASIS);   // la référence : la clé du lot ABSENTE, même processus
+/** Les variantes qui doivent rendre la référence à l'octet : valeur « aus », « AN », « true » (texte), lecteur qui lève. */
+const VARIANTEN = Object.freeze({ aus: "aus", AN: "AN", true: "true" });
+const variante = (w) => (k) => (k === WIEDERAUFNAHME_SCHALTER ? w : BASIS.includes(k));
+const LEVE = (k) => { if (k === WIEDERAUFNAHME_SCHALTER) throw new Error("illisible"); return BASIS.includes(k); };
+const AUS_VARIANTEN = [...Object.values(VARIANTEN).map(variante), LEVE];
+const AN = karte([...BASIS, WIEDERAUFNAHME_SCHALTER]);
 const grund = { phase: "entschieden", mandat: { ziel: "Schicht B besetzt" }, entschieden_am: "2026-12-18T20:05:00Z", diagnose: { quellen: {}, fehlendeLesung: [] }, verlauf: [] };
 const D_BETT = { ...grund, id: "ent-0000000000000001", objekt: "Baustelle B-7", effekt: "wartet_ja", gewaehlt: "o1", optionen: [{ id: "o1", name: "Bett A" }, { id: "o2", name: "Bett B" }],
   auftrag: { id: "a1", geste: "u.bett", status: "fehler", ausgefuehrt_am: null } };
@@ -119,7 +118,8 @@ describe("① pur", () => {
 });
 
 describe("② clé AUS = l'écran de la base du lot", () => {
-  it("la référence « avant » est le fichier moins ses 2 lignes marquées ; clé absente / illisible → AUS ; aucune ligne", () => {
+  it("le TEXTE de l'écran ne porte que les 2 lignes marquées du lot ; clé absente / « aus » / « AN » / « true » / illisible → AUS ; aucune ligne", () => {
+    for (const k of AUS_VARIANTEN) { expect(wiederaufnahmeAn(k)).toBe(false); expect(wiederZeilen(k, D_INFO, { alle: ALLE, geste: GESTEN["n.info"], offen: true })).toEqual([]); }
     expect(marken).toBe(2);
     expect(wiederaufnahmeAn(AUS)).toBe(false);
     expect(wiederaufnahmeAn(() => { throw new Error("x"); })).toBe(false);
@@ -130,11 +130,14 @@ describe("② clé AUS = l'écran de la base du lot", () => {
   });
   it("arbre, texte et appels identiques, avant et après « Rückgängig … »", async () => {
     for (const klicks of [[], ["Rückgängig …"], ["Rückgängig …", "Abbrechen"]]) {
-      const v = await szene(Vorher, AUS, klicks);
-      const n = await szene(V2Ausfuehrung, AUS, klicks);
-      expect(n.stufen).toEqual(v.stufen);
-      expect(n.aufrufe).toEqual(v.aufrufe);
-      expect(n.stufen[0].text).not.toContain("Wiederaufnahme —");
+      const v = await szene(V2Ausfuehrung, AUS, klicks);   // référence : clé du lot absente
+      for (const k of AUS_VARIANTEN) {
+        const n = await szene(V2Ausfuehrung, k, klicks);
+        expect(n.stufen).toEqual(v.stufen);
+        expect(n.aufrufe).toEqual(v.aufrufe);
+      }
+      expect(v.stufen[0].text).not.toContain("Wiederaufnahme —");
+      expect(v.stufen[0].text).not.toContain("Zu senden");
     }
   });
 });

@@ -7,7 +7,7 @@
 (la lecture des dossiers rend une liste vide hors bureau, inchangé).
 
 **Retour (Rückweg)** : clé absente, illisible ou ≠ "an" → `basisDienste` rend les services reçus (identité, `toBe`) et `basisZeile` rend "" : l'écran est
-celui de la base du lot (a119ce6601), arbre, texte et appels identiques avant et après un geste (banc). Aucune migration, aucune écriture.
+celui d'avant : arbre, texte et appels identiques à l'écran rendu clé absente, avant et après un geste (banc). Aucune migration, aucune écriture.
 
 **Pourquoi** : le concept 13.1 dit : « Les actes réels retrouvent obligatoirement l'état présent avant toute exécution. » Jusqu'ici, `ausfuehrungsBasis`
 (zeit/zeitachse.js) n'était appelé que par la bande de référence de genau.js, et l'écran d'exécution agissait sur l'état qu'il avait affiché, sans relire.
@@ -38,8 +38,8 @@ celui de la base du lot (a119ce6601), arbre, texte et appels identiques avant et
 V2MeinZwilling.jsx et MeinZwilling.jsx : 0 ligne.
 
 ## Bancs (UTC et Europe/Berlin)
-`src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-basis-1220.test.jsx` (10) : pur ; AUS = écran de la base (référence calculée à l'exécution :
-V2Ausfuehrung.jsx relu moins ses 3 lignes marquées, sans git, sans empreinte figée), identité des services et de l'ordre ; AN : même état / changé / illisible,
+`src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-basis-1220.test.jsx` (10) : pur ; AUS = écran rendu clé ABSENTE dans le même processus,
+identique aux variantes « aus », « AN », « true » et à un lecteur qui lève (4 parcours) ; le texte de V2Ausfuehrung.jsx ne porte que 3 lignes marquées (lu, rien écrit) ; identité des services et de l'ordre ; AN : même état / changé / illisible,
 Rückgängig, aucune écriture neuve.
 
 ## Standardwerte

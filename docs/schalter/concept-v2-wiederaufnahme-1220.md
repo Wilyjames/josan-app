@@ -5,7 +5,7 @@
 
 **Profil** : Büro mit Zwilling-Regler (Geschäftsführung, Disposition) — „Mein Zwilling“, Karte „Ausführung der Entscheidungen“. Ein Mitarbeiter-Konto sieht nichts.
 
-**Retour (Rückweg)** : clé absente, illisible ou ≠ "an" → `wiederZeilen` rend [] : l'écran est celui de la base du lot (c0794e43e4), arbre, texte et appels identiques
+**Retour (Rückweg)** : clé absente, illisible ou ≠ "an" → `wiederZeilen` rend [] : l'écran est celui d'avant : arbre, texte et appels identiques à l'écran rendu clé absente,
 avant et après « Rückgängig … » (banc). Aucune migration, aucune écriture, aucun envoi.
 
 **Pourquoi** : le concept 14.4 dit : « Conserver la confirmation de la voiture, suspendre les actions dépendant du logement et proposer un autre lit » (l. 1043), et
@@ -42,8 +42,8 @@ avant et après « Rückgängig … » (banc). Aucune migration, aucune écritur
 `src/modules/v2/pilot/plan.js` (1 ligne). V2MeinZwilling.jsx et MeinZwilling.jsx : 0 ligne.
 
 ## Bancs (UTC et Europe/Berlin)
-`src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-wiederaufnahme-1220.test.jsx` (8) : pur ; AUS = écran de la base (référence calculée à l'exécution :
-V2Ausfuehrung.jsx relu moins ses 2 lignes marquées, sans git, sans empreinte figée) ; AN : reprise, correction montrée, aucun appel de plus, aucun id.
+`src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-wiederaufnahme-1220.test.jsx` (8) : pur ; AUS = écran rendu clé ABSENTE dans le même processus,
+identique aux variantes « aus », « AN », « true » et à un lecteur qui lève ; le texte de V2Ausfuehrung.jsx ne porte que 2 lignes marquées (lu, rien écrit) ; AN : reprise, correction montrée, aucun appel de plus, aucun id.
 
 ## Standardwerte
 Dates en heure de Berlin, TT.MM.JJJJ HH:MM ; « même objet » = égalité exacte du champ objekt du dossier ; aucune valeur figée.
