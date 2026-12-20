@@ -4,12 +4,12 @@
 //  Décision du Chef (20.12, 21:22Z) : critère de départage SEULEMENT, jamais une contrainte dure ; sans saisie, aucun effet.
 //  · clé AUS : rien n'est lu, rien n'est posé, le mandat est rendu tel quel (même objet) ;
 //  · clé AN : la saisie du bureau est lue par la RPC v2_praeferenzen_lesen (BESOIN COORD2, migration écrite seulement :
-//    docs/plan-1217/compte3/besoins/concept_v2_praeferenzen_1220.sql). Sans elle, en erreur ou vide : rien n'est posé.
+//    docs/plan-1217/compte3/besoins/concept_v2_praeferenzen_1220.sql) — lecteur dans ansicht/inverse/praeferenzenTor1220.js,
+//    PASSÉ ici : szenario/ reste pur (banc szenario/__tests__/reinheit.test.js). Sans elle, en erreur ou vide : rien n'est posé.
 //  Lecture : au calcul de l'écran (zielEcht, ansicht/inverse/reelWelt.js) seulement, au plus une fois par 5 min ; jamais au
 //  démarrage de l'app ni dans le relais appStand. Le moteur est ziel/praeferenzenSaisie1220.js (pur).
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { appSupabase } from "../kern/appTor.js";
 import { praeferenzenNormal } from "../ziel/praeferenzenSaisie1220.js";
 
 export const V2_PRAEFERENZEN = "concept:v2_praeferenzen_1220";
@@ -58,13 +58,11 @@ let STAND = null;          // la dernière saisie lue (liste) ; null = non lue
 let ZULETZT = -Infinity;
 let LAEUFT = null;
 
-/** Lit la saisie. Erreur, RPC absente, réponse illisible → null (« nicht gelesen »), jamais une liste inventée. */
-export async function praeferenzenLesen({ supabase = appSupabase } = {}) {
+/** Lit la saisie par le lecteur passé. Erreur, lecteur absent, réponse illisible → null (« nicht gelesen »), jamais une liste inventée. */
+export async function praeferenzenLesen({ leser = null } = {}) {
   try {
-    const sb = typeof supabase === "function" ? supabase() : null;
-    if (!sb || typeof sb.rpc !== "function") return null;
-    const { data, error } = (await sb.rpc(PRAEF_RPC)) || {};
-    return !error && Array.isArray(data) ? data : null;
+    const l = typeof leser === "function" ? await leser() : null;
+    return Array.isArray(l) ? l : null;
   } catch { return null; }
 }
 
@@ -77,10 +75,10 @@ export function praeferenzenAnstossen({ jetzt = Date.now(), lesen = praeferenzen
 }
 
 /** Pour l'écran : clé AUS → null sans rien lire ; AN → lance la lecture et rend la dernière saisie lue (null avant). */
-export function praeferenzenFuer({ an = praeferenzenAn, jetzt = Date.now(), anstossen = praeferenzenAnstossen } = {}) {
+export function praeferenzenFuer({ an = praeferenzenAn, jetzt = Date.now(), leser = null, anstossen = praeferenzenAnstossen } = {}) {
   try {
     if (an() !== true) return null;
-    anstossen({ jetzt });
+    anstossen({ jetzt, lesen: () => praeferenzenLesen({ leser }) });
     return STAND;
   } catch { return null; }
 }

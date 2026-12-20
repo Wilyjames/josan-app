@@ -57,8 +57,9 @@ préférences n'existaient nulle part (auditreste/reste.js : « nicht gelesen, z
 **Empfehlung: an** — client seul, AUS = octet, sans saisie = octet, lecture à la demande, aucune écriture. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
 
 ## Fichiers
-`src/modules/v2/ziel/praeferenzenSaisie1220.js` (nouveau, pur), `src/modules/v2/szenario/praeferenzen1220.js` (nouveau : clé, lecture,
-mandat), `src/modules/v2/ziel/varianten.js` (1 ligne complétée + import sur une ligne existante), `src/modules/v2/ansicht/inverse/reelWelt.js`
+`src/modules/v2/ziel/praeferenzenSaisie1220.js` (nouveau, pur), `src/modules/v2/szenario/praeferenzen1220.js` (nouveau, pur : clé, cache,
+mandat, garde), `src/modules/v2/ansicht/inverse/praeferenzenTor1220.js` (nouveau : la seule lecture RPC, importée par reelWelt.js ;
+`szenario/` reste pur, banc `szenario/__tests__/reinheit.test.js`), `src/modules/v2/ziel/varianten.js` (1 ligne complétée + import sur une ligne existante), `src/modules/v2/ansicht/inverse/reelWelt.js`
 (1 ligne complétée : `sucheMitPraeferenzen` ; import sur une ligne existante) ; ligne dans `src/modules/v2/pilot/plan.js`.
 
 ## Bancs (UTC et Europe/Berlin)

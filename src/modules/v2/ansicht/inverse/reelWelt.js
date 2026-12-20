@@ -12,7 +12,7 @@
 // ============================================================
 import { realZustand } from "../../ziel/lesen/realZustand.js";
 import { angespanntesteNacht, TAGE_STANDARD } from "../../ziel/angespannt.js";
-import { sucheFuer } from "../haus/hausSchalter.js"; import { sucheMitPraeferenzen, praeferenzenFuer } from "../../szenario/praeferenzen1220.js";   // 7.3 (concept:v2_praeferenzen_1220) : AUS = le mandat d'hier, même objet
+import { sucheFuer } from "../haus/hausSchalter.js"; import { sucheMitPraeferenzen, praeferenzenFuer } from "../../szenario/praeferenzen1220.js"; import { praeferenzenRpcLesen } from "./praeferenzenTor1220.js";   // 7.3 (concept:v2_praeferenzen_1220) : AUS = le mandat d'hier, même objet
 import { strategieVergleich } from "../../ziel/strategie.js";
 import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js"; import { betraegeDarf } from "./reelSchalter.js";   // fix:rollen_recht_1219 : porte des montants (AUS : BETRAEGE_STANDARD)
 import { rangReihenfolge } from "../../ziel/abwaegungRang.js";
@@ -75,7 +75,7 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang 
   const nacht = angespanntesteNacht(rz.zustand, { von: heute, tage: TAGE_STANDARD });
   const mandat = { ...rz.mandat, robustheit: mitStoerung && nacht.stoerung ? [nacht.stoerung] : [],
     empfaenger: { ...rz.mandat.empfaenger, betraegeSehen: [...BETRAEGE_STANDARD] } };
-  const roh = rz.zustand.engagements.length ? sucheMitPraeferenzen(suche, mandat, rz.zustand, { analyse: false }, praeferenzenFuer()) : null;
+  const roh = rz.zustand.engagements.length ? sucheMitPraeferenzen(suche, mandat, rz.zustand, { analyse: false }, praeferenzenFuer({ leser: praeferenzenRpcLesen })) : null;
   const e = roh ? betraegeFuer(roh, { rolle, betraegeSehen: mandat.empfaenger.betraegeSehen, darf: betraegeDarf }) : null;
   return Object.freeze({
     gelesen: true, schreibt: false, kopie: true,

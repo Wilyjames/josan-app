@@ -14,6 +14,7 @@ import { saisieRang, praeferenzenNormal, praeferenzIndex, gehalten, praeferenzen
 import { mandatMitPraeferenzen, sucheMitPraeferenzen, praeferenzenAn, praeferenzenFuer, praeferenzenLesen, praeferenzenAnstossen, V2_PRAEFERENZEN, PRAEF_RPC, _praeferenzenLeeren } from "../../szenario/praeferenzen1220.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
+import { praeferenzenRpcLesen } from "../../ansicht/inverse/praeferenzenTor1220.js";
 
 function zufall(seed) {                                   // mulberry32 : déterministe
   let a = seed >>> 0;
@@ -191,7 +192,7 @@ describe("porte (szenario/praeferenzen1220.js)", () => {
   it("AN : 1re demande lance la lecture, la suivante rend la saisie ; au plus une lecture par 5 min", async () => {
     const appels = [];
     const sb = () => ({ rpc: async (name) => { appels.push(name); return { data: [{ art: "buero", ressource_id: "P2" }], error: null }; } });
-    const lesen = () => praeferenzenLesen({ supabase: sb });
+    const lesen = () => praeferenzenLesen({ leser: () => praeferenzenRpcLesen({ client: sb }) });
     const anstossen = ({ jetzt }) => praeferenzenAnstossen({ jetzt, lesen });
     expect(praeferenzenFuer({ an: AN, jetzt: 1000, anstossen })).toBe(null);
     await praeferenzenAnstossen({ jetzt: 1000, lesen });
@@ -203,9 +204,10 @@ describe("porte (szenario/praeferenzen1220.js)", () => {
     expect(appels.length).toBe(2);
   });
   it("RPC absente, en erreur, sans client : null (« nicht gelesen »), jamais une liste inventée", async () => {
-    expect(await praeferenzenLesen({ supabase: () => null })).toBe(null);
-    expect(await praeferenzenLesen({ supabase: () => ({ rpc: async () => ({ data: null, error: { code: "PGRST202" } }) }) })).toBe(null);
-    expect(await praeferenzenLesen({ supabase: () => ({ rpc: async () => { throw new Error("x"); } }) })).toBe(null);
+    expect(await praeferenzenLesen({ leser: () => praeferenzenRpcLesen({ client: () => null }) })).toBe(null);
+    expect(await praeferenzenLesen({ leser: () => praeferenzenRpcLesen({ client: () => ({ rpc: async () => ({ data: null, error: { code: "PGRST202" } }) }) }) })).toBe(null);
+    expect(await praeferenzenLesen({ leser: () => praeferenzenRpcLesen({ client: () => ({ rpc: async () => { throw new Error("x"); } }) }) })).toBe(null);
+    expect(await praeferenzenLesen({ leser: null })).toBe(null);
   });
 });
 
@@ -244,6 +246,11 @@ describe("garde-fous du lot", () => {
     expect(r.dateien.filter((x) => /lohn|AbwesenheitenView/i.test(x))).toEqual([]);
     expect(r.verboten).toEqual([]);
     expect(fs.readFileSync(resolve(__dirname, "../praeferenzenSaisie1220.js"), "utf8")).not.toMatch(/^import /m);
+  });
+  it("pureté : szenario/praeferenzen1220.js n'atteint aucun client de base (seule la porte ansicht/inverse/praeferenzenTor1220.js lit)", () => {
+    const r = reinheit(resolve(__dirname, "../../szenario/praeferenzen1220.js"));
+    expect(r.verboten).toEqual([]);
+    expect(r.dateien.some((x) => /appTor\.js$/.test(x))).toBe(false);
   });
   it("plan.js : exactement une ligne pour la clé ; la fiche cite la décision du Chef", () => {
     const plan = fs.readFileSync(resolve(__dirname, "../../pilot/plan.js"), "utf8");
