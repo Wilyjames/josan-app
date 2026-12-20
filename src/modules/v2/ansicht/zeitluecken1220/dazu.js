@@ -5,6 +5,7 @@
 //   · concept:v2_wissen_am_1220 ET concept:v2_echte_daten_1217 → la carte « Passé : damals gewusst, heute bekannt ».
 //   · concept:v2_gesamt_frisch_1220 ET concept:v2_echte_daten_1217 → la ligne « Gesamtstand der Quellen » (13.1 l. 931).
 //   · concept:v2_vergleich_folgewoche_1220 ET concept:v2_echte_daten_1217 → la carte « Folgewoche · Lesung und Variante » (13.6).
+//   · concept:v2_naechste_24_std_1220 ET concept:v2_echte_daten_1217 → la carte « Nächste 24 Std. » (13.1 l. 932).
 // ============================================================
 import { createElement } from "react";
 import { wissenAmAn } from "./wissenAm.js";
@@ -13,6 +14,8 @@ import { folgewocheAn } from "./folgewoche.js";
 import { FolgewocheHost } from "./Folgewoche.jsx";
 import { gesamtFrischAn } from "./gesamtFrisch.js";
 import { GesamtFrischHost } from "./GesamtFrisch.jsx";
+import { naechste24An } from "./naechste24.js";
+import { Naechste24Host } from "./Naechste24.jsx";
 
 export function wissenAmDazu({ an = wissenAmAn } = {}) {
   try { return an() === true ? createElement(WissenAmHost) : null; } catch { return null; }
@@ -24,4 +27,8 @@ export function folgewocheDazu({ an = folgewocheAn } = {}) {
 
 export function gesamtFrischDazu({ an = gesamtFrischAn } = {}) {
   try { return an() === true ? createElement(GesamtFrischHost) : null; } catch { return null; }
+}
+
+export function naechste24Dazu({ an = naechste24An } = {}) {
+  try { return an() === true ? createElement(Naechste24Host) : null; } catch { return null; }
 }
