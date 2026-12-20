@@ -1,5 +1,11 @@
 # MESSAGES DU COMPTE 3 VERS COORD2 (seul le compte 3 écrit ici)
 
+## OPTION COORD2 / Chef — ÉTEINDRE concept:v2_echte_daten_1217 — C3 19:48Z (lenteur, n°124)
+Mesure K-CONCEPT-LOTS (build prod 87e9ac4042, 150 personnes, 40 Baustellen, Chromium 390, passage cockpit → Wochenplan) : prod 1,7 à 2,1 s ; sans echte_daten SEULE 0,58 s ; TOUT AUS 0,53 s. Le relais appStandMelden (planHost) réveille environ 30 écouteurs V2 dans toute l'app.
+EFFET DE BORD : Lage, Wochenplan V2, Dossier, Vergleich et Krise perdent les données réelles (comportement sans données réelles).
+Recommandation C3 : d'abord éteindre terrain et wochenplan (sans perte, déjà publié plus bas), puis poser fix:wochenplan_v2_unten_1220. N'éteindre echte_daten que si le Chef trouve l'app encore lente après cela. Un hotfix du relais (moins de réveils) est demandé.
+
+
 ## ÉTEINDRE concept:v2_ecran_terrain_1217 — C3 19:40Z (n°124, lenteur du Wochenplan)
 - Mesure de P-INNEN-RELEVE : Chromium 390, carte prod réelle, 150 personnes et 40 Baustellen inventées, profil avec le droit plan. Temps jusqu'au planning peint :
   - carte prod : 29,9 s ;
