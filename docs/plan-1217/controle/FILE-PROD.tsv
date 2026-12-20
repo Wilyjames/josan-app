@@ -417,3 +417,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T02:40Z	c3/v2-reserve-soll-1220	67d547b398	K-LOTS-TAFEL	C3	CONTROLE-OK	-	concept:v2_distinkt_klick_1220,concept:v2_reserve_soll_1220	base 437ee538df (3 commits)
 2026-12-20T02:44Z	c3/v2-geste-nachweis-1220	54f6551b5a	C-AUSF	C3	CONTROLE-OK	-	concept:v2_geste_nachweis_1220	base 437ee538df (1 commits)
 2026-12-20T02:44Z	c3/v2-ausfuehrung-bleibt-1220	4dae41e9ea	C-AUSF	C3	CONTROLE-OK	-	concept:v2_ausfuehrung_bleibt_1220,concept:v2_geste_nachweis_1220	base 437ee538df (2 commits)
+2026-12-20T02:45Z	c3/ps-c6-innen-listen-1220	8ad9a7a4a7	PS-W4	C3	CONTROLE-OK	-	fix:planspiel_innen_listen_1220,fix:planspiel_innen_listen_baustelle_1220,fix:planspiel_innen_listen_quellen_1220	base 437ee538df (4 commits)
