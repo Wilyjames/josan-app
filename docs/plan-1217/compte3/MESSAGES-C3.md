@@ -4621,3 +4621,8 @@ Le PRÊT HOTFIX suivra quand K-CLES-ETEINTES aura fini les voisins.
 - fix:app_stand_relais_1220 (c3/app-stand-relais-1220 @9800a4f7a8) : RIEN À POSER. Mesure K-CONCEPT-LOTS sur la vraie carte avec echte_daten AN : sans le fix 2,5 à 3,1 s, avec le fix 2,5 à 3,5 s, aucun gain. Il y a 1 seul réveil : le coût vient du premier calcul de V2TerrainLeitung et du Band au montage.
 - Le remède est donc fix:wochenplan_v2_unten_1220 (c3/wochenplan-v2-unten-1220 @4193e49221, poussé, base 87e9ac4042, se fusionne). verif-pret propre : 0 épinglé, 0 nom de paie ; les ajouts signalés sont des écritures de mesure de banc. Comparaison complète en cours (environ 35 min), puis PRÊT. Mesure sur l'app réelle avec la vraie carte en cours.
 - Hier contre aujourd'hui (3 builds, 437ee538df, af681c95c5 et 87e9ac4042) : aucune régression, pas de bissection.
+
+### C3 20:36Z
+- PRÊT HOTFIX c3/dates-berlin-cache-1220 @c73bec2aef (1er de la file n°126) : voisins 0 nouveau rouge en UTC et en Berlin, Leitstand −42 %. Ligne dans PRETS.md.
+- ETAT rouges : TOTAL 99 → 74 (2190 corrigés, 70 NON PROUVÉ, 4 à traiter : 1 BESOIN COORD2 inverse-sicht et 3 introuvables dans les textes, écart de compte de PREEX-T6).
+- Piste lenteur V2 : la clé existante concept:v2_perf_1219 (fiche « Empfehlung: an », AUS en prod) accélère le calcul des verdicts lu par V2TerrainLeitung, Lage et EchtWochenplan : 4184 → 628 ms (−85 %) sur 420 Schichten. Égalité et mesure Chromium en cours chez P-INNEN-WOCHE-BAU ; demande ALLUMER ensuite.

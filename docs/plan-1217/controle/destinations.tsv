@@ -288,3 +288,4 @@ c3/rouges-reste-1220	0bcc8d6d72	HOTFIX PROD (PRÊT C3, n°100 rouges restants)	n
 c3/dates-berlin-cache-p-1220	c8b9f83599	RIEN À POSER (doublon de c3/dates-berlin-cache-1220, même clé ; version gardée : c73bec2aef)	n°124
 c3/rouges-reste-1220	0bcc8d6d72	POSÉ PROD 7eadf2f34a 20.12 ~20:05Z (h40)
 c3/app-stand-relais-1220	9800a4f7a8	RIEN À POSER (aucun gain mesuré : 1 seul réveil, coût = premier calcul des écrans V2)	—
+c3/dates-berlin-cache-1220	c73bec2aef	PRÊT HOTFIX (lenteur, Leitstand −42 %)	n°126
