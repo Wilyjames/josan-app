@@ -617,3 +617,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T18:38Z	c3/rouges-preex2-ab-1220	7d8dd54a6c	K-CONCEPT-LOTS	C3	CONTROLE-OK	-	-	base e464e1f6c3 (2 commits)
 2026-12-20T18:49Z	reprise/c2-hotfix-h17-1220	87e9ac4042	COORD2	C3	CONTROLE-OK	-	-	base e464e1f6c3 (9 commits)
 2026-12-20T19:26Z	c3/chunk-geteilt-leger-1220	2a65553260	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base 87e9ac4042 (1 commits)
+2026-12-20T19:27Z	c3/chunk-geteilt-leger-1220	2a65553260	COORD2	C3	CONTROLE-OK	-	-	base 87e9ac4042 (1 commits)
