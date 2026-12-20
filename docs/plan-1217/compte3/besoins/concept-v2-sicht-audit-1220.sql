@@ -10,7 +10,14 @@
 --    mal formée → 22023, rien n'est écrit.
 --  ③ v2_sicht_audit_lesen(p_tage int) : droit sonder.vollzugriff (Geschäftsführung, Administrator) ; 1 à 90 jours ; rend des
 --    lignes { profil_id, was, geste, kanal, am } — l'identifiant de profil seulement, jamais un nom.
---  Aucun DELETE, aucun DROP, aucune paie.
+--  ④ CONSERVATION 2 MOIS (décision du Chef, 20.12.2026 22:37Z) : v2_sicht_audit_purgen(p_anwenden boolean default true,
+--    p_max int default 5000) efface les lignes dont am < now() - 2 mois, par paquets (5 000 au plus par passage) ; p_anwenden = false :
+--    compte seulement. Une trace au Verlauf (event_log, quelle_key v2_sicht_audit_purge ; des nombres seulement, jamais un profil)
+--    si des lignes partent. Tâche planifiée « v2-sicht-audit-purge » chaque nuit à 03:41 UTC, posée seulement si pg_cron est là.
+--    MÉCANISME REPRIS de supabase/migrations/20261216100100_notifications_muster_index_purge.sql (notifications_gelesen_purgen :
+--    p_anwenden, paquets, trace event_log, cron.schedule gardé par pg_extension) ; la règle de 6 mois (s2_aufbewahrung_purgen) n'est
+--    pas touchée. La purge ne dépend PAS de la clé : clé remise à « aus », ce qui reste du journal part quand même après 2 mois.
+--  Seul DELETE : la purge ④, sur public.v2_sicht_audit seulement. Aucun DROP, aucune paie.
 -- ============================================================
 
 create table if not exists public.v2_sicht_audit (
@@ -72,3 +79,45 @@ end;
 $$;
 revoke all on function public.v2_sicht_audit_lesen(integer) from public, anon;
 grant execute on function public.v2_sicht_audit_lesen(integer) to authenticated, service_role;
+
+-- ④ conservation 2 mois (décision du Chef 20.12.2026)
+create or replace function public.v2_sicht_audit_purgen(p_anwenden boolean default true, p_max integer default 5000)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  v_grenze timestamptz := now() - make_interval(months => 2);
+  v_n bigint := 0;
+  v_aus jsonb;
+begin
+  if p_max is null or p_max < 1 or p_max > 50000 then
+    raise exception 'Ungültige Grenze' using errcode = '22023';
+  end if;
+  if p_anwenden then
+    with weg as (
+      select a.id from public.v2_sicht_audit a where a.am < v_grenze order by a.am, a.id limit p_max
+    ), d as (
+      delete from public.v2_sicht_audit a using weg where a.id = weg.id returning 1)
+    select count(*) into v_n from d;
+  else
+    select count(*) into v_n from public.v2_sicht_audit a where a.am < v_grenze;
+  end if;
+  v_aus := jsonb_build_object('angewendet', p_anwenden, 'grenze', v_grenze, 'monate', 2, 'zeilen', v_n);
+  if p_anwenden and v_n > 0 then
+    insert into public.event_log (am, typ, domaene, aktion, akteur_name, grund, payload, demo, quelle_key)
+    values (now(), 'sicherheit.aufbewahrung', 'system', 'v2_sicht_audit_purge', 'Server (V2)',
+            'Lesejournal: Aufbewahrung 2 Monate (Entscheid Chef 20.12.2026)', v_aus, false, 'v2_sicht_audit_purge');
+  end if;
+  return v_aus;
+end;
+$$;
+revoke all on function public.v2_sicht_audit_purgen(boolean, integer) from public, anon, authenticated, service_role;
+comment on function public.v2_sicht_audit_purgen(boolean, integer) is
+  '§16.5 (1220) : efface les lignes du journal des lectures de plus de 2 mois (décision du Chef 20.12.2026), par paquets.';
+
+do $$
+begin
+  if exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('v2-sicht-audit-purge', '41 3 * * *', $job$ select public.v2_sicht_audit_purgen() $job$);
+  else
+    raise notice 'pg_cron absent — job "v2-sicht-audit-purge" à activer au staging/prod.';
+  end if;
+end $$;

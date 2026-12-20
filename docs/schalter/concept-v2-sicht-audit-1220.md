@@ -26,13 +26,32 @@ n'est ni lue ni importée.
 
 ## Migration (écrite, jamais posée par le lot) — BESOIN COORD2
 `docs/plan-1217/compte3/besoins/concept-v2-sicht-audit-1220.sql` et `…_inverse.sql` : table `public.v2_sicht_audit` (profil_id, was, geste,
-kanal, am ; RLS, aucun droit de table client), RPC `v2_sicht_audit_schreiben(jsonb)` et `v2_sicht_audit_lesen(int)`.
+kanal, am ; RLS, aucun droit de table client), RPC `v2_sicht_audit_schreiben(jsonb)` et `v2_sicht_audit_lesen(int)`, purge 2 mois
+`v2_sicht_audit_purgen(boolean, int)` et sa tâche planifiée (l'inverse retire la tâche avant la fonction et la table).
 Sans elle : le premier envoi reçoit 42883 / PGRST202 ; le journal se tait pour la session ; la lecture n'est jamais bloquée.
+
+## Vérification après pose (requête exacte, lecture seule, en rôle postgres)
+```sql
+select jsonb_build_object(
+  'tabelle',  to_regclass('public.v2_sicht_audit') is not null,
+  'rls',      (select relrowsecurity from pg_class where oid = to_regclass('public.v2_sicht_audit')),
+  'rechte',   (select coalesce(jsonb_agg(grantee || ':' || privilege_type order by grantee, privilege_type), '[]'::jsonb) from information_schema.role_table_grants where table_schema = 'public' and table_name = 'v2_sicht_audit' and grantee in ('anon', 'authenticated')),
+  'rpc',      (select jsonb_agg(p.proname order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'v2_sicht_audit%'),
+  'cron',     (select jsonb_agg(j.schedule) from cron.job j where j.jobname = 'v2-sicht-audit-purge'),
+  'zu_purgen', public.v2_sicht_audit_purgen(false) -> 'zeilen'
+) b;
+```
+Attendu : `tabelle` true, `rls` true, `rechte` [], `rpc` ["v2_sicht_audit_lesen", "v2_sicht_audit_purgen", "v2_sicht_audit_schreiben"],
+`cron` ["41 3 * * *"], `zu_purgen` 0 (au plus tard après le premier passage de nuit). `purgen(false)` compte sans rien effacer.
 
 ## Standardwerte
 `DOPPELT_MIN` = 60 min (la même lecture par le même geste n'est notée qu'une fois par heure : lisibilité du journal, pas un seuil métier) ;
 `MAX_JE_SENDUNG` = 50 (= borne du serveur) ; `SENDE_VERZUG_MS` = 2 000 ms (regroupement).
-Conservation du journal : non décidée (aucune purge écrite) → à décider par le Chef (BESOIN COORD2).
+Conservation du journal : **2 mois** (décision du Chef, 20.12.2026 22:37Z). Purge `v2_sicht_audit_purgen()` (migration écrite, ④) :
+efface chaque nuit (tâche « v2-sicht-audit-purge », 03:41 UTC) les lignes de plus de 2 mois, par paquets de 5 000 ; indépendante de la
+clé (clé « aus » : le reste du journal part quand même à 2 mois) ; trace au Verlauf avec des nombres seulement. Mécanisme repris de
+`supabase/migrations/20261216100100_notifications_muster_index_purge.sql`. La lecture (`v2_sicht_audit_lesen`, 1 à 90 jours) ne rend
+donc jamais plus de 2 mois.
 
 ## Rückweg
 Clé « aus » : `sichtAuditDazu()` rend null — aucun hook, aucune file, aucun minuteur, aucun envoi ; fiche du dossier identique **à l'octet**.

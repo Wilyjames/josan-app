@@ -3,7 +3,7 @@
 //  un vrai Postgres (PGlite, toutes les migrations du dépôt, puis le fichier du besoin) :
 //   ① clé serveur absente / « aus » → 55000, rien écrit ; ② clé « an » : une ligne par entrée, profil_id = auth.uid() (jamais reçu) ;
 //   ③ refus : anon, compte sans profil, entrée mal formée, > 50 → rien écrit ; ④ la table est fermée au client (42501) ;
-//   ⑤ lecture : sonder.vollzugriff seulement ; aucune colonne de nom ; ⑥ inverse → plus rien, re-aller passe.
+//   ⑤ lecture : sonder.vollzugriff seulement ; aucune colonne de nom ; ⑥ inverse → plus rien, re-aller passe ; ⑦ purge 2 mois (décision du Chef 20.12).
 //  Données INVENTÉES. Aucun nom de salarié, aucun montant.
 // ============================================================
 import fs from "node:fs";
@@ -86,6 +86,31 @@ describe("⑤ lecture", () => {
     expect(await code(als(W, "lohn", () => W.query("select public.v2_sicht_audit_lesen(7)")))).toBe("42501");
     expect(await code(als(W, "ma", () => W.query("select public.v2_sicht_audit_lesen(7)")))).toBe("42501");
     for (const t of [0, 91, null]) expect(await code(als(W, "chefin", () => W.query("select public.v2_sicht_audit_lesen($1)", [t])))).toBe("22023");
+  });
+});
+
+describe("⑦ conservation 2 mois (décision du Chef 20.12.2026)", () => {
+  it("compte sans effacer, puis efface > 2 mois seulement, par paquets ; client refusé ; trace sans profil", async () => {
+    await q("delete from public.v2_sicht_audit");
+    await q(`insert into public.v2_sicht_audit (profil_id, was, geste, kanal, am) values
+      ($1, '0123456789abcdef', 'dossier_gelesen', 'ansicht', now() - interval '2 months 1 day'),
+      ($1, '0123456789abcdef', 'dossier_gelesen', 'ansicht', now() - interval '3 months'),
+      ($1, '0123456789abcdef', 'dossier_gelesen', 'ansicht', now() - interval '2 months' + interval '1 day'),
+      ($1, '0123456789abcdef', 'dossier_gelesen', 'ansicht', now())`, [KONTEN.chefin.sub]);
+    expect((await q("select public.v2_sicht_audit_purgen(false) r"))[0].r.zeilen).toBe(2);
+    expect(await anzahl()).toBe(4);
+    expect((await q("select public.v2_sicht_audit_purgen(true, 1) r"))[0].r.zeilen).toBe(1);
+    expect((await q("select public.v2_sicht_audit_purgen() r"))[0].r.zeilen).toBe(1);
+    expect(await anzahl()).toBe(2);
+    expect((await q("select public.v2_sicht_audit_purgen() r"))[0].r.zeilen).toBe(0);
+    const spur = await q("select payload::text p from public.event_log where quelle_key = 'v2_sicht_audit_purge'");
+    expect(spur).toHaveLength(2);
+    for (const s of spur) expect(s.p).not.toContain(KONTEN.chefin.sub);
+    expect(await code(als(W, "chefin", () => W.query("select public.v2_sicht_audit_purgen()")))).toBe("42501");
+    await schalter("aus");   // la purge ne dépend pas de la clé
+    await q("insert into public.v2_sicht_audit (profil_id, was, geste, kanal, am) values ($1, '0123456789abcdef', 'export', 'export', now() - interval '4 months')", [KONTEN.chefin.sub]);
+    expect((await q("select public.v2_sicht_audit_purgen() r"))[0].r.zeilen).toBe(1);
+    await schalter("an");
   });
 });
 

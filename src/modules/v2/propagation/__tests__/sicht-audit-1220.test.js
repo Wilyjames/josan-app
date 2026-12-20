@@ -179,8 +179,10 @@ describe("⑤ la migration écrite (texte ; PGlite : banc -pglite, NON PROUVÉ s
   const ALLER = fs.readFileSync(path.join(B, "concept-v2-sicht-audit-1220.sql"), "utf8");
   const INV = fs.readFileSync(path.join(B, "concept-v2-sicht-audit-1220_inverse.sql"), "utf8");
   const code = ALLER.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
-  it("aller : ni DELETE ni DROP ; RLS ; aucun droit de table au client ; colonnes sans nom ni contenu", () => {
-    expect(code).not.toMatch(/\bdelete\s+from\b|\b(drop|truncate)\b/i);
+  it("aller : un seul DELETE (la purge 2 mois, sur le journal seulement), aucun DROP ; RLS ; aucun droit de table au client ; colonnes sans nom ni contenu", () => {
+    // décision du Chef 20.12.2026 22:37Z (conservation 2 mois) : le seul effacement permis est la purge ⑦, vérifiée ci-dessous
+    expect([...code.matchAll(/\bdelete\s+from\s+([\w.]+)/gi)].map((m) => m[1])).toEqual(["public.v2_sicht_audit"]);
+    expect(code).not.toMatch(/\b(drop|truncate)\b/i);
     expect(code).toContain("alter table public.v2_sicht_audit enable row level security;");
     expect(code).toContain("revoke all on table public.v2_sicht_audit from public, anon, authenticated;");
     const tab = code.slice(code.indexOf("create table"), code.indexOf(");", code.indexOf("create table")));
@@ -192,6 +194,31 @@ describe("⑤ la migration écrite (texte ; PGlite : banc -pglite, NON PROUVÉ s
   });
   it("inverse : retire les deux RPC et la table", () => {
     for (const s of ["drop function if exists public.v2_sicht_audit_lesen(integer);", "drop function if exists public.v2_sicht_audit_schreiben(jsonb);", "drop table if exists public.v2_sicht_audit;"]) expect(INV).toContain(s);
+  });
+  it("⑦ conservation 2 mois (décision du Chef) : purge par paquets sur am < now() - 2 mois, sans clé, trace sans profil, tâche gardée par pg_cron", () => {
+    const f = code.slice(code.indexOf("create or replace function public.v2_sicht_audit_purgen"), code.indexOf("revoke all on function public.v2_sicht_audit_purgen"));
+    expect(f).toContain("v_grenze timestamptz := now() - make_interval(months => 2);");
+    expect(f).toMatch(/where a\.am < v_grenze order by a\.am, a\.id limit p_max/);
+    expect(f).toMatch(/delete from public\.v2_sicht_audit a using weg where a\.id = weg\.id/);
+    expect(f).toMatch(/if p_anwenden then[\s\S]*else\s+select count\(\*\) into v_n from public\.v2_sicht_audit a where a\.am < v_grenze;/);
+    expect(f).not.toContain("read_from");   // la purge ne dépend pas de la clé
+    const spur = f.slice(f.indexOf("insert into public.event_log"));
+    expect(spur).not.toMatch(/profil|auth\.uid/);   // la trace ne porte que des nombres
+    expect(code).toContain("revoke all on function public.v2_sicht_audit_purgen(boolean, integer) from public, anon, authenticated, service_role;");
+    expect(code).toMatch(/if exists \(select 1 from pg_catalog\.pg_extension where extname = 'pg_cron'\) then\s+perform cron\.schedule\('v2-sicht-audit-purge', '41 3 \* \* \*', \$job\$ select public\.v2_sicht_audit_purgen\(\) \$job\$\);/);
+    // mécanisme repris, pas inventé : la migration de référence existe avec le même motif
+    const ref = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261216100100_notifications_muster_index_purge.sql"), "utf8");
+    expect(ref).toMatch(/perform cron\.schedule\('notifications-gelesen-purge'/);
+    expect(ref).toMatch(/p_anwenden boolean default true/);
+    expect(INV).toMatch(/if exists \(select 1 from cron\.job where jobname = 'v2-sicht-audit-purge'\) then\s+perform cron\.unschedule\('v2-sicht-audit-purge'\);/);
+    expect(INV).toContain("drop function if exists public.v2_sicht_audit_purgen(boolean, integer);");
+    expect(INV.indexOf("cron.unschedule")).toBeLessThan(INV.indexOf("drop table if exists public.v2_sicht_audit;"));
+  });
+  it("la fiche porte la requête de vérification exacte (lecture seule : purgen(false))", () => {
+    const fiche = fs.readFileSync(path.join(process.cwd(), "docs/schalter/concept-v2-sicht-audit-1220.md"), "utf8");
+    expect(fiche).toContain("'zu_purgen', public.v2_sicht_audit_purgen(false) -> 'zeilen'");
+    expect(fiche).toContain("where j.jobname = 'v2-sicht-audit-purge'");
+    expect(fiche).toContain("**2 mois** (décision du Chef, 20.12.2026 22:37Z)");
   });
   it("aucun fichier du lot dans supabase/", () => {
     expect(fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).some((f) => /sicht_audit/.test(f))).toBe(false);
