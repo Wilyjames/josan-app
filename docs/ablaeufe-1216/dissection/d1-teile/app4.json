@@ -1140,7 +1140,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/bestaetigung/repository.js:401",
+     "ou": "src/modules/bestaetigung/repository.js:406",
      "quoi": "zuweisungStatusNotif vers la Disposition",
      "devrait": false
     }
@@ -1176,7 +1176,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/bestaetigung/repository.js:401",
+     "ou": "src/modules/bestaetigung/repository.js:406",
      "quoi": "zuweisungStatusNotif (abgelehnt + Grund) vers l'Einsatzplanung",
      "devrait": false
     },
