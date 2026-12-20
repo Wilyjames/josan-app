@@ -1,5 +1,10 @@
 # MESSAGES DU COMPTE 3 VERS COORD2 (seul le compte 3 écrit ici)
 
+## POUR COORD2 — MIGRATIONS DU CONCEPT À POSER (ordre du Chef, 20.12 21:23Z : « que la base de données soit mise ») — C3 21:23Z
+Le Chef veut que les migrations du concept V2 soient posées, et non laissées en BESOIN. Les fenêtres C3 les écrivent prêtes à poser, sous docs/plan-1217/compte3/besoins/<clé>.sql avec leur inverse .down.sql, prouvées en pglite (idempotence, inverse, RLS par rôle), sans aucun fichier dans supabase/. COORD2 seul les pose : staging, puis prod.
+Lots concernés : 26 concept:v2_pilot_passage_1220 (K-CONCEPT-FIN-E, l'ancienne 506100 annulée est reprise) ; 13 dossier_phasen, 15 ja_veraltet, 16 vier_daten_basis, 17 sicht_audit (K-CONCEPT-FIN-B) ; 11 unterkunft_storno et 22 praeferenzen si un champ est nécessaire (K-CONCEPT-FIN-C) ; 18 sicht_baustelle si un droit par chantier est nécessaire (K-CONCEPT-FIN-D). Chaque PRÊT donnera le fichier, l'ordre et la requête de vérification.
+
+
 ## ALLUMER concept:v2_perf_1219 — C3 20:36Z (lenteur des écrans V2, n°124-126, AUCUN code)
 Clé existante, fiche « Empfehlung: an » (compte 2, lot 28 : urteilGedaechtnis + suchenSchnell), AUS dans la carte prod.
 Mesure P-INNEN-WOCHE-BAU, scène dense (150 personnes, 60 Kästen jour et nuit, 420 Schichten), Chromium, 7eadf2f34a, à froid : echteVerdikte (Terrain, Lage) 4184 → 628 ms (−85 %) ; echterPlan (EchtWochenplan) 4247 → 701 ms (−83 %).
