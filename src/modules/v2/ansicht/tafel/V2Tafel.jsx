@@ -24,7 +24,8 @@ import { v2Wahrheit06An } from "../../modell/wahrheit06Schalter.js";
 import { v2Audit54An } from "../../modell/audit54Tor.js";   /* C2-SEUL-A06-6 : concept:v2_audit54_1219 AUS = écran identique */
 import { V2T_CSS } from "./stil.js";
 import { tafelQuellenFrischeAn } from "./schalter.js";
-import { distinktKlickAn } from "../tafelZusatz/distinktKlick.js";   /* K-CONCEPT-TAFEL T2 : concept:v2_distinkt_klick_1220 AUS = écran identique */   /* C2 I148l : fix:v2_tafel_quellen_frische_1219 AUS = écran identique */
+import { distinktKlickAn } from "../tafelZusatz/distinktKlick.js";   /* K-CONCEPT-TAFEL T2 : concept:v2_distinkt_klick_1220 AUS = écran identique */
+import { reserveSollAn, rahmenTafel } from "../tafelZusatz/rahmenTafel.js";   /* K-CONCEPT-TAFEL T3 : concept:v2_reserve_soll_1220 AUS = rien calculé, écran identique */   /* C2 I148l : fix:v2_tafel_quellen_frische_1219 AUS = écran identique */
 
 const JA = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const NEIN = <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 4.8v3.6M8 10.8v.4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
@@ -64,6 +65,23 @@ function DistinktTeil({ d }) {
   );
 }
 
+/** K-CONCEPT-TAFEL T3 (concept 8.2 ④ ⑥, 8.3) : réserve, charge induite, effet d'une acquisition, sur les variantes du plan
+ *  réel. Rendu seulement si `bild.rahmen` existe (clé AN). Aucun nom, aucun montant. */
+function RahmenTeil({ r }) {
+  if (!r.gelesen) return <div data-v2t-rahmen="nicht"><h3>{tt("Reserve, Änderungslast, Anschaffung")}</h3><p className="v2e-leise">{tt(r.grund)}</p></div>;
+  return (
+    <div data-v2t-rahmen="gelesen">
+      <h3>{tt("Reserve, Änderungslast, Anschaffung")}</h3>
+      <p className="v2e-leise">{tt("Varianten des gelesenen Plans")}: {r.stand.kaesten} {tt(r.stand.kaesten === 1 ? "Einsatz" : "Einsätze")}, {r.stand.offen} {tt("offen")}</p>
+      <p className="v2e-leise" data-v2t-vorgabe="">{tt(r.vorgabe)}</p>
+      <ul className="v2t-liste" data-v2t-reserve="">{r.reserve.map((z) => <li key={z.titel} className="v2t-zeile" data-unter-soll={z.unterSoll ? "ja" : "nein"}><span>{tt(z.text)}</span></li>)}</ul>
+      <p className="v2e-leise">{tt(r.reserveHinweis)}</p>
+      <ul className="v2t-liste" data-v2t-last="">{r.last.map((z) => <li key={z.titel} className="v2t-zeile"><span>{tt(z.text)}</span></li>)}</ul>
+      {r.erwerb.length ? <ul className="v2t-liste" data-v2t-erwerb="">{r.erwerb.map((z) => <li key={z.text} className="v2t-zeile"><span>{tt(z.text)}</span></li>)}</ul> : <p className="v2e-leise" data-v2t-erwerb="">{tt(r.erwerbText)}</p>}
+    </div>
+  );
+}
+
 /** La vue (pure pour les tests : tout arrive par props). */
 export function TafelAnsicht({ bild }) {
   const b = bild;
@@ -88,6 +106,7 @@ export function TafelAnsicht({ bild }) {
         {b.gleicherUmfang ? <p className="v2e-leise" data-v2t-umfang={b.gleicherUmfang.vergleichbar ? "gleich" : "nicht"}>{tt(b.gleicherUmfang.text)}</p> : null}
 
         {b.distinkt ? <DistinktTeil d={b.distinkt} /> : null}
+        {b.rahmen ? <RahmenTeil r={b.rahmen} /> : null}
 
         <h3>{tt("Wie belastbar ist jeder Wert?")}</h3>
         <div data-v2t-achsen="">{b.achsen.map((a) => (
@@ -132,5 +151,8 @@ export function V2Tafel() {
   const quellenFrische = tafelQuellenFrischeAn();
   const klick = distinktKlickAn();
   const bild = useMemo(() => tafelBild(quelle, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}), ...(klick ? { klick } : {}) }), [quelle, luecke, umfang54, quellenFrische, klick]);
-  return <TafelAnsicht bild={bild} />;
+  const rahmenAn = reserveSollAn();
+  const darfPlan = !!(leser && leser.darf && leser.darf.plan === true);
+  const rahmen = useMemo(() => (rahmenAn && darfPlan ? rahmenTafel(an ? stand : null, { heute: heuteIso() }) : null), [rahmenAn, darfPlan, an, stand]);
+  return <TafelAnsicht bild={rahmen ? { ...bild, rahmen } : bild} />;
 }
