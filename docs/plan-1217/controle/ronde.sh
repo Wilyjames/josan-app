@@ -24,7 +24,7 @@ while read b s; do s=${s#@}; git cat-file -e "$s^{commit}" 2>/dev/null || { act 
   git merge-base --is-ancestor $s $E && continue
   [ -n "$T" ] && git merge-base --is-ancestor $s $T && continue
   echo "$EXCLU" | grep -qx "$b" && continue
-  grep -qP "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv && continue
+  grep -P "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv | grep -qvP "\tHOTFIX PROD[^\t]*\(PR" && continue   # une ligne « HOTFIX PROD (PRÊT …) » écrite par C3 n'est PAS un placement
   # PRÊT (train 6 …) avec lot_fini CONTROLE-OK sur ce sha = placé au train 6
   grep -qE "PR[ÊE]T \(train [67][^)]*\).{0,300}$b @${s:0:10}" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && continue
   # train 6 : un PRÊT (train 6) contenu dans le dernier train 6 annoncé est placé
