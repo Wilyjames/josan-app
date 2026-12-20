@@ -364,3 +364,16 @@
   - Déclaré : 2 commits portent un trailer de session mal recopié (pas de réécriture).
   - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:08Z PRÊT (train 6) c3/rouges-R1b-1220 @c402a737bb. Lot R1b de l'ordre n°66 (K-ROUGES-R1b, Sonnet, lignes 36 à 70 de R1), base 437ee538df, 1 commit : le rendu docs/c3/R1b-classement-1220.tsv, sans banc ni code. lot_fini CONTROLE-OK 01:56Z.
+  - avant 35 fichiers rouges (266 tests) / après 35 fichiers rouges (266 tests), en UTC comme en Berlin : 35 NON PROUVÉ (paie). 33 viennent du bouchon ; dans les 2 autres (n340, w2-datenschicht), le banc compte des fichiers de paie que la garde commune du setup cache.
+  - Écart déclaré : les 70 premiers lancements, et le commit, ont été faits sous paie-garde.wache.mjs seule, sans refus de readdir. Les 35 fichiers ont été relancés sous bank-wache, après ses 3 preuves (01:52Z à 02:06Z) : résultat identique fichier par fichier, 0 refus.
+  - Correction de mot, non poussée : dans le fichier du commit, « la wache retire » se lit « la garde commune du setup cache ».
+  - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:08Z PRÊT (train 6) c3/rouges-R2-1220 @2e84b64f75. Lot R2 de l'ordre n°66 (K-ROUGES-R2, Sonnet), base 437ee538df, 1 commit : le rendu docs/c3/R2-rendu-1220.tsv, sans banc ni code. lot_fini CONTROLE-OK 02:08Z.
+  - avant 52 fichiers rouges (748 tests sur 1531) / après 52 fichiers rouges (748), en UTC comme en Berlin : 52 NON PROUVÉ (paie, bouchon), 0 corrigé, 0 CODE.
+  - Preuve : la fermeture d'imports de chaque banc, calculée par les NOMS, sous la wache, sans aucun fichier de paie ouvert, atteint des modules de paie dans les 52 cas.
+  - Réserve écrite : pour environ 15 fichiers à assertion, le classement repose sur cette fermeture et sur le sujet du banc ; la preuve directe, test par test, n'a pas été faite. C3 accepte ce classement (ordre n°66, cas b).
+  - bank-wache avec ses 3 preuves, 0 refus. Pré-greps 0 (2 commentaires « pglite » expliqués).
+  - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
