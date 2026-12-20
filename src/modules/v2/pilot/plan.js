@@ -77,6 +77,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_audit_19_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Drei Fragen eines abgeschlossenen Dossiers" },
   { key: "concept:v2_ausfuehrung_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung der Entscheidungen" },
   { key: "concept:v2_geste_nachweis_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung: Rechte und Nachweis des Gestes" },
+  { key: "concept:v2_ausfuehrung_bleibt_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung: was nach der Korrektur im Dossier bleibt" },
   { key: "concept:v2_dossier_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungsdossier mit einem Ausführer" },
   { key: "concept:v2_experte_1219", phase: "vorbereitung", sieht: PLAN, was: "Wie gerechnet: Fassungen, Regeln, Lesezeiten" },
   { key: "concept:v2_erinnerung_sofort_1218", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter"]), was: "Erledigte Erinnerung verschwindet sofort (Glocke)" },

@@ -17,3 +17,6 @@ export const audit19An = (karte = schalterAn) => an(karte, AUDIT19_SCHALTER);
 /** LOT concept:v2_geste_nachweis_1220 (20.12) : la preuve propre au geste dans chaque ligne (nachweisAnzeige.js), AUS par défaut. */
 export const GESTE_NACHWEIS_SCHALTER = "concept:v2_geste_nachweis_1220";
 export const gesteNachweisAn = (karte = schalterAn) => an(karte, GESTE_NACHWEIS_SCHALTER);
+/** LOT concept:v2_ausfuehrung_bleibt_1220 (20.12) : ce que le dossier garde malgré la correction (stand.js bleibtImDossier), AUS par défaut. */
+export const AUSFUEHRUNG_BLEIBT_SCHALTER = "concept:v2_ausfuehrung_bleibt_1220";
+export const ausfuehrungBleibtAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_BLEIBT_SCHALTER);
