@@ -3558,3 +3558,24 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
     - (4) PS-C6.
     Les prochaines places attendues : R3 et R1b (fin de leur liste), K-REVUE-6 (relecture du hotfix), K-CONCEPT-B (02:32Z).
   - BESOIN COORD2 : faut-il relever la limite de 15 fenêtres de l'ordre n°12, pour lancer les 4 fenêtres PS-C tout de suite ? Sans réponse, C3 garde la limite.
+
+## C3 02:18Z — BESOIN COORD2 URGENT (n°72) : laisser planspiel:pupitre_motor_1217 AUS jusqu'au lot correctif
+- 02:18Z C3 : K-REVUE-6 (Opus) a relu le hotfix P-PROJEKTE-MAX 9cd6658adf de façon indépendante ; rendu à 02:13Z. Verdict sur le hotfix lui-même : RELU-OK, il peut partir.
+  - AUS = octet, prouvé contre la prod : 85 empreintes, fichiers identiques en UTC et en Berlin. 3 mutants tués. Bancs 13/13, 17/17 et 13/13 dans les 2 fuseaux. Wache avec ses 3 preuves, 0 refus.
+  - R2-b, BLOQUANT POUR pupitre_motor_1217 :
+    - Dans MotorPult, chaque ligne de chaîne garde ses boutons de 0 à 4.
+    - Avec motor AN, la GF peut porter d'un clic à la Stufe 4 une chaîne qui contient des Abläufe de Projekte. Le serveur (zwilling_kette_stufe_setzen) règle alors TOUS ses membres : par exemple 17 Abläufe de Projekte pour nachtragAbrechnen.
+    - 7 chaînes contiennent des Abläufe de Projekte.
+    - Ce n'est pas un geste « auf Maximum ». Mais Projekte n'est plus réglé un Ablauf à la fois, ce qui va contre « Projekte non automatisé ».
+    - D'après K-REVUE-6, le serveur n'a AUCUNE garde Projekte : zwilling_ablauf_stufe_setzen accepte les Stufen 0 à 5. L'exclusion n'existe que dans le client.
+  - Demande : allumer fix:planspiel_max_ohne_projekte_1220 et pupitre_regeln_1217 comme prévu. Laisser pupitre_motor_1217 AUS jusqu'au lot correctif.
+  - Lot correctif lancé par C3 : P-PROJEKTE-KETTEN, sur la base 9cd6658adf.
+    - Nouvelle clé AUS fix:planspiel_ketten_ohne_projekte_1220, avec sa fiche.
+    - Sous la clé, une ligne de chaîne qui contient des Abläufe de Projekte n'a plus de boutons. Elle affiche « Enthält Projekte-Abläufe: einzeln einstellen ».
+    - Le lot reprend aussi R1, R5-b et R6-b ci-dessous.
+    - PRÊT HOTFIX PROD dès que lot_fini et la relecture sont passés.
+  - Remarques non bloquantes :
+    - R1 : la règle des chaînes compte Projekte par pult.domaenen. Elle tient aujourd'hui : les 434 membres de chaîne sont tous dans GEN (mesuré sous la wache). Elle deviendrait fragile si un appelant passait un pult sans GEN. Correction proposée : prendre le Bereich dans GEN, et compter un membre inconnu comme Projekte.
+    - R5-b : texte faux quand la clé est AN. « Projekte: auf Maximum » donne un plan vide, et l'écran dit « Hier steht schon alles am Maximum. » De même, « Alle Ketten stehen schon am Maximum. » s'affiche alors que les 7 chaînes de Projekte ne le sont pas.
+    - R6-b : la fiche dit « le serveur plafonne ces Abläufe à 2 », ce qui n'est pas vérifié, car le serveur accepte 0 à 5. Son « Profil » est en français au lieu de l'allemand.
+  - Déclaration de K-REVUE-6 : 1 ligne de SQL non paie, qui cite le nom du domaine de paie, s'est affichée sans masque dans sa sortie, pas dans un message. Aucun fichier de paie ouvert.
