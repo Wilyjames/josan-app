@@ -6,7 +6,7 @@
 //  La paie n'est pas lue : le maillon 6 « Freigegeben » est dit sans être lu.
 // ============================================================
 import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js";
-import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
+import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js"; import { zuPruefenAn, dienstGruppen } from "./zuPruefen1220.js";   // C3 n°70 L2 : fix:v2_lage_zu_pruefen_1220 (AUS : les groupes d'avant, à l'octet)
 import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js";
 import { ortStattKennung, dokumentUngelesen, postenOffenText } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js"; import { planPostenAn, planZusatz, planZugeteilt, rechnungStand } from "./planPosten1219.js";   /* R2 R-6 (19.12) : echte AN → les postes du PLAN, pas `fehlend` */   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
@@ -45,7 +45,7 @@ export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, 
   const rang = { nicht_moeglich: 2, zu_bestaetigen: 1, bereit: 0 };
   const geordnet = reihenfolge(liste.map((v) => ({ ...v, unumkehrbarAb: MIN(v), abweichung: rang[v.zustand] || 0 })), Number.isFinite(jetzt) ? jetzt : 0);
   const gruppen = fermeture === true ? fermetureGruppen(geordnet) : GRUPPEN.map((g) => ({ ...g, eintraege: geordnet.filter((v) => v.zustand === g.zustand) }));
-  return { gruppen, zaehler: Object.fromEntries(gruppen.map((g) => [g.key, g.eintraege.length])), gesamt: liste.length, leer: liste.length === 0 };
+  return ((gr) => ({ gruppen: gr, zaehler: Object.fromEntries(gr.map((g) => [g.key, g.eintraege.length])), gesamt: liste.length, leer: liste.length === 0 }))(zuPruefenAn() ? dienstGruppen(geordnet) : gruppen);   // C3 n°70 L2 : AN → les quatre groupes du concept 1.2 + Lösungsweg
 }
 
 const dauerText = (min) => {
