@@ -427,3 +427,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T03:01Z	c3/v2-distinkt-klick-1220	c9dc227182	K-LOTS-TAFEL	C3	CONTROLE-OK	-	concept:v2_distinkt_klick_1220	base 437ee538df (2 commits)
 2026-12-20T03:03Z	c3/v2-assistent-kontext-1220	e82e201525	C-ASSISTENT	C3	CONTROLE-OK	-	concept:v2_assistent_kontext_1220,concept:v2_assistent_option_gueltig_1220	base 437ee538df (2 commits)
 2026-12-20T03:04Z	c3/v2-lage-zu-pruefen-1220	82bdccf2e2	K-LOTS-LAGE	C3	CONTROLE-OK	-	concept:v2_fuenf_fragen_1220,fix:v2_lage_zu_pruefen_1220	base 437ee538df (2 commits)
+2026-12-20T03:05Z	c3/v2-antwort-ecran-1220	4d78b7b24f	C-DOSSIER	C3	CONTROLE-OK	-	concept:v2_antwort_ecran_1220,concept:v2_beleg_stand_1220	base 437ee538df (2 commits)

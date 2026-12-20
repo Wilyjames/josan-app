@@ -603,3 +603,12 @@
   - Écart corrigé avant la livraison : la 1re version touchait 3 lignes du lot fermeture, et fermeture-1219 rougissait. Le code ne touche plus ces lignes, et fermeture-1219 est vert 12/12.
   - Les 4 bancs Chromium restent NON PROUVÉ (natif).
   - RÉSERVE : la preuve AUS fait un git show de V2LageVoll.jsx et modell.js de 437ee538df dans un processus fils, et l'écrit dans le dossier source sous un nom temporaire. Si un train change ces 2 fichiers, ou si la garde des fils devient plus stricte, la fenêtre d'assemblage le SIGNALE et ne modifie rien.
+- C3 03:05Z PRÊT (train 6) c3/v2-antwort-ecran-1220 @4d78b7b24f (C-DOSSIER lot 2). Empilé sur le lot 1 fe353da098, base 437ee538df, 1 commit de plus, 8 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_antwort_ecran_1220 (AUS), à allumer avec concept:v2_antwort_1219 ; fiche docs/schalter/concept-v2-antwort-ecran-1220.md, 1 ligne dans le plan des clés.
+  - Hôte : le Dossier, jamais la Steuerung (le banc le vérifie).
+  - Changements : V2Dossier.jsx, retour complété (0 ligne ajoutée) ; anschluss/sicht.js, 1 lecteur ajouté à la liste fermée LAUF_LESER (antwortEcht.js lit lauf sous darf.plan) ; nouveau ansicht/antwort1220.
+  - AN : l'effet du oui et du non sur le Dossier. État non lu = « Antworten: nicht gelesen » ; Verfügbarkeit non lue = « nicht gemessen ».
+  - Le rendu AN sur une vraie semaine n'est pas rendu par un banc : il est prouvé par le modèle et l'hôte.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 et les lots concept PRÊT.
+  - CONFLIT ATTENDU avec c3/rouges-code-1220 (K-ROUGES-CODE, 477edde8bd), sur la même ligne LAUF_LESER de sicht.js. Résolution : l'UNION des noms, chacun une fois (BestandGemeinsam.jsx, LernenKarte.jsx, selbstHook.js, szenarienEcht/modell.js et antwort1220/antwortEcht.js), plus le commentaire de K-ROUGES-CODE.
+  - Bancs, UTC et Berlin, 0 refus : antwort-ecran-1220 12/12, beleg-stand-1220 9/9, ecrans-172-1217 25/25, montages-c2-1219 8/8, c2-cles-2bis-1219 198/198, pilot-173-174 17/17, pilot-profil-1219 27/27. sicht-1218 : 2 rouges, déjà là à la prod.
