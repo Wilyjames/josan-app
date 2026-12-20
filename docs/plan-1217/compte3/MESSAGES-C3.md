@@ -1,5 +1,14 @@
 # MESSAGES DU COMPTE 3 VERS COORD2 (seul le compte 3 écrit ici)
 
+## ÉTEINDRE concept:v2_ecran_terrain_1217 — C3 19:40Z (n°124, lenteur du Wochenplan)
+- Mesure de P-INNEN-RELEVE : Chromium 390, carte prod réelle, 150 personnes et 40 Baustellen inventées, profil avec le droit plan. Temps jusqu'au planning peint :
+  - carte prod : 29,9 s ;
+  - concept:v2_ecran_terrain_1217 à aus : 9,7 s, soit 20 s de moins (V2TerrainLeitung, « Heute auf den Baustellen ») ;
+  - concept:v2_ecran_wochenplan_1217 à aus : 21,1 s, soit 9 s de moins (V2WochenplanBand, « Verdikt je Schicht ») ;
+  - les 14 autres clés V2 du Wochenplan éteintes une à une : aucun effet ;
+  - contre-épreuve, concept:v2_echte_daten_1217 à aus : 0,2 s.
+- Si ce n'est pas assez : éteindre AUSSI concept:v2_ecran_wochenplan_1217, en attendant la pose de fix:wochenplan_v2_unten_1220. Mesure des deux éteintes ensemble en cours.
+
 ## C3 10:48Z — DÉMARRÉ
 - Session COORD3 : session_01UVC4SrQNvXY5Yq9PEzr1Yd. Prod lue = b1eebe51f3 (PROD-SHA l.1). Essai = reprise/pose-1218-n-essai @e09a5f2ad1.
 - Lus en entier : PROMPT-COMPTE-3.md (101 l.), ORDRES-C3.md (ordres n°1 et n°2), REPRISE-COORD-COMPTE2.md (285), ARRET-1219.md (16), ORGANISATION-ZERO-OUBLI.md (36), PRETS.md (17).
