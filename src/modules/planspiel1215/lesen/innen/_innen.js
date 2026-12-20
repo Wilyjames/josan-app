@@ -34,6 +34,14 @@ export const ABLAUF_OHNE_PFAD_SCHALTER = "fix:planspiel_ablauf_ohne_pfad_1220";
 export const ablaufOhnePfadAn = (q) => !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[ABLAUF_OHNE_PFAD_SCHALTER] === "an");
 /** Un texte qui porte un chemin de code, un nom de fichier ou « fichier:ligne » (une heure comme « 16:00 » n'en est pas un). */
 export const PFAD_IM_TEXT = /src\/|\.m?jsx?\b|[A-Za-z_)]:\d+/;
+/** Le titre d'un Ablauf (`x.name`, `x.schritte[].titel`) : clé fix:planspiel_ablauf_ohne_pfad_1220 AN (`ohnePfad`), un titre qui porte un nom
+ *  de fichier prend le titre de son premier pas sans chemin (texte du catalogue), sinon « Ablauf » ; sinon le titre tel quel. */
+export const ablaufTitelVon = (x, ohnePfad) => {
+  const n = txt(x && x.name);
+  if (!ohnePfad || !PFAD_IM_TEXT.test(n)) return n;
+  const s = liste(x.schritte).map((y) => txt(y && y.titel)).find((t) => t && !PFAD_IM_TEXT.test(t));
+  return s || "Ablauf";
+};
 /** La Leitung (chefin, master). */
 export const LEITUNG = Object.freeze(["chefin", "master"]);
 export { BUERO };

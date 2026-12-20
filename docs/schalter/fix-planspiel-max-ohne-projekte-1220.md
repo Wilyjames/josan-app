@@ -4,7 +4,7 @@
 Retour : clé absente, illisible ou différente de "an" → les gestes « … auf Maximum » d'avant, à l'octet (rendu, aperçu et pose).
 Côté écran, n'agit que là où `planspiel:pupitre_regeln_1217` (et `planspiel:pupitre_motor_1217` pour les Ketten) sont « an ».
 
-**Profil** : Geschäftsführung (`chefin`) seule, comme le Steuerpult de réglage ; les autres profils ne voient aucun bouton de réglage, rien ne change pour eux.
+**Profil** : Geschäftsführung (`chefin`) allein, wie das Steuerpult zum Einstellen; die anderen Profile sehen keine Einstellknöpfe, für sie ändert sich nichts.
 
 **Pourquoi** : ordre n°68 (ORDRE DU CHEF, 20.12.2026). « Alles auf Maximum (außer Lohn) » et « Alle Ketten auf Maximum » montaient aussi les Abläufe du Bereich Projekte ; or Projekte reste manuel, comme Lohn. Sans ce correctif, les clés `pupitre_regeln_1217` et `pupitre_motor_1217` restent AUS.
 
@@ -12,7 +12,7 @@ Côté écran, n'agit que là où `planspiel:pupitre_regeln_1217` (et `planspiel
 - « Alles auf Maximum » et « <Bereich>: auf Maximum » : aucun Ablauf du Bereich Projekte n'est ajouté au plan (aperçu ET pose). Le Bereich Projekte n'a déjà aucune Selbstständigkeit réglable ici (`BEREICH_VON`). Libellé : « Alles auf Maximum (außer Lohn und Projekte) » ; ligne d'aperçu : « … Lohn und Projekte bleiben manuell. »
 - « Alle Ketten auf Maximum » : une Kette qui compte au moins un Ablauf de Projekte n'est pas montée (le serveur règle la Kette entière, membres compris) ; ligne d'aperçu : « Einzeln eingestellte Abläufe, Lohn und Projekte bleiben, wie sie sind. »
 - Lohn : exclu comme avant, dans tous les cas.
-- Inchangé : un Ablauf de Projekte se règle un par un (Stufe), Geschäftsführung seule et serveur d'accord (`darf`), avec la Probe (`planspiel:pupitre_probe_1218`) ; le serveur plafonne ces Abläufe à 2.
+- Inchangé : un Ablauf de Projekte se règle un par un (Stufe), Geschäftsführung seule et serveur d'accord (`darf`), avec la Probe (`planspiel:pupitre_probe_1218`).
 
 **Pose** : allumer la clé AVANT `planspiel:pupitre_regeln_1217` et `planspiel:pupitre_motor_1217`. Clé AUS : rien ne change.
 
