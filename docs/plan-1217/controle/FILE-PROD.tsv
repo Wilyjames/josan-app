@@ -387,3 +387,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T00:35Z	c3/natif-garde-1219	96598a8071	K-NATIF-GARDE	C3	CONTROLE-OK	-	-	base 2e1a4b21bd (11 commits)
 2026-12-20T01:00Z	c3/natif-garde-1219	2770d4c631	K-NATIF-GARDE	C3	CONTROLE-OK	-	-	base 2e1a4b21bd (12 commits)
 2026-12-20T01:05Z	c3/serveur-bouchon-1219	fde1de9d93	K-SERVEUR-BOUCHON	C3	CONTROLE-OK	-	-	base d65c47d3b2 (9 commits)
+2026-12-20T01:08Z	c3/train-essai-6	296a92ec83	K-TRAIN-6	C3	CONTROLE-OK	-	concept:v2_erstes_bild_1219,concept:v2_heute_buero_1219	base 437ee538df (39 commits)

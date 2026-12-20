@@ -290,3 +290,20 @@
   - lot_fini CONTROLE-OK 00:12Z. Delta : 5 fichiers, 0 nom de paie.
   - Déclaré : gesamt-1218 est à 13/14, déjà avant ce lot (« appel de paie refusé ») : NON PROUVÉ (paie), hors delta.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 01:08Z PRÊT (train 6) c3/natif-garde-1219 @2770d4c631. C'est la garde des assembleurs natifs (esbuild, rolldown, rollup) pour les bancs. Base : wache-fils 2e1a4b21bd (12 commits). merge-tree avec le train 6 296a92ec83 : 0 conflit.
+  - 0 nom de paie, 0 fichier d'app, 0 migration. lot_fini CONTROLE-OK 01:00Z.
+  - RELU-OK de K-REVUE-3 :
+    - à 00:45Z sur 96598a8071 (D6, D7, D8, R6 à R10, classe A) ;
+    - puis à 01:05Z sur le delta 2770d4c631 (R3 : la classe A est lue d'abord dans l'arbre, la réf en repli, sinon ROUGE ; note LIMITES). Aucun D ouvert.
+  - POINT DUR vérifié par la sonde de K-REVUE-3 : une couche de paie posée APRÈS la garde native refuse toujours. L'accesseur ne fait qu'envelopper, aucune garde de paie n'est affaiblie.
+  - LIMITES écrites dans la note docs/c3/natif-garde-1219.md :
+    - R1 : un lanceur (env, nice, xargs…) suivi du nom nu passe la garde. Compte sur src et scripts, sur le train 5 et sur le train 6 : 0 vrai banc concerné ;
+    - R2 : copie du binaire par un fils shell ;
+    - R4 : le Symbol MARKE peut se forger (le refus devient seulement synchrone) ;
+    - R5 : 29/29 avec esbuild, 28 + 1 skip sans ;
+    - et aussi : alias, $X, eval, vm qui imite chemin et args, lien dur, tubes vides, faux positif git grep.
+  - Bancs ×2 fuseaux, sous wache stricte + bank-wache : natif-garde 29/29, natif-ausschluss 6/6, wache-rueckruf 14/14, wache-fils 42/42, bank-wache-revue 51/51. Mutants ROUGES.
+  - Les bancs de ce lot contiennent des lignes NATIF, serveur et pglite qui sont des TEXTES synthétiques ou des refus voulus. Un createServer vite tourne sur une racine jetable, sans listen. Pré-grep à expliquer ligne par ligne avant tout lancement.
+  - Déclaré : l'outil a été généré une fois hors wache (sans effet sur la sortie, d'après K-REVUE-3) ; des node -e de comparaison ont lu, hors wache, des .json non paie. Règle rappelée.
+  - natif-bouchon 56d6266fca le contient. Son PRÊT suivra après la fusion en avant de 2770d4c631 et la relecture de ce delta.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
