@@ -11,7 +11,7 @@
 
 - Domaines dessinés : `UNIVERS_DOMAENEN` (aujourd'hui `kraftstoff`). Les autres : la vue d'hier.
 - L'intérieur s'ouvre sur l'onglet **Bild** : même barre (Zurück, fil « Stadt › … », KW), un dessin en nuit ps1215 (bâtiments isométriques, sol en losange, rues, couleurs de la ville) : l'élément au centre avec son Stand ; autour, un quartier par sorte d'objet lu (Tankanfrage, Tankbeleg, Rückzahlung, Papierkorb, Fahrzeug), une maison par objet, toit à la couleur de son état + icône (✓ ◷ ! ·) ; les Abläufe en cours = tours ; les Signale actifs = balises. Au plus 12 maisons par quartier, puis « +n weitere » (ouvre la Liste).
-- Clic (ou Entrée) sur une maison : la fiche = la carte de la Liste (mêmes valeurs, mêmes liens) ; un lien ouvre l'intérieur suivant dans le même fil (ex. Fahrzeug → Fuhrpark). Un Ablauf : « Ablauf öffnen » si la clé des Abläufe le permet.
+- Clic (ou Entrée) sur une maison : la fiche = la carte de la Liste (copie conforme `univers/karte.jsx`, prouvée à l'octet : mêmes valeurs, mêmes liens) ; un lien ouvre l'intérieur suivant dans le même fil (ex. Fahrzeug → Fuhrpark). Un Ablauf : « Ablauf öffnen » si la clé des Abläufe le permet.
 - Vide : « Keine Einträge. » au centre. Source des objets non lue : « Objekte: nicht gelesen. ». Rien n'est inventé.
 - Onglet **Liste** : la vue d'hier, montée telle quelle.
 - Montants : le dessin n'en montre aucun ; la fiche montre ce que la Liste montre déjà (Rückzahlung seulement pour les profils de la vue fuel, décision n°90). Aucune donnée de paie lue ni dessinée.
@@ -22,7 +22,7 @@
 
 ## Rückweg
 
-Clé à « aus » : effet immédiat. Retrait complet : supprimer `src/modules/planspiel1215/lesen/innen/ansicht/univers/`, rendre à `ansichtFuer` ses trois lignes d'hier (et retirer l'import de `universSchalter.js`, `UNIVERS`, `universUm`), retirer `export` devant `tonVon` et `ObjektKarte` dans InnenAnsicht.jsx, la ligne de `src/modules/v2/pilot/plan.js`.
+Clé à « aus » : effet immédiat. Retrait complet : supprimer `src/modules/planspiel1215/lesen/innen/ansicht/univers/`, rendre à `ansichtFuer` ses trois lignes d'hier (et retirer l'import de `universSchalter.js`, `UNIVERS`, `universUm`), la ligne de `src/modules/v2/pilot/plan.js`.
 
 ## Ajouter un domaine (fenêtres suivantes)
 
@@ -30,7 +30,7 @@ Clé à « aus » : effet immédiat. Retrait complet : supprimer `src/modules/pl
 
 ## Fichiers
 
-`src/modules/planspiel1215/lesen/innen/ansicht/univers/{universSchalter.js,universModell.js,UniversBild.jsx,UniversAnsicht.jsx}`, `src/modules/planspiel1215/host/innenAnsichten.js`, `src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx` (2 mots `export`), `src/modules/v2/pilot/plan.js` (1 ligne), cette fiche.
+`src/modules/planspiel1215/lesen/innen/ansicht/univers/{universSchalter.js,universModell.js,karte.jsx,UniversBild.jsx,UniversAnsicht.jsx}`, `src/modules/planspiel1215/host/innenAnsichten.js`, `src/modules/v2/pilot/plan.js` (1 ligne), cette fiche. InnenAnsicht.jsx n'est pas touchée. Bancs d'autrui : `maxBuffer` ajouté à `git ls-files src` dans `v2/pilot/__tests__/{a27-abweichung-rejeu-1219,population-1219}.test.js` (la liste dépassait 1 Mo, tampon par défaut ; aucune assertion changée).
 
 ## Bancs
 

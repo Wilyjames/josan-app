@@ -8,7 +8,8 @@ import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../../../lib/schalterKarte.js";
 import { lesenInnenKraftstoff } from "../../../kraftstoff.js";
-import InnenAnsicht, { ObjektKarte } from "../../InnenAnsicht.jsx";
+import InnenAnsicht from "../../InnenAnsicht.jsx";
+import { Karte, tonVon } from "../karte.jsx";
 import { ansichtFuer } from "../../../../../host/innenAnsichten.js";
 import { UNIVERS_SCHALTER, UNIVERS_DOMAENEN, universAn, universFuer } from "../universSchalter.js";
 import { universModell, zustandWort, HAEUSER_MAX, OBJEKTE_NG } from "../universModell.js";
@@ -142,12 +143,31 @@ describe("AN : Kraftstoff dessiné", () => {
     const fz = I.objekte.find((o) => o.art === "fahrzeug");
     const wahl = { art: "objekt", item: M.gruppen.find((g) => g.art === "fahrzeug").objekte[0] };
     const s = renderToStaticMarkup(<UniversSeite modell={M} innen={I} pfad={PFAD} onZiel={() => {}} wahl={wahl} onWahl={() => {}} zurListe={() => {}} ficheZu={() => {}} />);
-    const karteHtml = renderToStaticMarkup(<ObjektKarte innen={I} o={fz} onZiel={() => {}} links={I.links.filter((l) => l.von === fz.id)} treffer={false} />);
+    const karteHtml = renderToStaticMarkup(<Karte innen={I} o={fz} onZiel={() => {}} links={I.links.filter((l) => l.von === fz.id)} treffer={false} />);
     expect(s).toContain(karteHtml);
     expect(karteHtml).toContain("Fuhrpark öffnen");   // son propre intérieur, par le même onZiel (même fil)
     // le fil « Stadt › Kraftstoff » et Zurück, comme la Liste
     expect(s).toContain('<button type="button" class="pi-krumel">Stadt</button>');
     expect(s).toContain('aria-current="page">Kraftstoff</button>');
+  });
+  it("la fiche = la carte de la Liste À L'OCTET, et le ton = celui de la Liste, pour chaque objet lu (copie conforme, karte.jsx)", () => {
+    const I = lesen();
+    const liste = html(InnenAnsicht, props(I));
+    const karten = [...liste.matchAll(/<article class="pi-karte"[\s\S]*?<\/article>/g)].map((m) => m[0]);
+    expect(karten.length).toBe(I.objekte.length);   // ≤ 12 par sorte : toutes en cartes dans la Liste
+    for (const o of I.objekte) {
+      const k = renderToStaticMarkup(<Karte innen={I} o={o} onZiel={() => {}} links={I.links.filter((l) => l.von === o.id)} treffer={false} />);
+      expect(karten).toContain(k);
+      expect(k).toContain(`data-ton="${tonVon(o.zustand)}"`);
+    }
+    // le ton sur tous les mots d'état connus (et des pièges) = celui que la Liste écrit
+    const woerter = ["eingereicht", "angenommen", "fehlt", "erwartet", "verloren", "papierkorb", "offen", "erledigt", "abgelehnt", "verfuegbar", "werkstatt",
+      "teilweise gestoppt", "gestoppt", "nicht gelesen", "nicht möglich", "zu bestätigen", "bereit", "unbekannt", "", "fällig", "aktiv", "inaktiv"];
+    for (const z of woerter) {
+      const o = { id: `objekt:${z || "leer"}`, art: "objekt", titel: "T", zustand: z, zustandText: z, werte: {}, innen: null };
+      const l = html(InnenAnsicht, props({ ...I, objekte: [o], links: [] }));
+      expect(l, z).toContain(`data-ton="${tonVon(z)}"`);
+    }
   });
   it("onglet Liste = le rendu d'avant, tel quel (rien n'est perdu)", () => {
     for (const I of [lesen(), lesen(quellen({ leitstand: null }))]) {

@@ -6,7 +6,8 @@
 //  ADAPTER[domaene](innen) → la liste d'objets { id, art, titel, zustand, zustandText, werte, innen } ; défaut = innen.objekte.
 //  Une fenêtre qui ajoute Baustelle ou Mitarbeiter (objekte non-tableau) écrit ICI son adaptateur, rien d'autre dans le socle.
 // ============================================================
-import { ART_TEXT, label, tonVon, umlautText, form1220 } from "../InnenAnsicht.jsx";
+import { ART_TEXT, label, umlautText, form1220 } from "../InnenAnsicht.jsx";
+import { tonVon } from "./karte.jsx";
 import { zustandKlar } from "../../../../../../lib/fixPlanspielInnenTexte1219.js";
 import { keineEintraege1220, OBJEKT_QUELLEN, KEINE_EINTRAEGE } from "../../../../../../lib/fixPlanspielInnenQuellen1220.js";
 
