@@ -12,10 +12,14 @@ import { ansichtFuer } from "../../src/modules/planspiel1215/host/innenAnsichten
 import { wocheKw51 } from "../../src/modules/planspiel1215/lesen/innen/__tests__/_domaenen-hilfe.js";
 import ZUORDNUNG from "../../src/modules/planspiel1215/lesen/innen/zuordnung.gen.json";
 
-const KEYS = fs.readFileSync(process.env.RELEVE_KEYS, "utf8").split("\n").map((s) => s.trim()).filter(Boolean);
+// RELEVE_KARTE (ordre n°107) : la carte read_from de la PROD, mesurée par COORD2 (docs/plan-1217/controle/CLES-PROD-1330.tsv, « clé TAB valeur »),
+// prise TELLE QUELLE (toutes les clés, toutes les valeurs) ; sinon (1er envoi) : RELEVE_KEYS, toutes AN sauf Projekte et concept:*.
 const OHNE_1220 = process.env.RELEVE_OHNE_1220 === "1";
-const AN_SET = new Set(KEYS.filter((k) => !k.startsWith("concept:") && k !== "planspiel:innen_projekte_1218" && !(OHNE_1220 && /^fix:.*_1220$/.test(k))));
-const KARTE = Object.fromEntries([...AN_SET].map((k) => [k, "an"]));
+const KARTE = process.env.RELEVE_KARTE
+  ? Object.fromEntries(fs.readFileSync(process.env.RELEVE_KARTE, "utf8").split("\n").map((l) => l.split("\t")).filter((x) => x.length >= 2 && x[0].trim()).map(([k, v]) => [k.trim(), v.trim()]))
+  : Object.fromEntries(fs.readFileSync(process.env.RELEVE_KEYS, "utf8").split("\n").map((s) => s.trim()).filter(Boolean)
+    .filter((k) => !k.startsWith("concept:") && k !== "planspiel:innen_projekte_1218" && !(OHNE_1220 && /^fix:.*_1220$/.test(k))).map((k) => [k, "an"]));
+const AN_SET = new Set(Object.keys(KARTE).filter((k) => KARTE[k] === "an"));
 const an = (k) => AN_SET.has(k);
 schalterLeserSetzen(() => KARTE);
 
@@ -29,7 +33,7 @@ const DOMAENEN = Object.keys(INNEN_SCHALTER).filter((d) => d !== "ablauf");
 
 it("relevé", async () => {
   const quellen = innenQuellen(Q, { stammdatenMitarbeiter: MA, baustellenNamen: ["BS Nord"], an });
-  const out = { an: [...AN_SET].sort(), ohne1220: OHNE_1220, domaenen: {} };
+  const out = { an: [...AN_SET].filter((k) => /planspiel|univers/.test(k)).sort(), quelle: process.env.RELEVE_KARTE ? "CLES-PROD-1330.tsv" : "RELEVE_KEYS", ohne1220: OHNE_1220, domaenen: {} };
   for (const d of DOMAENEN) {
     const ref = { domaene: d, ziel: ZIEL[d] === "__bau__" ? quellen.baustellen[0].id : ZIEL[d] ?? null };
     let r = null, err = null;
