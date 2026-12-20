@@ -71,6 +71,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_basis_auftrag_1220", phase: "referenz", sieht: MOTOR, was: "Basis eines Chiffres: aus dem Plan abgeleitet, Auftrag nicht gelesen" },   // c3 (20.12) : concept 19.1c l.1482, fiche concept-v2-basis-auftrag-1220.md
   { key: "concept:v2_vertraege_echt_1218", phase: "referenz", sieht: MOTOR, was: "Verträge 16.3 an den echten Aufrufern" },
   { key: "concept:v2_vertrag_alle_1220", phase: "referenz", sieht: MOTOR, was: "Verträge 16.3 für alle Objekte: unvollständige markiert" },   // c3 lot 10 (20.12) : §16.3, fiche concept-v2-vertrag-alle-1220.md
+  { key: "concept:v2_vertrag_prioritaet_1220", phase: "referenz", sieht: MOTOR, was: "Vertragliche Priorität je Posten (7.6), sonst „nicht hinterlegt“" },   // c3 lot 21 (20.12) : §7.6, fiche concept-v2-vertrag-prioritaet-1220.md
   { key: "concept:v2_krise_finition_1218", phase: "vergleich", sieht: LEITUNG, was: "Krise: Feinschliff (Beträge nur für Geld-Profile)" },
   { key: "concept:v2_vergleich_tranche_1218", phase: "vergleich", sieht: LEITUNG, was: "Erste Tranche im Vergleich" },
   { key: "concept:v2_bedingungen_libell_1218", phase: "pilot", sieht: LEITUNG, was: "„Bedingungen“ in der Lage" },

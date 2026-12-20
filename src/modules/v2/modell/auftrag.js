@@ -284,3 +284,71 @@ export function bedarfGeaendert(gelesenVersion, bedarf) {
   if (!txt(gelesenVersion) || !jetzt) return { zustand: "unbekannt", jetzt };
   return { zustand: jetzt === txt(gelesenVersion) ? "gleich" : "geaendert", jetzt };
 }
+
+// ------------------------------------------------------------
+//  LOT 21 (compte 3, 20.12.2026) · concept 7.6 « Entrée par poste … et sa priorité contractuelle ». AJOUT SEULEMENT, ICI et
+//  non dans kern/vertrag.js (banc auditreste « kern/vertrag.js n'est pas modifié ») : kern.pruefeBedarf reste à l'octet ; ces
+//  fonctions ne sont appelées que derrière la clé concept:v2_vertrag_prioritaet_1220 (modell/schalter.js).
+//  Une priorité absente n'est jamais inventée : « nicht hinterlegt ».
+//  Forme : `prioritaet` (entier ≥ 1, 1 = la plus haute) sur le poste, sinon sur le Bedarf, sinon sur l'Auftrag (engagement).
+// ------------------------------------------------------------
+export const PRIORITAET_NICHT_HINTERLEGT = "Vertragliche Priorität nicht hinterlegt";
+const prio = (v) => (Number.isInteger(v) && v >= 1 ? v : null);
+
+/** La priorité, si elle est posée, doit être un entier ≥ 1 (Bedarf et chaque poste). */
+export function pruefePostenPrioritaet(b) {
+  const f = [];
+  if (!istObjekt(b)) return ergebnis(["Bedarf: kein Objekt"]);
+  if (b.prioritaet != null && prio(b.prioritaet) == null) f.push("Bedarf: prioritaet muss eine ganze Zahl ≥ 1 sein");
+  (Array.isArray(b.posten) ? b.posten : []).forEach((p, i) => {
+    if (istObjekt(p) && p.prioritaet != null && prio(p.prioritaet) == null) f.push(`Bedarf.posten[${i}]: prioritaet muss eine ganze Zahl ≥ 1 sein`);
+  });
+  return ergebnis(f);
+}
+
+/**
+ * Un poste par place (« 3 SI » = trois postes), avec sa priorité contractuelle et d'où elle vient.
+ * @returns [{ posten, engagementId, funktion, nr, prioritaet, quelle: "Posten"|"Bedarf"|"Auftrag"|null, text }]
+ */
+export function postenPrioritaet(bedarf, auftrag = null) {
+  if (!istObjekt(bedarf) || !Array.isArray(bedarf.posten)) return [];
+  const eng = txt(bedarf.engagementId);
+  const vonAuftrag = istObjekt(auftrag) && txt(auftrag.engagementId) === eng ? prio(auftrag.prioritaet) : null;
+  const out = [], zaehler = new Map();   // funktion → nombre de postes déjà posés
+  bedarf.posten.forEach((p) => {
+    if (!istObjekt(p) || !txt(p.funktion) || !Number.isInteger(p.anzahl) || p.anzahl < 1) return;
+    const [wert, quelle] = prio(p.prioritaet) != null ? [p.prioritaet, "Posten"] : prio(bedarf.prioritaet) != null ? [bedarf.prioritaet, "Bedarf"]
+      : vonAuftrag != null ? [vonAuftrag, "Auftrag"] : [null, null];
+    for (let i = 0; i < p.anzahl; i++) {
+      const nr = (zaehler.get(txt(p.funktion)) || 0) + 1; zaehler.set(txt(p.funktion), nr);
+      out.push({ posten: `${eng}#${txt(p.funktion)}#${nr}`, engagementId: eng, funktion: txt(p.funktion), nr, prioritaet: wert, quelle,
+        text: wert == null ? PRIORITAET_NICHT_HINTERLEGT : `Vertragliche Priorität ${wert}` });
+    }
+  });
+  return out;
+}
+
+// ------------------------------------------------------------
+//  LOT 21 (compte 3, 20.12.2026) · concept 7.6 — les postes de plusieurs besoins, rangés par priorité contractuelle.
+//  Appelé seulement derrière concept:v2_vertrag_prioritaet_1220 (modell/schalter.js, vertragPrioritaet). Index en Map.
+//  Ordre : priorité 1 d'abord ; « nicht hinterlegt » à la fin ; à égalité la commande ferme d'abord, puis l'identifiant du
+//  poste. L'ordre d'entrée ne change jamais le résultat. Rien n'est inventé : sans priorité, le poste le dit.
+// ------------------------------------------------------------
+export function postenNachPrioritaet(bedarfe = [], auftraege = []) {
+  const je = new Map((Array.isArray(auftraege) ? auftraege : []).filter((a) => istObjekt(a) && txt(a.engagementId)).map((a) => [txt(a.engagementId), a]));
+  const posten = [];
+  for (const b of Array.isArray(bedarfe) ? bedarfe : []) {
+    const a = istObjekt(b) ? je.get(txt(b.engagementId)) || null : null;
+    const art = a && AUFTRAGSARTEN.includes(a.art) ? a.art : null;
+    for (const p of postenPrioritaet(b, a)) posten.push({ ...p, art, artText: art ? AUFTRAGSART_TEXT[art] : "Art unbekannt" });
+  }
+  const artRang = (x) => (x.art ? AUFTRAGSARTEN.indexOf(x.art) : AUFTRAGSARTEN.length);
+  posten.sort((x, y) => ((x.prioritaet ?? Infinity) - (y.prioritaet ?? Infinity)) || (artRang(x) - artRang(y)) || x.posten.localeCompare(y.posten));
+  const ohne = posten.filter((p) => p.prioritaet == null).length;
+  return Object.freeze({
+    posten, gesamt: posten.length, ohnePrioritaet: ohne,
+    quelle: !posten.length ? null : ohne === 0 ? "Vertrag" : ohne === posten.length ? "nicht hinterlegt" : "gemischt",
+    text: !posten.length ? "Keine Posten gelesen" : ohne === 0 ? "Posten nach vertraglicher Priorität"
+      : `${PRIORITAET_NICHT_HINTERLEGT}: ${ohne} von ${posten.length} ${posten.length === 1 ? "Posten" : "Posten"}`,
+  });
+}
