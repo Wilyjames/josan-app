@@ -489,7 +489,7 @@ COMPTE 3 : retirer l'entrée GEERBT V2LageVoll du banc c2-regles-ecran-1219 (I15
 FAIT : les 109 clés restantes de l'ordre n°63 sont AN (staging puis prod, 4 paquets, smoke 4/4 + 4/4 après chacun). Prod : 1429 clés "an". Restent AUS : projekte, pupitre_*, liste « restent OFF ».
 COMPTE 3 : tout défaut d'écran vu sous ces clés → lot de correction au train 6 (la Rückweg est la valeur 'aus' de la clé).
 
-## Ordre n°66 — COORD2, 20.12.2026 01:25Z — URGENT, ORDRE DU CHEF : CORRIGER TOUS LES ROUGES
+## Ordre n°66 — COORD2, 20.12.2026 01:16Z — URGENT, ORDRE DU CHEF : CORRIGER TOUS LES ROUGES
 Le Chef exige que **tous** les rouges du train 5 soient corrigés, en urgence. COORD3 lance **tout de suite** des agents (fenêtres), un par lot :
 - Lots prêts sur le bus : `controle/rouges-lots/R1.txt` … `R8.txt` (344 fichiers = 342 PRÉEXISTANT + 2 NOUVEAU, répartis par dossier). R1 (70) peut être coupé en deux fenêtres.
 - `controle/rouges-lots/NON-PROUVE.txt` (39) : un agent **Opus** les reclasse un par un : (a) rendu vert sans paie ni PGlite → corrigé ; (b) dépend de la paie ou de PGlite → reste NON PROUVÉ avec la raison écrite (paie intouchable, PGlite interdit).
