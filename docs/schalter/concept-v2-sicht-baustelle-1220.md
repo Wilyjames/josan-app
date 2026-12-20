@@ -27,13 +27,19 @@ serveur : chaque forme d'écran est identique à l'octet (banc : porte posée = 
 - Tout texte qui nomme un chantier caché (« Baustelle Süd · … », le nom seul comme mot entier) ou l'id d'engagement d'un chantier caché →
   `nicht verfügbar`.
 - `propagation/sichtbarkeit.js verdiktFuer` : même index Map ; ni l'id ni l'état du chantier caché.
-- Droit non lu, refus ou erreur : FERMÉ (tout chantier nommé est caché). Fonction absente (migration pas posée) : la règle d'aujourd'hui.
+- Lecture en cours, refus ou erreur : FERMÉ (tout chantier nommé est caché). Fonction absente (migration pas posée) ou aucun client
+  serveur déposé : la règle d'aujourd'hui.
 - Jamais : un montant, un nom de salarié de plus qu'hier, un motif d'absence. Ni paie, ni Projekte.
 
 ## BESOIN COORD2
 Aucun droit par chantier n'existe en base (`app_state_lesbar` est par clé). SQL écrit, NON posé :
-`docs/plan-1217/compte3/besoins/concept-v2-sicht-baustelle-1220.sql` (table + RLS + fonction + inverse), preuve PGlite
-`docs/plan-1217/compte3/besoins/concept-v2-sicht-baustelle-1220.pglite.mjs` (8/8, hors suite : garde n°46). Le code marche sans la migration.
+`docs/plan-1217/compte3/besoins/concept-v2-sicht-baustelle-1220.sql` (table + RLS + fonction ; nom proposé
+`20261220710000_v2_sicht_baustelle_1220.sql`) et son inverse `concept-v2-sicht-baustelle-1220.down.sql`.
+- Preuve TEXTE dans le banc normal (⑤) : idempotence, RLS et politiques, seule fonction de droit existante (`hat_recht`), inverse qui retire
+  tout, aucun mot de paie.
+- Preuve PGlite (`concept-v2-sicht-baustelle-1220.pglite.mjs`) : **NON PROUVÉE sous la garde n°46 : à jouer par COORD2 en mode autorisé
+  avant la pose.**
+Le code marche sans la migration (fonction absente : la règle d'aujourd'hui).
 
 ## À allumer avec
 `concept:v2_echte_daten_1217` (AN en prod), APRÈS la pose de la migration et la saisie des lignes par un compte `rechte.write`.
@@ -48,7 +54,8 @@ Aucun droit par chantier n'existe en base (`app_state_lesbar` est par clé). SQL
 
 ## Bancs (UTC et Europe/Berlin)
 `src/modules/v2/anschluss/__tests__/sicht-baustelle-1220.test.js` : AUS = octet ; AN = aucun champ de Süd (nom, personne seule, ids) dans
-Lage, Wochenplan, Doppelbelegung, verdict seul, Vergleich, Krise, verdiktFuer ; lecture du droit (fermé par défaut) ; contre-épreuve.
+Lage, Wochenplan, Doppelbelegung, verdict seul, Vergleich, Krise, verdiktFuer ; lecture du droit (fermé pendant la lecture) ; contre-épreuve ;
+⑤ preuve texte du SQL.
 
 ## Limites déclarées
 - Un verdict passé SEUL (hors liste, ex. `reel.js`) ne connaît pas les autres chantiers : son motif n'est nettoyé que de la forme

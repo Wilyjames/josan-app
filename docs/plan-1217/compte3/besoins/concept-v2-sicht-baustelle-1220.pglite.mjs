@@ -1,5 +1,6 @@
-// BESOIN COORD2 — preuve PGlite du SQL concept-v2-sicht-baustelle-1220.sql (NON posé). Hors suite vitest (garde n°46 : PGlite
-// refusé dans la suite) : `node docs/plan-1217/compte3/besoins/concept-v2-sicht-baustelle-1220.pglite.mjs` → « OK n/n ».
+// NON PROUVÉE sous la garde n°46 — à jouer par COORD2 en mode autorisé AVANT la pose (PGlite refusé dans la suite et hors suite).
+// BESOIN COORD2 — preuve PGlite du SQL concept-v2-sicht-baustelle-1220.sql (NON posé) et de son inverse (.down.sql) :
+// `node docs/plan-1217/compte3/besoins/concept-v2-sicht-baustelle-1220.pglite.mjs` → « OK 8/8 ».
 // Doublures minimales : auth.uid() (réglage t.uid) et public.hat_recht() (rechte.write = le compte ADMIN). Rien n'est écrit hors mémoire.
 import fs from "node:fs";
 import path from "node:path";
@@ -8,7 +9,7 @@ import { PGlite } from "@electric-sql/pglite";
 
 const ICI = path.dirname(new URL(import.meta.url).pathname);
 const SQL = fs.readFileSync(path.join(ICI, "concept-v2-sicht-baustelle-1220.sql"), "utf8");
-const INVERSE = SQL.split("-- @inverse-debut")[1].split("-- @inverse-fin")[0].split("\n").map((l) => l.replace(/^-- ?/, "")).join("\n");
+const INVERSE = fs.readFileSync(path.join(ICI, "concept-v2-sicht-baustelle-1220.down.sql"), "utf8");
 const A = "00000000-0000-0000-0000-00000000000a";   // restreint : Nord
 const B = "00000000-0000-0000-0000-00000000000b";   // sans ligne : non restreint
 const C = "00000000-0000-0000-0000-00000000000c";   // restreint à aucun chantier

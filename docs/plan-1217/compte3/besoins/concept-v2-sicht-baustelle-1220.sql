@@ -7,7 +7,10 @@
 --  Le client (src/modules/v2/anschluss/baustelleSicht1220.js) lit public.v2_sichtbare_baustellen_1220() ; fonction absente
 --  → la règle d'aujourd'hui ; toute autre erreur → fermé. Aucun nom de salarié, aucun montant, aucun motif : un uuid de compte
 --  et un nom de chantier.
---  Inverse : en bas (section INVERSE), à copier dans supabase/rollback/ à la pose.
+--  Nom proposé à la pose : supabase/migrations/20261220710000_v2_sicht_baustelle_1220.sql
+--  Inverse : concept-v2-sicht-baustelle-1220.down.sql (à copier dans supabase/rollback/ à la pose).
+--  Preuve PGlite : NON PROUVÉE sous la garde n°46 — script .pglite.mjs à jouer par COORD2 en mode autorisé avant la pose.
+--  Preuve TEXTE : src/modules/v2/anschluss/__tests__/sicht-baustelle-1220.test.js ⑤ (idempotence, RLS, politiques, inverse, aucune paie).
 -- ============================================================
 
 create table if not exists public.v2_baustelle_sicht_1220 (
@@ -54,11 +57,3 @@ $$;
 revoke all on function public.v2_sichtbare_baustellen_1220() from public;
 revoke all on function public.v2_sichtbare_baustellen_1220() from anon;
 grant execute on function public.v2_sichtbare_baustellen_1220() to authenticated;
-
--- ============================================================
---  INVERSE (rollback) — rien d'autre ne dépend de ces objets.
--- ============================================================
--- @inverse-debut
--- drop function if exists public.v2_sichtbare_baustellen_1220();
--- drop table if exists public.v2_baustelle_sicht_1220;
--- @inverse-fin
