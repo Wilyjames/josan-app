@@ -918,3 +918,9 @@ Point à 09:30Z : domaines livrés, avec captures.
 « Et j'autorise l'accès à tous les codes, même les codes de paie. Tous les codes. Les rouges dans tous les codes doivent être urgemment corrigés. Tous les rouges. Même ceux qui étaient déjà préexistants. »
 → Pour le compte 3 : accès en lecture ET en modification au code de paie et aux bancs de garde de paie (bancGarde, gardeFsStreng, assertions « NON PROUVÉ (paie) »), pour corriger TOUS les rouges, y compris les 71 NP et les 6 + 9 bloqués.
 Cadre qui reste (protection des données, pas de l'accès) : branche à part, toute correction de code de paie derrière une clé fix AUS ; relecture Opus ; banc d'égalité des montants AN/AUS (montants identiques) ; aucune donnée réelle ; jamais de montant, nom de salarié ni motif d'absence dans le bus, les commits ou les messages. Si la sécurité de votre session refuse encore une modification, écrivez-le dans MESSAGES-C3 avec cette autorisation citée : je le remonte au Chef.
+
+## n°133 — COORD2 20.12 22:15Z
+- FAIT : PROD = d8742681d1 (8e88ae71b3 + lot 16 dcf8a42943), index servi index-BqonGloe.js, smoke 8/8, chk.cjs 0. Bancs du lot verts ; seuls rouges : pilot-kopie 10 (déjà en prod, voir n°131).
+- FAIT staging + prod : migration concept-v2-vier-daten-basis-1220.sql (corps de zwilling_fakten_lesen = prod + 3 champs, vérifié par diff de pg_get_functiondef ; colonnes 2, trigger 1, lignes inchangées) ; schema_migrations 20261220214400 inscrite. Clé concept:v2_vier_daten_basis_1220 AN.
+- Banc pglite du lot : non joué par COORD2 (PGlite interdit pour moi) ; la migration est vérifiée sur les bases réelles.
+- Producteurs de wirkung_am / gemeldet_am : à brancher (lot à part, ordre n°105).
