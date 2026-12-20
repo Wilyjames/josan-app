@@ -16,7 +16,7 @@
 //  Paie : aucun type de signal qui va à « lohn » ni aucun type de paie (PAIE_UNVERAENDERT, lohn, vorschuss) n'est lu, même
 //  compté. Absence : un message d'absence est compté, jamais relié à une personne, jamais avec un motif.
 // ============================================================
-import { SIGNALE as PLAN, signaleV2An, signalAktiv, signalVon, neuVon, paliersVon, BUERO as PLAN_BUERO } from "../../../signale1216/signalPlan.js";
+import { SIGNALE as PLAN, FAMILIEN, signaleV2An, signalAktiv, signalVon, neuVon, paliersVon, BUERO as PLAN_BUERO } from "../../../signale1216/signalPlan.js";
 import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
@@ -28,6 +28,12 @@ export const INNEN_SIGNALE_SCHALTER = "planspiel:innen_signale_1218";
 export const INNEN_SCHLUESSEL = INNEN_SIGNALE_SCHALTER;
 export const ANSICHTEN = Object.freeze(["lage", "cockpit", "gfcockpit", "koord", "entscheidungen", "ueberwachung", "todosall"]);
 export const QUELLEN = Object.freeze(["karte", "meldungen", "mitarbeiter"]);
+// HOTFIX 20.12. (ordres n°68/71, K-REVUE-7) : la « familie » d'un type de signal s'affichait en CODE brut (kraftstoff_beleg, ln_woche, lv…).
+// Clé fix:planspiel_signale_familie_1220 : AN = le libellé allemand de FAMILIEN (signale1216/signalPlan.js), sinon « keine ».
+// Absente / illisible / ≠ "an" = AUS = le code d'avant, à l'octet. À allumer AVANT planspiel:innen_signale_1218.
+export const SIGNALE_FAMILIE_SCHALTER = "fix:planspiel_signale_familie_1220";
+export const signaleFamilieAn = (karte) => !!(karte && typeof karte === "object" && karte[SIGNALE_FAMILIE_SCHALTER] === "an");
+export const familieText = (f, an) => (!an ? txt(f) || "keine" : (txt(f) && Object.prototype.hasOwnProperty.call(FAMILIEN, txt(f)) && FAMILIEN[txt(f)]) || "keine");
 
 const PAIE = /lohn|vorschuss|gehalt/i;
 const ABWESEND = /abwesen|krank|urlaub/i;
@@ -84,6 +90,7 @@ function lesenInnenSignaleOhneKw(quellen = {}, { profil = null, heute = null, re
   if (!M) nichtGelesen.push(nichtGelesenEintrag("meldungen"));
   if (!Array.isArray(q.mitarbeiter)) nichtGelesen.push(nichtGelesenEintrag("mitarbeiter"));
   const v2 = karte ? signaleV2An(karte) : null;
+  const familieAn = signaleFamilieAn(karte);
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
 
   const objekte = [], links = [];
@@ -101,7 +108,7 @@ function lesenInnenSignaleOhneKw(quellen = {}, { profil = null, heute = null, re
     objekte.push({ id, art: "signaltyp", titel: txt(s.name) || s.typ, zustand: aktiv,
       zustandText: aktiv === "an" ? "eingeschaltet" : aktiv === "aus" ? "ausgeschaltet" : NICHT_GELESEN, stand: NICHT_GELESEN,
       werte: { kanal: KANAL_TEXT[s.kanal] || txt(s.kanal) || NICHT_GELESEN, wann: txt(s.wann) || NICHT_GELESEN, frist: fristText(s.frist),
-        stufen: p ? p.stufen.length : NICHT_GELESEN, familie: txt(s.familie) || "keine",
+        stufen: p ? p.stufen.length : NICHT_GELESEN, familie: familieText(s.familie, familieAn),
         offen: M ? 0 : NICHT_GELESEN },
       innen: null });
     for (const an of s.an || []) if (PLAN_BUERO.includes(an) && an !== "lohn") links.push({ von: id, nach: `profil:${an}`, art: "geht_an" });
