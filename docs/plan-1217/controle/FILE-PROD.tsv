@@ -558,3 +558,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T14:16Z	c3/v2-ziele-lage-abgleich-1220	3538d3d614	K-CONCEPT-LOTS	C3	CONTROLE-OK	-	concept:v2_ziele_lage_abgleich_1220	base e01dc77734 (3 commits)
 2026-12-20T14:26Z	c3/v2-ziele-lage-abgleich-1220	90e1b5c28f	K-CONCEPT-LOTS	C3	CONTROLE-OK	-	concept:v2_ziele_lage_abgleich_1220	base 81f759f832 (4 commits)
 2026-12-20T14:29Z	reprise/c2-hotfix-sd-1220	d427e8be69	COORD2	C3	CONTROLE-OK	-	fix:v2_signal_doppel_1220	base b90864d0bc (4 commits)
+2026-12-20T14:30Z	c3/v2-ordnung-regel-1220	caf6ed0af8	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	concept:v2_ordnung_regel_1220	base 99b9508554 (3 commits)
