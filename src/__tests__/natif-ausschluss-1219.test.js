@@ -9,7 +9,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import cp from "node:child_process";
-import { berechnen, WURZEL, LISTE_JSON } from "../../scripts/natif-ausschluss-1219.mjs";
+import { berechnen, WURZEL, LISTE_JSON, NATIF_GREP, PAIE_NAME } from "../../scripts/natif-ausschluss-1219.mjs";
 
 describe("(1) le .json versionné est exactement le calcul", () => {
   it("JSON.stringify(berechnen()) = scripts/natif-ausschluss-1219.json", () => {
@@ -74,5 +74,24 @@ describe("(2) dépôt synthétique : compte par le NOM, verdicts", () => {
     expect(r.sorti).toEqual(["src/__tests__/c.test.js", "src/__tests__/f.test.js"]);
     expect(JSON.stringify(r)).not.toMatch(/lohn/i);   // le NOM du module de paie n'est jamais écrit
     expect(journalVorher()).toBe(vor);                // aucune lecture de paie tentée (la wache aurait écrit un refus)
+  });
+});
+
+describe("(3) R9 : « bin/vite » borné ; (4) classe A de la liste serveur entièrement dans le .json", () => {
+  it("R9 : bin/vite en fin de ligne, suivi d'un guillemet, bin/vite-node → pris ; .bin/vitest → pas pris", () => {
+    for (const t of ["node ./bin/vite", 'x("./bin/vite")', "npx bin/vite-node x"]) expect(NATIF_GREP.test(t), t).toBe(true);
+    expect(NATIF_GREP.test("node node_modules/.bin/vitest run x")).toBe(false);
+  });
+  it("chaque banc de la classe A (docs/c3/serveur-bouchon-1219-bancs.txt, réf. git NOMMÉE) présent ici figure dans le .json, sinon ROUGE avec son nom", () => {
+    const ref = process.env.NATIF_SERVEUR_REF || "origin/c3/serveur-bouchon-1219";
+    const text = cp.execFileSync("git", ["show", `${ref}:docs/c3/serveur-bouchon-1219-bancs.txt`], { cwd: WURZEL, encoding: "utf8" });
+    const a = []; let inA = false;
+    for (const l of text.split("\n")) { if (l.startsWith("## ")) inA = l.trim() === "## A"; else if (inA && l.trim() && !l.startsWith("#")) a.push(l.trim().split(/\s/)[0]); }
+    expect(a.length, "classe A vide : liste illisible").toBeGreaterThan(200);
+    const json = new Set(JSON.parse(fs.readFileSync(path.join(WURZEL, LISTE_JSON), "utf8")).baenke.map((b) => b.banc));
+    const paie = a.filter((b) => PAIE_NAME(b)).length;   // un banc nommé paie n'est jamais au .json (compte seul, nom jamais écrit)
+    const hier = a.filter((b) => !PAIE_NAME(b) && fs.existsSync(path.join(WURZEL, b)));
+    const fehlt = hier.filter((b) => !json.has(b));
+    expect(fehlt, `classe A absente du .json (paie exclue par le nom : ${paie})`).toEqual([]);
   });
 });

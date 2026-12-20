@@ -11,6 +11,7 @@ import os from "node:os";
 import path from "node:path";
 import { fdir } from "fdir";
 import { glob } from "tinyglobby";
+import cp from "node:child_process";
 
 const T = fs.mkdtempSync(path.join(os.tmpdir(), "wache-rueckruf-"));
 const DATEIEN = ["a/xLohnY/f.txt", "b/ok.txt", "lohn/x.txt", "c/lohn.txt"];
@@ -77,5 +78,43 @@ describe("(c) marche fdir / tinyglobby sur un arbre avec « xLohnY » : le proce
     expect(l.some((f) => f.includes("xLohnY"))).toBe(false);
     expect(l.some((f) => f.endsWith("/b/ok.txt"))).toBe(true);
     expect(refusPour("/a/xLohnY")).toBeGreaterThan(n0);
+  });
+});
+
+// K-REVUE-3 D8 : child_process à callback → refus au callback (nextTick), l'original n'est pas appelé ; spawn / fork → ChildProcess
+// qui émet « error ». Les refus de gardeKind (git grep sur la paie) aussi. R10 : createReadStream refusé → flux qui émet « error ».
+const NATIF = /garde native/;
+const amCallback = (f) => new Promise((res) => { let geworfen = null; let ret; try { ret = f((e) => res({ e, geworfen, ret })); } catch (e) { geworfen = e; res({ e: null, geworfen, ret }); } });
+describe("(d) D8 : child_process à callback / ChildProcess ; R10 : createReadStream", () => {
+  it("cp.exec(\"npx esbuild x\", cb) : refus au callback, aucun throw", async () => {
+    const r = await amCallback((cb) => cp.exec("npx esbuild x", cb));
+    expect(r.geworfen).toBe(null); expect(r.e && NATIF.test(r.e.message)).toBe(true);
+  });
+  it("cp.execFile(\"esbuild\", [\"x\"], cb) : refus au callback", async () => {
+    const r = await amCallback((cb) => cp.execFile("esbuild", ["x"], cb));
+    expect(r.geworfen).toBe(null); expect(r.e && NATIF.test(r.e.message)).toBe(true);
+  });
+  it("cp.execFile(\"git\", [\"grep\", …, chemin « lohn »], cb) : refus de gardeKind au callback", async () => {
+    const r = await amCallback((cb) => cp.execFile("git", ["grep", "-n", "banal", "--", "src/aLohnB.js"], cb));
+    expect(r.geworfen).toBe(null); expect(r.e && PAIE.test(r.e.message)).toBe(true);
+  });
+  it("cp.spawn(\"sh\", [\"-c\", \"rollup -v\"]) et cp.fork(CLI rollup) : ChildProcess qui émet « error »", async () => {
+    for (const mach of [() => cp.spawn("sh", ["-c", "rollup -v"]), () => cp.fork("node_modules/rollup/dist/bin/rollup")]) {
+      let geworfen = null; let c = null;
+      try { c = mach(); } catch (e) { geworfen = e; }
+      expect(geworfen).toBe(null);
+      const e = await new Promise((res) => c.on("error", res));
+      expect(NATIF.test(e.message)).toBe(true);
+    }
+  });
+  it("une erreur d'ARGUMENT (pas un refus) reste levée en synchrone", () => {
+    expect(() => cp.exec(42)).toThrow(TypeError);
+  });
+  it("R10 : fs.createReadStream(fichier « lohn ») : flux qui émet « error », aucun throw, rien lu", async () => {
+    let geworfen = null; let s = null;
+    try { s = fs.createReadStream(path.join(T, "c/lohn.txt")); } catch (e) { geworfen = e; }
+    expect(geworfen).toBe(null);
+    const e = await new Promise((res) => { s.on("error", res); s.on("data", () => res(new Error("LU"))); });
+    expect(PAIE.test(e.message)).toBe(true);
   });
 });
