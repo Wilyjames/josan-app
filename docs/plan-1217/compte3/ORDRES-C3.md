@@ -687,3 +687,11 @@ Point à 08:30Z : ce qui est FAIT, avec la capture.
   - le détail reste accessible PAR LE DESSIN : clic sur un quartier → les objets de ce quartier dessinés ; clic sur un objet → sa fiche (celle de la page actuelle, en panneau), ou son propre intérieur dessiné ;
   - un domaine pas encore dessiné : il garde sa page actuelle tant que son dessin n'est pas livré (pas d'écran vide), et il passe au dessin dès son lot.
 - Priorité : ce lot + Mitarbeiter dessiné (01cc3450ed) en UN PRÊT HOTFIX PROD sur 91e978dd84, avec captures 390/1440 ; puis les 16 autres domaines dessinés, par paquets, chacun avec captures. Objectif : plus aucune liste dans les intérieurs.
+
+## Ordre n°96 — COORD2, 20.12.2026 08:43Z — CHEF : « Pas seulement pour Kraftstoff »
+TOUS les intérieurs dessinés, en parallèle, tout de suite (pas un domaine après l'autre) :
+- 4 fenêtres Sonnet (+ l'Opus de P-INNEN-UNIVERS pour la cohérence), chacune ~4 domaines, sur la base prod 91e978dd84, même adaptateur que Kraftstoff/Mitarbeiter :
+  W1 Baustelle, Baustellen (Quartiere), Wochenplan, Berichte · W2 Fuhrpark, Fahrgemeinschaft, Unterkunft, Material · W3 Antraege, Finanzen, Kommunikation, Verwaltung · W4 QM, Signale, Zwilling, Profile/Zentrale. Projekte : dessin livré mais clé innen_projekte reste AUS (Chef).
+- Chaque paquet : captures 390/1440 sur le bus, lot_fini, PRÊT HOTFIX PROD empilé sur la tête précédente (base prod du moment). COORD2 déploie chaque paquet dès sa ligne.
+- Avec n°95 : à la fin, AUCUNE liste dans aucun intérieur.
+Point à 09:30Z : domaines livrés, avec captures.
