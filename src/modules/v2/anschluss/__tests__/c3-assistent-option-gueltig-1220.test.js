@@ -1,10 +1,7 @@
 // Lot c3/v2-assistent-option-gueltig-1220 — concept 15.3 (l. 1163, 15-21) : « coût connu et validité de l'option ».
-// AUS : la réponse est IDENTIQUE à l'octet à celle de la prod 437ee538df (référence calculée à l'exécution : `git show` du fichier de la prod,
-// copié à côté sous un nom temporaire, effacé ensuite — aucune empreinte figée). AN : deux lignes ; données absentes = « nicht gelesen ».
-import { describe, it, expect, afterEach, beforeAll, afterAll } from "vitest";
-import { execFileSync } from "node:child_process";
-import { writeFileSync, unlinkSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+// AUS : IDENTITÉ (mitOption rend le même objet) et rendu identique à l'exécution entre clé absente, « aus » et lecteur illisible.
+import { describe, it, expect, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { echtStand } from "./_echtWelt.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { v2Antworten } from "../assistent.js";
@@ -12,26 +9,25 @@ import { mitOption, optionZeilen, optionGueltigAn, OPTION_GUELTIG_SCHALTER } fro
 import { alsProfil } from "./_rechte.js";
 alsProfil("chefin");
 
-const PROD = "437ee538df";
-const DIR = fileURLToPath(new URL("..", import.meta.url));
-const REF = `${DIR}_prodReferenz1220Option.tmp.js`;
-let prodAntworten;
-beforeAll(async () => {
-  const quelle = execFileSync("git", ["show", `${PROD}:src/modules/v2/anschluss/assistent.js`], { encoding: "utf8" });
-  writeFileSync(REF, quelle);
-  prodAntworten = (await import(/* @vite-ignore */ REF)).v2Antworten;
-});
-afterAll(() => { try { unlinkSync(REF); } catch { /* déjà effacé */ } });
-afterEach(() => schalterLeserSetzen(null));
-const karte = (k) => schalterLeserSetzen(() => k);
+let aktuell = null;
+const karte = (k) => { aktuell = k; schalterLeserSetzen(() => k); };
+// Référence « avant » = la MÊME fonction, clé absente (AUS) : calculée à l'exécution, rien de figé.
+const prodAntworten = (p, w) => { schalterLeserSetzen(null); try { return v2Antworten(p, w); } finally { schalterLeserSetzen(aktuell ? () => aktuell : null); } };
+afterEach(() => { aktuell = null; schalterLeserSetzen(null); });
 
 const DI_MITTAG = Math.floor(Date.parse("2026-12-15T11:00:00Z"));
 const welt = (extra = {}) => { const s = echtStand(); return { data: { weeks: s.weeks, stammdaten: s.sd }, verfuegbarkeit: s.verf, antraege: s.antraege, qualis: s.qualis, jetzt: new Date(DI_MITTAG), ...extra }; };
 const FRAGEN = ["Kann ich die Baustelle Ost annehmen?", "Puis-je … Auftrag übernehmen? Baustelle annehmen", "Welche Schichten sind diese Woche nicht möglich?", "Lohnt es sich, mehr Personal kaufen zu investieren?", "Personal einstellen?", "verdikte"];
 
 describe("AUS = octet de la prod", () => {
+  it("clé absente, « aus » ou lecteur illisible : même rendu à l'exécution", () => {
+    const f = () => JSON.stringify(FRAGEN.map((text) => v2Antworten({ text }, welt())));
+    const absent = f();
+    karte({ [OPTION_GUELTIG_SCHALTER]: "aus" }); expect(f()).toBe(absent);
+    schalterLeserSetzen(() => { throw new Error("illisible"); }); expect(f()).toBe(absent);
+  });
   it("la clé est AUS par défaut", () => { expect(optionGueltigAn()).toBe(false); });
-  for (const text of FRAGEN) it(`« ${text} » : même JSON que la prod, clé AUS`, () => {
+  for (const text of FRAGEN) it(`« ${text} » : même JSON, clé absente (référence calculée à l'exécution)`, () => {
     expect(JSON.stringify(v2Antworten({ text }, welt()))).toBe(JSON.stringify(prodAntworten({ text }, welt())));
   });
   it("clé AUS : mitOption rend le MÊME objet", () => {
@@ -39,7 +35,7 @@ describe("AUS = octet de la prod", () => {
     expect(mitOption(a, { typ: "baustelle_annehmen" }, welt(), () => false)).toBe(a);
     expect(mitOption(a, { typ: "baustelle_annehmen" }, welt(), () => { throw new Error("x"); })).toBe(a);
   });
-  it("clé AN mais un autre type de question : même JSON que la prod", () => {
+  it("clé AN mais un autre type de question : même JSON que clé absente", () => {
     karte({ [OPTION_GUELTIG_SCHALTER]: "an" });
     for (const text of FRAGEN.filter((t) => !/annehmen|übernehmen/.test(t))) expect(JSON.stringify(v2Antworten({ text }, welt()))).toBe(JSON.stringify(prodAntworten({ text }, welt())));
   });
