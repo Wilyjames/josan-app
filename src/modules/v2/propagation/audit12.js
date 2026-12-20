@@ -147,7 +147,9 @@ export function dossierAkte(d, { objektVersionen = {}, aktionen = [] } = {}) {
  *  acceptée par le destinataire habilité (`lnAbschluss`) ; non lue → « offen », avec « nicht gelesen ». */
 /** 12.1 l. 895 (lot c3/v2-erste-schicht-bedingungen-1220) : dossier « Aufnahme » sans conditions calculées → ouvert, « nicht gelesen ». */
 const ERSTE_SCHICHT_NICHT_GELESEN = Object.freeze({ gelesen: false, zu: false, text: "Bedingungen für den ersten Einsatz: nicht gelesen" });
-export function abschlussStand(d, marken = {}, { karte = null, lnAnnahmen = null, nachweisStaende = null, ersteSchicht = null } = {}) {   // nachweisStaende (lot c3/v2-abschluss-nachweis-1220) : clé AUS = ignoré ; ersteSchicht (lot c3/v2-erste-schicht-bedingungen-1220) : conditions DÉJÀ calculées par l'appelant, clé AN seulement (absent = hier)
+/** 12.1 l. 900 (lot c3/v2-baustelle-abschluss-1220) : dossier « Baustellenende » sans liste calculée → ouvert, « nicht gelesen ». */
+const BAUSTELLE_ABSCHLUSS_NICHT_GELESEN = Object.freeze({ gelesen: false, zu: false, text: "Abschlussliste der Baustelle: nicht gelesen" });
+export function abschlussStand(d, marken = {}, { karte = null, lnAnnahmen = null, nachweisStaende = null, ersteSchicht = null, baustelleAbschluss = null } = {}) {   // nachweisStaende (lot c3/v2-abschluss-nachweis-1220) : clé AUS = ignoré ; ersteSchicht (lot c3/v2-erste-schicht-bedingungen-1220) : conditions DÉJÀ calculées par l'appelant, clé AN seulement (absent = hier)
   if (!d) return null;
   const kriterium = [...new Set((d.ursachen || []).map((u) => (ereignisDef(u.typ) || {}).abschluss).filter(Boolean))];
   const handeln = empfaengerFuer(d)[0] || null;
@@ -156,11 +158,12 @@ export function abschlussStand(d, marken = {}, { karte = null, lnAnnahmen = null
   const ln = abschlussLnAn(karte) ? lnAbschluss(d, { lnAnnahmen }) : null;
   const nw = abschlussNachweisAn(karte) ? nachweisAbschluss(d, { nachweisStaende }) : null;   // 12.1 l. 894 : dossier d'un titre échu, clé AN seulement
   const es = ersteSchicht && typeof ersteSchicht === "object" && (d.ursachen || []).some((u) => u && u.typ === "aufnahme") ? ersteSchicht[d.id] || ERSTE_SCHICHT_NICHT_GELESEN : null;   // 12.1 l. 895 : nouvelle personne
-  if (nw || es) {
-    const fertig = zu && (!nw || nw.zu) && (!ln || ln.zu) && (!es || es.zu);
-    const zusatz = [ln ? ln.text : null, nw ? nw.text : null, es ? es.text : null].filter(Boolean).join(" · ");
+  const ba = baustelleAbschluss && typeof baustelleAbschluss === "object" && (d.ursachen || []).some((u) => u && u.typ === "baustellenende") ? baustelleAbschluss[d.id] || BAUSTELLE_ABSCHLUSS_NICHT_GELESEN : null;   // 12.1 l. 900 : fin d'un chantier (lot c3/v2-baustelle-abschluss-1220)
+  if (nw || es || ba) {
+    const fertig = zu && (!nw || nw.zu) && (!ln || ln.zu) && (!es || es.zu) && (!ba || ba.zu);
+    const zusatz = [ln ? ln.text : null, nw ? nw.text : null, es ? es.text : null, ba ? ba.text : null].filter(Boolean).join(" · ");
     return { dossierId: d.id, stand: fertig ? "abgeschlossen" : "offen", handeln, kriterium, ...(ln ? { ln: { gelesen: ln.gelesen, zu: ln.zu, text: ln.text } } : {}),
-      ...(nw ? { nachweis: { gelesen: nw.gelesen, zu: nw.zu, text: nw.text } } : {}), ...(es ? { ersteSchicht: { gelesen: es.gelesen, zu: es.zu, text: es.text } } : {}),
+      ...(nw ? { nachweis: { gelesen: nw.gelesen, zu: nw.zu, text: nw.text } } : {}), ...(es ? { ersteSchicht: { gelesen: es.gelesen, zu: es.zu, text: es.text } } : {}), ...(ba ? { baustelleAbschluss: { gelesen: ba.gelesen, zu: ba.zu, text: ba.text } } : {}),
       text: fertig ? `Ergebnis geprüft · ${zusatz}` : `Offen bis: ${kriterium.join(" · ") || "Kriterium nicht gelesen"} · ${zusatz}` };
   }
   if (ln) {
