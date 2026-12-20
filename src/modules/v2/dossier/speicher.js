@@ -98,7 +98,7 @@ export const istLohn = (o) => !!o && [o.geste, o.ablauf, o.modul].some((x) => NI
  * Vernetzung (`gesten[varianteId] = { geste, ablauf?, schritt? }`). Une variante sans geste reste une option à lire seulement.
  * PURE ; rend { ok, zeile?, fehler? }.
  */
-export function zumSpeichern(d, gesten = {}) {
+export function zumSpeichern(d, gesten = {}, { mehrere = mehrereAn() } = {}) {   // lot 14 n°105 : `mehrere` (clé concept:v2_dossier_mehrere_auftraege_1220, AUS : false) garde les opérations
   if (!d || !/^ent-[0-9a-f]{16}$/.test(txt(d.id))) return { ok: false, fehler: "Dossier ohne gültige Kennung" };
   if (!d.mandat || !txt(d.mandat.objekt)) return { ok: false, fehler: "Objekt fehlt" };
   if (!Array.isArray(d.varianten) || !d.varianten.length) return { ok: false, fehler: "Keine Option" };
@@ -106,8 +106,11 @@ export function zumSpeichern(d, gesten = {}) {
     const g = gesten[v.id] || {};
     return { id: v.id, name: txt(v.name), hypothesen: [...(v.hypothesen || [])], abgelehnt: [...(v.abgelehnt || [])],
       ergebnis: { ...(v.ergebnis || {}) }, kosten: v.kosten || { wert: null, text: "nicht gemessen" },
-      geste: txt(g.geste) || null, ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null };
+      geste: txt(g.geste) || null, ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null,
+      ...(mehrere && Array.isArray(g.operationen) ? { operationen: g.operationen.map((o) => ({ id: txt(o && o.id), geste: txt(o && o.geste) || null, ablauf: txt(o && o.ablauf) || null,
+        schritt: txt(o && o.schritt) || null, modul: txt(o && o.modul) || null, art: txt(o && o.art) || null, abhaengig: Array.isArray(o && o.abhaengig) ? o.abhaengig.map(txt) : [] })) } : {}) };   // lot 14 (AUS : rien de plus)
   });
+  if (mehrere && optionen.some((o) => Array.isArray(o.operationen) && !operationenOrdnen(o.operationen).ok)) return { ok: false, fehler: "Operationen ungültig" };   // lot 14 : clé AN seulement
   if (optionen.some(istLohn)) return { ok: false, fehler: "Lohn ist tabu: keine Option" };
   const a = d.ausgang || {};
   const diagnose = { stichtag: a.stichtag ?? null, versionen: { ...(a.versionen || {}) }, quellen: { ...(a.quellen || {}) },
@@ -452,4 +455,98 @@ export async function phasenLesen(ids = [], { rpc, karte, akteur, buero, bueroPr
   try { r = await rpc("zwilling_entscheidung_phasen_lesen", { p_ids: l }); } catch { r = null; }
   if (!r || r.fehler || typeof r !== "object" || Array.isArray(r)) return { lief: false, grund: "server", code: r ? r.code || "" : "", je: null };
   return { lief: true, je: r };
+}
+
+// ------------------------------------------------------------
+//  LOT concept:v2_dossier_mehrere_auftraege_1220 (n°105, lot 14, compte 3, 20.12.2026) — §14.1 « Exécution : liste des opérations,
+//  module responsable, dépendances, identité de requête et réponse métier », §14.4 « conserver la voiture, suspendre ce qui dépend
+//  du logement », §14.6 dépendances entre ordres, §17.1. Hier : un dossier = UN ordre. Ici : une option peut porter PLUSIEURS
+//  opérations, chacune son ordre de la Vernetzung (sa clé « v2dossier:<id>:<option>:<op> »), dans l'ordre des dépendances ; un
+//  échec ne suspend QUE ses suites (directes et indirectes), le reste part. AJOUT seulement : rien de ce qui précède ne change.
+//  La porte des dépendances est ICI (et non dans ausfuehrung/tore.js) : la règle 16.1 §1b (4) interdit à dossier/ d'importer
+//  ausfuehrung/, et ce fichier n'importe que la carte des clés et l'acteur. Stockage des ordres d'un dossier : migration écrite
+//  (docs/plan-1217/compte3/besoins/concept-v2-dossier-mehrere-auftraege-1220.sql, BESOIN COORD2) ; absente → « nicht gespeichert »,
+//  les ordres partis restent ceux de la Vernetzung (rien n'est rejoué). Clé AUS : { lief: false, grund: "aus" }, rien appelé.
+// ------------------------------------------------------------
+export const MEHRERE_SCHALTER = "concept:v2_dossier_mehrere_auftraege_1220";
+export function mehrereAn(karte = schalterAn) {
+  try { return speicherAn(karte) && karte(MEHRERE_SCHALTER) === true; } catch { return false; }
+}
+/** Ordre d'envoi entre opérations prêtes (§14.1 : confirmations avant engagements difficiles à annuler). */
+export const OP_RANG = new Map([["vorbereitend", 0], ["umkehrbar", 1], ["zustimmungspflichtig", 2], ["unumkehrbar", 3]]);
+export const MAX_OPERATIONEN = 12;
+/** La clé d'ordre d'une opération : celle de l'option + l'opération (un ordre par opération, jamais deux fois le même). */
+export const operationSchluessel = (dossierId, optionId, opId) => `${auftragSchluessel(dossierId, optionId)}:${txt(opId)}`;
+
+/**
+ * Les opérations d'une option, rangées : dépendances d'abord, puis le rang (préparer → réversible → accord → irréversible), puis l'id.
+ * → { ok, ordnung: [op], fehler? } ; id en double, dépendance inconnue, boucle, paie, plus de MAX_OPERATIONEN → refus.
+ */
+export function operationenOrdnen(operationen) {
+  const ops = Array.isArray(operationen) ? operationen : [];
+  if (!ops.length) return { ok: false, ordnung: [], fehler: "keine Operation" };
+  if (ops.length > MAX_OPERATIONEN) return { ok: false, ordnung: [], fehler: `höchstens ${MAX_OPERATIONEN} Operationen` };
+  const je = new Map();
+  for (const o of ops) {
+    const id = txt(o && o.id);
+    if (!/^[A-Za-z0-9_.-]{1,80}$/.test(id) || je.has(id)) return { ok: false, ordnung: [], fehler: "Operation ohne gültige Kennung oder doppelt" };
+    if (!txt(o.geste)) return { ok: false, ordnung: [], fehler: `Operation ${id}: Geste fehlt` };
+    if (istLohn(o)) return { ok: false, ordnung: [], fehler: "Lohn ist tabu: keine Operation" };
+    je.set(id, o);
+  }
+  for (const o of ops) for (const v of o.abhaengig || []) if (!je.has(txt(v))) return { ok: false, ordnung: [], fehler: `Operation ${txt(o.id)}: Abhängigkeit unbekannt` };
+  const rang = (o) => (OP_RANG.has(o.art) ? OP_RANG.get(o.art) : 1);
+  const fertig = new Set(); const ordnung = [];
+  while (ordnung.length < ops.length) {
+    const bereit = ops.filter((o) => !fertig.has(txt(o.id)) && (o.abhaengig || []).every((v) => fertig.has(txt(v))))
+      .sort((a, b) => rang(a) - rang(b) || (txt(a.id) < txt(b.id) ? -1 : 1));
+    if (!bereit.length) return { ok: false, ordnung: [], fehler: "Abhängigkeiten im Kreis" };
+    fertig.add(txt(bereit[0].id)); ordnung.push(bereit[0]);
+  }
+  return { ok: true, ordnung };
+}
+
+/** La porte des dépendances : une opération part seulement si aucune de ses dépendances n'a échoué ou n'est suspendue. */
+export function folgeTor(op, stand) {
+  const halt = (op && op.abhaengig ? op.abhaengig : []).map(txt).filter((v) => { const s = stand.get(v); return s === "abgelehnt" || s === "ausgesetzt"; });
+  return halt.length ? { darf: false, grund: "abhaengig_gescheitert", wegen: halt } : { darf: true };
+}
+
+/**
+ * Décide une option à plusieurs opérations : chacune passe par la main de la Vernetzung (`handeln`), dans l'ordre ; un échec ne
+ * suspend que ses suites. Puis le serveur note les ordres (migration écrite). → { lief, operationen[{ id, status, auftragId }],
+ * erfolgreich[], gescheitert[], ausgesetzt[], gespeichert, grund? }
+ */
+export async function mehrereEntscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte, akteur, buero, bueroProfile } = {}) {
+  if (!mehrereAn(karte)) return { lief: false, grund: "aus" };
+  if (nichtBuero(akteur, { karte, bueroProfile })) return { ...NICHT_BUERO };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
+  if (!gespeichert || !Array.isArray(gespeichert.optionen)) return { lief: false, grund: "ohne_dossier" };
+  const o = gespeichert.optionen.find((x) => x && x.id === optionId);
+  if (!o) return { lief: false, grund: "option_unbekannt" };
+  if (istLohn(o)) return { lief: false, grund: "lohn" };
+  const plan = operationenOrdnen(o.operationen);
+  if (!plan.ok) return { lief: false, grund: "ungueltig", fehler: plan.fehler };
+  if (typeof handeln !== "function") return { lief: false, grund: "ohne_hand" };
+  const stand = new Map(); const aus = [];
+  for (const op of plan.ordnung) {
+    const id = txt(op.id), schluessel = operationSchluessel(gespeichert.id, o.id, id);
+    const tor = folgeTor(op, stand);
+    if (!tor.darf) { stand.set(id, "ausgesetzt"); aus.push({ id, status: "ausgesetzt", auftragId: null, wegen: tor.wegen }); continue; }
+    let h = null;
+    try { h = await handeln({ geste: op.geste, ablauf: op.ablauf || null, schritt: op.schritt || null, ctx, schluessel, ausgeloestVon: "v2_dossier" }); } catch { h = null; }
+    const wirkung = h && h.lief && WIRKUNGEN.includes(h.effekt) ? h.effekt : null;
+    const auftragId = h && h.auftrag && h.auftrag.id && h.auftrag.schluessel === schluessel ? h.auftrag.id : null;
+    const ok = wirkung && (["nichts", "signal"].includes(wirkung) || auftragId);
+    stand.set(id, ok ? "gesendet" : "abgelehnt");
+    aus.push({ id, status: ok ? "gesendet" : "abgelehnt", auftragId: ok ? auftragId : null, wirkung: wirkung || null });
+  }
+  let gespeichertAmServer = false;
+  if (typeof rpc === "function") {
+    let r = null;
+    try { r = await rpc("zwilling_entscheidung_operationen_melden", { p_id: gespeichert.id, p_option: o.id, p_operationen: aus.map(({ id, status, auftragId }) => ({ op: id, status, auftrag_id: auftragId })) }); } catch { r = null; }
+    gespeichertAmServer = !serverFehler(r);
+  }
+  const mit = (s) => aus.filter((x) => x.status === s).map((x) => x.id);
+  return { lief: true, operationen: aus, erfolgreich: mit("gesendet"), gescheitert: mit("abgelehnt"), ausgesetzt: mit("ausgesetzt"), gespeichert: gespeichertAmServer };
 }

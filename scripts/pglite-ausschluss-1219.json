@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1691,
+ "anzahl": 1692,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1627,6 +1627,7 @@
   "src/modules/v2/dossier/__tests__/dossier-phasen-1220-pglite.test.js",
   "src/modules/v2/dossier/__tests__/g7-vorpruefung-pglite.test.js",
   "src/modules/v2/dossier/__tests__/k1-zweiter-pglite.test.js",
+  "src/modules/v2/dossier/__tests__/mehrere-auftraege-1220-pglite.test.js",
   "src/modules/v2/dossier/__tests__/rueckweg-16-6-dossier-pglite.test.js",
   "src/modules/v2/dossier/__tests__/speicher-r6-pglite.test.js",
   "src/modules/v2/kanal/__tests__/chat-ereignis-503600-pglite.test.js",
