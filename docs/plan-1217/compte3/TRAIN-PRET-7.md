@@ -4,7 +4,7 @@ Fenêtre K-TRAIN-7, 20.12.2026. Rien n'a été déployé et aucune migration n'a
 
 ## Tête
 
-- **Code et bancs : `ef6f57b8d0`.** Le commit qui ajoute ce rapport vient par-dessus ; seul `ls-remote` donne la tête finale.
+- **Code et bancs : `9213973643`.** Les commits du rapport viennent par-dessus ; seul `ls-remote` donne la tête finale.
 - **Base : prod `af681c95c5`** (ordre n°101 : 9d60604025 + hotfix quelle-fehlt eae3427d38 + p-innen-bau-lesen 9d564d5f5d). La branche a été créée depuis 9d60604025 (vérifiée = reprise/c2-hotfix-objq-1220), puis la nouvelle prod y a été fusionnée.
 - **Différence avec la prod `af681c95c5`** : 241 fichiers, +13 195 / −965 lignes. Aucun chemin de paie, aucun fichier épinglé (App.jsx, AssistentFrage*, ZwillingModulBand*, MeinZwilling.jsx, V2MeinZwilling.jsx, LeitstandPremium*, planZwilling*, NetzCockpit*, KraftstoffLeitstand*, PlanspielTor*, f5bAppHosts.js, styles.js). Aucun `.skip`, `.only` ni `skipIf` ajouté.
 - **Écart déclaré sur l'historique.** preex-c a été prise en avance rapide. Or son commit `a709a7acc5` est une fusion dont le 1er parent est la branche preex-c. L'histoire en 1er parent de la branche passe donc par preex-c ; toutes les fusions ci-dessous restent dans l'ascendance.
@@ -121,11 +121,11 @@ Le train guérit 31 rouges de la prod dans chaque fuseau.
 | src/modules/v2/ansicht/__tests__/montages-c2-1219.test.jsx | même cause (6 lignes changées contre ≤ 4 hors paires) | interaction 858a418706 × 6f45151ee9 | **CORRIGÉ** (même commit) ; vert UTC + Berlin |
 | src/__tests__/lauf4/liens-format.test.js | STACK_TRACE_ERROR sous charge | aucune | vert seul sur la tête |
 | src/modules/v2/bildschirme/__tests__/bildschirme-1219.test.js | ENOENT sur un fichier `.vorher-ohne-id` | — | vert sur la tête (corrigé par preex) |
-| src/modules/v2/ressourcen/__tests__/rueckkehr-1219.test.js | « aucun fichier n'importe le moteur » : `anschluss/rueckkehrEcht1220.js` importe `ressourcen/rueckkehr.js` | **858a418706 seule** (rouge sur la tête elle-même) | **NON corrigé**, à renvoyer au lot |
-| src/modules/v2/gedaechtnis/__tests__/lernen-ln-1220.test.js | registre exact `git grep` : `fichenIndex.json`, régénéré par son script, nomme la clé | **1b2779b14c seule** (fiche livrée avec un index périmé) | **NON corrigé**, à renvoyer au lot |
+| src/modules/v2/ressourcen/__tests__/rueckkehr-1219.test.js | « aucun fichier n'importe le moteur » : `anschluss/rueckkehrEcht1220.js` importe `ressourcen/rueckkehr.js` | **858a418706 seule** (rouge sur la tête elle-même) | **CORRIGÉ** sur décision C3 (c6cd1d8688). L'import est voulu : fiche de la clé, AUS = octet. Le registre exact (`toEqual`) cite 858a418706. 15/15 UTC + Berlin |
+| src/modules/v2/gedaechtnis/__tests__/lernen-ln-1220.test.js | registre exact `git grep` : `fichenIndex.json`, régénéré par son script, nomme la clé | **1b2779b14c seule** (fiche livrée avec un index périmé) | **CORRIGÉ** sur décision C3 (9213973643). Le registre exact (`toEqual`) reçoit la liste complète et cite 1b2779b14c ainsi que la régénération de l'index. 9/9 UTC + Berlin |
 | src/modules/tagesbericht/__tests__/zwilling-lernen-komplett-1204.test.jsx (passe ciblée UTC) | banc de temps (75 ms contre < 50) sous charge | aucune | vert seul sur le train (UTC et Berlin, 0/20 échec) |
 
-Bilan : **2 rouges NOUVEAUX restent sur le train** (rueckkehr-1219, lernen-ln-1220), chacun apporté par une seule tête. L'objectif de 0 n'est pas atteint : correction attendue des lots 858a418706 et 1b2779b14c.
+Bilan : **0 rouge NOUVEAU sur le train.** Les deux registres de rueckkehr-1219 et lernen-ln-1220 suivent l'évolution voulue de leur tête, sur décision C3 (fenêtres des lots fermées). Dans la passe ciblée, liens-format, bildschirme-1219 et rueckkehr-ecran-1220 (AUS = octet) sont verts en UTC et en Berlin.
 
 ## Clés nouvelles du train, toutes AUS
 
@@ -149,7 +149,7 @@ fix:v2_personentag_uhrzeit_1220 · fix:v2_rot_datum_1220
 
 ## Réserves
 
-1. Deux rouges NOUVEAUX restent sur le train : rueckkehr-1219 (858a418706) et lernen-ln-1220 (1b2779b14c). Ce ne sont pas des interactions entre têtes, donc ils ne sont pas corrigés ici.
+1. Deux registres de bancs (rueckkehr-1219, lernen-ln-1220) ont été mis à jour par le train et non par leurs lots, sur décision C3 : ce n'étaient pas des interactions entre têtes.
 2. Il n'y a pas eu de passe complète en Berlin (repli COORD3) ; Berlin n'a été joué que sur les 211 bancs ciblés.
 3. La passe UTC complète a tourné sur 8446186d8e contre 9d60604025. Tout ce qui a été ajouté après (21e tête, prod af681c95c5, preex-a/b/c, n°106, _montagesFremd) n'a été couvert que par la passe ciblée.
 4. Pour la 21e tête, la liste « 89 de l'hôte » n'existait pas dans le dépôt. J'ai pris les 126 bancs qui citent directement echt.js, datenFehlen.js, personalKeineId1220.js ou _lotsBloecke.json.
