@@ -507,3 +507,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T07:06Z	c3/v2-verdikt-rolle-1220	8e842d5c46	C-VISIBILITE	C3	CONTROLE-OK	-	concept:v2_dossier_vier_sichten_1220,concept:v2_verdikt_rolle_1220	base fde5da020d (2 commits)
 2026-12-20T07:15Z	c3/p-innen-quellen-1220	56a0718367	P-INNEN-CAUSE	C3	CONTROLE-OK	-	-	base d14006f824 (1 commits)
 2026-12-20T07:19Z	c3/p-innen-quellen-1220	769ffb5d03	P-INNEN-CAUSE	C3	CONTROLE-OK	-	-	base d14006f824 (2 commits)
+2026-12-20T07:31Z	c3/p-innen-quellen-1220	769ffb5d03	COORD2	C3	CONTROLE-OK	-	-	base d14006f824 (2 commits)

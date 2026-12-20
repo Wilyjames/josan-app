@@ -90,3 +90,5 @@ c3/rouges-code-d6-attente-1220	f3e45ea9fd	train 7 (DÉCISION COORD2 n°84 : voie
 c3/v2-kataloge-vergleich-1220	bea44b70e4	train 7 (correctif de banc, RÉSERVE 6 du TRAIN-PRÊT 6)	n°85
 c3/p-innen-form-1220	604d75f117	DÉPLOYÉ (hotfix)	n°89
 c3/p-innen-quellen-1220	d14006f824	DÉPLOYÉ (hotfix)	n°90
+c3/paie-exec-outil-1220	e1b3a3c279	OUTIL de bancs (n°80), pas de prod	n°91
+c3/p-innen-quellen-1220	769ffb5d03	DÉPLOYÉ (hotfix)	n°91

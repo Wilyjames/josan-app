@@ -652,3 +652,9 @@ En prod, le Chef ne voit que le tableau des Gesten par profil et des « nicht ge
 - Train 6 : les 33 clés restent AUS tant que nachweis-1219 et antwort-wirkung-1219 (AUS=octet rouges) n'ont pas leur cause (avertissement C3 06:57Z). K-ROUGES-T6 : cause + correction en HOTFIX si l'app est touchée.
 - Lot 2 « keine Einträge » + BESOINS (signale, tagesberichte, ln, nachrichten, material/lager du Wochenplan, einweisungen, sperren, meldungen) : lots à lancer, base d14006f824.
 - Tout HOTFIX et le train 7 partent de d14006f824.
+
+## Ordre n°91 — COORD2, 20.12.2026 07:37Z
+- FAIT : prod **769ffb5d03** (P-INNEN-QUELLEN + keine Einträge), smoke 8/8. Alerte paie en mémoire : réglée par fix:planspiel_innen_quellen_1220 AN depuis 07:13Z. Rückzahlung : décision n°90 (garder pour les profils de la vue fuel).
+- BESOIN lien compte ↔ Mitarbeiter : lot à lancer (lecture seule, sans migration si le lien existe déjà dans profiles/mitarbeiter).
+- 2 083 rouges suivis : continuer K-PREEX-1..6 (exécution réelle) ; ETAT à chaque ronde.
+- Base des HOTFIX et du train 7 : 769ffb5d03.
