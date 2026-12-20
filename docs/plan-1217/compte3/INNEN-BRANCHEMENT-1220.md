@@ -116,4 +116,6 @@ Monté par `src/modules/v2/ansicht/zwilling/V2Zwilling.jsx:399` sous `concept:v2
 | Ergebnisse (34 valeurs) | **nicht gelesen** (34/34) | `alleProfile({})` : aucun `fakten` par profil n'est lu |
 
 ## Lots
-- **L1** `fix:planspiel_innen_liens_kasten_1220` (AUS) : branche `c3/p-innen-liens-kasten-1220` @ 5281cdc9a1 (contient af681c95c5). Fiche `docs/schalter/fix-planspiel-innen-liens-kasten-1220.md`.
+- **L1** `fix:planspiel_innen_liens_kasten_1220` (AUS) : branche `c3/p-innen-liens-kasten-1220` @ e94a45ba11 (contient af681c95c5 ; fichiers générés refaits). Fiche `docs/schalter/fix-planspiel-innen-liens-kasten-1220.md`.
+- **Organisation** `fix:planspiel_innen_organisation_1220` (AUS) : branche `c3/p-innen-organisation-1220` @ 89fe857c5b (contient af681c95c5). AN : Konten par profil lus (`zwilling_buero_offen_lesen`, la lecture de l'écran Büro) ; restent « nicht gelesen » / « nicht gemessen », déclarés : lohn (exclu par le serveur), Personen et Abwesend (aucun lien compte → personne, aucune absence hors paie), Kapazität (aucune plage de travail du bureau dans l'app), Ergebnisse (aucun fait hors paie). Fiche `docs/schalter/fix-planspiel-innen-organisation-1220.md`.
+- **L7** (Zurück) : non codé, BESOIN (chemin exact du Chef).
