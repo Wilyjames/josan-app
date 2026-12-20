@@ -612,3 +612,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T17:54Z	c3/rouges-tout36b-1220	079870503a	K-CONCEPT-LOTS	C3	CONTROLE-OK	-	-	base 97cb936e80 (2 commits)
 2026-12-20T18:01Z	c3/v2-zuordnung-server-1220	c6f5009943	K-CLES-ETEINTES	C3	CONTROLE-OK	-	fix:v2_zuordnung_server_1220	base 97cb936e80 (3 commits)
 2026-12-20T18:21Z	reprise/c2-hotfix-h16-1220	e464e1f6c3	COORD2	C3	CONTROLE-OK	-	fix:v2_zuordnung_server_1220	base 712abfbaa3 (5 commits)
+2026-12-20T18:25Z	c3/rouges-preex2-1220	f845ed8884	P-INNEN-RELEVE	C3	CONTROLE-OK	-	-	base 97cb936e80 (1 commits)
