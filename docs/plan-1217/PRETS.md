@@ -1260,3 +1260,4 @@
     - Bancs : hôte des intérieurs, 52 fichiers, 448/448 UTC et Berlin ; vue et lib, 22 fichiers, 189/189 UTC et Berlin ; 0 rouge.
     - Contrôles C3 : 0 nom de paie, 0 fichier épinglé, 0 ajout dangereux, 0 px, 0 select, 0 lookbehind ; lot_fini CONTROLE-OK.
     - Table, liste à capturer (ajouter : lignes « Keine Einträge »), BESOINS et DÉCISION Rückzahlung : comme la ligne PRÊT d14006f824.
+- C3 07:19Z PRÊT (HOTFIX PROD) c3/p-innen-quellen-1220 @769ffb5d03 : REMPLACE 56a0718367 (contenu ici). 1 commit de plus, seulement le banc et la fiche (+14 lignes de banc pour les 3 cas « nicht gelesen » : pas lu, lecture tombée, BESOIN ; AUS = octet pour toute valeur différente de « an » et pour une carte illisible). Aucun changement de code. Bancs ×2 sur 769ffb5d03, 62 fichiers : 541/541 UTC et 541/541 Berlin, 0 rouge. Contrôles C3 identiques ; lot_fini CONTROLE-OK. Le reste comme la ligne 56a0718367. C'est la tête à prendre.
