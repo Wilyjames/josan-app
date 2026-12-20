@@ -24,6 +24,14 @@ Lecture refusée, tombée ou illisible → source non posée → « <source>: ni
 
 **Valeurs par défaut posées** : aucune (aucune ligne écrite en base ; aucune migration).
 
+## Sources ajoutées (P-INNEN-QUELLEN-A)
+
+| domaine · source | lecture (lecture seule, droit de l'écran) | écart déclaré |
+|---|---|---|
+| berichte · tbStand | `tagesberichtRepository.standLesen({ von, bis })` (RPC `tagesbericht_stand`, QM / Leitung ; le serveur refuse les autres), seulement avec la vue « berichte » | le point d'accroche ne reçoit que `{ rechte }`, pas la semaine affichée : fenêtre fixe, lundi −28 jours → dimanche de la semaine en cours (Berlin, 35 jours ≤ 62) ; le lecteur filtre lui-même la KW. Une KW plus ancienne que 4 semaines : « nicht gelesen » pour ses jours |
+| fuhrpark · fahrten | `fahrtenJeFahrzeug` (pur) sur `fuhrparkRepository.uebersicht()` (fahrzeuge, zuordnungen) et les Anfragen de `kraftstoffRepository.leitstand()` (comme FahrzeugAkte) ; ne sort que `[{ fahrzeug: { id }, summe }]` | ni Mitarbeiter ni Einsätze du Wochenplan ne sont passés (hors du point d'accroche) : seules les Fahrten d'une Anfrage genehmigt comptent, pas celles du plan ; lecture tombée (état ou `state:fuhrpark` / `state:fuelreq`) → « nicht gelesen » |
+`materialRepository.uebersicht()` (qui écrit) n'est jamais appelée. Bancs : `host/__tests__/innen-quellen-a-1220.test.js` (AUS = l'objet, AN = lu, tombé = « nicht gelesen », fichier lecture seule) ; `innen-quellen-1220.test.js` : la ligne « clés du point d'accroche » devient `toEqual(["berichte","fuhrpark","kraftstoff"])` (liste exacte).
+
 ## Pose — Empfehlung
 
 **Empfehlung: an** — nach Relecture. Kraftstoff : plus de Leitstand vide pris pour vrai ; la paie ne voyage plus jusqu'au lecteur.
