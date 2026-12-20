@@ -1138,3 +1138,20 @@
     - une porte des Nachweise posée par la Verwaltung ;
     - lot 2 : aucune source V2 pour Konto, Rolle, Ausrüstung, Zugang et Unterweisung.
   - Question pour COORD2 : la référence figée de pilot-kopie-wort doit-elle être régénérée au train 7 ? Chaque lot concept la change.
+- C3 06:11Z PRÊT (train 7) c3/v2-plan-staende-1220 @341ec004c4 (C-ZEIT2 lot 2, plan_staende). Elle contient le lot 1 e30f476ea9 : prendre seulement cette tête. Clé concept:v2_plan_staende_1220, AUS, avec sa fiche et 1 ligne plan.js.
+  - Clé AN : une carte « Plan in 30 Tagen · getrennt, nie addiert ».
+    - Elle donne le créneau en TT.MM.JJJJ et « k von n Wochen im Wochenplan gelesen » (semaines déposées, données réelles).
+    - « veröffentlichter Plan », « Planentwurf » et « Annahme » restent séparés, chacun « nicht gelesen » avec sa raison.
+    - Std. « nicht gemessen », jamais 0 ni somme. Mitarbeiter : rien.
+  - Fichiers : genau.js et le bloc 30 j de ZeitAnsicht sont inchangés. V2ZeitBand.jsx : 1 nom ajouté dans l'import et 1 appel sur la ligne de montage, sans ligne ajoutée.
+  - Bancs :
+    - banc neuf 21/21 en UTC et en Berlin ;
+    - 70 bancs d'hôtes lancés dans les 2 fuseaux ; zeit-genau-1219 13/13 après correction du code (import retiré) ;
+    - 9 rouges identiques à la base, mêmes comptes ; la garde de paie-garde-streng et pilot-1218 sont NON PROUVÉ (garde) ;
+    - 2 bancs natif non lancés.
+  - Preuve AUS = octet : 8 variantes, plus toBe.
+  - Contrôles :
+    - lot_fini CONTROLE-OK ;
+    - 0 conflit avec la prod et les têtes du train 7 ;
+    - 0 nom de paie, 0 épinglé ; le seul « select » est l'assertion d'un banc qui l'interdit.
+  - BESOIN : l'état publié ou brouillon du plan n'est pas lisible en V2. Il vit dans l'envoi du plan, par personne et par semaine, dans un module qui importe la paie. Il faut une source sans paie de cet état, par exemple un dépôt du relais du plan. Aucune source d'« Annahme » non plus.
