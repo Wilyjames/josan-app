@@ -6,6 +6,7 @@
 //   · concept:v2_gesamt_frisch_1220 ET concept:v2_echte_daten_1217 → la ligne « Gesamtstand der Quellen » (13.1 l. 931).
 //   · concept:v2_vergleich_folgewoche_1220 ET concept:v2_echte_daten_1217 → la carte « Folgewoche · Lesung und Variante » (13.6).
 //   · concept:v2_naechste_24_std_1220 ET concept:v2_echte_daten_1217 → la carte « Nächste 24 Std. » (13.1 l. 932).
+//   · concept:v2_plan_staende_1220 ET concept:v2_echte_daten_1217 → la carte « Plan in 30 Tagen » (13.1 l. 934).
 // ============================================================
 import { createElement } from "react";
 import { wissenAmAn } from "./wissenAm.js";
@@ -16,6 +17,8 @@ import { gesamtFrischAn } from "./gesamtFrisch.js";
 import { GesamtFrischHost } from "./GesamtFrisch.jsx";
 import { naechste24An } from "./naechste24.js";
 import { Naechste24Host } from "./Naechste24.jsx";
+import { planStaendeAn } from "./planStaende.js";
+import { PlanStaendeHost } from "./PlanStaende.jsx";
 
 export function wissenAmDazu({ an = wissenAmAn } = {}) {
   try { return an() === true ? createElement(WissenAmHost) : null; } catch { return null; }
@@ -31,4 +34,8 @@ export function gesamtFrischDazu({ an = gesamtFrischAn } = {}) {
 
 export function naechste24Dazu({ an = naechste24An } = {}) {
   try { return an() === true ? createElement(Naechste24Host) : null; } catch { return null; }
+}
+
+export function planStaendeDazu({ an = planStaendeAn } = {}) {
+  try { return an() === true ? createElement(PlanStaendeHost) : null; } catch { return null; }
 }
