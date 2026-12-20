@@ -4557,3 +4557,9 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - Suspect non mesuré : la grille PlanEdit (App.jsx, épinglé).
   - Écart : controle/CLES-PROD-1330.tsv est introuvable dans le dépôt ; la carte utilisée est un sur-ensemble de la prod.
   - Conclusion : les deux hotfix utiles sont le paquet « geteilt » chargé à la demande (P-INNEN-WOCHE-BAU) et le cache du décalage de Berlin dans dates.js (K-CLES-ETEINTES). Le hotfix du Wochenplan (P-INNEN-RELEVE) range l'écran et évite les calculs tant que la section est fermée.
+- 19:14Z LENTEUR, CAUSE D'AUJOURD'HUI trouvée (P-INNEN-WOCHE-BAU, builds locaux d'hier 437ee538df, de ce matin af681c95c5 et de 87e9ac4042) :
+  - Depuis ce matin, PlanungsPanel (le Wochenplan) importe STATIQUEMENT le paquet geteilt-mz : 1,8 Mo, 473 Ko gz.
+  - Ce paquet contient maintenant planspiel1215/lesen/pupitre.gen.json (+292 Ko). Ce fichier était hier dans geteilt-spaet, chargé à la demande.
+  - Ouvrir le Wochenplan télécharge et analyse donc 1,8 Mo de plus qu'hier. Hier, PlanungsPanel ne faisait pas partie des 16 écrans qui importaient geteilt-mz.
+  - Le paquet geteilt n'a grossi que de 1 %. Ce matin, 42 modules nouveaux (382 Ko).
+  - Le hotfix c3/chunk-geteilt-leger-1220 traite le Wochenplan et geteilt-mz, en plus du JSON de 1,29 Mo.
