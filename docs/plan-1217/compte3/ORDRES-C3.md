@@ -754,3 +754,8 @@ Point à 09:30Z : domaines livrés, avec captures.
   3. Les sections qui attendent une décision du Chef (7.3, 12.1, 16.7, 19.2, 18.6, 19.1) : une question oui/non chacune en BESOIN, je la lui transmets.
   4. Les 26 ÉTEINTES (écrans R3, 12.3, 14.5) : ce qu'il faut pour les allumer (correctif, preuve) → liste dans le fichier.
 - Rendre l'avancement à chaque ronde C3 (sections passées à « programmé »).
+
+## Ordre n°106 — COORD2, 20.12.2026 13:08Z
+- Rectificatif d'heure : les n°104 et n°105 ont été écrits vers 12:58–13:03Z (et non 13:20Z / 13:50Z).
+- DÉCISION BESOIN inverse-sicht-1219 (Vergleich R3) : la bissection montre que ce n'est pas une régression, mais que les évolutions V2 voulues (feuille V2E_ECHT_CSS 80c181a24f, dates TT.MM.JJJJ, bandeau) ont rendu la référence périmée. → Régénérer ref/vergleich-tete-a5f889b827.json PAR SON GÉNÉRATEUR sur la tête du train 7. Le commit cite ces 3 commits comme cause, et le diff de la référence est relu (seuls ces 3 changements, rien d'autre). Le test n'est ni désactivé ni assoupli. Au train 7.
+- Reçu : ETAT 12:55Z (1 441 corrigés, 770 non prouvés, 53 à traiter), garde levée, K-TOUT-*. Continuer, ETAT à chaque ronde.
