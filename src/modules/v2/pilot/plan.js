@@ -117,6 +117,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_baustelle_abschluss_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Baustellenende mit Abschlussliste, Restausgaben und Lehren (ohne Namen der Baustelle)" },
   { key: "concept:v2_ziel_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Gleiches Ziel, vier Blickwinkel (echter Plan)" },
   { key: "concept:v2_steuerung_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Zwilling-Steuerung auf echten Daten: vier Wege, beste vergleichbare Woche" },   // K-STEUERUNG-ECHT (compte 3)
+  { key: "concept:v2_ziele_lage_abgleich_1220", phase: "vorbereitung", sieht: MOTOR, was: "Ziele mit Lage abgleichen: Durchgang, Zielabstand, festgestellter Verlust getrennt (Motor; Steuerung bleibt aus)" },   // c3 lot concept §2.1 l. 136, fiche concept-v2-ziele-lage-abgleich-1220.md
   // Referenz — les moteurs (aucun écran) et l'écran du plan
   { key: "concept:v2_ausfuehrung_1216", phase: "referenz", sieht: MOTOR, was: "Motor Ausführung" },
   { key: "concept:v2_dossier_1216", phase: "referenz", sieht: MOTOR, was: "Motor Dossier" },
