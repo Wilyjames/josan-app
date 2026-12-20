@@ -37,7 +37,7 @@ Si COORD2 préfère une table dédiée, elle remplacera la porte `tor()` de `zuo
 
 ## Fichiers
 `src/modules/v2/anschluss/zuordnungServer1220.js` (neuf), `src/modules/v2/anschluss/ZuordnungBestaetigen1220.jsx` (lignes complétées),
-ligne dans `src/modules/v2/pilot/plan.js`.
+aucune ligne dans `src/modules/v2/pilot/plan.js` (règle du compte : seules les clés concept: y ont une ligne).
 
 ## Bancs (UTC et Europe/Berlin)
 `src/modules/v2/anschluss/__tests__/zuordnung-server-1220.test.jsx` ; `zuordnung-bestaetigen-1220.test.jsx` inchangé et vert.
