@@ -509,3 +509,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T07:19Z	c3/p-innen-quellen-1220	769ffb5d03	P-INNEN-CAUSE	C3	CONTROLE-OK	-	-	base d14006f824 (2 commits)
 2026-12-20T07:31Z	c3/p-innen-quellen-1220	769ffb5d03	COORD2	C3	CONTROLE-OK	-	-	base d14006f824 (2 commits)
 2026-12-20T07:34Z	c3/rouges-kontrollen-1220	fb4f5071d3	K-ROUGES-KONTROLLEN	C3	CONTROLE-OK	-	-	base 604d75f117 (1 commits)
+2026-12-20T07:56Z	c3/rouges-train6-1220	63c291fc08	K-ROUGES-T6	C3	CONTROLE-OK	-	-	base 604d75f117 (10 commits)
