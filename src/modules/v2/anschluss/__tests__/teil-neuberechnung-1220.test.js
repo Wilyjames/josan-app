@@ -22,7 +22,9 @@ const K = V2_TEIL_NEUBERECHNUNG;
 const H = "2026-12-16";
 const opt = { heute: H };
 const AUS = [{ [K]: "aus" }, { [K]: "AN" }, { [K]: "" }];
-const karte = (k) => schalterLeserSetzen(() => k);
+// la carte de l'app est une copie GELÉE (backendFlag.js karteKopie) : le banc fait de même ; `offen` = une carte non gelée
+const karte = (k) => { const f = Object.freeze({ ...k }); schalterLeserSetzen(() => f); };
+const offen = (k) => { const f = { ...k }; schalterLeserSetzen(() => f); };
 const WIRFT = () => schalterLeserSetzen(() => { throw new Error("x"); });
 
 // la scène « voll » (domaenen-alle) recopiée : Fahrzeug, Unterkunft, Material, Büro
@@ -97,16 +99,37 @@ describe("① clé AN : seuls les domaines touchés sont recalculés ; le résul
     });
     expect(st.personal.neu).toContain("personal");
   });
-  it("la carte des clés change entre A et B : tout est recalculé ; résultat = complet", () => {
+  it("la carte des clés change entre A et B (nouvel objet) : tout est recalculé ; résultat = complet", () => {
     const f = FAELLE.gleich;
     const R = (() => { karte({ "concept:v2_x_1220": "an" }); _laufLeeren(); return bild(f.b()); })();
     karte({ [K]: "an" }); _laufLeeren(); lauf(f.a(), opt);
     karte({ [K]: "an", "concept:v2_x_1220": "an" });
     expect(bild(f.b())).toBe(R);
-    karte({ [K]: "an", "concept:v2_x_1220": "an" }); _laufLeeren(); lauf(f.a(), opt);
-    expect(teilStand().neu).toEqual(["personal", "fahrzeug", "betten", "material"]);
+    karte({ [K]: "an" }); _laufLeeren(); lauf(f.a(), opt);
+    karte({ [K]: "an" }); lauf(f.b(), opt);
+    expect(teilStand()).toEqual({ neu: ["personal", "fahrzeug", "betten", "material"], uebernommen: [] });
+  });
+  it("une carte NON gelée (elle pourrait changer sur place) : rien n'est repris ; résultat = complet", () => {
+    for (const [n, f] of Object.entries(FAELLE)) {
+      const R = ganz(f);
+      offen({ [K]: "an" }); _laufLeeren(); lauf(f.a(), opt);
+      expect(bild(f.b()), n).toBe(R);
+      offen({ [K]: "an" }); _laufLeeren(); lauf(f.a(), opt); lauf(f.b(), opt);
+      expect(teilStand().uebernommen, n).toEqual([]);
+    }
+  });
+  it("aucune clé n'est lue pour décider (la carte est comparée par identité)", () => {
+    const lese = new Set();
+    const f = Object.freeze({ [K]: "an", "concept:v2_x_1220": "an" });
+    const p = new Proxy(f, { get: (o, x) => { if (typeof x === "string") lese.add(x); return o[x]; } });
+    schalterLeserSetzen(() => p); _laufLeeren();
+    const T = teilRechner();
+    T("personal", { a: 1 }, (x) => x.a); T("personal", { a: 1 }, (x) => x.a);
+    expect(teilStand()).toEqual({ neu: ["personal"], uebernommen: ["personal"] });
+    expect([...lese]).toEqual([]);
   });
   it("une entrée illisible (cycle) : le moteur tourne, rien n'est gardé ; les fonctions se comparent par identité", () => {
+    karte({ [K]: "an" });
     const T = teilRechner();
     const zyk = { a: 1 }; zyk.selbst = zyk;
     let n = 0; const motor = (x) => { n += 1; return { x: x.a }; };

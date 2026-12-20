@@ -18,11 +18,16 @@ Et l. 1245 : « Élargir la recherche aux autres sites qui consomment une ressou
 
 - `lauf` appelle `gesamtPruefen(welt, { teil })`. Chaque moteur de domaine passe par `teilRechner()` :
   Personal (`personalPruefen`), Fahrzeug (`fahrzeugePruefen`), Betten (`bettenPruefen`), Material (`materialPruefen`).
-- Si l'ENTRÉE EXACTE d'un moteur, et la carte des clés, sont les mêmes qu'au calcul précédent, son résultat est repris. Sinon le moteur tourne.
+- Si l'ENTRÉE EXACTE d'un moteur est la même qu'au calcul précédent, et la carte des clés le MÊME objet gelé, son résultat est repris.
+  Sinon le moteur tourne.
   - La comparaison porte sur toute l'entrée, valeur par valeur (`genau`) : fonctions par identité, `undefined` distinct d'absent,
     NaN, -0, Date, Map, Set. Aucun hachage, donc aucune collision.
   - Une entrée illisible (cycle, objet d'un type inconnu) : le moteur tourne, rien n'est gardé.
-  - La carte des clés fait partie de l'entrée : une clé changée → tout est recalculé.
+  - La carte des clés est comparée par IDENTITÉ, sans lire aucune clé : l'app la fournit gelée (backendFlag.js `karteKopie`, une copie
+    `Object.freeze` remplacée à chaque rechargement). Carte rechargée → tout est recalculé. Carte non gelée (qui pourrait changer sur place)
+    → rien n'est repris, tout est recalculé comme avant.
+  - Correction du 20.12 (banc allumage-21-1219 ⑥) : la 1re version lisait toutes les clés de la carte pour la comparer ; un écran qui ne
+    doit pas lire certaines clés les lisait alors. La comparaison par identité ne lit plus rien.
 - Le découpage est le DOMAINE, jamais la Schicht : l'affectation du personnel est un calcul commun (une ressource partagée entre sites),
   la couper par Schicht changerait le résultat. Fahrzeug et Betten dépendent des équipes : un changement de personnel les refait aussi.
 - L'assemblage (`jeEngagement`, sommes) est toujours refait : il est léger.
@@ -58,7 +63,8 @@ la ligne de `pilot/plan.js`, rendre à `gesamtPruefen` ses 4 appels directs et �
 `src/modules/v2/anschluss/__tests__/teil-neuberechnung-1220.test.js` :
 - ① AN : premier calcul = complet ; A → B dans 7 cas (rien, Fahrzeug, Material, stock sans effet, Betten, Personal, nouveaux domaines) :
   lauf, v2Lage, Wochenplan, Vergleich, Krise IDENTIQUES au recalcul complet de B, à l'octet ; ce qui est refait et repris, cas par cas ;
-  carte des clés changée → tout refait ; entrée illisible → le moteur tourne ; aucune écriture dans l'état lu ;
+  carte des clés changée → tout refait ; carte non gelée → rien repris ; aucune clé lue pour décider ; entrée illisible → le moteur tourne ;
+  aucune écriture dans l'état lu ;
 - ② AUS (« aus », « AN », « », lecteur qui lève) = la référence (clé ABSENTE, même processus, aucun git ni fichier) à l'octet ;
   rien gardé, même nombre de calculs ; `gesamtPruefen` sans option = `{}` = `{ teil: null }` ; contre-épreuves.
 
