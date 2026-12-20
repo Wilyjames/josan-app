@@ -4539,3 +4539,12 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - P-INNEN-WOCHE-BAU compare avec la prod du matin af681c95c5 et celle d'hier 437ee538df (ce qui a grossi aujourd'hui), puis fait le HOTFIX c3/chunk-geteilt-leger-1220 : chargement à la demande du JSON et des modules planspiel et zwilling, sans changement visible, épinglés 0, tailles et temps avant et après.
   - K-CONCEPT-LOTS profile le Wochenplan.
   - P-INNEN-RELEVE fait fix:wochenplan_v2_unten_1220 (pas de BESOIN : l'hôte planHost.jsx n'est pas épinglé ; la section est posée sous le planning par portail).
+- 19:13Z LENTEUR, 2e mesure (P-INNEN-WOCHE-BAU, Leitstand, Chromium, 160 personnes inventées) : aucune clé seule n'en est la cause.
+  - Ouverture du Leitstand : premier écran utile en 1 213 ms ; UNE tâche longue de 1 135 ms bloque tout.
+  - Coût n°1 : src/lib/dates.js, berlinTeile, 980 ms en propre. Intl formatToParts est appelé à chaque appel, via berlinOffsetMs et berlinInstant.
+  - Coût n°2 : le calcul zwillingRegler (premium, leitstandRechnen, stundenKette, kette) ; la moitié vient du coût n°1.
+  - Coût n°3 : le paquet « geteilt » de 12 Mo au démarrage.
+- 19:13Z HOTFIX lancés :
+  - K-CLES-ETEINTES : fix:dates_berlin_cache_1220 (formateur réutilisé et décalage de Berlin mis en cache, sortie identique, banc d'égalité sur plus de 100 000 instants et sur les changements d'heure) ;
+  - P-INNEN-WOCHE-BAU : chargement à la demande du paquet « geteilt » ;
+  - P-INNEN-RELEVE : fix:wochenplan_v2_unten_1220.
