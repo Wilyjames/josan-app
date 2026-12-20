@@ -68,11 +68,9 @@ export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true,
     if (r.gemacht.length) { if (P.fertig) await P.fertig(); await neuLesen(); }
   };
   return {
-    darf, chefin: profil === "chefin", grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau,
+    darf, chefin: profil === "chefin", grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau, ohneProjekte: ohneProjekte === true, einzeln: ohneProjekte === true && einzeln === true,   // fix:planspiel_ketten_einzeln_1220
     ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${a.titel}: ${tt("Stufe")} ${stufe}`, probe: probeAblauf(pult, p) }); else ausfuehren(p, grund); } },
     bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${tt(g.name)}: ${tt("Selbstständigkeit")} ${stufe}`, probe: probeBereich(pult, p) }); else ausfuehren(p, grund); } },
-    ohneProjekte: ohneProjekte === true,
-    einzeln: ohneProjekte === true && einzeln === true,   // fix:planspiel_ketten_einzeln_1220
     maximumZeigen: (domaene, titel) => setVorschau({ plan: ohneProjekte === true ? maximumPlanFuer(pult, domaene, true) : maximumPlanFuer(pult, domaene), titel }),
     maximumJa: () => { if (vorschau && ok) ausfuehren(vorschau.plan, grund); },
     rueckgaengig: () => { if (letzte) ausfuehren(rueckPlan(letzte.gemacht), rueckGrund(letzte.grund), { rueck: true }); },
