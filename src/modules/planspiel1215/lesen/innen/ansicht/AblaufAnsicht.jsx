@@ -8,6 +8,7 @@
 //  PROPS : innen, onKw(kw), onAblauf(id), + celles d'InnenAnsicht (pfad, onZiel, onZurueck, thema, nacht, aktionen, anker, filter).
 // ============================================================
 import InnenAnsicht, { kwText } from "./InnenAnsicht.jsx";
+import { form1220 } from "./innenForm1220.js";
 
 export { ABLAUF_INNEN_SCHALTER } from "../ablauf.js";
 
@@ -40,8 +41,8 @@ function Weiter({ innen, onAblauf }) {
         {ziele.map((w) => (
           <li key={w.id} className="pi-zeile">
             {typeof onAblauf === "function"
-              ? <button type="button" className="pi-knopf" onClick={() => onAblauf(w.id)}>{w.titel || w.id} <span aria-hidden="true">→</span></button>
-              : <span className="pi-t">{w.titel || w.id}</span>}
+              ? <button type="button" className="pi-knopf" onClick={() => onAblauf(w.id)}>{form1220(w.titel || w.id)} <span aria-hidden="true">→</span></button>
+              : <span className="pi-t">{form1220(w.titel || w.id)}</span>}
           </li>
         ))}
       </ul>
