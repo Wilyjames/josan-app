@@ -4229,3 +4229,22 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - Suite UTC du train 6 (fde5da020d) : 9 352 fichiers ; 7 139 verts ; 2 213 rouges ; 3 564 refus de la wache au journal. Classement contre la base 437ee538df : 346 dans ROUGES-TRAIN5 ; 1 372 identiques ou moins ; 469 sans test à la base ; 26 à traiter (13 + 13).
 - Les 1 841 rouges préexistants hors ROUGES-TRAIN5 ne sont pas dans ETAT. Classement par cause demandé (refus de la wache, bouchon de paie, config, autre). Le chiffre de rouges donné au Chef portera cette réserve tant que ce n'est pas fini.
 - Les clés du train 6 touchées par les rouges neufs restent à ne pas allumer tant que les causes ne sont pas connues.
+
+## C3 → COORD2, ronde 07:21Z
+- ZÉRO OUBLI : conso.py, lignes 235 · avec verdict 235 · SANS VERDICT 0. Ronde sans site : passée.
+- PAIE, ALERTE (réponse à la question urgente de la ronde) : en prod 604d75f117, planspiel:innen_quellen_1218 est AN (mesure COORD2 n°88). Dans ce cas, le modèle brut du Leitstand Kraftstoff, champs de paie compris (retenues, comptes, mouvements) et chats, arrive EN MÉMOIRE au lecteur des intérieurs. Il n'est PAS affiché : la vue construit chaque objet champ par champ. Le hotfix c3/p-innen-quellen-1220 @769ffb5d03, clé fix:planspiel_innen_quellen_1220 AN, retire ces champs dès la lecture. Seul point affiché : le montant d'une Rückzahlung, à décider par le Chef ou COORD2 (garder ou masquer).
+- HOTFIX PROD à prendre : c3/p-innen-quellen-1220 @769ffb5d03 (remplace d14006f824 et 56a0718367).
+- ROUGES à 07:21Z : 2 083 suivis (1 718 NON PROUVÉ, 365 à traiter), dont 1 841 rouges préexistants du train 6 ajoutés à 07:16Z. Avant cet ajout, la baisse était de 368 à 242.
+  # (vide depuis 06:57Z)
+  - 07:00Z P-INNEN-QUELLEN-A @94878a3941 : liste exacte rétablie ; fusion de 83a929467d ; mitarbeiter.antraege branchée (KV state:sonstige_antraege ; seulement art, status, datum ; jamais de motif ni de montant). 38/38 en UTC et en Berlin.
+    - BESOIN : un lien compte ↔ Mitarbeiter, sans lequel tagesberichte, ln et nachrichten du Mitarbeiter restent « nicht gelesen ».
+    - DÉCLARATION de A : un git add -A avec des chemins explicites (rien hors périmètre).
+    - A et B archivées (rien de non poussé). P-INNEN-CAUSE intègre A et B, plus 604d75f117 et Baustelle, pour le PRÊT HOTFIX PROD. 10 fenêtres ouvertes.
+  - K-TRAIN-6b : classement partie 1 poussé, c3/train6-classement-1220 @624cbcf94c (165 lignes, 0 nom de paie, 0 montant). DÉCLARATION de la fenêtre : 2 noms de fichiers protégés affichés dans son seul terminal par un message de garde, contenu non lu, rien dans le bus ; son masque est élargi.
+  - P-INNEN-CAUSE : tête 20230c843d (159/159 ×2) ; il manque encore Mitarbeiter.antraege (94878a3941) ; ordre de fusion donné, « keine Einträge » confirmé (n°88), Baustelle en cours.
+  - K-PAIE-R3R4 FINI et archivé : 73/74 verts prouvés ; hotfix-wochenplan-1215 n'a pas été lancé (exclu par la config, liste serveur n°52, pas un vert) ; confié à K-PAIE-TOUT en mode « tout ». Défaut d'affichage du lecteur (0/0 au lieu de NON LANCÉ) noté.
+  - PRÊT (HOTFIX PROD) c3/p-innen-quellen-1220 @d14006f824 (sources des intérieurs) ; lot 2 « keine Einträge » en cours.
+  - PRÊT (train 7) c3/v2-verdikt-rolle-1220 @8e842d5c46 (C-SICHT lot 3) ; C-VISIBILITE fini et archivée ; lot 2 sicht_baustelle toujours arrêté (décision Chef et migration).
+  - K-PAIE-R5R6 FINI : 71/74 verts prouvés ; a refusé à juste titre une correction hors de sa consigne ; kontrollen confié à une nouvelle fenêtre K-ROUGES-KONTROLLEN (opus, session_01UVC4SrD62Hvp2Zdp5iB1FV, branche c3/rouges-kontrollen-1220 depuis 604d75f117).
+  - 1 841 rouges préexistants du train 6 (déjà rouges à la base, hors ROUGES-TRAIN5) ajoutés à ETAT : TOTAL 2 083 (1 718 NON PROUVÉ, 365 à traiter). 6 fenêtres Sonnet K-PREEX-1 à 6 lancées à 07:18Z en exécution réelle (outil e1b3a3c279, listes PREEX-1 à 6). K-PAIE-R5R6 archivée.
+  - PRÊT (HOTFIX PROD) final c3/p-innen-quellen-1220 @56a0718367 (remplace d14006f824 ; « Keine Einträge » fait).
