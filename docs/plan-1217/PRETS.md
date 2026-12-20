@@ -307,3 +307,35 @@
   - Déclaré : l'outil a été généré une fois hors wache (sans effet sur la sortie, d'après K-REVUE-3) ; des node -e de comparaison ont lu, hors wache, des .json non paie. Règle rappelée.
   - natif-bouchon 56d6266fca le contient. Son PRÊT suivra après la fusion en avant de 2770d4c631 et la relecture de ce delta.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 01:27Z PRÊT (train 6) c3/natif-bouchon-1219 @8a836d5ea0. C'est le mode bouchon de la garde native pour les bancs (n°64 : destination train 6). Il contient natif-garde 2770d4c631, PRÊT depuis 01:08Z. Base : wache-fils 2e1a4b21bd (26 commits). merge-tree avec le train 6 296a92ec83 : 0 conflit.
+  - 0 nom de paie, 0 fichier d'app, 0 migration. lot_fini CONTROLE-OK à 01:15Z.
+  - RELU-OK de K-REVUE-4 à 23:52Z sur 56d6266fca. Puis RELU-OK de K-REVUE-3 à 01:23Z sur le delta, qui comprend :
+    - 2 fusions de natif-garde, sans règle perdue dans bank-wache.mjs ;
+    - le .json identique à l'outil ;
+    - R12 (mutant Q) ;
+    - la bannière MESURÉE avec rollup + terser (mutant P). Le greffon n'agit qu'en mode bouchon : jamais au build factice ni en prod ;
+    - les notes R20 (pas de garde fs partielle), R21 et D4.
+  - Bancs ×2 fuseaux, avec les paquets natifs : natif-bouchon 17/17, natif-garde 29/29, natif-ausschluss 6/6, wache-rueckruf 14/14, wache-fils 42/42, bank-wache-revue 51/51.
+  - Réserves de K-REVUE-3 :
+    - R1 : BESOIN COORD2 ; voir le tour ;
+    - R2 (LIMITE, famille R12) : un « } » dans un commentaire entre accolades fait perdre un nom. L'échec est bruyant (export manquant), jamais silencieux ;
+    - R3 : l'écart entre les comptes de pré-grep de l'auteur et ceux du relecteur est sans effet. La commande exacte de l'auteur lui est demandée ;
+    - R4 : le relecteur a installé les paquets de mesure par npm dans son scratchpad, hors wache. Aucun dépôt touché.
+  - Les bancs de ce lot contiennent des lignes NATIF, serveur et pglite : des appels réels sous bank-wache sur des entrées synthétiques, un createServer en middlewareMode sans listen, des spécifieurs faux. Pré-grep à expliquer ligne par ligne avant tout lancement.
+  - Le mode bouchon (NATIF_MODUS=bouchon) ne s'emploie que sur décision de COORD2. Un banc VERT en mode bouchon s'écrit « NON PROUVÉ (bouchon) » pour la paie.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 01:27Z PRÊT (train 6) c3/serveur-bouchon-1219 @d4ceadbd7e. C'est la règle serveur n°52 appliquée aux bancs : classement des bancs à serveur et bouchon de paie du harnais. Il remplace toute ligne antérieure de ce lot ; le train 6 contient a0afd19205. Base : d65c47d3b2, la version en prod (10 commits).
+  - 0 nom de paie, 0 fichier d'app, 0 migration. lot_fini CONTROLE-OK à 01:26Z.
+  - Il corrige le NOUVEAU n°2 de n°60, menue-305 (D3, l'identifiant du bouchon). RELU-OK K-REVUE-3 à 00:22Z, avec une contre-épreuve causale ROUGE.
+  - RELU-OK K-REVUE-4 à 01:17Z sur L1 (lanceurs sous un autre nom), L2 (⑩ sans condition), R22 (fils témoin refusé par la wache, contre-épreuve à 0 fils) et R23.
+  - Dernier commit vérifié par C3 : 8 lignes ajoutées, 0 retirée, 0 nom de paie.
+    - 4 lignes « # » dans l'en-tête du txt, avant « ## A ».
+    - Les mêmes 4 lignes en chaînes dans txtAus du générateur : --pruefen compare le txt à l'octet. C'est déclaré par l'auteur ; ces lignes n'ont ni interpolation ni logique.
+  - LIMITES écrites dans le txt :
+    - R24 : 6 formes de lancement rares, et le préfiltre ne voit pas l'import masqué ;
+    - R25 : 3 formes qui font quand même passer la règle ⑩ ;
+    - R26 : rename et link ne sont gardés par aucune wache (reste RT3) ;
+    - R27 : le témoin lit un fichier SYNTHÉTIQUE au nom de paie, et dans la contre-épreuve un fils SANS garde le lit (voulu, jamais un fichier du dépôt).
+  - Bancs ×2 fuseaux : serveur-ausschluss 7/7 (2 refus voulus par passage, les témoins), bouchon-wurzel 4/4, les 4 menue-305 verts. --pruefen rc 0.
+  - merge-tree avec le train 6 296a92ec83 : 2 conflits, tous deux sur des fichiers GÉNÉRÉS (docs/c3/serveur-bouchon-1219-bancs.txt et scripts/serveur-ausschluss-1219.json). Il faut les RÉGÉNÉRER à la fusion, sous la wache (--graphe, puis sans argument), comme l'en-tête du txt le demande. Pas d'union à la main.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
