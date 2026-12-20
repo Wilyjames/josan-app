@@ -9,7 +9,6 @@ import { lesenInnenFahrgemeinschaft } from "../../../fahrgemeinschaft.js";
 import { lesenInnenAntraege } from "../../../antraege.js";
 import { lesenInnenFinanzen } from "../../../finanzen.js";
 import { lesenInnenBerichte } from "../../../berichte.js";
-import { lesenInnenProjekte } from "../../../projekte.js";
 import { lesenInnenQm } from "../../../qm.js";
 import { lesenInnenVerwaltung } from "../../../verwaltung.js";
 import { lesenInnenKommunikation } from "../../../kommunikation.js";
@@ -106,17 +105,6 @@ export const FAELLE = [
       weeks: woche(), baustellen: [], signale: [] }),
     leer: () => ({ tbStand: { personen: [] }, weeks: [{ tag: "w51", monday: "2026-12-14", blocks: [] }], baustellen: [], signale: [] }),
     ungelesen: () => ({ baustellen: [], signale: [] }),
-  },
-  {
-    domaene: "projekte", titel: "Projekte",
-    lesen: (q) => lesenInnenProjekte(q, { profil: "projektmanager", heute: HEUTE, rechte: ["projekte"] }),
-    voll: () => ({ projekte: [{ id: "p1", titel: "Gleisbau Nord", kunde: "Kunde A", pnr: "P-1", anrs: ["A-100"], zeitraum: { von: "2026-10-01", bis: "2026-12-31" } },
-      { id: "p2", titel: "Brücke West", kunde: "Kunde B", anrs: ["A-200"], zeitraum: { von: "2027-03-01", bis: "2027-06-30" } },
-      { id: "p3", titel: "Kabelzug Süd", kunde: "Kunde C", anrs: ["A-300"], zeitraum: { von: "2026-12-01" } }],
-      nachtraege: [{ id: "n1", projektId: "p1", nr: "N-001", typ: "stunden", status: "eingereicht" }, { id: "n2", projektId: "p1", nr: "N-002", typ: "frei", status: "abgerechnet" }],
-      weeks: woche(), baustellen: [], signale: [] }),
-    leer: () => ({ projekte: [], nachtraege: [], weeks: woche(), baustellen: [], signale: [] }),
-    ungelesen: () => ({ weeks: woche(), baustellen: [], signale: [] }),
   },
   {
     domaene: "qm", titel: "QM",

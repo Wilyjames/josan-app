@@ -14,6 +14,8 @@ import { Karte } from "../karte.jsx";
 import { FAELLE } from "./_faelle2.js";
 import { PROFIL_INNEN } from "../../../profil/index.js";
 import { PAIE_VIEWS } from "../../../../../../../lib/hotfixTexte1214.js";
+import { lesenInnenProjekte } from "../../../projekte.js";
+import { lesenInnenQm } from "../../../qm.js";
 
 afterEach(() => schalterLeserSetzen(null));
 const karte = (m) => schalterLeserSetzen(() => m);
@@ -26,11 +28,11 @@ const labels = (t) => [...t.matchAll(/<g role="button" tabindex="0" aria-label="
 
 describe("la table des domaines dessinés", () => {
   it("liste exacte des domaines et de leurs sources dessinées", () => {
-    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege", "finanzen", "berichte", "projekte", "qm", "verwaltung", "kommunikation", "signale", "zwilling", "wochenplan", "profil"]);
+    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege", "finanzen", "berichte", "qm", "verwaltung", "kommunikation", "signale", "zwilling", "wochenplan", "profil"]);
     expect(BILD_QUELLEN).toEqual({
       mitarbeiter: ["tankanfragen", "antraege"], baustelle: ["schichten", "unterkunft", "tagesberichte", "ln"],
       fuhrpark: ["uebersicht"], material: ["uebersicht"], unterkunft: ["unterkuenfte"], fahrgemeinschaft: ["fahrgemeinschaften", "vorschlaege", "probleme"], antraege: ["antraege"],
-      finanzen: ["rechnreg"], berichte: ["tbStand", "weeks"], projekte: ["projekte", "nachtraege"], qm: ["nichtkonformitaeten", "auditmappen", "schulungen", "einweisungen", "unfaelle"],
+      finanzen: ["rechnreg"], berichte: ["tbStand", "weeks"], qm: ["nichtkonformitaeten", "auditmappen", "schulungen", "einweisungen", "unfaelle"],
       verwaltung: ["verwaltung", "mitarbeiter"], kommunikation: ["nachrichten", "faeden"], signale: ["karte", "meldungen"],
       zwilling: ["profilNamen"], wochenplan: ["weeks", "sperren"], profil: ["dossiers", "schirme"],
     });
@@ -120,5 +122,33 @@ describe("Profil : le dessin ne lit ni la partie de paie ni « arbeit »", () =>
     expect(ids).toContain("schirm:plan");
     for (const v of PAIE_VIEWS) { expect(ids).not.toContain(`schirm:${v}`); expect(ids).not.toContain(`austausch:${v}`); }
     expect(JSON.stringify(M.gruppen.map((g) => g.objekte.map((x) => x.o)))).not.toContain("FALLE");
+  });
+});
+
+describe("Projekte reste OFF (règle du compte) : jamais dessiné, même clé AN", () => {
+  it("projekte hors de la table ; ansichtFuer rend InnenAnsicht elle-même, même HTML que clé absente", async () => {
+    const I = lesenInnenProjekte({ projekte: [{ id: "p1", titel: "Gleisbau Nord", anrs: ["A-100"], zeitraum: { von: "2026-10-01" } }], nachtraege: [], weeks: [], baustellen: [], signale: [] },
+      { profil: "projektmanager", heute: "2026-12-18", rechte: ["projekte"] });
+    karte({}); const ref = html(InnenAnsicht, props(I, "Projekte"));
+    karte({ [UNIVERS_SCHALTER]: "an" });
+    expect(UNIVERS_DOMAENEN.includes("projekte")).toBe(false);
+    expect(universFuer("projekte")).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(BILD_QUELLEN, "projekte")).toBe(false);
+    const A = await ansichtFuer("projekte");
+    expect(A).toBe(InnenAnsicht);
+    expect(html(A, props(I, "Projekte"))).toBe(ref);
+    expect(FAELLE.some((f) => f.domaene === "projekte")).toBe(false);
+  });
+});
+
+describe("QM · einweisungen : le dessin ne lit rien ; en prod la source n'est pas passée (elle ne se dérive que de la paie) → nicht gelesen", () => {
+  it("sans la source einweisungen (cas prod), le reste lu et vide : « Objekte: nicht gelesen. », jamais « Keine Einträge »", () => {
+    karte({ [UNIVERS_SCHALTER]: "an" });
+    const I = lesenInnenQm({ nichtkonformitaeten: [], auditmappen: [], schulungen: [], unfaelle: [], baustellen: [], mitarbeiter: [], signale: [] }, { profil: "qm", heute: "2026-12-18", rechte: ["qmcockpit"] });
+    expect(I.objekte).toEqual([]);
+    expect(I.nichtGelesen.map((n) => n.id)).toContain("einweisungen");
+    const s = svg(html(universHuelle(InnenAnsicht, "qm"), props(I, "QM")), "pu-breit");
+    expect(s).toContain(`role="status">${OBJEKTE_NG}</text>`);
+    expect(s).not.toContain("Keine Einträge.");
   });
 });

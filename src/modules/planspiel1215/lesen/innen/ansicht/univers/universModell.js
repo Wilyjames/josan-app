@@ -119,7 +119,6 @@ export const BILD_QUELLEN = Object.freeze({
   // P-INNEN-UNIVERS-2, lot 2
   finanzen: Object.freeze(["rechnreg"]),
   berichte: Object.freeze(["tbStand", "weeks"]),
-  projekte: Object.freeze(["projekte", "nachtraege"]),
   qm: Object.freeze(["nichtkonformitaeten", "auditmappen", "schulungen", "einweisungen", "unfaelle"]),
   verwaltung: Object.freeze(["verwaltung", "mitarbeiter"]),   // Eintritt / Austritt viennent des Mitarbeiter
   kommunikation: Object.freeze(["nachrichten", "faeden"]),

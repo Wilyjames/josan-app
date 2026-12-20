@@ -57,7 +57,7 @@ describe("AUS : la vue d'hier, à l'octet", () => {
   });
   it("AN mais domaine hors table : la vue d'hier", async () => {
     karte({ [UNIVERS_SCHALTER]: "an" });
-    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege", "finanzen", "berichte", "projekte", "qm", "verwaltung", "kommunikation", "signale", "zwilling", "wochenplan", "profil"]);
+    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege", "finanzen", "berichte", "qm", "verwaltung", "kommunikation", "signale", "zwilling", "wochenplan", "profil"]);
     expect(universFuer("zentrale")).toBe(false);
     expect(await ansichtFuer("ablauf")).toBe((await import("../../AblaufAnsicht.jsx")).default);   // domaine hors table : sa vue d'hier, non enveloppée
   });

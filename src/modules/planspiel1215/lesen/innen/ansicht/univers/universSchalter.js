@@ -15,7 +15,7 @@ export const UNIVERS_DOMAENEN = Object.freeze([
   // P-INNEN-UNIVERS-2 (Opus), lot 1 : vue générique (objekte = tableau), sources dessinées dans universModell.js#BILD_QUELLEN
   "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege",
   // P-INNEN-UNIVERS-2, lot 2 : vue générique
-  "finanzen", "berichte", "projekte", "qm", "verwaltung", "kommunikation", "signale",
+  "finanzen", "berichte", "qm", "verwaltung", "kommunikation", "signale",   // projekte : NON (Projekte reste OFF, règle du compte, COORD3 09:05Z)
   // P-INNEN-UNIVERS-2, lot 2 : zwilling (vue générique) ; wochenplan et profil (vues spéciales : la Liste reste la leur)
   "zwilling", "wochenplan", "profil",
 ]);
