@@ -172,7 +172,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_steuerung_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Zwilling-Steuerung: vier Wege" },
   { key: "concept:v2_bestaetigung_verantwortlich_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Verantwortlicher je Zusage, „ohne Antwort“" },
   { key: "concept:v2_fristen_fragil_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen und Fragilität (8.3, 8.4)" },   // QUELLEN #220 final : fiche 45c5595f86 (écran sous Krise, comme bestaetigung_verantwortlich) — à confirmer compte 2
-  { key: "concept:v2_fristen_echt_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen auf echten Daten (nur mit fristen_fragil)" },   // I150i compte 2 : fiche concept-v2-fristen-echt-1219.md ; sans effet tant que fristen_fragil reste AUS
+  { key: "concept:v2_fristen_echt_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen auf echten Daten (nur mit „Fristen fragil“)" },   // I150i compte 2 : fiche concept-v2-fristen-echt-1219.md ; sans effet tant que fristen_fragil reste AUS
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
   { key: "concept:v2_echte_daten_1217", phase: "pilot", sieht: LEITUNG, was: "Echte Daten lesen (in den Leitungs-Bildschirmen)" },
   { key: "concept:v2_domaenen_alle_1219", phase: "vorbereitung", sieht: PLAN, was: "Quellenband: eine Zeile je Bereich (Personal, Fahrzeug, Unterkunft, Material, Büro), V2 und V1 (nur mit Echte Daten an)" },   // K-R5 (compte 3) : fiche concept-v2-domaenen-alle-1219.md (pilot-173-174 ①)
@@ -236,7 +236,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_audit_12_1219", phase: "vorbereitung", sieht: PLAN, was: "Propagation: Träger, Wiederholung, Abschluss je Signal" },
   { key: "concept:v2_entscheidung_anlegen_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Entscheidung anlegen (Menü „Entscheidungen“)" },   // I107 ④ (compte 1, A2 : à confirmer, besoins)
   { key: "concept:v2_prognose_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Gespeicherte Prognosen: Horizont und Fälligkeit (echte Daten)" },   // I166b (§13.4, compte 2) : lecteur réel n3_prognose_ist
-  { key: "concept:v2_wissen_am_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Passé: damals gewusst, heute bekannt (echte Daten)" },   // lot c3 20.12 (§13.1 l. 930, §13.2 l. 941)
+  { key: "concept:v2_wissen_am_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Vergangenheit: damals gewusst, heute bekannt (echte Daten)" },   // lot c3 20.12 (§13.1 l. 930, §13.2 l. 941)
   { key: "concept:v2_vergleich_folgewoche_1220", phase: "vorbereitung", sieht: PLAN, was: "Folgewoche: letzte vollständige Lesung, Variante als Annahme" },   // lot c3 20.12 (§13.6 l. 984)
   { key: "concept:v2_gesamt_frisch_1220", phase: "vorbereitung", sieht: PLAN, was: "Gesamtstand der Quellen: nur „aktuell“, wenn jede kritische Quelle gelesen und gültig ist" },   // lot c3 20.12 (§13.1 l. 931)
   { key: "concept:v2_fahrzeug_weg_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter", "fuhrpark"]), was: "Fahrzeug weg: abhängige Zuordnungen ungültig (echte Daten)" },   // I166 R15 (compte 2) : Profil de la fiche (fuhrpark.select)
