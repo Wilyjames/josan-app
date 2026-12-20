@@ -911,3 +911,10 @@
   - Bancs : 18/18 et messung 9/9, et 11 bancs d'hôte verts en UTC et Berlin ; zeit.test est rouge à la base. sechs-versuche n'est pas lancé : NON PROUVÉ (paie). 0 refus.
   - lot_fini CONTROLE-OK. 0 nom de paie, 0 ligne épinglée.
   - MOTEUR SANS APPELANT : il faut un hôte, hors fichiers épinglés, qui passe la fenêtre de la Schicht, les Zuteilungen de planLesen et les absences.
+- C3 04:56Z PRÊT (train 7) c3/v2-mz-pflicht-alarm-1220 @f69243bf27 (C-PFLICHT : mz_pflicht_alarm, l. 789). Base 437ee538df, 1 commit. Clé fix:v2_mz_pflicht_alarm_1220 AUS, sa fiche, pas de ligne plan.js. Hôte AN : HeuteZuerst (Mein Zwilling).
+  - Fichiers : audit104/pflichtAlarm.js (neuf) ; audit104/HeuteZuerst.jsx, avec 4 compléments sur les lignes existantes (136 lignes avant et après) ; le registre _mz01Komplemente.js reçoit ces 4 compléments exacts ; le banc ; la fiche. erster.js et schalter.js ne changent pas.
+  - Relu : à clé AUS, mitPflichtAlarm rend l'objet reçu (toBe) et la ligne Pflicht n'apparaît pas. Le repli JSX se fait sans espace, comme le veut l'exception.
+  - AN : une alerte obligatoire dont la Frist est passée ou tombe aujourd'hui passe en tête, et la limite de 3 ne la coupe jamais ; ce qui sort de la tête va dans « Weitere ». Texte sans typ ni id, date TT.MM.JJJJ.
+  - Bancs : le neuf 16/16 et 14 bancs d'hôte verts en UTC et Berlin ; zeit.test est rouge à la base. 4 bancs NON LANCÉS, NON PROUVÉ (natif ou PGlite). 0 refus.
+  - lot_fini CONTROLE-OK. 0 nom de paie, 0 ligne épinglée.
+  - BESOIN (migration, non écrite) : la lecture tagesbericht_mein_zwilling_lesen doit rendre, pour chaque signal, pflicht (booléen) et frist (date). La source reste à décider : aucune table n'a ces 2 champs. D'ici là, clé AN = « Pflicht-Alarme: nicht gelesen ».
