@@ -11,6 +11,7 @@
 |---|---|---|
 | leitstand | `kraftstoffRepository.leitstand()` (useLeitstand) | seulement `anfragen`, `rueckzahlungen`, `belegverluste`, `tankbelegPapierkorb` passent au lecteur (jamais `lohnabzuege`, `konten`, `bewegungen`, `chats`) ; une lecture tombée de `state:fuelreq` (`lib/leseFehler.js`, la même règle que l'écran) → « nicht gelesen » au lieu d'un Leitstand vide pris pour vrai (0 objet) |
 | fahrzeuge | `kraftstoffRepository.fahrzeuge()` (useFahrzeuge) | pas une liste → « nicht gelesen » |
+| baustelle · fahrzeuge | les Schichten de l'hôte × `fuhrparkRepository.uebersicht()` (attribution véhicule ↔ Mitarbeiter, `fahrzeugFuerMitarbeiterAm`, la règle de la FahrzeugAkte) | `[{ baustelle, datum, kasten, fahrzeug }]`, Kennzeichen seul, ni la personne ni un montant ; seulement avec l'écran `fzliste` ; l'hôte passe désormais `basis` (ses sources) aux entrées du point d'accroche |
 | mitarbeiter · tankanfragen | la même `kraftstoffRepository.leitstand()`, à plat | `[{ ma, datum, status }]` seulement (ni montant, ni km, ni nom, ni Baustelle) ; seulement avec l'écran `fuel` |
 
 **Lecteurs sans `ANSICHTEN` (Mitarbeiter, Baustelle)** : `innenQuellenJe` ne leur passait JAMAIS rien (porte `darfInnen` sur `mod.ANSICHTEN` absent). Clé AN, le point d'accroche seul y passe ; chaque entrée vérifie elle-même son écran dans `rechte`.

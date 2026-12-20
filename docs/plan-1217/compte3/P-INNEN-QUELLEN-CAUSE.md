@@ -39,7 +39,21 @@ Point d'accroche : `JE_QUELLEN_1220` dans `src/modules/planspiel1215/host/innenQ
 | schichten, dossiers | innenQuellen (Wochenplan, dossiers) | inchangé |
 | antraege, tagesberichte, ln, nachrichten | nicht gelesen | inchangé : pour les sonnets A et B |
 
-Baustelle : pas encore branchée dans ce lot (material, lager, fahrzeuge, tagesberichte, ln : pour les sonnets A et B ; lot fix:planspiel_innen_listen_baustelle_1220 déjà sur unterkunft).
+## Tableau final intérieur × source (clés 1218 + 1220 AN ; « avant » = prod 604d75f117)
+| intérieur | source | avant | après |
+|---|---|---|---|
+| Kraftstoff | leitstand | lu (avec la paie en mémoire ; lecture tombée = 0 pris pour vrai) | lu sans paie ; tombée = nicht gelesen |
+| Kraftstoff | fahrzeuge | lu | lu |
+| Mitarbeiter | tankanfragen | nicht gelesen | lu (fuel) |
+| Mitarbeiter | antraege | nicht gelesen | lu (antr ; state:sonstige_antraege par sGet, sans Schicht-Abgleich) — A |
+| Mitarbeiter | tagesberichte, ln, nachrichten | nicht gelesen | nicht gelesen — BESOIN : lien compte ↔ Mitarbeiter |
+| Baustelle | fahrzeuge | nicht gelesen | lu (fzliste) |
+| Baustelle | material, lager, tagesberichte, ln | nicht gelesen | nicht gelesen — BESOIN : material/ln n'existent que dans le Wochenplan (days.mat, days.ln, exclus par la liste blanche de _schichten.js) ou dans des lectures par Baustelle non relevées ici |
+| Berichte | tbStand | nicht gelesen | lu (berichte ; RPC tagesbericht_stand, le serveur refuse hors QM/Leitung) — A |
+| Fuhrpark | fahrten | nicht gelesen | lu (sommes par véhicule) — A |
+| QM | nichtkonformitaeten | lu BRUT (forme ≠ lecteur : status non calculé) | lu en forme du lecteur (nkStatus) — B |
+| tous | signale | nicht gelesen | nicht gelesen — BESOIN |
+| QM | einweisungen ; Wochenplan sperren ; Signale meldungen | nicht gelesen | nicht gelesen — BESOIN (B) |
 
 ## À capturer sur staging (COORD2, après déploiement, bouchon de paie actif)
 1. Carte `read_from` : valeur de `planspiel:innen_quellen_1218`, `planspiel:innen_kraftstoff_1218`, `planspiel:innen_ansicht_1218`, `fix:planspiel_innen_quellen_1220`.

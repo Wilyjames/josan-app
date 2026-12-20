@@ -93,6 +93,26 @@ export function nkAuszug(liste, statusVon) {
   });
 }
 
+/** Baustelle (P-INNEN-QUELLEN) : les Schichten de l'hôte (basis.schichten : baustelle, datum, kasten, ma) × l'attribution véhicule ↔
+ *  Mitarbeiter du Fuhrpark (`fuerMaAm` = fuhrpark/logic.js#fahrzeugFuerMitarbeiterAm, la règle de la FahrzeugAkte) →
+ *  [{ baustelle, datum, kasten, fahrzeug }] — fahrzeug = Kennzeichen (sinon le nom). Ni la personne, ni un montant. null si illisible. */
+export function baustelleFahrzeugeFlach(schichten, fahrzeuge, zuordnungen, fuerMaAm) {
+  if (!Array.isArray(schichten) || !Array.isArray(fahrzeuge) || !Array.isArray(zuordnungen) || typeof fuerMaAm !== "function") return null;
+  const t = (v) => (v == null ? "" : String(v).trim());
+  const fz = new Map(fahrzeuge.filter(istObj).map((f) => [t(f.id), f]));
+  const aus = [], vu = new Set();
+  for (const s of schichten) {
+    if (!istObj(s) || !t(s.baustelle) || !t(s.ma) || !tagVon(s.datum) || s.abwesend === true) continue;
+    const f = fz.get(t(fuerMaAm(zuordnungen, t(s.ma), tagVon(s.datum))));
+    const name = f ? t(f.kennzeichen) || t(f.name) : "";
+    if (!name) continue;
+    const k = [t(s.baustelle), tagVon(s.datum), s.kasten, name].join("|");
+    if (vu.has(k)) continue; vu.add(k);
+    aus.push({ baustelle: t(s.baustelle), datum: tagVon(s.datum), kasten: s.kasten == null ? null : s.kasten, fahrzeug: name });
+  }
+  return aus;
+}
+
 /** LE POINT D'ACCROCHE. Clé AUS : jamais consulté. */
 export const JE_QUELLEN_1220 = Object.freeze({
   kraftstoff: Object.freeze({
@@ -153,6 +173,18 @@ export const JE_QUELLEN_1220 = Object.freeze({
       const [S, A] = await Promise.all([import("../../../lib/storage.js"), import("./innenAntraegeLesen1220.js")]);
       const roh = await S.sGet(A.ANTRAEGE_KEY, null);
       return ohneLeseFehler(A.ANTRAEGE_KEY, antraegeFlach(A.antraegeAufbereiten(roh)));
+    },
+  }),
+  baustelle: Object.freeze({
+    // = fuhrparkRepository.uebersicht() (l'écran Fuhrpark : fahrzeuge, zuordnungen) sur les Schichten de l'hôte ; seulement avec la vue « fzliste »
+    fahrzeuge: async ({ rechte = null, basis = null } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("fzliste")) return null;
+      const sch = istObj(basis) && Array.isArray(basis.schichten) ? basis.schichten : null;
+      if (!sch) return null;
+      const [F, L] = await Promise.all([import("../../fuhrpark/repository.js"), import("../../fuhrpark/logic.js")]);
+      const u = await F.fuhrparkRepository.uebersicht();
+      if (!istObj(u)) return null;
+      return ohneLeseFehler(F.FUHRPARK_KEY, baustelleFahrzeugeFlach(sch, u.fahrzeuge, u.zuordnungen, L.fahrzeugFuerMitarbeiterAm));
     },
   }),
 });

@@ -49,7 +49,7 @@ describe("fix:planspiel_innen_quellen_1220 · QM (B)", () => {
     expect(o.werte.schwere).toBe("hoch");
     expect(o.werte.fristUeberschritten).toBe(1);   // la mesure retirée ne compte pas
     expect(r.modell.objekte.find((x) => x.id === "nk:n2").zustand).toBe("erfasst");
-    expect(Object.keys(JE_QUELLEN_1220).sort()).toEqual(["berichte", "fuhrpark", "kraftstoff", "mitarbeiter", "qm"]);   // liste exacte des domaines du point d'accroche après fusion de A, B et de la tête (mitarbeiter)
+    expect(Object.keys(JE_QUELLEN_1220).sort()).toEqual(["baustelle", "berichte", "fuhrpark", "kraftstoff", "mitarbeiter", "qm"]);   // liste exacte des domaines du point d'accroche après fusion de A, B et de la tête (mitarbeiter)
     expect(Object.keys(JE_QUELLEN_1220.qm)).toEqual(["nichtkonformitaeten"]);
   });
 

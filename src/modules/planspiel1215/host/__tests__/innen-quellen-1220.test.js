@@ -15,7 +15,7 @@ vi.mock("../../../kraftstoff/repository.js", () => ({
 }));
 
 import { innenQuellenJe, INNEN_QUELLEN_SCHALTER } from "../innenQuellenJe.js";
-import { JE_QUELLEN_1220, QUELLEN_1220_SCHALTER, leitstandAuszug, tankanfragenFlach, quellen1220An } from "../innenQuellen1220.js";
+import { JE_QUELLEN_1220, QUELLEN_1220_SCHALTER, leitstandAuszug, tankanfragenFlach, baustelleFahrzeugeFlach, quellen1220An } from "../innenQuellen1220.js";
 import { innenLesen, INNEN_SCHALTER } from "../innen.js";
 import { leseFehlerMelden, leseFehlerFrei, leseFehlerFuer } from "../../../../lib/leseFehler.js";
 
@@ -96,7 +96,7 @@ describe("fix:planspiel_innen_quellen_1220", () => {
     const r2 = await innenLesen(KRAFT, { profil: "chefin", heute: "2026-12-18", an: nur(QUELLEN_1220_SCHALTER, INNEN_QUELLEN_SCHALTER), quellen: basis(), jeLaden: mitJ });
     expect(ng(r2)).not.toContain("leitstand");
     // le point d'accroche RÉEL : sa forme (domaine → source → fonction) et sa règle de garde (Auszug, leseFehler)
-    expect(Object.keys(JE_QUELLEN_1220).sort()).toEqual(["berichte", "fuhrpark", "kraftstoff", "mitarbeiter", "qm"]);   // liste EXACTE des domaines du point d'accroche ; tout domaine ajouté doit être ajouté ici
+    expect(Object.keys(JE_QUELLEN_1220).sort()).toEqual(["baustelle", "berichte", "fuhrpark", "kraftstoff", "mitarbeiter", "qm"]);   // liste EXACTE des domaines du point d'accroche ; tout domaine ajouté doit être ajouté ici
     expect(Object.keys(JE_QUELLEN_1220.mitarbeiter).sort()).toEqual(["antraege", "tankanfragen"]);   // + antraege (P-INNEN-QUELLEN-A)
     expect(await JE_QUELLEN_1220.mitarbeiter.tankanfragen({ rechte: ["material"] })).toBe(null);   // sans l'écran fuel : rien n'est lu
     expect(Object.keys(JE_QUELLEN_1220.kraftstoff).sort()).toEqual(["fahrzeuge", "leitstand"]);
@@ -146,5 +146,33 @@ describe("fix:planspiel_innen_quellen_1220", () => {
     const m1 = r.modell.objekte.find((x) => x.id === "m1");
     expect(m1.kraftstoff).toEqual([{ datum: "2026-12-17", status: "eingereicht" }]);
     expect(JSON.stringify(r.modell)).not.toMatch(/betrag|kmBerechnet|Baustelle Nord.*tank/);
+  });
+
+  it("⑧ Baustelle : fahrzeuge = Schichten de l'hôte × attribution du Fuhrpark (Kennzeichen seul, seulement avec fzliste)", async () => {
+    const sch = [
+      { baustelle: "bn", datum: "2026-12-17", kasten: 0, ma: "m1" }, { baustelle: "bn", datum: "2026-12-17", kasten: 0, ma: "m1" },
+      { baustelle: "bn", datum: "2026-12-18", kasten: 1, ma: "m2" }, { baustelle: "bn", datum: "2026-12-16", kasten: 0, ma: "m1", abwesend: true },
+    ];
+    const fz = [{ id: "f1", kennzeichen: "B-JS 101" }];
+    const zu = [{ mitarbeiterId: "m1", fahrzeugId: "f1", von: "2026-12-01", bis: null }];
+    const { fahrzeugFuerMitarbeiterAm } = await import("../../../fuhrpark/logic.js");
+    expect(baustelleFahrzeugeFlach(sch, fz, zu, fahrzeugFuerMitarbeiterAm)).toEqual([{ baustelle: "bn", datum: "2026-12-17", kasten: 0, fahrzeug: "B-JS 101" }]);
+    expect(baustelleFahrzeugeFlach(null, fz, zu, fahrzeugFuerMitarbeiterAm)).toBe(null);
+    // le point d'accroche RÉEL : sans fzliste ou sans Schichten de l'hôte, rien n'est lu
+    expect(await JE_QUELLEN_1220.baustelle.fahrzeuge({ rechte: ["material"], basis: { schichten: sch } })).toBe(null);
+    expect(await JE_QUELLEN_1220.baustelle.fahrzeuge({ rechte: ["fzliste"], basis: {} })).toBe(null);
+    // par innenQuellenJe : le lecteur Baustelle n'exporte pas ANSICHTEN — le point d'accroche seul passe, avec basis
+    const JB = { baustelle: { fahrzeuge: async ({ rechte, basis: b }) => (Array.isArray(rechte) && rechte.includes("fzliste") ? baustelleFahrzeugeFlach(b.schichten, fz, zu, fahrzeugFuerMitarbeiterAm) : null) } };
+    const b0 = { ...basis(), schichten: sch };
+    const an = nur(QUELLEN_1220_SCHALTER, INNEN_QUELLEN_SCHALTER);
+    const mod = await import("../../lesen/innen/baustelle.js");
+    const q = await innenQuellenJe("baustelle", b0, { an, rechte: ["fzliste"], mod, je1220: JB, jetzt: () => "2026-12-20T06:00:00.000Z" });
+    expect(q.fahrzeuge).toEqual([{ baustelle: "bn", datum: "2026-12-17", kasten: 0, fahrzeug: "B-JS 101" }]);
+    expect(await innenQuellenJe("baustelle", b0, { an, rechte: ["material"], mod, je1220: JB })).toEqual({ ...b0, quellenAm: {} });
+    expect(await innenQuellenJe("baustelle", b0, { an: nur(INNEN_QUELLEN_SCHALTER), rechte: ["fzliste"], mod, je1220: JB })).toBe(b0);   // clé AUS : le même objet
+    const r = await innenLesen({ domaene: "baustelle", ziel: "bn" }, { profil: "chefin", heute: "2026-12-18", an, quellen: b0, jeLaden: (d, x, o) => innenQuellenJe(d, x, { ...o, je1220: JB }) });
+    expect(r.art).toBe("innen");
+    expect(ng(r)).not.toContain("fahrzeuge");
+    expect(JSON.stringify(r.modell)).toContain("B-JS 101");
   });
 });

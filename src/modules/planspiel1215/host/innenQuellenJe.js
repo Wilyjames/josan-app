@@ -108,7 +108,7 @@ export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null
   if (!istObj(plan0) && domaene === "antraege" && je === JE_DOMAENE && antraegeLesenAn(an)) plan0 = JE_ANTRAEGE_1220;   // PS-C1 (fix:planspiel_innen_antraege_lesen_1220, AUS : plan absent, comme hier)
   if (!istObj(plan0) && domaene === "kommunikation" && kommunikationLesenAn(an)) plan0 = kommunikation;   // PS-C3 1220 : clé AUS = rien d'ajouté
   if (!istObj(plan0) && !hatZusatz) return basis;
-  const plan = hatZusatz ? { ...(istObj(plan0) ? plan0 : {}), ...Object.fromEntries(Object.entries(zusatz).map(([n, f]) => [n, () => f({ rechte })])) } : plan0;
+  const plan = hatZusatz ? { ...(istObj(plan0) ? plan0 : {}), ...Object.fromEntries(Object.entries(zusatz).map(([n, f]) => [n, () => f({ rechte, basis })])) } : plan0;
   const ansichten = mod && Array.isArray(mod.ANSICHTEN) ? mod.ANSICHTEN : null;
   // P-INNEN-QUELLEN 1220 : un lecteur SANS ANSICHTEN (Mitarbeiter, Baustelle) ne recevait jamais rien ici ; le point d'accroche seul y passe,
   // chaque entrée vérifiant elle-même son écran (rechte). Clé AUS : nur1220 est faux, la ligne d'avant décide.
