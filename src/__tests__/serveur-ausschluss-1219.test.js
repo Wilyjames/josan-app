@@ -74,9 +74,23 @@ describe(`NON PROUVÉ (serveur sans bouchon, n°52) : ${JSON.parse(JSON_ROH).anz
     // R19 : contre-épreuve d'abord — NODE_OPTIONS vidé → ROUGE « fils sans garde », et AUCUN fils lancé (lanceur compté)
     // R22 : contre-épreuve — NODE_OPTIONS vidé : le témoin LIT le fichier synthétique sans refus → ROUGE ; aucun vrai fils (compté)
     let gestartet = 0; const zaehler = () => { gestartet++; };
+    // Train 6 (K-WACHE-FILS) : sous scripts/bank-wache.mjs, un fils lancé avec un env EXPLICITE (même NODE_OPTIONS vidé) reçoit quand
+    // même « --import bank-wache » : il est GARDÉ (plus strict, pas une fuite). L'ancienne attente « NODE_OPTIONS vidé → fils sans garde »
+    // ne vaut donc plus que sous une wache qui ne transmet que par l'env hérité (paie-garde.wache.mjs) ; sous bank-wache on asserte la garde.
+    const BANK_WACHE = path.join(WURZEL, "scripts", "bank-wache.mjs");
+    const unterBankWache = String(process.env.NODE_OPTIONS || "").includes(BANK_WACHE);
     const ohne = zeugeGarde({ ...process.env, NODE_OPTIONS: "" });
-    expect(ohne.garde).toBe(false); expect(ohne.sortie).toBe("GELESEN");
-    expect(() => auswahl({ ...process.env, NODE_OPTIONS: "" }, zaehler)).toThrow(/fils sans garde/);
+    if (unterBankWache) {
+      expect(ohne.garde, "K-WACHE-FILS : NODE_OPTIONS vidé, le fils reste gardé par bank-wache").toBe(true); expect(ohne.sortie).toBe("REFUS:PaieGelesen:PAIE");
+    } else {
+      expect(ohne.garde).toBe(false); expect(ohne.sortie).toBe("GELESEN");
+      expect(() => auswahl({ ...process.env, NODE_OPTIONS: "" }, zaehler)).toThrow(/fils sans garde/);
+    }
+    // R19 + R22, sous TOUTE wache : un témoin NON refusé (fils sans garde, simulé par un lanceur qui rend « GELESEN » sans rien lancer ni
+    // lire) → auswahl ROUGIT « fils sans garde », et AUCUN vrai fils n'est lancé (lanceur compté)
+    const sansGarde = () => ({ status: 0, stdout: "GELESEN", stderr: "" });
+    expect(zeugeGarde(process.env, sansGarde)).toEqual({ garde: false, sortie: "GELESEN" });
+    expect(() => auswahl(process.env, zaehler, sansGarde)).toThrow(/fils sans garde/);
     expect(gestartet).toBe(0);
     // R23 : attendu — le témoin lancé avec l'env de CE banc est refusé par la wache (PaieGelesen)
     expect(zeugeGarde(process.env).garde, "attendu : le témoin, avec l'env de ce banc, est refusé par la wache (PaieGelesen)").toBe(true);
