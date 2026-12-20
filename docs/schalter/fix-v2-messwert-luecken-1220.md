@@ -22,7 +22,7 @@ Ce qui manque s'écrit : période absente → « nicht gemessen », source absen
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** (rien ici n'y touche ; aucun montant).
 
-**Rückweg** : clé absente ou ≠ "an" → le bandeau d'avant, identique à l'octet (banc : base calculée à l'exécution, `_basisAbdruck.js`, aucune empreinte figée). Rien à défaire en base.
+**Rückweg** : clé absente ou ≠ "an" → le bandeau d'avant, identique à l'octet (banc : le rendu clé « aus », « AN », « 1 », true = le rendu clé absente, calculé dans le même processus, aucune empreinte figée, aucun processus fils). Rien à défaire en base.
 
 **Fichiers** : `src/modules/v2/l0/messung.js` (3 fonctions pures ajoutées), `src/modules/v2/anschluss/QuellenBand.jsx` (2 lignes), `messwertLuecken1220.js` et `MesswertBand1220.jsx` (neufs).
 

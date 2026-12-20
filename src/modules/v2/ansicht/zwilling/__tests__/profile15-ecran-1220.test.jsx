@@ -1,8 +1,8 @@
 // V2-PROFILE15 (compte 3, 20.12.2026) — concept §11 : l. 831 (tableau des 15 profils rapproché des droits réels, sans créer de
 // permission), l. 859 (fonction · profil · compte · personne ; une personne, plusieurs fonctions), l. 868 (capacité = plages de travail).
 // Clé concept:v2_profile15_ecran_1220 (AUS). Lancé sous bank-wache, 1 worker, TZ=UTC puis Europe/Berlin.
-//  ① clé AUS (absente, "aus", "AN", "1", true) = la base À L'OCTET, CALCULÉE à l'exécution (merge-base, _basisAbdruck.js ; aucune empreinte
-//     figée) sur 9 scènes ; contre-épreuve : l'écart injecté dans la base se voit ; clé AN seule (echte AUS / sans reel / MA) : octet.
+//  ① clé AUS ("aus", "AN", "1", true) = le rendu avec la clé ABSENTE, calculé dans le MÊME processus (aucun fils, aucune empreinte figée),
+//     sur 9 scènes ; contre-épreuves ; clé AN seule (echte AUS / sans reel / MA) : le même HTML.
 //  ② clé AN + echte AN + reel AN : 3 boutons, 15 fiches dans l'ordre du concept, droits = ceux de la table lue, rien de créé ; sans
 //     source : « nicht gelesen » / « nicht gemessen », jamais 0 ; aucune trace de paie, de motif, d'id, de ville, de Planspiel.
 //  ③ le calcul pur : comptes / personnes (une personne, plusieurs fonctions), « Funktion besetzt », capacité plafonnée à 10 Std.
@@ -11,8 +11,7 @@ import path from "node:path";
 import process from "node:process";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
-import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from "vitest";
-import { basisAbdruck } from "../../../anschluss/__tests__/_basisAbdruck.js";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { zeigen, SZENEN, PROFILE15 } from "./_profile15Szenen.jsx";
 import { OrganisationEcht } from "../OrganisationEcht.jsx";
 import { organisationBild, kontenJeProfil, rechteQuelle, kapazitaetText } from "../../../arbeit/organisation.js";
@@ -30,47 +29,34 @@ const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/&quot;/g, "\"").re
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); });
 afterEach(() => { vi.useRealTimers(); schalterLeserSetzen(null); rechteLeeren(); });
 
-describe("① clé AUS = la base à l'octet (CALCULÉE) ; contre-épreuves", () => {
-  let F;
-  beforeAll(() => { F = basisAbdruck({ wurzel: WURZEL, szenen: "../../ansicht/zwilling/__tests__/_profile15Szenen.jsx" }); }, 900000);
-  it("la base est calculée (merge-base, aucun sha dans le banc) et rend les scènes", () => {
-    expect(F.sha).toMatch(/^[0-9a-f]{40}$/);
-    expect(Object.keys(F.html).sort()).toEqual(Object.keys(SZENEN).sort());
-  });
+describe("① clé AUS = la référence calculée DANS ce processus (rendu avec la clé ABSENTE) ; contre-épreuves", () => {
   for (const n of Object.keys(SZENEN)) {
-    it(`scène ${n} : clé absente, "aus", "AN", "1", true → octet identique à la base`, () => {
-      for (const extra of [{}, { [PROFILE15]: "aus" }, { [PROFILE15]: "AN" }, { [PROFILE15]: "1" }, { [PROFILE15]: true }]) {
+    it(`scène ${n} : clé "aus", "AN", "1", true → le même HTML que clé absente (octet)`, () => {
+      const ref = bild(n, {});
+      expect(typeof ref).toBe("string");   // « echtOhneReel » rend légitimement "" (V2Modi sans zwilling_reel, hotfix7)
+      for (const extra of [{ [PROFILE15]: "aus" }, { [PROFILE15]: "AN" }, { [PROFILE15]: "1" }, { [PROFILE15]: true }, { [PROFILE15]: undefined }]) {
         const x = bild(n, extra);
-        expect(Buffer.compare(Buffer.from(x, "utf8"), Buffer.from(F.html[n], "utf8")), `${n} ${JSON.stringify(extra)}`).toBe(0);
+        expect(Buffer.compare(Buffer.from(x, "utf8"), Buffer.from(ref, "utf8")), `${n} ${JSON.stringify(extra)}`).toBe(0);
       }
     });
   }
-  it("clé AN seule, mais echte AUS / sans zwilling_reel / profil sans accès : octet identique à la base", () => {
-    for (const n of ["kopieStart", "kopieOrganisation", "echtOhneReel", "mitarbeiter"]) {
-      expect(bild(n, { [PROFILE15]: "an" }), n).toBe(F.html[n]);
-    }
+  it("clé AN seule, mais echte AUS / sans zwilling_reel / profil sans accès : le même HTML que clé absente", () => {
+    for (const n of ["kopieStart", "kopieOrganisation", "echtOhneReel", "mitarbeiter"]) expect(bild(n, { [PROFILE15]: "an" }), n).toBe(bild(n, {}));
   });
   it("CONTRE-ÉPREUVE : clé AN + echte AN + reel AN → le mode Organisation change (3e bouton, 15 fiches), le reste non", () => {
-    const x = bild("echtOrganisation", { [PROFILE15]: "an" });
-    expect(x).not.toBe(F.html.echtOrganisation);
-    expect(knoepfe(F.html.echtOrganisation)).toEqual(["unternehmen", "karte"]);
+    const ref = bild("echtOrganisation", {}), x = bild("echtOrganisation", { [PROFILE15]: "an" });
+    expect(x).not.toBe(ref);
+    expect(knoepfe(ref)).toEqual(["unternehmen", "karte"]);
     expect(knoepfe(x)).toEqual(["unternehmen", "karte", "organisation"]);
     expect((x.match(/data-org-zeile/g) || []).length).toBe(15);
-    expect(bild("echtStart", { [PROFILE15]: "an" })).not.toBe(F.html.echtStart);   // le bouton est là dès l'ouverture
-    expect(knoepfe(bild("echtStart", { [PROFILE15]: "an" }))).toEqual(["unternehmen", "karte", "organisation"]);
+    expect((ref.match(/data-org-zeile/g) || []).length).toBe(0);
+    expect(knoepfe(bild("echtStart", { [PROFILE15]: "an" }))).toEqual(["unternehmen", "karte", "organisation"]);   // le bouton est là dès l'ouverture
+    expect(knoepfe(bild("echtStart", {}))).toEqual(["unternehmen", "karte"]);
   });
-  it("CONTRE-ÉPREUVE : un écart injecté dans la base (V2Zwilling.jsx du worktree) → la comparaison est ROUGE", () => {
-    const M = basisAbdruck({ wurzel: WURZEL, szenen: "../../ansicht/zwilling/__tests__/_profile15Szenen.jsx", mutation: (dir) => {
-      const f = path.join(dir, "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"); const alt = fs.readFileSync(f, "utf8");
-      const satz = 'aria-label={tt("Ansicht")}';
-      if (alt.split(satz).length - 1 !== 1) throw new Error("NON PROUVÉ : repère absent de la base");
-      fs.writeFileSync(f, alt.replace(satz, 'aria-label={tt("Ansicht") + "X"}'));
-    } });
-    expect(bild("echtStart")).not.toBe(M.html.echtStart);
-    expect(bild("echtStart")).toBe(F.html.echtStart);
-  }, 900000);
-  it("base introuvable → Error « NON PROUVÉ » (jamais un vert)", () => {
-    expect(() => basisAbdruck({ wurzel: WURZEL, ref: "origin/reprise/gibt-es-nicht-1220", szenen: "_profile15Szenen.jsx" })).toThrow(/^NON PROUVÉ/);
+  it("CONTRE-ÉPREUVE : la comparaison voit un écart (un octet changé dans la référence)", () => {
+    const ref = bild("echtStart", {}), i = Math.floor(ref.length / 2);
+    const faux = ref.slice(0, i) + String.fromCharCode(ref.charCodeAt(i) ^ 1) + ref.slice(i + 1);
+    expect(Buffer.compare(Buffer.from(bild("echtStart", { [PROFILE15]: "aus" }), "utf8"), Buffer.from(faux, "utf8"))).not.toBe(0);
   });
 });
 

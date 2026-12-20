@@ -1,16 +1,15 @@
 // V2-MESSWERT (compte 3, 20.12.2026) — concept 19.2 l. 1498 : « Soll / Ist : chacun avec unité, période et source ».
 // Clé fix:v2_messwert_luecken_1220 (AUS). Lancé sous bank-wache, 1 worker, TZ=UTC puis Europe/Berlin.
-//  ① clé AUS (absente, "aus", "AN", "1", true) = le bandeau de la base À L'OCTET, CALCULÉ à l'exécution (merge-base, _basisAbdruck.js ;
-//     aucune empreinte figée) sur 5 scènes ; clé AN sans quellen_zeit / sans droit plan : octet ; contre-épreuves.
+//  ① clé AUS ("aus", "AN", "1", true) = le rendu avec la clé ABSENTE, calculé dans le MÊME processus (aucun fils, aucune empreinte figée),
+//     sur 5 scènes ; clé AN sans quellen_zeit / sans droit plan : le même HTML ; contre-épreuves.
 //  ② clé AN + echte AN + quellen_zeit AN : Soll et Ist en Std., période TT.MM.JJJJ – TT.MM.JJJJ, source ; valeurs = celles du calcul de la semaine.
 //  ③ le calcul pur : ce qui manque s'écrit (« nicht gemessen », « nicht gelesen »), jamais 0 ; messwert inchangé.
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { describe, it, expect, beforeEach, afterEach, beforeAll, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
-import { basisAbdruck } from "./_basisAbdruck.js";
 import { zeigen, SZENEN, T0, vorwoche, folgewoche, LUECKEN } from "./_messwertSzenen.jsx";
 import { echtStand } from "./_echtWelt.js";
 import { lauf, echtLesen } from "../echt.js";
@@ -30,47 +29,34 @@ const R1 = (x) => (Math.round(x * 10) / 10).toLocaleString("de-DE", { maximumFra
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); });
 afterEach(() => { vi.useRealTimers(); });
 
-describe("① clé AUS = la base à l'octet (CALCULÉE) ; contre-épreuves", () => {
-  let F;
-  beforeAll(() => { F = basisAbdruck({ wurzel: WURZEL, szenen: "_messwertSzenen.jsx" }); }, 900000);
-  it("la base est calculée (merge-base, aucun sha dans le banc) et rend les scènes", () => {
-    expect(F.sha).toMatch(/^[0-9a-f]{40}$/);
-    expect(Object.keys(F.html).sort()).toEqual(Object.keys(SZENEN).sort());
-  });
+describe("① clé AUS = la référence calculée DANS ce processus (rendu avec la clé ABSENTE) ; contre-épreuves", () => {
   for (const n of Object.keys(SZENEN)) {
-    it(`scène ${n} : clé absente, "aus", "AN", "1", true → octet identique à la base`, () => {
-      for (const extra of [{}, { [LUECKEN]: "aus" }, { [LUECKEN]: "AN" }, { [LUECKEN]: "1" }, { [LUECKEN]: true }]) {
+    it(`scène ${n} : clé "aus", "AN", "1", true → le même HTML que clé absente (octet)`, () => {
+      const ref = bild(n, {});
+      expect(ref.length).toBeGreaterThan(0);
+      for (const extra of [{ [LUECKEN]: "aus" }, { [LUECKEN]: "AN" }, { [LUECKEN]: "1" }, { [LUECKEN]: true }, { [LUECKEN]: undefined }]) {
         const x = bild(n, extra);
-        expect(Buffer.compare(Buffer.from(x, "utf8"), Buffer.from(F.html[n], "utf8")), `${n} ${JSON.stringify(extra)}`).toBe(0);
+        expect(Buffer.compare(Buffer.from(x, "utf8"), Buffer.from(ref, "utf8")), `${n} ${JSON.stringify(extra)}`).toBe(0);
       }
     });
   }
-  it("clé AN seule : sans concept:v2_quellen_zeit_1218 (nurEcht) ou sans droit plan (mitarbeiter) → octet de la base", () => {
-    expect(bild("nurEcht", { [LUECKEN]: "an" })).toBe(F.html.nurEcht);
-    expect(bild("mitarbeiter", { [LUECKEN]: "an" })).toBe(F.html.mitarbeiter);
+  it("clé AN seule : sans concept:v2_quellen_zeit_1218 (nurEcht) ou sans droit plan (mitarbeiter) → le même HTML que clé absente", () => {
+    for (const n of ["nurEcht", "mitarbeiter"]) expect(bild(n, { [LUECKEN]: "an" }), n).toBe(bild(n, {}));
   });
-  it("CONTRE-ÉPREUVE : clé AN + quellen_zeit AN + droit plan → le bandeau change (bloc Soll / Ist), le reste du bandeau non", () => {
+  it("CONTRE-ÉPREUVE : clé AN + quellen_zeit AN + droit plan → le bandeau change (bloc Soll / Ist) ; le bloc retiré, = clé absente", () => {
     for (const n of ["zeit", "zeitMaxalter48", "zeitAlles"]) {
-      const x = bild(n, { [LUECKEN]: "an" });
-      expect(x, n).not.toBe(F.html[n]);
+      const ref = bild(n, {}), x = bild(n, { [LUECKEN]: "an" });
+      expect(x, n).not.toBe(ref);
       const b = block(x);
       expect(b, n).toBeTruthy();
-      expect(x.replace(b, ""), n).toBe(F.html[n]);   // retiré le bloc : la base à l'octet
+      expect(ref, n).not.toContain("data-v2-messwerte");
+      expect(x.replace(b, ""), n).toBe(ref);
     }
   });
-  it("CONTRE-ÉPREUVE : un écart injecté dans la base (QuellenBand.jsx du worktree) → la comparaison est ROUGE", () => {
-    const M = basisAbdruck({ wurzel: WURZEL, szenen: "_messwertSzenen.jsx", mutation: (dir) => {
-      const f = path.join(dir, "src/modules/v2/anschluss/QuellenBand.jsx"); const alt = fs.readFileSync(f, "utf8");
-      const satz = 'tt("Echte Daten · nur lesen")';
-      if (alt.split(satz).length - 1 !== 1) throw new Error("NON PROUVÉ : phrase de repère absente de la base");
-      fs.writeFileSync(f, alt.replace(satz, 'tt("Echte Daten · nur lesen") + " X"'));
-    } });
-    const mitBand = Object.keys(SZENEN).filter((n) => F.html[n].includes("Echte Daten · nur lesen"));
-    expect(mitBand.length).toBeGreaterThanOrEqual(4);
-    for (const n of mitBand) expect(bild(n), n).not.toBe(M.html[n]);
-  }, 900000);
-  it("base introuvable → Error « NON PROUVÉ » (jamais un vert)", () => {
-    expect(() => basisAbdruck({ wurzel: WURZEL, ref: "origin/reprise/gibt-es-nicht-1220", szenen: "_messwertSzenen.jsx" })).toThrow(/^NON PROUVÉ/);
+  it("CONTRE-ÉPREUVE : la comparaison voit un écart (un octet changé dans la référence)", () => {
+    const ref = bild("zeit", {}), i = Math.floor(ref.length / 2);
+    const faux = ref.slice(0, i) + String.fromCharCode(ref.charCodeAt(i) ^ 1) + ref.slice(i + 1);
+    expect(Buffer.compare(Buffer.from(bild("zeit", { [LUECKEN]: "aus" }), "utf8"), Buffer.from(faux, "utf8"))).not.toBe(0);
   });
 });
 

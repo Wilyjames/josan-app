@@ -13,7 +13,6 @@ import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
 import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import { maxAlterFuer } from "./maxAlter.js"; import { quellenZeitVollAn, datumText } from "./quellenZeitVoll.js"; import { QuellenZeitVoll } from "./QuellenZeitVoll.jsx";   // K-R3 C3 (clé concept:v2_quellen_zeit_voll_1219 AUS : jamais monté) ; R3 (clé AUS : rien de changé) ; C2-BESOINS maxAlter (clé AUS : {})
 import { appTorTeil } from "../kern/appTor.js";   // A61 (C) : la Zufuhr hors V2 (src/lib/v2Zufuhr.js), déposée par le module client de la base (hors V2)
 import { v2EchteDatenAn } from "./schalter.js";
-import { messwertLueckenAn, sollIstAusLauf } from "./messwertLuecken1220.js"; import { MesswertBand } from "./MesswertBand1220.jsx";   // fix:v2_messwert_luecken_1220 (concept 19.2 ; AUS : le bandeau d'avant, à l'octet)
 import { useLeser } from "./leserHook.js"; import { domaenenAlleAn, domaenenUebersicht } from "./domaenenAlle1219.js"; import { DomaenenZeilen } from "./DomaenenZeilen1219.jsx"; import { v2Werkzeuge } from "./werkzeugTor.js";   // LOT 4f : le hook vit dans un .js (react-refresh) ; K-R5 (concept:v2_domaenen_alle_1219, AUS : jamais monté)
 import { quellenSicht, verweigertText } from "./sicht.js"; import { useSelbstStand } from "./selbstHook.js"; import { NICHT_SELBST } from "./selbstLesen.js";   /* fix:v2_selbst_lesen_1219 (AUS : null, rien lu) */ import { schalterAn } from "../../../lib/schalterKarte.js"; import { VOREINSTELLUNG } from "../zeit/voreinstellung.js"; export const V2_QUELLEN_ZUSTAENDIG = "fix:v2_quellen_zustaendig_1219"; const zustaendigAn = () => { try { return schalterAn(V2_QUELLEN_ZUSTAENDIG) === true; } catch { return false; } };   // BESOIN I120 (02) : 13.6 service responsable, clé fix:v2_quellen_zustaendig_1219 AUS = rien
 
@@ -57,6 +56,7 @@ function useVorab(stand, L, q0) {
   return an && x && x.stand === stand ? x.q : null;
 }
 
+import { messwertLueckenAn, sollIstAusLauf } from "./messwertLuecken1220.js"; import { MesswertBand } from "./MesswertBand1220.jsx";   // fix:v2_messwert_luecken_1220 (concept 19.2 ; AUS : le bandeau d'avant, à l'octet)
 export function QuellenBand() {
   const stand = useAppStand();
   const L = useLeser();
