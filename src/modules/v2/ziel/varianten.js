@@ -19,7 +19,7 @@ import { alleLoesungen, blockade, serviceMinuten, slotsVon, engpass, slotText, k
 import { kostenVon, mehrkosten, mandatPruefen } from "./kosten.js";
 import { mandatLesen } from "./mandat.js";
 import { HEBEL, PRUEFER_LIMIT } from "./schnittstelle.js";
-import { praeferenzRang, PRAEFERENZ_REGEL } from "./praeferenzRang.js";   // C2-SOLVEUR : préférences F4, seulement si mandat.praeferenz (clé modell AN)
+import { praeferenzRang, PRAEFERENZ_REGEL } from "./praeferenzRang.js"; import { saisieRang } from "./praeferenzenSaisie1220.js";   /* concept:v2_praeferenzen_1220 : seulement si mandat.praeferenzenSaisie (clé AN, saisie non vide) */   // C2-SOLVEUR : préférences F4, seulement si mandat.praeferenz (clé modell AN)
 
 export const DOMAENE = "ziel";
 export const MAX_EXAKT = 8;          // au-delà, une composante est calculée pas à pas (recherche bornée, 16.4)
@@ -260,7 +260,7 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJ
   }
   const ctx = { M, eng, rid, ressourcen, quellen, pruefer, opt, reservePool, bestehend, gSet, limitJeTeilmenge, verdiktCache: new Map(), neueSet: new Set(M.neue) };
   const mitPraeferenz = !!mandatRoh.praeferenz && typeof mandatRoh.praeferenz === "object";
-  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang);
+  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang); if (Array.isArray(mandatRoh.praeferenzenSaisie) && mandatRoh.praeferenzenSaisie.length) ctx.rang = saisieRang(mandatRoh.praeferenzenSaisie, zustand, ctx.rang || rang) || ctx.rang;   // 7.3 (concept:v2_praeferenzen_1220) : départage seulement ; absent → rien ne change
 
   // 16.4 · découpe en composantes indépendantes, puis recherche par composante
   const teile = komponenten(suchIds.map((id) => eng.get(id)), ressourcen, opt).map((g) => komponenteSuchen(g.map((e) => e.engagementId), ctx));
