@@ -40,7 +40,7 @@ import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
 import { satzAbholen, satzHoeren } from "../../../lib/planung/satzPost.js"; import { planungsPanelFixAn, alleBisZumErstenNein } from "../planungsPanel1218.js";   // fix:planungspanel_1218 (AUS : rien ne change)
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { zwillingBlaseLesen } from "../zwillingBlase.js";
-import { tauschVerlaufDazu } from "../../v2/ansicht/tausch/TauschVerlauf.jsx";   // concept §4.1 l.250 (concept:v2_tausch_verlauf_1220, AUS : null)
+import { assistentObenAn, AssistentOben } from "../assistentOben1220.jsx"; import { tauschVerlaufDazu } from "../../v2/ansicht/tausch/TauschVerlauf.jsx";   // concept §4.1 l.250 (concept:v2_tausch_verlauf_1220, AUS : null)
 import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
 // M1.ba-02 · F-BA02-01 : la Sollbesetzung manquante entre dans « Zu tun » (même règle que le rouge du plan).
 import { sollLueckenDerWoche, abgelehnteDerWoche } from "../sollZuTun.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import { useZwillingStand } from "../../zwillingRegler/etape5/zwillingStand.js"; import { vorschlaegeNachWirkung, lueckeInStunden, ortImRangAn } from "../../zwillingRegler/r36/klassement.js"; import { useLehrenFuerRang } from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import VorschlagWirkung, { LueckeStunden } from "../../zwillingRegler/r36/VorschlagWirkung.jsx"; import AbdeckungSoll from "../../zwillingRegler/q3/AbdeckungSoll.jsx"; import AlleVorschlaege from "../../zwillingRegler/q3/AlleVorschlaege.jsx"; import { useEntwurfMelden } from "../../zwillingRegler/q3/entwurfStand.js";   // Z1 raccordement 3 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)   /* N4 13.12 · 203 suite : Erfahrung dans le brouillon (zwilling:ort_im_rang_1213, AUS : aucune lecture) */
@@ -337,7 +337,8 @@ export default function PlanungsPanel({
       onClick={() => vorschlagen({ art: "woche" })}>{tt("Woche vorschlagen")}</button>
   );
 
-  return (
+  const oben = assistentObenAn(); const tausch = <>{tauschVerlaufDazu()}</>;   // fix:wochenplan_assistent_oben_1220 (AUS : le rendu d'hier) ; concept:v2_tausch_verlauf_1220 (AUS : null, rien rendu)
+  const panel = (
     <section className={"pa2" + (telefon ? " pa2-zeile" : "")} data-anker="planung.panel" aria-label={tt("Planungsassistent")}>
       {telefon ? (
         /* Wortlaut 474 : au téléphone, une ligne de la rangée (titre en petite
@@ -785,7 +786,10 @@ export default function PlanungsPanel({
         </div>
       ) : null}
       </div>
-      {tauschVerlaufDazu()}{/* concept:v2_tausch_verlauf_1220 (AUS : null, rien rendu) */}
+      {oben ? null : tausch}{/* concept:v2_tausch_verlauf_1220 (AUS : null, rien rendu) */}
     </section>
   );
+  // fix:wochenplan_assistent_oben_1220 AN : au téléphone la ligne monte sous la barre des jours ; la carte Tausch reste
+  // en bas, hors de la ligne (dans la ligne, en rangée flex, elle était écrasée en colonne, un mot par ligne).
+  return oben ? <><AssistentOben telefon={telefon}>{panel}</AssistentOben>{tausch}</> : panel;
 }

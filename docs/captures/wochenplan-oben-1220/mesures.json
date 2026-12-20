@@ -1,0 +1,168 @@
+{
+ "wurzel": "josan-app",
+ "fremd": [],
+ "zeilen": [
+  {
+   "tz": "Europe/Berlin",
+   "name": "plan-390-aus",
+   "tage": 1701,
+   "assistent": 5047,
+   "ersteBaustelle": 1777,
+   "planSenden": 4644,
+   "qualitaet": 4971,
+   "matrix": 5015,
+   "obenOrt": false,
+   "tausch": {
+    "text": "Tausch · vier Stände · echte Daten · nur lesen",
+    "zeilen": 7,
+    "breite": 0
+   },
+   "sw": 390,
+   "iw": 390,
+   "tiroir": null
+  },
+  {
+   "tz": "Europe/Berlin",
+   "name": "plan-390-an",
+   "tage": 1701,
+   "assistent": 1785,
+   "ersteBaustelle": 1843,
+   "planSenden": 4710,
+   "qualitaet": 5037,
+   "matrix": 5081,
+   "obenOrt": true,
+   "tausch": {
+    "text": "Tausch-Anträge",
+    "zeilen": 1,
+    "breite": 326
+   },
+   "sw": 390,
+   "iw": 390,
+   "tiroir": {
+    "offen": true,
+    "sichtbar": true,
+    "oben": 118,
+    "hoehe": 726
+   }
+  },
+  {
+   "tz": "Europe/Berlin",
+   "name": "plan-1280-aus",
+   "tage": 0,
+   "assistent": 1209,
+   "ersteBaustelle": 2825,
+   "planSenden": 2630,
+   "qualitaet": 1054,
+   "matrix": 1113,
+   "obenOrt": false,
+   "tausch": {
+    "text": "Tausch · vier Stände · echte Daten · nur lesen",
+    "zeilen": 1,
+    "breite": 872
+   },
+   "sw": 1280,
+   "iw": 1280,
+   "tiroir": null
+  },
+  {
+   "tz": "Europe/Berlin",
+   "name": "plan-1280-an",
+   "tage": 0,
+   "assistent": 1209,
+   "ersteBaustelle": 2813,
+   "planSenden": 2618,
+   "qualitaet": 1054,
+   "matrix": 1113,
+   "obenOrt": false,
+   "tausch": {
+    "text": "Tausch-Anträge",
+    "zeilen": 1,
+    "breite": 906
+   },
+   "sw": 1280,
+   "iw": 1280,
+   "tiroir": null
+  },
+  {
+   "tz": "UTC",
+   "name": "plan-390-aus",
+   "tage": 1701,
+   "assistent": 5047,
+   "ersteBaustelle": 1777,
+   "planSenden": 4644,
+   "qualitaet": 4971,
+   "matrix": 5015,
+   "obenOrt": false,
+   "tausch": {
+    "text": "Tausch · vier Stände · echte Daten · nur lesen",
+    "zeilen": 7,
+    "breite": 0
+   },
+   "sw": 390,
+   "iw": 390,
+   "tiroir": null
+  },
+  {
+   "tz": "UTC",
+   "name": "plan-390-an",
+   "tage": 1701,
+   "assistent": 1785,
+   "ersteBaustelle": 1843,
+   "planSenden": 4710,
+   "qualitaet": 5037,
+   "matrix": 5081,
+   "obenOrt": true,
+   "tausch": {
+    "text": "Tausch-Anträge",
+    "zeilen": 1,
+    "breite": 326
+   },
+   "sw": 390,
+   "iw": 390,
+   "tiroir": {
+    "offen": true,
+    "sichtbar": true,
+    "oben": 118,
+    "hoehe": 726
+   }
+  },
+  {
+   "tz": "UTC",
+   "name": "plan-1280-aus",
+   "tage": 0,
+   "assistent": 1209,
+   "ersteBaustelle": 2825,
+   "planSenden": 2630,
+   "qualitaet": 1054,
+   "matrix": 1113,
+   "obenOrt": false,
+   "tausch": {
+    "text": "Tausch · vier Stände · echte Daten · nur lesen",
+    "zeilen": 1,
+    "breite": 872
+   },
+   "sw": 1280,
+   "iw": 1280,
+   "tiroir": null
+  },
+  {
+   "tz": "UTC",
+   "name": "plan-1280-an",
+   "tage": 0,
+   "assistent": 1209,
+   "ersteBaustelle": 2813,
+   "planSenden": 2618,
+   "qualitaet": 1054,
+   "matrix": 1113,
+   "obenOrt": false,
+   "tausch": {
+    "text": "Tausch-Anträge",
+    "zeilen": 1,
+    "breite": 906
+   },
+   "sw": 1280,
+   "iw": 1280,
+   "tiroir": null
+  }
+ ]
+}
