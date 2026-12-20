@@ -555,3 +555,12 @@
   - zeit.test.js : 33/34, rouge déjà connu.
   - RÉSERVE : la référence AUS du banc est le rendu de la prod écrit tel quel dans le banc (fonction « gestern »), donc FIGÉ. Si un train change v2ZeitDazu, la fenêtre d'assemblage le SIGNALE et ne modifie rien.
   - NICHT GELESEN : la valeur d'avant une correction. Le journal zwilling_kette_woche_verlauf n'est lisible que par le service. Il faut une lecture (migration) : BESOIN.
+- C3 02:57Z PRÊT (train 6) c3/v2-ablaeufe-dossier-1220 @3a505e149c (C-DIVERS lot 1). Base 437ee538df, 1 commit, 7 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_ablaeufe_dossier_1220 (AUS), à allumer avec concept:v2_echte_daten_1217 ; fiche docs/schalter/concept-v2-ablaeufe-dossier-1220.md, 1 ligne dans le plan des clés.
+  - Changements : AblaeufeNeu.jsx, la carte « Abläufe je Dossier » montée dans ReglerLinks (NetzCockpit non touché) ; nouveaux ablaeufeNeu/dossier.js (pur) et AblaeufeDossier.jsx.
+  - Ce que montre la carte : 3 compteurs séparés (Abläufe ; offene Schritte, dont n verspätet ; offene Entscheidungen), et les dossiers regroupés. Source : ablaufGesten.liste(), lecture seule.
+  - CORRIGÉ-BANC bildschirme-1219 : le banc affirmait « 0 importeur » de bildschirme.js ; il exclut maintenant 1 appelant nommé par chemin exact, sous sa clé.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les lots C-AUSF, C-SIGNALE, C-DOSSIER, C-ZEIT.
+  - Bancs, UTC et Berlin, 0 refus : ablaeufe-dossier-1220 23/23, ablaeufe-neu-1214 16/16, bildschirme-1219 13/13, echt-i149e-bildschirme 17/17, pilot-173-174 17/17, population-1219 46/46, population-porte-1219 13/13. pilot-1218 reste NON PROUVÉ (garde).
+  - RÉSERVE : la référence AUS du banc est une copie mot pour mot de ReglerLinks de la prod, rendue à l'exécution : c'est un code figé. Si un train change ReglerLinks, la fenêtre d'assemblage le SIGNALE et ne modifie rien.
+  - NICHT GELESEN : le 3e compteur (offene Entscheidungen). Les décisions du Netz vivent dans l'état de NetzCockpit.jsx, qui est ÉPINGLÉ. BESOIN : une prop dans NetzCockpit ou une décision.

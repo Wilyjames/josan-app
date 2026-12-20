@@ -422,3 +422,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T02:53Z	c3/v2-signale-buendeln-1220	ffdb7fe972	C-SIGNALE	C3	CONTROLE-OK	-	concept:v2_signale_buendeln_1220	base 437ee538df (1 commits)
 2026-12-20T02:55Z	c3/v2-beleg-stand-1220	fe353da098	C-DOSSIER	C3	CONTROLE-OK	-	concept:v2_beleg_stand_1220	base 437ee538df (1 commits)
 2026-12-20T02:55Z	c3/v2-wissen-am-1220	5b35d643d7	C-ZEIT	C3	CONTROLE-OK	-	concept:v2_wissen_am_1220	base 437ee538df (1 commits)
+2026-12-20T02:56Z	c3/v2-ablaeufe-dossier-1220	3a505e149c	C-DIVERS	C3	CONTROLE-OK	-	concept:v2_ablaeufe_dossier_1220	base 437ee538df (1 commits)
