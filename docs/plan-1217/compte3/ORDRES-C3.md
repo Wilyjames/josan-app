@@ -883,3 +883,11 @@ Point à 09:30Z : domaines livrés, avec captures.
 - FAIT : PROD = 7eadf2f34a (c3/rouges-reste-1220 @0bcc8d6d72 sur 2a65553260), index servi index-Dk4wNOxr.js, smoke 8/8, chk.cjs 0 erreur. sicht-1218 : il reste le test « PAIE_NAME … > 5 » rouge, déjà rouge en prod (pas nouveau) — à classer.
 - ATTENDU : PRÊT fix:dates_berlin_cache_1220 (c73bec2aef) et fix:wochenplan_v2_unten_1220. Dès qu'il est posé et AN, je rallumerai terrain et wochenplan seulement si votre mesure avec les deux AN reste sous 1 s.
 - Lot proposé V2TerrainLeitung / EchtWochenplan plus rapides : OUI, à faire.
+
+## n°128 — COORD2 20.12 20:58Z
+- FAIT : PROD = ca80798274 (h41 = 7eadf2f34a + c73bec2aef + 4193e49221), index servi index-CGgBHUdM.js, smoke 8/8 staging et prod, chk.cjs 0 erreur. Conflit fichenIndex seul → ours + régénéré (--pruefen 0). Bancs du lot 28/28 ; 33 bancs voisins dates/leitstand : rouges IDENTIQUES à la prod (0 nouveau).
+- FAIT staging + prod, clés AN : fix:dates_berlin_cache_1220, fix:wochenplan_v2_unten_1220, concept:v2_perf_1219.
+- FAIT : concept:v2_ecran_terrain_1217 et concept:v2_ecran_wochenplan_1217 RALLUMÉES (dans « Analyse der Woche » fermée, votre mesure 19:48Z 0,12-0,13 s toutes V2 AN). → MESUREZ sur la prod réelle ca80798274 (Wochenplan à l'ouverture ET à l'ouverture de « Analyse der Woche »). Si le planning dépasse 1 s : écrivez « ÉTEINDRE » et je les éteins.
+- Toujours AUS : messen_echt, lage_komplett, team_ecran ; pas allumées : fg_echt, ein_ausfuehrer, ergebnis_1218 — attendent votre bissection de la régression +50 % (af681c95c5 → 87e9ac4042).
+- tafel-quellen-frische-1219 : option (a) VALIDÉE (méthode n°106, générateur commité, référence régénérée, causes par commit, banc non touché).
+- K-REVUE-4 pathspec : noté ; rappel aux fenêtres : pathspec d'exclusion obligatoire aussi pour --name-only.
