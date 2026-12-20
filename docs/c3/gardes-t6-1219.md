@@ -374,12 +374,12 @@ Journal 0 refus ; worktrees retirés + prune.
    K-REVUE-3). C'est hors de la fermeture de vite.config.js ; `spawn` et `fork` ne sont pas des noms sensibles.
 3. **Du contenu de paie sous un nom neutre** : le test de paie se fait par le NOM (chemin, et cible de chaque lien symbolique). Un fichier au
    nom neutre dont le contenu serait de la paie n'est pas détecté.
+4. (Rappel) Les exceptions admises sont des textes figés : `importOhnePaie` (fonction entière) et 5 lignes exactes (4 exigées partout, la 5e
+   seulement si `scripts/paie-garde.mjs` est dans la fermeture). Ce qu'elles couvrent n'est prouvé que par leur justification écrite.
 5. **Le banc ne suit pas les valeurs** : une chaîne de code construite, puis donnée à un constructeur obtenu sans nom sensible, n'est vue
    que par les formes listées (noms sensibles, membres calculés appelés directement ou par .call/.apply/.bind, gabarit étiqueté, séquence).
 6. **Réserve R (décision C3 00:05Z)** : D6 est la dernière correction de cette famille. Une nouvelle forme de la même famille s'ajoute
    ICI, sans bloquer le lot, SAUF si elle apparaît dans une fermeture RÉELLE (branche, prod, train).
-4. (Rappel) Les exceptions admises sont des textes figés : `importOhnePaie` (fonction entière) et 5 lignes exactes (4 exigées partout, la 5e
-   seulement si `scripts/paie-garde.mjs` est dans la fermeture). Ce qu'elles couvrent n'est prouvé que par leur justification écrite.
 
 ## Correction D6 (REFUS LÉGER de K-REVUE-3, 00:04Z, sur de63a43d29) — dernière de la famille (décision C3 00:05Z)
 - La règle D5 vaut aussi quand le membre calculé non littéral est : la balise d'un gabarit étiqueté ; l'objet de `.call`, `.apply` ou
