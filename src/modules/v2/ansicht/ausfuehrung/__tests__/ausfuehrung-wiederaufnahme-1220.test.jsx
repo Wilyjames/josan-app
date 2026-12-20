@@ -3,8 +3,8 @@
 //  ce qui tient, suspendre ce qui dépend de la partie tombée, proposer une autre option) et l. 1045 (un message déjà reçu
 //  demande une correction EXPLICITE, jamais un retrait silencieux).
 //  ① pur : teilStandAusDossiers, korrekturStattRueckzug (wiederaufnahme1220.js), les lignes de l'écran (wieder1220.js) ;
-//  ② clé AUS : référence = l'écran rendu clé du lot ABSENTE, même processus ; « aus », « AN », « true » et un lecteur qui lève lui
-//     sont identiques (arbre, texte, appels). Le TEXTE de V2Ausfuehrung.jsx est seulement lu pour compter ses lignes marquées
+//  ② clé AUS : référence = l'écran rendu clé du lot ABSENTE, même processus ; « aus », « AUS », « », « AN », « true », une valeur
+//     illisible et un lecteur qui lève lui sont identiques (arbre, texte, appels). Le TEXTE de V2Ausfuehrung.jsx est seulement lu pour compter ses lignes marquées
 //     « wieder1220 » (le lot n'ajoute QUE ces lignes) ; rien n'est écrit ni importé de plus ;
 //  ③ clé AN : la ligne de reprise, la correction à envoyer (montrée, JAMAIS envoyée) ; aucun appel de plus que clé AUS.
 //  Données inventées pour le banc seulement. Rejoué en UTC et Europe/Berlin.
@@ -32,8 +32,9 @@ afterEach(() => abbauen());
 const BASIS = [AUSFUEHRUNG_SCHALTER, SPEICHER_SCHALTER];
 const karte = (an) => (k) => an.includes(k);
 const AUS = karte(BASIS);   // la référence : la clé du lot ABSENTE, même processus
-/** Les variantes qui doivent rendre la référence à l'octet : valeur « aus », « AN », « true » (texte), lecteur qui lève. */
-const VARIANTEN = Object.freeze({ aus: "aus", AN: "AN", true: "true" });
+/** Les variantes qui doivent rendre la référence à l'octet : « aus », « AUS », « », « AN », « true » (texte), une valeur illisible
+ *  (objet, NaN, undefined), et un lecteur de clés qui lève. */
+const VARIANTEN = Object.freeze({ aus: "aus", AUS: "AUS", leer: "", AN: "AN", true: "true", objet: Object.freeze({ an: true }), nan: Number.NaN, undef: undefined });
 const variante = (w) => (k) => (k === WIEDERAUFNAHME_SCHALTER ? w : BASIS.includes(k));
 const LEVE = (k) => { if (k === WIEDERAUFNAHME_SCHALTER) throw new Error("illisible"); return BASIS.includes(k); };
 const AUS_VARIANTEN = [...Object.values(VARIANTEN).map(variante), LEVE];
@@ -118,8 +119,8 @@ describe("① pur", () => {
 });
 
 describe("② clé AUS = l'écran de la base du lot", () => {
-  it("le TEXTE de l'écran ne porte que les 2 lignes marquées du lot ; clé absente / « aus » / « AN » / « true » / illisible → AUS ; aucune ligne", () => {
-    for (const k of AUS_VARIANTEN) { expect(wiederaufnahmeAn(k)).toBe(false); expect(wiederZeilen(k, D_INFO, { alle: ALLE, geste: GESTEN["n.info"], offen: true })).toEqual([]); }
+  it("le TEXTE de l'écran ne porte que les 2 lignes marquées du lot ; clé absente / « aus » / « AUS » / « » / « AN » / « true » / valeur illisible / lecteur qui lève → AUS ; lignes ajoutées inertes ([])", () => {
+    for (const k of AUS_VARIANTEN) { expect(wiederaufnahmeAn(k)).toBe(false); for (const x of ALLE) expect(wiederZeilen(k, x, { alle: ALLE, geste: GESTEN[x.auftrag.geste], offen: true })).toEqual([]); }
     expect(marken).toBe(2);
     expect(wiederaufnahmeAn(AUS)).toBe(false);
     expect(wiederaufnahmeAn(() => { throw new Error("x"); })).toBe(false);
