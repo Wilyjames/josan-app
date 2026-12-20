@@ -450,3 +450,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T03:35Z	c3/v2-gesamt-frisch-1220	43c016f2fe	C-ZEIT	C3	CONTROLE-OK	-	concept:v2_gesamt_frisch_1220,concept:v2_vergleich_folgewoche_1220,concept:v2_wissen_am_1220	base 437ee538df (3 commits)
 2026-12-20T03:42Z	c3/v2-dossier-akte-1220	3691411881	C-SIGNALE2	C3	CONTROLE-OK	-	concept:v2_abschluss_ln_1220,concept:v2_dossier_akte_1220,concept:v2_signale_buendeln_1220	base 437ee538df (3 commits)
 2026-12-20T03:42Z	c3/rouges-code-1220	571a42bc7f	K-ROUGES-CODE	C3	CONTROLE-OK	-	-	base 437ee538df (3 commits)
+2026-12-20T03:48Z	c3/v2-assistent-deckung-1220	6bf0af8d7b	C-ASSISTENT	C3	CONTROLE-OK	-	concept:v2_assistent_deckung_1220,concept:v2_assistent_kontext_1220,concept:v2_assistent_option_gueltig_1220	base 437ee538df (6 commits)

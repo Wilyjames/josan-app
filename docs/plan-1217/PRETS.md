@@ -778,3 +778,11 @@
   - Item 4, 571a42bc7f : ablaeufeKatalog1217.gen.json refait par son script sous la wache, SANS D6 (--check = 0). L'écart est exactement celui relevé par K-REVUE-7. katalog1217 passe de 1/6 à 0/6 (HORS-LISTE corrigé). Les noms de paie déjà présents dans ce fichier sur une seule ligne sont comptés identiques avant et après, et rien n'est affiché.
   - lot_fini CONTROLE-OK. CONFLIT attendu avec 29339fc326 sur sicht.js (LAUF_LESER) : on prend l'UNION, soit les 23 noms de 571a42bc7f plus « ../ansicht/antwort1220/antwortEcht.js », 24 noms, aucun retiré.
   - Item 2, ablaeufe-v2-1216 (R5) : voie B, BESOIN COORD2. Il faudrait une dissection D6, 3 fichiers générés et une migration delta. Rien n'est fusionné.
+- C3 03:48Z PRÊT (train 6) c3/v2-assistent-deckung-1220 @6bf0af8d7b (C-ASSISTENT, lots 1 à 3). REMPLACE ba38adc310 au train ; il le contient, plus le correctif des bancs des lots 2 et 3 (38f3841a95 et d3a997fdfd), soit 2 fichiers de banc et 0 fichier de code.
+  - Méthode corrigée : plus de git show, de processus fils ni de copie temporaire. AUS = IDENTITÉ (kontextMit et deckungMit rendent le même objet). Rendu identique, calculé à l'exécution, entre clé absente, « aus » et lecteur illisible ; contre-épreuve AN.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6, les lots PRÊT et la prod fd902cdaa3.
+  - Bancs : lot 2 7/7, lot 3 14/14, en UTC et Berlin.
+  - Bancs des hôtes (assistent.js et plan.js) : 44 trouvés ; 2 NATIF non lancés (NON PROUVÉ) ; 40 lancés en UTC et Berlin, dont 34 verts.
+  - 6 rouges IDENTIQUES à la base : pilot-kopie-wort-1219 10/100, lot6-konvergenz-1218 1/10, sicht-1218 2/19, zeit.test 1/34, pilot-1218 1/17, banc-croise-8-1-1219 1/20 (+ 4 expected fail). 0 rouge nouveau.
+  - Journal de la wache : 6 refus, tous un git grep lancé par le banc lui-même ; 0 lecture de paie.
+  - RÉSERVE : le banc du lot 1 (a82c06928f) garde un git show. Son correctif est demandé, en commit au-dessus de cette tête.
