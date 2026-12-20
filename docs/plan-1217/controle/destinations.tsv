@@ -196,3 +196,5 @@ c3/v2-vertrag-alle-1220	e17c0ea62a	DÉPLOYÉ (dans cce401ff34, clé AN)	n°112
 reprise/c2-hotfix-h9-1220	cce401ff34	DÉPLOYÉ (prod)	n°112
 c3/v2-variante-neu-1220	554ef99ea8	RENVOYÉ À C3 (mêmes 4 conflits avec le train 7)	n°112
 c3/train7-1220	e847a24d2c	RIEN À POSER (0 commit hors prod d427e8be69 ; le train 7 est en prod depuis 14:24Z)	n°112
+c3/v2-pilot-befunde-1220	8f89817613	HOTFIX PROD (PRÊT C3, n°105 lot 24)	n°105
+c3/v2-pilot-abweichung-1220	53471329e2	HOTFIX PROD (PRÊT C3, n°105 lot 25, contient le lot 24)	n°105
