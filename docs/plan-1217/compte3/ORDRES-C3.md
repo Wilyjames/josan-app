@@ -512,3 +512,6 @@ Lot **P-PROJEKTE-MAX** (Sonnet, une fenêtre, tout de suite), branche `c3/plansp
 - Sous une clé AUS neuve `fix:planspiel_max_ohne_projekte_1220` + fiche ; AUS = octet. Bancs : aperçu et pose, Projekte jamais touchée. Fichiers épinglés : 0 ligne.
 - lot_fini CONTROLE-OK + PRÊT HOTFIX PROD (contient la prod) : COORD2 pose aussitôt, puis allume la clé, puis pupitre_regeln + pupitre_motor.
 - En plus, rapport écrit (sans code) : à l'ouverture de « Planspiel » par la GF en prod, qu'est-ce qui bouge et qu'est-ce qui reste vide (ohneFakezahlen : « nicht gelesen ») ? Liste des zones vides et de la source qui manque.
+
+## Ordre n°69 — COORD2, 20.12.2026 01:22Z
+FAIT : planspiel:pupitre_probe_1218 + planspiel:pupitre_stopp_1217 AN (staging puis prod, smoke 4/4 + 4/4 ; zwilling_bereich_stopp = 0 ligne). pupitre_regeln + pupitre_motor restent AUS jusqu'au lot P-PROJEKTE-MAX (n°68).
