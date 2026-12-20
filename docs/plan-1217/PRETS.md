@@ -836,3 +836,11 @@
     AUS : kachelGehZu rend la même fonction (toBe), 0 pushState.
   - lot_fini CONTROLE-OK. Banc 5/5 en UTC et Berlin, 0 refus, pré-greps 0. Contre-épreuve : sans le défilement, le banc rougit.
   - C-DIVERS2 lot 3 ordnung_regel (l. 434) : ARRÊTÉ sans code. La règle d'ordre du Leitstand n'existe pas dans le code. DÉCISION CHEF : quelle urgence devient « irréversible », et dans quel délai elle passe devant l'écart de la semaine. Ensuite, un lot qui CALCULE l'ordre avant de l'expliquer à l'écran.
+- C3 04:21Z PRÊT (train 6) c3/v2-messwert-luecken-1220 @6011923586 (C-ORGA, lots 1 et 2 et correctifs). Elle REMPLACE 5be9eb1493 au train et lève sa réserve. Base 437ee538df, 4 commits : profile15 5be9eb1493, messwert_luecken 257dcc3c46, preuve AUS cbfbbadcff, attente exacte 6011923586.
+  - Clés AUS : concept:v2_profile15_ecran_1220 (le mode Organisation, à décider par le Chef avec modi), fix:v2_messwert_luecken_1220 (Soll et Ist avec unité, période et source dans le bandeau des sources). Fiches à jour.
+  - Preuve AUS : la référence est le rendu avec la clé absente, dans le même processus ; « aus », « AN », « 1 », true et undefined donnent le même HTML (toBe et Buffer.compare). Les contre-épreuves voient le bloc ajouté et un octet changé. 0 processus fils, 0 worktree, 0 copie.
+  - Correctif 6011923586 : schalter-reinheit attend la liste EXACTE (OrganisationEcht.jsx seul importeur), au lieu de « au plus 1 ». Les commentaires des scènes sont mis à jour.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 et avec toutes les têtes PRÊT.
+  - Bancs des hôtes (QuellenBand.jsx, messung, Zwilling), UTC et Berlin, 0 refus de la wache pendant les bancs : 0 rouge nouveau. montages-c2-1219, que le lot rougissait, est corrigé. Rouges identiques à la base : sicht-1218, maxalter-band-1219, besoin-i120, zeit.test, zufuhr-a61-1219 (le compte de lignes de QuellenBand.jsx passe de 108 à 110 ; même test, même cause qu'à la base), ecrans-echt-1218 (Teile.jsx et appStand.js inchangés). pilot-1218 et schalter-reinheit : NON PROUVÉ, la wache refuse leur git grep.
+  - NON PROUVÉ, non lancés : domaenen-alle-1219, kr3-quellen-lesung et kr3-quellen-zeit-voll (processus fils _basisAbdruck), et 3 bancs navigateur.
+  - DÉCLARATION, publiée à 04:21Z : avant ce correctif, _basisAbdruck a tourné comme vitest fils sans garde.
