@@ -349,6 +349,8 @@ describe("pureté, paie, AUS", () => {
     // { aus: true } sans rien lire, FgEcht rend null (DOM identique) ; cibles exactes épinglées aussi par r58-hote-architektur ⑤.
     "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx": ["ansicht/fahrgemeinschaft/FgEcht.jsx", "ansicht/fahrgemeinschaft/fgEcht.js"],
     "src/modules/zwillingRegler/q6/q6Korrelation.js": ["kern/zeit.js"],   // K-Q6 f05f4bc6e68 (fix:v2_q6_korrelation_1219, AUS) : isoWoche/istIsoTag du noyau, ajouté exprès
+    "src/modules/schale/erstesBild.js": ["zeit/glossar.js"],   // CORRIGÉ-BANC inter-lots train 6 : F10 6441f08add (concept:v2_erstes_bild_1219, AUS) — ARBITRAGE.erstesBild lu dans le glossaire
+    "src/modules/smart/components/Lage.jsx": ["ansicht/heuteBuero/HeuteBuero.jsx"],   // CORRIGÉ-BANC inter-lots train 6 : K-HEUTE-BUERO 7c673760e5 (concept:v2_heute_buero_1219, AUS) — heuteBueroDazu
     "src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"],   // relais de v2/kanal/chatEreignis.js et v2/kanal/einmal.js
     "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"], "src/lib/vernetzung/ausfuehren.js": ["kern/appTor.js"],   /* A61 (DOSSIER) : les gestes déposés ; aucune lecture */   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
   };
