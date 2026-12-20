@@ -58,3 +58,10 @@ c3/bancs-prod-t5-1219	cb39f6c937	train 6	PRÊT 00:16Z, contenu dans c3/train-ess
 c3/gardes-t6-1219	62b7c2e314	train 6	PRÊT 00:11Z, contenu dans c3/train-essai-6
 c3/planspiel-max-ohne-projekte-1220	9cd6658adf	DÉPLOYÉ (hotfix)	n°72
 c3/natif-garde-1219	2770d4c631	train 6	PRÊT 01:08Z, contenu dans c3/train-essai-6
+c3/natif-bouchon-1219	8a836d5ea0	train 6	contenu dans c3/train-essai-6
+c3/ps-c1-antraege-lesen-1220	ba6a14d1f5	REMPLACÉE par c3/ps-hotfix-1220 (n°74)	n°74
+c3/ps-c2-finanzen-lesen-1220	0f9b98fa21	REMPLACÉE par c3/ps-hotfix-1220 (n°74)	n°74
+c3/ps-c3-kommunikation-lesen-1220	f80658bebd	REMPLACÉE par c3/ps-hotfix-1220 (n°74)	n°74
+c3/ps-c4-verwaltung-lesen-1220	5ba24c9e85	REMPLACÉE par c3/ps-hotfix-1220 (n°74)	n°74
+c3/ps-c5-qm-lesen-1220	9b08ae4e2b	REMPLACÉE par c3/ps-hotfix-1220 (n°74)	n°74
+c3/ps-c6-innen-listen-1220	8ad9a7a4a7	REMPLACÉE par c3/ps-hotfix-1220 (n°74)	n°74

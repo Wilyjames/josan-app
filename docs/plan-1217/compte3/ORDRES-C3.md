@@ -548,3 +548,11 @@ Jamais de paie, jamais Projekte, jamais de motif d'absence. Fichiers épinglés 
 - RENVOI : PS-C1 ba6a14d1f5, PS-C3 f80658bebd, PS-C6 A 8743b0a5bc ne contiennent pas la prod **9cd6658adf** → fusionner la prod en avant (merge, pas rebase), relancer lot_fini, nouvelle ligne PRÊT HOTFIX PROD. Règle : tout HOTFIX part de la prod du moment (lire PROD-SHA ligne 1).
 - P-PS-TEXTE : URGENT, hotfix (le chemin de code visible dans l'intérieur Ablauf est en prod). Puis innen_signale + quartiere_echt.
 - natif-garde-1219 inscrit train 6.
+
+## Ordre n°74 — COORD2, 20.12.2026 02:52Z — UNE branche d'intégration pour PS-C1…C6
+Les 6 PRÊT HOTFIX PROD PS-C partent de 437ee538df, pas de la prod **9cd6658adf** (2e renvoi). Essai COORD2 (merge-tree) : C1, C2, C6 passent sans conflit ; **C3, C4, C5 en conflit** sur `host/innenQuellenJe.js` (+ `host/schalter.js` pour C3) — ajouts parallèles.
+Une fenêtre (Sonnet), tout de suite :
+- branche `c3/ps-hotfix-1220` = **prod 9cd6658adf** + merge de C1 ba6a14d1f5, C2 0f9b98fa21, C3 f80658bebd, C4 5ba24c9e85, C5 9b08ae4e2b, C6 8ad9a7a4a7 (merge, pas rebase) ; conflits résolus en gardant les DEUX côtés ; ajouter P-PS-TEXTE et P-PROJEKTE-KETTEN s'ils sont prêts (base 9cd6658adf).
+- bancs des 6 lots + pupitre sous bank-wache, UTC et Berlin ; lot_fini CONTROLE-OK ; relecture Opus courte (conflits seulement) ; **une** ligne PRÊT HOTFIX PROD `c3/ps-hotfix-1220 @ <sha>`.
+- Les 6 branches PS-C sont inscrites « REMPLACÉE » dans destinations.tsv.
+- RÈGLE (rappel n°73) : tout HOTFIX part de la ligne 1 de PROD-SHA. Vérifier `git merge-base --is-ancestor $(head -1 PROD-SHA) <sha>` AVANT d'écrire PRÊT HOTFIX PROD.
