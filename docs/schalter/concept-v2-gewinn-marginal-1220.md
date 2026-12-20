@@ -60,7 +60,8 @@ calculer sur le réel — la combinaison se calcule sur les fonctions de personn
 
 ## Bancs
 - `src/modules/v2/ansicht/tafelZusatz/__tests__/tafel-gewinn-marginal-1220.test.jsx` : ① AUS = octet du composant complet
-  V2Tafel (4 cartes × 4 profils, empreintes de la base, UTC et Europe/Berlin ; AN sans droit « plan » = octet) ; ② AN sur
+  V2Tafel, référence calculée à l'exécution (clé absente) contre « aus », « AN », true, « an » sans droit « plan » (4 cartes ×
+  4 profils, UTC et Europe/Berlin), identité (useTafelZusatz rend null ; carte illisible : null), contre-épreuve AN ; ② AN sur
   le monde fictif `ziel/__tests__/_welt4wochen.js` : mesure seule, COMBINAISON (0 + 0 → +24 Std., dernière condition), et
   recherche injectée pour les pertes déplacées, le refus « Feste Stunden » et le lendemain ; ③ écran.
 - Existants : ceux de T2 et T3 (fiches concept-v2-distinkt-klick-1220.md, concept-v2-reserve-soll-1220.md).

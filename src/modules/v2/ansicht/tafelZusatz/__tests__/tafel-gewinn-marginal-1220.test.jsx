@@ -2,9 +2,10 @@
 //  K-CONCEPT-TAFEL T5 (compte 3, 20.12.2026) — concept 6.3 : l.212 (recalcul avant/après), l.402 (gain marginal : avec et
 //  sans, pertes déplacées, réserves consommées, lendemain), l.404-413 (gain combiné, dernière condition à lever) ;
 //  clé concept:v2_gewinn_marginal_1220 (AUS).
-//  ① AUS = octet : le composant COMPLET V2Tafel (4 cartes × 4 profils) garde les empreintes de la base 437ee538df (UTC et
-//    Europe/Berlin) avec la clé absente, « aus », « AN », true ; clé AN sans droit « plan » ou sur la copie : rien ;
-//    la clé ne se lit « an » que pour « an » ; hôtes : lignes complétées seulement.
+//  ① AUS = octet, référence calculée À L'EXÉCUTION (consigne C3 03:01Z, aucune empreinte figée, aucun git show) : pour
+//    4 cartes × 4 profils, le HTML du composant COMPLET V2Tafel avec la clé ABSENTE est la référence ; « aus », « AN », true,
+//    carte illisible pour cette clé, et « an » sans droit « plan » donnent le MÊME HTML ; identité : useTafelZusatz rend
+//    null (bild n'est pas recopié) ; la clé ne se lit « an » que pour « an ».
 //  ② AN, monde FICTIF des bancs (ziel/__tests__/_welt4wochen.js, générateur pur) : une mesure seule ; une COMBINAISON
 //    (chaque mesure seule 0 Std., ensemble +24 Std.) avec la dernière condition ; recherche injectée (fausse, déterministe)
 //    pour les pertes déplacées, le refus quand des heures FERMES sont perdues et l'effet sur le lendemain.
@@ -12,13 +13,13 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { akteurLeserSetzen } from "../../../../../lib/akteurKarte.js";
 import { V2Tafel, TafelAnsicht } from "../../tafel/V2Tafel.jsx";
+import { useTafelZusatz } from "../TafelZusatz.jsx";
 import { tafelBild } from "../../tafel/tafelWelt.js";
 import { V2_GEWINN_MARGINAL, gewinnMarginalAn, gewinnTafel, NICHT_GELADEN_GEWINN } from "../gewinnTafel.js";
 import { realZustand } from "../../../ziel/lesen/realZustand.js";
@@ -27,7 +28,6 @@ import { welt4Wochen } from "../../../ziel/__tests__/_welt4wochen.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
-const sha = (x) => createHash("sha256").update(x).digest("hex").slice(0, 16);
 afterEach(() => { schalterLeserSetzen(null); akteurLeserSetzen(null); });
 
 const KARTEN = {
@@ -36,21 +36,26 @@ const KARTEN = {
   tafelEcht: { "concept:v2_ecran_tafel_1219": "an", "concept:v2_chiffres_1219": "an", "concept:v2_echte_daten_1217": "an" },
   alle: { "concept:v2_ecran_tafel_1219": "an", "concept:v2_chiffres_1219": "an", "concept:v2_wahrheit06_1219": "an", "concept:v2_audit54_1219": "an", "fix:v2_tafel_quellen_frische_1219": "an", "fix:datum_anzeige_1219": "an" },
 };
-// empreintes de V2Tafel relevées sur la base (identiques à ce13bffb5b, banc T3), 4 profils, UTC = Europe/Berlin
-const BASIS = { leer: "70f5c506b33932fd", tafel: "70f5c506b33932fd", tafelEcht: "b3dfaf9c5245da75", alle: "0c31b07a902352f2" };
 const PROFILE = ["chefin", "disposition", "mitarbeiter", null];
 const zeige = (karte, d) => { schalterLeserSetzen(() => karte); akteurLeserSetzen(() => (d ? { drole: d } : null)); return r(h(V2Tafel)); };
 
-describe("① clé AUS = à l'octet", () => {
+describe("① clé AUS = à l'octet (référence calculée à l'exécution)", () => {
   for (const [k, karte] of Object.entries(KARTEN)) {
-    it(`V2Tafel complet, carte « ${k} » : empreinte de la base ; T5 absente, « aus », « AN », true ; AN sans droit « plan »`, () => {
-      for (const d of PROFILE) for (const w of [undefined, "aus", "AN", true, "an"]) {
-        const html = zeige(w === undefined ? karte : { ...karte, [V2_GEWINN_MARGINAL]: w }, d);
-        expect(sha(html)).toBe(BASIS[k]);
-        expect(html).not.toMatch(/data-v2t-gewinn/);
+    it(`V2Tafel complet, carte « ${k} » : clé absente = référence ; « aus », « AN », true, « an » sans droit « plan » = même HTML`, () => {
+      for (const d of PROFILE) {
+        const ref = zeige(karte, d);
+        expect(ref).not.toMatch(/data-v2t-gewinn/);
+        for (const w of ["aus", "AN", true, "an"]) expect(zeige({ ...karte, [V2_GEWINN_MARGINAL]: w }, d), `${k}/${d}/${w}`).toBe(ref);
       }
     });
   }
+  it("identité : clé AUS → useTafelZusatz rend null, le bild de l'hôte n'est pas recopié", () => {
+    let wert = "pas appelé";
+    const Sonde = () => { wert = useTafelZusatz({ quelle: { verdikte: [], kopie: false }, stand: null, an: true, leser: { darf: { plan: true } } }); return null; };
+    for (const karte of [{}, { [V2_GEWINN_MARGINAL]: "aus" }, { [V2_GEWINN_MARGINAL]: "AN" }]) { schalterLeserSetzen(() => karte); wert = "pas appelé"; r(h(Sonde)); expect(wert).toBe(null); }
+    schalterLeserSetzen(() => { throw new Error("Karte kaputt"); }); wert = "pas appelé"; r(h(Sonde)); expect(wert).toBe(null);
+    schalterLeserSetzen(() => ({ [V2_GEWINN_MARGINAL]: "an" })); r(h(Sonde)); expect(wert).toEqual({ gewinn: { gelesen: false, grund: NICHT_GELADEN_GEWINN } });   // contre-épreuve
+  });
   it("la clé ne se lit « an » que pour la chaîne exacte « an »", () => {
     expect(V2_GEWINN_MARGINAL).toBe("concept:v2_gewinn_marginal_1220");
     expect(gewinnMarginalAn()).toBe(false);
