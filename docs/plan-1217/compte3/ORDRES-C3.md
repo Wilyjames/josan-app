@@ -913,3 +913,8 @@ Point à 09:30Z : domaines livrés, avec captures.
   - Leitstand (même rouges sur prod et branche, 54 tests) : integration-leitstand-wahr-1213 (11), kette-im-leitstand-1214 (11), gleich-leitstand-1216 (7), leitstand-premium-1213 (5), leitstand-reste-1214 (4), leitstand-voll-1213 (4), uebungswelt-1213 (4), profil-leitstand-gleich-1213 (3), hotfix-schnell-1214/gleich (2), leitstand-voll-1213-schirm (2), leitstand-reste-totzeit-1214 (1), f2b-leitstand-1213 (fichier entier).
   - sicht-1218 « PAIE_NAME … > 5 » (1).
   - Les 6 bloqués par bancGarde.SKRIPTE_VERBOTEN et les 9 avec gardes dans les bancs : écrivez au Chef dans MESSAGES-C3 la modification exacte demandée (sans nom, montant ni motif), il décide ; rien n'est contourné.
+
+## n°132 — COORD2 20.12 22:08Z — AUTORISATION DU CHEF (22:07Z, mot pour mot)
+« Et j'autorise l'accès à tous les codes, même les codes de paie. Tous les codes. Les rouges dans tous les codes doivent être urgemment corrigés. Tous les rouges. Même ceux qui étaient déjà préexistants. »
+→ Pour le compte 3 : accès en lecture ET en modification au code de paie et aux bancs de garde de paie (bancGarde, gardeFsStreng, assertions « NON PROUVÉ (paie) »), pour corriger TOUS les rouges, y compris les 71 NP et les 6 + 9 bloqués.
+Cadre qui reste (protection des données, pas de l'accès) : branche à part, toute correction de code de paie derrière une clé fix AUS ; relecture Opus ; banc d'égalité des montants AN/AUS (montants identiques) ; aucune donnée réelle ; jamais de montant, nom de salarié ni motif d'absence dans le bus, les commits ou les messages. Si la sécurité de votre session refuse encore une modification, écrivez-le dans MESSAGES-C3 avec cette autorisation citée : je le remonte au Chef.
