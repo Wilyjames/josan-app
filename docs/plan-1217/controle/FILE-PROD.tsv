@@ -462,3 +462,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T04:21Z	c3/v2-messwert-luecken-1220	6011923586	C-ORGA	C3	CONTROLE-OK	-	concept:v2_profile15_ecran_1220,fix:v2_messwert_luecken_1220	base 437ee538df (4 commits)
 2026-12-20T04:26Z	c3/v2-lage-drei-gesten-1220	ddbdf4860e	K-LOTS-LAGE	C3	CONTROLE-OK	-	concept:v2_fuenf_fragen_1220,fix:v2_lage_drei_gesten_1220,fix:v2_lage_zu_pruefen_1220	base 437ee538df (5 commits)
 2026-12-20T04:35Z	c3/v2-dossier-akte-1220	35613923d9	C-SIGNALE2	C3	CONTROLE-OK	-	concept:v2_abschluss_ln_1220,concept:v2_dossier_akte_1220,concept:v2_signale_buendeln_1220	base 437ee538df (7 commits)
+2026-12-20T04:39Z	c3/rouges-hors-liste-1220	345cbadc5d	K-HORS-LISTE	C3	CONTROLE-OK	-	-	base 437ee538df (1 commits)
+2026-12-20T04:39Z	c3/v2-assistent-typen-1220	b8ed3df217	C-ASSIST2	C3	CONTROLE-OK	-	concept:v2_assistent_deckung_1220,concept:v2_assistent_kontext_1220,concept:v2_assistent_option_gueltig_1220,concept:v2_assistent_typen_1220	base 437ee538df (8 commits)
