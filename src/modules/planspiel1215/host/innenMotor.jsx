@@ -11,6 +11,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { INNEN_SCHALTER, INNEN_MODULE, innenWas, innenLesen, innenMotorAn, innenDomaeneAn } from "./innen.js";
+import { innenMeldungenAn, sitzungsWer } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : rien)
 import { InnenSchicht } from "./innenSchicht.jsx";
 import { ansichtenVon } from "../../../lib/roles.js";
 // MONTAGES 1218 (host/montagen.js) : la Zentrale E6, les Quartiere E5, le tampon QUELLEN — chacun sous sa clé (AUS : rien)
@@ -151,7 +152,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
       if (roh) for (const [k, v] of [["ablaufStufen", roh.ablaufStufen], ["autopilotStufen", roh.autopilot], ["auftraege", roh.auftraege], ["netzVerlauf", roh.netzVerlauf]]) if (v != null) quellen[k] = v;
       return gelesenUm(await innenLesen(r, { profil, heute, quellen, kw: app._innenKw || null, an }));
     }
-    return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an });
+    return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an, ...(innenMeldungenAn(an) ? { meldungenWer: sitzungsWer(profil) } : {}) });   // P-INNEN-MELDUNGEN 1220 (AUS : l'appel d'hier)
   };
   const standZusatz = (modell) => {
     try {

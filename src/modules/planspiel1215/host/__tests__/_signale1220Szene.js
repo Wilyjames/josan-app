@@ -63,12 +63,12 @@ export function quellenVon(karte) {
 }
 
 /** Lit et rend les 15 intérieurs : { [domaene]: { art, html, modell } }. */
-export async function allesRendern(quellen, karte) {
+export async function allesRendern(quellen, karte, extra = {}) {   // extra : options de plus pour innenLesen (L3 : meldungenWer)
   const an = (k) => karte[k] === "an";
   const out = {};
   for (const d of DOMAENEN) {
     const ziel = d === "baustelle" ? quellen.baustellen[0].id : d === "mitarbeiter" ? "m1" : null;
-    const r = await innenLesen({ domaene: d, ziel }, { profil: PROFIL, heute: HEUTE, quellen, an });
+    const r = await innenLesen({ domaene: d, ziel }, { profil: PROFIL, heute: HEUTE, quellen, an, ...extra });
     const A = await ansichtFuer(d);
     const m = r && r.modell;
     const html = A && m ? renderToStaticMarkup(React.createElement(A, { innen: m, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: d }], onZiel: () => {}, onZurueck: () => {}, nacht: true, thema: "dunkel", alle: [], onAlle: () => {}, auswahl: null, onAuswahl: () => {} })) : null;
