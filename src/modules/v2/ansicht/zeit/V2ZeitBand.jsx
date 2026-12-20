@@ -26,7 +26,7 @@ import { NICHT_GEMESSEN, NICHT_GELESEN } from "../../l0/messung.js";
 import { zeitGenauAn, bezugsLeiste, planStaende, vierDaten, prognoseGerecht } from "../../zeit/genau.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { zeitAudit13An, zeitSchnitt, fehlerJeHorizont } from "../../zeit/audit13.js";
-import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
+import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";   import { varianteDazu } from "../zeitluecken1220/dazu.js";   // varianteDazu : lot 5 n°105 (concept:v2_variante_neu_1220, AUS : null)
 import { kopieFakten, kopiePrognose, kopieSchnitt, kopieFehlerFaelle, ZEIT_KOPIE_JETZT } from "./kopie.js"; import { prognoseEchtDazu } from "../prognose134/dazu.js";   // V2-RACCORD I166b : §13.4 réel (concept:v2_prognose_echt_1219 AUS : null)
 import { wissenAmDazu, folgewocheDazu, gesamtFrischDazu, naechste24Dazu, planStaendeDazu, horizont90Dazu } from "../zeitluecken1220/dazu.js";   import { zeilenText } from "../texte1220.js";   // fix:v2_texte_1220 (AUS : la phrase d'hier)
 
@@ -185,5 +185,5 @@ export function v2ZeitDazu(el) {
   if (!v2ZeitAn()) return el;
   const echt = v2EchteDatenAn();
   const jetzt = echt ? Math.floor(Date.now() / MS_JE_MINUTE) : ZEIT_KOPIE_JETZT;
-  return <><ZeitAnsicht jetzt={jetzt} kopie={!echt} {...(v2ZeitSchnittAn() ? { schnitt: true } : {})} />{echt ? prognoseEchtDazu() : null}{echt ? wissenAmDazu() : null}{echt ? folgewocheDazu() : null}{echt ? gesamtFrischDazu() : null}{echt ? naechste24Dazu() : null}{echt ? planStaendeDazu() : null}{echt ? horizont90Dazu() : null}{el}</>;
+  return <><ZeitAnsicht jetzt={jetzt} kopie={!echt} {...(v2ZeitSchnittAn() ? { schnitt: true } : {})} />{echt ? prognoseEchtDazu() : null}{echt ? wissenAmDazu() : null}{echt ? folgewocheDazu() : null}{echt ? varianteDazu() : null}{echt ? gesamtFrischDazu() : null}{echt ? naechste24Dazu() : null}{echt ? planStaendeDazu() : null}{echt ? horizont90Dazu() : null}{el}</>;
 }

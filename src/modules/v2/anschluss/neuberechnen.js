@@ -18,6 +18,7 @@
 import { vorAnwendung } from "../ausfuehrung/vorpruefung.js";
 import { ueberlappt, tagVon } from "../kern/zeit.js"; import { fnv64 } from "../kern/verdikt.js";
 import { fingerabdruck, stabilesJson } from "./fingerabdruck.js";
+import { varianteNeuBerechnen } from "../zeit/zeitachse.js";   // lot 5 (concept:v2_variante_neu_1220) : le moteur 13.6, appelé par varianteNachReprise
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -221,4 +222,45 @@ export function freigabePruefen(dossier, alt, neu, { belegt = {}, neuerBetrag = 
   const p = vorAnwendung(dossier, { quellen, versionen, aenderungen: fuerT_A, belegt, neuerBetrag });
   const revisionen = aenderungen.filter((x) => x.zeile === "befund").map((x) => ({ objekt: x.objekt, text: ZEILEN_168.befund.entscheidung }));
   return { ...p, aenderungen, revisionen, invalidierung: invalidierung(alt, neu, aenderungen) };
+}
+
+// ------------------------------------------------------------
+//  Lot 5 (n°105, compte 3, concept 13.6 « après reprise : variante d'origine gardée + variante recalculée avec postes touchés »)
+//  — clé concept:v2_variante_neu_1220 (AUS : rien de ce qui suit n'est appelé ; l'écran Zeit monte la carte seulement AN,
+//  ansicht/zeitluecken1220/variante.js). PUR : les postes d'une semaine du Wochenplan, puis zeit/zeitachse.js#varianteNeuBerechnen.
+//  Un POSTE = un Kasten × un jour actif : { id: "bi-d", wer: [personnes, triées], uhr, storniert }. `wer` ne sert qu'à COMPARER :
+//  il ne sort jamais (la sortie ne donne que des comptes). Aucune paie (abgerechnet, funktion jamais lus), aucun texte libre.
+// ------------------------------------------------------------
+const STORNO = /storn|abgesagt|entf/i;
+/** Les postes de la semaine montrée (forme de l'app : blocks[].titles[7], days[7], pers[].perDay[7]). null : pas de semaine. */
+export function postenAusWoche(week) {
+  if (!week || typeof week !== "object" || !Array.isArray(week.blocks)) return null;
+  const out = [];
+  week.blocks.forEach((b, bi) => {
+    if (!b || typeof b !== "object") return;
+    for (let d = 0; d < 7; d++) {
+      if (!txt(liste(b.titles)[d])) continue;
+      const day = liste(b.days)[d] && typeof b.days[d] === "object" ? b.days[d] : {};
+      const wer = [...new Set(liste(b.pers).map((r) => (r && liste(r.perDay)[d]) || null).filter(Boolean)
+        .map((p) => txt(p.maId) || (txt(p.gemeldet) ? `n:${txt(p.gemeldet)}` : "")).filter(Boolean))].sort();
+      out.push({ id: `${bi}-${d}`, titel: txt(liste(b.titles)[d]), wer, uhr: txt(day.uhrzeit) || null, storniert: STORNO.test(txt(day.status)) });
+    }
+  });
+  return out;
+}
+
+/**
+ * @param alt { version, zeitpunkt, posten } — la variante vue d'abord (l'originale, gardée)
+ * @param neu { version, zeitpunkt, posten } — la lecture d'après la reprise
+ * @returns null | { neuBerechnet: false } (même version) | { neuBerechnet: true, original: { zeitpunkt, posten: n }, neu: { zeitpunkt, posten: n },
+ *          betroffen: n, geaendert: n, entfallen: n, hinzu: n }  — des COMPTES seulement.
+ */
+export function varianteNachReprise(alt, neu) {
+  if (!alt || !neu || !Array.isArray(alt.posten) || !Array.isArray(neu.posten)) return null;
+  const r = varianteNeuBerechnen({ id: "variante", basisVersion: alt.version, posten: alt.posten }, { version: neu.version }, () => ({ posten: neu.posten }));
+  if (!r.neu) return { neuBerechnet: false };
+  const altIds = new Set(alt.posten.map((p) => p.id)), neuIds = new Set(neu.posten.map((p) => p.id));
+  const entfallen = r.betroffen.filter((id) => !neuIds.has(id)).length, hinzu = r.betroffen.filter((id) => !altIds.has(id)).length;
+  return { neuBerechnet: true, original: { zeitpunkt: alt.zeitpunkt ?? null, posten: alt.posten.length }, neu: { zeitpunkt: neu.zeitpunkt ?? null, posten: neu.posten.length },
+    betroffen: r.betroffen.length, geaendert: r.betroffen.length - entfallen - hinzu, entfallen, hinzu };
 }

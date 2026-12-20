@@ -14,7 +14,7 @@ import { kennzahlenTafel } from "../../modell/tafel64.js"; export { distinkteStu
 import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
 import { FRISCHE_TEXT, frische } from "../../modell/messung.js";
 import { FELD_JE_QUELLE } from "../../anschluss/quellenZeit.js";   // C2 I148l : le champ du relais de chaque source
-import { gleicherUmfang } from "../../modell/audit54.js";
+import { gleicherUmfang } from "../../modell/audit54.js"; import { verlustKorrekturAn, verlustKorrekturZeilen } from "./verlust1220/verlustKorrektur1220.js";   // §6.4 « Perte établie » (concept:v2_verlust_korrektur_1220, AUS = rien)
 import { bedarfsDeckungLuecke } from "../../modell/wahrheit06.js"; export { gewinnMarginalVoll } from "../../modell/wahrheit06.js";   // K-CONCEPT-TAFEL T5 : pour tafelZusatz/gewinnTafel.js (seuls V2Tafel.jsx et tafelWelt.js importent ce module, banc audit06-1219)
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -112,8 +112,8 @@ export function tafelBild(quelle = {}, { luecke = false, umfang54 = false, quell
   // C2-RELECTURE-ECRANS : l'heure de LECTURE de la source (réel : appStandZeiten), pas l'horloge de l'écran — sinon une
   // valeur lue il y a 2 Std. reste « aktuell ». Copie : son instant fixe. Réel sans heure de lecture : « nicht gelesen ».
   const gelesenAm = Number.isFinite(quelle.gelesenAm) ? quelle.gelesenAm : quelle.kopie ? jetzt : null;
-  const eingabe = tafelEingabe(verdikte);
-  const t = kennzahlenTafel(eingabe, jetzt);
+  const eingabe = tafelEingabe(verdikte); const vk = verlustKorrekturAn() ? verlustKorrekturZeilen(quelle, eingabe) : null;   // 6.4 : clé AUS ou rien lu → null, la ligne d'avant
+  const t = kennzahlenTafel(eingabe, jetzt); if (vk) t.zeilen = t.zeilen.map((z) => (z.key === "verlust" ? vk(z) : z));
   if (luecke === true && eingabe.bedarf) {
     const l = bedarfsDeckungLuecke(eingabe.bedarf);
     const text = l.fehlendStunden == null ? "fehlende Deckung: nicht gemessen" : `fehlende Deckung: ${String(l.fehlendStunden).replace(".", ",")} Std.`;
