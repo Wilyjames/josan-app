@@ -13,14 +13,14 @@
 //     via une aide), C (fils vite), D (http qui sert dist), N (http neutre) ; un banc-serveur nouveau sans bouchon → NON PROUVÉ.
 //  D1 (K-REVUE-4 23:31Z) : lancements suivis — execPath importé (et ses alias), commandes en variables, emballages locaux et d'aides
 //     importées, path.join / gabarits, arguments en variable, « exec( » ; non suivable → classe P « serveur possible », EXCLUE.
-//  R19 : ④ ne lance « vitest list » que si NODE_OPTIONS porte un --import d'une wache ; sinon ROUGE « fils sans garde », sans fils
-//     (contre-épreuve : NODE_OPTIONS vidé → ROUGE, 0 fils lancé).
+//  R19 + R22 : ④ ne lance « vitest list » que si un fils TÉMOIN (même env) est refusé par la wache en lisant un fichier synthétique
+//     au nom de paie ; sinon ROUGE « fils sans garde », sans fils (contre-épreuve : NODE_OPTIONS vidé → le témoin lit → ROUGE, 0 fils).
 //  ⑥ D2 : la preuve d'exception est comptée sur le code sans commentaires ; 4 mutants du texte → ROUGES.
 // R17 : le fils de « vitest list » hérite de la wache par NODE_OPTIONS SEULEMENT si la wache s'y ajoute elle-même
 //     (scripts/paie-garde.wache.mjs l.34-35) ; une autre wache qui ne le fait pas ne couvre pas ce fils.
 // Ce banc ne lance aucun serveur ni aucun autre banc. Les noms de paie sont écartés par le nom avant lecture (script, pathspec n°47).
 import { describe, it, expect, afterAll } from "vitest";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -38,18 +38,28 @@ let K = null;
 const k = () => (K ??= klassieren(WURZEL));
 const CS = ["create", "Server"].join("");   // jamais « createServer( » ni « spawn( » écrits en clair dans ce banc (le générateur les lirait comme des appels)
 const SP = ["sp", "awn"].join("");
-const RD = ["roll", "down"].join("");
-const EX = ["ex", "ec"].join("");   // D1 (K-REVUE-4) : « exec( » non plus écrit en clair   // idem pour le pré-grep natif : ce nom n'est écrit que dans un fichier jetable, jamais importé ici
+const RD = ["roll", "down"].join("");   // idem pour le pré-grep natif : ce nom n'est écrit que dans un fichier jetable, jamais importé ici
+const EX = ["ex", "ec"].join("");   // D1 (K-REVUE-4) : « exec( » non plus écrit en clair
 
 const BANK = "**/*[lL][oO][hH][nN]*/**,**/*[lL][oO][hH][nN]*";
 const ohneVitestEnv = (env0 = process.env) => Object.fromEntries(Object.entries(env0).filter(([x]) => !/^(VITEST|__VITEST|TEST$|NODE_ENV$)/.test(x)));
 /** Les fichiers que vitest sélectionne par défaut (`vitest list --filesOnly`, rien n'est lancé ; le fils hérite de la wache par NODE_OPTIONS
  *  — R17 : vrai seulement pour une wache qui s'ajoute elle-même à NODE_OPTIONS, comme paie-garde.wache.mjs). */
-/** R19 (K-REVUE-4) : le fils n'est lancé que si NODE_OPTIONS porte un --import d'une wache ; sinon ROUGE « fils sans garde », sans fils. */
-const WACHE_IMPORT = /(?:^|\s)--import(?:=|\s+)\S*wache\S*\.m?js(?:\s|$)/;
-const filsGarde = (env) => WACHE_IMPORT.test(String(env.NODE_OPTIONS || ""));
-function auswahl(env0 = process.env, lancer = execFileSync) {
-  if (!filsGarde(env0)) throw new Error("fils sans garde : NODE_OPTIONS ne porte aucun --import d'une wache — le fils n'est PAS lancé");
+/** R19 + R22 (K-REVUE-4) : le vrai fils n'est lancé que si un fils TÉMOIN, avec le MÊME env, est refusé par la wache quand il lit un
+ *  fichier SYNTHÉTIQUE au nom de paie (<tmp>/x/b…C.js, contenu banal, écrit sous un nom neutre puis renommé ; jamais lu par ce banc).
+ *  Preuve par le refus (PaieGelesen dans la sortie du témoin), sans dépendre du nom de la wache. Pas de refus → ROUGE « fils sans garde ». */
+function zeugeGarde(env0, starter = spawnSync) {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "serveur-ausschluss-1219-")); DIRS.push(d);
+  fs.mkdirSync(path.join(d, "x"));
+  const neutre = path.join(d, "x", "neutre.js"); fs.writeFileSync(neutre, "export default 1;\n");
+  const opfer = path.join(d, "x", "b" + ["Lo", "hn"].join("") + "C.js"); fs.renameSync(neutre, opfer);
+  const code = `try { require("node:fs").readFileSync(${JSON.stringify(opfer)}); process.stdout.write("GELESEN"); } catch (e) { process.stdout.write("REFUS:" + (e && e.constructor ? e.constructor.name : "") + ":" + (e && e.code)); }`;
+  const r = starter(process.execPath, ["-e", code], { cwd: WURZEL, encoding: "utf8", env: ohneVitestEnv(env0), timeout: 60000 });
+  return { garde: /^REFUS:PaieGelesen:PAIE$/.test(String(r.stdout || "")), sortie: String(r.stdout || "").slice(0, 80) };
+}
+function auswahl(env0 = process.env, lancer = execFileSync, starter = spawnSync) {
+  const z = zeugeGarde(env0, starter);
+  if (!z.garde) throw new Error(`fils sans garde : le témoin n'est pas refusé par la wache (${z.sortie}) — le fils n'est PAS lancé`);
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "serveur-ausschluss-1219-")); DIRS.push(d);
   const j = path.join(d, "liste.json");
   try { lancer(process.execPath, ["node_modules/.bin/vitest", "list", "--filesOnly", `--json=${j}`], { cwd: WURZEL, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 28, env: { ...ohneVitestEnv(env0), BANK_AUSSCHLUSS: BANK } }); }
@@ -62,11 +72,14 @@ describe(`NON PROUVÉ (serveur sans bouchon, n°52) : ${JSON.parse(JSON_ROH).anz
     const cfg = fs.readFileSync(path.join(WURZEL, "vite.config.js"), "utf8");
     expect(cfg).toContain("...JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,");
     // R19 : contre-épreuve d'abord — NODE_OPTIONS vidé → ROUGE « fils sans garde », et AUCUN fils lancé (lanceur compté)
+    // R22 : contre-épreuve — NODE_OPTIONS vidé : le témoin LIT le fichier synthétique sans refus → ROUGE ; aucun vrai fils (compté)
     let gestartet = 0; const zaehler = () => { gestartet++; };
+    const ohne = zeugeGarde({ ...process.env, NODE_OPTIONS: "" });
+    expect(ohne.garde).toBe(false); expect(ohne.sortie).toBe("GELESEN");
     expect(() => auswahl({ ...process.env, NODE_OPTIONS: "" }, zaehler)).toThrow(/fils sans garde/);
-    expect(() => auswahl({ ...process.env, NODE_OPTIONS: "--import ./autre.mjs" }, zaehler)).toThrow(/fils sans garde/);
     expect(gestartet).toBe(0);
-    expect(filsGarde(process.env), "ce banc lui-même : NODE_OPTIONS sans wache → fils sans garde").toBe(true);
+    // R23 : attendu — le témoin lancé avec l'env de CE banc est refusé par la wache (PaieGelesen)
+    expect(zeugeGarde(process.env).garde, "attendu : le témoin, avec l'env de ce banc, est refusé par la wache (PaieGelesen)").toBe(true);
     const a = auswahl(); const pfade = JSON.parse(JSON_ROH).pfade;
     expect(pfade.length).toBeGreaterThan(0);
     expect(pfade.filter((f) => a.has(f))).toEqual([]);
