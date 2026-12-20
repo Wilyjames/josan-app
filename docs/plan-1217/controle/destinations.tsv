@@ -350,3 +350,4 @@ m3/w10-606-d323-1123	4d78224853	REMPLACÉ PAR fahrgemeinschaft:geklaert_id_1123 
 m3/w10-606-d305-1123	25d56b1612	REMPLACÉ PAR unterkunft:leere_eingabe_1123 f8ebcd975a (en prod : unterkunft/repository.js:54,343,666) — K-OUBLIS-C2 n°138
 m3/w12-606-d304-1123	8eb7dda3b7	REMPLACÉ PAR unterkunft:tag_haus_fehlt_1123 c8952bdcae (en prod : unterkunft/repository.js:54,601) — K-OUBLIS-C2 n°138
 c3/gf-cockpit-schnell-1220	be9d18247f	prod (hotfix accueil v3 ; mesure COORD2 sur staging)	n°130
+m2/fix-verw-2-1111	bfbfabd15b	REMPLACÉ PAR A2-gestes-03, sans clé (en prod : bestaetigung/monatSperre.js:8, appelé dans repository.js:815,839 ; banc de couverture av-12 « abandon déclaré, option A ») — K-OUBLIS-C1 n°138
