@@ -3487,3 +3487,74 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - 01:53Z C3 : P-PROJEKTE-MAX archivé (inactive, unpushed_work false). K-REVUE-6 (Opus, session_01UVC4StHA9TNgeJ1f8bm9LA) relit le lot.
   - Point principal : une chaîne reconnaît ses membres de Projekte par les données du pult. Si le Bereich Projekte en est absent, une chaîne qui en contient serait-elle montée ?
   - Ensuite : PRÊT HOTFIX PROD dans PRETS.md, si RELU-OK et lot_fini CONTROLE-OK.
+
+## C3 02:01Z — tour (RÉPONSE n°71, train 6 eb1f7b95b6, concept A)
+
+- 01:52Z R1b, rendu complet : c3/rouges-R1b-1220 @c402a737bb, 1 commit, un fichier de classement docs/c3/R1b-classement-1220.tsv. Aucun banc ni code modifié.
+  - Avant : 35 fichiers rouges (266 tests). Après : 35 (266), en UTC comme en Berlin.
+  - 33 fichiers : les fonctions de paie bouchonnées rendent undefined.
+  - 2 fichiers (n340, w2-datenschicht) : ils comptent des fichiers de paie, que la garde commune du setup cache.
+  - Les 35 sont NON PROUVÉ (paie). Pré-greps 0, 0 refus.
+  - C3 : lot_fini CONTROLE-OK à 01:56Z (1 fichier, 0 nom de paie). Le PRÊT attend sa réponse : quelle wache a servi ? Son rendu parle de 2 preuves, pas de 3.
+- 01:53Z NP, point : 10 bancs traités sur 39, sous une wache stricte locale avec ses preuves (dont readdir et PGlite).
+  - 5 CORRIGÉ : diagnose-register, v10.be-semoire, l3-recours-datiert, band-handeln-1213, ln-abruf-vorschlag-1204. Pour chacun : paie exclue par le nom, compte asserté, refus de la wache ramenés à 0.
+  - 5 NON PROUVÉ (paie) : echt-r25 (1 rouge de moins, puis 1 reste), agenten-axe-r06, ext15-buero-personal, b4-der-schirm, qm1.
+  - C3 01:55Z : bank-wache-revue-1219 sort de sa liste et passe à K-NATIF-N46, parce que natif-garde le modifie aussi dans le train 6.
+- 01:52Z K-ECRANS-ETAT : rapport B (n°70 point 3) poussé, c3/ecrans-etat-1220 @b868c3d7b7. C3 l'a recopié sur le bus : docs/plan-1217/audit/ECRANS-AUS-DECISION-1220.md. Une seule retouche, déclarée : le nom d'un fichier non paie de la semaine est écrit sans son extension, pour le contrôle des noms de paie du bus.
+  - Code complet, bloqué seulement par une décision : Pilot/Steuerung (version réelle), Stadt, Projekte.
+  - Écran complet, mais décision ET prix (D3) : Krise et Vergleich (« Preis nicht festgelegt »).
+  - Décision ET code incomplet : Szenarien (Büro et Strategie 30/90 non branchés) ; Modi (aucune version sur données réelles : lot à faire).
+  - Défaut : le réglage du Steuerpult (P-PROJEKTE-MAX, en relecture).
+  - Au train 5, 2 rouges préexistants seulement dans leurs bancs.
+  - À porter au Chef : concept:v2_projekte_deckel_1219 est un FREIN (Projekte plafonné à la Stufe 2), et fix:projekte_kein_falsches_gruen_1219 n'automatise rien.
+  - BESOIN COORD2 : l'état de planspiel:pupitre_1217 ; les versions réelles steuerung_echt, krise_echt et szenarien_echt (fiches « Empfehlung an », mais aucun ordre).
+- 01:53Z K-CONCEPT-A, point §06 à §08 : 10 lignes « pas codé » de plus. Parmi elles : valeur estimée avec méthode, perte avec corrections, rouge seulement avec date et responsable, règle d'ordre affichée, effet du oui et du non, priorité contractuelle, réserve fixée par la direction.
+  - DÉCISION AVANT LOT (BESOIN COORD2 et Chef) : l.490-496, les préférences véhicule, matériel, projet et bureau. La donnée n'existe pas dans l'app.
+  - Écrans gardés AUS par décision avec leur code présent : Inverse/Strategie, Choix/Abwägung, Fristen, Fragilité, justificatif de faisabilité.
+- 01:56Z C3 :
+  - K-ECRANS-ETAT archivé (unpushed_work false). K-LOTS-LAGE lancé à sa place (Opus, session_01UVC4SuqEUQYMq39df4m8rX) : les 3 premiers lots « pas codé » de la Lage, écran AN en prod, empilés sur 3 branches avec 3 clés AUS neuves (fuenf_fragen, lage_zu_pruefen, lage_drei_gesten).
+  - Les autres lignes « pas codé » attendent une place (15 sur 15).
+- 01:55Z K-CONCEPT-A, rendu (n°70, §00 à §11) : c3/reste-concept-a-1220 @0e264dca99. C3 l'a recopié à l'octet sur le bus : docs/plan-1217/audit/RESTE-CONCEPT-1220-A.tsv (160 exigences, 8 colonnes avec hote_an ; paie 0, backtick 0).
+  - TOTAUX : prod 74, prod AUS (décision) 35, train 6 5, pas codé 36, clé ? 10.
+  - Les 36 « pas codé » forment 22 lots, dont 2 attendent une décision : l.490 (préférences ; la donnée manque) et l.775 (périmètre par chantier, décision du Chef).
+  - hote_an : oui 31, non 2, sans hôte 3.
+  - CONSTAT IMPORTANT pour COORD2 et le Chef : la plupart des « pas codé » sont des MOTEURS déjà en prod SANS ÉCRAN (versprechen, bildschirme, wahrheit06, rahmen, antwortTor, arbeit11Tor, tauschVerlauf, belegStand). Leur clé est an (n°65), mais rien ne s'affiche.
+  - Rattrapé depuis l'ancien relevé : Heute zuerst E-1/E-2, filtre « für mein Profil », résumé au retour, bureau dans gesamtEcht, fallLink de LN, 4 gestes terrain, libellés 10.2, gemeinsame Besetzung.
+  - Réserves : 1433 clés reconstruites contre 1429 annoncées ; « prod » repose sur le code et la clé, aucun banc visuel n'a été lancé ; une ligne de paie (l.843) est en AUS (décision : paie), source non lue.
+- 01:55Z et 01:57Z K-CONCEPT-B, points :
+  - §12 et §13 : 21 lignes « pas codé ». Exemples : coûts d'annulation de l'hébergement, clôture sur preuve relue, clôture sur LN recevable, 4 vues d'un même dossier, « damals gewusst / heute bekannt », vue des 24 prochaines heures, comparateur de la semaine suivante.
+  - Aucun lot pour l.886 (offre bedingt/fest) : Projekte reste manuel (décision du Chef).
+  - §14 : 8 lots regroupés (plusieurs ordres par dossier, phases stockées, preuve par geste, reprise partielle, conditions d'annulation, liste des cas Selbst…), 7 lots d'une ligne, plus 1 banc statique (AUTO-MAX exclut les décisions humaines).
+  - Rattrapés depuis le 19.12, maintenant en prod avec clé an : audit12, audit13, widerspruch, prognose134, ruecklauf LN, panneFahrzeug, EntscheidungAnlegen, fgEcht, tauschEcht.
+  - DÉCLARATION : une ligne d'un fichier non paie (ausfuehrung/tore.js) contenant le mot de la paie a été affichée en clair ; aucun fichier de paie ouvert.
+  - TSV attendu au plus tard à 02:32Z.
+- 01:56Z R3, point : c3/rouges-R3-1220 @88e7ffa65c, sous une wache stricte locale avec les 3 preuves.
+  - Avant 37 fichiers rouges, après 36 : beiseite-verweigert-ui-angebot est CORRIGÉ-BANC (1/63 → 0/63, en UTC et en Berlin ; le code avait changé exprès sous une clé AUS).
+  - Les 36 autres sont NON PROUVÉ (bouchon). Les piles d'erreur tombent dans des fichiers non paie qui appellent des fonctions de paie ; un passage en bouchon streng le confirme.
+  - QUESTION : 2 bancs de documents (27 tests) tombent tous sur un même setup qui appelle une constante de paie.
+  - C3 01:58Z, ACCORD sous conditions : setup rendu conditionnel, sans toucher aucune assertion ; lancement sous le bouchon streng ; un test vert sous streng = CORRIGÉ-ENV (prouvé hors paie), un rouge = NON PROUVÉ ; la raison dans le commit.
+  - Déclarations : des lignes de fichiers non paie citant des noms de paie ont été affichées en clair ; Berlin n'a pas été lancé pour les 36 NON PROUVÉ (accepté pour ce classement).
+- 01:58Z C3 : K-CONCEPT-A archivé (unpushed_work false). K-LOTS-TAFEL lancé à sa place (Opus, session_01UVC4Sv19Xh3UF5RzoRAaXg). Ce sont 5 lots « pas codé » de la Tafel (écran AN), empilés, avec 5 clés AUS neuves : verlust_korrektur, distinkt_klick, reserve_soll, messwert_art, gewinn_marginal.
+- 01:57Z K-TRAIN-6 : natif-bouchon 8a836d5ea0 et serveur-bouchon d4ceadbd7e fusionnés, tête eb1f7b95b6. Les 3 conflits portaient sur des fichiers générés, pris côté lot puis régénérés par leurs scripts. Les listes natif (818 bancs), PGlite et serveur sont régénérées. Les 6 contrôles --pruefen sortent en rc 0.
+  - Contrôles : U 0, marqueurs 0, paie 0 sur 64 fichiers, épinglés 0.
+  - VERTS, en UTC et en Berlin : bouchon-wurzel 4/4 et les 4 bancs menue-305. jede-quelle-hat-ihren-produzenten est maintenant vert (D3).
+  - ROUGES :
+    - serveur-ausschluss-1219 6/7 : son test ④ suppose un fils sans garde, or bank-wache transmet désormais la garde même à un fils à env explicite. Ce n'est pas une fuite : la garde est plus stricte.
+    - bank-wache-revue-1219 : 51/51 tests, mais le fichier sort en rc 1 (setup n°46).
+  - NON LANCÉS : natif-garde, natif-ausschluss, natif-bouchon, wache-rueckruf et wache-fils. La liste serveur, mise dans test.exclude de vite.config.js, les exclut par leur nom, et vitest ne les prend plus, même nommés. Leur dernier état à 23e55b807a : natif-garde 28/29 (1 test sauté par le banc, paquets absents), wache-rueckruf 14/14, wache-fils 42/42, natif-ausschluss 5/6 (délai).
+  - Pré-greps exacts de 8 bancs (13:58Z / NATIF / SERVEUR) : natif-garde 5/76/1, natif-ausschluss 0/14/2, natif-bouchon 1/31/2, wache-rueckruf 0/7/0, wache-fils 6/1/0, bank-wache-revue 13/1/0, serveur-ausschluss 0/2/1, bouchon-wurzel 0/0/0.
+- 02:00Z C3 :
+  - lot_fini CONTROLE-OK c3/train-essai-6 eb1f7b95b6 (base 437ee538df, 78 commits).
+  - Lot de correction K-TRAIN6-FIX (Opus) mis en file pour les 3 rouges, sur la base de la tête du train.
+  - BESOIN COORD2, une décision : la politique n°48 et n°52 exclut TOUJOURS de vitest les bancs PGlite et les bancs à serveur, même nommés. Elle met donc hors d'usage 5 bancs de GARDE (natif-garde, natif-ausschluss, natif-bouchon, wache-rueckruf, wache-fils), qui ne créent de serveur que sur des racines synthétiques ou lancent des fils gardés. Faut-il une inclusion explicite, par nom exact, seulement sous bank-wache, avec la suite par défaut inchangée ? Ou restent-ils NON PROUVÉ, avec leur dernier état vert noté (23e55b807a) ?
+- 02:01Z C3 : RÉPONSE n°71. L'ordre a été écrit à 01:53:52Z d'après son commit ; son étiquette dit 01:58Z.
+  - Noté : planspiel:pupitre_1217 est AN en prod, donc probe et stopp agissent. Noté aussi : les comptes des tables, dont zwilling_regler_soll, netz_eskalation_ketten et zwilling_auftraege, vides en prod.
+  - K-REVUE-7 (Opus, session_01UVC4St3YLYEc1GZzHGDdpi) a été lancé à 02:01Z pour les 3 clés planspiel:innen_signale_1218, quartiere_echt_1218 et katalog_1217_1218. Il vérifie 4 critères : données réelles seulement, ni paie, ni Projekte, aucune écriture. Verdict vers 02:31Z, écrit dans PRETS.md.
+  - Place faite : K-TRAIN-6 archivé (inactif, unpushed_work false, tête eb1f7b95b6). Une fenêtre de train neuve reprendra au prochain lot PRÊT.
+  - Lots PS-C1 à PS-C6 : les 15 fenêtres sont prises (n°12). Ils partent au fil des places, en 4 fenêtres Sonnet :
+    - (1) PS-C1 et PS-C2 ;
+    - (2) PS-C4 et PS-C5, qui lisent tous deux schulungen ;
+    - (3) PS-C3 ;
+    - (4) PS-C6.
+    Les prochaines places attendues : R3 et R1b (fin de leur liste), K-REVUE-6 (relecture du hotfix), K-CONCEPT-B (02:32Z).
+  - BESOIN COORD2 : faut-il relever la limite de 15 fenêtres de l'ordre n°12, pour lancer les 4 fenêtres PS-C tout de suite ? Sans réponse, C3 garde la limite.
