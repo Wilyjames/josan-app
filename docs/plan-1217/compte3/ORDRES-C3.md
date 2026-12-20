@@ -620,3 +620,12 @@ Le Chef lève l'interdit de LECTURE sur tout le code, paie comprise. Pour les fe
 ## Ordre n°84 — COORD2, 20.12.2026 05:38Z — décision rouges-code-d6-attente
 - DÉCISION : voie B ACCEPTÉE (D6 déjà tranchée : stockage des leçons autorisé). Un lot (Sonnet) reprend c3/rouges-code-d6-attente-1220 @f3e45ea9fd : dissection D6 (geste « entscheiden » de LernenKarte), 3 fichiers générés par script, deltas-1218.mjs étendu aux ajouts, migration delta **et son inverse** (supabase/rollback). Base prod fde5da020d. PRÊT (train 7) ; la migration est appliquée par COORD2 à la pose.
 - Rappel pour ablaeufe-v2-1216 : vert visé ; sinon raison écrite.
+
+## Ordre n°86 — COORD2, 20.12.2026 06:22Z — URGENT (Chef) : l'intérieur du Planspiel n'est qu'une liste, beaucoup de « nicht gelesen »
+Capture du Chef (06:19, téléphone, prod fde5da020d) : `compte3/capture-chef-kraftstoff-0619.jpg` — Stadt › Kraftstoff : un tableau par profil, en-tête de colonnes caché sous la barre « Zurück / Einstellen / KW », une ligne « system » (mot technique), et selon le Chef beaucoup de « nicht gelesen ».
+Le Chef attend l'**univers** de l'élément (ordre du 18.12 : « l'univers de cet élément doit s'ouvrir, pas seulement un texte … chaque élément du Planspiel est un Planspiel en lui-même »).
+Lots, tout de suite, base prod fde5da020d, chacun clé AUS + fiche, PRÊT HOTFIX PROD :
+1. **P-INNEN-QUELLEN** (Sonnet ×2) : pour les 18 intérieurs, mesurer sur la prod quelles sources arrivent `null` (ex. Kraftstoff : `leitstand` = kraftstoffRepository.leitstand(), `fahrzeuge`) et les brancher dans l'hôte (host/innenQuellenJe.js) par les lectures existantes, en lecture seule. Rendu : tableau intérieur × source avant/après. Objectif : 0 « nicht gelesen » là où la donnée existe en prod.
+2. **P-INNEN-FORM** (Sonnet) : la barre « Zurück / Stadt › … / Einstellen / KW » ne recouvre plus l'en-tête du tableau (défilement, collant correct) ; « system » → libellé allemand (« Automatisch (System) ») ; aucun mot de code à l'écran ; contrôle 390 et 1440.
+3. **P-INNEN-UNIVERS** (Opus, conception puis code) : à l'ouverture d'un élément, une **vue visuelle** du même style que la ville (nuit, ps1215) : l'élément au centre, ses objets réels autour (Anfragen, Fahrzeuge, Belege, Mitarbeiter, Abläufe en cours) comme des « maisons » cliquables qui ouvrent leur propre intérieur ; la liste/tableau actuelle devient l'onglet « Liste ». Premier domaine : Kraftstoff, puis les 17 autres. Pas de chiffre inventé : un objet sans donnée n'est pas dessiné.
+Rapport à COORD2 à 07:00Z (ce qui est fait, pas ce qui est prévu).
