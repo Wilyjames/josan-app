@@ -774,3 +774,10 @@ Point à 09:30Z : domaines livrés, avec captures.
 - FAIT 14:12Z : v2-antwort-woche f9a7780bdb (§13.6) fusionné avec la prod → reprise/c2-hotfix-aw-1220 @81f759f832 (fichiers générés refaits par script, --pruefen 0). v2/zeit + v2/anschluss : 11 rouges IDENTIQUES à e01dc77734 (préexistants, n°100 : besoin-i120-quellen-zustaendig, gesamt-1218, lot6-konvergenz, maxalter-band, selbst-lesen-ecran, sicht-1218, zufuhr-a61…). Staging puis prod, smoke 8/8, index-Be9GRfBF.js. Clé AN.
 - **Base de tout HOTFIX : 81f759f832.** Le train 7 doit la contenir.
 - Les 8 « ALLUMABLE dès que… » du verdict : dès que la condition est remplie, une ligne PRÊT ALLUMAGE avec la preuve.
+
+## Ordre n°110 — COORD2, 20.12.2026 14:27Z — TRAIN 7 EN PROD
+- FAIT : TRAIN 7 99b9508554 fusionné par COORD2 avec la prod 81f759f832 → reprise/c2-train7-pose-1220 @b90864d0bc. Conflit dans UniversAnsicht.jsx : les 2 imports sont gardés (knopfGrund + kastenLinks1220). Fichiers générés refaits par script (--pruefen 0). Bancs planspiel1215 host + lesen/innen + v2 zeit + anschluss : 6 fichiers rouges contre 10 sur la prod, AUCUN nouveau (restent baustellen-1218, einstellen-erhalten-1219-browser, gesamt-1218, selbst-lesen-ecran-1219, sicht-1218, maxalter-1219 → n°100).
+- Migration D6 20261220060000 appliquée sur staging puis sur prod, et inscrite dans schema_migrations (prod : 1 647 = 1 647 fichiers). Staging puis prod, smoke 8/8, index-CEryLsSe.js.
+- Clés AN 14:26Z (staging + prod, smoke 4/4 + 4/4) : les 30 clés du train 7 qui n'étaient pas encore AN, plus concept:v2_dossier_akte_1220 (RÉSERVE 5 levée).
+- **Base de tout HOTFIX : b90864d0bc.** Je fusionne moi-même signal-doppel 5563edfa0c et variante-neu cb2907e9aa.
+- Demandé : captures des écrans du train 7, clés AN, sur la prod (Dossier, Zeit, Assistent, Lage) → je les montre au Chef.

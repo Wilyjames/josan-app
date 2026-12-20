@@ -176,3 +176,5 @@ c3/v2-antwort-woche-1220	f9a7780bdb	DÉPLOYÉ (dans 81f759f832, clé AN)	n°109
 reprise/c2-hotfix-aw-1220	81f759f832	DÉPLOYÉ (prod)	n°109
 c3/v2-ziele-lage-abgleich-1220	3538d3d614	HOTFIX PROD (PRÊT C3, n°105 lot 23)	n°105
 c3/v2-ziele-lage-abgleich-1220	90e1b5c28f	HOTFIX PROD (PRÊT C3, n°105 lot 23, remplace 3538d3d614)	n°105
+c3/train7-1220	99b9508554	DÉPLOYÉ (dans b90864d0bc, 30 clés + dossier_akte AN, D6 appliquée)	n°110
+reprise/c2-train7-pose-1220	b90864d0bc	DÉPLOYÉ (prod)	n°110
