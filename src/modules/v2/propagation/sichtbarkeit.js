@@ -103,3 +103,31 @@ export function zuordnungFuer(vorschlaege = [], profil) {
   return (Array.isArray(vorschlaege) ? vorschlaege : []).filter((v) => v && v.stand === "zu_bestaetigen" && txt(v.a) && txt(v.b))
     .map((v) => ({ schluessel: fnv64([txt(v.a), txt(v.b)].sort().join("|")), grund: "Nur ähnlicher Text — Zuordnung bitte bestätigen" }));
 }
+
+// ------------------------------------------------------------
+//  LOT concept:v2_sicht_audit_1220 (n°105, lot 17, compte 3, 20.12.2026) — §16.5 : « vérifier l'habilitation au chargement, à la
+//  relecture du dossier et à l'exécution » ; le journal des lectures. AJOUT seulement : rien de ce qui précède ne change.
+//  La ligne envoyée au serveur passe par auditEintrag, puis perd `wer` : le serveur pose LUI-MÊME l'identifiant de profil
+//  (auth.uid()) ; le client n'envoie ni profil, ni nom, ni contenu — seulement l'empreinte de ce qui a été lu, le geste, le canal.
+// ------------------------------------------------------------
+export const SICHT_KANAELE = Object.freeze(["ansicht", "export", "assistent"]);
+export const SICHT_GESTEN = Object.freeze(["dossier_gelesen", "verdikt_gelesen", "export", "assistent"]);
+
+/** La ligne du journal à envoyer : { was (empreinte), geste, kanal, wann } ; null si incomplète, geste ou canal inconnu. */
+export function sichtAuditZeile({ profil, verdiktId, geste, kanal = "ansicht", jetzt } = {}) {
+  if (!SICHT_KANAELE.includes(kanal) || !SICHT_GESTEN.includes(txt(geste))) return null;
+  const a = auditEintrag({ profil, verdiktId, geste, jetzt });
+  return a ? Object.freeze({ was: a.was, geste: a.geste, kanal, wann: a.wann }) : null;
+}
+
+/** fuerKanal, et UNE ligne de journal si la clé est AN et que le lecteur voit le verdict. AUS : fuerKanal, rien d'autre. */
+export function fuerKanalMitAudit(v, leser, kontext, kanal = "ansicht", { an = () => false, melden = null, jetzt } = {}) {
+  const out = fuerKanal(v, leser, kontext, kanal);
+  let ja = false;
+  try { ja = an() === true; } catch { ja = false; }
+  if (ja && out && typeof melden === "function") {
+    const z = sichtAuditZeile({ profil: leser && leser.profil, verdiktId: v && v.id, geste: kanal === "ansicht" ? "verdikt_gelesen" : kanal, kanal, jetzt });
+    if (z) { try { melden(z); } catch { /* le journal ne bloque jamais la lecture */ } }
+  }
+  return out;
+}

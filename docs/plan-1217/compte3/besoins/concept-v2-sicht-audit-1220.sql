@@ -1,0 +1,74 @@
+-- ============================================================
+--  BESOIN COORD2 · concept:v2_sicht_audit_1220 (n°105, lot 17, compte 3, 20.12.2026) — concept §16.5 : le journal des lectures.
+--  ÉCRIT SEULEMENT : jamais posé par le lot (aucun fichier dans supabase/). Inverse : concept-v2-sicht-audit-1220_inverse.sql.
+--  Banc PGlite : src/modules/v2/propagation/__tests__/sicht-audit-1220-pglite.test.js.
+--  ① table public.v2_sicht_audit : profil_id (= auth.uid(), posé par le SERVEUR, jamais reçu du client), was (empreinte fnv64 de
+--    ce qui a été lu, 16 caractères hexadécimaux), geste, kanal, am. AUCUNE colonne de nom, de rôle, de contenu, de motif, de montant.
+--    RLS active, aucun droit de table pour le client (lecture et écriture par RPC seulement).
+--  ② v2_sicht_audit_schreiben(p_eintraege jsonb) : compte connecté et actif ; clé concept:v2_sicht_audit_1220 « an » dans
+--    app_config.read_from (sinon 55000 : clé remise à « aus » = plus rien n'est écrit) ; au plus 50 lignes par appel ; une ligne
+--    mal formée → 22023, rien n'est écrit.
+--  ③ v2_sicht_audit_lesen(p_tage int) : droit sonder.vollzugriff (Geschäftsführung, Administrator) ; 1 à 90 jours ; rend des
+--    lignes { profil_id, was, geste, kanal, am } — l'identifiant de profil seulement, jamais un nom.
+--  Aucun DELETE, aucun DROP, aucune paie.
+-- ============================================================
+
+create table if not exists public.v2_sicht_audit (
+  id        bigint generated always as identity primary key,
+  profil_id uuid not null,
+  was       text not null check (was ~ '^[0-9a-f]{16}$'),
+  geste     text not null check (geste in ('dossier_gelesen', 'verdikt_gelesen', 'export', 'assistent')),
+  kanal     text not null check (kanal in ('ansicht', 'export', 'assistent')),
+  am        timestamptz not null default now()
+);
+comment on table public.v2_sicht_audit is '§16.5 (1220) : journal des lectures. Identifiant de profil seulement (jamais un nom). Nur über RPC.';
+create index if not exists v2_sicht_audit_am_idx on public.v2_sicht_audit (am);
+alter table public.v2_sicht_audit enable row level security;
+revoke all on table public.v2_sicht_audit from public, anon, authenticated;
+
+create or replace function public.v2_sicht_audit_schreiben(p_eintraege jsonb)
+returns integer language plpgsql volatile security definer set search_path = '' as $$
+declare
+  ich uuid := auth.uid();
+  n int;
+begin
+  if ich is null or not exists (select 1 from public.profiles p where p.id = ich and coalesce(p.aktiv, true)) then
+    raise exception 'Nicht angemeldet' using errcode = '42501';
+  end if;
+  if coalesce((select value ->> 'concept:v2_sicht_audit_1220' from public.app_config where key = 'read_from'), '') <> 'an' then
+    raise exception 'Lesejournal ausgeschaltet' using errcode = '55000';
+  end if;
+  if jsonb_typeof(p_eintraege) is distinct from 'array' or jsonb_array_length(p_eintraege) > 50 then
+    raise exception 'Höchstens 50 Einträge' using errcode = '22023';
+  end if;
+  if exists (select 1 from jsonb_array_elements(p_eintraege) e
+              where jsonb_typeof(e) is distinct from 'object'
+                 or coalesce(e ->> 'was', '') !~ '^[0-9a-f]{16}$'
+                 or coalesce(e ->> 'geste', '') not in ('dossier_gelesen', 'verdikt_gelesen', 'export', 'assistent')
+                 or coalesce(e ->> 'kanal', '') not in ('ansicht', 'export', 'assistent')) then
+    raise exception 'Eintrag ungültig' using errcode = '22023';
+  end if;
+  insert into public.v2_sicht_audit (profil_id, was, geste, kanal)
+  select ich, e ->> 'was', e ->> 'geste', e ->> 'kanal' from jsonb_array_elements(p_eintraege) e;
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+revoke all on function public.v2_sicht_audit_schreiben(jsonb) from public, anon;
+grant execute on function public.v2_sicht_audit_schreiben(jsonb) to authenticated, service_role;
+
+create or replace function public.v2_sicht_audit_lesen(p_tage integer default 7)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+begin
+  if auth.uid() is null or not public.hat_recht('sonder.vollzugriff') then
+    raise exception 'Keine Berechtigung' using errcode = '42501';
+  end if;
+  if p_tage is null or p_tage < 1 or p_tage > 90 then
+    raise exception 'Zeitraum 1 bis 90 Tage' using errcode = '22023';
+  end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('profil_id', a.profil_id, 'was', a.was, 'geste', a.geste, 'kanal', a.kanal, 'am', a.am) order by a.am desc, a.id desc)
+                     from public.v2_sicht_audit a where a.am > now() - make_interval(days => p_tage)), '[]'::jsonb);
+end;
+$$;
+revoke all on function public.v2_sicht_audit_lesen(integer) from public, anon;
+grant execute on function public.v2_sicht_audit_lesen(integer) to authenticated, service_role;
