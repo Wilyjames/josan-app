@@ -406,3 +406,8 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T02:29Z	c3/ps-c3-kommunikation-lesen-1220	f80658bebd	PS-W2	C3	CONTROLE-OK	-	fix:planspiel_innen_kommunikation_lesen_1220	base 437ee538df (1 commits)
 2026-12-20T02:29Z	c3/ps-c6-innen-listen-1220	8743b0a5bc	PS-W4	C3	CONTROLE-OK	-	fix:planspiel_innen_listen_1220	base 437ee538df (2 commits)
 2026-12-20T02:29Z	c3/v2-distinkt-klick-1220	ce13bffb5b	K-LOTS-TAFEL	C3	CONTROLE-OK	-	concept:v2_distinkt_klick_1220	base 437ee538df (1 commits)
+2026-12-20T02:36Z	c3/ps-c2-finanzen-lesen-1220	0f9b98fa21	PS-W1	C3	CONTROLE-OK	-	fix:planspiel_innen_antraege_lesen_1220,fix:planspiel_innen_finanzen_lesen_1220	base 437ee538df (3 commits)
+2026-12-20T02:36Z	c3/ps-c4-verwaltung-lesen-1220	5ba24c9e85	PS-W3	C3	CONTROLE-OK	-	fix:planspiel_innen_verwaltung_lesen_1220	base 437ee538df (1 commits)
+2026-12-20T02:36Z	c3/ps-c6-innen-listen-1220	6c2dbba172	PS-W4	C3	CONTROLE-OK	-	fix:planspiel_innen_listen_1220,fix:planspiel_innen_listen_quellen_1220	base 437ee538df (3 commits)
+2026-12-20T02:36Z	c3/rouges-NP-1220	3ded890cf7	K-ROUGES-NP	C3	CONTROLE-OK	-	-	base 437ee538df (18 commits)
+2026-12-20T02:36Z	c3/v2-reserve-soll-1220	80cd546ff2	K-LOTS-TAFEL	C3	CONTROLE-OK	-	concept:v2_distinkt_klick_1220,concept:v2_reserve_soll_1220	base 437ee538df (2 commits)

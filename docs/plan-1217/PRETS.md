@@ -450,3 +450,44 @@
 - C3 02:30Z VERDICT NE PAS ALLUMER planspiel:innen_signale_1218 (K-REVUE-7). Données réelles, 0 paie, 0 Projekte, 0 écriture. Mais la famille de chaque signal s'affiche en CODE brut (par exemple kraftstoff_beleg, ln_woche ; 15 types). Correction d'une ligne sous une clé fix AUS neuve, lancée par C3 (lot P-PS-TEXTE). À allumer ensuite avec concept:planspiel_1215 AN et planspiel:innen_ansicht_1218 AN.
 - C3 02:30Z VERDICT NE PAS ALLUMER planspiel:quartiere_echt_1218 (K-REVUE-7). 0 paie, 0 Projekte, 0 écriture. Mais tant qu'aucun Wochenplan n'a été ouvert dans la session, ce qui est le cas courant, les 6 tuiles disent « Daten fehlen: Wochenrechnung (lauf) » : un nom de fonction affiché, et le manque n'est pas écrit « nicht gelesen ». Le titre de repli du Katalog peut aussi montrer un id. Correction sous une clé fix AUS neuve, lancée par C3 (lot P-PS-TEXTE). À allumer ensuite avec concept:v2_echte_daten_1217 AN, concept:planspiel_1215 AN et planspiel:innen_ansicht_1218 AN.
 - C3 02:30Z SIGNALÉ (K-REVUE-7, hors des 3 clés) : l'intérieur Ablauf, déjà AN en prod, affiche un chemin de code (« Bildschirm : src/modules/… », avec un numéro de ligne). C'est contraire à la règle « aucun id technique à l'écran ». Correction sous une clé fix AUS neuve, dans le lot P-PS-TEXTE.
+- C3 02:36Z PRÊT HOTFIX PROD c3/ps-c2-finanzen-lesen-1220 @0f9b98fa21. Lot PS-C2 de l'ordre n°71 (PS-W1, Sonnet), EMPILÉ sur PS-C1 ba6a14d1f5 (fusion en avant, conflit de 2 lignes résolu en gardant les 2 côtés). Base 437ee538df, 5 fichiers propres au lot, 0 épinglé. lot_fini CONTROLE-OK 02:36Z.
+  - Clé fix:planspiel_innen_finanzen_lesen_1220 AUS, fiche docs/schalter/fix-planspiel-innen-finanzen-lesen-1220.md.
+  - Ce qu'elle fait : l'intérieur Finanzen lit le registre des factures clients (state:rechnreg, par sGet), réduit aux 17 colonnes que son lecteur nomme. Aucun module de l'app ni de paie importé. Absent : « nicht gelesen » ; registre vide : 0 réel.
+  - Bancs (bank-wache, 3 preuves, 0 refus), UTC et Berlin : innen-finanzen-lesen-1220 12/12 ; innen-antraege-lesen-1220 12/12 (après fusion) ; innen-quellen-je-1218 8/8 ; innen-1218 13/13 ; innen-quellen-stempel-1218 5/5 ; lesen/innen finanzen 7/7. Pré-greps 0.
+  - Preuve AUS = octet : rendu de l'intérieur pour 4 profils, capturé sur 437ee538df. Absence d'écriture : sSet espionné, 0 appel.
+  - Note C3 : la capture « avant » est un fichier figé. Si un autre lot change cet intérieur, elle est à refaire au train.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:36Z PRÊT HOTFIX PROD c3/ps-c4-verwaltung-lesen-1220 @5ba24c9e85. Lot PS-C4 de l'ordre n°71 (PS-W3, Sonnet), base 437ee538df, 1 commit, 4 fichiers, 0 épinglé. lot_fini CONTROLE-OK 02:36Z.
+  - Clé fix:planspiel_innen_verwaltung_lesen_1220 AUS, fiche docs/schalter/fix-planspiel-innen-verwaltung-lesen-1220.md. Elle agit sous planspiel:innen_quellen_1218 AN.
+  - Ce qu'elle fait : à l'ouverture de l'intérieur Verwaltung ou Material, UNE lecture de state:verwaltung (jamais state:personalakte), extraite par liste blanche. Material ne reçoit la PSA que si le profil a l'écran psakleidung. Jamais : pièces, notes, types médicaux, coûts, prix, fournisseur, remise de PSA à une personne.
+  - Bancs (bank-wache, 3 preuves, 0 refus), UTC et Berlin : verwaltung-lesen-1220 8/8 ; innen-quellen-je-1218 8/8 ; innen-quellen-stempel-1218 5/5 ; lesen/innen verwaltung 6/6 ; material 13/13. Pré-greps 0.
+  - Preuve AUS = octet : empreintes sha256 du rendu, prises sur 437ee538df avant le lot, pour 2 intérieurs et 2 profils. Note C3 : ces empreintes sont figées et calculées avec les autres clés AN ; si un autre lot change ces intérieurs, elles sont à refaire au train.
+  - Écarts déclarés par PS-W3 à 02:17Z : 2 grep récursifs du système sans exclusion de paie, et 1 git grep avec un positif à préfixe de dossier (la pathspec n'exclut alors rien). Ils ont pu LIRE des fichiers de paie, sans rien afficher. Faute contre la règle PAIE, signalée à COORD2. Depuis : pathspec en variable et positifs de 1er niveau.
+  - merge-tree avec le train 6 : 0 conflit. Avec PS-C1, PS-C2 et PS-C3 : conflit dans innenQuellenJe.js, résolu par l'assemblage.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:36Z PRÊT HOTFIX PROD c3/ps-c6-innen-listen-1220 @6c2dbba172. Lot PS-C6 partie B (PS-W4, Sonnet), EMPILÉE sur la partie A 8743b0a5bc ; base 437ee538df, 4 fichiers propres à B, 0 épinglé. lot_fini CONTROLE-OK 02:36Z.
+  - Clé fix:planspiel_innen_listen_quellen_1220 AUS, fiche docs/schalter/fix-planspiel-innen-listen-quellen-1220.md.
+  - Ce qu'elle fait : dans l'intérieur Mitarbeiter, Unterkunft (personne, du, au) et Fahrgemeinschaft (personne, date, rôle) sont lus par les lectures EXISTANTES unterkunftRepository.liste() et fahrgemeinschaftRepository.liste(). Liste blanche : ni nom de lieu, ni ville, ni prix, ni lit, ni itinéraire, ni véhicule. Droit vérifié par source.
+  - Laissées de côté, avec leur raison : tankanfragen (la lecture existante est collée à la paie) ; tagesberichte (lecture par personne et par jour, sous la clé verrouillée tagesbericht:datenschutz) ; ln (pas de statut sûr sans lire les pièces) ; material, lager et fahrzeuge par Schicht (les prix sont fusionnés) ; sperren, tbStand, fahrten et signale (aucune lecture existante). La ligne « signale » des 14 intérieurs demande une lecture nouvelle de la file de la Lage : BESOIN de donnée, pas de code.
+  - Bancs (bank-wache, 0 refus), UTC et Berlin : innen-listen-1220 11/11 ; innen-1218 13/13 ; innen-quellen-je-1218 8/8 ; antraege-tuer-1219 5/5 ; namen-recht-a39-1219 4/4 ; innen-motor-1218 22/22. Pré-greps 0.
+  - Preuve AUS : même objet rendu, 0 lecture appelée. Absence d'écriture : seules les 2 méthodes liste() apparaissent.
+  - merge-tree avec le train 6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:36Z PRÊT (train 6) c3/rouges-NP-1220 @3ded890cf7. Lot NON-PROUVE de l'ordre n°66 (K-ROUGES-NP, Opus), base 437ee538df, 18 commits, 18 fichiers de banc, 0 code, 0 garde touchée, 0 fichier généré. lot_fini CONTROLE-OK 02:36Z.
+  - avant 39 fichiers rouges (liste NON-PROUVE du train 5) / après 23 fichiers rouges, en UTC comme en Berlin :
+    - CORRIGÉ (16) : la paie est exclue par le nom AVANT toute lecture, avec un compte EXACT asserté (« limite déclarée, n°66 »), ou la pathspec de paie est complétée dans un git grep. 0 refus de la wache ensuite. Exemples : netz-p4 (81 migrations et inverses de paie, 83 noms du parcours), heritage (29 bancs, 101 symboles, 6 preuves), be-semoire (7 preuves, 2 semences).
+    - MIXTE (1) : agenten-responsive-zahlen. 20 tests corrigés ; 3, qui jugent la paie elle-même, restent NON PROUVÉ.
+    - NON PROUVÉ (21) : 16 paie (source = paie, non lue, ou fonctions de paie servies en bouchon ; n195 n'est pas lancé, son sujet est la paie) ; 4 par la garde bancGarde.js, qui refuse les scripts --pruefen (décision COORD2 attendue) ; 1 par la garde commune setup-paie-wache (echt-r25, passé de 2 rouges à 1).
+    - Transféré (1) : bank-wache-revue-1219, chez K-TRAIN6-FIX.
+  - Relu par C3 : chaque exclusion a son compte exact ; aucune assertion affaiblie ; 0 skip, 0 only, 0 todo.
+  - Déclarations : un banc dont le sujet est la paie (ext15-buero-personal) a été lancé à 01:49Z, avant la règle ; un titre de test citant un nom de paie s'est affiché en clair.
+  - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:36Z PRÊT (train 6) c3/v2-reserve-soll-1220 @80cd546ff2. Lot T3 de K-LOTS-TAFEL (Opus), ordre n°70 point 2, concept l.594, l.596 et l.611, EMPILÉ sur T2 ce13bffb5b ; 4 fichiers, 0 épinglé. lot_fini CONTROLE-OK 02:36Z.
+  - Clé concept:v2_reserve_soll_1220 AUS, fiche docs/schalter/concept-v2-reserve-soll-1220.md. Hôte V2Tafel.
+  - Ce qu'elle fait : avec la clé AN et le droit « plan », la Tafel montre ce que coûte la réserve : nombre de variantes, de changements, de personnes à prévenir, d'heures. 0 nom, 0 id, 0 Baustelle, 0 montant ; « Kilometer nicht gemessen » ; « Preis nicht festgelegt ». Copie ou plan non chargé : « nicht gelesen ».
+  - MANQUE, dit à l'écran : aucune réserve fixée par la direction n'existe, ni champ ni table. L'écran écrit « Reserve-Vorgabe der Geschäftsführung: nicht festgelegt », et vérifie contre le standard du concept (8.1 : une solution de repli). La fiche recommande d'allumer APRÈS la décision de la direction (BESOIN COORD2 et Chef).
+  - Bancs (bank-wache, 0 refus), UTC et Berlin : tafel-reserve-soll-1220 13/13 ; tafel-distinkt-klick-1220 14/14 ; tafel-1219 15/15 ; tafel-a06-6-1219 5/5 ; tafel-frische-1219 6/6. regeln-ecran-1219 : NON PROUVÉ (natif).
+  - Preuve AUS = octet : rendu complet de V2Tafel, 4 cartes de clés pour 4 profils, identique à T2, en UTC et en Berlin.
+  - merge-tree avec le train 6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
