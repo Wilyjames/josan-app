@@ -93,7 +93,7 @@ describe("③ le rouge seulement avec une date (concept 6.5)", () => {
     const t = ohneText(mit.html);
     expect(t).not.toContain("Person (erfunden)");
     expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}/);
-    const { ordnungGrund } = await import("../kette.js");
+    const { ordnungGrund } = await import("../ordnungRegel1220.js");
     expect(ordnungGrund({ art: "plan", frist: null, schicht: null }, { rotDatum: true }).ton).toBe("warnung");   // pas de date : jamais rouge
   }, 120000);
 });

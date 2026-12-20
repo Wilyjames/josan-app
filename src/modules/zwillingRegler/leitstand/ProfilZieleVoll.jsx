@@ -14,7 +14,7 @@ import { gliedText } from "../etape4/profilRegelkreis.js";
 import { REGEL_ANKER } from "../anker.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js";
 import { verteilungStand, katalogProfileFuerRegel, katalogGibt } from "../stand.js";
 import { profilZieleVoll } from "./ziele.js";
-import { ketteVoll, sollJeGliederVoll, anteileAusHistorie, profilSollAusGesamt, ordnungGrund } from "./kette.js";   // ordnungGrund : lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : jamais appelé)
+import { ketteVoll, sollJeGliederVoll, anteileAusHistorie, profilSollAusGesamt } from "./kette.js"; import { ordnungGrund } from "./ordnungRegel1220.js";   // ordnungGrund : lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : jamais appelé)
 import { schalterAn as schalterAnOrdnung } from "../../../lib/schalterKarte.js";
 const rotDatumOrdnung = () => { try { return schalterAnOrdnung("fix:v2_rot_datum_1220") === true; } catch { return false; } };   // lot 9 : le rouge seulement avec une date (concept 6.5)
 import { bedingungenMessen } from "../stundenKette.js";

@@ -9,7 +9,7 @@
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText, GLIEDER } from "../etape4/profilRegelkreis.js";
-import { ordnungGrund } from "../leitstand/kette.js"; import { schalterAn as schalterAnOrdnung } from "../../../lib/schalterKarte.js";   // lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : jamais appelé)
+import { ordnungGrund } from "../leitstand/ordnungRegel1220.js"; import { schalterAn as schalterAnOrdnung } from "../../../lib/schalterKarte.js";   // lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : jamais appelé)
 const grundOrdnung = (a) => { if (!a || !a.ordnung) return ""; let rot = false; try { rot = schalterAnOrdnung("fix:v2_rot_datum_1220") === true; } catch { rot = false; } const g = ordnungGrund(a.ordnung, { rotDatum: rot }); return g ? ` · ${tt(g.text)}` : ""; };
 import { Zp, ZpKarte, ZpKopf, ZpKette, ZpStatus, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpAbschnitt, ZpLeer, ZpFuss, ZpChips, ZpChip } from "./Teile.jsx";
 import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js"; import { hebelKlickAn, hebelZiel, hebelGeh, HEBEL_OHNE_MENUE } from "./hebelKlick.js";
