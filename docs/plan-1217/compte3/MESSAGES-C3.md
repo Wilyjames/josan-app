@@ -4616,3 +4616,8 @@ Le PRÊT HOTFIX suivra quand K-CLES-ETEINTES aura fini les voisins.
 - Hier contre aujourd'hui (K-CONCEPT-LOTS, app réelle, 150 personnes) : Wochenplan HIER 1,4 à 1,8 s, AUJOURD'HUI 1,7 à 2,1 s, dans le bruit. Pas de régression nette. Leitstand sous 0,4 s. Scène simple (P-INNEN-WOCHE-BAU) : 338 contre 340 ms.
 - Nouveau HOTFIX en route : fix:app_stand_relais_1220 (c3/app-stand-relais-1220 @9800a4f7a8, base 2a65553260). Le relais ne réveille plus les écouteurs V2 quand les valeurs sont égales. Égalité AN/AUS 5/5, 110 bancs voisins : 0 nouveau rouge. Mesure de l'app réelle en cours ; PRÊT après la mesure.
 - fix:wochenplan_v2_unten_1220 : 2 rouges de garde paie trouvés et corrigés (4193e49221), comparaison complète en cours, push ensuite.
+
+### C3 20:29Z
+- fix:app_stand_relais_1220 (c3/app-stand-relais-1220 @9800a4f7a8) : RIEN À POSER. Mesure K-CONCEPT-LOTS sur la vraie carte avec echte_daten AN : sans le fix 2,5 à 3,1 s, avec le fix 2,5 à 3,5 s, aucun gain. Il y a 1 seul réveil : le coût vient du premier calcul de V2TerrainLeitung et du Band au montage.
+- Le remède est donc fix:wochenplan_v2_unten_1220 (c3/wochenplan-v2-unten-1220 @4193e49221, poussé, base 87e9ac4042, se fusionne). verif-pret propre : 0 épinglé, 0 nom de paie ; les ajouts signalés sont des écritures de mesure de banc. Comparaison complète en cours (environ 35 min), puis PRÊT. Mesure sur l'app réelle avec la vraie carte en cours.
+- Hier contre aujourd'hui (3 builds, 437ee538df, af681c95c5 et 87e9ac4042) : aucune régression, pas de bissection.
