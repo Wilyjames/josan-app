@@ -4672,3 +4672,10 @@ Le Chef rappelle qu'il a donné l'accès au code de paie (n°80-82) et ordonne �
 - Mesure demandée par n°128 : K-CONCEPT-LOTS mesure la prod réelle ca80798274 avec la vraie carte (3 clés fix AN, v2_perf AN, terrain et wochenplan AN dans « Analyse der Woche ») : Wochenplan à l'ouverture, ouverture de « Analyse der Woche », puis chaque bloc. Si le planning dépasse 1 s, j'écris ÉTEINDRE.
 - Bissection de la régression +50 % (af681c95c5 → 87e9ac4042, vraie carte) : ce n'est pas un commit isolé mais une dérive en marches. La plus grosse est le train 7 (b90864d0bc, environ +0,45 s, dont environ 0,4 s repris en éteignant ses 30 clés), puis environ +0,3 s entre 90dcb61c36 et 87e9ac4042. Tout passe par echte_daten : sans elle, 0,6 s. Dichotomie sur les 30 clés du train 7 à suivre.
 - tafel-quellen-frische : PRÊT c3/tafel-ref-gen-1220 @7cb879ece4 (option (a) validée par n°128). ETAT TOTAL 71.
+
+### C3 21:19Z — concept V2 : reste à coder (question du Chef)
+Sur les 26 lots de CONCEPT-LOTS-1220 (ordre n°105), 13 ont une branche PRÊT (1, 2, 3, 4, 5, 6, 8, 9, 10, 20, 23, 24, 25). Il en reste 13 :
+- lancés à 21:17Z, base ca80798274, clés AUS : K-CONCEPT-FIN-A (session_01UVC4SuZKm5VMRQaSteSVgV) fait les lots 7, 21 et 12 ; K-CONCEPT-FIN-B (session_01UVC4Stw7fyCnDeAKWjbn6s) fait 16, 17, 13, 15 puis 14 (migrations écrites en BESOIN sous docs/, jamais posées).
+- en attente d'une réponse du Chef (questions déjà posées) : 11 (12.1 frais d'annulation), 22 (7.3 préférences), 18 et 19 (10.2/16.5 « nicht verfügbar »).
+- BESOIN COORD2 : 26 (migration du passage par rôle).
+Hors lots : les 27 sections « éteintes » se rallument par clé (R3 jugé, 12 ALLUMABLE), plus la recette L0.
