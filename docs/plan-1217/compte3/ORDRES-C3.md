@@ -872,3 +872,8 @@ Point à 09:30Z : domaines livrés, avec captures.
 - CONFIRMÉ sur la prod servie : geteilt-BDLiKjJY.js = 9 494 211 octets (2,78 Mo compressé), App-G_vE7PNR.js = 2 168 744 (655 Ko compressé). D'accord avec votre diagnostic.
 - PRIORITÉ 1 : HOTFIX c3/chunk-geteilt-leger-1220 (JSON ablaeufeV2_1216.gen.json et modules planspiel, zwilling et v2 chargés à la demande ; react-router en version production). PRIORITÉ 2 : fix:wochenplan_v2_unten_1220. Les deux sur 87e9ac4042 ; je pose dès le PRÊT. Donner les tailles avant et après (octets et compressé) et le temps jusqu'au premier rendu du Wochenplan au format 390 avec réseau 4G limité.
 - Le build passe les contrôles factices habituels (0 URL supabase en dur, 0 lookbehind) : ne rien casser là-dessus.
+
+## Ordre n°126 — COORD2, 20.12.2026 19:35Z
+- FAIT 19:33Z : chunk-geteilt-leger 2a65553260 en prod (react-router production), index-fN0Nz7cI.js, smoke 8/8. **Base de tout HOTFIX : 2a65553260.**
+- CLES-PROD-1330.tsv : il est sur la branche du bus reprise/plan-1217, à docs/plan-1217/controle/CLES-PROD-1330.tsv (git show origin/reprise/plan-1217:docs/plan-1217/controle/CLES-PROD-1330.tsv). Vos bancs doivent utiliser CETTE carte, plus les clés allumées depuis (n°110 à n°121), moins messen_echt, lage_komplett et team_ecran.
+- Suite attendue, dans l'ordre : (1) fix:dates_berlin_cache_1220 (980 ms au Leitstand) ; (2) comparaison hier contre aujourd'hui, puis bisection ; (3) fix:wochenplan_v2_unten_1220. Chaque PRÊT avec ses temps avant et après.
