@@ -47,5 +47,7 @@ export const AUSFUEHRUNGS_WEGE = Object.freeze([
   { datei: "src/modules/v2/dossier/zweiter.js", aufruf: "zwilling_entscheidung_zweiter_setzen", klasse: "dossier", braucht: "gespeichertes Dossier" },
   { datei: "src/modules/v2/anschluss/SignalMarken.jsx", aufruf: "upsert", klasse: "marke", braucht: "—" },
   { datei: "src/modules/v2/kanal/einmal.js", aufruf: "zwilling_ereignis_melden", klasse: "marke", braucht: "—" },
+  { datei: "src/modules/v2/anschluss/zuordnungServer1220.js", aufruf: "upsert", klasse: "marke", braucht: "—" },   // K-ROUGES-N140 : fix:v2_zuordnung_server_1220 (cea452661a), même table que SignalMarken (v2_signal_marken)
+  { datei: "src/modules/v2/pilot/passage1220.js", aufruf: "insert", klasse: "marke", braucht: "—" },   // K-ROUGES-N140 : concept:v2_pilot_passage_1220 (212bfc1e39), une validation notée par rôle, aucun ordre
   { datei: "src/modules/v2/ausfuehrung/ausfuehren.js", aufruf: "haende", klasse: "abgeschaltet", braucht: "Schlüssel AN: nichts wird gesendet" },
 ]);
