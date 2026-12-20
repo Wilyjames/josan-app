@@ -430,3 +430,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T03:05Z	c3/v2-antwort-ecran-1220	4d78b7b24f	C-DOSSIER	C3	CONTROLE-OK	-	concept:v2_antwort_ecran_1220,concept:v2_beleg_stand_1220	base 437ee538df (2 commits)
 2026-12-20T03:05Z	c3/v2-dossier-folge-1220	25b885d07d	C-ENTSCH	C3	CONTROLE-OK	-	concept:v2_ausfuehrung_bleibt_1220,concept:v2_dossier_folge_1220,concept:v2_geste_nachweis_1220	base 437ee538df (3 commits)
 2026-12-20T03:08Z	c3/v2-vergleich-folgewoche-1220	443f238c6e	C-ZEIT	C3	CONTROLE-OK	-	concept:v2_vergleich_folgewoche_1220,concept:v2_wissen_am_1220	base 437ee538df (2 commits)
+2026-12-20T03:09Z	c3/v2-assistent-deckung-1220	ba38adc310	C-ASSISTENT	C3	CONTROLE-OK	-	concept:v2_assistent_deckung_1220,concept:v2_assistent_kontext_1220,concept:v2_assistent_option_gueltig_1220	base 437ee538df (3 commits)

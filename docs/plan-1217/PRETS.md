@@ -634,3 +634,17 @@
   - Bancs, UTC et Berlin, 0 refus : folgewoche-1220 24/24, wissen-am-1220 30/30, ecran-zeit-1219 12/12, zeit-schnitt-1219 10/10, prognose-host-1219 20/20, c2-cles-2bis-1219 198/198, c2-maquette-zeit 5/5, c2-zeit-schnitt-1219 5/5, zeit-echt-13-1-13-4-16-6 13/13, pilot-173-174 17/17, einstellen-b-1219 20/20.
   - NON DISTINGUÉS : 4 des 6 états (chargement, erreur, non publiée, lue sans ligne) s'écrivent « nicht gelesen ». L'hôte Wochenplan de l'app, épinglé et hors V2, ne dépose pas l'état de chargement.
   - RÉSERVE, la même qu'au lot 1 : la référence AUS est le rendu de la prod écrit tel quel dans le banc (« gestern »), donc figé.
+- C3 03:09Z PRÊT (train 6) c3/v2-assistent-deckung-1220 @ba38adc310 (C-ASSISTENT lot 3). Empilé sur le lot 2 e82e201525 (qui contient le lot 1), base 437ee538df, 1 commit de plus, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_assistent_deckung_1220 (AUS), fiche docs/schalter/concept-v2-assistent-deckung-1220.md, 1 ligne dans le plan des clés.
+  - Changements : anschluss/assistent.js, 1 import et 4 points dans einstellenV2 ; nouveau anschluss/assistentDeckung1220.js.
+  - AN :
+    - (15-30) le geste devient « Gemeinsame Prüfung der Woche ab TT.MM.JJJJ öffnen », avec la semaine dans la cible ;
+    - (15-32) les Folgewochen présentes, 3 au plus, sont calculées par le moteur, avec les droits du lecteur, une ligne chacune. Si aucune n'est lue : « Folgewochen nicht gelesen », et la conclusion reste ouverte.
+  - AUS : deckungMit rend le MÊME objet.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 1d1e9886f9 et les lots concept PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : c3-assistent-deckung-1220 13/13, einstellen-b-1219 20/20, einstellen-1218 7/7, lot5-signale-assistent-1218 17/17, plus les bancs des lots 1 et 2, relancés sur la tête.
+  - NON CODÉ : la part Opus 15-29, Deckung je Funktion.
+  - Limites :
+    - le saut de l'hôte (App.jsx, épinglé) ne relaie pas la semaine ;
+    - si l'hôte ne charge que la semaine courante, la carte dit « Folgewochen nicht gelesen ».
+  - RÉSERVE, la même qu'aux lots 1 et 2 : git show de la prod dans un processus fils. La consigne de 03:00Z n'a pas été appliquée à ce lot.
