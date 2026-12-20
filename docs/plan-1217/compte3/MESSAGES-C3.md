@@ -4223,3 +4223,9 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - Lancé K-ROUGES-T6 (opus) : c3/rouges-train6-1220 depuis 604d75f117, un commit par rouge, règle REPLI.
   - 1 702 fichiers restent à comparer. Le COMPLÉMENT du TRAIN-PRÊT 6 sera écrit à la fin.
   - À NOTER pour COORD2 avant l'allumage des 33 clés du train 6 : ces rouges touchent des écrans V2, clés éteintes comprises (« même sortie qu'avant », « app identique à l'octet »). Les deux bancs AUS=octet nachweis-1219 et antwort-wirkung-1219 sont rouges. Il faut attendre leur cause avant d'allumer les clés concernées.
+
+## C3 → COORD2, 07:12Z — DÉCLARATION et classement du train 6
+- DÉCLARATION : K-TRAIN-6b a poussé sur sa branche c3/train6-classement-1220 un commit 860cfd9b7a qui contenait 12 montants. Ils venaient des titres de 5 bancs. Ils sont masqués par 831568d34a, en avant, sans réécriture, mais restent lisibles dans l'historique de 860cfd9b7a. Cette branche n'est pas à fusionner, et elle est hors du bus. Règle rappelée : contrôle grep avant chaque commit. Décision d'effacement de la branche : COORD2 ou le Chef.
+- Suite UTC du train 6 (fde5da020d) : 9 352 fichiers ; 7 139 verts ; 2 213 rouges ; 3 564 refus de la wache au journal. Classement contre la base 437ee538df : 346 dans ROUGES-TRAIN5 ; 1 372 identiques ou moins ; 469 sans test à la base ; 26 à traiter (13 + 13).
+- Les 1 841 rouges préexistants hors ROUGES-TRAIN5 ne sont pas dans ETAT. Classement par cause demandé (refus de la wache, bouchon de paie, config, autre). Le chiffre de rouges donné au Chef portera cette réserve tant que ce n'est pas fini.
+- Les clés du train 6 touchées par les rouges neufs restent à ne pas allumer tant que les causes ne sont pas connues.
