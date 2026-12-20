@@ -19,6 +19,8 @@
 //  PUR.
 // ============================================================
 
+import { EMPFAENGER_SCHLUESSEL, empfaengerNoetig, empfaengerPruefen } from "./empfaenger1220.js";   // concept:v2_empfaenger_pruefung_1220 (AUS : rien)
+
 export const MEISTER = "zwilling:autopilot_1214";
 export const DOMAENEN = Object.freeze(["netz", "plan", "terrain", "ln", "geld", "res", "verw", "komm"]);
 export const EIGENE_BEREICHE = Object.freeze(["zentral", "projekte"]);   // pas de clé de domaine : leur propre réglage
@@ -149,6 +151,14 @@ export function gesteZulaessig(geste = {}, lage = {}) {
       if (k[MEISTER] !== "an") blockaden.push(b(3, "meister_aus", `Hauptschalter ${MEISTER} ist aus`, "autopilot.js:11"));
       if (DOMAENEN.includes(domaene) && domaene !== "netz" && k[domaeneSchluessel(domaene)] !== "an") blockaden.push(b(3, "domaene_aus", `Bereichsschalter ${domaeneSchluessel(domaene)} ist aus`, "autopilot.js:13"));
     }
+  }
+
+  // ②bis (concept:v2_empfaenger_pruefung_1220, C3 20.12, concept 14.5 Terrain) : le destinataire réel et son remplaçant, AVANT
+  // l'exécution. Clé AUS : rien. Il n'ajoute qu'un blocage (point 2) ou un hinweis, jamais il n'en retire.
+  if (k && k[EMPFAENGER_SCHLUESSEL] === "an" && empfaengerNoetig({ domaene, op: g })) {
+    const e = empfaengerPruefen(g.empfaenger);
+    if (!e.ok) blockaden.push(b(2, e.code, e.text, "empfaenger"));
+    else if (e.an === "vertretung") hinweise.push(e.text);
   }
 
   // ④ niveau effectif + origine, niveau 5, sources

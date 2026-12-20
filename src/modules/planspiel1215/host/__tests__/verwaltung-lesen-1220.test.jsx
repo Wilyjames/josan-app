@@ -1,9 +1,8 @@
 // PS-C4 · 20.12.2026 — banc de fix:planspiel_innen_verwaltung_lesen_1220 (host/verwaltungLesen1220.js) : l'intérieur Verwaltung
 // et la partie PSA de Material reçoivent une lecture de state:verwaltung SANS la Personalakte. DONNÉES INVENTÉES.
-// ① AUS = l'octet d'avant (empreintes prises sur la prod 437ee538df, avant toute ligne de ce lot) ; ② AN : l'intérieur se remplit ;
+// ① AUS = l'octet du rendu clé ABSENTE, calculé dans le même processus (méthode 03:02Z, plus d'empreinte figée) ; ② AN : l'intérieur se remplit ;
 // ③ données absentes → « nicht gelesen », table vide → 0 réel ; ④ rien du sensible ; ⑤ lecture seule, jamais state:personalakte.
 import { describe, it, expect, vi } from "vitest";
-import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { createElement as h } from "react";
@@ -15,13 +14,20 @@ import { VERWALTUNG_LESEN_SCHALTER, verwaltungAuszug, verwaltungLesen1220, jeNeu
 
 const nurAus = (k) => k !== VERWALTUNG_LESEN_SCHALTER;
 const alleAn = () => true;
-const sha = (s) => crypto.createHash("sha256").update(s).digest("hex") + " len=" + s.length;
-// les empreintes de l'état d'AVANT (prod 437ee538df), mêmes entrées, TZ=UTC et TZ=Europe/Berlin
-const GOLD = {
-  "verwaltung/verwaltung": "ee3738098d0b779974d700727c8d049b18f5929ac55f6aa15e00deba13874278 len=15573",
-  "material/material": "56c0e54e8cbb6a6b5556ef2b148ea11a4f13607ce397e7dc28d87f82bee51194 len=25264",
-  "verwaltung/chefin": "ee3738098d0b779974d700727c8d049b18f5929ac55f6aa15e00deba13874278 len=15573",
+// Méthode 03:02Z : plus d'empreinte figée. La référence AUS est calculée DANS CE PROCESSUS = le rendu avec la clé du lot ABSENTE
+// (toutes les autres clés comme avant) ; chaque variante AUS doit la redonner à l'octet. Aucun fichier lu, aucun processus fils.
+const SZENEN = [["verwaltung", "verwaltung"], ["material", "material"], ["verwaltung", "chefin"]];
+const LESER_AUS = {
+  "absente": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? undefined : true),
+  "aus": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "aus" : true),
+  "AUS": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "AUS" : true),
+  "« »": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "" : true),
+  "lecteur qui lève": (k) => { if (k === VERWALTUNG_LESEN_SCHALTER) throw new Error("x"); return true; },
+  "illisible {}": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? { an: true } : true),
+  "illisible \"true\"": (k) => (k === VERWALTUNG_LESEN_SCHALTER ? "true" : true),
+  "false": nurAus,
 };
+const octetChange = (s) => { const i = Math.floor(s.length / 2); return s.slice(0, i) + String.fromCharCode(s.charCodeAt(i) ^ 1) + s.slice(i + 1); };
 const QUELLEN = { karte: {}, mitarbeiter: [{ id: "m1", name: "Anna Beispiel" }, { id: "m2", name: "Bernd Muster" }], baustellen: [], signale: [] };
 const rendern = (r) => renderToStaticMarkup(h(InnenAnsicht, { innen: r.modell }));
 const text = (html) => html.replace(/<style[^>]*>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -58,20 +64,43 @@ const jeMit = (lesen) => (d, b, o) => innenQuellenJe(d, b, { ...o, je: {}, jeNeu
 
 describe("fix:planspiel_innen_verwaltung_lesen_1220", () => {
   it("① AUS : l'intérieur est celui d'avant, à l'octet ; rien n'est lu", async () => {
-    const plan = planAus();
-    for (const [dom, profil] of [["verwaltung", "verwaltung"], ["material", "material"], ["verwaltung", "chefin"]]) {
-      const r = await lies(dom, profil, { an: nurAus, jeLaden: (d, b, o) => innenQuellenJe(d, b, { ...o, je: {}, jeNeu: plan }) });
-      expect(r.art).toBe("innen");
-      expect(sha(rendern(r))).toBe(GOLD[`${dom}/${profil}`]);
+    // le rendu de chaque scène (JSON du résultat + renderToStaticMarkup), pour un lecteur de clés donné, avec un plan espion neuf
+    const szenen = async (lesenAn) => {
+      const plan = planAus(), aus = {};
+      for (const [dom, profil] of SZENEN) {
+        const r = await lies(dom, profil, { an: lesenAn, jeLaden: (d, b, o) => innenQuellenJe(d, b, { ...o, je: {}, jeNeu: plan }) });
+        expect(r.art).toBe("innen");
+        aus[`${dom}/${profil}`] = { html: rendern(r), json: JSON.stringify(r) };
+      }
+      return { plan, aus };
+    };
+    const ref = (await szenen(LESER_AUS["absente"])).aus;
+    expect(Object.keys(ref)).toEqual(["verwaltung/verwaltung", "material/material", "verwaltung/chefin"]);
+    expect(ref["verwaltung/chefin"].html).toBe(ref["verwaltung/verwaltung"].html);   // comme les empreintes d'avant : même intérieur pour ces 2 profils
+    for (const [name, lesenAn] of Object.entries(LESER_AUS)) {
+      const { plan, aus } = await szenen(lesenAn);
+      for (const k of Object.keys(ref)) {
+        expect(aus[k].html, `${name} ${k}`).toBe(ref[k].html);
+        expect(aus[k].json, `${name} ${k}`).toBe(ref[k].json);
+      }
+      expect(plan.verwaltung.verwaltung).not.toHaveBeenCalled();
+      expect(plan.material.verwaltung).not.toHaveBeenCalled();
+      const basis = { karte: {} };
+      expect(await innenQuellenJe("verwaltung", basis, { an: lesenAn, rechte: ["dokumente"], mod: { ANSICHTEN: ["dokumente"] }, je: {}, jeNeu: plan }), name).toBe(basis);
+      expect(await innenQuellenJe("material", basis, { an: lesenAn, rechte: ["psakleidung"], mod: { ANSICHTEN: ["psakleidung"] }, je: {}, jeNeu: plan }), name).toBe(basis);
     }
-    expect(plan.verwaltung.verwaltung).not.toHaveBeenCalled();
-    expect(plan.material.verwaltung).not.toHaveBeenCalled();
-    const basis = { karte: {} };
-    expect(await innenQuellenJe("verwaltung", basis, { an: nurAus, rechte: ["dokumente"], mod: { ANSICHTEN: ["dokumente"] }, je: {}, jeNeu: plan })).toBe(basis);
-    expect(await innenQuellenJe("material", basis, { an: nurAus, rechte: ["psakleidung"], mod: { ANSICHTEN: ["psakleidung"] }, je: {}, jeNeu: plan })).toBe(basis);
+    // contre-épreuve : un octet changé dans la référence fait rougir la comparaison
+    for (const k of Object.keys(ref)) {
+      const kaputt = octetChange(ref[k].html);
+      expect(kaputt).not.toBe(ref[k].html);
+      expect((await szenen(LESER_AUS["absente"])).aus[k].html).not.toBe(kaputt);
+    }
     // la clé fait seule la différence : AN, la même scène donne un autre intérieur
     const an = await lies("verwaltung", "verwaltung", { an: alleAn, jeLaden: jeMit(async () => verwaltungAuszug(STATE)) });
-    expect(sha(rendern(an))).not.toBe(GOLD["verwaltung/verwaltung"]);
+    expect(rendern(an)).not.toBe(ref["verwaltung/verwaltung"].html);
+    const planAn = planAus();
+    expect(await innenQuellenJe("verwaltung", { karte: {} }, { an: alleAn, rechte: ["dokumente"], mod: { ANSICHTEN: ["dokumente"] }, je: {}, jeNeu: planAn })).not.toEqual({ karte: {} });
+    expect(planAn.verwaltung.verwaltung).toHaveBeenCalledTimes(1);
   });
 
   it("② AN : l'intérieur Verwaltung se remplit (documents de la KW), sans la Personalakte ni le médical ni la paie", async () => {

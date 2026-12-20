@@ -180,3 +180,15 @@ export function prognoseGerecht(p, { reife = {}, werte = [] } = {}, jetzt) {
     : { stunden: null, text: `Dokumentationslücke ${NICHT_GEMESSEN}` };
   return { ziele, dokumentLuecke };
 }
+
+// ------------------------------------------------------------
+//  LOT concept:v2_ausfuehrung_basis_1220 (20.12.2026, compte 3) — 13.1, l. 937 : « Les actes réels retrouvent obligatoirement
+//  l'état présent avant toute exécution. » AJOUT seulement : rien de ce qui précède ne change. Lu par l'écran d'exécution
+//  (ansicht/ausfuehrung/basis1220.js) seulement quand sa clé est « an ».
+// ------------------------------------------------------------
+/** La phrase de la relecture avant d'agir : la base est toujours le présent (zeitachse.ausfuehrungsBasis), en heure de Berlin. */
+export function ausfuehrungsBezug(jetzt) {
+  const b = ausfuehrungsBasis(jetzt, jetzt);
+  return Object.freeze({ basis: b.basis, hinweis: ausfuehrungsBasis(null, jetzt).hinweis,
+    text: Number.isInteger(b.basis) ? `Heutiger Stand neu gelesen: ${berlinText(b.basis)} (${ZEIT_WORT})` : `Heutiger Stand ${NICHT_GELESEN}` });
+}

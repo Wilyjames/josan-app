@@ -37,13 +37,14 @@ export const personalBedarf = (e) => ({ engagementId: e.engagementId, baustelle:
  *   betten      : { unterkuenfte, werkzeuge, quellen } | null
  *   material    : { artikel, reservierungen, quellen } | null
  */
-export function gesamtPruefen(welt = {}) {
+export function gesamtPruefen(welt = {}, { teil = null } = {}) {
+  const T = typeof teil === "function" ? teil : (_d, x, f) => f(x);   // C3 n°70 lot 2 (concept:v2_teil_neuberechnung_1220) : AUS → chaque moteur tourne, comme avant
   const roh = liste(welt.engagements).filter((e) => e && e.engagementId && e.segment);
   const M = welt.modell && typeof welt.modell === "object" ? modellVorbereiten(roh, welt.modell) : null;   // absent = comme avant
   const engagements = M ? M.engagements : roh;
   const p = welt.personal || {};
   const tr = teilbarRegelAn();   // K-TEILBAR-REGEL : AN → une règle inconnue est marquée « zu prüfen » (calcul inchangé, indivisible)
-  const personal = personalPruefen({ ...p, bedarfe: engagements.map((e) => (tr && teilbarkeit(e).teilbar === null ? { ...personalBedarf(e), teilbarZuPruefen: true } : personalBedarf(e))), ...(v2PerfAn() ? { schnell: true } : {}) });
+  const personal = T("personal", { ...p, bedarfe: engagements.map((e) => (tr && teilbarkeit(e).teilbar === null ? { ...personalBedarf(e), teilbarZuPruefen: true } : personalBedarf(e))), ...(v2PerfAn() ? { schnell: true } : {}) }, personalPruefen);
   const team = (id) => personal.zuteilungen.filter((z) => z.engagementId === id && !z.zweitfunktion);
   const person = new Map(liste(p.ressourcen).map((r) => [r.id, r]));
 
@@ -55,7 +56,7 @@ export function gesamtPruefen(welt = {}) {
       return { engagementId: e.engagementId, baustelle: e.baustelle, segment: e.segment, personen: e.fahrzeug.personen || Math.max(1, liste(e.posten).reduce((n, x) => n + (Number(x.anzahl) || 0), 0)),
         fahrer, personIds: mitglieder, geschuetzt: !!e.geschuetzt };
     });
-    fahrzeug = fahrzeugePruefen({ ...welt.fahrzeug, bedarfe });
+    fahrzeug = T("fahrzeug", { ...welt.fahrzeug, bedarfe }, fahrzeugePruefen);
   }
   if (welt.betten) {
     const bedarfe = engagements.filter((e) => e.bett).map((e) => {
@@ -64,11 +65,11 @@ export function gesamtPruefen(welt = {}) {
       const wer = e.bett.personen ? { personen: e.bett.personen } : ids.length ? { personen: ids.map((id) => ({ personId: id })) } : { anzahl: liste(e.posten).reduce((n, x) => n + (Number(x.anzahl) || 0), 0) };
       return { engagementId: e.engagementId, baustelle: e.baustelle, ort: e.bett.ort || e.baustelle, naechte: e.bett.naechte, geschuetzt: !!e.geschuetzt, ...wer };
     });
-    betten = bettenPruefen({ ...welt.betten, bedarfe });
+    betten = T("betten", { ...welt.betten, bedarfe }, bettenPruefen);
   }
   if (welt.material) {
     const bedarfe = engagements.filter((e) => liste(e.material).length).map((e) => ({ engagementId: e.engagementId, baustelle: e.baustelle, segment: e.segment, posten: e.material, geschuetzt: !!e.geschuetzt }));
-    material = materialPruefen({ ...welt.material, bedarfe });
+    material = T("material", { ...welt.material, bedarfe }, materialPruefen);
   }
 
   const projekt = M ? projektDomaene(engagements, welt.modell) : null;

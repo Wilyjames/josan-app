@@ -1,0 +1,127 @@
+{
+ "basis": "af681c95c5",
+ "ohneMeldungen": {
+  "antraege": {
+   "sha256": "594ecee6835800895ed32e4ddb1a7816272227998fd2717cf52e4c3f34d4a0e8",
+   "laenge": 19147
+  },
+  "baustelle": {
+   "sha256": "c5a9d09617dab9ac8d47c61cc350d6f123b34ec050d68d0533819811c29dd8b1",
+   "laenge": 28998
+  },
+  "berichte": {
+   "sha256": "d487143345147d49a7f695676e1eb9bca2c101720f078abb06aabb6bc5650fe7",
+   "laenge": 26580
+  },
+  "fahrgemeinschaft": {
+   "sha256": "d64ddfb03f7436f9cd701cd8ebfdb81fa8a6a66fc6060ee1e7692eea6f2a0067",
+   "laenge": 18608
+  },
+  "finanzen": {
+   "sha256": "f394b34ef7fa98765f90da6f93f99623570ef9b00b4bd6156f0a7339fc8a79f7",
+   "laenge": 19771
+  },
+  "fuhrpark": {
+   "sha256": "a7f4d5b931b5b08350e82163a33abc82e0bd6d8338f9a22254a8ccae62101f9a",
+   "laenge": 21092
+  },
+  "kommunikation": {
+   "sha256": "ed782e25caf8e6e70787e5d015e8f95d79ecd878a3e0f40edd3acffacc7e0afa",
+   "laenge": 22652
+  },
+  "kraftstoff": {
+   "sha256": "99129bbfd7c0b337ac48f6e79964bc763def5d7d1df45acc585fe8a7ae8b1371",
+   "laenge": 24667
+  },
+  "material": {
+   "sha256": "6ac04a015be930f9c8a747c5d77b2394ea3245b8bff8b7e5cd647ee2904030f5",
+   "laenge": 25448
+  },
+  "mitarbeiter": {
+   "sha256": "b0f37d160fc49da14c424a3e2ef9ef2a1c8243fbfb11ed2f5e007df21c06679a",
+   "laenge": 18343
+  },
+  "qm": {
+   "sha256": "00b040d8a36ffecbe46edc721b7ed8ac960dbf4805db13b3ba19ff98158e27cd",
+   "laenge": 16337
+  },
+  "unterkunft": {
+   "sha256": "d935ca580347ac3f6e65c8b624fef76a75f7daec9d42ff3225e7797deba4b0de",
+   "laenge": 21287
+  },
+  "verwaltung": {
+   "sha256": "d962dac3bd610ddd4f10fae744a181cfa648da98225f86b9d93da62ce4077145",
+   "laenge": 15655
+  },
+  "wochenplan": {
+   "sha256": "e2b23df9d7a02e86e36c009a3d5d2e8206cd7b1a8e9c0669c4f6c474ab77881d",
+   "laenge": 38771
+  },
+  "signale": {
+   "sha256": "fec6f301b02205a32d5654d5c985ca50a160b8843c8203e897cb38bcef414126",
+   "laenge": 40592
+  }
+ },
+ "mitMeldungen": {
+  "antraege": {
+   "sha256": "594ecee6835800895ed32e4ddb1a7816272227998fd2717cf52e4c3f34d4a0e8",
+   "laenge": 19147
+  },
+  "baustelle": {
+   "sha256": "c5a9d09617dab9ac8d47c61cc350d6f123b34ec050d68d0533819811c29dd8b1",
+   "laenge": 28998
+  },
+  "berichte": {
+   "sha256": "d487143345147d49a7f695676e1eb9bca2c101720f078abb06aabb6bc5650fe7",
+   "laenge": 26580
+  },
+  "fahrgemeinschaft": {
+   "sha256": "d64ddfb03f7436f9cd701cd8ebfdb81fa8a6a66fc6060ee1e7692eea6f2a0067",
+   "laenge": 18608
+  },
+  "finanzen": {
+   "sha256": "f394b34ef7fa98765f90da6f93f99623570ef9b00b4bd6156f0a7339fc8a79f7",
+   "laenge": 19771
+  },
+  "fuhrpark": {
+   "sha256": "a7f4d5b931b5b08350e82163a33abc82e0bd6d8338f9a22254a8ccae62101f9a",
+   "laenge": 21092
+  },
+  "kommunikation": {
+   "sha256": "ed782e25caf8e6e70787e5d015e8f95d79ecd878a3e0f40edd3acffacc7e0afa",
+   "laenge": 22652
+  },
+  "kraftstoff": {
+   "sha256": "99129bbfd7c0b337ac48f6e79964bc763def5d7d1df45acc585fe8a7ae8b1371",
+   "laenge": 24667
+  },
+  "material": {
+   "sha256": "6ac04a015be930f9c8a747c5d77b2394ea3245b8bff8b7e5cd647ee2904030f5",
+   "laenge": 25448
+  },
+  "mitarbeiter": {
+   "sha256": "b0f37d160fc49da14c424a3e2ef9ef2a1c8243fbfb11ed2f5e007df21c06679a",
+   "laenge": 18343
+  },
+  "qm": {
+   "sha256": "00b040d8a36ffecbe46edc721b7ed8ac960dbf4805db13b3ba19ff98158e27cd",
+   "laenge": 16337
+  },
+  "unterkunft": {
+   "sha256": "d935ca580347ac3f6e65c8b624fef76a75f7daec9d42ff3225e7797deba4b0de",
+   "laenge": 21287
+  },
+  "verwaltung": {
+   "sha256": "d962dac3bd610ddd4f10fae744a181cfa648da98225f86b9d93da62ce4077145",
+   "laenge": 15655
+  },
+  "wochenplan": {
+   "sha256": "e2b23df9d7a02e86e36c009a3d5d2e8206cd7b1a8e9c0669c4f6c474ab77881d",
+   "laenge": 38771
+  },
+  "signale": {
+   "sha256": "3fa55c901a73042c26f0ce464d38fef109ed0a8b3ddf8934ca00dddb64b50265",
+   "laenge": 58763
+  }
+ }
+}
