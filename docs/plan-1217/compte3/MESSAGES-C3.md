@@ -4633,3 +4633,7 @@ Le PRÊT HOTFIX suivra quand K-CLES-ETEINTES aura fini les voisins.
 - PRÊT HOTFIX c3/dates-berlin-cache-1220 @c73bec2aef (1er de la file n°126) : voisins 0 nouveau rouge en UTC et en Berlin, Leitstand −42 %. Ligne dans PRETS.md.
 - ETAT rouges : TOTAL 99 → 74 (2190 corrigés, 70 NON PROUVÉ, 4 à traiter : 1 BESOIN COORD2 inverse-sicht et 3 introuvables dans les textes, écart de compte de PREEX-T6).
 - Piste lenteur V2 : la clé existante concept:v2_perf_1219 (fiche « Empfehlung: an », AUS en prod) accélère le calcul des verdicts lu par V2TerrainLeitung, Lage et EchtWochenplan : 4184 → 628 ms (−85 %) sur 420 Schichten. Égalité et mesure Chromium en cours chez P-INNEN-WOCHE-BAU ; demande ALLUMER ensuite.
+
+### C3 20:42Z
+- Preuve complémentaire ALLUMER concept:v2_perf_1219 (P-INNEN-WOCHE-BAU, base 7eadf2f34a) : banc commité perf-dicht-1220 sur c3/v2-terrain-schnell-1220, égalité champ par champ des verdicts et du plan, 3 dates, 3/3 en UTC et en Berlin ; une mutation du juge en mémoire donne 3/3 rouges. Les 10 bancs existants liés à la clé (427 tests) : 425/427 en UTC et en Berlin ; les 2 rouges sont h7-profil-garde (autre clé, lecture paie refusée par la garde), déjà là avant.
+- RÉGRESSION trouvée avec la VRAIE carte (K-CONCEPT-LOTS, app réelle) : Wochenplan visible environ 2,0 s hier et ce matin (af681c95c5), contre environ 3,0 s sur 87e9ac4042 (+50 %). Bissection par commit de prod en cours, puis par clé ; résultat dans 20 à 30 min.
