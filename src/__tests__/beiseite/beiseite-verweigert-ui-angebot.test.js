@@ -80,9 +80,9 @@ describe("① app:stammdaten — das Écran bietet je Feldgruppe genau, was der 
     expect(STAMM).toMatch(/disabled=\{!maDarf\|\|!personalaktenDarf\} onSpeichern=\{v=>upd\(m\.id,"name"/);   // LOT C 11.11 (P019) : le nom demande EN PLUS la Personalakte (le serveur le refusait) — plus strict
     for (const f of ["start", "tel", "urlaubTage"]) expect(STAMM, f).toMatch(new RegExp(`disabled=\\{!maDarf\\}[^\\n]*(?:\\n[^\\n]*)?upd\\(m\\.id,"${f}"`));
     expect(STAMM).toContain('<DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""}');
-    expect(STAMM).toMatch(/type="email" disabled=\{!emailDarf\}[^\n]*upd\(m\.id,"email"/);
+    expect(STAMM).toMatch(/type="email" disabled=\{!emailDarf\}[^\n]*\(maAnlage\?updM:upd\)\(m\.id,"email"/);   // 255c03855e8 : « (maAnlage?updM:upd)(…) » — sous la clé AUS c'est upd, comme avant
     expect(STAMM).toContain('<button className="edp-del" onClick={()=>del(i)} disabled={!maDarf||!personalaktenDarf} title={!maDarf||!personalaktenDarf?tt(');   // LOT C 11.11 (P019) : retirer demande EN PLUS la Personalakte — plus strict ;   // + Grund im title (audit-knopf-ohne-grund, Koordinator 6494868053)
-    expect(STAMM).toContain('{maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}');
+    expect(STAMM).toContain('{maDarf?(x=>maAnlage?<span style={{display:"contents"}} onClickCapture={maAnlageKlick}>{x}</span>:x)(<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>):null}');   // 164d54c9017 : enveloppe de capture sous la clé AUS ; le bouton et son maDarf sont inchangés
   });
   it("die Tür hinter dem Feld : `upd` schreibt nichts, was die Gruppe nicht hält", () => {
     expect(STAMM).toMatch(/const upd=async\(id,f,v\)=>\{if\(!\(f==="email"\?emailDarf:maDarf\)\)return;/);
