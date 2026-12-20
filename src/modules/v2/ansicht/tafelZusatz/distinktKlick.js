@@ -2,18 +2,19 @@
 //  V2 · ÉCRANS · tafelZusatz/distinktKlick.js (compte 3, K-CONCEPT-TAFEL, lot T2, 20.12.2026) — concept 6.7, l.460 :
 //  « 8 Std. menacées · 2 causes · 0 Std. rétablie par une seule intervention · 8 Std. si les deux sont levées ». Au clic, les deux
 //  responsables voient les MÊMES vacations.
-//  Moteur déjà là (non modifié) : modell/distinkt67.js `distinkteStunden` (union par poste, liste des postes par service,
+//  Moteur déjà là (non modifié) : `distinkteStunden`, le moteur 6.7 du dossier modell/, réexporté par tafel/tafelWelt.js
+//  (seul tafel/ importe les modules de chiffres, banc chiffres-1219) — union par poste, liste des postes par service,
 //  postes communs). Ajouté ici : la traduction des verdicts de la Lage (ceux que la Tafel lit déjà) en postes et signaux,
 //  et un libellé NEUTRE par Einsatz (« Einsatz 2 · 14.12.2026, 22:00–06:00 Uhr ») : le même numéro dans la liste de chaque
 //  service ; aucun id technique, aucune Baustelle, aucune ville, aucun nom.
 //  Données réelles seulement : une cause = un domaine que le verdict a JUGÉ « nicht_moeglich » (verdict.domaenen, sinon le
 //  verdict Personal lui-même). Un domaine que les verdicts ne jugent pas est dit « nicht geprüft », jamais compté 0.
 //  Les manques ne portent pas d'intervalle propre à l'écran : la cause couvre l'Einsatz entier (niveau dit en clair).
-//  Clé concept:v2_distinkt_klick_1220, livrée AUS (fiche docs/schalter/concept-v2-distinkt-klick-1220.md) : AUS → tafelBild ne
-//  reçoit pas l'option, aucun champ ajouté, écran identique à l'octet.
+//  Clé concept:v2_distinkt_klick_1220, livrée AUS (fiche docs/schalter/concept-v2-distinkt-klick-1220.md) : AUS (ou la copie
+//  17.2, echte_daten AUS) → TafelZusatz.jsx ne calcule rien, aucun champ ajouté, écran identique à l'octet.
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
-import { distinkteStunden } from "../../modell/distinkt67.js";
+import { distinkteStunden } from "../tafel/tafelWelt.js";
 import { berlinTeile, stundenText } from "../../kern/zeit.js";
 
 export const V2_DISTINKT_KLICK = "concept:v2_distinkt_klick_1220";
