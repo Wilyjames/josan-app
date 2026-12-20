@@ -4,6 +4,7 @@
 //  · bau-ohne : Baustelle sans Schicht, sources lues et vides (« keine in KW 51 »)
 //  · ablaeufe : l'en-tête « Abläufe laufen » et la ligne « Abläufe » (fix:planspiel_innen_ablaeufe_zahl_1220)
 // Aucune requête réseau, aucune écriture hors du dossier de sortie.
+// OUTIL MANUEL SEULEMENT : il démarre un serveur vite (vite.config chargé) — ne JAMAIS le lancer en CI ni depuis un banc (pas un .test).
 // Usage : node scripts/c3-innen-bau-lesen/captures.mjs [sortie]   (défaut docs/plan-1217/compte3/captures-innen-bau-lesen)
 import { createServer } from "vite";
 import { chromium } from "playwright";

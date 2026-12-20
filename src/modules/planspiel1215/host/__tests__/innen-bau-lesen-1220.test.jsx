@@ -33,6 +33,7 @@ import { INNEN_QUELLEN_1220_SCHALTER, INNEN_OBJEKTQUELLEN_1220_SCHALTER } from "
 import BaustelleAnsicht from "../../lesen/innen/ansicht/baustelle.jsx";
 import { LISTEN_SCHALTER } from "../../lesen/innen/ansicht/listen1220.jsx";
 import { leerText } from "../../lesen/innen/ansicht/univers/universModell.js";
+import { universHuelle } from "../../lesen/innen/ansicht/univers/UniversAnsicht.jsx";
 import InnenAnsicht from "../../lesen/innen/ansicht/InnenAnsicht.jsx";
 
 const HEUTE = "2026-12-16";
@@ -225,3 +226,29 @@ describe("C : fix:planspiel_innen_ablaeufe_zahl_1220", () => {
     expect(ablaeufeZahl1220(2, "nicht gelesen", { schalter: () => true })).toBe("laufen: nicht gelesen · 2 im Katalog");
   });
 });
+
+describe("PIÈGE (COORD3 11:01Z / 12:24Z) : champs chiffrés, motifs et noms d'un rec ln et d'un Tagesbericht ne sortent jamais", () => {
+  const F = { betrag: "FALLE-BETRAG-777", stunden: "FALLE-STUNDEN-777", summe: "FALLE-SUMME-777", grund: "FALLE-GRUND-777", motiv: "FALLE-MOTIV-777", name: "FALLE-NAME-777", wer: "FALLE-WER-777" };
+  const LN_FALLE = { "KW51-2026|0|1": { st: "eingereicht", ...F, baustelle: "FALLE-BAUTEXT-777", fname: "FALLE-DATEI-777.pdf", zeitraum: { von: G.tage[0], bis: G.tage[2] } } };
+  const TEAM_FALLE = { personen: [{ profil_id: "p1", email: "FALLE-MAIL-777", name: "FALLE-NAME-777", person: { name: "FALLE-NAME-777" },
+    tage: [{ datum: G.tage[1], status: "erledigt", stunden: "FALLE-STUNDEN-777", name: "FALLE-NAME-777", n_erledigt: 777 }] }] };
+  const AN = nur(...BASIS_AN, BAU_TB_SCHALTER, BAU_LN_SCHALTER);
+  const UNIVERS = "concept:planspiel_innen_univers_1220";
+  it("AN : Liste et Bild, HTML et attributs — aucune valeur FALLE, l'objet est montré", async () => {
+    D.ln = LN_FALLE; D.team = TEAM_FALLE; D.konten = KONTEN;
+    const q = await innenQuellenJe("baustelle", basis(), { rechte: RECHTE, an: AN, jetzt: () => "T" });
+    expect(q.ln).toEqual([{ baustelle: "b1", datum: G.tage[1], status: "eingereicht" }]);
+    expect(q.tagesberichte).toEqual([{ baustelle: "b1", datum: G.tage[1], status: "erledigt" }]);
+    expect(JSON.stringify([q.ln, q.tagesberichte])).not.toMatch(/FALLE|777/);
+    const I = lesenInnenBaustelle(q, { profil: "chefin", heute: HEUTE, ziel: "b1" });
+    karte({ [INNEN_QUELLEN_1220_SCHALTER]: "an", [INNEN_OBJEKTQUELLEN_1220_SCHALTER]: "an", [LISTEN_SCHALTER]: "an", [UNIVERS]: "an" });
+    const liste = renderToStaticMarkup(h(BaustelleAnsicht, { innen: I, pfad: [], onZiel() {}, onZurueck() {} }));
+    const W = universHuelle(BaustelleAnsicht, "baustelle", { start: "bild" });
+    const bild = renderToStaticMarkup(h(W, { innen: I, pfad: [], onZiel() {}, onZurueck() {} }));
+    expect(bild).toContain("Tagesbericht");   // l'objet est bien dessiné dans le Bild
+    expect(text(liste)).toContain("Tagesberichte 15.12.2026 · erledigt");
+    expect(text(liste)).toContain("Leistungsnachweise 15.12.2026 · eingereicht");
+    for (const html of [liste, bild]) expect(html).not.toMatch(/FALLE|777/);   // HTML entier : texte ET attributs (title, aria-label, data-*)
+  });
+});
+

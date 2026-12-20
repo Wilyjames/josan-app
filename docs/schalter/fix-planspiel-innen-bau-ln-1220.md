@@ -17,7 +17,7 @@
 **Ce que la clé ne fait PAS** : aucune écriture, aucune minuterie, aucune paie, aucun nom de salarié, aucun motif de refus, aucun fichier.
 
 **Fichiers** : `src/modules/planspiel1215/host/innenBauLesen1220.js` (`BAU_LN_SCHALTER`, `LN_KEY`, `JE_BAU_LN_1220`, `lnBaustelleFlach`, `jeBau1220`) ; `host/innenQuellenJe.js` (la même ligne que la clé A).
-**Bancs** : `src/modules/planspiel1215/host/__tests__/innen-bau-lesen-1220.test.jsx`.
+**Bancs** : `src/modules/planspiel1215/host/__tests__/innen-bau-lesen-1220.test.jsx` (dont le banc PIÈGE : un rec `state:ln` portant `betrag`, `stunden`, `summe`, `grund`, `motiv`, `name`, `wer` (valeurs FALLE-…-777) → aucune dans le HTML ni les attributs, Liste et Bild ; seuls la clé et l'état `st` sont lus).
 **Valeurs par défaut posées** : aucune.
 
 ## Pose — Empfehlung

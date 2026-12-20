@@ -12,12 +12,12 @@
 3. les Schichten de l'hôte (`basis.schichten`, `lesen/innen/_schichten.js` : `ma`, `datum` → `baustelle` id) : le Tagesbericht du jour d d'un MA qui a une Schicht sur la Baustelle B ce jour-là est un Tagesbericht de B.
 Sortie : `[{ baustelle, datum, status }]` (la liste blanche de `lesen/innen/baustelle.js:16`) pour toutes les Baustellen ; le lecteur filtre par l'id de LA Baustelle (`baustelle.js` `meine()`) et par la KW.
 
-**Écarts déclarés** : un MA avec des Schichten sur DEUX Baustellen le même jour → ce Tagesbericht ne sort pas (rien n'est deviné) ; une Schicht « abwesend » ne relie rien ; fenêtre fixe de 35 jours (`standFenster`, comme tbStand) ; un Tagesbericht de bureau d'une personne sans Schicht ce jour-là n'appartient à aucune Baustelle ; le Tagesbericht reste celui de la personne (l'app n'a pas de Bautagesbericht par Baustelle).
+**Écarts déclarés** : un MA avec des Schichten sur DEUX Baustellen le même jour → son Tagesbericht de ce jour n'apparaît dans AUCUNE des deux Baustellen (ni doublon, ni devinette) ; une Schicht « abwesend » ne relie rien ; fenêtre fixe de 35 jours (`standFenster`, comme tbStand) ; un Tagesbericht de bureau d'une personne sans Schicht ce jour-là n'appartient à aucune Baustelle ; le Tagesbericht reste celui de la personne (l'app n'a pas de Bautagesbericht par Baustelle).
 
 **Ce que la clé ne fait PAS** : aucune écriture, aucune minuterie, aucune paie (aucun module de paie importé ; ni montant, ni motif), aucun nom ni id de personne ne sort (seulement Baustelle, jour, état), aucun droit ajouté.
 
 **Fichiers** : `src/modules/planspiel1215/host/innenBauLesen1220.js` (`BAU_TB_SCHALTER`, `JE_BAU_TB_1220`, `tagesberichteBaustelleFlach`, `jeBau1220`) ; `host/innenQuellenJe.js` (une ligne : `jeBau1220(jeQuellen1220(an), an)`, + l'import sur la ligne existante).
-**Bancs** : `src/modules/planspiel1215/host/__tests__/innen-bau-lesen-1220.test.jsx`.
+**Bancs** : `src/modules/planspiel1215/host/__tests__/innen-bau-lesen-1220.test.jsx` (dont le banc PIÈGE : un Tagesbericht portant `stunden`, `name`, `email` → aucune de ces valeurs dans le HTML ni les attributs, Liste et Bild).
 **Valeurs par défaut posées** : aucune.
 
 ## Pose — Empfehlung
