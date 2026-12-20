@@ -146,3 +146,4 @@ c3/p-innen-objektquellen-1220	7c4f9d50d8	DÉPLOYÉ (dans 9d60604025, clé AN)	n�
 reprise/c2-hotfix-objq-1220	9d60604025	DÉPLOYÉ (prod)	n°99
 c3/v2-personal-ohne-id-1220	2287660d38	train 7 (PRÊT C3 ; à ajouter à c3/train7-1220 ; contient 9d60604025, HOTFIX possible)	n°66
 c3/rouges-preex-a-1220	2497d348f9	train 7 (PRÊT C3, à empiler sur c3/train7-1220)	n°66
+c3/hotfix-quelle-fehlt-1220	eae3427d38	HOTFIX PROD URGENT (PRÊT C3)	n°66
