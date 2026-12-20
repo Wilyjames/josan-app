@@ -485,3 +485,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T05:28Z	c3/v2-rot-datum-1220	6f45151ee9	C-ROTDATUM	C3	CONTROLE-OK	-	concept:v2_fuenf_fragen_1220,fix:v2_lage_drei_gesten_1220,fix:v2_lage_zu_pruefen_1220,fix:v2_rot_datum_1220	base 437ee538df (6 commits)
 2026-12-20T05:28Z	c3/v2-assistent-deckung-funktion-1220	cf666f97d3	C-ASSIST2	C3	CONTROLE-OK	-	concept:v2_assistent_anwendung_1220,concept:v2_assistent_deckung_1220,concept:v2_assistent_deckung_funktion_1220,concept:v2_assistent_kontext_1220,concept:v2_assistent_option_gueltig_1220,concept:v2_assistent_typen_1220	base 437ee538df (10 commits)
 2026-12-20T05:30Z	c3/v2-akte-sicht-1220	7e167862fe	C-SIGNALE2	C3	CONTROLE-OK	-	concept:v2_abschluss_ln_1220,concept:v2_dossier_akte_1220,concept:v2_signale_buendeln_1220	base 437ee538df (8 commits)
+2026-12-20T05:34Z	c3/v2-messwert-art-1220	b1b20a8483	C-TAFEL2	C3	CONTROLE-OK	-	concept:v2_messwert_art_1220	base 234c77f4f0 (1 commits)
