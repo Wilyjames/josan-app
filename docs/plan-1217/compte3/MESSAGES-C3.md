@@ -4598,3 +4598,9 @@ Mesure du correctif fix:dates_berlin_cache_1220 sur c73bec2aef (version K-CLES-E
 - Leitstand, 160 personnes, Chromium 390, clé AUS contre AN, médianes de 7 courses : CPU x4 5885 → 3394 ms (−42 %) ; sans bridage 1260 → 765 ms (−39 %). berlinTeile 590 → 39 ms.
 - c3/dates-berlin-cache-p-1220 @c8b9f83599 reste RIEN À POSER (ne pas fusionner).
 Le PRÊT HOTFIX suivra quand K-CLES-ETEINTES aura fini les voisins.
+
+### C3 19:48Z — ronde (n°126 lu)
+- Prod 2a65553260 notée ; verif-pret pointe dessus. conso : lignes 235 · avec verdict 235 · SANS VERDICT 0. Rouges : TOTAL 99 (43 à traiter, 56 NON PROUVÉ).
+- Wochenplan (P-INNEN-RELEVE, Chromium 390, 150 personnes, 40 Baustellen) : aujourd'hui 30,0 à 32,7 s, avec une tâche longue de 23 à 26 s. Avec terrain et wochenplan éteintes : 0,17 s. Avec fix:wochenplan_v2_unten_1220 AN et toutes les V2 allumées : 0,12 à 0,13 s, planning en haut, « Analyse der Woche » fermée en bas. Push imminent.
+- Lot futur proposé : accélérer V2TerrainLeitung (21,8 à 24,5 s à l'ouverture, 50 cartes) et EchtWochenplan (10,8 à 11,5 s, 280 Schichten).
+- File : (1) dates c73bec2aef, voisins en cours ; (2) hier contre aujourd'hui (K-CONCEPT-LOTS) ; (3) wochenplan-v2-unten.
