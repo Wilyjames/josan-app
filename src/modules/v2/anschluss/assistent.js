@@ -16,6 +16,7 @@ import { berlinTeile } from "../kern/index.js";
 import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js"; import { schalterAn as zielSchalterAn } from "../../../lib/schalterKarte.js";   /* HOTFIX7 : clé echte_daten AN → aucun mot « Kopie » */   // R9.1 « Personal einstellen? »
 import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
 import { mitRahmenLeser } from "../gedaechtnis/rahmenLeser.js";   // A5 (C2-APPELANTS-A) : le cadre 15.3 affiché sous concept:v2_audit_14_15_1219 (AUS : même réponse)
+import { nachDossierDomaenen } from "../gedaechtnis/nachDossier1220.js";   // LOT concept:v2_assistent_dossier_1220 : AUS = []
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const PLAN = { view: "plan" };
@@ -117,5 +118,5 @@ export const V2_DOMAENE = Object.freeze({
 
 /** La porte des domaines (stellen.js) : clé AN → le domaine V2 devant ; AUS → la MÊME liste (même objet). */
 export function v2DomaeneDazu(domaenen, an) {
-  try { return an() ? [V2_DOMAENE, ...domaenen] : domaenen; } catch { return domaenen; }
+  try { return an() ? [V2_DOMAENE, ...nachDossierDomaenen(), ...domaenen] : domaenen; } catch { return domaenen; }
 }
