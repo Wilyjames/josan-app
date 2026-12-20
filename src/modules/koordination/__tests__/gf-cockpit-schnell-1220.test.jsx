@@ -8,6 +8,8 @@
 // ③ AUS : la clé absente, illisible ou autre que « an » laisse le calcul dans le grand useMemo (jahrVorab = null).
 // ④ v2 : une source de l'année encore en lecture (Statistik, Firmenquellen, Lohnkosten, Erlös je Schicht) → AN : aucun
 //    calcul, rien de chiffré, aucune panne déclarée (l'état « pas encore de plan ») ; les sources lues → l'année.
+// ⑤ v3 : les vues qui ne montrent pas l'année (entscheidungen, berichte : seul `zahlen.welt` y est lu) → AN : aucun
+//    calcul de l'année, écran ÉGAL à AUS ; la vue gfcockpit calcule toujours.
 import { createElement } from "react";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -149,5 +151,20 @@ describe("④ v2 : l'année seulement quand ses sources sont lues", () => {
       expect(abdruck(an.kennzahlen), "attente = l'état « pas encore de plan »").toBe(abdruck(leer.kennzahlen));
     } finally { quellen.laedt = false; }
     const fertig = mit("an", () => zahlen(W())); expect(fertig.stundenJeName.size).toBe(1);   // sources lues : l'année est là
+  });
+});
+
+describe("⑤ v3 : pas d'année là où elle n'est pas affichée", () => {
+  const ansicht = (view, akteur = "chefin") => renderToStaticMarkup(createElement(QueryClientProvider, { client: qc() },
+    createElement(GfCockpit, { view, akteur, toast: () => {}, mitarbeiter: welten().jahr.mitarbeiter, data: welten().jahr.data, fin: {}, fuelwk: {}, week: null, lnState: {}, waState: {} })));
+  for (const view of ["entscheidungen", "berichte"]) for (const akteur of ["chefin", "master"]) it(`${view} · ${akteur} : AN sans calcul de l'année, écran égal`, () => {
+    mit(undefined, () => ansicht(view, akteur));
+    appels.length = 0; const aus = mit(undefined, () => ansicht(view, akteur)); expect(appels.splice(0).length).toBeGreaterThan(0);
+    const an = mit("an", () => ansicht(view, akteur)); expect(appels.splice(0).length, "firmenErgebnis appelé").toBe(0);
+    expect(aus.length).toBeGreaterThan(300);
+    expect(abdruck(an), "écran AN ≠ AUS").toBe(abdruck(aus));
+  });
+  it("gfcockpit : AN calcule l'année", () => {
+    appels.length = 0; mit("an", () => ansicht("gfcockpit")); expect(appels.splice(0).length).toBe(1);
   });
 });
