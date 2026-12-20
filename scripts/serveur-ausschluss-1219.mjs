@@ -153,7 +153,7 @@ const teile = (arg) => {
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const paramNamen = (txt) => [...String(txt).replace(/=[^,{}]*/g, "").matchAll(/[A-Za-z_$][\w$]*/g)].map((m) => m[0]).filter((x) => !/^(async|await|of|in)$/.test(x));
 const bindungen = (text) => { const m = new Map();
-  for (const b of text.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*/g)) { if (!m.has(b[1])) { const rhs = klammer(text.slice(b.index + b[0].length) + "", 0); m.set(b[1], rhs && "([{".includes(rhs[0]) ? rhs : (text.slice(b.index + b[0].length).split(/;|\n/)[0])); } }
+  for (const b of text.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*/g)) { if (!m.has(b[1])) { const rhs = klammer(text.slice(b.index + b[0].length) + "", 0); m.set(b[1], rhs && "([{".includes(rhs[0]) ? rhs + ((text.slice(b.index + b[0].length + rhs.length).match(/^[^;\n]*/) || [""])[0]) : (text.slice(b.index + b[0].length).split(/;|\n/)[0])); } }
   return m; };
 const execPathNamen = (text) => { const n = new Set();
   for (const m of text.matchAll(/import\s*(?:[A-Za-z_$][\w$]*\s*,\s*)?\{([^}]*)\}\s*from\s*["'](?:node:)?process["']/g)) for (const x of m[1].split(",")) { const [a, b] = x.split(/\s+as\s+/).map((y) => y.trim()); if (a === "execPath") n.add(b || a); }
@@ -203,6 +203,18 @@ function ziele(stueck, f, set, ctx, tiefe = 0) {
       if (hit && hit !== f && !PAIE_NAME(hit)) z.add(hit); else if (!hit && !ctx.selbstSkripte) suivi = false;
     }
   }
+  // L1 : [« a », « b.mjs »].join("/") = un chemin ; un littéral de script SANS « / » (« srv.mjs ») aussi : trouvé → cible, sinon non suivi
+  const finde = (j) => { for (const k of [path.posix.normalize(j), path.posix.normalize(path.posix.join(path.posix.dirname(f), j))]) if (set.has(k)) return k; return null; };
+  for (const m of stueck.matchAll(/\[([^\[\]]*)\]\s*\.\s*join\s*\(\s*(["'`])\/\2\s*\)/g)) {
+    const seg = teile(m[1]).map((x) => (/^(["'`])([^"'`$]*)\1$/.exec(x) || [])[2]);
+    if (seg.some((x) => x == null)) { suivi = false; continue; }
+    const j = seg.join("/"); if (!/\.(?:m?js|cjs|jsx|tsx?)$/.test(j)) continue;
+    const hit = finde(j); if (hit && hit !== f && !PAIE_NAME(hit)) z.add(hit); else if (!hit && !ctx.selbstSkripte) suivi = false;
+  }
+  for (const m of stueck.matchAll(/(["'`])([^"'`\s$\/]+\.(?:m?js|cjs|jsx|tsx?))\1/g)) {
+    if (/\.config\.[cm]?[jt]s$/.test(m[2])) continue;   // fichier de config passé en option (--config x.config.js) : pas le script lancé
+    const hit = finde(m[2]); if (hit && hit !== f && !PAIE_NAME(hit)) z.add(hit); else if (!hit && !ctx.selbstSkripte && !PAIE_NAME(m[2])) suivi = false;
+  }
   const ohneStr = stueck.replace(STRINGS_RE, (m0, q, body) => (q === "`" ? body.replace(/[^$]*?\$\{([^}]*)\}/g, " $1 ") : " "));
   for (const id of ohneStr.match(/(?<![.\w$])[A-Za-z_$][\w$]*(?=\s*[,\]\)}]|\s*$|\s*\.\.\.|)/g) || []) {
     if (/^(true|false|null|undefined|process|path|join|resolve|dirname|fileURLToPath|import|meta|url|encoding|cwd|env|stdio|timeout|maxBuffer|shell|input|windowsHide|detached|args|String|Number|JSON|Object|Array|new|await|async|return|of|in|const|let|var|function)$/.test(id)) continue;
@@ -227,8 +239,12 @@ function emballages(text, ctx) {
   w.alleParams = new Set(defs.flatMap((d) => d[1]));
   for (const [name, params, body] of defs) {
     if (!params.length) continue;
+    LANCE_RE.lastIndex = 0; if (!LANCE_RE.test(body)) continue; LANCE_RE.lastIndex = 0;
+    const bleer = nurCode(body, true);
     for (const l of body.matchAll(LANCE_RE)) {
-      const art = l[1] || l[2]; const tt = teile(klammer(body, l.index + l[0].length - 1));
+      const art = l[1] || l[2];
+      { const w0 = l.index + l[0].indexOf(art); if (bleer.slice(w0, w0 + art.length) !== art) continue; }   // dans une chaîne / une regex
+      const tt = teile(klammer(body, l.index + l[0].length - 1));
       const nutzt = params.some((p) => new RegExp(`(?<![\\w$.])${esc(p)}(?![\\w$])`).test(tt.join(",")));
       if (!nutzt) continue;
       const cmd = art === "fork" ? "node" : befehl(tt[0], { ...ctx, params });
@@ -252,11 +268,13 @@ function emballages(text, ctx) {
   return w;
 }
 /** Analyse des lancements d'un fichier : { ziele: [], fils: bool, moeglich: [raisons] }. importW : emballages importés (nom local → def). */
+// les 12 derniers caractères utiles (sans espaces de fin) : un slice d'une très longue chaîne construite par « += » la recopie (coût quadratique)
+const schwanz = (out) => { let k = out.length; while (k > 0 && /\s/.test(out[k - 1])) k--; return out.substring(Math.max(0, k - 12), k); };
 /** Le code sans commentaires, en respectant chaînes, gabarits et regex littérales (un « /** » dans une chaîne n'ouvre rien).
  *  Les commentaires deviennent des espaces (les sauts de ligne restent). */
 export function ohneKommentare(src) {
   let out = "", i = 0, s = null, tpl = 0; const n = src.length; let letzte = "";
-  const regexDarf = () => /[(,=:[!&|?{};+\-*%<>~^]$|^$|\b(?:return|typeof|case|in|of|delete|void|throw|new|else)$/.test(out.slice(-12).trimEnd());
+  const regexDarf = () => /[(,=:[!&|?{};+\-*%<>~^]$|^$|\b(?:return|typeof|case|in|of|delete|void|throw|new|else)$/.test(schwanz(out));
   while (i < n) {
     const c = src[i], d = src[i + 1];
     if (s) { out += c; if (c === "\\") { out += d || ""; i += 2; continue; } if (s === "`" && c === "$" && d === "{") { out += "{"; i += 2; tpl++; s = null; continue; } if (c === s) s = null; i++; continue; }
@@ -269,13 +287,55 @@ export function ohneKommentare(src) {
   }
   return out;
 }
+/** L1 (K-REVUE-4 00:13Z) : les lanceurs sous un AUTRE nom sont ramenés à leur nom (le texte analysé seulement) :
+ *  import { spawnSync as los } / const { spawnSync: los } = … → spawnSync( ; cp["spawnSync"]( → cp.spawnSync( ;
+ *  const run = promisify(execFile) (ou util.promisify(cp.execFile)) → execFile( ; new Worker(cible) → fork(cible) (sauf eval: true,
+ *  code en ligne de ce fichier). Accès par crochets NON littéral à un espace de noms child_process → « lanceur indécidable » (P). */
+const LANCEURS = "execFileSync|spawnSync|execSync|execFile|exec|spawn|fork";
+export function lanceurNormal(text) {
+  const raisons = []; let t = text;
+  const alias = new Map(); const ns = new Set();
+  const CP = `["'](?:node:)?child_process["']`;
+  for (const m of t.matchAll(new RegExp(`import\\s*(?:([A-Za-z_$][\\w$]*)\\s*,?\\s*)?(?:\\{([^}]*)\\}|\\*\\s*as\\s+([A-Za-z_$][\\w$]*))?\\s*from\\s*${CP}`, "g"))) {
+    if (m[1]) ns.add(m[1]); if (m[3]) ns.add(m[3]);
+    if (m[2]) for (const x of m[2].split(",")) { const [a0, b0] = x.split(/\s+as\s+/).map((y) => y.trim()); if (b0 && new RegExp(`^(?:${LANCEURS})$`).test(a0)) alias.set(b0, a0); }
+  }
+  for (const m of t.matchAll(new RegExp(`\\b(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*=\\s*(?:await\\s+import\\s*\\(\\s*${CP}\\s*\\)|require\\s*\\(\\s*${CP}\\s*\\))`, "g"))) ns.add(m[1]);
+  for (const m of t.matchAll(new RegExp(`\\b(?:const|let|var)\\s*\\{([^}]*)\\}\\s*=\\s*(?:await\\s+import\\s*\\(\\s*${CP}\\s*\\)|require\\s*\\(\\s*${CP}\\s*\\)|([A-Za-z_$][\\w$]*)\\b)`, "g"))) {
+    if (m[2] && !ns.has(m[2])) continue;
+    for (const x of m[1].split(",")) { const [a0, b0] = x.split(":").map((y) => y.trim()); if (b0 && new RegExp(`^(?:${LANCEURS})$`).test(a0)) alias.set(b0, a0); }
+  }
+  for (const m of t.matchAll(new RegExp(`\\b(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*=\\s*(?:[A-Za-z_$][\\w$]*\\.)?promisify\\s*\\(\\s*(?:[A-Za-z_$][\\w$]*\\.)?(${LANCEURS})\\s*\\)`, "g"))) alias.set(m[1], m[2]);
+  for (const [b0, a0] of alias) t = t.replace(new RegExp(`(?<![\\w$.])${esc(b0)}(?=\\s*\\()`, "g"), a0);
+  for (const n of ns) {
+    t = t.replace(new RegExp(`(?<![\\w$.])(${esc(n)})\\s*\\[\\s*(["'\`])(${LANCEURS})\\2\\s*\\](?=\\s*\\()`, "g"), "$1.$3");
+    if (new RegExp(`(?<![\\w$.])${esc(n)}\\s*\\[(?!\\s*(["'\`])\\w+\\1\\s*\\])[^\\]\\n]*\\]\\s*\\(`).test(t)) raisons.push(`${n}[…](…) : lanceur indécidable`);   // APPEL par crochets non littéraux (une affectation cp[k] = … ne lance rien)
+  }
+  // new Worker(cible, opts) : un fichier lancé (comme fork) ; eval: true = code en ligne (dans ce fichier)
+  t = t.replace(/\bnew\s+Worker\s*\(/g, (m0, i) => (/\beval\s*:\s*true\b/.test(klammer(t, i + m0.length - 1)) ? m0 : " fork("));
+  return { text: t, raisons };
+}
+/** Le code SEUL (sans commentaires) : contenu des chaînes, gabarits (hors \${…}) et regex littérales remplacé par des espaces, même longueur. */
+export function nurCode(src, schonOhneKommentare = false) {
+  const t = schonOhneKommentare ? src : ohneKommentare(src); let out = "", i = 0, s = null, tpl = 0; const n = t.length;
+  const regexDarf = () => /[(,=:[!&|?{};+\-*%<>~^]$|^$|\b(?:return|typeof|case|in|of|delete|void|throw|new|else)$/.test(schwanz(out));
+  while (i < n) {
+    const c = t[i], d = t[i + 1];
+    if (s) { if (c === "\\") { out += c === "\n" ? c : " "; out += d === "\n" ? "\n" : " "; i += 2; continue; } if (s === "`" && c === "$" && d === "{") { out += "${"; i += 2; tpl++; s = null; continue; } if (c === s) { out += c; s = null; i++; continue; } out += c === "\n" ? "\n" : " "; i++; continue; }
+    if (c === "}" && tpl > 0) { tpl--; out += c; s = "`"; i++; continue; }
+    if (c === '"' || c === "'" || c === "`") { s = c; out += c; i++; continue; }
+    if (c === "/" && d !== "/" && d !== "*" && regexDarf()) { let k = i + 1, kl = false; while (k < n && t[k] !== "\n") { const x = t[k]; if (x === "\\") { k += 2; continue; } if (x === "[") kl = true; else if (x === "]") kl = false; else if (x === "/" && !kl) break; k++; } if (t[k] === "/") { out += "/" + " ".repeat(k - i - 1) + "/"; i = k + 1; continue; } }
+    out += c; i++;
+  }
+  return out;
+}
 export function startAnalyse(f, src, set, importW = new Map()) {
-  const text = ohneKommentare(src);
+  const norm = lanceurNormal(ohneKommentare(src)); const text = norm.text;
   const ctx = { execPath: execPathNamen(text), bind: bindungen(text), funcs: new Set([...text.matchAll(/\bfunction\s*\*?\s*([A-Za-z_$][\w$]*)/g)].map((m) => m[1])),
     // scripts GÉNÉRÉS : le fichier crée un dossier temporaire et y écrit des fichiers (writeFile*) — le texte lancé vient de ses chaînes
     selbstSkripte: /\b(?:mkdtempSync|mkdtemp|tmpdir)\s*\(/.test(text) && /\bwriteFile(?:Sync)?\s*\(/.test(text) };
   const lokal = emballages(text, ctx); const alleW = new Map([...importW, ...lokal]);
-  const out = { ziele: new Set(), fils: false, moeglich: [] };
+  const out = { ziele: new Set(), fils: false, moeglich: [...norm.raisons] };
   const behandeln = (cmd, rest, ort, extraCtx = {}) => {
     const c2 = { ...ctx, ...extraCtx };
     if (cmd === "andere") return;
@@ -283,6 +343,8 @@ export function startAnalyse(f, src, set, importW = new Map()) {
     if (cmd.startsWith("tool:")) { const t = cmd.slice(5); if (t === "vite" ? SERVEUR_ARG.test(` ${rest} `) || !/["'`]build["'`]/.test(rest) : (/["'`\s]vite["'`\s]/.test(` ${rest} `) && !/["'`\s]build["'`\s]/.test(` ${rest} `)) || /run["'`]?\s*,?\s*["'`]?(?:dev|preview|serve)\b/.test(rest) || /\brun\s+(?:dev|preview|serve)\b/.test(rest)) out.fils = true; return; }
     if (cmd === "node") {
       if (SERVEUR_ARG.test(` ${rest} `) && /vite/i.test(rest)) out.fils = true;
+      // L1 : un vitest FILS qui lance (run) un banc : ce banc peut monter un serveur → « serveur possible » (list/--version : rien n'est lancé)
+      if (/vitest(?:\.mjs)?["'`]/.test(rest) && /["'`](?:run|watch|bench)["'`]/.test(rest)) { out.moeglich.push(`${ort} : vitest fils qui lance un banc`); return; }
       const r = ziele(rest, f, set, c2); for (const x of r.z) out.ziele.add(x);
       if (/["'`](?:-e|--eval|-p|--print)["'`]/.test(rest)) return;   // code EN LIGNE (« node -e … ») : son texte est dans ce fichier, analysé avec lui
       if (!r.suivi && !r.z.size) out.moeglich.push(`${ort} : arguments de node non suivis`);
@@ -291,8 +353,10 @@ export function startAnalyse(f, src, set, importW = new Map()) {
     out.moeglich.push(`${ort} : commande indécidable`);
   };
   const behandelnZiele = (rest, ort) => { const r = ziele(rest, f, set, ctx); for (const x of r.z) out.ziele.add(x); if (SERVEUR_ARG.test(` ${rest} `) && /vite/i.test(rest)) out.fils = true; };
+  const leer = nurCode(text, true);
   for (const l of text.matchAll(LANCE_RE)) {
     const art = l[1] || l[2]; const vor = text.slice(Math.max(0, l.index - 12), l.index + 1);
+    { const w0 = l.index + l[0].indexOf(art); if (leer.slice(w0, w0 + art.length) !== art) continue; }   // « fork( » DANS une chaîne ou une regex : pas un appel
     if (/function\s*\*?\s*$/.test(vor)) continue;   // définition « function exec(… », pas un appel
     const tt = teile(klammer(text, l.index + l[0].length - 1));
     if (!tt.length) continue;
@@ -314,11 +378,13 @@ export function startAnalyse(f, src, set, importW = new Map()) {
     if (argI && /^[A-Za-z_$][\w$]*$/.test(argI) && lokal.alleParams && lokal.alleParams.has(argI)) continue;   // appel DANS une fonction qui transmet son paramètre : suivi à ses appels
     const cmd = argI != null ? befehl(argI, ctx) : w.cmd;
     // cibles : celles du corps de l'emballage (littéraux) ET celles des arguments de l'appel ; « suivi » jugé sur l'appel seul
-    if (cmd === "node") { const rb = ziele(w.rest || "", f, set, { ...ctx, params: w.params }); for (const x of rb.z) out.ziele.add(x); if (rb.z.size) { behandelnZiele(tt.join(","), `${name}(…)`); continue; } }
+    // les paramètres de l'emballage remplacés par les arguments de CET appel (join("scripts", x, script) ← lauf("a.mjs", …))
+    const restAppel = (w.params || []).reduce((acc, p0, i0) => (tt[i0] != null && !/^\.\.\./.test(p0) ? acc.replace(new RegExp(`(?<![\\w$.])${esc(p0)}(?![\\w$])`, "g"), tt[i0].trim()) : acc), w.rest || "");
+    if (cmd === "node") { const rb = ziele(restAppel, f, set, { ...ctx, params: w.params }); for (const x of rb.z) out.ziele.add(x); if (rb.z.size) { behandelnZiele(tt.join(","), `${name}(…)`); continue; } }
     behandeln(cmd, `${tt.join(",")},${w.rest || ""}`, `${name}(…)`, { params: w.params });
   }
   // l'ancienne détection de serveur fils reste (jamais plus étroite)
-  for (const m of text.matchAll(FILS)) if (FILS_SERVEUR.test(klammer(text, m.index + m[0].length - 1))) out.fils = true;
+  for (const m of text.matchAll(FILS)) if (leer.slice(m.index, m.index + m[0].length).trim() === m[0].trim() && FILS_SERVEUR.test(klammer(text, m.index + m[0].length - 1))) out.fils = true;
   return { ziele: [...out.ziele], fils: out.fils, moeglich: out.moeglich, emballages: lokal };
 }
 
@@ -340,8 +406,12 @@ export function serveurAufrufe(src, f = "") {
     else if (bouchonInline) aus.push({ art: "A", detail: "paieBouchonVite dans plugins" });
     else aus.push({ art: "B", detail: cf === "aucune" ? "configFile:false sans bouchon" : "config/racine hors dépôt ou indécidable" });
   }
-  let fils = false;
-  for (const m of text.matchAll(FILS)) if (FILS_SERVEUR.test(klammer(text, m.index + m[0].length - 1))) fils = true;
+  let fils = false; let leer = null;
+  for (const m of text.matchAll(FILS)) {
+    if (!FILS_SERVEUR.test(klammer(text, m.index + m[0].length - 1))) continue;
+    leer ??= nurCode(text);   // L1 : un « spawn( » DANS une chaîne (fixture, regex, message) n'est pas un appel
+    if (leer.slice(m.index, m.index + m[0].length) === m[0]) fils = true;
+  }
   return { aus, fils };
 }
 
@@ -359,7 +429,7 @@ export function klassieren(wurzel = WURZEL, liste = dateien(wurzel)) {
     const src = fs.readFileSync(path.join(wurzel, f), "utf8");
     const d = []; for (const m of src.matchAll(SPEZ)) { const z = aufloesen(f, m[1]); if (z && !PAIE_NAME(z)) d.push(z); }
     deps.set(f, d);
-    if (/createServer|spawn|exec|fork/.test(src)) quellen.set(f, src);
+    if (/createServer|spawn|exec|fork|Worker|promisify|child_process/.test(src)) quellen.set(f, src);
     else if (/import\s*(?:[A-Za-z_$][\w$]*\s*,\s*)?\{[^}]*\}\s*from\s*["']\./.test(src)) relSrc.set(f, src);   // peut importer un emballage (D1)
     if (NATIF.test(codeZeilen(src).join("\n"))) natifDatei.add(f);
   }
@@ -414,6 +484,8 @@ export function klassieren(wurzel = WURZEL, liste = dateien(wurzel)) {
 export const txtAus = (K) =>
   `# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : ${K.A.length}, B : ${K.B.length}, C : ${K.C.length}, D : ${K.D.length} (dont assemblage natif : ${K.Dnatif.length}) ; http neutre : ${K.N.length} ; P (serveur possible, lancement non suivi) : ${K.P.length}\n` +
   `# A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms) ; P = lancement de processus non suivi (K-REVUE-4 D1)\n# À LA FUSION DANS UN TRAIN : régénérer (--graphe, puis sans argument) — l'arbre du train diffère de cette branche (ex. c2-langsam-c1-1219/langsam-c1-1219-chromium, absent ici)\n` +
+  `# LIMITES (décision C3, K-REVUE-4 00:13Z) : après L1 et L2, une NOUVELLE forme de lancement de la même famille va en réserve R (ici), sans bloquer, SAUF si un VRAI banc du dépôt s'échappe.\n` +
+  `# LIMITES : réserve — exception prouvée POSSIBLE pour src/__tests__/banc-ohne-prod/enveloppe-sondes.test.js (à faire) ; IMPOSSIBLE pour src/__tests__/sondes-garde/sonde-lauf.test.js (monte un vrai serveur vite).\n` +
   `# LIMITE : détection statique ; une racine calculée à l'exécution est classée B (indécidable)\n` +
   ["A", "B", "C", "D", "N", "P", "Dnatif"].map((k) => `## ${k}\n${K[k].join("\n")}`).join("\n") + "\n";
 /** Les classes d'un .txt de classement. */
@@ -426,7 +498,7 @@ export const ausTxt = (txt) => {
 // dépendances de vite lit l'app en NATIF, hors wache ; un serveur http est exclu aussi, par prudence). Seule exception : un banc dont la
 // config EFFECTIVE fixe optimizeDeps { noDiscovery: true, entries: [], include: [] }, prouvé banc par banc (liste fermée ci-dessous,
 // chaque entrée vérifiée par ausnahmeBeweis : le littéral du réglage ET le cas de banc qui mesure la config effective).
-export const AUSNAHMEN = Object.freeze(["src/__tests__/serveur-bouchon-1219.test.js"]);
+export const AUSNAHMEN = Object.freeze([["src/__tests__", "serveur-bouchon-1219.test.js"].join("/")]);   // écrit joint : sinon prozessZiele (outil pglite) lit ce littéral comme un fils de ce fichier
 export const AUSNAHME_BEWEIS = Object.freeze([
   'const OHNE_DEPS_OPT = { name: "ohne-deps-optimierung-1219", enforce: "post", config: { order: "post", handler(c) { c.optimizeDeps = { ...(c.optimizeDeps || {}), noDiscovery: true, include: [], entries: [] }; } } };',
   'it("⑩ RÈGLE NATIF (ii) : aucun pré-assemblage natif dans ces serveurs',

@@ -180,14 +180,24 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
       "t/c-npm.test.js": `import { ${SP}Sync } from "node:child_process";\nconst npm = "npm";\n${SP}Sync(npm, ["run", "dev"]);\n`,
       "t/c-exec.test.js": `import { ${EX} } from "node:child_process";\n${EX}("npx vite --port 0");\n`,
       "t/p-unbekannt.test.js": `import cp from "node:child_process";\nconst cmd = process.argv[5];\ncp.${SP}(cmd, []);\n`,
+      // L1 (K-REVUE-4 00:13Z) : les 5 formes qui s'échappaient → C ; un appel par crochets non littéraux → P ; git sous un alias → rien
+      "t/c-alias.test.js": `import { ${SP}Sync as los } from "node:child_process";\nlos(process.execPath, ["s/srv.mjs"]);\n`,
+      "t/c-crochets.test.js": `import cp from "node:child_process";\ncp["${SP}Sync"](process.execPath, ["s/srv.mjs"]);\n`,
+      "t/c-worker.test.js": 'import { Worker } from "node:worker_threads";\nnew Worker(new URL("../s/srv.mjs", import.meta.url));\n',
+      "t/c-join-tableau.test.js": `import { ${SP}Sync } from "node:child_process";\nconst a = ["s", "srv.mjs"].join("/");\n${SP}Sync(process.execPath, [a]);\n`,
+      "t/c-promisify.test.js": `import { promisify } from "node:util";\nimport { ${EX}File } from "node:child_process";\nconst run = promisify(${EX}File);\nawait run(process.execPath, ["s/srv.mjs"]);\n`,
+      "t/p-crochets.test.js": `import * as cp from "node:child_process";\nconst k = process.argv[3];\ncp[k](process.execPath, ["s/srv.mjs"]);\n`,
+      "t/git-alias.test.js": `import { ${EX}FileSync as __execFile } from "node:child_process";\n__execFile("git", ["status"]);\n`,
+      "t/chaine.test.js": `export const s = "${SP}Sync(process.execPath, [\\"s/srv.mjs\\"])";\n`,
       "t/p-fehlt.test.js": `import { ${SP}Sync } from "node:child_process";\n${SP}Sync(process.execPath, ["s/fehlt.mjs"]);\n`,
     };
     for (const [f, t] of Object.entries(dateien)) { fs.mkdirSync(path.join(d, path.dirname(f)), { recursive: true }); fs.writeFileSync(path.join(d, f), t); }
     const r = klassieren(d, Object.keys(dateien));
     expect(r.A).toEqual(["t/a-inline.test.js", "t/a-repo.test.js", "t/a-standard.test.js"]);
     expect(r.B).toEqual(["t/b-false.test.js", "t/b-fremd.test.js", "t/b-hilfe.test.js"]);
-    expect(r.C).toEqual(["t/c-exec.test.js", "t/c-execpath-als.test.js", "t/c-execpath.test.js", "t/c-fils.test.js", "t/c-hilfe-emb.test.js", "t/c-join.test.js", "t/c-npm.test.js", "t/c-tpl.test.js", "t/c-var-args.test.js"]);   // D1 : execPath importé + emballage, aide importée, join, gabarit, arguments en variable, npm en variable, exec(
-    expect(r.P).toEqual(["t/p-fehlt.test.js", "t/p-unbekannt.test.js"]);   // D1 : non suivable → « serveur possible », EXCLU (pas ignoré)
+    expect(r.C).toEqual(["t/c-alias.test.js", "t/c-crochets.test.js", "t/c-exec.test.js", "t/c-execpath-als.test.js", "t/c-execpath.test.js", "t/c-fils.test.js", "t/c-hilfe-emb.test.js", "t/c-join-tableau.test.js", "t/c-join.test.js", "t/c-npm.test.js", "t/c-promisify.test.js", "t/c-tpl.test.js", "t/c-var-args.test.js", "t/c-worker.test.js"]);   // D1 + L1   // D1 : execPath importé + emballage, aide importée, join, gabarit, arguments en variable, npm en variable, exec(
+    expect(r.P).toEqual(["t/p-crochets.test.js", "t/p-fehlt.test.js", "t/p-unbekannt.test.js"]);
+    for (const f of ["t/git-alias.test.js", "t/chaine.test.js"]) expect(r.alle.includes(f) || r.N.includes(f), f).toBe(false);   // git n'est pas node ; un lancement DANS une chaîne n'est pas un appel   // D1 : non suivable → « serveur possible », EXCLU (pas ignoré)
     expect(r.D).toEqual(["t/d-dist.test.js", "t/d-natif.test.js"]);
     expect(r.Dnatif).toEqual(["t/d-natif.test.js"]);   // RÈGLE NATIF : marqué par le nom, sans traitement (K-NATIF-GARDE)
     expect(r.N).toEqual(["t/n-neutre.test.js"]);
@@ -195,7 +205,7 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
     const gestern = { ...r, B: r.B.filter((f) => f !== "t/b-false.test.js") };
     expect(r.B.filter((f) => !gestern.B.includes(f))).toEqual(["t/b-false.test.js"]);
     expect(ausschluss(r)).toEqual([...r.A, ...r.B, ...r.C, ...r.D, ...r.N, ...r.P].sort());
-    expect(ausschluss(r).length).toBe(20);   // 3 A + 3 B + 9 C + 2 D + 1 N + 2 P
+    expect(ausschluss(r).length).toBe(26);   // 3 A + 3 B + 14 C + 2 D + 1 N + 3 P
     expect(ausschluss(r)).toEqual(expect.arrayContaining(["t/c-execpath.test.js", "t/c-hilfe-emb.test.js", "t/p-unbekannt.test.js", "t/n-neutre.test.js"]));   // COORD3 23:10Z : toutes les classes
   });
 });

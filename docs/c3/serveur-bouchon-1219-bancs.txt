@@ -1,6 +1,8 @@
-# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 2, C : 81, D : 47 (dont assemblage natif : 44) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 28
+# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 2, C : 79, D : 47 (dont assemblage natif : 44) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 29
 # A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms) ; P = lancement de processus non suivi (K-REVUE-4 D1)
 # À LA FUSION DANS UN TRAIN : régénérer (--graphe, puis sans argument) — l'arbre du train diffère de cette branche (ex. c2-langsam-c1-1219/langsam-c1-1219-chromium, absent ici)
+# LIMITES (décision C3, K-REVUE-4 00:13Z) : après L1 et L2, une NOUVELLE forme de lancement de la même famille va en réserve R (ici), sans bloquer, SAUF si un VRAI banc du dépôt s'échappe.
+# LIMITES : réserve — exception prouvée POSSIBLE pour src/__tests__/banc-ohne-prod/enveloppe-sondes.test.js (à faire) ; IMPOSSIBLE pour src/__tests__/sondes-garde/sonde-lauf.test.js (monte un vrai serveur vite).
 # LIMITE : détection statique ; une racine calculée à l'exécution est classée B (indécidable)
 ## A
 scripts/m3-css/sticky-peinture.test.js
@@ -296,10 +298,8 @@ src/__tests__/mod-unterkunft-1111/p029-uk-karte-format.test.js
 src/__tests__/n379-ein-lesbares-token-ist-keine-offene-sitzung.test.js
 src/__tests__/n380-un-refus-de-trop-nest-pas-un-bruit-inconnu.test.js
 src/__tests__/n395-un-canal-de-toute-l-app-declare-dans-une-seule-sonde.test.js
-src/__tests__/parcours-015-1111/garde-p015.test.js
 src/__tests__/parcours-029-1111/stamm-umbenennen-ohne-recht.test.js
 src/__tests__/parcours-068-1111/kosten-tausender.test.js
-src/__tests__/pglite-ausschluss-1219.test.js
 src/__tests__/preuves-1111/p068-azk-ungueltig.test.js
 src/__tests__/preuves-1111/p068-kosten-tausender.test.js
 src/__tests__/push-recette-urteil.test.js
@@ -402,9 +402,11 @@ src/__tests__/datenschutz/w1a-datenschutz.test.js
 src/__tests__/lager-zuordnen-1215/lager-zuordnen-1215.test.jsx
 src/__tests__/lauf4/portes-menage.test.js
 src/__tests__/n398-marqueur-destructif.test.js
+src/__tests__/paie-stack-filter-1219d.test.js
 src/__tests__/parcours-015-1111/tl-abwesenheiten-schirm.test.js
 src/__tests__/parcours-015-1111/tl-antraege-schirm.test.js
 src/__tests__/perf-porte-1114/porte-rendu.test.js
+src/__tests__/pglite-ausschluss-1219.test.js
 src/__tests__/piege-proxys-1112/lanceur-proxys.test.js
 src/__tests__/rechte/zurueck-auf-27-10-entscheide-pglite.test.js
 src/__tests__/rechte/zurueck-auf-27-10-erwartung.test.js
@@ -412,7 +414,6 @@ src/__tests__/rechte/zurueck-auf-27-10-main-pglite.test.js
 src/__tests__/rechte/zurueck-auf-27-10-neues-recht-pglite.test.js
 src/__tests__/rechte/zurueck-auf-27-10-pglite.test.js
 src/__tests__/sondes-garde/sonde-lauf.test.js
-src/__tests__/u-app1-g-1111/p031-f2-uhrzeit-warnt.test.js
 src/__tests__/v10.be-semoire.test.js
 src/__tests__/v10.ein-bericht-von-gestern-ist-kein-bericht.test.js
 src/lib/zwilling/__tests__/netz-1c-deno.test.js

@@ -1,7 +1,7 @@
 {
  "regel": "n°52 + D4/D5 (COORD3 23:10Z) — NON PROUVÉ (serveur : bouchon, scan natif de vite) : TOUS les bancs à serveur hors suite par défaut, sauf exceptions prouvées (AUSNAHMEN)",
  "quelle": "docs/c3/serveur-bouchon-1219-bancs.txt",
- "anzahl": 411,
+ "anzahl": 410,
  "pfade": [
   "scripts/m3-css/sticky-peinture.test.js",
   "scripts/v10/kampagne/__tests__/j0-lauf3.test.mjs",
@@ -201,7 +201,7 @@
   "src/__tests__/nuit-1121-ma/teamfil-anhang-doppeltipp.test.js",
   "src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser.test.js",
   "src/__tests__/p31-sonde-1114/sonde-15-fils-390-820-1440.test.js",
-  "src/__tests__/parcours-015-1111/garde-p015.test.js",
+  "src/__tests__/paie-stack-filter-1219d.test.js",
   "src/__tests__/parcours-015-1111/tl-abwesenheiten-schirm.test.js",
   "src/__tests__/parcours-015-1111/tl-antraege-schirm.test.js",
   "src/__tests__/parcours-029-1111/stamm-umbenennen-ohne-recht.test.js",
@@ -264,7 +264,6 @@
   "src/__tests__/team-chev-premium-1118/team-chev-premium-chromium.test.js",
   "src/__tests__/team-chev-survol-1118/team-chev-survol-chromium.test.js",
   "src/__tests__/team-gruppe-anhang-1118/team-gruppe-anhang-chromium.test.js",
-  "src/__tests__/u-app1-g-1111/p031-f2-uhrzeit-warnt.test.js",
   "src/__tests__/u-app3-1111/gf-l-04-schalter.test.js",
   "src/__tests__/v10.anmeldung-fenster.test.js",
   "src/__tests__/v10.be-km-plancher-in-kapitaelchen.test.js",
