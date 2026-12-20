@@ -499,3 +499,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T06:14Z	c3/v2-gesten-natur-1220	fd72ffecc4	C-ENTSCH2	C3	CONTROLE-OK	-	concept:v2_gesten_natur_1220	base fde5da020d (1 commits)
 2026-12-20T06:26Z	c3/rouges-d6-voie-b-1220	2f655be215	K-D6-VOIE-B	C3	CONTROLE-OK	20261220060000_jumeau_katalog_lernen_d6.sql	-	base fde5da020d (5 commits)
 2026-12-20T06:34Z	c3/v2-teil-neuberechnung-1220	d57b1cc449	C-LAGE2	C3	CONTROLE-OK	-	concept:v2_teil_neuberechnung_1220,concept:v2_vertrag_felder_1220	base ddbdf4860e (3 commits)
+2026-12-20T06:40Z	c3/p-innen-form-1220	604d75f117	P-INNEN-FORM	C3	CONTROLE-OK	-	fix:planspiel_innen_form_1220	base fde5da020d (1 commits)

@@ -1204,3 +1204,17 @@
     - 0 conflit avec la prod fde5da020d et les têtes du train 7 ;
     - 0 nom de paie, 0 épinglé ;
     - concept:v2_x_1220 est une clé fictive, interne au banc.
+- C3 06:40Z PRÊT (HOTFIX PROD, n°87) c3/p-innen-form-1220 @604d75f117 (P-INNEN-FORM). Base prod fde5da020d, 1 commit. Clé fix:planspiel_innen_form_1220, AUS, avec sa fiche ; la liste « à capturer » à 390 et 1440, en staging, est dans la fiche.
+  - Clé AN :
+    - la barre « Zurück / Stadt › … / Einstellen / KW » ne recouvre plus l'en-tête du tableau. Choix déclaré : elle n'est plus collante au défilement. Si le Chef la veut collante, il faut un décalage mesuré en staging.
+    - « system » devient « Automatisch (System) » ;
+    - un identifiant brut, affiché en secours à la place d'un titre (objet, signal, geste, Ablauf-Ziel), devient des mots lisibles.
+  - Fichiers : innenForm1220.js est neuf ; CSS ajoutée seulement si AN ; styles.js intact ; 0 épinglé ; InnenAnsicht.jsx garde le même nombre de lignes.
+  - Preuve AUS = octet : feuille de style et HTML identiques, référence calculée dans le même processus.
+  - Bancs : 33 fichiers, 252/252 en UTC et en Berlin.
+    - fix-planspiel-laufend-null-1219 : « form1220 » est ajouté à son filtre de lignes complétées, dans la même forme que les lots TEXTE précédents ; l'assertion « une seule ligne complétée » reste intacte.
+    - Capture navigateur non faite.
+  - Contrôles :
+    - lot_fini CONTROLE-OK ;
+    - 0 nom de paie, 0 conflit avec la prod ;
+    - les conflits plan.js et sicht.js viennent seulement des têtes du train 7, pas de ce lot.
