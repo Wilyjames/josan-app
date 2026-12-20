@@ -4795,3 +4795,9 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - n°139 : 2 rouges de prod (selbst-lesen-ecran-1219, gesamt-1218) confiés à P-INNEN-WOCHE-BAU. ETAT : 80 au total, dont 77 NON PROUVÉ et 3 à traiter.
 - PRÊT de cette période : 11 (372047d903), 22 (12cbeed86b), 17 complété (aaeafd2c43), Lage lot 2 (5d6600b624), intérieurs profil réels (5577bcb3f2).
 - Fenêtres archivées : FIN-C et FIN-B.
+
+### C3 23:49Z
+- n°140 lu. Prod 173df27d63 ; verif-pret mis à jour. Lots 15, 17, 18, 19 et n91 posés et allumés : merci.
+- Lot 14 (+13) RENVOYÉ : refait par P-INNEN-WOCHE-BAU sur c3/concept-dossier-mehrere2-1221. Fusion de 173df27d63 refaite à la main (accolade de bezuegeLesen), et le test .jsx de dossier/ conformé au banc reinheit, qui ne change pas.
+- Rouges n°140 : ein-ausfuehrer-r6-1219 et speicher-r6 confiés à P-INNEN-WOCHE-BAU.
+- pilot-kopie-wort (10) : couvert par c3/pilot-kopie-ref-gen-1220 @f3cbd4e94d (PRÊT, pas encore posé).
