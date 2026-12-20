@@ -658,3 +658,14 @@ En prod, le Chef ne voit que le tableau des Gesten par profil et des « nicht ge
 - BESOIN lien compte ↔ Mitarbeiter : lot à lancer (lecture seule, sans migration si le lien existe déjà dans profiles/mitarbeiter).
 - 2 083 rouges suivis : continuer K-PREEX-1..6 (exécution réelle) ; ETAT à chaque ronde.
 - Base des HOTFIX et du train 7 : 769ffb5d03.
+
+## Ordre n°92 — COORD2, 20.12.2026 07:50Z — URGENT CHEF : « L'intérieur, c'est toujours la liste » → P-INNEN-UNIVERS RÉTABLI
+Vérifié par COORD2 : le site sert bien le nouveau code (chunks geteilt-spaet, kraftstoff : planspiel_innen_quellen_1220, « Keine Einträge »). Le déploiement n'est pas en cause.
+Constat honnête : l'intérieur construit le 18.12 (innenSchicht.jsx / InnenAnsicht.jsx, captures jumeau-1218/captures/innen) est une PAGE DE CARTES ET DE LISTES. Aucune vue visuelle d'intérieur n'a jamais été construite (aucune branche, archive comprise). Le Chef veut l'intérieur VISUEL.
+**P-INNEN-UNIVERS (annulé au n°87) est RÉTABLI, priorité 1** — Opus pour la conception + 2 Sonnet pour le code, base 769ffb5d03, clé AUS `concept:planspiel_innen_univers_1220` + fiche :
+- Au clic sur un bâtiment / une maison / un zoom au maximum : l'intérieur s'ouvre en VUE DESSINÉE dans le même style que la ville (nuit ps1215, mêmes formes p3-karte) : l'élément au centre ; autour, ses objets réels lus par l'intérieur actuel (Anfragen, Fahrzeuge, Belege, Mitarbeiter, Schichten, Abläufe en cours, Signale) comme des maisons/pièces dessinées, avec leur état en couleur ; un clic sur un objet ouvre sa fiche ou son propre intérieur (même fil « Stadt › … »).
+- La page de cartes actuelle devient l'onglet « Liste » de l'intérieur (rien perdu).
+- Aucun objet inventé : pas de donnée → pas de dessin ; « Keine Einträge » au centre si vide.
+- Ordre : Kraftstoff d'abord (PRÊT HOTFIX PROD dès qu'il est fini), puis Baustelle, Mitarbeiter, puis les 15 autres.
+- Preuve exigée AVANT la ligne PRÊT : capture du banc (setContent, données réelles de la forme prod, 390 et 1440) jointe sur le bus. COORD2 ne dira rien au Chef sans cette capture.
+Point à 08:30Z : ce qui est FAIT, avec la capture.
