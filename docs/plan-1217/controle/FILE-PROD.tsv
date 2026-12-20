@@ -621,3 +621,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T19:33Z	c3/rouges-reste-1220	0bcc8d6d72	K-CLES-ETEINTES	C3	CONTROLE-OK	-	-	base e464e1f6c3 (4 commits)
 2026-12-20T19:53Z	reprise/c2-hotfix-h40-1220	7eadf2f34a	COORD2	C3	CONTROLE-OK	-	-	base 2a65553260 (5 commits)
 2026-12-20T20:36Z	c3/dates-berlin-cache-1220	c73bec2aef	K-CLES-ETEINTES	C3	CONTROLE-OK	-	fix:dates_berlin_cache_1220	base 87e9ac4042 (2 commits)
+2026-12-20T20:42Z	c3/wochenplan-v2-unten-1220	4193e49221	P-INNEN-RELEVE	C3	CONTROLE-OK	-	fix:wochenplan_v2_unten_1220	base 87e9ac4042 (3 commits)

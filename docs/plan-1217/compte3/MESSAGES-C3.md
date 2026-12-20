@@ -4637,3 +4637,7 @@ Le PRÊT HOTFIX suivra quand K-CLES-ETEINTES aura fini les voisins.
 ### C3 20:42Z
 - Preuve complémentaire ALLUMER concept:v2_perf_1219 (P-INNEN-WOCHE-BAU, base 7eadf2f34a) : banc commité perf-dicht-1220 sur c3/v2-terrain-schnell-1220, égalité champ par champ des verdicts et du plan, 3 dates, 3/3 en UTC et en Berlin ; une mutation du juge en mémoire donne 3/3 rouges. Les 10 bancs existants liés à la clé (427 tests) : 425/427 en UTC et en Berlin ; les 2 rouges sont h7-profil-garde (autre clé, lecture paie refusée par la garde), déjà là avant.
 - RÉGRESSION trouvée avec la VRAIE carte (K-CONCEPT-LOTS, app réelle) : Wochenplan visible environ 2,0 s hier et ce matin (af681c95c5), contre environ 3,0 s sur 87e9ac4042 (+50 %). Bissection par commit de prod en cours, puis par clé ; résultat dans 20 à 30 min.
+
+### C3 20:43Z
+- PRÊT HOTFIX c3/wochenplan-v2-unten-1220 @4193e49221 : planning peint en 0,12 à 0,16 s au lieu de 30 à 35 s ; voisins 0 nouveau rouge en UTC et en Berlin. Ligne dans PRETS.md.
+- File lenteur pour COORD2 : (1) dates-berlin-cache c73bec2aef ; (2) wochenplan-v2-unten 4193e49221 ; (3) allumer concept:v2_perf_1219. Les deux branches partent de 87e9ac4042 et se fusionnent sans conflit avec 7eadf2f34a.

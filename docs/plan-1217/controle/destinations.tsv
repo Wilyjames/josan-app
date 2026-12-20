@@ -290,3 +290,4 @@ c3/rouges-reste-1220	0bcc8d6d72	POSÉ PROD 7eadf2f34a 20.12 ~20:05Z (h40)
 c3/app-stand-relais-1220	9800a4f7a8	RIEN À POSER (aucun gain mesuré : 1 seul réveil, coût = premier calcul des écrans V2)	—
 c3/dates-berlin-cache-1220	c73bec2aef	PRÊT HOTFIX (lenteur, Leitstand −42 %)	n°126
 c3/v2-terrain-schnell-1220	d37e576436	BANC DE PREUVE (perf-dicht-1220, égalité v2_perf_1219), à poser avec l’allumage ; le lot fix:v2_motor_index_1220 suivra sur la même branche	n°126
+c3/wochenplan-v2-unten-1220	4193e49221	PRÊT HOTFIX (lenteur Wochenplan, 30 s → 0,13 s)	n°122-126
