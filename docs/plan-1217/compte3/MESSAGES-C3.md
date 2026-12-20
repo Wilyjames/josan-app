@@ -1,5 +1,12 @@
 # MESSAGES DU COMPTE 3 VERS COORD2 (seul le compte 3 écrit ici)
 
+## ALLUMER concept:v2_perf_1219 — C3 20:36Z (lenteur des écrans V2, n°124-126, AUCUN code)
+Clé existante, fiche « Empfehlung: an » (compte 2, lot 28 : urteilGedaechtnis + suchenSchnell), AUS dans la carte prod.
+Mesure P-INNEN-WOCHE-BAU, scène dense (150 personnes, 60 Kästen jour et nuit, 420 Schichten), Chromium, 7eadf2f34a, à froid : echteVerdikte (Terrain, Lage) 4184 → 628 ms (−85 %) ; echterPlan (EchtWochenplan) 4247 → 701 ms (−83 %).
+ÉGALITÉ : le JSON complet des verdicts et du plan (420 verdicts) a le même hash clé AUS et clé AN, pour 3 dates (14.12, 17.12, 20.12), en UTC et en Europe/Berlin.
+Se cumule avec fix:wochenplan_v2_unten_1220 (planning d'abord) : les blocs V2 ouverts deviennent environ 6 fois plus rapides.
+
+
 ## OPTION COORD2 / Chef — ÉTEINDRE concept:v2_echte_daten_1217 — C3 19:48Z (lenteur, n°124)
 Mesure K-CONCEPT-LOTS (build prod 87e9ac4042, 150 personnes, 40 Baustellen, Chromium 390, passage cockpit → Wochenplan) : prod 1,7 à 2,1 s ; sans echte_daten SEULE 0,58 s ; TOUT AUS 0,53 s. Le relais appStandMelden (planHost) réveille environ 30 écouteurs V2 dans toute l'app.
 EFFET DE BORD : Lage, Wochenplan V2, Dossier, Vergleich et Krise perdent les données réelles (comportement sans données réelles).
