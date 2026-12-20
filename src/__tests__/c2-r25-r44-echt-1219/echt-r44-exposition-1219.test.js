@@ -60,7 +60,7 @@ describe("R44 · exposition réelle — AUS = octet", () => {
     // ses noms exportés ; la simple chaîne « expositionEcht.js » (LAUF_LESER de anschluss/sicht.js:199, liste de noms) n'en est pas un.
     expect(PAIE_ICASE.length).toBe(5);
     const MUSTER = String.raw`(from|import\s*\(|require\s*\()\s*['"][^'"]*expositionEcht(\.js)?['"]|\b(expositionEchtLesen|expositionEchtAn|expositionAusLauf)\b`;
-    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", MUSTER, "--", "src", ":!*__tests__*", ...PAIE_AUSSCHLUSS, ...PAIE_ICASE], { encoding: "utf8" }).trim().split("\n").sort();
+    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", MUSTER, "--", "src", ":!*__tests__*", ...PAIE_AUSSCHLUSS, ...PAIE_ICASE, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js"], { encoding: "utf8" }).trim().split("\n").sort();   // K-TOUT-4a (20.12) : exclusions littérales de la règle de paie (comme 345cbadc5d)
     expect(importeure).toEqual(["src/modules/v2/ansicht/exposition/expositionEcht.js"]);
   });
 });

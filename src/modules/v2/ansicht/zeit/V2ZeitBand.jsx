@@ -28,7 +28,7 @@ import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { zeitAudit13An, zeitSchnitt, fehlerJeHorizont } from "../../zeit/audit13.js";
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
 import { kopieFakten, kopiePrognose, kopieSchnitt, kopieFehlerFaelle, ZEIT_KOPIE_JETZT } from "./kopie.js"; import { prognoseEchtDazu } from "../prognose134/dazu.js";   // V2-RACCORD I166b : §13.4 réel (concept:v2_prognose_echt_1219 AUS : null)
-import { wissenAmDazu, folgewocheDazu, gesamtFrischDazu, naechste24Dazu, planStaendeDazu, horizont90Dazu } from "../zeitluecken1220/dazu.js";
+import { wissenAmDazu, folgewocheDazu, gesamtFrischDazu, naechste24Dazu, planStaendeDazu, horizont90Dazu } from "../zeitluecken1220/dazu.js";   import { zeilenText } from "../texte1220.js";   // fix:v2_texte_1220 (AUS : la phrase d'hier)
 
 export const V2_ECRAN_ZEIT = "concept:v2_ecran_zeit_1219";
 /** Les deux clés « an » (lecture de la carte ; toute erreur → AUS). */
@@ -152,7 +152,7 @@ export function ZeitAnsicht({ jetzt, kopie = true, startSicht = "jetzt", schnitt
               <p className="v2e-ueber">{tt("Liste zur Bezugszeit · Plan, Entwurf und Annahme getrennt")}</p>
               {sm.liste ? (
                 <>
-                  <p className="v2e-leise">{tt(sm.liste.text)}</p>
+                  <p className="v2e-leise">{tt(zeilenText(sm.liste.text))}</p>
                   {sm.liste.zeilen.length ? (
                     <ul className="v2z-liste">
                       {sm.liste.zeilen.map((z) => <li key={z.id} data-zeile={z.id} data-stand={z.stand}><b>{tt(z.titel)}</b> <span className="v2e-leise">· {tt(z.standText)} · {tt("Ergebnis")}: {tt(z.ergebnis)}</span></li>)}

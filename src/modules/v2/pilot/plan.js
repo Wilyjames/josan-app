@@ -168,6 +168,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_zwei_tabs_c2_1219", phase: "referenz", sieht: MOTOR, was: "Schutz: zwei Tabs überschreiben sich nicht still (kein Bildschirm)" },   // QUELLEN #220 final : fiche 953e4d347d (aucune vue, une garde) — à confirmer compte 2
   { key: "concept:v2_buero_listen_1219", phase: "vorbereitung", sieht: MOTOR, was: "Vier Büro-Listen im Lage-Ergebnis (kein Bildschirm)" },   // I107 ④ (compte 1, A52 : à confirmer, besoins)
   { key: "concept:v2_pilot_p3_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot: Aussetzen-Prüfung aus den Recette-Ergebnissen" },   // C2-DEFAUTS-ESSAI-N : avec v2_pilot_1218 (fiche : Geschäftsführung, Administrator)
+  { key: "concept:v2_pilot_befunde_1220", phase: "referenz", sieht: LEITUNG, was: "Pilot: Zähler der Aussetzen-Prüfung aus den Recette-Ergebnissen im Pilot-Plan" },   // C3 (20.12, lot 24, §17.3)
   { key: "concept:v2_wochen_ordnung_1219", phase: "referenz", sieht: MOTOR, was: "Personal: Wochen in der Reihenfolge des Kalenders" },   // I170 : fiche concept-v2-wochen-ordnung-1219 (« kein eigener Bildschirm »)
   { key: "concept:v2_lektion_revision_1219", phase: "referenz", sieht: MOTOR, was: "Gedächtnis: Lektion zur Revision fällig" },   // I170 : fiche concept-v2-lektion-revision-1219 (« kein eigener Bildschirm, reiner Text des Signals »)
   // Vergleich — fiktive Krise und Vergleich, nur Zwilling-Steuerung
@@ -187,7 +188,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_steuerung_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Zwilling-Steuerung: vier Wege" },
   { key: "concept:v2_bestaetigung_verantwortlich_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Verantwortlicher je Zusage, „ohne Antwort“" },
   { key: "concept:v2_fristen_fragil_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen und Fragilität (8.3, 8.4)" },   // QUELLEN #220 final : fiche 45c5595f86 (écran sous Krise, comme bestaetigung_verantwortlich) — à confirmer compte 2
-  { key: "concept:v2_fristen_echt_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen auf echten Daten (nur mit fristen_fragil)" },   // I150i compte 2 : fiche concept-v2-fristen-echt-1219.md ; sans effet tant que fristen_fragil reste AUS
+  { key: "concept:v2_fristen_echt_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen auf echten Daten (nur mit „Fristen fragil“)" },   // I150i compte 2 : fiche concept-v2-fristen-echt-1219.md ; sans effet tant que fristen_fragil reste AUS
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
   { key: "concept:v2_echte_daten_1217", phase: "pilot", sieht: LEITUNG, was: "Echte Daten lesen (in den Leitungs-Bildschirmen)" },
   { key: "concept:v2_domaenen_alle_1219", phase: "vorbereitung", sieht: PLAN, was: "Quellenband: eine Zeile je Bereich (Personal, Fahrzeug, Unterkunft, Material, Büro), V2 und V1 (nur mit Echte Daten an)" },   // K-R5 (compte 3) : fiche concept-v2-domaenen-alle-1219.md (pilot-173-174 ①)
@@ -208,8 +209,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_team_ecran_1219", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan: Karte „Neue Baustelle“ (Team, Termine, Nächte; Simulation)" },
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
   { key: "concept:v2_distinkt_klick_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: bedrohte Stunden einmal gezählt, je Dienst beim Klick" },   // CORRIGÉ inter-lots (4) : T2 ce13bffb5b (K-LOTS-TAFEL), fiche concept-v2-distinkt-klick-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
-  { key: "concept:v2_reserve_soll_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: was die Reserve kostet (Varianten, Änderungen, Personen, Stunden), mit Recht « plan »" },   // CORRIGÉ inter-lots (4) : T3' b58558cbcf (K-LOTS-TAFEL), fiche concept-v2-reserve-soll-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
-  { key: "concept:v2_gewinn_marginal_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: Grenzgewinn je Maßnahme, heute und morgen, mit Recht « plan »" },   // CORRIGÉ inter-lots (4) : T5 234c77f4f0 (K-LOTS-TAFEL), fiche concept-v2-gewinn-marginal-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
+  { key: "concept:v2_reserve_soll_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: was die Reserve kostet (Varianten, Änderungen, Personen, Stunden), mit Recht „plan“" },   // CORRIGÉ inter-lots (4) : T3' b58558cbcf (K-LOTS-TAFEL), fiche concept-v2-reserve-soll-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
+  { key: "concept:v2_gewinn_marginal_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: Grenzgewinn je Maßnahme, heute und morgen, mit Recht „plan“" },   // CORRIGÉ inter-lots (4) : T5 234c77f4f0 (K-LOTS-TAFEL), fiche concept-v2-gewinn-marginal-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
   { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle auf echten Daten (nur mit Ergebniskontrolle und Echte Daten an)" },   // QUELLEN 19.12 : fiche 85fa90b5cb (A8) — lit le réel, agit seulement si v2_ergebnis_1218 (vorbereitung) ET v2_echte_daten_1217 (pilot) AN : même phase et même population que l'écran hôte
   { key: "concept:v2_tausch_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Tausch-Anträge aus den echten Daten (R57), von keinem Bildschirm gerufen" },   // I158g : fiche I161d (fusion I161e e810b64385) absente du plan → liste exacte rouge
@@ -256,8 +257,9 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_audit_12_1219", phase: "vorbereitung", sieht: PLAN, was: "Propagation: Träger, Wiederholung, Abschluss je Signal" },
   { key: "concept:v2_entscheidung_anlegen_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Entscheidung anlegen (Menü „Entscheidungen“)" },   // I107 ④ (compte 1, A2 : à confirmer, besoins)
   { key: "concept:v2_prognose_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Gespeicherte Prognosen: Horizont und Fälligkeit (echte Daten)" },   // I166b (§13.4, compte 2) : lecteur réel n3_prognose_ist
-  { key: "concept:v2_wissen_am_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Passé: damals gewusst, heute bekannt (echte Daten)" },   // lot c3 20.12 (§13.1 l. 930, §13.2 l. 941)
+  { key: "concept:v2_wissen_am_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Vergangenheit: damals gewusst, heute bekannt (echte Daten)" },   // lot c3 20.12 (§13.1 l. 930, §13.2 l. 941)
   { key: "concept:v2_vergleich_folgewoche_1220", phase: "vorbereitung", sieht: PLAN, was: "Folgewoche: letzte vollständige Lesung, Variante als Annahme" },   // lot c3 20.12 (§13.6 l. 984)
+  { key: "concept:v2_ordnung_regel_1220", phase: "vorbereitung", sieht: PLAN, was: "Leitstand „Jetzt zuerst“: die Regel der Reihenfolge und die Stufe je Fall" },   // lot 9 n°105 c3 20.12 (§6.5 l.434)
   { key: "concept:v2_gesamt_frisch_1220", phase: "vorbereitung", sieht: PLAN, was: "Gesamtstand der Quellen: nur „aktuell“, wenn jede kritische Quelle gelesen und gültig ist" },   // lot c3 20.12 (§13.1 l. 931)
   { key: "concept:v2_naechste_24_std_1220", phase: "vorbereitung", sieht: PLAN, was: "Nächste 24 Std.: Schichten je Intervall, Bestätigung, Posten, Zeit für Ersatz (echte Daten)" },   // lot c3 20.12 (§13.1 l. 932)
   { key: "concept:v2_plan_staende_1220", phase: "vorbereitung", sieht: PLAN, was: "Plan in 30 Tagen: veröffentlicht, Entwurf und Annahme getrennt (echte Daten, Stand nicht gelesen)" },   // lot c3 20.12 (§13.1 l. 934)

@@ -6,7 +6,7 @@
 //  absences et plages de travail ne sont lus par aucune source de l'app → « nicht gelesen » / « nicht gemessen », jamais 0.
 //  Données injectables (`daten`) : bancs. Aucun id technique, aucun montant, aucun motif d'absence, aucune ville à l'écran.
 // ============================================================
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";   import { organisation1220An, bueroAntwortLesen, kontenAusBuero, zeilenMitKonten } from "./organisationKonten1220.js";   // P-INNEN-ORGANISATION (fix:planspiel_innen_organisation_1220, AUS : aucun appel)
 import { tt } from "../../../../i18n.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
 import { rechteTabelle, rechteAbonnieren, rechteStand } from "../../../../lib/rechteSpeicher.js";
@@ -48,6 +48,8 @@ export const organisationErlaubt = () => PROFIL_IDS.includes(String((verlaufAkte
 
 export function OrganisationEcht({ daten = null }) {
   useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);
+  const [kj1220, setKj1220] = useState(null);   // P-INNEN-ORGANISATION : les comptes par profil (lecture de l'écran Büro) ; AUS ou `daten` (bancs) : jamais lu
+  useEffect(() => { if (daten || !organisation1220An() || !organisationErlaubt()) return undefined; let lebt = true; bueroAntwortLesen().then((r) => { if (lebt) setKj1220(kontenAusBuero(r, PROFIL_IDS)); }); return () => { lebt = false; }; }, [daten]);
   if (!organisationErlaubt()) return <div className="v2e-karte" data-anker="v2.organisation"><p className="v2e-leise">{tt("Keine Berechtigung")}</p></div>;
   const d = daten || {};
   const b = organisationBild({ tabelle: d.tabelle !== undefined ? d.tabelle : rechteTabelle(), konten: d.konten ?? null, abwesend: d.abwesend ?? null, plagen: d.plagen ?? null, zeitraum: d.zeitraum ?? null });
@@ -59,7 +61,7 @@ export function OrganisationEcht({ daten = null }) {
         <p className="v2e-leise">{tt("Funktion, Profil, Konto und Person sind vier verschiedene Dinge: mehrere Konten können ein Profil tragen, eine Person kann mehrere Funktionen ausüben, und fällt ein Titular aus, bleibt die Funktion bestehen, solange ein anderes Konto sie trägt.")}</p>
         <p className="v2e-leise">{tt("Kapazität wird aus den Arbeitszeiten abgeleitet (höchstens 10 Std. pro Tag), nie aus der Zahl der Regeln. Ohne gelesene Arbeitszeiten: nicht gemessen.")}</p>
       </div>
-      {b.zeilen.map((z) => <Zeile key={z.profil} z={z} />)}
+      {zeilenMitKonten(b.zeilen, kj1220).map((z) => <Zeile key={z.profil} z={z} />)}
     </div>
   );
 }

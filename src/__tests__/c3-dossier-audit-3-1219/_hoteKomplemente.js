@@ -121,7 +121,16 @@ export function basis(wurzel, essaiRef = ESSAI_REF, quelle = PROD_QUELLE) {
     const kand = [["essai", git(wurzel, ["merge-base", "HEAD", essaiRef])], ["prod", git(wurzel, ["merge-base", "HEAD", p])]]
       .map(([art, mb]) => ({ art, mb, n: Number(git(wurzel, ["rev-list", "--count", `${mb}..HEAD`])) }));
     kand.sort((a, b) => a.n - b.n);
+    const lot = lotCommit(wurzel);   // K-PREEX-5 (20.12) : la prod contient le lot (30f6256a3f, PROD-SHA 81f759f832 du 20.12) → base = le parent du lot
+    if (lot && kand[0].mb !== lot && git(wurzel, ["merge-base", kand[0].mb, lot]) === lot) return { mb: git(wurzel, ["rev-parse", `${lot}^`]), art: "lot" };
     return { mb: kand[0].mb, art: kand[0].art };
+  } catch { return null; }
+}
+/** Le commit qui pose le lot (le plus ancien, depuis HEAD, qui ajoute « fix:dossier_audit_3_1219 » à un hôte) — calculé, jamais un sha du banc. */
+export function lotCommit(wurzel) {
+  try {
+    const c = git(wurzel, ["log", "--reverse", "--format=%H", "-S", FIX.trim().replace(/^\/\/\s*/, ""), "HEAD", "--", ...Object.values(HOTE).map((h) => h.datei)]).split("\n")[0];
+    return /^[0-9a-f]{40}$/.test(c) ? c : null;
   } catch { return null; }
 }
 /** Le diff -U0 du fichier depuis cette base (arbre de travail compris) ; null si la base est introuvable. */
