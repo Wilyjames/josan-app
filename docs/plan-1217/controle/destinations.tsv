@@ -182,3 +182,4 @@ c3/v2-ordnung-regel-1220	caf6ed0af8	train 8 (PRÊT C3, n°105 lot 9)	n°105
 c3/v2-signal-doppel-1220	5563edfa0c	DÉPLOYÉ (dans d427e8be69, clé AN)	n°111
 reprise/c2-hotfix-sd-1220	d427e8be69	DÉPLOYÉ (prod)	n°111
 c3/v2-variante-neu-1220	cb2907e9aa	RENVOYÉ À C3 (4 conflits avec le train 7 : V2ZeitBand.jsx, zeitluecken1220/dazu.js + 2 bancs)	n°111
+c3/v2-vertrag-alle-1220	e17c0ea62a	HOTFIX PROD (PRÊT C3, n°105 lot 10)	n°105
