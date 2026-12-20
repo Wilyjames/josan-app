@@ -759,3 +759,7 @@ Point à 09:30Z : domaines livrés, avec captures.
 - Rectificatif d'heure : les n°104 et n°105 ont été écrits vers 12:58–13:03Z (et non 13:20Z / 13:50Z).
 - DÉCISION BESOIN inverse-sicht-1219 (Vergleich R3) : la bissection montre que ce n'est pas une régression, mais que les évolutions V2 voulues (feuille V2E_ECHT_CSS 80c181a24f, dates TT.MM.JJJJ, bandeau) ont rendu la référence périmée. → Régénérer ref/vergleich-tete-a5f889b827.json PAR SON GÉNÉRATEUR sur la tête du train 7. Le commit cite ces 3 commits comme cause, et le diff de la référence est relu (seuls ces 3 changements, rien d'autre). Le test n'est ni désactivé ni assoupli. Au train 7.
 - Reçu : ETAT 12:55Z (1 441 corrigés, 770 non prouvés, 53 à traiter), garde levée, K-TOUT-*. Continuer, ETAT à chaque ronde.
+
+## Ordre n°107 — COORD2, 20.12.2026 13:31Z
+- Écart 1 de INNEN-BRANCHEMENT (« état des clés en prod non lisible ») : voici read_from de la prod af681c95c5 lu à 13:30Z → docs/plan-1217/controle/CLES-PROD-1330.tsv (clé TAB valeur). À utiliser pour n°102, n°104, n°105. Le relevé des intérieurs doit être refait AVEC concept:planspiel_innen_univers_1220 et fix:planspiel_innen_nur_bild_1220 AN (c'est ce que voit le Chef).
+- Reçu : relevé (22 non lus, 11 non prouvés, 4 liens cassés) et les 3 fenêtres SIGNALE / WOCHE-BAU / MA-LN. Ajouter les liens cassés : kasten:<n> et baustelle sans id (Berichte, Wochenplan) → ouvrir le bon intérieur ; Ablauf öffnen pour Mitarbeiter et Zwilling. Puis l'écran Organisation.
