@@ -492,3 +492,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T05:52Z	c3/v2-baustelle-abschluss-1220	23fe683d3c	C-SIGNALE3	C3	CONTROLE-OK	-	concept:v2_abschluss_nachweis_1220,concept:v2_baustelle_abschluss_1220,concept:v2_erste_schicht_bedingungen_1220	base 35613923d9 (6 commits)
 2026-12-20T05:52Z	c3/rouges-hors-liste-hotes-1220	ee599cc2d3	K-HORS-LISTE	C3	CONTROLE-OK	-	-	base 35613923d9 (10 commits)
 2026-12-20T05:52Z	c3/train7-registres-1220	f2a04a24a3	K-TRAIN-6b	C3	CONTROLE-OK	-	-	base fde5da020d (5 commits)
+2026-12-20T06:01Z	c3/v2-basis-auftrag-1220	772441fbd5	C-LAGE3	C3	CONTROLE-OK	-	concept:v2_basis_auftrag_1220	base fde5da020d (1 commits)

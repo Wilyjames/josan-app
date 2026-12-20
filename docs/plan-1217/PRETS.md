@@ -1086,3 +1086,19 @@
     - lot_fini CONTROLE-OK ;
     - 0 nom de paie, 0 épinglé, 0 select, px ou lookbehind ;
     - conflit sicht.js avec fde5da020d et f2a04a24a3, à unir au train 7.
+- C3 06:01Z PRÊT (train 7) c3/v2-basis-auftrag-1220 @772441fbd5 (C-LAGE3, basis_auftrag 19.1c). Clé concept:v2_basis_auftrag_1220, AUS, avec sa fiche et 1 ligne plan.js (phase referenz, MOTOR). Base prod fde5da020d.
+  - Clé AN : la ligne Bedarfsdeckung de la Lage dit « Basis: Plan (abgeleitet) · Auftrag nicht gelesen ». Jamais « Auftrag » ni « fest », car le statut d'Auftrag n'existe que dans Projekte, qui n'est pas lu.
+  - Fichiers :
+    - modell.js reste à 164 lignes (règle REPLI) ;
+    - V2LageVoll.jsx, App.jsx et styles.js : 0 ligne ;
+    - pilot-173-174 : exemption par le nom exact de la clé, avec commentaire (« auftrag » déclenche le filtre du banc).
+  - Preuve AUS = octet dans le même processus : 7 valeurs × 4 cas × echte_daten AN et AUS ; basisText identité.
+  - Bancs : 62 lancés en UTC et en Berlin, 0 rouge neuf.
+    - Rouges identiques à la base fde5da020d, même test et même message : liste-karte, glossar-a30, sprache-1219, selbst-lesen-ecran, g15-teil-ablage, lage-ergebnis-t4, pilot-1218, pilot-173-174 « liste exacte » (écart de 4 inchangé), pilot-kopie-wort (empreinte figée).
+    - allumage-21 et moteurs-1216-tete : course sur un fichier temporaire en suite, verts seuls.
+    - 21 bancs natif ou vitest fils : NON PROUVÉ.
+  - Contrôles :
+    - lot_fini CONTROLE-OK ;
+    - 0 nom de paie, 0 épinglé ;
+    - conflits seulement ceux déjà connus : plan.js (ajouts) et sicht.js, hérités de la base, à unir au train 7.
+  - DÉCISION CHEF : une source du statut d'Auftrag hors Projekte (lecture seule), ou bien « abgeleitet » accepté comme état final.
