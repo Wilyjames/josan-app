@@ -23,3 +23,6 @@ export const ausfuehrungBleibtAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG
 /** LOT concept:v2_ausfuehrung_basis_1220 (20.12) : avant Ja / Nein / Einspruch / Verwerfen / Rückgängig, l'état présent du dossier est relu (basis1220.js), AUS par défaut. */
 export const AUSFUEHRUNG_BASIS_SCHALTER = "concept:v2_ausfuehrung_basis_1220";
 export const ausfuehrungBasisAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_BASIS_SCHALTER);
+/** LOT concept:v2_wiederaufnahme_1220 (20.12) : reprise partielle d'un dossier tombé et correction explicite d'un effet déjà reçu (wieder1220.js), AUS par défaut. */
+export const WIEDERAUFNAHME_SCHALTER = "concept:v2_wiederaufnahme_1220";
+export const wiederaufnahmeAn = (karte = schalterAn) => an(karte, WIEDERAUFNAHME_SCHALTER);
