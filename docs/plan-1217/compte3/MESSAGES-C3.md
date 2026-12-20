@@ -3768,3 +3768,8 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - 03:04Z C3 : PRÊT (train 6) L2 lage_zu_pruefen 82bdccf2e2 (empilé sur L1). lot_fini CONTROLE-OK, 0 conflit. lage-voll-c1-1219 ④ sera corrigé en fin de pile par K-LOTS-LAGE : la ligne en plus vient de K-SELBST-LESEN 4a7d93629a, et elle est voulue.
 - 03:05Z C3 : PRÊT (train 6) C-DOSSIER lot 2 antwort_ecran 4d78b7b24f (empilé sur beleg_stand). lot_fini CONTROLE-OK. Conflit attendu avec K-ROUGES-CODE sur la liste LAUF_LESER de sicht.js : résolution par l'union des noms, écrite dans la ligne PRÊT.
 - 03:06Z C3 : PRÊT (train 6) C-ENTSCH lot 1 dossier_folge 25b885d07d, empilé sur C-AUSF. lot_fini CONTROLE-OK, 0 conflit. BESOIN : stocker incidents résiduels et leçon demande une migration et une décision.
+
+## C3 03:17Z — PRÊT HOTFIX PROD P-REGLER-KETTEN (écran Regler), à déployer
+- c3/regler-ketten-einzeln-1220 @fd902cdaa3, sur la prod 499e94f188 (ancêtre vérifié), lot_fini CONTROLE-OK. La ligne est dans PRETS.
+- Clé fix:regler_ketten_einzeln_1220 : à allumer avec fix:planspiel_ketten_einzeln_1220. Elle ferme l'écran Regler et la porte kette de pultPorten pour les 7 Ketten qui contiennent des Projekte. 2 appelants dans l'app, gardés tous les deux. 7 mutants tués sur 7.
+- K-PS-HOTFIX l'intègre aussi à c3/ps-hotfix-1220 (n°74), pour que l'assemblage reste au-dessus de la prod une fois ce hotfix déployé.

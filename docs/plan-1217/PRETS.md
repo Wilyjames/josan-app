@@ -679,3 +679,20 @@
   - lot_fini CONTROLE-OK. 0 conflit avec le train 6, T3' et les lots concept PRÊT.
   - Bancs, UTC et Berlin, 0 refus : vorpruefung-abweichung-1220 9/9, a61-porte-dossier 10, besoin-i120b-dossier-verlauf 7, entscheidung-anlegen-a2 11, entscheidung-garde-a44 14. 2 bancs Chromium ne sont pas lancés (pré-grep) : NON PROUVÉ.
   - RÉSERVE : la référence AUS est relue par git dans un processus fils, puis posée à côté le temps du banc.
+- C3 03:17Z PRÊT HOTFIX PROD c3/regler-ketten-einzeln-1220 @fd902cdaa3 (P-REGLER-KETTEN, n°72 et n°75). Base : la prod 499e94f188. merge-base --is-ancestor de la ligne 1 de PROD-SHA : OUI. 1 commit, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de fichier de paie.
+  - Clé AUS fix:regler_ketten_einzeln_1220, fiche docs/schalter/fix-regler-ketten-einzeln-1220.md. À allumer avec fix:planspiel_ketten_einzeln_1220. Elle ferme le 2e chemin de l'écran Regler (vernetzung:kette_1217 an).
+  - Changements : KettenRegler.jsx, pultPorten.js, et le nouveau vernetzung/ketteEinzeln.js.
+  - AN :
+    - une ligne de Kette qui contient au moins un Ablauf de Projekte n'a aucun bouton de Stufe ; elle dit « Enthält Projekte-Abläufe: einzeln einstellen » ;
+    - TOUT appel de la porte kette, depuis le Regler et depuis le Steuerpult par pultPorten, est refusé avant le serveur, avec la garde relue au clic ;
+    - le Bereich suit la même règle que istProjekteAblauf ; une Kette inconnue est fermée ;
+    - les Abläufe pris un par un restent réglables.
+  - Appelants de zwilling_kette_stufe_setzen dans le code de l'app : 2 seulement, KettenRegler et pultPorten. Les deux sont gardés.
+  - Compte réel : 88 Ketten, dont 7 avec Projekte, la même liste que motor.js.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6, PS-C5, PS-C6 et P-PS-TEXTE lot 1.
+  - Bancs, UTC et Berlin, 0 refus : regler-ketten-einzeln-1220 32/32, kette-v4 8/8, stufe-v1 24/24, pupitre-ketten-einzeln-1220 23/23, pupitre-max-ohne-projekte-1220 13/13.
+  - Mutants : 7 tués sur 7. AUS = octet, avec une référence calculée à l'exécution sur les 88 Ketten.
+  - Limites :
+    - le banc fait un git show de 499e94f188 dans un processus fils ; si le commit manque, le banc rougit (pas de faux vert) ;
+    - le serveur n'a toujours aucune garde Projekte.
+  - ÉCART déclaré : un comptage git grep avec une pathspec incomplète (une seule exclusion), qui n'a affiché qu'un nombre, aucun nom. Refait avec la pathspec complète : 0.
