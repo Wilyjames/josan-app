@@ -68,9 +68,11 @@ export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true,
     if (r.gemacht.length) { if (P.fertig) await P.fertig(); await neuLesen(); }
   };
   return {
-    darf, chefin: profil === "chefin", grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau, ohneProjekte: ohneProjekte === true, einzeln: ohneProjekte === true && einzeln === true,   // fix:planspiel_ketten_einzeln_1220
+    darf, chefin: profil === "chefin", grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau,
     ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${a.titel}: ${tt("Stufe")} ${stufe}`, probe: probeAblauf(pult, p) }); else ausfuehren(p, grund); } },
     bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${tt(g.name)}: ${tt("Selbstständigkeit")} ${stufe}`, probe: probeBereich(pult, p) }); else ausfuehren(p, grund); } },
+    ohneProjekte: ohneProjekte === true,
+    einzeln: ohneProjekte === true && einzeln === true,   // fix:planspiel_ketten_einzeln_1220
     maximumZeigen: (domaene, titel) => setVorschau({ plan: ohneProjekte === true ? maximumPlanFuer(pult, domaene, true) : maximumPlanFuer(pult, domaene), titel }),
     maximumJa: () => { if (vorschau && ok) ausfuehren(vorschau.plan, grund); },
     rueckgaengig: () => { if (letzte) ausfuehren(rueckPlan(letzte.gemacht), rueckGrund(letzte.grund), { rueck: true }); },
@@ -83,7 +85,6 @@ function rueckPlanRest(letzte, zurueck) {
   const weg = new Set(zurueck.map((x) => `${x.art}:${x.art === "bereich" ? x.domaene : x.id}`));
   return letzte.gemacht.filter((x) => !weg.has(`${x.art}:${x.art === "bereich" ? x.domaene : x.id}`));
 }
-
 /** La barre « Einstellen » au-dessus de la liste. `gruppe` : le Bereich ouvert (null pour Lohn). */
 export function ReglerLeiste({ r, gruppe }) {
   if (!r.darf) return <p className="pp-hinweis">{tt(r.chefin ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p>;
@@ -130,7 +131,6 @@ export function ReglerLeiste({ r, gruppe }) {
     </div>
   );
 }
-
 /** Les boutons de Stufe d'un Ablauf (0 … plafond). Rien pour la paie ni sans droit. */
 export function StufenKnoepfe({ r, a }) {
   const wahl = stufenWahl(a);

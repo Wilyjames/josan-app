@@ -44,7 +44,9 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
   const ok = grundOk(grund);
   const verlauf = pult ? pult.netzVerlauf : null;
   const stand = useMemo(() => netzStand(verlauf), [verlauf]);
-  const einz = ohneProjekte === true && einzeln === true; const ketten = useMemo(() => (einz ? kettenZeilen(pult, undefined, true, true) : ohneProjekte === true ? kettenZeilen(pult, undefined, true) : kettenZeilen(pult)), [pult, ohneProjekte, einz]); const gesperrt = useMemo(() => (einz ? new Set(ketten.filter((z) => z.projekte > 0).map((z) => z.id)) : null), [ketten, einz]);   // fix:planspiel_ketten_einzeln_1220 (ne vaut que avec fix:planspiel_max_ohne_projekte_1220)
+  const einz = ohneProjekte === true && einzeln === true;   // fix:planspiel_ketten_einzeln_1220 (ne vaut que avec fix:planspiel_max_ohne_projekte_1220)
+  const ketten = useMemo(() => (einz ? kettenZeilen(pult, undefined, true, true) : ohneProjekte === true ? kettenZeilen(pult, undefined, true) : kettenZeilen(pult)), [pult, ohneProjekte, einz]);
+  const gesperrt = useMemo(() => (einz ? new Set(ketten.filter((z) => z.projekte > 0).map((z) => z.id)) : null), [ketten, einz]);
   const zeilen = useMemo(() => entwurfZeilen(verlauf, entwurf, stand), [verlauf, entwurf, stand]);
   if (!darf) return <section className="pp-regeln" data-anker="planspiel-pupitre.motor"><h4>{tt("Motor einstellen")}</h4><p className="pp-hinweis">{tt(profil === "chefin" ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p></section>;
   const busy = !!laeuft;
@@ -99,7 +101,6 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
   const imEntwurf = (key, ist) => (key in entwurf.stufen ? entwurf.stufen[key] : ist);
   const wertIm = (k, ist) => (k in entwurf.werte ? entwurf.werte[k] : ist);
   const knopf = (an, text, onClick, titel = "") => <button key={text} type="button" aria-pressed={an} title={titel} disabled={busy} onClick={onClick}>{text}</button>;
-
   return (
     <section className="pp-regeln" data-anker="planspiel-pupitre.motor" aria-label={tt("Motor einstellen")}>
       <h4>{tt("Motor einstellen")}</h4>
@@ -107,7 +108,6 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
       <div className="pp-zeile2">
         <input className="pp-grund" type="text" value={grund} maxLength={300} onChange={(e) => { setGrund(e.target.value); setProbe(null); }} placeholder={tt("Grund (Pflicht, 3 bis 300 Zeichen)")} aria-label={tt("Grund")} disabled={busy} />
       </div>
-
       <h4 className="pp-teil">{tt("Netz-Motor")}</h4>
       {!stand.gelesen ? <p className="pp-hinweis">{`${tt("Netz-Motor")}: ${tt("nicht gemessen")}`}</p> : (
         <>
@@ -157,7 +157,6 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
           ) : null}
         </>
       )}
-
       <h4 className="pp-teil">{tt("Ketten (ein Ablauf startet den nächsten)")}</h4>
       <div className="pp-zeile2">
         <button type="button" className="pp-knopf" data-geste="pupitre-ketten-maximum" disabled={busy} onClick={() => { const p = ohneProjekte === true ? kettenMaximumPlan(ketten, true) : kettenMaximumPlan(ketten); setVorschau(probeAn() ? { plan: p, probe: probeKetten(pult, p) } : { plan: p }); }}>{tt("Alle Ketten auf Maximum")}</button>
@@ -179,7 +178,8 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
       <ul className="pp-liste" aria-label={tt("Ketten")}>
         {ketten.slice(0, zeigenK).map((k) => (
           <li key={k.id} className="pp-zeile" data-kette={k.id}>
-            <div className="pp-kopf"><b>{k.titel}</b><span className="pp-hinweis">{`${k.glieder} ${tt(k.glieder === 1 ? "Ablauf" : "Abläufe")}${k.lohn ? ` · ${tt("Lohn: manuell")}` : ""} · ${k.stufe == null ? tt("gemischt oder nicht gesetzt") : `${tt("Stufe")} ${k.stufe}`}`}</span></div>{einz && k.projekte > 0 ? <p className="pp-hinweis">{tt("Enthält Projekte-Abläufe: einzeln einstellen")}</p> : (
+            <div className="pp-kopf"><b>{k.titel}</b><span className="pp-hinweis">{`${k.glieder} ${tt(k.glieder === 1 ? "Ablauf" : "Abläufe")}${k.lohn ? ` · ${tt("Lohn: manuell")}` : ""} · ${k.stufe == null ? tt("gemischt oder nicht gesetzt") : `${tt("Stufe")} ${k.stufe}`}`}</span></div>
+            {einz && k.projekte > 0 ? <p className="pp-hinweis">{tt("Enthält Projekte-Abläufe: einzeln einstellen")}</p> : (
             <div className="pp-stufen" role="group" aria-label={`${tt("Stufe der Kette")}: ${k.titel}`}>
               {Array.from({ length: KETTE_MAX + 1 }, (_, n) => <button key={n} type="button" aria-pressed={k.stufe === n} title={tt(STUFE_NAME[n])} disabled={busy || !ok || k.stufe === n} onClick={() => { const p = einz ? kettePlan(k, n, true) : kettePlan(k, n); if (p) { if (probeAn()) setVorschau({ plan: p, probe: probeKetten(pult, p) }); else kettenLauf(p, grund); } }}>{n}</button>)}
             </div>)}
