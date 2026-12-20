@@ -168,6 +168,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_zwei_tabs_c2_1219", phase: "referenz", sieht: MOTOR, was: "Schutz: zwei Tabs überschreiben sich nicht still (kein Bildschirm)" },   // QUELLEN #220 final : fiche 953e4d347d (aucune vue, une garde) — à confirmer compte 2
   { key: "concept:v2_buero_listen_1219", phase: "vorbereitung", sieht: MOTOR, was: "Vier Büro-Listen im Lage-Ergebnis (kein Bildschirm)" },   // I107 ④ (compte 1, A52 : à confirmer, besoins)
   { key: "concept:v2_pilot_p3_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot: Aussetzen-Prüfung aus den Recette-Ergebnissen" },   // C2-DEFAUTS-ESSAI-N : avec v2_pilot_1218 (fiche : Geschäftsführung, Administrator)
+  { key: "concept:v2_pilot_befunde_1220", phase: "referenz", sieht: LEITUNG, was: "Pilot: Zähler der Aussetzen-Prüfung aus den Recette-Ergebnissen im Pilot-Plan" },   // C3 (20.12, lot 24, §17.3)
   { key: "concept:v2_wochen_ordnung_1219", phase: "referenz", sieht: MOTOR, was: "Personal: Wochen in der Reihenfolge des Kalenders" },   // I170 : fiche concept-v2-wochen-ordnung-1219 (« kein eigener Bildschirm »)
   { key: "concept:v2_lektion_revision_1219", phase: "referenz", sieht: MOTOR, was: "Gedächtnis: Lektion zur Revision fällig" },   // I170 : fiche concept-v2-lektion-revision-1219 (« kein eigener Bildschirm, reiner Text des Signals »)
   // Vergleich — fiktive Krise und Vergleich, nur Zwilling-Steuerung
