@@ -13,6 +13,8 @@
 //     via une aide), C (fils vite), D (http qui sert dist), N (http neutre) ; un banc-serveur nouveau sans bouchon → NON PROUVÉ.
 //  D1 (K-REVUE-4 23:31Z) : lancements suivis — execPath importé (et ses alias), commandes en variables, emballages locaux et d'aides
 //     importées, path.join / gabarits, arguments en variable, « exec( » ; non suivable → classe P « serveur possible », EXCLUE.
+//  R19 : ④ ne lance « vitest list » que si NODE_OPTIONS porte un --import d'une wache ; sinon ROUGE « fils sans garde », sans fils
+//     (contre-épreuve : NODE_OPTIONS vidé → ROUGE, 0 fils lancé).
 //  ⑥ D2 : la preuve d'exception est comptée sur le code sans commentaires ; 4 mutants du texte → ROUGES.
 // R17 : le fils de « vitest list » hérite de la wache par NODE_OPTIONS SEULEMENT si la wache s'y ajoute elle-même
 //     (scripts/paie-garde.wache.mjs l.34-35) ; une autre wache qui ne le fait pas ne couvre pas ce fils.
@@ -40,13 +42,17 @@ const RD = ["roll", "down"].join("");
 const EX = ["ex", "ec"].join("");   // D1 (K-REVUE-4) : « exec( » non plus écrit en clair   // idem pour le pré-grep natif : ce nom n'est écrit que dans un fichier jetable, jamais importé ici
 
 const BANK = "**/*[lL][oO][hH][nN]*/**,**/*[lL][oO][hH][nN]*";
-const ohneVitestEnv = () => Object.fromEntries(Object.entries(process.env).filter(([x]) => !/^(VITEST|__VITEST|TEST$|NODE_ENV$)/.test(x)));
+const ohneVitestEnv = (env0 = process.env) => Object.fromEntries(Object.entries(env0).filter(([x]) => !/^(VITEST|__VITEST|TEST$|NODE_ENV$)/.test(x)));
 /** Les fichiers que vitest sélectionne par défaut (`vitest list --filesOnly`, rien n'est lancé ; le fils hérite de la wache par NODE_OPTIONS
  *  — R17 : vrai seulement pour une wache qui s'ajoute elle-même à NODE_OPTIONS, comme paie-garde.wache.mjs). */
-function auswahl() {
+/** R19 (K-REVUE-4) : le fils n'est lancé que si NODE_OPTIONS porte un --import d'une wache ; sinon ROUGE « fils sans garde », sans fils. */
+const WACHE_IMPORT = /(?:^|\s)--import(?:=|\s+)\S*wache\S*\.m?js(?:\s|$)/;
+const filsGarde = (env) => WACHE_IMPORT.test(String(env.NODE_OPTIONS || ""));
+function auswahl(env0 = process.env, lancer = execFileSync) {
+  if (!filsGarde(env0)) throw new Error("fils sans garde : NODE_OPTIONS ne porte aucun --import d'une wache — le fils n'est PAS lancé");
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "serveur-ausschluss-1219-")); DIRS.push(d);
   const j = path.join(d, "liste.json");
-  try { execFileSync(process.execPath, ["node_modules/.bin/vitest", "list", "--filesOnly", `--json=${j}`], { cwd: WURZEL, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 28, env: { ...ohneVitestEnv(), BANK_AUSSCHLUSS: BANK } }); }
+  try { lancer(process.execPath, ["node_modules/.bin/vitest", "list", "--filesOnly", `--json=${j}`], { cwd: WURZEL, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 28, env: { ...ohneVitestEnv(env0), BANK_AUSSCHLUSS: BANK } }); }
   catch (e) { throw new Error(`vitest list : rc ${e.status} ${String(e.stderr).slice(-300)}`); }
   return new Set(JSON.parse(fs.readFileSync(j, "utf8")).map((x) => path.relative(WURZEL, x.file).split(path.sep).join("/")));
 }
@@ -55,6 +61,12 @@ describe(`NON PROUVÉ (serveur sans bouchon, n°52) : ${JSON.parse(JSON_ROH).anz
   it("④ vitest ne les sélectionne pas par défaut (vite.config.js lit la liste) ; les bancs (A) et les témoins, si", () => {
     const cfg = fs.readFileSync(path.join(WURZEL, "vite.config.js"), "utf8");
     expect(cfg).toContain("...JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,");
+    // R19 : contre-épreuve d'abord — NODE_OPTIONS vidé → ROUGE « fils sans garde », et AUCUN fils lancé (lanceur compté)
+    let gestartet = 0; const zaehler = () => { gestartet++; };
+    expect(() => auswahl({ ...process.env, NODE_OPTIONS: "" }, zaehler)).toThrow(/fils sans garde/);
+    expect(() => auswahl({ ...process.env, NODE_OPTIONS: "--import ./autre.mjs" }, zaehler)).toThrow(/fils sans garde/);
+    expect(gestartet).toBe(0);
+    expect(filsGarde(process.env), "ce banc lui-même : NODE_OPTIONS sans wache → fils sans garde").toBe(true);
     const a = auswahl(); const pfade = JSON.parse(JSON_ROH).pfade;
     expect(pfade.length).toBeGreaterThan(0);
     expect(pfade.filter((f) => a.has(f))).toEqual([]);
