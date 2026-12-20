@@ -9,6 +9,7 @@
 //    filtre changé → dit, la position n'est pas rendue ;
 //  ④ aucune requête réseau, aucune erreur de page, aucune largeur qui déborde.
 //  La paie n'est jamais lue : les modules de paie atteints sont servis par l'attrape (scripts/paie-attrappe, PAR NOM).
+//  C3 K-R3-C (20.12) : la scène n'atteint plus aucun module de paie (le paquet est lu : 0 région de paie, ⑤).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import path from "node:path";
@@ -39,14 +40,13 @@ const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
-import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { EchtWochenplan } from "src/modules/v2/anschluss/EchtAnsicht.jsx";
 import { appStandMelden } from "src/modules/v2/anschluss/appStand.js";
 import { echtStand, echtWoche } from "src/modules/v2/anschluss/__tests__/_echtWelt.js";
 import { alsProfil } from "src/modules/v2/anschluss/__tests__/_rechte.js";
 const KARTE = { "concept:v2_echte_daten_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_dossier_warum_1219": "an" };
-_readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE);
+schalterLeserSetzen(() => KARTE);   // C3 K-R3-C 20.12 : sans src/data/backendFlag.js (il appelle la paie à son init ; depuis la garde native dd1995abb4f elle est refusée AVANT l'attrape) ; la carte passe par schalterLeserSetzen seul, comme vergleich-ng-1219
 alsProfil("einsatzleiter");
 window.__start = (adresse) => {
   history.replaceState(null, "", adresse);
@@ -158,4 +158,9 @@ describe("K-DOSSIER-WARUM · le parcours dans Chromium (clé AN)", () => {
     }, 120000);
   }
   it("l'attrape a reconnu chaque module de paie atteint (aucun inconnu)", () => { expect([...unbekannt]).toEqual([]); });
+  it("⑤ C3 K-R3-C : le paquet de la scène ne contient aucun module de paie (régions du bundler, lues sur le texte assemblé)", () => {
+    const regionen = (skript.match(/\/\/#region [^\n]+/g) || []).map((x) => x.slice(10));
+    expect(regionen.length).toBeGreaterThan(50);
+    expect(regionen.filter((x) => /lohn|lib\/woche\.js|vertretungQuelle|Abwesenheiten|roles\.js|backendFlag|styles\.js/i.test(x))).toEqual([]);
+  });
 });
