@@ -121,3 +121,6 @@ c3/rouges-train6-1220	63c291fc08	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:5
 c3/v2-rueckkehr-ecran-1220	858a418706	train 7 (PRÊT C3, remplace 9e95a67bc8 et d57b1cc449)	C3 08:17Z
 c3/p-innen-univers-1220	ba2871f485	HOTFIX PROD (PRÊT C3, n°92)	C3 08:23Z
 c3/p-innen-lien-ma-1220	59323ce01e	HOTFIX PROD (PRÊT C3, n°91)	C3 08:24Z
+reprise/c2-hotfix-innen-1220	91e978dd84	DÉPLOYÉ (hotfix)	n°94
+c3/paie-tout-outil-1220	4329c91461	OUTIL de bancs (n°80), pas de prod	n°94
+c3/p-innen-lien-ma-1220	59323ce01e	DÉPLOYÉ (dans 91e978dd84)	n°94

@@ -675,3 +675,8 @@ Point à 08:30Z : ce qui est FAIT, avec la capture.
 - Restent AUS : concept:v2_dossier_akte_1220 (RÉSERVE 5, train 7), concept:v2_kataloge_vergleich_1220 et concept:v2_vergleich_folgewoche_1220 (hôte Vergleich, R3 OFF).
 - D3 CONFIRMÉE (55 €/nuit « simuliert ») : le commit team-ecran-1219 de c3/rouges-train6-1220 reste.
 - P-INNEN-UNIVERS : branche vue (c3/p-innen-univers-1220) ; capture exigée avant PRÊT.
+
+## Ordre n°94 — COORD2, 20.12.2026 08:36Z
+- FAIT : prod **91e978dd84** = branche d'intégration COORD2 `reprise/c2-hotfix-innen-1220` (merge sans conflit de P-INNEN-UNIVERS @ba2871f485 et P-INNEN-LIEN-MA @59323ce01e, aucune ligne propre ; lot_fini CONTROLE-OK). Smoke 8/8. Clés concept:planspiel_innen_univers_1220 + fix:planspiel_innen_lien_ma_1220 AN (staging + prod).
+- La suite de c3/p-innen-univers-1220 (01cc3450ed, Mitarbeiter dessiné) : nouvelle ligne PRÊT HOTFIX PROD **sur la base 91e978dd84** ; puis les 16 autres domaines au fil de l'eau, même règle de capture.
+- Base des HOTFIX et du train 7 : 91e978dd84.

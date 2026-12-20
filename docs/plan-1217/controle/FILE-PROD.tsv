@@ -513,3 +513,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T08:17Z	c3/v2-rueckkehr-ecran-1220	858a418706	C-LAGE2	C3	CONTROLE-OK	-	concept:v2_rueckkehr_ecran_1220,concept:v2_teil_neuberechnung_1220,concept:v2_vertrag_felder_1220	base 769ffb5d03 (8 commits)
 2026-12-20T08:23Z	c3/p-innen-univers-1220	ba2871f485	P-INNEN-UNIVERS	C3	CONTROLE-OK	-	concept:planspiel_innen_univers_1220	base 769ffb5d03 (2 commits)
 2026-12-20T08:24Z	c3/p-innen-lien-ma-1220	59323ce01e	P-INNEN-LIEN-MA	C3	CONTROLE-OK	-	fix:planspiel_innen_lien_ma_1220	base 769ffb5d03 (2 commits)
+2026-12-20T08:30Z	c3/p-innen-univers-1220	ba2871f485	COORD2	C3	REFUS	-	concept:planspiel_innen_univers_1220	ls-remote 01cc3450ed ≠ ba2871f485 ; base 769ffb5d03 (2 commits)
+2026-12-20T08:30Z	reprise/c2-hotfix-innen-1220	91e978dd84	COORD2	C3	CONTROLE-OK	-	concept:planspiel_innen_univers_1220,fix:planspiel_innen_lien_ma_1220	base 769ffb5d03 (5 commits)
