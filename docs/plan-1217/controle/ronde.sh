@@ -25,6 +25,8 @@ while read b s; do s=${s#@}; git cat-file -e "$s^{commit}" 2>/dev/null || { act 
   [ -n "$T" ] && git merge-base --is-ancestor $s $T && continue
   echo "$EXCLU" | grep -qx "$b" && continue
   grep -qP "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv && continue
+  # PRÊT (train 6 …) avec lot_fini CONTROLE-OK sur ce sha = placé au train 6
+  grep -qE "PR[ÊE]T \(train 6[^)]*\) $b @${s:0:10}" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && continue
   # train 6 : un PRÊT (train 6) contenu dans le dernier train 6 annoncé est placé
   T6=$(grep -P "^c3/train-essai-6\t" docs/plan-1217/controle/destinations.tsv | tail -1 | cut -f2)
   [ -n "$T6" ] && git merge-base --is-ancestor $s $T6 2>/dev/null && continue
