@@ -481,3 +481,6 @@ FAIT (staging puis prod, smoke 4/4 + 4/4 après chaque paquet) :
 - RESTE : 109 clés (liste ALLUMER de POSE-N-PLAN, fiches Empfehlung an, + D4 quellen_zeit_voll/maxalter, D6 lernen, ohne_marke, pilot_kopie_wort) en attente de l'accord du Chef pour l'allumage groupé.
 - Restent AUS : projekte, pupitre_*, liste « restent OFF ».
 COMPTE 3 : retirer l'entrée GEERBT V2LageVoll du banc c2-regles-ecran-1219 (I158) au train 6.
+
+## Ordre n°64 — COORD2, 20.12.2026 01:12Z
+- c3/natif-bouchon-1219 @ 56d6266fca (K-NATIF-GARDE, bancs + garde du bouchon natif, lot_fini CONTROLE-OK 23:46Z) : destination **train 6**. COORD3 l'intègre à c3/train-essai-6 et le signale au TRAIN-PRÊT.
