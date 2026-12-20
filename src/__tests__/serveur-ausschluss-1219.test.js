@@ -11,6 +11,11 @@
 //     src/__tests__/serveur-bouchon-1219.test.js existe avec ses cas (bouchon, mutant).
 //  ④ le classement sur des bancs SYNTHÉTIQUES (dossier jetable, aucun nom de paie) : A, B (configFile:false ; racine hors dépôt ;
 //     via une aide), C (fils vite), D (http qui sert dist), N (http neutre) ; un banc-serveur nouveau sans bouchon → NON PROUVÉ.
+//  D1 (K-REVUE-4 23:31Z) : lancements suivis — execPath importé (et ses alias), commandes en variables, emballages locaux et d'aides
+//     importées, path.join / gabarits, arguments en variable, « exec( » ; non suivable → classe P « serveur possible », EXCLUE.
+//  ⑥ D2 : la preuve d'exception est comptée sur le code sans commentaires ; 4 mutants du texte → ROUGES.
+// R17 : le fils de « vitest list » hérite de la wache par NODE_OPTIONS SEULEMENT si la wache s'y ajoute elle-même
+//     (scripts/paie-garde.wache.mjs l.34-35) ; une autre wache qui ne le fait pas ne couvre pas ce fils.
 // Ce banc ne lance aucun serveur ni aucun autre banc. Les noms de paie sont écartés par le nom avant lecture (script, pathspec n°47).
 import { describe, it, expect, afterAll } from "vitest";
 import { execFileSync } from "node:child_process";
@@ -31,11 +36,13 @@ let K = null;
 const k = () => (K ??= klassieren(WURZEL));
 const CS = ["create", "Server"].join("");   // jamais « createServer( » ni « spawn( » écrits en clair dans ce banc (le générateur les lirait comme des appels)
 const SP = ["sp", "awn"].join("");
-const RD = ["roll", "down"].join("");   // idem pour le pré-grep natif : ce nom n'est écrit que dans un fichier jetable, jamais importé ici
+const RD = ["roll", "down"].join("");
+const EX = ["ex", "ec"].join("");   // D1 (K-REVUE-4) : « exec( » non plus écrit en clair   // idem pour le pré-grep natif : ce nom n'est écrit que dans un fichier jetable, jamais importé ici
 
 const BANK = "**/*[lL][oO][hH][nN]*/**,**/*[lL][oO][hH][nN]*";
 const ohneVitestEnv = () => Object.fromEntries(Object.entries(process.env).filter(([x]) => !/^(VITEST|__VITEST|TEST$|NODE_ENV$)/.test(x)));
-/** Les fichiers que vitest sélectionne par défaut (`vitest list --filesOnly`, rien n'est lancé ; le fils hérite de la wache par NODE_OPTIONS). */
+/** Les fichiers que vitest sélectionne par défaut (`vitest list --filesOnly`, rien n'est lancé ; le fils hérite de la wache par NODE_OPTIONS
+ *  — R17 : vrai seulement pour une wache qui s'ajoute elle-même à NODE_OPTIONS, comme paie-garde.wache.mjs). */
 function auswahl() {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "serveur-ausschluss-1219-")); DIRS.push(d);
   const j = path.join(d, "liste.json");
@@ -68,8 +75,9 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
 
   it("② chaque banc-serveur est dans la liste d'exclusion, sauf une exception PROUVÉE ; aucun banc dans deux classes", () => {
     const neu = k(); const ex = new Set(JSON.parse(JSON_ROH).pfade);
+    expect(neu.alle).toEqual(expect.arrayContaining(neu.P));   // « serveur possible » : dans alle, donc exclu
     for (const f of [...neu.alle, ...neu.N]) {
-      const c = ["A", "B", "C", "D", "N"].filter((x) => neu[x].includes(f));
+      const c = ["A", "B", "C", "D", "N", "P"].filter((x) => neu[x].includes(f));
       expect(c.length, f).toBe(1);
       expect(ex.has(f) || AUSNAHMEN.includes(f), `${c[0]} ${f}`).toBe(true);
     }
@@ -79,6 +87,7 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
       expect(ausnahmeBeweis(fs.readFileSync(path.join(WURZEL, f), "utf8")), f).toBe(true);
     }
     expect(ausnahmeBeweis("rien")).toBe(false);   // témoin
+    expect(neu.C, "D1 : le banc oeil (execPath importé + emballage → oeil.mjs → vite preview)").toContain("src/__tests__/v10.oeil-sol-propre-port-libre.test.js");
     expect(neu.A).toContain("src/__tests__/serveur-bouchon-1219.test.js");
     expect(neu.alle).not.toContain("src/__tests__/serveur-ausschluss-1219.test.js");
   }, 240000);
@@ -100,6 +109,21 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
     const rot = pruefe(ohneA);
     expect(rot.length).toBeGreaterThan(200);
     expect(() => expect(rot).toEqual([])).toThrow();
+  });
+
+  it("⑥ D2 (K-REVUE-4) : la preuve d'exception n'est pas falsifiable — 4 MUTANTS du texte du banc, chacun ROUGE", () => {
+    const f = AUSNAHMEN[0]; const t = fs.readFileSync(path.join(WURZEL, f), "utf8");
+    expect(ausnahmeBeweis(t), f).toBe(true);
+    const zeile = t.split("\n").find((l) => l.startsWith("const OHNE_DEPS_OPT = "));
+    expect(zeile).toBeTruthy();
+    const ersetze = (a, b) => { expect(t.split(a).length - 1, a).toBeGreaterThan(0); return t.split(a).join(b); };
+    const mutanten = {
+      "⑩ dans it.skip": ersetze('it("⑩', 'it.skip("⑩'),
+      "⑩ dans it.skipIf(true)": ersetze('it("⑩', 'it.skipIf(true)("⑩'),
+      "OHNE_DEPS_OPT retiré des 2 serveurs": ersetze("plugins: [...plugins, OHNE_DEPS_OPT]", "plugins: [...plugins]"),
+      "crochet vidé, littéral gardé en commentaire": ersetze(zeile, `const OHNE_DEPS_OPT = { name: "ohne-deps-optimierung-1219", enforce: "post" };   // ${zeile}`),
+    };
+    for (const [n, m] of Object.entries(mutanten)) { expect(m).not.toBe(t); expect(ausnahmeBeweis(m), n).toBe(false); }
   });
 
   it("③ (A) prouvé : vite.config.js monte paieBouchonVite, actif sous vitest ; la contre-épreuve existe (bouchon + mutant)", () => {
@@ -132,18 +156,34 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
       "t/d-natif.test.js": 'import http from "node:http"; import fs from "node:fs";\n' + `const { ${RD} } = await import("${RD}");\nhttp.${CS}((q, r) => r.end(fs.readFileSync("dist" + q.url)));\n`,
       "t/n-neutre.test.js": 'import http from "node:http";\n' + `http.${CS}((q, r) => { r.writeHead(200); r.end("ok"); });\n`,
       "t/rien.test.js": 'export const x = 1;\n',
+      // D1 (K-REVUE-4 23:31Z) : lancements cachés — tous suivis jusqu'au serveur (C), ou classés « serveur possible » (P), jamais ignorés
+      "s/srv.mjs": kopf + `await ${CS}({ configFile: false });\n`,
+      "t/c-execpath.test.js": `import process, { execPath } from "node:process";\nimport { ${SP}Sync } from "node:child_process";\nfunction jouer(args) { return ${SP}Sync(execPath, args, { encoding: "utf8" }); }\njouer(["s/srv.mjs", "--serveur"]);\n`,
+      "t/c-execpath-als.test.js": `import { execPath as NODE } from "node:process";\nimport { ${SP}Sync } from "node:child_process";\n${SP}Sync(NODE, ["s/srv.mjs"]);\n`,
+      "t/_lanceur.js": `import { ${SP}Sync } from "node:child_process";\nexport function lance(a) { return ${SP}Sync(process.execPath, a); }\n`,
+      "t/c-hilfe-emb.test.js": 'import { lance } from "./_lanceur.js";\nlance(["s/srv.mjs"]);\n',
+      "t/c-join.test.js": 'import path from "node:path";\n' + `import { ${SP}Sync } from "node:child_process";\n${SP}Sync(process.execPath, [path.join("s", "srv.mjs")]);\n`,
+      "t/c-tpl.test.js": `import { ${SP}Sync } from "node:child_process";\nconst W = process.cwd();\n${SP}Sync(process.execPath, [\`\${W}/s/srv.mjs\`]);\n`,
+      "t/c-var-args.test.js": `import { ${SP}Sync } from "node:child_process";\nconst A = ["s/srv.mjs", "--x"];\n${SP}Sync(process.execPath, A);\n`,
+      "t/c-npm.test.js": `import { ${SP}Sync } from "node:child_process";\nconst npm = "npm";\n${SP}Sync(npm, ["run", "dev"]);\n`,
+      "t/c-exec.test.js": `import { ${EX} } from "node:child_process";\n${EX}("npx vite --port 0");\n`,
+      "t/p-unbekannt.test.js": `import cp from "node:child_process";\nconst cmd = process.argv[5];\ncp.${SP}(cmd, []);\n`,
+      "t/p-fehlt.test.js": `import { ${SP}Sync } from "node:child_process";\n${SP}Sync(process.execPath, ["s/fehlt.mjs"]);\n`,
     };
     for (const [f, t] of Object.entries(dateien)) { fs.mkdirSync(path.join(d, path.dirname(f)), { recursive: true }); fs.writeFileSync(path.join(d, f), t); }
     const r = klassieren(d, Object.keys(dateien));
     expect(r.A).toEqual(["t/a-inline.test.js", "t/a-repo.test.js", "t/a-standard.test.js"]);
     expect(r.B).toEqual(["t/b-false.test.js", "t/b-fremd.test.js", "t/b-hilfe.test.js"]);
-    expect(r.C).toEqual(["t/c-fils.test.js"]);
+    expect(r.C).toEqual(["t/c-exec.test.js", "t/c-execpath-als.test.js", "t/c-execpath.test.js", "t/c-fils.test.js", "t/c-hilfe-emb.test.js", "t/c-join.test.js", "t/c-npm.test.js", "t/c-tpl.test.js", "t/c-var-args.test.js"]);   // D1 : execPath importé + emballage, aide importée, join, gabarit, arguments en variable, npm en variable, exec(
+    expect(r.P).toEqual(["t/p-fehlt.test.js", "t/p-unbekannt.test.js"]);   // D1 : non suivable → « serveur possible », EXCLU (pas ignoré)
     expect(r.D).toEqual(["t/d-dist.test.js", "t/d-natif.test.js"]);
     expect(r.Dnatif).toEqual(["t/d-natif.test.js"]);   // RÈGLE NATIF : marqué par le nom, sans traitement (K-NATIF-GARDE)
     expect(r.N).toEqual(["t/n-neutre.test.js"]);
     // un banc-serveur NOUVEAU sans bouchon, absent d'une liste « figée » d'hier → nommé NON PROUVÉ par l'écart, jamais accepté
     const gestern = { ...r, B: r.B.filter((f) => f !== "t/b-false.test.js") };
     expect(r.B.filter((f) => !gestern.B.includes(f))).toEqual(["t/b-false.test.js"]);
-    expect(ausschluss(r)).toEqual(["t/a-inline.test.js", "t/a-repo.test.js", "t/a-standard.test.js", "t/b-false.test.js", "t/b-fremd.test.js", "t/b-hilfe.test.js", "t/c-fils.test.js", "t/d-dist.test.js", "t/d-natif.test.js", "t/n-neutre.test.js"]);   // COORD3 23:10Z : toutes les classes
+    expect(ausschluss(r)).toEqual([...r.A, ...r.B, ...r.C, ...r.D, ...r.N, ...r.P].sort());
+    expect(ausschluss(r).length).toBe(20);   // 3 A + 3 B + 9 C + 2 D + 1 N + 2 P
+    expect(ausschluss(r)).toEqual(expect.arrayContaining(["t/c-execpath.test.js", "t/c-hilfe-emb.test.js", "t/p-unbekannt.test.js", "t/n-neutre.test.js"]));   // COORD3 23:10Z : toutes les classes
   });
 });

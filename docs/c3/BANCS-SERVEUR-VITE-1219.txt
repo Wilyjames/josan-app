@@ -1,4 +1,3 @@
-# COPIE du bus : origin/reprise/plan-1217 @1f0d60158c, docs/plan-1217/compte3/BANCS-SERVEUR-VITE-1219.txt (COORD3 23:10Z) — noms seulement, lue par src/__tests__/serveur-ausschluss-1219.test.js ⑤
 # Bancs à serveur (noms seulement) — C3 23:02Z — à EXCLURE PAR LEURS NOMS de toute suite complète (règle C3 22:59Z, REGLES-FENETRES-C3 ; D4 et D5 de K-REVUE-3)
 # Sources : classes A, B, C, D = docs/c3/serveur-bouchon-1219-bancs.txt du train 5 (1c04d428d7, K-SERVEUR-BOUCHON) ; D5 = bancs « ii-0 » de scripts/natif-ausschluss-1219.json (natif-garde 418a35cde0) dont un site appelle createServer (calcul C3 = liste K-REVUE-3 : 131 bancs, 133 sites).
 # A = vite + config du dépôt (bouchon monté, PAS sûr : scan natif D4) ; B = config hors dépôt ; C = serveur dans un processus fils ; D = http(s) qui sert src/ ou dist/.
