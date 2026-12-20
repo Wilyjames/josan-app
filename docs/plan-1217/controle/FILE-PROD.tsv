@@ -560,3 +560,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T14:29Z	reprise/c2-hotfix-sd-1220	d427e8be69	COORD2	C3	CONTROLE-OK	-	fix:v2_signal_doppel_1220	base b90864d0bc (4 commits)
 2026-12-20T14:30Z	c3/v2-ordnung-regel-1220	caf6ed0af8	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	concept:v2_ordnung_regel_1220	base 99b9508554 (3 commits)
 2026-12-20T14:34Z	c3/v2-vertrag-alle-1220	e17c0ea62a	K-LOT-10	C3	CONTROLE-OK	-	concept:v2_vertrag_alle_1220	base 81f759f832 (5 commits)
+2026-12-20T14:36Z	c3/train7-1220	e847a24d2c	K-CONCEPT-LOTS	C3	CONTROLE-OK	20261220060000_jumeau_katalog_lernen_d6.sql	-	base 81f759f832 (167 commits)
