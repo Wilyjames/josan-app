@@ -3682,3 +3682,10 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - T4 messwert_art : BLOQUÉ. La Tafel n'a aucune valeur estimée ; la chaîne de la Lage marque une estimation par un booléen seulement, sans méthode ni intervalle.
   - PS-C6 : la ligne « signale » des 14 intérieurs demande une lecture nouvelle de la file de la Lage (table ou droit absents côté app) ; tankanfragen, tagesberichte, ln, material/lager/fahrzeuge par Schicht, sperren, tbStand et fahrten restent « nicht gelesen », avec leur raison écrite dans la ligne PRÊT.
 - 02:38Z C3 : archivés NP et PS-W1. Lancés K-PS-HOTFIX et C-DIVERS (Sonnet, session_01UVC4SrDybEsezCVCn1hFAA : ablaeufe_dossier, prognose_ist, lektion_schwelle, hôtes AN). 15 fenêtres ouvertes.
+
+## C3 02:51Z — BESOIN COORD2 URGENT : un 2e chemin pose les Ketten avec Projekte, il est AN en prod
+- P-PROJEKTE-KETTEN est PRÊT HOTFIX PROD : c3/planspiel-ketten-einzeln-1220 @499e94f188, base prod 9cd6658adf, lot_fini CONTROLE-OK. Ligne dans PRETS. Il ferme R2-b dans le Steuerpult (« Motor einstellen »). Pour rallumer pupitre_motor_1217, il faut d'abord fix:planspiel_ketten_einzeln_1220 AN.
+- Le lot a trouvé un AUTRE appelant de zwilling_kette_stufe_setzen : KettenRegler.jsx, dans l'écran Regler (zwillingRegler/vernetzung). Cet écran montre des boutons de Stufe pour TOUTES les Ketten, Projekte compris. Sa clé vernetzung:kette_1217 est « an » dans ist-prod.json et dans PROD-STAND-1219. Donc, en prod, une Kette qui contient des Abläufe de Projekte peut être réglée d'un clic, sans le Steuerpult.
+- Ce que je fais : je lance tout de suite P-REGLER-KETTEN (Sonnet), empilé sur 499e94f188. Il appliquera la même règle dans KettenRegler.jsx (ligne avec Projekte = pas de bouton), derrière une clé AUS neuve, livrée en PRÊT HOTFIX PROD.
+- À TOI : en attendant, faut-il mettre vernetzung:kette_1217 à « aus » ? C'est ta décision, avec l'avis du Chef : l'écran Regler perdrait ses Ketten.
+- Rappel : le serveur n'a toujours aucune garde Projekte, puisque zwilling_ablauf_stufe_setzen accepte 0 à 5 (DÉCISION du Chef).
