@@ -372,7 +372,19 @@ describe("④ fuseau : Berlin, frontière dimanche/lundi", () => {
 
 describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
   it("fichiers épinglés et fichiers interdits", () => {
-    const gleich = (f) => expect(lies(f), f).toBe(basis(f));
+    // K-ROUGES-CODE (20.12) : KommTeam.jsx a changé APRÈS la base par UN seul commit voulu, K-DOSSIER-AUDIT-3 30f6256a3f
+    // (fix:dossier_audit_3_1219 AUS, fiche docs/schalter/fix-dossier-audit-3-1219.md). Même précision, à l'octet et en chaîne :
+    // la version d'avant ce commit = la base, la tête = ce commit, et aucun autre commit ne touche le fichier depuis la base.
+    const NACH_BASIS = { "src/modules/dispoteam/komm/KommTeam.jsx": "30f6256a3f" };
+    const an = (ref, f) => execFileSync("git", ["show", `${ref}:${f}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+    const gleich = (f) => {
+      const c = NACH_BASIS[f];
+      if (!c) { expect(lies(f), f).toBe(basis(f)); return; }
+      expect(an(`${c}^`, f), f).toBe(basis(f));
+      expect(lies(f), f).toBe(an(c, f));
+      const voll = execFileSync("git", ["rev-parse", `${c}^{commit}`], { cwd: WURZEL }).toString().trim();
+      expect(execFileSync("git", ["rev-list", `${BASIS_SHA}..HEAD`, "--", f], { cwd: WURZEL }).toString().trim().split("\n"), f).toEqual([voll]);
+    };
     for (const f of [`${VZ}/planZwilling.js`, `${VZ}/abdeckungBefund1214.js`, `${VZ}/appZwilling.js`, `${VZ}/ZwillingBefund.jsx`, "src/styles.js", "src/modules/assistent/components/AssistentFrage.jsx",
       "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx"]) gleich(f);
     const zeilen = (f) => lies(f).split("\n").length;
