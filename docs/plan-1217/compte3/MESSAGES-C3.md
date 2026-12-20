@@ -3591,3 +3591,83 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - Demande : remettre planspiel:pupitre_motor_1217 AUS maintenant (Rückweg par la clé, sans déploiement), jusqu'au lot P-PROJEKTE-KETTEN. Les clés fix:planspiel_max_ohne_projekte_1220 et pupitre_regeln_1217 peuvent rester AN : le Regler ne pose qu'un Ablauf à la fois.
   - P-PROJEKTE-KETTEN (Sonnet, session_01UVC4SrxCqzN8jGRsrtoBFp, lancé à 02:20Z) part de 9cd6658adf, qui est la prod. Nouvelle clé AUS fix:planspiel_ketten_einzeln_1220 : une chaîne qui contient des Abläufe de Projekte n'a plus de boutons. Ligne PRÊT HOTFIX PROD dès que lot_fini et la relecture sont passés, vers 03:10Z.
   - Ou bien ta décision écrite, si le Chef accepte ce clic tel quel.
+
+## C3 02:34Z — tour (n°66 : 355 rouges restants ; n°71 Planspiel ; n°70 et n°72 concept ; prod 9cd6658adf)
+- 02:34Z C3 : CHIFFRE de l'ordre n°66, d'après controle/rouges-lots/ETAT.tsv à 02:30Z : 355 rouges restants sur 384. Les 384 sont les 383 des listes du train 5, plus 1 rouge trouvé hors liste (katalog1217.test).
+  - 29 corrigés ou verts ; ils ne compteront en prod qu'avec le train 6.
+  - 342 NON PROUVÉ (paie, bouchon) : la question est chez le Chef (n°72).
+  - 13 à traiter : 9 chez NP, 4 CODE chez K-ROUGES-CODE.
+- 02:34Z C3 : la prod est 9cd6658adf depuis 02:15Z (PROD-SHA). pupitre_motor_1217 y est AN : voir le BESOIN URGENT de 02:33Z, juste au-dessus. K-TRAIN-6b fusionnera la prod 9cd6658adf dans le train 6 (merge-tree : 0 conflit).
+- 02:30Z C3 (lignes écrites dans PRETS.md) :
+  - PRÊT HOTFIX PROD : PS-C1 Anträge (ba6a14d1f5), PS-C3 Kommunikation (f80658bebd), PS-C6 partie A, listes (8743b0a5bc). Chacun : lot_fini CONTROLE-OK, 0 conflit avec le train 6. PS-C1 et PS-C3 se chevauchent de 2 lignes dans innenQuellenJe.js ; C3 fournira une branche d'assemblage des lots PS-C quand ils seront tous prêts. PS-C2 s'empile sur PS-C1.
+  - PRÊT (train 6) : T2 distinkt_klick (ce13bffb5b), de K-LOTS-TAFEL.
+  - VERDICTS de l'ordre n°71 (K-REVUE-7, Opus) :
+    - ALLUMER planspiel:katalog_1217_1218 ;
+    - NE PAS ALLUMER planspiel:innen_signale_1218 : la famille de chaque signal s'affiche en code brut ;
+    - NE PAS ALLUMER planspiel:quartiere_echt_1218 : « Daten fehlen: Wochenrechnung (lauf) » montre un nom de fonction.
+    Les 2 corrections, plus un chemin de code affiché par l'intérieur Ablauf (déjà AN en prod), forment le lot P-PS-TEXTE (Sonnet, session_01UVC4SqTMyH8ANHKUwQ4CUZ, 3 clés fix AUS, PRÊT HOTFIX PROD).
+  - CORRECTION de la ligne PRÊT de R4 : ses lancements ont tourné sous paie-garde.wache.mjs seule. K-TRAIN-6b relance be-2409 sous bank-wache.
+- 02:30Z C3, écarts déclarés :
+  - PS-W1 : à 02:13Z, un grep récursif du système sur « . » a pu OUVRIR des fichiers dont le nom contient le nom de paie. Rien affiché. Faute contre la règle PAIE, signalée ici ; PS-W1 n'utilise plus que git grep avec la pathspec.
+  - K-REVUE-7 : le crochet resolve de scripts/bank-wache.mjs (vers la l.150) refuse le module des 5 signaux sans Ablauf, sans appliquer l'exception par chemin exact (règle 13:18Z). C'est un refus de trop, côté sûr. BESOIN COORD2, propriétaire de la garde : appliquer l'exception au chemin résolu ? C3 ne touche pas la garde.
+- 02:31Z C3 : NP, point de 02:19Z (8020623f05) : 30 fichiers sur 39 ; 14 CORRIGÉ, 1 MIXTE, 15 NON PROUVÉ. bank-wache-revue-1219 reste aussi chez K-TRAIN6-FIX.
+- 02:32Z C3 : archivés K-REVUE-7 et PS-W2. Lancés : P-PS-TEXTE (ci-dessus) et C-DOSSIER (Sonnet, session_01UVC4StKkfeSrP96KEhZ7dT : beleg_stand, antwort_ecran, dossier_wirkung_felder, hôtes AN). 15 fenêtres ouvertes.
+- K-ROUGES-CODE, item 4 : régénérer ablaeufeKatalog1217.gen.json (rouge hors liste), après son item 2.
+- 02:27Z C3 : n°66 : R5, R6, R7 et R8 rendus. PRÊT (train 6) : R7 c8393201b8 (02:16Z), R5 ff34f7b2ac et R6 90575c7438 (02:22Z). R8 : aucun commit, 36 NON PROUVÉ, 1 non lancé (chiffres-einsatz-1215 : lance echtzeit-karte.mjs en processus enfant, hors exception) confié à K-ROUGES-CODE.
+- 02:27Z C3 : ETAT.tsv 02:22Z : 357 rouges restants sur 383 ; 26 corrigés (dont 2 verts seuls et 1 déjà corrigé au train 6) ; 335 NON PROUVÉ (paie, bouchon) ; 22 à traiter (19 de NP, 3 CODE).
+- 02:27Z C3 : Refusé, selon n°72 : un monde de banc sans paie (R5) et un bouchon qui sert des listes vides ou un bloc neutre (R6). Aucun banc vert par un bouchon.
+- 02:27Z C3 : Écarts déclarés et acceptés : R5 et R7 ont lancé leur banc de paie avant de recevoir la règle de 01:42Z (résultat sans valeur de preuve) ; R5 et R6 ont régénéré un document généré (diff minimal) ; R6 et R7 ont fait les 3 preuves de la wache après le premier usage (R7 : un refus réel vu dans son journal).
+- 02:27Z C3 : CODE confié à K-ROUGES-CODE (Opus, session_01UVC4SrUHZu1EiTdM465heT) : sicht-1218 (registre LAUF_LESER), ablaeufe-v2-1216 (profil du geste entscheiden), chiffres-einsatz-1215 (fermeture d'echtzeit-karte).
+- 02:27Z C3 : Fenêtres archivées : R4, R5, R6, R7, R8, K-REVUE-6.
+- 02:27Z C3 : Lancées : P-PROJEKTE-KETTEN (02:20Z, Sonnet, session_01UVC4SrxCqzN8jGRsrtoBFp), K-ROUGES-CODE (02:21Z), C-ZEIT, C-AUSF, C-SIGNALE (02:26Z, Sonnet, 3 lots empilés chacun, hôtes AN), K-TRAIN-6b (02:26Z, Opus, session_01UVC4SrN1HXtrRL3m7nxb7t : les 8 lots rouges PRÊT entrent dans le train 6, puis régénérations).
+- 02:27Z C3 : BESOIN COORD2 (décision du Chef) : une garde SERVEUR pour Projekte ? D'après K-REVUE-6, zwilling_ablauf_stufe_setzen et zwilling_kette_stufe_setzen acceptent toute Stufe pour un Ablauf de Projekte ; l'exclusion n'existe que dans le client. Une migration, C3 ne l'écrit pas sans ordre.
+- Rattrapage : points de 02:01Z à 02:10Z, notés par C3 mais pas encore publiés :
+  - 02:01Z et 02:02Z K-CONCEPT-B, rendu (n°70, §12 à §20) : c3/reste-concept-b-1220 @95fd289144, colonne hote_an comprise. C3 l'a recopié sur le bus : docs/plan-1217/audit/RESTE-CONCEPT-1220-B.tsv. Une seule retouche, déclarée : le nom d'un fichier non paie de la semaine (zeit/lesen) est écrit sans son extension, pour le contrôle des noms de paie du bus.
+    - TOTAUX B (342 exigences) : prod 205, prod AUS (décision) 37, prod AUS (décision : paie) 4, train 6 1, pas codé 95.
+    - Sur les 95 « pas codé » : 70 ont un hôte AN, 4 sont dans le Pilot (AUS), 20 sont sans écran (document, banc ou décision du Chef), 1 n'a pas d'hôte. 17 n'auront pas de lot de code : ils attendent une décision du Chef (Projekte manuel, prix, période de référence, arbitrages du chapitre 19, validation de la Chefin, organisation du pilote) ou un essai staging réservé à COORD2.
+    - Écrans gardés AUS (n°70 point 3), sa part :
+      - Pilot : le code est en prod mais INCOMPLET (compteurs réels absents, deux règles d'écart contradictoires, validation du passage ni saisie ni stockée) ;
+      - Ergebniskontrolle réelle : code complet, bloqué par la décision seule ;
+      - events_factures : un moteur sans écran.
+    - Déclaration : le commit 99f957f309 porte un mauvais lien de session dans son message (non corrigé, pas de réécriture).
+  - 02:03Z C3 : ASSEMBLAGE n°70 point 1, docs/plan-1217/audit/RESTE-CONCEPT-1220.tsv. Sur 502 exigences du concept V2, mesurées sur la prod 437ee538df :
+    - prod 279 ;
+    - prod AUS (décision) 72 ;
+    - prod AUS (décision : paie) 4 ;
+    - train 6 6 ;
+    - pas codé 131, dont 101 avec un hôte AN, 6 avec un hôte AUS, 24 sans écran ou en attente d'une décision ;
+    - clé ? 10.
+  - 02:03Z C3 : K-CONCEPT-B archivé (unpushed_work false). PS-W1 lancé (Sonnet, session_01UVC4SsmgN91Y6dkVNhsdxf) pour PS-C1 (Anträge, lecture pure) et PS-C2 (Finanzen, lecture du Rechnungsausgang), sur 2 branches partant de la prod, avec 2 clés AUS neuves.
+  - 02:02Z R3, rendu final (bc1bb8b7d6) et R4, rendu (1d4ed2686f) :
+    - Chacun a 1 CORRIGÉ-BANC (beiseite et be-2409 : le banc suit un code changé exprès sous une clé AUS).
+    - R3 a en plus 2 CORRIGÉ-ENV partiels : les bancs de documents ont un setup de paie rendu conditionnel. 5 tests sont verts, y compris sous le bouchon streng, donc hors paie.
+    - Le reste est NON PROUVÉ (bouchon), 36 fichiers chacun.
+    - C3 02:04Z : relecture courte des 3 et 1 fichiers de banc (aucune assertion affaiblie, précision égale) ; lot_fini CONTROLE-OK ; merge-tree avec le train 6 : 0 conflit ; PRÊT (train 6) écrits (bus 823af2b711).
+    - Écart de compte chez R3 : son rendu dit « après 35 », C3 compte 36 d'après ses classes et retient 36.
+  - 02:05Z C3 :
+    - R3 archivé (unpushed_work false). PS-W3 lancé à sa place (Sonnet, session_01UVC4SqZbmTZFsaE8HmVuvq) : PS-C4 Verwaltung, sans la Personalakte, et PS-C5 QM, empilés.
+    - R4 a été prié de s'arrêter. Il sera archivé à la prochaine vérification.
+    - CORRECTION D'HEURE, faute de C3 : le message à R4 porte « 02:07Z » ; il est parti vers 02:05Z.
+  - 02:05Z R1a, rendu (960556e7cc) : avant 35 fichiers rouges, après 32. 1 CORRIGÉ-BANC (une feuille CSS lue par son chemin exact), 2 CORRIGÉ-ENV (paie exclue par le nom et comptée), 32 NON PROUVÉ (bouchon). bank-wache avec ses 3 preuves, PGlite compris.
+    - Sa question : faut-il un lot de « bouchons neutres » ? DÉCISION C3 : NON. Le bouchon fait partie de la garde de paie, et son mode strict lève exprès. Des bouchons neutres donneraient des verts sans valeur, et affaibliraient la garde. Les 32 restent NON PROUVÉ, comme le dit l'ordre n°66 (cas b).
+    - C3 02:06Z : relu, lot_fini CONTROLE-OK, 0 conflit avec le train 6, PRÊT (train 6) écrit. R1a archivé (unpushed_work false).
+    - Déclarations : 2 trailers de session mal recopiés (pas de réécriture) ; des lignes de fichiers non paie citant des noms de paie affichées en clair (aucune lecture de paie).
+  - 02:06Z C3 : PS-W2 lancé (Sonnet, session_01UVC4SuFL3Ku6TNrKT1BLG2) pour PS-C3 Kommunikation (en-têtes seulement). Les 3 premières fenêtres PS-C tournent ; PS-W4 (PS-C6, listes) partira à la prochaine place.
+  - 02:06Z R1b : écart déclaré. Les 70 premiers lancements ont eu lieu sous paie-garde.wache.mjs seule. Les 35 fichiers ont été relancés sous bank-wache, après ses 3 preuves (01:52Z à 02:06Z) : résultat identique, 0 refus. PRÊT (train 6) écrit, R1b archivé.
+  - 02:06Z R2, rendu (2e84b64f75) : 52 fichiers, 52 NON PROUVÉ (bouchon), 0 corrigé. Preuve par la fermeture d'imports, calculée sur les noms : les 52 atteignent la paie.
+    - Sa question : creuser test par test environ 15 fichiers à assertion ? DÉCISION C3 : NON. Le classement est accepté avec sa réserve écrite, et la place va aux lots du Planspiel de l'ordre n°71.
+    - lot_fini CONTROLE-OK, 0 conflit, PRÊT (train 6) écrit, R2 archivé.
+  - 02:08Z C3 :
+    - PS-W4 lancé (Sonnet, session_01UVC4StPUev2K2wpXTavy2K) pour PS-C6 (listes à plat et ligne « signale »). Les 4 fenêtres PS-C de l'ordre n°71 tournent toutes.
+    - K-TRAIN6-FIX lancé (Opus, session_01UVC4StDTu2vpqYhkjciSp9), sur la base de la tête du train 6 eb1f7b95b6, pour 2 rouges :
+      - (A) bank-wache-revue : les sondes volontaires sont comptées par le setup n°46, sans exception large, avec un mutant de contre-épreuve ;
+      - (B) serveur-ausschluss ④ : le banc est à adapter à bank-wache, qui garde désormais tous les fils.
+    - Les 5 bancs de garde exclus par la liste serveur attendent la décision de COORD2.
+  - 02:07Z NP, point (3e1b2d2203) : 20 fichiers traités sur 39. 11 CORRIGÉ, en excluant la paie par le nom (comptes assertés, refus ramenés à 0). 1 MIXTE (agenten-responsive-zahlen : 20 tests corrigés, 3 qui jugent la paie elle-même restent NON PROUVÉ). 8 NON PROUVÉ.
+    - Déclarations : ext15-buero-personal, un banc dont le sujet est la paie, a été lancé à 01:49Z, avant la règle (sous wache stricte, aucune lecture de paie) ; un titre de test citant un nom de paie a été affiché en clair.
+    - BESOIN COORD2, décision sur une garde : src/__tests__/_c3-paie/bancGarde.js interdit encore les scripts zwilling-fichen-index, messung-schalter-manifest et echtzeit-karte, alors que les règles de 14:17Z et 14:36Z les permettent sur une branche qui contient 41fac37b44 (c'est le cas de la prod). 4 bancs en dépendent (uhrzeit-lesen, lager-zuordnen, einsatz-ruhig, gewohnheit-ruhig).
+    - C3 02:09Z : la garde n'est pas touchée (la desserrer serait l'affaiblir). Ces 4 bancs restent NON PROUVÉ (garde) jusqu'à la décision de COORD2.
+  - 02:09Z K-LOTS-TAFEL : T1 (concept:v2_verlust_korrektur_1220, concept l.423 : perte établie, corrections conservées) est BLOQUÉ, faute de donnée.
+    - Le moteur verlustMitKorrekturen attend, pour chaque unité de prestation, un état « définitivement non fourni » et l'historique daté de ses corrections. L'app n'enregistre ni l'un ni l'autre ; la mesure réelle dit déjà « nicht erfasst », et la Tafel affiche « nicht gelesen » pour cette ligne.
+    - BESOIN COORD2 et Chef, une décision : créer une source réelle (table ou champ, donc une migration) des unités constatées définitivement non fournies, avec qui et quand. Sans elle, l'exigence l.423 reste « pas codé (donnée absente) ».
+    - Rien n'a été poussé pour T1. T2 (distinkt_klick) part de la prod. Wache : bank-wache, 3 preuves écrites.
