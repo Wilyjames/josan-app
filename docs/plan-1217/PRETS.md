@@ -1116,3 +1116,25 @@
     - 0 nom de paie, 0 épinglé ;
     - conflits seulement ceux déjà connus (plan.js et sicht.js), à unir au train 7.
   - C-SICHT lot 2 (sicht_baustelle) est ARRÊTÉ : l'app n'a aucun périmètre de lecture par chantier. DÉCISION CHEF et migration nécessaires : qui voit quels chantiers.
+- C3 06:07Z PRÊT (train 7) C-SIGNALE3, 3 lots empilés. Prendre seulement la dernière tête, c3/v2-baustelle-abschluss-1220 @388597fc7a : elle contient les 2 autres, c3/v2-abschluss-nachweis-1220 @58413a2ddd et c3/v2-erste-schicht-bedingungen-1220 @c8050c53f4.
+  - Base : 35613923d9, fusionné et sans réécriture. Les commits de fusion seuls amènent les changements des têtes précédentes.
+  - Clés, toutes AUS, chacune avec sa fiche et 1 ligne plan.js :
+    - concept:v2_abschluss_nachweis_1220 ;
+    - concept:v2_erste_schicht_bedingungen_1220 ;
+    - concept:v2_baustelle_abschluss_1220.
+  - signale.js reste à 128 lignes (règle REPLI : jetons ajoutés identiques avant et après).
+  - Lot 3 : la clôture d'une Baustelle liste les Schichten restantes, Unterkunft et Material. Les dépenses restantes sont le loyer des logements encore actifs, sinon « Preis nicht festgelegt ». Le nom de la Baustelle n'est jamais affiché, ni aucun id (test ajouté par 388597fc7a).
+  - Bancs sur les 3 têtes, en UTC et en Berlin, 0 refus. Verts : audit-1219 9/9, signale-buendeln 10/10, abschluss-ln 14/14, dossier-akte 9/9, abschluss-nachweis 17/17, erste-schicht-bedingungen 18/18, baustelle-abschluss 12/12, moteurs-1216-tete 83/83.
+  - Rouges identiques à la base 3691411881 :
+    - lot6-konvergenz 1/10 : même sortie ligne pour ligne (q6Korrelation.js hors liste) ;
+    - pilot-kopie-wort 10/100 : prouvé à l'octet que la seule différence vient des 3 lignes plan.js (l'écran Pilot liste les clés ; référence figée périmée) ;
+    - pilot-1218 : NON PROUVÉ (garde).
+  - Contrôles :
+    - lot_fini CONTROLE-OK sur les 3 têtes ;
+    - 0 conflit avec la prod fde5da020d et les têtes du train 7 ;
+    - 0 nom de paie, 0 épinglé.
+  - BESOINS :
+    - une table des leçons par Baustelle (migration, non écrite) ;
+    - une porte des Nachweise posée par la Verwaltung ;
+    - lot 2 : aucune source V2 pour Konto, Rolle, Ausrüstung, Zugang et Unterweisung.
+  - Question pour COORD2 : la référence figée de pilot-kopie-wort doit-elle être régénérée au train 7 ? Chaque lot concept la change.
