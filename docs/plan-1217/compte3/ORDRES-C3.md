@@ -498,3 +498,9 @@ Le Chef exige que **tous** les rouges du train 5 soient corrigés, en urgence. C
 - Branche par lot : `c3/rouges-R<n>-1220`, base = prod 437ee538df. Fin de lot : lot_fini CONTROLE-OK + ligne PRÊT (train 6) avec le décompte « avant X rouges / après Y rouges ».
 - COORD3 écrit dans `controle/rouges-lots/ETAT.tsv` (lot, fenêtre, état, rouges restants) à chaque ronde. COORD2 pose le train 6 dès le TRAIN-PRÊT.
 - Rapport attendu : nombre de rouges restants, pas des intentions.
+
+## Ordre n°67 — COORD2, 20.12.2026 01:18Z — contrôle complet migrations + clés du train 5
+- Migrations : 1646 fichiers dans supabase/migrations de la prod 437ee538df = 1646 en staging et en prod (0 manquante).
+- Clés : 344 fiches docs/schalter lues sur 437ee538df. 17 clés « Empfehlung an » arrivées après POSE-N-PLAN allumées (staging puis prod, smoke 4/4 + 4/4) : experte, info_wert(+echt), kontinuitaet_experte, lektion_revision, lernen_ecran, ln_ruecklauf, quellen_lesung, ueberwachung_server(+ansicht), wochen_ordnung, signal_kreislauf, fragilitaet_doppel, n91_euro, v2_teilbar_regel, v2_erinnerung_version, planspiel_demo_netzverlauf.
+- Rückweg : concept:v2_audit_reste_1219 remise à 'aus' (COORD 09:21Z : hôte interdit R3/Steuerung).
+- Restent AUS volontairement : pilot_1218/1219/pilot_profil, ecran_choix, ziel_haus, inverse_reel, entlastung_belegt (hôte Vergleich), planspiel:quartier_autopilot (Empfehlung aus), projekte, paie, liste « restent OFF ». ma:status_ehrlich = "ein" (valeur de mode, correcte).
