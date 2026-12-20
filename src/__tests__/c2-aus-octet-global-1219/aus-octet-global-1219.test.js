@@ -33,6 +33,16 @@
 //  autre nom que le sien (« MA-T »).
 //  Branche où un écran n'existe pas encore (prod 3da90656fb : pilot/pilotHost.jsx) : il n'est pas dans l'app, sa scène
 //  rend vide (`buehneFuerZweig`) ; seul le Pilot y a droit, et la référence l'attend vide (clé c2 pilot_1219 éteinte).
+//  LAGE VOLL, « avant » NOMMÉ + GARDE DE FERMETURE (K-AUS-GLOBAL-FIX, défaut D1 de K-REVUE-4, remplace « l'arbre testé moins les blocs » de
+//  K-ZIEL-HAUS, qui comparait à lui-même tout lot hors liste) : la référence de TOUTES les entrées, Lage voll comprise, est le rendu de l'« avant »
+//  NOMMÉ (_basisWurzel.js vorherBasis) : (a) merge-base avec origin/reprise/pose-1218-n-essai tant qu'il ≠ HEAD ; (b) train posé → merge-base avec
+//  le 1er parent de la fusion du train ; sinon, ou référence absente → NON PROUVÉ. GARDE (_lotsBloecke.js fermetureGarde), AVANT tout rendu :
+//  sur la fermeture d'import de V2LageVoll.jsx, CALCULÉE en suivant les imports, l'arbre de travail MOINS les blocs de la liste fermée des lots
+//  égale l'« avant » octet pour octet ; tout écart hors des blocs (lot hors liste, ajout, fichier neuf importé) → NON PROUVÉ. Paie : sautée par
+//  son nom, jamais lue ni comparée (même par blob), comptée. « Après » et garde lisent l'arbre de travail (ce que le banc assemble) ; l'« avant »
+//  est un commit nommé : plus de worktree de HEAD, donc plus d'écart HEAD / arbre de travail.
+//  Contre-épreuves : ajout hors bloc → NON PROUVÉ ; lot neuf retiré de la liste → NON PROUVÉ ; bloc absent / double / lot à moitié → NON PROUVÉ ;
+//  référence absente → NON PROUVÉ ; train posé → 1er parent ; écart injecté dans l'« avant » → ROUGE.
 //  Ce banc n'ouvre ni n'importe aucun fichier de paie.
 // ============================================================
 import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
@@ -45,7 +55,9 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { css } from "../../styles.js";
 import { chromiumOeffnen, buendeln } from "../mod-gemeinsam-1111/_chromium.js";
 import { execFileSync } from "node:child_process";
-import { essaiBasis, prodBasis, posieren } from "./_basisWurzel.js";
+import { essaiBasis, prodBasis, posieren, vorherBasis } from "./_basisWurzel.js";
+import { ohneLots, LOTS, fermetureGarde, START } from "./_lotsBloecke.js";
+import { istPaie } from "../../../scripts/paie-garde.mjs";
 
 const DATEI = new URL("./aus-octet-global-1219.json", import.meta.url);
 const WURZEL = process.cwd();
@@ -258,12 +270,12 @@ async function seite({ breite, dunkel }) {
 
 
 /** Le relevé complet : { "profil · scène · largeur · thème": [sha256, longueur] } + le texte Mitarbeiter + les écarts réseau/erreur. */
-async function releve(k, nom = "x", { kopieZwingen = false } = {}) {
+async function releve(k, nom = "x", { kopieZwingen = false, szenen = SZENEN } = {}) {
   const out = {}; const maText = {}; const stoer = []; const kopie = []; const leerLv = [];
   for (const breite of BREITEN) for (const thema of THEMEN) {
     const page = await seite({ breite, dunkel: thema === "dunkel" });
     await page.evaluate((z) => { window.__kopieZwingen = z; }, kopieZwingen);
-    for (const [profil, akteur] of Object.entries(PROFILE)) for (const szene of SZENEN) {
+    for (const [profil, akteur] of Object.entries(PROFILE)) for (const szene of szenen) {
       const wo = `${profil} · ${szene} · ${breite} · ${thema}`;
       const f0 = page.fehler.length;
       await page.evaluate(([s, kk, a]) => window.__zeigen(s, kk, a), [szene, k, akteur]);
@@ -338,7 +350,16 @@ async function skriptVon(dir, name) {
     return { skript, fehlt };
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
-const BASISSTAND = {};   // le « avant » CALCULÉ : l'essai (merge-base) et la prod (PROD-SHA), rendus au moment du banc
+const BASISSTAND = {};
+/** git mémorisé (les blobs de l'« avant » sont relus par chaque contre-épreuve de la garde) ; une erreur est mémorisée aussi. */
+function gitMemo(wurzel) {
+  const m = new Map();
+  return (args) => {
+    const k = args.join("\0");
+    if (!m.has(k)) { try { m.set(k, { ok: execFileSync("git", args, { cwd: wurzel, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 28 }) }); } catch (e) { m.set(k, { e }); } }
+    const r = m.get(k); if (r.e) throw r.e; return r.ok;
+  };
+}   // le « avant » CALCULÉ : l'essai (merge-base) et la prod (PROD-SHA), rendus au moment du banc
 
 beforeAll(async () => {
   SCHLUESSEL = c2Schluessel();
@@ -353,13 +374,16 @@ beforeAll(async () => {
     BASIS = SCHLUESSEL.filter((k) => !reg.has(k));
   } else BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8")).basis;
   C2 = SCHLUESSEL.filter((k) => !BASIS.includes(k));
+  // ── K-AUS-GLOBAL-FIX : l'« avant » NOMMÉ, puis la GARDE DE FERMETURE, AVANT tout rendu (NON PROUVÉ → le banc est rouge) ──
+  BASISSTAND.vorher = vorherBasis(WURZEL);
+  BASISSTAND.garde = fermetureGarde({ wurzel: WURZEL, basis: BASISSTAND.vorher.sha, istPaie, git: gitMemo(WURZEL) });
   const c = await chromiumOeffnen();
   if (!c.browser) { B = { grund: c.grund }; return; }
   const heute = await buendeln((({ quelle, fehlt }) => { FEHLT = fehlt; return quelle; })(buehneFuerZweig()));
   B = { browser: c.browser, skript: heute };
   // ── le « avant », CALCULÉ au moment du banc (aucune empreinte enregistrée, aucun sha dans ce fichier) ──────────────────
   // Une base introuvable lève « NON PROUVÉ » : le banc est ROUGE, jamais vert.
-  const essai = posieren(WURZEL, essaiBasis(WURZEL), "essai");
+  const essai = posieren(WURZEL, BASISSTAND.vorher.sha, "essai");
   try {
     B.skript = (await skriptVon(essai.dir, "essai")).skript;
     BASISSTAND.essai = { sha: essai.sha, a: await releve(karteA(undefined), "EA"), b: await releve(karteB(undefined), "EB") };
@@ -381,7 +405,8 @@ beforeAll(async () => {
   if (process.env.AUS_OCTET_SCHREIBEN === "1") {
     fs.writeFileSync(DATEI, `${JSON.stringify({ quelle: "listes de clés seulement (aucune empreinte de rendu)", basis: BASIS, c2: C2 }, null, 1)}\n`);
   }
-  // la référence des tests = le rendu de la base calculée (essai : merge-base avec origin/reprise/pose-1218-n-essai)
+  // la référence des tests = le rendu de l'« avant » NOMMÉ (vorherBasis), Lage voll comprise ; la garde de fermeture a prouvé que, sur la
+  // fermeture de V2LageVoll.jsx, l'arbre testé n'en diffère QUE par les blocs de la liste fermée.
   REF = { basis: BASIS, a: BASISSTAND.essai.a.out, b: BASISSTAND.essai.b.out };
 }, 1800000);
 afterAll(async () => { if (B && B.browser) await B.browser.close(); });
@@ -471,7 +496,7 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
   }, 900000);
 
   it("contre-épreuve du « avant » : un écart injecté dans le code de la base (worktree) → la comparaison est ROUGE", async () => {
-    const w = posieren(WURZEL, essaiBasis(WURZEL), "mutation");
+    const w = posieren(WURZEL, BASISSTAND.vorher.sha, "mutation");
     const heute = B.skript;
     try {
       const datei = path.join(w.dir, "src/modules/v2/ansicht/lage/V2LageVoll.jsx");
@@ -485,6 +510,116 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
       expect(d.some((k) => k.split(" · ")[1] === "lageVoll"), "la scène Lage voll doit rougir").toBe(true);
     } finally { B.skript = heute; w.ent(); }
   }, 900000);
+
+  it("garde de fermeture : la fermeture de V2LageVoll.jsx (calculée) = l'« avant » nommé hors des blocs ; chaque lot nommé ; paie sautée et comptée", () => {
+    const g = BASISSTAND.garde;
+    expect(BASISSTAND.vorher.sha).toMatch(/^[0-9a-f]{40}$/);
+    expect(g.dateien).toContain(START);
+    expect(g.dateien.length, "fermeture calculée").toBeGreaterThan(50);
+    expect(g.lots.map((l) => l.lot)).toEqual(LOTS.map((l) => l.lot));
+    for (const l of g.lots) expect(l.bloecke, l.lot).toBe(l.status === "neu" ? LOTS.find((x) => x.lot === l.lot).bloecke.length : 0);
+    const zeile = `GARDE : avant ${BASISSTAND.vorher.sha.slice(0, 10)} (${BASISSTAND.vorher.art}) · ${g.dateien.length} fichiers comparés (dont ${g.nurDurchBloecke.length} atteints seulement par un bloc) · ${g.neuDesLots.length} fichier(s) neuf(s) des lots suivis · ${g.paieSautes} module(s) de paie sauté(s) · lots neufs ${g.lots.filter((l) => l.status === "neu").length}, dans l'avant ${g.lots.filter((l) => l.status === "basis").length}, absents ${g.lots.filter((l) => l.status === "absent").length}\n`;
+    process.stderr.write(zeile);
+    if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, zeile);
+  });
+
+  it("contre-épreuves de la garde (arbre réel) : ajout hors bloc dans la fermeture → NON PROUVÉ ; chaque lot NEUF retiré de la liste → NON PROUVÉ", () => {
+    const git = gitMemo(WURZEL);
+    const roh = (rel) => { const p = path.join(WURZEL, rel); return fs.existsSync(p) && fs.statSync(p).isFile() ? fs.readFileSync(p, "utf8") : null; };
+    const basis = BASISSTAND.vorher.sha;
+    // ajout hors bloc : dans V2LageVoll.jsx (attribut) et dans un autre fichier de la fermeture (le dernier de la liste triée)
+    const tief = BASISSTAND.garde.dateien.filter((r) => r !== START && /\.(m?js|jsx)$/.test(r)).pop();
+    for (const [ziel, neu] of [[START, (t) => t.replace('data-anker="v2.lage.voll"', 'data-anker="v2.lage.voll" data-mutation="1"')], [tief, (t) => `${t}\n// ajout hors bloc\n`]]) {
+      const baum = (rel) => { const t = roh(rel); return rel === ziel && t !== null ? neu(t) : t; };
+      expect(baum(ziel), ziel).not.toBe(roh(ziel));
+      expect(() => fermetureGarde({ wurzel: WURZEL, basis, istPaie, baum, git }), ziel).toThrow(/^NON PROUVÉ : fermeture .*écart hors des blocs/);
+    }
+    // R4 : un fichier EXISTANT atteint seulement par un bloc de lot, modifié hors bloc → NON PROUVÉ (aucun sur un arbre sans lot neuf : « 0 trouvé »)
+    for (const ziel of BASISSTAND.garde.nurDurchBloecke) {
+      const baum = (rel) => { const t = roh(rel); return rel === ziel && t !== null ? `${t}\n// ajout hors bloc (R4)\n` : t; };
+      expect(() => fermetureGarde({ wurzel: WURZEL, basis, istPaie, baum, git }), ziel).toThrow(new RegExp(`^NON PROUVÉ : fermeture .*${ziel.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")} : écart`));
+    }
+    process.stderr.write(`GARDE R4 : ${BASISSTAND.garde.nurDurchBloecke.length} fichier(s) existant(s) atteint(s) seulement par un bloc, chacun modifié hors bloc → ${BASISSTAND.garde.nurDurchBloecke.length} NON PROUVÉ\n`);
+    // chaque lot neuf retiré de la liste : la garde voit ses lignes
+    const neue = BASISSTAND.garde.lots.filter((l) => l.status === "neu").map((l) => l.lot);
+    for (const lot of neue) expect(() => fermetureGarde({ wurzel: WURZEL, basis, istPaie, git, lots: LOTS.filter((l) => l.lot !== lot) }), lot).toThrow(/^NON PROUVÉ/);
+    process.stderr.write(`GARDE contre-épreuves : 2 ajouts hors bloc rouges ; ${neue.length} lot(s) neuf(s) retiré(s) un à un → ${neue.length} NON PROUVÉ\n`);
+  }, 900000);
+
+  it("contre-épreuves de la garde (dépôt fabriqué) : bloc double / absent / lot à moitié / lot hors liste / fichier neuf → NON PROUVÉ ; référence absente → NON PROUVÉ ; train posé → 1er parent", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "aus-garde-"));
+    const g = (...a) => execFileSync("git", a, { cwd: tmp, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+    const schreib = (rel, t) => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), t); };
+    try {
+      g("init", "-q", "-b", "essai"); g("config", "user.email", "t@t"); g("config", "user.name", "t");
+      schreib("src/a.jsx", 'import { b } from "./b.js";\nexport const A = () => b;\n'); schreib("src/b.js", "export const b = 1;\n");
+      g("add", "src"); g("commit", "-q", "-m", "essai");
+      const basis = g("rev-parse", "HEAD");
+      g("checkout", "-q", "-b", "train");
+      schreib("src/a.jsx", 'import { b } from "./b.js"; import { n } from "./neu.js";\nexport const A = () => (n ? b : b);\n'); schreib("src/neu.js", "export const n = 0;\n"); schreib("docs/lot.md", "x\n");
+      g("add", "src", "docs"); g("commit", "-q", "-m", "lot");
+      const LOT = [{ lot: "LOT", marker: "docs/lot.md", bloecke: [{ datei: "src/a.jsx", nachher: ' import { n } from "./neu.js";', vorher: "" }, { datei: "src/a.jsx", nachher: "(n ? b : b)", vorher: "b" }] }];
+      const o = { wurzel: tmp, basis, istPaie, start: "src/a.jsx" };
+      expect(fermetureGarde({ ...o, lots: LOT }).lots).toEqual([{ lot: "LOT", da: true, bloecke: 2, status: "neu" }]);
+      expect(() => fermetureGarde({ ...o, lots: [] })).toThrow(/^NON PROUVÉ : fermeture .*écart hors des blocs/);   // lot hors liste
+      expect(() => fermetureGarde({ ...o, lots: [{ ...LOT[0], bloecke: [LOT[0].bloecke[1]] }] })).toThrow(/^NON PROUVÉ : fermeture .*neu\.js : fichier NEUF/);   // import neuf hors bloc
+      expect(() => fermetureGarde({ ...o, lots: [{ ...LOT[0], bloecke: [...LOT[0].bloecke, { datei: "src/a.jsx", nachher: "b", vorher: "" }] }] })).toThrow(/^NON PROUVÉ.*\d+ fois \(attendu 1\)/);   // bloc en double
+      expect(() => fermetureGarde({ ...o, lots: [{ ...LOT[0], bloecke: [...LOT[0].bloecke, { datei: "src/a.jsx", nachher: "NIRGENDS", vorher: "" }] }] })).toThrow(/^NON PROUVÉ.*0 fois/);   // bloc absent
+      expect(() => fermetureGarde({ ...o, lots: [{ ...LOT[0], marker: ["docs/lot.md", "docs/fehlt.md"] }] })).toThrow(/^NON PROUVÉ.*à moitié/);   // lot à moitié
+      expect(() => fermetureGarde({ ...o, lots: [{ ...LOT[0], marker: "docs/fehlt.md" }] })).toThrow(/^NON PROUVÉ.*lot absent/);   // lot absent mais blocs là
+      schreib("src/b.js", "export const b = 2;\n");   // ajout hors bloc (arbre de travail, plus profond)
+      expect(() => fermetureGarde({ ...o, lots: LOT })).toThrow(/^NON PROUVÉ : fermeture .*src\/b\.js : écart/);
+      g("checkout", "-q", "--", "src/b.js");
+      // « avant » nommé : (a) merge-base ; référence absente ; (b) train posé → 1er parent ; HEAD = ref → NON PROUVÉ
+      g("update-ref", "refs/remotes/origin/essai", basis);
+      expect(vorherBasis(tmp, "origin/essai")).toMatchObject({ sha: basis, art: "merge-base" });
+      expect(() => vorherBasis(tmp, "origin/gibt-es-nicht")).toThrow(/^NON PROUVÉ/);
+      const zug = g("rev-parse", "HEAD");
+      g("checkout", "-q", "essai"); schreib("src/c.js", "1\n"); g("add", "src"); g("commit", "-q", "-m", "essai 2");
+      const e2 = g("rev-parse", "HEAD");
+      g("merge", "-q", "--no-ff", "-m", "pose du train", "train"); g("update-ref", "refs/remotes/origin/essai", g("rev-parse", "HEAD"));
+      g("checkout", "-q", zug);
+      expect(g("merge-base", "HEAD", "origin/essai")).toBe(zug);
+      expect(vorherBasis(tmp, "origin/essai").sha).toBe(g("merge-base", zug, e2));
+      expect(vorherBasis(tmp, "origin/essai").sha).toBe(basis);
+      g("checkout", "-q", "origin/essai");
+      expect(() => vorherBasis(tmp, "origin/essai")).toThrow(/^NON PROUVÉ.*train est posé/);
+    } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+    // R4 (K-REVUE-4) : un fichier EXISTANT importé seulement par un bloc, ou par un fichier neuf du lot, est comparé ; modifié hors bloc → NON PROUVÉ
+    const t4 = fs.mkdtempSync(path.join(os.tmpdir(), "aus-garde-r4-"));
+    const g4 = (...a) => execFileSync("git", a, { cwd: t4, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+    const s4 = (rel, t) => { fs.mkdirSync(path.dirname(path.join(t4, rel)), { recursive: true }); fs.writeFileSync(path.join(t4, rel), t); };
+    try {
+      g4("init", "-q", "-b", "essai"); g4("config", "user.email", "t@t"); g4("config", "user.name", "t");
+      s4("src/a.jsx", "export const A = 1;\n"); s4("src/c.js", "export const c = 1;\n"); s4("src/d.js", "export const d = 1;\n");
+      g4("add", "src"); g4("commit", "-q", "-m", "essai");
+      const basis4 = g4("rev-parse", "HEAD");
+      s4("src/a.jsx", 'import { n } from "./neu.js"; import { c } from "./c.js";\nexport const A = 1;\n'); s4("src/neu.js", 'import { d } from "./d.js";\nexport const n = d;\n'); s4("docs/lot.md", "x\n");
+      g4("add", "src", "docs"); g4("commit", "-q", "-m", "lot");
+      const LOT4 = [{ lot: "LOT4", marker: "docs/lot.md", bloecke: [{ datei: "src/a.jsx", nachher: 'import { n } from "./neu.js"; import { c } from "./c.js";\n', vorher: "" }] }];
+      const o4 = { wurzel: t4, basis: basis4, istPaie, start: "src/a.jsx", lots: LOT4 };
+      const r4 = fermetureGarde(o4);
+      expect(r4.nurDurchBloecke).toEqual(["src/c.js", "src/d.js"]);
+      expect(r4.neuDesLots).toEqual(["src/neu.js"]);
+      s4("src/c.js", "export const c = 2;\n");
+      expect(() => fermetureGarde(o4)).toThrow(/^NON PROUVÉ : fermeture .*src\/c\.js : écart/);   // importé seulement par un bloc
+      g4("checkout", "-q", "--", "src/c.js"); s4("src/d.js", "export const d = 2;\n");
+      expect(() => fermetureGarde(o4)).toThrow(/^NON PROUVÉ : fermeture .*src\/d\.js : écart/);   // importé par un fichier neuf du lot
+      g4("checkout", "-q", "--", "src/d.js");
+      s4("src/a.jsx", 'import { n } from "./neu.js"; import { c } from "./c.js";\nimport { x } from "./x.js";\nexport const A = 1;\n'); s4("src/x.js", "export const x = 1;\n");
+      expect(() => fermetureGarde(o4)).toThrow(/^NON PROUVÉ : fermeture .*src\/x\.js : fichier NEUF hors des blocs/);   // neuf, hors de tout lot
+    } finally { fs.rmSync(t4, { recursive: true, force: true }); }
+    // la voie « liste » d'origine (ohneLots, sur une copie) garde ses refus
+    const t2 = fs.mkdtempSync(path.join(os.tmpdir(), "aus-lots-"));
+    try {
+      fs.writeFileSync(path.join(t2, "f.js"), "a;BLOC;b;BLOC;c;EINMAL;d"); fs.writeFileSync(path.join(t2, "m.js"), "");
+      const lot = (nachher, marker = "m.js") => [{ lot: "TEST", marker, bloecke: [{ datei: "f.js", nachher, vorher: "" }] }];
+      expect(() => ohneLots(t2, lot("BLOC"))).toThrow(/^NON PROUVÉ.*2 fois/);
+      expect(() => ohneLots(t2, lot("NIRGENDS"))).toThrow(/^NON PROUVÉ.*0 fois/);
+      expect(() => ohneLots(t2, lot("EINMAL", "nicht-da.js"))).toThrow(/^NON PROUVÉ.*lot absent/);
+      expect(fs.readFileSync(path.join(t2, "f.js"), "utf8")).toBe("a;BLOC;b;BLOC;c;EINMAL;d");
+    } finally { fs.rmSync(t2, { recursive: true, force: true }); }
+  });
 
   it("base introuvable → Error « NON PROUVÉ » (jamais un vert) : référence de l'essai absente, PROD-SHA absent", () => {
     expect(() => essaiBasis(WURZEL, "origin/reprise/gibt-es-nicht-1219")).toThrow(/^NON PROUVÉ/);

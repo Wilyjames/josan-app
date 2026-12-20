@@ -53,7 +53,7 @@ const CSS = `
 .v2z-band p{margin:0}
 .v2z-bezug{font-weight:600;color:var(--tinte)}
 .v2z-seg{display:flex;flex-wrap:wrap;gap:.35rem}
-.v2z-seg button{font:inherit;font-size:.85rem;min-height:2.75rem;padding:.3rem .7rem;border-radius:.5rem;border:1px solid var(--linie);
+.v2z-seg button{font:inherit;font-size:var(--fs-md);min-height:2.75rem;padding:.3rem .7rem;border-radius:.5rem;border:1px solid var(--linie);
  background:var(--grund);color:var(--tinte);cursor:pointer}
 .v2z-seg button[aria-pressed="true"]{border-color:var(--akzent);font-weight:600;outline:1px solid var(--akzent)}
 .v2z-seg button:focus-visible{outline:1px solid var(--akzent);outline-offset:.15rem}

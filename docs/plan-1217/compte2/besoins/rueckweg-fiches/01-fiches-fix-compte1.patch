@@ -1,0 +1,50 @@
+diff --git a/docs/schalter/fix-planspiel-namen-recht-1219.md b/docs/schalter/fix-planspiel-namen-recht-1219.md
+index 892d21e1e6..61f40100db 100644
+--- a/docs/schalter/fix-planspiel-namen-recht-1219.md
++++ b/docs/schalter/fix-planspiel-namen-recht-1219.md
+@@ -1,8 +1,9 @@
+ # fix:planspiel_namen_recht_1219
+ 
+-**Clé** : `read_from["fix:planspiel_namen_recht_1219"]` = "an". Livrée AUS.
++**Clé** : `read_from["fix:planspiel_namen_recht_1219"]` = "an". Livrée AUS. **Empfehlung: an** (CORRECTIONS-AUDIT A39 : le droit aux noms vient de role_permissions ; avec la table standard, même résultat qu'aujourd'hui, banc ④).
+ **Profil** : jedes Profil mit Planspiel — „Mein Zwilling“, Reiter „Planspiel“ (Innere der Elemente, Baustellen der Stadt). Namen sieht, wer das Recht `ansicht.plan` (Menü: Wochenplan) in role_permissions hat.
+-**Rückweg** : clé absente, illisible ou différente de "an" → `host/namenRecht.js#namenNachRecht` rend null et l'appelant garde son expression d'avant (`PLANSPIEL_PROFILE.includes(profil)`), à l'octet (banc ①).
++**Rückweg** : clé absente, illisible ou différente de "an" → `host/namenRecht.js#namenNachRecht` rend null et l'appelant garde son expression d'avant (`PLANSPIEL_PROFILE.includes(profil)`), à l'octet : app identique (banc ①). Rien n'est écrit en base, aucune migration : rien à défaire.
++**Valeurs par défaut** : aucune valeur à poser — le droit est `ansicht.plan` de role_permissions (source : `lib/rechte.js`, standard du catalogue = les 15 profils du bureau).
+ 
+ **Pourquoi** : CORRECTIONS-AUDIT A39 — `host/innen.js` (et `host/appDaten.jsx`, les noms des Baustellen) ouvraient les noms des Mitarbeiter par une liste écrite à la main (`schalter.js#PLANSPIEL_PROFILE`) : une ouverture de données personnelles hors de role_permissions.
+ 
+diff --git a/docs/schalter/fix-quellen-widerspruch-1219.md b/docs/schalter/fix-quellen-widerspruch-1219.md
+index acb666a08b..6d7d66d1ee 100644
+--- a/docs/schalter/fix-quellen-widerspruch-1219.md
++++ b/docs/schalter/fix-quellen-widerspruch-1219.md
+@@ -1,8 +1,11 @@
+ # fix:quellen_widerspruch_1219
+ 
+-**Clé** : `read_from["fix:quellen_widerspruch_1219"]` = "an", lue dans la carte passée par l'hôte (option `readFrom` de `zeit/widerspruch.js#widersprueche`). Livrée AUS.
++**Clé** : `read_from["fix:quellen_widerspruch_1219"]` = "an", lue dans la carte passée par l'hôte (option `readFrom` de `zeit/widerspruch.js#widersprueche`). Livrée AUS. **Empfehlung: an** (CORRECTIONS-AUDIT A20 ; sans appelant aujourd'hui, la clé AN ne change rien à l'écran).
+ **Profil** : jedes Profil, dem Quellen des Zwillings gezeigt werden (Lage, Vergleich) — heute ruft noch kein Bildschirm den Detektor auf.
+ **Rückweg** : clé absente, illisible ou différente de "an" → `widersprueche` rend [] et `mitWiderspruch` rend les mêmes objets : rien n'est marqué, l'app est celle d'avant ; banc ①.
++  App identique, même sortie qu'avant ; rien n'est écrit en base, aucune migration : rien à défaire.
++**Valeurs par défaut** : aucune valeur à poser (seule la clé ; la règle vient de `zeit/widerspruch.js`).
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni la paie ni les projets ne sont lus.
+ 
+ **Pourquoi** : CORRECTIONS-AUDIT A20 (DOSSIER 13-22) — aucun détecteur de sources contradictoires : `zeitachse.quelleBewerten` savait dire « widerspruch », mais rien ne posait `widerspruch`.
+ 
+diff --git a/docs/schalter/fix-schluss-veraltet-1219.md b/docs/schalter/fix-schluss-veraltet-1219.md
+index 8f23acc5b1..2646b529d1 100644
+--- a/docs/schalter/fix-schluss-veraltet-1219.md
++++ b/docs/schalter/fix-schluss-veraltet-1219.md
+@@ -1,8 +1,11 @@
+ # fix:schluss_veraltet_1219
+ 
+-**Clé** : `read_from["fix:schluss_veraltet_1219"]` = "an", lue dans la carte que l'hôte passe à `zeit/lage.js#abhaengigeSchluesse` (option `readFrom`). Livrée AUS.
++**Clé** : `read_from["fix:schluss_veraltet_1219"]` = "an", lue dans la carte que l'hôte passe à `zeit/lage.js#abhaengigeSchluesse` (option `readFrom`). Livrée AUS. **Empfehlung: an** (CORRECTIONS-AUDIT A16 ; sans appelant aujourd'hui, la clé AN ne change rien à l'écran).
+ **Profil** : jedes Profil, dem eine Schlussfolgerung des Zwillings mit ihren Quellen gezeigt wird (Lage, Vergleich) — heute ruft noch kein Bildschirm `abhaengigeSchluesse` auf.
+ **Rückweg** : clé absente, illisible ou différente de "an" → `abhaengigeSchluesse` rend exactement le résultat d'avant (tout état ≠ « gelesen » = « wartet ») ; banc ①.
++  App identique, même sortie qu'avant ; rien n'est écrit en base, aucune migration : rien à défaire.
++**Valeurs par défaut** : aucune valeur à poser (seule la clé ; la règle vient de `zeit/audit13.js#schluesseNachQuellen`, concept 13.3).
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni la paie ni les projets ne sont lus.
+ 
+ **Pourquoi** : CORRECTIONS-AUDIT A16 (DOSSIER 13-21) — une source PÉRIMÉE mettait une décision « en attente » au lieu de l'invalider ; la règle du ch. 13.3 (`zeit/audit13.js#schluesseNachQuellen`) n'avait aucun appelant.
+ 

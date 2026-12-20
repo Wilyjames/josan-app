@@ -19,8 +19,7 @@
 import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js"; import { verbUndErgebnis, nullStatt0 } from "./audit104.js"; import { v2A53An } from "../../a53/schalter.js"; import { rueckgabeProtokoll, rueckgabeText, rueckgabeWann } from "../../a53/rueckgabe.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
 import { meinZwillingStand } from "../../propagation/benachrichtigung.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js"; import { planPostenAn } from "../lage/planPosten1219.js";   // fix:rollen_recht_1219 (AUS : VOLLER_BLICK.includes) · SELBST R2 (19.12) : planPostenAn (echte AN : profil inconnu → « ein Profil »)
 import { passationAnlegen, rueckkehr } from "../../szenario/profile.js"; import { mitKopf } from "../mzRechte/rechteUngelesen.js";   // c3 mz01 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : l'en-tête quand la lecture est incomplète (§10.2)
-import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
-import { kennungText } from "../ohneIdNull.js";   /* K-OHNE-ID-NULL-PROD (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */
+import { ohneIdNullAn, eigeneOhneProfil, kennungText } from "../ohneIdNull.js"; import { v2Audit104An } from "../../audit104/schalter.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -215,7 +214,7 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   const signale = [...alleAufgaben.map((a) => ({ an: { profil: "ich" }, zustand: "neu", handeln: "du" })), ...imBlick.map(() => ({ an: { profil: "ich" }, zustand: "neu", handeln: "andere" }))];
   const stand = meinZwillingStand(signale, "ich", { vollstaendigGelesen: !unvollstaendig || alleAufgaben.length > 0 });
   const nurLohn = meine.length > 0 && meine.every((p) => p === "lohn");
-  const n0 = nullStatt0({ gelesen, meine, geteilt: imBlick.length }); const leer = alleAufgaben.length ? null : n0.leer || {   // QUELLEN null-statt-0 (concept:v2_audit_10_4_1219 ; AUS : {})
+  const n0 = eigeneOhneProfil(nullStatt0({ gelesen, meine, geteilt: imBlick.length }, () => v2Audit104An() || ohneIdNullAn()), { meine, aufgaben: alleAufgaben.length }); const leer = alleAufgaben.length ? null : n0.leer || {   // QUELLEN null-statt-0 (concept:v2_audit_10_4_1219 ; AUS : {})
     text: !gelesen ? "Eigene Aufgaben: nicht gelesen" : "Keine eigene Aufgabe offen",   // R2 (QUELLEN ③, 19.12) : lecture en échec → jamais « keine »
     umfang: !gelesen ? "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen." : nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || (v2A53An() ? "dich" : planPostenAn() ? "ein Profil" : p)).join(" · ") || n0.profilText || "kein Profil"}.`,
     geteilt: imBlick.length,

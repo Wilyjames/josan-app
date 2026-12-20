@@ -227,8 +227,18 @@ const prodBasis = () => {
 const DATEIEN = ["src/modules/ma-design/neuInTeamDaten.js", "src/modules/ma-design/MaHeute.jsx", "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
   "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx"];
 
+// Lignes de ce fichier changées PAR UN AUTRE LOT, sous SA propre clé (R-MA1 ma:sicht_nur_ich_1219 et les lignes voisines de MaHeute.jsx, entrées avec l'essai pose-1218-n) : référence EXACTE,
+// ligne entière. Rien n'est retiré de l'assertion : toute AUTRE ligne changée doit toujours porter la clé de ce lot-ci.
+const FREMDE_ZEILEN = [
+  "  const n = tage.reduce((s, t) => s + t.schichten.length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable",
+  "        <small data-anker=\"start.ma.woche.zahl\">{kw ? `${kw} · ` : \"\"}{ohneId ? tt(\"nicht gelesen\") : <>{n} {tt(n === 1 ? \"Schicht\" : \"Schichten\")}</>}</small>",
+  "            {tt(t.kurz)}<b>{String(t.nr).padStart(2, \"0\")}</b><i>{s ? kurz(s.baustelle) + (t.schichten.length > 1 ? \"+\" : \"\") : ohneId ? \"–\" : tt(\"frei\")}</i>",
+  "  const held = v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même",
+  "import { DeinStandKette, maEinfachAn } from \"../maHeute/components/DeinStand.jsx\"; import { v2TerrainHeld } from \"../v2/ansicht/terrain/V2TerrainMa.jsx\"; import { useBestaetigung as useBestaetigungA59 } from \"../bestaetigung/hooks.js\"; import { alleSchichtenVon as alleSchichtenVonA59, selbstAntwortErlaubt as selbstAntwortErlaubtA59 } from \"../bestaetigung/logic.js\"; const MA_BESTAETIGUNG = Object.freeze({ useBestaetigung: useBestaetigungA59, alleSchichtenVon: alleSchichtenVonA59, selbstAntwortErlaubt: selbstAntwortErlaubtA59 });   /* A59 (19.12) : la porte de la confirmation passée à V2 (V2 n'importe plus bestaetigung/logic|hooks) */   // V2-TERRAIN (18.12) : import STATIQUE, aucun chunk neuf ; AUS : rien rendu, rien lu",
+];
+
 describe("④ AUS à l'octet · forme des fichiers touchés", () => {
-  it("même nombre de lignes qu'à e975655dc8 ; chaque ligne changée porte la clé", () => {
+  it("même nombre de lignes qu'à la base prod (calculée) ; chaque ligne changée porte la clé", () => {
     let alt;
     const PROD = prodBasis();
     for (const d of DATEIEN) {
@@ -237,7 +247,7 @@ describe("④ AUS à l'octet · forme des fichiers touchés", () => {
       expect(neu.length, d).toBe(alt.length);
       const anders = neu.filter((z, i) => z !== alt[i]);
       expect(anders.length, d).toBeGreaterThan(0);
-      for (const z of anders) expect(/dossierAudit|dossier_audit|nichtGelesen/.test(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
+      for (const z of anders) expect(/dossierAudit|dossier_audit|nichtGelesen/.test(z) || FREMDE_ZEILEN.includes(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
     }
   });
   it("ohneFn : les props AUS de Neu in Team n'ont que les trois clés d'hier", () => {

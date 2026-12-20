@@ -1,0 +1,58 @@
+diff --git a/src/modules/signale1216/__tests__/signale-alle-1218.test.js b/src/modules/signale1216/__tests__/signale-alle-1218.test.js
+index feb40153fe..c5edd410fc 100644
+--- a/src/modules/signale1216/__tests__/signale-alle-1218.test.js
++++ b/src/modules/signale1216/__tests__/signale-alle-1218.test.js
+@@ -40,8 +40,8 @@ describe("SIGNALE ALLE · ① clé AUS = même sortie", () => {
+ });
+ 
+ describe("SIGNALE ALLE · ② la table = la règle sur le catalogue", () => {
+-  it("28 types « rôle » : chacun dans la table ou dans SANS_BUERO_TRAEGER, jamais les deux", () => {
+-    expect(ROLLE.length).toBe(28);
++  it("29 types « rôle » : chacun dans la table ou dans SANS_BUERO_TRAEGER, jamais les deux", () => {
++    expect(ROLLE.length).toBe(29);   // I155f : +quelle_veraltet (C2-MAXALTER, signalPlan.js via 0ee052d237 fusion besoins-c2 af7f886ac3)
+     for (const s of ROLLE) expect([s.typ, !!BUERO_TRAEGER[s.typ] !== SANS_BUERO_TRAEGER.includes(s.typ)]).toEqual([s.typ, true]);
+     expect([...Object.keys(BUERO_TRAEGER), ...SANS_BUERO_TRAEGER].sort()).toEqual(ROLLE.map((s) => s.typ).sort());
+   });
+@@ -61,7 +61,7 @@ describe("SIGNALE ALLE · ② la table = la règle sur le catalogue", () => {
+ });
+ 
+ describe("SIGNALE ALLE · ③ clé AN, profil par profil", () => {
+-  const VOLL = { ...AN, "hotfix:signal_trous_1217": "an", "concept:v2_ausfuehrung_1218": "an" };
++  const VOLL = { ...AN, "hotfix:signal_trous_1217": "an", "concept:v2_ausfuehrung_1218": "an", "concept:v2_maxalter_1219": "an" };   // I155f : + la clé propre de quelle_veraltet
+   for (const p of PROFILE) {
+     it(`${p}`, () => {
+       const vorher = typen(signaleFuerProfil(p, VOLL));
+@@ -70,7 +70,7 @@ describe("SIGNALE ALLE · ③ clé AN, profil par profil", () => {
+       const plus = nachher.slice(vorher.length);
+       const soll = ROLLE.filter((s) => (BUERO_TRAEGER[s.typ] || []).includes(p) && !vorher.includes(s.typ)).map((s) => s.typ);
+       expect(plus).toEqual(p === "lohn" || p === "mitarbeiter" ? [] : soll);
+-      if (["chefin", "master"].includes(p)) expect(plus).toEqual(["push_fehlt", "dauerauftrag", "nachricht"].filter((t) => plus.includes(t)));
++      if (["chefin", "master"].includes(p)) expect(plus).toEqual(["quelle_veraltet", "push_fehlt", "dauerauftrag", "nachricht"].filter((t) => plus.includes(t)));   // I155f : + quelle_veraltet (④ sans pas, ses propres sources)
+       expect(plus.filter((t) => SANS_BUERO_TRAEGER.includes(t))).toEqual([]);
+     });
+   }
+@@ -79,9 +79,11 @@ describe("SIGNALE ALLE · ③ clé AN, profil par profil", () => {
+     expect(typen(signaleFuerProfilAlle("einsatzleiter", AN, alleAn))).not.toContain("entscheidung_auftrag");
+     expect(typen(signaleFuerProfilAlle("teamleiter", { ...AN, "hotfix:signal_trous_1217": "an" }, alleAn))).toContain("assistent_relais");
+     expect(typen(signaleFuerProfilAlle("einsatzleiter", { ...AN, "concept:v2_ausfuehrung_1218": "an" }, alleAn))).toContain("entscheidung_auftrag");
++    expect(typen(signaleFuerProfilAlle("verwaltung", AN, alleAn))).not.toContain("quelle_veraltet");   // I155f : sous concept:v2_maxalter_1219
++    expect(typen(signaleFuerProfilAlle("verwaltung", { ...AN, "concept:v2_maxalter_1219": "an" }, alleAn))).toContain("quelle_veraltet");
+   });
+   it("chaque type « rôle » avec porteur est vu par au moins un profil du bureau", () => {
+-    const VOLL2 = { ...AN, "hotfix:signal_trous_1217": "an", "concept:v2_ausfuehrung_1218": "an" };
++    const VOLL2 = { ...AN, "hotfix:signal_trous_1217": "an", "concept:v2_ausfuehrung_1218": "an", "concept:v2_maxalter_1219": "an" };   // I155f
+     const gesehen = new Set(BUERO.flatMap((p) => typen(signaleFuerProfilAlle(p, VOLL2, alleAn))));
+     for (const t of Object.keys(BUERO_TRAEGER)) expect([t, gesehen.has(t)]).toEqual([t, true]);
+   });
+diff --git a/src/modules/signale1216/signaleAlle.js b/src/modules/signale1216/signaleAlle.js
+index 523b30d2a2..b48b9541e8 100644
+--- a/src/modules/signale1216/signaleAlle.js
++++ b/src/modules/signale1216/signaleAlle.js
+@@ -42,6 +42,7 @@ export const BUERO_TRAEGER = Object.freeze({
+   fahrzeug_zuordnung: ["fuhrpark"], bestaetigung_erinnerung: ["einsatzleiter"],
+   // ④ chacun pour lui-même, sans pas
+   push_fehlt: JEDES_BUERO, dauerauftrag: JEDES_BUERO, nachricht: JEDES_BUERO,
++  quelle_veraltet: JEDES_BUERO,   // I155f : C2-MAXALTER (concept 13.3, sous concept:v2_maxalter_1219) — sans pas ; chaque profil pour SES sources (Eigentümer, anschluss/quellen.js)
+   // ⑤ ENTSCHEIDUNG DER KOORDINATION 19.12 (Auftrag des Chefs: alle Signale sichtbar) : les types de Mitarbeiter sans porteur du bureau dans le catalogue vont au
+   //    profil qui les SURVEILLE — une liste de types, jamais un accès à une personne de plus que ce que le profil voit déjà
+   ...KOORD_ENTSCHEIDUNG_1219,

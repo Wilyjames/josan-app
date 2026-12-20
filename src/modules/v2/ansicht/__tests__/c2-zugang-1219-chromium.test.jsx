@@ -16,6 +16,8 @@ vi.mock("../../../../styles/refonte/lohn.js", () => ({ REFONTE_LOHN_CSS: "" }));
 import { BREITEN, vorbereiten, seite, pruefen, tastatur } from "./_c2-maquette-gemeinsam.js";
 import { zugangPruefen } from "./_c2-zugang-gemeinsam.js";
 
+// I170d (C2) : la scène est un gabarit `…` — un accent grave dans un de ses commentaires le refermait (PARSE_ERROR l. 27:240,
+// fusion a010c3965f) : « lage » à la place. ZugangC1Stil n'est PAS monté ici : sans lui 21/22 (+1 it.fails), comme avec.
 const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";

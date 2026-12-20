@@ -14,7 +14,8 @@ import { koennenTeilen } from "../personal/fragen.js"; import { funktionsLabel, 
 import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/zeit.js";
 import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
-import { gesamtPruefen } from "../szenario/gesamt.js";
+import { gesamtPruefen } from "../szenario/gesamt.js"; import { neuBewertungMerken, neuberechnenEinrichten, V2_NEUBERECHNEN } from "../zeit/neuBewertung168.js"; import * as NEUBERECHNEN_MOTOR from "./neuberechnen.js"; import { schalterAn as schalterAn168 } from "../../../lib/schalterKarte.js"; neuberechnenEinrichten({ an: () => schalterAn168(V2_NEUBERECHNEN) === true, motor: NEUBERECHNEN_MOTOR });   // RACCORD C1 n° 19 (concept:v2_neuberechnen_1219 ; AUS : rien gardé, sortie de `lauf` identique)
+import { fehlDomaenen, domaenenAlleAn, mittelGruende } from "./domaenenAlle1219.js";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : ["personal"] comme hier)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -71,7 +72,7 @@ export function lauf(stand, { heute = "" } = {}) {
 // monde des domaines — les outils injectés sont appelés ICI, dans la page) ; ② gesamtPruefen(welt) : données seules, sans
 // fonction — c'est le gros du calcul, il peut tourner dans un Worker (anschluss/laufHintergrund.js) ; ③ laufAbschliessen
 // (assemblage + cache, la même clé). Clé AUS : `lauf` enchaîne les trois ici, dans le même ordre qu'avant.
-const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn()];
+const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn(), domaenenAlleAn()];
 /** Le résultat déjà calculé pour cet état et ce jour, sinon null (ne calcule RIEN). */
 export function laufBereit(stand, { heute = "" } = {}) {
   const s = stand || {};
@@ -132,7 +133,7 @@ export function laufAbschliessen(v, g) {
   zaehler += 1;
   const wert = Object.freeze({ a, von, bis, gelesen: !!stand, r, g, pruef, woche, welt, buero: v.buero || bueroVerdikte(s, von, bis), v1: v.v1 || v1Machbarkeit(s, week, W) });   // PERF-LAUF AN : déjà faits par le bandeau
   CACHE.unshift({ k, wert });
-  CACHE.length = Math.min(CACHE.length, 4);
+  CACHE.length = Math.min(CACHE.length, 4); neuBewertungMerken(wert);   // n° 19 : chaque calcul NEUF est comparé au précédent (16.8) ; AUS → null, rien gardé
   return wert;
 }
 // LOT 7 (16.4) : les calculs dérivés (Doppelbelegungen, Vergleich P1) sont faits UNE fois par résultat de `lauf`
@@ -175,7 +176,7 @@ export function anzeigeEcht(v, a, bedarf = null, l = null) {
   const p = l && l.pruef ? l.pruef[v.engagementId] || null : null;
   const je = p && l.g ? l.g.jeEngagement.find((x) => x.engagementId === v.engagementId) || null : null;
   const artikel = l && l.welt && l.welt.material && Array.isArray(l.welt.material.artikel) ? l.welt.material.artikel : [];
-  const vg = p ? verdiktGesamt(v, je, p, { artikelName: (id) => { const x = artikel.find((y) => y.id === id); return x ? x.name : null; } }) : v;
+  const vg = p ? verdiktGesamt(v, je, p, { artikelName: (id) => { const x = artikel.find((y) => y.id === id); return x ? x.name : null; }, mittel: mittelGruende(l, v.engagementId) }) : v;   // K-R5b : AUS → []
   const m = mitDatenstand(vg, a, p ? pflichtDomaenen(p) : DOMAENEN);
   const b = bedarf || (a.eingabe.bedarfe || []).find((x) => x.engagementId === v.engagementId) || null;
   return {
@@ -217,7 +218,7 @@ export function echterPlan(stand, opt = {}) {
     }
     return { id: b.engagementId, baustelle: txt(b.baustelle) || "—", zeit: segmentText(b.segment), posten, verdikt: v ? anzeigeEcht(v, a, b, l) : null };
   });
-  return { von, bis, zeilen, quellen: { ...a.quellen }, stand: a.stand, fehlend: fehlendeQuellen(a, DOMAENEN), nichtGeprueft: nichtGeprueftText(l),
+  return { von, bis, zeilen, quellen: { ...a.quellen }, stand: a.stand, fehlend: fehlendeQuellen(a, fehlDomaenen()), nichtGeprueft: nichtGeprueftText(l),
     v1: l.v1.text, buero: bueroAnzeige(l) };
 }
 
@@ -238,7 +239,7 @@ export function echteDoppelbelegungen(stand, opt = {}) {
 }
 function doppelbelegungenRechnen(l) {
   const { a } = l;
-  return { faelle: doppeltKonflikte(l).map((k) => doppeltFall(l, k)), quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, DOMAENEN) };
+  return { faelle: doppeltKonflikte(l).map((k) => doppeltFall(l, k)), quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, fehlDomaenen()) };
 }
 /** LOT 7 : les cas, un par un (pour le calcul par étapes de rechnen.js). LOT 4f : au moins une des Schichten dans la semaine. */
 export const doppeltKonflikte = ({ r, woche }) => r.konflikte.filter((k) => k.code === "DOPPELT_EINGEPLANT" && k.engagementIds.length >= 2
@@ -310,7 +311,7 @@ function vergleichRechnen(l, g1fertig = null) {
   const g1 = n ? (g1fertig || gesamtPruefen({ ...welt, personal: { ...welt.personal, ressourcen: [...(welt.personal.ressourcen || []), ...plus] } })) : l.g;
   const l1 = { ...l, g: g1, r: g1.personal };
   return {
-    von, bis, quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, DOMAENEN), nichtGeprueft: nichtGeprueftText(l), v1: l.v1.text,
+    von, bis, quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, fehlDomaenen()), nichtGeprueft: nichtGeprueftText(l), v1: l.v1.text,
     varianten: [
       varianteZeile("P0", "P0 · Plan wie gelesen", l, "keine Änderung"),
       varianteZeile("P1", "P1 · mit Verstärkung je offenem Posten", l1, n ? `${n} Verstärkung${n === 1 ? "" : "en"} angenommen, nichts gespeichert · Kosten: nicht gemessen` : "kein offener Posten: nichts hinzugefügt"),

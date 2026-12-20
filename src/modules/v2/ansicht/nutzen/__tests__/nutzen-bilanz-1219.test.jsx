@@ -18,9 +18,13 @@ const sha = (s) => createHash("sha256").update(s).digest("hex");
 const ALLE = { [V2_ECRAN_NUTZEN]: "an", [V2_MESSEN]: "an", [NIVEAU4_SCHALTER]: "an" };
 afterEach(() => { schalterLeserSetzen(null); akteurLeserSetzen(null); });
 
-// Empreintes de l'écran rendu sur la tête f07082ce10 (avant le correctif), karte explicite et carte lue.
-const HIER_EXPLIZIT = "29cb74a30b6dd225677ca18b495aed91fb5fc09514a8afc33eef65a0032c0984";
-const HIER_GELESEN = "29cb74a30b6dd225677ca18b495aed91fb5fc09514a8afc33eef65a0032c0984";
+// Empreintes de l'écran rendu sur la tête f07082ce10 (avant le correctif), karte explicite et carte lue : 29cb74a3…0984.
+// I170 (19.12, compte 2) : relevées à nouveau sur la tête f6a860c6f8 (banc sans mode d'écriture : valeur « Received » de ce banc,
+// identique à 9f027c75d4 et à la tête, UTC et Berlin). Cause bissectée : 9f027c75d4 (REPRISE, TERRAIN aus-octet 4/19) sort les
+// 2 règles 2.75rem de V2E_CSS (sans clé) vers ZUGANG_C1_CSS (concept:v2_zugang_c1_1219), V2E_CSS = octet prod 0cfa530676 ; le HTML
+// AUS ne diffère de 29cb74a3… que par ces 257 octets de CSS en moins (19 010 → 18 753), rien de neuf à l'écran.
+const HIER_EXPLIZIT = "23cf20fb66b9f6589d829fb010de2aed5368671f68084eb926a00cc03e0bc0c6";
+const HIER_GELESEN = "23cf20fb66b9f6589d829fb010de2aed5368671f68084eb926a00cc03e0bc0c6";
 
 describe("I99 · 18.6b bilan : Veränderungen im Zeitraum (fix:v2_nutzen_bilanz_1219)", () => {
   it("① AUS (clé absente, « aus », true, carte illisible) : écran identique à l'octet d'hier", () => {

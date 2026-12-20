@@ -28,10 +28,36 @@ export const TELEFON = Object.freeze({ breite: 390, hoehe: 844 });
 export const DAUMEN_AB = 0.4;        // la zone du pouce commence à 40 % de la hauteur de l'écran
 export const ZIEL_REM = 2.75;        // 44 CSS-px
 
+// I168 (19.12) : rolldown lit les fichiers en NATIF (le surveillant paie-garde.wache.mjs ne le voit pas). Toute cible résolue
+// qui est un fichier de PAIE (règle PAIE_REGEL du surveillant, scripts/paie-garde.mjs) est remplacée par une souche, AVANT
+// toute lecture : les noms d'export sont ceux relevés chez les importeurs (BUEHNE-KERN.md) ; les autres sont des « shims »
+// (shimMissingExports, undefined). `paie` (tableau) reçoit le nom de chaque fichier coupé : preuve, jamais un contenu.
+export const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const PAIE_SOUCHE = {
+  "src/lib/lohnKontoProfile.js": 'export const kontoProfile = (d) => [String(d == null ? "" : d)]; export const istLohnRecht = () => false;',
+  "src/lib/lohnEntscheide1111.js": 'export const lohnEntscheidAn = () => false; export const LOHN_ENTSCHEIDE_SCHALTER = ""; export const lohnEntscheideQuelle = () => {};',
+  "src/modules/lohn/lohnGruppeQuelle.js": "export const lohnGruppeQuelleSetzen = () => {};",
+  "src/styles/refonte/lohn.js": 'export const REFONTE_LOHN_CSS = "";',
+  // V2 Lage (stundenKette → wocheMessenVoll) : semaine sans Einsatz ; noms relevés chez les importeurs (git grep, PAIE_AUSSCHLUSS)
+  "src/lib/woche.js": "export const weekEinsaetze = () => []; export const allEinsaetze = () => [];",
+};
+export function paieHorsScene(paie = []) {
+  return { name: "paie-hors-scene",
+    async resolveId(src, von, extra) {
+      if (!von || src.startsWith("\0")) return null;
+      const r = await this.resolve(src, von, { ...extra, skipSelf: true });
+      if (!r || r.external || !PAIE_REGEL.test(String(r.id).split("\\").join("/"))) return null;
+      const name = path.relative(process.cwd(), String(r.id)).split("\\").join("/");
+      paie.push(name);
+      return { id: `\0paie:${name}`, moduleSideEffects: false };
+    },
+    load(id) { return id.startsWith("\0paie:") ? { code: PAIE_SOUCHE[id.slice(6)] || "export {};", moduleType: "js" } : null; } };
+}
+
 /** Assemble une scène (module source, imports « src/… ») en un script minifié. Comme dans l'app (morceaux paresseux de
  *  Vite), les `import()` DYNAMIQUES restent hors du paquet : ils ne se chargent qu'au geste, jamais au premier affichage
  *  (même règle que le banc v2/ansicht/__tests__/ecrans-172-1217-chromium.test.js). Rend { skript, roh_ko, fehler }. */
-export async function szeneBauen(quelle) {
+export async function szeneBauen(quelle, paie = []) {
   const { rolldown } = await import("rolldown");
   const dir = fs.mkdtempSync(path.join(process.cwd(), "node_modules", ".c2-langsam-"));
   const eingang = path.join(dir, "eingang.jsx");
@@ -40,7 +66,8 @@ export async function szeneBauen(quelle) {
     const roh = await einSkript((zusatz) => rolldown({
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [...zusatz, { name: "langsam-leer",
+      shimMissingExports: true,
+      plugins: [paieHorsScene(paie), ...zusatz, { name: "langsam-leer",
         resolveId(id, _von, extra) { if (/\?(url|raw|worker|inline)(&|$)/.test(id)) return "\0leer:" + id; return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
         load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",

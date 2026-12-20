@@ -12,11 +12,15 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { PAIE_NAME, istPaie, c2Schluessel } from "./_schluessel.js";
+import { PAIE_NAME, istPaie, c2Schluessel, ausgeschlossen } from "./_schluessel.js";
 import { attrappe, POSEN } from "./_paieAttrappe.js";
 
 const W = process.cwd();
-const lies = (rel) => { if (istPaie(rel)) throw new Error(`banc : lecture de paie refusée (${rel})`); return fs.readFileSync(path.join(W, rel), "utf8"); };
+// refus léger A3 (R2) : exclu par le NOM avant toute lecture — istPaie || /lohn/i sur le chemin ENTIER (ausgeschlossen), sauf la liste
+// FERMÉE des 2 faux positifs de la règle COORD3 13:18Z, par CHEMIN EXACT (relatif, \ → /, casse comprise).
+const AUSNAHMEN = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const raus = (rel) => { const r = String(rel).split("\\").join("/"); return ausgeschlossen(r) && !AUSNAHMEN.has(r); };
+const lies = (rel) => { if (raus(rel)) throw new Error(`banc : lecture de paie refusée (${rel})`); return fs.readFileSync(path.join(W, rel), "utf8"); };
 const HIER = "src/__tests__/c2-vsk-1219";
 const PAIE_AUSSCHLUSS_TEXT = (lies("docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs").match(/export const PAIE_AUSSCHLUSS = (\[[^\]]*\]);/) || [])[1];
 
@@ -34,7 +38,7 @@ describe("① copies locales = originaux (texte)", () => {
       ["export const A61 =", ";"], ["export function zeigen(", "return { html, text: text(html) }; }"], ["export function aufraeumen()", "}"], ["const TEIL =", ";"]]) {
       expect(buehne, von).toContain(stueck(scene, von, bis));
     }
-    for (const [von, bis] of [["export function standardZeilen()", "return z; }"], ["export function alsProfil(", "setRechteZeilen(zeilen); }"], ["export function rechteLeeren()", "}"]]) {
+    for (const [von, bis] of [["const STANDARD_TABELLE =", "));"], ["export function standardZeilen()", "return z; }"], ["export function alsProfil(", "setRechteZeilen(zeilen); }"], ["export function rechteLeeren()", "}"]]) {
       expect(rechte, von).toContain(stueck(scene, von, bis));
     }
     expect(scene).not.toMatch(/from "[^"]*(_buehne\.jsx|__tests__\/_rechte\.js|c2-sans-kopie-1219\/schluessel\.js)"/);
@@ -44,11 +48,16 @@ describe("① copies locales = originaux (texte)", () => {
     const zug = (t) => t.slice(t.indexOf("const ZUGANG_ALLE"), t.indexOf("];", t.indexOf("const ZUGANG_ALLE")));
     expect(zug(kopie)).toBe(zug(orig));
     const aus = JSON.parse(PAIE_AUSSCHLUSS_TEXT);
-    const out = execFileSync("git", ["grep", "-hoE", "concept:v2_[a-z0-9_]*[a-z0-9]", "--", "src", ":(exclude,glob)**/__tests__/**", ":(exclude,glob)**/*.test.*", ...aus, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**"], { cwd: W, encoding: "utf8" });
+    const out = execFileSync("git", ["grep", "-hoE", "concept:v2_[a-z0-9_]*[a-z0-9]", "--", "src", ":(exclude,glob)**/__tests__/**", ":(exclude,glob)**/*.test.*", ...aus, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**"], { cwd: W, encoding: "utf8" });   // refus A9 (R2) : « lohn » n'importe où, comme c2Schluessel
     const grep = new Set(out.trim().split("\n").filter(Boolean));
     const lokal = c2Schluessel();
     expect(lokal.filter((k) => !grep.has(k) && !zug(kopie).includes(k.slice("concept:v2_".length)))).toEqual([]);
     expect([...grep].filter((k) => !lokal.includes(k))).toEqual([]);
+  });
+  it("refus A9 (R2) : c2Schluessel exclut par le NOM, /lohn/i sur le chemin ENTIER — contre-épreuve sur des noms fabriqués, aucun fichier lu", () => {
+    expect(["src/a/bLohnC.js", "src/lohn/x.js", "src/modules/x/LOHNtabelle.jsx", "src/a/b/c-lohnsaetze.js", "src/lib/woche.js"].map(ausgeschlossen)).toEqual([true, true, true, true, true]);
+    expect(["src/a/b.js", "src/modules/v2/lage.js", "src/lib/l0hn.js"].map(ausgeschlossen)).toEqual([false, false, false]);
+    expect(lies(`${HIER}/_schluessel.js`)).toMatch(/if \(ausgeschlossen\(rel\)\) continue;   \/\/ AVANT tout stat ou lecture/);
   });
 });
 
@@ -60,11 +69,16 @@ describe("③ _ohnePaie.js couvre tout module de paie du graphe des bancs", () =
       const b = path.resolve(path.dirname(von), spec);
       for (const k of [b, `${b}.js`, `${b}.jsx`, `${b}.mjs`, path.join(b, "index.js"), path.join(b, "index.jsx")]) {
         const rel = path.relative(W, k).split(path.sep).join("/");
-        if (istPaie(rel)) return { rel, paie: true };   // nommé, jamais touché
+        if (raus(rel)) return { rel, paie: true };   // nommé, jamais touché (refus A3 : /lohn/i chemin entier, AVANT existsSync/statSync)
         if (fs.existsSync(k) && fs.statSync(k).isFile()) return { rel, paie: false };
       }
       return null;
     };
+    // refus A3 — contre-épreuve sur des chemins FABRIQUÉS (aucun fichier n'existe ni n'est lu) : exclus avant tout accès disque
+    expect(ziel(path.join(W, "src/x/a.js"), "./aLohnb.js")).toEqual({ rel: "src/x/aLohnb.js", paie: true });
+    expect(() => lies("src/x/aLohnb.js")).toThrow(/lecture de paie refusée/);
+    expect(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"].map(raus)).toEqual([false, false]);
+    expect(["src/modules/ln/xdigitalOhneDokument.js", "src/modules/ln/DigitalOhneDokument.js", "src/x/aLohnb.js"].map(raus)).toEqual([true, true, true]);
     const gehen = (rel) => {
       if (seen.has(rel)) return; seen.add(rel);
       if (!/\.(m?js|jsx)$/.test(rel)) return;

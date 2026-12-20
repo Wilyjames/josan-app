@@ -36,6 +36,7 @@ import { join } from "node:path";
 import { liesDrehbuch, pruefeGeste, DREHBUCH_DIR, RACINE, PROFILE, FENSTER } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { ansichtenVon, schreibRollen, SCHREIB_BEREICHE, DROLE_LABEL, ALLE_PROFILE } from "../../lib/roles.js";
 import { torWacheBereich } from "../../../scripts/v10/gardes/ohne-kommentare.mjs";
+import { istPaieName } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 
 const lies = (p) => readFileSync(join(RACINE, p), "utf8");
 const RELEVE = JSON.parse(lies("docs/AUTOPILOT/VT2609/LAUF-4/PROFILE-LAUF-4.json"));
@@ -109,6 +110,7 @@ function rechtVon(porte) {
     // faisait élire la prose (`bereich: undefined`, quinze motifs faux d'un
     // coup). La recherche lit désormais le CODE seul — commentaires et
     // chaînes blanchis à leur place (scripts/v10/gardes/ohne-kommentare.mjs).
+    if (istPaieName(t.datei)) return null;   // C3 K-BANCS-ATTRAPE 19.12 : la garde vit dans un fichier de PAIE — jamais lu ; cette porte : NON PROUVÉE (déclarée)
     const bereich = torWacheBereich(zeilen(t.datei).join("\n"), wa.zeile, methode);
     if (bereich === null) return null;
     return { bereich, wache: "torWache" };

@@ -18,6 +18,7 @@ import { stundenText } from "../kern/zeit.js"; import { schlechtester } from "..
 import { modellVorbereiten, projektDomaene } from "./modellTeil.js";   // F-branchement : seulement si welt.modell (clé concept:v2_modell_1218)
 import { inventarDomaene, anfahrtDomaene } from "./modellRessourcen.js";   // C2-SOLVEUR (F4) : idem, et seulement pour un engagement qui le demande
 import { v2PerfAn } from "../personal/perfSchalter.js";   // C2-PERF (16.4) : clé concept:v2_perf_1219 ; AUS → `suchen` d'avant, sortie identique à l'octet
+import { teilbarRegelAn } from "../personal/teilbarSchalter.js"; import { teilbarkeit } from "../personal/teilbarRegel.js";   // K-TEILBAR-REGEL (clé fix:v2_teilbar_regel_1219 ; AUS : rien de plus)
 
 export { ZUSTAND };
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -41,7 +42,8 @@ export function gesamtPruefen(welt = {}) {
   const M = welt.modell && typeof welt.modell === "object" ? modellVorbereiten(roh, welt.modell) : null;   // absent = comme avant
   const engagements = M ? M.engagements : roh;
   const p = welt.personal || {};
-  const personal = personalPruefen({ ...p, bedarfe: engagements.map(personalBedarf), ...(v2PerfAn() ? { schnell: true } : {}) });
+  const tr = teilbarRegelAn();   // K-TEILBAR-REGEL : AN → une règle inconnue est marquée « zu prüfen » (calcul inchangé, indivisible)
+  const personal = personalPruefen({ ...p, bedarfe: engagements.map((e) => (tr && teilbarkeit(e).teilbar === null ? { ...personalBedarf(e), teilbarZuPruefen: true } : personalBedarf(e))), ...(v2PerfAn() ? { schnell: true } : {}) });
   const team = (id) => personal.zuteilungen.filter((z) => z.engagementId === id && !z.zweitfunktion);
   const person = new Map(liste(p.ressourcen).map((r) => [r.id, r]));
 

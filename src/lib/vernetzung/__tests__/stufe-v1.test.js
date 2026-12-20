@@ -58,6 +58,8 @@ describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
   });
 });
 
+// K-TROUS-FILS : git grep avec la pathspec COMPLÈTE de paie (positif « src » de 1er niveau : les exclusions tiennent).
+const PAIE_PATHSPEC = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js", ":!**/AbwesenheitenView.jsx", ":!**/vertretungQuelle.js", ":!**/maLohnSicht.js", ":!**/lohnPruefung.js"];
 describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   const RACINE = process.cwd();
   it("stufe.js n'importe rien (ni I/O, ni horloge)", () => {
@@ -68,7 +70,7 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   });
   // V2 (17.12) : les quatre lecteurs importent leser.js (clé vernetzung:leser_1217) — la liste est FERMÉE ; personne d'autre.
   it("seuls les lecteurs branchés par V2 importent src/lib/vernetzung (liste fermée)", () => {
-    let out; try { out = execFileSync("git", ["grep", "-l", "-E", "from ['\"][./]*(lib/)?vernetzung/|lib/vernetzung/", "--", "src"], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
+    let out; try { out = execFileSync("git", ["grep", "-l", "-E", "from ['\"][./]*(lib/)?vernetzung/|lib/vernetzung/", "--", "src", ...PAIE_PATHSPEC], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
     const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.startsWith("src/lib/vernetzung/") && !f.includes("/__tests__/"));   // les bancs lisent la Vernetzung pour la prouver : hors liste
     expect(nutzer.sort()).toEqual(V2_LESER);
   });

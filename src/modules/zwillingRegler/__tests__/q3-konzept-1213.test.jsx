@@ -12,6 +12,8 @@
 //   ⑫ 138 / O6 : la Bilanz « Gerettete Stunden » mesure les heures sur les Schichten du plan, plus seulement les cas.
 //   ⑬ 135 / O3 : Personal, Material et Fahrgemeinschaft dans UNE liste rangée par heures en jeu (Planungsassistent).
 // ============================================================
+import "../../../__tests__/_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
+import { itMitPaie, describeMitPaie } from "../../../__tests__/_kasten-ohne-paie/kasten.js";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -150,7 +152,7 @@ describe("④ A1 — le Planungsassistent reçoit le Soll de couverture de la bo
     expect(abdeckungsSoll({ soll: [{ ziel: "glied:3", wert: 0.5, einheit: "anteil" }, { ziel: "glied:2", wert: 8, einheit: "stunden" }] })).toMatchObject({ wert: 1, quelle: "start", gelesen: true });
     expect(abdeckungsSoll({ fehler: true, code: "55000" })).toMatchObject({ wert: 1, quelle: "start", gelesen: false, code: "55000" });
   });
-  it("pur : Schichten + postes ouverts de la semaine contre « Geplant » avec le brouillon ; heure inconnue = nicht gemessen", async () => {
+  itMitPaie("pur : Schichten + postes ouverts de la semaine contre « Geplant » avec le brouillon ; heure inconnue = nicht gemessen", async () => {
     await lade({});
     const { abdeckungsSoll, abdeckungsLage, abdeckungsText } = await import("../q3/abdeckung.js");
     const week = woche(); const zeilen = await zeilenVon(week);
@@ -173,7 +175,7 @@ describe("④ A1 — le Planungsassistent reçoit le Soll de couverture de la bo
     expect(abdeckungsText(abdeckungsLage(abdeckungsSoll({ fehler: true }), { week, zeilen })).herkunft).toContain("gerade nicht lesbar");
     expect(abdeckungsLage(abdeckungsSoll({ soll: [] }), { week: null, zeilen: [] }).stand).toBe("leer");
   });
-  it("AUS : aucun nœud, aucune lecture du Soll ; AN : la carte, sans nom de personne ; le Soll lu une fois par séance", async () => {
+  itMitPaie("AUS : aucun nœud, aucune lecture du Soll ; AN : la carte, sans nom de personne ; le Soll lu une fois par séance", async () => {
     await lade({});
     let gelesen = 0;
     const A = await import("../q3/AbdeckungSoll.jsx");
@@ -331,7 +333,7 @@ describe("⑦ O2 — le Vorausblick donne la Machbarkeit et la Wochenprognose Kr
     expect(O.kraftstoffKachel(ohnePreis.wochen[0]).fuss).toContain("Preis fehlt");
     expect(O.kraftstoffJeKw({ wochen, sd, basis: null, prognose }).stand).toBe(O.NICHT_GEMESSEN);
   });
-  it("AUS : le Vorausblick ne charge et ne calcule rien de plus ; AN : d.o2 avec les vrais juges de l'app", async () => {
+  itMitPaie("AUS : le Vorausblick ne charge et ne calcule rien de plus ; AN : d.o2 avec les vrais juges de l'app", async () => {
     const fab = { prognose: () => null, vorschau: () => null, jetzt: new Date("2026-12-17T08:00:00Z") };
     const { wochePruefen } = await import("../../einsatzsteuerung/wochePruefen.js");
     const { wochenPrognose } = await import("../../kraftstoff/wochenPrognose.js");
@@ -370,7 +372,7 @@ describe("⑩ 147/169 — le plan changé fait relire le Fuhrpark : véhicules a
       { titles: Array(7).fill("Baustelle Süd"), days, pers: [pd("Testperson C", "m3")] }] };
   };
   const FZ = { fahrzeuge: [{ id: "f1", kennzeichen: "X-1", status: "aktiv", mitarbeiterId: "m1", sitzplaetze: 5, tuevBis: "2027-06-30" }], zuordnungen: [] };
-  it("pur : les besoins « Auto » sans nom, couverts selon la règle de planBedarf ; Fuhrpark non lu = nicht gemessen", async () => {
+  itMitPaie("pur : les besoins « Auto » sans nom, couverts selon la règle de planBedarf ; Fuhrpark non lu = nicht gemessen", async () => {
     await lade({});
     const F = await import("../q3/fuhrparkMit.js");
     const b = F.autoBedarfDerWoche(WOCHE());
@@ -383,7 +385,7 @@ describe("⑩ 147/169 — le plan changé fait relire le Fuhrpark : véhicules a
     expect(F.fuhrparkZeile(b.slice(0, 1), ["Baustelle Nord"], werkstatt).stand).toBe("offen");
     expect(F.fuhrparkZeile(b.slice(0, 1), ["Baustelle Nord"], FZ)).toMatchObject({ stand: "frei", zahl: 0 });
   });
-  it("AN : l'envoi garde les besoins, la carte relit le Fuhrpark et le dit ; illisible = nicht gemessen", async () => {
+  itMitPaie("AN : l'envoi garde les besoins, la carte relit le Fuhrpark et le dit ; illisible = nicht gemessen", async () => {
     await lade({ [Q3]: "an" });
     const F = await import("../q3/fuhrparkMit.js");
     const S = await import("../q3/mitgezogenStand.js");
@@ -417,7 +419,7 @@ describe("⑪ 167 — une Schicht relie personne, chantier, position du LV, LN e
   const PROJ = [{ id: "p1", titel: "Projekt Nord", pnr: "P-1", lose: [{ id: "l1", projektNr: "L-1", positionen: [{ nr: "01.02.0010." }] }] }];
   const nach = (st) => Object.fromEntries(st.zeilen.map((z) => [z.name, z.lv]));
 
-  it("pur : projet, Los, lettre (surcharge, sinon la table du Kunde) et position présente dans le LV — sinon le motif", async () => {
+  itMitPaie("pur : projet, Los, lettre (surcharge, sinon la table du Kunde) et position présente dans le LV — sinon le motif", async () => {
     await lade({ [Q3]: "an" });
     const L = await import("../q3/schichtLv.js");
     const st = L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: PROJ, sd: {}, lnState: {} });
@@ -433,7 +435,7 @@ describe("⑪ 167 — une Schicht relie personne, chantier, position du LV, LN e
     expect(L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Süd", heute: "2026-12-15", projekte: PROJ, sd: {} }).zeilen).toEqual([]);
   });
 
-  it("pur : jamais deviné — projets non lus = nicht gemessen ; Kunde sans gabarit, deux projets, Los ambigu = le motif", async () => {
+  itMitPaie("pur : jamais deviné — projets non lus = nicht gemessen ; Kunde sans gabarit, deux projets, Los ambigu = le motif", async () => {
     await lade({ [Q3]: "an" });
     const L = await import("../q3/schichtLv.js");
     const blind = L.schichtenMitLv({ weeks: [WOCHE()], baustelle: "Baustelle Nord", heute: "2026-12-15", projekte: null, sd: {} });
@@ -449,7 +451,7 @@ describe("⑪ 167 — une Schicht relie personne, chantier, position du LV, LN e
     expect(L.lnText({ st: "irgendwas" }, true)).toBe("LN in Arbeit");
   });
 
-  it("AUS : aucun nœud, aucune lecture ; AN : la carte dit les positions et les motifs en allemand", async () => {
+  itMitPaie("AUS : aucun nœud, aucune lecture ; AN : la carte dit les positions et les motifs en allemand", async () => {
     await lade({});
     let gelesen = 0;
     const A = await import("../q3/SchichtLv.jsx");
@@ -549,7 +551,7 @@ describe("⑬ 135 / O3 — Personal, Material et Fahrgemeinschaft dans une seule
     { id: "fgv-2", datum: "2026-12-15", baustelle: "Baustelle Nord", status: "Bestätigt" }, { id: "fgv-3", datum: "2027-02-01", baustelle: "Baustelle Nord", status: "Vorschlag" }];
   const D = { heute: "2026-12-14", weeks: [WOCHE()], material: { vorschlaege: MAT, inventar: [], bewegungen: [] }, fahrgemeinschaft: FG };
 
-  it("pur : une liste, la même mesure (heures des Schichten planifiées), le tri du jumeau ; ouvert seulement, dans les 14 jours", async () => {
+  itMitPaie("pur : une liste, la même mesure (heures des Schichten planifiées), le tri du jumeau ; ouvert seulement, dans les 14 jours", async () => {
     await lade({ [Q3]: "an" });
     const A = await import("../q3/AlleVorschlaege.jsx");
     const st = A.alleRechnen(D, ZEILEN);
@@ -575,7 +577,7 @@ describe("⑬ 135 / O3 — Personal, Material et Fahrgemeinschaft dans une seule
     expect(blind.eintraege).toEqual([]);
   });
 
-  it("Netz (20261213730600) : la mesure du serveur telle quelle, son motif en allemand, rangée avec le reste", async () => {
+  itMitPaie("Netz (20261213730600) : la mesure du serveur telle quelle, son motif en allemand, rangée avec le reste", async () => {
     await lade({ [Q3]: "an" });
     const A = await import("../q3/AlleVorschlaege.jsx");
     const L = await import("../q3/alleVorschlaege.js");
@@ -594,7 +596,7 @@ describe("⑬ 135 / O3 — Personal, Material et Fahrgemeinschaft dans une seule
     expect(L.netzEintraege(null)).toBe(null);
   });
 
-  it("AUS : aucun nœud, aucune lecture ; AN : la carte en allemand, sources dites", async () => {
+  itMitPaie("AUS : aucun nœud, aucune lecture ; AN : la carte en allemand, sources dites", async () => {
     await lade({});
     let gelesen = 0;
     const A0 = await import("../q3/AlleVorschlaege.jsx");
@@ -622,11 +624,11 @@ describe("⑬ 135 / O3 — Personal, Material et Fahrgemeinschaft dans une seule
   });
 });
 
-describe("⑭ 135 — une seule clé : le tri par effet du module Material suit zwilling:q3_konzept_1213", () => {
+describeMitPaie("⑭ 135 — une seule clé : le tri par effet du module Material suit zwilling:q3_konzept_1213", () => {
   const LISTE = [{ key: "1", typ: "rueckgabe_faellig", baustelle: "Baustelle West" }, { key: "2", typ: "rueckgabe_faellig", baustelle: "Baustelle Nord" }];
   const WOCHE = { tag: "KW51-erfunden", monday: "2026-12-14", blocks: [{ titles: Array(7).fill("Baustelle Nord"),
     days: Array.from({ length: 7 }, (_, d) => (d === 0 ? { uhrzeit: "06:00-14:00" } : {})), pers: [{ perDay: { 0: { gemeldet: "Testperson A", funktion: "100" } } }] }] };
-  it("l'ancienne clé seule n'allume rien ; la clé Q3 trie ; AUS : la liste du radar telle quelle", async () => {
+  itMitPaie("l'ancienne clé seule n'allume rien ; la clé Q3 trie ; AUS : la liste du radar telle quelle", async () => {
     await lade({ "zwilling:material_klassement_1213": "an" });
     let M = await import("../../material/vorschlagEffekt.js");
     expect(M.MATERIAL_KLASSEMENT_SCHALTER).toBe(Q3);

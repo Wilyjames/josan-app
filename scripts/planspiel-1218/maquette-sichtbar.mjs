@@ -17,7 +17,9 @@ const SZENE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html"
 const QUERY = typeof ARG.query === "string" ? ARG.query : "p=chefin&an=1&bau=1&design=1&innen=1";
 const MUSTER = /Übungswelt|erfunden/;
 
-const server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
+const { paieAttrappe } = await import(path.join(WURZEL, "scripts/paie-attrappe/vite-plugin.mjs"));   // C3 K-BANCS-ATTRAPE 19.12 : la paie servie par son NOM, jamais lue (comme c3/rebase-planspiel-relais-boden)
+
+const server = await createServer({ root: WURZEL, plugins: [paieAttrappe()], configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
 await server.listen();
 const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();

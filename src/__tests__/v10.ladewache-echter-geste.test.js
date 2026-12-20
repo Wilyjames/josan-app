@@ -47,6 +47,7 @@ import { anfang, nachDemNeuladen } from "../../scripts/v10/schirm/proben/_vt2609
 import { naviZu } from "../../scripts/v10/schirm/proben/_a9-navi.mjs";
 import { bewaffneLadewache, istLadeSchreiben, beobachteSchreiben, liesKonstate } from "../lib/sentinelle.js";
 import { setDemo } from "../lib/storage.js";
+import { istPaieName } from "./_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -532,6 +533,7 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
     const parcours = (d) => {
       for (const f of readdirSync(d)) {
         const p = join(d, f);
+        if (istPaieName(relative(RACINE, p))) continue;   // C3 K-BANCS-ATTRAPE 19.12 : paie écartée par le NOM, ni parcourue ni lue (un écouteur posé par la paie : NON PROUVÉ)
         if (statSync(p).isDirectory()) { if (f !== "__tests__") parcours(p); continue; }
         if (/\.(js|jsx|mjs)$/.test(f)) fichiers.push(p);
       }

@@ -13,6 +13,7 @@
 //  Carte : R2 de V2 (19.12, 07:46 UTC : 21 clés AN sur la prod, R0+R1, hôtes ; vergleich/krise/stadt/modi/szenarien/steuerung et R3
 //  AUS) + les deux clés V2 de la prod qui touchent ces écrans (lage_null, geld_sicht). KREUZ_KARTE (JSON) remplace la carte.
 //  Données INVENTÉES (anschluss/__tests__/_echtWelt.js). Aucune paie ouverte. Relevé JSON dans $KREUZ_OUT (jamais versé).
+//  KREUZ_VOLL=1 : le relevé garde chaque bloc (texte, title, aria-label) — preuve « AUS à l'octet » d'une clé par comparaison.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -27,7 +28,8 @@ const R2_AN = ["echte_daten_1217", "dossier_1216", "gedaechtnis_1216", "l0_1216"
   "assistent_1218", "quellen_zeit_1218", "warum_1218",                                                                            // R2
   "ecran_lage_1217", "ecran_lage_voll_1218", "ecran_wochenplan_1217", "ecran_dossier_1217", "ecran_mz_1217", "ecran_terrain_1217",
   "zwilling_echt_1218", "audit_terrain_1218", "terrain_l1_1218"].map(C)                                                           // hôtes + avec R2
-  .concat(["fix:v2_leitung_kennung_1219", "fix:v2_bestaetigt_ungelesen_1219", "fix:v2_namen_verdikt_1219", "fix:v2_lage_null_1219", "fix:v2_geld_sicht_1218"]);
+  .concat(["fix:v2_leitung_kennung_1219", "fix:v2_bestaetigt_ungelesen_1219", "fix:v2_namen_verdikt_1219", "fix:v2_lage_null_1219", "fix:v2_geld_sicht_1218"])
+  .concat([C("ohne_id_null_1219")]);   // K-OHNE-ID-NULL (ORDRE N°12) : aucune Kennung, « nicht gelesen » au lieu de 0 ; contre-épreuve = KREUZ_KARTE sans elle
 const R2_AUS = ["ecran_vergleich_1217", "ecran_krise_1217", "ecran_stadt_1217", "ecran_modi_1218", "ecran_szenarien_1218", "ecran_steuerung_1218",
   "zwilling_suite_1218", "ergebnis_1218", "ergebnis_echt_1219", "krise_voll_1218", "vergleich_tranche_1218"].map(C);
 const KARTE = process.env.KREUZ_KARTE ? JSON.parse(process.env.KREUZ_KARTE)
@@ -37,8 +39,9 @@ const STRENG = process.env.KREUZ_BERICHT !== "1";
 const ERLAUBT = [
   { k: "NULL0", welt: "echt", re: /^V1 \(Machbarkeit\): \d+ offene Posten · 0 Lücken/, warum: "V1 calculée sur le Wochenplan lu" },
   { k: "NULL0", welt: "echt", re: /^0 Einsätze?$/, warum: "horizon de la Lage : plan lu, aucun Einsatz dans la fenêtre (V2LageVoll.jsx l.131, « nicht gelesen » sinon)" },
+  { k: "NULL0", welt: "echt", re: /^0 %$/, kz: "dokument", nah: /^Dokumentdeckung 0 % 0 von [1-9]\d* Einsätzen bestimmbar$/, warum: "Dokumentdeckung : Einsätze LUS, aucun bestimmbar = vrai compte (ordre n°20 COORD2 ; lecture échouée → « nicht gelesen », clé ohne_id_null) — lié au SEUL bloc [data-v2l-kz=dokument] (K-REVUE-2 R1)" },
 ];
-const erlaubt = (f, welt) => ERLAUBT.some((e) => e.k === f.k && e.welt === welt && e.re.test(f.t));
+const erlaubt = (f, welt) => ERLAUBT.some((e) => e.k === f.k && e.welt === welt && e.re.test(f.t) && (!e.kz || f.kz === e.kz) && (!e.nah || e.nah.test(f.nah || "")));   // kz/nah : le bloc Kennzahl exact (K-REVUE-2 R1), pas toute la carte
 const PROFILE = (process.env.KREUZ_PROFILE || "chefin,master,teamleiter,einsatzleiter,verwaltung").split(",");
 const BREITEN = (process.env.KREUZ_BREITEN || "1280,390").split(",").map(Number);
 const SCHIRME = (process.env.KREUZ_SCHIRME || "lage,wochenplan,dossier,selbst,mz,terrainLeitung,ausfuehrung,ueberwachung").split(",");   // écrans allumés en R2 (lage = Lage voll, clé ecran_lage_voll AN)
@@ -101,7 +104,8 @@ window.__lesen = () => {
     const t = (e.innerText || "").replace(/\\s+/g, " ").trim();
     if (!t) continue;
     const karte = e.closest(".v2e-karte,[data-zustand],section,article") || w;
-    bloecke.push({ t, wo: e.tagName.toLowerCase() + (e.className ? "." + String(e.className).split(" ").join(".") : "") + " < " + (e.parentElement ? e.parentElement.tagName.toLowerCase() + "." + String(e.parentElement.className).split(" ").join(".") : ""), ctx: (karte.innerText || "").replace(/\\s+/g, " ").trim().slice(0, 400), lesen: /nicht gelesen|nicht gemessen|nicht geprüft/.test(karte.innerText || "") });
+    const kzEl = e.closest("[data-v2l-kz]");   // K-REVUE-2 R1 : le bloc Kennzahl exact (clé + son texte), pour l'ERLAUBT de la Dokumentdeckung
+    bloecke.push({ kz: kzEl ? kzEl.getAttribute("data-v2l-kz") : null, nah: kzEl ? (kzEl.innerText || "").replace(/\\s+/g, " ").trim() : null, t, wo: e.tagName.toLowerCase() + (e.className ? "." + String(e.className).split(" ").join(".") : "") + " < " + (e.parentElement ? e.parentElement.tagName.toLowerCase() + "." + String(e.parentElement.className).split(" ").join(".") : ""), ctx: (karte.innerText || "").replace(/\\s+/g, " ").trim().slice(0, 400), lesen: /nicht gelesen|nicht gemessen|nicht geprüft/.test(karte.innerText || "") });
   }
   for (const e of w.querySelectorAll("[title],[aria-label]")) for (const a of ["title", "aria-label"]) { const v = e.getAttribute(a); if (v && v.trim()) bloecke.push({ t: v.trim(), ctx: "@" + a, attr: true }); }
   const band = w.querySelector("[data-v2-quellen]");
@@ -123,7 +127,7 @@ function klassieren(r, welt) {
     if (ART.test(b.t)) f.push({ k: "ARTEFAKT", t: b.t, ctx: b.ctx });
     if (!b.attr && CSS.test(b.t)) f.push({ k: "CSS", t: b.t, ctx: b.ctx });
     if (b.attr) continue;
-    if (NULL0.test(ohneDatum) && (welt === "leer" || b.lesen)) f.push({ k: "NULL0", t: b.t, ctx: b.ctx });
+    if (NULL0.test(ohneDatum) && (welt === "leer" || b.lesen)) f.push({ k: "NULL0", t: b.t, ctx: b.ctx, kz: b.kz, nah: b.nah });
     else if (welt === "leer" && /\d/.test(ohneDatum)) f.push({ k: "ZAHL_LEER", t: b.t, ctx: b.ctx });
   }
   const zahlen = r.bloecke.filter((b) => !b.attr && /\d/.test(b.t.replace(DATUM, " ")));
@@ -154,7 +158,7 @@ describe("QUELLEN · croisement V2 R2 « rien d'inventé »", () => {
         await page.waitForTimeout(150);
         const r = await page.evaluate(() => window.__lesen());
         const funde = klassieren(r, welt);
-        ERG.push({ profil, breite, schirm, welt, leer: r.leer, band: r.band, bloecke: r.bloecke.length, funde, fehler: [...page.fehler] });
+        ERG.push({ profil, breite, schirm, welt, leer: r.leer, band: r.band, bloecke: process.env.KREUZ_VOLL === "1" ? r.bloecke : r.bloecke.length, funde, fehler: [...page.fehler] });
         page.fehler.length = 0;
       }
       ERG.push({ profil, breite, anfragen });
@@ -169,4 +173,22 @@ describe("QUELLEN · croisement V2 R2 « rien d'inventé »", () => {
       }
     }, 600000);
   }
+});
+
+// K-REVUE-2 R1 · contre-épreuve de l'ERLAUBT « 0 % » : lié au SEUL bloc [data-v2l-kz=dokument], texte ancré.
+describe("ERLAUBT Dokumentdeckung : lié au bloc, pas à la carte", () => {
+  const f = (kz, nah) => ({ k: "NULL0", t: "0 %", kz, nah });
+  it("Dokumentdeckung, Einsätze lus, 0 bestimmbar → permis", () => {
+    expect(erlaubt(f("dokument", "Dokumentdeckung 0 % 0 von 5 Einsätzen bestimmbar"), "echt")).toBe(true);
+  });
+  it("un « 0 % » de Bedarfsdeckung ou d'Einsatzbereitschaft dans la MÊME carte → ROUGE", () => {
+    expect(erlaubt(f("bedarf", "Bedarfsdeckung 0 % Basis Plan"), "echt")).toBe(false);
+    expect(erlaubt(f("bereitschaft", "Einsatzbereitschaft 0 % 8 Std. Teilteams · 16 Std. Quelle unbekannt"), "echt")).toBe(false);
+    expect(erlaubt(f(null, null), "echt")).toBe(false);   // hors de tout bloc Kennzahl
+  });
+  it("bloc dokument mais texte non ancré ou sans Einsatz → ROUGE ; monde leer → ROUGE", () => {
+    expect(erlaubt(f("dokument", "Dokumentdeckung 0 % 0 von 0 Einsätzen bestimmbar"), "echt")).toBe(false);
+    expect(erlaubt(f("dokument", "Dokumentdeckung 0 % 0 von 5 Einsätzen bestimmbar · Bedarfsdeckung 0 %"), "echt")).toBe(false);
+    expect(erlaubt(f("dokument", "Dokumentdeckung 0 % 0 von 5 Einsätzen bestimmbar"), "leer")).toBe(false);
+  });
 });

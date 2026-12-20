@@ -13,7 +13,7 @@
 import { tt } from "../../../../i18n.js";
 import { warumAn } from "../warum/schalter.js";
 import { FALL_PARAM } from "../warum/adresse.js";
-import { kachelWeg } from "../warum/kachelWeg.js"; import { v2Audit104An } from "../../audit104/schalter.js";
+import { ortStattKennung } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { kachelWeg } from "../warum/kachelWeg.js"; import { v2Audit104An } from "../../audit104/schalter.js";
 
 /** Le verbe (mz/modell.js REGELN) → le module qui fait le travail (vue de la coque, libellé du menu). */
 export const VERB_MODUL = Object.freeze({
@@ -41,7 +41,7 @@ export function modulZiel(a) {
 }
 
 /** Le titre du bouton : unique par tâche (le focus y revient au retour). */
-export const modulTitel = (a, z) => `${tt("Im Modul öffnen")}: ${tt(z.name)} · ${a.kurz || a.verdiktId}`;
+export const modulTitel = (a, z) => `${tt("Im Modul öffnen")}: ${tt(z.name)} · ${ortStattKennung(a, a.kurz || a.verdiktId)}`;
 
 /** Pose le cas dans l'adresse de départ (le Retour le rouvre), puis ouvre le module. → true si le chemin a été pris. */
 export function modulWeg(a, fenster = fensterStd()) {

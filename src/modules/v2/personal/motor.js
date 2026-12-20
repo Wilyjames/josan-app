@@ -422,7 +422,12 @@ export function personalPruefen({
         if (vollstaendig) {
           unmoeglich = true;
           gruende.push(t.slots.length > 1
-            ? { code: "TEAM_UNVOLLSTAENDIG", text: `Team nicht vollständig: ${teil} fehlt. Ohne diese Funktion kann das ganze Team nicht arbeiten (${teamStd} betroffen).`, quelle: "Personal" }
+            ? { code: "TEAM_UNVOLLSTAENDIG", quelle: "Personal",
+              // K-TEILBAR-REGEL (fix:v2_teilbar_regel_1219, `teilbarZuPruefen` posé par szenario/gesamt.js) : règle inconnue ET équipe
+              // en partie couverte → les deux lectures ; sinon (AUS, règle connue, rien de couvert) : la phrase d'avant, à l'octet.
+              text: b.teilbarZuPruefen === true && leer.length < t.slots.length
+                ? `Team nicht vollständig: ${teil} fehlt. Teilbarkeit zu prüfen (keine Regel für diese Leistung): als unteilbar gerechnet kann das ganze Team nicht arbeiten (${teamStd} betroffen); falls teilbar, sind ${std(dauerMin * (t.slots.length - leer.length))} von ${teamStd} besetzbar.`
+                : `Team nicht vollständig: ${teil} fehlt. Ohne diese Funktion kann das ganze Team nicht arbeiten (${teamStd} betroffen).` }
             : { code: "FEHLT", text: `${teil} fehlt (${teamStd} betroffen).`, quelle: "Personal" });
         } else {
           vorbehalt = true;

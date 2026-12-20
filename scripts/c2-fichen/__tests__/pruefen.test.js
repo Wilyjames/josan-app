@@ -4,10 +4,10 @@
 // Vert quand `pruefen.mjs --check` ne trouve aucun manque. Les fiches du compte 1 ne sont que listées (jamais rouges).
 import { describe, it, expect } from "vitest";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { ficheMaengel, pruefen, autorenVon } from "../pruefen.mjs";
+import { ficheMaengel, pruefen, autorenVon, GEWOLLT_AUS } from "../pruefen.mjs";
 
 const SKRIPT = resolve(__dirname, "../pruefen.mjs");
 const WURZEL = resolve(__dirname, "../../..");
@@ -77,6 +77,24 @@ describe("C2-FICHEN · pruefen.mjs", () => {
     expect(ficheMaengel(VOLL.replace("**Empfehlung: an** (nach der Pose).", ""))).toContain("Empfehlung: an");
     expect(ficheMaengel(VOLL.replace("**Lohn/Projekte : manuell, auf Wunsch des Chefs.**", "Projekte : rien."))).toContain("Lohn/Projekte : manuell");
     expect(ficheMaengel(VOLL.replace(/^\*\*Valeurs par défaut.*$/m, ""))).toContain("Standardwerte");
+  });
+
+  it("clés OFF voulues (décision du Chef) : liste fermée ; seule une fiche listée peut dire « Empfehlung: aus (Entscheidung Chef) »", () => {
+    expect(GEWOLLT_AUS).toEqual(["concept-v2-events-factures-1219.md", "concept-v2-zwilling-suite-1218.md", "concept-v2-audit-zwilling-1218.md"]);
+    expect(Object.isFrozen(GEWOLLT_AUS)).toBe(true);
+    const aus = VOLL.replace("**Empfehlung: an** (nach der Pose).", "**Empfehlung: aus (Entscheidung Chef).**");
+    expect(ficheMaengel(aus, "concept-v2-events-factures-1219.md")).toEqual([]);
+    // hors liste : « aus » reste un manque, et une fiche sans nom aussi
+    expect(ficheMaengel(aus, "concept-v2-beispiel-1219.md")).toContain("Empfehlung: an");
+    expect(ficheMaengel(aus)).toContain("Empfehlung: an");
+    // listée mais encore « an », ou « aus » sans la décision du Chef : signalée
+    expect(ficheMaengel(VOLL, "concept-v2-events-factures-1219.md")).toContain("Empfehlung: aus (Entscheidung Chef)");
+    expect(ficheMaengel(VOLL.replace("**Empfehlung: an** (nach der Pose).", "**Empfehlung: aus.**"), "concept-v2-events-factures-1219.md")).toContain("Empfehlung: aus (Entscheidung Chef)");
+    // le reste de la garde est inchangé pour une fiche listée
+    expect(ficheMaengel(aus.replace("**Rückweg** :", "Rückweg :"), "concept-v2-events-factures-1219.md")).toContain("**Rückweg**");
+    // les fiches du dépôt : chacune listée dit bien « aus (Entscheidung Chef) »
+    const D = join(WURZEL, "docs/schalter");
+    for (const f of GEWOLLT_AUS) expect(readFileSync(join(D, f), "utf8")).toMatch(/Empfehlung: aus \(Entscheidung Chef\)/);
   });
 
   it("--check rend 1 sur un dossier où une fiche du compte 2 manque une ligne, et ignore le compte 1", () => {

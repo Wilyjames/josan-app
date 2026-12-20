@@ -52,7 +52,7 @@ if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
   // `vite build` (argv « build ») : vite.config.js pose build-schalter.json comme pour la production
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir${flag("sourcemap") ? " --sourcemap" : ""}`, { stdio: ["ignore", "ignore", "inherit"], env });
 }
-{ const echt = fs.readdirSync(path.join(DIST, "assets")).filter((f) => f.endsWith(".js")).some((f) => /https:\/\/[a-z0-9]{20}\.supabase\.co/.test(fs.readFileSync(path.join(DIST, "assets", f), "utf8")));
+{ const echt = fs.readdirSync(path.join(DIST, "assets")).filter((f) => f.endsWith(".js") && !/lohn/i.test(f))   /* A5 : un morceau de paie n'est jamais lu (par le nom, avant lecture) */.some((f) => /https:\/\/[a-z0-9]{20}\.supabase\.co/.test(fs.readFileSync(path.join(DIST, "assets", f), "utf8")));
   if (echt) { console.error("le build porte un hôte Supabase réel — arrêt (refaire avec --neu-bauen)."); process.exit(2); } }
 
 // ---------- serveur statique ----------

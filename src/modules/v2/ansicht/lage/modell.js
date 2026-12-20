@@ -9,8 +9,7 @@ import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumen
 import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
 import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js";
-import { ortStattKennung } from "../ohneIdNull.js";   /* K-OHNE-ID-NULL-PROD (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */
-import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js"; import { planPostenAn, planZusatz, planZugeteilt, rechnungStand } from "./planPosten1219.js";   /* R2 R-6 (19.12) : echte AN → les postes du PLAN, pas `fehlend` */   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
+import { ortStattKennung, dokumentUngelesen, postenOffenText } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js"; import { planPostenAn, planZusatz, planZugeteilt, rechnungStand } from "./planPosten1219.js";   /* R2 R-6 (19.12) : echte AN → les postes du PLAN, pas `fehlend` */   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const de = (x) => R1(x).toLocaleString("de-DE", { maximumFractionDigits: 1 });
@@ -85,7 +84,7 @@ export function kette7(kette, verdikte = []) {
     if (g.nr === 6) return { nr: 6, label: g.label, wert: "nicht gelesen", zusatz: "kein Lohn im Zwilling", gemessen: false };
     const x = finde(g.nr);
     const gem = !!(x && x.gemessen === true && Number.isFinite(Number(x.wirksam)));
-    const zus = g.nr === 2 && verdikte.length ? (planPostenAn() ? planZusatz(verdikte) : `Posten offen: ${offen} · Teams vollständig: ${voll} von ${verdikte.length}`) : "";
+    const zus = g.nr === 2 && verdikte.length ? (planPostenAn() ? planZusatz(verdikte) : `${postenOffenText(offen, `Posten offen: ${offen}`)} · Teams vollständig: ${voll} von ${verdikte.length}`) : "";
     return { nr: g.nr, label: g.label, wert: gem ? `${de(Number(x.wirksam))} Std.` : "nicht gemessen", zusatz: zus, gemessen: gem, geschaetzt: !!(x && x.geschaetzt) };
   });
 }
@@ -110,14 +109,14 @@ export function offeneSchichten(einsaetze, { heute = "" } = {}) {
 }
 
 /** Les indicateurs (6.4) à côté des taux : Bedarfsdeckung « Basis Plan », Einsatzbereitschaft, Dokumentdeckung. */
-export function kennzahlen(verdikte = []) {
+export function kennzahlen(verdikte = [], { ungelesen = false } = {}) {
   const std = (v) => (v.segment && Number.isFinite(v.segment.von) && Number.isFinite(v.segment.bis) ? (v.segment.bis - v.segment.von) / 60 : 0);
   const mitZeit = verdikte.filter((v) => std(v) > 0);
   const nichtGelesen = (v) => Object.values(v.quellen || {}).some((s) => s !== "gelesen");
   if (!mitZeit.length) return [
     { key: "bedarf", name: "Bedarfsdeckung", wert: "nicht gemessen", basis: "Basis Plan" },
     { key: "bereitschaft", name: "Einsatzbereitschaft", wert: "nicht gemessen", basis: "" },
-    { key: "dokument", name: "Dokumentdeckung", wert: "nicht gemessen", basis: "" }];
+    { key: "dokument", name: "Dokumentdeckung", ...dokumentUngelesen(ungelesen, { wert: "nicht gemessen", basis: "" }) }];
   const gesamt = mitZeit.reduce((s, v) => s + std(v), 0);
   const zugeteilt = mitZeit.filter((v) => !(Array.isArray(v.fehlend) && v.fehlend.length)).reduce((s, v) => s + std(v), 0);
   const bd = bedarfsDeckung({ zugeteiltZulaessig: zugeteilt, festBestellt: gesamt, quelleUnabhaengig: false });

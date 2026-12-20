@@ -17,12 +17,10 @@ import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "../schalter.js"; import { f
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
-import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";   import { appStandZeiten } from "../../anschluss/appStand.js"; import { lageWidersprueche } from "../../quellen/widerspruchLage.js"; import { widerspruchBandDazu } from "../../quellen/WiderspruchBand.jsx";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */
-import { useSelbstStand, selbstQuellen } from "../../anschluss/selbstHook.js";   // fix:v2_selbst_lesen_1219
+import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx"; import { useSelbstStand, selbstQuellen } from "../../anschluss/selbstHook.js";   /* fix:v2_selbst_lesen_1219 */   import { appStandZeiten } from "../../anschluss/appStand.js"; import { lageWidersprueche } from "../../quellen/widerspruchLage.js"; import { widerspruchBandDazu } from "../../quellen/WiderspruchBand.jsx";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */
 import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
 import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js"; import { useListeKarte } from "../karte/ListeKarte.jsx";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */ import { kopieGesperrt } from "../../anschluss/OhneKopie.jsx";   /* HOTFIX7 : clé echte_daten AN → pas de Simulation sur la copie */
-import { kennungText } from "../ohneIdNull.js";   /* K-OHNE-ID-NULL-PROD (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */
-import { V2L_CSS } from "./stil.js"; import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx"; import { useLageUmfang, umfangQuelleDazu, umfangTextDazu, umfangWahlDazu } from "../umfang/LageUmfang.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+import { kennungText as kennungTextOhne } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { V2L_CSS } from "./stil.js"; import { komplettStilDazu, komplettZeileDazu, komplettVoletDazu, kennungText, kennungAttr } from "../lagekomplett/LageKomplett.jsx";   /* K-LAGE (concept:v2_lage_komplett_1219 ; AUS : rien, à l'octet) */ import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx"; import { useLageUmfang, umfangQuelleDazu, umfangTextDazu, umfangWahlDazu } from "../umfang/LageUmfang.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const SIM = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6 8h8M6 11h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
 
@@ -42,14 +40,14 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
   const e = entscheidung(gewaehlt, { jetzt: q.jetzt });
   const glieder = useMemo(() => kette7(kette, q.verdikte), [kette, q]);
   const offen = useMemo(() => offeneSchichten(einsaetze, { heute }), [einsaetze, heute]);
-  const kz = useMemo(() => kennzahlen(q.verdikte), [q]);
+  const kz = useMemo(() => kennzahlen(q.verdikte, { ungelesen: !lageGelesen }), [q, lageGelesen]);
   const leiste = useMemo(() => zeitleiste(q.verdikte, { jetzt: q.jetzt, bis: q.bis }), [q]);
   const rechnungAm = useMemo(() => Math.floor(Date.now() / 60000), [q.kopf]); const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: v2EchteDatenAn() && q.kopie == null ? false : q.kopie, stand: q.stand, rechnungAm });   // ERFUNDEN-1219 (règle du Chef « rien d inventé ») : echte_daten AN, lecture cassée → jamais « Kopie … (erfunden) » ; R2 R-8 : l heure où le calcul arrive (echte AN seulement lue)
   const orte = perimeterListe((quelle && quelle.verdikte) || []);
   const zeig69 = liste69 && offen.gelesen ? offen.offen.filter((s) => liste69 === "alle" || s.ueberfaellig) : null;
   return (
     <section className="v2e v2l" aria-label={tt("Lage")} data-anker="v2.lage.voll" data-modus={modus}>
-      <V2Stil /><ZugangC1Stil /><style>{V2L_CSS}</style>
+      <V2Stil /><ZugangC1Stil /><style>{V2L_CSS}</style>{komplettStilDazu()}
       <div className="v2e-karte v2e-neu" data-held="">
         <NeuMarke />
         <div className="v2l-kopf">
@@ -96,8 +94,8 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
               {g.eintraege.map((v) => (
                 <button key={v.id} type="button" className="v2l-zeile" aria-pressed={!!gewaehlt && gewaehlt.id === v.id} data-geste="v2l-einsatz" data-verdikt={v.id} onClick={() => setWahl(v.id)}>
                   <VerdiktChip v={v} />
-                  <span><b>{tt("Baustelle")} {v.baustelle}</b><small>{[v.tag, v.team && tt(v.team)].filter(Boolean).join(" · ")}</small></span>
-                  <span className="v2e-id">{kennungText(v.kurz)}</span>
+                  <span><b>{tt("Baustelle")} {v.baustelle}</b><small>{[v.tag, v.team && tt(v.team)].filter(Boolean).join(" · ")}</small>{komplettZeileDazu(v, { einsaetze, jetzt: q.jetzt })}</span>
+                  <span className="v2e-id" {...kennungAttr(v.id)}>{kennungText(kennungTextOhne(v.kurz))}</span>
                 </button>
               ))}
             </div>
@@ -106,7 +104,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         <aside className="v2l-volet" aria-label={tt("Ausgewählte Entscheidung")} data-v2l-volet={e ? e.id : ""}>
           <p className="v2e-ueber">{tt("Ausgewählte Entscheidung")}</p>
           {e ? <>
-            <div className="v2e-reihe"><VerdiktChip v={{ id: e.id, zustand: e.zustand }} /><b>{tt("Baustelle")} {e.ort}</b><span className="v2e-id">{kennungText(e.kurz)}</span></div>
+            <div className="v2e-reihe"><VerdiktChip v={{ id: e.id, zustand: e.zustand }} /><b>{tt("Baustelle")} {e.ort}</b><span className="v2e-id" {...kennungAttr(e.id)}>{kennungText(kennungTextOhne(e.kurz))}</span></div>
             <dl className="v2l-dl">
               <dt>{tt("Zeit")}</dt><dd>{e.zeit || tt("nicht gelesen")}</dd>
               <dt>{tt("Offene Rolle")}</dt><dd>{tt(e.rolle)}</dd>
@@ -115,7 +113,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
               <dt>{tt("Reihenfolge")}</dt><dd>{tt(e.regel || "—")}</dd>
             </dl>
             {e.gruende.length ? <details><summary>{tt("Warum?")} ({e.gruende.length})</summary><ul>{e.gruende.map((x) => <li key={x}>{tt(x)}</li>)}</ul></details> : null}
-            <div className="v2e-quellen">{e.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div>{stempelDazu(e.quellen, { kopie: q.kopie })}
+            <div className="v2e-quellen">{e.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div>{stempelDazu(e.quellen, { kopie: q.kopie })}{komplettVoletDazu({ v: gewaehlt, einsaetze, jetzt: q.jetzt, dossierAn, setDossier, onGehZu })}
             {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-haupt="" aria-expanded={dossier} data-geste="v2l-varianten" onClick={() => setDossier(!dossier)}>{tt(dossier ? "Varianten schließen" : "Varianten öffnen")}</button></div> : null}
           </> : <p className="v2l-leer">{tt("Kein Einsatz ausgewählt.")}</p>}
         </aside>
