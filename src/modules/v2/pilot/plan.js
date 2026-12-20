@@ -126,6 +126,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_modell_1218", phase: "referenz", sieht: MOTOR, was: "Motor Modell" },
   { key: "concept:v2_personal_1216", phase: "referenz", sieht: MOTOR, was: "Motor Personal" },
   { key: "concept:v2_pilot_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot-Plan (dieser Bildschirm)" },
+  { key: "concept:v2_pilot_passage_1220", phase: "referenz", sieht: LEITUNG, was: "Pilot: Freigabe des Übergangs je Rolle (Disposition, Ressourcen, Fach, Geschäftsführung)" },   // c3 lot 26 (20.12) : §17.4 l. 1346, fiche concept-v2-pilot-passage-1220.md
   { key: "concept:v2_propagation_1216", phase: "referenz", sieht: MOTOR, was: "Motor Weitergabe" },
   { key: "concept:v2_resilienz_1216", phase: "referenz", sieht: MOTOR, was: "Motor Resilienz" },
   { key: "concept:v2_ressourcen_1216", phase: "referenz", sieht: MOTOR, was: "Motor Ressourcen" },
