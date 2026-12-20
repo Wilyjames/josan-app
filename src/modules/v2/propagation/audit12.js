@@ -232,3 +232,71 @@ export function signaleNachAudit12(dossiers = [], opts = {}, karte = null) {
     return out;
   });
 }
+
+// ------------------------------------------------------------
+//  LOT c3/v2-dossier-akte-1220 — concept 12.2 l. 908 (12-21, 12-22) : « Le dossier conserve un identifiant d'événement source,
+//  un identifiant d'incident, la version de chaque objet atteint et les actions déjà réalisées. » Clé concept:v2_dossier_akte_1220
+//  (AUS). `dossierAkte` (plus haut) reçoit enfin un appelant V2 ; `akteZeilen` en fait des lignes LISIBLES, sans aucun id technique :
+//  un identifiant devient « sorte du fait + objet + date TT.MM.JJJJ (+ heure) ». Ce qui n'est pas lu : « nicht gelesen ».
+//  Projekte/Geld (`manuell`) : rien (aucune fiche). Santé : jamais le motif (« Schicht ohne Besetzung »). PUR, aucun import neuf.
+// ------------------------------------------------------------
+export const V2_DOSSIER_AKTE_SCHALTER = "concept:v2_dossier_akte_1220";
+/** La clé, lue dans la carte read_from déjà lue. Seul « an » allume. */
+export function dossierAkteAn(karte) {
+  try { return !!karte && typeof karte === "object" && karte[V2_DOSSIER_AKTE_SCHALTER] === "an"; } catch { return false; }
+}
+/** Le mot allemand d'une sorte d'objet (objektArt du catalogue) ; une personne reste « eine Person ». */
+export const OBJEKT_WORT = Object.freeze({ schicht: "Schicht", engagement: "Schicht", ln: "Leistungsnachweis", fahrzeug: "Fahrzeug", material: "Material",
+  unterkunft: "Unterkunft", person: "eine Person", dokument: "Dokument", baustelle: "Baustelle", funktion: "Funktion", lv_position: "LV-Position" });
+const BERLIN_ZEIT = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+/** Minutes (depuis 1970) → « TT.MM.JJJJ, hh:mm Uhr » (heure de Berlin) ; illisible → null. */
+export function zeitpunkt(min) {
+  if (!Number.isInteger(min)) return null;
+  const t = Object.fromEntries(BERLIN_ZEIT.formatToParts(new Date(min * 60000)).map((x) => [x.type, x.value]));
+  return t.day && t.month && t.year && t.hour && t.minute ? `${t.day}.${t.month}.${t.year}, ${t.hour}:${t.minute} Uhr` : null;
+}
+/** La Schicht d'un objet (« engagement:<id> » ou « schicht:schicht|<id> ») ; sinon null. */
+const schichtVon = (art, ref) => (art === "engagement" ? ref : art === "schicht" && ref.startsWith("schicht|") ? ref.slice(8) : null);
+/** Un objet du dossier → référence lisible (jamais l'id) : « Schicht 16.12.2026, 06:00 Uhr » ; date non lue : « (Datum nicht gelesen) ». */
+export function objektReferenz(objekt, { beginnVon = {} } = {}) {
+  const o = txt(objekt); const i = o.indexOf(":");
+  const art = i > 0 ? o.slice(0, i) : ""; const ref = i > 0 ? o.slice(i + 1) : "";
+  const s = schichtVon(art, ref);
+  if (s !== null) return `Schicht ${zeitpunkt(beginnVon && beginnVon[s]) || "(Datum nicht gelesen)"}`;
+  return `${OBJEKT_WORT[art] || "Objekt"} (Datum nicht gelesen)`;
+}
+/**
+ * 12.2 — la fiche du dossier, en lignes lisibles. → [{ art: "vorfall"|"ereignis"|"version"|"getan", text }] ; dossier manuel → null.
+ * @param beginnVon  { [engagementId]: minutes du début de la Schicht } (le plan déjà calculé)
+ * @param objektVersionen  versions entières lues par l'appelant (aucune source aujourd'hui → « nicht gelesen »)
+ * @param aktionen  [{ dossierId, geste, profil, zeit }] lues par l'appelant, ou null (non lues → « nicht gelesen »)
+ * @param bestaetigung  (engagementId) → texte de la version de la Bestätigung (lu ailleurs) ou null
+ */
+export function akteZeilen(d, { beginnVon = {}, objektVersionen = {}, aktionen = null, bestaetigung = null } = {}) {
+  if (!d || manuell(d)) return null;
+  const akte = dossierAkte(d, { objektVersionen, aktionen: Array.isArray(aktionen) ? aktionen : [] });
+  const quelle = objektReferenz(d.quelle, { beginnVon });
+  const n = (d.ursachen || []).length;
+  const out = [{ art: "vorfall", text: `Vorfall: ${quelle}${n > 1 ? ` · ${n} Ursachen` : ""}` }];
+  for (const u of d.ursachen || []) {
+    const titel = d.gesundheit ? "Schicht ohne Besetzung" : (ereignisDef(u && u.typ) || {}).titel || "Ereignis";
+    const m = u && Number.isInteger(u.meldungen) && u.meldungen > 1 ? ` · ${u.meldungen} Meldungen` : "";
+    out.push({ art: "ereignis", text: `Auslösendes Ereignis: ${titel} · ${quelle}${m} · Meldezeit: nicht gelesen` });
+  }
+  const gesehen = new Set();
+  for (const v of akte.versionen) {
+    const ref = objektReferenz(v.objekt, { beginnVon });
+    const o = txt(v.objekt); const i = o.indexOf(":"); const s = i > 0 ? schichtVon(o.slice(0, i), o.slice(i + 1)) : null;
+    const k = s !== null ? `s|${s}` : `o|${o}`;
+    if (gesehen.has(k)) continue;
+    gesehen.add(k);
+    let bv = null;
+    if (s !== null && typeof bestaetigung === "function") { try { bv = bestaetigung(s) || null; } catch { bv = null; } }
+    out.push({ art: "version", text: `Erreicht: ${ref} · Version: ${v.version === "nicht gelesen" ? "nicht gelesen" : v.version}${bv ? ` · ${bv}` : ""}` });
+  }
+  if (!Array.isArray(aktionen)) out.push({ art: "getan", text: "Schon getan: nicht gelesen" });
+  else out.push({ art: "getan", text: akte.aktionen.length
+    ? `Schon getan (dein Profil): ${akte.aktionen.map((a) => `${a.geste} ${a.zeit === null ? "(Zeit nicht gelesen)" : `am ${zeitpunkt(a.zeit) || "(Zeit nicht gelesen)"}`}`).join("; ")}`
+    : "Schon getan (dein Profil): noch nichts" });
+  return out;
+}
