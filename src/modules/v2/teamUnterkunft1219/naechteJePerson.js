@@ -16,7 +16,7 @@
 //  la porte (index.js) passe 55 € « simuliert » (décision D3) et le seuil d'alerte 70 € (R19 : +15 € = nouvel accord).
 //  PUR : aucune horloge, aucun réseau, aucune paie ; entrées jamais modifiées.
 // ============================================================
-import { aufenthaltNaechte, plusTage } from "../kern/zeit.js";
+import { aufenthaltNaechte, plusTage } from "../kern/zeit.js"; import { euroSatz } from "../../../lib/format.js";
 import { bettenListe, selbeKopf, deckt } from "../../unterkunft/logic.js";
 import { nennen, sichtbareTeam } from "./namen.js";
 import { datumDe } from "./teamZeitraum.js";
@@ -113,7 +113,7 @@ export function naechteJePerson(e = {}) {
     const beobachtet = e.preisBeobachtet == null ? preis : Number(e.preisBeobachtet);
     kosten.alarmAb = alarmAb;
     kosten.alarm = Number.isFinite(alarmAb) && Number.isFinite(beobachtet) && Math.max(preis, beobachtet) >= alarmAb;
-    kosten.text = `Preis je Nacht: ${preis} € (simuliert)`;
+    kosten.text = `Preis je Nacht: ${euroSatz(preis)} (simuliert)`;
   }
 
   const zustand = !soll ? "keine_eingabe" : !gelesen ? "nicht gelesen" : nachgewiesen === soll ? "alle_nachgewiesen" : "offen";
@@ -129,9 +129,9 @@ export function naechteJePerson(e = {}) {
     if (storniert) texte.push(`${storniert} stornierte Belegungen nicht gezählt.`);
   }
   if (kosten.gemessen && kosten.text) texte.push(`${kosten.text}.`);
-  if (kosten.alarm) texte.push(`Achtung: ab ${kosten.alarmAb} € je Nacht ist eine neue Freigabe nötig.`);
+  if (kosten.alarm) texte.push(`Achtung: ab ${euroSatz(kosten.alarmAb)} je Nacht ist eine neue Freigabe nötig.`);
   if (!kosten.gemessen) texte.push(NACHT_TEXT.PREIS_NICHT_GEMESSEN);
-  else if (kosten.offen != null) texte.push(`Kosten offen (simuliert): ${kosten.offen} € bei ${kosten.jeNacht} € je Nacht.`);
+  else if (kosten.offen != null) texte.push(`Kosten offen (simuliert): ${euroSatz(kosten.offen)} bei ${euroSatz(kosten.jeNacht)} je Nacht.`);
   return Object.freeze({ zustand, quelle: gelesen ? "gelesen" : "nicht gelesen", naechte, soll, nachgewiesen, offen: gelesen ? soll - nachgewiesen : null,
     doppelt, storniert, kapazitaet, personen, kosten, texte });
 }
