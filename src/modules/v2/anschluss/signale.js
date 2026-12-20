@@ -19,8 +19,7 @@ import { ZUSTAND_WORT } from "./marken.js";   // R4
 import { auditTerrainAn, ereignisseAusFakten } from "../propagation/audit1218.js"; import { andereVerdikte } from "../propagation/audit1219.js";   // AUDIT 18.12 (A3) : clé AUS = rien ajouté
 import { berlinMinuten } from "../kern/zeit.js"; import { audit12An, ereignisseRejeu, signaleNachAudit12, abschlussStand, abschlussLnAn, lnDossier, lnAbschluss, dossierAkteAn, akteZeilen } from "../propagation/audit12.js"; import { zyklusAn, markenAusSpuren } from "../propagation/zyklus.js"; import { readFromKarte } from "../../../lib/schalterKarte.js"; const karteLesen = () => { try { return readFromKarte(); } catch { return {}; } };   // BESOIN I120 (01) : clés concept:v2_audit_12_1219, concept:v2_signal_zyklus_1219 AUS = rien ne change
 
-const txt = (v) => (v == null ? "" : String(v)).trim();
-export { dossierAkteAn, akteZeilen };   // 12.2 l. 908 (concept:v2_dossier_akte_1220) : pour le dossier (SignalMarken.jsx) ; seul ce fichier importe audit12.js
+const txt = (v) => (v == null ? "" : String(v)).trim(); export { dossierAkteAn, akteZeilen };   // 12.2 l. 908 (concept:v2_dossier_akte_1220) : pour le dossier (SignalMarken.jsx) ; seul ce fichier importe audit12.js
 
 /** Les événements des verdicts : personal « nicht_moeglich » → « nicht_verfuegbar » (Schicht) ; les autres domaines par R-C. */
 export function ereignisseAusEchten(verdikte = []) {
