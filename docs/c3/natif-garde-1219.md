@@ -111,3 +111,20 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
 - R9 (outil) : `bin\/vite(?:[^a-z]|$)`. « bin/vite » en fin de ligne, suivi d'un guillemet, et « bin/vite-node » sont pris ; « .bin/vitest » ne l'est pas. 6 bancs sortent de la liste, car leur seule prise était `.bin/vitest`.
 - R10 : un createReadStream refusé rend un flux détruit qui émet « error » au tick suivant. Aucun throw synchrone, rien n'est ouvert.
 - Mutants nouveaux : E (D6), G (D7), H (D8), L (R6), M (R10), U (R9).
+
+## LIMITES (récapitulatif après le RELU-OK K-REVUE-3 de 96598a8071, 00:45Z)
+- R1 : un lanceur suivi du nom NU passe la garde des fils : `env`, `nice`, `nohup`, `timeout`, `xargs`, `stdbuf`, `time`, `setsid`, `ionice`, `taskset`, `sudo` + `esbuild`.
+  - Sous `npm run`, `.bin` est dans le PATH : le binaire Go d'esbuild tournerait alors sans garde.
+  - rollup et rolldown sont en JS : lancés ainsi, ils héritent de la wache par NODE_OPTIONS, donc de la garde.
+  - Un CHEMIN vers le binaire est refusé (`.bin/esbuild`, `esbuild/bin/esbuild`, `@esbuild/*/bin/esbuild`).
+  - Compte fait le 20.12 vers 01:00Z, avec la pathspec de paie complète, sur src et scripts : `git grep -nE '(env|nice|nohup|timeout|xargs|stdbuf|setsid|ionice|taskset|sudo)[^a-z]{1,6}(esbuild|rolldown|rollup)'` donne 0 ligne. Aucun vrai banc n'est concerné.
+- R2 : une copie du binaire par un fils shell (`cp`, `install`, `dd`) échappe aux hooks fs, comme le lien dur.
+- R4 : le Symbol MARKE de l'enveloppe child_process peut se forger. Cela rend seulement le refus SYNCHRONE (throw) au lieu de passer par le callback ; aucune garde n'est contournée.
+- R5 : natif-garde fait 29/29 avec esbuild (NATIF_PAKETE), et 28 + 1 skip sans esbuild (D7, NON PROUVÉ au dépôt).
+- Limites déjà déclarées, gardées :
+  - chaînes shell : alias, `$X`, `eval` ;
+  - service esbuild : un vm qui imite à la fois le chemin réel exact de lib/main.js et les args exacts ;
+  - binaire : un lien DUR ;
+  - le ChildProcess d'un refus n'a que des tubes vides ;
+  - `exec("git grep esbuild")` est refusé (faux positif).
+- R3 : le test 4 de natif-ausschluss lit la liste serveur D'ABORD dans l'arbre. La réf nommée (`origin/c3/serveur-bouchon-1219` ou `NATIF_SERVEUR_REF`) n'est qu'un repli. Sans l'un ni l'autre, le test est ROUGE. Contre-épreuves au banc.
