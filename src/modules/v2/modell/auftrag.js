@@ -13,6 +13,7 @@
 // ============================================================
 import { istSegment, ueberlappt, enthaelt, vereinigung, ohne, dauer, schichtSegment, plusTage, tagVon, istIsoTag } from "../kern/zeit.js";
 import { fnv64 } from "../kern/verdikt.js";
+import { postenPrioritaet, PRIORITAET_NICHT_HINTERLEGT } from "../kern/vertrag.js";   // LOT 21 (concept:v2_vertrag_prioritaet_1220) : appelé seulement derrière la clé
 import { stabilesJson } from "../anschluss/fingerabdruck.js";
 
 // ------------------------------------------------------------
@@ -283,4 +284,29 @@ export function bedarfGeaendert(gelesenVersion, bedarf) {
   const jetzt = bedarfVersion(bedarf);
   if (!txt(gelesenVersion) || !jetzt) return { zustand: "unbekannt", jetzt };
   return { zustand: jetzt === txt(gelesenVersion) ? "gleich" : "geaendert", jetzt };
+}
+
+// ------------------------------------------------------------
+//  LOT 21 (compte 3, 20.12.2026) · concept 7.6 — les postes de plusieurs besoins, rangés par priorité contractuelle.
+//  Appelé seulement derrière concept:v2_vertrag_prioritaet_1220 (modell/schalter.js, vertragPrioritaet). Index en Map.
+//  Ordre : priorité 1 d'abord ; « nicht hinterlegt » à la fin ; à égalité la commande ferme d'abord, puis l'identifiant du
+//  poste. L'ordre d'entrée ne change jamais le résultat. Rien n'est inventé : sans priorité, le poste le dit.
+// ------------------------------------------------------------
+export function postenNachPrioritaet(bedarfe = [], auftraege = []) {
+  const je = new Map((Array.isArray(auftraege) ? auftraege : []).filter((a) => istObjekt(a) && txt(a.engagementId)).map((a) => [txt(a.engagementId), a]));
+  const posten = [];
+  for (const b of Array.isArray(bedarfe) ? bedarfe : []) {
+    const a = istObjekt(b) ? je.get(txt(b.engagementId)) || null : null;
+    const art = a && AUFTRAGSARTEN.includes(a.art) ? a.art : null;
+    for (const p of postenPrioritaet(b, a)) posten.push({ ...p, art, artText: art ? AUFTRAGSART_TEXT[art] : "Art unbekannt" });
+  }
+  const artRang = (x) => (x.art ? AUFTRAGSARTEN.indexOf(x.art) : AUFTRAGSARTEN.length);
+  posten.sort((x, y) => ((x.prioritaet ?? Infinity) - (y.prioritaet ?? Infinity)) || (artRang(x) - artRang(y)) || x.posten.localeCompare(y.posten));
+  const ohne = posten.filter((p) => p.prioritaet == null).length;
+  return Object.freeze({
+    posten, gesamt: posten.length, ohnePrioritaet: ohne,
+    quelle: !posten.length ? null : ohne === 0 ? "Vertrag" : ohne === posten.length ? "nicht hinterlegt" : "gemischt",
+    text: !posten.length ? "Keine Posten gelesen" : ohne === 0 ? "Posten nach vertraglicher Priorität"
+      : `${PRIORITAET_NICHT_HINTERLEGT}: ${ohne} von ${posten.length} ${posten.length === 1 ? "Posten" : "Posten"}`,
+  });
 }
