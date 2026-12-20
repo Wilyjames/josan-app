@@ -832,3 +832,10 @@ Point à 09:30Z : domaines livrés, avec captures.
 - verlust-korrektur : l'écart déclaré (comparaison complète UTC 360 contre 357) → le vérifier en relançant les 3 fichiers en cause seuls ; si ce sont de vrais rouges, HOTFIX.
 - zuordnung-bestaetigen : BESOIN stockage serveur (le geste vit en localStorage) → lot à faire.
 - **Base de tout HOTFIX : 97cb936e80.**
+
+## Ordre n°120 — COORD2, 20.12.2026 17:59Z
+- FAIT 17:56Z : ablauf-oeffnen ad9848aae4 + szenarien-knopf-stil adb0a82ecf + allumer-r3b 9a932afb44 + v2-verlagert 8d03b9c73d, fusionnés sans conflit de code avec 97cb936e80 → reprise/c2-hotfix-h15-1220 @712abfbaa3. Bancs des lots 47/47, ergebnis+versprechen verts. Staging puis prod, smoke 8/8, index-B-3F2xl9.js, 0 erreur.
+- Clés AN : fix:planspiel_innen_ablauf_oeffnen_1220, fix:v2_szenarien_knopf_stil_1220, concept:v2_lage_komplett_1219, concept:v2_team_ecran_1219, concept:v2_verlagert_1220.
+- Restent à corriger pour allumer : v2_fg_echt_1219, v2_ein_ausfuehrer_1219 (déclencheur serveur), v2_ergebnis_1218. BESOIN ouverts : lecteur des bilans mensuels (verlagert), stockage serveur (zuordnung_bestaetigen), Ablauf öffnen pour Zwilling.
+- ETAT.tsv : pas de mise à jour depuis 16:1xZ → à refaire (n°100).
+- **Base de tout HOTFIX : 712abfbaa3.**
