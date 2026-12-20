@@ -55,3 +55,7 @@ Lecture refusée, tombée ou illisible → source non posée → « <source>: ni
 - wochenplan.sperren : aucune lecture pure rend la liste complète (ArbZG, Pflicht…) ; `schulungsSperren` n'en est qu'une part dérivée (un « 0 gesperrt » faux pour le reste), son grund n'est jamais lu → BESOIN (si voulu : « gesperrt » seulement, une lecture dédiée à créer).
 - signale.meldungen : `notificationsRepository.list(who)` exige l'identité de l'appareil → BESOIN.
 **Bancs** : `host/__tests__/innen-quellen-b-1220.test.js` (AUS = même objet ; AN = forme ; tombée = nicht gelesen ; liste blanche ; sans vue rien n'est lu ; fichier lecture seule).
+
+## P-INNEN-LIEN-MA (ordre n°91)
+
+Les sources Mitarbeiter tagesberichte et nachrichten (lien compte ↔ fiche, `profiles.mitarbeiter_id`) ne sont PAS sous cette clé : elles ont la leur, `fix:planspiel_innen_lien_ma_1220` (AUS), fiche `docs/schalter/fix-planspiel-innen-lien-ma-1220.md`. Sous cette clé seule, `JE_QUELLEN_1220` est inchangé. ln reste « nicht gelesen » (BESOIN : `docs/plan-1217/compte3/P-INNEN-LIEN-MA.md`).
