@@ -827,3 +827,12 @@
   - Pré-grep des aides des bancs, fait par C3 : 10 aides. 3 lignes sortent, toutes expliquées : un commentaire qui nomme un banc pglite, et le jeu fictif v2/anschluss/__tests__/_welt.js, qui n'a aucun import. Il n'y a donc ni PGlite, ni natif, ni serveur.
   - Preuve AUS = octet, par K-PS-HOTFIX : 19 domaines × 7 profils × 2 variantes, rendus identiques entre la tête et les prods 9cd6658adf et fd902cdaa3, en UTC et Berlin. La contre-épreuve voit les changements quand les clés sont AN.
   - RÉSERVE : les bancs de PS-C1, PS-C2 et PS-C4 gardent des captures figées. Elles datent d'avant la règle C3 de 03:02Z et n'ont jamais rougi ; elles seront à remplacer.
+- C3 04:12Z PRÊT (train 6) c3/v2-kachel-weg-1220 @0509bdaa85 (C-DIVERS2 lot 2, banc seul). Empilé sur 5ecefc1f52, qu'il REMPLACE au train. Base 437ee538df, 2 commits.
+  - 1 fichier : le banc kachel-weg-ensemble-1220 (143 lignes). 0 ligne d'app, 0 hôte, 0 clé, 0 fiche, 0 migration.
+  - Il prouve les trois ensemble, en un seul parcours, dans une fenêtre factice (sans navigateur ni assembleur natif) :
+    - l'adresse garde le dossier ;
+    - la période choisie est gardée (KW 50 et non KW 51, aussi pour « naechste ») ;
+    - le retour ramène la même liste exacte, la période, le défilement, le focus sur la tuile de départ, avec un seul écouteur.
+    AUS : kachelGehZu rend la même fonction (toBe), 0 pushState.
+  - lot_fini CONTROLE-OK. Banc 5/5 en UTC et Berlin, 0 refus, pré-greps 0. Contre-épreuve : sans le défilement, le banc rougit.
+  - C-DIVERS2 lot 3 ordnung_regel (l. 434) : ARRÊTÉ sans code. La règle d'ordre du Leitstand n'existe pas dans le code. DÉCISION CHEF : quelle urgence devient « irréversible », et dans quel délai elle passe devant l'écart de la semaine. Ensuite, un lot qui CALCULE l'ordre avant de l'expliquer à l'écran.
