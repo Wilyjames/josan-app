@@ -1,0 +1,168 @@
+# TRAIN6-CLASSEMENT-1220 (K-TRAIN-6b) — rouges de la suite UTC du train 6 fde5da020d (05:03:59Z-06:24:31Z, bank-wache, BANK_AUSSCHLUSS, 1 worker) qui ne sont PAS dans ROUGES-TRAIN5.tsv, relancés sur la base 437ee538df (worktree détaché, UTC, bank-wache du train).
+# Suite : 9352 fichiers lancés, 7139 verts, 2213 rouges ; 346 dans ROUGES-TRAIN5 (préexistants), 1867 relancés à la base. Partie 1 = 165 fichiers src/modules/v2, planspiel1215, zwillingRegler (06:57Z).
+# format : fichier TAB classe TAB train rouges/total TAB base rouges/total (« chargement » = 0 test lancé à la base) TAB test et message (noms de paie masqués « paie-1 », aucun montant)
+src/modules/planspiel1215/__tests__/korrektur-1216/gleich-leitstand-1216.test.js	IDENTIQUE (ou moins)	7/9	7/9	
+src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-lecteurs.test.js	IDENTIQUE (ou moins)	0/6	0/6	
+src/modules/planspiel1215/host/__tests__/baustellen-1218.test.js	IDENTIQUE (ou moins)	5/13	5/13	
+src/modules/planspiel1215/host/einstellen/__tests__/einstellen-erhalten-1219-browser.test.jsx	IDENTIQUE (ou moins)	0/4	0/4	
+src/modules/planspiel1215/host/pupitre/__tests__/pupitre-probe-1218-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/planspiel1215/host/pupitre/__tests__/pupitre-probe-1218.test.jsx	NOUVEAU (en plus)	1/13	0/0 (chargement)	① AUS : à l'identique > les hôtes : même nombre de lignes qu'à la base fdd0b7c3a4 :: AssertionError: src/modules/planspiel1215/host/pupitre/PultRegler.jsx: expected 151 to be 149 // Object.is equality
+src/modules/planspiel1215/liste/__tests__/liste-1218-chromium.test.js	IDENTIQUE (ou moins)	8/8	8/8	
+src/modules/planspiel1215/liste/__tests__/liste-h6-chromium.test.js	IDENTIQUE (ou moins)	4/5	4/5	
+src/modules/v2/anschluss/__tests__/besoin-i120-quellen-zustaendig-1219.test.jsx	IDENTIQUE (ou moins)	2/3	2/3	
+src/modules/v2/anschluss/__tests__/domaenen-alle-1219-chromium.test.js	IDENTIQUE (ou moins)	5/5	5/5	
+src/modules/v2/anschluss/__tests__/ecrans-echt-1218-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/anschluss/__tests__/lot7-fortschritt-1218-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js	IDENTIQUE (ou moins)	1/4	1/4	
+src/modules/v2/anschluss/__tests__/selbst-lesen-ecran-1219.test.jsx	NOUVEAU	1/14	0/11	0 · l'avant : l'arbre moins la liste fermée > chaque bloc trouvé exactement une fois ; l'a :: AssertionError: src/modules/v2/anschluss/QuellenBand.jsx: expected '// ==================================…' not to match /selbst|SELBST/i
+src/modules/v2/anschluss/__tests__/zufuhr-a61-1219.test.js	IDENTIQUE (ou moins)	1/5	1/5	
+src/modules/v2/ansicht/__tests__/audit-04-05-1219.test.jsx	NOUVEAU	1/10	0/10	clé AUS · aucun fichier de l'app n'importe les deux moteurs ; les index aktiviert ne les r :: AssertionError: expected [ …(2) ] to deeply equal []
+src/modules/v2/ansicht/__tests__/c2-maquette-choix.test.jsx	IDENTIQUE (ou moins)	4/5	4/5	
+src/modules/v2/ansicht/__tests__/c2-maquette-maoptionen.test.jsx	IDENTIQUE (ou moins)	9/10	9/10	
+src/modules/v2/ansicht/__tests__/c2-maquette-nachweis.test.jsx	IDENTIQUE (ou moins)	4/5	4/5	
+src/modules/v2/ansicht/__tests__/c2-maquette-nutzen.test.jsx	IDENTIQUE (ou moins)	9/10	9/10	
+src/modules/v2/ansicht/__tests__/c2-maquette-pilot.test.jsx	IDENTIQUE (ou moins)	5/6	5/6	
+src/modules/v2/ansicht/__tests__/c2-maquette-stammqualitaet.test.jsx	IDENTIQUE (ou moins)	12/13	12/13	
+src/modules/v2/ansicht/__tests__/c2-maquette-strategie.test.jsx	IDENTIQUE (ou moins)	5/6	5/6	
+src/modules/v2/ansicht/__tests__/c2-maquette-tafel.test.jsx	IDENTIQUE (ou moins)	4/5	4/5	
+src/modules/v2/ansicht/__tests__/c2-maquette-zeit.test.jsx	IDENTIQUE (ou moins)	4/5	4/5	
+src/modules/v2/ansicht/__tests__/c2-recette-an-1219-chromium.test.jsx	IDENTIQUE (ou moins)	0/0	0/0 (chargement)	
+src/modules/v2/ansicht/__tests__/c2-recette-pose-n-1219-chromium.test.jsx	IDENTIQUE (ou moins)	21/23	21/23	
+src/modules/v2/ansicht/__tests__/c2-zeit-schnitt-1219.test.jsx	IDENTIQUE (ou moins)	4/5	4/5	
+src/modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx	IDENTIQUE (ou moins)	21/22	21/22	
+src/modules/v2/ansicht/__tests__/ecrans-172-1217-chromium.test.js	IDENTIQUE (ou moins)	0/4	0/4	
+src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx	NOUVEAU (en plus)	1/25	0/0 (chargement)	⑤ gardes > v2/ansicht : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1 :: AssertionError: V2Selbst.jsx: expected '// ==================================…' not to match /…/paie-1|paie-1\.js|woche\.js|paie-2|ve
+src/modules/v2/ansicht/__tests__/ohne-marke-1219.test.jsx	NOUVEAU	1/34	0/34	④ un seul point de décision (Teile.jsx / ohneMarke1219.js) > les fichiers qui parlent de l :: AssertionError: expected [ …(2) ] to deeply equal []
+src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-audit19-1218-chromium.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/bedingungen/__tests__/bedingungen-libell-1218-chromium.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/choix/__tests__/rang-aus-empreinte-1219.test.jsx	IDENTIQUE (ou moins)	5/6	5/6	
+src/modules/v2/ansicht/dossierwarum/__tests__/dossier-warum-parcours-1219-chromium.test.js	IDENTIQUE (ou moins)	0/7	0/7	
+src/modules/v2/ansicht/entscheidung/__tests__/besoin-i120b-dossier-verlauf-chromium.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/entscheidung/__tests__/entscheidung-anlegen-a2-chromium.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218-chromium.test.js	IDENTIQUE (ou moins)	0/4	0/4	
+src/modules/v2/ansicht/glossar/__tests__/glossar-a30-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/glossar/__tests__/glossar-a30.test.jsx	IDENTIQUE (ou moins)	1/7	1/7	
+src/modules/v2/ansicht/karte/__tests__/liste-karte-1219-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx	IDENTIQUE (ou moins)	1/10	1/10	
+src/modules/v2/ansicht/krise/__tests__/krise-voll-1218-chromium.test.js	IDENTIQUE (ou moins)	6/6	6/6	
+src/modules/v2/ansicht/krise/__tests__/sprache-1219.test.jsx	IDENTIQUE (ou moins)	1/10	1/10	
+src/modules/v2/ansicht/lage/__tests__/lage-voll-1218-chromium.test.js	IDENTIQUE (ou moins)	8/8	8/8	
+src/modules/v2/ansicht/lagegesten/__tests__/lage-gesten-1218-chromium.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/lagekomplett/__tests__/lage-komplett-1219-chromium.test.js	IDENTIQUE (ou moins)	3/3	3/3	
+src/modules/v2/ansicht/mz/__tests__/mz-1218-chromium.test.js	IDENTIQUE (ou moins)	0/4	0/4	
+src/modules/v2/ansicht/selbst/__tests__/selbst-faelle-1217-chromium.test.js	IDENTIQUE (ou moins)	0/6	0/6	
+src/modules/v2/ansicht/teamEcran1219/__tests__/team-ecran-1219-chromium.test.js	IDENTIQUE (ou moins)	6/6	6/6	
+src/modules/v2/ansicht/teamEcran1219/__tests__/team-ecran-1219.test.jsx	NOUVEAU	1/14	0/14	droits, noms, sources non lues, prix > prix : décision D3 absente → « Preis je Nacht: nich :: AssertionError: expected 'Neue Baustelle · Simulation, der Woch…' to contain 'Preis je Nacht: nicht festgelegt'
+src/modules/v2/ansicht/terrain/__tests__/am-datum-1219.test.jsx	IDENTIQUE (ou moins)	3/9	3/9	
+src/modules/v2/ansicht/terrain/__tests__/prod-maecht-1219-chromium.test.jsx	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/terrain/__tests__/terrain-1218-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/terrain/__tests__/terrain-bancs-1219-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/tranchevgl/__tests__/c2-r3-tranche-telefon-1219-chromium.test.js	IDENTIQUE (ou moins)	2/3	2/3	
+src/modules/v2/ansicht/tranchevgl/__tests__/vergleich-tranche-1218-chromium.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8-ansicht.test.jsx	NOUVEAU	1/7	0/7	clé concept:v2_ueberwachung_1218 et hôte > V2Selbst.jsx : même nombre de lignes, seule la  :: Error: src/modules/v2/ansicht/V2Selbst.jsx : complément trouvé 0 fois (attendu 1) : export function V2Selbst(p = {}) { return ueberwachungDa
+src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8-chromium.test.js	IDENTIQUE (ou moins)	7/7	7/7	
+src/modules/v2/ansicht/umfang/__tests__/lage-umfang-1218-chromium.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/verantwortlich/__tests__/bestaetigung-verantwortlich-1219-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/verantwortlich/__tests__/relecture-verantwortlich-fokus-1219-chromium.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/warum/__tests__/warum-1218-chromium.test.js	IDENTIQUE (ou moins)	0/4	0/4	
+src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx	IDENTIQUE (ou moins)	1/16	1/16	
+src/modules/v2/ansicht/warum/__tests__/warum-parcours-1218-chromium.test.js	IDENTIQUE (ou moins)	0/2	0/2	
+src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js	IDENTIQUE (ou moins)	0/9	0/9	
+src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-planspiel-1219-chromium.test.js	IDENTIQUE (ou moins)	3/4	3/4	
+src/modules/v2/ansicht/zweiter/__tests__/a32-zweiter-1219-chromium.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/zwilling/__tests__/kontinuitaet-c3-1219.test.jsx	NOUVEAU	0/22	0/22	NON PROUVÉ : V2Zwilling.jsx : bloc du lot trouvé 0 fois (attendu 1) :       {modus === "karte" ? (reel ? <KarteEcht /> : <Karte />) : null}
+src/modules/v2/ansicht/zwilling/__tests__/kontinuitaet-experte-1219-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/zwilling/__tests__/relecture-graphe-fokus-1219-chromium.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/v2/ansicht/zwilling/__tests__/zwilling-audit-1218-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/zwilling/__tests__/zwilling-d2-1218-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/zwilling/__tests__/zwilling-echt-1218-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/zwilling/__tests__/zwilling-finition-1218-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/zwilling/__tests__/zwilling-graphe-1219-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/ansicht/zwilling/__tests__/zwilling-suite-1218-chromium.test.js	IDENTIQUE (ou moins)	5/5	5/5	
+src/modules/v2/arbeit/__tests__/schalter-reinheit.test.js	IDENTIQUE (ou moins)	2/9	2/8	
+src/modules/v2/architektur/__tests__/architektur-16-1-2.test.js	NOUVEAU (en plus)	2/97	1/97	concept 16.1 · §1b règles de couches, sur les imports réels > 3 · aucun moteur n'importe u :: AssertionError: expected [ …(4) ] to deeply equal []
+src/modules/v2/audit104/__tests__/heute-zuerst-host-1219-chromium.test.js	IDENTIQUE (ou moins)	0/7	0/7	
+src/modules/v2/ausfuehrung/__tests__/nachweis-1219.test.js	NOUVEAU	1/15	0/15	concept 14.7 · clé concept:v2_niveau4_1219 AUS : même sortie qu'avant (ausfuehrung aktivie :: AssertionError: expected [ Array(1) ] to deeply equal []
+src/modules/v2/ausfuehrung/__tests__/reinheit.test.js	IDENTIQUE (ou moins)	1/9	1/9	
+src/modules/v2/dossier/__tests__/k1-zweiter.test.js	IDENTIQUE (ou moins)	1/6	1/6	
+src/modules/v2/gedaechtnis/__tests__/reinheit.test.js	NOUVEAU (en plus)	2/3	1/3	gedaechtnis · pureté > vague 2 : les tests du lot n'importent AUCUN module de l'app (seule :: AssertionError: /home/user/josan-app/src/modules/v2/gedaechtnis/__tests__/assistent-dossier-1220.test.js → ../../../../lib/schalterKarte.js:
+src/modules/v2/kern/__tests__/app-tor-a61-1219.test.jsx	IDENTIQUE (ou moins)	1/5	1/5	
+src/modules/v2/messen/echt/__tests__/messen-echt-1219-chromium.test.js	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/v2/modell/__tests__/parcours-concept-4-1-4-2.test.js	IDENTIQUE (ou moins)	1/27	1/27	
+src/modules/v2/personal/__tests__/antwort-wirkung-1219.test.js	NOUVEAU	1/10	0/10	clé concept:v2_antwort_1219 (AUS) — app identique à l'octet, moteur aktiviert inchangé > a :: AssertionError: expected [ Array(1) ] to deeply equal []
+src/modules/v2/pilot/__tests__/pilot-1218.test.js	IDENTIQUE (ou moins)	1/17	1/17	
+src/modules/v2/pilot/__tests__/pilot-173-174.test.js	NOUVEAU	2/17	0/17	① concept 17.3 — déploiement proposé aux équipes > liste exacte : chaque fiche concept-v2- :: AssertionError: expected [ …(185) ] to deeply equal [ …(189) ] || ① concept 17.3 — déploiement proposé aux équipes > par profil : 15 profils ; la direction  :: AssertionError: expected [ Array(4) ] to deeply equal [ Array(3) ]
+src/modules/v2/quellen/__tests__/bestaetigung-version-marken-a15-1219.test.jsx	IDENTIQUE (ou moins)	1/6	1/6	
+src/modules/v2/quellen/__tests__/quellen-montage-1218-chromium.test.js	IDENTIQUE (ou moins)	5/5	5/5	
+src/modules/v2/quellen/__tests__/widerspruch-lage-a42-1219-chromium.test.js	IDENTIQUE (ou moins)	5/5	5/5	
+src/modules/v2/recette/__tests__/css-verdict-r2-1219-chromium.test.js	IDENTIQUE (ou moins)	0/4	0/4	
+src/modules/v2/recette/__tests__/kein-technischer-text-1219-chromium.test.js	IDENTIQUE (ou moins)	0/4	0/4	
+src/modules/v2/recette/__tests__/r34-ecrans-chromium.test.js	IDENTIQUE (ou moins)	17/19	17/19	
+src/modules/v2/recette/__tests__/registre-recette-1218.test.js	NOUVEAU	1/8	0/8	E1-156 · les lignes « **Profil** : » des fiches V2 > chaque fiche V2 a exactement une lign :: AssertionError: concept-v2-assistent-dossier-1220.md: expected '**Profil** : Büro avec la vue « plan …' not to match /\b(seulement|aucun|écr
+src/modules/v2/recette/__tests__/terrain-recette-1218-chromium.test.js	IDENTIQUE (ou moins)	6/6	6/6	
+src/modules/v2/referenzen/__tests__/referenzen20.test.js	IDENTIQUE (ou moins)	2/10	2/10	
+src/modules/v2/ressourcen/__tests__/r-c-lesen.test.js	IDENTIQUE (ou moins)	1/4	1/4	
+src/modules/v2/zeit/__tests__/maxalter-1219.test.js	IDENTIQUE (ou moins)	1/10	1/10	
+src/modules/v2/ziel/__tests__/kreuz-8-1-1219.test.js	IDENTIQUE (ou moins)	1/8	1/8	
+src/modules/v2/ziel/__tests__/rahmen-audit08-1219.test.js	NOUVEAU	1/11	0/11	clé AUS : rahmen.js n'est importé que par ses bancs et les deux lecteurs nommés d'inverse- :: AssertionError: expected [ …(3) ] to deeply equal [ …(2) ]
+src/modules/zwillingRegler/__tests__/c-bedingungen-stunden-1213.test.js	IDENTIQUE (ou moins)	13/14	13/14	
+src/modules/zwillingRegler/__tests__/concept-dispo-nach-stunden-1214.test.jsx	IDENTIQUE (ou moins)	2/4	3/4	
+src/modules/zwillingRegler/__tests__/concept-impakt-vor-speichern-1214.test.jsx	IDENTIQUE (ou moins)	2/5	2/5	
+src/modules/zwillingRegler/__tests__/concept-reste-1213-aus.test.jsx	IDENTIQUE (ou moins)	4/5	4/5	
+src/modules/zwillingRegler/__tests__/concept-reste-1213-premium.test.jsx	IDENTIQUE (ou moins)	11/11	11/11	
+src/modules/zwillingRegler/__tests__/concept-reste-1213-schirm.test.jsx	IDENTIQUE (ou moins)	9/9	9/9	
+src/modules/zwillingRegler/__tests__/concept-reste-1213.test.js	IDENTIQUE (ou moins)	0/0	0/0 (chargement)	
+src/modules/zwillingRegler/__tests__/faden-premium-1214.test.jsx	IDENTIQUE (ou moins)	5/12	9/12	
+src/modules/zwillingRegler/__tests__/farbe-premium-1213.test.jsx	IDENTIQUE (ou moins)	4/5	4/5	
+src/modules/zwillingRegler/__tests__/hf1-zeile12-stellschrauben-1213.test.jsx	IDENTIQUE (ou moins)	1/9	1/9	
+src/modules/zwillingRegler/__tests__/hf1-zeile161-ln-fakten-1213.test.jsx	IDENTIQUE (ou moins)	6/6	6/6	
+src/modules/zwillingRegler/__tests__/hf1-zeile26-soll-vertrag-1213.test.jsx	IDENTIQUE (ou moins)	9/12	9/12	
+src/modules/zwillingRegler/__tests__/hf1-zeile29-sakra-1213.test.jsx	IDENTIQUE (ou moins)	6/6	6/6	
+src/modules/zwillingRegler/__tests__/hf1-zeile31-freigabe-1213.test.js	IDENTIQUE (ou moins)	6/8	6/8	
+src/modules/zwillingRegler/__tests__/hf1-zeile44-eine-einheit-1213.test.js	IDENTIQUE (ou moins)	4/6	4/6	
+src/modules/zwillingRegler/__tests__/hotfix-projekte-lv-zuordnung-1214.test.js	IDENTIQUE (ou moins)	5/6	5/6	
+src/modules/zwillingRegler/__tests__/hotfix-regler-1213-voll.test.jsx	IDENTIQUE (ou moins)	1/13	1/13	
+src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx	IDENTIQUE (ou moins)	11/13	11/13	
+src/modules/zwillingRegler/__tests__/kein-falsches-gruen-basis-km-1219.test.jsx	IDENTIQUE (ou moins)	0/11	0/11	
+src/modules/zwillingRegler/__tests__/kette-im-leitstand-1214.test.jsx	IDENTIQUE (ou moins)	11/11	11/11	
+src/modules/zwillingRegler/__tests__/kette-kopf-1215.test.jsx	IDENTIQUE (ou moins)	7/8	7/8	
+src/modules/zwillingRegler/__tests__/leitstand-premium-1213.test.jsx	IDENTIQUE (ou moins)	5/6	5/6	
+src/modules/zwillingRegler/__tests__/leitstand-reste-1214.test.jsx	IDENTIQUE (ou moins)	4/4	4/4	
+src/modules/zwillingRegler/__tests__/leitstand-reste-totzeit-1214.test.jsx	IDENTIQUE (ou moins)	1/4	1/4	
+src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-aufgaben-1213.test.jsx	IDENTIQUE (ou moins)	0/0	0/0 (chargement)	
+src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-gedaechtnis-1213.test.jsx	IDENTIQUE (ou moins)	2/11	2/11	
+src/modules/zwillingRegler/__tests__/modul-verhalten-f5b-listen-1213.test.js	IDENTIQUE (ou moins)	0/0	0/0 (chargement)	
+src/modules/zwillingRegler/__tests__/profil-leitstand-gleich-1213.test.js	IDENTIQUE (ou moins)	3/3	3/3	
+src/modules/zwillingRegler/__tests__/q2-abwesenheit-ersatz-1213.test.jsx	NOUVEAU (en plus)	2/8	0/0 (chargement)	③ l'aperçu Urlaub (raccord 7) > AUS : la carte d'hier à l'octet ; AN : la carte d'hier + « :: TypeError: (0 , __vite_ssr_import_6__.weekEinsaetze) is not a function or its return value is not iterable || ③ l'aperçu Urlaub (raccord 7) > aucune Schicht dans la période : rien de plus :: TypeError: (0 , __vite_ssr_import_6__.weekEinsaetze) is not a function or its return value is not iterable
+src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx	IDENTIQUE (ou moins)	0/0	0/0 (chargement)	
+src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx	NOUVEAU (en plus)	2/6	0/0 (chargement)	① la source : le problème déclaré, lié à sa Schicht > seuls les problèmes non lus du Mitar :: AssertionError: expected { id: 'p1', sid: '', …(6) } to match object { person: 'Person A (erfunden)', …(2) } || ② la règle problem_gemeldet > AUS (absente, « aus », « AN ») : aucune entrée ; AN : un fai :: AssertionError: expected '[{"id":"problem_gemeldet:p1","regel":…' to contain 'Baustelle Nord · Gleis 3'
+src/modules/zwillingRegler/__tests__/q2-hauptursache-1213.test.jsx	IDENTIQUE (ou moins)	3/6	3/6	
+src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx	IDENTIQUE (ou moins)	7/7	7/7	
+src/modules/zwillingRegler/__tests__/q2-soll-datum-1213.test.jsx	IDENTIQUE (ou moins)	3/6	3/6	
+src/modules/zwillingRegler/__tests__/q2-woche-nachspielen-1213.test.jsx	IDENTIQUE (ou moins)	3/7	3/7	
+src/modules/zwillingRegler/__tests__/q6-beobachter-1213.test.jsx	IDENTIQUE (ou moins)	2/15	2/15	
+src/modules/zwillingRegler/__tests__/q6-einstellen-prognose-1213.test.jsx	IDENTIQUE (ou moins)	5/7	5/7	
+src/modules/zwillingRegler/__tests__/q6-ersatz-1213.test.jsx	IDENTIQUE (ou moins)	3/4	3/4	
+src/modules/zwillingRegler/__tests__/q6-gemischt-1213.test.jsx	IDENTIQUE (ou moins)	8/10	8/10	
+src/modules/zwillingRegler/__tests__/q6-konzept-1213.test.jsx	IDENTIQUE (ou moins)	2/3	2/3	
+src/modules/zwillingRegler/__tests__/q6-simulator-1213.test.jsx	IDENTIQUE (ou moins)	7/13	7/13	
+src/modules/zwillingRegler/__tests__/q6-uebernehmen-1213.test.jsx	IDENTIQUE (ou moins)	3/5	3/5	
+src/modules/zwillingRegler/__tests__/q6-vorausblick-1213.test.jsx	IDENTIQUE (ou moins)	3/4	3/4	
+src/modules/zwillingRegler/__tests__/q6-zeitraum-1213.test.jsx	IDENTIQUE (ou moins)	2/4	2/4	
+src/modules/zwillingRegler/__tests__/stundenkette-1213-schirm.test.jsx	IDENTIQUE (ou moins)	1/4	1/4	
+src/modules/zwillingRegler/__tests__/stundenkette-1213.test.js	IDENTIQUE (ou moins)	5/20	5/20	
+src/modules/zwillingRegler/__tests__/vorwoche-uebung-1213.test.jsx	IDENTIQUE (ou moins)	1/5	1/5	
+src/modules/zwillingRegler/etape7/__tests__/regler-kette-menue-1213.test.jsx	IDENTIQUE (ou moins)	1/6	1/6	
+src/modules/zwillingRegler/ketteReste1214/__tests__/kette-reste-1214.test.jsx	IDENTIQUE (ou moins)	8/11	8/11	
+src/modules/zwillingRegler/leitstand/__tests__/f2b-leitstand-1213.test.jsx	IDENTIQUE (ou moins)	0/0	0/0 (chargement)	
+src/modules/zwillingRegler/leitstand/__tests__/hotfix-schnell-1214/gleich.test.jsx	IDENTIQUE (ou moins)	2/5	2/5	
+src/modules/zwillingRegler/leitstand/__tests__/leitstand-voll-1213-schirm.test.jsx	IDENTIQUE (ou moins)	2/7	2/7	
+src/modules/zwillingRegler/leitstand/__tests__/uebungswelt-1213.test.js	IDENTIQUE (ou moins)	4/6	4/6	
+src/modules/zwillingRegler/messung/__tests__/messung-beauftragt-plan.test.js	IDENTIQUE (ou moins)	2/2	2/2	
+src/modules/zwillingRegler/messung/__tests__/messung-bilanz-32.test.jsx	IDENTIQUE (ou moins)	7/8	7/8	
+src/modules/zwillingRegler/messung/__tests__/messung-ein-mass-49.test.js	IDENTIQUE (ou moins)	4/5	4/5	
+src/modules/zwillingRegler/messung/__tests__/messung-ln-stufen-30.test.jsx	IDENTIQUE (ou moins)	4/5	4/5	
+src/modules/zwillingRegler/messung/__tests__/messung-lv-beobachter-20.test.jsx	IDENTIQUE (ou moins)	3/6	3/6	
+src/modules/zwillingRegler/messung/__tests__/messung-schaetzung-53.test.js	IDENTIQUE (ou moins)	2/4	2/4	
+src/modules/zwillingRegler/q2/__tests__/neue-baustelle-paar-1215.test.js	IDENTIQUE (ou moins)	5/5	5/5	
+src/modules/zwillingRegler/selbst/__tests__/selbst-wahl-1214.test.jsx	IDENTIQUE (ou moins)	1/7	1/7	
