@@ -567,3 +567,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T14:46Z	c3/v2-variante-neu-1220	554ef99ea8	K-CLES-ETEINTES	C3	CONTROLE-OK	-	concept:v2_variante_neu_1220	base 81f759f832 (5 commits)
 2026-12-20T14:46Z	c3/v2-lv-ursache-1220	e88459e370	K-CLES-ETEINTES	C3	CONTROLE-OK	-	concept:v2_lv_ursache_1220	base 81f759f832 (4 commits)
 2026-12-20T15:03Z	c3/v2-ziele-lage-abgleich-1220	008567896c	K-CONCEPT-LOTS	C3	CONTROLE-OK	-	concept:v2_ziele_lage_abgleich_1220	base d427e8be69 (5 commits)
+2026-12-20T15:05Z	c3/v2-ordnung-regel-1220	3dc7e8b412	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	concept:v2_ordnung_regel_1220	base d427e8be69 (5 commits)
