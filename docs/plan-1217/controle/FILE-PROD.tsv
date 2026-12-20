@@ -579,3 +579,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T15:30Z	reprise/c2-hotfix-h10-1220	ef68217194	COORD2	C3	CONTROLE-OK	-	concept:v2_ordnung_regel_1220,concept:v2_pilot_befunde_1220,fix:v2_pilot_abweichung_1220,fix:v2_texte_1220	base cce401ff34 (27 commits)
 2026-12-20T15:27Z	c3/d1-releve-1220	43560237f8	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base cce401ff34 (1 commits)
 2026-12-20T15:37Z	c3/rouges-tout4a-1220	841c434880	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base cce401ff34 (1 commits)
+2026-12-20T15:45Z	c3/rouges-tout4b-1220	03884bc853	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base ef68217194 (1 commits)
