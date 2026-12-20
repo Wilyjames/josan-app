@@ -101,3 +101,47 @@ describe("③ bord dimanche–lundi (heure de Berlin), en UTC comme en Berlin", 
     expect(so.text).toContain("Antwort für Woche ab 14.12.2026 gilt nicht für die gewählte Woche ab 21.12.2026");
   });
 });
+
+// ④ (indice COORD3, 20.12) : le vrai lecteur ASYNCHRONE, anschluss/laufHintergrund.js (Worker, réponse par « nr ») et son appelant
+// rechnen.js#rechnenSchrittweise (neueAnfrage) : un résultat de la semaine précédente, arrivé APRÈS celui de la semaine choisie,
+// ne la remplace pas. Constat sur le code de la prod (aucune ligne changée là) : les gardes existent déjà ; ce banc les tient.
+describe("④ Worker (laufHintergrund.js) : la réponse tardive de la semaine précédente ne remplace pas la semaine choisie", () => {
+  it("réponses dans le désordre : chaque semaine reçoit la sienne ; l'ancienne demande finit « veraltet »", async () => {
+    vi.useRealTimers();
+    const { _laufWorkerFabrik, laufImHintergrund } = await import("../../anschluss/laufHintergrund.js");
+    const { lauf, _laufLeeren } = await import("../../anschluss/echt.js");
+    const { rechnenSchrittweise, neueAnfrage, _rechnenPauseSetzen } = await import("../../anschluss/rechnen.js");
+    const { gesamtPruefen } = await import("../../szenario/gesamt.js");
+    const karte = { "concept:v2_echte_daten_1217": "an", "perf:lauf_worker_1218": "an" };
+    schalterLeserSetzen(() => karte);
+    // un faux Worker qui répond à la PREMIÈRE demande en dernier (semaine précédente = réponse tardive)
+    let n = 0;
+    const verzoegert = () => ({ onmessage: null, onerror: null, postMessage(m) { const d = structuredClone(m); const warten = ++n === 1 ? 60 : 5;
+      setTimeout(() => { const g = gesamtPruefen(d.welt); this.onmessage({ data: structuredClone({ nr: d.nr, g }) }); }, warten); } });
+    try {
+      _laufWorkerFabrik(verzoegert);
+      const A = echtStand();                                                                                  // KW 51 (la semaine d'avant)
+      const wB = { ...echtStand().weeks[0], tag: "KW52-2026", monday: "2026-12-21T11:00:00.000Z" };
+      const B = { ...echtStand(), weeks: [wB], week: wB };                                                    // KW 52 (la semaine choisie)
+      _laufLeeren();
+      const pA = laufImHintergrund(A, { heute: "2026-12-15" }), pB = laufImHintergrund(B, { heute: "2026-12-22" });
+      const reihenfolge = [];
+      const [lA, lB] = await Promise.all([pA.then((x) => { reihenfolge.push("A"); return x; }), pB.then((x) => { reihenfolge.push("B"); return x; })]);
+      expect(reihenfolge).toEqual(["B", "A"]);                                                                 // A est bien la réponse tardive
+      _laufLeeren(); _laufWorkerFabrik(null);
+      expect(JSON.stringify(lB.a.basis)).toBe(JSON.stringify(lauf(B, { heute: "2026-12-22" }).a.basis));      // B garde SA semaine
+      expect(JSON.stringify(lA.a.basis)).toBe(JSON.stringify(lauf(A, { heute: "2026-12-15" }).a.basis));
+      expect(JSON.stringify(lA.a.basis)).not.toBe(JSON.stringify(lB.a.basis));
+      // l'appelant : la demande de la semaine précédente, dépassée par celle de la semaine choisie, finit « veraltet » (non montrée)
+      _laufLeeren(); n = 0; _laufWorkerFabrik(verzoegert); _rechnenPauseSetzen(() => Promise.resolve());
+      const altA = neueAnfrage(); const rA = rechnenSchrittweise(A, { heute: "2026-12-15", anfrage: altA });
+      const neuB = neueAnfrage(); const rB = rechnenSchrittweise(B, { heute: "2026-12-22", anfrage: neuB });
+      const [eA, eB] = await Promise.all([rA, rB]);
+      expect(eA.status).toBe("veraltet");
+      expect(eA.hinweis).toContain("eine neuere Anfrage gilt");
+      expect(eB.status).not.toBe("veraltet");
+    } finally {
+      _rechnenPauseSetzen(null); _laufLeeren(); _laufWorkerFabrik(() => new Worker(new URL("../../anschluss/laufWorker.js", import.meta.url), { type: "module" })); schalterLeserSetzen(null);
+    }
+  }, 60000);
+});

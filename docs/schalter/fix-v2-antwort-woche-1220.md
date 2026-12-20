@@ -13,6 +13,8 @@
 
 **Ce que la clé ne fait PAS** : aucune lecture réseau, aucune écriture ; aucun montant ; aucun nom ; S−1 / S+1, les autres sources et les verdicts ne changent pas ; aucun fichier épinglé ; styles.js intact.
 
+**Le lecteur asynchrone (Worker)** : `anschluss/laufHintergrund.js` (réponse par `nr`) et son appelant `rechnen.js#rechnenSchrittweise` (`neueAnfrage`) gardent déjà la semaine choisie : constat sur le code de la prod, AUCUNE ligne changée là. Le banc ④ le tient : un faux Worker répond à la demande de la semaine précédente APRÈS celle de la semaine choisie → chaque semaine garde son résultat, l'ancienne demande finit « veraltet » (non montrée). Ce banc passe aussi sur af681c95c5.
+
 **Écart** : le relais du Wochenplan ne porte pas d'identifiant de demande ; `anfrageId` vaut « wochenplan » des deux côtés (une seule demande).
 
 **Empfehlung: an** — après relecture. Lecture seule.
@@ -25,6 +27,6 @@
 - `src/modules/v2/anschluss/quellenZeitVoll.js` : la clé, `antwortFuerWoche`, la ligne Wochenplan.
 - Banc : `src/modules/v2/zeit/__tests__/antwort-woche-1220.test.js` et sa capture `fixtures/antwort-woche-1220.vorher.json` (prod af681c95c5).
 
-**Bancs** : ① AUS octet (5 scènes × 2 profils ; « aus », « AN », « 1 » = AUS) et `antwortGilt` sous la forme d'hier ; ② AN : réponse de la semaine précédente → « nicht gelesen » avec la raison ; bonne semaine inchangée ; ③ bord dimanche–lundi (Berlin), TZ=UTC et TZ=Europe/Berlin.
+**Bancs** : ① AUS octet (5 scènes × 2 profils ; « aus », « AN », « 1 » = AUS) et `antwortGilt` sous la forme d'hier ; ② AN : réponse de la semaine précédente → « nicht gelesen » avec la raison ; bonne semaine inchangée ; ③ bord dimanche–lundi (Berlin), TZ=UTC et TZ=Europe/Berlin ; ④ Worker : réponses dans le désordre, la semaine choisie garde la sienne.
 
 **Standardwerte** : clé absente = AUS ; aucune ligne dans `app_config` tant que la clé n'est pas allumée.
