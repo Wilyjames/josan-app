@@ -4781,3 +4781,17 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 
 ### C3 23:31Z
 - Accueil c3/gf-cockpit-schnell-1220 @0316c85811 : calcul réel ÉGAL (empreintes), mais le gain est dans le bruit (accueil visible environ 1,5-1,7 s → 1,5 s). Pas de PRÊT : à reprendre par P-INNEN-RELEVE, avec deux pistes : mémo de firmenErgebnis par jeu d'entrées, et ne plus monter useGfZahlen sur /entscheidungen, où le cockpit n'est pas affiché.
+
+### C3 23:45Z — ronde, n°138 et n°139
+- Prod 46d67593ac. verif-pret mis à jour.
+- n°138 C et D : 3 fenêtres lancées sur 46d67593ac.
+  - K-OUBLIS-C1 : 7 clés du 11 au 14.11.
+  - K-OUBLIS-C2 : 7 clés du 19 au 23.11 ; zeit:ist_bestreiten touche App.jsx, voie sans App.jsx cherchée d'abord.
+  - K-OUBLIS-D : les 8 clés du 18 et 19.12 pas encore traitées.
+  Chaque clé reçoit un verdict : PRÊT HOTFIX (prod fusionnée en avant), REMPLACÉ PAR (avec preuve) ou BLOQUÉ (cause).
+- D déjà traités par C3 : concept:v2_unterkunft_storno_1220 PRÊT 372047d903 ; fix:v2_lage_schnell2_1220 PRÊT 5d6600b624 ; fix:gf_cockpit_schnell_1220 v1 0316c85811 REMPLACÉ PAR la v2 2b1fb39fc2, en mesure.
+- n°138 E et F : K-CLES-EF lancée, qui rend VERDICTS-CLES-EF-1221.tsv (ALLUMER, CONDITION ou RESTE ÉTEINTE, clé par clé). Les clés de la section G et les refus restent éteints.
+- n°138 PLANSPIEL : K-PLANSPIEL-CARTE lancée, qui rend PLANSPIEL-CARTE-CONCEPT-1221.md (partie du concept → écran du Planspiel → capture 390 → FAISABLE, CLÉ ÉTEINTE ou MANQUE ; un MANQUE devient un lot).
+- n°139 : 2 rouges de prod (selbst-lesen-ecran-1219, gesamt-1218) confiés à P-INNEN-WOCHE-BAU. ETAT : 80 au total, dont 77 NON PROUVÉ et 3 à traiter.
+- PRÊT de cette période : 11 (372047d903), 22 (12cbeed86b), 17 complété (aaeafd2c43), Lage lot 2 (5d6600b624), intérieurs profil réels (5577bcb3f2).
+- Fenêtres archivées : FIN-C et FIN-B.

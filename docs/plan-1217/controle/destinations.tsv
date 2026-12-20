@@ -334,3 +334,4 @@ c3/p-innen-meldungen-1220	b8204ba26b	POSÉ PROD 46d67593ac 20.12 23:20Z (h47, ou
 c3/v2-neubewerten-einheit-1220	042010a8bb	POSÉ PROD 46d67593ac 20.12 23:20Z (h47, oublié par COORD2 depuis 16:01Z)
 c3/v2-lage-schnell2-1220	5d6600b624	prod (hotfix lenteur Lage lot 2)	n°130
 c3/concept-praeferenzen-1220	12cbeed86b	prod (lot 22 ; migration COORD2 avant AN)	n°134
+c3/gf-cockpit-schnell-1220	0316c85811	REMPLACÉ PAR 2b1fb39fc2 (v2 de la même branche, en mesure ; la v1 donne un gain dans le bruit)	n°130
