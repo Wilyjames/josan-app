@@ -51,7 +51,7 @@ function Inhalt() {
             {ohneIdNullAn() ? null : <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{v.kurz}</span></p>}
             {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-dossier" aria-expanded={dossier} {...(W ? W.start : {})} onClick={W ? W.hin : () => setDossier(!dossier)}>{tt(dossier ? "Dossier schließen" : "Im Dossier ansehen")}</button></div> : null}
           </VerdiktBlock>
-        ) : <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p>}
+        ) : <p className="v2e-leise">{ohneIdNullAn() ? tt("Tippe ein Verdikt an: Grund und Quellen.") : tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p>}
       </div>
       {dossier && dossierAn ? <V2Dossier zu={W ? W.zu : () => setDossier(false)} {...(W ? { schicht: W.schicht } : {})} /> : null}
     </section>

@@ -14,6 +14,9 @@
 //  ③ contre-épreuves ROUGES : l'avant en AN fuit ; mutant kennungText = identité → fuite sur chaque vue couverte ; mutant AUS → ≠.
 //  Données de la copie (inventées, du dépôt). Aucun module de paie dans la fermeture des 2 fichiers (graphe statique : 0) ; mêmes
 //  bouchons neutres que les parties 1-2 par prudence (jamais appelés ici).
+//  ADAPTÉ AU TRAIN (K-BANCS-PROD-T5, choix A, 19.12.2026) : liste fermée = blocs du TRAIN (import { kennungText, kennungTitel } ;
+//  title={kennungTitel(…)}>{kennungText(…)}) ; mêmes assertions. D14 tranché par COORD3 pour le train : clé AN → l'infobulle PERD
+//  l'id : « title inchangé » (prod) devient « title retiré » (②) ; ④ infobulle vue par vue + contre-épreuve kennungTitel = identité.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from "vitest";
 import { createElement as h } from "react";
@@ -30,7 +33,7 @@ vi.mock("../../../zwillingRegler/leitstandPremium/modell.js", () => ({ leitstand
 const ECHT = "concept:v2_echte_daten_1217";
 const ECRANS = { "concept:v2_warum_1218": "an", "concept:v2_ecran_terrain_1217": "an", "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an" };
 const ANSICHT = path.resolve(__dirname, "..");
-const IMP = 'import { kennungText } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ';
+const IMP = 'import { kennungText, kennungTitel } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ';
 const DATEIEN = { Warum: "warum/Warum.jsx", V2TerrainLeitung: "terrain/V2TerrainLeitung.jsx" };
 const QUELLE = (n) => path.join(ANSICHT, DATEIEN[n]);
 const VORHER_DATEI = (n) => path.join(ANSICHT, DATEIEN[n].replace(/\.jsx$/, ".vorher-ohne-id-1219.jsx"));
@@ -38,11 +41,11 @@ const VORHER_DATEI = (n) => path.join(ANSICHT, DATEIEN[n].replace(/\.jsx$/, ".vo
 export const ALLE_BLOECKE = Object.freeze({
   Warum: [
     { nachher: IMP, vorher: "" },
-    { nachher: '<span className="v2e-id" title={v.id}>{kennungText(baum.kurz)}</span>', vorher: '<span className="v2e-id" title={v.id}>{baum.kurz}</span>' },
+    { nachher: '<span className="v2e-id" title={kennungTitel(v.id)}>{kennungText(baum.kurz)}</span>', vorher: '<span className="v2e-id" title={v.id}>{baum.kurz}</span>' },
   ],
   V2TerrainLeitung: [
     { nachher: IMP, vorher: "" },
-    { nachher: '<span className="v2e-id" title={k.id}>{kennungText(k.kurz)}</span>', vorher: '<span className="v2e-id" title={k.id}>{k.kurz}</span>' },
+    { nachher: '<span className="v2e-id" title={kennungTitel(k.id)}>{kennungText(k.kurz)}</span>', vorher: '<span className="v2e-id" title={k.id}>{k.kurz}</span>' },
   ],
 });
 export function ohneBloecke(quelle, bloecke) {
@@ -92,9 +95,14 @@ export function fuiten(text, verdikte) {
   }
   return f;
 }
-const ID_SPAN = /(<span class="v2e-id" title="[^"]*">)([^<]*)(<\/span>)/g;
-const ohneIdText = (html) => html.replace(ID_SPAN, "$1$3");
-const titel = (html) => [...html.matchAll(ID_SPAN)].map((m) => m[1]);
+// train (D14) : clé AN → le span perd son texte ET son title ; « $1$3$5 » = le span sans title ni texte.
+const ID_SPAN = /(<span class="v2e-id")((?: title="[^"]*")?)(>)([^<]*)(<\/span>)/g;
+const ohneIdText = (html) => html.replace(ID_SPAN, "$1$3$5");
+const titel = (html) => [...html.matchAll(ID_SPAN)].map((m) => m[2]);
+const TITEL = /\btitle="([^"]*)"/g;
+const ID_MUSTER = /\bv2[-·.:][0-9a-z]/i;
+/** Les title (balisage statique) qui portent un id, une Kennung ou « v2· » (verdicts de la copie, ou tout id « v2-… »). */
+export const titelFuiten = (html, verdikte) => [...html.matchAll(TITEL)].map((m) => m[1].replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&")).filter((t) => fuiten(t, verdikte).length || ID_MUSTER.test(t));
 const AUS_WERTE = [undefined, "aus", "AN", true, "", "ein"];
 
 describe("0 · le « avant » : l'arbre moins la liste fermée", () => {
@@ -102,7 +110,7 @@ describe("0 · le « avant » : l'arbre moins la liste fermée", () => {
     for (const n of Object.keys(DATEIEN)) {
       const q = fs.readFileSync(QUELLE(n), "utf8"); const alt = ohneBloecke(q, ALLE_BLOECKE[n]);
       for (const b of ALLE_BLOECKE[n]) expect(q.split(b.nachher).length - 1, n).toBe(1);
-      expect(alt, n).not.toMatch(/ohneIdNull|kennungText/);
+      expect(alt, n).not.toMatch(/ohneIdNull|kennungText|kennungTitel/);
       expect(q.split("ohneIdNull.js").length - 1, n).toBe(1);
     }
   });
@@ -136,13 +144,13 @@ describe("① AUS : à l'octet (avant calculé à l'exécution)", () => {
 
 describe("② AN : plus de Kennung dans Warum et Terrain", () => {
   for (const echt of [false, true]) {
-    it(`echte_daten ${echt ? "AN" : "AUS"} : 0 fuite sur chaque vue ; == avant moins le texte des .v2e-id ; title inchangé`, async () => {
+    it(`echte_daten ${echt ? "AN" : "AUS"} : 0 fuite sur chaque vue ; == avant moins le texte des .v2e-id ; title retiré (D14 train)`, async () => {
       const k = kartenSatz(echt, "an");
       const jetzt = await alles(k); const alt = await alles(k, { vorher: true });
       for (const v of VUES) expect.soft(fuiten(sichtbar(jetzt[v]), jetzt.verdikte), `fuite ${v}`).toEqual([]);
       for (const v of VUES) {
         expect(jetzt[v], v).toBe(ohneIdText(alt[v]));
-        expect(titel(jetzt[v]), v).toEqual(titel(alt[v]));   // D14 : le title au survol reste
+        expect(titel(jetzt[v]).filter(Boolean), v).toEqual([]);   // D14 (train, COORD3) : clé AN → plus de title sur les .v2e-id
       }
     });
   }
@@ -162,5 +170,24 @@ describe("③ contre-épreuves ROUGES", () => {
     const mut = await alles(k, { mutant: async () => ({ ...(await vi.importActual("../ohneIdNull.js")), kennungText: () => "" }) });
     const alt = await alles(k, { vorher: true });
     for (const v of GEDECKT) expect(mut[v], v).not.toBe(alt[v]);
+  });
+});
+
+describe("④ infobulle (D14 train) : clé AN, aucun title portant l'id", () => {
+  for (const echt of [false, true]) {
+    it(`echte_daten ${echt ? "AN" : "AUS"} : chaque vue 0 title d'id ; chaque vue couverte en montrait avant`, async () => {
+      const k = kartenSatz(echt, "an");
+      const jetzt = await alles(k); const alt = await alles(k, { vorher: true });
+      for (const v of VUES) expect.soft(titelFuiten(jetzt[v], jetzt.verdikte), `title ${v}`).toEqual([]);
+      if (!echt) for (const v of GEDECKT) expect(titelFuiten(alt[v], alt.verdikte).length, `couverture title ${v}`).toBeGreaterThan(0);
+    });
+  }
+  it("AUS : le title porte l'id comme avant (octet : ①)", async () => {
+    const jetzt = await alles(kartenSatz(false, undefined));
+    for (const v of GEDECKT) expect(titelFuiten(jetzt[v], jetzt.verdikte).length, v).toBeGreaterThan(0);
+  });
+  it("contre-épreuve : mutant AN kennungTitel = identité → un title d'id revient sur CHAQUE vue couverte", async () => {
+    const mut = await alles(kartenSatz(false, "an"), { mutant: async () => ({ ...(await vi.importActual("../ohneIdNull.js")), kennungTitel: (x) => x }) });
+    for (const v of GEDECKT) expect(titelFuiten(mut[v], mut.verdikte).length, v).toBeGreaterThan(0);
   });
 });

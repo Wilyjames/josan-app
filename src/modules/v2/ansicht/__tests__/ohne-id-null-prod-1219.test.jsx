@@ -12,6 +12,12 @@
 //  ④ rendu statique (react-dom/server → fichier → file://, http(s) aborté) à 390 et 1280 : texte visible contrôlé.
 //  ⑤ gardes : ohneIdNull.js pur ; épinglés et Teile.jsx hors de la liste des blocs.
 //  Données de la copie (inventées, du dépôt).
+//  ADAPTÉ AU TRAIN 5 (K-BANCS-PROD-T5, choix A, 19.12.2026) : le train porte le lot COMPLET (ohneIdNull.js : kennungText,
+//  kennungTitel, ortStattKennung + la partie « null »). La liste fermée vise les blocs « Kennung » du TRAIN ; la partie « null »
+//  (eigeneOhneProfil, dokumentUngelesen, postenOffenText) reste dans l'avant, des deux côtés : ce banc ne compare que la Kennung.
+//  V2LageVoll (train) : kennungText(kennungTextOhne(v.kurz)) avec kennungText/kennungAttr de lagekomplett (autre clé, AUS ici).
+//  ⑥ infobulle (D14 tranché par COORD3 pour le train) : clé AN → aucun title qui porte un id, une Kennung ou « v2· » ; SAUF
+//     V2MeinZwilling.jsx (ÉPINGLÉ, 0 ligne) : son title={a.verdiktId} reste, déclaré, et le banc le constate (== avant, > 0).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from "vitest";
 import { createElement as h } from "react";
@@ -44,25 +50,28 @@ const V = {
   lm: path.join(ANSICHT, "lage/modell.vorher-ohne-id-1219.js"),
   lv: path.join(ANSICHT, "lage/V2LageVoll.vorher-ohne-id-1219.jsx"),
 };
-const IMP = '   /* K-OHNE-ID-NULL-PROD (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */\n';
+const IMP_LV = 'import { kennungText as kennungTextOhne } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ';
 
 // LISTE FERMÉE des blocs du lot (« nachher » = avec le lot, « vorher » = sans).
 export const BLOECKE = Object.freeze({
   mz: [
-    { nachher: 'import { kennungText } from "../ohneIdNull.js";' + IMP, vorher: "" },
+    { nachher: 'import { ohneIdNullAn, eigeneOhneProfil, kennungText } from "../ohneIdNull.js";', vorher: 'import { ohneIdNullAn, eigeneOhneProfil } from "../ohneIdNull.js";' },
     { nachher: "verdiktId: v.id, kurz: kennungText(v.kurz), zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || \"\", team:", vorher: "verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || \"\", team:" },
     { nachher: "blick|${r.wer}`, verdiktId: v.id, kurz: kennungText(v.kurz),", vorher: "blick|${r.wer}`, verdiktId: v.id, kurz: v.kurz," },
   ],
   lm: [
-    { nachher: 'import { ortStattKennung } from "../ohneIdNull.js";' + IMP, vorher: "" },
+    { nachher: 'import { ortStattKennung, dokumentUngelesen, postenOffenText } from "../ohneIdNull.js";', vorher: 'import { dokumentUngelesen, postenOffenText } from "../ohneIdNull.js";' },
     { nachher: ': ortStattKennung(v, `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || ""}`.trim()))),', vorher: ': `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || ""}`.trim())),' },
   ],
   lv: [
-    { nachher: 'import { kennungText } from "../ohneIdNull.js";' + IMP, vorher: "" },
-    { nachher: '<span className="v2e-id">{kennungText(v.kurz)}</span>', vorher: '<span className="v2e-id">{v.kurz}</span>' },
-    { nachher: '<span className="v2e-id">{kennungText(e.kurz)}</span>', vorher: '<span className="v2e-id">{e.kurz}</span>' },
+    { nachher: IMP_LV, vorher: "" },
+    { nachher: '<span className="v2e-id" {...kennungAttr(v.id)}>{kennungText(kennungTextOhne(v.kurz))}</span>', vorher: '<span className="v2e-id" {...kennungAttr(v.id)}>{kennungText(v.kurz)}</span>' },
+    { nachher: '<span className="v2e-id" {...kennungAttr(e.id)}>{kennungText(kennungTextOhne(e.kurz))}</span>', vorher: '<span className="v2e-id" {...kennungAttr(e.id)}>{kennungText(e.kurz)}</span>' },
   ],
 });
+// Ce que l'avant ne doit plus contenir, fichier par fichier (train : la partie « null » de ohneIdNull.js reste importée ;
+// V2LageVoll garde kennungText de lagekomplett, l'autre clé).
+const KENNUNG_REST = { mz: /kennungText|kennungTitel|ortStattKennung/, lm: /kennungText|kennungTitel|ortStattKennung/, lv: /ohneIdNull|kennungTextOhne|kennungTitel|ortStattKennung/ };
 /** L'arbre moins la liste fermée : chaque bloc trouvé EXACTEMENT une fois, sinon NON PROUVÉ. */
 export function ohneBloecke(quelle, bloecke) {
   let out = quelle;
@@ -130,7 +139,7 @@ describe("0 · le « avant » : l'arbre moins la liste fermée", () => {
     for (const k of Object.keys(D)) {
       const q = fs.readFileSync(D[k], "utf8"); const alt = ohneBloecke(q, BLOECKE[k]);
       for (const b of BLOECKE[k]) expect(q.split(b.nachher).length - 1).toBe(1);
-      expect(alt).not.toMatch(/ohneIdNull|kennungText|ortStattKennung/);
+      expect(alt, k).not.toMatch(KENNUNG_REST[k]);
       expect(q.split("ohneIdNull.js").length - 1).toBe(1);
     }
   });
@@ -173,7 +182,9 @@ describe("② AN : aucune Kennung ni id technique dans le texte visible", () => 
     it(`echte_daten ${echt ? "AN" : "AUS"} : MZ ×4 et Lage propres ; balisage == avant moins le texte des .v2e-id`, async () => {
       const k = kartenSatz(echt, "an");
       const jetzt = await alles(k); const alt = await alles(k, { vorher: true });
-      for (const html of [...jetzt.mz, jetzt.lage]) expect(fuiten(sichtbar(html), jetzt.verdikte)).toEqual([]);
+      // vue par vue (soft : chaque vue rapporte son propre rouge ; train, K-BANCS-PROD-T5)
+      jetzt.mz.forEach((html, i) => expect.soft(fuiten(sichtbar(html), jetzt.verdikte), `fuite mz ${PROFILE[i].join("+")}`).toEqual([]));
+      expect.soft(fuiten(sichtbar(jetzt.lage), jetzt.verdikte), "fuite lage").toEqual([]);
       jetzt.mz.forEach((html, i) => expect(html).toBe(ohneIdSpans(alt.mz[i])));
       // Lage : == avant, moins le texte des .v2e-id, et (echte AUS) chaque objet de la Rechnung « Kennung · Baustelle · Tag » → « Baustelle X · Tag »
       let erwartet = ohneIdSpans(alt.lage); const ao = JSON.parse(alt.objekte), jo = JSON.parse(jetzt.objekte);
@@ -254,5 +265,37 @@ describe("⑤ gardes", () => {
     const touche = Object.values(D).map((p) => path.relative(WURZEL, p));
     expect(touche).toEqual(["src/modules/v2/ansicht/mz/modell.js", "src/modules/v2/ansicht/lage/modell.js", "src/modules/v2/ansicht/lage/V2LageVoll.jsx"]);
     for (const p of touche) expect(p).not.toMatch(/V2MeinZwilling|MeinZwilling\.jsx|Teile\.jsx|App\.jsx|styles\.js/);
+  });
+});
+
+// ⑥ INFOBULLE (D14, train 5, tranché par COORD3) : clé AN → aucun title qui porte un id, une Kennung ou « v2· » ; SAUF le fichier
+// ÉPINGLÉ V2MeinZwilling.jsx (0 ligne permise) : ses spans .v2e-id gardent title={a.verdiktId} / title={b.verdiktId}. Déclaré.
+const TITEL = /\btitle="([^"]*)"/g;
+/** Les title (balisage statique) qui portent un id, une Kennung ou « v2· ». `ohnePin` : sans ceux des spans .v2e-id de l'épinglé. */
+export function titelFuiten(html, verdikte, { ohnePin = false } = {}) {
+  const quelle = ohnePin ? html.replace(/<span class="v2e-id" title="[^"]*">/g, '<span class="v2e-id">') : html;
+  return [...quelle.matchAll(TITEL)].map((m) => m[1].replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&")).filter((t) => fuiten(t, verdikte).length);
+}
+
+describe("⑥ infobulle : clé AN, aucun title portant l'id (sauf V2MeinZwilling.jsx, épinglé, déclaré)", () => {
+  for (const echt of [false, true]) {
+    it(`echte_daten ${echt ? "AN" : "AUS"} : Lage 0 title d'id ; MZ hors épinglé 0 ; MZ épinglé == avant`, async () => {
+      const k = kartenSatz(echt, "an");
+      const jetzt = await alles(k); const alt = await alles(k, { vorher: true });
+      expect(titelFuiten(jetzt.lage, jetzt.verdikte)).toEqual([]);
+      jetzt.mz.forEach((html, i) => {
+        expect(titelFuiten(html, jetzt.verdikte, { ohnePin: true }), `mz ${i}`).toEqual([]);
+        expect(titelFuiten(html, jetzt.verdikte), `mz ${i} (épinglé)`).toEqual(titelFuiten(alt.mz[i], alt.verdikte));
+      });
+      if (!echt) expect(jetzt.mz.flatMap((html) => titelFuiten(html, jetzt.verdikte)).length, "épinglé : la déclaration porte sur des title réels").toBeGreaterThan(0);
+    });
+  }
+  it("épinglé : V2MeinZwilling.jsx ne parle pas du lot (0 ligne) et garde ses 2 title={…verdiktId}", () => {
+    const q = fs.readFileSync(path.join(ANSICHT, "mz/V2MeinZwilling.jsx"), "utf8");
+    expect(q).not.toMatch(/ohneIdNull|kennungText|kennungTitel|K-OHNE-ID-NULL/);
+    expect(q.match(/title=\{[ab]\.verdiktId\}/g)).toHaveLength(2);
+  });
+  it("contre-épreuve : kennungTitel = identité n'a pas de prise ici (Lage et MZ n'en appellent pas) — l'infobulle est prouvée dans prod2", () => {
+    for (const k of Object.keys(D)) expect(fs.readFileSync(D[k], "utf8"), k).not.toMatch(/kennungTitel/);
   });
 });
