@@ -3,7 +3,7 @@
 **Clé** : `read_from["concept:v2_profile15_ecran_1220"] = "an"` — AUS par défaut (absente). **Empfehlung: an**.
 Lue seulement côté écran par `src/modules/v2/ansicht/zwilling/schalter.js` (`v2Profile15EcranAn`). Aucune migration, aucune écriture.
 
-**Profil** : celui du Digitaler Zwilling (Tagesberichte Team › Cockpit) ; l'écran se limite aux quinze profils du bureau (Administrator compris). Un Mitarbeiter-Konto n'atteint pas cet écran ; s'il l'atteignait quand même : « Keine Berechtigung ». Aucun Planspiel.
+**Profil** : wie der Digitale Zwilling (Tagesberichte Team › Cockpit); die Ansicht zeigt nur die fünfzehn Büroprofile (Administrator eingeschlossen). Ein Mitarbeiter-Konto erreicht diese Ansicht nicht; falls doch: « Keine Berechtigung ». Kein Planspiel.
 
 **Pourquoi** : le moteur §11 (`v2/arbeit/profile15.js`, `szenario/arbeit11.js`) n'avait aucun écran : sous `concept:v2_echte_daten_1217` AN le mode « Organisation » est même masqué (seuls Unternehmen et Karte restent). Le Chef demande le concept complet en production (ordres n°70 et n°72).
 

@@ -24,6 +24,7 @@
 //  Aucun navigateur : une requête HTTP suffit. Le journal n'est jamais lu (taille seulement).
 import { describe, it, expect, afterAll } from "vitest";
 import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";   // K-ROUGES-T6 : vite lit « import * as fs » (exports ESM du builtin)
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -218,7 +219,29 @@ describe("n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (co
       const dir2 = buehneR8();
       const basis2 = await starten(dir2, { mitBouchon: false, plugins: [m.paieBouchonVite({ wurzel: dir2 })] });
       const vor2 = groesse(j);
-      for (const n of NAMEN) { const t = await (await fetch(`${basis2}/${n}`)).text(); expect(t.includes(ECHT), n).toBe(false); }
+      // 20.12 (K-ROUGES-T6, décision C3 08:07Z) : deux lots du train 6 se croisent. 346e94743a (K-REVUE-3 R10) rend un createReadStream
+      // refusé en flux DÉTRUIT qui émet « error » ; le statique de vite (send : createReadStream().pipe(res)) n'écoute pas cette erreur
+      // → exception non rattrapée et réponse jamais close (le mutant ajouté par K-REVUE-4 R8, 4b63cc0a18/e2910b123e, attendait sans fin).
+      // La wache n'est PAS touchée. Le banc écoute l'erreur du flux (sans rien lever à la place de la wache : l'original est appelé
+      // d'abord), borne chaque requête (WARTEN_MS, AbortController) et exige la preuve EXACTE du refus : une seule erreur, code PAIE,
+      // sur le fichier victime ; aucune sur l'autre nom ; plus la ligne de refus au journal (ci-dessous).
+      const WARTEN_MS = 5000;   // délai nommé : la requête refusée ne reçoit jamais de réponse complète
+      const flussFehler = [];
+      const roh = fs.createReadStream;
+      fs.createReadStream = function (p, ...r) { const s = roh.call(this, p, ...r); s.on("error", (e) => flussFehler.push({ code: e && e.code, datei: path.basename(String(p)), dir: path.dirname(String(p)) })); return s; };
+      syncBuiltinESMExports();   // vite lit createReadStream par l'espace de noms ESM de node:fs (comme la wache, l. 632)
+      const abgebrochen = [];
+      try {
+        for (const n of NAMEN) {
+          const ac = new AbortController(); const uhr = setTimeout(() => ac.abort(), WARTEN_MS);
+          let t = "";
+          try { t = await (await fetch(`${basis2}/${n}`, { signal: ac.signal })).text(); } catch (e) { if (e && e.name === "AbortError") abgebrochen.push(n); else throw e; } finally { clearTimeout(uhr); }
+          expect(t.includes(ECHT), n).toBe(false);
+        }
+      } finally { fs.createReadStream = roh; syncBuiltinESMExports(); }
+      expect(flussFehler.map(({ code, datei }) => ({ code, datei })), name).toEqual([{ code: "PAIE", datei: opfer }]);   // le refus, et lui seul
+      expect([dir2, fs.realpathSync(dir2)]).toContain(flussFehler[0].dir);
+      expect(abgebrochen, name).toEqual([opfer]);   // seule la requête refusée reste sans réponse
       expect(groesse(j), name).toBeGreaterThan(vor2);
       expect(() => expect(groesse(j)).toBe(vor2)).toThrow();
       const fd = fs.openSync(j, "r"); const buf = Buffer.alloc(groesse(j) - vor2); fs.readSync(fd, buf, 0, buf.length, vor2); fs.closeSync(fd);
