@@ -625,3 +625,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T20:52Z	reprise/c2-hotfix-h41-1220	ca80798274	COORD2	C3	CONTROLE-OK	-	fix:dates_berlin_cache_1220,fix:wochenplan_v2_unten_1220	base 7eadf2f34a (8 commits)
 2026-12-20T21:04Z	c3/tafel-ref-gen-1220	7cb879ece4	K-CLES-ETEINTES	C3	CONTROLE-OK	-	-	base 7eadf2f34a (2 commits)
 2026-12-20T21:15Z	reprise/c2-hotfix-h42-1220	8e88ae71b3	COORD2	C3	CONTROLE-OK	-	-	base ca80798274 (3 commits)
+2026-12-20T21:43Z	c3/concept-vier-daten-1220	dcf8a42943	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	concept:v2_vier_daten_basis_1220	base ca80798274 (1 commits)
