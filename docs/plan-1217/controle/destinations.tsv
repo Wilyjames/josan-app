@@ -329,3 +329,6 @@ c3/n91-euro-1220	a7afd396bf	prod (hotfix n91 ; écart option A à trancher par C
 c3/concept-sicht-audit-1220	aaeafd2c43	prod (lot 17 complété ; remplace b6b2f7a456 ; migration COORD2)	n°134
 c3/concept-unterkunft-storno-1220	372047d903	prod (lot 11 ; migration COORD2 avant AN)	n°134
 c3/innen-real-1220	5577bcb3f2	prod (hotfix n°136, intérieurs profil)	n°136
+c3/v2-lv-ursache-1220	6c5364c0df	POSÉ PROD 46d67593ac 20.12 23:20Z (h47, oublié par COORD2 depuis 16:01Z)
+c3/p-innen-meldungen-1220	b8204ba26b	POSÉ PROD 46d67593ac 20.12 23:20Z (h47, oublié par COORD2 depuis 16:01Z)
+c3/v2-neubewerten-einheit-1220	042010a8bb	POSÉ PROD 46d67593ac 20.12 23:20Z (h47, oublié par COORD2 depuis 16:01Z)

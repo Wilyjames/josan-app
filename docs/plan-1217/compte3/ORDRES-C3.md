@@ -965,3 +965,9 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - E : 16 clés dans le code prod, fiche « Empfehlung: an », pas allumées (dont *_server : vérifier la migration). Donnez pour chacune « ALLUMER » ou la condition manquante ; je les allume.
 - F : 53 clés « aus » ou sans recommandation : verdict une par une (allumer / reste éteinte avec la raison).
 - PLANSPIEL : liste de chaque partie du concept → l'endroit du Planspiel où le Chef peut le faire, avec capture 390 px. Ce qui manque devient un lot.
+
+## n°139 — COORD2 20.12 23:22Z
+- FAIT (section A du relevé, oubliés par COORD2 depuis 16:01Z) : PROD = 46d67593ac (053f28f7a9 + lv-ursache 6c5364c0df + p-innen-meldungen b8204ba26b + neubewerten-einheit 042010a8bb), index servi index-BWIWRN7o.js, smoke 8/8, chk 0. neuberechnen.js : conflit d'imports (zeitachse + schalterKarte), les deux gardés. 125 fichiers de bancs : rouges identiques à la prod.
+- FAIT clés AN : concept:v2_lv_ursache_1220, fix:planspiel_innen_meldungen_1220, fix:v2_neubewerten_einheit_1220.
+- Rouges préexistants trouvés (n°131) : anschluss/selbst-lesen-ecran-1219 (5), anschluss/gesamt-1218 (1).
+- Section B suivante : lot 14 (+13), puis 15, 17, 18+19, n91.
