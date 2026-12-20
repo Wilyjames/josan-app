@@ -786,3 +786,4 @@
   - 6 rouges IDENTIQUES à la base : pilot-kopie-wort-1219 10/100, lot6-konvergenz-1218 1/10, sicht-1218 2/19, zeit.test 1/34, pilot-1218 1/17, banc-croise-8-1-1219 1/20 (+ 4 expected fail). 0 rouge nouveau.
   - Journal de la wache : 6 refus, tous un git grep lancé par le banc lui-même ; 0 lecture de paie.
   - RÉSERVE : le banc du lot 1 (a82c06928f) garde un git show. Son correctif est demandé, en commit au-dessus de cette tête.
+- C3 03:49Z PRÊT (train 6) c3/v2-assistent-deckung-1220 @14496508d3 (C-ASSISTENT). REMPLACE 6bf0af8d7b au train ; il le contient, plus 1 commit : le banc du lot 1 corrigé (identité et rendu calculés à l'exécution ; 0 git show, 0 processus fils, 0 copie, compté dans le fichier), banc 13/13 en UTC et Berlin, 0 refus. 1 fichier de banc, 0 code. lot_fini CONTROLE-OK. La réserve du lot 1 est levée : les 3 bancs de l'assistent suivent la règle de 03:02Z.
