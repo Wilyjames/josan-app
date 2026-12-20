@@ -12,6 +12,7 @@ import { stufeFuer } from "./stufe.js";
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel } from "./gesten.js"; import { alsZwilling } from "./pontHoerer.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
+import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
 import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
@@ -32,6 +33,8 @@ export const AUFTRAG_PORTEN = Object.freeze({
   rueckgaengig: (a) => rpc("zwilling_auftrag_rueckgaengig", a),
   rueckReservieren: (a) => rpc("zwilling_auftrag_rueckgaengig_reservieren", a),   // RACCORD C1 §2 : appelées seulement clé AN
   rueckAbschliessen: (a) => rpc("zwilling_auftrag_rueckgaengig_abschliessen", a),
+  jaVersion: (a) => rpc("zwilling_auftrag_ja_version", a),   // fix:v2_ja_veraltet_1220 : appelées seulement clé AN (migration écrite)
+  jaEntwerten: (a) => rpc("zwilling_auftrag_ja_entwerten", a),
 });
 const EFFEKT = Object.freeze({ 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" });
 const flach = (o) => (o && typeof o === "object" && !Array.isArray(o)
@@ -60,6 +63,7 @@ export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausge
   const auftrag = await porten.anlegen({ p_geste: g.id, p_ablauf: a, p_schritt: s, p_entwurf: entwurf, p_stufe: stufe,
     p_schluessel: String(schluessel).trim(), p_einspruch_stunden: g.einspruchStunden });
   if (!auftrag || auftrag.fehler) return mitStufe5({ lief: false, grund: "server", code: auftrag ? auftrag.code : "", stufe }, s5, vorher, null);
+  if (jaVeraltetAn() && auftrag.neu === false && auftrag.status === "wartet_ja" && !entwurfGleich(auftrag.entwurf, entwurf)) return jaFaellt(auftrag, entwurf, porten, { stufe, deckel, grund: r.grund });   // fix:v2_ja_veraltet_1220 (AUS : rien)
   return mitStufe5({ lief: true, stufe, effekt: EFFEKT[stufe], auftrag, deckel, grund: r.grund }, s5, vorher, s5 && s5.verfuegbar ? await stufe5Messen(porten, g.id) : null);
 }
 /** concept:v2_stufe5_messung_1220 : sans contrôle de niveau 5 (clé AUS, niveau < 5) → l'objet tel quel. Sinon le contrôle, la version
@@ -93,9 +97,30 @@ function endeMelden(auftrag, porten) {
 /** « Ja » sur un ordre de niveau 3 : le serveur le rend « faellig », puis le geste s'exécute. */
 export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  if (jaVeraltetAn()) return jaMitVersion(auftrag, ctx, porten);   // fix:v2_ja_veraltet_1220 (AUS : le Ja d'hier)
   const r = await porten.ja({ p_id: auftrag && auftrag.id });
   if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
   return auftragAusfuehren(r, ctx, porten);
+}
+/** fix:v2_ja_veraltet_1220 (clé AN) : le Ja porte la version vue (auftrag.entwurf) ; le serveur le refuse (PT409) si le brouillon a
+ *  changé ou si le Ja a été déclaré caduc. RPC absente (migration non posée) : le Ja d'hier. */
+async function jaMitVersion(auftrag, ctx, porten) {
+  const id = auftrag && auftrag.id;
+  let r = typeof porten.jaVersion === "function" ? await porten.jaVersion({ p_id: id, p_entwurf: (auftrag && auftrag.entwurf) || {} }) : { fehler: true, code: OHNE_MIGRATION[0] };
+  if (r && r.fehler && OHNE_MIGRATION.includes(r.code)) r = await porten.ja({ p_id: id });
+  else if (r && r.fehler && r.code === "PT409") return { lief: false, grund: "veraltet", text: JA_VERALTET_TEXT, code: r.code };
+  if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
+  return auftragAusfuehren(r, ctx, porten);
+}
+/** fix:v2_ja_veraltet_1220 (clé AN) : le même ordre redemandé avec un AUTRE brouillon → le Ja en attente tombe (au serveur si la
+ *  migration est posée) ; l'appelant reçoit l'ordre et `veraltet` (rien n'est exécuté, aucun second ordre). */
+async function jaFaellt(auftrag, entwurf, porten, { stufe, deckel, grund }) {
+  let gespeichert = false;
+  if (typeof porten.jaEntwerten === "function") {
+    const e = await porten.jaEntwerten({ p_id: auftrag.id, p_entwurf: entwurf });
+    gespeichert = Boolean(e && !e.fehler);
+  }
+  return { lief: true, stufe, effekt: EFFEKT[stufe], auftrag, deckel, grund, veraltet: { text: JA_VERALTET_TEXT, gespeichert } };
 }
 /** « Nein » / Einspruch / verwerfen (selon l'état, jugé au serveur). Aucune écriture métier. */
 export async function neinSagen(auftrag, grund = "", porten = AUFTRAG_PORTEN) {
