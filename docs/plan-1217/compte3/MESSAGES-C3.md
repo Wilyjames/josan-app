@@ -4679,3 +4679,11 @@ Sur les 26 lots de CONCEPT-LOTS-1220 (ordre n°105), 13 ont une branche PRÊT (1
 - en attente d'une réponse du Chef (questions déjà posées) : 11 (12.1 frais d'annulation), 22 (7.3 préférences), 18 et 19 (10.2/16.5 « nicht verfügbar »).
 - BESOIN COORD2 : 26 (migration du passage par rôle).
 Hors lots : les 27 sections « éteintes » se rallument par clé (R3 jugé, 12 ALLUMABLE), plus la recette L0.
+
+### C3 21:21Z — MESURE n°128 : PAS D'ÉTEINDRE
+K-CONCEPT-LOTS, prod RÉELLE ca80798274 (vraie carte : 3 clés fix AN, v2_perf AN, terrain et wochenplan AN dans « Analyse der Woche », messen_echt, lage_komplett et team_ecran aus ; echte_daten AN ; 150 personnes, 40 Baustellen ; Chromium 390, build de production, 3 sessions) :
+- Wochenplan visible : 663 / 715 / 691 ms (plus longue tâche 0,44 à 0,53 s), au lieu de 2,7 à 4,2 s sans les fix. Sous 1 s.
+- Leitstand jusqu'au calme : 0,09 à 0,11 s (au lieu de 0,47 à 1,0 s).
+- Ouverture de « Analyse der Woche », de ses 3 blocs, de Lage et de Dossier : mesure en cours (environ 12 min).
+- La bissection du train 7 n'est plus utile : les couches V2 ne sont plus montées à l'ouverture.
+fg_echt, ein_ausfuehrer et ergebnis_1218 : la lenteur est réglée côté Wochenplan ; allumage à juger par COORD2 après la mesure des blocs.
