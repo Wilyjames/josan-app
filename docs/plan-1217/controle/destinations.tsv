@@ -311,3 +311,5 @@ c3/concept-vertrag-prioritaet-1220	6428c74578	PRÊT (concept lot 21, donnée à 
 c3/concept-dossier-statistik-1220	e549d76a70	PRÊT (concept lot 12, migration à poser)	n°105
 c3/v2-lage-schnell-1220	1aa8c65e3f	PRÊT HOTFIX (Lage −45 %)	n°130
 c3/concept-dossier-mehrere-1220	267121c8ca	PRÊT (concept lot 14, contient le lot 13, migration à poser)	n°105
+c3/pilot-kopie-ref-gen-1220	f3cbd4e94d	PRÊT (remplace b12b0fa8c8, base d8742681d1)	n°131
+c3/rouges-zero-p-1220	e517f4c0d9	RIEN À POSER tel quel (pilot-kopie en doublon de f3cbd4e94d ; rang-aus 957307cf78 repris seul sur d8742681d1)	Chef 21:01Z
