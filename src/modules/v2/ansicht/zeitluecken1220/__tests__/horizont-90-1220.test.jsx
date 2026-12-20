@@ -212,7 +212,7 @@ describe("⑥ graphe d'import sans paie (noms seulement, la paie n'est jamais ou
     expect(gesehen.size).toBeGreaterThan(20);
     expect(paie).toEqual([]);
     const D = "src/modules/v2/ansicht/zeitluecken1220/";
-    expect([...gesehen].map(rel).filter((x) => x.startsWith(D) && !x.includes("__tests__")).sort()).toEqual(["WissenAm.jsx", "WissenAmHost.jsx", "wissenAm.js", "dazu.js", "folgewoche.js", "Folgewoche.jsx", "gesamtFrisch.js", "GesamtFrisch.jsx", "naechste24.js", "Naechste24.jsx", "planStaende.js", "PlanStaende.jsx", "horizont90.js", "Horizont90.jsx", "variante.js", "Variante.jsx"].map((f) => D + f).sort());   // + variante.js, Variante.jsx : lot 5 n°105 (concept:v2_variante_neu_1220)
+    expect([...gesehen].map(rel).filter((x) => x.startsWith(D) && !x.includes("__tests__")).sort()).toEqual(["WissenAm.jsx", "WissenAmHost.jsx", "wissenAm.js", "dazu.js", "folgewoche.js", "Folgewoche.jsx", "gesamtFrisch.js", "GesamtFrisch.jsx", "naechste24.js", "Naechste24.jsx", "planStaende.js", "PlanStaende.jsx", "horizont90.js", "Horizont90.jsx", "variante.js", "Variante.jsx", "vierDaten.js", "VierDaten.jsx"].map((f) => D + f).sort());   // + variante.js, Variante.jsx : lot 5 n°105 (concept:v2_variante_neu_1220)   // + vierDaten.js, VierDaten.jsx : lot 16 n°105 (concept:v2_vier_daten_basis_1220)
     expect([...gesehen].map(rel)).toEqual(expect.arrayContaining(["src/modules/v2/zeit/horizont90.js", "src/modules/v2/personal/lesen/wocheLesen.js", "src/modules/v2/ziel/lesen/wocheEntpacken.js"]));
     expect([...gesehen].map(rel).filter((x) => /(^|\/)supabase\.js$|backendFlag\.js$|src\/modules\/v2\/vergleich\//.test(x))).toEqual([]);
   });
