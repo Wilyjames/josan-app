@@ -58,7 +58,8 @@ export const FAELLE = [
     echt: [{ stand: weltA, schirme: ["lageVoll", "krise"], muss: [
       // 27865921481 (V2 R2 R-6, FAUX-VERTS F2, planZugeteilt) : Bedarfsdeckung « Basis Plan » = heures des Schichten dont le PLAN tient tous
       // les postes. L'ancien 80,2 % (verdicts) était le faux vert ; valeur réelle mesurée, lue dans la ligne Kennzahlen (source : Wochenplan).
-      /Kennzahlen Stand 10:00 · Wochenplan Bedarfsdeckung 40,7 % Basis Plan Einsatzbereitschaft/,
+      // 772441fbd5 (concept:v2_basis_auftrag_1220, concept 19.1c, A1) : la scène met toutes les clés AN ; la base dit « Plan (abgeleitet) ».
+      /Kennzahlen Stand 10:00 · Wochenplan Bedarfsdeckung 40,7 % Basis: Plan \(abgeleitet\) · Auftrag nicht gelesen Einsatzbereitschaft/,
       /Einsatzbereitschaft 0 %/,
       /Dienst-Std\. im Plan \(alle Posten\) 81 Std\. Std\. möglich, wenn bestätigt 65 Std\. Teams vollständig 4 von 5/,
     ], fest: [/Stunden werden einmal gezählt \(Vereinigung der Zeitfenster\)/] }],
