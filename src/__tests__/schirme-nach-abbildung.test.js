@@ -45,7 +45,11 @@ const SCHIRME = REG.schirme || [];
 /** Le texte d'un fichier du dépôt, ou "" quand il n'existe pas — le test qui
  *  suit nomme alors le fichier manquant, plutôt que de lever une exception
  *  dont personne ne lit la pile. */
+// n°66 (C3 NP-1220) : un fichier dont le NOM est de la paie n'est jamais ouvert (exclu par le nom AVANT la lecture, compté).
+const PAIE_NOM = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$|maLohnSicht|lohnPruefung/i;
+const paie = (rel) => PAIE_NOM.test(String(rel || ""));
 const quelle = (rel) => {
+  if (paie(rel)) throw new Error("n°66 : fichier de paie, jamais lu — l'exclure par le nom avant l'appel");
   const p = join(RACINE, ...String(rel || "").split("/"));
   return existsSync(p) ? readFileSync(p, "utf8") : "";
 };
@@ -151,13 +155,14 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · la forme", () => {
 
 describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", () => {
   it("le fichier de chaque écran est dans le dépôt", () => {
-    const fehlt = SCHIRME.filter((s) => !quelle(s.datei)).map((s) => `${s.id} → ${s.datei}`);
+    expect(SCHIRME.filter((s) => paie(s.datei)).length, "écrans de paie exclus par le nom (limite déclarée, n°66)").toBe(1);
+    const fehlt = SCHIRME.filter((s) => !paie(s.datei) && !quelle(s.datei)).map((s) => `${s.id} → ${s.datei}`);
     expect(fehlt, "un registre qui cite un fichier absent ne mesure rien").toEqual([]);
   });
 
   it("chaque ancre littérale est POSÉE dans le fichier de son écran", () => {
     const fehlt = [];
-    for (const s of SCHIRME) {
+    for (const s of SCHIRME.filter((x) => !paie(x.datei))) {
       const src = quelle(s.datei);
       for (const a of s.anker || []) if (!literalDa(src, a)) fehlt.push(`${s.id} · ${a}`);
     }
@@ -168,9 +173,9 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
   it("chaque gabarit d'ancre est CONSTRUIT dans le fichier de son écran", () => {
     const fehlt = [];
     for (const s of SCHIRME) {
-      const src = quelle(s.datei);
+      const src = paie(s.datei) ? null : quelle(s.datei);
       for (const g of s.ankerGabarit || []) {
-        if (!gabaritDa(src, g.praefix)) fehlt.push(`${s.id} · ${g.praefix}…`);
+        if (src !== null && !gabaritDa(src, g.praefix)) fehlt.push(`${s.id} · ${g.praefix}…`);
         if (!g.beispiel || !String(g.beispiel).startsWith(g.praefix))
           fehlt.push(`${s.id} · ${g.praefix} sans exemple qui lui ressemble`);
         if (!g.was) fehlt.push(`${s.id} · ${g.praefix} sans un mot sur ce qu'il compte`);
@@ -181,6 +186,7 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
 
   it("chaque porte nomme son chemin, sa vue, son hôte — et ses ancres y sont", () => {
     const fehlt = [];
+    let wirtePaie = 0;
     for (const s of SCHIRME) {
       expect(Array.isArray(s.tueren) && s.tueren.length,
         `${s.id} sans porte : personne ne sait par où on l'ouvre`).toBeTruthy();
@@ -203,6 +209,7 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
         // ============================================================
         if (!Array.isArray(t.anker) || !t.anker.length)
           fehlt.push(`${s.id} · ${t.weg} · porte sans ancre : aucune recette ne peut l'ouvrir`);
+        if (paie(t.wirt)) { wirtePaie++; continue; }
         const src = quelle(t.wirt);
         if (!src) { fehlt.push(`${s.id} · hôte absent : ${t.wirt}`); continue; }
         for (const a of t.anker || []) if (!literalDa(src, a) && !parKonstante(src, t.wirt, a))
@@ -210,6 +217,7 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
       }
     }
     expect(fehlt).toEqual([]);
+    expect(wirtePaie, "portes dont l’hôte est de paie, exclues par le nom (limite déclarée, n°66)").toBe(1);
   });
 
   it("l'hôte de chaque porte MONTE vraiment l'écran", () => {
@@ -249,6 +257,7 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
         //  l'hôte. Une porte déclarée et non câblée rougit toujours.
         // ============================================================
         if (t.wirt === s.datei) continue;
+        if (paie(t.wirt) || paie(s.datei)) continue;   // n°66 : compté par les deux cas plus haut
         const src = quelle(t.wirt);
         const stuecke = [...quelle(s.datei).matchAll(/export\s+(?:default\s+)?function\s+([A-Z][\w$]*)/g)].map((m) => m[1]);
         const montiert = [bauteil, ...stuecke].some((n) => src.includes(`<${n}`));
