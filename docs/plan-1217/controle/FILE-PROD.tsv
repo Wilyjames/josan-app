@@ -442,3 +442,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T03:19Z	c3/v2-profile15-ecran-1220	5be9eb1493	C-ORGA	C3	CONTROLE-OK	-	concept:v2_profile15_ecran_1220	base 437ee538df (1 commits)
 2026-12-20T03:19Z	c3/planspiel-signale-familie-1220	2f31d3d8e8	P-PS-TEXTE	C3	CONTROLE-OK	-	fix:planspiel_ablauf_ohne_pfad_1220,fix:planspiel_signale_familie_1220	base 9cd6658adf (2 commits)
 2026-12-20T03:19Z	c3/v2-kataloge-vergleich-1220	77ea9e28db	C-SELBST	C3	CONTROLE-OK	-	concept:v2_kataloge_vergleich_1220	base 437ee538df (1 commits)
+2026-12-20T03:24Z	c3/v2-gewinn-marginal-1220	234c77f4f0	K-LOTS-TAFEL	C3	CONTROLE-OK	-	concept:v2_distinkt_klick_1220,concept:v2_gewinn_marginal_1220,concept:v2_reserve_soll_1220	base 437ee538df (7 commits)

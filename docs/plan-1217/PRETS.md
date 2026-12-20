@@ -732,3 +732,16 @@
   - AN : sous la Selbstständigkeit, la carte « Katalog und Autonomie-Einstellungen im Vergleich ». Elle montre les lignes de chaque source, les communes et celles d'un seul côté, avec une quote seulement si l'unité est la même. Elle lit 2 lectures EXISTANTES, sans id à l'écran, et écarte les lignes de paie avant le calcul. Lecture absente = « nicht gelesen ». La 3e population n'a pas de lecture client.
   - lot_fini CONTROLE-OK. 0 conflit, C-DIVERS c0370a7d03 compris : les 2 changements du banc bildschirme-1219 se fusionnent sans conflit et restent justes ensemble.
   - Bancs, UTC et Berlin, 0 refus : kataloge-vergleich-1220 11/11, bildschirme-1219 13/13, keine-paie 594/594, keine-paie-jsx-1219 111 + 4 expected fail (inchangé), selbst-faelle-1217 32/32, c2-cles-2bis-1219 198/198, krise-selbst-1217 22/22.
+- C3 03:25Z PRÊT (train 6) c3/v2-gewinn-marginal-1220 @234c77f4f0 (K-LOTS-TAFEL, T5). Empilé sur T3' b58558cbcf, base 437ee538df, 2 commits de plus, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de paie. REMPLACE 1392f1212b.
+  - Clé concept:v2_gewinn_marginal_1220 (AUS), fiche docs/schalter/concept-v2-gewinn-marginal-1220.md.
+  - Changements : nouveaux tafelZusatz/gewinnTafel.js et banc ; TafelZusatz.jsx ; dans tafel/tafelWelt.js, 1 ligne COMPLÉTÉE (0 ajoutée).
+  - DÉCISION C3 (a) : on garde cette ligne. C'est un pur réexport de gewinnMarginalVoll, sans effet à l'exécution. Le banc existant audit06-1219 n'accepte que V2Tafel.jsx et tafelWelt.js comme importeurs de ce module. Recopier le moteur aurait créé un doublon.
+  - AN, avec le droit « plan » : le gain marginal avec et sans chaque mesure, aujourd'hui et le lendemain, les pertes déplacées, le gain combiné et la dernière condition. Sites « Ort n », 0 nom, 0 id, 0 montant. Sur la copie : rien.
+  - NICHT GELESEN : la réserve par site. Lits et matériel ne sont pas dans le plan réel ; la combinaison porte sur les fonctions de personnel.
+  - AUS = octet : référence calculée à l'exécution (V2Tafel complet, 4 cartes × 4 profils), identité (useTafelZusatz rend null, toBe) et contre-épreuve AN. 0 empreinte figée, 0 git show.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 1d1e9886f9, les lots PRÊT, K-ROUGES-CODE, la prod 499e94f188 et fd902cdaa3.
+  - Bancs, UTC et Berlin, 0 refus : tafel-gewinn-marginal-1220 13/13, tafel-reserve-soll-1220 14/14, tafel-distinkt-klick-1220 15/15, tafel-1219 15/15, a06-6 5/5, frische 6/6, datum-anzeige-1219 9/9, audit06-1219 18/18, chiffres-1219 25/25, audit54 19/19, c2-cles-2bis 198/198, rechte-c2-ecrans 15/15, datenwahl-repli 9/9.
+  - Rouges identiques à la base : tafel-quellen-frische 60/130, design.klassen-existieren 1/9, zufuhr-a61 1/5, app-tor-a61 1/5.
+  - NON PROUVÉ (natif, non lancés) : regles-ecran-1219, c2-maquette-tafel.
+  - RÉSERVE : les bancs T2 et T3 gardent leurs empreintes figées (déjà dit dans leurs lignes).
+  - T1 et T4 sont BLOQUÉS faute de données.
