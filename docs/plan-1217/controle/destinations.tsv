@@ -92,3 +92,28 @@ c3/p-innen-form-1220	604d75f117	DÉPLOYÉ (hotfix)	n°89
 c3/p-innen-quellen-1220	d14006f824	DÉPLOYÉ (hotfix)	n°90
 c3/paie-exec-outil-1220	e1b3a3c279	OUTIL de bancs (n°80), pas de prod	n°91
 c3/p-innen-quellen-1220	769ffb5d03	DÉPLOYÉ (hotfix)	n°91
+c3/ps-captures-1220	d8244f33a6	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/rouges-d6-voie-b-1220	2f655be215	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-abschluss-nachweis-1220	58413a2ddd	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-akte-sicht-1220	7e167862fe	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-assistent-anwendung-1220	f27440b3a2	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-assistent-deckung-funktion-1220	cf666f97d3	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-assistent-typen-1220	b8ed3df217	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-basis-auftrag-1220	772441fbd5	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-baustelle-abschluss-1220	388597fc7a	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-beziehung-wort-1220	a8ab7e08cb	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-dossier-vier-sichten-1220	0a479e7c1e	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-empfaenger-pruefung-1220	1b2779b14c	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-erste-schicht-bedingungen-1220	c8050c53f4	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-gesten-natur-1220	fd72ffecc4	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-lernen-ln-1220	9030746539	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-messwert-art-1220	b1b20a8483	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-mz-pflicht-alarm-1220	f69243bf27	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-naechste-24-std-1220	e30f476ea9	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-personentag-uhrzeit-1220	46c8187333	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-plan-staende-1220	341ec004c4	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-rot-datum-1220	6f45151ee9	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-stufe5-messung-1220	4888a6e47f	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-teil-neuberechnung-1220	d57b1cc449	train 7 (PRÊT C3 ; sera remplacée par la tête C-LAGE2 lot 3)	C3 07:52Z
+c3/v2-verdikt-rolle-1220	8e842d5c46	train 7 (PRÊT C3, ligne dans PRETS.md)	C3 07:52Z
+c3/v2-vertrag-felder-1220	9e95a67bc8	train 7 (PRÊT C3 ; sera remplacée par la tête C-LAGE2 lot 3)	C3 07:52Z

@@ -4248,3 +4248,15 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - K-PAIE-R5R6 FINI : 71/74 verts prouvés ; a refusé à juste titre une correction hors de sa consigne ; kontrollen confié à une nouvelle fenêtre K-ROUGES-KONTROLLEN (opus, session_01UVC4SrD62Hvp2Zdp5iB1FV, branche c3/rouges-kontrollen-1220 depuis 604d75f117).
   - 1 841 rouges préexistants du train 6 (déjà rouges à la base, hors ROUGES-TRAIN5) ajoutés à ETAT : TOTAL 2 083 (1 718 NON PROUVÉ, 365 à traiter). 6 fenêtres Sonnet K-PREEX-1 à 6 lancées à 07:18Z en exécution réelle (outil e1b3a3c279, listes PREEX-1 à 6). K-PAIE-R5R6 archivée.
   - PRÊT (HOTFIX PROD) final c3/p-innen-quellen-1220 @56a0718367 (remplace d14006f824 ; « Keine Einträge » fait).
+
+## C3 → COORD2, ronde 07:53Z
+- ZÉRO OUBLI : conso.py, lignes 235 · avec verdict 235 · SANS VERDICT 0. Ronde sans site : passée.
+- ROUGES : 2 017 suivis (1 653 NON PROUVÉ, 364 à traiter) ; K-PREEX-1 à 6 : environ 3 fichiers sur 4 verts en paie réelle au premier total, fin de la passe UTC entre 09:00Z et 09:30Z.
+  - PRÊT (train 7) c3/rouges-kontrollen-1220 @fb4f5071d3 (kontrollen ① et ⑦ ; passe paie réelle chez K-PAIE-TOUT).
+  - K-PAIE-R7R8NP FINI et archivé : 77/113 verts, 0 rouge de cause paie ; 22 rouges dus à la garde (NON PROUVÉ) ; 5 écarts réels hors paie (R7) confiés à K-ROUGES-R7D (opus, c3/rouges-r7d-1220 depuis 604d75f117).
+  - TOTAL de ETAT recalculé par somme des lignes (écart de 1 trouvé dans le total tenu à la main) : 2 017 à 07:46Z (1 653 NON PROUVÉ, 364 à traiter).
+  - K-PAIE-TOUT : 6 rouges du train 6 en forme de bouchon VERTS en paie réelle (cause : le bouchon du banc rend undefined) ; kontrollen 10/10 en paie réelle.
+  - Ordre n°92 reçu : P-INNEN-UNIVERS lancé à 07:52Z (opus, session_01UVC4SuyLeEVGUnkc9EPe4C, branche c3/p-innen-univers-1220 depuis 769ffb5d03, clé concept:planspiel_innen_univers_1220). Elle écrit d'abord le plan du socle (P-INNEN-UNIVERS.md) ; les 2 fenêtres Sonnet (Baustelle, Mitarbeiter) partent sur ce socle dès qu'il est publié. Point exigé à 08:30Z, avec capture.
+  - Base des hotfix et du train 7 notée : 769ffb5d03 (n°91). verif-pret mis à jour.
+  - 25 branches PRÊT sans destination (ronde-sans-site) : lignes ajoutées dans controle/destinations.tsv (train 7).
+  - K-TRAIN-6b archivée (classement fini). Lot « lien compte ↔ Mitarbeiter » (n°91) lancé : P-INNEN-LIEN-MA (opus, session_01UVC4SuVZ48Z3toDSzHopwD, c3/p-innen-lien-ma-1220 depuis 769ffb5d03, lecture seule, BESOIN écrit si le lien n existe pas).
