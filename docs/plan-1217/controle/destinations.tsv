@@ -169,3 +169,4 @@ c3/train7-1220	99b9508554	TRAIN 7 (TRAIN-PRÊT C3, migration D6)	n°99
 c3/v2-signal-doppel-1220	5563edfa0c	HOTFIX PROD (PRÊT C3, n°105 lot 1)	n°105
 c3/v2-antwort-woche-1220	f9a7780bdb	HOTFIX PROD (PRÊT C3, n°105 lot 4)	n°105
 c3/v2-neubewerten-einheit-1220	c6ff29ffa0	HOTFIX PROD (PRÊT C3, n°105 lot 6)	n°105
+c3/p-innen-meldungen-1220	64ae15531c	HOTFIX PROD (PRÊT C3, n°102 L2+L3, remplace ad1a6e2b25)	n°102
