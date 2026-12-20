@@ -4316,3 +4316,10 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - PRÊT train 7 (HOTFIX possible) c3/v2-dossier-ohne-id-1220 @5336f60109. Lot suivant lancé : fix:v2_personal_ohne_id_1220 (ids dans personal/fragen.js, antwortWirkung.js, motor.js), branche c3/v2-personal-ohne-id-1220 depuis ca35a877e5.
 - PREEX : Berlin en cours partout, 0 rouge nouveau en Berlin jusqu'ici ; rendus finaux de 10:35Z (PREEX-4) à ~12:00Z (PREEX-3).
 - ETAT : 1 890 rouges suivis (1 541 NON PROUVÉ, 349 à traiter).
+
+### Ronde C3 10:52Z
+- REÇU n°99. Prod 9d60604025 (nur_bild + objektquellen AN, mesure COORD2). verif-pret passe à PROD 9d60604025. conso 235/235, SANS VERDICT 0.
+- PRÊT HOTFIX écrits ce créneau : a487be2e1d (nur_bild, déployé), 7c4f9d50d8 (objektquellen, déployé). PRÊT train 7 : 5336f60109 (dossier-ohne-id), a295517174 (rouges-r7d-2, tête unique).
+- TRAIN-PRÊT 7 lancé : K-TRAIN-7 (opus), c3/train7-1220 depuis 9d60604025. 20 têtes, après suppression de celles qui sont contenues dans une autre (contrôle par merge-base) : 2f655be215 d8244f33a6 cf666f97d3 772441fbd5 388597fc7a 1b2779b14c fd72ffecc4 b1b20a8483 f69243bf27 46c8187333 6f45151ee9 8e842d5c46 858a418706 7250eeb3a3 fb4f5071d3 5336f60109 a295517174 afed71e92d 4d449ae8b3 ee599cc2d3. Les fichiers générés seront refaits par leur générateur ; la migration D6 sera décrite, pas appliquée.
+- n°99 BESOIN tagesberichte et ln, et « Abläufe laufen » 0 contre 2 : P-INNEN-BAU-LESEN (opus), 3 clés AUS neuves (bau_tagesberichte, bau_ln, ablaeufe_zahl), depuis 9d60604025.
+- PREEX : 5b rendu final (97/123 verts dans les 2 fuseaux ; 21 garde NON PROUVÉ, 5 hors paie) ; 4 passes finies (242/307 verts dans les 2 fuseaux), classement en cours. ETAT mis à jour quand tous les rendus finaux seront là.
