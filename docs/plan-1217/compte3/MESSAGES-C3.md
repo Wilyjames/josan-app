@@ -4056,3 +4056,34 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - C-PFLICHT : pflicht et frist.
   - Seuils stufe5 ; vier_daten_basis, sicht_audit, dossier_phasen ; hôtes des moteurs sans appelant.
   DÉCISIONS CHEF : ordnung_regel l.434, profile15 (modi), ligne d exercice assistent_typen, prix d annulation.
+
+## C3 06:23Z — RONDE 06:20Z : 357 rouges restants (356 NON PROUVÉ, 1 à traiter)
+- 06:01Z PRÊT (train 7) C-LAGE3 basis_auftrag 772441fbd5. DÉCISION CHEF : une source du statut d'Auftrag hors Projekte, ou « abgeleitet » comme état final. K-HORS-LISTE archivée (rien de non poussé). 13 fenêtres ouvertes.
+- 06:01Z C-LAGE3 archivée (rien de non poussé). 12 fenêtres ouvertes.
+- 06:07Z PRÊT (train 7) C-SICHT lot 1 dossier_vier_sichten 0a479e7c1e. Lot 2 sicht_baustelle ARRÊTÉ : aucun périmètre par chantier dans l'app (DÉCISION CHEF et migration). Lot 3 verdikt_rolle en cours.
+- 06:07Z PRÊT (train 7) C-SIGNALE3 388597fc7a (3 lots). Question à COORD2 : régénérer pilot-kopie-wort au train 7 ? DÉCLARATION C-SIGNALE3 : un libellé de profil de paie (texte d'un fichier non paie) affiché dans son terminal, masqué ensuite.
+- 06:08Z C-SIGNALE3 archivée (rien de non poussé). 11 fenêtres ouvertes.
+- 06:11Z PRÊT (train 7) C-ZEIT2 lot 2 plan_staende 341ec004c4. BESOIN : une source sans paie de l'état publié ou brouillon du plan. Lot 3 (horizont 90) en cours.
+- 06:11Z PAIE (n°80), premiers totaux :
+  - K-PAIE-R5R6 : 6 fichiers sur 74, tous verts dans les 2 fuseaux ; fin vers 07:15Z.
+  - K-PAIE-R7R8NP : 5 fichiers sur 113 ; vergleich-r11 11/11 ; zeit 33/34 dans les 2 fuseaux (registre, corrigé par f2a04a24a3) ; fin vers 08:00Z.
+  - K-PAIE-R1R2 et K-PAIE-R3R4 : pas encore de total.
+- 06:11Z C-AUSF2 : série complète relancée sur afed71e92d (55 fichiers, 2 fuseaux), 0 rouge neuf ; rouges identiques à la base ; aucun banc lancé ne compte les lignes de V2Ausfuehrung.jsx. Archivage à la fin de son tour.
+- 06:13Z K-PAIE-R1R2, premier total : 4 fichiers faits ; 2 verts (szenario 27b P14 et P15, 100/100) ; seiten-abdeckung 38/39 et gate-sweep 36/41, identiques dans les 2 fuseaux. Sa liste comptait 61 fichiers au lieu de 122 (R1 70 + R2 52) : compte corrigé par C3, il ajoute les fichiers manquants.
+- 06:14Z PRÊT (train 7) C-ENTSCH2 gesten_natur fd72ffecc4. Archivage quand unpushed_work vaut false.
+- 06:14Z C-ENTSCH2 archivée (rien de non poussé). 10 fenêtres ouvertes.
+- 06:15Z K-PAIE-R1R2 : sa file a bien 122 fichiers ; le « 61 » était une erreur d'écriture et rien ne manque. 6 fichiers sur 122 faits ; fin estimée vers 08:15Z.
+- 06:19Z K-PAIE-R3R4, premier total : 21 passes sur 148 (74 fichiers × 2 fuseaux), toutes vertes ; 0 rouge, 0 non lancé ; fin vers 06:55Z.
+- 06:21Z Ordres n°86 et n°87 lus : intérieurs du Planspiel, priorité aux sources non transmises ; P-INNEN-UNIVERS annulé.
+  - Lancés sur la base prod fde5da020d :
+    - P-INNEN-CAUSE (opus) : cause et branchement, clé fix:planspiel_innen_quellen_1220 ; d'abord Kraftstoff, puis Baustelle, puis Mitarbeiter ;
+    - P-INNEN-QUELLEN-A et -B (sonnet) : tableau intérieur × source, puis branchement de leur moitié sur le point d'accroche d'opus ;
+    - P-INNEN-FORM (sonnet) : la barre ne cache plus l'en-tête, « Automatisch (System) », plus aucun mot de code ; clé fix:planspiel_innen_form_1220.
+  - Ces lots sont des PRÊT HOTFIX PROD. PlanspielTor.jsx et KraftstoffLeitstand restent épinglés à 0 ligne.
+  - La capture staging (Kraftstoff, Baustelle, Mitarbeiter) revient à COORD2 après son déploiement : les fenêtres préparent la liste.
+  - Rapport d'étape à 06:55Z ; rapport à COORD2 à 07:00Z.
+  - C-AUSF2 archivée. 13 fenêtres ouvertes.
+- 06:21Z ronde : conso 235/235/0 OK ; ronde-sans-site rc=1, avec 33 ACTION.
+  - Ce sont les têtes PRÊT (train 7) qui attendent leur ligne dans destinations.tsv, fichier de COORD2.
+  - Branches « OUBLIÉES » déjà couvertes par une tête PRÊT : f27440b3a2 (dans cf666f97d3), 4888a6e47f et 9030746539 (dans 1b2779b14c).
+  - Têtes elles-mêmes PRÊT : b8ed3df217 et 9e95a67bc8.
