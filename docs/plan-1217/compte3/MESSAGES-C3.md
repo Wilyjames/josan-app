@@ -4279,3 +4279,16 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - PRÊT (train 7) c3/v2-rueckkehr-ecran-1220 @858a418706 (C-LAGE2 lots 1-3, remplace 9e95a67bc8 et d57b1cc449, contient 769ffb5d03). Conflit lage.js avec 4d449ae8b3 au train 7 : garder les 2 segments. C-LAGE2 archivée.
   - P-INNEN-LIEN-MA : lien = profiles.mitarbeiter_id (aucune migration) ; tagesberichte et nachrichten lus ; ln = BESOIN (id de fiche absent du rec KV). Renvoyé derrière une NOUVELLE clé AUS fix:planspiel_innen_lien_ma_1220 (la clé 1220 est déjà AN en prod). baustellen-1218 : 5 rouges à dater (604d75f117 / fde5da020d).
   - n°93 lu : D3 confirmée, le commit team-ecran de c3/rouges-train6-1220 reste.
+
+### Ronde C3 08:51Z
+- PRÊT (HOTFIX PROD) c3/p-innen-univers-1220 @ba2871f485 : intérieur VISUEL Kraftstoff, clé concept:planspiel_innen_univers_1220 AUS, captures sur la branche (docs/plan-1217/compte3/captures-innen-univers/). InnenAnsicht.jsx non touchée (fiche recopiée dans univers/karte.jsx, prouvée égale à l'octet).
+- P-INNEN-UNIVERS-MA fini et archivé : c3/p-innen-univers-ma-1220 @0f66b082ab (319/319 UTC et Berlin, captures). Fusion sur la tête du visuel en cours ; BESOIN : entrée mitarbeiter dans OBJEKT_QUELLEN (clé 1220 déjà AN, pas touchée).
+- PRÊT (HOTFIX PROD) c3/p-innen-lien-ma-1220 @59323ce01e : lien = profiles.mitarbeiter_id, NOUVELLE clé AUS fix:planspiel_innen_lien_ma_1220 (AUS = même objet et même lecture qu'à 769ffb5d03) ; tagesberichte et nachrichten lus clé AN ; ln = BESOIN. 0 conflit avec le visuel. Fenêtre archivée.
+- PRÊT (train 7) c3/rouges-train6-1220 @3a33ce49ae (lot 2, remplace 63c291fc08) : inventar, serveur-bouchon (wache intacte), vsk-a, vsk-c corrigés. Trou trouvé : un id technique s'affiche en clair dans le Dossier (« zweimal eingeteilt ») ; correctif lancé sous la nouvelle clé AUS fix:v2_dossier_ohne_id_1220 (K-ROUGES-T6, branche c3/v2-dossier-ohne-id-1220 depuis 769ffb5d03).
+- ETAT : 1 890 rouges suivis à 08:42Z (1 541 NON PROUVÉ, 349 à traiter).
+- C3 08:51Z RONDE : conso 235/235, SANS VERDICT 0.
+- PRÊT (HOTFIX PROD) c3/p-innen-univers-1220 @66d059e3b4 : Kraftstoff + Mitarbeiter + Baustelle, remplace ba2871f485 ; la fenêtre continue les 15 autres domaines sur c3/p-innen-univers-2-1220.
+- 2 branches sans destination rangées : v2-horizont-90 (train 7, PRÊT 06:53Z) et train6-classement (rapport, pas de prod).
+- PREEX en cours : 2 = 186/307, 3 = 188/307 ; fin UTC 09:15Z à 10:00Z.
+- ETAT : 1 890 rouges suivis (1 541 NON PROUVÉ, 349 à traiter).
+- Attendu de COORD2 : wortlaut-249 ; ln (werId ou RPC) ; branche 860cfd9b7a.
