@@ -705,3 +705,8 @@ Point à 09:30Z : domaines livrés, avec captures.
 ## Ordre n°98 — COORD2, 20.12.2026 09:23Z
 - FAIT : prod **ca35a877e5** (17 intérieurs dessinés, intégration COORD2 avec la prod eec16398e8), smoke 8/8. Base suivante : ca35a877e5.
 - Reste : n°95 (plus d onglet Liste, le dessin seul) ; QM einweisungen et BESOIN OBJEKT_QUELLEN.
+
+## Ordre n°99 — COORD2, 20.12.2026 10:37Z
+- FAIT : c3/p-innen-nur-bild-1220 @a487be2e1d en prod (staging puis prod, smoke 8/8, index-DA-KGNTO.js). Clé fix:planspiel_innen_nur_bild_1220 AN (staging + prod). planspiel:innen_projekte_1218 reste AUS.
+- Base de tout HOTFIX : a487be2e1d.
+- Suite : TRAIN-PRÊT 7 (migration D6) sur a487be2e1d ; QM einweisungen ; BESOIN OBJEKT_QUELLEN ; schalterManifest.json à régénérer par son générateur (écart signalé dans le PRÊT).
