@@ -175,6 +175,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
   { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle auf echten Daten (nur mit Ergebniskontrolle und Echte Daten an)" },   // QUELLEN 19.12 : fiche 85fa90b5cb (A8) — lit le réel, agit seulement si v2_ergebnis_1218 (vorbereitung) ET v2_echte_daten_1217 (pilot) AN : même phase et même population que l'écran hôte
   { key: "concept:v2_tausch_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Tausch-Anträge aus den echten Daten (R57), von keinem Bildschirm gerufen" },   // I158g : fiche I161d (fusion I161e e810b64385) absente du plan → liste exacte rouge
+  { key: "concept:v2_tausch_verlauf_1220", phase: "vorbereitung", sieht: ["einsatzleiter", "teamleiter", "chefin"], was: "Tausch in vier Ständen (Zustimmung, Plan, Bestätigung, Ergebnis) im Planungspanel (nur mit Tausch echt und Echte Daten an)" },   // c3 lot concept §4.1 l.250 : hôte PlanungsPanel, fiche concept-v2-tausch-verlauf-1220.md
   { key: "concept:v2_exposition_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Einmalige Belastung je Schicht auf der echten Woche (R44), von keinem Bildschirm gerufen" },   // I158g
   { key: "concept:v2_libellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Abdeckung im Plan" },
   { key: "concept:v2_gedaechtnis_1216", phase: "vorbereitung", sieht: PLAN, was: "Gedächtnis (eigene Entscheidungen)" },
