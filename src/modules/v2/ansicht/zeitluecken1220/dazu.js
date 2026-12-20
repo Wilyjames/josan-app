@@ -1,0 +1,13 @@
+// ============================================================
+//  V2 · ANSICHT · zeitluecken1220/dazu.js (compte 3, 20.12.2026) — ce que l'écran Zeit ajoute pour les exigences « pas codé » du
+//  ch. 13 (lecture seule, données réelles), hors du fichier d'écran (règle react-refresh). Chaque clé AUS → null : aucun hook,
+//  aucune requête, aucun nœud → l'écran Zeit identique à l'octet.
+//   · concept:v2_wissen_am_1220 ET concept:v2_echte_daten_1217 → la carte « Passé : damals gewusst, heute bekannt ».
+// ============================================================
+import { createElement } from "react";
+import { wissenAmAn } from "./wissenAm.js";
+import { WissenAmHost } from "./WissenAmHost.jsx";
+
+export function wissenAmDazu({ an = wissenAmAn } = {}) {
+  try { return an() === true ? createElement(WissenAmHost) : null; } catch { return null; }
+}
