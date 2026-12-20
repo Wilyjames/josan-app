@@ -941,3 +941,60 @@
   - Bancs refaits : la référence AUS est l'écran rendu clé absente, dans le même processus. Aucun fichier écrit, aucun git, aucun processus fils. Identiques à l'octet pour « aus », « AUS », « », « AN », « true », les valeurs illisibles et un lecteur qui lève. Les lignes ajoutées sont inertes à clé AUS (identité toBe).
   - Résultats, UTC et Berlin, sous bank-wache, 0 refus : ausfuehrung-basis-1220 10/10, ausfuehrung-wiederaufnahme-1220 8/8, a63-buero-regel 9/9, zeit-genau-1219 13/13. Rouges identiques à la base (c0794e43e4, a119ce6601) : nachweis-1219 14/15, reinheit 8/9. Contre-épreuves faites, fichiers restaurés.
   - lot_fini CONTROLE-OK. 0 conflit avec le train 6 fde5da020d, la prod 189268d7c2 et les têtes du train 7. 0 écriture, 0 effacement, 0 fichier vor- dans src. 0 nom de paie, 0 ligne épinglée.
+- C3 05:14Z PRÊT (train 7) c3/ps-captures-1220 @d8244f33a6 (K-PS-CAPTURES, RÉSERVE n°78 : captures figées des bancs PS-C1, C2 et C4). Base 189268d7c2 (contenue), 1 commit, bancs seulement : 3 bancs modifiés, 2 fichiers de capture retirés. 0 fichier de l'app.
+  - PS-C1 et PS-C2 : la capture figée de 437ee538df est remplacée par la référence clé absente, calculée dans le même processus, pour chaque profil (liste exacte) et chaque variante AUS (absente, « aus », « AUS », « », lecteur qui lève, valeurs illisibles, false). Un test neuf vérifie l'identité toBe à clé AUS. 12 → 13 tests chacun.
+  - PS-C4 : l'empreinte figée (sha256) est retirée. La référence est faite de 3 scènes (liste exacte), clé absente. HTML et JSON doivent être identiques à l'octet, ce qui est plus strict qu'avant. Contre-épreuves : un octet changé rougit ; clé AN donne un rendu différent. 8 → 8 tests.
+  - Bancs sous bank-wache, en UTC et en Berlin, 0 refus : innen-antraege-lesen-1220 13/13, innen-finanzen-lesen-1220 13/13, verwaltung-lesen-1220 8/8, et les 6 autres bancs des mêmes modules verts. 1 rouge identique à la base 189268d7c2 (r35-l1-unterschrift-nie-stumm 3/5, mêmes 2 tests).
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 fde5da020d et les têtes du train 7. 0 skip, only ou test retiré ; 0 nom de paie ; 0 ligne épinglée.
+  - Arrivé après la fermeture de 05:00Z : train 7 (n°79).
+- C3 05:17Z PRÊT (train 6) c3/v2-dossier-akte-1220 @35613923d9 (C-SIGNALE2 : lots 1 et 2, dossier_akte, 12.2 l. 908). Déjà fusionnée dans le train 6, sur mon ordre de 04:35Z. Elle descend de 3691411881 (PRÊT train 6, 03:43Z). signale.js revient à 128 lignes, et zeilenBuendeln est déplacé tel quel dans signaleZusatz1220.js : audit-1219 ⑤ redevient VERT. lot_fini CONTROLE-OK (04:35Z).
+  - Bancs : les 86 bancs qui nomment ses hôtes, lancés une seule fois, arbre fixe, sous bank-wache, 1 worker. 68/86 verts en UTC, 69/86 en Berlin. Parmi eux : audit-1219 9/9, dossier-akte-1220 9/9, signale-buendeln-1220 10/10, abschluss-ln-1220 14/14, audit12-1219 17/17, c2-cles-2bis 198/198.
+  - 17 rouges déjà rouges à la base ffdb7fe972, mesurés là sous la même wache, avec les mêmes comptes. 3 d'entre eux sont NON PROUVÉ (refus de la wache, déjà là à la base, aucun contenu lu).
+  - Intermittent : moteurs-1216-tete, 1 échec sur 83 en UTC pendant la série (② écrans identiques ; passage de minute probable). Vert sur 3691411881, vert en Berlin, puis vert à 4 relances seules.
+  - 5 non lancés, NON PROUVÉ : 3 natifs (chromium) et 2 PGlite.
+  - RÉSERVE : SignalMarken.jsx lit le calcul (lauf de echt.js) sans être inscrit dans LAUF_LESER et sans importer sicht.js. K-TRAIN-6b l'a vu à 05:15Z (sicht-1218 ④, l. 210) ; la cause était masquée par le rouge de la base. NE PAS ALLUMER concept:v2_dossier_akte_1220 avant la correction, ou la preuve du filtre, au train 7 (C-SIGNALE2). À clé AUS, rien ne change.
+- C3 05:17Z TRAIN-PRÊT 6 c3/train-essai-6 @fde5da020d (K-TRAIN-6b ; ordres n°77 et n°79 ; contient la prod 189268d7c2)
+  - CONTENU : ls-remote = fde5da020d (poussé à 05:01Z). merge-base --is-ancestor vérifié sur la tête pour les prods 189268d7c2, fd902cdaa3 et 9cd6658adf, et pour l'ancienne tête 1d1e9886f9. lot_fini CONTROLE-OK sur la tête (05:04Z, base 189268d7c2, 213 commits). 49 fusions depuis le début du train, dont le train 5 437ee538df et les prods be0b77c3a3, 2fc9b21219, 9cd6658adf, fd902cdaa3 et 189268d7c2. 25 fusions depuis 1d1e9886f9 (liste dans le point K-TRAIN-6b de 05:10Z). 35613923d9 (C-SIGNALE2) est fusionnée sur mon ordre de 04:35Z ; sa ligne PRÊT est écrite juste au-dessus, à 05:17Z. Le correctif voreinstellung est fusionné à 345cbadc5d.
+  - CONFLITS : les 25 fusions depuis 1d1e9886f9 recalculées par merge-tree. 23 donnent l'arbre poussé à l'identique, dont la prod 189268d7c2 (0 conflit). 2 conflits, relus par C3, les deux côtés gardés :
+    - sicht.js (fusion 7f363a37ac de 571a42bc7f) : LAUF_LESER = union des 2 listes, 24 noms distincts, aucun perdu, aucun ajouté.
+    - EntscheidungAnlegen.jsx (fusion 388f1e5e27 de 29339fc326) : les imports des 2 côtés sont là. La ligne ZpZeile passe l'élément du lot wirkung comme élément d'avant de abweichungMehr. Clé abweichung AUS : l'expression du lot wirkung, à l'octet. Clé wirkung AUS : la ligne du lot abweichung, à l'octet. Le reste du fichier est le côté wirkung. 175 lignes.
+  - CORRIGÉ-BANC inter-lots 9fa2861119 : zeit.test +2 chemins exacts (erstesBild, Lage.jsx), lot6-konvergenz +1 (erstesBild), LAUF_LESER +2 noms Tafel (26 noms). Ces registres ne sont lus que par les bancs. Les entrées autorisées à 04:51Z après ce commit (6 zeit, 3 lot6, 2 noms LAUF_LESER) partent au train 7, avec b3d339f1f4 (pilot-1218). Annulé pour le train 6 à 05:11Z : la suite tourne sur fde5da020d.
+  - RÉGÉNÉRATIONS, une fois chacune, par script, sous bank-wache, 0 refus, --pruefen rc 0 (K-TRAIN-6b) :
+    - fichenIndex : 1798 clés. La prod en a 1750 : 0 perdue, 48 de plus. Ce sont les 33 clés nouvelles du train (lot_fini : 30 concept, 3 fix), plus 15 clés déjà en prod mais absentes de son index : les 13 fix:planspiel 1220, fix:regler_ketten_einzeln_1220 et state:rechnreg. Les 2 clés planspiel 1218 y sont aussi.
+    - schalterManifest : 1331 schalter, 1326 avec fiche, 5 sans fiche (prod : 1302, 1297, et les mêmes 5).
+    - Le reste : _montagesFremd (hôtes seulement, 0 paie) ; liste natif 820 bancs ; ANKER 6259.
+    - Bancs : montages-c2-1219 8/8, c2-montages-fremd 4/4, leser-anker-poser 21/21, en UTC et en Berlin.
+  - MIGRATIONS : 0 nouvelle par rapport à la prod 189268d7c2. Les BESOINS de migration des lots sont décrits dans leurs lignes PRÊT ; aucun n'est écrit.
+  - FICHIERS : 259 changés par rapport à la prod (30143 lignes en plus, 621 en moins). 0 fichier épinglé, 0 fichier de paie.
+  - COUVERTURE : prets_couverts.sh fde5da020d donne 10 DEHORS :
+    - 8 PRÊT (train 7) : assistent-typen, beziehung-wort, lage-verbraucher, lernen-ln, mz-pflicht-alarm, personentag-uhrzeit, stufe5-messung, wiederaufnahme ;
+    - b3d339f1f4 : train 7, voir plus haut ;
+    - verdicts-a9 : EXCLU de 17:51Z.
+    Les PRÊT (train 7) écrits depuis (e30f476ea9, f27440b3a2, 1590625aaa) restent hors du train 6, par l'ordre n°79.
+  - SUITE : K-TRAIN-6b, sur fde5da020d, lancée à 05:03:59Z. 1 worker, UTC, sous bank-wache, BANK_AUSSCHLUSS, exclusions par les noms. 12 086 fichiers de banc.
+    - Elle ne finit pas avant 05:30Z ; fin estimée entre 05:45Z et 06:15Z. À 05:10Z, environ 25 000 tests étaient passés.
+    - Journal : 266 refus, aucune lecture passée. 252 viennent de la garde native, 2 sont des listages au démarrage de vitest, et environ 12 sont des lectures refusées dans des bancs dont le sujet est la paie (NON PROUVÉ).
+    - Le résultat et le classement viennent en complément de cette ligne, dès la fin.
+  - ROUGES, classement connu à l'heure de la ligne :
+    - Chaque lot fusionné a son rendu de bancs dans sa ligne PRÊT : rouges identiques à sa base.
+    - audit-1219 ⑤ : VERT après 35613923d9 (9/9, UTC et Berlin, K-TRAIN-6b).
+    - voreinstellung-1219 : CORRIGÉ (345cbadc5d).
+    - zeit.test 1/34, lot6-konvergenz 1/10, sicht-1218 2/19 : même test, autre cause, masquée par le rouge de la base. Registre complété au train 7.
+    - zufuhr-a61 ⑤ et maxalter-band : même test, autre cause (+2 lignes de QuellenBand.jsx par 6011923586, RÉSERVE de 04:38Z). Le code se replie au train 7 (K-HORS-LISTE).
+    - pilot-1218 1/17 : NON PROUVÉ (la wache refuse le git grep du banc). b3d339f1f4 le corrige, au train 7.
+    - ETAT.tsv à 04:50Z : 361 rouges restants sur 397 ; 36 corrigés ; 356 NON PROUVÉ (paie, bouchon ou garde) ; 5 à traiter.
+  - RÉSERVES :
+    - RÉSERVE 1 : la suite est partielle (voir SUITE).
+    - RÉSERVE 2, n°78 : les captures figées des bancs PS-C1, C2 et C4 restent à remplacer. K-PS-CAPTURES les remplace par une référence calculée dans le même processus : c3/ps-captures-1220 @d8244f33a6, PRÊT (train 7) à 05:14Z.
+    - RÉSERVE 3 : 6011923586 cause 2 rouges de même test avec une cause neuve (voir ROUGES).
+    - RÉSERVE 4 : schalter-reinheit 1/9, NON PROUVÉ (la garde de la suite cache les noms de paie). Correction sur la branche hotes de K-HORS-LISTE, au train 7.
+    - RÉSERVE 5, lecteurs non inscrits (sicht-1218 ④, l. 210) : la règle veut que tout fichier qui lit le calcul (echt.js, lage.js) soit inscrit dans LAUF_LESER, et que sa sortie passe par le filtre des droits. Cette cause était masquée par le rouge de la base ; K-TRAIN-6b l'a vue à 05:15Z après avoir complété le registre, dans un worktree à part. Deux fichiers du train lisent le calcul sans être inscrits :
+      - assistentDeckung1220.js (14496508d3, concept:v2_assistent_deckung_1220) lit lage.js puis lageSicht : sa sortie est filtrée. Il ne manque que l'inscription, au train 7.
+      - SignalMarken.jsx (3691411881, concept:v2_dossier_akte_1220) appelle lauf de echt.js et rend la fiche du dossier sans importer sicht.js. NE PAS ALLUMER concept:v2_dossier_akte_1220 avant la correction ou la preuve du filtre (C-SIGNALE2, train 7). À clé AUS, rien ne change.
+    - DÉCISION CHEF ordnung_regel (l. 434) : COORD2 la porte au Chef (n°78).
+  - EFFETS À LA POSE :
+    - Les 33 clés nouvelles arrivent AUS, chacune avec sa fiche (lot_fini). Le train n'en allume aucune : 0 migration, et chaque lot prouve AUS = octet, clé absente.
+    - Exception à l'allumage : concept:v2_dossier_akte_1220 attend le train 7 (RÉSERVE 5).
+    - Les 11 clés fix:planspiel 1220, déjà AN en prod, le restent : la prod 189268d7c2 est dans le train.
+    - Les allumages se font par COORD2, selon les fiches.
+  - PARTIS AU TRAIN 7 (n°79) : C-SELBST 4d449ae8b3 (13cfc1d391 reste dans le train 6) ; b3d339f1f4 et les 11 entrées de registre, faites par K-TRAIN-6b dans un worktree à part (42b8bf9e37 : zeit 34/34, lot6-konvergenz 10/10, pilot-1218 17/17, en UTC et en Berlin), à pousser sur la branche neuve c3/train7-registres-1220 ; les PRÊT (train 7), dont K-PS-CAPTURES d8244f33a6 ; tout lot arrivé après 05:00Z.
