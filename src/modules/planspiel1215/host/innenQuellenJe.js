@@ -22,6 +22,75 @@ import { finanzenLesenAn, JE_FINANZEN_1220 } from "./innenFinanzenLesen1220.js";
 import { antraegeLesenAn, JE_ANTRAEGE_1220 } from "./innenAntraegeLesen1220.js";
 import { kommunikationLesenAn } from "./schalter.js";   // PS-C3 1220 (fix:planspiel_innen_kommunikation_lesen_1220, AUS)
 import { verwaltungLesenAn, JE_NEU_1220 } from "./verwaltungLesen1220.js";   // PS-C4 (fix:planspiel_innen_verwaltung_lesen_1220, AUS : rien de plus n'est lu)
+
+export const INNEN_QUELLEN_SCHALTER = "planspiel:innen_quellen_1218";
+
+const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const istFehler = (v) => istObj(v) && (v.fehler != null || v.error != null);
+
+/** Les lectures existantes, par domaine : nom attendu par le lecteur → () => la lecture de l'écran. */
+export const JE_DOMAENE = Object.freeze({
+  kraftstoff: {
+    leitstand: () => import("../../kraftstoff/repository.js").then((m) => m.kraftstoffRepository.leitstand()),
+    fahrzeuge: () => import("../../kraftstoff/repository.js").then((m) => m.kraftstoffRepository.fahrzeuge()),
+  },
+  fuhrpark: { uebersicht: () => import("../../fuhrpark/repository.js").then((m) => m.fuhrparkRepository.uebersicht()) },
+  material: {
+    uebersicht: () => import("../../material/repository.js").then((m) => m.materialRepository.uebersicht()),
+  },
+  unterkunft: { unterkuenfte: () => import("../../unterkunft/repository.js").then((m) => m.unterkunftRepository.liste()) },
+  fahrgemeinschaft: {
+    fahrgemeinschaften: () => import("../../fahrgemeinschaft/repository.js").then((m) => m.fahrgemeinschaftenRepository.liste()),
+    vorschlaege: () => import("../../fahrgemeinschaft/repository.js").then((m) => m.fgVorschlagRepository.liste()),
+    probleme: () => import("../../fahrgemeinschaft/repository.js").then((m) => m.fgProblemRepository.liste()),
+  },
+  projekte: {
+    projekte: () => import("../../projekte/repository.js").then((m) => m.projekteRepository.liste()),
+    nachtraege: () => import("../../projekte/repository.js").then((m) => m.projekteRepository.nachtraege()),
+  },
+  qm: {
+    nichtkonformitaeten: () => import("../../../lib/audit/nichtkonformitaeten.js").then((m) => m.nichtkonformitaetenRepository.liste()),
+  },
+});
+
+/** PS-C3 1220 : la lecture de Kommunikation (en-têtes seulement, fils de la personne connectée — host/kommunikationQuelle.js). N'existe
+ *  pour innenQuellenJe que sous fix:planspiel_innen_kommunikation_lesen_1220 AN ; JE_DOMAENE (ci-dessus) reste inchangé. */
+export const JE_KOMMUNIKATION = Object.freeze({
+  nachrichten: () => import("./kommunikationQuelle.js").then((m) => m.quelleLesen("nachrichten")),
+  faeden: () => import("./kommunikationQuelle.js").then((m) => m.quelleLesen("faeden")),
+});
+
+/** Les sources du relevé qui ne sont PAS lues ici (elles restent « nicht gelesen ») et pourquoi — la fiche les reprend. */
+export const NICHT_HIER = Object.freeze({
+  antraege: "sonstigeAntraegeRepository.uebersicht() fait d'abord un Schicht-Abgleich qui peut ÉCRIRE : pas une lecture pure",
+  verwaltung: "verwaltungRepository.uebersicht() fusionne la Personalakte ; les lecteurs (Verwaltung, Material/PSA) attendent la source SANS elle",
+  schulungen: "un champ de verwaltungRepository.uebersicht() (même raison : la Personalakte y est fusionnée)",
+  signale: "la file des signaux de la Lage : aucune lecture de l'app ne rend cette forme pour un intérieur",
+  meldungen: "notificationsRepository.list(who) : demande l'identité de l'appareil (who), hors de l'hôte",
+  nachrichten: "forme dérivée (Mitarbeiter, Kommunikation) : aucune lecture brute ne la rend",
+  faeden: "aucune lecture existante",
+  fahrten: "calculé (fuhrpark/logic.js#fahrtenJeFahrzeug sur quatre sources) : pas une lecture",
+  auditmappen: "aucune lecture existante (state:auditmappen sans dépôt)",
+  einweisungen: "aucune lecture existante",
+  unfaelle: "aucune lecture existante",
+  rechnreg: "le Rechnungsausgang de FinanzenView : pas de dépôt de lecture",
+  sperren: "aucune lecture existante (le grund n'est jamais lu)",
+  tbStand: "forme dérivée (Berichte)",
+  live: "le Zwilling en direct : pas une lecture de l'app",
+  schirme: "forme dérivée (Profil)",
+  "baustelle/mitarbeiter (material, lager, fahrzeuge, unterkunft, tagesberichte, ln, antraege, tankanfragen, fahrgemeinschaft)":
+    "listes à plat dérivées pour ces deux lecteurs : aucune lecture existante ne les rend",
+});
+
+const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || istFehler(r) ? null : r), () => null);
+
+/**
+ * Les sources de `domaene`, ajoutées à `basis` (l'objet de host/innen.js#innenQuellen). AUS, domaine sans lecture ici, ou
+ * profil sans aucune vue du lecteur → `basis` tel quel (le même objet, rien n'est lu).
+ * @param {string} domaene
+ * @param {object} basis
+ * @param {{ mod?: object, rechte?: string[], an?: Function, jetzt?: () => string, je?: object }} o
+ */
 export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE, kommunikation = JE_KOMMUNIKATION, jeNeu = JE_NEU_1220 } = {}) {
   let ein = false; try { ein = an(INNEN_QUELLEN_SCHALTER) === true; } catch { ein = false; }
   if (!ein) return basis;
