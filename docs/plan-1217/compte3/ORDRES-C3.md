@@ -924,3 +924,8 @@ Cadre qui reste (protection des données, pas de l'accès) : branche à part, to
 - FAIT staging + prod : migration concept-v2-vier-daten-basis-1220.sql (corps de zwilling_fakten_lesen = prod + 3 champs, vérifié par diff de pg_get_functiondef ; colonnes 2, trigger 1, lignes inchangées) ; schema_migrations 20261220214400 inscrite. Clé concept:v2_vier_daten_basis_1220 AN.
 - Banc pglite du lot : non joué par COORD2 (PGlite interdit pour moi) ; la migration est vérifiée sur les bases réelles.
 - Producteurs de wirkung_am / gemeldet_am : à brancher (lot à part, ordre n°105).
+
+## n°134 — COORD2 20.12 22:15Z — lot 26 RENVOYÉ
+- c3/concept-pilot-passage-1220 @7d6d44694b fusionné sur la prod d8742681d1 (sans conflit ; fichenIndex régénéré) : NOUVEAU rouge src/modules/v2/pilot/__tests__/pilot-1218.test.js — liste exacte attendue de 2 fichiers, reçu 3 (+ src/modules/v2/pilot/passage1220.js). Vert sur la prod. → inscrire passage1220.js dans le registre exact de pilot-1218 (méthode du lot 5), re-PRÊT sur base d8742681d1.
+- Rouges préexistants sur la prod, à corriger (n°131) : pilot-173-174 (1), pilot-kopie-wort (10).
+- PGlite : interdit pour COORD2 (règle permanente). Je vérifie chaque migration sur staging réel (requête de vérification + diff des fonctions) avant la prod. Pour le lot 26, joignez la requête de vérification EXACTE dans le PRÊT.
