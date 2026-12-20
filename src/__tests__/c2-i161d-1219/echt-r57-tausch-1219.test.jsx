@@ -31,7 +31,7 @@ const kopieMarken = (html) => KOPIE_SPUR.filter((m) => html.includes(m));
 // Pathspecs de paie : copie exacte de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:15 (PAIE_AUSSCHLUSS), règle C1 07:44Z.
 const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
   ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
-  ":(exclude,glob)**/maLohnSicht.js"];
+  ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/lib/woche.js"]; // + forme exigée par la garde resserrée (paie-garde.mjs grepPathspecsOk)
 import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
 import { tauschEchtLesen, V2_TAUSCH_ECHT, KEIN_RECHT, NICHT_GELESEN } from "../../modules/v2/ansicht/tausch/tauschEcht.js";
 import { TauschEcht } from "../../modules/v2/ansicht/tausch/TauschEcht.jsx";
@@ -101,7 +101,7 @@ describe("R57 · échange accepté, absent du plan — demandes réelles dépos�
       expect(s.r).toEqual({ aus: true }); expect(s.html).toBe("");
     }
     const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "tauschEcht|TauschEcht", "--", "src", ":!*__tests__*", ...PAIE_AUSSCHLUSS], { encoding: "utf8" }).trim().split("\n").sort();
-    expect(importeure).toEqual(["src/modules/v2/ansicht/tausch/TauschEcht.jsx", "src/modules/v2/ansicht/tausch/tauschEcht.js"]);
+    expect(importeure).toEqual(["src/modules/v2/ansicht/tausch/TauschEcht.jsx", "src/modules/v2/ansicht/tausch/tauschEcht.js", "src/modules/v2/ansicht/tausch/tauschVerlaufEcht.js"]); // + 5ecefc1f52 (concept:v2_tausch_verlauf_1220 AUS, lecteur réutilisé)
   });
   it("Mitarbeiter (et tout profil hors Einsatzleiter/Teamleiter/Chefin) : rien lu, aucun jour, aucun nom, la phrase « Keine Berechtigung »", () => {
     for (const profil of ["mitarbeiter", "lohnbuchhaltung", "statistiker", ""]) {
