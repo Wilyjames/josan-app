@@ -1,0 +1,190 @@
+// ============================================================
+//  P-INNEN-QUELLEN · 20.12.2026 — HOTFIX PROD : les sources des intérieurs, branchées par une clé PROPRE
+//  (clé fix:planspiel_innen_quellen_1220, AUS par défaut ; fiche docs/schalter/fix-planspiel-innen-quellen-1220.md).
+//  Ordre n°86 / n°87 (capture du Chef 06:19, Stadt › Kraftstoff : 0 objet, beaucoup de « nicht gelesen »).
+//  CAUSE (relevé du code de la prod fde5da020d, docs/plan-1217/compte3/P-INNEN-QUELLEN-CAUSE.md) :
+//   1. les captures du 18.12 (captures/innen/*-390.png) sont faites sur des DONNÉES DE BANC (lesen/innen/ansicht/__tests__/bankdaten.js,
+//      scripts/planspiel-1218/ansicht-captures.mjs) : le lecteur reçoit ses sources à la main, l'hôte n'y est pas ;
+//   2. dans l'app, la SEULE porte des lectures d'un intérieur est planspiel:innen_quellen_1218 (host/innenQuellenJe.js) : clé AUS ou
+//      absente de la carte → l'hôte ne passe que innenQuellen (carte, Stammdaten, Wochenplan) et leitstand/fahrzeuge restent
+//      « nicht gelesen » (son état en prod est reconstruit par des ordres, jamais mesuré : PLANSPIEL-PROD-1220 § 0) ;
+//   3. même lue, state:fuelreq tombée (sGet ne jette pas) rend un Leitstand VIDE pris pour vrai : 0 objet, sans « nicht gelesen ».
+//  CE MODULE = LE POINT D'ACCROCHE `JE_QUELLEN_1220` : domaine → { nom de la source du lecteur → ({ rechte }) => la lecture de l'écran }.
+//  Clé AN (ET planspiel:innen_quellen_1218 AN : sa porte reste la seule, son banc ① le garde), innenQuellenJe l'ajoute au plan du
+//  domaine et remplace l'entrée du même nom. Les fenêtres P-INNEN-QUELLEN-A et -B ajoutent leurs domaines ICI, une entrée par source.
+//  RÈGLES de chaque entrée : une lecture EXISTANTE de l'app (dépôt nurLesen / sGet), jamais d'écriture, jamais la paie
+//  (src/modules/lohn** jamais importé ; les champs de paie d'un modèle sont retirés AVANT le lecteur), jamais Projekte ;
+//  lecture tombée, refusée ou illisible → null → « <source>: nicht gelesen » (jamais 0, jamais inventé).
+// ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+export const QUELLEN_1220_SCHALTER = "fix:planspiel_innen_quellen_1220";   // littérale : scripts/messung-schalter-manifest.mjs la lit
+
+export function quellen1220An(an = schalterAn) {
+  try { return an(QUELLEN_1220_SCHALTER) === true; } catch { return false; }
+}
+
+const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+
+/** Le Leitstand de Kraftstoff SANS la paie : seulement ce que lesen/innen/kraftstoff.js lit. null si ce n'est pas un modèle. */
+export function leitstandAuszug(L) {
+  if (!istObj(L) || !Array.isArray(L.anfragen)) return null;
+  const l = (v) => (Array.isArray(v) ? v : []);
+  return { anfragen: L.anfragen, rueckzahlungen: l(L.rueckzahlungen), belegverluste: l(L.belegverluste), tankbelegPapierkorb: l(L.tankbelegPapierkorb) };
+}
+
+const TAG = /^\d{4}-\d{2}-\d{2}/;
+const tagVon = (v) => (TAG.test(String(v == null ? "" : v)) ? String(v).slice(0, 10) : null);
+/** Les Anfragen du Leitstand → la liste blanche de lesen/innen/mitarbeiter.js (tankanfragen) : [{ ma, datum, status }] — ni montant,
+ *  ni km, ni nom, ni Baustelle, ni adresse. Une Anfrage retirée ou sans maId ne sort pas. null si ce n'est pas un modèle. */
+export function tankanfragenFlach(L) {
+  if (!istObj(L) || !Array.isArray(L.anfragen)) return null;
+  return L.anfragen.filter((a) => istObj(a) && !a.geloescht && a.maId != null && String(a.maId).trim())
+    .map((a) => ({ ma: String(a.maId).trim(), datum: tagVon(a.schichtInfo && a.schichtInfo.datum) || tagVon(a.createdAt), status: a.status == null ? null : String(a.status) }));
+}
+
+const ABWESENHEIT = /urlaub|krank|abwesen|arzt|kur\b|elternzeit|mutterschutz|pflege|sonderurlaub|freistell|beurlaub|^frei/i;   // = lesen/innen/mitarbeiter.js : un motif d'absence ne sort jamais
+const tag10 = (v) => { const t = v == null ? "" : String(v).trim(); return /^\d{4}-\d{2}-\d{2}/.test(t) ? t.slice(0, 10) : null; };
+/** state:sonstige_antraege (déjà sans paie, champs permis : antraegeAufbereiten) → [{ ma, art, status, datum }] ; une absence s'écrit « Abwesenheit » (jamais le motif) ; ni montant, ni nom, ni zielMitarbeiter. */
+export function antraegeFlach(liste) {
+  if (!Array.isArray(liste)) return null;
+  return liste.filter((a) => istObj(a) && a.mitarbeiterId != null && String(a.mitarbeiterId).trim())
+    .map((a) => ({ ma: String(a.mitarbeiterId).trim(), art: ABWESENHEIT.test(String(a.typ == null ? "" : a.typ)) ? "Abwesenheit" : String(a.typ == null ? "" : a.typ), status: a.status == null ? null : String(a.status), datum: tag10(a.createdAt) }));
+}
+
+/** Une lecture d'une clé du magasin : null si la lecture de `key` est tombée (lib/leseFehler.js, la même règle que l'écran). */
+async function ohneLeseFehler(key, wert) {
+  try { const m = await import("../../../lib/leseFehler.js"); return m.leseFehlerFuer(key) ? null : wert; } catch { return null; }
+}
+
+
+/** Berlin : le jour AAAA-MM-JJ d'un instant (la même règle que les écrans du bureau). */
+const berlinTag = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+const tagPlus = (tag, n) => { const d = new Date(`${tag}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+/** La fenêtre du Stand des Tagesberichte : du lundi d'il y a 4 semaines au dimanche de la semaine en cours (35 jours, ≤ 62 : la limite du RPC). */
+export function standFenster(jetzt = new Date()) {
+  const heute = berlinTag(jetzt), wt = new Date(`${heute}T12:00:00Z`).getUTCDay(), seitMontag = (wt + 6) % 7;
+  const montag = tagPlus(heute, -seitMontag);
+  return { von: tagPlus(montag, -28), bis: tagPlus(montag, 6) };
+}
+/** Les sommes par véhicule SEULEMENT : [{ fahrzeug: { id }, summe: { anzahl, km, betrag } }] (jamais la liste des trajets, qui nomme le conducteur). */
+export function fahrtenSummen(zeilen) {
+  if (!Array.isArray(zeilen)) return null;
+  return zeilen.filter(istObj).map((z) => ({ fahrzeug: { id: z.fahrzeug && z.fahrzeug.id }, summe: istObj(z.summe) ? { anzahl: z.summe.anzahl, km: z.summe.km, betrag: z.summe.betrag } : {} }));
+}
+
+/** QM (P-INNEN-QUELLEN-B) : les fiches de nichtkonformitaetenRepository.liste() sous la forme que lit lesen/innen/qm.js — LISTE BLANCHE :
+ *  { id, herkunft (l'art, un mot), ziel: { art, id (seulement pour une Baustelle) }, erfasstAm, status: nkStatus(n), bewertung: { schwere }, massnahmen: [{ frist }] }.
+ *  JAMAIS repris : titel, text, beschreibung, verantwortlich, erklaerungen, ergaenzungen, ursache, sofortmassnahme, la personne visée.
+ *  `statusVon` = nkStatus (lib/audit/nichtkonformitaeten.js). null si ce n'est pas une liste. */
+export function nkAuszug(liste, statusVon) {
+  if (!Array.isArray(liste) || typeof statusVon !== "function") return null;
+  const t = (v) => (v == null ? "" : String(v).trim());
+  return liste.filter((n) => istObj(n) && t(n.id)).map((n) => {
+    const z = istObj(n.ziel) ? n.ziel : {};
+    const art = t(z.art);
+    return {
+      id: t(n.id), herkunft: istObj(n.herkunft) ? t(n.herkunft.art) : t(n.herkunft),
+      ziel: { art, id: art === "baustelle" ? t(z.id) : "" },
+      erfasstAm: t(n.erfasstAm) || null, status: statusVon(n),
+      bewertung: istObj(n.bewertung) ? { schwere: t(n.bewertung.schwere) } : null,
+      massnahmen: (Array.isArray(n.massnahmen) ? n.massnahmen : []).filter((m) => istObj(m) && !m.zurueckgezogenAm).map((m) => ({ frist: t(m.frist).slice(0, 10) || null })),
+    };
+  });
+}
+
+/** Baustelle (P-INNEN-QUELLEN) : les Schichten de l'hôte (basis.schichten : baustelle, datum, kasten, ma) × l'attribution véhicule ↔
+ *  Mitarbeiter du Fuhrpark (`fuerMaAm` = fuhrpark/logic.js#fahrzeugFuerMitarbeiterAm, la règle de la FahrzeugAkte) →
+ *  [{ baustelle, datum, kasten, fahrzeug }] — fahrzeug = Kennzeichen (sinon le nom). Ni la personne, ni un montant. null si illisible. */
+export function baustelleFahrzeugeFlach(schichten, fahrzeuge, zuordnungen, fuerMaAm) {
+  if (!Array.isArray(schichten) || !Array.isArray(fahrzeuge) || !Array.isArray(zuordnungen) || typeof fuerMaAm !== "function") return null;
+  const t = (v) => (v == null ? "" : String(v).trim());
+  const fz = new Map(fahrzeuge.filter(istObj).map((f) => [t(f.id), f]));
+  const aus = [], vu = new Set();
+  for (const s of schichten) {
+    if (!istObj(s) || !t(s.baustelle) || !t(s.ma) || !tagVon(s.datum) || s.abwesend === true) continue;
+    const f = fz.get(t(fuerMaAm(zuordnungen, t(s.ma), tagVon(s.datum))));
+    const name = f ? t(f.kennzeichen) || t(f.name) : "";
+    if (!name) continue;
+    const k = [t(s.baustelle), tagVon(s.datum), s.kasten, name].join("|");
+    if (vu.has(k)) continue; vu.add(k);
+    aus.push({ baustelle: t(s.baustelle), datum: tagVon(s.datum), kasten: s.kasten == null ? null : s.kasten, fahrzeug: name });
+  }
+  return aus;
+}
+
+/** LE POINT D'ACCROCHE. Clé AUS : jamais consulté. */
+export const JE_QUELLEN_1220 = Object.freeze({
+  kraftstoff: Object.freeze({
+    // = kraftstoffRepository.leitstand() (useLeitstand de l'écran Leitstand), sans lohnabzuege, konten, bewegungen ni chats
+    leitstand: async () => {
+      const m = await import("../../kraftstoff/repository.js");
+      const L = await m.kraftstoffRepository.leitstand();
+      return ohneLeseFehler(m.FUELREQ_KEY, leitstandAuszug(L));
+    },
+    // = kraftstoffRepository.fahrzeuge() (useFahrzeuge) : [{ id, kennzeichen, typ, status, … }]
+    fahrzeuge: async () => {
+      const m = await import("../../kraftstoff/repository.js");
+      const f = await m.kraftstoffRepository.fahrzeuge();
+      return Array.isArray(f) ? f : null;
+    },
+  }),
+  // P-INNEN-QUELLEN-A : Berichte et Fuhrpark (lecture seule, le droit de l'écran)
+  berichte: Object.freeze({
+    // = tagesberichtRepository.standLesen({ von, bis }) (RPC tagesbericht_stand, QM / Leitung : le serveur refuse les autres) ; seulement avec la vue « berichte »
+    tbStand: async ({ rechte } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("berichte")) return null;
+      const m = await import("../../tagesbericht/repository.js");
+      const r = await m.tagesberichtRepository.standLesen(standFenster());
+      return istObj(r) && !r.fehler && !m.istFehler(r) && Array.isArray(r.personen) ? r : null;
+    },
+  }),
+  fuhrpark: Object.freeze({
+    // = fahrtenJeFahrzeug (logic.js, pur) sur fuhrparkRepository.uebersicht() (fahrzeuge, zuordnungen) et les Anfragen du Leitstand Kraftstoff (comme FahrzeugAkte) ;
+    // ni Mitarbeiter ni Einsätze du Wochenplan ne sont passés : seules les Fahrten d'une Anfrage genehmigt comptent. Une lecture tombée → null.
+    fahrten: async () => {
+      const [F, K, L] = await Promise.all([import("../../fuhrpark/repository.js"), import("../../kraftstoff/repository.js"), import("../../fuhrpark/logic.js")]);
+      const u = await F.fuhrparkRepository.uebersicht();
+      const le = await K.kraftstoffRepository.leitstand();
+      if (!istObj(u) || !Array.isArray(u.fahrzeuge) || !istObj(le) || !Array.isArray(le.anfragen)) return null;
+      if (await ohneLeseFehler(F.FUHRPARK_KEY, true) == null || await ohneLeseFehler(K.FUELREQ_KEY, true) == null) return null;
+      return fahrtenSummen(L.fahrtenJeFahrzeug({ fahrzeuge: u.fahrzeuge, mitarbeiter: [], einsaetze: [], anfragen: le.anfragen, zuordnungen: u.zuordnungen, periode: "woche", ankerIso: null }));
+    },
+  }),
+  qm: Object.freeze({
+    // = nichtkonformitaetenRepository.liste() (l'écran QM), état calculé par nkStatus ; remplace l'entrée brute de JE_DOMAENE.qm. Lecture tombée de state:nichtkonformitaeten → null
+    nichtkonformitaeten: async () => {
+      const m = await import("../../../lib/audit/nichtkonformitaeten.js");
+      const l = await m.nichtkonformitaetenRepository.liste();
+      return ohneLeseFehler(m.NK_KEY, nkAuszug(l, m.nkStatus));
+    },
+  }),
+  mitarbeiter: Object.freeze({
+    // = la même lecture kraftstoffRepository.leitstand(), à plat ; seulement avec l'écran Kraftstoff (fuel), comme l'écran Leitstand
+    tankanfragen: async ({ rechte = null } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("fuel")) return null;
+      const m = await import("../../kraftstoff/repository.js");
+      const L = await m.kraftstoffRepository.leitstand();
+      return ohneLeseFehler(m.FUELREQ_KEY, tankanfragenFlach(L));
+    },
+    // P-INNEN-QUELLEN-A : = state:sonstige_antraege (KV, la clé de l'écran Anträge) par sGet — PAS sonstigeAntraegeRepository.uebersicht() (Schicht-Abgleich qui écrit) ; seulement avec la vue « antr »
+    antraege: async ({ rechte = null } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("antr")) return null;
+      const [S, A] = await Promise.all([import("../../../lib/storage.js"), import("./innenAntraegeLesen1220.js")]);
+      const roh = await S.sGet(A.ANTRAEGE_KEY, null);
+      return ohneLeseFehler(A.ANTRAEGE_KEY, antraegeFlach(A.antraegeAufbereiten(roh)));
+    },
+  }),
+  baustelle: Object.freeze({
+    // = fuhrparkRepository.uebersicht() (l'écran Fuhrpark : fahrzeuge, zuordnungen) sur les Schichten de l'hôte ; seulement avec la vue « fzliste »
+    fahrzeuge: async ({ rechte = null, basis = null } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("fzliste")) return null;
+      const sch = istObj(basis) && Array.isArray(basis.schichten) ? basis.schichten : null;
+      if (!sch) return null;
+      const [F, L] = await Promise.all([import("../../fuhrpark/repository.js"), import("../../fuhrpark/logic.js")]);
+      const u = await F.fuhrparkRepository.uebersicht();
+      if (!istObj(u)) return null;
+      return ohneLeseFehler(F.FUHRPARK_KEY, baustelleFahrzeugeFlach(sch, u.fahrzeuge, u.zuordnungen, L.fahrzeugFuerMitarbeiterAm));
+    },
+  }),
+});

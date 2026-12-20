@@ -7,6 +7,7 @@
 // ============================================================
 
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
+import { innenForm1220An, INNEN_FORM_1220_CSS } from "./innenForm1220.js";
 
 // PLANSPIEL-3 · LIVRAISON §B 1219 — FORME DES INTÉRIEURS sous la clé fix:planspiel_innen_form_1219 (COORD 05:58).
 // AN : les règles ci-dessous sont ajoutées à la fin de innenCss() ; AUS (ou clé illisible) : rien n'est ajouté, la feuille est
@@ -138,5 +139,5 @@ export function innenCss(J = JETONS, N = JETONS_NACHT) {
 .pi-innen .pi-treffer-block{border-left:.25rem solid var(--pi-akzent);padding-left:.5rem;margin-bottom:.5rem}
 @media (max-width:30rem){.pi-innen{padding:.5rem}.pi-innen .pi-kopf{padding:1rem}.pi-innen .pi-kopf h1{font-size:var(--fs-3xl,1.375rem)}}
 @media (prefers-reduced-motion:reduce){.pi-innen *{transition:none!important}}
-${formAn() ? INNEN_FORM_CSS : ""}`;
+${formAn() ? INNEN_FORM_CSS : ""}${innenForm1220An() ? INNEN_FORM_1220_CSS : ""}`;
 }
