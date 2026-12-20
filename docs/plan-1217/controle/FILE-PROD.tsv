@@ -599,3 +599,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T16:52Z	c3/allumer-vergleich-ng-1220	cf2b7375a2	K-R3-C	C3	CONTROLE-OK	-	-	base 90dcb61c36 (1 commits)
 2026-12-20T16:53Z	c3/rouge-entlastung-belegt-1220	3e98eb8d85	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base 10e8515737 (1 commits)
 2026-12-20T16:57Z	reprise/c2-hotfix-h13-1220	890d924aa5	COORD2	C3	CONTROLE-OK	-	-	base 10e8515737 (12 commits)
+2026-12-20T17:00Z	c3/allumer-r3b-chromium-1220	dd000516f3	K-R3-B	C3	CONTROLE-OK	-	-	base 90dcb61c36 (2 commits)
