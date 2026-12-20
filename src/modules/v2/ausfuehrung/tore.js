@@ -16,7 +16,7 @@
 //  L'inventaire des gestes de ressources est, lui, IMPORTÉ (autopilotRessourcen/inventar.js, pur, sans import).
 //  PUR : aucun accès réseau, aucune horloge (l'instant est injecté).
 // ============================================================
-import { inventarVon, automatisierbar } from "../../autopilotRessourcen/inventar.js";
+import { inventarVon, automatisierbar } from "../../autopilotRessourcen/inventar.js"; import { empfaengerPruefungAn, empfaengerNoetig, empfaengerPruefen } from "../autonomie/empfaenger1220.js";   // concept:v2_empfaenger_pruefung_1220 (AUS : rien) — même ligne : les preuves d'audit citent tore.js par numéro de ligne
 
 export const V2_SCHALTER = "concept:v2_ausfuehrung_1216";
 // — copie conforme de src/lib/autopilot/autopilot.js:11-13 et :37 (banc tore.test.js : « mêmes constantes que la source ») —
@@ -119,12 +119,22 @@ export function torPruefen(op, lage = {}, { recht, version = null, ja = null, an
   const kritisch = (op && (op.kunde || op.art === "unumkehrbar")) || g.regel === "einspruch";
   if (n === AUTOPILOT_REGEL.NACH_JA) {
     if (!ja || (op && op.version != null && txt(ja.version) !== txt(op.version))) return r("nach_ja", "Stufe 3: bereit, wartet auf dein Ja für diese Fassung.");
-    if (!kritisch) return r("allein", "Ja für diese Fassung liegt vor.");
+    if (!kritisch) { const e = empfaengerSperre(op, g, lage); if (e && !e.ok) return r("vorschlag", `${e.text}: nur Vorschlag.`); return r("allein", "Ja für diese Fassung liegt vor.", e ? { empfaenger: e.an } : {}); }   // concept:v2_empfaenger_pruefung_1220
   }
   if (kritisch) {
     if (!ankuendigung || !Number.isInteger(ankuendigung.zeit)) return r("ankuendigen", "Kunde oder nicht umkehrbar: erst ankündigen, dann 24 Std. Einspruchsfrist.");
     if (ankuendigung.nein) return r("mensch", "Einspruch erhalten: der Schritt bleibt beim Menschen.");
     if (!Number.isInteger(lage.jetzt) || lage.jetzt < ankuendigung.zeit + EINSPRUCH_MINUTEN) return r("warten_einspruch", "Einspruchsfrist läuft noch.", { bis: ankuendigung.zeit + EINSPRUCH_MINUTEN });
   }
-  return r("allein", (lage && lage.karte && lage.karte["fix:v2_sprache_1219"] === "an") ? `Stufe ${n}: Josan führt den bestehenden Schritt aus.` : `Stufe ${n}: Josan führt den bestehenden Geste aus.`);   // fix:v2_sprache_1219 (E-L3 ; AUS : à l'octet)
+  const e = empfaengerSperre(op, g, lage);   // concept:v2_empfaenger_pruefung_1220 : AVANT l'exécution ; clé AUS → null, rien ne change
+  if (e && !e.ok) return r("vorschlag", `${e.text}: nur Vorschlag.`);
+  return r("allein", (lage && lage.karte && lage.karte["fix:v2_sprache_1219"] === "an") ? `Stufe ${n}: Josan führt den bestehenden Schritt aus.` : `Stufe ${n}: Josan führt den bestehenden Geste aus.`, e ? { empfaenger: e.an } : {});   // fix:v2_sprache_1219 (E-L3 ; AUS : à l'octet)
+}
+
+/** concept:v2_empfaenger_pruefung_1220 (C3 20.12, concept 14.5 Terrain) : le destinataire réel et son remplaçant, contrôlés juste
+ *  avant « allein ». Clé AUS, ou geste hors terrain sans champ `empfaenger` → null (aucune lecture). Il n'ajoute qu'un blocage. */
+function empfaengerSperre(op, g, lage) {
+  if (!empfaengerPruefungAn(lage && lage.karte)) return null;
+  if (!empfaengerNoetig({ domaene: g.domaene, modul: op && op.modul, op })) return null;
+  return empfaengerPruefen(op && op.empfaenger);
 }

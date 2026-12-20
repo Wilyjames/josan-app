@@ -24,4 +24,10 @@ export const HZ_KOMPLEMENTE = Object.freeze([
   [" import { useMitRechten } from \"../ansicht/mzRechte/useRechte.js\";   // I161g (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : droits non lus → « nicht gelesen », jamais « keine … offen » ·", "   //"],
   ["useMitRechten(useVerdikte(kopieVerdikte, suite ? { heute, runde, voll: true, heuteWoche: warumAn() } : { heute, runde, voll: true }))",
     "useVerdikte(kopieVerdikte, suite ? { heute, runde, voll: true, heuteWoche: warumAn() } : { heute, runde, voll: true })"],
+  // compléments du lot fix:v2_mz_pflicht_alarm_1220 (compte 3, 20.12.2026, AUS : `mitPflichtAlarm` rend l'objet reçu) : import,
+  // les 2 calculs du schirm (bloc d'hier, bloc SUITE) et la ligne « Pflicht-Alarme » du bloc SUITE. Chacun trouvé exactement 1 fois.
+  ["import { mitPflichtAlarm } from \"./pflichtAlarm.js\";   /* fix:v2_mz_pflicht_alarm_1220 (AUS : même objet) */ ", ""],
+  ["mitPflichtAlarm(ersterSchirm({ mz, daten, heute, gemeinsam }), daten, heute)", "ersterSchirm({ mz, daten, heute, gemeinsam })"],
+  ["mitPflichtAlarm(ersterSchirm({ mz: mitFristTag(mz), daten, heute, gemeinsam: null }), daten, heute)", "ersterSchirm({ mz: mitFristTag(mz), daten, heute, gemeinsam: null })"],
+  ["{s.pflichtText ? <p className=\"v2hz-leise\" data-v2hz=\"pflicht\">{tt(s.pflichtText)}</p> : null}", ""],
 ].map((p) => Object.freeze(p)));

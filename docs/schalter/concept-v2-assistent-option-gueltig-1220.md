@@ -4,7 +4,7 @@
 
 **Retour** : clé absente, illisible ou ≠ "an" → `mitOption` rend la réponse reçue, le MÊME objet : l'Assistent est identique à l'octet.
 
-**Profil** : jedes Profil, das die Ansicht „plan“ hat (le droit du domaine « v2_verdikte »).
+**Profil** : jedes Profil, das die Ansicht „plan“ hat (das Recht der Domäne « v2_verdikte »).
 
 ## Pourquoi
 Le tableau 15.3 demande, pour « Puis-je prendre ce chantier lundi ? », « coût connu et validité de l'option ». La réponse du type `baustelle_annehmen` ne disait ni l'un ni l'autre.

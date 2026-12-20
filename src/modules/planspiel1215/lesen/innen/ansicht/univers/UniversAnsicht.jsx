@@ -18,7 +18,7 @@ import { kwText } from "../InnenAnsicht.jsx";
 import { Karte } from "./karte.jsx";
 import { universModell } from "./universModell.js";
 import UniversBild, { TON_FARBE, TON_ICON, TON_WORT } from "./UniversBild.jsx";
-import { nurBildAn } from "./universSchalter.js";   import { kastenLinks1220 } from "../../../../../../lib/fixPlanspielInnenLiensKasten1220.js";
+import { knopfGrund } from "../../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */   import { nurBildAn } from "./universSchalter.js";   import { kastenLinks1220 } from "../../../../../../lib/fixPlanspielInnenLiensKasten1220.js";
 import { QuartierPanel, quartierVoll, nurBildSchritt } from "./nurBild.jsx";
 
 export const UNIVERS_CSS = `
@@ -55,7 +55,7 @@ function Leiste({ pfad, titel, onZiel, onZurueck, aktionen, kw }) {
     : vorher && vorher.ziel && typeof onZiel === "function" ? () => onZiel(vorher.ziel) : null;
   return (
     <nav className="pi-leiste" aria-label="Pfad">
-      <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
+      <button type="button" className="pi-knopf" disabled={!zurueck} title={knopfGrund(!zurueck, "Schon auf der obersten Ebene")} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
       <ol className="pi-pfad">
         {pfadVoll.map((p, i) => {
           const letzt = i === pfadVoll.length - 1;

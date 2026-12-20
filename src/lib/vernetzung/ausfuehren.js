@@ -11,6 +11,7 @@
 import { stufeFuer } from "./stufe.js";
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel } from "./gesten.js"; import { alsZwilling } from "./pontHoerer.js";   // LOT 56
+import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
@@ -54,10 +55,20 @@ export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausge
   if (!String(schluessel || "").trim()) return { lief: false, grund: "ohne_schluessel", stufe };
   let entwurf;
   try { entwurf = flach(g.entwurf(ctx)); } catch { return { lief: false, grund: "entwurf", stufe }; }
+  const s5 = stufe === 4 && r.wirksam >= 5 && stufe5An() ? stufe5Pruefen({ r, g, gesteDeckel: gesteDeckel(g, ctx), extraDeckel, ablauf: a, ausgeloestVon, quellen }) : null;   // concept:v2_stufe5_messung_1220 : clé AUS → null, rien ne change
+  const vorher = s5 && s5.verfuegbar ? await stufe5Messen(porten, g.id) : null;   // mesure AVANT, lecture seule
   const auftrag = await porten.anlegen({ p_geste: g.id, p_ablauf: a, p_schritt: s, p_entwurf: entwurf, p_stufe: stufe,
     p_schluessel: String(schluessel).trim(), p_einspruch_stunden: g.einspruchStunden });
-  if (!auftrag || auftrag.fehler) return { lief: false, grund: "server", code: auftrag ? auftrag.code : "", stufe };
-  return { lief: true, stufe, effekt: EFFEKT[stufe], auftrag, deckel, grund: r.grund };
+  if (!auftrag || auftrag.fehler) return mitStufe5({ lief: false, grund: "server", code: auftrag ? auftrag.code : "", stufe }, s5, vorher, null);
+  return mitStufe5({ lief: true, stufe, effekt: EFFEKT[stufe], auftrag, deckel, grund: r.grund }, s5, vorher, s5 && s5.verfuegbar ? await stufe5Messen(porten, g.id) : null);
+}
+/** concept:v2_stufe5_messung_1220 : sans contrôle de niveau 5 (clé AUS, niveau < 5) → l'objet tel quel. Sinon le contrôle, la version
+ *  antérieure et la mesure avant / après (« nicht gemessen » si illisible). L'ordre au serveur reste celui du niveau 4. */
+function mitStufe5(o, s5, vorher, nachher) {
+  if (!s5) return o;
+  const stufe5 = { stufe: 5, verfuegbar: s5.verfuegbar, gruende: s5.gruende, bereich: s5.bereich, schwellen: s5.schwellen, vorVersion: s5.vorVersion, anpassung: s5.anpassung };
+  if (s5.verfuegbar) Object.assign(stufe5, { server: STUFE5_TEXT.server, messung: { vorher: vorher || "nicht gemessen", nachher: nachher || "nicht gemessen" } });
+  return { ...o, stufe5 };
 }
 
 /** Exécute un ordre « faellig » par le geste enregistré, puis le marque. → { lief, status, grund? } */
