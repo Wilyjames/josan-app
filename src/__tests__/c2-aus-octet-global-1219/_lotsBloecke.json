@@ -1,5 +1,31 @@
 [
  {
+  "lot": "K-ROUGES-T6 personal ohne id (fix:v2_personal_ohne_id_1220)",
+  "marker": "docs/schalter/fix-v2-personal-ohne-id-1220.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "import { textOhneIds } from \"./personalKeineId1220.js\";   // fix:v2_personal_ohne_id_1220 (AUS : le texte du moteur, même chaîne)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "satz: textOhneIds(t.text, a.eingabe.bedarfe)",
+    "vorher": "satz: t.text"
+   },
+   {
+    "datei": "src/modules/v2/anschluss/datenFehlen.js",
+    "nachher": "import { bedarfDoppeltOhneId } from \"./personalKeineId1220.js\";   // fix:v2_personal_ohne_id_1220 (AUS : le même grund)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/datenFehlen.js",
+    "nachher": "bedarfDoppeltOhneId({ ...g }, anschluss)",
+    "vorher": "({ ...g })"
+   }
+  ]
+ },
+ {
   "lot": "K-SELBST-LESEN (fix:v2_selbst_lesen_1219)",
   "marker": "docs/schalter/fix-v2-selbst-lesen-1219.md",
   "bloecke": [
