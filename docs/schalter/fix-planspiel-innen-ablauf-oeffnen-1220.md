@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["fix:planspiel_innen_ablauf_oeffnen_1220"]` = "an". Livrée AUS. Clé `fix:` : aucune ligne dans plan.js.
 **Profil** : jedes Profil mit Planspiel, das das Innere „Mitarbeiter“ öffnet. Wirkt nur mit `planspiel:innen_mitarbeiter_1218` und `planspiel:ablauf_innen_1218` (sans elle, l'hôte ne passe pas `ablaufZiel` : aucun bouton). Lue dans `quellen.karte` (la carte que l'hôte passe à chaque lecteur), comme `fix:planspiel_gesten_null_1219`.
-**Rückweg** : clé absente, illisible ou différente de "an" → `lesen/innen/mitarbeiter.js` rend le modèle d'avant : modèle et HTML de la vue Mitarbeiter identiques à l'octet à la prod d427e8be69 (banc ①, empreintes `src/modules/planspiel1215/lesen/innen/__tests__/fixtures/ablauf-oeffnen-1220-aus.json`, calculées sur d427e8be69). SQL : `update public.app_config set value = value - 'fix:planspiel_innen_ablauf_oeffnen_1220' where key = 'read_from';`
+**Rückweg** : clé absente, illisible ou différente de "an" → `lesen/innen/mitarbeiter.js` rend le modèle d'avant : modèle et HTML de la vue Mitarbeiter identiques à l'octet à la prod cce401ff34 (banc ①, empreintes `src/modules/planspiel1215/lesen/innen/__tests__/fixtures/ablauf-oeffnen-1220-aus.json`, calculées sur cce401ff34). SQL : `update public.app_config set value = value - 'fix:planspiel_innen_ablauf_oeffnen_1220' where key = 'read_from';`
 
 **Pourquoi** : ordre n°107 (COORD2 → COORD3). Relevé `docs/plan-1217/compte3/INNEN-BRANCHEMENT-1220.md` : les intérieurs Mitarbeiter et Zwilling n'ont aucun « Ablauf öffnen ».
 
