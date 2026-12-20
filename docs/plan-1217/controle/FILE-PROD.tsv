@@ -614,3 +614,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T18:21Z	reprise/c2-hotfix-h16-1220	e464e1f6c3	COORD2	C3	CONTROLE-OK	-	fix:v2_zuordnung_server_1220	base 712abfbaa3 (5 commits)
 2026-12-20T18:25Z	c3/rouges-preex2-1220	f845ed8884	P-INNEN-RELEVE	C3	CONTROLE-OK	-	-	base 97cb936e80 (1 commits)
 2026-12-20T18:33Z	c3/rouges-preex2-1220	5af0c8d2e6	P-INNEN-RELEVE	C3	CONTROLE-OK	-	-	base 712abfbaa3 (2 commits)
+2026-12-20T18:38Z	c3/rouges-preex2-ab-1220	7d8dd54a6c	K-CONCEPT-LOTS	C3	CONTROLE-OK	-	-	base e464e1f6c3 (2 commits)
