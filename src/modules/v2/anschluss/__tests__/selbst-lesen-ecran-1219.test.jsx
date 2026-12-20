@@ -62,8 +62,10 @@ const LOT = ["src/modules/v2/anschluss/QuellenBand.jsx", "src/modules/v2/anschlu
 export const BLOECKE = Object.freeze({
   "src/modules/v2/anschluss/QuellenBand.jsx": [
     { nachher: 'import { useSelbstStand } from "./selbstHook.js"; import { NICHT_SELBST } from "./selbstLesen.js";   /* fix:v2_selbst_lesen_1219 (AUS : null, rien lu) */ ', vorher: "" },
-    { nachher: "const SELBST_SATZ = `Noch kein Wochenplan geöffnet: Wochenplan nicht gelesen (${NICHT_SELBST[0].grund}) Die übrigen Quellen liest die V2 selbst, nur lesend.`;   // fix:v2_selbst_lesen_1219\n", vorher: "" },
-    { nachher: "  const selbst = useSelbstStand(stand, L);   // fix:v2_selbst_lesen_1219 AN, sans plan : les sources lues par la V2 elle-même (le Wochenplan reste non lu)\n", vorher: "" },
+    // 848a4525a1 (K-HORS-LISTE n°66, 20.12) : SELBST_SATZ et `const selbst` repliés sur la ligne précédente (même nombre de lignes) ;
+    // le bloc est le morceau ajouté à cette ligne, de l'espace qui le précède à la fin du commentaire (le saut de ligne reste).
+    { nachher: " const SELBST_SATZ = `Noch kein Wochenplan geöffnet: Wochenplan nicht gelesen (${NICHT_SELBST[0].grund}) Die übrigen Quellen liest die V2 selbst, nur lesend.`;   // fix:v2_selbst_lesen_1219", vorher: "" },
+    { nachher: " const selbst = useSelbstStand(stand, L);   // fix:v2_selbst_lesen_1219 AN, sans plan : les sources lues par la V2 elle-même (le Wochenplan reste non lu)", vorher: "" },
     { nachher: "useMemo(() => (selbst ? { ...echtLesen(selbst, { heute: heuteIso() }), gelesen: false, selbst: true } : L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L, selbst]);",
       vorher: "useMemo(() => (L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L]);" },
     { nachher: '{tt(q.selbst ? SELBST_SATZ : "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}', vorher: '{tt("Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}' },
