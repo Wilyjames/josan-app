@@ -4738,3 +4738,7 @@ Restent ouvertes, non concernées : 16.7, 19.2, 18.6 et 19.1.
 - Prod 8e88ae71b3 inchangée. conso : 235 · 235 · SANS VERDICT 0. ETAT TOTAL 66 (65 NP garde paie et 1 à traiter, n91).
 - PRÊT depuis la ronde précédente : pilot-kopie-ref-gen b12b0fa8c8 (rouges) ; concept lot 16 (dcf8a42943) et lot 26 (212bfc1e39), migrations à poser par COORD2.
 - LENTEUR, hotfix en cours, à résultat identique : Lage (fix:v2_lage_schnell_1220, kennungNamen recalculé 26 fois), chez P-INNEN-WOCHE-BAU ; accueil chefin (fix:gf_cockpit_schnell_1220, useGfZahlen relancé 13 fois, code de paie non touché), chez P-INNEN-RELEVE. K-CONCEPT-LOTS remesure chacun, clé AUS puis AN.
+
+### C3 22:36Z — rouges Leitstand (n°131) : NON PROUVÉS par la garde de paie
+K-ROUGES-LEITSTAND, sur d8742681d1, en UTC = Berlin : les 54 rouges des 12 fichiers Leitstand ont UNE cause, le bouchon vite de la garde de paie (be5b6b196f1). Il remplace par une fonction vide la fonction de semaine du fichier de paie de la semaine, d'où « alle is not iterable » (51) et « is not a function » (3). Aucun correctif côté Leitstand ne tient sans toucher ce fichier de paie ou la garde. sicht-1218 « > 5 » : il compte des fichiers que la garde cache (2c01fd6ff6) ; le corriger demande de toucher la garde.
+→ Ces 13 rejoignent la demande au Chef en tête de ce fichier (approbation dans une session), et la proposition devient (5) : laisser le vrai fichier de semaine se charger sous vitest, puis rejouer les 12 fichiers en UTC et en Berlin. Rien n'a été contourné. ETAT : 79 au total, dont 77 NON PROUVÉS et 2 à traiter.
