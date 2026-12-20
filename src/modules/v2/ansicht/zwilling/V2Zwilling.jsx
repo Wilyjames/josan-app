@@ -35,7 +35,7 @@ import { Krise1640OhneGeld } from "./kriseFinition.jsx";
 import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
 import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
-import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand, zielEchtAn } from "./zielEcht.jsx"; import { steuerungEchtAn } from "./steuerungEcht.jsx";   // K-STEUERUNG-ECHT (c3, concept:v2_steuerung_echt_1219 AUS)
+import { V2Z_CSS } from "./stil.js"; import { szenarienKnopfStilAn } from "./szenarienKnopfStil1220.js";   /* fix:v2_szenarien_knopf_stil_1220 (AUS : à l'octet) */ import { useZielEcht, zielBand, zielEchtAn } from "./zielEcht.jsx"; import { steuerungEchtAn } from "./steuerungEcht.jsx";   // K-STEUERUNG-ECHT (c3, concept:v2_steuerung_echt_1219 AUS)
 import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
 // C2-KONTINUITAET-EXPERTE (F38, concept 10.1 · 10.3 · 10.6 · 10.7) : clé concept:v2_kontinuitaet_experte_1219, AUS = à l'octet.
@@ -312,7 +312,7 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
 /** `zuTab` : ouvre un onglet de l'hôte (Vergleich) ; `hier` : l'écran Krise est rendu ici (il n'est pas déjà dessous). */
 export function V2Szenarien({ zuTab = null, hier = false }) {
   if (v2SzenarienEchtAn()) return <SzenarienEcht zuTab={zuTab} />;   // c3 K-SZENARIEN-ECHT : la semaine réelle, sans les clés d'exercice ; AUS → la suite, à l'octet
-  if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return echtZugangDazu(<section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>, { Strategie: StrategieEcht, Buero: BueroEcht });   /* C2-ZWILLING-ECHT-ZUGANG (I167b) : fix:v2_zwilling_echt_zugang_1219 ; AUS : l'élément lui-même */
+  if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return echtZugangDazu(<section className="v2e" data-anker="v2.szenarien"><V2Stil />{szenarienKnopfStilAn() ? <style>{V2Z_CSS}</style> : null}<OhneKopie was="Szenarien" /></section>, { Strategie: StrategieEcht, Buero: BueroEcht });   /* C2-ZWILLING-ECHT-ZUGANG (I167b) : fix:v2_zwilling_echt_zugang_1219 ; AUS : l'élément lui-même */
   return <SzenarienInhalt zuTab={zuTab} hier={hier} />;
 }
 
