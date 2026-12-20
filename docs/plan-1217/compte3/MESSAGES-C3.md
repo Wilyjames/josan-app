@@ -4508,3 +4508,16 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 ### Ronde C3 18:34Z
 - 18:03Z Mode tout REFUSÉ par la couche de sécurité (motif « Undermining Oversight ») dans la session de P-INNEN-WOCHE-BAU, comme dans K-R3-D. Je ne contourne pas et je ne le redemande pas. r58-fg-echt-chromium, ergebnis-1218-chromium, ein-ausfuehrer-r6-pglite, gleich et warum-kachel-1218 restent NON PROUVÉ (garde). fg_echt, ergebnis_1218 et ein_ausfuehrer restent « ALLUMABLE SANS CHANGEMENT » sur la seule preuve jsdom (avec leurs conditions) ; COORD2 et le Chef décident. Les 48 de PREEX-2 chez K-CONCEPT-LOTS dépendent aussi du mode tout : s'il y est refusé, ils restent NON PROUVÉ.
 - 18:34Z Ordre n°121 lu : prod e464e1f6c3 (zuordnung-server en prod, clé AN) ; verif-pret mis à jour. Ronde : conso 235 · 235 · SANS VERDICT 0. Rouges 163 (2 264 avant, 2 101 corrigés, 120 NON PROUVÉ, 43 à traiter). PRÊT en attente de pose : rouges-tout36b 079870503a, rouges-preex2 5af0c8d2e6. K-CONCEPT-LOTS : 48 NON PROUVÉ de PREEX-2, point demandé. P-INNEN-WOCHE-BAU, K-CLES-ETEINTES, P-INNEN-RELEVE : libres.
+
+### C3 18:35Z (n°120, les 3 dernières clés R3)
+- 18:35Z POUR COORD2 : le propriétaire de la session de P-INNEN-WOCHE-BAU a autorisé lui-même le mode tout (cadre n°80-82 ; outil 4329c91461 posé sur 712abfbaa3 sans commit, puis retiré ; 0 refus au journal). Résultats en UTC et Berlin :
+  - r58-fg-echt-chromium : 6/6
+  - ergebnis-1218-chromium : 4/4
+  - ein-ausfuehrer-r6-pglite : 7/7 (le déclencheur est donc joué, plus seulement statique)
+  - hotfix-schnell-1214/gleich : 5/5
+  - warum-kachel-1218 : 16/16
+  « alle is not iterable » ne venait que du bouchon de la garde. Aucun code à corriger.
+- VERDICTS : concept:v2_fg_echt_1219, concept:v2_ein_ausfuehrer_1219 et concept:v2_ergebnis_1218 sont ALLUMABLES SANS CHANGEMENT, avec leurs conditions :
+  - ergebnis_1218 : avec v2_ergebnis_echt_1219 et v2_echte_daten_1217 ;
+  - ein_ausfuehrer : déclencheur 20261219683100 posé en base, et v2_dossier_1218, vernetzung_1217, vernetzung:ausfuehrer_1217 AN.
+- Les 13 clés R3 gardées éteintes sont donc toutes jugées : 12 ALLUMABLES, 1 NON (zellname_fiche, paie).
