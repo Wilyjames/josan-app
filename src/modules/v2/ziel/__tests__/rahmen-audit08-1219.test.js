@@ -105,6 +105,7 @@ describe("concept 8.3 · effet d'une acquisition : heures rendues possibles et c
 const IMPORTEURE_ERLAUBT = Object.freeze({
   "modules/v2/ansicht/inverse/reelSchalter.js": ["BETRAEGE_STANDARD"],
   "modules/v2/ansicht/inverse/reelWelt.js": ["BETRAEGE_STANDARD", "betraegeFuer"],
+  "modules/v2/ansicht/tafelZusatz/rahmenTafel.js": ["RESERVE_SOLL_STANDARD", "aenderungsLast", "erwerbWirkung", "reserveSollPruefen"],   // 80cd546ff22 (train 6, K-CONCEPT-TAFEL T3) : concept:v2_reserve_soll_1220 AUS
 });
 describe("clé AUS : rahmen.js n'est importé que par ses bancs et les deux lecteurs nommés d'inverse-reel", () => {
   it("clé et liste exacte des importeurs dans src, avec les noms importés", () => {
@@ -124,7 +125,8 @@ describe("clé AUS : rahmen.js n'est importé que par ses bancs et les deux lect
     //  Seuls ces deux fichiers, joints SEULEMENT par l'écran InverseEcht.jsx, qui ne rend rien sans sa clé : AUS → app identique.
     const INVERSE = ["src/modules/v2/ansicht/inverse/reelSchalter.js", "src/modules/v2/ansicht/inverse/reelWelt.js"];
     const rel = (f) => f.slice(SRC.length - "src".length);
-    expect(importeure.map(rel).sort()).toEqual(INVERSE);
+    const TAFEL = ["src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js"];   // 80cd546ff22 (train 6) : concept:v2_reserve_soll_1220 AUS — LISTE EXACTE
+    expect(importeure.map(rel).sort()).toEqual([...INVERSE, ...TAFEL].sort());
     const vonInverse = alle(SRC).filter((f) => !f.includes("__tests__") && /inverse\/reel(Schalter|Welt)(\.js)?["']|\.\/reel(Schalter|Welt)(\.js)?["']/.test(readFileSync(f, "utf8"))).map(rel).sort();
     expect(vonInverse).toEqual(["src/modules/v2/ansicht/inverse/InverseEcht.jsx", "src/modules/v2/ansicht/inverse/reelWelt.js"]);
     expect(readFileSync(join(SRC, "modules/v2/ansicht/inverse/InverseEcht.jsx"), "utf8")).toMatch(/v2InverseReelAn\(\)/);

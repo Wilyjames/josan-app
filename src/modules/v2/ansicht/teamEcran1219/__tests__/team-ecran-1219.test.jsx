@@ -159,12 +159,16 @@ describe("droits, noms, sources non lues, prix", () => {
     const v = sichtbar(karteHtml(R40(), als("teamleiter"), { auswahl: ["e01", "e02"] }));
     expect(v).not.toMatch(/\be0\d\b/);
   });
-  it("prix : décision D3 absente → « Preis je Nacht: nicht festgelegt », aucun € ; « Std. », jamais « h »", () => {
+  // Décision D3 adoptée (a7ac50fdee4, train 6, COORD2 sur délégation du Chef, clé concept:v2_team_unterkunft_1219) : le moteur
+  //  rend « Preis je Nacht: 55 € (simuliert) » ; l'écran le relaie tel quel. Avant D3 : PREIS_TEXT (« nicht festgelegt »).
+  const PREIS_D3 = "Preis je Nacht: 55 € (simuliert).";
+  it("prix : décision D3 (55 €, simuliert) → la phrase exacte du moteur, aucun autre € ; « Std. », jamais « h »", () => {
     karte(ALLE);
     for (const a of [[], ["e01", "e02"]]) {
       const t = sichtbar(karteHtml(R40(), als("teamleiter"), { auswahl: a }));
-      expect(t).toContain(PREIS_TEXT);
-      expect(t).not.toMatch(/€|EUR|nicht gemessen/);
+      expect(t.split(PREIS_D3).length - 1).toBe(1);
+      expect(t).not.toContain(PREIS_TEXT);
+      expect(t.replace(PREIS_D3, "")).not.toMatch(/€|EUR|nicht gemessen/);
       expect(t).not.toMatch(/\d\s?h\b/);
     }
   });

@@ -20,7 +20,7 @@ import { selbstRueckVersionAn, INZWISCHEN_GEAENDERT } from "../../../../lib/zwei
 import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 /** Le client serveur de l'app, chargé au premier appel (comme selbstPorten de la page) ; injecté dans la brique pure porten.js. */
-async function echtesRpc(name, args) {
+export async function echtesRpc(name, args) {
   const { supabase } = await import("../../../../supabase.js");
   const { data, error } = await supabase.rpc(name, args);
   if (error) throw error;

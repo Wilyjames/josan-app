@@ -7,13 +7,15 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { echtStand } from "../../anschluss/__tests__/_echtWelt.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { alsProfil, rechteLeeren, standardZeilen } from "../../anschluss/__tests__/_rechte.js";
+import { LAUF_LESER } from "../../anschluss/sicht.js";
 import { V2_SIGNAL_ZUSTAENDE } from "../../anschluss/schalter.js";
 import { markenTorSetzen, markenLaden, _markenLeeren } from "../../anschluss/marken.js";
 import { SignalMarken } from "../../anschluss/SignalMarken.jsx";
 import { ereignisDef } from "../ereignisse.js";
 import { akteZeilen, dossierAkteAn, objektReferenz, zeitpunkt, V2_DOSSIER_AKTE_SCHALTER, V2_ABSCHLUSS_LN_SCHALTER } from "../audit12.js";
 
-afterEach(() => { schalterLeserSetzen(null); _markenLeeren(); markenTorSetzen(null); vi.unstubAllGlobals(); });
+afterEach(() => { rechteLeeren(); schalterLeserSetzen(null); _markenLeeren(); markenTorSetzen(null); vi.unstubAllGlobals(); });
 const MITTWOCH_NEIN = () => { const s = echtStand(); for (const [id, t] of Object.entries(s.verf)) if (id !== "e04") t["2026-12-16"] = "nein"; return s; };
 const OST = "KW51-2026|2|2";
 const D = "dossier:schicht:schicht|kw51-2026|2|2";
@@ -55,7 +57,18 @@ describe("Dossier-Akte · clé AUS = octet (renderToStaticMarkup)", () => {
 });
 
 describe("Dossier-Akte · clé AN", () => {
+  it("droits (c3/v2-akte-sicht-1220) : sans droit « plan » lu pour le profil qui lit, AUCUNE fiche (le calcul n'est pas lu) ; SignalMarken.jsx est dans LAUF_LESER", () => {
+    expect(LAUF_LESER).toContain("SignalMarken.jsx");
+    karte({ [V2_DOSSIER_AKTE_SCHALTER]: "an" });
+    rechteLeeren();   // table des droits non lue → rien n'est ouvert
+    expect(bild()).not.toContain("data-v2-akte");
+    alsProfil("chefin", standardZeilen().filter((z) => z.permission !== "ansicht.plan"));   // table lue, mais personne n'a ansicht.plan
+    expect(bild()).not.toContain("data-v2-akte");
+    alsProfil("chefin");
+    expect(bild()).toContain("data-v2-akte");
+  });
   it("le dossier montre incident, événement source, objets atteints et versions, actions — sans id technique", () => {
+    alsProfil("chefin");
     karte({ [V2_DOSSIER_AKTE_SCHALTER]: "an" });
     const x = bild();
     expect(x).toContain('data-v2-akte=""');
@@ -71,6 +84,7 @@ describe("Dossier-Akte · clé AN", () => {
     const f = vi.fn(() => { throw new Error("aucun appel réseau attendu"); });
     vi.stubGlobal("fetch", f);
     markenTorSetzen(tor([{ dossier_id: D, profil: "chefin", gelesen_am: "2026-12-15T10:00:00Z", uebernommen_am: "2026-12-15T10:30:00Z" }]));
+    alsProfil("chefin");
     karte({ [V2_DOSSIER_AKTE_SCHALTER]: "an" });
     await markenLaden("chefin");
     const n = geschrieben.length;
