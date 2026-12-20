@@ -4563,3 +4563,9 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - Ouvrir le Wochenplan télécharge et analyse donc 1,8 Mo de plus qu'hier. Hier, PlanungsPanel ne faisait pas partie des 16 écrans qui importaient geteilt-mz.
   - Le paquet geteilt n'a grossi que de 1 %. Ce matin, 42 modules nouveaux (382 Ko).
   - Le hotfix c3/chunk-geteilt-leger-1220 traite le Wochenplan et geteilt-mz, en plus du JSON de 1,29 Mo.
+- 19:23Z RECTIFICATION (P-INNEN-WOCHE-BAU) : la « cause d'aujourd'hui » annoncée plus haut est FAUSSE.
+  - geteilt-mz était déjà chargé hier par le Wochenplan, par un chemin indirect.
+  - Écran Wochenplan mesuré dans Chromium : 4 935 Ko gz hier, 4 994 Ko aujourd'hui (+1 %). Les paquets n'expliquent PAS « devenue lente aujourd'hui ».
+  - Le JSON de 1,29 Mo du groupe geteilt est là depuis avant-hier. Le sortir changerait le comportement : son seul lecteur est katalogTor.js, synchrone, atteint depuis App.jsx et ZwillingModulBand, tous deux épinglés. Ce n'est donc pas fait.
+  - Gardé (bancs en cours) : react-router résolu en version production.
+- 19:23Z Suite : comparaison HIER (437ee538df, carte d'hier) contre AUJOURD'HUI (87e9ac4042, carte d'aujourd'hui), à l'ouverture du Wochenplan et du Leitstand, même scène. Si aujourd'hui est plus lent, bisection par groupe de clés, puis par commit. Le cache de berlinTeile (980 ms au Leitstand) reste un gain certain (K-CLES-ETEINTES).
