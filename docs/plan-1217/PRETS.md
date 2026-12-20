@@ -696,3 +696,39 @@
     - le banc fait un git show de 499e94f188 dans un processus fils ; si le commit manque, le banc rougit (pas de faux vert) ;
     - le serveur n'a toujours aucune garde Projekte.
   - ÉCART déclaré : un comptage git grep avec une pathspec incomplète (une seule exclusion), qui n'a affiché qu'un nombre, aucun nom. Refait avec la pathspec complète : 0.
+- C3 03:20Z PRÊT (train 6) c3/v2-abschluss-ln-1220 @39fdaadcbd (C-SIGNALE2 lot 1). Empilé sur ffdb7fe972, base 437ee538df, 1 commit de plus, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_abschluss_ln_1220 (AUS), fiche docs/schalter/concept-v2-abschluss-ln-1220.md, 1 ligne dans le plan des clés.
+  - Changements : propagation/audit12.js et anschluss/signale.js. ln/ruecklauf.js n'est pas touché, car 2 bancs l'exigent.
+  - AN : un LN refusé ne se clôt que sur une version recevable, ACCEPTÉE par le destinataire habilité. D'ici là, la ligne reste avec « nicht abgeschlossen ».
+  - NICHT GELESEN : aucune lecture V2 ne rattache la pièce (statut, version, contrôle) au fait du serveur. L'acceptation reste donc « nicht gelesen », et aucun LN refusé ne se ferme sous la clé. BESOIN : une lecture (migration). À n'allumer qu'avec elle.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les lots PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : abschluss-ln-1220 14/14, audit12-1219 17/17, audit12-gf-1219 7/7, ln-ruecklauf-1219 9/9, signale-buendeln-1220 10/10, besoin-i120-signale-audit12 3/3, l1-1218 8/8, lot5-signale-assistent 17/17.
+  - AUS = octet : référence calculée à l'exécution, plus 210 sorties comparées à la base.
+  - Écart déclaré : 3 lignes de fichiers non paie affichées sans masque d'un nom de paie. Aucun fichier de paie ouvert.
+- C3 03:20Z PRÊT (train 6) c3/v2-dossier-wirkung-felder-1220 @29339fc326 (C-DOSSIER lot 3). Empilé sur antwort_ecran 4d78b7b24f, base 437ee538df, 1 commit de plus, 7 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_dossier_wirkung_felder_1220 (AUS), fiche docs/schalter/concept-v2-dossier-wirkung-felder-1220.md, 1 ligne dans le plan des clés.
+  - Changements : modell.js et EntscheidungAnlegen.jsx, lignes existantes complétées ; nouveau WirkungFelder1220. dossier/entscheidung.js inchangé.
+  - AN : 3 zones de texte par option (Lokale Auswirkung, Übergreifende Auswirkung, Vorbehalte ; 300 signes). Elles sont rangées dans le jsonb « optionen », par l'écriture EXISTANTE zwilling_entscheidung_speichern : 0 migration, 0 nouvelle écriture serveur. Champ absent = « nicht gelesen » ; coût = « Kosten: nicht gemessen ».
+  - AUS : rien n'est stocké (prouvé par le banc).
+  - lot_fini CONTROLE-OK.
+  - CONFLITS ATTENDUS au train :
+    - EntscheidungAnlegen.jsx, avec C-ENTSCH a119ce6601, ligne mehr= de ZpZeile. Résolution : abweichungMehr enveloppe l'expression de ce lot (le 4e argument devient « wirkungAn(karte) ? <>{verlaufBlock(…)}<WirkungAnzeige d={d} /></> : verlaufBlock(…) »).
+    - sicht.js, avec K-ROUGES-CODE : l'union des noms de LAUF_LESER.
+  - Bancs, UTC et Berlin, 0 refus : wirkung-felder-1220 9/9, entscheidung-anlegen-a2 11/11, entscheidung-garde-a44 14/14, a61-porte-dossier-1219 10/10, besoin-i120b-dossier-verlauf-1219 7/7, vsk-b-echt 20/20, vorpruefung-echt-14-3-19-1 9/9, r59-stufen-echt-1219 10/10, montages-c2-1219 8/8, c2-cles-2bis-1219 198/198, pilot-173-174 17/17, pilot-profil-1219 27/27.
+- C3 03:20Z PRÊT (train 6) c3/v2-profile15-ecran-1220 @5be9eb1493 (C-ORGA lot 1). Base 437ee538df, 1 commit, 11 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_profile15_ecran_1220 (AUS), fiche docs/schalter/concept-v2-profile15-ecran-1220.md, 1 ligne dans le plan des clés.
+  - Changements : V2Zwilling.jsx, 3 lignes (import, bouton « Organisation », écran) ; zwilling/schalter.js ; nouveaux OrganisationEcht.jsx et arbeit/organisation.js (pur).
+  - CORRIGÉ-BANC de 3 bancs existants, par importeur NOMMÉ en chemin exact, à précision égale : modi-echt-1219 (regex du bouton), schalter-reinheit (1 seul importeur), arbeit11 (sauf arbeit/organisation.js).
+  - AN, avec echte_daten, zwilling_reel et un profil du bureau : le mode Organisation montre les 15 fiches dans l'ordre du concept. Le nombre de vues est lu dans la vraie table des droits, sinon « Rechte nicht gelesen ».
+  - NICHT GELESEN ou NICHT GEMESSEN : comptes et personnes par profil, absences, plages de travail (Kapazität), résultats suivis.
+  - ATTENTION : ce mode est dans la zone « modi », qui reste OFF par décision du Chef. Allumer cette clé demande une décision.
+  - lot_fini CONTROLE-OK, 0 conflit.
+  - Bancs, UTC et Berlin, 0 refus : profile15-ecran-1220 27/27, modi-echt-1219 13/13, c2-cles-2bis-1219 198/198, pilot a26 4/4, a27 6/6, 173-174 17/17, p3 17/17, profil 27/27, population 46/46, population-porte 13/13, arbeit11 11/11.
+  - NON PROUVÉ, refus du git grep fils du banc : pilot-1218 16/17 et schalter-reinheit 7/9. Leur état à la base est à vérifier.
+  - RÉSERVE : la base de la preuve AUS est calculée par un worktree (merge-base avec origin/essai) et un vitest fils. Si la ref ou le worktree manque, le banc dit NON PROUVÉ.
+- C3 03:20Z PRÊT (train 6) c3/v2-kataloge-vergleich-1220 @77ea9e28db (C-SELBST lot 1). Base 437ee538df, 1 commit, 9 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_kataloge_vergleich_1220 (AUS), fiche docs/schalter/concept-v2-kataloge-vergleich-1220.md, 1 ligne dans le plan des clés.
+  - Changements : V2Selbst.jsx, 1 ligne et 2 en bas ; nouveau ansicht/selbst/katalogVergleich ; banc bildschirme-1219 : liste fermée = exactement katalogVergleich.js.
+  - AN : sous la Selbstständigkeit, la carte « Katalog und Autonomie-Einstellungen im Vergleich ». Elle montre les lignes de chaque source, les communes et celles d'un seul côté, avec une quote seulement si l'unité est la même. Elle lit 2 lectures EXISTANTES, sans id à l'écran, et écarte les lignes de paie avant le calcul. Lecture absente = « nicht gelesen ». La 3e population n'a pas de lecture client.
+  - lot_fini CONTROLE-OK. 0 conflit, C-DIVERS c0370a7d03 compris : les 2 changements du banc bildschirme-1219 se fusionnent sans conflit et restent justes ensemble.
+  - Bancs, UTC et Berlin, 0 refus : kataloge-vergleich-1220 11/11, bildschirme-1219 13/13, keine-paie 594/594, keine-paie-jsx-1219 111 + 4 expected fail (inchangé), selbst-faelle-1217 32/32, c2-cles-2bis-1219 198/198, krise-selbst-1217 22/22.

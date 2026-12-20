@@ -437,3 +437,8 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T03:12Z	c3/planspiel-ablauf-ohne-pfad-1220	0a1ec45dea	P-PS-TEXTE	C3	CONTROLE-OK	-	fix:planspiel_ablauf_ohne_pfad_1220	base 9cd6658adf (1 commits)
 2026-12-20T03:13Z	c3/v2-vorpruefung-abweichung-1220	a119ce6601	C-ENTSCH	C3	CONTROLE-OK	-	concept:v2_ausfuehrung_bleibt_1220,concept:v2_dossier_folge_1220,concept:v2_geste_nachweis_1220,concept:v2_vorpruefung_abweichung_1220	base 437ee538df (4 commits)
 2026-12-20T03:17Z	c3/regler-ketten-einzeln-1220	fd902cdaa3	P-REGLER-KETTEN	C3	CONTROLE-OK	-	fix:regler_ketten_einzeln_1220	base 499e94f188 (1 commits)
+2026-12-20T03:19Z	c3/v2-abschluss-ln-1220	39fdaadcbd	C-SIGNALE2	C3	CONTROLE-OK	-	concept:v2_abschluss_ln_1220,concept:v2_signale_buendeln_1220	base 437ee538df (2 commits)
+2026-12-20T03:19Z	c3/v2-dossier-wirkung-felder-1220	29339fc326	C-DOSSIER	C3	CONTROLE-OK	-	concept:v2_antwort_ecran_1220,concept:v2_beleg_stand_1220,concept:v2_dossier_wirkung_felder_1220	base 437ee538df (3 commits)
+2026-12-20T03:19Z	c3/v2-profile15-ecran-1220	5be9eb1493	C-ORGA	C3	CONTROLE-OK	-	concept:v2_profile15_ecran_1220	base 437ee538df (1 commits)
+2026-12-20T03:19Z	c3/planspiel-signale-familie-1220	2f31d3d8e8	P-PS-TEXTE	C3	CONTROLE-OK	-	fix:planspiel_ablauf_ohne_pfad_1220,fix:planspiel_signale_familie_1220	base 9cd6658adf (2 commits)
+2026-12-20T03:19Z	c3/v2-kataloge-vergleich-1220	77ea9e28db	C-SELBST	C3	CONTROLE-OK	-	concept:v2_kataloge_vergleich_1220	base 437ee538df (1 commits)
