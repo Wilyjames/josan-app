@@ -31,6 +31,8 @@ Si COORD2 préfère une table dédiée, elle remplacera la porte `tor()` de `zuo
 - Le geste : le serveur d'abord (`upsert`), puis la marque locale (repli). Après le geste :
   « Zuordnung bestätigt (gespeichert). » si le serveur l'a ; sinon « Zuordnung bestätigt (nur bei dir gemerkt). » comme hier.
 - Serveur absent (table, droit, réseau) : la marque locale seule, comme hier.
+- Le bouton grisé dit pourquoi (`title` « Zuordnung schon bestätigt (gespeichert | nur bei dir gemerkt) », règle S38 du banc
+  `audit-knopf-ohne-grund`, n°100) : sous cette clé seule ; clé AUS, aucun `title`, le bouton d'hier à l'octet.
 - Ni nom, ni motif d'absence, ni montant.
 
 **Empfehlung: an** — après relecture, avec `concept:v2_zuordnung_bestaetigen_1220`. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

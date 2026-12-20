@@ -40,6 +40,6 @@ export function ZuordnungBlock({ stand, sig, profil, jetzt, marken }) {
   return zeilenZ.length ? <div className="v2e-stapel" data-v2-zuordnung="" style={{ gap: ".25rem" }}>{zeilenZ.map((z) => { const k = `${profil}|${z.schluessel}`; const imServer = sAn && !!sStand[k]; const ja = imServer || !!zStand[k]; return (
     <div key={z.schluessel} className="v2e-quellen" data-v2-zuordnung-zeile={ja ? "bestaetigt" : "zu_bestaetigen"}>
       <p className="v2e-leise">{tt(ja ? (imServer ? "Zuordnung bestätigt (gespeichert)." : "Zuordnung bestätigt (nur bei dir gemerkt).") : z.grund)}</p>
-      <button type="button" className="v2e-knopf" data-v2-zuordnung-knopf="" disabled={ja} aria-pressed={ja} onClick={() => (sAn ? zuordnungBestaetigenMitServer : zuordnungBestaetigen)(profil, z.schluessel, new Date().toISOString())}>{tt(ja ? "Zuordnung bestätigt ✓" : "Zuordnung bestätigen")}</button>
+      <button type="button" className="v2e-knopf" data-v2-zuordnung-knopf="" disabled={ja} title={sAn && ja ? tt(imServer ? "Zuordnung schon bestätigt (gespeichert)" : "Zuordnung schon bestätigt (nur bei dir gemerkt)") : undefined} aria-pressed={ja} onClick={() => (sAn ? zuordnungBestaetigenMitServer : zuordnungBestaetigen)(profil, z.schluessel, new Date().toISOString())}>{tt(ja ? "Zuordnung bestätigt ✓" : "Zuordnung bestätigen")}</button>
     </div>); })}</div> : null;
 }
