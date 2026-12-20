@@ -45,8 +45,12 @@ done < /tmp/ronde_prets.$$; rm -f /tmp/ronde_prets.$$
 for r in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/c3/); do b=${r#origin/}; s=$(git rev-parse $r)
   git merge-base --is-ancestor $s $P || git merge-base --is-ancestor $s $E || { [ -n "$T" ] && git merge-base --is-ancestor $s $T; } && continue
   grep -qP "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv && continue   # destination inscrite pour CE sha
+  # n°77 : contenu dans la tête VIVANTE de c3/train-essai-6 = placé au train 6 (plus d'inscription à la main)
+  T6L=$(git rev-parse -q --verify origin/c3/train-essai-6 2>/dev/null); [ -n "$T6L" ] && [ "$b" != "c3/train-essai-6" ] && git merge-base --is-ancestor $s $T6L && continue
   # n°47-7 : lot du train 5 dont C3 a lui-même fait le lot_fini OK sur CE sha → placé (pas de double contrôle)
   grep -qE "PR[ÊE]T \(train 5[^)]*\) $b @" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && continue
+  # n°77 : idem pour un PRÊT (train 6) sur CE sha avec lot_fini CONTROLE-OK : placé (en attente de fusion par K-TRAIN-6)
+  grep -qE "PR[ÊE]T \(train 6[^)]*\) $b @${s:0:10}" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && { info "PRÊT train 6, à fusionner : $b ${s:0:10}"; continue; }
   grep -qE "$b.*(REMPLAC|ABANDON|EXCLU|NON PROUV|ÉCART)" $SRC docs/plan-1217/compte3/ORDRES-C3.md && continue   # verdict définitif écrit
   age=$(( ( $(date +%s) - $(git log -1 --format=%ct $s) ) / 60 ))
   if [ $age -lt 90 ]; then info "en cours (${age} min) : $b ${s:0:10}"; continue; fi   # travail actif : pas oublié

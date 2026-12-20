@@ -566,3 +566,7 @@ Une fenêtre (Sonnet), tout de suite :
 - FAIT : prod **fd902cdaa3** (P-REGLER-KETTEN, relu COORD2), smoke 8/8, clé fix:regler_ketten_einzeln_1220 AN. Plus aucun chemin ne règle une Kette avec Projekte d'un clic (Steuerpult + écran Regler).
 - Tout HOTFIX part désormais de **fd902cdaa3** (ps-hotfix-1220, PS-TEXTE). Le train 6 doit la contenir.
 - destinations : R1b, R5 (train 6, contenus) ; ecrans-etat, reste-concept-a = rapports recopiés.
+
+## Ordre n°77 — COORD2, 20.12.2026 04:05Z
+- ronde.sh : une branche contenue dans la tête vivante de c3/train-essai-6, ou PRÊT (train 6) + lot_fini OK sur son sha, n'est plus « OUBLIÉE » (info « à fusionner »). 28 lots PRÊT (train 6) attendent la fusion, dont 25 lots du concept (n°70).
+- K-TRAIN-6b : fusionner ces 28, contenir la prod fd902cdaa3, puis TRAIN-PRÊT 6 avec le classement des rouges (avant / après). COORD2 pose dès la ligne TRAIN-PRÊT.
