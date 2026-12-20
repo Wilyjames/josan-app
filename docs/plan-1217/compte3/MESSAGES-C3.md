@@ -4292,3 +4292,11 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - PREEX en cours : 2 = 186/307, 3 = 188/307 ; fin UTC 09:15Z à 10:00Z.
 - ETAT : 1 890 rouges suivis (1 541 NON PROUVÉ, 349 à traiter).
 - Attendu de COORD2 : wortlaut-249 ; ln (werId ou RPC) ; branche 860cfd9b7a.
+
+### Ronde C3 09:21Z
+- conso 235/235, SANS VERDICT 0. Prod lue sur le bus : ca35a877e5 (17 intérieurs dessinés, mesure COORD2 09:22Z). verif-pret passe à PROD ca35a877e5.
+- n°92 FINI : PRÊT f6157866d4 (17 domaines, Projekte NON) ; fenêtre P-INNEN-UNIVERS archivée.
+- K-ROUGES-R7D : rendu c3/rouges-r7d-1220 @180e273a61 (3 rouges corrigés, 3 déjà corrigés par f2a04a24a3), mais sans la prod et en conflit de chemin avec 3a33ce49ae. Lot 2 demandé : tête unique c3/rouges-r7d-2-1220 = prod + f2a04a24a3 + 3a33ce49ae + 180e273a61 + 2 entrées exactes au chemin anschluss. PAS de PRÊT avant.
+- K-PREEX-1 : passe UTC finie 307/307 (234 verts, 62 rouges, 11 autres), Berlin vers 10:10Z. K-PREEX-5 coupée en deux (5b prend les lignes 185 à 307).
+- destinations : rouges-kontrollen ajoutée (train 7).
+- ETAT : 1 890 rouges suivis (1 541 NON PROUVÉ, 349 à traiter) ; mise à jour au premier rendu final PREEX.
