@@ -11,9 +11,9 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; impo
 import { tt } from "../../../i18n.js";
 import { v2SignalZustaendeAn } from "./schalter.js";
 import { MARKEN, ZUSTAND_WORT, markenStand, markenAbonnieren, markenTorSetzen, markenTorDa, markenLaden, markeSetzen } from "./marken.js";
-import { v2Signale, glockeZuordnen } from "./signale.js";
+import { v2Signale, glockeZuordnen, dossierAkteAn, akteZeilen } from "./signale.js";
 import { v2Glocke } from "./signaleTor.js"; import { appSupabase } from "../kern/appTor.js"; import { versionFuerEngagement } from "../quellen/bestaetigungVersion.js"; import { readFromKarte as bvKarte } from "../../../lib/schalterKarte.js";   // A15 (QUELLEN) : « Version der Bestätigung », clé fix:bestaetigung_version_1219 AUS = rien
-import { tagVon } from "../kern/zeit.js";
+import { tagVon } from "../kern/zeit.js"; import { lauf } from "./echt.js";   // 12.2 l. 908 (concept:v2_dossier_akte_1220, AUS = rien) : la fiche du dossier, lisible
 import { v2SignalKreislaufAn, KREISLAUF_SPALTEN, kreislaufMerken, kreislaufStand, kreislaufSelbst, kreislaufSelbstSetzen, kreislaufSchritte, kreislaufKonten, kreislaufKontenSetzen, NICHT_GELESEN } from "./kreislauf.js"; import { namenTafel, BUERO } from "./namenSicht.js";   // K-R4 (concept:v2_signal_kreislauf_1219, AUS = rien)
 /** K-R4 : les noms des comptes du bureau (comptes sans fiche Mitarbeiter), par la RPC déjà lue par Team (team_namen_lesen
  *  'dispo_gruppe'), appelée sur le client de la PORTE V2 (kern/appTor.js, A61) : aucun import de dispoteam/komm/teamNamen.js
@@ -57,7 +57,7 @@ export function SignalMarken({ stand, engagementId, profil }) {
   const m = marken[`${sig.dossierId}|${profil}`] || {};
   const zu = glockeZuordnen(v2Glocke());   // 12.2 : rattachement par identifiant seulement ; Glocke non lue → rien affirmé
   const v1 = zu.jeEngagement[engagementId] || [];
-  const kl = v2SignalKreislaufAn();   // K-R4
+  const kl = v2SignalKreislaufAn(); /* K-R4 */ const akte = (() => { try { const k = bvKarte(); if (!dossierAkteAn(k)) return null; const { a } = lauf(stand, { heute: tagVon(jetzt) }); const d = v2Signale(stand, { jetzt, heute: tagVon(jetzt), marken }).dossiers.find((x) => x.id === sig.dossierId); const det = kreislaufStand() ? kreislaufStand()[`${sig.dossierId}|${profil}`] : null; return d ? akteZeilen(d, { beginnVon: Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, b.segment.von])), aktionen: marken[`${sig.dossierId}|${profil}`] ? MARKEN.filter((x) => m[x.art]).map((x) => { const am = det && det[x.art] ? Date.parse(det[x.art].am) : NaN; return { dossierId: sig.dossierId, geste: x.wort, profil, zeit: Number.isFinite(am) ? Math.floor(am / 60000) : null }; }) : null, bestaetigung: (e) => { const bv = versionFuerEngagement(e, { readFrom: k }); return bv ? bv.text : null; } }) : null; } catch { return null; } })();   // 12.2 l. 908 (concept:v2_dossier_akte_1220) : AUS → null, rien de rendu
   const setzen = (art) => {
     setLaeuft(art); setFehler("");
     markeSetzen(sig.dossierId, profil, art, { jetztIso: new Date().toISOString() })
@@ -66,7 +66,7 @@ export function SignalMarken({ stand, engagementId, profil }) {
   };
   return (
     <div className="v2e-stapel" data-v2-signal={sig.dossierId} data-zustand={sig.zustand} style={{ gap: ".25rem" }}>
-      <p className="v2e-leise"><b>{tt("Signal an dich")}</b> · {tt(kl && sig.zustand === "neu" ? NICHT_GELESEN : ZUSTAND_WORT[sig.zustand] || sig.zustand)}{sig.hinweis ? ` · ${tt(sig.hinweis)}` : ""}{(() => { try { const bv = versionFuerEngagement(engagementId, { readFrom: bvKarte() }); return bv ? <span data-v2-bestaetigung-version={bv.stand}>{` · ${tt(bv.text)}`}</span> : null; } catch { return null; } })()}</p>
+      <p className="v2e-leise"><b>{tt("Signal an dich")}</b> · {tt(kl && sig.zustand === "neu" ? NICHT_GELESEN : ZUSTAND_WORT[sig.zustand] || sig.zustand)}{sig.hinweis ? ` · ${tt(sig.hinweis)}` : ""}{(() => { try { const bv = versionFuerEngagement(engagementId, { readFrom: bvKarte() }); return bv ? <span data-v2-bestaetigung-version={bv.stand}>{` · ${tt(bv.text)}`}</span> : null; } catch { return null; } })()}</p>{akte ? <ul className="v2e-stapel" data-v2-akte="" aria-label={tt("Akte des Dossiers")} style={{ gap: ".125rem", margin: 0, paddingLeft: "1rem" }}>{akte.map((z, i) => <li key={i} className="v2e-leise" data-v2-akte-zeile={z.art}>{tt(z.text)}</li>)}</ul> : null}
       <div className="v2e-quellen" aria-label={tt("Stand des Signals")}>
         {MARKEN.map((x) => (
           <button key={x.art} type="button" className="v2e-knopf" data-v2-marke={x.art} data-gesetzt={m[x.art] ? "ja" : "nein"}
