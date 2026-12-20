@@ -4591,3 +4591,10 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - PlanungsPanel : 1 569 contre 1 575 ms.
   - Conclusion : le LEITSTAND est lent, mais il l'était DÉJÀ hier (1,2 s sans bridage, dont 980 ms de berlinTeile). Hotfix fix:dates_berlin_cache_1220 confié à P-INNEN-WOCHE-BAU, qui reprend cette tâche à K-CLES-ETEINTES.
   - La forte piste reste la bande V2 du Wochenplan (PlanZwilling de planHost avec le droit plan et une vraie semaine) : 30 s sur la scène de P-INNEN-RELEVE. Remède : fix:wochenplan_v2_unten_1220, en cours de push. La comparaison hier contre aujourd'hui sur CETTE scène est demandée ensuite.
+
+### C3 19:46Z
+Mesure du correctif fix:dates_berlin_cache_1220 sur c73bec2aef (version K-CLES-ETEINTES, la seule gardée), par P-INNEN-WOCHE-BAU :
+- banc d'égalité indépendant 15/15 en UTC et en Berlin ; mutation du chemin rapide : 5 rouges sur 7 (le banc mord).
+- Leitstand, 160 personnes, Chromium 390, clé AUS contre AN, médianes de 7 courses : CPU x4 5885 → 3394 ms (−42 %) ; sans bridage 1260 → 765 ms (−39 %). berlinTeile 590 → 39 ms.
+- c3/dates-berlin-cache-p-1220 @c8b9f83599 reste RIEN À POSER (ne pas fusionner).
+Le PRÊT HOTFIX suivra quand K-CLES-ETEINTES aura fini les voisins.
