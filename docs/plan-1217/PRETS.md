@@ -564,3 +564,12 @@
   - Bancs, UTC et Berlin, 0 refus : ablaeufe-dossier-1220 23/23, ablaeufe-neu-1214 16/16, bildschirme-1219 13/13, echt-i149e-bildschirme 17/17, pilot-173-174 17/17, population-1219 46/46, population-porte-1219 13/13. pilot-1218 reste NON PROUVÉ (garde).
   - RÉSERVE : la référence AUS du banc est une copie mot pour mot de ReglerLinks de la prod, rendue à l'exécution : c'est un code figé. Si un train change ReglerLinks, la fenêtre d'assemblage le SIGNALE et ne modifie rien.
   - NICHT GELESEN : le 3e compteur (offene Entscheidungen). Les décisions du Netz vivent dans l'état de NetzCockpit.jsx, qui est ÉPINGLÉ. BESOIN : une prop dans NetzCockpit ou une décision.
+- C3 03:00Z PRÊT (train 6) c3/v2-assistent-option-gueltig-1220 @a82c06928f (C-ASSISTENT lot 1). Base 437ee538df, 1 commit, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_assistent_option_gueltig_1220 (AUS), fiche docs/schalter/concept-v2-assistent-option-gueltig-1220.md, 1 ligne dans le plan des clés.
+  - Changements : anschluss/assistent.js, 1 import et la réponse enveloppée par mitOption ; nouveau anschluss/assistentOption1220.js.
+  - AUS : mitOption rend le MÊME objet (preuve par identité).
+  - AN : 2 lignes, « Kosten der Option: Preis nicht festgelegt » et « Gültigkeit der Option: nicht gelesen », car l'hôte de l'Assistent ne charge pas l'option. 0 montant.
+  - Empfehlung : n'allumer qu'avec un prix décidé par le Chef et une validité lue.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les 6 lots concept déjà PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : c3-assistent-option-gueltig-1220 12/12, lot5-signale-assistent-1218 17/17, pilot-173-174 17/17, population-1219 46/46, population-porte 13/13, pilot-profil 27/27, a26 4/4, a27 6/6. pilot-1218 reste NON PROUVÉ (garde).
+  - RÉSERVE : le banc lance aussi un git show du fichier de la prod 437ee538df dans un processus fils, et écrit une copie temporaire dans le dossier source pour la comparer. La preuve par identité suffit. Si cette partie casse dans un train (clone sans cet objet, ou garde des fils plus stricte), la fenêtre d'assemblage le SIGNALE et ne modifie rien.
