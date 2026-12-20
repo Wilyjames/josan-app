@@ -52,9 +52,9 @@ export function wochenplanGitter(innen) {
   const woche = objekte.find((o) => o.art === "woche") || null;
   const imKasten = new Map(links.filter((l) => l.art === "im_kasten").map((l) => [l.von, l.nach]));
   const personen = (sid) => links.filter((l) => l.von === sid && /^eingeteilt/.test(l.art))
-    .map((l) => ({ name: nameVon(innen, l.nach), gesperrt: l.art === "eingeteilt_gesperrt" }));
+    .map((l) => ({ name: nameVon(innen, l.nach), gesperrt: l.art === "eingeteilt_gesperrt" || l.art === "eingeteilt_abwesend" }));   // _abwesend : fix:planspiel_innen_sperren_1220 (L4)
   const sperren = objekte.filter((o) => o.art === "sperre").map((o) => {
-    const l = links.find((x) => x.von === o.id && x.art === "gesperrt");
+    const l = links.find((x) => x.von === o.id && (x.art === "gesperrt" || x.art === "abwesend"));
     return { tag: o.werte && o.werte.tag, name: l ? nameVon(innen, l.nach) : "Mitarbeiter" };
   });
   const zeilen = kaesten.map((k) => ({
