@@ -4610,3 +4610,9 @@ Le PRÊT HOTFIX suivra quand K-CLES-ETEINTES aura fini les voisins.
 - Wochenplan (P-INNEN-RELEVE, Chromium 390, 150 personnes, 40 Baustellen) : aujourd'hui 30,0 à 32,7 s, avec une tâche longue de 23 à 26 s. Avec terrain et wochenplan éteintes : 0,17 s. Avec fix:wochenplan_v2_unten_1220 AN et toutes les V2 allumées : 0,12 à 0,13 s, planning en haut, « Analyse der Woche » fermée en bas. Push imminent.
 - Lot futur proposé : accélérer V2TerrainLeitung (21,8 à 24,5 s à l'ouverture, 50 cartes) et EchtWochenplan (10,8 à 11,5 s, 280 Schichten).
 - File : (1) dates c73bec2aef, voisins en cours ; (2) hier contre aujourd'hui (K-CONCEPT-LOTS) ; (3) wochenplan-v2-unten.
+
+### C3 20:13Z — ronde
+- Prod 7eadf2f34a notée (h40 rouges-reste) ; verif-pret pointe dessus. conso : 235 · 235 · SANS VERDICT 0.
+- Hier contre aujourd'hui (K-CONCEPT-LOTS, app réelle, 150 personnes) : Wochenplan HIER 1,4 à 1,8 s, AUJOURD'HUI 1,7 à 2,1 s, dans le bruit. Pas de régression nette. Leitstand sous 0,4 s. Scène simple (P-INNEN-WOCHE-BAU) : 338 contre 340 ms.
+- Nouveau HOTFIX en route : fix:app_stand_relais_1220 (c3/app-stand-relais-1220 @9800a4f7a8, base 2a65553260). Le relais ne réveille plus les écouteurs V2 quand les valeurs sont égales. Égalité AN/AUS 5/5, 110 bancs voisins : 0 nouveau rouge. Mesure de l'app réelle en cours ; PRÊT après la mesure.
+- fix:wochenplan_v2_unten_1220 : 2 rouges de garde paie trouvés et corrigés (4193e49221), comparaison complète en cours, push ensuite.
