@@ -74,10 +74,18 @@ function diffFremd(diff, liste) {
   for (const x of erwartet) fremd.push(`(ligne d'avant absente) ${x}`);
   return fremd;
 }
-function essaiDiff(datei) {
+function essaiDiff(datei, marke = null) {
   const opt = { cwd: WURZEL, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] };
   let mb;
   try { execFileSync("git", ["rev-parse", "--verify", "-q", `${ESSAI_REF}^{commit}`], opt); mb = execFileSync("git", ["merge-base", "HEAD", ESSAI_REF], opt).trim(); } catch { return null; }
+  // n°117 (20.12) : la base contient déjà la ligne attendue (K-CORR-PREEX-B 83f9e38635, posé sur l'essai) → base = le parent du DERNIER
+  // commit qui la pose (calculé par git log -S, jamais un sha du banc) ; la comparaison reste à l'octet, ligne pour ligne.
+  if (marke) {
+    try {
+      const c = execFileSync("git", ["log", "-1", "--format=%H", "-S", marke, "HEAD", "--", datei], opt).trim();
+      if (/^[0-9a-f]{40}$/.test(c)) { execFileSync("git", ["merge-base", "--is-ancestor", c, mb], opt); mb = execFileSync("git", ["rev-parse", `${c}^`], opt).trim(); }
+    } catch { /* le commit n'est pas dans la base : la base d'avant reste */ }
+  }
   return execFileSync("git", ["diff", "--no-color", "-U0", mb, "--", datei], { ...opt, maxBuffer: 1 << 26 });
 }
 
@@ -216,7 +224,7 @@ describe("⑤ sources", () => {
       "src/modules/v2/ziel/varianten.js": ['-import { verdikt, datenFehlen, schlechtester, GRUND, stundenText } from "../kern/index.js";', '+import { verdikt, datenFehlen, schlechtester, GRUND } from "../kern/verdikt.js"; import { stundenText } from "../kern/zeit.js";'],
     };
     const zeilen = (d) => (d == null ? d : d.split("\n").filter((l) => /^[-+]/.test(l) && !/^(\+\+\+|---) /.test(l)));
-    for (const p of ["src/modules/v2/versprechen/versprechen.js", "src/modules/v2/ziel/varianten.js"]) expect(zeilen(essaiDiff(p)), p).toEqual(NUR_IMPORT[p]);
+    for (const p of ["src/modules/v2/versprechen/versprechen.js", "src/modules/v2/ziel/varianten.js"]) expect(zeilen(essaiDiff(p, NUR_IMPORT[p][1].slice(1))), p).toEqual(NUR_IMPORT[p]);
   });
 });
 
