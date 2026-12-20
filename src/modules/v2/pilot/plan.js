@@ -71,6 +71,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_basis_auftrag_1220", phase: "referenz", sieht: MOTOR, was: "Basis eines Chiffres: aus dem Plan abgeleitet, Auftrag nicht gelesen" },   // c3 (20.12) : concept 19.1c l.1482, fiche concept-v2-basis-auftrag-1220.md
   { key: "concept:v2_vertraege_echt_1218", phase: "referenz", sieht: MOTOR, was: "Verträge 16.3 an den echten Aufrufern" },
   { key: "concept:v2_vertrag_alle_1220", phase: "referenz", sieht: MOTOR, was: "Verträge 16.3 für alle Objekte: unvollständige markiert" },   // c3 lot 10 (20.12) : §16.3, fiche concept-v2-vertrag-alle-1220.md
+  { key: "concept:v2_vertrag_prioritaet_1220", phase: "referenz", sieht: MOTOR, was: "Vertragliche Priorität je Posten (7.6), sonst „nicht hinterlegt“" },   // c3 lot 21 (20.12) : §7.6, fiche concept-v2-vertrag-prioritaet-1220.md
   { key: "concept:v2_krise_finition_1218", phase: "vergleich", sieht: LEITUNG, was: "Krise: Feinschliff (Beträge nur für Geld-Profile)" },
   { key: "concept:v2_vergleich_tranche_1218", phase: "vergleich", sieht: LEITUNG, was: "Erste Tranche im Vergleich" },
   { key: "concept:v2_bedingungen_libell_1218", phase: "pilot", sieht: LEITUNG, was: "„Bedingungen“ in der Lage" },
@@ -103,14 +104,18 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:planspiel_innen_univers_1220", phase: "vorbereitung", sieht: PLAN, was: "Planspiel: das Innere als Bild (Kraftstoff zuerst), Liste als zweiter Reiter" },   // C3 20.12 (ordre n°92, P-INNEN-UNIVERS)
   { key: "concept:v2_antwort_ecran_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: Antworten offen, Wirkung von Zusage und Absage" },   // C3 20.12 (RESTE-CONCEPT l.506)
   { key: "concept:v2_dossier_wirkung_felder_1220", phase: "vorbereitung", sieht: PLAN, was: "Entscheidung anlegen: lokale und übergreifende Auswirkung, Vorbehalte je Option" },   // C3 20.12 (RESTE-CONCEPT 14-05)
+  { key: "concept:v2_dossier_statistik_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Entscheidung anlegen: Kette Entscheidung → Ausführung → Menge → wirtschaftlicher Nachweis" },   // c3 lot 12 (20.12) : §16.2, fiche concept-v2-dossier-statistik-1220.md
   { key: "concept:v2_gesten_natur_1220", phase: "vorbereitung", sieht: PLAN, was: "Entscheidung anlegen: Art jedes Schritts (vorbereitend, umkehrbar, zustimmungspflichtig, nicht umkehrbar), Bestätigung vor der Ausführung" },   // C3 20.12 (RESTE-CONCEPT 14-10)
   { key: "concept:v2_ueberwachung_server_1219", phase: "vorbereitung", sieht: MOTOR, was: "Überwachung auf dem Server: Lücken ohne offenen Browser" },
   { key: "concept:v2_ueberwachung_server_ansicht_1219", phase: "vorbereitung", sieht: GF, was: "Überwachung: vom Server gemeldete Lücken sehen" },
   { key: "concept:v2_signale_alle_1218", phase: "vorbereitung", sieht: Object.freeze(PROFILE.filter((p) => p !== "lohn")), was: "Alle Signale in „Meine Signale“" },
   { key: "concept:v2_terrain_l1_1218", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Erledigt, wenn · Schon getan" },
   { key: "concept:v2_signale_buendeln_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Meine Signale: Hinweise gebündelt (eine Zeile)" },
+  { key: "concept:v2_lv_ursache_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "projektmanager"]), was: "Entscheidungen: LV-Alarme einer Ursache (ein Los) als ein Fall, mit Reichweite auf das Projekt" },   // C3 20.12 (lot 20, concept 4.2 [T12])
   { key: "concept:v2_dossier_vier_sichten_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Akte gemeinsamen Ursprungs, jeder Fakt mit seinem Stand, jedes Profil sieht seinen Teil" },   // lot c3 20.12 (12.2 l. 906)
   { key: "concept:v2_verdikt_rolle_1220", phase: "vorbereitung", sieht: PLAN, was: "Lage: derselbe Fall, je Rolle im erlaubten Detail" },   // lot c3 20.12 (17.1 L3, l. 1304)
+  { key: "concept:v2_sicht_baustelle_1220", phase: "vorbereitung", sieht: PLAN, was: "Rechte je Baustelle: verborgene Baustelle nur „nicht verfügbar“" },   // c3 lot 18 (20.12, §16.5 ; décision du Chef 21:22Z)
+  { key: "concept:v2_sicht_kanal_1220", phase: "vorbereitung", sieht: PLAN, was: "Rechte je Baustelle auch in Export, Verlauf und Assistent" },   // c3 lot 19 (20.12, §10.2 / §16.5 ; décision du Chef 21:22Z)
   { key: "concept:v2_zuordnung_bestaetigen_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Dossier: „Zuordnung bestätigen“ bei Vorschlägen nur nach Text (lokal)" },
   { key: "concept:v2_abschluss_ln_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: LN abgelehnt erst erledigt, wenn eine annehmbare Fassung beim berechtigten Empfänger angekommen ist" },
   { key: "concept:v2_dossier_akte_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: auslösendes Ereignis, Vorfall, erreichte Objekte mit Version, schon getan (lesbar, ohne Kennungen)" },
@@ -126,6 +131,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_modell_1218", phase: "referenz", sieht: MOTOR, was: "Motor Modell" },
   { key: "concept:v2_personal_1216", phase: "referenz", sieht: MOTOR, was: "Motor Personal" },
   { key: "concept:v2_pilot_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot-Plan (dieser Bildschirm)" },
+  { key: "concept:v2_pilot_passage_1220", phase: "referenz", sieht: LEITUNG, was: "Pilot: Freigabe des Übergangs je Rolle (Disposition, Ressourcen, Fach, Geschäftsführung)" },   // c3 lot 26 (20.12) : §17.4 l. 1346, fiche concept-v2-pilot-passage-1220.md
   { key: "concept:v2_propagation_1216", phase: "referenz", sieht: MOTOR, was: "Motor Weitergabe" },
   { key: "concept:v2_resilienz_1216", phase: "referenz", sieht: MOTOR, was: "Motor Resilienz" },
   { key: "concept:v2_ressourcen_1216", phase: "referenz", sieht: MOTOR, was: "Motor Ressourcen" },
@@ -212,8 +218,6 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_distinkt_klick_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: bedrohte Stunden einmal gezählt, je Dienst beim Klick" },   // CORRIGÉ inter-lots (4) : T2 ce13bffb5b (K-LOTS-TAFEL), fiche concept-v2-distinkt-klick-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
   { key: "concept:v2_reserve_soll_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: was die Reserve kostet (Varianten, Änderungen, Personen, Stunden), mit Recht „plan“" },   // CORRIGÉ inter-lots (4) : T3' b58558cbcf (K-LOTS-TAFEL), fiche concept-v2-reserve-soll-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
   { key: "concept:v2_gewinn_marginal_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: Grenzgewinn je Maßnahme, heute und morgen, mit Recht „plan“" },   // CORRIGÉ inter-lots (4) : T5 234c77f4f0 (K-LOTS-TAFEL), fiche concept-v2-gewinn-marginal-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
-  { key: "concept:v2_reserve_soll_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: was die Reserve kostet (Varianten, Änderungen, Personen, Stunden), mit Recht « plan »" },   // CORRIGÉ inter-lots (4) : T3' b58558cbcf (K-LOTS-TAFEL), fiche concept-v2-reserve-soll-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
-  { key: "concept:v2_gewinn_marginal_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Tafel: Grenzgewinn je Maßnahme, heute und morgen, mit Recht « plan »" },   // CORRIGÉ inter-lots (4) : T5 234c77f4f0 (K-LOTS-TAFEL), fiche concept-v2-gewinn-marginal-1220.md ; phase et profil de l'hôte concept:v2_ecran_tafel_1219
   { key: "concept:v2_verlust_korrektur_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4: Festgestellter Verlust ohne „keine Eingabe“, Korrekturen mit alter Angabe" },
   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
   { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle auf echten Daten (nur mit Ergebniskontrolle und Echte Daten an)" },   // QUELLEN 19.12 : fiche 85fa90b5cb (A8) — lit le réel, agit seulement si v2_ergebnis_1218 (vorbereitung) ET v2_echte_daten_1217 (pilot) AN : même phase et même population que l'écran hôte
@@ -270,6 +274,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_naechste_24_std_1220", phase: "vorbereitung", sieht: PLAN, was: "Nächste 24 Std.: Schichten je Intervall, Bestätigung, Posten, Zeit für Ersatz (echte Daten)" },   // lot c3 20.12 (§13.1 l. 932)
   { key: "concept:v2_plan_staende_1220", phase: "vorbereitung", sieht: PLAN, was: "Plan in 30 Tagen: veröffentlicht, Entwurf und Annahme getrennt (echte Daten, Stand nicht gelesen)" },   // lot c3 20.12 (§13.1 l. 934)
   { key: "concept:v2_horizont_90_1220", phase: "vorbereitung", sieht: PLAN, was: "90 Tage: Spanne je Woche aus gelesenen Wochen, Methode und Annahme, keine Genauigkeit je Schicht (echte Daten)" },   // lot c3 20.12 (§13.1 l. 935)
+  { key: "concept:v2_vier_daten_basis_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Vier Daten je Fakt: Wirkung, Meldung, Eingang bei Josan, Letzte Prüfung (echte Daten)" },   // lot 16 n°105 c3 20.12 (§13.2 l. 941)
+  { key: "concept:v2_sicht_audit_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Lesejournal: wer eine Akte gelesen hat, nur als Profilkennung (kein Name)" },   // lot 17 n°105 c3 20.12 (§16.5)
   { key: "concept:v2_fahrzeug_weg_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter", "fuhrpark"]), was: "Fahrzeug weg: abhängige Zuordnungen ungültig (echte Daten)" },   // I166 R15 (compte 2) : Profil de la fiche (fuhrpark.select)
   { key: "concept:v2_einheit_doppelt_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter"]), was: "Gleiche Einheit, gleiche Zeit: nur eine kann gelten (echte Daten)" },   // I166 R16 : Profil de la fiche (fuhrpark + unterkunft)
   { key: "concept:v2_teil_dossier_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter"]), was: "Fahrzeug gehalten, Bett offen: Teil-Dossier (echte Daten)" },   // I166 R17 : Profil de la fiche (fuhrpark + unterkunft)
@@ -288,6 +294,7 @@ export const SCHLUESSEL = Object.freeze([
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },
+  { key: "concept:v2_selbst_faelle_liste_1220", phase: "vorbereitung", sieht: GF, was: "Fälle je Bereich: Liste mit Kennung, Versuche, Fehler, Wiederaufnahmen, Korrekturen" },   // c3 lot 7 (20.12) : §14.7, fiche concept-v2-selbst-faelle-liste-1220.md
   { key: "concept:v2_ueberwachung_1218", phase: "erweiterung", sieht: GF, was: "Überwachung" },
   { key: "concept:v2_kataloge_vergleich_1220", phase: "erweiterung", sieht: GF, was: "Katalog und Autonomie-Einstellungen: erst die Kennungen vergleichen" },   // c3 (20.12) : concept 2.5 l.175, fiche concept-v2-kataloge-vergleich-1220.md
   { key: "concept:v2_stufe5_messung_1220", phase: "erweiterung", sieht: MOTOR, was: "Stufe 5: Verfügbarkeit, Schwellen und Grenzen, vorige Fassung, Messung vorher und nachher" },   // C3 20.12 (§14.6, l. 1076) : contrôle + mesure en lecture, aucun écran

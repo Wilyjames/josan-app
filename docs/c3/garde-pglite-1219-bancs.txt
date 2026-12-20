@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 567, via une aide : 1087, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 567, via une aide : 1090, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -1351,6 +1351,7 @@ src/lib/autopilot/__tests__/autopilot-1214-pglite.test.js
 src/lib/vernetzung/__tests__/ausfuehrer-v5-pglite.test.js
 src/lib/vernetzung/__tests__/bereich-stopp-pglite.test.js
 src/lib/vernetzung/__tests__/ereignis-v7-pglite.test.js
+src/lib/vernetzung/__tests__/ja-veraltet-1220-pglite.test.js
 src/lib/vernetzung/__tests__/kette-v4-pglite.test.js
 src/lib/vernetzung/__tests__/leser-v2-pglite.test.js
 src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js
@@ -1601,12 +1602,14 @@ src/modules/v2/kanal/__tests__/zwei-tabs-c2-server-1219-pglite.test.js
 src/modules/v2/propagation/__tests__/befund-l2-pglite.test.js
 src/modules/v2/propagation/__tests__/ereignisse-r10-pglite.test.js
 src/modules/v2/propagation/__tests__/erinnerung-sofort-l3-pglite.test.js
+src/modules/v2/propagation/__tests__/sicht-audit-1220-pglite.test.js
 src/modules/v2/recette/__tests__/einstellung-1218-pglite.test.js
 src/modules/v2/recette/__tests__/r33-domaenen-pglite.test.js
 src/modules/v2/recette/__tests__/r33-recette-pglite.test.js
 src/modules/v2/recette/__tests__/r35-ohne-browser-pglite.test.js
 src/modules/v2/recette/__tests__/r7-staging-szenarien-pglite.test.js
 src/modules/v2/resilienz/__tests__/buero-listen-echt-1219-pglite.test.js
+src/modules/v2/zeit/__tests__/vier-daten-basis-1220-pglite.test.js
 src/modules/verwaltung/__tests__/autopilot-verw-1214-pglite.test.js
 src/modules/verwaltung/__tests__/autopilot-verw-dok-1214-pglite.test.js
 src/modules/verwaltung/__tests__/autopilot-verw-nk-1214-pglite.test.js

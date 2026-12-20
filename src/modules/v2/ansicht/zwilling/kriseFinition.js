@@ -8,7 +8,7 @@
 //     repli sur A + B avec son prix (9.5) ; les identifiants en mots dans les titres (9.6).
 //  Clé AUS : chaque fonction rend son entrée telle quelle (banc : identité).
 // ============================================================
-import { schalterAn } from "../../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js"; import { euroSatz } from "../../../../lib/format.js";
 import { aktuellerLeser, darfGeld, v2GeldSichtAn } from "../../anschluss/sicht.js";
 import { plaeneRechnen } from "../krise/uebung.js";
 
@@ -33,7 +33,7 @@ export function texteOhneBetrag(x) {
   return x;
 }
 
-const eur = (n) => `${Number(n).toLocaleString("de-DE")} €`;
+const eur = (n) => euroSatz(n, Number(n).toLocaleString("de-DE"));
 const vergleichCache = () => plaeneRechnen();
 
 /** ① La case « Kosten » d'un plan de la carte « Drei Pläne » (V2Krise) : le montant de l'exemple, marqué, ou rien. */

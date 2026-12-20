@@ -1,5 +1,5 @@
 import { activeLocale } from "../i18n.js";
-import { BERLIN_TZ, datumsFormat } from "./dates.js"; import { uhrzeitLesenAn, uhrzeitLesen1215 } from "./hotfixUhrzeitLesen1215.js";
+import { BERLIN_TZ, datumsFormat } from "./dates.js"; import { uhrzeitLesenAn, uhrzeitLesen1215 } from "./hotfixUhrzeitLesen1215.js"; import { schalterAn as schalterAnN91 } from "./schalterKarte.js";
 
 export function emLow(e){return String(e||"").trim().toLowerCase();}
 // 02.09.2026, agents — « L'horodatage de la trace perd son année et son
@@ -156,6 +156,10 @@ export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
 // groupent par trois. UNE fabrique : `euroTausend` (lot Lohn, AUD-D16-G5-004) devient son alias.
 // Jamais pour un CSV/DATEV : ceux-là écrivent `toFixed(2)` nu (lib/export/datev.js, lohn/logic.js).
 export const euro=(n)=>`${rund2(n).toFixed(2).replace(".",",").replace(/^(-?)(\d+)/,(m,sg,d)=>sg+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."))} €`;
+// fix:n91_euro_texte_1220 (AUS, n°91, 20.12.2026) : un montant qu'une phrase du moteur colle à « € » passe par ICI, jamais à la main.
+// AN : euro(betrag) si betrag est un nombre fini. AUS (ou montant illisible) : `alt` suivi de « € », à l'octet comme avant. Fiche docs/schalter/fix-n91-euro-texte-1220.md.
+export const N91_TEXTE_SCHALTER="fix:n91_euro_texte_1220";
+export function euroSatz(betrag,alt=betrag){let an=false;try{an=schalterAnN91(N91_TEXTE_SCHALTER)===true;}catch{an=false;}return an&&typeof betrag==="number"&&Number.isFinite(betrag)?euro(betrag):`${alt} €`;}
 // 04.11.2026 · AUD-D16-G5-004 — « 2.556,80 € » à la KPI, « 2556,80 € » à la ligne Summe : le lot Lohn
 // avait posé `euroTausend` à côté d'`euro`. Depuis AUD-D17-301, `euro` groupe lui-même : ALIAS gardé
 // pour les écrans Lohn qui l'importent, une seule fabrique.

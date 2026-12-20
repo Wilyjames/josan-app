@@ -197,7 +197,7 @@ describe("⑥ graphe d'import : 0 paie, 0 fichier du module v2/vergleich", () =>
     expect(paie).toEqual([]);
     const eigene = [...gesehen].map(rel).filter((x) => x.startsWith("src/modules/v2/ansicht/zeitluecken1220/") && !x.includes("__tests__"));
     const D = "src/modules/v2/ansicht/zeitluecken1220/";   // liste EXACTE des fichiers du dossier atteints (tout fichier en trop ou en moins rend le banc rouge)
-    expect([...eigene].sort()).toEqual(["WissenAm.jsx", "WissenAmHost.jsx", "wissenAm.js", "dazu.js", "folgewoche.js", "Folgewoche.jsx", "gesamtFrisch.js", "GesamtFrisch.jsx", "naechste24.js", "Naechste24.jsx", "planStaende.js", "PlanStaende.jsx", "horizont90.js", "Horizont90.jsx", "variante.js", "Variante.jsx"].map((f) => D + f).sort());   // + variante.js, Variante.jsx : lot 5 n°105 (concept:v2_variante_neu_1220)
+    expect([...eigene].sort()).toEqual(["WissenAm.jsx", "WissenAmHost.jsx", "wissenAm.js", "dazu.js", "folgewoche.js", "Folgewoche.jsx", "gesamtFrisch.js", "GesamtFrisch.jsx", "naechste24.js", "Naechste24.jsx", "planStaende.js", "PlanStaende.jsx", "horizont90.js", "Horizont90.jsx", "variante.js", "Variante.jsx", "vierDaten.js", "VierDaten.jsx"].map((f) => D + f).sort());   // + variante.js, Variante.jsx : lot 5 n°105 (concept:v2_variante_neu_1220)   // + vierDaten.js, VierDaten.jsx : lot 16 n°105 (concept:v2_vier_daten_basis_1220)
     expect([...gesehen].map(rel).filter((x) => /src\/modules\/v2\/vergleich\//.test(x) || /(^|\/)supabase\.js$|backendFlag\.js$/.test(x))).toEqual([]);
   });
 });
