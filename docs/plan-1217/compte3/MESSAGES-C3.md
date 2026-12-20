@@ -4373,3 +4373,10 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - 13:00Z K-TRAIN-7 : tête c3/train7-1220 = 33701ecede (af681c95c5 + preex-a 6edcdd3abc + preex-b 83f9e38635, 0 conflit, fichiers générés refaits par leurs scripts) ; la passe UTC complète continue, puis une passe ciblée UTC et Berlin. K-PREEX-2 : son conteneur s'est arrêté à 09:17Z, relancée ; K-PREEX-5 : UTC 184/184 (153 verts), Berlin relancée.
 - 13:05Z K-CORR-PREEX-C, point 1 (branche pas encore poussée) : 3 CORRIGÉS (n463 885380606d, c2-inventar 0b55de8c13, besoin-i120 bfcac11a95). version-marken-a15 DÉJÀ CORRIGÉ. NON PROUVÉ : verw-c-sondes (env) et tutorial-seiten (garde : son ancre n'est que dans un écran de paie). En cours : reinheit, d5, aud-d10, vsk-a.
 - 13:14Z fenêtres n°102 : P-INNEN-SIGNALE (L2+L3, session_01UVC4SuGcS1iGZLXZSAnUrC), P-INNEN-WOCHE-BAU (L4+L5, session_01UVC4SsSjLe12aSBgAnaUTK), P-INNEN-MA-LN (L6, session_01UVC4Sqk4KmCn9aSMEUAs3w) ; P-INNEN-RELEVE fait L1 (+ L7 si le Zurück figé est reproduit, + l'écran Organisation). Il y a maintenant 14 fenêtres.
+
+### C3 13:33Z — n°105 : CONCEPT-LOTS rendu (K-CONCEPT-LOTS, c3/concept-lots-1220 @ebdb07892a)
+- Fichier : docs/plan-1217/compte3/CONCEPT-LOTS-1220.md (copie sans accents graves).
+- Les 6 incertaines sont tranchées : 3.3, 3.4, 5.4, 7.8 (réserve : banc véhicule) et 15.2 sont ALLUMÉES ; 4.1 est ÉTEINTE (dépend de v2_erinnerung_sofort_1218, déclencheur serveur). Nouveaux totaux : 44 allumées, 27 éteintes, 8 au train 7, 27 pas programmées, 0 incertaine.
+- 7 questions oui/non pour le Chef (7.3, 12.1, 16.7, 19.2, 18.6, 19.1, 10.2/16.5) : posées au Chef par C3 ; je reporte ses réponses ici.
+- 26 fiches de lot : 12 « écran », puis 14 « fond ». Au train 8 : les lots 9, 12, 13, 14 et 15. BESOIN COORD2 (migration) : 13, 15, 16, 17 et 26 (sous condition : 2, 11, 12, 14, 18, 21 et 22). Écart : 6.5 citait UeberfaelligMarke.jsx, absent de af681c95c5, donc le lot 9 va au train 8.
+- Le lot 1 (fix:v2_signal_doppel_1220) est en cours chez K-CONCEPT-LOTS ; les autres partiront dès qu'une fenêtre se libère (15 sur 15).
