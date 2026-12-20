@@ -123,6 +123,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_assistent_kontext_1220", phase: "referenz", sieht: MOTOR, was: "Assistent: Kontext nur für erlaubte Objekte (Motor)" },
   { key: "concept:v2_assistent_deckung_1220", phase: "referenz", sieht: MOTOR, was: "Assistent: Woche im Geste, Folgewochen gelesen (Motor)" },
   { key: "concept:v2_assistent_typen_1220", phase: "referenz", sieht: MOTOR, was: "Assistent: Übung für die fünf berechneten Fragetypen vorbereitet (Motor)" },
+  { key: "concept:v2_assistent_anwendung_1220", phase: "referenz", sieht: MOTOR, was: "Assistent: Anwendung durch dieselbe Prüfung wie der Fachbildschirm, nichts ausgeführt (Motor)" },
   { key: "concept:v2_audit_18_20_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 18–20 (Motor)" },
   { key: "concept:v2_audit11_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 11 (Motor)" },
   { key: "concept:v2_bildschirme_1219", phase: "referenz", sieht: MOTOR, was: "Motor Bildschirme" },
