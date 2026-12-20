@@ -6,7 +6,7 @@
 //  pages de QUARTIER_SEITE ; clic sur une maison → sa fiche (la carte de la Liste, à l'octet). Rien n'est inventé : les maisons sont
 //  celles du modèle (universModell, `alle`), une maison = un objet lu. Pur : ni état, ni lecture.
 // ============================================================
-import React from "react";
+import { knopfGrund } from "../../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */   import React from "react";
 import { Haus, Sol, UNIVERS_BILD_CSS } from "./UniversBild.jsx";
 
 /** Maisons par page du panneau d'un quartier (6 × 4). */
@@ -78,9 +78,9 @@ export function QuartierPanel({ modell, schluessel, seite = 0, onWahl, onSeite, 
       </div>
       {S.zahl > 1 && (
         <nav className="pu-blaettern" aria-label="Seiten">
-          <button type="button" className="pi-knopf" disabled={S.seite === 0} aria-disabled={S.seite === 0 ? "true" : undefined} onClick={S.seite === 0 ? undefined : blatt(S.seite - 1)}><span aria-hidden="true">‹</span> Vorherige</button>
+          <button type="button" className="pi-knopf" disabled={S.seite === 0} title={knopfGrund(S.seite === 0, "Schon die erste Seite")} aria-disabled={S.seite === 0 ? "true" : undefined} onClick={S.seite === 0 ? undefined : blatt(S.seite - 1)}><span aria-hidden="true">‹</span> Vorherige</button>
           <span>{`Seite ${zahl(S.seite + 1)} von ${zahl(S.zahl)}`}</span>
-          <button type="button" className="pi-knopf" disabled={S.seite === S.zahl - 1} aria-disabled={S.seite === S.zahl - 1 ? "true" : undefined} onClick={S.seite === S.zahl - 1 ? undefined : blatt(S.seite + 1)}>Nächste <span aria-hidden="true">›</span></button>
+          <button type="button" className="pi-knopf" disabled={S.seite === S.zahl - 1} title={knopfGrund(S.seite === S.zahl - 1, "Schon die letzte Seite")} aria-disabled={S.seite === S.zahl - 1 ? "true" : undefined} onClick={S.seite === S.zahl - 1 ? undefined : blatt(S.seite + 1)}>Nächste <span aria-hidden="true">›</span></button>
         </nav>
       )}
     </div>
