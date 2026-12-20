@@ -3,8 +3,10 @@
 //  objets potentiellement modifiés et réutiliser les calculs stables pour une même version des données ».
 //  Clé concept:v2_teil_neuberechnung_1220, livrée AUS (AUS : `lauf` appelle gesamtPruefen comme avant, rien n'est gardé).
 //  AN : gesamtPruefen (szenario/gesamt.js) passe chaque moteur de domaine (Personal, Fahrzeug, Betten, Material) par
-//  `teilRechner()` : si l'ENTRÉE EXACTE du moteur (et la carte des clés) est la même qu'au calcul précédent, le résultat
-//  précédent est repris ; sinon le moteur tourne. L'entrée est comparée en entier, valeur par valeur (fonctions par
+//  `teilRechner()` : si l'ENTRÉE EXACTE du moteur est la même qu'au calcul précédent, et la carte des clés le MÊME objet gelé
+//  (celle de l'app : backendFlag.js `karteKopie`, une copie gelée remplacée à chaque rechargement), le résultat précédent est
+//  repris ; sinon le moteur tourne. Aucune clé n'est lue pour cela (comparaison d'identité) ; une carte non gelée (qui
+//  pourrait changer sur place) → toujours recalculé. L'entrée est comparée en entier, valeur par valeur (fonctions par
 //  identité, undefined distinct d'absent) : aucun hachage, aucune collision. Un objet qui peut avoir changé est donc
 //  TOUJOURS recalculé ; Personal est un calcul global (affectation commune), il n'est jamais coupé par Schicht.
 //  Le résultat est le même objet de sortie, à l'octet, que le recalcul complet (banc teil-neuberechnung-1220).
@@ -45,7 +47,7 @@ export function genau(x, seen = new Set()) {
   } finally { seen.delete(x); }
 }
 
-// le calcul précédent par domaine : { e: écriture exacte de l'entrée + carte des clés, wert }
+// le calcul précédent par domaine : { karte (l'objet gelé), e: écriture exacte de l'entrée, wert }
 const LETZT = new Map();
 let stand = { neu: [], uebernommen: [] };
 
@@ -55,15 +57,15 @@ let stand = { neu: [], uebernommen: [] };
  */
 export function teilRechner() {
   stand = { neu: [], uebernommen: [] };
-  let karte;
-  try { karte = genau(readFromKarte()); } catch { karte = null; }
+  const karte = readFromKarte();   // l'objet seul : aucune clé lue
+  const fest = !!karte && typeof karte === "object" && Object.isFrozen(karte);
   return (dom, eingabe, motor) => {
     let e = null;
-    try { e = karte == null ? null : `${karte}|${genau(eingabe)}`; } catch { e = null; }
+    if (fest) { try { e = genau(eingabe); } catch { e = null; } }
     const alt = LETZT.get(dom);
-    if (e != null && alt && alt.e === e) { stand.uebernommen.push(dom); return alt.wert; }
+    if (e != null && alt && alt.karte === karte && alt.e === e) { stand.uebernommen.push(dom); return alt.wert; }
     const wert = motor(eingabe);
-    if (e != null) LETZT.set(dom, { e, wert }); else LETZT.delete(dom);
+    if (e != null) LETZT.set(dom, { karte, e, wert }); else LETZT.delete(dom);
     stand.neu.push(dom);
     return wert;
   };
