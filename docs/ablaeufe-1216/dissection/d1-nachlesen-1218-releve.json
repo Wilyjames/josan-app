@@ -1,0 +1,151 @@
+{
+  "_titel": "LECTURE COMPLÉMENTAIRE DE D1 — relecture c3 (20.12, ordre COORD3) des 19 trous apparus depuis le registre (code cce401ff34), hors paie.",
+  "_regel": "Forme commune (d1-nachlesen.mjs). Fichier modifié : une tranche [ancienne fin + 1, nouvelle fin] dont le constat dit le diff exact depuis la version lue (commits cités) ; les tranches du registre de D1 gardent leurs numéros d'alors. Fichier neuf : lu en entier par tranches. Aucun fichier de paie (aucun des 19 trous n'en est un). D1.json, KATALOG et d1-reste.json non touchés.",
+  "fichiers": {
+    "src/modules/abwesenheit/aenderungMaId.js": {
+      "lignes": 34,
+      "tranches": [
+        [
+          1,
+          12,
+          "En-tête ROUGES 1218 : la demande d'Änderung (T06) se garde par la fiche (maId) en plus du nom, sous fix:abwesenheit_fremd_maid_1218 (AUS par défaut) ; ligne sans maId : garde du nom seule ; le serveur juge pareil (migration 20261218470000)."
+        ],
+        [
+          13,
+          21,
+          "Imports schalterAn, sGet (lecture KV), fichenDesNamens (zurueckziehenMaId.js) ; AENDERUNG_MAID_SCHALTER ; aenderungMaIdAn (toute erreur = AUS) ; helper t (trim)."
+        ],
+        [
+          22,
+          34,
+          "aenderungFicheFremd({ antrag, maId }) : AUS ou ligne sans maId → false ; sinon maId de session, à défaut la fiche unique du nom lue dans app:stammdaten (sGet, lecture seule) ; rend true (refus « fremd ») si aucune fiche sûre ou si elle diffère. Aucune écriture, aucune paie."
+        ]
+      ]
+    },
+    "src/modules/bestaetigung/logic.js": {
+      "lignes": 705,
+      "tranches": [
+        [
+          691,
+          705,
+          "Relecture c3 (20.12) du diff de9830d913^..cce401ff34 (I157d de9830d913) : l.29 import nurIchAn/meineId (maHeute/nurIch1219.js) ; l.451-455 alleSchichtenVon : sous ma:sicht_nur_ich_1219 AN, filtre les cases sans le maId de l'appelant et porte le maId de la case dans chaque Schicht (AUS : la map d'hier) ; l.457-465 nouvelle fonction pure eigeneSchichtenVon (AN : seules les Schichten au maId du MA, une Schicht sans champ maId passe ; AUS : même référence) ; l.585 optimistischeAntwort déplie via eigeneSchichtenVon. Aucune écriture ajoutée, aucune paie ; la fin 691-705 est l'ancienne fin 676-690, décalée de 15 lignes (déjà lue au registre de D1)."
+        ]
+      ]
+    },
+    "src/modules/bestaetigung/repository.js": {
+      "lignes": 1171,
+      "tranches": [
+        [
+          1167,
+          1171,
+          "Relecture c3 (20.12) du diff de9830d913^..cce401ff34 (I157d de9830d913, V2 R2 1a81538f91, fusion 756cf27eea) : l.33 (ligne existante complétée) import appTorSetzen (v2/kern/appTor.js) ; l.38 import eigeneSchichtenVon ; l.164 (complétée) appTorSetzen({ bestaetigungsTorGeladen: true }) après setBestaetigungsTor — dépôt d'un résultat en mémoire, pas d'écriture KV ; l.181-183 : geste du MA lui-même (quelle app, non stellvertretend) → alleSchichten = eigeneSchichtenVon(…, maId) ; l.251 Ganze Woche du MA, même règle (maId ou maIdAusFaellige). Aucun nouvel appel d'écriture (sSet/rpc inchangés, seulement décalés), aucune paie ; la fin 1167-1171 est l'ancienne fin 1162-1166, décalée de 5 lignes (déjà lue au registre de D1)."
+        ]
+      ]
+    },
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": {
+      "lignes": 791,
+      "tranches": [
+        [
+          763,
+          791,
+          "Relecture c3 (20.12) du diff f79f50541d^..cce401ff34 (f79f50541d, d697906225, 57b8c556cc fix:planungspanel_1218 ; 5ecefc1f52 concept:v2_tausch_verlauf_1220) : imports useRef, satzHoeren, planungsPanelFixAn/alleBisZumErstenNein, tauschVerlaufDazu ; l.121 état postNeu ; l.184 fixPP lu une fois + référence zwAktuell ; l.186 l'effet d'hier ne s'enregistre pas sous AN ; l.194-212 deux effets AN : porte du Zwilling enregistrée une fois (lit la référence), écoute satzHoeren (la phrase déposée par l'Assistent : setSatz, tiroir ouvert) ; l.255 état alleStopp ; l.257 alleBisNein (boucle s'arrêtant au premier refus d'uebernehmen) ; l.286 planSatz lit postNeu s'il existe ; l.665-670 bouton « Alle übernehmen » → alleBisNein sous AN et ligne role=status « Angehalten … übernommen … Nicht eingetragen » ; l.788 {tauschVerlaufDazu()} (AUS : null). Écritures : seulement via uebernehmen existant, aucune nouvelle ; aucune paie ; la fin 763-791 est l'ancienne fin 734-762, décalée de 29 lignes (déjà lue au registre de D1)."
+        ]
+      ]
+    },
+    "src/modules/einsatzsteuerung/meineSchicht.js": {
+      "lignes": 64,
+      "tranches": [
+        [
+          63,
+          64,
+          "Relecture c3 (20.12) du diff de9830d913^..cce401ff34 (I157d de9830d913) : l.14 import nurIchAn ; l.45 istMeineSchicht : sous ma:sicht_nur_ich_1219 AN, plus de repli au nom (return false) pour une case sans maId ou une fiche sans id. Pur, aucune écriture ; la fin 63-64 est l'ancienne fin 61-62, décalée de 2 lignes (déjà lue au registre de D1)."
+        ]
+      ]
+    },
+    "src/modules/einsatzsteuerung/planungsPanel1218.js": {
+      "lignes": 32,
+      "tranches": [
+        [
+          1,
+          11,
+          "En-tête REPRISE 18.12 lot DÉFAUTS : clé fix:planungspanel_1218 (AUS = l'app d'hier) — ① « Alle übernehmen » s'arrête au premier refus et le dit, ② porte du Zwilling enregistrée une fois ; module pur, sans React ni DOM."
+        ],
+        [
+          12,
+          18,
+          "Import schalterAn ; PLANUNGSPANEL_SCHALTER ; planungsPanelFixAn (erreur = false)."
+        ],
+        [
+          19,
+          32,
+          "alleBisZumErstenNein(zeilen, uebernehmen) : boucle séquentielle, appelle le uebernehmen passé par l'hôte (seule écriture, celle de l'hôte), s'arrête au premier résultat ≠ true ou exception ; rend { uebernommen, gesamt, abgelehnt }. Ne lève jamais, aucune paie."
+        ]
+      ]
+    },
+    "src/modules/koordination/repository.js": {
+      "lignes": 2242,
+      "tranches": [
+        [
+          2239,
+          2242,
+          "Relecture c3 (20.12) du diff 01c42051d0^..cce401ff34 (RACCORD 01c42051d0) : l.2239-2242 ajoutées en fin de module : commentaire RACCORD « Heute zuerst », import zieleQuellePorteSetzen (tagesbericht/zieleQuelle.js) et appel au chargement qui pose la porte (drole) => koordinationRepository.uebersicht({ drole }) — lecture des Ziele, aucune écriture, aucune paie ; ces 4 lignes sont la fin du fichier (rien n'est décalé)."
+        ]
+      ]
+    },
+    "src/modules/ma-suche/mq.js": {
+      "lignes": 9,
+      "tranches": [
+        [
+          1,
+          9,
+          "Relecture c3 (20.12) du diff f79f50541d^..cce401ff34 (caa66962ea fix:ma_suche_ersatz_1218) : l.3 (complétée) et l.4-9 : commentaire REPRISE 18.12, import readFromKarte, MA_SUCHE_ERSATZ_SCHALTER = « fix:ma_suche_ersatz_1218 », suchBlattAn (≠ « an » ou carte illisible → true), MQ_SUCHE.blatt devient un getter sur suchBlattAn. Aucune écriture ; tout le fichier est relu (9 lignes)."
+        ]
+      ]
+    },
+    "src/modules/maHeute/components/DeinStand.jsx": {
+      "lignes": 226,
+      "tranches": [
+        [
+          225,
+          226,
+          "Relecture c3 (20.12) du diff 1b043a9add^..cce401ff34 (I156 1b043a9add, I157c 90378ec428) : l.38 import eigeneEinsaetze/eigeneUnterkuenfte/eigeneFahrgemeinschaften/eigenesFahrzeug ; l.116 la prochaine Schicht passe par eigeneEinsaetze(…, meId) ; l.127 fgDerSchicht reçoit eigeneFahrgemeinschaften ; l.131 meinFahrzeug passe par eigenesFahrzeug ; l.136-137 ukDaten = eigeneUnterkuenfte(…, meId) puis maUnterkunftAm sur ukDaten. Lecture seule (useMaKetteDaten), aucune écriture, aucune paie ; la fin 225-226 est l'ancienne fin 223-224, décalée de 2 lignes (déjà lue au registre de D1)."
+        ]
+      ]
+    },
+    "src/modules/maHeute/logic.js": {
+      "lignes": 283,
+      "tranches": [
+        [
+          276,
+          283,
+          "Relecture c3 (20.12) du diff 90378ec428^..cce401ff34 (I157c 90378ec428, R-MA1 553798cb01) : l.9 import nurIchAn/meineId ; l.52 meineSchicht AN : nom ET maId égal ; l.64-66 ohneHomonymSchichten AN : sans fiche → [] , sinon la règle sans les deux clés d'avant ; l.118-120 wocheMoSo calcule ohneId (case à son nom sans maId, ou compte sans maId) ; l.126 chaque jour porte ohneId: true sous AN (WocheKarte dit « nicht gelesen ») ; l.220-222 et l.227 fgDerSchicht AN : l'appartenance par maId seul (jamais le nom). Pur, aucune écriture ; la fin 276-283 est l'ancienne fin 268-275, décalée de 8 lignes (déjà lue au registre de D1)."
+        ]
+      ]
+    },
+    "src/modules/maHeute/nurIch1219.js": {
+      "lignes": 82,
+      "tranches": [
+        [
+          1,
+          18,
+          "En-tête I156 : clé ma:sicht_nur_ich_1219 (AUS par défaut), un MA ne voit que lui-même même face à un homonyme ; écrans visés (MaZwilling, zwillingMa/quellen, Dein Stand, Tank) ; règle C1 : une ligne n'est au compte que si elle porte un id et que c'est le sien ; AUS : entrée rendue telle quelle ; pur, aucune paie."
+        ],
+        [
+          19,
+          38,
+          "Imports schalterAn, gleicherName ; NUR_ICH_SCHALTER ; nurIchAn ; txt ; meineId (les deux ids présents et égaux) ; fremdeId (négation)."
+        ],
+        [
+          39,
+          58,
+          "fremderEinsatz (AN seulement) ; ficheDesEinsatzes (AN et case avec id → l'id seul, sinon id ou nom comme avant) ; eigeneEinsaetze (AN : filtre par meineId via maIdVon, même référence si rien retiré)."
+        ],
+        [
+          59,
+          82,
+          "eigeneUnterkuenfte (retire les Belegungen d'une autre fiche), eigeneFahrgemeinschaften (par l'id seul du fahrer ou d'un mitfahrer), eigenesFahrzeug (AN : compte sans id → null, « zugeordnet » gardé, sinon le protocole doit porter l'id). Toutes pures, aucune écriture."
+        ]
+      ]
+    }
+  }
+}
