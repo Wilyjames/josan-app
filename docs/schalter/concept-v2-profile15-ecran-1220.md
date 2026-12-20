@@ -26,7 +26,7 @@ Un bouton « Organisation » de plus (visible sous echte AN, avec Unternehmen et
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** (rien ici n'y touche ; Lohnbuchhaltung : aucun montant ; Projektmanager : manuell).
 
-**Rückweg** : clé absente ou ≠ "an" → `V2Modi` rend exactement ce qu'il rendait (banc : octet identique à la base, **calculé à l'exécution** par `_basisAbdruck.js`, aucune empreinte figée). Rien à défaire en base.
+**Rückweg** : clé absente ou ≠ "an" → `V2Modi` rend exactement ce qu'il rendait (banc : le rendu clé « aus », « AN », « 1 », true = le rendu clé absente, calculé dans le même processus, aucune empreinte figée, aucun processus fils). Rien à défaire en base.
 
 **Fichiers** : `src/modules/v2/ansicht/zwilling/OrganisationEcht.jsx` (neuf), `src/modules/v2/arbeit/organisation.js` (neuf, pur), `src/modules/v2/ansicht/zwilling/V2Zwilling.jsx` (branchement), `src/modules/v2/ansicht/zwilling/schalter.js` (lecteur de la clé), `src/modules/v2/pilot/plan.js` (1 ligne).
 
