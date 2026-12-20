@@ -111,3 +111,26 @@ describe("P-INNEN-QUELLEN-A : le fichier", () => {
     expect([...new Set([...code.matchAll(/fuhrparkRepository\.([a-zA-Z]+)/g)].map((m) => m[1]))]).toEqual(["uebersicht"]);
   });
 });
+
+// ---- Mitarbeiter.antraege (P-INNEN-QUELLEN-A, lot 2) ----
+import { antraegeFlach } from "../innenQuellen1220.js";
+describe("P-INNEN-QUELLEN-A : Mitarbeiter.antraege", () => {
+  it("sans la vue « antr » : null, rien n'est lu ; avec : plat, sans motif ni montant ni paie", async () => {
+    expect(await JE_QUELLEN_1220.mitarbeiter.antraege({ rechte: ["material"] })).toBe(null);
+    expect(await JE_QUELLEN_1220.mitarbeiter.antraege({})).toBe(null);
+    const z = antraegeFlach([
+      { mitarbeiterId: "m1", name: "Person A", typ: "Urlaub", status: "offen", createdAt: "2026-12-10T08:00:00Z" },
+      { mitarbeiterId: "m2", typ: "Schichttausch", status: "genehmigt", createdAt: "2026-12-11" },
+      { name: "sans id", typ: "x" },
+    ]);
+    expect(z).toEqual([{ ma: "m1", art: "Abwesenheit", status: "offen", datum: "2026-12-10" }, { ma: "m2", art: "Schichttausch", status: "genehmigt", datum: "2026-12-11" }]);
+    expect(JSON.stringify(z)).not.toMatch(/Urlaub|Person A/);
+    expect(antraegeFlach(null)).toBe(null);
+  });
+  it("la lecture : KV state:sonstige_antraege par sGet, lecture tombée → null", async () => {
+    const src = fs.readFileSync(path.resolve(__dirname, "../innenQuellen1220.js"), "utf8");
+    expect(src).toContain("sGet(A.ANTRAEGE_KEY");
+    const code = src.split("\n").map((l) => l.replace(/\/\/.*$/, "")).join("\n");
+    expect(code).not.toMatch(/sonstigeAntraegeRepository/);
+  });
+});

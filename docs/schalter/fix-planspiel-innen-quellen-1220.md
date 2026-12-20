@@ -11,13 +11,16 @@
 |---|---|---|
 | leitstand | `kraftstoffRepository.leitstand()` (useLeitstand) | seulement `anfragen`, `rueckzahlungen`, `belegverluste`, `tankbelegPapierkorb` passent au lecteur (jamais `lohnabzuege`, `konten`, `bewegungen`, `chats`) ; une lecture tombée de `state:fuelreq` (`lib/leseFehler.js`, la même règle que l'écran) → « nicht gelesen » au lieu d'un Leitstand vide pris pour vrai (0 objet) |
 | fahrzeuge | `kraftstoffRepository.fahrzeuge()` (useFahrzeuge) | pas une liste → « nicht gelesen » |
+| mitarbeiter · tankanfragen | la même `kraftstoffRepository.leitstand()`, à plat | `[{ ma, datum, status }]` seulement (ni montant, ni km, ni nom, ni Baustelle) ; seulement avec l'écran `fuel` |
+
+**Lecteurs sans `ANSICHTEN` (Mitarbeiter, Baustelle)** : `innenQuellenJe` ne leur passait JAMAIS rien (porte `darfInnen` sur `mod.ANSICHTEN` absent). Clé AN, le point d'accroche seul y passe ; chaque entrée vérifie elle-même son écran dans `rechte`.
 Lecture refusée, tombée ou illisible → source non posée → « <source>: nicht gelesen » (jamais 0). Liste vide réelle → « 0 » réel.
 
 **Ce que la clé ne fait PAS** : aucune écriture (seuls `leitstand()` et `fahrzeuge()` sont appelés — banc ⑥), aucune minuterie, aucune paie (`src/modules/lohn**` jamais importé), aucun Projekte, aucun droit ajouté (sans la vue du lecteur, rien n'est lu — banc ⑤), aucun fichier épinglé touché, `styles.js` inchangé.
 
-**Fichiers** : `src/modules/planspiel1215/host/innenQuellen1220.js` (nouveau) ; `src/modules/planspiel1215/host/innenQuellenJe.js` (import, paramètre `je1220`, 2 lignes avant `hatZusatz`). `fichenIndex.json` et `schalterManifest.json` : à régénérer au train (scripts C).
+**Fichiers** : `src/modules/planspiel1215/host/innenQuellen1220.js` (nouveau) ; `src/modules/planspiel1215/host/innenQuellenJe.js` (import, paramètre `je1220`, 2 lignes avant `hatZusatz`, la porte des lecteurs sans `ANSICHTEN`). `fichenIndex.json` et `schalterManifest.json` : à régénérer au train (scripts C).
 
-**Bancs** : `src/modules/planspiel1215/host/__tests__/innen-quellen-1220.test.js` (① AUS = l'octet d'avant ; ② AN : Anfrage réelle, leitstand et fahrzeuge lus ; ③ `state:fuelreq` tombée → « nicht gelesen » ; ④ jamais la paie ; ⑤ sans vue rien n'est lu ; ⑥ le fichier : lecture seule). Existants relancés : `innen-quellen-je-1218`, `innen-antraege-lesen-1220`, `innen-finanzen-lesen-1220`, `kommunikation-lesen-1220`, `qm-lesen-1220`, `verwaltung-lesen-1220`.
+**Bancs** : `src/modules/planspiel1215/host/__tests__/innen-quellen-1220.test.js` (① AUS = l'octet d'avant ; ② AN : Anfrage réelle, leitstand et fahrzeuge lus ; ③ `state:fuelreq` tombée → « nicht gelesen » ; ④ jamais la paie ; ⑤ sans vue rien n'est lu ; ⑥ le fichier : lecture seule ; ⑦ Mitarbeiter : tankanfragen à plat, liste blanche, seulement avec `fuel`). Existants relancés : `innen-quellen-je-1218`, `innen-antraege-lesen-1220`, `innen-finanzen-lesen-1220`, `kommunikation-lesen-1220`, `qm-lesen-1220`, `verwaltung-lesen-1220`.
 
 **Valeurs par défaut posées** : aucune (aucune ligne écrite en base ; aucune migration).
 
@@ -27,6 +30,8 @@ Lecture refusée, tombée ou illisible → source non posée → « <source>: ni
 |---|---|---|
 | berichte · tbStand | `tagesberichtRepository.standLesen({ von, bis })` (RPC `tagesbericht_stand`, QM / Leitung ; le serveur refuse les autres), seulement avec la vue « berichte » | le point d'accroche ne reçoit que `{ rechte }`, pas la semaine affichée : fenêtre fixe, lundi −28 jours → dimanche de la semaine en cours (Berlin, 35 jours ≤ 62) ; le lecteur filtre lui-même la KW. Une KW plus ancienne que 4 semaines : « nicht gelesen » pour ses jours |
 | fuhrpark · fahrten | `fahrtenJeFahrzeug` (pur) sur `fuhrparkRepository.uebersicht()` (fahrzeuge, zuordnungen) et les Anfragen de `kraftstoffRepository.leitstand()` (comme FahrzeugAkte) ; ne sort que `[{ fahrzeug: { id }, summe }]` | ni Mitarbeiter ni Einsätze du Wochenplan ne sont passés (hors du point d'accroche) : seules les Fahrten d'une Anfrage genehmigt comptent, pas celles du plan ; lecture tombée (état ou `state:fuhrpark` / `state:fuelreq`) → « nicht gelesen » |
+| mitarbeiter · antraege | `state:sonstige_antraege` (KV, la clé de l'écran Anträge ; 54 lignes en prod) par `sGet`, réduit par `antraegeAufbereiten` (sans paie) puis à `[{ ma, art, status, datum }]` ; seulement avec la vue « antr » (le lecteur Mitarbeiter n'exporte pas ANSICHTEN : l'entrée vérifie elle-même) ; PAS `sonstigeAntraegeRepository.uebersicht()` (écrit) | une absence s'écrit « Abwesenheit » (jamais le motif) ; ni montant, ni nom, ni zielMitarbeiter ; une liste lue vide = « 0 » réel |
+| mitarbeiter · tagesberichte, ln, nachrichten | NON branchées | aucune n'est rattachable à un Mitarbeiter sans inventer : Tagesbericht (RPC, clé = compte `profil_id`, pas l'id Stammdaten), `state:ln` (clé de Kasten du Wochenplan, pas de maId), `state:dispomsgs` (adresses e-mail) ; les relier par nom ou e-mail serait deviner une identité. Restent « nicht gelesen » (honnête) ; à rouvrir si COORD fournit la table compte ↔ Mitarbeiter |
 `materialRepository.uebersicht()` (qui écrit) n'est jamais appelée. Bancs : `host/__tests__/innen-quellen-a-1220.test.js` (AUS = l'objet, AN = lu, tombé = « nicht gelesen », fichier lecture seule) ; `innen-quellen-1220.test.js` : la ligne « clés du point d'accroche » devient `toEqual(["berichte","fuhrpark","kraftstoff"])` (liste exacte).
 
 ## Pose — Empfehlung

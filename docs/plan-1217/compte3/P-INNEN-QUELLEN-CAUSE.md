@@ -17,7 +17,8 @@ Preuve banc (TZ=UTC, dépôt réel du banc, clés AN, profil chefin) : `leitstan
 3. **Lecture tombée prise pour vraie** : `sGet(state:fuelreq)` ne jette pas ; tombée, `leitstand()` rend un Leitstand vide → 0 objet SANS « nicht gelesen ». L'écran Leitstand s'en garde (`leseFehlerFuer`), l'intérieur non. Corrigé sous `fix:planspiel_innen_quellen_1220`.
 4. **Droit** : sans la vue `fuel`, rien n'est lu (voulu). La GF (chefin) a `fuel`.
 5. **Dans le lecteur (hors de ce lot, déclaré)** : un Fahrzeug n'est montré que s'il est lié à une Anfrage, et sans date il sort d'une semaine qui n'est pas la semaine en cours ; 6 Abläufe (nachfassen, Postfach-Tankbeleg, Lexoffice, Auswertung, Notfall, LN-Tankbeleg) sont écrits « nicht gelesen » en dur ; `signale` n'a aucune lecture (NICHT_HIER). Ce sont les « nicht gelesen » qui RESTENT même avec toutes les sources.
-6. **Paie** : `leitstand()` porte `lohnabzuege`, `konten`, `bewegungen` ; le lecteur ne les lisait pas, mais elles voyageaient jusqu'à lui. Sous la clé 1220, elles sont retirées avant.
+6. **Mitarbeiter et Baustelle n'ont jamais rien reçu de `innenQuellenJe`** : leurs lecteurs n'exportent pas `ANSICHTEN`, et la porte `darfInnen(rechte, mod.ANSICHTEN)` rend l'objet reçu. Seuls les lots `fix:planspiel_innen_listen_*_1220` (porte propre) leur donnent quelque chose. Sous la clé 1220, le point d'accroche y passe ; chaque entrée vérifie son écran.
+7. **Paie** : `leitstand()` porte `lohnabzuege`, `konten`, `bewegungen` ; le lecteur ne les lisait pas, mais elles voyageaient jusqu'à lui. Sous la clé 1220, elles sont retirées avant.
 
 ## Le branchement
 Point d'accroche : `JE_QUELLEN_1220` dans `src/modules/planspiel1215/host/innenQuellen1220.js` (domaine → source → lecture). Clé `fix:planspiel_innen_quellen_1220` (AUS), derrière `planspiel:innen_quellen_1218`. Fiche : `docs/schalter/fix-planspiel-innen-quellen-1220.md`.
@@ -29,6 +30,16 @@ Point d'accroche : `JE_QUELLEN_1220` dans `src/modules/planspiel1215/host/innenQ
 | fahrzeuge | lu | nicht gelesen | lu ; pas une liste → nicht gelesen |
 | baustellen, mitarbeiter | Stammdaten (innenQuellen) | idem | idem |
 | signale | nicht gelesen | nicht gelesen | nicht gelesen (aucune lecture) |
+
+## Mitarbeiter × source
+| source | avant | après (1218 + 1220 AN) |
+|---|---|---|
+| tankanfragen | nicht gelesen (jamais lue) | lue depuis le Leitstand, [{ ma, datum, status }], avec `fuel` |
+| unterkunft, fahrgemeinschaft | lot fix:planspiel_innen_listen_quellen_1220 | inchangé |
+| schichten, dossiers | innenQuellen (Wochenplan, dossiers) | inchangé |
+| antraege, tagesberichte, ln, nachrichten | nicht gelesen | inchangé : pour les sonnets A et B |
+
+Baustelle : pas encore branchée dans ce lot (material, lager, fahrzeuge, tagesberichte, ln : pour les sonnets A et B ; lot fix:planspiel_innen_listen_baustelle_1220 déjà sur unterkunft).
 
 ## À capturer sur staging (COORD2, après déploiement, bouchon de paie actif)
 1. Carte `read_from` : valeur de `planspiel:innen_quellen_1218`, `planspiel:innen_kraftstoff_1218`, `planspiel:innen_ansicht_1218`, `fix:planspiel_innen_quellen_1220`.

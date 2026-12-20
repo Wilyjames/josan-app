@@ -110,7 +110,10 @@ export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null
   if (!istObj(plan0) && !hatZusatz) return basis;
   const plan = hatZusatz ? { ...(istObj(plan0) ? plan0 : {}), ...Object.fromEntries(Object.entries(zusatz).map(([n, f]) => [n, () => f({ rechte })])) } : plan0;
   const ansichten = mod && Array.isArray(mod.ANSICHTEN) ? mod.ANSICHTEN : null;
-  if (!ansichten || !darfInnen(rechte, ansichten)) return basis;
+  // P-INNEN-QUELLEN 1220 : un lecteur SANS ANSICHTEN (Mitarbeiter, Baustelle) ne recevait jamais rien ici ; le point d'accroche seul y passe,
+  // chaque entrée vérifiant elle-même son écran (rechte). Clé AUS : nur1220 est faux, la ligne d'avant décide.
+  const nur1220 = !ansichten && !istObj(plan0) && hatZusatz && istObj(j1220) && istObj(j1220[domaene]) && Object.keys(zusatz).every((n) => zusatz[n] === j1220[domaene][n]);
+  if (!nur1220 && (!ansichten || !darfInnen(rechte, ansichten))) return basis;
   const namen = Object.keys(plan);
   const werte = await Promise.all(namen.map((n) => sicher(plan[n])));
   const out = { ...(istObj(basis) ? basis : {}) };
