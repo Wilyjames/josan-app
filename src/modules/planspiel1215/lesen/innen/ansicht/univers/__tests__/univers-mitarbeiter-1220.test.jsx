@@ -8,7 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../../../lib/schalterKarte.js";
 import { lesenInnenMitarbeiter } from "../../../mitarbeiter.js";
 import MitarbeiterAnsicht from "../../mitarbeiter.jsx";
-import { ObjektKarte } from "../../InnenAnsicht.jsx";
+import { Karte as ObjektKarte } from "../karte.jsx";   // ba2871f485e : InnenAnsicht.jsx intacte, la fiche = karte.jsx (copie conforme prouvée à l'octet)
 import { ansichtFuer } from "../../../../../host/innenAnsichten.js";
 import { UNIVERS_SCHALTER, UNIVERS_DOMAENEN, universAn, universFuer } from "../universSchalter.js";
 import { universModell, zustandWort, OBJEKTE_NG } from "../universModell.js";

@@ -50,13 +50,20 @@ export function zustandWort(o) {
   return umlautText(zustandKlar(o && o.zustandText) || (o && o.zustand) || NG);
 }
 
+/** Les sources d'où viennent les maisons d'un domaine quand son adaptateur ne dessine qu'une partie des sources de la Liste (le dessin
+ *  seul ; la Liste garde lib/fixPlanspielInnenQuellen1220.js#OBJEKT_QUELLEN, non touché ici). Mitarbeiter : l'adaptateur ne dessine que
+ *  les Tankanfragen et les Anträge → vide « Keine Einträge. » si ces deux-là sont lues, même si Tagesberichte, LN ou Nachrichten ne le sont pas. */
+export const BILD_QUELLEN = Object.freeze({
+  mitarbeiter: Object.freeze(["tankanfragen", "antraege"]),
+});
+
 /** Vide : « Keine Einträge. » si la source des objets est lue (ou rien n'est dit non lu) ; « Objekte: nicht gelesen. » sinon. */
 export function leerText(I, domaene) {
   const k = keineEintraege1220(I, []);
   if (k) return k;
   const ng = (Array.isArray(I.nichtGelesen) ? I.nichtGelesen : []).map((n) => n && n.id).filter(Boolean);
   const st = istObj(I.stand) && istObj(I.stand.quellen) ? I.stand.quellen : null;
-  const qs = OBJEKT_QUELLEN[domaene];
+  const qs = (Object.prototype.hasOwnProperty.call(BILD_QUELLEN, domaene) && BILD_QUELLEN[domaene]) || OBJEKT_QUELLEN[domaene];
   const unlesbar = qs ? qs.some((q) => ng.includes(q) || !st || st[q] !== "gelesen") : ng.length > 0;
   return unlesbar ? OBJEKTE_NG : KEINE_EINTRAEGE;
 }
