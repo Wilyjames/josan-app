@@ -14,7 +14,7 @@ import { lageKopf } from "../lageKopf.js"; import { ohneUngeleseneBestaetigung, 
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { datumDe } from "../datum1219.js";   /* fix:v2_r2_datum_1219 (AUS : la valeur inchangée) */ import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from "../zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
 import { V2Dossier } from "../V2Dossier.jsx"; import { glossarDazu } from "../glossar/V2Glossar.jsx";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */
 import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "../schalter.js"; import { fermetureAn } from "../fermeture.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
-import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
+import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js"; import { UeberfaelligMarke } from "./UeberfaelligMarke.jsx";
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx"; import { useSelbstStand, selbstQuellen } from "../../anschluss/selbstHook.js";   /* fix:v2_selbst_lesen_1219 */   import { appStandZeiten } from "../../anschluss/appStand.js"; import { lageWidersprueche } from "../../quellen/widerspruchLage.js"; import { widerspruchBandDazu } from "../../quellen/WiderspruchBand.jsx";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */
@@ -79,7 +79,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
           </div>
         </div>
         {zeig69 ? (zeig69.length ? <ul className="v2l-offen" data-v2l-liste69={liste69}>{zeig69.map((s) => (
-          <li key={s.id}><span>{schichtDatum(s.iso)} · {tt("Baustelle")} {s.baustelle}</span><span>{s.stunden}{s.ueberfaellig ? <> · <b>{tt("überfällig")}</b></> : null}{anomalieDazu(s)}</span></li>))}</ul>
+          <li key={s.id}><span>{schichtDatum(s.iso)} · {tt("Baustelle")} {s.baustelle}</span><span>{s.stunden}{s.ueberfaellig ? <> · <UeberfaelligMarke iso={s.iso} heute={heute} /></> : null}{anomalieDazu(s)}</span></li>))}</ul>
           : <p className="v2l-leer" data-v2l-liste69={liste69}>{tt(liste69 === "ueberfaellig" ? "Keine überfällige Antwort." : "Keine offene Schicht.")}</p>) : null}{stornoListeDazu({ offen, liste69 })}
         {!offen.gelesen ? <p className="v2e-leise">{tt(schalterAn("fix:lage_voll_c1_1219") ? "Einzelne Schichten nicht gelesen · Stornos stehen in „Schichten prüfen“" : "Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen »")}</p> : null}
       </div>{fuenfFragenDazu({ kopf: k, liste, glieder, gelesen: lageGelesen, entscheidung: (v) => entscheidung(v, { jetzt: q.jetzt }) })}{/* C3 n°70 L1 (concept:v2_fuenf_fragen_1220 ; AUS : null) */}
