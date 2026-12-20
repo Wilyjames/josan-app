@@ -478,3 +478,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T05:08Z	c3/v2-wiederaufnahme-1220	1590625aaa	C-AUSF2	C3	CONTROLE-OK	-	concept:v2_ausfuehrung_basis_1220,concept:v2_ausfuehrung_bleibt_1220,concept:v2_dossier_folge_1220,concept:v2_geste_nachweis_1220,concept:v2_vorpruefung_abweichung_1220,concept:v2_wiederaufnahme_1220	base 437ee538df (10 commits)
 2026-12-20T05:10Z	c3/v2-ausfuehrung-basis-1220	28750c6649	COORD2	C3	CONTROLE-OK	-	concept:v2_ausfuehrung_basis_1220,concept:v2_ausfuehrung_bleibt_1220,concept:v2_dossier_folge_1220,concept:v2_geste_nachweis_1220,concept:v2_vorpruefung_abweichung_1220	base 437ee538df (6 commits)
 2026-12-20T05:14Z	c3/ps-captures-1220	d8244f33a6	K-PS-CAPTURES	C3	CONTROLE-OK	-	-	base 189268d7c2 (1 commits)
+2026-12-20T05:21Z	c3/v2-empfaenger-pruefung-1220	1b2779b14c	C-NETZ-LN	C3	CONTROLE-OK	-	concept:v2_empfaenger_pruefung_1220,concept:v2_lernen_ln_1220,concept:v2_stufe5_messung_1220	base 437ee538df (4 commits)
