@@ -1,0 +1,882 @@
+{
+ "einfach/messung/2026-12-14": {
+  "r": {
+   "profil": "material",
+   "rolle": "Bringt das richtige Material auf die Baustelle und holt es zurück.",
+   "glied": null,
+   "glieder": [],
+   "bedingung": "material",
+   "regler": false,
+   "gelesen": true,
+   "ziele": [
+    {
+     "id": "bereit",
+     "text": "Material vor jeder Schicht bereit",
+     "schwelle": null,
+     "faelle": 4,
+     "spaet": 2,
+     "imTakt": 2,
+     "unbekannt": 0,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "grund": "Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (3 Fälle) · feste Frist des Konzepts (1 Fall ohne Schicht)",
+     "vorbehalt": null,
+     "sollQuelle": "plan",
+     "stand": "abweichung"
+    },
+    {
+     "id": "rueckgabe_ende",
+     "text": "Rückgaben nach jedem Baustellenende",
+     "schwelle": null,
+     "faelle": 0,
+     "spaet": 0,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "erreicht"
+    },
+    {
+     "id": "miete",
+     "text": "Kein Mietmaterial verspätet zurückgegeben",
+     "schwelle": null,
+     "faelle": null,
+     "spaet": null,
+     "imTakt": null,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": "Quelle: Mietmaterial (geplante Rückgabe) · gerade nicht gelesen",
+     "vorbehalt": null,
+     "quelle": "miete",
+     "gesten": [],
+     "stand": "nicht_gemessen"
+    }
+   ],
+   "stunden": 8,
+   "stundenArt": "plan",
+   "faelle": 4,
+   "aktionen": [
+    {
+     "id": "a4",
+     "regel": "material_nicht_bereit",
+     "text": "Material D",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a3",
+     "regel": "bestand_niedrig",
+     "text": "Bestand C",
+     "anzahl": 1,
+     "stunden": null,
+     "stundenArt": null,
+     "aktion": null
+    },
+    {
+     "id": "a1",
+     "regel": "material_nicht_bereit",
+     "text": "Material A",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    }
+   ],
+   "hebel": [
+    {
+     "text": "Bereitstellung bestätigen",
+     "katalog": "c31efc3c4f"
+    },
+    {
+     "text": "Rückgabe buchen",
+     "katalog": "db4cd05d4f"
+    },
+    {
+     "text": "Nachbestellen prüfen",
+     "katalog": "cd6faebfd4"
+    },
+    {
+     "text": "Material einem Einsatz zuordnen",
+     "katalog": "a0d27986e5"
+    }
+   ],
+   "gewicht": null,
+   "alleWahr": false,
+   "messung": true
+  },
+  "html": "<div class=\"tb-modul zpv\" data-design=\"ja\" data-anker=\"zwilling.regelkreis\" data-voll=\"\" data-profil=\"material\"><style>\n.zpv.tb-modul[data-design]{max-width:none;margin:0 0 var(--tbd-s5);padding:0;width:auto;display:block}\n.zpv *{box-sizing:border-box}\n.zpv-karte{display:flex;flex-direction:column;gap:var(--tbd-s4);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-xl);background:var(--tbd-card);box-shadow:var(--tbd-schatten);min-width:0;container-type:inline-size;container-name:zpv}\n.zpv-kopf{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--tbd-s3) var(--tbd-s5);min-width:0}\n.zpv-kopf>div{min-width:0;flex:1 1 16rem}\n.zpv-ueber{margin:0;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-gold-tief)}\n.zpv h2{margin:2px 0 0;font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em;color:var(--tbd-ink);overflow-wrap:anywhere}\n.zpv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--tbd-s2)}\n.zpv-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px;border-radius:999px;background:var(--tbd-gold-blass);color:var(--tbd-gold-tief);font-size:var(--tbd-t-xs);font-weight:650;overflow-wrap:anywhere}\n.zpv-chip[data-ton=info]{background:var(--tbd-info-fl);color:var(--tbd-info)}\n.zpv-last{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}\n.zpv-last strong{font-size:var(--tbd-t-xxl);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}\n.zpv-last strong[data-ton=gefahr]{color:var(--tbd-gefahr)}\n.zpv-last span{font-size:var(--tbd-t-xs);color:var(--tbd-muted);text-align:right}\n@container zpv (max-width:520px){.zpv-last{align-items:flex-start}.zpv-last span{text-align:left}}\n.zpv-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s4);min-width:0}\n@container zpv (min-width:860px){.zpv-raster{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}\n.zpv-block{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}\n.zpv-block>h3{margin:0;font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-body)}\n.zpv-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-bg);min-width:0}\n.zpv-liste>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s4);border-top:1px solid var(--tbd-line-weich);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}\n.zpv-liste>li:first-child{border-top:0}\n.zpv-liste>li>span:first-child{overflow-wrap:anywhere;line-height:1.4}\n.zpv-liste small{grid-column:1/-1;font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}\n.zpv-stand{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 9px;border-radius:999px;font-size:var(--tbd-t-xs);font-weight:650;border:1px solid transparent}\n.zpv-stand::before{content:\"\";width:7px;height:7px;border-radius:999px;background:currentColor}\n.zpv-stand[data-ton=ok]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}.zpv-stand[data-ton=gefahr]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}\n.zpv-stand[data-ton=warn]{background:var(--tbd-warn-fl);color:var(--tbd-warn)}.zpv-stand[data-ton=neutral]{border-color:var(--tbd-line);color:var(--tbd-muted)}\n.zpv-aktion{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--tbd-s3);width:100%;min-height:52px;padding:var(--tbd-s3) var(--tbd-s4);border:0;background:transparent;color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);text-align:left;cursor:pointer;border-radius:var(--tbd-r-l)}\n.zpv-aktion:hover:not(:disabled){background:color-mix(in oklab,var(--tbd-gold) 8%,transparent)}\n.zpv-aktion:focus-visible{outline:2px solid var(--tbd-ring,var(--tbd-gold));outline-offset:-2px}\n.zpv-aktion:disabled{cursor:default}\n.zpv-liste>li.zpv-ak{display:block;padding:0}\n.zpv-nr{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--tbd-ink);color:var(--tbd-card);font-size:var(--tbd-t-xs);font-weight:700}\n.zpv-aktion b{font-weight:650;overflow-wrap:anywhere;line-height:1.4}\n.zpv-frei{white-space:nowrap;font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-ok);font-variant-numeric:tabular-nums}.zpv-frei[data-art=faelle]{color:var(--tbd-muted)}\n.zpv-ruhe{display:flex;align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s4);border-radius:var(--tbd-r-l);background:var(--tbd-ok-fl);color:var(--tbd-ok);font-size:var(--tbd-t-sm);font-weight:600}\n.zpv-hinweis{margin:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}\n.zpv-hebel{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}\n.zpv-hebel li{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:30px;padding:4px 12px;border:1px solid var(--tbd-line-weich);border-radius:999px;background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-body);overflow-wrap:anywhere}\n.zpv-hebel li[data-ohne]{border-style:dashed;color:var(--tbd-muted)}\n@media(max-width:640px){.zpv-karte{padding:var(--tbd-s4)}.zpv-last strong{font-size:var(--tbd-t-xl)}}\n@media(pointer:coarse){.zpv-aktion{min-height:var(--tap,48px)}}\n</style><section class=\"zpv-karte\" aria-labelledby=\"zpv-titel\"><header class=\"zpv-kopf\"><div><p class=\"zpv-ueber\">Mein Regelkreis · Materialwirtschaft</p><h2 id=\"zpv-titel\">Bringt das richtige Material auf die Baustelle und holt es zurück.</h2><span class=\"zpv-chips\"><span class=\"zpv-chip\">Bedingung: Material</span></span></div><div class=\"zpv-last\" data-anker=\"zwilling.regelkreis.last\"><strong data-ton=\"gefahr\">8 Std.</strong><span>überfällig an deinem Glied · aus dem Plan</span></div></header><div class=\"zpv-raster\"><section class=\"zpv-block\" aria-label=\"Meine Ziele\"><h3>Meine Ziele · 1 Abweichung</h3><ul class=\"zpv-liste\"><li data-ziel=\"bereit\" data-stand=\"abweichung\"><span>Material vor jeder Schicht bereit</span><span class=\"zpv-stand\" data-ton=\"gefahr\">8 Std.</span><small>2 im Takt · Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (3 Fälle) · feste Frist des Konzepts (1 Fall ohne Schicht)</small></li><li data-ziel=\"rueckgabe_ende\" data-stand=\"erreicht\"><span>Rückgaben nach jedem Baustellenende</span><span class=\"zpv-stand\" data-ton=\"ok\">erreicht</span></li><li data-ziel=\"miete\" data-stand=\"nicht_gemessen\"><span>Kein Mietmaterial verspätet zurückgegeben</span><span class=\"zpv-stand\" data-ton=\"warn\">nicht gemessen</span><small>Quelle: Mietmaterial (geplante Rückgabe) · gerade nicht gelesen</small></li></ul></section><section class=\"zpv-block\" aria-label=\"Jetzt zuerst\"><h3>Jetzt zuerst · nach freigegebenen Stunden</h3><ol class=\"zpv-liste\"><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">1</span><b>Material D</b><span class=\"zpv-frei\">8 Std. frei</span></button></li><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"bestand_niedrig\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">2</span><b>Bestand C</b><span class=\"zpv-frei\" data-art=\"faelle\">1 Fall</span></button></li><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">3</span><b>Material A</b><span class=\"zpv-frei\">8 Std. frei</span></button></li></ol><h3>Deine Hebel</h3><ul class=\"zpv-hebel\" data-anker=\"zwilling.regelkreis.hebel\"><li data-katalog=\"c31efc3c4f\" title=\"Katalog c31efc3c4f\">Bereitstellung bestätigen</li><li data-katalog=\"db4cd05d4f\" title=\"Katalog db4cd05d4f\">Rückgabe buchen</li><li data-katalog=\"cd6faebfd4\" title=\"Katalog cd6faebfd4\">Nachbestellen prüfen</li><li data-katalog=\"a0d27986e5\" title=\"Katalog a0d27986e5\">Material einem Einsatz zuordnen</li></ul></section></div></section></div>"
+ },
+ "einfach/messung/2026-12-15": {
+  "r": {
+   "profil": "material",
+   "rolle": "Bringt das richtige Material auf die Baustelle und holt es zurück.",
+   "glied": null,
+   "glieder": [],
+   "bedingung": "material",
+   "regler": false,
+   "gelesen": true,
+   "ziele": [
+    {
+     "id": "bereit",
+     "text": "Material vor jeder Schicht bereit",
+     "schwelle": null,
+     "faelle": 4,
+     "spaet": 3,
+     "imTakt": 1,
+     "unbekannt": 0,
+     "stunden": 16,
+     "stundenArt": "plan",
+     "grund": "Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (3 Fälle) · feste Frist des Konzepts (1 Fall ohne Schicht)",
+     "vorbehalt": null,
+     "sollQuelle": "plan",
+     "stand": "abweichung"
+    },
+    {
+     "id": "rueckgabe_ende",
+     "text": "Rückgaben nach jedem Baustellenende",
+     "schwelle": null,
+     "faelle": 0,
+     "spaet": 0,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "erreicht"
+    },
+    {
+     "id": "miete",
+     "text": "Kein Mietmaterial verspätet zurückgegeben",
+     "schwelle": null,
+     "faelle": null,
+     "spaet": null,
+     "imTakt": null,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": "Quelle: Mietmaterial (geplante Rückgabe) · gerade nicht gelesen",
+     "vorbehalt": null,
+     "quelle": "miete",
+     "gesten": [],
+     "stand": "nicht_gemessen"
+    }
+   ],
+   "stunden": 16,
+   "stundenArt": "plan",
+   "faelle": 4,
+   "aktionen": [
+    {
+     "id": "a1",
+     "regel": "material_nicht_bereit",
+     "text": "Material A",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a4",
+     "regel": "material_nicht_bereit",
+     "text": "Material D",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a3",
+     "regel": "bestand_niedrig",
+     "text": "Bestand C",
+     "anzahl": 1,
+     "stunden": null,
+     "stundenArt": null,
+     "aktion": null
+    }
+   ],
+   "hebel": [
+    {
+     "text": "Bereitstellung bestätigen",
+     "katalog": "c31efc3c4f"
+    },
+    {
+     "text": "Rückgabe buchen",
+     "katalog": "db4cd05d4f"
+    },
+    {
+     "text": "Nachbestellen prüfen",
+     "katalog": "cd6faebfd4"
+    },
+    {
+     "text": "Material einem Einsatz zuordnen",
+     "katalog": "a0d27986e5"
+    }
+   ],
+   "gewicht": null,
+   "alleWahr": false,
+   "messung": true
+  },
+  "html": "<div class=\"tb-modul zpv\" data-design=\"ja\" data-anker=\"zwilling.regelkreis\" data-voll=\"\" data-profil=\"material\"><style>\n.zpv.tb-modul[data-design]{max-width:none;margin:0 0 var(--tbd-s5);padding:0;width:auto;display:block}\n.zpv *{box-sizing:border-box}\n.zpv-karte{display:flex;flex-direction:column;gap:var(--tbd-s4);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-xl);background:var(--tbd-card);box-shadow:var(--tbd-schatten);min-width:0;container-type:inline-size;container-name:zpv}\n.zpv-kopf{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--tbd-s3) var(--tbd-s5);min-width:0}\n.zpv-kopf>div{min-width:0;flex:1 1 16rem}\n.zpv-ueber{margin:0;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-gold-tief)}\n.zpv h2{margin:2px 0 0;font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em;color:var(--tbd-ink);overflow-wrap:anywhere}\n.zpv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--tbd-s2)}\n.zpv-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px;border-radius:999px;background:var(--tbd-gold-blass);color:var(--tbd-gold-tief);font-size:var(--tbd-t-xs);font-weight:650;overflow-wrap:anywhere}\n.zpv-chip[data-ton=info]{background:var(--tbd-info-fl);color:var(--tbd-info)}\n.zpv-last{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}\n.zpv-last strong{font-size:var(--tbd-t-xxl);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}\n.zpv-last strong[data-ton=gefahr]{color:var(--tbd-gefahr)}\n.zpv-last span{font-size:var(--tbd-t-xs);color:var(--tbd-muted);text-align:right}\n@container zpv (max-width:520px){.zpv-last{align-items:flex-start}.zpv-last span{text-align:left}}\n.zpv-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s4);min-width:0}\n@container zpv (min-width:860px){.zpv-raster{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}\n.zpv-block{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}\n.zpv-block>h3{margin:0;font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-body)}\n.zpv-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-bg);min-width:0}\n.zpv-liste>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s4);border-top:1px solid var(--tbd-line-weich);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}\n.zpv-liste>li:first-child{border-top:0}\n.zpv-liste>li>span:first-child{overflow-wrap:anywhere;line-height:1.4}\n.zpv-liste small{grid-column:1/-1;font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}\n.zpv-stand{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 9px;border-radius:999px;font-size:var(--tbd-t-xs);font-weight:650;border:1px solid transparent}\n.zpv-stand::before{content:\"\";width:7px;height:7px;border-radius:999px;background:currentColor}\n.zpv-stand[data-ton=ok]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}.zpv-stand[data-ton=gefahr]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}\n.zpv-stand[data-ton=warn]{background:var(--tbd-warn-fl);color:var(--tbd-warn)}.zpv-stand[data-ton=neutral]{border-color:var(--tbd-line);color:var(--tbd-muted)}\n.zpv-aktion{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--tbd-s3);width:100%;min-height:52px;padding:var(--tbd-s3) var(--tbd-s4);border:0;background:transparent;color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);text-align:left;cursor:pointer;border-radius:var(--tbd-r-l)}\n.zpv-aktion:hover:not(:disabled){background:color-mix(in oklab,var(--tbd-gold) 8%,transparent)}\n.zpv-aktion:focus-visible{outline:2px solid var(--tbd-ring,var(--tbd-gold));outline-offset:-2px}\n.zpv-aktion:disabled{cursor:default}\n.zpv-liste>li.zpv-ak{display:block;padding:0}\n.zpv-nr{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--tbd-ink);color:var(--tbd-card);font-size:var(--tbd-t-xs);font-weight:700}\n.zpv-aktion b{font-weight:650;overflow-wrap:anywhere;line-height:1.4}\n.zpv-frei{white-space:nowrap;font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-ok);font-variant-numeric:tabular-nums}.zpv-frei[data-art=faelle]{color:var(--tbd-muted)}\n.zpv-ruhe{display:flex;align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s4);border-radius:var(--tbd-r-l);background:var(--tbd-ok-fl);color:var(--tbd-ok);font-size:var(--tbd-t-sm);font-weight:600}\n.zpv-hinweis{margin:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}\n.zpv-hebel{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}\n.zpv-hebel li{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:30px;padding:4px 12px;border:1px solid var(--tbd-line-weich);border-radius:999px;background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-body);overflow-wrap:anywhere}\n.zpv-hebel li[data-ohne]{border-style:dashed;color:var(--tbd-muted)}\n@media(max-width:640px){.zpv-karte{padding:var(--tbd-s4)}.zpv-last strong{font-size:var(--tbd-t-xl)}}\n@media(pointer:coarse){.zpv-aktion{min-height:var(--tap,48px)}}\n</style><section class=\"zpv-karte\" aria-labelledby=\"zpv-titel\"><header class=\"zpv-kopf\"><div><p class=\"zpv-ueber\">Mein Regelkreis · Materialwirtschaft</p><h2 id=\"zpv-titel\">Bringt das richtige Material auf die Baustelle und holt es zurück.</h2><span class=\"zpv-chips\"><span class=\"zpv-chip\">Bedingung: Material</span></span></div><div class=\"zpv-last\" data-anker=\"zwilling.regelkreis.last\"><strong data-ton=\"gefahr\">16 Std.</strong><span>überfällig an deinem Glied · aus dem Plan</span></div></header><div class=\"zpv-raster\"><section class=\"zpv-block\" aria-label=\"Meine Ziele\"><h3>Meine Ziele · 1 Abweichung</h3><ul class=\"zpv-liste\"><li data-ziel=\"bereit\" data-stand=\"abweichung\"><span>Material vor jeder Schicht bereit</span><span class=\"zpv-stand\" data-ton=\"gefahr\">16 Std.</span><small>1 im Takt · Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (3 Fälle) · feste Frist des Konzepts (1 Fall ohne Schicht)</small></li><li data-ziel=\"rueckgabe_ende\" data-stand=\"erreicht\"><span>Rückgaben nach jedem Baustellenende</span><span class=\"zpv-stand\" data-ton=\"ok\">erreicht</span></li><li data-ziel=\"miete\" data-stand=\"nicht_gemessen\"><span>Kein Mietmaterial verspätet zurückgegeben</span><span class=\"zpv-stand\" data-ton=\"warn\">nicht gemessen</span><small>Quelle: Mietmaterial (geplante Rückgabe) · gerade nicht gelesen</small></li></ul></section><section class=\"zpv-block\" aria-label=\"Jetzt zuerst\"><h3>Jetzt zuerst · nach freigegebenen Stunden</h3><ol class=\"zpv-liste\"><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">1</span><b>Material A</b><span class=\"zpv-frei\">8 Std. frei</span></button></li><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">2</span><b>Material D</b><span class=\"zpv-frei\">8 Std. frei</span></button></li><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"bestand_niedrig\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">3</span><b>Bestand C</b><span class=\"zpv-frei\" data-art=\"faelle\">1 Fall</span></button></li></ol><h3>Deine Hebel</h3><ul class=\"zpv-hebel\" data-anker=\"zwilling.regelkreis.hebel\"><li data-katalog=\"c31efc3c4f\" title=\"Katalog c31efc3c4f\">Bereitstellung bestätigen</li><li data-katalog=\"db4cd05d4f\" title=\"Katalog db4cd05d4f\">Rückgabe buchen</li><li data-katalog=\"cd6faebfd4\" title=\"Katalog cd6faebfd4\">Nachbestellen prüfen</li><li data-katalog=\"a0d27986e5\" title=\"Katalog a0d27986e5\">Material einem Einsatz zuordnen</li></ul></section></div></section></div>"
+ },
+ "einfach/ohne/2026-12-14": {
+  "r": {
+   "profil": "material",
+   "rolle": "Bringt das richtige Material auf die Baustelle und holt es zurück.",
+   "glied": null,
+   "glieder": [],
+   "bedingung": "material",
+   "regler": false,
+   "gelesen": true,
+   "ziele": [
+    {
+     "id": "bereit",
+     "text": "Material vor jeder Schicht bereit",
+     "schwelle": null,
+     "faelle": 4,
+     "spaet": 4,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": 24,
+     "stundenArt": "plan",
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "abweichung"
+    },
+    {
+     "id": "rueckgabe_ende",
+     "text": "Rückgaben nach jedem Baustellenende",
+     "schwelle": null,
+     "faelle": 0,
+     "spaet": 0,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "erreicht"
+    },
+    {
+     "id": "miete",
+     "text": "Kein Mietmaterial verspätet zurückgegeben",
+     "schwelle": null,
+     "faelle": null,
+     "spaet": null,
+     "imTakt": null,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": "Die Quelle ist gerade nicht gelesen.",
+     "vorbehalt": null,
+     "stand": "nicht_gemessen"
+    }
+   ],
+   "stunden": 24,
+   "stundenArt": "plan",
+   "faelle": 4,
+   "aktionen": [
+    {
+     "id": "a1",
+     "regel": "material_nicht_bereit",
+     "text": "Material A",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a2",
+     "regel": "material_nicht_bereit",
+     "text": "Material B",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a4",
+     "regel": "material_nicht_bereit",
+     "text": "Material D",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    }
+   ],
+   "hebel": [
+    {
+     "text": "Bereitstellung bestätigen",
+     "katalog": "c31efc3c4f"
+    },
+    {
+     "text": "Rückgabe buchen",
+     "katalog": "db4cd05d4f"
+    },
+    {
+     "text": "Nachbestellen prüfen",
+     "katalog": "cd6faebfd4"
+    },
+    {
+     "text": "Material einem Einsatz zuordnen",
+     "katalog": "a0d27986e5"
+    }
+   ],
+   "gewicht": null,
+   "alleWahr": false
+  },
+  "html": "<div class=\"tb-modul zpv\" data-design=\"ja\" data-anker=\"zwilling.regelkreis\" data-voll=\"\" data-profil=\"material\"><style>\n.zpv.tb-modul[data-design]{max-width:none;margin:0 0 var(--tbd-s5);padding:0;width:auto;display:block}\n.zpv *{box-sizing:border-box}\n.zpv-karte{display:flex;flex-direction:column;gap:var(--tbd-s4);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-xl);background:var(--tbd-card);box-shadow:var(--tbd-schatten);min-width:0;container-type:inline-size;container-name:zpv}\n.zpv-kopf{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--tbd-s3) var(--tbd-s5);min-width:0}\n.zpv-kopf>div{min-width:0;flex:1 1 16rem}\n.zpv-ueber{margin:0;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-gold-tief)}\n.zpv h2{margin:2px 0 0;font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em;color:var(--tbd-ink);overflow-wrap:anywhere}\n.zpv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--tbd-s2)}\n.zpv-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px;border-radius:999px;background:var(--tbd-gold-blass);color:var(--tbd-gold-tief);font-size:var(--tbd-t-xs);font-weight:650;overflow-wrap:anywhere}\n.zpv-chip[data-ton=info]{background:var(--tbd-info-fl);color:var(--tbd-info)}\n.zpv-last{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}\n.zpv-last strong{font-size:var(--tbd-t-xxl);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}\n.zpv-last strong[data-ton=gefahr]{color:var(--tbd-gefahr)}\n.zpv-last span{font-size:var(--tbd-t-xs);color:var(--tbd-muted);text-align:right}\n@container zpv (max-width:520px){.zpv-last{align-items:flex-start}.zpv-last span{text-align:left}}\n.zpv-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s4);min-width:0}\n@container zpv (min-width:860px){.zpv-raster{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}\n.zpv-block{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}\n.zpv-block>h3{margin:0;font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-body)}\n.zpv-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-bg);min-width:0}\n.zpv-liste>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s4);border-top:1px solid var(--tbd-line-weich);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}\n.zpv-liste>li:first-child{border-top:0}\n.zpv-liste>li>span:first-child{overflow-wrap:anywhere;line-height:1.4}\n.zpv-liste small{grid-column:1/-1;font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}\n.zpv-stand{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 9px;border-radius:999px;font-size:var(--tbd-t-xs);font-weight:650;border:1px solid transparent}\n.zpv-stand::before{content:\"\";width:7px;height:7px;border-radius:999px;background:currentColor}\n.zpv-stand[data-ton=ok]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}.zpv-stand[data-ton=gefahr]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}\n.zpv-stand[data-ton=warn]{background:var(--tbd-warn-fl);color:var(--tbd-warn)}.zpv-stand[data-ton=neutral]{border-color:var(--tbd-line);color:var(--tbd-muted)}\n.zpv-aktion{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--tbd-s3);width:100%;min-height:52px;padding:var(--tbd-s3) var(--tbd-s4);border:0;background:transparent;color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);text-align:left;cursor:pointer;border-radius:var(--tbd-r-l)}\n.zpv-aktion:hover:not(:disabled){background:color-mix(in oklab,var(--tbd-gold) 8%,transparent)}\n.zpv-aktion:focus-visible{outline:2px solid var(--tbd-ring,var(--tbd-gold));outline-offset:-2px}\n.zpv-aktion:disabled{cursor:default}\n.zpv-liste>li.zpv-ak{display:block;padding:0}\n.zpv-nr{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--tbd-ink);color:var(--tbd-card);font-size:var(--tbd-t-xs);font-weight:700}\n.zpv-aktion b{font-weight:650;overflow-wrap:anywhere;line-height:1.4}\n.zpv-frei{white-space:nowrap;font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-ok);font-variant-numeric:tabular-nums}.zpv-frei[data-art=faelle]{color:var(--tbd-muted)}\n.zpv-ruhe{display:flex;align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s4);border-radius:var(--tbd-r-l);background:var(--tbd-ok-fl);color:var(--tbd-ok);font-size:var(--tbd-t-sm);font-weight:600}\n.zpv-hinweis{margin:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}\n.zpv-hebel{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}\n.zpv-hebel li{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:30px;padding:4px 12px;border:1px solid var(--tbd-line-weich);border-radius:999px;background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-body);overflow-wrap:anywhere}\n.zpv-hebel li[data-ohne]{border-style:dashed;color:var(--tbd-muted)}\n@media(max-width:640px){.zpv-karte{padding:var(--tbd-s4)}.zpv-last strong{font-size:var(--tbd-t-xl)}}\n@media(pointer:coarse){.zpv-aktion{min-height:var(--tap,48px)}}\n</style><section class=\"zpv-karte\" aria-labelledby=\"zpv-titel\"><header class=\"zpv-kopf\"><div><p class=\"zpv-ueber\">Mein Regelkreis · Materialwirtschaft</p><h2 id=\"zpv-titel\">Bringt das richtige Material auf die Baustelle und holt es zurück.</h2><span class=\"zpv-chips\"><span class=\"zpv-chip\">Bedingung: Material</span></span></div><div class=\"zpv-last\" data-anker=\"zwilling.regelkreis.last\"><strong data-ton=\"gefahr\">24 Std.</strong><span>überfällig an deinem Glied · aus dem Plan</span></div></header><div class=\"zpv-raster\"><section class=\"zpv-block\" aria-label=\"Meine Ziele\"><h3>Meine Ziele · 1 Abweichung</h3><ul class=\"zpv-liste\"><li data-ziel=\"bereit\" data-stand=\"abweichung\"><span>Material vor jeder Schicht bereit</span><span class=\"zpv-stand\" data-ton=\"gefahr\">24 Std.</span></li><li data-ziel=\"rueckgabe_ende\" data-stand=\"erreicht\"><span>Rückgaben nach jedem Baustellenende</span><span class=\"zpv-stand\" data-ton=\"ok\">erreicht</span></li><li data-ziel=\"miete\" data-stand=\"nicht_gemessen\"><span>Kein Mietmaterial verspätet zurückgegeben</span><span class=\"zpv-stand\" data-ton=\"warn\">nicht gemessen</span><small>Die Quelle ist gerade nicht gelesen.</small></li></ul></section><section class=\"zpv-block\" aria-label=\"Jetzt zuerst\"><h3>Jetzt zuerst · nach freigegebenen Stunden</h3><ol class=\"zpv-liste\"><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">1</span><b>Material A</b><span class=\"zpv-frei\">8 Std. frei</span></button></li><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">2</span><b>Material B</b><span class=\"zpv-frei\">8 Std. frei</span></button></li><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">3</span><b>Material D</b><span class=\"zpv-frei\">8 Std. frei</span></button></li></ol><h3>Deine Hebel</h3><ul class=\"zpv-hebel\" data-anker=\"zwilling.regelkreis.hebel\"><li data-katalog=\"c31efc3c4f\" title=\"Katalog c31efc3c4f\">Bereitstellung bestätigen</li><li data-katalog=\"db4cd05d4f\" title=\"Katalog db4cd05d4f\">Rückgabe buchen</li><li data-katalog=\"cd6faebfd4\" title=\"Katalog cd6faebfd4\">Nachbestellen prüfen</li><li data-katalog=\"a0d27986e5\" title=\"Katalog a0d27986e5\">Material einem Einsatz zuordnen</li></ul></section></div></section></div>"
+ },
+ "einfach/ohne/2026-12-15": {
+  "r": {
+   "profil": "material",
+   "rolle": "Bringt das richtige Material auf die Baustelle und holt es zurück.",
+   "glied": null,
+   "glieder": [],
+   "bedingung": "material",
+   "regler": false,
+   "gelesen": true,
+   "ziele": [
+    {
+     "id": "bereit",
+     "text": "Material vor jeder Schicht bereit",
+     "schwelle": null,
+     "faelle": 4,
+     "spaet": 4,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": 24,
+     "stundenArt": "plan",
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "abweichung"
+    },
+    {
+     "id": "rueckgabe_ende",
+     "text": "Rückgaben nach jedem Baustellenende",
+     "schwelle": null,
+     "faelle": 0,
+     "spaet": 0,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "erreicht"
+    },
+    {
+     "id": "miete",
+     "text": "Kein Mietmaterial verspätet zurückgegeben",
+     "schwelle": null,
+     "faelle": null,
+     "spaet": null,
+     "imTakt": null,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": "Die Quelle ist gerade nicht gelesen.",
+     "vorbehalt": null,
+     "stand": "nicht_gemessen"
+    }
+   ],
+   "stunden": 24,
+   "stundenArt": "plan",
+   "faelle": 4,
+   "aktionen": [
+    {
+     "id": "a1",
+     "regel": "material_nicht_bereit",
+     "text": "Material A",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a2",
+     "regel": "material_nicht_bereit",
+     "text": "Material B",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a4",
+     "regel": "material_nicht_bereit",
+     "text": "Material D",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    }
+   ],
+   "hebel": [
+    {
+     "text": "Bereitstellung bestätigen",
+     "katalog": "c31efc3c4f"
+    },
+    {
+     "text": "Rückgabe buchen",
+     "katalog": "db4cd05d4f"
+    },
+    {
+     "text": "Nachbestellen prüfen",
+     "katalog": "cd6faebfd4"
+    },
+    {
+     "text": "Material einem Einsatz zuordnen",
+     "katalog": "a0d27986e5"
+    }
+   ],
+   "gewicht": null,
+   "alleWahr": false
+  },
+  "html": "<div class=\"tb-modul zpv\" data-design=\"ja\" data-anker=\"zwilling.regelkreis\" data-voll=\"\" data-profil=\"material\"><style>\n.zpv.tb-modul[data-design]{max-width:none;margin:0 0 var(--tbd-s5);padding:0;width:auto;display:block}\n.zpv *{box-sizing:border-box}\n.zpv-karte{display:flex;flex-direction:column;gap:var(--tbd-s4);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-xl);background:var(--tbd-card);box-shadow:var(--tbd-schatten);min-width:0;container-type:inline-size;container-name:zpv}\n.zpv-kopf{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--tbd-s3) var(--tbd-s5);min-width:0}\n.zpv-kopf>div{min-width:0;flex:1 1 16rem}\n.zpv-ueber{margin:0;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-gold-tief)}\n.zpv h2{margin:2px 0 0;font-size:var(--tbd-t-xl);font-weight:700;letter-spacing:-.01em;color:var(--tbd-ink);overflow-wrap:anywhere}\n.zpv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--tbd-s2)}\n.zpv-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px;border-radius:999px;background:var(--tbd-gold-blass);color:var(--tbd-gold-tief);font-size:var(--tbd-t-xs);font-weight:650;overflow-wrap:anywhere}\n.zpv-chip[data-ton=info]{background:var(--tbd-info-fl);color:var(--tbd-info)}\n.zpv-last{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}\n.zpv-last strong{font-size:var(--tbd-t-xxl);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}\n.zpv-last strong[data-ton=gefahr]{color:var(--tbd-gefahr)}\n.zpv-last span{font-size:var(--tbd-t-xs);color:var(--tbd-muted);text-align:right}\n@container zpv (max-width:520px){.zpv-last{align-items:flex-start}.zpv-last span{text-align:left}}\n.zpv-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s4);min-width:0}\n@container zpv (min-width:860px){.zpv-raster{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}\n.zpv-block{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}\n.zpv-block>h3{margin:0;font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-body)}\n.zpv-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-bg);min-width:0}\n.zpv-liste>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s4);border-top:1px solid var(--tbd-line-weich);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}\n.zpv-liste>li:first-child{border-top:0}\n.zpv-liste>li>span:first-child{overflow-wrap:anywhere;line-height:1.4}\n.zpv-liste small{grid-column:1/-1;font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}\n.zpv-stand{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 9px;border-radius:999px;font-size:var(--tbd-t-xs);font-weight:650;border:1px solid transparent}\n.zpv-stand::before{content:\"\";width:7px;height:7px;border-radius:999px;background:currentColor}\n.zpv-stand[data-ton=ok]{background:var(--tbd-ok-fl);color:var(--tbd-ok)}.zpv-stand[data-ton=gefahr]{background:var(--tbd-gefahr-fl);color:var(--tbd-gefahr)}\n.zpv-stand[data-ton=warn]{background:var(--tbd-warn-fl);color:var(--tbd-warn)}.zpv-stand[data-ton=neutral]{border-color:var(--tbd-line);color:var(--tbd-muted)}\n.zpv-aktion{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--tbd-s3);width:100%;min-height:52px;padding:var(--tbd-s3) var(--tbd-s4);border:0;background:transparent;color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);text-align:left;cursor:pointer;border-radius:var(--tbd-r-l)}\n.zpv-aktion:hover:not(:disabled){background:color-mix(in oklab,var(--tbd-gold) 8%,transparent)}\n.zpv-aktion:focus-visible{outline:2px solid var(--tbd-ring,var(--tbd-gold));outline-offset:-2px}\n.zpv-aktion:disabled{cursor:default}\n.zpv-liste>li.zpv-ak{display:block;padding:0}\n.zpv-nr{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--tbd-ink);color:var(--tbd-card);font-size:var(--tbd-t-xs);font-weight:700}\n.zpv-aktion b{font-weight:650;overflow-wrap:anywhere;line-height:1.4}\n.zpv-frei{white-space:nowrap;font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-ok);font-variant-numeric:tabular-nums}.zpv-frei[data-art=faelle]{color:var(--tbd-muted)}\n.zpv-ruhe{display:flex;align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s4);border-radius:var(--tbd-r-l);background:var(--tbd-ok-fl);color:var(--tbd-ok);font-size:var(--tbd-t-sm);font-weight:600}\n.zpv-hinweis{margin:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}\n.zpv-hebel{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}\n.zpv-hebel li{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:30px;padding:4px 12px;border:1px solid var(--tbd-line-weich);border-radius:999px;background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-body);overflow-wrap:anywhere}\n.zpv-hebel li[data-ohne]{border-style:dashed;color:var(--tbd-muted)}\n@media(max-width:640px){.zpv-karte{padding:var(--tbd-s4)}.zpv-last strong{font-size:var(--tbd-t-xl)}}\n@media(pointer:coarse){.zpv-aktion{min-height:var(--tap,48px)}}\n</style><section class=\"zpv-karte\" aria-labelledby=\"zpv-titel\"><header class=\"zpv-kopf\"><div><p class=\"zpv-ueber\">Mein Regelkreis · Materialwirtschaft</p><h2 id=\"zpv-titel\">Bringt das richtige Material auf die Baustelle und holt es zurück.</h2><span class=\"zpv-chips\"><span class=\"zpv-chip\">Bedingung: Material</span></span></div><div class=\"zpv-last\" data-anker=\"zwilling.regelkreis.last\"><strong data-ton=\"gefahr\">24 Std.</strong><span>überfällig an deinem Glied · aus dem Plan</span></div></header><div class=\"zpv-raster\"><section class=\"zpv-block\" aria-label=\"Meine Ziele\"><h3>Meine Ziele · 1 Abweichung</h3><ul class=\"zpv-liste\"><li data-ziel=\"bereit\" data-stand=\"abweichung\"><span>Material vor jeder Schicht bereit</span><span class=\"zpv-stand\" data-ton=\"gefahr\">24 Std.</span></li><li data-ziel=\"rueckgabe_ende\" data-stand=\"erreicht\"><span>Rückgaben nach jedem Baustellenende</span><span class=\"zpv-stand\" data-ton=\"ok\">erreicht</span></li><li data-ziel=\"miete\" data-stand=\"nicht_gemessen\"><span>Kein Mietmaterial verspätet zurückgegeben</span><span class=\"zpv-stand\" data-ton=\"warn\">nicht gemessen</span><small>Die Quelle ist gerade nicht gelesen.</small></li></ul></section><section class=\"zpv-block\" aria-label=\"Jetzt zuerst\"><h3>Jetzt zuerst · nach freigegebenen Stunden</h3><ol class=\"zpv-liste\"><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">1</span><b>Material A</b><span class=\"zpv-frei\">8 Std. frei</span></button></li><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">2</span><b>Material B</b><span class=\"zpv-frei\">8 Std. frei</span></button></li><li class=\"zpv-ak\"><button type=\"button\" class=\"zpv-aktion\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\"><span class=\"zpv-nr\">3</span><b>Material D</b><span class=\"zpv-frei\">8 Std. frei</span></button></li></ol><h3>Deine Hebel</h3><ul class=\"zpv-hebel\" data-anker=\"zwilling.regelkreis.hebel\"><li data-katalog=\"c31efc3c4f\" title=\"Katalog c31efc3c4f\">Bereitstellung bestätigen</li><li data-katalog=\"db4cd05d4f\" title=\"Katalog db4cd05d4f\">Rückgabe buchen</li><li data-katalog=\"cd6faebfd4\" title=\"Katalog cd6faebfd4\">Nachbestellen prüfen</li><li data-katalog=\"a0d27986e5\" title=\"Katalog a0d27986e5\">Material einem Einsatz zuordnen</li></ul></section></div></section></div>"
+ },
+ "premium/messung/2026-12-14": {
+  "r": {
+   "profil": "material",
+   "rolle": "Bringt das richtige Material auf die Baustelle und holt es zurück.",
+   "glied": null,
+   "glieder": [],
+   "bedingung": "material",
+   "regler": false,
+   "gelesen": true,
+   "ziele": [
+    {
+     "id": "bereit",
+     "text": "Material vor jeder Schicht bereit",
+     "schwelle": null,
+     "faelle": 4,
+     "spaet": 2,
+     "imTakt": 2,
+     "unbekannt": 0,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "grund": "Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (3 Fälle) · feste Frist des Konzepts (1 Fall ohne Schicht)",
+     "vorbehalt": null,
+     "sollQuelle": "plan",
+     "stand": "abweichung"
+    },
+    {
+     "id": "rueckgabe_ende",
+     "text": "Rückgaben nach jedem Baustellenende",
+     "schwelle": null,
+     "faelle": 0,
+     "spaet": 0,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "erreicht"
+    },
+    {
+     "id": "miete",
+     "text": "Kein Mietmaterial verspätet zurückgegeben",
+     "schwelle": null,
+     "faelle": null,
+     "spaet": null,
+     "imTakt": null,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": "Quelle: Mietmaterial (geplante Rückgabe) · gerade nicht gelesen",
+     "vorbehalt": null,
+     "quelle": "miete",
+     "gesten": [],
+     "stand": "nicht_gemessen"
+    }
+   ],
+   "stunden": 8,
+   "stundenArt": "plan",
+   "faelle": 4,
+   "aktionen": [
+    {
+     "id": "a4",
+     "regel": "material_nicht_bereit",
+     "text": "Material D",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a3",
+     "regel": "bestand_niedrig",
+     "text": "Bestand C",
+     "anzahl": 1,
+     "stunden": null,
+     "stundenArt": null,
+     "aktion": null
+    },
+    {
+     "id": "a1",
+     "regel": "material_nicht_bereit",
+     "text": "Material A",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    }
+   ],
+   "hebel": [
+    {
+     "text": "Bereitstellung bestätigen",
+     "katalog": "c31efc3c4f"
+    },
+    {
+     "text": "Rückgabe buchen",
+     "katalog": "db4cd05d4f"
+    },
+    {
+     "text": "Nachbestellen prüfen",
+     "katalog": "cd6faebfd4"
+    },
+    {
+     "text": "Material einem Einsatz zuordnen",
+     "katalog": "a0d27986e5"
+    }
+   ],
+   "gewicht": null,
+   "alleWahr": false,
+   "messung": true
+  },
+  "html": "<div class=\"zp\" data-anker=\"zwilling.regelkreis\" data-zp=\"1213\" data-voll=\"\" data-profil=\"material\"><section class=\"zp-karte\" data-held=\"\" data-ton=\"gefahr\" aria-labelledby=\"zp-pzv-titel\"><header class=\"zp-kopf\"><div class=\"zp-kopf-text\"><p class=\"zp-marke\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"12\" r=\"5\"></circle><circle cx=\"15.5\" cy=\"12\" r=\"5\"></circle></svg>Mein Regelkreis · Materialwirtschaft</p><h2 class=\"zp-titel\" id=\"zp-pzv-titel\">Bringt das richtige Material auf die Baustelle und holt es zurück.</h2></div><div class=\"zp-held\" data-anker=\"zwilling.regelkreis.last\"><b data-ton=\"gefahr\">8 Std.</b><span>überfällig an deinem Glied · aus dem Plan</span></div></header><ul class=\"zp-chips\" aria-label=\"Dein Platz im Regelkreis\"><li class=\"zp-chip\" data-ton=\"akzent\">Bedingung: Material</li></ul><div class=\"zp-erst\" data-anker=\"zwilling.regelkreis.zuerst\"><div><small>Jetzt zuerst</small><strong>Material D</strong><span>8 Std. werden frei</span></div><button type=\"button\" class=\"zp-aktion\" data-art=\"prim\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Jetzt öffnen</button></div><div class=\"zp-raster\" data-drei=\"\"><section class=\"zp-abschnitt\" aria-label=\"Meine Ziele\"><h3>Meine Ziele<span>1 Abweichung</span></h3><ul class=\"zp-liste\" aria-label=\"Meine Ziele\"><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"bereit\" data-stand=\"abweichung\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Material vor jeder Schicht bereit</p><p class=\"zp-zeile-meta\">2 im Takt · Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (3 Fälle) · feste Frist des Konzepts (1 Fall ohne Schicht)</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"gefahr\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"2.5\" fill=\"currentColor\"></rect><path d=\"M8 4.8v4\" stroke=\"var(--flaeche)\" stroke-width=\"1.8\" stroke-linecap=\"round\"></path><circle cx=\"8\" cy=\"11.2\" r=\"1\" fill=\"var(--flaeche)\"></circle></svg>8 Std.</span></div></li><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"rueckgabe_ende\" data-stand=\"erreicht\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Rückgaben nach jedem Baustellenende</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"currentColor\"></circle><path d=\"m4.8 8.3 2.2 2.2 4.2-4.4\" fill=\"none\" stroke=\"var(--flaeche)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>erreicht</span></div></li><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"miete\" data-stand=\"nicht_gemessen\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Kein Mietmaterial verspätet zurückgegeben</p><p class=\"zp-zeile-meta\">Quelle: Mietmaterial (geplante Rückgabe) · gerade nicht gelesen</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"ungemessen\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"2.6 2.2\"></circle></svg>nicht gemessen</span></div></li></ul></section><section class=\"zp-abschnitt\" aria-label=\"Danach\"><h3>Danach<span>nach freigegebenen Stunden</span></h3><ol class=\"zp-liste\" aria-label=\"Danach\"><li class=\"zp-zeile\"><span class=\"zp-rang\">2</span><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Bestand C</p><p class=\"zp-zeile-meta\">1 Fall</p></div><div class=\"zp-zeile-rechts\"><button type=\"button\" class=\"zp-aktion\" data-art=\"leise\" data-geste=\"regelkreis-aktion\" data-regel=\"bestand_niedrig\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Öffnen</button></div></li><li class=\"zp-zeile\"><span class=\"zp-rang\">3</span><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Material A</p><p class=\"zp-zeile-meta\">8 Std. frei</p></div><div class=\"zp-zeile-rechts\"><button type=\"button\" class=\"zp-aktion\" data-art=\"leise\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Öffnen</button></div></li></ol></section><section class=\"zp-abschnitt\" data-anker=\"zwilling.regelkreis.hebel\" aria-label=\"Deine Hebel\"><h3>Deine Hebel</h3><ul class=\"zp-chips\" aria-label=\"Deine Hebel\"><li class=\"zp-chip\" data-katalog=\"c31efc3c4f\" title=\"Katalog c31efc3c4f\">Bereitstellung bestätigen</li><li class=\"zp-chip\" data-katalog=\"db4cd05d4f\" title=\"Katalog db4cd05d4f\">Rückgabe buchen</li><li class=\"zp-chip\" data-katalog=\"cd6faebfd4\" title=\"Katalog cd6faebfd4\">Nachbestellen prüfen</li><li class=\"zp-chip\" data-katalog=\"a0d27986e5\" title=\"Katalog a0d27986e5\">Material einem Einsatz zuordnen</li></ul></section></div></section></div>"
+ },
+ "premium/messung/2026-12-15": {
+  "r": {
+   "profil": "material",
+   "rolle": "Bringt das richtige Material auf die Baustelle und holt es zurück.",
+   "glied": null,
+   "glieder": [],
+   "bedingung": "material",
+   "regler": false,
+   "gelesen": true,
+   "ziele": [
+    {
+     "id": "bereit",
+     "text": "Material vor jeder Schicht bereit",
+     "schwelle": null,
+     "faelle": 4,
+     "spaet": 3,
+     "imTakt": 1,
+     "unbekannt": 0,
+     "stunden": 16,
+     "stundenArt": "plan",
+     "grund": "Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (3 Fälle) · feste Frist des Konzepts (1 Fall ohne Schicht)",
+     "vorbehalt": null,
+     "sollQuelle": "plan",
+     "stand": "abweichung"
+    },
+    {
+     "id": "rueckgabe_ende",
+     "text": "Rückgaben nach jedem Baustellenende",
+     "schwelle": null,
+     "faelle": 0,
+     "spaet": 0,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "erreicht"
+    },
+    {
+     "id": "miete",
+     "text": "Kein Mietmaterial verspätet zurückgegeben",
+     "schwelle": null,
+     "faelle": null,
+     "spaet": null,
+     "imTakt": null,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": "Quelle: Mietmaterial (geplante Rückgabe) · gerade nicht gelesen",
+     "vorbehalt": null,
+     "quelle": "miete",
+     "gesten": [],
+     "stand": "nicht_gemessen"
+    }
+   ],
+   "stunden": 16,
+   "stundenArt": "plan",
+   "faelle": 4,
+   "aktionen": [
+    {
+     "id": "a1",
+     "regel": "material_nicht_bereit",
+     "text": "Material A",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a4",
+     "regel": "material_nicht_bereit",
+     "text": "Material D",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a3",
+     "regel": "bestand_niedrig",
+     "text": "Bestand C",
+     "anzahl": 1,
+     "stunden": null,
+     "stundenArt": null,
+     "aktion": null
+    }
+   ],
+   "hebel": [
+    {
+     "text": "Bereitstellung bestätigen",
+     "katalog": "c31efc3c4f"
+    },
+    {
+     "text": "Rückgabe buchen",
+     "katalog": "db4cd05d4f"
+    },
+    {
+     "text": "Nachbestellen prüfen",
+     "katalog": "cd6faebfd4"
+    },
+    {
+     "text": "Material einem Einsatz zuordnen",
+     "katalog": "a0d27986e5"
+    }
+   ],
+   "gewicht": null,
+   "alleWahr": false,
+   "messung": true
+  },
+  "html": "<div class=\"zp\" data-anker=\"zwilling.regelkreis\" data-zp=\"1213\" data-voll=\"\" data-profil=\"material\"><section class=\"zp-karte\" data-held=\"\" data-ton=\"gefahr\" aria-labelledby=\"zp-pzv-titel\"><header class=\"zp-kopf\"><div class=\"zp-kopf-text\"><p class=\"zp-marke\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"12\" r=\"5\"></circle><circle cx=\"15.5\" cy=\"12\" r=\"5\"></circle></svg>Mein Regelkreis · Materialwirtschaft</p><h2 class=\"zp-titel\" id=\"zp-pzv-titel\">Bringt das richtige Material auf die Baustelle und holt es zurück.</h2></div><div class=\"zp-held\" data-anker=\"zwilling.regelkreis.last\"><b data-ton=\"gefahr\">16 Std.</b><span>überfällig an deinem Glied · aus dem Plan</span></div></header><ul class=\"zp-chips\" aria-label=\"Dein Platz im Regelkreis\"><li class=\"zp-chip\" data-ton=\"akzent\">Bedingung: Material</li></ul><div class=\"zp-erst\" data-anker=\"zwilling.regelkreis.zuerst\"><div><small>Jetzt zuerst</small><strong>Material A</strong><span>8 Std. werden frei</span></div><button type=\"button\" class=\"zp-aktion\" data-art=\"prim\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Jetzt öffnen</button></div><div class=\"zp-raster\" data-drei=\"\"><section class=\"zp-abschnitt\" aria-label=\"Meine Ziele\"><h3>Meine Ziele<span>1 Abweichung</span></h3><ul class=\"zp-liste\" aria-label=\"Meine Ziele\"><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"bereit\" data-stand=\"abweichung\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Material vor jeder Schicht bereit</p><p class=\"zp-zeile-meta\">1 im Takt · Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (3 Fälle) · feste Frist des Konzepts (1 Fall ohne Schicht)</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"gefahr\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"2.5\" fill=\"currentColor\"></rect><path d=\"M8 4.8v4\" stroke=\"var(--flaeche)\" stroke-width=\"1.8\" stroke-linecap=\"round\"></path><circle cx=\"8\" cy=\"11.2\" r=\"1\" fill=\"var(--flaeche)\"></circle></svg>16 Std.</span></div></li><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"rueckgabe_ende\" data-stand=\"erreicht\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Rückgaben nach jedem Baustellenende</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"currentColor\"></circle><path d=\"m4.8 8.3 2.2 2.2 4.2-4.4\" fill=\"none\" stroke=\"var(--flaeche)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>erreicht</span></div></li><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"miete\" data-stand=\"nicht_gemessen\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Kein Mietmaterial verspätet zurückgegeben</p><p class=\"zp-zeile-meta\">Quelle: Mietmaterial (geplante Rückgabe) · gerade nicht gelesen</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"ungemessen\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"2.6 2.2\"></circle></svg>nicht gemessen</span></div></li></ul></section><section class=\"zp-abschnitt\" aria-label=\"Danach\"><h3>Danach<span>nach freigegebenen Stunden</span></h3><ol class=\"zp-liste\" aria-label=\"Danach\"><li class=\"zp-zeile\"><span class=\"zp-rang\">2</span><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Material D</p><p class=\"zp-zeile-meta\">8 Std. frei</p></div><div class=\"zp-zeile-rechts\"><button type=\"button\" class=\"zp-aktion\" data-art=\"leise\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Öffnen</button></div></li><li class=\"zp-zeile\"><span class=\"zp-rang\">3</span><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Bestand C</p><p class=\"zp-zeile-meta\">1 Fall</p></div><div class=\"zp-zeile-rechts\"><button type=\"button\" class=\"zp-aktion\" data-art=\"leise\" data-geste=\"regelkreis-aktion\" data-regel=\"bestand_niedrig\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Öffnen</button></div></li></ol></section><section class=\"zp-abschnitt\" data-anker=\"zwilling.regelkreis.hebel\" aria-label=\"Deine Hebel\"><h3>Deine Hebel</h3><ul class=\"zp-chips\" aria-label=\"Deine Hebel\"><li class=\"zp-chip\" data-katalog=\"c31efc3c4f\" title=\"Katalog c31efc3c4f\">Bereitstellung bestätigen</li><li class=\"zp-chip\" data-katalog=\"db4cd05d4f\" title=\"Katalog db4cd05d4f\">Rückgabe buchen</li><li class=\"zp-chip\" data-katalog=\"cd6faebfd4\" title=\"Katalog cd6faebfd4\">Nachbestellen prüfen</li><li class=\"zp-chip\" data-katalog=\"a0d27986e5\" title=\"Katalog a0d27986e5\">Material einem Einsatz zuordnen</li></ul></section></div></section></div>"
+ },
+ "premium/ohne/2026-12-14": {
+  "r": {
+   "profil": "material",
+   "rolle": "Bringt das richtige Material auf die Baustelle und holt es zurück.",
+   "glied": null,
+   "glieder": [],
+   "bedingung": "material",
+   "regler": false,
+   "gelesen": true,
+   "ziele": [
+    {
+     "id": "bereit",
+     "text": "Material vor jeder Schicht bereit",
+     "schwelle": null,
+     "faelle": 4,
+     "spaet": 4,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": 24,
+     "stundenArt": "plan",
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "abweichung"
+    },
+    {
+     "id": "rueckgabe_ende",
+     "text": "Rückgaben nach jedem Baustellenende",
+     "schwelle": null,
+     "faelle": 0,
+     "spaet": 0,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "erreicht"
+    },
+    {
+     "id": "miete",
+     "text": "Kein Mietmaterial verspätet zurückgegeben",
+     "schwelle": null,
+     "faelle": null,
+     "spaet": null,
+     "imTakt": null,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": "Die Quelle ist gerade nicht gelesen.",
+     "vorbehalt": null,
+     "stand": "nicht_gemessen"
+    }
+   ],
+   "stunden": 24,
+   "stundenArt": "plan",
+   "faelle": 4,
+   "aktionen": [
+    {
+     "id": "a1",
+     "regel": "material_nicht_bereit",
+     "text": "Material A",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a2",
+     "regel": "material_nicht_bereit",
+     "text": "Material B",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a4",
+     "regel": "material_nicht_bereit",
+     "text": "Material D",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    }
+   ],
+   "hebel": [
+    {
+     "text": "Bereitstellung bestätigen",
+     "katalog": "c31efc3c4f"
+    },
+    {
+     "text": "Rückgabe buchen",
+     "katalog": "db4cd05d4f"
+    },
+    {
+     "text": "Nachbestellen prüfen",
+     "katalog": "cd6faebfd4"
+    },
+    {
+     "text": "Material einem Einsatz zuordnen",
+     "katalog": "a0d27986e5"
+    }
+   ],
+   "gewicht": null,
+   "alleWahr": false
+  },
+  "html": "<div class=\"zp\" data-anker=\"zwilling.regelkreis\" data-zp=\"1213\" data-voll=\"\" data-profil=\"material\"><section class=\"zp-karte\" data-held=\"\" data-ton=\"gefahr\" aria-labelledby=\"zp-pzv-titel\"><header class=\"zp-kopf\"><div class=\"zp-kopf-text\"><p class=\"zp-marke\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"12\" r=\"5\"></circle><circle cx=\"15.5\" cy=\"12\" r=\"5\"></circle></svg>Mein Regelkreis · Materialwirtschaft</p><h2 class=\"zp-titel\" id=\"zp-pzv-titel\">Bringt das richtige Material auf die Baustelle und holt es zurück.</h2></div><div class=\"zp-held\" data-anker=\"zwilling.regelkreis.last\"><b data-ton=\"gefahr\">24 Std.</b><span>überfällig an deinem Glied · aus dem Plan</span></div></header><ul class=\"zp-chips\" aria-label=\"Dein Platz im Regelkreis\"><li class=\"zp-chip\" data-ton=\"akzent\">Bedingung: Material</li></ul><div class=\"zp-erst\" data-anker=\"zwilling.regelkreis.zuerst\"><div><small>Jetzt zuerst</small><strong>Material A</strong><span>8 Std. werden frei</span></div><button type=\"button\" class=\"zp-aktion\" data-art=\"prim\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Jetzt öffnen</button></div><div class=\"zp-raster\" data-drei=\"\"><section class=\"zp-abschnitt\" aria-label=\"Meine Ziele\"><h3>Meine Ziele<span>1 Abweichung</span></h3><ul class=\"zp-liste\" aria-label=\"Meine Ziele\"><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"bereit\" data-stand=\"abweichung\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Material vor jeder Schicht bereit</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"gefahr\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"2.5\" fill=\"currentColor\"></rect><path d=\"M8 4.8v4\" stroke=\"var(--flaeche)\" stroke-width=\"1.8\" stroke-linecap=\"round\"></path><circle cx=\"8\" cy=\"11.2\" r=\"1\" fill=\"var(--flaeche)\"></circle></svg>24 Std.</span></div></li><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"rueckgabe_ende\" data-stand=\"erreicht\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Rückgaben nach jedem Baustellenende</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"currentColor\"></circle><path d=\"m4.8 8.3 2.2 2.2 4.2-4.4\" fill=\"none\" stroke=\"var(--flaeche)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>erreicht</span></div></li><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"miete\" data-stand=\"nicht_gemessen\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Kein Mietmaterial verspätet zurückgegeben</p><p class=\"zp-zeile-meta\">Die Quelle ist gerade nicht gelesen.</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"ungemessen\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"2.6 2.2\"></circle></svg>nicht gemessen</span></div></li></ul></section><section class=\"zp-abschnitt\" aria-label=\"Danach\"><h3>Danach<span>nach freigegebenen Stunden</span></h3><ol class=\"zp-liste\" aria-label=\"Danach\"><li class=\"zp-zeile\"><span class=\"zp-rang\">2</span><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Material B</p><p class=\"zp-zeile-meta\">8 Std. frei</p></div><div class=\"zp-zeile-rechts\"><button type=\"button\" class=\"zp-aktion\" data-art=\"leise\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Öffnen</button></div></li><li class=\"zp-zeile\"><span class=\"zp-rang\">3</span><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Material D</p><p class=\"zp-zeile-meta\">8 Std. frei</p></div><div class=\"zp-zeile-rechts\"><button type=\"button\" class=\"zp-aktion\" data-art=\"leise\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Öffnen</button></div></li></ol></section><section class=\"zp-abschnitt\" data-anker=\"zwilling.regelkreis.hebel\" aria-label=\"Deine Hebel\"><h3>Deine Hebel</h3><ul class=\"zp-chips\" aria-label=\"Deine Hebel\"><li class=\"zp-chip\" data-katalog=\"c31efc3c4f\" title=\"Katalog c31efc3c4f\">Bereitstellung bestätigen</li><li class=\"zp-chip\" data-katalog=\"db4cd05d4f\" title=\"Katalog db4cd05d4f\">Rückgabe buchen</li><li class=\"zp-chip\" data-katalog=\"cd6faebfd4\" title=\"Katalog cd6faebfd4\">Nachbestellen prüfen</li><li class=\"zp-chip\" data-katalog=\"a0d27986e5\" title=\"Katalog a0d27986e5\">Material einem Einsatz zuordnen</li></ul></section></div></section></div>"
+ },
+ "premium/ohne/2026-12-15": {
+  "r": {
+   "profil": "material",
+   "rolle": "Bringt das richtige Material auf die Baustelle und holt es zurück.",
+   "glied": null,
+   "glieder": [],
+   "bedingung": "material",
+   "regler": false,
+   "gelesen": true,
+   "ziele": [
+    {
+     "id": "bereit",
+     "text": "Material vor jeder Schicht bereit",
+     "schwelle": null,
+     "faelle": 4,
+     "spaet": 4,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": 24,
+     "stundenArt": "plan",
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "abweichung"
+    },
+    {
+     "id": "rueckgabe_ende",
+     "text": "Rückgaben nach jedem Baustellenende",
+     "schwelle": null,
+     "faelle": 0,
+     "spaet": 0,
+     "imTakt": 0,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": null,
+     "vorbehalt": null,
+     "stand": "erreicht"
+    },
+    {
+     "id": "miete",
+     "text": "Kein Mietmaterial verspätet zurückgegeben",
+     "schwelle": null,
+     "faelle": null,
+     "spaet": null,
+     "imTakt": null,
+     "unbekannt": 0,
+     "stunden": null,
+     "stundenArt": null,
+     "grund": "Die Quelle ist gerade nicht gelesen.",
+     "vorbehalt": null,
+     "stand": "nicht_gemessen"
+    }
+   ],
+   "stunden": 24,
+   "stundenArt": "plan",
+   "faelle": 4,
+   "aktionen": [
+    {
+     "id": "a1",
+     "regel": "material_nicht_bereit",
+     "text": "Material A",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a2",
+     "regel": "material_nicht_bereit",
+     "text": "Material B",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    },
+    {
+     "id": "a4",
+     "regel": "material_nicht_bereit",
+     "text": "Material D",
+     "anzahl": 1,
+     "stunden": 8,
+     "stundenArt": "plan",
+     "aktion": null
+    }
+   ],
+   "hebel": [
+    {
+     "text": "Bereitstellung bestätigen",
+     "katalog": "c31efc3c4f"
+    },
+    {
+     "text": "Rückgabe buchen",
+     "katalog": "db4cd05d4f"
+    },
+    {
+     "text": "Nachbestellen prüfen",
+     "katalog": "cd6faebfd4"
+    },
+    {
+     "text": "Material einem Einsatz zuordnen",
+     "katalog": "a0d27986e5"
+    }
+   ],
+   "gewicht": null,
+   "alleWahr": false
+  },
+  "html": "<div class=\"zp\" data-anker=\"zwilling.regelkreis\" data-zp=\"1213\" data-voll=\"\" data-profil=\"material\"><section class=\"zp-karte\" data-held=\"\" data-ton=\"gefahr\" aria-labelledby=\"zp-pzv-titel\"><header class=\"zp-kopf\"><div class=\"zp-kopf-text\"><p class=\"zp-marke\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"12\" r=\"5\"></circle><circle cx=\"15.5\" cy=\"12\" r=\"5\"></circle></svg>Mein Regelkreis · Materialwirtschaft</p><h2 class=\"zp-titel\" id=\"zp-pzv-titel\">Bringt das richtige Material auf die Baustelle und holt es zurück.</h2></div><div class=\"zp-held\" data-anker=\"zwilling.regelkreis.last\"><b data-ton=\"gefahr\">24 Std.</b><span>überfällig an deinem Glied · aus dem Plan</span></div></header><ul class=\"zp-chips\" aria-label=\"Dein Platz im Regelkreis\"><li class=\"zp-chip\" data-ton=\"akzent\">Bedingung: Material</li></ul><div class=\"zp-erst\" data-anker=\"zwilling.regelkreis.zuerst\"><div><small>Jetzt zuerst</small><strong>Material A</strong><span>8 Std. werden frei</span></div><button type=\"button\" class=\"zp-aktion\" data-art=\"prim\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Jetzt öffnen</button></div><div class=\"zp-raster\" data-drei=\"\"><section class=\"zp-abschnitt\" aria-label=\"Meine Ziele\"><h3>Meine Ziele<span>1 Abweichung</span></h3><ul class=\"zp-liste\" aria-label=\"Meine Ziele\"><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"bereit\" data-stand=\"abweichung\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Material vor jeder Schicht bereit</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"gefahr\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"2.5\" fill=\"currentColor\"></rect><path d=\"M8 4.8v4\" stroke=\"var(--flaeche)\" stroke-width=\"1.8\" stroke-linecap=\"round\"></path><circle cx=\"8\" cy=\"11.2\" r=\"1\" fill=\"var(--flaeche)\"></circle></svg>24 Std.</span></div></li><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"rueckgabe_ende\" data-stand=\"erreicht\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Rückgaben nach jedem Baustellenende</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"currentColor\"></circle><path d=\"m4.8 8.3 2.2 2.2 4.2-4.4\" fill=\"none\" stroke=\"var(--flaeche)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>erreicht</span></div></li><li class=\"zp-zeile\" data-ohne-vorne=\"\" data-ziel=\"miete\" data-stand=\"nicht_gemessen\"><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Kein Mietmaterial verspätet zurückgegeben</p><p class=\"zp-zeile-meta\">Die Quelle ist gerade nicht gelesen.</p></div><div class=\"zp-zeile-rechts\"><span class=\"zp-st\" data-stand=\"ungemessen\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"2.6 2.2\"></circle></svg>nicht gemessen</span></div></li></ul></section><section class=\"zp-abschnitt\" aria-label=\"Danach\"><h3>Danach<span>nach freigegebenen Stunden</span></h3><ol class=\"zp-liste\" aria-label=\"Danach\"><li class=\"zp-zeile\"><span class=\"zp-rang\">2</span><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Material B</p><p class=\"zp-zeile-meta\">8 Std. frei</p></div><div class=\"zp-zeile-rechts\"><button type=\"button\" class=\"zp-aktion\" data-art=\"leise\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Öffnen</button></div></li><li class=\"zp-zeile\"><span class=\"zp-rang\">3</span><div class=\"zp-zeile-text\"><p class=\"zp-zeile-titel\">Material D</p><p class=\"zp-zeile-meta\">8 Std. frei</p></div><div class=\"zp-zeile-rechts\"><button type=\"button\" class=\"zp-aktion\" data-art=\"leise\" data-geste=\"regelkreis-aktion\" data-regel=\"material_nicht_bereit\" disabled=\"\" title=\"Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.\">Öffnen</button></div></li></ol></section><section class=\"zp-abschnitt\" data-anker=\"zwilling.regelkreis.hebel\" aria-label=\"Deine Hebel\"><h3>Deine Hebel</h3><ul class=\"zp-chips\" aria-label=\"Deine Hebel\"><li class=\"zp-chip\" data-katalog=\"c31efc3c4f\" title=\"Katalog c31efc3c4f\">Bereitstellung bestätigen</li><li class=\"zp-chip\" data-katalog=\"db4cd05d4f\" title=\"Katalog db4cd05d4f\">Rückgabe buchen</li><li class=\"zp-chip\" data-katalog=\"cd6faebfd4\" title=\"Katalog cd6faebfd4\">Nachbestellen prüfen</li><li class=\"zp-chip\" data-katalog=\"a0d27986e5\" title=\"Katalog a0d27986e5\">Material einem Einsatz zuordnen</li></ul></section></div></section></div>"
+ }
+}

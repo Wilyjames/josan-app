@@ -20,6 +20,7 @@
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL, zielMitZeitbefund } from "../etape4/profilRegelkreis.js";   /* MANQUE n°282 (14.12) : + zielMitZeitbefund, concept:zeitbefund_ln_1214 (AUS : les règles d'hier) */
 import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../kettePremium/wahrheit.js";   // ligne 44 (HF1)
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { V2_ORDNUNG_REGEL_SCHALTER, ordnungRegelText } from "./ordnungRegel1220.js";   // lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : rien)
 import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
 import { QUELLE_ZIELE_F2B, QUELLEN_F2B, QUELLE_VORBEHALT } from "./quellenF2b.js"; import { kontoOhneAkteMessen } from "../../verwaltung/kontoOhneAkte1214.js";   // lot F2B : les objectifs restés sans source
@@ -345,17 +346,27 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     const sw = schwelleFuer(profil, zl.id, ctx.fristen) || (MESSUNG_SCHWELLEN[`${profil}:${zl.id}`] ? { ...MESSUNG_SCHWELLEN[`${profil}:${zl.id}`] } : null);
     return istSpaet(a, sw, { heute, jetzt: ctx.jetzt }).spaet ? 1 : 2;
   };
+  // lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : rien) : le MOTIF du rang ci-dessus, pour l'écran (aucune règle nouvelle)
+  const ordnungAn = (() => { try { return schalterAn(V2_ORDNUNG_REGEL_SCHALTER) === true; } catch { return false; } })();
+  const ordnungVon = (a, dr) => {
+    const zl = d.ziele.find((z) => z.regeln.includes(a.regel));
+    const pf = M && PROFIL_REGELKREISE[profil] && PROFIL_REGELKREISE[profil].bedingung && zl ? planFrist(a, einsaetze, heute) : null;
+    const art = !M ? "takt" : pf ? (dr === 0 ? "plan" : "plan_takt") : !zl ? "ohne_ziel" : dr === 1 ? "spaet" : "takt";
+    return { rang: dr, art, frist: pf ? pf.frist : null, schicht: pf ? pf.schicht : null };
+  };
   const sortiert = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze), dr: dringRang(a) }))
     .sort((x, y) => ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)));
   // Q1 #47 : le goulot d'abord (clé q1) ; puis (MESURE, clé messung) l'urgence d'abord — tri stable : dans un même rang,
   // l'ordre du goulot et des heures reste. AUS des deux : le tri d'hier.
   const aktionen = (ctx.engpass && q1KonzeptAn() ? nachEngpass(sortiert, ctx.engpass, (x) => x.a.regel) : sortiert).slice().sort((x, y) => x.dr - y.dr)
     .slice(0, 3)
-    .map(({ a, hh }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null }));
+    .map(({ a, hh, dr }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null,
+      ...(ordnungAn ? { ordnung: ordnungVon(a, dr) } : {}) }));   // lot 9 n°105 (concept:v2_ordnung_regel_1220) ; AUS : rien d'ajouté
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");
   return { profil, rolle: d.def.rolle, glied: d.def.glied || null, glieder: d.def.glieder || (d.def.glied ? [d.def.glied] : []), bedingung: d.def.bedingung || null,
     regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: q1KonzeptAn() ? hebelMitGeste(HEBEL[profil]) : (HEBEL[profil] || []), gewicht: ctx.gewicht || null, alleWahr,
-    ...(M ? { messung: true } : {}) };
+    ...(M ? { messung: true } : {}),
+    ...(ordnungAn ? { ordnungRegel: ordnungRegelText({ messung: !!M, engpass: !!(ctx.engpass && q1KonzeptAn()) }) } : {}) };   // lot 9 n°105 ; AUS : rien
 }
 import { hebelMitGeste, zielHebel, zielSollGrund } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213) : le levier vers un geste ; AUS : rien
 /** Q1 #22 (zwilling:q1_konzept_1213) : le refus de poser un Soll (Frist « objektiv ») sur un objectif sans levier. AUS ou autre sorte : null. */

@@ -36,7 +36,7 @@ describe("concept 11 · C2-EQUIPES · Schlüssel AUS und Reinheit", () => {
   });
   it("PAIE : le pathspec de git grep exclut tout fichier de paie (git ls-files, mêmes pathspecs : des NOMS seulement, rien n'est lu)", () => {
     const root = join(lot, "../../../..");
-    const ls = (...spec) => execFileSync("git", ["ls-files", "--", ...spec], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+    const ls = (...spec) => execFileSync("git", ["ls-files", "--", ...spec], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 })   /* K-TOUT-1b (20.12) : ENOBUFS — la liste de src dépasse le tampon par défaut (1 Mio) */.split("\n").filter(Boolean);
     const alle = ls("src"), gesucht = ls("src", ...OHNE_PAIE, ...OHNE_TESTS);
     const istPaie = (f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f);
     expect(gesucht.length).toBeGreaterThan(100);

@@ -81,7 +81,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         {zeig69 ? (zeig69.length ? <ul className="v2l-offen" data-v2l-liste69={liste69}>{zeig69.map((s) => (
           <li key={s.id}><span>{schichtDatum(s.iso)} · {tt("Baustelle")} {s.baustelle}</span><span>{s.stunden}{s.ueberfaellig ? <> · <UeberfaelligMarke iso={s.iso} heute={heute} /></> : null}{anomalieDazu(s)}</span></li>))}</ul>
           : <p className="v2l-leer" data-v2l-liste69={liste69}>{tt(liste69 === "ueberfaellig" ? "Keine überfällige Antwort." : "Keine offene Schicht.")}</p>) : null}{stornoListeDazu({ offen, liste69 })}
-        {!offen.gelesen ? <p className="v2e-leise">{tt(schalterAn("fix:lage_voll_c1_1219") ? "Einzelne Schichten nicht gelesen · Stornos stehen in „Schichten prüfen“" : "Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen »")}</p> : null}
+        {!offen.gelesen ? <p className="v2e-leise">{tt(schalterAn("fix:lage_voll_c1_1219") ? "Einzelne Schichten nicht gelesen · Stornos stehen in „Schichten prüfen“" : "Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen »")}</p> : null}{/* sprache-ok : AUS = le texte d'hier, à l'octet ; la clé fix:lage_voll_c1_1219 le corrige („Schichten prüfen“) */}
       </div>{fuenfFragenDazu({ kopf: k, liste, glieder, gelesen: lageGelesen, entscheidung: (v) => entscheidung(v, { jetzt: q.jetzt }) })}{/* C3 n°70 L1 (concept:v2_fuenf_fragen_1220 ; AUS : null) */}
 
       <div className="v2l-raster">

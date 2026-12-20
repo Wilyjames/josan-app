@@ -57,7 +57,8 @@ describe("I167e · hôte FgEcht (patch 03) : architecture", () => {
   });
   it("③ précédent : des modules de l'app importent déjà v2/ansicht/ directement", () => {
     const out = execFileSync("git", ["grep", "-lE", "from ['\"][./]*v2/ansicht/", "--", "src/modules", ...PAIE_AUSSCHLUSS,
-      ":(exclude,glob)**/*Lohn*", ":(exclude)src/modules/v2", ":(exclude,glob)**/__tests__/**"], { cwd: W }).toString().trim().split("\n");
+      ":(exclude,glob)**/*Lohn*", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js",   // K-PREEX-5 (20.12) : les exclusions littérales de la règle de paie (comme 345cbadc5d)
+      ":(exclude)src/modules/v2", ":(exclude,glob)**/__tests__/**"], { cwd: W }).toString().trim().split("\n");
     expect(out).toEqual(expect.arrayContaining(["src/modules/material/components/FallEinheiten.jsx", "src/modules/unterkunft/components/FallNacht.jsx"]));
   });
   it("④ aucune paie atteinte par le côté v2", () => {

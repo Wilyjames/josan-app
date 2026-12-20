@@ -193,7 +193,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:468",
+     "ou": "src/modules/bestaetigung/repository.js:473",
      "quoi": "bestaetigung_zurueckgenommen (spure, avec motif)",
      "devrait": false
     },
@@ -243,7 +243,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:390",
+     "ou": "src/modules/bestaetigung/repository.js:395",
      "quoi": "schicht_offen (antwort)",
      "devrait": false
     }
