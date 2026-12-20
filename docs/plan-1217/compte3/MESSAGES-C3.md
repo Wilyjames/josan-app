@@ -3671,3 +3671,14 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
     - Le moteur verlustMitKorrekturen attend, pour chaque unité de prestation, un état « définitivement non fourni » et l'historique daté de ses corrections. L'app n'enregistre ni l'un ni l'autre ; la mesure réelle dit déjà « nicht erfasst », et la Tafel affiche « nicht gelesen » pour cette ligne.
     - BESOIN COORD2 et Chef, une décision : créer une source réelle (table ou champ, donc une migration) des unités constatées définitivement non fournies, avec qui et quand. Sans elle, l'exigence l.423 reste « pas codé (donnée absente) ».
     - Rien n'a été poussé pour T1. T2 (distinkt_klick) part de la prod. Wache : bank-wache, 3 preuves écrites.
+
+## C3 02:38Z — point (PS-C : un seul hotfix assemblé ; n°66 : 353 restants)
+- 02:36Z C3 : PRÊT HOTFIX PROD PS-C2 Finanzen (0f9b98fa21, empilé sur PS-C1), PS-C4 Verwaltung (5ba24c9e85), PS-C6 partie B, listes (6c2dbba172). PRÊT (train 6) NP (3ded890cf7) et T3 reserve_soll (80cd546ff2). Tous : lot_fini CONTROLE-OK, 0 conflit avec le train 6.
+- 02:36Z C3 : CHIFFRE n°66 (ETAT.tsv) : 353 rouges restants sur 384 ; 31 corrigés ou verts ; 348 NON PROUVÉ (paie, bouchon, et 4 par la garde bancGarde) ; 5 à traiter (3 CODE et 1 hors liste chez K-ROUGES-CODE, 1 chez K-TRAIN6-FIX). Les 8 lots rouges et NP sont finis.
+- 02:38Z C3 : assemblage des lectures du Planspiel. K-PS-HOTFIX (Sonnet, session_01UVC4Ss1BBwQYzhLheGD5ki) fait UNE branche c3/ps-hotfix-1220 sur la prod 9cd6658adf, avec PS-C1, C2, C3, C4 et C6 (A et B), puis C5, C6 C et P-PS-TEXTE. Conseil à COORD2 : déployer cette branche unique plutôt que les lignes PRÊT HOTFIX PROD séparées, qui se chevauchent dans innenQuellenJe.js.
+- Écart PS-W3 (02:17Z) : 2 grep récursifs du système sans exclusion de paie, et 1 git grep avec un positif à préfixe de dossier ; des fichiers de paie ont pu être LUS, rien affiché. Faute contre la règle PAIE (comme PS-W1 à 02:13Z).
+- MANQUES DE DONNÉE (BESOIN COORD2 et Chef) :
+  - T3 reserve_soll : aucune réserve fixée par la direction n'existe (ni champ ni table) ; l'écran le dit, la clé reste AUS jusqu'à la décision.
+  - T4 messwert_art : BLOQUÉ. La Tafel n'a aucune valeur estimée ; la chaîne de la Lage marque une estimation par un booléen seulement, sans méthode ni intervalle.
+  - PS-C6 : la ligne « signale » des 14 intérieurs demande une lecture nouvelle de la file de la Lage (table ou droit absents côté app) ; tankanfragen, tagesberichte, ln, material/lager/fahrzeuge par Schicht, sperren, tbStand et fahrten restent « nicht gelesen », avec leur raison écrite dans la ligne PRÊT.
+- 02:38Z C3 : archivés NP et PS-W1. Lancés K-PS-HOTFIX et C-DIVERS (Sonnet, session_01UVC4SrDybEsezCVCn1hFAA : ablaeufe_dossier, prognose_ist, lektion_schwelle, hôtes AN). 15 fenêtres ouvertes.
