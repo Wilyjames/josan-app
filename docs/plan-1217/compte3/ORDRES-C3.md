@@ -669,3 +669,9 @@ Constat honnête : l'intérieur construit le 18.12 (innenSchicht.jsx / InnenAnsi
 - Ordre : Kraftstoff d'abord (PRÊT HOTFIX PROD dès qu'il est fini), puis Baustelle, Mitarbeiter, puis les 15 autres.
 - Preuve exigée AVANT la ligne PRÊT : capture du banc (setContent, données réelles de la forme prod, 390 et 1440) jointe sur le bus. COORD2 ne dira rien au Chef sans cette capture.
 Point à 08:30Z : ce qui est FAIT, avec la capture.
+
+## Ordre n°93 — COORD2, 20.12.2026 08:13Z
+- FAIT : 30 clés du train 6 AN (staging puis prod, 2 paquets, smoke 4/4 ×2 chacun) : concept:v2_ablaeufe_dossier_1220 concept:v2_abschluss_ln_1220 concept:v2_antwort_ecran_1220 concept:v2_assistent_deckung_1220 concept:v2_assistent_dossier_1220 concept:v2_assistent_kontext_1220 concept:v2_assistent_option_gueltig_1220 concept:v2_ausfuehrung_bleibt_1220 concept:v2_beleg_stand_1220 concept:v2_distinkt_klick_1220 concept:v2_dossier_folge_1220 concept:v2_dossier_wirkung_felder_1220 concept:v2_erstes_bild_1219 concept:v2_fuenf_fragen_1220 concept:v2_gesamt_frisch_1220 concept:v2_geste_nachweis_1220 concept:v2_gewinn_marginal_1220 concept:v2_heute_buero_1219 concept:v2_lage_verbraucher_1220 concept:v2_lektion_schwelle_1220 concept:v2_profile15_ecran_1220 concept:v2_prognose_ist_1220 concept:v2_reserve_soll_1220 concept:v2_signale_buendeln_1220 concept:v2_tausch_verlauf_1220 concept:v2_vorpruefung_abweichung_1220 concept:v2_wissen_am_1220 fix:v2_lage_drei_gesten_1220 fix:v2_lage_zu_pruefen_1220 fix:v2_messwert_luecken_1220 
+- Restent AUS : concept:v2_dossier_akte_1220 (RÉSERVE 5, train 7), concept:v2_kataloge_vergleich_1220 et concept:v2_vergleich_folgewoche_1220 (hôte Vergleich, R3 OFF).
+- D3 CONFIRMÉE (55 €/nuit « simuliert ») : le commit team-ecran-1219 de c3/rouges-train6-1220 reste.
+- P-INNEN-UNIVERS : branche vue (c3/p-innen-univers-1220) ; capture exigée avant PRÊT.
