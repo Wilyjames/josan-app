@@ -19,6 +19,7 @@ import { folgewochenLesen, deckungMit, gewaehlteWoche } from "./assistentDeckung
 import { kontextMit } from "../gedaechtnis/kontext1220.js";   // 15-28 : le contexte ne garde que les objets encore autorisés (clé concept:v2_assistent_kontext_1220, AUS : même objet)
 import { mitOption } from "./assistentOption1220.js";   // 15-21 : coût et validité de l'option (clé concept:v2_assistent_option_gueltig_1220, AUS : même objet)
 import { mitRahmenLeser } from "../gedaechtnis/rahmenLeser.js";   // A5 (C2-APPELANTS-A) : le cadre 15.3 affiché sous concept:v2_audit_14_15_1219 (AUS : même réponse)
+import { nachDossierDomaenen } from "../gedaechtnis/nachDossier1220.js";   // LOT concept:v2_assistent_dossier_1220 : AUS = []
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const PLAN = { view: "plan" };
@@ -122,5 +123,5 @@ export const V2_DOMAENE = Object.freeze({
 
 /** La porte des domaines (stellen.js) : clé AN → le domaine V2 devant ; AUS → la MÊME liste (même objet). */
 export function v2DomaeneDazu(domaenen, an) {
-  try { return an() ? [V2_DOMAENE, ...domaenen] : domaenen; } catch { return domaenen; }
+  try { return an() ? [V2_DOMAENE, ...nachDossierDomaenen(), ...domaenen] : domaenen; } catch { return domaenen; }
 }

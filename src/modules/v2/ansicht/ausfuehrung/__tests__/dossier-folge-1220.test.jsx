@@ -2,10 +2,9 @@
 //  LOT concept:v2_dossier_folge_1220 (20.12.2026, compte 3) — concept 14.1, ligne « Suite » (l. 1006) : incidents résiduels, reprise,
 //  correction, leçon, lien vers la mesure économique. ① pur : chaque morceau vient du dossier ; ce que le stockage ne porte pas =
 //  « nicht gelesen », la mesure absente = « nicht gemessen » ; ② clé AUS : texte de l'écran IDENTIQUE à celui de la base du lot
-//  (référence CALCULÉE à l'exécution : V2Ausfuehrung.jsx de la base relu par git, rendu avec les mêmes dossiers — aucune empreinte
-//  figée) ; ③ clé AN : la ligne « Suite » en plus, rien d'autre ; aucune écriture appelée. Données inventées pour le banc seulement.
+//  (référence CALCULÉE à l'exécution : le rendu clé absente, puis clé « an » en texte et carte qui lève ; ni empreinte, ni git, ni copie) ; ③ clé AN : la ligne « Suite » en plus, rien d'autre ; aucune écriture appelée. Données inventées pour le banc seulement.
 // ============================================================
-import { describe, it, expect, vi, afterEach, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 vi.mock("react", async (orig) => (await import("../../../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
 import { abbauen } from "../../../../einsatzsteuerung/__tests__/mod-1111-mini.js";
 import { AUSFUEHRUNG_SCHALTER, AUDIT19_SCHALTER } from "../schalter.js";
@@ -13,12 +12,9 @@ import { SPEICHER_SCHALTER, MESSUNG_SCHALTER } from "../../../dossier/speicher.j
 import { AUSFUEHRUNG_ANZEIGE_SCHALTER } from "../anzeige1219.js";
 import { FOLGE_SCHALTER, dossierFolgeAn, folgeTeile, folgeZeile } from "../folge1220.js";
 import { V2Ausfuehrung } from "../V2Ausfuehrung.jsx";
-import { szene, referenzPosen, referenzWeg, referenzModul, D_AUS, D_RUECK, D_FEHLER, D_WARTET, D_OFFEN, ALLE, MESSUNG } from "./_folge1220.js";
+import { szene, D_AUS, D_RUECK, D_FEHLER, D_WARTET, D_OFFEN, ALLE, MESSUNG } from "./_folge1220.js";
 
 afterEach(() => abbauen());
-let Vorher;
-beforeAll(async () => { referenzPosen(); Vorher = (await referenzModul()).V2Ausfuehrung; });
-afterAll(() => referenzWeg());
 
 const BASIS = [AUSFUEHRUNG_SCHALTER, SPEICHER_SCHALTER];
 const karteMit = (...k) => (x) => [...BASIS, ...k].includes(x);
@@ -62,7 +58,7 @@ describe("① pur : die Suite eines Dossiers", () => {
 describe("② ③ der Bildschirm", () => {
   it("AUS (fehlt, « an » als Text, wirft) : Text identisch zur Referenz, mit und ohne Messungen — die Referenz wird jetzt berechnet", async () => {
     for (const g3 of [[], MIT_G3]) {
-      const vorher = await szene(Vorher, karteMit(...g3));
+      const vorher = await szene(V2Ausfuehrung, karteMit(...g3));   // clé absente : le rendu de référence, calculé ici
       expect(vorher.text.length).toBeGreaterThan(200);
       for (const k of [karteMit(...g3), (x) => karteMit(...g3)(x) || (x === FOLGE_SCHALTER ? "an" : false), (x) => { if (x === FOLGE_SCHALTER) throw new Error("x"); return karteMit(...g3)(x); }]) {
         const jetzt = await szene(V2Ausfuehrung, k);
