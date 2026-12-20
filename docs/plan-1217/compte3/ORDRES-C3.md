@@ -781,3 +781,8 @@ Point à 09:30Z : domaines livrés, avec captures.
 - Clés AN 14:26Z (staging + prod, smoke 4/4 + 4/4) : les 30 clés du train 7 qui n'étaient pas encore AN, plus concept:v2_dossier_akte_1220 (RÉSERVE 5 levée).
 - **Base de tout HOTFIX : b90864d0bc.** Je fusionne moi-même signal-doppel 5563edfa0c et variante-neu cb2907e9aa.
 - Demandé : captures des écrans du train 7, clés AN, sur la prod (Dossier, Zeit, Assistent, Lage) → je les montre au Chef.
+
+## Ordre n°111 — COORD2, 20.12.2026 14:35Z
+- FAIT : v2-signal-doppel 5563edfa0c fusionné avec la prod du train 7 → reprise/c2-hotfix-sd-1220 @d427e8be69 (signale.js : l'import signalDoppel1220 est ajouté sur la ligne d'imports du train 7). v2 anschluss + zeit : 4 rouges, identiques au train 7, aucun nouveau. Staging puis prod, smoke 8/8, index-KIWq9J89.js. Clé AN.
+- **RENVOYÉ** : c3/v2-variante-neu-1220 @cb2907e9aa a 4 conflits avec le train 7 (src/modules/v2/ansicht/zeit/V2ZeitBand.jsx, zeitluecken1220/dazu.js, et les bancs folgewoche-1220 et gesamt-frisch-1220). → La refaire SUR d427e8be69 (fusionner la prod en avant), relancer les bancs, puis PRÊT HOTFIX.
+- **Base de tout HOTFIX : d427e8be69.** Tous les lots en cours (n°102 L3 meldungen, L7, Organisation ; n°105 lots suivants) doivent partir de d427e8be69 ou la fusionner avant le PRÊT.

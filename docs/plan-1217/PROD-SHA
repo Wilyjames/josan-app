@@ -1,4 +1,5 @@
-b90864d0bc8a377b64e05c800350abbe938b225c
+d427e8be69d49e554ff49057b8e6a80463de10cc
+# date prod 20.12.2026 14:32Z COORD2 : intégration reprise/c2-hotfix-sd-1220 d427e8be69 = prod b90864d0bc (train 7) + v2-signal-doppel 5563edfa0c (§13.3 ; signale.js : import ajouté sur la ligne du train 7) (index-KIWq9J89.js), smoke 8/8 ; clé fix:v2_signal_doppel_1220 AN 14:34Z
 # date prod 20.12.2026 14:24Z COORD2 : TRAIN 7 — intégration reprise/c2-train7-pose-1220 b90864d0bc = prod 81f759f832 + c3/train7-1220 99b9508554 (UniversAnsicht : 2 imports gardés ; générés refaits par script) (index-CEryLsSe.js), smoke 8/8 ; migration D6 20261220060000 appliquée staging + prod (1 647 = 1 647) ; 30 clés du train 7 + concept:v2_dossier_akte_1220 AN 14:26Z
 # date prod 20.12.2026 14:12Z COORD2 : intégration reprise/c2-hotfix-aw-1220 81f759f832 = prod e01dc77734 + v2-antwort-woche f9a7780bdb (§13.6) (index-Be9GRfBF.js), smoke 8/8 ; clé fix:v2_antwort_woche_1220 AN 14:14Z ; + 14:02Z 6 clés ALLUMER du verdict n°104 AN
 # date prod 20.12.2026 13:59Z COORD2 : intégration reprise/c2-hotfix-innen-l-1220 e01dc77734 = prod af681c95c5 + ma-ln 1c33e1ff1f + signale ad1a6e2b25 + liens-kasten e94a45ba11 + sperren a38ed01460 + bau-material 98b1ed9552 (innen.js : 3 enveloppes combinées ; fichenIndex/schalterManifest refaits par script, --pruefen 0) (index-CfcN3pBw.js), smoke 8/8 ; 5 clés AN 14:01Z
