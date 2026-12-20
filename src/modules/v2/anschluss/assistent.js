@@ -17,6 +17,7 @@ import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } fr
 import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
 import { folgewochenLesen, deckungMit, gewaehlteWoche } from "./assistentDeckung1220.js";   // 15-30 et 15-32 : la semaine dans le geste, les Folgewochen lues (clé concept:v2_assistent_deckung_1220, AUS : même objet, folgewochen: null)
 import { kontextMit } from "../gedaechtnis/kontext1220.js";   // 15-28 : le contexte ne garde que les objets encore autorisés (clé concept:v2_assistent_kontext_1220, AUS : même objet)
+import { deckungFunktionLesen, fehlendMit } from "./assistentDeckungFunktion1220.js";   // 15-29 : la Deckung par fonction de la semaine montrée, prise dans un calcul déjà fait (clé concept:v2_assistent_deckung_funktion_1220, AUS : null, welt.deckung comme avant)
 import { mitAnwendung } from "./assistentAnwendung1220.js";   // 15-26 : avant tout geste réel, le contrôle de l'écran métier (anwendungPruefen) ; rien exécuté (clé concept:v2_assistent_anwendung_1220, AUS : même objet)
 import { mitUebung } from "./assistentUebung1220.js";   // 15-24 : l'assistant prépare un exercice pour les cinq types calculés (clé concept:v2_assistent_typen_1220, AUS : même objet)
 import { mitOption } from "./assistentOption1220.js";   // 15-21 : coût et validité de l'option (clé concept:v2_assistent_option_gueltig_1220, AUS : même objet)
@@ -93,15 +94,16 @@ function einstellenV2({ welt, stand, heute, jm, absicht, lage, v, L, grenze }) {
   const woche = gewaehlteWoche(stand, heute, l.von), fw = folgewochenLesen(stand, woche, L);   // AUS : fw = null, folgewochen: null comme avant
   let vergleich = null;
   try { const [p0, p1] = vergleichSicht(echterVergleich(stand, { heute }), L).varianten; if (p0 && p1) vergleich = { vorher: p0.posten, nachher: p1.posten }; } catch { vergleich = null; }
-  const a = einstellenAntwort({ deckung: (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: fw ? fw.gelesen : null }); if (ohneKopieWort()) { a.zeilen = a.zeilen.map((z) => ({ ...z, text: String(z.text).replace("Schon geprüft (Kopie)", "Schon geprüft (angenommen, nichts gespeichert)") })); a.aktionen = a.aktionen.map((x) => ({ ...x, text: String(x.text).replace(" (Kopie)", "") })); const erreichbar = (z) => z === ZIEL_UEBUNG ? zielSchalterAn("concept:v2_ecran_vergleich_1217") === true : z !== ZIEL_GEMEINSAM; a.aktionen = a.aktionen.filter((x) => erreichbar(x.ziel)); a.zeilen = a.zeilen.map((z) => (z.ziel && !erreichbar(z.ziel) ? { text: z.text } : z)); }   // R2 R-5 (19.12) : sous echte AN, un lien qui ne mène nulle part ne s'affiche pas — « Gemeinsame Prüfung » (ancre v2.dossier.172 : klick-r2, le clic reste sur /assistent) jamais ; « Als Übung » (v2.vergleich, R3) seulement si vergleich AN
+  const df = deckungFunktionLesen(welt, woche);   // AUS : null
+  const a = einstellenAntwort({ deckung: (df && df.deckung) || (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: fw ? fw.gelesen : null }); if (ohneKopieWort()) { a.zeilen = a.zeilen.map((z) => ({ ...z, text: String(z.text).replace("Schon geprüft (Kopie)", "Schon geprüft (angenommen, nichts gespeichert)") })); a.aktionen = a.aktionen.map((x) => ({ ...x, text: String(x.text).replace(" (Kopie)", "") })); const erreichbar = (z) => z === ZIEL_UEBUNG ? zielSchalterAn("concept:v2_ecran_vergleich_1217") === true : z !== ZIEL_GEMEINSAM; a.aktionen = a.aktionen.filter((x) => erreichbar(x.ziel)); a.zeilen = a.zeilen.map((z) => (z.ziel && !erreichbar(z.ziel) ? { text: z.text } : z)); }   // R2 R-5 (19.12) : sous echte AN, un lien qui ne mène nulle part ne s'affiche pas — « Gemeinsame Prüfung » (ancre v2.dossier.172 : klick-r2, le clic reste sur /assistent) jamais ; « Als Übung » (v2.vergleich, R3) seulement si vergleich AN
   const ziel = absicht === "uebung" ? ZIEL_UEBUNG : ZIEL_GEMEINSAM;
   return deckungMit({
     gemessen: true,
     kopf: absicht === "anwendung" ? `${a.kopf} Einstellen kann ich nicht: du entscheidest.` : a.kopf,
-    zeilen: [...a.zeilen, ...(fw ? fw.zeilen : []), { text: a.schluss, ...(!ohneKopieWort() || a.aktionen.some((x) => x.ziel === ZIEL_GEMEINSAM) ? { ziel: ZIEL_GEMEINSAM } : {}) }, ...a.aktionen.map((x) => ({ text: x.text, ziel: x.ziel }))],
+    zeilen: [...a.zeilen, ...(df ? df.zeilen : []), ...(fw ? fw.zeilen : []), { text: a.schluss, ...(!ohneKopieWort() || a.aktionen.some((x) => x.ziel === ZIEL_GEMEINSAM) ? { ziel: ZIEL_GEMEINSAM } : {}) }, ...a.aktionen.map((x) => ({ text: x.text, ziel: x.ziel }))],
     grenze, ziel, lage: lage.kopf, offen: a.offen,
     rahmen: antwortRahmen({ datum: jm, umfang: "Wochenplan dieser Woche", quelle: "Wochenplan, Stammdaten, Verfügbarkeit (gelesen); V1 Machbarkeit; Deckung je Funktion",
-      rechnung: "Deckung je Funktion · V1 einzeln je Block · V2 gemeinsame Besetzung aller Schichten", fehlendeDaten: a.fehlendeDaten,
+      rechnung: "Deckung je Funktion · V1 einzeln je Block · V2 gemeinsame Besetzung aller Schichten", fehlendeDaten: fehlendMit(a.fehlendeDaten, df),
       aktion: a.aktionen[0] ? { text: a.aktionen[0].text, geste: null } : null, zahlen: a.zahlen }),
   }, woche);
 }
