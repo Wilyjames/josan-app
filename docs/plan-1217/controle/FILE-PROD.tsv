@@ -402,3 +402,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T02:14Z	c3/rouges-R7-1220	c8393201b8	K-ROUGES-R7	C3	CONTROLE-OK	-	-	base 437ee538df (3 commits)
 2026-12-20T02:21Z	c3/rouges-R5-1220	ff34f7b2ac	K-ROUGES-R5	C3	CONTROLE-OK	-	-	base 437ee538df (1 commits)
 2026-12-20T02:21Z	c3/rouges-R6-1220	90575c7438	K-ROUGES-R6	C3	CONTROLE-OK	-	-	base 437ee538df (2 commits)
+2026-12-20T02:29Z	c3/ps-c1-antraege-lesen-1220	ba6a14d1f5	PS-W1	C3	CONTROLE-OK	-	fix:planspiel_innen_antraege_lesen_1220	base 437ee538df (1 commits)
+2026-12-20T02:29Z	c3/ps-c3-kommunikation-lesen-1220	f80658bebd	PS-W2	C3	CONTROLE-OK	-	fix:planspiel_innen_kommunikation_lesen_1220	base 437ee538df (1 commits)
+2026-12-20T02:29Z	c3/ps-c6-innen-listen-1220	8743b0a5bc	PS-W4	C3	CONTROLE-OK	-	fix:planspiel_innen_listen_1220	base 437ee538df (2 commits)
+2026-12-20T02:29Z	c3/v2-distinkt-klick-1220	ce13bffb5b	K-LOTS-TAFEL	C3	CONTROLE-OK	-	concept:v2_distinkt_klick_1220	base 437ee538df (1 commits)

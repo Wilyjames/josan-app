@@ -8,5 +8,6 @@ R5	K-ROUGES-R5 (Sonnet)	FINI 02:12Z, ff34f7b2ac, lot_fini CONTROLE-OK, PRÊT (tr
 R6	K-ROUGES-R6 (Sonnet)	FINI 02:13Z, 90575c7438, lot_fini CONTROLE-OK, PRÊT (train 6) ; 2 CORRIGÉ-BANC, 2 verts une fois lancés seuls (rouges seulement dans la suite complète), 33 NON PROUVÉ (bouchon)	33	37	4	33	0
 R7	K-ROUGES-R7 (Sonnet)	FINI 02:11Z, c8393201b8, lot_fini CONTROLE-OK, PRÊT (train 6) ; 4 CORRIGÉ-BANC, 1 partiel (vergleich-r11), 1 déjà corrigé au train 6 (ecrans-echt-1218), 1 CODE confié à Opus (sicht-1218), 30 NON PROUVÉ (bouchon) plus vergleich-r11 ; banc de paie non lancé ; 33 rouges sur la branche, 32 après fusion au train 6	32	37	5	31	1
 R8	K-ROUGES-R8 (Sonnet)	RENDU 02:14Z, aucun commit (rien à corriger dans les bancs) ; 36 NON PROUVÉ (bouchon) ; 1 non lancé (chiffres-einsatz-1215 : pré-grep 1 ligne, script du manifeste ; vérification demandée)	37	37	0	36	1
-NON-PROUVE	K-ROUGES-NP (Opus)	EN COURS : 20 traités à 02:07Z (3e1b2d2203) : 11 CORRIGÉ, 1 MIXTE (20 tests corrigés, 3 NON PROUVÉ), 8 NON PROUVÉ ; 1 transféré à K-TRAIN6-FIX ; 4 bancs NON PROUVÉ par la garde bancGarde (décision COORD2)	28	39	11	9	19
-TOTAL	à 02:22Z		357	383	26	335	22
+NON-PROUVE	K-ROUGES-NP (Opus)	EN COURS : 30 traités à 02:19Z (8020623f05) : 14 CORRIGÉ, 1 MIXTE, 15 NON PROUVÉ ; bank-wache-revue-1219 aussi chez K-TRAIN6-FIX ; 4 bancs NON PROUVÉ par la garde bancGarde (décision COORD2)	25	39	14	16	9
+HORS-LISTE	K-REVUE-7 (Opus), puis K-ROUGES-CODE	rouge trouvé hors des listes du train 5 : katalog1217.test (fichier généré ablaeufeKatalog1217.gen.json périmé, 1 test) ; régénération confiée à K-ROUGES-CODE	1	1	0	0	1
+TOTAL	à 02:30Z		355	384	29	342	13

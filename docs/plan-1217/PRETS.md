@@ -407,3 +407,46 @@
   - Wache stricte, 0 refus. Pré-greps 0.
   - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit ; le train 6 ne touche pas ces 3 fichiers.
   - ANKER-APP-A-POSER.md à régénérer au train par scripts/v10/lauf4/leser-anker-poser.mjs, car le compte suit le code. fichenIndex ET schalterManifest aussi (scripts C).
+- C3 02:30Z CORRECTION de la ligne PRÊT de R4 (02:04Z), c3/rouges-R4-1220 @1d4ed2686f. Déclaration de R4 à 02:25Z : ses lancements de 01:35Z à 02:02Z ont tourné sous paie-garde.wache.mjs SEULE, qui ne refuse pas les listages de dossier ; la précision n°66 de 01:42Z lui est arrivée après. Sa relance sous bank-wache (3 preuves faites) a couvert 26 fichiers sur 37, puis s'est arrêtée sur ordre de C3, comptes non vérifiés. La phrase « Wache stricte, 0 refus » de la ligne de 02:04Z est donc fausse. Le seul fichier corrigé, be-2409, est relancé sous bank-wache, en UTC et en Berlin, par K-TRAIN-6b après la fusion. Les 36 NON PROUVÉ ne changent pas de classe.
+- C3 02:30Z PRÊT HOTFIX PROD c3/ps-c1-antraege-lesen-1220 @ba6a14d1f5. Lot PS-C1 de l'ordre n°71 (PS-W1, Sonnet), base 437ee538df, 1 commit, 5 fichiers, 0 épinglé. lot_fini CONTROLE-OK 02:30Z.
+  - Clé fix:planspiel_innen_antraege_lesen_1220 AUS, fiche docs/schalter/fix-planspiel-innen-antraege-lesen-1220.md.
+  - Ce qu'elle fait : l'intérieur « Anträge » lit UNE clé, state:sonstige_antraege, par sGet. C'est la lecture que l'app fait déjà, sans le Schicht-Abgleich qui peut écrire. Sortent seulement id, mitarbeiterId, name, typ, status, zielMitarbeiterId, createdAt et updatedAt. Un Antrag de paie ne sort pas, ni compté ; un Antrag supprimé non plus. Absent ou échec : « nicht gelesen ». Liste lue vide : 0 réel.
+  - Relu par C3 : aucun dépôt d'écriture importé ; clé AUS = plan inchangé.
+  - Bancs (bank-wache, 3 preuves, 0 refus), UTC et Berlin : innen-antraege-lesen-1220 12/12 ; innen-quellen-je-1218 8/8 ; innen-1218 13/13 ; antraege-tuer-1219 5/5 ; innen-quellen-stempel-1218 5/5 ; lesen/innen antraege 6/6. Pré-greps 0, sauf 1 commentaire qui cite le script du manifeste, sans appel.
+  - Preuve AUS = octet : rendu de l'intérieur pour 3 profils, capturé sur 437ee538df avant le code et comparé caractère par caractère.
+  - merge-tree avec le train 6 : 0 conflit. Avec PS-C3 : 1 conflit de 2 lignes dans innenQuellenJe.js, à résoudre en gardant les 2 côtés. C3 fournit une branche d'assemblage des lots PS-C quand ils seront tous prêts.
+  - Écart déclaré par PS-W1 : à 02:13Z, un grep récursif du système sur « . » a pu OUVRIR des fichiers dont le nom contient le nom de paie (src, dist). Rien affiché, rien noté, pas relancé. C'est une faute contre la règle PAIE ; signalée à COORD2.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:30Z PRÊT HOTFIX PROD c3/ps-c3-kommunikation-lesen-1220 @f80658bebd. Lot PS-C3 de l'ordre n°71 (PS-W2, Sonnet), base 437ee538df, 1 commit, 5 fichiers, 0 épinglé. lot_fini CONTROLE-OK 02:30Z.
+  - Clé fix:planspiel_innen_kommunikation_lesen_1220 AUS, fiche docs/schalter/fix-planspiel-innen-kommunikation-lesen-1220.md. Elle n'agit qu'avec planspiel:innen_quellen_1218 AN.
+  - Ce qu'elle fait : la lecture de l'écran Dispo-Team (state:dispomsgs), réduite aux en-têtes : art, date, dringend, Aufgabe offen ou erledigt, fil. Jamais le texte, le titre, l'expéditeur, les destinataires ni les pièces. Seulement les fils où la personne connectée participe, et seulement avec le droit « nachrichten » de la matrice. Un MA ne lit rien.
+  - Choix à signaler au Chef : pas d'expéditeur ni de sujet à l'écran. Le sujet serait un lot à part.
+  - Bancs (bank-wache, 3 preuves, 0 refus), UTC et Berlin : kommunikation-lesen-1220 8/8 ; innen-quellen-je-1218 8/8 ; lesen/innen kommunikation 4/4. Pré-greps 0.
+  - Preuve AUS = octet : même objet rendu, aucune lecture, rendu statique identique. Absence d'écriture prouvée par un magasin espion : 1 lecture, 0 écriture.
+  - merge-tree avec le train 6 : 0 conflit ; avec PS-C1 : voir ci-dessus.
+  - Déclaration : faute de frappe dans le lien de session du commit, sans réécriture.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:30Z PRÊT HOTFIX PROD c3/ps-c6-innen-listen-1220 @8743b0a5bc. Lot PS-C6 partie A de l'ordre n°71 (PS-W4, Sonnet), base 437ee538df, 2 commits, 7 fichiers, 0 épinglé. lot_fini CONTROLE-OK 02:30Z.
+  - Clé fix:planspiel_innen_listen_1220 AUS, fiche docs/schalter/fix-planspiel-innen-listen-1220.md.
+  - Ce qu'elle fait : les listes à plat des intérieurs Baustelle et Mitarbeiter, rendues depuis le modèle déjà lu. Un MA ne voit que lui-même (« Du »). Date TT.MM.JJJJ ; absent : « nicht gelesen » ; liste lue vide : « keine in KW n ».
+  - Constat de PS-W4 : material, lager, fahrzeuge, unterkunft, tagesberichte, ln, tankanfragen, fahrgemeinschaft, tbStand, sperren, fahrten et signale ne sont PAS lus aujourd'hui (NICHT_HIER). Avec cette clé seule, ces listes disent « nicht gelesen ». La partie B les alimente, source par source, quand une lecture sans écriture existe.
+  - Bancs (bank-wache, 3 preuves, 0 refus), UTC et Berlin : listen-1220 13/13 ; ansicht-spezial 13/13 (1 import permis de plus, par son nom exact) ; hotfix-null-1219 3/3 ; innen-form-1219 4/4. Pré-greps 0.
+  - Preuve AUS = octet : 7 cas, empreintes prises sur la base, pour une clé absente, « aus », d'autres valeurs et une carte illisible.
+  - merge-tree avec le train 6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:30Z PRÊT (train 6) c3/v2-distinkt-klick-1220 @ce13bffb5b. Lot T2 de K-LOTS-TAFEL (Opus), ordre n°70 point 2, concept l.460, base 437ee538df, 1 commit, 5 fichiers, 0 épinglé. lot_fini CONTROLE-OK 02:30Z.
+  - Clé concept:v2_distinkt_klick_1220 AUS, fiche docs/schalter/concept-v2-distinkt-klick-1220.md. Hôte V2Tafel (concept:v2_ecran_tafel_1219 AN).
+  - Ce qu'elle fait : les heures menacées comptées une seule fois. Au clic, chaque service (Disposition, Fuhrpark, Unterkunft, Material) voit SES Einsätze, avec les mêmes libellés neutres que les autres services. Domaine non jugé : « nicht geprüft » ; aucun Einsatz : « nicht gelesen » ; 0 heure bloquée : « 0 Std. bedroht », mesuré. 0 id, 0 Baustelle, 0 ville.
+  - Le module est dans ansicht/tafelZusatz/, car tafel-1219 exige exactement 5 fichiers dans tafel/. Ce banc reste intact.
+  - Bancs (bank-wache, 3 preuves, 0 refus), UTC et Berlin : tafel-distinkt-klick-1220 14/14 ; tafel-1219 15/15 ; tafel-a06-6-1219 5/5 ; tafel-frische-1219 6/6. regeln-ecran-1219 : NON LANCÉ, NON PROUVÉ (natif), car il assemble toute l'app par rolldown ; le banc du lot applique ses règles 1, 2, 3 et 6 aux 3 fichiers du lot.
+  - Preuve AUS = octet : empreintes de tafelBild et du rendu, prises sur la base avant le lot, identiques après, en UTC et en Berlin.
+  - merge-tree avec le train 6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:30Z VERDICT ALLUMER planspiel:katalog_1217_1218 (ordre n°71, relecture K-REVUE-7, Opus, sur la prod 437ee538df).
+  - Données réelles : un catalogue de DÉFINITIONS (700 Abläufe), sans chiffres. Aucun module de paie, 0 montant ; le profil paie est filtré à 3 endroits. Aucune lecture Projekte : 44 Abläufe de Projekte, définitions seulement. Aucune écriture : la clé change une référence.
+  - Bancs (bank-wache, 3 preuves, 0 refus), UTC et Berlin : katalog1217-innen 5/5 ; liste 30/30 ; montagen-1218 21/21 ; katalog1217.test 5/6. liste-1218-chromium : NON PROUVÉ (natif).
+  - Le rouge de katalog1217.test vient du fichier généré ablaeufeKatalog1217.gen.json, devenu périmé. Il est ABSENT de la liste rouge du train 5. Écart mesuré : 1 Ablauf, 3 pas, seulement des numéros de ligne de code. Rien de visible ne vient de la clé. Régénération confiée à K-ROUGES-CODE, pour le train 6. Elle ne bloque pas l'allumage.
+  - À allumer avec : concept:planspiel_1215 AN, concept:ablaeufe_v2_1216 AN, planspiel:innen_ansicht_1218 AN.
+- C3 02:30Z VERDICT NE PAS ALLUMER planspiel:innen_signale_1218 (K-REVUE-7). Données réelles, 0 paie, 0 Projekte, 0 écriture. Mais la famille de chaque signal s'affiche en CODE brut (par exemple kraftstoff_beleg, ln_woche ; 15 types). Correction d'une ligne sous une clé fix AUS neuve, lancée par C3 (lot P-PS-TEXTE). À allumer ensuite avec concept:planspiel_1215 AN et planspiel:innen_ansicht_1218 AN.
+- C3 02:30Z VERDICT NE PAS ALLUMER planspiel:quartiere_echt_1218 (K-REVUE-7). 0 paie, 0 Projekte, 0 écriture. Mais tant qu'aucun Wochenplan n'a été ouvert dans la session, ce qui est le cas courant, les 6 tuiles disent « Daten fehlen: Wochenrechnung (lauf) » : un nom de fonction affiché, et le manque n'est pas écrit « nicht gelesen ». Le titre de repli du Katalog peut aussi montrer un id. Correction sous une clé fix AUS neuve, lancée par C3 (lot P-PS-TEXTE). À allumer ensuite avec concept:v2_echte_daten_1217 AN, concept:planspiel_1215 AN et planspiel:innen_ansicht_1218 AN.
+- C3 02:30Z SIGNALÉ (K-REVUE-7, hors des 3 clés) : l'intérieur Ablauf, déjà AN en prod, affiche un chemin de code (« Bildschirm : src/modules/… », avec un numéro de ligne). C'est contraire à la règle « aucun id technique à l'écran ». Correction sous une clé fix AUS neuve, dans le lot P-PS-TEXTE.
