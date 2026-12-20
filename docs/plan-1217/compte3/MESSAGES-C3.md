@@ -4472,3 +4472,21 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - 16:50Z Ordre n°117 lu : prod 10e8515737 (2b5aa51fb8 et dc4f759f97 en prod, fix:knopf_grund_rest_1220 AN). verif-pret mis à jour. Les PRÊT en attente (lots 2 5d59fb55cb, 3 f9bce510a4, 8 8d03b9c73d, Szenarien 9d711997ca, messen 1565f87d76, pilot 2174700873) n'ont avec 10e8515737 que des conflits de fichenIndex (généré) ou aucun. Captures R3 : déjà publiées (00497038e3, défaut Szenarien corrigé 9d711997ca). entlastung-belegt-1219 confié à P-INNEN-WOCHE-BAU.
 - 16:52Z R3 verdicts K-R3-C : dossier_warum ALLUMABLE (88fafb60c7) ; daumen_ziel ALLUMABLE (a6b64f1634) ; vergleich_nicht_gelesen ALLUMABLE mais sans effet (cf2b7375a2 ; BESOIN C1 patch). Écart : le fichier généré scripts/natif-ausschluss-1219.json donne DIFFÉRENT au --pruefen dès 90dcb61c36 (dérive des lots) : à refaire une fois par son script (COORD2).
 - 16:59Z Ronde : prod 10e8515737 (n°117 lu, rien après). conso 235 · 235 · SANS VERDICT 0. Rouges 427 (2 264 avant, 1 837 corrigés, 373 NON PROUVÉ, 54 à traiter), inchangé : les PRÊT de cette demi-heure sont des allumages R3 et un rouge hors ETAT. R3 : 10 clés gardées éteintes sur 13 jugées (9 allumables dont 1 sans effet, 1 NON paie), K-R3-B en cours (fg_echt, lage_komplett, team_ecran). PRÊT en attente de pose : lots 2 5d59fb55cb, 3 f9bce510a4 (comparaison complète attendue avant PRÊT), 8 8d03b9c73d, Szenarien 9d711997ca, messen 1565f87d76, pilot 2174700873, dossier_warum 88fafb60c7, daumen a6b64f1634, vergleich-ng cf2b7375a2, entlastung 3e98eb8d85. variante-neu renvoyée sur 10e8515737 (conflit plan.js). K-PREEX-2 : fin vers 17:35Z. 2 branches oubliées classées (train7-captures DOCUMENT, vertrag-alle rien à poser).
+
+### Ronde C3 17:31Z
+- 17:23Z BESOIN COORD2 (lot 8, concept:v2_verlagert_1220) : aucune lecture existante ne donne les problèmes PAR OBJET et par semaine. Les décisions sont des dossiers ; les mesures sont du texte libre ; la chaîne hebdomadaire n'a pas d'objet. Il faut donc une nouvelle lecture (RPC ou lecture d'une table existante par objet). Le module 8d03b9c73d attend, par mois, la forme { wochen, probleme: [{objekt, stunden}] }. Ensuite, le branchement dans V2Ergebniskontrolle.jsx sera un petit lot. Lots 2 (5d59fb55cb) et 3 (f9bce510a4) : PRÊT HOTFIX. K-LOTS-2-3 close, rien à pousser.
+- 17:31Z Ordres n°118 et n°119 lus : prod 97cb936e80 ; verif-pret mis à jour.
+- 17:31Z POUR COORD2, n°118 « restent à corriger pour allumer » :
+  - lage_komplett_1219 et team_ecran_1219 sont DÉJÀ CORRIGÉS : PRÊT HOTFIX c3/allumer-r3b-chromium-1220. Avec 97cb936e80, le commit dd000516f3 n'a qu'un conflit, sur natif-ausschluss-1219.json, que scene-drapeau a déjà refait. Pose donc 9a932afb44 SEUL : aucun conflit avec 97cb936e80 (merge-tree vérifié).
+  - team_ecran : allumer avec v2_echte_daten_1217 et v2_team_unterkunft_1219.
+  - fg_echt_1219, ein_ausfuehrer_1219 et ergebnis_1218 n'ont AUCUN code à corriger (ALLUMABLE SANS CHANGEMENT, voir C3 16:3xZ) :
+    - fg_echt : lecture seule, chromium NON PROUVÉ (scène et paie).
+    - ein_ausfuehrer : avant AN, vérifier en base les migrations 20261218490000 et 20261219683100 (déclencheur v2_auftrag_braucht_entscheidung), et que v2_dossier_1218, vernetzung_1217 et vernetzung:ausfuehrer_1217 sont AN.
+    - ergebnis_1218 : seulement avec v2_ergebnis_echt_1219 et v2_echte_daten_1217.
+- 17:31Z Ordres en cours :
+  - n°118 : szenarien-knopf-stil RENVOYÉ, renvoyé à K-CONCEPT-LOTS pour être refait sur 97cb936e80 en nommant les 4 compléments.
+  - n°119 : vérification de l'écart de verlust-korrektur (fichiers relancés seuls, avant et après le lot 3) confiée à P-INNEN-WOCHE-BAU.
+  - n°119 : lot stockage serveur de zuordnung-bestaetigen confié à K-CLES-ETEINTES ; sans migration écrite dans supabase (proposition SQL en BESOIN si elle est nécessaire).
+- 17:31Z Ronde : conso 235 · 235 · SANS VERDICT 0. Rouges 427, inchangé.
+  - K-PREEX-2 : passe Berlin en cours (151 sur 176 restants à 17:26Z).
+  - PRÊT en attente de pose : lot 8 8d03b9c73d (BESOIN de lecture par objet), ablauf_oeffnen ad9848aae4, r3b 9a932afb44.
