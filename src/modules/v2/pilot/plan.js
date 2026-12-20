@@ -225,6 +225,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ohne_id_null_1219", phase: "vorbereitung", sieht: PLAN, was: "Keine technische Kennung, „nicht gelesen“ statt 0 (V2-Schirme)" },   // K-OHNE-ID-NULL (ORDRE N°12, compte 3) : Profil de la fiche (Büro-Profile der V2-Schirme)
   { key: "concept:v2_info_wert_echt_1219", phase: "vorbereitung", sieht: PLAN, was: "Szenarien: welche Auskunft entscheidet, wenn jemand ausfällt" },   // c3 K-INFO-WERT-ECHT : fiche concept-v2-info-wert-echt-1219.md
   { key: "concept:v2_vertrag_felder_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Lage: Bedarf mit fester Kennung, festem Umfang, Zeitraum, Gültigkeit und Herkunft" },   // C3 n°70 lot 1 : fiche concept-v2-vertrag-felder-1220.md
+  { key: "concept:v2_teil_neuberechnung_1220", phase: "vorbereitung", sieht: MOTOR, was: "Nur geänderte Bereiche neu rechnen, Ergebnis gleich der vollen Rechnung" },   // C3 n°70 lot 2 : fiche concept-v2-teil-neuberechnung-1220.md
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },

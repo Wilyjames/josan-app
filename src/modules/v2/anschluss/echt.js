@@ -15,6 +15,7 @@ import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/ze
 import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
 import { gesamtPruefen } from "../szenario/gesamt.js"; import { neuBewertungMerken, neuberechnenEinrichten, V2_NEUBERECHNEN } from "../zeit/neuBewertung168.js"; import * as NEUBERECHNEN_MOTOR from "./neuberechnen.js"; import { schalterAn as schalterAn168 } from "../../../lib/schalterKarte.js"; neuberechnenEinrichten({ an: () => schalterAn168(V2_NEUBERECHNEN) === true, motor: NEUBERECHNEN_MOTOR });   // RACCORD C1 n° 19 (concept:v2_neuberechnen_1219 ; AUS : rien gardé, sortie de `lauf` identique)
+import { teilOption, _teilLeeren } from "./teilRechnen1220.js";   // C3 n°70 lot 2 (concept:v2_teil_neuberechnung_1220, AUS : gesamtPruefen comme avant)
 import { fehlDomaenen, domaenenAlleAn, mittelGruende } from "./domaenenAlle1219.js";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : ["personal"] comme hier)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -65,8 +66,8 @@ const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "materi
  *  LOT 4f : lu et calculé sur J−1 … J+1 (les Schichten au bord de la semaine comptent pour le repos, les doublons, le stock) ;
  *  `woche` = les Schichten de la semaine montrée (les seules affichées). `g` = gesamtPruefen (tous domaines), `r` = g.personal. */
 export function lauf(stand, { heute = "" } = {}) {
-  let v; try { v = laufVorbereiten(stand, { heute }); return v.hit ? v.hit.wert : laufAbschliessen(v, gesamtPruefen(v.welt)); } catch { v = laufVorbereiten(null, { heute }); }   // R2 R-7 (19.12) : un état qui lève (semaine illisible) = « nicht gelesen », jamais une page cassée
-  return v.hit ? v.hit.wert : laufAbschliessen(v, gesamtPruefen(v.welt));
+  let v; try { v = laufVorbereiten(stand, { heute }); return v.hit ? v.hit.wert : laufAbschliessen(v, gesamtPruefen(v.welt, teilOption())); } catch { v = laufVorbereiten(null, { heute }); }   // R2 R-7 (19.12) : un état qui lève (semaine illisible) = « nicht gelesen », jamais une page cassée
+  return v.hit ? v.hit.wert : laufAbschliessen(v, gesamtPruefen(v.welt, teilOption()));   // C3 n°70 lot 2 : concept:v2_teil_neuberechnung_1220 (AUS : {} → l'appel d'avant)
 }
 // PERF-LAUF (18.12, clé perf:lauf_worker_1218) : `lauf` en trois temps, SANS changer ce qu'il rend. ① laufVorbereiten (lecture,
 // monde des domaines — les outils injectés sont appelés ICI, dans la page) ; ② gesamtPruefen(welt) : données seules, sans
@@ -147,7 +148,7 @@ function einmal(l, k, fn) {
 }
 /** Pour les bancs : combien de calculs réels ont eu lieu (et remise à zéro). */
 export const _laufZaehler = () => zaehler;
-export function _laufLeeren() { CACHE.length = 0; zaehler = 0; }
+export function _laufLeeren() { CACHE.length = 0; zaehler = 0; _teilLeeren(); }
 
 const DOMAENEN = ["personal"];
 /** Avant LOT 4f, le texte fixe de ce qui n'était pas jugé ; gardé pour les lecteurs anciens. Les écrans lisent `nichtGeprueftText(l)`. */
