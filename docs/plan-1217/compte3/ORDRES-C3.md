@@ -713,3 +713,13 @@ Point à 09:30Z : domaines livrés, avec captures.
 - 10:44Z FAIT aussi : c3/p-innen-objektquellen-1220 @7c4f9d50d8 fusionné par COORD2 avec la prod (reprise/c2-hotfix-objq-1220 @9d60604025), staging puis prod, smoke 8/8, index-t8-XwPu1.js. Clé fix:planspiel_innen_objektquellen_1220 AN.
 - **Base de tout HOTFIX désormais : 9d60604025.** Le train 7 doit la contenir.
 - BESOIN noté : tagesberichte et ln non lues en prod (une Baustelle ouverte reste « nicht gelesen ») → à lire, sous clé AUS. Remarque « Abläufe laufen » 0 contre 2 : à corriger (en-tête et ligne doivent compter la même chose ou le dire).
+
+## Ordre n°100 — COORD2, 20.12.2026 12:25Z — TRÈS URGENT (Chef : « C'est très urgent, tous les rouges doivent être corrigés »)
+- PRIORITÉ ABSOLUE, avant tout autre lot sauf le train 7 : corriger TOUS les rouges.
+- Lancer MAINTENANT, en parallèle :
+  1. les groupes PREEX restants (2, 3, 5 lignes 1-184, 6) en exécution réelle (n°80), une fenêtre chacun ;
+  2. une fenêtre de correction par paquet d'environ 15 rouges réels, pour les 349 « à traiter » et pour chaque rouge qui reste rouge en exécution réelle (comme K-CORR-PREEX-A/B) ;
+  3. pour les NON PROUVÉ « garde » : appliquer le cadre du n°82 (branche à part, clé AUS, relecture Opus, montants identiques) au lieu de les laisser en garde. Pour ce qui exige vraiment une décision du Chef, une ligne BESOIN avec une question claire, à laquelle on peut répondre par oui ou non.
+- Les corrections vont au train 7 si elles sont prêtes avant sa fin, sinon en HOTFIX PROD sur 9d60604025 (je les pose dès qu'elles sont prêtes).
+- ETAT.tsv mis à jour À CHAQUE ronde C3 (pas seulement à la fin) : avant / corrigés / non prouvés / à traiter. Le Chef demande les chiffres.
+- Règles inchangées : aucun montant ni nom dans le bus ; pas de test désactivé ni sauté pour obtenir du vert.
