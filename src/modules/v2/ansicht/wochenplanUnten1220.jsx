@@ -12,19 +12,17 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import { planNach } from "./wochenplanUnten1220Schalter.js";
-import { PlanZwilling as PlanZwillingHeute } from "../../zwillingRegler/verhalten/AppZwilling.jsx";
 import { v2WochenplanAn } from "./schalter.js";
 import { V2WochenplanBand } from "./V2WochenplanBand.jsx";
 import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx";
 import { terrainAn } from "./terrain/schalter.js";
-import { libellenAn } from "./libellen/schalter.js";
-import { PlanMitAbdeckung } from "./libellen/PlanAbdeckung.jsx";
 
-/** Les blocs : la pile d'hier de planHost (Terrain, bande V2, Libellen/Zwilling), dans le même ordre, chacun appelé à son ouverture. */
-const bloeckeFuer = (p) => [
+/** Les blocs : la pile d'hier de planHost (Terrain, bande V2, Libellen/Zwilling), dans le même ordre, chacun appelé à son ouverture.
+ *  `hinweise` : l'élément d'hier (Libellen ou Zwilling), fourni par planHost — ce fichier n'importe aucun hôte de paie. */
+const bloeckeFuer = (hinweise) => [
   ...(terrainAn() ? [{ k: "heute", titel: "Heute auf den Baustellen", el: () => v2TerrainLeitungDazu(null, { ort: "plan" }), zaehlen: "[data-verdikt-karte]" }] : []),
   ...(v2WochenplanAn() ? [{ k: "verdikt", titel: "Wochenplan · Verdikt je Schicht, Nächste 24 Std., Prognosen, Neue Baustelle", el: () => <V2WochenplanBand />, zaehlen: "tr[data-engagement]" }] : []),
-  { k: "hinweise", titel: "Hinweise und Nach Tag aufteilen", el: () => (libellenAn() ? <PlanMitAbdeckung {...p} /> : <PlanZwillingHeute {...p} />), zaehlen: "[data-anker] > summary, .zw-befund, li" },
+  { k: "hinweise", titel: "Hinweise und Nach Tag aufteilen", el: hinweise, zaehlen: "[data-anker] > summary, .zw-befund, li" },
 ];
 
 /** Un bloc : `titel`, `el()` (le composant d'hier, appelé seulement à l'ouverture), `zaehlen` (sélecteur du compteur). */
@@ -67,7 +65,7 @@ function Analyse({ bloecke }) {
 }
 
 /** Le repère (à la place d'hier) et la section, sous le planning. */
-export function AnalyseUnten({ p }) {
+export function AnalyseUnten({ hinweise }) {
   const anker = useRef(null);
   const [ort, setOrt] = useState(undefined);   // undefined : pas encore cherché ; null : pas de planning → sur place ; élément : sous le planning
   useLayoutEffect(() => {
@@ -87,6 +85,6 @@ export function AnalyseUnten({ p }) {
     if (mo) mo.observe(eltern, { childList: true });
     return () => { if (mo) mo.disconnect(); host.remove(); };
   }, []);
-  const sektion = <Analyse bloecke={bloeckeFuer(p)} />;
+  const sektion = <Analyse bloecke={bloeckeFuer(hinweise)} />;
   return <><span ref={anker} hidden data-anker="wochenplan.analyse-anker" />{ort ? createPortal(sektion, ort) : ort === null ? sektion : null}</>;
 }
