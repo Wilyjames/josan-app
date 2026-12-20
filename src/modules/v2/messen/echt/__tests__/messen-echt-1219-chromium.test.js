@@ -8,13 +8,12 @@ import { chromiumOeffnen, buendeln } from "../../../../../__tests__/mod-gemeinsa
 const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
-import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { NutzenAnsicht } from "src/modules/v2/ansicht/nutzen/V2Nutzen.jsx";
 import { messenEchtDazu } from "src/modules/v2/messen/echt/MessenEcht.jsx";
 import { messenLesen } from "src/modules/v2/messen/echt/lesen.js";
 const K = { "concept:v2_ecran_nutzen_1219": "an", "concept:v2_messen_1219": "an", "concept:v2_messen_echt_1219": "an" };
-_readFromFuerBank(K); schalterLeserSetzen(() => K);
+schalterLeserSetzen(() => K);   // ALLUMAGE n°116 (20.12) : plus de backendFlag.js dans la scène — il tire lohnEntscheide1111.js (paie) dans le paquet, refusé par bank-wache ; la chaîne de l'écran lit la carte par schalterKarte seule
 const A = { spur: [{ id: 1, am: "2026-12-14T08:00:00Z", art: "tausch_umgesetzt", profil: "dispo:einsatzleiter", anzahl: 1 }],
   register: [{ id: "e1", bereich: "fuhrpark", status: "Wirkung bestätigt", verantwortlich_profil: "fuhrpark", potenzial_kosten: 100, potenzial_erloes: 0, erreicht: 80, created_at: "2026-12-01T10:00:00Z" }],
   verlauf: [{ entscheidung_id: "e1", status: "Gemeldet", ts: "2026-12-10T10:00:00Z", mit_grund: false }] };
