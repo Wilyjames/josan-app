@@ -33,6 +33,16 @@ export function leitstandAuszug(L) {
   return { anfragen: L.anfragen, rueckzahlungen: l(L.rueckzahlungen), belegverluste: l(L.belegverluste), tankbelegPapierkorb: l(L.tankbelegPapierkorb) };
 }
 
+const TAG = /^\d{4}-\d{2}-\d{2}/;
+const tagVon = (v) => (TAG.test(String(v == null ? "" : v)) ? String(v).slice(0, 10) : null);
+/** Les Anfragen du Leitstand → la liste blanche de lesen/innen/mitarbeiter.js (tankanfragen) : [{ ma, datum, status }] — ni montant,
+ *  ni km, ni nom, ni Baustelle, ni adresse. Une Anfrage retirée ou sans maId ne sort pas. null si ce n'est pas un modèle. */
+export function tankanfragenFlach(L) {
+  if (!istObj(L) || !Array.isArray(L.anfragen)) return null;
+  return L.anfragen.filter((a) => istObj(a) && !a.geloescht && a.maId != null && String(a.maId).trim())
+    .map((a) => ({ ma: String(a.maId).trim(), datum: tagVon(a.schichtInfo && a.schichtInfo.datum) || tagVon(a.createdAt), status: a.status == null ? null : String(a.status) }));
+}
+
 /** Une lecture d'une clé du magasin : null si la lecture de `key` est tombée (lib/leseFehler.js, la même règle que l'écran). */
 async function ohneLeseFehler(key, wert) {
   try { const m = await import("../../../lib/leseFehler.js"); return m.leseFehlerFuer(key) ? null : wert; } catch { return null; }
@@ -52,6 +62,15 @@ export const JE_QUELLEN_1220 = Object.freeze({
       const m = await import("../../kraftstoff/repository.js");
       const f = await m.kraftstoffRepository.fahrzeuge();
       return Array.isArray(f) ? f : null;
+    },
+  }),
+  mitarbeiter: Object.freeze({
+    // = la même lecture kraftstoffRepository.leitstand(), à plat ; seulement avec l'écran Kraftstoff (fuel), comme l'écran Leitstand
+    tankanfragen: async ({ rechte = null } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("fuel")) return null;
+      const m = await import("../../kraftstoff/repository.js");
+      const L = await m.kraftstoffRepository.leitstand();
+      return ohneLeseFehler(m.FUELREQ_KEY, tankanfragenFlach(L));
     },
   }),
 });

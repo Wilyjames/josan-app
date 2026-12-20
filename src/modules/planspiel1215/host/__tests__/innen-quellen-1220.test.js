@@ -15,7 +15,7 @@ vi.mock("../../../kraftstoff/repository.js", () => ({
 }));
 
 import { innenQuellenJe, INNEN_QUELLEN_SCHALTER } from "../innenQuellenJe.js";
-import { JE_QUELLEN_1220, QUELLEN_1220_SCHALTER, leitstandAuszug, quellen1220An } from "../innenQuellen1220.js";
+import { JE_QUELLEN_1220, QUELLEN_1220_SCHALTER, leitstandAuszug, tankanfragenFlach, quellen1220An } from "../innenQuellen1220.js";
 import { innenLesen, INNEN_SCHALTER } from "../innen.js";
 import { leseFehlerMelden, leseFehlerFrei, leseFehlerFuer } from "../../../../lib/leseFehler.js";
 
@@ -34,6 +34,8 @@ const KRAFT = { domaene: "kraftstoff" };
 const J = { kraftstoff: {
   leitstand: async () => { D.aufrufe.push("leitstand"); return leseFehlerFuer("state:fuelreq") ? null : leitstandAuszug(D.leitstand); },
   fahrzeuge: async () => { D.aufrufe.push("fahrzeuge"); return Array.isArray(D.fahrzeuge) ? D.fahrzeuge : null; },
+}, mitarbeiter: {
+  tankanfragen: async ({ rechte = null } = {}) => { if (!Array.isArray(rechte) || !rechte.includes("fuel")) return null; D.aufrufe.push("leitstand"); return leseFehlerFuer("state:fuelreq") ? null : tankanfragenFlach(D.leitstand); },
 } };
 const mitJ = (d, b, o) => innenQuellenJe(d, b, { ...o, je1220: J });
 afterEach(() => { D.leitstand = null; D.fahrzeuge = null; D.aufrufe.length = 0; leseFehlerFrei("state:fuelreq"); });
@@ -94,7 +96,9 @@ describe("fix:planspiel_innen_quellen_1220", () => {
     const r2 = await innenLesen(KRAFT, { profil: "chefin", heute: "2026-12-18", an: nur(QUELLEN_1220_SCHALTER, INNEN_QUELLEN_SCHALTER), quellen: basis(), jeLaden: mitJ });
     expect(ng(r2)).not.toContain("leitstand");
     // le point d'accroche RÉEL : sa forme (domaine → source → fonction) et sa règle de garde (Auszug, leseFehler)
-    expect(Object.keys(JE_QUELLEN_1220)).toEqual(["kraftstoff"]);
+    expect(Object.keys(JE_QUELLEN_1220)).toEqual(["kraftstoff", "mitarbeiter"]);
+    expect(Object.keys(JE_QUELLEN_1220.mitarbeiter)).toEqual(["tankanfragen"]);
+    expect(await JE_QUELLEN_1220.mitarbeiter.tankanfragen({ rechte: ["material"] })).toBe(null);   // sans l'écran fuel : rien n'est lu
     expect(Object.keys(JE_QUELLEN_1220.kraftstoff).sort()).toEqual(["fahrzeuge", "leitstand"]);
     expect(leitstandAuszug({ kaputt: true })).toBe(null);
     expect(leitstandAuszug(null)).toBe(null);
@@ -126,5 +130,21 @@ describe("fix:planspiel_innen_quellen_1220", () => {
     expect(code).not.toMatch(/sSet|sEntfernen|\.rpc\(|insert|update\(|upsert|delete\(/);
     const methoden = [...code.matchAll(/kraftstoffRepository\.([a-zA-Z]+)/g)].map((m) => m[1]);
     expect([...new Set(methoden)].sort()).toEqual(["fahrzeuge", "leitstand"]);
+  });
+
+  it("⑦ Mitarbeiter : tankanfragen à plat depuis la même lecture du Leitstand (liste blanche, seulement avec fuel)", async () => {
+    expect(tankanfragenFlach(LEITSTAND)).toEqual([{ ma: "m1", datum: "2026-12-17", status: "eingereicht" }]);
+    expect(tankanfragenFlach({ anfragen: [{ id: "x", maId: "m2", status: "angenommen", geloescht: true }, { id: "y", status: "x" }] })).toEqual([]);
+    expect(tankanfragenFlach(null)).toBe(null);
+    D.leitstand = LEITSTAND;
+    const o = { profil: "chefin", heute: "2026-12-18", quellen: basis(), jeLaden: mitJ };
+    const vorher = await innenLesen({ domaene: "mitarbeiter" }, { ...o, an: nur(INNEN_QUELLEN_SCHALTER) });
+    expect(ng(vorher)).toContain("tankanfragen");
+    const r = await innenLesen({ domaene: "mitarbeiter" }, { ...o, an: nur(QUELLEN_1220_SCHALTER, INNEN_QUELLEN_SCHALTER) });
+    expect(r.art).toBe("innen");
+    expect(ng(r)).not.toContain("tankanfragen");
+    const m1 = r.modell.objekte.find((x) => x.id === "m1");
+    expect(m1.kraftstoff).toEqual([{ datum: "2026-12-17", status: "eingereicht" }]);
+    expect(JSON.stringify(r.modell)).not.toMatch(/betrag|kmBerechnet|Baustelle Nord.*tank/);
   });
 });

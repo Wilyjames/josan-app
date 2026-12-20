@@ -11,13 +11,16 @@
 |---|---|---|
 | leitstand | `kraftstoffRepository.leitstand()` (useLeitstand) | seulement `anfragen`, `rueckzahlungen`, `belegverluste`, `tankbelegPapierkorb` passent au lecteur (jamais `lohnabzuege`, `konten`, `bewegungen`, `chats`) ; une lecture tombée de `state:fuelreq` (`lib/leseFehler.js`, la même règle que l'écran) → « nicht gelesen » au lieu d'un Leitstand vide pris pour vrai (0 objet) |
 | fahrzeuge | `kraftstoffRepository.fahrzeuge()` (useFahrzeuge) | pas une liste → « nicht gelesen » |
+| mitarbeiter · tankanfragen | la même `kraftstoffRepository.leitstand()`, à plat | `[{ ma, datum, status }]` seulement (ni montant, ni km, ni nom, ni Baustelle) ; seulement avec l'écran `fuel` |
+
+**Lecteurs sans `ANSICHTEN` (Mitarbeiter, Baustelle)** : `innenQuellenJe` ne leur passait JAMAIS rien (porte `darfInnen` sur `mod.ANSICHTEN` absent). Clé AN, le point d'accroche seul y passe ; chaque entrée vérifie elle-même son écran dans `rechte`.
 Lecture refusée, tombée ou illisible → source non posée → « <source>: nicht gelesen » (jamais 0). Liste vide réelle → « 0 » réel.
 
 **Ce que la clé ne fait PAS** : aucune écriture (seuls `leitstand()` et `fahrzeuge()` sont appelés — banc ⑥), aucune minuterie, aucune paie (`src/modules/lohn**` jamais importé), aucun Projekte, aucun droit ajouté (sans la vue du lecteur, rien n'est lu — banc ⑤), aucun fichier épinglé touché, `styles.js` inchangé.
 
-**Fichiers** : `src/modules/planspiel1215/host/innenQuellen1220.js` (nouveau) ; `src/modules/planspiel1215/host/innenQuellenJe.js` (import, paramètre `je1220`, 2 lignes avant `hatZusatz`). `fichenIndex.json` et `schalterManifest.json` : à régénérer au train (scripts C).
+**Fichiers** : `src/modules/planspiel1215/host/innenQuellen1220.js` (nouveau) ; `src/modules/planspiel1215/host/innenQuellenJe.js` (import, paramètre `je1220`, 2 lignes avant `hatZusatz`, la porte des lecteurs sans `ANSICHTEN`). `fichenIndex.json` et `schalterManifest.json` : à régénérer au train (scripts C).
 
-**Bancs** : `src/modules/planspiel1215/host/__tests__/innen-quellen-1220.test.js` (① AUS = l'octet d'avant ; ② AN : Anfrage réelle, leitstand et fahrzeuge lus ; ③ `state:fuelreq` tombée → « nicht gelesen » ; ④ jamais la paie ; ⑤ sans vue rien n'est lu ; ⑥ le fichier : lecture seule). Existants relancés : `innen-quellen-je-1218`, `innen-antraege-lesen-1220`, `innen-finanzen-lesen-1220`, `kommunikation-lesen-1220`, `qm-lesen-1220`, `verwaltung-lesen-1220`.
+**Bancs** : `src/modules/planspiel1215/host/__tests__/innen-quellen-1220.test.js` (① AUS = l'octet d'avant ; ② AN : Anfrage réelle, leitstand et fahrzeuge lus ; ③ `state:fuelreq` tombée → « nicht gelesen » ; ④ jamais la paie ; ⑤ sans vue rien n'est lu ; ⑥ le fichier : lecture seule ; ⑦ Mitarbeiter : tankanfragen à plat, liste blanche, seulement avec `fuel`). Existants relancés : `innen-quellen-je-1218`, `innen-antraege-lesen-1220`, `innen-finanzen-lesen-1220`, `kommunikation-lesen-1220`, `qm-lesen-1220`, `verwaltung-lesen-1220`.
 
 **Valeurs par défaut posées** : aucune (aucune ligne écrite en base ; aucune migration).
 
