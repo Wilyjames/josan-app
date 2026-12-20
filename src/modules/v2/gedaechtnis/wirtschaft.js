@@ -94,3 +94,59 @@ export function rechnungenAbgleichen({ rechnungen = [], gutschriften = [], zahlu
   return { dienste: dOut, rechnungen: rechOut, hinweise, erloes: eur(e),
     text: `Erlös eingegangen: ${euroText(e)} · ${dOut.length} Einsätze zugeordnet · ${hinweise.length} Hinweis${hinweise.length === 1 ? "" : "e"}` };
 }
+
+// ------------------------------------------------------------
+//  LOT 12 (compte 3, 20.12.2026) · concept §16.2 « Résultat opérationnel et économique : références entre décision, opération
+//  réalisée, quantité et preuve économique ». PUR, AUCUN import. Appelé seulement derrière concept:v2_dossier_statistik_1220.
+//  Entrée : un dossier stocké (R6) et ses références (`bezuege`, lues par bezuegeLesen du stockage des dossiers ; null = non lues).
+//  AUCUN montant : la quantité est une quantité (une unité monétaire est refusée), la preuve économique est un ÉTAT (ligne
+//  Statistik : statut et « Ergebnis erfasst » oui/non ; Leistungsnachweis : statut). Aucun nom de personne.
+// ------------------------------------------------------------
+const KETTE_AUFTRAG = Object.freeze({
+  vorschlag: "Vorschlag", wartet_ja: "Wartet auf Ja", einspruch_frist: "Einspruchsfrist läuft", faellig: "Fällig", ausgefuehrt: "Ausgeführt",
+  fehler: "Fehler bei der Ausführung", abgelehnt: "Abgelehnt", einspruch: "Einspruch", rueckgaengig: "Rückgängig gemacht", verworfen: "Verworfen",
+});
+const KETTE_TAG = (() => { try { return new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }); } catch { return null; } })();
+export function ketteZeit(iso) {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t) || !KETTE_TAG) return "";
+  const p = Object.fromEntries(KETTE_TAG.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+  return `${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}`;
+}
+const GELD_EINHEIT = /€|\beur\b|euro|\bchf\b|\busd\b|\$/i;
+const zahl = (n) => String(Math.round(Number(n) * 1000) / 1000).replace(".", ",");
+const schritt = (stufe, stand, text) => ({ stufe, stand, text });
+
+/**
+ * @returns { schritte: [entscheidung, operation, menge, nachweis] chacun { stufe, stand: "ja"|"offen"|"nicht verknüpft"|"nicht gelesen", text },
+ *            vollstaendig, text }
+ */
+export function entscheidungKette(d, { bezuege = null } = {}) {
+  const dd = d && typeof d === "object" ? d : {};
+  const entschieden = dd.phase === "entschieden";
+  const s1 = entschieden ? schritt("entscheidung", "ja", `Entschieden${ketteZeit(dd.entschieden_am) ? ` am ${ketteZeit(dd.entschieden_am)}` : ""}`)
+    : schritt("entscheidung", "offen", dd.phase === "verworfen" ? "Verworfen" : "Noch nicht entschieden");
+  const a = dd.auftrag && typeof dd.auftrag === "object" ? dd.auftrag : null;
+  const s2 = !a ? schritt("operation", entschieden ? "nicht verknüpft" : "offen", entschieden ? "Kein Auftrag (nur Hinweis oder Stufe 0)" : "Kein Auftrag")
+    : schritt("operation", a.status === "ausgefuehrt" ? "ja" : "offen", `${KETTE_AUFTRAG[a.status] || "Auftrag: Stand nicht gelesen"}${a.status === "ausgefuehrt" && ketteZeit(a.ausgefuehrt_am) ? ` am ${ketteZeit(a.ausgefuehrt_am)}` : ""}`);
+  let s3, s4;
+  if (!Array.isArray(bezuege)) {
+    s3 = schritt("menge", "nicht gelesen", "Menge: nicht gelesen");
+    s4 = schritt("nachweis", "nicht gelesen", "Wirtschaftlicher Nachweis: nicht gelesen");
+  } else {
+    const mengen = bezuege.filter((b) => b && b.art === "menge" && Number.isFinite(Number(b.menge)) && txt(b.einheit) && !GELD_EINHEIT.test(txt(b.einheit)));
+    s3 = mengen.length ? schritt("menge", "ja", `Menge: ${mengen.map((b) => `${zahl(b.menge)} ${txt(b.einheit)}`).join(" · ")}`)
+      : schritt("menge", "nicht verknüpft", "Menge: nicht verknüpft");
+    const teile = [];
+    for (const b of bezuege) {
+      if (!b) continue;
+      if (b.art === "statistik") teile.push(`Statistik: ${txt(b.statistik_status) || "Zeile nicht gelesen"} · Ergebnis ${b.statistik_ergebnis === true ? "erfasst" : "nicht erfasst"}`);
+      else if (b.art === "ln") teile.push(`Leistungsnachweis: ${txt(b.ln_status) || "nicht gelesen"}`);
+    }
+    s4 = teile.length ? schritt("nachweis", "ja", teile.join(" · ")) : schritt("nachweis", "nicht verknüpft", "Wirtschaftlicher Nachweis: nicht verknüpft");
+  }
+  const schritte = [s1, s2, s3, s4];
+  const vollstaendig = schritte.every((s) => s.stand === "ja");
+  const luecke = schritte.find((s) => s.stand !== "ja");
+  return { schritte, vollstaendig, text: vollstaendig ? "Kette vollständig: Entscheidung → Ausführung → Menge → Nachweis" : `Kette offen bei: ${({ entscheidung: "Entscheidung", operation: "Ausführung", menge: "Menge", nachweis: "Nachweis" })[luecke.stufe]}` };
+}
