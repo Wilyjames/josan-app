@@ -42,4 +42,18 @@ describe("fix:planspiel_innen_quellen_1220 · Keine Einträge", () => {
     expect(keineEintraege1220(leer("gelesen"), [], { schalter: () => false })).toBe(null);
     expect(Object.keys(OBJEKT_QUELLEN).sort()).toEqual(["fahrgemeinschaft", "fuhrpark", "kraftstoff", "unterkunft"]);
   });
+  it("AN : les 3 cas où « nicht gelesen » reste — pas lu, lecture tombée, BESOIN", () => {
+    karte({ [INNEN_QUELLEN_1220_SCHALTER]: "an" });
+    // 1. pas lu : la source des objets est absente de stand.quellen (l'hôte ne l'a pas passée)
+    const paslu = leer("gelesen"); delete paslu.stand.quellen.leitstand; paslu.nichtGelesen.unshift({ id: "leitstand", text: "Leitstand: nicht gelesen." });
+    // 2. lecture tombée : l'hôte ne pose pas la source (innenQuellen1220 → null) → le lecteur la marque « nicht gelesen »
+    const tombee = leer("nicht gelesen");
+    // 3. BESOIN : un domaine dont les objets viennent d'une source sans lecture (Baustelle : material, ln …) → hors table, inchangé
+    const besoin = { ...leer("gelesen"), domaene: "baustelle", stand: { quellen: { material: "nicht gelesen", fahrzeuge: "gelesen" } }, nichtGelesen: [{ id: "material", text: "Material: nicht gelesen." }] };
+    for (const I of [paslu, tombee, besoin]) {
+      const t = html(I);
+      expect(t).toContain("Objekte: nicht gelesen.");
+      expect(t).not.toContain("Keine Einträge.");
+    }
+  });
 });
