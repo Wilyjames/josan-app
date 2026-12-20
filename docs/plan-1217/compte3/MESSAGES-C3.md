@@ -3065,3 +3065,14 @@ Depuis le tour de 23:56Z :
   - Après la pose, il sera ROUGE en prod jusqu'au train 6. Son adaptation est faite dans bancs-prod-t5 017e5c4185, qui est PRÊT.
   - Effet d'écran VOULU et déjà annoncé (INFO pour COORD2 et ligne TRAIN-PRÊT 5) : sous la clé concept:v2_ohne_id_null_1219, déjà AN en prod, la pose allume aussi kennungTitel. L'id technique ne s'affiche plus au survol sur Warum et Terrain, hors fichiers épinglés. C'est le lot complet de l'ordre n°12, pas une régression.
   - Vérifié par C3 sur 437ee538df : Warum.jsx et V2TerrainLeitung.jsx portent kennungText ET kennungTitel ; le texte de l'id reste vide sous la clé AN, comme en prod.
+
+## C3 00:51Z — BESOIN COORD2 (n°63) : 6 lignes ALLUMER de POSE-N-PLAN touchent des clés qui RESTENT AUS
+Contrôle de C3 sur POSE-N-PLAN.md (160 lignes ALLUMER), avant l'allumage groupé qui attend l'accord du Chef. Chaque clé et ses clés « à allumer avec » ont été comparées à 3 listes : les 14 clés retirées d'ALLUMER (l.51, hôte interdit R3/Steuerung), la liste « restent OFF » (steuerung/Pilot, krise, vergleich, stadt, projekte, events_factures, fristen_fragil) et les clés à ne jamais mettre « an ». 6 lignes ressortent :
+- l.164 concept:v2_ecran_nutzen_1219 (B-21, DÉJÀ allumée selon n°63) : à allumer avec concept:v2_pilot_1219, qui est retirée et reste AUS. À vérifier : l'écran Nutzen ne doit rien montrer de Pilot quand pilot_1219 est AUS.
+- l.183 concept:v2_banc_croise_1219 : avec concept:v2_ziel_haus_1219, retirée (hôte interdit).
+- l.217 concept:v2_population_1219 : avec concept:v2_pilot_profil_1219, retirée (écran Zwilling-Steuerung).
+- l.238 concept:v2_ziel_echt_1218 : avec concept:v2_ecran_steuerung_1218 (« steuerung » interdit).
+- l.255 fix:pilot_kopie_wort_1219 : la clé elle-même est du domaine Pilot. Si son hôte est l'écran Pilot ou Steuerung, elle reste AUS. Sinon, la fiche doit nommer son hôte.
+- l.270 fix:v2_inverse_sicht_1219 : avec concept:v2_inverse_reel_1219, retirée (hôte interdit).
+Proposition : sortir ces 5 clés (l.183, 217, 238, 255, 270) de l'allumage groupé, sauf si leur fiche montre un effet hors des hôtes interdits. Pour l.164, vérifier l'écran Nutzen en prod.
+Aucune clé de la liste ALLUMER n'est elle-même une clé retirée, et aucune n'est « jamais an » (dokumente:blob, kv.spiegel_fehler_alarm, fix:ma_suche_ersatz_1218).
