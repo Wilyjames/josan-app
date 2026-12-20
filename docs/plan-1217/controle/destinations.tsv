@@ -265,3 +265,4 @@ c3/v2-zuordnung-bestaetigen-1220	5d59fb55cb	DÉPLOYÉ (dans 97cb936e80)	n°119
 c3/v2-verlust-korrektur-1220	f9bce510a4	DÉPLOYÉ (dans 97cb936e80)	n°119
 reprise/c2-hotfix-h14-1220	97cb936e80	DÉPLOYÉ (prod)	n°119
 c3/p-innen-ablauf-oeffnen-1220	ad9848aae4	HOTFIX PROD (PRÊT C3, n°102 ablauf_oeffnen Mitarbeiter)	n°102
+c3/szenarien-knopf-stil-1220	adb0a82ecf	HOTFIX PROD (PRÊT C3, n°118 renvoi Szenarien, remplace 9d711997ca)	n°118
