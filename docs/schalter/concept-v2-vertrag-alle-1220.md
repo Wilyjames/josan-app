@@ -32,8 +32,11 @@ paie, rien de Projekte, aucun motif d'absence.
 
 ## Écarts
 - `v2Lage` (lage.js, hors fiche du lot) appelle `lageVertrag(l)` sans `objekte` : scénarios, décisions et mesures y sont
-  « nicht gelesen » tant qu'un appelant ne les passe pas (`lageVertrag(l, { szenarien, operationen, messungen })`). Brancher la
-  source = un lot suivant (lage.js).
+  « nicht gelesen » tant qu'un appelant ne les passe pas (`lageVertrag(l, { szenarien, operationen, messungen })`). Vérifié le
+  20.12 (après fusion de la prod 81f759f832) : l'entrée de `v2Lage` (14 champs, `echt.js FELDER`) ne porte AUCUN de ces trois
+  ensembles. Les décisions/opérations vivent dans le stockage des dossiers (`dossier/speicher.js`, lecture serveur `v2dossier:*`),
+  les scénarios derrière l'écran Szenarien (R3, OFF) ; `letzteNeuBewertung` (16.8) n'a pas la forme du contrat « Mesure ».
+  Les câbler demande une LECTURE NOUVELLE : lage.js n'est donc pas touché (décision COORD3 attendue).
 - Les véhicules (créneaux du parc) ne sont pas encore contrôlés ; le matériel l'est.
 
 ## Fichiers
