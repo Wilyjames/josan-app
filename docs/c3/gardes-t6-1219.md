@@ -395,7 +395,15 @@ Journal 0 refus ; worktrees retirés + prune.
 | racine | UTC | Europe/Berlin | fermeture | exceptions |
 |---|---|---|---|---|
 | branche | 14/14 (00:06:35Z) | 14/14 (00:06:36Z = 01:06:36) | 9, 0 paie, 0 calculé | 4 lignes |
-| prod be0b77c3a3 | 14/14 (00:06:38Z) | 14/14 (00:06:40Z) | 9, 0 paie, 0 calculé | 4 lignes |
+| prod be0b77c3a3 (mesuré par l'auteur) | 14/14 (00:06:38Z) | 14/14 (00:06:40Z) | 9, 0 paie, 0 calculé | 4 lignes |
+| **prod 2fc9b21219** (prod actuelle, n°59 ; mesuré par le relecteur K-REVUE-3) | VERT | — | 9 fichiers, VERT | — |
 | train 6 @50093c2de2 | 14/14 (00:06:41Z) | 14/14 (00:06:43Z) | 12, 0 paie, 0 calculé | 5 lignes + importOhnePaie |
 | hors-service-1219 | 7/7 (00:06:44Z) | 7/7 (00:06:46Z) | — | — |
 Journal 0 refus ; worktrees retirés + prune ; aucun faux ROUGE.
+
+## R1 du RELU-OK (K-REVUE-3, 00:10Z) — prod de référence
+- La prod ACTUELLE est **2fc9b21219** (PROD-SHA ligne 1, n°59), qui est aussi la base de cette branche. Les tableaux de cette note
+  disent « prod be0b77c3a3 » : c'est la prod nommée par la tâche, contenue dans 2fc9b21219.
+- **Mesuré par l'auteur sur be0b77c3a3, par le relecteur sur 2fc9b21219.** Résultat de K-REVUE-3 sur 2fc9b21219 : fermeture de
+  vite.config.js = **9 fichiers, VERT**.
+- (Rappel : la colonne « branche » des tableaux est la tête de cette branche, bâtie sur 2fc9b21219 ; ses fichiers d'app sont ceux de 2fc9b21219.)
