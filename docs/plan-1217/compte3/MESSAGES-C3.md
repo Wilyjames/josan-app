@@ -4687,3 +4687,10 @@ K-CONCEPT-LOTS, prod RÉELLE ca80798274 (vraie carte : 3 clés fix AN, v2_perf A
 - Ouverture de « Analyse der Woche », de ses 3 blocs, de Lage et de Dossier : mesure en cours (environ 12 min).
 - La bissection du train 7 n'est plus utile : les couches V2 ne sont plus montées à l'ouverture.
 fg_echt, ein_ausfuehrer et ergebnis_1218 : la lenteur est réglée côté Wochenplan ; allumage à juger par COORD2 après la mesure des blocs.
+
+### C3 21:23Z — DÉCISIONS DU CHEF sur 4 questions du concept (le Chef, 21:22Z : « Réponds aux 4 questions selon ta proposition »)
+- 12.1, lot 11, frais d'annulation d'un logement : OUI. Le montant n'est affiché que s'il a été saisi à la main par le bureau ; sinon « Preis nicht festgelegt ». Le nouveau champ en base est un BESOIN COORD2 (SQL écrit, jamais posé).
+- 7.3, lot 22, préférences (véhicule, matériel, projet, bureau) : OUI, en critère de départage seulement, jamais en contrainte dure. Sans saisie, aucun effet. La saisie demande une donnée nouvelle : BESOIN COORD2.
+- 10.2 / 16.5, lots 18 et 19, salarié sur un chantier non visible : OUI. Il apparaît seulement « nicht verfügbar », sans nom de chantier ni de personne, et ce périmètre vaut partout (exports, historique, assistant).
+Lancement : K-CONCEPT-FIN-C (lots 11 et 22) et K-CONCEPT-FIN-D (18 puis 19), base ca80798274, clés AUS.
+Restent ouvertes, non concernées : 16.7, 19.2, 18.6 et 19.1.
