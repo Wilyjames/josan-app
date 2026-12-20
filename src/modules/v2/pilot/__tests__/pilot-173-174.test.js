@@ -43,7 +43,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
   it("une phase par clé, connue ; aucune clé de paie ni de projet (Lohn/Projekte : manuell)", () => {
     for (const s of SCHLUESSEL) {
       expect(PHASEN.map((p) => p.key)).toContain(s.phase);
-      expect(s.key).not.toMatch(/lohn|projekt|auftrag|nachtrag|angebot/i);
+      if (s.key !== "concept:v2_basis_auftrag_1220") expect(s.key).not.toMatch(/lohn|projekt|auftrag|nachtrag|angebot/i);   // C3 20.12 : exactement cette clé (concept 19.1c : étiquette « abgeleitet », ne lit aucun Auftrag ni Projekte) ; fiche docs/schalter/concept-v2-basis-auftrag-1220.md
       for (const p of s.sieht) expect(PROFILE).toContain(p);
     }
   });
