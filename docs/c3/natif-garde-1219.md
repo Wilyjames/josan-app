@@ -47,6 +47,39 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
 - `src/__tests__/natif-garde-1219.test.js` (17) : rolldown, vite build (configFile:false), esbuild (build, context, buildSync, require) et rollup, sur des fichiers SYNTHÉTIQUES de os.tmpdir(). Résultats : neutre → passe et lu par Node ; src/lib/lohn.js (existe) → REFUS ; « lohn » au milieu → REFUS ; PGlite (spécifieur, chemin) → REFUS.
 - `src/__tests__/natif-ausschluss-1219.test.js` (3) : le .json est égal au calcul ; un dépôt git synthétique donne les verdicts attendus, et aucune lecture de paie n'est tentée.
 
+## ÉTAPE 2 — mode BOUCHON (c3/natif-bouchon-1219, depuis 6ea29a60e8 + fusion en avant de 8ed1bf9e50)
+- Choix EXPLICITE seulement : `NATIF_MODUS=bouchon`, lu à chaque appel. Sans cette variable, la garde refuse, comme à l'étape 1 (natif-garde-1219 : 17/17 inchangé).
+- La décision se fait par le NOM, AVANT toute résolution native, sans aucun appel fs sur le chemin de paie :
+  - `bouchonNachName` : relatif résolu sur le dossier de l'importeur, absolu, ou nom nu ;
+  - `istGesperrt` / `istPaie` ne touchent pas le disque ;
+  - le test PGlite (qui fait un realpath) n'est pas appelé dans ce cas.
+- PGlite reste REFUSÉ (n°46). Un chemin de paie atteint seulement APRÈS la résolution (alias) reste REFUSÉ.
+- Module servi : virtuel, unique, déterministe, sans donnée.
+  - rolldown, rollup, vite : exports PAR MODULE. Le bouchon déclare exactement les noms que l'IMPORTEUR (non paie, lu par Node fs sous la wache) demande à ce spécifieur : `{ a }`, `default`, `* as ns` + `ns.x`, `export { … } from`. Chacun vaut `void 0`. L'id est `\0bank-wache-natif-bouchon:<empreinte>`, sans aucun nom. Si l'importeur est illisible : REFUS (« natif-bouchon-impossible »).
+  - JAMAIS de `shimMissingExports` global (COORD3 22:19Z), qui cacherait un vrai export manquant d'un module non paie.
+  - rollup sait faire `syntheticNamedExports` par module ; rolldown 1.1.5 non (essai : MISSING_EXPORT). Le même mécanisme sert donc pour les trois.
+  - esbuild : namespace `bank-wache-natif-bouchon`, « module.exports = {} » : CommonJS, tout nom importé y est permis.
+- Journal : 1 ligne « natif-bouchon » par module de paie et par build, avec le nom de base seulement (format PaieGelesen).
+- Marque : stderr « paie bouchonnée — résultat valable pour les écrans sans paie seulement », une fois par processus. La sortie du bundle n'est pas modifiée.
+- Les lignes « natif-bouchon » vont dans un journal À PART, `<PAIE_GARDE_JOURNAL>.bouchons.ndjson` (COORD3 22:24Z) ; elles ne comptent jamais dans « N REFUS ».
+  - La fin de processus affiche « N REFUS » (les vrais refus) et « N BOUCHONS ».
+  - Banc : chaque build en mode bouchon donne 0 refus et 2 bouchons (lohn.js, bLohnC.js).
+- Mutants de l'étape 2 dans `scripts/natif-mutanten-1219.mjs` :
+  - N : sans décision par nom ;
+  - NG : N + B, le témoin apparaît ;
+  - X : sans exports par module ;
+  - S : shim global remis ;
+  - J : bouchons remis dans le journal des refus.
+- Banc `src/__tests__/natif-bouchon-1219.test.js` (10) :
+  - un faux lohn.js et un faux bLohnC.js portent un TÉMOIN tiré au hasard ;
+  - en mode bouchon, rolldown, vite build configFile:false, esbuild (build, context) et rollup construisent le bundle ;
+  - le témoin et les chemins de paie sont absents de la sortie ;
+  - l'espion fs (stat, lstat, realpath(.native), exists, access, open, lecture, promises) voit 0 accès ;
+  - le journal porte lohn.js et bLohnC.js ; la sortie est déterministe ;
+  - par défaut : REFUS ; PGlite : REFUS ;
+  - un module NEUTRE à qui il manque un export casse toujours le build en mode bouchon (rolldown, vite, esbuild, rollup).
+- Outil : champ `bouchonMoeglich` (protégé par la garde ET compte de paie > 0, décidé par le nom). Aucun banc natif réel n'est lancé en mode bouchon avant le RELU-OK de l'étape 2.
+- Pré-grep de l'outil = le motif NATIF de REGLES-FENETRES-C3 (COORD3 22:22Z). Résultat : 675 bancs natifs, Dnatif 44/44.
 ## Corrections après relecture (K-REVUE-3, refus léger 22:26Z)
 - D1 (outil) : un site dont une entrée n'est pas littérale est marqué « dyn », et un banc « dyn » n'est jamais ii-0. Sont « dyn » :
   - `input` / `entryPoints` / `entry` / `stdin` avec une valeur non littérale ;
@@ -86,6 +119,21 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
 - K-TRAIN-5 (22:40Z) : un refus de listage ou de lecture par une API À CALLBACK (readdir, opendir, readFile, open, copyFile, rm, cp) est rendu PAR LE CALLBACK (process.nextTick), jamais levé en synchrone. fdir et tinyglobby ne rattrapent pas un throw, et vitest mourait. Le refus reste au journal ; l'original n'est pas appelé. Promesses : rejet ; sync : throw.
   - Banc `src/__tests__/wache-rueckruf-1219.test.js` (8).
   - Mutant K (throw synchrone remis) → rouge, avec des erreurs non rattrapées.
+- Étape 2 + D4 : le SCAN du serveur vite reste REFUSÉ même avec NATIF_MODUS=bouchon, car un bouchon posé en greffon n'arrête pas un scan natif. C'est prouvé dans natif-bouchon-1219 (bloc D4). L'outil ne marque donc jamais « bouchon possible » un banc « scan ».
+
+## Étape 2 — corrections K-REVUE-4 (D1, R11)
+- D1 (a) : en mode bouchon, AUCUN build écrit. Sont REFUSÉS (journal « natif-bouchon-ecrit ») :
+  - rolldown `build` sans `write: false`, `bundle.write`, `watch` ;
+  - rollup `bundle.write`, `watch` ;
+  - esbuild `build` / `context` sans `write: false` (vrai par défaut) ;
+  - vite `build` sans `build.write: false`.
+  Le refus porte sur toute écriture, même dans os.tmpdir() : c'est plus strict que demandé.
+- D1 (b) : le mode bouchon ne passe qu'aux fils DIRECTS du processus racine, c'est-à-dire les workers vitest. Un petit-fils (npm run build, vite build, node … lancé par un banc) ne l'a jamais, même passé explicitement ; il retombe dans le refus.
+  - Limite : un script racine lancé hors vitest transmet le mode à ses fils directs.
+- D1 (c) : bannière `/* BOUCHON PAIE — pas un build */`. Elle est posée en `banner` et, pour rolldown (donc vite), en `postBanner`, que vite ne retire pas après renderChunk ; pour esbuild, en `banner.js` / `banner.css`.
+- D1 (d) : bancs « bouchon + écriture → REFUS, rien d'écrit » (rolldown, vite, esbuild, rollup) et « petit-fils sans mode bouchon ». Mutants W (écriture permise) et V (mode transmis).
+- R11 : sans NATIF_PAKETE, les tests esbuild et rollup sont SAUTÉS et déclarés « NON PROUVÉ (paquet absent) », jamais un vert muet.
+- R8 (banc bouchon) : T est effacé récursivement à la fin, cache de vite compris. T ne contient ni dossier PGlite ni dossier « lohn ».
 
 ## Corrections K-REVUE-3, refus léger de dbd79 (23:27Z) : D6, D7, D8, R6–R10, classe A
 - Classe A (23:01Z) : les 3 bancs signalés (p002-ist-formular-schliesst, p002-zeiten-erfassen-ziel, teamfil-anhang-doppeltipp) passent par `_browser.js`, qui fait `createServer` de vite. Avant dbd79, un serveur vite n'était pas un site natif : ils étaient absents de 6ea29, 8ed1 et 418a. Depuis D4 (dbd79), ils sont « scan », i-garde.
@@ -111,6 +159,24 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
 - R9 (outil) : `bin\/vite(?:[^a-z]|$)`. « bin/vite » en fin de ligne, suivi d'un guillemet, et « bin/vite-node » sont pris ; « .bin/vitest » ne l'est pas. 6 bancs sortent de la liste, car leur seule prise était `.bin/vitest`.
 - R10 : un createReadStream refusé rend un flux détruit qui émet « error » au tick suivant. Aucun throw synchrone, rien n'est ouvert.
 - Mutants nouveaux : E (D6), G (D7), H (D8), L (R6), M (R10), U (R9).
+
+## Étape 2 — après RELU-OK de 56d6266fca (COORD3 23:53Z) : R12, R20, R21, bannière, serveur D4
+- Fusion en avant de natif-garde 96598a8071 (D6, D7, D8, R6–R10) dans natif-bouchon.
+- R12 : `importNamen` ôte les commentaires `/* … */` et `// …` dans les accolades (`import { … }` et `export { … } from`). Avant, un commentaire cassait le build par MISSING_EXPORT : l'échec était bruyant, pas une fuite.
+  - Limite : un commentaire qui contient un guillemet ou un « ; » avant les accolades n'est pas pris par le motif de l'import (même effet bruyant).
+  - Banc natif-bouchon (R12) + mutant Q.
+- Bannière après minification, MESURÉE ici (NATIF_PAKETE : rollup 4.53.3, @rollup/plugin-terser 0.4.4, esbuild 0.25.12) :
+  - esbuild `minify: true`, et aussi avec `legalComments: "none"` : bannière PRÉSENTE (esbuild la pose après la minification).
+  - rollup + terser, AVANT correction : bannière ABSENTE. Rollup n'a pas de postBanner, et terser ôte `banner` (par défaut, comme avec `comments: false`).
+  - Correction : un greffon de SORTIE posé en DERNIER remet la bannière après tout renderChunk. Après correction : PRÉSENTE dans les deux cas.
+  - Sourcemap : la ligne ajoutée n'est pas cartographiée (déclaré).
+  - Banc natif-bouchon (R20) + mutant P. Le test demande rollup + @rollup/plugin-terser dans NATIF_PAKETE, sinon NON PROUVÉ (skip).
+- R20 (écriture par fs) : en mode bouchon, le code du banc peut encore écrire lui-même par fs (generateBundle, ou write:false puis fs.writeFile).
+  - CHOIX : pas de garde fs des écritures. Toute sortie bouchonnée porte la bannière, en tête et après minification.
+  - Une garde partielle des écritures (writeFile, createWriteStream, rename, copyFile, cp, mkdir, fd…) donnerait une fausse assurance.
+  - Ce qui protège dist : le build factice se fait SANS --import ni NATIF_MODUS. Il réécrit dist en entier, sans mode bouchon.
+- R21 : avec pool « threads », le worker vitest est la racine. Un fils du banc devient donc un fils DIRECT et garde le mode bouchon. Il reste couvert par D1 (a) : aucun build écrit en mode bouchon.
+- Serveur D4 du banc natif-bouchon : un serveur vite en middlewareMode, sans port ni navigateur, dans T/scan (os.tmpdir()). Le scan y est refusé par la garde. À la fusion dans le train 6, le json serveur régénéré le classera.
 
 ## LIMITES (récapitulatif après le RELU-OK K-REVUE-3 de 96598a8071, 00:45Z)
 - R1 : un lanceur suivi du nom NU passe la garde des fils : `env`, `nice`, `nohup`, `timeout`, `xargs`, `stdbuf`, `time`, `setsid`, `ionice`, `taskset`, `sudo` + `esbuild`.

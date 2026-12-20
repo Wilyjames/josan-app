@@ -22,7 +22,8 @@
 //  (filtre /.*/) : refus de la paie (istPaie || /lohn/i) et de PGlite par importeur + spécifieur AVANT toute résolution native, puis par
 //  le chemin résolu, et au chargement. En DERNIER (avant le repli natif de vite), « bank-wache-natif-nach » lit par Node fs tout fichier
 //  de code que personne n'a chargé : la wache voit la lecture. esbuild.buildSync (pas de greffons en synchrone) est REFUSÉ, toujours.
-//  AUCUN interrupteur : aucune variable d'env ne coupe ni n'affaiblit la garde (pas de « modus laden » ici).
+//  MODE BOUCHON (étape 2) : seulement avec NATIF_MODUS=bouchon, la paie désignée par son NOM est remplacée par un module virtuel vide,
+//  sans aucun accès fs à son chemin (voir plus bas). Sans cette variable : refus. Aucune variable ne coupe ni n'affaiblit la garde.
 //  Chaque refus est écrit SUR-LE-CHAMP au journal PAIE_GARDE_JOURNAL (heure, pid, fil, chemin ou spécifieur, pile ; jamais de contenu).
 // ============================================================
 import fs from "node:fs";
@@ -30,6 +31,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { syncBuiltinESMExports } from "node:module";
 import cp from "node:child_process";
+import crypto from "node:crypto";
 import wt from "node:worker_threads";
 import { Readable, PassThrough } from "node:stream";
 import { istPaie, istOhneAusnahme, PaieGelesen, gardeKind, journalPfad, refusJournal, refusZahl } from "./paie-garde.mjs";
@@ -39,6 +41,9 @@ const IMPORT_ARG = /\s/.test(SELBST) ? `--import "${SELBST}"` : `--import ${SELB
 process.env.PAIE_GARDE_JOURNAL = journalPfad();
 const JOURNAL = process.env.PAIE_GARDE_JOURNAL;
 if (!process.env.BANK_WACHE_WURZEL) process.env.BANK_WACHE_WURZEL = String(process.pid);   // seul le processus racine écrit la ligne de sortie
+// K-REVUE-4 D1 (b) : le mode bouchon (NATIF_MODUS) ne passe qu'aux fils DIRECTS du processus racine (les workers vitest). Un petit-fils
+// (npm run build, vite build, node … lancé par un banc) ne l'a JAMAIS, même si on le lui passe explicitement : il refuse.
+if (process.env.NATIF_MODUS && process.env.BANK_WACHE_WURZEL !== String(process.pid) && String(process.ppid) !== process.env.BANK_WACHE_WURZEL) delete process.env.NATIF_MODUS;
 
 // ---------- reconnaissance par le NOM seul (jamais par le contenu) ----------
 const LOHN = /lohn/i;
@@ -291,6 +296,80 @@ function idPruefen(id) {
   if (path.isAbsolute(s) || /^file:/i.test(s)) { natifSperre(s, "natif"); return; }
   if (istPaie(s) || LOHN.test(String(id))) throw new PaieGelesen(String(id));
 }
+// --- MODE BOUCHON (étape 2, choix EXPLICITE : NATIF_MODUS=bouchon ; sans lui, refus comme à l'étape 1) ---
+// Décision par le NOM seul, AVANT toute résolution native, SANS AUCUN appel fs sur le chemin de paie (ni stat, ni realpath, ni lecture) :
+// le module servi est virtuel et déterministe, sans donnée. Exports PAR MODULE (jamais de shimMissingExports global, qui cacherait un
+// vrai export manquant d'un module non paie) : rolldown, rollup, vite → le bouchon déclare exactement les noms que l'IMPORTEUR (non
+// paie, lu par Node fs sous la wache) lui demande, chacun = void 0 ; id = empreinte de cette liste (aucun nom dans l'id) ; importeur
+// illisible → refus. esbuild → module CommonJS vide (tout nom importé y est permis, il vaut undefined). PGlite reste REFUSÉ (n°46).
+// Journal : 1 ligne « natif-bouchon » par module et par build (nom de base) ; stderr « paie bouchonnée » une fois par processus.
+export const BOUCHON_ID = "\0bank-wache-natif-bouchon";
+const BOUCHON_NS = "bank-wache-natif-bouchon";
+const bouchonQuellen = new Map();   // id → source du bouchon (déterministe : même importeur → même id, même source)
+const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const ID_RE = /^[A-Za-z_$][\w$]*$/;
+/** Noms que `text` (l'importeur) demande au spécifieur `spec` : { namen:Set, standard:bool }. Lecture de la SYNTAXE d'import seulement. */
+const ohneKomm = (x) => x.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");   // R12 (K-REVUE-4) : commentaires dans les accolades
+export function importNamen(text, spec) {
+  const q = `["'\`]${reEsc(spec)}["'\`]`;
+  const namen = new Set(); let standard = false;
+  const nimm = (n) => { n = n.trim().replace(/^["']|["']$/g, ""); if (!n) return; if (n === "default") standard = true; else namen.add(n); };
+  for (const m of text.matchAll(new RegExp(`\\bimport\\s+(?:type\\s+)?([^;'"\`]*?)\\s*from\\s*${q}`, "g"))) {
+    let k = m[1].trim();
+    const ns = /\*\s*as\s+([A-Za-z_$][\w$]*)/.exec(k);
+    if (ns) for (const u of text.matchAll(new RegExp(`(?:^|[^\\w$.])${reEsc(ns[1])}\\s*\\.\\s*([A-Za-z_$][\\w$]*)`, "g"))) nimm(u[1]);
+    const br = /\{([^}]*)\}/.exec(k);
+    if (br) for (const t of ohneKomm(br[1]).split(",")) { const n = t.replace(/^\s*type\s+/, "").split(/\s+as\s+/)[0]; nimm(n); }   // R12 : commentaires ôtés
+    k = k.replace(/\{[^}]*\}/, "").replace(/\*\s*as\s+[A-Za-z_$][\w$]*/, "").replace(/,/g, " ").trim();
+    if (k) standard = true;
+  }
+  for (const m of text.matchAll(new RegExp(`\\bexport\\s*\\{([^}]*)\\}\\s*from\\s*${q}`, "g"))) for (const t of ohneKomm(m[1]).split(",")) nimm(t.split(/\s+as\s+/)[0]);
+  return { namen, standard };
+}
+/** Id et source du bouchon pour (importeur, spécifieur). Importeur illisible ou de paie → REFUS (jamais de bouchon « à l'aveugle »). */
+function bouchonModul(spec, importer) {
+  const imp = importer ? ohneAnhang(importer) : "";
+  if (!imp || !path.isAbsolute(imp) || istGesperrt(imp) || istPglitePfad(imp)) {
+    const e = new Error(`garde native : bouchon impossible, importeur illisible (${ohneAnhang(spec).split("/").pop()})`); e.code = "PAIE"; refusJournal("natif-bouchon-impossible", ohneAnhang(spec).split("/").pop(), e); throw e;
+  }
+  const { namen, standard } = importNamen(fs.readFileSync(imp, "utf8"), spec);
+  const z = ["const __bouchon = void 0;"];
+  for (const n of [...namen].sort()) z.push(`export { __bouchon as ${ID_RE.test(n) ? n : JSON.stringify(n)} };`);
+  if (standard) z.push("export default __bouchon;");
+  const quelle = `${z.join("\n")}\n`;
+  const id = `${BOUCHON_ID}:${crypto.createHash("sha256").update(quelle).digest("hex").slice(0, 16)}`;
+  bouchonQuellen.set(id, quelle);
+  return id;
+}
+const BOUCHON_CJS = "module.exports = {};\n";
+const bouchonModus = () => process.env.NATIF_MODUS === "bouchon";
+/** Le spécifieur désigne-t-il la paie, par le NOM seul ? (istGesperrt / istPaie ne touchent jamais au disque.) PGlite : jamais bouchonné. */
+function bouchonNachName(spec, basis) {
+  const s = ohneAnhang(spec);
+  if (PGLITE_SPEC.test(String(spec)) || PGLITE_SPEC.test(s)) return false;
+  if (RELATIV.test(s)) return istGesperrt(basis && path.isAbsolute(basis) ? path.resolve(basis, s) : s);
+  if (path.isAbsolute(s) || /^file:/i.test(s)) return istGesperrt(s);
+  return istPaie(s) || LOHN.test(String(spec));
+}
+let bouchonGewarnt = false;
+let bouchonZahl = 0;
+/** Journal des bouchons : à côté du journal des refus, jamais dedans. */
+export const bouchonJournal = () => `${journalPfad()}.bouchons.ndjson`;
+export const bouchonAnzahl = () => bouchonZahl;
+function bouchonNotieren(spec, gesehen) {
+  const base = ohneAnhang(spec).split("/").pop();
+  if (gesehen.has(base)) return;
+  gesehen.add(base);
+  bouchonZahl++;
+  // Journal À PART (COORD3 22:24Z) : « N REFUS » reste le vrai nombre de refus ; les bouchons vont dans <journal>.bouchons.ndjson.
+  const ziel = bouchonJournal();
+  const pile = String(new Error().stack || "").split("\n").slice(1, 8).map((z) => z.trim()).join(" | ");
+  try {
+    if (istGesperrt(ziel) || /lohn/i.test(ziel)) throw new Error("chemin de journal refusé (chemin de paie)");
+    fs.appendFileSync(ziel, `${JSON.stringify({ t: new Date().toISOString(), pid: process.pid, threadId: wt.threadId, art: "natif-bouchon", chemin: base, message: `garde native : paie bouchonnée (${base})`, pile })}\n`);
+  } catch (err) { process.stderr.write(`[bank-wache] journal des bouchons non écrit (${err.message})\n`); }
+  if (!bouchonGewarnt) { bouchonGewarnt = true; process.stderr.write("[bank-wache] NATIF_MODUS=bouchon : paie bouchonnée — résultat valable pour les écrans sans paie seulement\n"); }
+}
 const CODE = new Set([".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx", ".json", ".css", ".html"]);
 /** Fichier de code ordinaire (chemin absolu existant, sans ?query ni id virtuel) → son chemin ; sinon null (laissé à l'outil, DÉCLARÉ). */
 function codePfad(id) {
@@ -300,15 +379,18 @@ function codePfad(id) {
 }
 // --- greffons rolldown / rollup / vite ---
 function rollVor(name, extra = {}) {
+  const gesehen = new Set();
   return {
     name, ...extra,
     async resolveId(source, importer, opts) {
-      zielPruefen(source, importer && path.isAbsolute(ohneAnhang(importer)) ? path.dirname(ohneAnhang(importer)) : undefined);
+      const basis = importer && path.isAbsolute(ohneAnhang(importer)) ? path.dirname(ohneAnhang(importer)) : undefined;
+      if (bouchonModus() && importer && bouchonNachName(source, basis)) { const id = bouchonModul(source, importer); bouchonNotieren(source, gesehen); return { id, moduleSideEffects: false }; }
+      zielPruefen(source, basis);
       const r = await this.resolve(source, importer, { ...(opts || {}), skipSelf: true });
       if (r && r.id) idPruefen(r.id);
       return r;
     },
-    load(id) { idPruefen(id); return null; },
+    load(id) { if (bouchonQuellen.has(id)) return { code: bouchonQuellen.get(id), moduleSideEffects: false }; idPruefen(id); return null; },
   };
 }
 /** Lecture d'un fichier par Node fs pour un assembleur natif (enveloppée par la wache). Si BANK_WACHE_NATIF_LESEN nomme un fichier
@@ -332,6 +414,24 @@ async function rollPlugins(plugins) {
   return [rollVor("bank-wache-natif-vor"), ...l];
 }
 const rollMit = (o) => ({ ...(o || {}), plugins: rollPlugins(o && o.plugins) });
+// --- K-REVUE-4 D1 (a)(c) : en mode bouchon, AUCUN build écrit (une sortie bouchonnée ne rejoint jamais un dist) et une BANNIÈRE ---
+export const BOUCHON_BANNER = "/* BOUCHON PAIE — pas un build */";
+const schreibVerboten = () => bouchonModus();
+const schreibRefus = (was) => new NatifRefus(`${was} (build écrit)`, "natif-bouchon-ecrit", "mode bouchon : aucun build écrit");
+const bannerMit = (b) => (typeof b === "function" ? async (...a) => `${BOUCHON_BANNER}\n${(await b(...a)) || ""}` : `${BOUCHON_BANNER}\n${b || ""}`);
+// R20 (K-REVUE-4, mesuré) : rollup n'a pas de postBanner et terser (défaut) ôte « banner » ; un greffon de SORTIE posé en DERNIER remet
+// la bannière après tout renderChunk (minification comprise). Sourcemap : la ligne ajoutée n'est pas cartographiée (déclaré).
+const BANNER_NACH = { name: "bank-wache-bouchon-banniere", renderChunk(code) { return code.startsWith(BOUCHON_BANNER) ? null : { code: `${BOUCHON_BANNER}\n${code}`, map: null }; } };
+function bundleHuelle(b, post = true) {
+  if (!bouchonModus() || !b || typeof b.generate !== "function") return b;
+  b.write = () => Promise.reject(schreibRefus("bundle.write"));
+  const g = b.generate.bind(b);
+  b.generate = (o, ...r) => g({ ...(o || {}), ...(post ? { postBanner: bannerMit(o && o.postBanner) } : { plugins: [...[].concat((o && o.plugins) || []), BANNER_NACH] }), banner: bannerMit(o && o.banner) }, ...r);
+  return b;
+}
+// rolldown : postBanner est posé APRÈS renderChunk et la minification (vite retire le début d'un morceau, bannière comprise) ;
+// rollup n'a que banner. Les deux sont posés quand l'outil les connaît.
+const mitBanner = (x) => ({ ...(x || {}), output: { ...((x && x.output) || {}), postBanner: bannerMit(x && x.output && x.output.postBanner), banner: bannerMit(x && x.output && x.output.banner) } });
 const rollMitAlle = (o) => (Array.isArray(o) ? o.map(rollMit) : rollMit(o));
 // --- greffons esbuild ---
 const ESB_MARKE = Symbol.for("bank-wache.natif");
@@ -339,15 +439,19 @@ const ESB_LOADER = { ".js": "js", ".mjs": "js", ".cjs": "js", ".jsx": "jsx", ".t
 const esbVor = () => ({
   name: "bank-wache-natif-vor",
   setup(b) {
+    const gesehen = new Set();
     b.onResolve({ filter: /.*/ }, async (a) => {
       if (a.pluginData && a.pluginData[ESB_MARKE]) return undefined;
-      zielPruefen(a.path, a.resolveDir || (a.importer && path.isAbsolute(a.importer) ? path.dirname(a.importer) : undefined));
+      const basis = a.resolveDir || (a.importer && path.isAbsolute(a.importer) ? path.dirname(a.importer) : undefined);
+      if (bouchonModus() && bouchonNachName(a.path, basis)) { bouchonNotieren(a.path, gesehen); return { path: "bouchon", namespace: BOUCHON_NS, sideEffects: false }; }
+      zielPruefen(a.path, basis);
       const pd = a.pluginData && typeof a.pluginData === "object" ? { ...a.pluginData, [ESB_MARKE]: true } : { [ESB_MARKE]: true };
       const r = await b.resolve(a.path, { kind: a.kind, importer: a.importer, resolveDir: a.resolveDir, namespace: a.namespace, pluginData: pd, with: a.with });
       if (r.errors && r.errors.length) return { errors: r.errors, warnings: r.warnings };
       if (r.path) idPruefen(r.namespace === "file" || !r.namespace ? r.path : `${r.namespace}:${r.path}`);
       return { path: r.path, namespace: r.namespace, external: r.external, sideEffects: r.sideEffects, suffix: r.suffix, pluginData: r.pluginData, warnings: r.warnings };
     });
+    b.onLoad({ filter: /.*/, namespace: BOUCHON_NS }, () => ({ contents: BOUCHON_CJS, loader: "js" }));
     b.onLoad({ filter: /.*/ }, (a) => { idPruefen(a.namespace === "file" ? a.path : `${a.namespace}:${a.path}`); return undefined; });
   },
 });
@@ -379,10 +483,26 @@ export function natifHuelle(w, echt, ziel) {
     if (w === "esbuild" && n === "buildSync") { api[n] = function buildSync() { throw new NatifRefus("esbuild.buildSync"); }; continue; }
     if (w === "rolldown-experimental") { api[n] = function () { throw new NatifRefus(`rolldown/experimental.${n}`, "natif-experimental", "scan / dev non enveloppés"); }; continue; }
     if (!f) { api[n] = undefined; continue; }
-    if (w === "esbuild") api[n] = (o, ...r) => f(esbMit(o), ...r);
-    else if (w === "vite") api[n] = (c, ...r) => f({ ...(c || {}), plugins: [rollVor("bank-wache-natif-vite", { enforce: "pre" }), ...(((c && c.plugins) || []))] }, ...r);
-    else if (n === "watch" || (w === "rolldown" && n === "build")) api[n] = (o, ...r) => f(rollMitAlle(o), ...r);
-    else api[n] = (o, ...r) => f(rollMit(o), ...r);
+    if (w === "esbuild") api[n] = (o, ...r) => {
+      if (bouchonModus()) {
+        if (schreibVerboten() && (!o || o.write !== false)) return Promise.reject(schreibRefus(`esbuild.${n}`));
+        const ban = (o && o.banner) || {}; o = { ...o, banner: { ...ban, js: `${BOUCHON_BANNER}\n${ban.js || ""}`, css: `${BOUCHON_BANNER}\n${ban.css || ""}` } };
+      }
+      return f(esbMit(o), ...r);
+    };
+    else if (w === "vite") api[n] = (c, ...r) => {
+      if (schreibVerboten() && !(c && c.build && c.build.write === false)) return Promise.reject(schreibRefus("vite.build"));
+      return f({ ...(c || {}), plugins: [rollVor("bank-wache-natif-vite", { enforce: "pre" }), ...(((c && c.plugins) || []))] }, ...r);
+    };
+    else if (n === "watch") api[n] = (o, ...r) => { if (schreibVerboten()) throw schreibRefus(`${w}.watch`); return f(rollMitAlle(o), ...r); };
+    else if (w === "rolldown" && n === "build") api[n] = (o, ...r) => {
+      if (bouchonModus()) {
+        if (schreibVerboten() && (Array.isArray(o) ? o : [o]).some((x) => !x || x.write !== false)) return Promise.reject(schreibRefus("rolldown.build"));
+        o = Array.isArray(o) ? o.map(mitBanner) : mitBanner(o);
+      }
+      return f(rollMitAlle(o), ...r);
+    };
+    else api[n] = (o, ...r) => Promise.resolve(f(rollMit(o), ...r)).then((b) => bundleHuelle(b, w === "rolldown"));
   }
   const voll = {}; for (const k of Object.keys(basis)) voll[k] = basis[k];
   for (const [k, v] of Object.entries(api)) if (v) voll[k] = v;
@@ -512,5 +632,5 @@ if (typeof process.execve === "function") {
 syncBuiltinESMExports();
 
 process.on("exit", () => {
-  if (process.env.BANK_WACHE_WURZEL === String(process.pid) && wt.isMainThread) process.stderr.write(`[bank-wache] ${refusZahl() ? `${refusZahl()} REFUS (journal : ${JOURNAL})` : "0 refus dans ce fil"} — le compte de tous les processus est au journal\n`);
+  if (process.env.BANK_WACHE_WURZEL === String(process.pid) && wt.isMainThread) process.stderr.write(`[bank-wache] ${refusZahl() ? `${refusZahl()} REFUS (journal : ${JOURNAL})` : "0 refus dans ce fil"}${bouchonZahl ? ` ; ${bouchonZahl} BOUCHONS (paie bouchonnée, journal : ${bouchonJournal()})` : ""} — le compte de tous les processus est au journal\n`);
 });
