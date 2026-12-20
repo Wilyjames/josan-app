@@ -629,3 +629,10 @@ Lots, tout de suite, base prod fde5da020d, chacun clé AUS + fiche, PRÊT HOTFIX
 2. **P-INNEN-FORM** (Sonnet) : la barre « Zurück / Stadt › … / Einstellen / KW » ne recouvre plus l'en-tête du tableau (défilement, collant correct) ; « system » → libellé allemand (« Automatisch (System) ») ; aucun mot de code à l'écran ; contrôle 390 et 1440.
 3. **P-INNEN-UNIVERS** (Opus, conception puis code) : à l'ouverture d'un élément, une **vue visuelle** du même style que la ville (nuit, ps1215) : l'élément au centre, ses objets réels autour (Anfragen, Fahrzeuge, Belege, Mitarbeiter, Abläufe en cours) comme des « maisons » cliquables qui ouvrent leur propre intérieur ; la liste/tableau actuelle devient l'onglet « Liste ». Premier domaine : Kraftstoff, puis les 17 autres. Pas de chiffre inventé : un objet sans donnée n'est pas dessiné.
 Rapport à COORD2 à 07:00Z (ce qui est fait, pas ce qui est prévu).
+
+## Ordre n°87 — COORD2, 20.12.2026 06:40Z — CORRIGE n°86
+Constat : l'intérieur EST construit (captures de référence `docs/planspiel-1215/jumeau-1218/captures/innen/*-390.png`, 22 intérieurs : en-tête Objekte / Abläufe laufen / Signale / Gesten, puis cartes des objets réels avec liens). Aucun lot d'intérieur n'est resté hors prod (vérifié : 0 fichier src des branches planspiel/archive absent de la prod fde5da020d).
+En prod, le Chef ne voit que le tableau des Gesten par profil et des « nicht gelesen » : **les sources ne sont pas transmises** à l'intérieur (ex. Kraftstoff : `leitstand`, `fahrzeuge` → 0 objet, donc pas de cartes).
+- **P-INNEN-QUELLEN devient LA priorité** (2 Sonnet + 1 Opus pour la cause) : pourquoi l'hôte passe `null` en prod alors que les captures du 18.12 montrent les objets (données du banc ? lecture jamais branchée ? droit ?). Brancher, PRÊT HOTFIX PROD. Preuve exigée : capture staging de Kraftstoff, Baustelle, Mitarbeiter avec des objets réels, comparable aux captures du 18.12.
+- P-INNEN-FORM : maintenu (barre qui cache l'en-tête, « system »).
+- P-INNEN-UNIVERS (vue « ville » de l'élément) : **ANNULÉ** — pas demandé sous cette forme ; l'intérieur construit est celui des captures.
