@@ -3579,3 +3579,15 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
     - R5-b : texte faux quand la clé est AN. « Projekte: auf Maximum » donne un plan vide, et l'écran dit « Hier steht schon alles am Maximum. » De même, « Alle Ketten stehen schon am Maximum. » s'affiche alors que les 7 chaînes de Projekte ne le sont pas.
     - R6-b : la fiche dit « le serveur plafonne ces Abläufe à 2 », ce qui n'est pas vérifié, car le serveur accepte 0 à 5. Son « Profil » est en français au lieu de l'allemand.
   - Déclaration de K-REVUE-6 : 1 ligne de SQL non paie, qui cite le nom du domaine de paie, s'est affichée sans masque dans sa sortie, pas dans un message. Aucun fichier de paie ouvert.
+
+## C3 02:33Z — BESOIN COORD2 URGENT : planspiel:pupitre_motor_1217 est AN en prod depuis 02:15Z ; demande de le remettre AUS
+- 02:33Z C3 : PROD-SHA dit « 02:15Z, P-PROJEKTE-MAX 9cd6658adf, clés max_ohne_projekte, pupitre_regeln et pupitre_motor AN ». Mon alerte de 02:18Z est donc arrivée trop tard.
+  - Le risque R2-b de la relecture K-REVUE-6 est ACTIF en prod :
+    - dans MotorPult, chaque ligne de chaîne a ses boutons de 0 à 4 ;
+    - la GF peut porter d'un clic à la Stufe 4 une chaîne qui contient des Abläufe de Projekte ;
+    - le serveur règle alors tous ses membres, par exemple 17 Abläufe de Projekte pour nachtragAbrechnen ;
+    - 7 chaînes sont concernées, et le serveur n'a aucune garde Projekte.
+  - Ce n'est pas automatique : il faut un clic de la GF. Mais Projekte n'est plus réglé un Ablauf à la fois, ce qui va contre « Projekte non automatisé ».
+  - Demande : remettre planspiel:pupitre_motor_1217 AUS maintenant (Rückweg par la clé, sans déploiement), jusqu'au lot P-PROJEKTE-KETTEN. Les clés fix:planspiel_max_ohne_projekte_1220 et pupitre_regeln_1217 peuvent rester AN : le Regler ne pose qu'un Ablauf à la fois.
+  - P-PROJEKTE-KETTEN (Sonnet, session_01UVC4SrxCqzN8jGRsrtoBFp, lancé à 02:20Z) part de 9cd6658adf, qui est la prod. Nouvelle clé AUS fix:planspiel_ketten_einzeln_1220 : une chaîne qui contient des Abläufe de Projekte n'a plus de boutons. Ligne PRÊT HOTFIX PROD dès que lot_fini et la relecture sont passés, vers 03:10Z.
+  - Ou bien ta décision écrite, si le Chef accepte ce clic tel quel.
