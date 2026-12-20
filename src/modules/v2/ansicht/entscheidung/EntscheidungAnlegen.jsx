@@ -23,6 +23,7 @@ import { dossierSpeichern, dossierLesen, entscheiden, vorpruefen, vorpruefungAn,
 import { anlegenAn, ANLEGEN_RECHT } from "./schalter.js";
 import { dossierBauen, gestenWahl, versionenAus, grundText, WIRKUNG_TEXT, MAX_OPTIONEN } from "./modell.js";
 import { dossierVerlauf } from "./dossierVerlauf.js";   // I120b n° 03 (14-13, 14-18) : versions et conflit, lecture seule, clé concept:v2_audit_14_15_1219
+import { abweichungMehr } from "./abweichung1220.jsx";   // LOT concept:v2_vorpruefung_abweichung_1220 : AUS = l'élément d'avant, tel quel
 
 // La feuille de l'écran, posée en <style> avec lui seulement (clé AUS : rien de plus dans le DOM). rem seulement.
 const CSS = ".v2a-form{display:flex;flex-direction:column;gap:.5rem;min-width:0}.v2a-form label{display:flex;flex-direction:column;gap:.25rem;min-width:0}"
@@ -154,7 +155,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
         {!liste ? <ZpLeer titel={tt("Wird geladen …")} neutral /> : liste.fehler ? <ZpFehler titel={tt("Dossiers nicht gelesen")} onErneut={lesen} /> : !liste.length ? <ZpLeer titel={tt("Kein offenes Dossier")} neutral /> : (
           <ZpListe>
             {liste.map((d) => (
-              <ZpZeile key={d.id} titel={d.objekt} data-dossier={d.id} mehr={verlaufBlock(d, befund[d.id], karte)}
+              <ZpZeile key={d.id} titel={d.objekt} data-dossier={d.id} mehr={abweichungMehr(d, befund[d.id], karte, verlaufBlock(d, befund[d.id], karte), { erlaubt: wahl.map((g) => g.id), laeuft, uebernehmen: (f) => { setForm(f); setMeldung({ fehler: false, text: "Optionen übernommen. Bitte prüfen und speichern." }); } })}
                 meta={[pruefung[d.id] ? tt(pruefung[d.id]) : "", ...(d.optionen || []).map((o) => `${o.name} (${gesteText(o.geste)})`)].filter(Boolean).join(" · ")}
                 rechts={(
                   <>
