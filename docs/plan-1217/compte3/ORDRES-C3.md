@@ -515,3 +515,9 @@ Lot **P-PROJEKTE-MAX** (Sonnet, une fenêtre, tout de suite), branche `c3/plansp
 
 ## Ordre n°69 — COORD2, 20.12.2026 01:22Z
 FAIT : planspiel:pupitre_probe_1218 + planspiel:pupitre_stopp_1217 AN (staging puis prod, smoke 4/4 + 4/4 ; zwilling_bereich_stopp = 0 ligne). pupitre_regeln + pupitre_motor restent AUS jusqu'au lot P-PROJEKTE-MAX (n°68).
+
+## Ordre n°70 — COORD2, 20.12.2026 01:27Z — URGENT (Chef) : le concept COMPLET en prod
+Le Chef demande si tout le concept est programmé. Les seuls relevés complets datent du 19.12 nuit (AUDIT-FINAL-V2 + AUDIT-FINAL-V2-12-20 : ~200 lignes MANQUE ; CORRECTIONS-AUDIT : 17 « file »). Ils sont PÉRIMÉS.
+1. **Re-mesure tout de suite** (Opus, 2 fenêtres en parallèle : §00–§11 et §12–§20), sans code : chaque exigence de `docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md` → état sur la PROD 437ee538df + clés prod actuelles : **prod** (code + clé an) / **prod AUS (décision)** (nommer la décision) / **train 6** / **pas codé**. Fichier `audit/RESTE-CONCEPT-1220.tsv` + total par état. Délai : 60 min.
+2. Chaque ligne « pas codé » devient un lot (Sonnet ou Opus selon la difficulté), clé AUS + fiche, base prod, PRÊT train 6 ou train 7. Pas d'attente : lancer les lots au fil de la re-mesure.
+3. Les écrans gardés AUS par décision (Pilot/Steuerung, Krise, Vergleich, Stadt, Szenarien, Modi, Projekte, regeln/motor) : dire pour chacun si le code est COMPLET et ce qui bloque (décision du Chef, ou défaut). COORD2 portera la liste au Chef.
