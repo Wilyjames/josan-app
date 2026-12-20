@@ -5,7 +5,7 @@
 //  ② AN : un nombre fini passe par euro() ; l'illisible garde son texte d'hier (jamais un montant inventé).
 //  ③ carte illisible : AUS.
 //  ④ euro1219.euroText, désormais posé sur euro(), rend les mêmes octets que son ancienne fabrique (balayage).
-//  ⑤ un site réel (ziel/kosten.euroText) : AUS comme avant, AN au format commun.
+//  ⑤ un site pur (ziel/kosten.euroText, via ziel/geldText.js) : les octets d'hier, AUS comme AN.
 //  Aucune paie ici : montants fictifs, aucun nom.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
@@ -68,13 +68,13 @@ describe("fix:n91_euro_texte_1220", () => {
     expect(n).toBeGreaterThan(90000);
   });
 
-  it("⑤ ziel/kosten.euroText : AUS comme avant, AN au format commun", () => {
+  it("⑤ ziel/kosten.euroText : les octets d'hier, AUS comme AN (ziel/geldText.js, option A)", () => {
     aus();
     expect(zielEuroText(12)).toBe("12 €");
     expect(zielEuroText(12.5)).toBe("12,50 €");
     expect(zielEuroText(null)).toBe("nicht gemessen");
-    an();
-    expect(zielEuroText(1234.5)).toBe(euro(1234.5));
+    an();   // option A : ziel ne lit aucune clé (sa pureté) ; ziel/geldText.js garde les octets d'hier, AN comme AUS
+    expect(zielEuroText(12.5)).toBe("12,50 €");
     expect(zielEuroText(null)).toBe("nicht gemessen");
   });
 });

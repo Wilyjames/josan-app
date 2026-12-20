@@ -5,9 +5,9 @@
 //  · Un total partiel est marqué partiel (`vollstaendig:false`) ; le coût marginal n'est calculé que si les deux
 //    totaux sont complets.
 //  · Chaque ressource n'est payée qu'une fois par variante, même si elle sert plusieurs slots.
-//  PUR : un seul import, le formateur commun (n°91, fix:n91_euro_texte_1220).
+//  PUR : un seul import, ziel/geldText.js (n°91, option A).
 // ============================================================
-import { euroSatz } from "../../../lib/format.js";
+import { geldText } from "./geldText.js";
 
 export const NICHT_GEMESSEN = "nicht gemessen";
 
@@ -17,7 +17,7 @@ const r2 = (n) => Math.round(n * 100) / 100;
 export function euroText(n) {
   if (n == null || !Number.isFinite(n)) return NICHT_GEMESSEN;
   const s = Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ",");
-  return euroSatz(n, s);
+  return geldText(s);
 }
 
 /** Le coût d'un ensemble de ressources utilisées. */
