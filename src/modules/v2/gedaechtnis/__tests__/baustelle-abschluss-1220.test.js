@@ -144,6 +144,9 @@ describe("Baustellenende · clé AN", () => {
     expect(z[0].funktion).toContain("nicht abgeschlossen: Abschlussliste der Baustelle offen:");
     expect(z[0].kanal).toBe("still");
     expect(JSON.stringify(z.map((x) => [x.signalName, x.funktion]))).not.toMatch(NAMEN);
+    const sichtbar = JSON.stringify([...z.map((x) => [x.signalName, x.funktion]), r.baustelleAbschluss[d.id].text, r.abschluss.find((a) => a.dossierId === d.id).text]);   // tout le texte affiché
+    expect(sichtbar).not.toContain(ref("Ost"));   // l'identifiant baustelle:kurzHash(...) n'est jamais rendu
+    expect(sichtbar).not.toMatch(/[0-9a-f]{16}/);   // aucune empreinte, aucun id technique
     expect(meineV2Signale({ ...r, signale: [{ ...sig, zustand: "ergebnis_geprueft" }] }, "mitarbeiter", {})).toEqual([]);
   });
 });
