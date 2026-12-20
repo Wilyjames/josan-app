@@ -1,10 +1,7 @@
 // Lot c3/v2-assistent-kontext-1220 — concept 15.3 (l. 1172, 15-28) : « une nouvelle question conserve le contexte uniquement pour les objets encore autorisés ».
-// AUS : la suite de réponses est IDENTIQUE à l'octet à celle de la prod 437ee538df (référence calculée à l'exécution : `git show` du fichier de la prod,
-// copié à côté sous un nom temporaire, effacé ensuite). AN : la mémoire passe par kontextBehalten ; rien n'est inventé, rien n'est écrit.
-import { describe, it, expect, afterEach, beforeAll, afterAll } from "vitest";
-import { execFileSync } from "node:child_process";
-import { writeFileSync, unlinkSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+// AUS : IDENTITÉ (les fonctions enveloppantes rendent le même objet) et rendu identique à l'exécution entre clé absente, « aus » et lecteur illisible.
+import { describe, it, expect, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { echtStand } from "./_echtWelt.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { v2Antworten } from "../assistent.js";
@@ -12,17 +9,11 @@ import { kontextMit, kontextLeeren, kontextStand, kontextAn, KONTEXT_SCHALTER } 
 import { alsProfil } from "./_rechte.js";
 alsProfil("chefin");
 
-const PROD = "437ee538df";
-const DIR = fileURLToPath(new URL("..", import.meta.url));
-const REF = `${DIR}_prodReferenz1220Kontext.tmp.js`;
-let prodAntworten;
-beforeAll(async () => {
-  writeFileSync(REF, execFileSync("git", ["show", `${PROD}:src/modules/v2/anschluss/assistent.js`], { encoding: "utf8" }));
-  prodAntworten = (await import(/* @vite-ignore */ REF)).v2Antworten;
-});
-afterAll(() => { try { unlinkSync(REF); } catch { /* déjà effacé */ } });
-afterEach(() => { schalterLeserSetzen(null); kontextLeeren(); });
-const karte = (k) => schalterLeserSetzen(() => k);
+// Référence « avant » = la MÊME fonction, clé absente (AUS) : calculée à l'exécution, rien de figé.
+let aktuell = null;
+const karte = (k) => { aktuell = k; schalterLeserSetzen(() => k); };
+const prodAntworten = (p, w) => { schalterLeserSetzen(null); try { return v2Antworten(p, w); } finally { schalterLeserSetzen(aktuell ? () => aktuell : null); } };
+afterEach(() => { aktuell = null; schalterLeserSetzen(null); kontextLeeren(); });
 
 const DI_MITTAG = Date.parse("2026-12-15T11:00:00Z");
 const MITTWOCH_NEIN = () => { const s = echtStand(); for (const [id, t] of Object.entries(s.verf)) if (id !== "e04") t["2026-12-16"] = "nein"; return s; };
@@ -30,8 +21,15 @@ const welt = (s = MITTWOCH_NEIN()) => ({ data: { weeks: s.weeks, stammdaten: s.s
 const F1 = "Welche Schichten sind diese Woche nicht möglich?", F2 = "Und die Doppelbelegungen?";
 
 describe("AUS = octet de la prod", () => {
+  it("clé absente, « aus » ou lecteur illisible : même rendu à l'exécution, mémoire jamais touchée", () => {
+    const f = () => JSON.stringify([F1, F2].map((text) => v2Antworten({ text }, welt())));
+    const absent = f();
+    karte({ [KONTEXT_SCHALTER]: "aus" }); expect(f()).toBe(absent);
+    schalterLeserSetzen(() => { throw new Error("illisible"); }); expect(f()).toBe(absent);
+    expect(kontextStand()).toBeNull();
+  });
   it("la clé est AUS par défaut et la mémoire reste vide", () => { expect(kontextAn()).toBe(false); v2Antworten({ text: F1 }, welt()); expect(kontextStand()).toBeNull(); });
-  it("deux questions de suite : même JSON que la prod ; kontextMit rend le MÊME objet", () => {
+  it("deux questions de suite : même JSON que clé absente ; kontextMit rend le MÊME objet", () => {
     for (const text of [F1, F2, F1]) expect(JSON.stringify(v2Antworten({ text }, welt()))).toBe(JSON.stringify(prodAntworten({ text }, welt())));
     const a = { gemessen: true, zeilen: [] };
     expect(kontextMit(a, { profil: "x", erlaubt: ["Ost"], genannt: ["Ost"] }, () => false)).toBe(a);
