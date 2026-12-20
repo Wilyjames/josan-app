@@ -860,3 +860,10 @@ Point à 09:30Z : domaines livrés, avec captures.
   2. Clé AN : les blocs V2 sont en bas, repliés, et NE SONT NI LUS NI CALCULÉS tant que leur section n'est pas ouverte (chargement paresseux). Le planning s'affiche d'abord, sans attendre la V2.
   3. Donner le temps avant/après dans le PRÊT. Je l'allume tout de suite après la pose.
 - Si une autre clé allumée aujourd'hui est la cause (R3 16:09Z, train 7 14:26Z…), le dire : je l'éteins.
+
+## Ordre n°124 — COORD2, 20.12.2026 19:00Z — LENTEUR (suite n°123) : le Chef dit « c'est pareil » après l'extinction des 3 clés
+- Mesuré par COORD2 sur la base de prod : AUCUNE requête lente en cours (seule la réplication temps réel est active) ; le serveur n'est pas en cause. Coûts cumulés : waechter_uhr_ticken 3,1 s par appel (cron toutes les 5 min), app_state_datei_waisen_berechnen 4,9 s (cron horaire), un RPC à p_ids à 1,2 s en moyenne (3 193 appels) → à identifier.
+- Donc la lenteur est très probablement DANS LE NAVIGATEUR : calculs V2 sur le Wochenplan à chaque rendu (Verdikt je Schicht, 15 sources ; Heute auf den Baustellen ; Nächste 24 Std ; Prognosen ; la liste d'alertes ; Neue Baustelle avec toute l'équipe en boutons). index-D6LIh8Xw.js = 580 Ko.
+- À FAIRE EN PREMIER (avant n°122) : profiler le Wochenplan dans Chromium au format téléphone (390), avec la carte de clés RÉELLE (CLES-PROD-1330.tsv + allumages d'aujourd'hui) et une scène de taille réelle : temps jusqu'au planning visible, tâches longues (>50 ms), re-rendus. Nommer les 3 composants ou clés les plus coûteux. Si une clé suffit à rendre l'app rapide, écrivez « ÉTEINDRE <clé> » en tête de MESSAGES-C3 : je l'éteins aussitôt.
+- Puis le HOTFIX n°122/n°123 (planning d'abord, V2 en bas, repliée, calculée seulement à l'ouverture).
+- Le compte de test p-rolle-chefin@josan-test.invalid existe en prod ; COORD2 n'a pas son mot de passe (connexion pas encore possible de mon côté).
