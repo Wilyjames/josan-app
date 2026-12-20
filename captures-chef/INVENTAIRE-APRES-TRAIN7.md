@@ -1,4 +1,4 @@
-# Ce qui manque après le train 7 — inventaire du 20.12.2026, 13:20Z
+# Ce qui manque après le train 7 — inventaire du 20.12.2026, vers 13:00Z
 
 Méthode : les 1 444 clés qui ont une fiche dans le train 7 (tête 33701ecede), comparées une à une aux clés allumées dans la production réelle (af681c95c5). 1 295 sont déjà allumées. Il en reste **149** : 134 sont triées dans les groupes A, B et C ; les 15 autres sont des fiches dont je n'ai pas pu lire la clé automatiquement (noms de données, valeurs de mode) : le compte 3 les vérifie avec le groupe C. Les intérieurs (D), les rouges (E) et vos décisions (F) sont listés à part.
 
