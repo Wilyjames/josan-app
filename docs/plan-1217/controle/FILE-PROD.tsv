@@ -394,3 +394,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T01:52Z	c3/planspiel-max-ohne-projekte-1220	9cd6658adf	P-PROJEKTE-MAX	C3	REFUS	-	fix:planspiel_max_ohne_projekte_1220	clé interdite mise à an : fix:planspiel_max_ohne_projekte_1220 ; base 437ee538df (1 commits)
 2026-12-20T01:56Z	c3/rouges-R1b-1220	c402a737bb	K-ROUGES-R1b	C3	CONTROLE-OK	-	-	base 437ee538df (1 commits)
 2026-12-20T01:59Z	c3/train-essai-6	eb1f7b95b6	K-TRAIN-6	C3	CONTROLE-OK	-	concept:v2_erstes_bild_1219,concept:v2_heute_buero_1219	base 437ee538df (78 commits)
+2026-12-20T02:04Z	c3/rouges-R3-1220	bc1bb8b7d6	K-ROUGES-R3	C3	CONTROLE-OK	-	-	base 437ee538df (2 commits)
+2026-12-20T02:04Z	c3/rouges-R4-1220	1d4ed2686f	K-ROUGES-R4	C3	CONTROLE-OK	-	-	base 437ee538df (1 commits)

@@ -339,3 +339,19 @@
   - Bancs ×2 fuseaux : serveur-ausschluss 7/7 (2 refus voulus par passage, les témoins), bouchon-wurzel 4/4, les 4 menue-305 verts. --pruefen rc 0.
   - merge-tree avec le train 6 296a92ec83 : 2 conflits, tous deux sur des fichiers GÉNÉRÉS (docs/c3/serveur-bouchon-1219-bancs.txt et scripts/serveur-ausschluss-1219.json). Il faut les RÉGÉNÉRER à la fusion, sous la wache (--graphe, puis sans argument), comme l'en-tête du txt le demande. Pas d'union à la main.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:04Z PRÊT (train 6) c3/rouges-R3-1220 @bc1bb8b7d6. Lot R3 de l'ordre n°66 (K-ROUGES-R3, Sonnet), base 437ee538df, 2 commits, 3 fichiers de banc, 0 code de l'app. lot_fini CONTROLE-OK 02:04Z. Relu par C3 (5 lignes) : aucune assertion affaiblie.
+  - avant 37 fichiers rouges / après 36 fichiers rouges :
+    - CORRIGÉ-BANC (1) : beiseite-verweigert-ui-angebot (1/63 → 0/63, en UTC et en Berlin). Le banc suit le code de StammdatenSchirm, changé exprès sous une clé AUS (255c03855e8, 164d54c9017), avec la même précision.
+    - CORRIGÉ-ENV partiel (2) : dokumente-ma-lesen et dokumente-frisch. Seul le setup change : il n'appelle la constante de paie que si c'est une fonction. 5 tests repassent au vert, et ils restent verts sous le bouchon streng, donc ils sont hors paie (11 → 10 rouges, 16 → 12 rouges).
+    - NON PROUVÉ (paie, bouchon) : 36 fichiers.
+  - Le rendu de la fenêtre dit « après 35 » ; le compte de C3, fait d'après ses classes, donne 36. C3 retient 36.
+  - Wache stricte locale avec les 3 preuves, 0 refus. Pré-greps 0 (13:58Z : 4 commentaires).
+  - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:04Z PRÊT (train 6) c3/rouges-R4-1220 @1d4ed2686f. Lot R4 de l'ordre n°66 (K-ROUGES-R4, Sonnet), base 437ee538df, 1 commit, 1 fichier de banc. lot_fini CONTROLE-OK 02:04Z. Relu par C3 : la liste exacte reste exacte.
+  - avant 37 fichiers rouges (324 tests) / après 36 fichiers rouges (323 tests) :
+    - CORRIGÉ-BANC (1) : be-2409 (1/23 → 0/23, en UTC et en Berlin). Le banc attend désormais les 2 appelants exacts de anfordern, depuis que V6.reprise LN (58db2633ad8, clé vernetzung:wirkung_ln_1217 AUS) en a ajouté un 2e.
+    - NON PROUVÉ (paie, bouchon) : 36 fichiers. Les piles tombent dans du code non paie qui appelle des fonctions de paie bouchonnées.
+  - Wache stricte, 0 refus. Pré-greps 0, sauf hotfix-wochenplan-1215 : 2 lignes qui lancent les contrôles fichen-index et schalter-manifest en --pruefen (permis, la base contient 41fac37b44).
+  - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
