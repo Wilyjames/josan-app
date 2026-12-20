@@ -206,3 +206,39 @@ en UTC ET en Berlin ; restauré (cmp identique, git diff vide).
 
 QUESTION OUVERTE (non mesurée, rien lancé sur la prod) : d'après COORD3, la prod 2fc9b21219 a aussi 52 lignes dans Teile.jsx (hotfix
 ohne-marke-prod b2fa9f7509), et son warum-1218 est une autre version. Il reste à savoir si le warum-1218 de la prod est rouge là-bas.
+
+## Ajout COORD3 (00:01Z) : `src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx` (2/22 rouges sur le train 5)
+
+1. « écrans de v2/ansicht : aucune ligne ajoutée » : Teile.jsx 52 au lieu de 51. Même cause que warum-1218 (ligne d'import ohne-marke).
+   - Correction : une LISTE FERMÉE `LOT_ZEILEN` (les 3 blocs ohne-marke de Teile.jsx), retirée avant le compte. Chaque bloc doit être
+     trouvé exactement 1 fois, sinon NON PROUVÉ.
+   - Aucune assertion affaiblie, mais deux comptes :
+     - l'arbre doit avoir base + lignes ajoutées par la liste (= 1) ;
+     - Teile.jsx moins la liste doit avoir le compte de la base (pareil pour les 6 autres écrans, sans liste).
+   - Aucun sha ajouté. Le banc garde ses sha d'origine `BASIS = "6ac04942a6"` et `7c9d345f77` (déclarés, décision COORD3 : on les garde).
+2. « anschluss : … aucune paie ni supabase » : le commentaire de `appStand.js` l.75 citait le nom du fichier de paie de la semaine.
+   Le commentaire dit maintenant « (le fichier de la semaine, interdit ici) » : 0 code, même nombre de lignes, `git diff` = 1 ligne.
+   Le banc ne change pas pour ce test (la garde lit aussi les commentaires).
+   Ce même commentaire est cité, mot pour mot, comme bloc du lot selbst-lesen à 2 autres endroits, mis à jour de la même façon :
+   - le banc `selbst-lesen-ecran-1219` (ma liste fermée) ;
+   - `src/__tests__/c2-aus-octet-global-1219/_lotsBloecke.json` (liste tenue à la main, déjà modifiée à la main en 92a827cbf3 et
+     4bdfe4570c). Contrôle sous la wache : les 2 blocs de appStand.js de ce fichier sont chacun trouvés 1 fois.
+   Effet secondaire : le nom du fichier de paie n'apparaît plus dans ces 3 fichiers.
+   NON LANCÉ (déclaré) : `aus-octet-global-1219`, au pré-grep NATIF 3 lignes (`_basisBuendel.mjs`, assemblage). Sans garde native,
+   il ne se lance pas.
+
+Contre-épreuves :
+- Dans le banc : une ligne inconnue dans une COPIE de Teile.jsx → ROUGE ; un bloc doublé ou absent → NON PROUVÉ ; le nom du fichier de la
+  semaine remis dans une COPIE EN MÉMOIRE du commentaire → la garde de paie du banc le prend (ROUGE), le vrai fichier non.
+- Sur le code : une ligne inconnue dans le vrai Teile.jsx → 1 rouge sur 24, « Teile.jsx: expected 53 to be 52 », en UTC ET en Berlin ;
+  restauré (cmp identique, git diff vide).
+ecrans-echt-1218 : 24/24 en UTC, 24/24 en Berlin (22 + 2).
+Voisins (wache stricte, 0 refus, pré-grep 13:58Z + NATIF = 0, 0 createServer), UTC / Berlin : selbst-lesen-ecran 14/14 · 14/14 ;
+selbst-lesen-pur 12/12 · 12/12 ; selbst-technisch 10/10 · 10/10 ; kopie-stand-null 64/64 · 64/64 ; quellen-zeit-1218 14/14 · 14/14 ;
+heute-woche-1218 11/11 · 11/11 ; zusatz-relais-1218 6/6 · 6/6 ; warum-1218 16/16 · 16/16 ; ohne-id-null-prod2 31/31 · 31/31.
+DÉCLARÉ : gesamt-1218 13/14 dans les deux fuseaux. Rouge : « la vraie réponse V1 (wochePruefen …) » → « banc : appel de paie refusé »
+(c'est la garde du banc qui l'arrête, pas la wache : journal 0). C'est déjà ROUGE sans ce lot : même résultat 13/14 (UTC) dans un worktree
+jetable de a5ce311629 (la tête d'avant cette tâche), puis retiré (worktree remove --force + prune). Ce banc touche un chemin de paie :
+NON PROUVÉ (paie), pas de mon fait.
+Diff : 0 nom de fichier de paie dans les noms. Lignes ajoutées : 2 contiennent le motif de la garde de paie (la même regex que le banc
+existant, appliquée à la copie en mémoire). Aucun chemin de paie lu ou écrit.

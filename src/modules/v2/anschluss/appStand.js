@@ -72,7 +72,7 @@ export const appStand = () => {
 // ELLE-MÊME (selbstLesen.js : Stammdaten, Verfügbarkeit, Abwesenheiten, Qualifikationen, par sGet, lecture seule) quand
 // aucun Wochenplan n'a été ouvert. JAMAIS mêlé au plan : `appStand()` reste null tant que le relais du plan n'a rien
 // déposé (les écrans qui calculent des verdicts disent donc toujours « nicht gelesen ») ; seules les bandes des sources
-// le lisent. `weeks` reste null : le Wochenplan ne se lit que par la planification de l'app (woche.js, interdit ici).
+// le lisent. `weeks` reste null : le Wochenplan ne se lit que par la planification de l'app (le fichier de la semaine, interdit ici).
 const SELBST_FELDER = ["sd", "verf", "antraege", "qualis"];
 let SELBST = null;
 let SELBST_MIT = null;
