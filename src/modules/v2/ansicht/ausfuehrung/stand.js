@@ -152,3 +152,38 @@ export function dreiFragen(d, messungen = null, { mitJahr = false, messungNichtG
   ].filter(Boolean).join(" · ");
   return { versprochen, getan, belege };
 }
+
+// ============================================================
+//  LOT concept:v2_ausfuehrung_bleibt_1220 (compte 3, 20.12.2026) — concept 14.4 (l. 1045) : « Le dossier garde les effets qui
+//  demeurent malgré la correction. » Ajout seulement (clé AUS : rien de ce qui suit n'est appelé). Ce que le dossier garde
+//  VRAIMENT après un « Rückgängig » : l'ordre avec ses dates (ausgeführt, rückgängig) et le Verlauf du dossier. Ce que le
+//  geste a changé HORS du dossier (un message déjà reçu, une réservation) : le registre des gestes ne le dit pas → « nicht gelesen ».
+// ============================================================
+const verlaufAnzahl = (d) => (d && Array.isArray(d.verlauf) ? d.verlauf.length : null);
+
+/** Ce qui demeure dans le dossier malgré la correction : liste de phrases (allemand, TT.MM.JJJJ), jamais inventée. */
+export function bleibtImDossier(d) {
+  if (!d || typeof d !== "object") return ["nicht gelesen"];
+  const a = d.auftrag && typeof d.auftrag === "object" ? d.auftrag : null;
+  const t = [];
+  if (a) {
+    const aus = zeitBerlin(a.ausgefuehrt_am, true), rueck = zeitBerlin(a.rueckgaengig_am, true);
+    if (aus) t.push(`Auftrag bleibt eingetragen (ausgeführt ${aus})`);
+    if (rueck) t.push(`rückgängig ${rueck}`);
+  }
+  const n = verlaufAnzahl(d);
+  t.push(n == null ? "Verlauf nicht gelesen" : `Verlauf: ${n} ${n === 1 ? "Eintrag bleibt" : "Einträge bleiben"}`);
+  return t;
+}
+
+/** Variante de rueckgaengigSatz (clé concept:v2_ausfuehrung_bleibt_1220) : `bleibt` dit ce que le dossier garde ; l'effet hors dossier reste « nicht gelesen ». */
+export function rueckgaengigSatzBleibt(d, geste = null) {
+  const r = rueckgaengigSatz(d, geste);
+  if (!r.moeglich) return r;
+  return { ...r, bleibt: `${bleibtImDossier(d).join(", ")} · Wirkung außerhalb des Dossiers: nicht gelesen` };
+}
+
+/** Après la correction : une ligne de plus sur un dossier dont l'ordre est rückgängig gemacht ; sinon "". */
+export function bleibtNachKorrektur(d) {
+  return ausfuehrungsZustand(d).auftragStatus === "rueckgaengig" ? `${bleibtImDossier(d).join(", ")} · Wirkung außerhalb des Dossiers: nicht gelesen` : "";
+}

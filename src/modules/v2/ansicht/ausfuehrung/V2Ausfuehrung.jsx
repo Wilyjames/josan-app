@@ -18,8 +18,9 @@ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldun
 import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
 import { appSupabase, appTorTeil, appHatRecht } from "../../kern/appTor.js"; const torGesten = () => appTorTeil("vernetzungGesten");   // A61 (DOSSIER) : la base, le droit et les gestes de l'exécuteur unique par la porte (déposés par supabase.js, rechte.js, lib/vernetzung/ausfuehren.js) ; porte vide → l'échec
 import { dossierLesen, messungAn, messungenLesen, messungErfassen, dossierGardeAn } from "../../dossier/speicher.js"; import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js"; const gardeBuero = (karte) => (dossierGardeAn(karte) ? zwillingBuero : undefined);   // A44-E (19.12) : clé fix:v2_dossier_garde_1219 — AN : sans profil du bureau, aucun appel ; AUS : undefined, l'appel d'avant
-import { v2AusfuehrungAn, audit19An } from "./schalter.js";
-import { anzeigeOptionen } from "./anzeige1219.js"; /* RACCORD I158c (19.12) : clé fix:ausfuehrung_anzeige_1219, AUS = undefined */ import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js"; import { useLeser } from "../../anschluss/leserHook.js"; import { ohneGeldTief } from "../../anschluss/sicht.js";   /* HOTFIX7b (RECETTE « aucun € ») : montants filtrés hors droit Geld */
+import { v2AusfuehrungAn, audit19An, gesteNachweisAn, ausfuehrungBleibtAn } from "./schalter.js"; import { nachweisZeilen } from "./nachweisAnzeige.js"; /* LOT concept:v2_geste_nachweis_1220 : AUS = aucune ligne */
+import { dossierFolgeAn, folgeZeile } from "./folge1220.js"; /* LOT concept:v2_dossier_folge_1220 : AUS = aucune ligne */
+import { anzeigeOptionen } from "./anzeige1219.js"; /* RACCORD I158c (19.12) : clé fix:ausfuehrung_anzeige_1219, AUS = undefined */ import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen, rueckgaengigSatzBleibt, bleibtNachKorrektur } from "./stand.js"; import { useLeser } from "../../anschluss/leserHook.js"; import { ohneGeldTief } from "../../anschluss/sicht.js";   /* HOTFIX7b (RECETTE « aucun € ») : montants filtrés hors droit Geld */
 import { INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js"; import { NUR_BUERO } from "../../../../lib/zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2
 import { V2Zweiter } from "../zweiter/V2Zweiter.jsx"; import { zweiterSichtbar } from "../zweiter/zweiterStand.js";   /* A60 : le droit (appHatRecht), injecté dans zweiterStand (pur) */   // A32 (audit DOSSIER K1) : clé v2audit:k1_zweiter_1218, AUS : null
 
@@ -109,7 +110,8 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
             const z = dossierZeile(d, anzeigeOptionen(karte));
             const g = d.auftrag ? dienste.gesteVon(d.auftrag.geste) : null;
             const akt = erlaubteAktionen(d, g);
-            const rs = rueckgaengigSatz(d, g);
+            const bleibt = ausfuehrungBleibtAn(karte);   // LOT concept:v2_ausfuehrung_bleibt_1220 : AUS = rueckgaengigSatz d'avant, aucune ligne de plus
+            const rs = bleibt ? rueckgaengigSatzBleibt(d, g) : rueckgaengigSatz(d, g);
             const messbar = d.phase === "entschieden" && ["erfolgreich", "ohne_wirkung"].includes(z.zustand);
             const meta = [
               z.option ? `${tt("Gewählt")}: ${z.option}` : "",
@@ -118,6 +120,9 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
               z.einspruchBis && z.auftragStatus === "einspruch_frist" ? `${tt("Einspruch bis")} ${z.einspruchBis}` : "",
               z.ausgefuehrtAm ? `${tt("Ausgeführt am")} ${z.ausgefuehrtAm}` : "",
               z.nichtGelesen.length ? `${tt("nicht gelesen")}: ${z.nichtGelesen.join(", ")}` : "",
+              bleibt ? bleibtNachKorrektur(d) : "",   // 14.4 : ce que le dossier garde après la correction
+              dossierFolgeAn(karte) ? folgeZeile(d, { messungen: mess ? (je || {})[d.id] || [] : null, messungNichtGelesen: Boolean(mess) && je === null }) : "",   // 14.1 « Suite » (clé concept:v2_dossier_folge_1220, AUS : rien)
+              ...(gesteNachweisAn(karte) ? nachweisZeilen(d) : []),   // 14.7 : droits et preuve propres au geste (clé concept:v2_geste_nachweis_1220, AUS : rien)
               akt.includes("neu_entscheiden") ? tt("Neu entscheiden: das Dossier neu rechnen (ein neuer Auftrag, kein zweiter Versuch desselben)") : "",
               frage === d.id ? `${tt(rs.stelltHer)} · ${tt("Bleibt")}: ${tt(rs.bleibt)}` : "",
               ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d, mess ? (je || {})[d.id] || [] : null, anzeigeOptionen(karte, Boolean(mess) && je === null))) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
