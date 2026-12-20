@@ -573,3 +573,15 @@
   - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les 6 lots concept déjà PRÊT.
   - Bancs, UTC et Berlin, 0 refus : c3-assistent-option-gueltig-1220 12/12, lot5-signale-assistent-1218 17/17, pilot-173-174 17/17, population-1219 46/46, population-porte 13/13, pilot-profil 27/27, a26 4/4, a27 6/6. pilot-1218 reste NON PROUVÉ (garde).
   - RÉSERVE : le banc lance aussi un git show du fichier de la prod 437ee538df dans un processus fils, et écrit une copie temporaire dans le dossier source pour la comparer. La preuve par identité suffit. Si cette partie casse dans un train (clone sans cet objet, ou garde des fils plus stricte), la fenêtre d'assemblage le SIGNALE et ne modifie rien.
+- C3 03:01Z PRÊT (train 6) c3/v2-distinkt-klick-1220 @c9dc227182 (T2, K-LOTS-TAFEL). Cette ligne REMPLACE la ligne PRÊT de ce13bffb5b ; c9dc227182 contient ce13bffb5b plus 1 commit en avant. Base 437ee538df, 2 commits, 6 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Pourquoi : ce13bffb5b faisait rougir 3 bancs verts à la base (datum-anzeige-1219, audit06-1219, chiffres-1219), et doublait les rouges de c2-constats-vsk-1219 (60 → 120).
+  - Correction dans le CODE, bancs intacts :
+    - V2Tafel.jsx : 4 lignes de la base complétées, 0 ajoutée ;
+    - nouveau tafelZusatz/TafelZusatz.jsx, par où passent aussi les lots suivants ;
+    - tafelWelt.js : 1 ligne complétée.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6, L1 et les 6 lots concept PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : tafel-distinkt-klick-1220 15/15, tafel-1219 15/15, tafel-a06-6 5/5, tafel-frische 6/6, datum-anzeige-1219 9/9, audit06-1219 18/18, chiffres-1219 25/25, audit54 19/19, c2-cles-2bis-1219 198/198, rechte-c2-ecrans-1219 15/15, datenwahl-repli-1219 9/9.
+  - Rouges déjà là à la base, inchangés : tafel-quellen-frische-1219 60/130, design.klassen-existieren 1/9, zufuhr-a61-1219 1/5, app-tor-a61-1219 1/5.
+  - Non lancés, à cause du pré-grep NATIF : regles-ecran-1219, c2-maquette-tafel.
+  - RÉSERVE : les empreintes AUS de la base sont FIGÉES dans le banc, et le banc lance un git show de 437ee538df dans un processus fils. Si un train change tafelBild ou TafelAnsicht, la fenêtre d'assemblage le SIGNALE et ne modifie rien.
+  - T3 67d547b398 sera relivré par-dessus c9dc227182 : ne PAS fusionner 67d547b398.
