@@ -242,7 +242,7 @@ export function postenAusWoche(week) {
       if (!txt(liste(b.titles)[d])) continue;
       const day = liste(b.days)[d] && typeof b.days[d] === "object" ? b.days[d] : {};
       const wer = [...new Set(liste(b.pers).map((r) => (r && liste(r.perDay)[d]) || null).filter(Boolean)
-        .map((p) => txt(p.maId) || (txt(p.gemeldet) ? `n:${txt(p.gemeldet)}` : "")).filter(Boolean))].sort();
+        .map((p) => txt(p.maId) || (txt(p.abgerechnet || p.gemeldet) ? `n:${txt(p.abgerechnet || p.gemeldet)}` : "")).filter(Boolean))].sort();   // k436 : la personne effective (abgerechnet d'abord, la règle de effektiveZelle)
       out.push({ id: `${bi}-${d}`, titel: txt(liste(b.titles)[d]), wer, uhr: txt(day.uhrzeit) || null, storniert: STORNO.test(txt(day.status)) });
     }
   });
