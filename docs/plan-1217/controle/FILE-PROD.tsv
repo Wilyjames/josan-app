@@ -526,3 +526,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T10:17Z	c3/v2-dossier-ohne-id-1220	5336f60109	K-ROUGES-T6	C3	CONTROLE-OK	-	fix:v2_dossier_ohne_id_1220	base ca35a877e5 (4 commits)
 2026-12-20T10:27Z	c3/p-innen-nur-bild-1220	a487be2e1d	P-INNEN-NUR-BILD	C3	CONTROLE-OK	-	fix:planspiel_innen_nur_bild_1220	base ca35a877e5 (2 commits)
 2026-12-20T10:31Z	c3/p-innen-nur-bild-1220	a487be2e1d	COORD2	C3	CONTROLE-OK	-	fix:planspiel_innen_nur_bild_1220	base ca35a877e5 (2 commits)
+2026-12-20T10:33Z	c3/rouges-r7d-2-1220	a295517174	K-ROUGES-R7D	C3	CONTROLE-OK	-	-	base ca35a877e5 (27 commits)
+2026-12-20T10:34Z	c3/p-innen-objektquellen-1220	7c4f9d50d8	P-INNEN-OBJEKTQUELLEN	C3	CONTROLE-OK	-	fix:planspiel_innen_objektquellen_1220	base ca35a877e5 (1 commits)
