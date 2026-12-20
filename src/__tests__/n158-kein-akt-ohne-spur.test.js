@@ -394,7 +394,11 @@ describe("n°158 · KETTE — la trace voyage jusqu'au lecteur du Verlauf", () =
   it("⑩ aucune dette PÉRIMÉE — un nom déclaré qui trace de nouveau sort de la liste", () => {
     const { stumm } = balayeAlleRepositories();
     const perimee = [];
-    for (const [mod, fns] of Object.entries(BEKANNT))
+    // R1a 20.12 (ordre n°66) : le module de paie n'est JAMAIS balayé (exclu par le NOM, /lohn/i) ; sa dispense figée ne peut donc pas être
+    // revue ici. Elle est COMPTÉE (exactement 1 module) et non jugée : paie exclue par le nom, 1 module. Tout autre module garde sa précision.
+    const paieModule = Object.keys(BEKANNT).filter((m) => /lohn/i.test(m));
+    expect(paieModule, "paie exclue par le nom : la liste figée en porte exactement 1").toHaveLength(1);
+    for (const [mod, fns] of Object.entries(BEKANNT).filter(([m]) => !paieModule.includes(m)))
       for (const f of fns) if (!(stumm[mod] || []).includes(f)) perimee.push(`${mod}.${f}`);
     expect(perimee, `dispense inutile — ces méthodes tracent, leur nom doit sortir de BEKANNT : ${perimee.join(", ")}`).toEqual([]);
   });
