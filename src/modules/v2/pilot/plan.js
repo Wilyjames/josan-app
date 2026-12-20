@@ -76,6 +76,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_lage_umfang_1218", phase: "pilot", sieht: LEITUNG, was: "Lage: Umfang je Profil" },
   { key: "concept:v2_ablaeufe_dossier_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Abläufe je Dossier: Abläufe, Schritte und Entscheidungen getrennt gezählt" },   // C3 (20.12)
   { key: "concept:v2_prognose_ist_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Prognose gegen Ist: getrennt gegen den später gelesenen Plan und die dokumentierte Ausführung" },   // C3 (20.12)
+  { key: "concept:v2_lektion_schwelle_1220", phase: "vorbereitung", sieht: MOTOR, was: "Lektion: Schwellenanpassung nach den Stufen, alter Wert bleibt (Motor)" },   // C3 (20.12)
   { key: "concept:v2_audit_19_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Drei Fragen eines abgeschlossenen Dossiers" },
   { key: "concept:v2_ausfuehrung_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung der Entscheidungen" },
   { key: "concept:v2_dossier_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungsdossier mit einem Ausführer" },
