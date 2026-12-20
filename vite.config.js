@@ -51,6 +51,8 @@ const MAX_ASSETS = maxAssetsAus(fs.readFileSync(new URL('./public/sw.js', import
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [paieBouchonVite(), bancOhneProd(), react(), cssKommentarePlugin()].concat(registerProjektionPlugin(), PLAN.plugin, assetGrenze(MAX_ASSETS), faulKarte()),   // 12.11 · GARDE NAVIGATEUR : aucun serveur vite de banc ne parle à un Supabase réel ; 05.11 : registerProjektionPlugin (build seulement) sert les registres Diagnose sans les champs que l'app ne lit pas
+  // HOTFIX chunk-geteilt-leger (20.12.2026) : react-router 7 n'exporte que dist/development (avertissements, contrôles de dev) ; au seul `vite build`, la copie dist/production du MÊME paquet (même API). Jamais sous vitest ni sous le serveur de dev.
+  ...(!process.env.VITEST && process.argv.includes('build') ? { resolve: { alias: [{ find: /^react-router$/, replacement: fileURLToPath(new URL('./node_modules/react-router/dist/production/index.mjs', import.meta.url)) }] } } : {}),
 
   // ----------------------------------------------------------------
   //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.
