@@ -268,3 +268,17 @@
   - Bancs ×2 : warum-1218 16/16, warum-dossier-1218 24/24, ohne-id-null-prod3 23/23.
   - lot_fini CONTROLE-OK 23:34Z. Delta : 2 fichiers, 0 code de l'app, 0 paie.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 00:11Z PRÊT (train 6) c3/gardes-t6-1219 @62b7c2e314. Il remplace la ligne de 23:16Z (9a092a610c, déjà fusionné dans le train 6 @50093c2de2). Base : prod 2fc9b21219. Contient 9a092a610c. merge-tree avec le train 6 : 0 conflit. 0 paie, 0 app, 0 migration. lot_fini CONTROLE-OK 00:11Z.
+  - Ajouts depuis 9a092a610c : la fermeture de vite.config.js (scripts/gardes-t6-1219/fermeture.mjs) passe en LISTE BLANCHE.
+    - Tout nom sensible hors d'une forme suivie connue → « calculé », ROUGE NON PROUVÉ. Cela couvre les réserves R1 et R2 de K-REVUE-5 et les défauts D1 à D6 de K-REVUE-3 : formes d'import calculé, liens symboliques, chargeurs, déstructurations et alias, getBuiltinModule, constructor, membres calculés appelés, même de façon indirecte.
+    - Admis en listes fermées : threadId et isMainThread ; globalThis[Symbol.for] ; format: "module" ; lectures pures de process.env ; import process from 'node:process'.
+    - 5 exceptions de ligne EXACTES, 1 occurrence chacune, prouvées au banc : vite.config.js:17 ; scripts/lib/banc-ohne-prod.mjs:62, :104 et :138 ; scripts/paie-garde.mjs:336 (train 6, m.registerHooks seulement). Plus le texte exact d'importOhnePaie. Aucune ne peut écrire NODE_OPTIONS ni execArgv.
+    - LIMITES 1 à 6 dans la note : valeur calculée stockée ou passée en argument puis appelée ; autre processus ; contenu de paie sous un nom neutre ; exceptions figées ; le banc ne suit pas les valeurs ; nouvelle forme de la même famille = réserve R.
+  - RELU-OK K-REVUE-3 à 00:10Z sur 04fa0f0810. Après lui, 1 commit de NOTE seule (62b7c2e314, R1 : la prod citée est 2fc9b21219), vérifié par C3 (1 fichier docs, +9 −1).
+  - Bancs ×2 (UTC et Berlin, wache stricte, 0 refus) : vite-config-fermeture 14/14 sur la branche (9 fichiers), la prod (9) et le train 6 (12, 0 paie, 0 calculé) ; hors-service 7/7.
+  - Déclarations de la fenêtre, sans incident :
+    - un « node -e » de l'outil lancé hors wache à 23:19Z ;
+    - une passe lancée alors que le pré-grep n'était pas vide, avec des lignes sans danger ;
+    - un pré-grep pipé dans cut.
+    Les règles ont été rappelées.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
