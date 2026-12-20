@@ -3,7 +3,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../schalterKarte.js";
-import { keineEintraege1220, INNEN_QUELLEN_1220_SCHALTER, OBJEKT_QUELLEN } from "../fixPlanspielInnenQuellen1220.js";
+import { keineEintraege1220, INNEN_QUELLEN_1220_SCHALTER, OBJEKT_QUELLEN, OBJEKT_QUELLEN_ALLE } from "../fixPlanspielInnenQuellen1220.js";
 import InnenAnsicht from "../../modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx";
 
 afterEach(() => schalterLeserSetzen(null));
@@ -41,6 +41,8 @@ describe("fix:planspiel_innen_quellen_1220 · Keine Einträge", () => {
     expect(keineEintraege1220({ domaene: "kraftstoff" }, [], { schalter: an })).toBe(null);
     expect(keineEintraege1220(leer("gelesen"), [], { schalter: () => false })).toBe(null);
     expect(Object.keys(OBJEKT_QUELLEN).sort()).toEqual(["fahrgemeinschaft", "fuhrpark", "kraftstoff", "unterkunft"]);
+    // P-INNEN-OBJEKTQUELLEN : la table de la clé AUS ne bouge pas ; la table de la clé objektquellen AN a 6 domaines (banc fix-planspiel-innen-objektquellen-1220)
+    expect(Object.keys(OBJEKT_QUELLEN_ALLE).sort()).toEqual(["baustelle", "fahrgemeinschaft", "fuhrpark", "kraftstoff", "mitarbeiter", "unterkunft"]);
   });
   it("AN : les 3 cas où « nicht gelesen » reste — pas lu, lecture tombée, BESOIN", () => {
     karte({ [INNEN_QUELLEN_1220_SCHALTER]: "an" });
