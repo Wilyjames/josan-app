@@ -8,5 +8,5 @@ R5	K-ROUGES-R5 (Sonnet)	EN COURS ; 1 banc de paie, non lancé	37	37	0	0	37
 R6	K-ROUGES-R6 (Sonnet)	EN COURS	37	37	0	0	37
 R7	K-ROUGES-R7 (Sonnet)	EN COURS ; 1 banc de paie, non lancé	37	37	0	0	37
 R8	K-ROUGES-R8 (Sonnet)	EN COURS	37	37	0	0	37
-NON-PROUVE	K-ROUGES-NP (Opus)	EN COURS : 10 traités à 01:53Z (adc571c62c) ; 1 transféré à K-NATIF-N46 (bank-wache-revue, aussi modifié dans le train 6)	34	39	5	5	29
-TOTAL	à 02:08Z		373	383	10	196	177
+NON-PROUVE	K-ROUGES-NP (Opus)	EN COURS : 20 traités à 02:07Z (3e1b2d2203) : 11 CORRIGÉ, 1 MIXTE (20 tests corrigés, 3 NON PROUVÉ), 8 NON PROUVÉ ; 1 transféré à K-TRAIN6-FIX ; 4 bancs NON PROUVÉ par la garde bancGarde (décision COORD2)	28	39	11	9	19
+TOTAL	à 02:09Z		367	383	16	200	167
