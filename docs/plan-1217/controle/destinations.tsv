@@ -245,3 +245,4 @@ c3/allumer-vergleich-ng-1220	cf2b7375a2	HOTFIX PROD (PRÊT C3, n°116 allumage v
 c3/rouge-entlastung-belegt-1220	3e98eb8d85	HOTFIX PROD (PRÊT C3, n°117 rouge entlastung-belegt)	n°117
 c3/train7-captures-1220	a1cd58fc77	DOCUMENT (captures train 7, rien à poser)	n°110
 c3/v2-vertrag-alle-1220	39ee9edcd3	RIEN À POSER (lot 10 e17c0ea62a déjà en prod ; seul ajout : fusion de d427e8be69)	n°105
+c3/allumer-r3b-chromium-1220	dd000516f3	HOTFIX PROD (PRÊT C3, n°116 allumage lage_komplett, team_ecran ; fg_echt sans changement)	n°116
