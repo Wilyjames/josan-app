@@ -573,3 +573,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T15:07Z	c3/v2-pilot-abweichung-1220	53471329e2	K-LOTS-24-25	C3	CONTROLE-OK	-	concept:v2_pilot_befunde_1220,fix:v2_pilot_abweichung_1220	base 81f759f832 (6 commits)
 2026-12-20T15:16Z	c3/v2-pilot-befunde-1220	63e483b6e4	K-LOTS-24-25	C3	CONTROLE-OK	-	concept:v2_pilot_befunde_1220	base d427e8be69 (4 commits)
 2026-12-20T15:16Z	c3/v2-pilot-abweichung-1220	47b61a21a3	K-LOTS-24-25	C3	CONTROLE-OK	-	concept:v2_pilot_befunde_1220,fix:v2_pilot_abweichung_1220	base d427e8be69 (8 commits)
+2026-12-20T15:17Z	c3/rouges-preex5-c-1220	8dbc1520e1	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base d427e8be69 (5 commits)
