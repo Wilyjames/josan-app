@@ -504,3 +504,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T06:53Z	c3/v2-horizont-90-1220	7250eeb3a3	C-ZEIT2	C3	CONTROLE-OK	-	concept:v2_horizont_90_1220,concept:v2_naechste_24_std_1220,concept:v2_plan_staende_1220	base 95af267e56 (4 commits)
 2026-12-20T07:04Z	c3/p-innen-quellen-1220	d14006f824	P-INNEN-CAUSE	C3	CONTROLE-OK	-	fix:planspiel_innen_quellen_1220	base 604d75f117 (12 commits)
 2026-12-20T07:08Z	c3/p-innen-quellen-1220	d14006f824	COORD2	C3	CONTROLE-OK	-	fix:planspiel_innen_quellen_1220	base 604d75f117 (12 commits)
+2026-12-20T07:06Z	c3/v2-verdikt-rolle-1220	8e842d5c46	C-VISIBILITE	C3	CONTROLE-OK	-	concept:v2_dossier_vier_sichten_1220,concept:v2_verdikt_rolle_1220	base fde5da020d (2 commits)
