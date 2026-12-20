@@ -14,7 +14,9 @@ import { gliedText } from "../etape4/profilRegelkreis.js";
 import { REGEL_ANKER } from "../anker.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js";
 import { verteilungStand, katalogProfileFuerRegel, katalogGibt } from "../stand.js";
 import { profilZieleVoll } from "./ziele.js";
-import { ketteVoll, sollJeGliederVoll, anteileAusHistorie, profilSollAusGesamt } from "./kette.js";
+import { ketteVoll, sollJeGliederVoll, anteileAusHistorie, profilSollAusGesamt } from "./kette.js"; import { ordnungGrund } from "./ordnungRegel1220.js";   // ordnungGrund : lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : jamais appelé)
+import { schalterAn as schalterAnOrdnung } from "../../../lib/schalterKarte.js";
+const rotDatumOrdnung = () => { try { return schalterAnOrdnung("fix:v2_rot_datum_1220") === true; } catch { return false; } };   // lot 9 : le rouge seulement avec une date (concept 6.5)
 import { bedingungenMessen } from "../stundenKette.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { montagVon } from "./ausnahmen.js";
@@ -147,7 +149,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
             </ul>
           </section>
           <section className="zpv-block" aria-label={tt("Jetzt zuerst")}>
-            <h3>{tt("Jetzt zuerst")} · {tt("nach freigegebenen Stunden")}</h3>
+            <h3>{tt("Jetzt zuerst")} · {tt(r.ordnungRegel && r.messung ? "nach Dringlichkeit, dann freigegebenen Stunden" : "nach freigegebenen Stunden")}</h3>
             {r.aktionen.length ? (
               <ol className="zpv-liste">
                 {r.aktionen.map((a, i) => (
@@ -157,6 +159,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
                       <b>{tt(a.text)}{a.anzahl > 1 ? ` (${a.anzahl})` : ""}</b>
                       {a.stunden != null ? <span className="zpv-frei">{a.stundenArt === "geschaetzt" ? "≈ " : ""}{h(a.stunden)} {tt("frei")}</span> : <span className="zpv-frei" data-art="faelle">{a.anzahl} {tt(a.anzahl === 1 ? "Fall" : "Fälle")}</span>}
                     </button>
+                    {a.ordnung ? (() => { const g = ordnungGrund(a.ordnung, { rotDatum: rotDatumOrdnung() }); return g ? <small className="zpv-hinweis" data-ordnung-grund={a.ordnung.art} data-ton={g.ton || undefined}>{tt(g.text)}</small> : null; })() : null}
                   </li>
                 ))}
               </ol>
@@ -165,6 +168,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
             ) : (
               <p className="zpv-hinweis" role="status">{r.messung && r.gelesen ? `${tt("Keine Aktion offen.")} ${tt(ruheText(r))}` : tt(r.gelesen ? "Keine Aktion offen. Einige Ziele sind noch nicht gemessen." : "Deine Liste wird gelesen …")}</p>
             )}
+            {r.ordnungRegel ? <p className="zpv-hinweis" data-ordnung-regel="">{tt(r.ordnungRegel)}</p> : null}
             <h3>{tt("Deine Hebel")}</h3>
             <ul className="zpv-hebel" data-anker="zwilling.regelkreis.hebel">
               {r.hebel.map((x) => <li key={x.text} data-katalog={x.katalog || ""} {...(x.katalog ? {} : { "data-ohne": "" })} title={x.katalog ? `${tt("Katalog")} ${x.katalog}` : tt("Im Katalog ohne eigene Zeile")}>{tt(x.text)}</li>)}
