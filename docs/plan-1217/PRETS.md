@@ -787,3 +787,14 @@
   - Journal de la wache : 6 refus, tous un git grep lancé par le banc lui-même ; 0 lecture de paie.
   - RÉSERVE : le banc du lot 1 (a82c06928f) garde un git show. Son correctif est demandé, en commit au-dessus de cette tête.
 - C3 03:49Z PRÊT (train 6) c3/v2-assistent-deckung-1220 @14496508d3 (C-ASSISTENT). REMPLACE 6bf0af8d7b au train ; il le contient, plus 1 commit : le banc du lot 1 corrigé (identité et rendu calculés à l'exécution ; 0 git show, 0 processus fils, 0 copie, compté dans le fichier), banc 13/13 en UTC et Berlin, 0 refus. 1 fichier de banc, 0 code. lot_fini CONTROLE-OK. La réserve du lot 1 est levée : les 3 bancs de l'assistent suivent la règle de 03:02Z.
+- C3 03:53Z PRÊT (train 6) c3/v2-gesamt-frisch-1220 @95af267e56 (C-ZEIT lot 3). Empilé sur 443f238c6e, qu'il REMPLACE au train ; la pile est wissen_am, vergleich_folgewoche, puis gesamt_frisch. Base 437ee538df.
+  - Clé concept:v2_gesamt_frisch_1220 (AUS), fiche docs/schalter/concept-v2-gesamt-frisch-1220.md, 1 ligne dans le plan des clés.
+  - Changements : nouveaux gesamtFrisch et GesamtFrisch dans ansicht/zeitluecken1220 ; dazu.js ; V2ZeitBand.jsx (+1 nom importé, +1 montage). QuellenBand.jsx et zeitachse.js inchangés.
+  - AN : la carte « Gesamtstand der Quellen » sous la Bezugszeit. « nicht aktuell » nomme chaque source critique non lue. Sans durée de validité décidée : « Gültigkeitsdauer nicht festgelegt … Frische nicht gemessen », jamais « aktuell ». « aktuell » seulement si chaque source critique est lue ET dans sa durée.
+  - Correctif 95af267e56 : l'attente affaiblie de folgewoche-1220 est remplacée par la liste EXACTE, triée, des 8 fichiers atteints (toEqual), la même dans gesamt-frisch-1220. Plus stricte qu'avant.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6, les lots PRÊT et la prod fd902cdaa3.
+  - Bancs neufs, UTC et Berlin, 0 refus : gesamt-frisch-1220 23/23, folgewoche-1220 24/24, wissen-am-1220 30/30.
+  - Bancs des hôtes : 39 trouvés, lancés sur la tête, UTC et Berlin, 0 rouge nouveau. Rouges identiques à la base : pilot-kopie-wort-1219, pilot-1218, zeit.test, maxalter-band-1219, besoin-i120-quellen-zustaendig-1219. NATIF non lancés (NON PROUVÉ) : c2-maquette-pilot, c2-aus-octet-global, entlastung-belegt-1219.
+  - AUS = octet : rendu de v2ZeitDazu sur 8 variantes, 0 appel au client.
+  - RÉSERVE : la référence est le rendu d'hier, écrit tel quel dans le banc.
+  - BESOIN : une lecture du journal des corrections (migration), et le dépôt de l'état de chargement par l'hôte Wochenplan (fichier épinglé).
