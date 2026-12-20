@@ -124,7 +124,8 @@ describe("③ statique : 0 CSS, 0 lookbehind, 0 paie ; le patch du compte 1", ()
     expect(abs.length).toBeGreaterThan(3);
   });
   it("l'élément copié par le banc est celui de l'hôte (branche kopieGesperrt)", () => {
-    expect(lesen(HOST)).toContain('<section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>');
+    const K1220 = "{szenarienKnopfStilAn() ? <style>{V2Z_CSS}</style> : null}"; expect(lesen(HOST).split(K1220).length - 1).toBe(1);   // fix:v2_szenarien_knopf_stil_1220 (c3/szenarien-knopf-stil-1220, AUS : rien rendu) : son complément nommé, retiré une fois
+    expect(lesen(HOST).replace(K1220, "")).toContain('<section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>');
   });
   it(GEPATCHT ? "patch posé : l'hôte appelle echtZugangDazu avec StrategieEcht" : "patch non posé : il s'applique proprement sur l'hôte (git apply --check)", () => {
     if (GEPATCHT) { expect(lesen(HOST)).toMatch(/return echtZugangDazu\(<section className="v2e" data-anker="v2\.szenarien">.*\{ Strategie: StrategieEcht, Buero: BueroEcht \}\)/); return; }
