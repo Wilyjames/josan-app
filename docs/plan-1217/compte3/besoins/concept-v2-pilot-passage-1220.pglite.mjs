@@ -1,4 +1,5 @@
 // ============================================================
+//  NON PROUVÉ (PGlite, n°46) — à jouer par COORD2 en mode autorisé AVANT la pose.
 //  Lot 26 (compte 3, 20.12.2026) — PREUVE PGLITE ÉCRITE, NON LANCÉE, de la migration (pas posée) :
 //  docs/plan-1217/compte3/besoins/concept-v2-pilot-passage-1220.sql (+ .down.sql).
 //  NON LANCÉE : la suite et cette session refusent PGlite (ordre n°46, la base rejoue les migrations de paie). À lancer

@@ -195,3 +195,45 @@ describe("⑤ règles d'interface", () => {
     }
   });
 });
+
+describe("⑥ preuve TEXTE de la migration écrite (la preuve PGlite : NON PROUVÉ (PGlite, n°46), script à jouer par COORD2)", () => {
+  const B = "docs/plan-1217/compte3/besoins/concept-v2-pilot-passage-1220";
+  const UP = fs.readFileSync(path.join(process.cwd(), `${B}.sql`), "utf8");
+  const DOWN = fs.readFileSync(path.join(process.cwd(), `${B}.down.sql`), "utf8");
+  const code = (s) => s.split("\n").filter((l) => !/^\s*--/.test(l)).join("\n");
+  it("rien dans supabase/ ; nom proposé postérieur à la dernière migration de l'arbre", () => {
+    const migs = fs.readdirSync(path.join(process.cwd(), "supabase/migrations"));
+    expect(migs.filter((f) => /pilot_passage|506100/.test(f))).toEqual([]);
+    expect(UP).toMatch(/20261220700000_v2_pilot_passage_1220\.sql/);
+    expect(migs.filter((f) => f.endsWith(".sql")).sort().at(-1) < "20261220700000").toBe(true);
+  });
+  it("idempotent : chaque objet est créé « if not exists » / « or replace », chaque politique et déclencheur d'abord retirés", () => {
+    const c = code(UP);
+    expect(c).not.toMatch(/create table (?!if not exists)/i);
+    expect(c).not.toMatch(/create index (?!if not exists)/i);
+    expect(c).not.toMatch(/create function/i);
+    for (const n of ["v2_pilot_passage_lesen", "v2_pilot_passage_setzen"]) expect(c).toMatch(new RegExp(`drop policy if exists ${n}`));
+    expect(c).toMatch(/drop trigger if exists v2_pilot_passage_stempel/);
+    expect(c).toMatch(/on conflict \(tabelle\) do nothing/);
+  });
+  it("RLS par rôle : activée, lecture et écriture seules, seule fonction de rôle existante zwilling_konto_profile", () => {
+    const c = code(UP);
+    expect(c).toMatch(/enable row level security/);
+    expect(c).toMatch(/for select to authenticated/);
+    expect(c).toMatch(/for insert to authenticated/);
+    expect(c).not.toMatch(/for (update|delete|all)/i);
+    expect(c).toMatch(/grant select, insert on table public\.v2_pilot_passage_validierung to authenticated/);
+    const rufe = [...new Set([...c.matchAll(/public\.(\w+)\(/g)].map((m) => m[1]))].filter((f) => !f.startsWith("v2_pilot_passage"));
+    expect(rufe.sort()).toEqual(["zwilling_konto_profile"]);
+    expect(c).not.toMatch(/create or replace function public\.(?!v2_pilot_passage)/);
+  });
+  it("aucune donnée de paie ni nom ni texte libre ; l'inverse retire chaque objet créé", () => {
+    const tabelle = code(UP).match(/create table if not exists public\.v2_pilot_passage_validierung \(([\s\S]*?)\n\);/)[1];
+    expect(tabelle.match(/^\s+(\w+)\s/gm).map((x) => x.trim())).toEqual(["id", "punkt", "wert", "profil", "von", "am"]);   // aucune colonne de nom, de texte libre, de montant
+    expect(code(UP)).not.toMatch(/lohn|betrag|gehalt/i);
+    for (const f of ["v2_pilot_passage_stempel()", "v2_pilot_passage_darf(text)", "v2_pilot_passage_sieht()", "v2_pilot_passage_profil(text)", "v2_pilot_passage_an()"]) expect(DOWN).toContain(`drop function if exists public.${f}`);
+    expect(DOWN).toMatch(/drop table if exists public\.v2_pilot_passage_validierung/);
+    expect(DOWN).toMatch(/delete from public\.tabellen_klassen where tabelle = 'v2_pilot_passage_validierung'/);
+    expect([...code(UP).matchAll(/create or replace function public\.(\w+)/g)].length).toBe(5);
+  });
+});
