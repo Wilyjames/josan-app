@@ -1,8 +1,9 @@
 # fix:planspiel_innen_organisation_1220
 
 **Clé** : `read_from["fix:planspiel_innen_organisation_1220"]` = "an". Livrée AUS. Clé `fix:` : aucune ligne dans plan.js.
-**Profil** : jedes Büro-Profil, das im Digitalen Zwilling den Modus „Organisation“ öffnet (`OrganisationEcht.jsx`, sous `concept:v2_profile15_ecran_1220`). Le serveur ne répond que si `v2_zwilling_echt_an()` est vrai (sinon 55000 → « nicht gelesen »).
-**Rückweg** : clé absente, illisible ou différente de "an" → aucun appel ; `zeilenMitKonten` rend les lignes reçues elles-mêmes : HTML des 9 scènes de V2Modi identique à l'octet à la prod af681c95c5 (banc ①, empreintes `src/modules/v2/ansicht/zwilling/__tests__/fixtures/organisation-1220-aus.json` calculées sur af681c95c5). SQL : `update public.app_config set value = value - 'fix:planspiel_innen_organisation_1220' where key = 'read_from';`
+**Profil** : jedes Büro-Profil, das im Digitalen Zwilling den Modus „Organisation“ öffnet (`OrganisationEcht.jsx`, sous `concept:v2_profile15_ecran_1220`).
+**À allumer avec (condition serveur)** : `concept:v2_zwilling_echt_1218` = "an" — la RPC lit `v2_zwilling_echt_an()` et refuse sinon (55000 → « nicht gelesen »). **Dans la carte de la prod mesurée à 13:30Z (CLES-PROD-1330.tsv), cette clé est ABSENTE** : la clé de ce lot seule ne change rien à l'écran (aucun dégât : « nicht gelesen » comme avant). Décision de pose : Chef / COORD2.
+**Rückweg** : clé absente, illisible ou différente de "an" → aucun appel ; `zeilenMitKonten` rend les lignes reçues elles-mêmes : HTML des 9 scènes de V2Modi identique à l'octet à la prod d427e8be69 (après fusion ; d'abord mesuré sur af681c95c5) (banc ①, empreintes `src/modules/v2/ansicht/zwilling/__tests__/fixtures/organisation-1220-aus.json` calculées sur d427e8be69). SQL : `update public.app_config set value = value - 'fix:planspiel_innen_organisation_1220' where key = 'read_from';`
 
 **Pourquoi** : ordre n°102, lot Organisation. Relevé `docs/plan-1217/compte3/INNEN-BRANCHEMENT-1220.md` (branche c3/innen-releve-1220) : l'écran est monté par V2Zwilling SANS `daten` → Konten 15/15, Personen 15/15 « nicht gelesen », Kapazität 15/15 « nicht gemessen », Ergebnisse 34/34 « nicht gelesen ».
 

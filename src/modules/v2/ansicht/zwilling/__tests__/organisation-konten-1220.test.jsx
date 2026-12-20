@@ -1,7 +1,7 @@
 // P-INNEN-ORGANISATION · 20.12.2026 (ordre n°102, lot Organisation) — banc de fix:planspiel_innen_organisation_1220
 // (organisationKonten1220.js, OrganisationEcht.jsx). DONNÉES INVENTÉES (scènes _profile15Szenen.jsx ; réponses RPC factices, aucun réseau).
-//  ① AUS : le HTML des 9 scènes de V2Modi identique à l'octet à la prod af681c95c5 (empreintes fixtures/organisation-1220-aus.json,
-//     calculées par CE banc sur af681c95c5, ORG_REFERENZ=1) ; clé illisible / « ein » / true = AUS ;
+//  ① AUS : le HTML des 9 scènes de V2Modi identique à l'octet à la prod d427e8be69 (empreintes fixtures/organisation-1220-aus.json,
+//     calculées par CE banc sur d427e8be69, ORG_REFERENZ=1) ; clé illisible / « ein » / true = AUS ;
 //  ② le calcul : nombre de comptes par profil ; profil absent de la réponse (lohn) → pas compté (« nicht gelesen », jamais 0) ;
 //     réponse illisible / refus → null ; Personen, mehrfach, besetzt restent null ;
 //  ③ PIÈGE : une réponse portant noms, e-mails, motifs d'absence, montants, villes → rien de tout cela dans les lignes ni dans le HTML ;
@@ -39,12 +39,12 @@ const antwort = () => ({
 });
 
 describe("fix:planspiel_innen_organisation_1220", () => {
-  it("① AUS (et clé illisible) : HTML des 9 scènes identique à l'octet à af681c95c5", async () => {
+  it("① AUS (et clé illisible) : HTML des 9 scènes identique à l'octet à d427e8be69", async () => {
     const ist = {};
     for (const n of Object.keys(SZENEN)) ist[n] = sha(zeigen(n, { [PROFILE15]: "an" }, { stellen }));
-    if (process.env.ORG_REFERENZ === "1") { fs.mkdirSync(path.dirname(REF), { recursive: true }); fs.writeFileSync(REF, JSON.stringify({ basis: "af681c95c5", ...ist }, null, 1) + "\n"); return; }
+    if (process.env.ORG_REFERENZ === "1") { fs.mkdirSync(path.dirname(REF), { recursive: true }); fs.writeFileSync(REF, JSON.stringify({ basis: "d427e8be69", ...ist }, null, 1) + "\n"); return; }
     const ref = JSON.parse(fs.readFileSync(REF, "utf8"));
-    expect(ref.basis).toBe("af681c95c5");
+    expect(ref.basis).toBe("d427e8be69");
     for (const n of Object.keys(SZENEN)) expect(ist[n], n).toBe(ref[n]);
     // la clé posée sous une autre forme que "an" : AUS
     for (const v of ["ein", "AN", true, 1]) for (const n of Object.keys(SZENEN)) expect(sha(zeigen(n, { [PROFILE15]: "an", [SCHALTER]: v }, { stellen })), `${n} ${v}`).toBe(ref[n]);
