@@ -13,13 +13,16 @@ import Bestaetigen from "../../../components/Bestaetigen.jsx";
 import { netzIc } from "../../tagesbericht/netzLinien.jsx";
 import { gestartetOhneEntscheidung, NACHTRAGEN_KNOPF } from "../../tagesbericht/netzVorschlaege.js";
 import { ABLAEUFE_TEXT as T, zumRegler } from "./schalter.js";
+import { ablaeufeDossierAn } from "./dossier.js";   // V2 (20.12) : clé concept:v2_ablaeufe_dossier_1220 AN + concept:v2_echte_daten_1217 AN
+import { AblaeufeDossierKarte } from "./AblaeufeDossier.jsx";
 
 const LINK = { display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "center", gap: "var(--sp-1)", minWidth: 0, textAlign: "start", minHeight: "var(--tap)", width: "100%", whiteSpace: "normal", hyphens: "none", padding: "var(--sp-3) var(--sp-4)" };
 const WO = { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tx-muted)", fontWeight: 400, overflowWrap: "anywhere" };
 
 /** Props : `S` (styles du Cockpit), `li`, `expertenOffen`, `onExperten`, `weiter` (le bouton d'hier ou null), `neuText`, `lohnText`. */
 export function ReglerLinks({ S, li = false, expertenOffen = false, onExperten = () => {}, weiter = null, neuText = "", lohnText = "", expertenText = "", expertenZuText = "" }) {
-  return (
+  const dossier = ablaeufeDossierAn();   // AUS : faux, la carte d'hier seule, au caractère près
+  const karte = (
     <div style={S.karte} data-cockpit="regler-links" data-anker="netz.cockpit.regler-links">
       <h3 style={{ ...S.h, display: "flex", alignItems: "center", gap: "var(--sp-2)" }}><span aria-hidden="true" style={S.ic}>{netzIc("🎛️", li, { solo: true })}</span> {tt(T.links_titel)}</h3>
       <p style={S.text}>{tt(T.links_satz)}</p>
@@ -36,6 +39,7 @@ export function ReglerLinks({ S, li = false, expertenOffen = false, onExperten =
       {lohnText ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-lohn="">{tt(lohnText)}</p> : null}
     </div>
   );
+  return dossier ? <>{karte}<AblaeufeDossierKarte S={S} /></> : karte;
 }
 
 /** Props : `g` (nachNatur), `S`, `li`, `laeuft`, `onJa(k)`, `onNein(k)`, `onAlle(g)`, `stufeChip(k)`. */
