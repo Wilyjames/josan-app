@@ -19,10 +19,15 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 
 export const QUELLEN_1220_SCHALTER = "fix:planspiel_innen_quellen_1220";   // littérale : scripts/messung-schalter-manifest.mjs la lit
+export const LIEN_MA_SCHALTER = "fix:planspiel_innen_lien_ma_1220";   // P-INNEN-LIEN-MA (ordre n°91), AUS par défaut ; fiche docs/schalter/fix-planspiel-innen-lien-ma-1220.md
 export const MSGS_KEY = "state:msgs";   // le fil MA ↔ Disposition (legacy/App.jsx lade, data/kvLeseQuellen.js)
 
 export function quellen1220An(an = schalterAn) {
   try { return an(QUELLEN_1220_SCHALTER) === true; } catch { return false; }
+}
+/** P-INNEN-LIEN-MA : le seul lecteur de la clé fix:planspiel_innen_lien_ma_1220 ; toute erreur = AUS. */
+export function lienMaAn(an = schalterAn) {
+  try { return an(LIEN_MA_SCHALTER) === true; } catch { return false; }
 }
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -223,6 +228,25 @@ export const JE_QUELLEN_1220 = Object.freeze({
       const roh = await S.sGet(A.ANTRAEGE_KEY, null);
       return ohneLeseFehler(A.ANTRAEGE_KEY, antraegeFlach(A.antraegeAufbereiten(roh)));
     },
+  }),
+  baustelle: Object.freeze({
+    // = fuhrparkRepository.uebersicht() (l'écran Fuhrpark : fahrzeuge, zuordnungen) sur les Schichten de l'hôte ; seulement avec la vue « fzliste »
+    fahrzeuge: async ({ rechte = null, basis = null } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("fzliste")) return null;
+      const sch = istObj(basis) && Array.isArray(basis.schichten) ? basis.schichten : null;
+      if (!sch) return null;
+      const [F, L] = await Promise.all([import("../../fuhrpark/repository.js"), import("../../fuhrpark/logic.js")]);
+      const u = await F.fuhrparkRepository.uebersicht();
+      if (!istObj(u)) return null;
+      return ohneLeseFehler(F.FUHRPARK_KEY, baustelleFahrzeugeFlach(sch, u.fahrzeuge, u.zuordnungen, L.fahrzeugFuerMitarbeiterAm));
+    },
+  }),
+});
+
+/** P-INNEN-LIEN-MA (ordre n°91) — les sources Mitarbeiter lues par le lien compte ↔ fiche, derrière LEUR clé
+ *  fix:planspiel_innen_lien_ma_1220 (AUS par défaut). Clé AUS : jamais consulté, JE_QUELLEN_1220 reste celui de 769ffb5d03. */
+export const JE_LIEN_MA_1220 = Object.freeze({
+  mitarbeiter: Object.freeze({
     // P-INNEN-LIEN-MA : = tagesberichtRepository.team(standFenster()) (RPC tagesbericht_team : Leitung seulement, le serveur refuse les
     // autres) × admin-accounts « list » (l'écran Konten prüfen) par profiles.mitarbeiter_id ; seulement avec les vues « berichte » ET « stamm »
     tagesberichte: async ({ rechte = null, basis = null } = {}) => {
@@ -247,16 +271,13 @@ export const JE_QUELLEN_1220 = Object.freeze({
       return ohneLeseFehler(MSGS_KEY, nachrichtenFlach(roh, R.themenVon(profil)));
     },
   }),
-  baustelle: Object.freeze({
-    // = fuhrparkRepository.uebersicht() (l'écran Fuhrpark : fahrzeuge, zuordnungen) sur les Schichten de l'hôte ; seulement avec la vue « fzliste »
-    fahrzeuge: async ({ rechte = null, basis = null } = {}) => {
-      if (!Array.isArray(rechte) || !rechte.includes("fzliste")) return null;
-      const sch = istObj(basis) && Array.isArray(basis.schichten) ? basis.schichten : null;
-      if (!sch) return null;
-      const [F, L] = await Promise.all([import("../../fuhrpark/repository.js"), import("../../fuhrpark/logic.js")]);
-      const u = await F.fuhrparkRepository.uebersicht();
-      if (!istObj(u)) return null;
-      return ohneLeseFehler(F.FUHRPARK_KEY, baustelleFahrzeugeFlach(sch, u.fahrzeuge, u.zuordnungen, L.fahrzeugFuerMitarbeiterAm));
-    },
-  }),
 });
+
+/** Le point d'accroche EFFECTIF : clé lien AUS → JE_QUELLEN_1220 lui-même (le même objet) ; AN → JE_QUELLEN_1220 + JE_LIEN_MA_1220
+ *  par domaine (une source du même nom serait remplacée). */
+export function jeQuellen1220(an = schalterAn) {
+  if (!lienMaAn(an)) return JE_QUELLEN_1220;
+  const out = { ...JE_QUELLEN_1220 };
+  for (const [d, q] of Object.entries(JE_LIEN_MA_1220)) out[d] = Object.freeze({ ...(JE_QUELLEN_1220[d] || {}), ...q });
+  return Object.freeze(out);
+}

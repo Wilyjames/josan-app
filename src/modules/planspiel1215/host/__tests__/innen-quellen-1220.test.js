@@ -97,7 +97,7 @@ describe("fix:planspiel_innen_quellen_1220", () => {
     expect(ng(r2)).not.toContain("leitstand");
     // le point d'accroche RÉEL : sa forme (domaine → source → fonction) et sa règle de garde (Auszug, leseFehler)
     expect(Object.keys(JE_QUELLEN_1220).sort()).toEqual(["baustelle", "berichte", "fuhrpark", "kraftstoff", "mitarbeiter", "qm"]);   // liste EXACTE des domaines du point d'accroche ; tout domaine ajouté doit être ajouté ici
-    expect(Object.keys(JE_QUELLEN_1220.mitarbeiter).sort()).toEqual(["antraege", "nachrichten", "tagesberichte", "tankanfragen"]);   // + antraege (P-INNEN-QUELLEN-A) ; + nachrichten, tagesberichte (P-INNEN-LIEN-MA)
+    expect(Object.keys(JE_QUELLEN_1220.mitarbeiter).sort()).toEqual(["antraege", "tankanfragen"]);   // + antraege (P-INNEN-QUELLEN-A)
     expect(await JE_QUELLEN_1220.mitarbeiter.tankanfragen({ rechte: ["material"] })).toBe(null);   // sans l'écran fuel : rien n'est lu
     expect(Object.keys(JE_QUELLEN_1220.kraftstoff).sort()).toEqual(["fahrzeuge", "leitstand"]);
     expect(leitstandAuszug({ kaputt: true })).toBe(null);

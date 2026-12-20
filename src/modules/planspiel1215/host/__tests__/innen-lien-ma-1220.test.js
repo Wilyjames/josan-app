@@ -13,9 +13,13 @@ vi.mock("../../../tagesbericht/repository.js", () => ({
 vi.mock("../../../../supabase.js", () => ({
   supabase: { functions: { invoke: async (name, { body } = {}) => { D.aufrufe.push(`${name}:${body && body.action}`); return { data: D.konten == null ? null : { profiles: D.konten }, error: D.kontenFehler }; } } },
 }));
+vi.mock("../../../kraftstoff/repository.js", () => ({
+  FUELREQ_KEY: "state:fuelreq",
+  kraftstoffRepository: { leitstand: async () => { D.aufrufe.push("leitstand"); return null; }, fahrzeuge: async () => [] },
+}));
 vi.mock("../../../../lib/storage.js", async (orig) => ({ ...(await orig()), sGet: async (k, d) => { D.aufrufe.push(`sGet:${k}`); return k === "state:msgs" ? D.msgs : d; } }));
 import { innenQuellenJe, INNEN_QUELLEN_SCHALTER } from "../innenQuellenJe.js";
-import { JE_QUELLEN_1220, QUELLEN_1220_SCHALTER, kontoZuMa, tagesberichteFlach, nachrichtenFlach, MSGS_KEY } from "../innenQuellen1220.js";
+import { JE_QUELLEN_1220, JE_LIEN_MA_1220, QUELLEN_1220_SCHALTER, LIEN_MA_SCHALTER, jeQuellen1220, lienMaAn, kontoZuMa, tagesberichteFlach, nachrichtenFlach, MSGS_KEY } from "../innenQuellen1220.js";
 import { leseFehlerMelden, leseFehlerFrei } from "../../../../lib/leseFehler.js";
 import { lesenInnenMitarbeiter } from "../../lesen/innen/mitarbeiter.js";
 
@@ -41,14 +45,41 @@ const MSGS = [
   { id: "6", from: "ma", topic: "allgemein", ts: "2026-12-18T09:00:00Z" },   // sans maId
 ];
 const nur = (...an) => (k) => an.includes(k);
-const AN = nur(INNEN_QUELLEN_SCHALTER, QUELLEN_1220_SCHALTER);
+const AN = nur(INNEN_QUELLEN_SCHALTER, QUELLEN_1220_SCHALTER, LIEN_MA_SCHALTER);
+const OHNE_LIEN = nur(INNEN_QUELLEN_SCHALTER, QUELLEN_1220_SCHALTER);                                    // clé lien absente
+const LIEN_AUS = (k) => (k === LIEN_MA_SCHALTER ? "aus" : OHNE_LIEN(k));                                  // clé lien « aus »
 const basis = () => ({ karte: {}, mitarbeiter: FICHES });
 const RECHTE = ["berichte", "stamm", "msgs", "fuel", "antr"];
 afterEach(() => { D.team = D.konten = D.kontenFehler = D.msgs = D.fenster = null; D.aufrufe.length = 0; leseFehlerFrei(MSGS_KEY); });
 
-describe("P-INNEN-LIEN-MA : la forme du point d'accroche", () => {
-  it("liste EXACTE des sources Mitarbeiter ; ln n'y est pas (BESOIN, docs/plan-1217/compte3/P-INNEN-LIEN-MA.md)", () => {
-    expect(Object.keys(JE_QUELLEN_1220.mitarbeiter).sort()).toEqual(["antraege", "nachrichten", "tagesberichte", "tankanfragen"]);
+describe("P-INNEN-LIEN-MA : la clé fix:planspiel_innen_lien_ma_1220 (AUS par défaut)", () => {
+  it("clé absente puis « aus » : le point d'accroche de 769ffb5d03, le même objet, la même liste exacte", () => {
+    for (const an of [OHNE_LIEN, LIEN_AUS, () => { throw new Error("x"); }]) {
+      expect(lienMaAn(an)).toBe(false);
+      expect(jeQuellen1220(an)).toBe(JE_QUELLEN_1220);
+      expect(Object.keys(jeQuellen1220(an)).sort()).toEqual(["baustelle", "berichte", "fuhrpark", "kraftstoff", "mitarbeiter", "qm"]);
+      expect(Object.keys(jeQuellen1220(an).mitarbeiter).sort()).toEqual(["antraege", "tankanfragen"]);
+    }
+    expect(Object.keys(JE_QUELLEN_1220.mitarbeiter).sort()).toEqual(["antraege", "tankanfragen"]);
+  });
+  it("clé AN : la liste exacte avec les deux sources du lien ; ln n'y est pas (BESOIN, docs/plan-1217/compte3/P-INNEN-LIEN-MA.md)", () => {
+    expect(lienMaAn(AN)).toBe(true);
+    expect(Object.keys(JE_LIEN_MA_1220)).toEqual(["mitarbeiter"]);
+    expect(Object.keys(jeQuellen1220(AN)).sort()).toEqual(["baustelle", "berichte", "fuhrpark", "kraftstoff", "mitarbeiter", "qm"]);
+    expect(Object.keys(jeQuellen1220(AN).mitarbeiter).sort()).toEqual(["antraege", "nachrichten", "tagesberichte", "tankanfragen"]);
+    expect(jeQuellen1220(AN).mitarbeiter.antraege).toBe(JE_QUELLEN_1220.mitarbeiter.antraege);
+    expect(jeQuellen1220(AN).kraftstoff).toBe(JE_QUELLEN_1220.kraftstoff);
+  });
+  it("clé absente puis « aus » : la même lecture qu'à 769ffb5d03 — ni team, ni comptes, ni state:msgs ; profil passé sans effet", async () => {
+    D.team = TEAM; D.konten = KONTEN; D.msgs = MSGS;
+    for (const an of [OHNE_LIEN, LIEN_AUS]) {
+      D.aufrufe.length = 0;
+      const q = await innenQuellenJe("mitarbeiter", basis(), { an, rechte: RECHTE, profil: "chefin" });
+      expect(Object.keys(q).sort()).toEqual(["karte", "mitarbeiter", "quellenAm"]);   // antraege et tankanfragen lues, ici vides de doublure (null)
+      expect(D.aufrufe.sort()).toEqual(["leitstand", "sGet:state:sonstige_antraege"]);
+      const sansProfil = await innenQuellenJe("mitarbeiter", basis(), { an, rechte: RECHTE });
+      expect(sansProfil).toEqual(q);
+    }
   });
 });
 
