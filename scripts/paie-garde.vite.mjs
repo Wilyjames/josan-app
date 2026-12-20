@@ -101,7 +101,14 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
       // BLOC-A début (a) : par le NOM, avant toute résolution
       {
         const spez = source.split("?")[0];
-        const gefuegt = spez.startsWith(".") || path.isAbsolute(spez) ? path.resolve(path.dirname(von), spez) : null;
+        // BLOC-D3 début (K-REVUE-3 n°60, COORD3 00:07Z) : un spez ABSOLU (import(variable) : vite donne « /src/… », relatif à la RACINE,
+        // importeur <racine>/index.html) est de la paie si istPaie(spez) OU istPaie(racine + spez) ; identifiant = le chemin SOUS la racine
+        // (spez s'il y est déjà — jamais joint une 2e fois —, sinon racine + spez) : les clés de l'index (<racine>/src/…) le retrouvent.
+        const racine = wurzelServer || wurzel;
+        const unter = path.isAbsolute(spez) ? (spez.startsWith(racine + "/") ? spez : path.join(racine, spez)) : null;
+        const gefuegt = spez.startsWith(".") ? path.resolve(path.dirname(von), spez) : unter;
+        if (unter && JS_ENDUNG.test(unter) && (istPaie(spez) || istPaie(unter))) return PREFIX + unter;   // aucun stat, aucune lecture
+        // BLOC-D3 fin
         if (gefuegt && JS_ENDUNG.test(gefuegt) && istPaie(gefuegt)) return PREFIX + gefuegt;   // existant ou non : aucun stat, aucune lecture
         if (gefuegt && istPaie(gefuegt) && !/\.[a-z]+$/i.test(path.basename(gefuegt))) {
           const r0 = await this.resolve(source, importer, { ...options, skipSelf: true });   // sans extension : même identifiant qu'avant
