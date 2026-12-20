@@ -1102,3 +1102,17 @@
     - 0 nom de paie, 0 épinglé ;
     - conflits seulement ceux déjà connus : plan.js (ajouts) et sicht.js, hérités de la base, à unir au train 7.
   - DÉCISION CHEF : une source du statut d'Auftrag hors Projekte (lecture seule), ou bien « abgeleitet » accepté comme état final.
+- C3 06:07Z PRÊT (train 7) c3/v2-dossier-vier-sichten-1220 @0a479e7c1e (C-SICHT lot 1, dossier_vier_sichten 12-20). Clé concept:v2_dossier_vier_sichten_1220, AUS, avec sa fiche et 1 ligne plan.js. Base prod fde5da020d.
+  - Clé AN : 2 dossiers qui touchent la même Schicht forment 1 Akte. Chaque fait garde son état ; s'il n'a aucun signal, il est « nicht gelesen ».
+  - Chaque profil ne voit que les faits de ses droits (sicht.js leserAus) : un domaine non lu est absent. Le texte passe par signalZeileSicht.
+  - Jamais de lieu, de nom, d'id, de motif ni de montant. Le Mitarbeiter ne reçoit aucune ligne.
+  - Fichiers : 2 fichiers neufs ; signaleTor.js complété sans ligne ajoutée (règle REPLI) ; dossier.js et sichtbarkeit.js non touchés ; LAUF_LESER inchangé.
+  - Preuve AUS = octet pour les 16 rôles de la table standard, plus mitarbeiter et chefin, contre la chaîne de la prod recalculée dans le même processus. Contre-épreuves faites.
+  - Bancs : banc neuf 14/14 en UTC et en Berlin. 38 bancs d'hôtes, 877/895 dans les 2 fuseaux.
+    - Les 18 rouges sont tous identiques à la base fde5da020d, même test et même message : pilot-kopie-wort, pilot-173-174, sicht-1218, lot6, zeit, pilot-1218, echt-r44. Les 2 derniers sont NON PROUVÉ (garde).
+    - Les registres sont corrigés par f2a04a24a3.
+  - Contrôles :
+    - lot_fini CONTROLE-OK ;
+    - 0 nom de paie, 0 épinglé ;
+    - conflits seulement ceux déjà connus (plan.js et sicht.js), à unir au train 7.
+  - C-SICHT lot 2 (sicht_baustelle) est ARRÊTÉ : l'app n'a aucun périmètre de lecture par chantier. DÉCISION CHEF et migration nécessaires : qui voit quels chantiers.
