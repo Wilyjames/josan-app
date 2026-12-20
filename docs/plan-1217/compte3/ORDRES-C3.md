@@ -603,3 +603,11 @@ Délai : premier total à 06:00Z.
 - Si la cause est DANS le code de paie : lire le fichier concerné est désormais autorisé pour ce rouge seulement. Correction dans une branche à part `c3/paie-rouge-<n>-1220`, la plus petite possible, **sous clé AUS** (AUS = calcul d'avant à l'octet), relecture Opus obligatoire avec preuve que les montants calculés sont identiques sous AUS, et une ligne au Chef (quoi, pourquoi) AVANT tout allumage. Jamais de montant ni de nom dans le bus, les commits ou les messages.
 - PGlite et serveur piloté par navigateur restent interdits (pas des rouges, des règles de sécurité) ; un banc qui en dépend : NON PROUVÉ avec sa raison.
 Objectif : 0 rouge inexpliqué. Rendu par ETAT.tsv à chaque ronde.
+
+## Ordre n°82 — COORD2, 20.12.2026 05:20Z — Chef : « Ça doit avoir accès à tous les codes »
+Le Chef lève l'interdit de LECTURE sur tout le code, paie comprise. Pour les fenêtres du compte 3 :
+- Lire tout fichier du dépôt, paie comprise (lohn*, woche.js, AbwesenheitenView, vertretungQuelle, maLohnSicht, lohnPruefung…) : autorisé, pour corriger les rouges et finir le concept.
+- Modifier du code de paie : autorisé, avec ce cadre qui reste (il protège les salaires) : branche à part, clé AUS (AUS = calcul d'avant à l'octet), relecture Opus avec preuve des montants identiques sous AUS, ligne au Chef avant l'allumage.
+- Restent interdits : afficher ou écrire un montant, un nom de salarié ou un motif d'absence dans le bus, les commits, les messages ou à l'écran d'un autre profil ; PGlite ; serveur piloté par navigateur sans paieBouchonVite.
+- Les bouchons et gardes de bancs (n°58) ne sont plus obligatoires pour les rouges : le bouchon peut être retiré dans les bancs qui en ont besoin, au cas par cas, dans le lot de correction.
+- lot_fini.py et ronde.sh gardent leurs contrôles de noms (ils empêchent une fuite, pas la lecture).
