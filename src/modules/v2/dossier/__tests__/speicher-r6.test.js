@@ -114,7 +114,9 @@ describe("R6 · ① clé AUS, pureté, un seul exécuteur", () => {
         // A2 (19.12) : l'écran « Entscheidung anlegen », sa clé et son modèle pur (AUS : entscheidungDazu() null, banc entscheidung-anlegen-a2 ①)
         "modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx", "modules/v2/ansicht/entscheidung/modell.js", "modules/v2/ansicht/entscheidung/schalter.js",
         // V2 A8 (85fa90b5cb, concept:v2_ergebnis_echt_1219) : Ergebniskontrolle LIT seulement (dossierLesen, messungenLesen) — clé du dossier AUS : « aus », aucun appel
-        "modules/v2/ansicht/ergebnis/V2Ergebniskontrolle.jsx"].sort());
+        "modules/v2/ansicht/ergebnis/V2Ergebniskontrolle.jsx",
+        // K-KRISE-ECHT (19.12, 287a587624 / fusion 8de87cec40) : KriseEcht1640.jsx LIT le dossier réel (dossierLesen) ; kriseEcht1219.js le cite en commentaire ; ausfuehrung/einAusfuehrer.js liste ses appels (Verzeichnis, texte)
+        "modules/v2/ansicht/kriseEcht/KriseEcht1640.jsx", "modules/v2/ansicht/kriseEcht/kriseEcht1219.js", "modules/v2/ausfuehrung/einAusfuehrer.js"].sort());
     expect(readFileSync(join(SRC, "modules/v2/ansicht/ergebnis/V2Ergebniskontrolle.jsx"), "utf8").match(/import\s*\{[^}]*\}\s*from\s+"[^"]*dossier\/speicher\.js"/g)).toEqual(['import { dossierLesen, messungenLesen } from "../../dossier/speicher.js"']);
   });
 });
