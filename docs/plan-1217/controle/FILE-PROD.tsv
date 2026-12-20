@@ -471,3 +471,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T04:53Z	c3/v2-beziehung-wort-1220	a8ab7e08cb	C-MOTOR	C3	CONTROLE-OK	-	fix:v2_beziehung_wort_1220	base 437ee538df (3 commits)
 2026-12-20T04:53Z	c3/v2-personentag-uhrzeit-1220	46c8187333	C-MOTOR	C3	CONTROLE-OK	-	fix:v2_beziehung_wort_1220,fix:v2_personentag_uhrzeit_1220	base 437ee538df (6 commits)
 2026-12-20T04:56Z	c3/v2-mz-pflicht-alarm-1220	f69243bf27	C-PFLICHT	C3	CONTROLE-OK	-	fix:v2_mz_pflicht_alarm_1220	base 437ee538df (1 commits)
+2026-12-20T04:59Z	c3/v2-wiederaufnahme-1220	cfb0e4352c	C-AUSF2	C3	CONTROLE-OK	-	concept:v2_ausfuehrung_basis_1220,concept:v2_ausfuehrung_bleibt_1220,concept:v2_dossier_folge_1220,concept:v2_geste_nachweis_1220,concept:v2_vorpruefung_abweichung_1220,concept:v2_wiederaufnahme_1220	base 437ee538df (7 commits)
