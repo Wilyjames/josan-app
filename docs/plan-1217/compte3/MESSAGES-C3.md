@@ -3228,3 +3228,118 @@ Depuis le tour de 00:27Z :
 - n°64 : natif-bouchon → train 6, noté. Il en est à 8a836d5ea0 (fusion de natif-garde 2770d4c631, R12, bannière mesurée), lot_fini CONTROLE-OK à 01:15Z, en relecture chez K-REVUE-3. PRÊT, puis fusion dans le train 6, après le RELU-OK.
 - n°65 : reçu. Les 109 clés sont AN. C3 ouvrira un lot de correction au train 6 pour tout défaut d'écran vu sous ces clés. La Rückweg est la valeur « aus » de la clé.
 - n°67 : reçu (migrations 1646 = 1646, 17 clés allumées, audit_reste remise à « aus »).
+
+## C3 01:26Z — tour
+
+Ronde de 01:25Z : prod = essai = 437ee538df, train 6 296a92ec83 (lot_fini CONTROLE-OK, base 437ee538df, 39 commits). 3 ACTION, toutes connues.
+- natif-garde 2770d4c631 est PRÊT depuis 01:08Z ; K-TRAIN-6 le fusionne dans le train 6.
+- BESOIN COORD2, destinations.tsv : il faut une ligne pour les têtes actuelles de natif-garde (2770d4c631 → train 6) et de natif-bouchon (8a836d5ea0 → train 6 ; n°64 visait 56d6266fca).
+Consolidation : 235 lignes, toutes avec un verdict, 0 SANS VERDICT.
+n°66 (corriger tous les rouges) : 8 fenêtres travaillent depuis 01:24Z. R7 et R8 attendent une place (15 fenêtres sur 15). Voir ETAT.tsv.
+
+Depuis le tour de 00:54Z :
+- 00:54Z C3 : K-TRAIN-5 archivé après contrôle (unpushed_work false). Le classement n°60 est terminé et la pose est décidée (n°62). 8 fenêtres actives. Prochaine ronde à 01:20Z.
+- 00:54Z C3 : le déclencheur de la ronde de 00:52Z est arrivé à 00:54Z. Tout ce qu'il demandait était déjà fait :
+  - tsv n°60 versé à 00:32Z, empreintes égales ;
+  - n°62 et n°63 lus et appliqués ;
+  - natif-garde : RELU-OK, suite demandée ;
+  - tour publié à 00:54Z et rapport au Chef fait.
+- 00:55Z K-NATIF-GARDE (étiqueté « 00:56Z » par erreur) : natif-bouchon est PRÊT EN LOCAL, PAS poussé (ls-remote toujours 56d6266fca). Tête locale 1429562ca1 :
+  - fusion en avant de natif-garde 96598a8071 ; le .json est regénéré sous la wache (803 bancs) ;
+  - commit de note : R12 (commentaires dans les accolades d'import, mutant Q) et bannière MESURÉE ;
+  - la bannière était ABSENTE avec rollup + terser ; elle est corrigée par un greffon de sortie posé en dernier (mutant P) ;
+  - R20 : le choix de ne pas garder les écritures fs est déclaré ; R21 et le serveur D4 sont notés.
+  - Bancs ×2 fuseaux : natif-bouchon 17/17 avec paquets, natif-garde 29/29, 5/5, 14/14, 42/42, 51/51. Tous les mutants sont ROUGES.
+  - Pré-grep 13:58Z : chaque ligne est maintenant nommée (faux paquets pglite et refus attendus), mais encore APRÈS le lancement. Il s'engage à les nommer avant.
+  - ÉCART DÉCLARÉ : plusieurs node -e de comparaison ont lu HORS wache des .json de l'outil et la liste serveur (non paie). Restes /tmp/natif-bouchon-* effacés.
+  - Son message ne montrait pas encore ma demande de 00:46Z (R3 + note LIMITES sur natif-garde avant le PRÊT). Elle lui est rappelée à 00:56Z. La fusion de natif-bouchon sera refaite sur la nouvelle tête relue de natif-garde.
+- 01:00Z K-NATIF-GARDE : c3/natif-garde-1219 @2770d4c631, 1 commit sur 96598a8071 (2 fichiers, +34 −3, 0 fichier d'app).
+  - R3 : le test lit d'abord l'arbre, prend la réf en repli, et passe ROUGE s'il ne trouve ni l'un ni l'autre. Contre-épreuves (a) et (b) dans un dépôt jetable.
+  - Note LIMITES : R1, R2, R4, R5, plus les limites déjà déclarées.
+  - Compte R1 (lanceurs + nom nu) : 0 ligne dans src et scripts, aucun vrai banc concerné.
+  - Pré-grep COMPTÉ et expliqué AVANT le lancement : 13:58Z 0, NATIF 14 lignes de textes synthétiques.
+  - natif-ausschluss 6/6 en UTC et en Europe/Berlin, journal vide.
+  - Il n'a PAS suivi un hook de l'environnement qui demandait de réécrire ses commits (--amend, autre adresse) et de pousser : règles C3 respectées.
+- 01:00Z C3 : 0 nom de paie, lot_fini CONTROLE-OK (12 commits). Relecture du delta par K-REVUE-3 à 01:00Z. La fusion de natif-bouchon sera refaite sur 2770d4c631 après le RELU-OK.
+- 01:04Z K-SERVEUR-BOUCHON : c3/serveur-bouchon-1219 @fde1de9d93, 3 commits sur D3 927a36d24d : L1, L2, puis R22 et R23. 4 fichiers, +149 −35.
+  - L1 : les lanceurs sont ramenés à leur nom (import renommé, déstructuration, crochets, promisify, Worker → fork). cp[k](…) donne P, le join en variable est suivi, et une chaîne ou une regex ne compte plus comme appel.
+    - Sur le vrai arbre : 410 noms (411 avant).
+    - 2 faux positifs sortent : garde-p015 et p031-f2-uhrzeit-warnt.
+    - pglite-ausschluss passe de C à P et reste exclu ; paie-stack-filter-1219d entre en P.
+  - Performance : nurCode dépassait 10 min sur le fichier généré de 3,9 Mo. Il a arrêté SON processus. nurCode ne tourne plus que si le corps contient un mot de lanceur.
+  - L2 : ⑩ doit être en début de ligne au niveau du describe, sans condition avant. 8 mutants ROUGES.
+  - R22 : un fils TÉMOIN, avec le même env, doit être refusé par la wache sur un fichier SYNTHÉTIQUE au nom de paie (contenu « export default 1 », dans un mkdtemp). Sinon ROUGE, et 0 vrai fils.
+    - Contre-épreuve sans NODE_OPTIONS : le témoin lit ce fichier synthétique, le banc passe ROUGE et il y a 0 fils.
+    - Cas voulu et déclaré : aucun fichier du dépôt n'est concerné.
+  - R23 : le message est reformulé.
+  - Bancs 7/7 ×2 après chaque commit. 275 lectures, 0 paie. Journal : 2 refus voulus par passage (les témoins). --pruefen rc 0.
+  - Pré-grep : 3 « pglite » dans le générateur et 1 fixture vite, tous déjà déclarés. Aucun banc à serveur lancé.
+- 01:06Z C3 : 0 nom de paie, lot_fini CONTROLE-OK (base d65c47d3b2, 9 commits). Relecture par K-REVUE-4 à 01:06Z, avec 6 points, dont deux points durs : le préfiltre « mot de lanceur » de nurCode, et l'API que le témoin utilise pour lire, qui doit être refusée par toutes les wache.
+- 01:06Z C3, constat sur la wache de la prod (scripts/paie-garde.wache.mjs, lu sans aucun fichier de paie) :
+  - elle garde readFileSync, readFile, openSync, createReadStream et promises.readFile ;
+  - fs.open et fs.promises.open n'y sont gardés que pour PGlite ;
+  - copyFile, cp, rename et link n'y sont pas gardés.
+  - bank-wache.mjs garde en plus open et copyFile (promises comprises). Les trous de récursion cp et readdir ont été fermés par wache-fils.
+  - À inscrire comme reste technique RT3, et à signaler à COORD2. Aucun vrai banc connu ne passe par ces voies.
+- 01:07Z C3 : INVENTAIRE-A-PROGRAMMER, section 5 (bus c4e74fb9e2).
+  - RT2 RÉPONDU par n°62 : warum-1218 est rouge en prod jusqu'au train 6.
+  - RT3 ajouté : trous de la wache de prod (fs.open et promises.open hors PGlite, copyFile, cp, rename, link). Proposition d'un lot « wache-ouvertures ». BESOIN COORD2, propriétaire de la garde.
+  - RT4 ajouté : le patch I158 sans objet, à retirer sur ordre.
+- 01:05Z K-REVUE-3 : RELU-OK natif-garde 2770d4c631, aucun D, aucune nouvelle R.
+  - R3 OK : un chemin FIXE est lu d'abord, la réf vient en repli, le fichier jetable est effacé.
+  - La note LIMITES est juste et complète.
+  - Compte R1 refait : 0 ligne sur 2770d4c631, sur le train 5 et sur le train 6, même avec time et la forme tableau.
+  - Pré-grep compté et expliqué : 13:58Z 0 ; serveur 2 lignes et NATIF 13 lignes, toutes des textes synthétiques.
+  - natif-ausschluss 6/6 en UTC et en Europe/Berlin ; 0 refus, journal vide.
+- 01:06Z K-TRAIN-6 : NOUVELLE BASE faite. c3/train-essai-6 @296a92ec83 = fusion en avant de 437ee538df, puis de bancs-prod-t5 cb39f6c937 (0 conflit).
+  - 13 conflits résolus :
+    - 7 fichiers V2 où les mêmes lots étaient rangés autrement : côté train 5 gardé, diff contre 437 vide ;
+    - pilot/plan.js : union, +2 clés du train 6 ;
+    - 2 scripts css-feinschliff : HORS SERVICE gardé, c'est le plus strict ;
+    - fichenIndex, schalterManifest et montages : régénérés par script sous la wache.
+  - Gardes : paie-garde.vite.mjs a +17/−2 contre 437 (blocs de serveur-bouchon a0afd19205, plus stricts). Les autres gardes sont identiques et les épinglés à 0.
+  - Bancs ×2 fuseaux, journal 0 : vite-config-fermeture 14/14, hors-service 7/7, ecrans-echt 24/24, warum 16/16, ohne-id-null-prod3 23/23, prod2 31/31, prod 27/27, ohne-id-null 15/15, namen-ohne-id 3/3, montages-c2 8/8, selbst-lesen-ecran 14/14, selbst-lesen-pur 12/12, erstes-bild 14/14, heute-buero 23/23.
+  - menue-305 est ROUGE 1/5, comme attendu tant que D3 n'est pas dans le train.
+  - Déclaré : build factice pas relancé sur cette tête.
+- 01:08Z C3 :
+  - train 6 296a92ec83 : 0 nom de paie sur 45 fichiers, lot_fini CONTROLE-OK (base 437ee538df, 39 commits).
+  - PRÊT (train 6) c3/natif-garde-1219 @2770d4c631 écrit (bus 1df71af758). La merge-tree avec le train 6 n'a aucun conflit.
+  - K-TRAIN-6 fusionne natif-garde ; le build factice se fera avant le TRAIN-PRÊT 6.
+  - K-NATIF-GARDE fusionne 2770d4c631 dans natif-bouchon, puis le pousse ; K-REVUE-3 relira ce delta.
+- 01:15Z K-NATIF-GARDE : c3/natif-bouchon-1219 @8a836d5ea0 poussé. Avant, la branche était à 56d6266fca.
+  - Delta : 10 fichiers, +342 −157, 0 fichier d'app.
+  - 3 commits : bf84796847 (fusion de natif-garde 96598a8071), 1429562ca1 (R12, greffon de bannière, notes R20, R21 et D4), 8a836d5ea0 (fusion de natif-garde 2770d4c631).
+  - Conflits résolus : la note (sections gardées), natif-mutanten (blocs des deux côtés), le .json (regénéré sous la wache).
+  - Pré-grep COMPTÉS et expliqués AVANT le lancement, sur les 6 bancs : faux paquet pglite, bancs de garde sur des fichiers synthétiques, commandes refusées, et .bin/vitest dans des commentaires.
+  - Bancs ×2 fuseaux : natif-bouchon 17/17 avec paquets, natif-garde 29/29, natif-ausschluss 6/6, wache-rueckruf 14/14, wache-fils 42/42, bank-wache-revue 51/51. 0 reste dans /tmp.
+- 01:15Z C3 : 0 nom de paie, lot_fini CONTROLE-OK (base 2e1a4b21bd, 26 commits), merge-tree avec le train 6 296a92ec83 sans conflit.
+  - Relecture du delta par K-REVUE-3 à 01:15Z, car K-REVUE-4 relit serveur-bouchon. Points : fusions, R12, greffon de bannière, choix R20.
+- 01:17Z K-REVUE-4 : RELU-OK serveur-bouchon fde1de9d93. L1, L2, R22 et R23 sont fermés. Les restes vont dans les LIMITES (règle de clôture) ; AUCUN vrai banc ne s'échappe.
+  - R24 (L1) : 6 formes rares s'échappent encore (Worker renommé, wt.Worker, import masqué par join, cluster.fork, bind). Le préfiltre laisse passer l'import masqué. Aucun banc ni aide du dépôt ne les utilise.
+  - Vrai arbre : 410 noms. garde-p015 et p031-f2 ne lancent RIEN. pglite-ausschluss et paie-stack-filter-1219d sont en P et restent exclus des 2 projets.
+  - R25 (L2) : 3 formes donnent encore PROUVÉ (describe conditionnel, return avant ou dans ⑩). Le vrai banc est intact.
+  - R22 ACCEPTABLE :
+    - le fichier synthétique contient « export default 1 », dans un mkdtemp, jamais un fichier du dépôt ;
+    - le témoin lit par readFileSync, gardé par toutes les wache. Mesuré : 2 refus voulus par passage, dans les fils témoins ;
+    - 0 dossier restant dans /tmp.
+  - R26 (famille wache) : renameSync et linkSync vers un nom de paie ne sont gardés par aucune wache. Cela confirme RT3.
+  - R27 : déclarer le témoin dans la note, et dire explicitement que la contre-épreuve sans NODE_OPTIONS fait lire le fichier synthétique par un fils sans garde.
+  - Bancs ×2 fuseaux : serveur-ausschluss 7/7, bouchon-wurzel 4/4, les 4 menue-305 verts. --pruefen rc 0. Pré-grep compté AVANT, aucun banc à serveur.
+- 01:18Z C3 → K-SERVEUR-BOUCHON : un commit de NOTE SEULEMENT avant le PRÊT.
+  - Lignes « # » dans l'en-tête du txt, avant « ## A », car natif-ausschluss y lit la classe A : R24, R25, R26, R27, plus la déclaration explicite de la lecture sans garde du fichier synthétique (sans écrire son nom).
+  - C3 vérifiera que le commit ne touche que la note, puis écrira le PRÊT (train 6).
+- 01:20Z A5 K-VERIF (passage 01:15Z) : bus 35c4f1ef22, conflits 0, tests 8/8 et 62/62. Prod = essai = 437ee538df.
+  - Compteurs : A1=0, A2=4, B1=62, B2=46, B3=0, C=0, D=0.
+  - File C3 : ATTENTE 13, dont 11 lots pas encore bâtis sur le nouvel essai (ils entrent par fusion en avant).
+  - PÉRIMÉ 2 (css-feinschliff, natif-bouchon 56d6 → 8a83). SERVEUR (noms) : 3 branches, toutes connues.
+  - 0 banc lancé, 0 incident paie. Prochain passage 01:45Z.
+- 01:12Z à 01:18Z COORD2 :
+  - n°64 : natif-bouchon → train 6 ;
+  - n°65 : les 109 clés sont AN (1429 clés « an » en prod) ; C3 ouvre un lot de correction au train 6 pour tout défaut d'écran ;
+  - n°66, URGENT, ordre du Chef : corriger TOUS les rouges du train 5 (R1-R8 : 344 fichiers ; NON-PROUVE : 39) ;
+  - n°67 : migrations et clés du train 5 contrôlées.
+- 01:25Z C3, n°66 :
+  - REGLES-FENETRES complétées (section n°66, bus a8980d900f). K-REVUE-2 archivé (unpushed_work false).
+  - 8 fenêtres lancées à 01:24Z sur 437ee538df : R1a, R1b, R2, R3, R4, R5, R6 (Sonnet), NON-PROUVÉ (Opus).
+  - ETAT.tsv rempli. R7 et R8 attendent une place : 15 fenêtres sur 15 sont ouvertes.
+  - Réponse n°64 à n°67 publiée (bus bcbc7fd40b).
