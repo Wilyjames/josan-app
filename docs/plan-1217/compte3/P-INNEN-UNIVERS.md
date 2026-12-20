@@ -25,3 +25,7 @@
 - `UNIVERS_DOMAENEN` = kraftstoff, mitarbeiter, baustelle (liste exacte, toEqual, dans les bancs Kraftstoff et Baustelle).
 - `BILD_QUELLEN.baustelle` = schichten, unterkunft, tagesberichte, ln (les seules sources que l'adaptateur dessine ; dessin seul, lib/fixPlanspielInnenQuellen1220.js non touché).
 - Banc Baustelle : la fiche se compare à `karte.jsx#Karte`, même assertion. Banc capture : sections Mitarbeiter et Baustelle gardées toutes deux.
+
+## P-INNEN-UNIVERS-2 (branche c3/p-innen-univers-2-1220, depuis 66d059e3b4) — les 15 autres domaines
+- Lot 1 : fuhrpark, material, unterkunft, fahrgemeinschaft, antraege (vue générique, objekte = tableau) : 1 ligne de domaines + leurs sources dans `BILD_QUELLEN`.
+- Bancs : `__tests__/_faelle2.js` (un cas par domaine : LECTEUR RÉEL, données inventées neutres, voll / leer / ungelesen), `univers-lot2-1220` (AUS à l'octet, maisons = objets lus, Keine Einträge, nicht gelesen, fiche = carte, Liste = avant), `univers-capture-lot2-1220` (Bild et Liste, 390 et 1440). Un domaine de plus = un cas de plus dans la table.

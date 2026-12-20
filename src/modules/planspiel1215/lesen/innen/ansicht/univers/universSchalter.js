@@ -12,6 +12,8 @@ export const UNIVERS_DOMAENEN = Object.freeze([
   "kraftstoff",   // P-INNEN-UNIVERS (Opus), le premier
   "mitarbeiter",  // P-INNEN-UNIVERS-MA (Sonnet)
   "baustelle",    // P-INNEN-UNIVERS-BAU (Sonnet)
+  // P-INNEN-UNIVERS-2 (Opus), lot 1 : vue générique (objekte = tableau), sources dessinées dans universModell.js#BILD_QUELLEN
+  "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege",
 ]);
 
 /** Vrai seulement si la carte dit « an » ; toute erreur = AUS. */

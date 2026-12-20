@@ -88,6 +88,12 @@ export function zustandWort(o) {
 export const BILD_QUELLEN = Object.freeze({
   mitarbeiter: Object.freeze(["tankanfragen", "antraege"]),
   baustelle: Object.freeze(["schichten", "unterkunft", "tagesberichte", "ln"]),   // l'adaptateur ne dessine que ces quatre sources
+  // P-INNEN-UNIVERS-2, lot 1 : la source d'où le lecteur tire TOUS ses objets (lu dans lesen/innen/<domaine>.js)
+  fuhrpark: Object.freeze(["uebersicht"]),
+  material: Object.freeze(["uebersicht"]),
+  unterkunft: Object.freeze(["unterkuenfte"]),
+  fahrgemeinschaft: Object.freeze(["fahrgemeinschaften", "vorschlaege", "probleme"]),
+  antraege: Object.freeze(["antraege"]),
 });
 
 /** Vide : « Keine Einträge. » si la source des objets est lue (ou rien n'est dit non lu) ; « Objekte: nicht gelesen. » sinon. */
