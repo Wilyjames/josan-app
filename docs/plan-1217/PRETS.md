@@ -534,3 +534,24 @@
   - LIMITE 1 : le serveur n'a toujours aucune garde Projekte.
   - LIMITE 2, URGENTE, voir BESOIN de 02:51Z : l'écran Regler (KettenRegler.jsx, clé vernetzung:kette_1217, « an » dans ist-prod.json) a des boutons de Stufe pour TOUTES les Ketten. Ce hotfix ne couvre pas ce chemin.
 - C3 02:53Z PRÊT (train 6) c3/v2-signale-buendeln-1220 @ffdb7fe972 (C-SIGNALE lot 1), base 437ee538df, 1 commit, 6 fichiers, 0 suppression, 0 épinglé, 0 nom de paie. Clé concept:v2_signale_buendeln_1220 (AUS), fiche docs/schalter/concept-v2-signale-buendeln-1220.md, 1 ligne dans le plan des clés. Clé AN : les lignes de simple information d'un profil (ni wichtig, ni vorrang, ni escalade, selon la règle du moteur) deviennent UNE ligne « n Hinweise gebündelt », avec l'échéance la plus proche ou « ohne Frist ». Ni lieu, ni nom, ni motif. AUS : aucun paramètre ajouté ; la preuve compare la sortie à celle du fichier de la prod, calculée à l'exécution, sur 3 profils. lot_fini CONTROLE-OK. 0 conflit avec le train 6 ni avec C-AUSF. Bancs, UTC et Berlin, 0 refus : signale-buendeln-1220 10/10, l1-1218 8/8, lot5-signale-assistent 17/17, signal-zustaende 15/15, kreislauf-k-r4-1219 17/17, besoin-i120-signale-audit12 3/3, pilot-profil-1219 27/27, c2-cles-2bis 198/198, signale-alle-1218 24/24, raccords-c1-aus-octet 5/5. Rouges sans lien avec le lot : lot6-konvergenz, sicht-1218 et pilot-1218, déjà connus. Écart déclaré : un lancement a passé « UTC » comme filtre vitest. 2 fichiers de plus ont tourné (non paie, sous bank-wache, 0 refus), puis le banc a été relancé correctement.
+- C3 02:55Z PRÊT (train 6) c3/v2-beleg-stand-1220 @fe353da098 (C-DOSSIER lot 1). Base 437ee538df, 1 commit, 7 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_beleg_stand_1220 (AUS), fiche docs/schalter/concept-v2-beleg-stand-1220.md, 1 ligne dans le plan des clés.
+  - Changements : V2Dossier.jsx, 1 ligne modifiée (le Dossier réel passe par belegDazu) ; nachweisHost.jsx, belegSicht.js et V2BelegStand.jsx (nouveau).
+  - AUS : belegDazu rend le MÊME objet, et le HTML du Dossier est identique (banc).
+  - AN : la carte « Beleg · Stand » sous le Dossier réel. Il n'existe aucune source de pièces dans l'app, donc la carte dit « Belege: nicht gelesen ».
+  - Empfehlung : n'allumer qu'avec un lecteur réel des pièces. C'est un BESOIN, qui demande une lecture ou une migration.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6, C-AUSF et C-SIGNALE.
+  - Bancs, UTC et Berlin, 0 refus : beleg-stand-1220 9/9, nachweis-ecran-1219 9/9, ecrans-172-1217 25/25, montages-c2-1219 8/8, c2-cles-2bis-1219 198/198, pilot-173-174 17/17, pilot-profil-1219 27/27.
+  - Non lancés, à cause d'une ligne de pré-grep : aus-octet-global-1219 et c2-maquette-pilot. pilot-1218 reste NON PROUVÉ (garde).
+  - ÉCART déclaré : un grep récursif du système (noms seulement) au début, contre la règle PAIE. Rappel envoyé.
+- C3 02:55Z PRÊT (train 6) c3/v2-wissen-am-1220 @5b35d643d7 (C-ZEIT lot 1). Base 437ee538df, 1 commit, 9 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_wissen_am_1220 (AUS), fiche docs/schalter/concept-v2-wissen-am-1220.md, 1 ligne dans le plan des clés.
+  - Changements : V2ZeitBand.jsx, 1 import et 1 montage dans v2ZeitDazu ; nouveaux zeit/lesungen1220.js et ansicht/zeitluecken1220.
+  - AN, sous la Bezugszeit : la carte « Passé: damals gewusst, heute bekannt ».
+    - Source : la lecture existante zwilling_kette_woche_lesen (lecture seule). Une valeur écrite après la Bezugszeit donne « damals: nicht gelesen ».
+    - Leitung seulement ; un Mitarbeiter voit « Keine Berechtigung », sans aucune requête.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6, C-AUSF et C-SIGNALE.
+  - Bancs, UTC et Berlin, 0 refus : wissen-am-1220 30/30, zeit-genau-1219 13/13, zeit-audit13-1219 11/11, ecran-zeit-1219 12/12, zeit-schnitt-1219 10/10, prognose-host-1219 20/20, c2-cles-2bis-1219 198/198, c2-maquette-zeit 5/5, c2-zeit-schnitt-1219 5/5, zeit-echt-13-1-13-4-16-6 13/13, pilot-173-174 17/17, einstellen-b-1219 20/20.
+  - zeit.test.js : 33/34, rouge déjà connu.
+  - RÉSERVE : la référence AUS du banc est le rendu de la prod écrit tel quel dans le banc (fonction « gestern »), donc FIGÉ. Si un train change v2ZeitDazu, la fenêtre d'assemblage le SIGNALE et ne modifie rien.
+  - NICHT GELESEN : la valeur d'avant une correction. Le journal zwilling_kette_woche_verlauf n'est lisible que par le service. Il faut une lecture (migration) : BESOIN.
