@@ -444,3 +444,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T03:19Z	c3/v2-kataloge-vergleich-1220	77ea9e28db	C-SELBST	C3	CONTROLE-OK	-	concept:v2_kataloge_vergleich_1220	base 437ee538df (1 commits)
 2026-12-20T03:24Z	c3/v2-gewinn-marginal-1220	234c77f4f0	K-LOTS-TAFEL	C3	CONTROLE-OK	-	concept:v2_distinkt_klick_1220,concept:v2_gewinn_marginal_1220,concept:v2_reserve_soll_1220	base 437ee538df (7 commits)
 2026-12-20T03:27Z	c3/regler-ketten-einzeln-1220	fd902cdaa3	COORD2	C3	CONTROLE-OK	-	fix:regler_ketten_einzeln_1220	base 499e94f188 (1 commits)
+2026-12-20T03:28Z	c3/v2-lektion-schwelle-1220	67a1aa1456	C-DIVERS	C3	CONTROLE-OK	-	concept:v2_ablaeufe_dossier_1220,concept:v2_lektion_schwelle_1220,concept:v2_prognose_ist_1220	base 437ee538df (3 commits)
+2026-12-20T03:28Z	c3/v2-lage-verbraucher-1220	13cfc1d391	C-SELBST	C3	CONTROLE-OK	-	concept:v2_kataloge_vergleich_1220,concept:v2_lage_verbraucher_1220	base 437ee538df (2 commits)
+2026-12-20T03:29Z	c3/v2-assistent-dossier-1220	b960372cd1	C-ENTSCH	C3	CONTROLE-OK	-	concept:v2_assistent_dossier_1220,concept:v2_ausfuehrung_bleibt_1220,concept:v2_dossier_folge_1220,concept:v2_geste_nachweis_1220,concept:v2_vorpruefung_abweichung_1220	base 437ee538df (5 commits)
