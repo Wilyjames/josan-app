@@ -544,3 +544,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T13:43Z	c3/p-innen-sperren-1220	a38ed01460	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	fix:planspiel_innen_sperren_1220	base af681c95c5 (2 commits)
 2026-12-20T13:46Z	c3/p-innen-liens-kasten-1220	e94a45ba11	P-INNEN-RELEVE	C3	CONTROLE-OK	-	fix:planspiel_innen_liens_kasten_1220	base af681c95c5 (2 commits)
 2026-12-20T13:47Z	c3/p-innen-bau-material-1220	98b1ed9552	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	fix:planspiel_innen_bau_material_1220	base af681c95c5 (2 commits)
+2026-12-20T13:56Z	reprise/c2-hotfix-innen-l-1220	e01dc77734	COORD2	C3	CONTROLE-OK	-	fix:planspiel_innen_bau_material_1220,fix:planspiel_innen_liens_kasten_1220,fix:planspiel_innen_ma_ln_1220,fix:planspiel_innen_signale_1220,fix:planspiel_innen_sperren_1220	base af681c95c5 (13 commits)
