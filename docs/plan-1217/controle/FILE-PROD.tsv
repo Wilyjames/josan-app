@@ -601,3 +601,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T16:57Z	reprise/c2-hotfix-h13-1220	890d924aa5	COORD2	C3	CONTROLE-OK	-	-	base 10e8515737 (12 commits)
 2026-12-20T17:00Z	c3/allumer-r3b-chromium-1220	dd000516f3	K-R3-B	C3	CONTROLE-OK	-	-	base 90dcb61c36 (2 commits)
 2026-12-20T17:06Z	c3/v2-variante-neu-1220	6f0898a63f	K-CLES-ETEINTES	C3	CONTROLE-OK	-	concept:v2_variante_neu_1220	base 90dcb61c36 (9 commits)
+2026-12-20T17:18Z	c3/rouges-scene-drapeau-1220	c1c7175115	K-R3-B	C3	CONTROLE-OK	-	-	base 10e8515737 (2 commits)
+2026-12-20T17:18Z	c3/v2-variante-neu-1220	7e3e5c1581	K-CLES-ETEINTES	C3	CONTROLE-OK	-	concept:v2_variante_neu_1220	base 10e8515737 (10 commits)

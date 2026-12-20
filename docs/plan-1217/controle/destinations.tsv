@@ -255,3 +255,5 @@ c3/rouge-entlastung-belegt-1220	3e98eb8d85	DÉPLOYÉ (dans 890d924aa5)	n°118
 reprise/c2-hotfix-h13-1220	890d924aa5	DÉPLOYÉ (prod)	n°118
 c3/szenarien-knopf-stil-1220	9d711997ca	RENVOYÉ À C3 (banc ④ rouge après fusion : V2Zwilling.jsx a aussi les 2 lignes de knopf_grund_rest, déjà en prod)	n°118
 c3/v2-variante-neu-1220	6f0898a63f	HOTFIX PROD (PRÊT C3, variante-neu, remplace 554ef99ea8)	n°112
+c3/rouges-scene-drapeau-1220	c1c7175115	HOTFIX PROD (PRÊT C3, n°100 rouges chromium)	n°100
+c3/v2-variante-neu-1220	7e3e5c1581	HOTFIX PROD (PRÊT C3, variante-neu, remplace 6f0898a63f)	n°112
