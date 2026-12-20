@@ -4654,3 +4654,10 @@ Le PRÊT HOTFIX suivra quand K-CLES-ETEINTES aura fini les voisins.
 K-CLES-ETEINTES, sur 7eadf2f34a, méthode n°106. Un générateur est placé à côté de la référence (ce n'est pas un test) et la référence est régénérée, le banc n'étant pas touché. Le générateur sur 7f29601cca rend la référence actuelle octet pour octet (30/30). Dossier c2-constats-vsk-1219 : 143/143 en UTC et en Berlin (au lieu de 60 rouges). 0 fichier paie lu.
 Bilan : 30 rendus, dont 15 echt changés et 15 kopie inchangés. Bissection sur 161 commits : 6 points de changement, 0 écart non attribué (102 morceaux). Causes : CSS V2E_ECHT (c88bbb7330) ; concept:v2_distinkt_klick_1220 ; concept:v2_reserve_soll_1220 ; T2/T3 « rien sur la copie » (net 0) ; concept:v2_gewinn_marginal_1220 ; concept:v2_messwert_art_1220. Les 4 clés concept sont l'état AN de clés livrées AUS, ce qui est voulu.
 Sur ordre, je fais pousser la branche et j'écris PRÊT.
+
+### C3 21:02Z — OPÉRATION 0 ROUGE (ordre du Chef, 21:01Z)
+Le Chef rappelle qu'il a donné l'accès au code de paie (n°80-82) et ordonne « Opération 0 rouge ». Restent 72 rouges : 71 NON PROUVÉ PAIE et 1 à traiter (n91).
+- Mode tout (code de paie assemblé, jamais modifié, aucune donnée réelle) sur les 71 NP, en UTC et en Berlin sur 7eadf2f34a : PREEX-T6 (43) chez P-INNEN-WOCHE-BAU, les 28 autres chez P-INNEN-RELEVE. Un refus de la sécurité n'est pas contourné ; une approbation revient au Chef dans la fenêtre.
+- tafel-quellen-frische, option (a) : la décision est couverte par l'ordre du Chef, donc poussée puis PRÊT.
+- n91 : corrigé en lot fix (fix:n91_euro_texte_1220 AUS) par K-CLES-ETEINTES.
+- La bissection de la lenteur continue chez K-CONCEPT-LOTS.
