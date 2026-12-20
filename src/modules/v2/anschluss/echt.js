@@ -16,6 +16,7 @@ import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pf
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
 import { gesamtPruefen } from "../szenario/gesamt.js"; import { neuBewertungMerken, neuberechnenEinrichten, V2_NEUBERECHNEN } from "../zeit/neuBewertung168.js"; import * as NEUBERECHNEN_MOTOR from "./neuberechnen.js"; import { schalterAn as schalterAn168 } from "../../../lib/schalterKarte.js"; neuberechnenEinrichten({ an: () => schalterAn168(V2_NEUBERECHNEN) === true, motor: NEUBERECHNEN_MOTOR });   // RACCORD C1 n° 19 (concept:v2_neuberechnen_1219 ; AUS : rien gardé, sortie de `lauf` identique)
 import { fehlDomaenen, domaenenAlleAn, mittelGruende } from "./domaenenAlle1219.js";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : ["personal"] comme hier)
+import { textOhneIds } from "./personalKeineId1220.js";   // fix:v2_personal_ohne_id_1220 (AUS : le texte du moteur, même chaîne)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -251,7 +252,7 @@ export function doppeltFall({ a }, k) {
   const bed = ids.map((id) => a.eingabe.bedarfe.find((b) => b.engagementId === id));
   return {
     person: anzeige.get(k.ressourceId) || EINE_PERSON, ressourceId: k.ressourceId, zeit: segmentText(k.segment),
-    baustellen: bed.map((b) => (b ? txt(b.baustelle) : "—")), antwort: t.antwort, satz: t.text,
+    baustellen: bed.map((b) => (b ? txt(b.baustelle) : "—")), antwort: t.antwort, satz: textOhneIds(t.text, a.eingabe.bedarfe),
     verdikte: t.gemeinsam.verdikte.map((v) => anzeigeEcht(v, a)),   // la question « et si » est une question de personnel
   };
 }
