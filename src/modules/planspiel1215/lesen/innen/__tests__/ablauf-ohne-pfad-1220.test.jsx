@@ -11,6 +11,8 @@ import InnenAnsicht from "../ansicht/InnenAnsicht.jsx";
 import { lesenInnenAblauf, ablaufInnenId } from "../ablauf.js";
 import { ABLAUF_OHNE_PFAD_SCHALTER, ablaufOhnePfadAn } from "../_innen.js";
 import { quellen, HEUTE } from "../ansicht/__tests__/_zentrale-demo.js";
+import { lesenListe } from "../../liste.js";
+import { ausDerStadt, ABLAUF_OHNE_PFAD_SCHALTER as STADT_SCHALTER } from "../../../liste/stadt.js";
 
 const ALLE = Object.assign([], { includes: () => true });
 const PROFILE = ["chefin", "master", "teamleiter", "einsatzleiter", "verwaltung"];
@@ -70,5 +72,39 @@ describe("fix:planspiel_ablauf_ohne_pfad_1220", () => {
     expect(aus.titel).toMatch(/\.jsx/);
     expect(an.titel).toBe("Nachrichten aus dem Showroom übernehmen");
     expect((K.ablaeufe || []).filter((a) => PFAD.test(a.name || "")).map((a) => a.id)).toEqual([id]);
+  });
+
+  // ---- la liste des Abläufe (lesen/liste.js) : le même titre que dans l'intérieur (ablaufTitelVon) ----
+  const eintraege = () => [
+    { art: "ablauf", id: "D1.dispoteam.showroomUebernahme", name: "Nachrichten aus App.jsx übernehmen", schritte: [{ nr: 1, titel: "Nachrichten aus dem Showroom übernehmen" }] },
+    { art: "ablauf", id: "D5.tagesbericht.autoErinnerung", name: "Tagesbericht nicht ausgefüllt — Erinnerung 16:00 und 08:30", schritte: [{ nr: 1, titel: "Erinnern" }] },
+    { art: "ablauf", id: "x.nur.dateiname", name: "Aus src/legacy/App.jsx:12", schritte: [{ nr: 1, titel: "Schritt in App.jsx" }] },
+  ];
+  const liste = (extra) => lesenListe({ ablaeufe: { eintraege: eintraege() }, ...extra }, { profil: "chefin", heute: HEUTE });
+  const titel = (r) => r.zeilen.filter((z) => z.art === "ablauf").map((z) => z.titel).sort();
+
+  it("liste : AUS = hier, à l'octet (avec et sans la clé) ; AN : le même titre que dans l'intérieur, aucun nom de fichier", () => {
+    const a = liste({});
+    expect(JSON.stringify(liste({ ablaufOhnePfadAn: false }))).toBe(JSON.stringify(a));
+    expect(titel(a)).toEqual(["Nachrichten aus App.jsx übernehmen", "Tagesbericht nicht ausgefüllt — Erinnerung 16:00 und 08:30", "Aus src/legacy/App.jsx:12"].sort());   // contre-épreuve
+    const an = liste({ ablaufOhnePfadAn: true });
+    expect(titel(an)).toEqual(["Nachrichten aus dem Showroom übernehmen", "Tagesbericht nicht ausgefüllt — Erinnerung 16:00 und 08:30", "Ablauf"].sort());
+    expect(titel(an).join(" ")).not.toMatch(PFAD);
+    // le titre de la liste = celui de l'intérieur
+    const innen = lesenInnenAblauf(mitKarte(quellen(), "an"), { profil: "chefin", heute: HEUTE, rechte: ALLE, ziel: "D1.dispoteam.showroomUebernahme" });
+    expect(titel(an)).toContain(innen.titel);
+    // tout le reste des lignes est inchangé
+    const ohneTitel = (r) => r.zeilen.map(({ titel: _t, ...z }) => z).sort((x, y) => String(x.id).localeCompare(String(y.id)));
+    expect(ohneTitel(an)).toEqual(ohneTitel(a));
+  });
+
+  it("liste : l'hôte (liste/stadt.js) n'ajoute la clé aux sources que si elle est « an » ; AUS = la même entrée qu'avant", () => {
+    expect(STADT_SCHALTER).toBe(ABLAUF_OHNE_PFAD_SCHALTER);
+    const w = { PL_APP: {}, PL: {}, PL_SEITE: null };
+    const aus = ausDerStadt(w, () => false).quellen, an = ausDerStadt(w, (k) => k === ABLAUF_OHNE_PFAD_SCHALTER).quellen;
+    expect(Object.prototype.hasOwnProperty.call(aus, "ablaufOhnePfadAn")).toBe(false);
+    expect(an.ablaufOhnePfadAn).toBe(true);
+    const { ablaufOhnePfadAn: _x, ...rest } = an;
+    expect(Object.keys(rest).sort()).toEqual(Object.keys(aus).sort());
   });
 });
