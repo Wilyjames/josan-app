@@ -8,7 +8,7 @@ import fs from "node:fs";
 // PAIE_AUSSCHLUSS (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs), concordance vérifiée par le banc.
 const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
   ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
-  ":(exclude,glob)**/maLohnSicht.js"];
+  ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/lib/woche.js"];   // = d2-alt-spuren.mjs (garde resserrée, c3/rouges-preex2-ab-1220)
 const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 import path from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
