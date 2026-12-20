@@ -18,6 +18,7 @@ import { libellDazu } from "../libellen/LibellZeile.jsx";   // LOT 5 : libellé 
 import { V2S_CSS } from "./stil.js";
 import { selbstRueckVersionAn, INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js";   // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218)
 import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+import { faelleListeAn } from "./faelleListe1220.js"; import { FaelleListe1220 } from "./FaelleListe1220.jsx";   /* LOT 7 (concept:v2_selbst_faelle_liste_1220, §14.7) : AUS = rien monté, rien lu */
 
 /** Le client serveur de l'app, chargé au premier appel (comme selbstPorten de la page) ; injecté dans la brique pure porten.js. */
 export async function echtesRpc(name, args) {
@@ -163,6 +164,7 @@ function Inhalt({ porten, nurLesen }) {
             </li>
           ))}
         </ul>
+        {faelleListeAn() ? <FaelleListe1220 porten={P} rpc={echtesRpc} fenster={{ von: faelle.von, bis: faelle.bis, tage }} /> : null}
 
         {meldung ? (
           <div data-v2s-meldung="" {...(meldung.fehler ? { "data-fehler": "" } : {})} role={meldung.fehler ? "alert" : "status"}>
