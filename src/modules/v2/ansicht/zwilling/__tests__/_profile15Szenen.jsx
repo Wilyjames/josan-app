@@ -1,5 +1,5 @@
 // V2-PROFILE15 (compte 3, 20.12.2026) — les scènes de V2Modi (Digitaler Zwilling), rendues côté serveur. N'importe QUE des modules
-// présents sur la base (prod 437ee538df) : le même fichier est rendu sur la base (worktree, _basisAbdruck.js) et sur l'arbre testé.
+// présents dans l'arbre testé ; chaque scène est rendue DANS le processus du banc (la référence est le rendu clé absente ; aucun worktree, aucun fils).
 // Données INVENTÉES (_echtWelt.js, _rechteLokal1219.js : copie sans paie). Aucune paie, aucune écriture.
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
