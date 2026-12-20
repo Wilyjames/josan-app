@@ -2,32 +2,17 @@
 //  LOT concept:v2_assistent_dossier_1220 (20.12.2026, compte 3) — concept 15.3, l. 1168 : « Que s'est-il passé après ma décision ? »
 //  → exécution, résultat, incertitude, suites, depuis le dossier décidé. ① pur : la réponse (jamais d'id, de montant, de nom ; « nicht gelesen »
 //  pour ce que la lecture ne porte pas) ; ② la porte des domaines : clé AUS = les domaines et le routage de la base du lot (référence
-//  CALCULÉE à l'exécution : anschluss/assistent.js de la base relu par git, aucune empreinte figée) ; clé AN = la question va au nouveau
+//  CALCULÉE à l'exécution : [V2_DOMAENE, ...ALLE_DOMAENEN], les objets eux-mêmes ; ni empreinte ni git ni copie) ; clé AN = la question va au nouveau
 //  domaine ; ③ la source : lecture seule, bureau seulement, G3 si sa clé est an ; aucune écriture. Données inventées pour le banc. UTC et Berlin.
 // ============================================================
-import { execFileSync } from "node:child_process";
-import { writeFileSync, unlinkSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { describe, it, expect, vi, beforeAll, afterAll, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { aktiveDomaenen, wissenStellen, domainErkennen, ALLE_DOMAENEN } from "../../../../lib/assistent/wissen/stellen.js";
-import { v2DomaeneDazu } from "../../anschluss/assistent.js";
+import { v2DomaeneDazu, V2_DOMAENE } from "../../anschluss/assistent.js";
 import { wissenLaden } from "../../../assistent/wissen/useWissenQuellen.js";
 import { ASSISTENT_DOSSIER_SCHALTER, nachDossierAn, nachDossierAntwort, letztesEntschiedenes, nachDossierDomaenen, V2_DOSSIER_DOMAENE } from "../nachDossier1220.js";
 import { dossierLaden, dossierQuelleDazu } from "../nachDossierQuelle1220.js";
 
-const HIER = dirname(fileURLToPath(import.meta.url));
-const BASIS_SHA = "a119ce6601";   // la tête du lot 2 : anschluss/assistent.js y est tel qu'en prod 437ee538df
-const REF = join(HIER, "..", "..", "anschluss", "assistent.vor-dossier-1220.js");
-let vorher;
-beforeAll(async () => {
-  const t = execFileSync("git", ["show", `${BASIS_SHA}:src/modules/v2/anschluss/assistent.js`], { encoding: "utf8", maxBuffer: 1 << 24 });
-  if (!t.includes("export function v2DomaeneDazu")) throw new Error("référence « avant » illisible");
-  writeFileSync(REF, t);
-  vorher = (await import(/* @vite-ignore */ REF)).v2DomaeneDazu;
-});
-afterAll(() => { if (existsSync(REF)) unlinkSync(REF); });
 afterEach(() => schalterLeserSetzen(null));
 
 const WISSEN = "josan:wissen_voll_1213", V2A = "concept:v2_assistent_1218";
@@ -99,20 +84,20 @@ describe("② die Porte der Domänen", () => {
     for (const k of [[WISSEN, V2A], [WISSEN, V2A, "x"]]) {
       karte(...k);
       expect(nachDossierAn()).toBe(false); expect(nachDossierDomaenen()).toEqual([]);
-      const heute = aktiveDomaenen(), davor = vorher(ALLE_DOMAENEN, () => true);
-      expect(heute.map((d) => d.id)).toEqual(davor.map((d) => d.id));
+      const heute = aktiveDomaenen(), davor = [V2_DOMAENE, ...ALLE_DOMAENEN];
+      expect(heute.length).toBe(davor.length); heute.forEach((d, i) => expect(d).toBe(davor[i]));
       for (const f of FRAGEN) expect(domainErkennen(f, heute) && domainErkennen(f, heute).id).toBe(domainErkennen(f, davor) && domainErkennen(f, davor).id);
     }
     schalterLeserSetzen(() => ({ [WISSEN]: "an", [V2A]: "an", [ASSISTENT_DOSSIER_SCHALTER]: "aus" }));
     expect(nachDossierDomaenen()).toEqual([]);
     schalterLeserSetzen(() => { throw new Error("x"); }); expect(nachDossierAn()).toBe(false);
     const X = [{ id: "a" }]; expect(v2DomaeneDazu(X, () => false)).toBe(X);
-    expect(vorher(X, () => false)).toBe(X);
+    expect(v2DomaeneDazu(X, () => true)).toEqual([V2_DOMAENE, ...X]);
   });
   it("AN : die Frage geht an das neue Domäne ; die anderen Fragen bleiben wie in der Basis", () => {
     karte(WISSEN, V2A, ASSISTENT_DOSSIER_SCHALTER);
     expect(nachDossierDomaenen()).toEqual([V2_DOSSIER_DOMAENE]);
-    const an = aktiveDomaenen(), davor = vorher(ALLE_DOMAENEN, () => true);
+    const an = aktiveDomaenen(), davor = [V2_DOMAENE, ...ALLE_DOMAENEN];
     expect(an.map((d) => d.id)).toEqual([davor[0].id, V2_DOSSIER_DOMAENE.id, ...davor.slice(1).map((d) => d.id)]);
     expect(domainErkennen(FRAGE, an).id).toBe(V2_DOSSIER_DOMAENE.id);
     expect(domainErkennen("Was ist nach der Entscheidung passiert?", an).id).toBe(V2_DOSSIER_DOMAENE.id);

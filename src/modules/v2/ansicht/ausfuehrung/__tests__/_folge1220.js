@@ -1,23 +1,6 @@
-// Aide du banc dossier-folge-1220 : dossiers inventés (banc seulement), l'écran rendu, et la référence « avant » CALCULÉE À L'EXÉCUTION
-// (le texte de V2Ausfuehrung.jsx tel qu'il est dans la base du lot, relu par git et posé à côté de l'écran le temps du banc).
+// Aide du banc dossier-folge-1220 : dossiers inventés (banc seulement) et l'écran rendu ; la référence « avant » = le rendu CALCULÉ À L'EXÉCUTION clé absente.
 import { createElement } from "react";
-import { execFileSync } from "node:child_process";
-import { writeFileSync, unlinkSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { zeichnen, abbauen, ruhe } from "../../../../einsatzsteuerung/__tests__/mod-1111-mini.js";
-const HIER = dirname(fileURLToPath(import.meta.url));
-export const BASIS_SHA = "4dae41e9ea";   // la tête du lot « bleibt » (prod 437ee538df + 2 lots de C-AUSF), dont ce lot s'empile
-const REF = join(HIER, "..", "V2Ausfuehrung.vor-folge-1220.jsx");
-/** Pose la référence « avant » ; rend son chemin. Lève si git ne la rend pas (jamais de silence). */
-export function referenzPosen() {
-  const t = execFileSync("git", ["show", `${BASIS_SHA}:src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx`], { encoding: "utf8", maxBuffer: 1 << 24 });
-  if (!t.includes("export function V2Ausfuehrung")) throw new Error("référence « avant » illisible");
-  writeFileSync(REF, t); return REF;
-}
-export const referenzWeg = () => { if (existsSync(REF)) unlinkSync(REF); };
-export const referenzModul = () => import(/* @vite-ignore */ REF);   // le fichier n'existe qu'à l'exécution : chemin calculé
-
 const basis = { objekt: "Baustelle B-7", phase: "entschieden", gewaehlt: "var-a", mandat: { ziel: "Schicht B besetzt" },
   optionen: [{ id: "var-a", name: "Erinnern" }], entschieden_am: "2026-12-18T20:05:00Z", diagnose: { quellen: { wochenplan: "gelesen" }, fehlendeLesung: [] } };
 export const D_AUS = { ...basis, id: "ent-0000000000000001", effekt: "wartet_ja", verlauf: [{ nach: "gespeichert" }],

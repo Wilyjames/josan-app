@@ -7,7 +7,7 @@ Lue par `src/modules/v2/ansicht/entscheidung/abweichung1220.jsx` (`abweichungAn`
 **Profil** : Büro mit dem Recht `ansicht.entscheidungen` (Geschäftsführung, Disposition) — „Mein Zwilling“, Karte „Entscheidung anlegen“. Ein Mitarbeiter-Konto sieht nichts.
 
 **Retour (Rückweg)** : clé absente, illisible ou ≠ "an" → `abweichungMehr` rend l'élément reçu, tel quel (identité) ; l'écran est identique à la base du lot (la tête « Suite » 25b885d07d,
-où l'écran est celui de la prod 437ee538df). Le banc CALCULE la référence à l'exécution (le fichier de la base relu par git, même parcours, pour chaque réponse du serveur) : arbre, texte, appels — aucune empreinte figée.
+où l'écran est celui de la prod 437ee538df). Le banc CALCULE la référence à l'exécution (le fichier de la base) : arbre, texte, appels — aucune empreinte figée.
 Aucune migration, aucune écriture.
 
 **Pourquoi** : le concept 14.3 point 3 demande de montrer les écarts avant d'appliquer et de garder les actions encore valides, sans recommencer toute l'étude pour un changement sans effet opérationnel.

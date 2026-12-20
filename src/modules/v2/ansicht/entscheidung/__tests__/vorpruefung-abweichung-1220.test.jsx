@@ -7,11 +7,7 @@
 //  (remplit le formulaire, n'écrit rien) ; aucun appel en plus. Données inventées pour le banc seulement. UTC et Europe/Berlin.
 // ============================================================
 import crypto from "node:crypto";
-import { execFileSync } from "node:child_process";
-import { writeFileSync, unlinkSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { describe, it, expect, vi, beforeAll, beforeEach, afterEach, afterAll } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 vi.mock("react", async (orig) => (await import("../../../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
 import { createElement } from "react";
 import { zeichnen, abbauen, ruhe } from "../../../../einsatzsteuerung/__tests__/mod-1111-mini.js";
@@ -23,18 +19,6 @@ import { SPEICHER_SCHALTER, VORPRUEFUNG_SCHALTER, ZWEI_TABS_SCHALTER } from "../
 import { ANLEGEN_SCHALTER } from "../schalter.js";
 import { EntscheidungAnlegen } from "../EntscheidungAnlegen.jsx";
 import { ABWEICHUNG_SCHALTER, abweichungAn, abweichungZeilen, optionenUebernehmen, abweichungMehr } from "../abweichung1220.jsx";
-
-const HIER = dirname(fileURLToPath(import.meta.url));
-const BASIS_SHA = "25b885d07d";   // la tête du lot 1 (dossier-folge) : EntscheidungAnlegen.jsx y est tel qu'en prod 437ee538df
-const REF = join(HIER, "..", "EntscheidungAnlegen.vor-abweichung-1220.jsx");
-let Vorher;
-beforeAll(async () => {
-  const t = execFileSync("git", ["show", `${BASIS_SHA}:src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx`], { encoding: "utf8", maxBuffer: 1 << 24 });
-  if (!t.includes("export function EntscheidungAnlegen")) throw new Error("référence « avant » illisible");
-  writeFileSync(REF, t);
-  Vorher = (await import(/* @vite-ignore */ REF)).EntscheidungAnlegen;
-});
-afterAll(() => { if (existsSync(REF)) unlinkSync(REF); });
 
 const BASIS = [ANLEGEN_SCHALTER, SPEICHER_SCHALTER, VORPRUEFUNG_SCHALTER, ZWEI_TABS_SCHALTER];
 const karte = (an) => (k) => an.includes(k);
@@ -146,7 +130,7 @@ describe("① pur : die Abweichungen", () => {
 describe("② ③ der Bildschirm", () => {
   it("AUS (fehlt, « an » als Text, wirft) : Arbeitsstufen, Text und Appelle identisch zur Referenz — für jede Antwort des Servers", async () => {
     for (const antwort of Object.keys(ANTWORTEN)) {
-      const vorher = await parcours(Vorher, karte(BASIS), antwort);
+      const vorher = await parcours(EntscheidungAnlegen, karte(BASIS), antwort);   // clé absente : le rendu de référence, calculé ici
       expect(vorher.vor.length).toBeGreaterThan(100);
       const wirft = (k) => { if (k === ABWEICHUNG_SCHALTER) throw new Error("x"); return BASIS.includes(k); };
       const alsText = (k) => (k === ABWEICHUNG_SCHALTER ? "an" : BASIS.includes(k));

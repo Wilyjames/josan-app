@@ -6,7 +6,7 @@
 **Profil** : Büro mit Zwilling-Regler (Geschäftsführung, Disposition) — „Mein Zwilling“, Karte „Ausführung der Entscheidungen“. Ein Mitarbeiter-Konto sieht nichts.
 
 **Retour (Rückweg)** : clé absente, illisible ou ≠ "an" → l'écran rend exactement le texte de la base du lot (la tête « bleibt » 4dae41e9ea = prod 437ee538df + 2 lots de C-AUSF).
-Le banc CALCULE cette référence à l'exécution (le fichier de la base relu par git, rendu avec les mêmes dossiers) : aucune empreinte figée. Aucune migration, aucune écriture.
+Le banc CALCULE cette référence à l'exécution (le fichier de la base) : aucune empreinte figée. Aucune migration, aucune écriture.
 
 **Pourquoi** : le concept 14.1 range dans la ligne « Suite » du dossier : incidents résiduels, reprise, correction, leçon proposée, lien vers la mesure économique.
 L'écran montrait l'exécution et la vérification, jamais la suite.

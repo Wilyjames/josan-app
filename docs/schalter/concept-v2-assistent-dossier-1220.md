@@ -6,7 +6,7 @@ et `josan:wissen_voll_1213` (la porte des domaines). Lue par `src/modules/v2/ged
 **Profil** : Büro avec la vue « plan » et le droit `ansicht.entscheidungen` (Geschäftsführung, Disposition). Un Mitarbeiter n'a pas la vue : « gehört nicht zu deinem Bereich », rien n'est lu.
 
 **Retour (Rückweg)** : clé absente, illisible ou ≠ "an" → `nachDossierDomaenen()` rend `[]` et `dossierQuelleDazu` rend la liste reçue (même objet) : les domaines de Josan, leur routage et les sources lues à l'ouverture sont ceux d'hier.
-Le banc CALCULE la référence à l'exécution (`anschluss/assistent.js` de la base a119ce6601, tête du lot 2, relu par git ; mêmes domaines, même routage pour 7 questions). Aucune migration, aucune écriture.
+Le banc CALCULE la référence à l'exécution (`anschluss/assistent.js` de la base a119ce6601, tête du lot 2,; mêmes domaines, même routage pour 7 questions). Aucune migration, aucune écriture.
 
 **Pourquoi** : le concept 15.3 attend qu'après une décision, Josan réponde à « Que s'est-il passé après ma décision ? » : exécution, résultat, incertitude, suites.
 `nachEntscheidungAntworten` (`gedaechtnis/assistent.js`) n'avait aucun appelant et la phrase tombait sur la réponse de la semaine.
