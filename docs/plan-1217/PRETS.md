@@ -612,3 +612,11 @@
   - lot_fini CONTROLE-OK. 0 conflit avec le train 6 et les lots concept PRÊT.
   - CONFLIT ATTENDU avec c3/rouges-code-1220 (K-ROUGES-CODE, 477edde8bd), sur la même ligne LAUF_LESER de sicht.js. Résolution : l'UNION des noms, chacun une fois (BestandGemeinsam.jsx, LernenKarte.jsx, selbstHook.js, szenarienEcht/modell.js et antwort1220/antwortEcht.js), plus le commentaire de K-ROUGES-CODE.
   - Bancs, UTC et Berlin, 0 refus : antwort-ecran-1220 12/12, beleg-stand-1220 9/9, ecrans-172-1217 25/25, montages-c2-1219 8/8, c2-cles-2bis-1219 198/198, pilot-173-174 17/17, pilot-profil-1219 27/27. sicht-1218 : 2 rouges, déjà là à la prod.
+- C3 03:06Z PRÊT (train 6) c3/v2-dossier-folge-1220 @25b885d07d (C-ENTSCH lot 1). Empilé sur les 2 lots C-AUSF (4dae41e9ea), base 437ee538df, 1 commit de plus, 6 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_dossier_folge_1220 (AUS), fiche docs/schalter/concept-v2-dossier-folge-1220.md, 1 ligne dans le plan des clés.
+  - Changements : V2Ausfuehrung.jsx, 1 import et 1 ligne dans la liste des lignes du dossier ; nouveau ausfuehrung/folge1220.js (pur). entscheidung.js, stand.js et schalter.js : 0 ligne.
+  - AN : sur chaque dossier décidé, la ligne « Suite — Restvorfälle · Wiederaufnahme · Korrektur · Lektion · Wirtschaft », lue de l'ordre et du dossier. Wirtschaft = le nombre de mesures G3 déjà lues ; « nicht gemessen » s'il n'y en a pas, « nicht gelesen » si la lecture échoue.
+  - NICHT GELESEN : incidents résiduels et leçon, qui ne sont pas stockés. Les stocker demande une MIGRATION et une décision.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les lots concept PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : dossier-folge-1220 8/8, ainsi que audit-19, audit-g3-messung, ausfuehrung-bleibt-1220, ausfuehrung-e, geste-nachweis-1220, i158c et signale-sicht, tous verts. ausfuehrung-audit19-1218-chromium n'est pas lancé (pré-grep) : NON PROUVÉ.
+  - RÉSERVE : la référence AUS est relue par git (V2Ausfuehrung.jsx de 4dae41e9ea, dans un processus fils) et posée à côté le temps du banc. Si un train change V2Ausfuehrung.jsx, ou si la garde des fils devient plus stricte, la fenêtre d'assemblage le SIGNALE et ne modifie rien. La règle de 03:02Z interdit cette méthode pour les lots suivants.
