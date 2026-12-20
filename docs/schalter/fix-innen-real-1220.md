@@ -14,7 +14,7 @@
 5. Tout profil : ses Vorgänge réels de la semaine (laufend / kommend / erledigt, dossiers lus) deviennent des maisons ; un Vorgang de paie n'est jamais montré.
 
 **n°137 — tous les intérieurs de DOMAINE (ordre du Chef 22:47Z)** (inventaire : `docs/plan-1217/compte3/captures-innen-real-1220/INVENTAR.md`) :
-6. Un état « eingereicht » (remis, pas encore contrôlé) n'est plus ✓ : « Offen » avec « …, noch nicht geprüft » (Kraftstoff, Mitarbeiter, Baustelle/Tagesbericht, Berichte/LN, Verwaltung/Dokument, Projekte/Nachtrag). Un statut seul (« aktiv », « laufend », « läuft », « eingestellt ») n'est plus ✓ : « Ohne Zustand ». La Liste, le dessin et la fiche lisent les mêmes objets corrigés.
+6. Un état « eingereicht » (remis, pas encore contrôlé) n'est plus ✓ : « Offen » avec « …, noch nicht geprüft » (Kraftstoff, Mitarbeiter, Baustelle/Tagesbericht, Berichte/LN, Verwaltung/Dokument). **Projekte n'est jamais touché** (domaine refusé au compte 3) : octet identique, clé AN comprise. Un statut seul (« aktiv », « laufend », « läuft », « eingestellt ») n'est plus ✓ : « Ohne Zustand ». La Liste, le dessin et la fiche lisent les mêmes objets corrigés.
 7. Kraftstoff (domaine) : l'encadré « Kraftstoff in dieser Woche » en haut du dessin.
 8. Signale : les types de signaux du catalogue sans Meldung ouverte ne sont plus des maisons ; leur nombre est écrit en texte.
 9. Zentrale (« ausgeführt ») et Quartiere (« bereit ») gardent leur ✓ : états lus. Zwilling (relevé du code, sans ✓) et la page Ablauf (le catalogue nommé comme tel) : inchangés.

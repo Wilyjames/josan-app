@@ -184,7 +184,8 @@ export function universModell(innen, { domaene = null, adapter = ADAPTER, alle =
   let objekte = null;
   try { objekte = lesen(I); } catch { objekte = null; }
   if (!Array.isArray(objekte)) return null;
-  const real = istObj(I.real1220) ? I.real1220 : innenRealAn() ? {} : null;   // K-INNEN-REAL : marque de l'hôte, sinon la clé (AUS : null, le modèle d'hier champ pour champ)
+  const real = d === "projekte" ? null : istObj(I.real1220) ? I.real1220 : innenRealAn() ? {} : null;   // Projekte : jamais (refusé au compte 3)
+  // K-INNEN-REAL : marque de l'hôte, sinon la clé (AUS : null, le modèle d'hier champ pour champ)
   const gruppen = [];
   for (const o0 of objekte) {
     if (!istObj(o0)) continue;

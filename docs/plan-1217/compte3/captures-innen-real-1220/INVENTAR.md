@@ -22,7 +22,7 @@ Relevé avec les données INVENTÉES des bancs univers (`_nurBildFaelle.js`, lec
 | Signale | — (117 types du CATALOGUE dessinés comme maisons) | lien du catalogue comme objet | seuls les types avec Meldung ouverte restent ; le reste compté en texte |
 | Zwilling | — (relevé du code, neutre) | non (aucun ✓) | inchangé — machinerie du jumeau, pas une donnée de semaine |
 | Wochenplan | — | — | inchangé |
-| Projekte (clé AUS en prod) | Nachtrag « eingereicht », Projekt « aktiv » | OUI | → Offen / Ohne Zustand |
+| Projekte (clé AUS en prod) | Nachtrag « eingereicht », Projekt « aktiv » | OUI | **non corrigé : domaine refusé au compte 3 (COORD3 23:46Z)** — octet identique clé AN comprise (banc « Projekte : jamais touché ») |
 | Ablauf (vue catalogue, sans dessin) | aucun ✓ | — | inchangé (la page EST un Ablauf du catalogue, nommée ainsi) |
 | Zentrale | « ausgeführt » ✓ | non (actions réellement exécutées, lues) | inchangé |
 | Quartiere | « bereit » ✓ | non (états lus de la Lage) | inchangé |

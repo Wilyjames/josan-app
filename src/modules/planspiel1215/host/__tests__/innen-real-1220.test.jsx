@@ -206,7 +206,7 @@ describe("AN : tous les intérieurs de domaine", () => {
   it("aucun ✓ sur un état non vérifié ; aucun type de signal du catalogue sans Meldung ; mêmes objets sinon", async () => {
     const { innenReal1220 } = await realModul();
     const gesehen = [];
-    for (const F of [...ALLE, PROJEKTE]) {
+    for (const F of ALLE) {
       const I0 = F.lesen(F.voll());
       const I = await innenReal1220(F.domaene, null, I0, {}, { an, heute: HEUTE });
       setzen({ [R]: "an" });   // Mitarbeiter, Baustelle : le dessin lit la clé
@@ -222,7 +222,7 @@ describe("AN : tous les intérieurs de domaine", () => {
       const html = renderToStaticMarkup(<UniversSeite modell={mo} {...props(I, F.titel)} nurBild onWahl={() => {}} />);
       if (mo.objekteZahl > 0 && !mo.gruppen.some((g) => g.alle.some((h) => h.ton === "ok"))) expect(html).not.toContain("In Ordnung");
     }
-    expect(gesehen.length).toBe(ALLE.length + 1);
+    expect(gesehen.length).toBe(ALLE.length);
   });
   it("rien à corriger : le même objet (Wochenplan, Zwilling…)", async () => {
     const { innenReal1220 } = await realModul();
@@ -246,5 +246,20 @@ describe("AN : tous les intérieurs de domaine", () => {
     expect(I.real1220.katalogOhneMeldung).toBeGreaterThan(100);
     const html = renderToStaticMarkup(<UniversSeite modell={universModell(I, { domaene: "signale", alle: true })} {...props(I, "Signale")} nurBild onWahl={() => {}} />);
     expect(html).toContain("Signalarten aus dem Katalog ohne offene Meldung");
+  });
+});
+
+// COORD3 23:46Z : le domaine Projekte est refusé au compte 3 → ses intérieurs restent à l'octet, clé AN comprise
+describe("Projekte : jamais touché, clé AN", () => {
+  it("même objet, même modèle, même rendu (Bild et Liste) qu'avec la clé AUS", async () => {
+    const { innenReal1220 } = await realModul();
+    const I0 = PROJEKTE.lesen(PROJEKTE.voll());
+    expect(await innenReal1220("projekte", null, I0, {}, { an, heute: HEUTE })).toBe(I0);
+    const PJ = { [U]: "an", [NB]: "an", "planspiel:innen_projekte_1218": "an" };
+    const html = async (m) => { setzen(m); const A = await ansichtFuer("projekte"); return renderToStaticMarkup(<A {...props(I0, "Projekte")} />); };
+    const mod = (m) => { setzen(m); return JSON.stringify(universModell(I0, { domaene: "projekte", alle: true })); };
+    expect(await html({ ...PJ, [R]: "an" })).toBe(await html(PJ));
+    expect(mod({ ...PJ, [R]: "an" })).toBe(mod(PJ));
+    expect(mod({ ...PJ, [R]: "an" })).toContain("eingereicht");   // l'état d'avant reste (Nachtrag « eingereicht »)
   });
 });

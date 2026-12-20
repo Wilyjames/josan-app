@@ -32,7 +32,7 @@ export const KRAFTSTOFF_LESEN = Object.freeze({
  * @param {{ an?: Function, rechte?: string[], profil?: string, heute?: string, kw?: string, lesen?: object }} o
  */
 export async function innenReal1220(domaene, ziel, modell, quellen, { an, rechte = null, profil = null, heute = null, kw = null, lesen = KRAFTSTOFF_LESEN } = {}) {
-  if (!istObj(modell) || modell.verweigert === true || typeof domaene !== "string" || !domaene) return modell;
+  if (!istObj(modell) || modell.verweigert === true || typeof domaene !== "string" || !domaene || domaene === "projekte") return modell;   // Projekte : refusé au compte 3 (COORD3 23:46Z) — jamais touché
   if (!innenRealAn(an ? { schalter: an } : undefined)) return modell;
   // n°137 : tout intérieur de DOMAINE — états honnêtes (objekte en tableau : la Liste, le dessin et la fiche les lisent tous) ;
   // objekte imbriqués (Mitarbeiter, Baustelle) : universModell.js lit la clé et applique la même règle aux maisons qu'il fait.
