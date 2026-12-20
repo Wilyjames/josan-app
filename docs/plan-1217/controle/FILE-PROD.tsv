@@ -628,3 +628,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T21:43Z	c3/concept-vier-daten-1220	dcf8a42943	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	concept:v2_vier_daten_basis_1220	base ca80798274 (1 commits)
 2026-12-20T21:46Z	c3/pilot-kopie-ref-gen-1220	b12b0fa8c8	K-CLES-ETEINTES	C3	CONTROLE-OK	-	-	base ca80798274 (2 commits)
 2026-12-20T21:52Z	c3/concept-pilot-passage-1220	212bfc1e39	K-CONCEPT-FIN-E	C3	CONTROLE-OK	-	concept:v2_pilot_passage_1220	base ca80798274 (1 commits)
+2026-12-20T21:56Z	c3/concept-pilot-passage-1220	7d6d44694b	K-CONCEPT-FIN-E	C3	CONTROLE-OK	-	concept:v2_pilot_passage_1220	base ca80798274 (2 commits)
