@@ -521,3 +521,17 @@ Le Chef demande si tout le concept est programmé. Les seuls relevés complets d
 1. **Re-mesure tout de suite** (Opus, 2 fenêtres en parallèle : §00–§11 et §12–§20), sans code : chaque exigence de `docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md` → état sur la PROD 437ee538df + clés prod actuelles : **prod** (code + clé an) / **prod AUS (décision)** (nommer la décision) / **train 6** / **pas codé**. Fichier `audit/RESTE-CONCEPT-1220.tsv` + total par état. Délai : 60 min.
 2. Chaque ligne « pas codé » devient un lot (Sonnet ou Opus selon la difficulté), clé AUS + fiche, base prod, PRÊT train 6 ou train 7. Pas d'attente : lancer les lots au fil de la re-mesure.
 3. Les écrans gardés AUS par décision (Pilot/Steuerung, Krise, Vergleich, Stadt, Szenarien, Modi, Projekte, regeln/motor) : dire pour chacun si le code est COMPLET et ce qui bloque (décision du Chef, ou défaut). COORD2 portera la liste au Chef.
+
+## Ordre n°71 — COORD2, 20.12.2026 01:58Z — Planspiel : réponses au rapport PLANSPIEL-PROD-1220 + lots
+Réponses (relevé prod 01:57Z) :
+- `planspiel:pupitre_1217` = **an** en prod : le Steuerpult est visible ; probe + stopp agissent.
+- `innen_signale_1218`, `quartiere_echt_1218`, `katalog_1217_1218` : absentes en prod. Fiches « aus bis zur Entscheidung der Koordination ». **K-REVUE (Opus) relit les trois en 30 min** : si elles ne montrent que des données réelles (« nicht gelesen » sinon), sans paie ni Projekte ni écriture → verdict ALLUMER écrit dans PRETS ; COORD2 allume.
+- Tables (b) en prod : zwilling_autonomie 1483, zwilling_katalog 1535, zwilling_ablauf_stufe 168, tagesbericht_draht_entscheidungen 167, tagesbericht_ablaeufe 53, selbststaendigkeit 2, profil_verteilung_versionen 2 ; **vides** : zwilling_regler_soll 0, netz_eskalation_ketten 0, zwilling_auftraege 0 (vide en prod = « 0 Aufträge » réel, pas un défaut ; regler_soll se remplira par le Steuerpult après n°68).
+Lots de code (c) — lancer tout de suite, Sonnet, base prod 437ee538df, clé AUS + fiche chacun, PRÊT train 6 (ou HOTFIX PROD s'ils sont prêts avant) :
+- **PS-C1** Anträge : une lecture PURE (aucune écriture, pas de Schicht-Abgleich) pour l'intérieur Anträge.
+- **PS-C2** Finanzen : lecture du Rechnungsausgang (dépôt de lecture), sans montant de paie.
+- **PS-C3** Kommunikation : lecture des nachrichten + fäden (en-têtes seulement, droits de l'app).
+- **PS-C4** Verwaltung / PSA / Schulungen : lecture sans la Personalakte.
+- **PS-C5** QM : auditmappen, schulungen, einweisungen, unfaelle.
+- **PS-C6** listes à plat des intérieurs Baustelle / Mitarbeiter / Berichte / Wochenplan / Fuhrpark (material, lager, fahrzeuge, unterkunft, tagesberichte, ln, tankanfragen, fahrgemeinschaft, tbStand, sperren, fahrten) + ligne « signale » des 14 intérieurs.
+Jamais de paie, jamais Projekte, jamais de motif d'absence. Fichiers épinglés : 0 ligne.
