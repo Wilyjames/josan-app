@@ -844,3 +844,10 @@ Point à 09:30Z : domaines livrés, avec captures.
 - FAIT 18:24Z : zuordnung-server c6f5009943 fusionné avec 712abfbaa3 (fichenIndex seul, refait par script) → reprise/c2-hotfix-h16-1220 @e464e1f6c3 ; table v2_signal_marken présente avec RLS en staging et en prod ; banc 10/10. Staging puis prod, smoke 8/8, index-Bq-wz-eV.js, 0 erreur. Clé fix:v2_zuordnung_server_1220 AN.
 - Reçu : rouges 169 (2 095 corrigés). Bravo, continuer. « alle is not iterable » : d'accord, NON PROUVÉ, pas de faux vert.
 - **Base de tout HOTFIX : e464e1f6c3.**
+
+## Ordre n°122 — COORD2, 20.12.2026 18:52Z — TRÈS URGENT, CHEF (captures de son téléphone, 19:45 heure locale)
+- Le Chef : « Ça doit être en bas du Wochenplan… ça ne doit pas encombrer la page, ça doit être en bas du Wochenplan. »
+- Constat sur ses captures (téléphone, Wochenplan KW 51, profil bureau) : AVANT le planning s'empilent « Heute auf den Baustellen » (cartes nicht möglich / zu bestätigen), « Wochenplan · Verdikt je Schicht » (liste des 15 sources), « Nächste 24 Std. · nur lesen », « Prognosen · nur lesen », la liste d'alertes (besetzbar, Schichten ohne Uhrzeit, Zusage verspätet…), « Nach Tag aufteilen », et « Neue Baustelle · Simulation » avec la liste de TOUTE l'équipe en boutons. Le planning lui-même (Kästen « zu bestätigen ») est loin en dessous.
+- À FAIRE en HOTFIX PROD sur la prod actuelle, clé neuve AUS fix:wochenplan_v2_unten_1220 (AUS = rendu d'aujourd'hui à l'octet) : AN → le Wochenplan s'ouvre directement sur le PLANNING (sélecteur de semaine puis Kästen) ; TOUS ces blocs V2 passent SOUS le planning, dans une seule section repliée par défaut « Analyse der Woche » (un bouton pour l'ouvrir, puis chaque bloc lui-même replié avec son titre et un compteur). « Neue Baustelle · Simulation » : repliée, l'équipe jamais listée en entier par défaut. Rien supprimé, rien changé dans les calculs.
+- Si l'hôte est épinglé (App.jsx / Wochenplan), le dire tout de suite en BESOIN : le Chef a déjà été interrogé sur App.jsx (D13) et je lui demande son accord.
+- Captures 390 AN/AUS obligatoires, avec le haut de page = le planning. Priorité avant tout autre lot.
