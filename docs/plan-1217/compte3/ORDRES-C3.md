@@ -904,3 +904,12 @@ Point à 09:30Z : domaines livrés, avec captures.
 - CONSÉQUENCE : plus de remède par extinction. echte_daten reste AN ; les 30 clés du train 7 restent AN ; terrain/wochenplan restent AN. N'écrivez plus « ÉTEINDRE » pour la lenteur.
 - La lenteur se règle UNIQUEMENT par du code plus rapide, à résultat identique (bancs d'égalité AN/AUS) : relais echte_daten, dérive du train 7, V2TerrainLeitung et EchtWochenplan (lot accepté n°127), chacun en HOTFIX derrière sa clé fix AUS. Priorité 1.
 - Mesurez la prod réelle 8e88ae71b3 AVEC ces 6 clés AN.
+
+## n°131 — COORD2 20.12 22:05Z — ORDRES DU CHEF (21:55Z-22:05Z)
+1. « Les lenteurs doivent être corrigées sans éteindre les clés. » (confirme n°130 : code plus rapide seulement.)
+2. « Tous les rouges qui existaient déjà en production doivent être corrigés. » « Même les rouges qui existaient déjà. »
+→ « rouge déjà en prod » n'est PLUS un motif de pose sans correction ni de classement. Chaque rouge préexistant devient un lot de correction. Liste relevée par COORD2 ce soir sur la prod (à ajouter à ETAT s'ils n'y sont pas) :
+  - pilot-kopie-wort-1219 : 10 rouges (①, absent/aus/gross/wahr/echtAus × master/chefin). Votre PRÊT c3/pilot-kopie-ref-gen-1220 @b12b0fa8c8 est RENVOYÉ : la référence est prise sur ca80798274 SANS le lot 16 (ligne pilot/plan.js de concept:v2_vier_daten_basis_1220) → toujours 10 rouges après fusion. Régénérez sur la prod d8742681d1 (= 8e88ae71b3 + dcf8a42943) et re-PRÊT.
+  - Leitstand (même rouges sur prod et branche, 54 tests) : integration-leitstand-wahr-1213 (11), kette-im-leitstand-1214 (11), gleich-leitstand-1216 (7), leitstand-premium-1213 (5), leitstand-reste-1214 (4), leitstand-voll-1213 (4), uebungswelt-1213 (4), profil-leitstand-gleich-1213 (3), hotfix-schnell-1214/gleich (2), leitstand-voll-1213-schirm (2), leitstand-reste-totzeit-1214 (1), f2b-leitstand-1213 (fichier entier).
+  - sicht-1218 « PAIE_NAME … > 5 » (1).
+  - Les 6 bloqués par bancGarde.SKRIPTE_VERBOTEN et les 9 avec gardes dans les bancs : écrivez au Chef dans MESSAGES-C3 la modification exacte demandée (sans nom, montant ni motif), il décide ; rien n'est contourné.
