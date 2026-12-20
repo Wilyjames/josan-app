@@ -1,0 +1,81 @@
+// ============================================================
+//  P-INNEN-UNIVERS · 20.12.2026 — LE MODÈLE DE LA VUE DESSINÉE (PUR : ni React, ni lecture, ni écriture).
+//  Entrée : l'intérieur DÉJÀ LU (le même objet que InnenAnsicht reçoit en `innen`). Sortie : ce que UniversBild dessine.
+//  Règle n°92 : aucun objet inventé — une maison = un objet lu ; pas de donnée, pas de dessin. Vide : « Keine Einträge. » au centre ;
+//  source des objets non lue : « Objekte: nicht gelesen. » (même sens que la Liste).
+//  ADAPTER[domaene](innen) → la liste d'objets { id, art, titel, zustand, zustandText, werte, innen } ; défaut = innen.objekte.
+//  Une fenêtre qui ajoute Baustelle ou Mitarbeiter (objekte non-tableau) écrit ICI son adaptateur, rien d'autre dans le socle.
+// ============================================================
+import { ART_TEXT, label, tonVon, umlautText, form1220 } from "../InnenAnsicht.jsx";
+import { zustandKlar } from "../../../../../../lib/fixPlanspielInnenTexte1219.js";
+import { keineEintraege1220, OBJEKT_QUELLEN, KEINE_EINTRAEGE } from "../../../../../../lib/fixPlanspielInnenQuellen1220.js";
+
+export const NG = "nicht gelesen";
+export const OBJEKTE_NG = "Objekte: nicht gelesen.";
+export { KEINE_EINTRAEGE };
+/** Au plus HAEUSER_MAX maisons par quartier ; le reste est compté (« +n weitere », ouvre la Liste). */
+export const HAEUSER_MAX = 12;
+
+const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
+const txt = (v) => (v == null ? "" : String(v).trim());
+
+const standard = (I) => (Array.isArray(I.objekte) ? I.objekte.filter(istObj) : null);
+export const ADAPTER = Object.freeze({
+  kraftstoff: standard,
+});
+
+/** Le texte d'état d'un objet, comme la Liste l'écrit (mot, jamais la clé brute). */
+export function zustandWort(o) {
+  return umlautText(zustandKlar(o && o.zustandText) || (o && o.zustand) || NG);
+}
+
+/** Vide : « Keine Einträge. » si la source des objets est lue (ou rien n'est dit non lu) ; « Objekte: nicht gelesen. » sinon. */
+export function leerText(I, domaene) {
+  const k = keineEintraege1220(I, []);
+  if (k) return k;
+  const ng = (Array.isArray(I.nichtGelesen) ? I.nichtGelesen : []).map((n) => n && n.id).filter(Boolean);
+  const st = istObj(I.stand) && istObj(I.stand.quellen) ? I.stand.quellen : null;
+  const qs = OBJEKT_QUELLEN[domaene];
+  const unlesbar = qs ? qs.some((q) => ng.includes(q) || !st || st[q] !== "gelesen") : ng.length > 0;
+  return unlesbar ? OBJEKTE_NG : KEINE_EINTRAEGE;
+}
+
+/**
+ * Le modèle dessiné. `null` si l'intérieur n'a pas de liste d'objets que le socle sache lire (alors : la Liste seule).
+ * gruppen : une par sorte d'objet, dans l'ordre de lecture ; chaque maison porte l'objet lu (`o`) tel quel.
+ */
+export function universModell(innen, { domaene = null, adapter = ADAPTER } = {}) {
+  const I = istObj(innen) ? innen : null;
+  if (!I || I.verweigert) return null;
+  const d = txt(domaene) || txt(I.domaene);
+  const lesen = (Object.prototype.hasOwnProperty.call(adapter, d) && adapter[d]) || standard;
+  let objekte = null;
+  try { objekte = lesen(I); } catch { objekte = null; }
+  if (!Array.isArray(objekte)) return null;
+  const gruppen = [];
+  for (const o of objekte) {
+    if (!istObj(o)) continue;
+    const art = typeof o.art === "string" && o.art ? o.art : "objekt";
+    let g = gruppen.find((x) => x.art === art);
+    if (!g) { g = { art, titel: label(ART_TEXT, art), alle: [] }; gruppen.push(g); }
+    g.alle.push({ id: txt(o.id) || null, titel: form1220(umlautText(txt(o.titel) || txt(o.anzeige) || label(ART_TEXT, art))), ton: tonVon(o.zustand), zustandText: zustandWort(o), o });
+  }
+  for (const g of gruppen) { g.anzahl = g.alle.length; g.objekte = g.alle.slice(0, HAEUSER_MAX); g.mehr = Math.max(0, g.anzahl - HAEUSER_MAX); delete g.alle; }
+  const ablaeufe = (Array.isArray(I.ablaeufe) ? I.ablaeufe : []).filter((a) => istObj(a) && istZahl(a.laufend) && a.laufend > 0)
+    .map((a) => ({ id: txt(a.ablaufId || a.id) || null, titel: umlautText(txt(a.name) || txt(a.ablaufId) || "Ablauf"), laufend: a.laufend, a }));
+  const signale = (Array.isArray(I.signale) ? I.signale : []).filter((s) => istObj(s) && istZahl(s.anzahl) && s.anzahl > 0)
+    .map((s) => ({ id: txt(s.code || s.id) || null, titel: form1220(umlautText(txt(s.titel) || txt(s.code) || "Signal")), anzahl: s.anzahl, s }));
+  const stand = istObj(I.stand) ? I.stand : {};
+  return {
+    domaene: d || null,
+    titel: txt(I.titel) || "Innen",
+    heute: typeof stand.heute === "string" ? stand.heute : NG,
+    kw: typeof stand.kw === "string" ? stand.kw : NG,
+    gruppen,
+    ablaeufe: ablaeufe.slice(0, HAEUSER_MAX), ablaeufeMehr: Math.max(0, ablaeufe.length - HAEUSER_MAX),
+    signale: signale.slice(0, HAEUSER_MAX), signaleMehr: Math.max(0, signale.length - HAEUSER_MAX),
+    objekteZahl: gruppen.reduce((s, g) => s + g.anzahl, 0),
+    leer: gruppen.length === 0 ? leerText(I, d) : null,
+  };
+}

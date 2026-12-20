@@ -1,0 +1,17 @@
+# P-INNEN-UNIVERS — l'intérieur dessiné (ordre n°92, clé concept:planspiel_innen_univers_1220, AUS)
+
+1. Clé : `concept:planspiel_innen_univers_1220` (lue par `schalterAn`) ; AUS ou absente → `ansichtFuer` rend la vue d'hier, à l'octet.
+2. Branchement : UN seul point, `src/modules/planspiel1215/host/innenAnsichten.js#ansichtFuer` : clé AN et domaine dans `UNIVERS_DOMAENEN` → la vue chargée est enveloppée par `UniversAnsicht` (une enveloppe par vue, WeakMap). Rien dans innenSchicht.jsx, innenMotor.jsx ni dans la ville.
+3. Dossier du socle : `src/modules/planspiel1215/lesen/innen/ansicht/univers/`.
+4. `universSchalter.js` : la clé, `universAn()`, la table `UNIVERS_DOMAENEN` (aujourd'hui `kraftstoff` seul ; chaque fenêtre ajoute SA ligne).
+5. `universModell.js` (PUR, sans React) : `universModell(innen, { adapter })` → `{ titel, gruppen:[{ art, titel, objekte:[{ id, titel, ton, zustandText, o }], mehr }], ablaeufe (laufend > 0), signale (anzahl > 0), leer: "Keine Einträge." | "nicht gelesen" | null }`. Que des objets lus ; au plus 12 maisons par groupe, le reste = « +n weitere » (ouvre l'onglet Liste).
+6. `ADAPTER[domaene](innen)` → la liste d'objets `{ id, art, titel, zustand, zustandText, werte, innen }` ; défaut = `innen.objekte` (Kraftstoff, Fuhrpark, Material …). Baustelle et Mitarbeiter (objekte non-tableau) : la fenêtre Sonnet écrit SON adaptateur, rien d'autre.
+7. `UniversBild.jsx` : un SVG en nuit ps1215 : sol en losange, bâtiments isométriques (même géométrie `quader` et mêmes couleurs que docs/planspiel-1215/plan/p3-karte.js). L'élément au centre (grand bâtiment + son nom), chaque groupe = un quartier autour (anneau), chaque objet = une maison dont le toit a la couleur de son état (gefahr ROT, warn GELB, ok MINT, neutre STAHL), + icône et mot dans l'étiquette (jamais la couleur seule).
+8. Abläufe en cours = tours (clic → « Ablauf öffnen » si `ablaufZiel` le donne, sinon fiche) ; Signale actifs = balises (clic → fiche).
+9. Chaque maison est un `<g role="button" tabIndex=0>` avec aria-label (titre + état) : clic ou Entrée → `onWahl(item)`.
+10. `UniversAnsicht.jsx` : onglets « Bild » | « Liste » (boutons, pas de select). Bild = même barre (Zurück, fil « Stadt › … », aktionen) + le dessin + la fiche de l'objet choisi. Liste = la vue d'hier, montée telle quelle avec TOUS ses props (rien n'est perdu).
+11. Fiche = `ObjektKarte` de InnenAnsicht.jsx (exportée, sans autre changement) : mêmes valeurs qu'en Liste (montant de la Rückzahlung seulement si le lecteur le donne, décision n°90), mêmes liens → `onZiel` ouvre l'intérieur suivant avec le même fil.
+12. Vide : « Keine Einträge » au centre ; source des objets non lue : « nicht gelesen » (mêmes fonctions que la Liste : `keineEintraege1220`, `objekteNichtGelesen`). Refus (`verweigert`) : la vue d'hier seule.
+13. Pour une fenêtre Sonnet (Baustelle, Mitarbeiter, puis les 15 autres) : 1 ligne dans `UNIVERS_DOMAENEN`, 1 adaptateur dans `universModell.js#ADAPTER` si objekte n'est pas un tableau, 1 banc copié de `__tests__/univers-kraftstoff-1220.test.jsx`. Aucune autre ligne du socle à toucher.
+14. Bancs : AUS/« aus » = référence à l'octet (même processus) ; AN : maisons = objets lus, rien d'inventé, vide → Keine Einträge, clic → fiche, Liste = rendu d'avant ; captures 390 et 1440 (renderToStaticMarkup + page.setContent).
+15. Écarts déclarés : l'ouverture au zoom maximum reste celle de la ville d'aujourd'hui (non touchée) ; les Mitarbeiter liés à une Anfrage restent des liens de la fiche, pas des maisons (ce ne sont pas des objets de l'intérieur Kraftstoff).

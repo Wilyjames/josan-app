@@ -178,7 +178,7 @@ export function zielDomaene(id) {
   return ZIEL_DOMAENE[a] || null;
 }
 const artVon = (id) => (typeof id === "string" && id.includes(":") ? id.slice(0, id.indexOf(":")) : "");
-const tonVon = (z) => { for (const [rx, t] of ZUSTAND_TON) if (rx.test(z || "")) return t; return "neutral"; };
+export const tonVon = (z) => { for (const [rx, t] of ZUSTAND_TON) if (rx.test(z || "")) return t; return "neutral"; };
 const TON_FARBE = Object.freeze({ gefahr: "var(--pi-gefahr)", warn: "var(--pi-warn)", ok: "var(--pi-ok)", neutral: "var(--pi-leise)" });
 const TON_ICON = Object.freeze({ gefahr: "!", warn: "◷", ok: "✓", neutral: "·" });
 const farbe = (z) => TON_FARBE[tonVon(z)];
@@ -227,7 +227,7 @@ function LinkKnopf({ innen, nach, art, onZiel, titel }) {
 /** Un objet qui porte son propre intérieur (o.innen = domaine) : lien « innen:<domaine> ». */
 const mitInnen = (o, links) => (typeof o.innen === "string" && o.innen ? [{ von: o.id, nach: `innen:${o.innen}`, art: "innen" }, ...links] : links);
 
-function ObjektKarte({ innen, o, onZiel, links: roh, treffer }) {
+export function ObjektKarte({ innen, o, onZiel, links: roh, treffer }) {
   const links = mitInnen(o, roh);
   const werte = o.werte && typeof o.werte === "object" ? Object.entries(o.werte) : [];
   return (
