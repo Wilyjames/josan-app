@@ -195,7 +195,8 @@ describe("⑥ graphe d'import : 0 paie, 0 fichier du module v2/vergleich", () =>
     expect(gesehen.size).toBeGreaterThan(20);
     expect(paie).toEqual([]);
     const eigene = [...gesehen].map(rel).filter((x) => x.startsWith("src/modules/v2/ansicht/zeitluecken1220/") && !x.includes("__tests__"));
-    for (const f of ["folgewoche.js", "Folgewoche.jsx", "dazu.js"]) expect(eigene).toContain(`src/modules/v2/ansicht/zeitluecken1220/${f}`);   // (lot gesamt_frisch : le dossier compte 8 fichiers atteints)
+    const D = "src/modules/v2/ansicht/zeitluecken1220/";   // liste EXACTE des fichiers du dossier atteints (tout fichier en trop ou en moins rend le banc rouge)
+    expect([...eigene].sort()).toEqual(["WissenAm.jsx", "WissenAmHost.jsx", "wissenAm.js", "dazu.js", "folgewoche.js", "Folgewoche.jsx", "gesamtFrisch.js", "GesamtFrisch.jsx"].map((f) => D + f).sort());
     expect([...gesehen].map(rel).filter((x) => /src\/modules\/v2\/vergleich\//.test(x) || /(^|\/)supabase\.js$|backendFlag\.js$/.test(x))).toEqual([]);
   });
 });
