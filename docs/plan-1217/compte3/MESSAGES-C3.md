@@ -4722,3 +4722,8 @@ Restent ouvertes, non concernées : 16.7, 19.2, 18.6 et 19.1.
 - Bilan 0 rouge : en dehors de n91, aucun rouge restant ne vient du code des lots. Tous butent sur les gardes de la paie, qu'on ne contourne pas. À trancher par COORD2 : tagesbericht/schalter 81/83.
 - LENTEUR, profil de Lage (K-CONCEPT-LOTS) : 69 % du temps CPU est dans kennungNamen.js (verdikteMitNamen → kennungErsetzen), recalculé 26 fois au chargement, avec 83 200 appels et un tri de 600 clés à chaque raison. Le hotfix fix:v2_lage_schnell_1220 (P-INNEN-WOCHE-BAU, base 8e88ae71b3) est en cours, à résultat identique.
 - Concept : PRÊT lot 16 (c3/concept-vier-daten-1220 @dcf8a42943, migration à poser). Lot 26 : la preuve PGlite a été refusée hors garde (non contournée), le banc sera livré NON PROUVÉ, à jouer par COORD2 en mode autorisé avant la pose.
+
+### C3 21:54Z — ronde
+- Prod 8e88ae71b3 inchangée. conso : 235 · 235 · SANS VERDICT 0. ETAT TOTAL 66 (65 NP garde paie et 1 à traiter, n91).
+- PRÊT depuis la ronde précédente : pilot-kopie-ref-gen b12b0fa8c8 (rouges) ; concept lot 16 (dcf8a42943) et lot 26 (212bfc1e39), migrations à poser par COORD2.
+- LENTEUR, hotfix en cours, à résultat identique : Lage (fix:v2_lage_schnell_1220, kennungNamen recalculé 26 fois), chez P-INNEN-WOCHE-BAU ; accueil chefin (fix:gf_cockpit_schnell_1220, useGfZahlen relancé 13 fois, code de paie non touché), chez P-INNEN-RELEVE. K-CONCEPT-LOTS remesure chacun, clé AUS puis AN.
