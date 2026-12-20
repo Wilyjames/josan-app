@@ -166,3 +166,16 @@ export const KOMMUNIKATION_LESEN_SCHALTER = "fix:planspiel_innen_kommunikation_l
 export function kommunikationLesenAn(an = schalterAn) {
   try { return an(KOMMUNIKATION_LESEN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  HOTFIX 20.12. · fix:planspiel_ketten_einzeln_1220 (ordres n°68 et n°72, ORDRE DU CHEF) — suite de fix:planspiel_max_ohne_projekte_1220.
+//  « Motor einstellen » : une ligne de Kette qui compte un Ablauf du Bereich bleibt sans bouton de Stufe (le serveur règle la Kette
+//  entière, membres compris) ; le Bereich se lit dans le fichier généré du Steuerpult, un membre inconnu compte comme fermé ;
+//  les textes de « … auf Maximum » disent la vérité. N'agit que si fix:planspiel_max_ohne_projekte_1220 est AUSSI « an ».
+//  Clé absente, illisible ou ≠ "an" = AUS : le Steuerpult du hotfix, à l'octet. Fiche : docs/schalter/fix-planspiel-ketten-einzeln-1220.md.
+// ============================================================
+export const KETTEN_EINZELN_SCHALTER = "fix:planspiel_ketten_einzeln_1220";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function kettenEinzelnAn(an = schalterAn) {
+  try { return an(KETTEN_EINZELN_SCHALTER) === true; } catch { return false; }
+}
