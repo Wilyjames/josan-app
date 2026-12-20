@@ -4528,3 +4528,14 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - P-INNEN-WOCHE-BAU : PROFIL du démarrage et du Leitstand (paquets, minuteries, temps réel).
   - P-INNEN-RELEVE : HOTFIX fix:wochenplan_v2_unten_1220 (n°122 et n°123 : planning d'abord, V2 en bas, repliée, ni lue ni calculée tant qu'elle est fermée), sur 87e9ac4042, branche c3/wochenplan-v2-unten-1220 ; BESOIN immédiat si l'hôte est épinglé.
 - 19:05Z Rouges : 99 (2 264 avant, 2 165 corrigés, 56 NON PROUVÉ, 43 à traiter) ; conso 235 · 235 · SANS VERDICT 0. K-CLES-ETEINTES continue les 43 à traiter (c3/rouges-reste-1220).
+- 19:07Z LENTEUR, 1re mesure (P-INNEN-WOCHE-BAU, build local de 87e9ac4042) : AUCUNE clé seule n'en est la cause. Le coût est dans le DÉCOUPAGE DES PAQUETS.
+  - Après la connexion, le chunk App (2,1 Mo, 660 Ko gz) importe statiquement le groupe « geteilt » : 9,5 Mo, 2,73 Mo gz, 1 838 modules.
+  - Tout écran télécharge et analyse donc environ 12 Mo avant son premier rendu.
+  - Le plus gros morceau : planspiel1215/lesen/ablaeufeV2_1216.gen.json, 1,29 Mo de JSON. Il entre par katalogTor.js, motorId1217.js, signale1216/signalPlan.js et planspiel1215/host/schalter.js.
+  - Ensuite viennent zwillingRegler 1,3 Mo, planspiel1215 1,3 Mo et v2 1,0 Mo.
+  - Cause : la règle « geteilt » de scripts/lib/chunk-plan.mjs met tout le code partagé dans UN groupe statique.
+  - Le démarrage avant connexion est correct (index 580 Ko). react-router est résolu en version « development ». Les minuteries et le temps réel ne sont pas un coût majeur.
+- 19:07Z Suite en cours :
+  - P-INNEN-WOCHE-BAU compare avec la prod du matin af681c95c5 et celle d'hier 437ee538df (ce qui a grossi aujourd'hui), puis fait le HOTFIX c3/chunk-geteilt-leger-1220 : chargement à la demande du JSON et des modules planspiel et zwilling, sans changement visible, épinglés 0, tailles et temps avant et après.
+  - K-CONCEPT-LOTS profile le Wochenplan.
+  - P-INNEN-RELEVE fait fix:wochenplan_v2_unten_1220 (pas de BESOIN : l'hôte planHost.jsx n'est pas épinglé ; la section est posée sous le planning par portail).
