@@ -8,6 +8,8 @@ import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { lesenInnenKraftstoff } from "../../../kraftstoff.js";
 import InnenAnsicht from "../../InnenAnsicht.jsx";
+import { lesenInnenMitarbeiter } from "../../../mitarbeiter.js";
+import MitarbeiterAnsicht from "../../mitarbeiter.jsx";
 import { universModell } from "../universModell.js";
 import { universHuelle, UniversSeite, UNIVERS_CSS } from "../UniversAnsicht.jsx";
 
@@ -62,6 +64,42 @@ describe("capture du Kraftstoff dessiné (390 et 1440)", () => {
         else expect(m.sichtbar).toEqual([]);
         if (fall === "bild" || fall === "fiche") expect(m.knoepfe).toBe(I.objekte.length + I.signale.filter((s) => s.anzahl > 0).length + I.ablaeufe.filter((a) => a.laufend > 0).length);
         if (SCHREIBEN) await page.screenshot({ path: path.join(ZIEL, `kraftstoff-${fall}-${breite}.png`), fullPage: true });
+        await page.close();
+      }, 60000);
+    }
+  }
+});
+
+// MITARBEITER (P-INNEN-UNIVERS-MA) : données inventées et neutres, aucun nom réel, aucune donnée de paie
+const maQ = () => ({
+  mitarbeiter: [{ id: "m1", name: "Testperson Eins" }, { id: "m2", name: "Testperson Zwei" }],
+  schichten: [{ ma: "m1", datum: "2026-12-16", baustelle: "b1", baustelleName: "Teststelle" }],
+  antraege: [{ ma: "m1", art: "material", status: "offen", datum: "2026-12-15" }, { ma: "m1", art: "schichttausch", status: "genehmigt", datum: "2026-12-17" }, { ma: "m2", art: "kleidung", status: "offen", datum: "2026-12-16" }],
+  tankanfragen: [{ ma: "m1", datum: "2026-12-16", status: "eingereicht" }, { ma: "m2", datum: "2026-12-17", status: "angenommen" }],
+  tagesberichte: [], ln: [], unterkunft: [], fahrgemeinschaft: [], nachrichten: [], dossiers: { ketten: [] },
+});
+const MA = lesenInnenMitarbeiter(maQ(), { profil: "chefin", heute: "2026-12-18", rechte: null });
+const PFAD_MA = [{ titel: "Stadt", ziel: "stadt" }, { titel: "Mitarbeiter" }];
+const pMa = (innen) => ({ innen, pfad: PFAD_MA, onZiel: () => {}, onZurueck: () => {}, nacht: true, thema: "dunkel" });
+const MA_FAELLE = {
+  bild: renderToStaticMarkup(React.createElement(universHuelle(MitarbeiterAnsicht, "mitarbeiter"), pMa(MA))),
+  liste: renderToStaticMarkup(React.createElement(universHuelle(MitarbeiterAnsicht, "mitarbeiter", { start: "liste" }), pMa(MA))),
+};
+describe("capture du Mitarbeiter dessiné (390 et 1440)", () => {
+  for (const breite of [390, 1440]) {
+    for (const [fall, html] of Object.entries(MA_FAELLE)) {
+      it(`mitarbeiter ${fall} · ${breite}`, async () => {
+        const page = await browser.newPage({ viewport: { width: breite, height: breite === 390 ? 844 : 900 }, deviceScaleFactor: 1 });
+        await page.setContent(seite(html), { waitUntil: "load" });
+        const m = await page.evaluate(() => {
+          const sv = [...document.querySelectorAll(".pu-bild svg")].filter((s) => getComputedStyle(s).display !== "none");
+          const knoepfe = sv.flatMap((s) => [...s.querySelectorAll('[role="button"]')]).map((b) => b.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0).length;
+          return { ueber: document.documentElement.scrollWidth - document.documentElement.clientWidth, sichtbar: sv.map((s) => s.getAttribute("class")), knoepfe };
+        });
+        expect(m.ueber).toBeLessThanOrEqual(0);
+        if (fall === "bild") { expect(m.sichtbar).toEqual([breite < 768 ? "pu-schmal" : "pu-breit"]); expect(m.knoepfe).toBe(5); }
+        else expect(m.sichtbar).toEqual([]);
+        if (SCHREIBEN) await page.screenshot({ path: path.join(ZIEL, `mitarbeiter-${fall}-${breite}.png`), fullPage: true });
         await page.close();
       }, 60000);
     }
