@@ -239,3 +239,6 @@ reprise/c2-hotfix-h12-1220	10e8515737	DÉPLOYÉ (prod)	n°117
 c3/allumer-messen-echt-1220	1565f87d76	HOTFIX PROD (PRÊT C3, n°116 allumage messen_echt)	n°116
 c3/allumer-pilot-1220	2174700873	HOTFIX PROD (PRÊT C3, n°116 allumage pilot_1218)	n°116
 c3/szenarien-knopf-stil-1220	9d711997ca	HOTFIX PROD (PRÊT C3, n°116 défaut Szenarien + fix:v2_szenarien_knopf_stil_1220)	n°116
+c3/allumer-dossier-warum-1220	88fafb60c7	HOTFIX PROD (PRÊT C3, n°116 allumage dossier_warum)	n°116
+c3/allumer-daumen-ziel-1220	a6b64f1634	HOTFIX PROD (PRÊT C3, n°116 allumage daumen_ziel)	n°116
+c3/allumer-vergleich-ng-1220	cf2b7375a2	HOTFIX PROD (PRÊT C3, n°116 allumage vergleich_nicht_gelesen)	n°116
