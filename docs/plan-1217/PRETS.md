@@ -1037,3 +1037,18 @@
   - Bancs : le neuf, 15/15 en UTC et en Berlin (AUS = octet : V2Tafel complète, 4 cartes, 4 profils, référence clé absente dans le même processus ; identité toBe ; contre-épreuve). Hôtes : 22 bancs verts dans les 2 fuseaux, 0 refus. 3 rouges identiques à la base (mêmes noms de tests) : pilot-kopie-wort, pilot-1218 (NON PROUVÉ), pilot-173-174 (fiches T2, T3' et T5 sans ligne plan.js : RÉSERVE 7, corrigée sur c3/train7-registres-1220). c2-maquette-pilot non lancé (natif) = NON PROUVÉ.
   - lot_fini CONTROLE-OK. 0 conflit avec le train 6 et les têtes du train 7. 0 nom de paie, 0 ligne épinglée.
   - Lot 2 verlust_korrektur (l. 423) BLOQUÉ, rien de programmé. Le moteur verlustMitKorrekturen existe, mais il attend, par unité de prestation, la suite des états avec date et auteur. Aucune source réelle ne la porte. BESOIN : une table ou un champ qui garde ces états et chaque correction. S'il faut écrire en base : migration et DÉCISION CHEF.
+- C3 05:42Z PRÊT (train 7) c3/v2-storno-bedingungen-1220 @afed71e92d (C-AUSF2 : lots 1, 2 et 3 ; storno_bedingungen 14-22). Cette tête REMPLACE 1590625aaa (ligne de 05:08Z) : elle la contient, avec le lot 3 fcfdff9d99, fusionnés sans conflit et sans réécriture. Ne prendre que cette tête. Clé concept:v2_storno_bedingungen_1220, AUS, avec sa fiche ; 1 ligne plan.js. EntscheidungAnlegen.jsx n'est pas touché.
+  - Clé AN : sur un dossier tombé, une ligne par ordre déjà exécuté du même objet.
+    - « stornierbar » : d'après le geste (défaisable : « ja, über Rückgängig » ; sinon : « nein, nur eine Korrektur » ; illisible : « nicht gelesen »).
+    - Coût : « Preis nicht festgelegt ».
+    - Droit : celui du bureau, comme Rückgängig.
+    - Règle du module : Unterkunft, celle que l'app applique déjà ; Fuhrpark et autres modules : « nicht gelesen ».
+    Rien n'est annulé, rien n'est envoyé.
+  - Preuve AUS : écran rendu clé absente, dans le même processus, sans aucune écriture de fichier. Arbre, texte et journal des appels identiques à l'octet pour 8 variantes et un lecteur qui lève. Contre-épreuve faite.
+  - Bancs sur afed71e92d, sous bank-wache, en UTC et en Berlin, 0 refus : ausfuehrung-storno-1220 7/7, ausfuehrung-basis-1220 10/10, ausfuehrung-wiederaufnahme-1220 8/8, a63-buero-regel 9/9, zeit-genau-1219 13/13. Sur fcfdff9d99, 55 bancs, dont 48 verts ; la fusion n'apporte que 2 bancs et 2 fiches. Rouges identiques à la base : nachweis-1219, reinheit, speicher-r6, pilot-kopie-wort, pilot-1218 (NON PROUVÉ). 10 non lancés (PGlite, serveur, natif) = NON PROUVÉ.
+  - lot_fini CONTROLE-OK (base a119ce6601). 0 conflit avec le train 6 et les têtes du train 7. 0 nom de paie, 0 ligne épinglée, 0 écriture de fichier dans les bancs.
+  - BESOINS (migration, non écrite) :
+    - la cible de l'ordre (contrat, véhicule) dans la lecture du dossier, en lecture seule, avec l'inverse ;
+    - un coût d'annulation (DÉCISION CHEF sur le prix) ;
+    - les réservations et conditions d'annulation du Fuhrpark.
+  - DÉCLARATION de la fenêtre : une ligne de commentaire d'un fichier non paie a été affichée sans masque ; elle citait 2 noms de statut qui portent le mot de la paie. Aucun fichier de paie n'a été ouvert.
