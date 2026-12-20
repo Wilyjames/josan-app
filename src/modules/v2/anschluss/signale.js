@@ -57,12 +57,13 @@ const fristText = (min) => (Number.isInteger(min) ? segmentText({ von: min, bis:
  * Les lignes de « Meine Signale » d'UN profil (forme de signale1216 : { typ, signalName, funktion, kanal, ablauf }).
  * Un profil ne voit que les signaux qui lui sont adressés ; l'escalade n'apparaît qu'au profil d'escalade, à l'échéance.
  */
-export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } = {}, profil, { zustaende = false, glocke = null, l1 = false } = {}) {
+export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } = {}, profil, { zustaende = false, glocke = null, l1 = false, buendeln = false } = {}) {   // buendeln (clé concept:v2_signale_buendeln_1220, 12.3 r. 2) : AUS = les lignes d'hier, à l'octet
   const zuordnung = glockeZuordnen(glocke);   // R4 : null (Glocke non lue) → aucun rattachement affirmé
   const p = txt(profil);
   if (!p) return [];
   const dJe = new Map(dossiers.map((d) => [d.id, d]));
   const out = [];
+  const info = new Map();   // buendeln : ligne informative → son signal (vide clé AUS)
   for (const s of signale) {
     const d = dJe.get(s.dossierId);
     const wo = d ? d.engagements.map((id) => baustelle[id]).filter(Boolean) : [];
@@ -80,13 +81,42 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } =
         z.ziel = { view: "plan", anker: "v2.wochenplan.band", engagements: d ? [...d.engagements] : [] };
       }
       out.push(z);
+      if (buendeln && !s.wichtig && s.kanal !== "vorrang" && !s.eskalation) info.set(z, { s, d });
     }
     if (s.eskalation && s.eskalation.an.profil === p) {
       out.push({ typ: `v2:${s.id}:eskalation`, signalName: `Frist erreicht, Ergebnis nicht geprüft${s.eskalation.ohneInhalt ? "" : ort}`, kanal: "still", ablauf: null, v2: true,
         funktion: `ohne Ton · Eskalation an dich · seit ${fristText(s.eskalation.ab)}` });
     }
   }
-  return out;
+  return buendeln ? zeilenBuendeln(out, info, p, zustaende) : out;
+}
+
+/**
+ * 12.3 r. 2 (clé concept:v2_signale_buendeln_1220) — les lignes INFORMATIVES d'un même profil (ni important, ni voie prioritaire,
+ * ni escalade ; `buendeln` de benachrichtigung.js en donne la règle) deviennent UNE ligne, à la place de la première.
+ * Une seule ligne informative : rien à regrouper. Les importantes, prioritaires et escalades restent chacune à part.
+ * Aucune donnée neuve : le nombre, le titre de chaque ligne et la plus proche échéance viennent des signaux déjà là ; pas de lieu
+ * ni de nom dans la ligne groupée (le dossier se rouvre depuis « Wochenplan V2 », droit plan, via ziel).
+ */
+function zeilenBuendeln(out, info, profil, zustaende) {
+  const zeilen = out.filter((z) => info.has(z));
+  if (zeilen.length < 2) return out;
+  const jeTitel = new Map();
+  let frist = null;
+  const engagements = [];
+  for (const z of zeilen) {
+    const { s, d } = info.get(z);
+    const titel = z.signalName.split(" · ")[0];
+    jeTitel.set(titel, (jeTitel.get(titel) || 0) + 1);
+    if (Number.isInteger(s.bis) && (frist === null || s.bis < frist)) frist = s.bis;
+    for (const e of d ? d.engagements : []) if (!engagements.includes(e)) engagements.push(e);
+  }
+  const n = zeilen.length;
+  const g = { typ: `v2:gebuendelt:${profil}`, signalName: `${n} Hinweise gebündelt`, kanal: "still", ablauf: null, v2: true, gebuendelt: true, anzahl: n,
+    funktion: `ohne Ton · ${n} Hinweise zusammengefasst: ${[...jeTitel].map(([t, c]) => `${c}× ${t}`).join(", ")} · frühestens bis ${fristText(frist)}` };
+  if (zustaende) g.ziel = { view: "plan", anker: "v2.wochenplan.band", engagements };
+  const erste = zeilen[0];
+  return out.flatMap((z) => (z === erste ? [g] : info.has(z) ? [] : [z]));
 }
 
 /** L1 — le titre du catalogue §12.1 (santé : toujours « Schicht ohne Besetzung », jamais le motif). */
