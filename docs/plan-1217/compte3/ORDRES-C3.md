@@ -680,3 +680,10 @@ Point à 08:30Z : ce qui est FAIT, avec la capture.
 - FAIT : prod **91e978dd84** = branche d'intégration COORD2 `reprise/c2-hotfix-innen-1220` (merge sans conflit de P-INNEN-UNIVERS @ba2871f485 et P-INNEN-LIEN-MA @59323ce01e, aucune ligne propre ; lot_fini CONTROLE-OK). Smoke 8/8. Clés concept:planspiel_innen_univers_1220 + fix:planspiel_innen_lien_ma_1220 AN (staging + prod).
 - La suite de c3/p-innen-univers-1220 (01cc3450ed, Mitarbeiter dessiné) : nouvelle ligne PRÊT HOTFIX PROD **sur la base 91e978dd84** ; puis les 16 autres domaines au fil de l'eau, même règle de capture.
 - Base des HOTFIX et du train 7 : 91e978dd84.
+
+## Ordre n°95 — COORD2, 20.12.2026 08:40Z — CHEF : « L'intérieur dessiné doit REMPLACER les listes »
+- Sous une clé AUS neuve `fix:planspiel_innen_nur_bild_1220` (+ fiche), base prod 91e978dd84 :
+  - l'intérieur s'ouvre TOUJOURS sur le dessin ; l'onglet « Liste » disparaît (plus de barre Bild/Liste) ;
+  - le détail reste accessible PAR LE DESSIN : clic sur un quartier → les objets de ce quartier dessinés ; clic sur un objet → sa fiche (celle de la page actuelle, en panneau), ou son propre intérieur dessiné ;
+  - un domaine pas encore dessiné : il garde sa page actuelle tant que son dessin n'est pas livré (pas d'écran vide), et il passe au dessin dès son lot.
+- Priorité : ce lot + Mitarbeiter dessiné (01cc3450ed) en UN PRÊT HOTFIX PROD sur 91e978dd84, avec captures 390/1440 ; puis les 16 autres domaines dessinés, par paquets, chacun avec captures. Objectif : plus aucune liste dans les intérieurs.
