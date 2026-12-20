@@ -8,12 +8,12 @@ import { chromiumOeffnen, buendeln } from "../../../../../__tests__/mod-gemeinsa
 const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
-import { _readFromFuerBank } from "src/data/backendFlag.js";
+// (K-R3-B 20.12) scène sans src/data/backendFlag.js : il tire la paie (l.413), refusée par la garde native dd1995abb4 ; la clé passe par schalterLeserSetzen seule (aucun module de l'écran n'importe backendFlag)
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { LageVollAnsicht } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/lage/kopie.js";
 const K = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_lage_voll_1218": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_lage_komplett_1219": "an" };
-_readFromFuerBank(K); schalterLeserSetzen(() => K);
+schalterLeserSetzen(() => K);
 const E = [{ sid: "a", iso: "2026-12-14", stunden: 8, baustelle: "A", geplant: true, stufen: { 3: false } }, { sid: "b", iso: "2026-12-14", stunden: 8, baustelle: "B", geplant: true, stufen: { 3: true } }];
 window.__geh = [];
 createRoot(document.getElementById("wurzel")).render(h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: null, stand: KOPIE_STAND, kopf: null, quellen: {} },
