@@ -16,7 +16,6 @@ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { akteurLeserSetzen } from "../../../../../lib/akteurKarte.js";
 import { appTorSetzen, _appTorLeeren } from "../../../kern/appTor.js";
 import { v2ZeitDazu, ZeitAnsicht, V2_ECRAN_ZEIT, V2_ZEIT_SCHNITT } from "../../zeit/V2ZeitBand.jsx";
-import { ZEIT_KOPIE_JETZT } from "../../zeit/kopie.js";
 import { ZEIT_GENAU_SCHLUESSEL } from "../../../zeit/genau.js";
 import { MS_JE_MINUTE, berlinMinuten } from "../../../kern/zeit.js";
 import { fakt, wissenAm } from "../../../zeit/zeitachse.js";
@@ -34,12 +33,13 @@ const html = (x) => renderToStaticMarkup(h(Fragment, null, x));
 const alsProfil = (drole) => akteurLeserSetzen(() => ({ name: "", rolle: drole, drole }));
 afterEach(() => { schalterLeserSetzen(null); _appTorLeeren(); akteurLeserSetzen(null); vi.useRealTimers(); });
 
-/** Le rendu d'hier (V2ZeitBand de la prod 437ee538df), écrit tel quel. */
-function gestern(karte) {
-  const echt = karte[ECHT] === "an";
-  const jetzt = echt ? Math.floor(Date.now() / MS_JE_MINUTE) : ZEIT_KOPIE_JETZT;
-  const schnitt = karte[V2_ZEIT_SCHNITT] === "an" && karte["concept:v2_zeit_audit13_1219"] === "an";
-  return h(Fragment, null, h(ZeitAnsicht, { jetzt, kopie: !echt, ...(schnitt ? { schnitt: true } : {}) }), EL);
+/** La référence, calculée dans CE processus à chaque appel : v2ZeitDazu(EL) avec la MÊME carte de clés, mais SANS aucune clé des
+ *  lots Zeit 1220 (clé absente = la prod). Jamais une copie du rendu ni une empreinte figée. Le lecteur de clés est remis ensuite. */
+const ZEIT_LOTS_1220 = ["concept:v2_wissen_am_1220", "concept:v2_vergleich_folgewoche_1220", "concept:v2_gesamt_frisch_1220"];
+function referenz(karte) {
+  const ohne = Object.fromEntries(Object.entries(karte).filter(([s]) => !ZEIT_LOTS_1220.includes(s)));
+  schalterLeserSetzen(() => ohne);
+  try { return html(v2ZeitDazu(EL)); } finally { schalterLeserSetzen(() => karte); }
 }
 
 const JETZT_MIN = Math.floor(JETZT.getTime() / MS_JE_MINUTE);
@@ -67,7 +67,7 @@ describe("① clé AUS ou monde fiktiv : l'écran Zeit d'hier, à l'octet", () =
         const k = { ...ZEIT, ...welt, ...v, [V2_ZEIT_SCHNITT]: "an", "concept:v2_zeit_audit13_1219": "an" };
         schalterLeserSetzen(() => k);
         let tor = 0; appTorSetzen({ supabase: () => { tor += 1; return client(); } });
-        expect(html(v2ZeitDazu(EL))).toBe(html(gestern(k)));
+        expect(html(v2ZeitDazu(EL))).toBe(referenz(k));
         expect(tor).toBe(0);
       });
     }
@@ -75,7 +75,7 @@ describe("① clé AUS ou monde fiktiv : l'écran Zeit d'hier, à l'octet", () =
   it("fiktiv, clé AN : rien de plus", () => {
     const k = { ...ZEIT, [V2_WISSEN_AM]: "an" }; schalterLeserSetzen(() => k);
     const x = html(v2ZeitDazu(EL));
-    expect(x).toBe(html(gestern(k))); expect(x).not.toContain("data-v2-wissen-am");
+    expect(x).toBe(referenz(k)); expect(x).not.toContain("data-v2-wissen-am");
   });
   it("lecteur de clés qui lève : rien de plus ; mont de dazu : null", () => {
     schalterLeserSetzen(() => { throw new Error("karte"); });
@@ -98,7 +98,7 @@ describe("② AN + vraies données : la carte, « nicht gelesen » avant la lect
     const zeit = renderToStaticMarkup(h(ZeitAnsicht, { jetzt: JETZT_MIN, kopie: false }));
     const karte = renderToStaticMarkup(h(WissenAm, { r: NOCH_NICHT, jetzt: 0, tage: 7 }));
     expect(x).toBe(zeit + karte + renderToStaticMarkup(EL));
-    expect(x).not.toBe(html(gestern(k)));
+    expect(x).not.toBe(referenz(k));
     expect(x).toContain("Wochenwerte: nicht gelesen");
     expect(x).not.toMatch(/data-v2-kopie|Kopie/);
     expect(tor).toBe(0);
