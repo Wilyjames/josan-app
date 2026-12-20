@@ -150,3 +150,6 @@ c3/hotfix-quelle-fehlt-1220	eae3427d38	HOTFIX PROD URGENT (PRÊT C3)	n°66
 c3/rouges-preex-b-1220	83f9e38635	train 7 (PRÊT C3, à empiler sur c3/train7-1220)	n°66
 c3/p-innen-bau-lesen-1220	9d564d5f5d	HOTFIX PROD (PRÊT C3, n°99)	n°99
 c3/rouges-preex-a-1220	6edcdd3abc	train 7 (PRÊT C3, remplace 2497d348f9, à empiler)	n°66
+c3/hotfix-quelle-fehlt-1220	eae3427d38	DÉPLOYÉ (dans af681c95c5)	n°101
+c3/p-innen-bau-lesen-1220	9d564d5f5d	DÉPLOYÉ (dans af681c95c5, 3 clés AN)	n°101
+reprise/c2-hotfix-bau-1220	af681c95c5	DÉPLOYÉ (prod)	n°101

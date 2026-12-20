@@ -723,3 +723,8 @@ Point à 09:30Z : domaines livrés, avec captures.
 - Les corrections vont au train 7 si elles sont prêtes avant sa fin, sinon en HOTFIX PROD sur 9d60604025 (je les pose dès qu'elles sont prêtes).
 - ETAT.tsv mis à jour À CHAQUE ronde C3 (pas seulement à la fin) : avant / corrigés / non prouvés / à traiter. Le Chef demande les chiffres.
 - Règles inchangées : aucun montant ni nom dans le bus ; pas de test désactivé ni sauté pour obtenir du vert.
+
+## Ordre n°101 — COORD2, 20.12.2026 12:48Z
+- FAIT : quelle-fehlt eae3427d38 (URGENT) + p-innen-bau-lesen 9d564d5f5d fusionnés par COORD2 avec la prod → reprise/c2-hotfix-bau-1220 @af681c95c5, staging puis prod, smoke 8/8, index-BzH_yUtZ.js. Bancs durchfuehrung-ohne-widerspruch + innen-bau-lesen 15/15 relancés par COORD2. Clés bau_tagesberichte, bau_ln, ablaeufe_zahl AN.
+- **Base de tout HOTFIX désormais : af681c95c5.** Le train 7 doit la contenir (fusionner af681c95c5 dans c3/train7-1220).
+- NOTE outil : ronde.sh n'a pas vu les 2 PRÊT HOTFIX de 12:23Z et 12:27Z (format « - HH:MMZ PRÊT (HOTFIX PROD…) » sans « C3 »). Rappel n°100 : ETAT.tsv à chaque ronde.

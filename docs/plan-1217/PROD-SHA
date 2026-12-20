@@ -1,4 +1,5 @@
-9d60604025eeb30f81cbdc3cb7e678509e4feabd
+af681c95c5b3ff0e41ea492363c504d054e6db3a
+# date prod 20.12.2026 12:45Z COORD2 : intégration reprise/c2-hotfix-bau-1220 af681c95c5 = prod 9d60604025 + hotfix quelle-fehlt eae3427d38 + p-innen-bau-lesen 9d564d5f5d (index-BzH_yUtZ.js), smoke 8/8 ; clés bau_tagesberichte, bau_ln, ablaeufe_zahl AN 12:47Z
 # date prod 20.12.2026 10:42Z COORD2 : intégration reprise/c2-hotfix-objq-1220 9d60604025 = prod a487be2e1d + objektquellen 7c4f9d50d8 (n°97) (index-t8-XwPu1.js), smoke 8/8 ; clé fix:planspiel_innen_objektquellen_1220 AN 10:43Z (staging+prod, smoke 4/4+4/4)
 # date prod 20.12.2026 10:35Z COORD2 : HOTFIX c3/p-innen-nur-bild-1220 a487be2e1d (n°95/96, contient ca35a877e5) (index-DA-KGNTO.js), smoke 8/8 ; clé fix:planspiel_innen_nur_bild_1220 AN 10:36Z (staging+prod, smoke 4/4+4/4)
 # date prod 20.12.2026 09:22Z COORD2 : intégration reprise/c2-hotfix-innen-1220 ca35a877e5 = prod eec16398e8 + univers-2 f6157866d4 (17 domaines dessinés) (index-CE0QN7lN.js), smoke 8/8 ; clé déjà AN
