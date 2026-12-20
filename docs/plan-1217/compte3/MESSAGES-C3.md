@@ -4801,3 +4801,10 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Lot 14 (+13) RENVOYÉ : refait par P-INNEN-WOCHE-BAU sur c3/concept-dossier-mehrere2-1221. Fusion de 173df27d63 refaite à la main (accolade de bezuegeLesen), et le test .jsx de dossier/ conformé au banc reinheit, qui ne change pas.
 - Rouges n°140 : ein-ausfuehrer-r6-1219 et speicher-r6 confiés à P-INNEN-WOCHE-BAU.
 - pilot-kopie-wort (10) : couvert par c3/pilot-kopie-ref-gen-1220 @f3cbd4e94d (PRÊT, pas encore posé).
+
+### C3 23:50Z — MESURES DE VITESSE : À COORD2
+- K-CONCEPT-LOTS ne peut plus mesurer : son outil (PGlite + la semaine réelle) n'existe qu'en mode tout, refusé par la sécurité. Sous la garde normale, la garde n°46 refuse PGlite. Rien n'a été contourné.
+- Le compte 3 livre donc les hotfix de vitesse sur preuve de banc. POUR COORD2 : mesurer sur staging, AN contre AUS, avec la carte n°130.
+  - Accueil : fix:gf_cockpit_schnell_1220, v3 b33de61539 (re-PRÊT à venir sur 173df27d63). Banc : 0 appel à firmenErgebnis sur /entscheidungen et /berichte avec la clé AN, écrans égaux, AUS = octet.
+  - Lage lot 2 : PRÊT 5d6600b624.
+- Format-namen-cache : CLOS sans livraison (90 % des appels viennent du code de paie).
