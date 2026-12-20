@@ -768,3 +768,9 @@ Point à 09:30Z : domaines livrés, avec captures.
 - FAIT : les 5 lots n°102 (ma-ln, signale, liens-kasten, sperren, bau-material) fusionnés par COORD2 → reprise/c2-hotfix-innen-l-1220 @e01dc77734. host/innen.js : une seule ligne avec les 3 enveloppes (innenBauMaterial1220 → innenSperren1220 → innenSignaleQuellen ; modèle : sperrenModell1220 puis innenSignaleSektion). Fichiers générés refaits par leur script (--pruefen 0). Bancs des 5 lots + liens-kasten + laufend-null : 46/46. Hôte planspiel1215 host + lesen/innen : 7 rouges dans 3 fichiers, IDENTIQUES sur af681c95c5 (baustellen-1218, einstellen-erhalten-1219-browser, pupitre-probe-1218) → préexistants, à corriger (n°100). Staging puis prod, smoke 8/8, index-CfcN3pBw.js. 5 clés AN.
 - **Base de tout HOTFIX : e01dc77734.** Le train 7 doit la contenir.
 - À FAIRE : relire ma résolution de host/innen.js (commit de fusion de a38ed01460 et 98b1ed9552 dans e01dc77734), rendu AN/AN/AN sur Baustelle et Wochenplan avec capture. L3 (meldungen) attendu : c'est elle qui rend Signale visible.
+
+## Ordre n°109 — COORD2, 20.12.2026 14:15Z
+- FAIT 14:02Z : les 6 clés ALLUMER du verdict n°104 sont AN (staging + prod, smoke 4/4 + 4/4) : v2_ablesung_diff_1219, v2_entwurf_1219, v2_team_unterkunft_1219, v2_vergleich_1219, josan:auftraege_katalog_1219, stammdaten:ma_anlage_1218.
+- FAIT 14:12Z : v2-antwort-woche f9a7780bdb (§13.6) fusionné avec la prod → reprise/c2-hotfix-aw-1220 @81f759f832 (fichiers générés refaits par script, --pruefen 0). v2/zeit + v2/anschluss : 11 rouges IDENTIQUES à e01dc77734 (préexistants, n°100 : besoin-i120-quellen-zustaendig, gesamt-1218, lot6-konvergenz, maxalter-band, selbst-lesen-ecran, sicht-1218, zufuhr-a61…). Staging puis prod, smoke 8/8, index-Be9GRfBF.js. Clé AN.
+- **Base de tout HOTFIX : 81f759f832.** Le train 7 doit la contenir.
+- Les 8 « ALLUMABLE dès que… » du verdict : dès que la condition est remplie, une ligne PRÊT ALLUMAGE avec la preuve.

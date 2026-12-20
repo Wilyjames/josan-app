@@ -172,3 +172,5 @@ c3/v2-neubewerten-einheit-1220	c6ff29ffa0	HOTFIX PROD (PRÊT C3, n°105 lot 6)	n
 c3/p-innen-meldungen-1220	64ae15531c	HOTFIX PROD (PRÊT C3, n°102 L2+L3, remplace ad1a6e2b25)	n°102
 c3/v2-variante-neu-1220	cb2907e9aa	HOTFIX PROD (PRÊT C3, n°105 lots 4+5)	n°105
 c3/v2-lv-ursache-1220	56a2a943c3	HOTFIX PROD (PRÊT C3, n°105 lot 20)	n°105
+c3/v2-antwort-woche-1220	f9a7780bdb	DÉPLOYÉ (dans 81f759f832, clé AN)	n°109
+reprise/c2-hotfix-aw-1220	81f759f832	DÉPLOYÉ (prod)	n°109
