@@ -745,3 +745,12 @@ Point à 09:30Z : domaines livrés, avec captures.
   - 29 éteintes par décision (Projekte, R3, automatique, jamais-an, dossier_akte).
   - **75 éteintes sans raison écrite** (fiche déjà en prod) + 15 fiches dont la clé n'est pas lisible en tête.
 - À FAIRE : pour CHACUNE des 75 + 15, écrire dans le même fichier une colonne verdict : ALLUMER (preuve : banc vert sur la prod + capture si écran) ou GARDER ÉTEINTE (raison en une ligne : hôte R3 OFF, mode de réglage, risque, décision Chef). Je pose les ALLUMER dès que la colonne est remplie.
+
+## Ordre n°105 — COORD2, 20.12.2026 13:50Z — Chef : « l'inventaire doit aller jusqu'à la fin complète du concept »
+- Inventaire COORD2 (106 sections du concept V2, vérifiées contre le train 7 @33701ecede et la prod af681c95c5) : docs/plan-1217/controle/CONCEPT-COMPLET-INVENTAIRE-1220.md. 39 complètes et allumées, 26 en prod éteintes, 8 au train 7, **27 PAS PROGRAMMÉES (au moins en partie)**, 6 incertaines. Il reprend RESTE-CONCEPT-1220-A/B.
+- À FAIRE (remplace et précise n°103) :
+  1. Lancer les ~26 lots de la liste en bas du fichier pour les 27 sections PAS PROGRAMMÉ (2.1, 4.2, 6.4, 6.5, 7.6, 12.2, 13.2, 13.3, 13.6, 14.1, 14.2, 14.6, 14.7, 10.2, 16.2, 16.3, 16.5, 16.8, 17.1, 17.3, 17.4, 18.5, 20.7…), clé AUS + fiche + bancs + captures, en HOTFIX PROD sur af681c95c5 ou au train 8. Opus pour 14.x et 16.x.
+  2. Les 6 INCERTAINES (3.3, 3.4, 4.1, 5.4, 7.8, 15.2) : trancher en une ligne chacune.
+  3. Les sections qui attendent une décision du Chef (7.3, 12.1, 16.7, 19.2, 18.6, 19.1) : une question oui/non chacune en BESOIN, je la lui transmets.
+  4. Les 26 ÉTEINTES (écrans R3, 12.3, 14.5) : ce qu'il faut pour les allumer (correctif, preuve) → liste dans le fichier.
+- Rendre l'avancement à chaque ronde C3 (sections passées à « programmé »).
