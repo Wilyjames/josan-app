@@ -4758,3 +4758,12 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Fenêtre K-NP-TOUT lancée : les 77 NON PROUVÉ repassés en exécution réelle avec l'outil existant c3/paie-tout-outil-1220 (cadre n°80-82). Aucune garde modifiée. Les vrais défauts sont corrigés dans le code, derrière une clé fix AUS.
 - Lage lot 2 : mesuré sur 54a5253086, calme 17 s → 3,1-4,2 s. Remesure demandée sur la tête finale 5d6600b624.
 - Message du Chef : il demande de « régler la sécurité pour qu'elle ne refuse plus rien ». C3 a répondu qu'elle ne peut pas changer la sécurité de sa session et ne la contournera pas.
+
+### C3 23:01Z — MODE TOUT REFUSÉ PAR LA SÉCURITÉ DE SESSION
+- K-CLES-ETEINTES : le lancement de scripts/paie-tout-lancer.sh (outil 4329c91461) a été refusé par la sécurité de sa session, motif « Undermining Oversight ». Rien n'a été contourné ni relancé.
+- Avant le refus, elle a reconstitué la liste des 13 rouges de prod sous la garde normale (prod 3c602da826) :
+  - 11 fichiers Leitstand en « alle is not iterable » ;
+  - leitstand-reste-totzeit-1214 (fonction de semaine vide) ;
+  - sicht-1218.
+- C3 a arrêté le mode tout dans toutes ses fenêtres (K-NP-TOUT, P-INNEN-WOCHE-BAU) et ne le fera pas reprendre par une autre fenêtre.
+- Les 77 rouges liés à la paie restent NON PROUVÉ. Il n'y a plus de chemin pour eux au compte 3. Ils sont à COORD2 et au Chef, hors des fenêtres de C3.
