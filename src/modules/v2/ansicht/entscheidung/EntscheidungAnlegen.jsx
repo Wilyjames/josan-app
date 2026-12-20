@@ -17,7 +17,7 @@ import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus, ZpAbschnitt } from "../../../zwillingRegler/premium/Teile.jsx";
 import { appSupabase, appTorTeil, appHatRecht } from "../../kern/appTor.js";   // A61 (DOSSIER) : la base, le droit et les gestes par la porte commune (plus supabase.js, rechte.js ni ausfuehren.js)
 import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js";   // A44 : la garde du RPC frère (profil du bureau, jamais un MA) ; A63 : la liste du bureau, injectée dans speicher.js (pur)
-import { gestenAlle } from "../../../../lib/vernetzung/gesten.js";
+import { gestenAlle } from "../../../../lib/vernetzung/gesten.js"; import { naturAn, mitNatur } from "../../dossier/gestenNatur1220.js"; import { NaturWaehlen } from "./GestenNatur1220.jsx";   /* C3 20.12 : concept:v2_gesten_natur_1220 (AUS : rien) */
 const torGesten = () => appTorTeil("vernetzungGesten");   // déposés par lib/vernetzung/ausfuehren.js (chargé par l'hôte MeinZwillingD1 → ZwillingAuftraege) ; porte vide → { lief: false }
 import { dossierSpeichern, dossierLesen, entscheiden, vorpruefen, vorpruefungAn, neuPruefenText } from "../../dossier/speicher.js";
 import { anlegenAn, ANLEGEN_RECHT } from "./schalter.js";
@@ -125,7 +125,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
   });
 
   const titel = tt("Entscheidung anlegen");
-  const gesteText = (id) => { const g = wahl.find((x) => x.id === id); return g ? g.text : tt("Nur lesen"); };
+  const gesteText = (id) => { const g = wahl.find((x) => x.id === id); return naturAn(karte) && id ? mitNatur(g ? g.text : tt("Unbekannter Schritt"), id, dienste.gesten()) : g ? g.text : tt("Nur lesen"); };
   return (
     <ZpKarte anker="v2-entscheidung-anlegen" label={titel}>
       <style>{CSS}</style>
@@ -140,7 +140,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
               <div className="v2a-gesten" role="group" aria-label={`${tt("Geste für Option")} ${i + 1}`}>
                 <button type="button" className="v2e-knopf" aria-pressed={o.geste == null} data-geste-wahl="" onClick={() => option(i, { geste: null })}>{tt("Nur lesen")}</button>
                 {wahl.map((g) => (
-                  <button key={g.id} type="button" className="v2e-knopf" aria-pressed={o.geste === g.id} data-geste-wahl={g.id} onClick={() => option(i, { geste: g.id })}>{tt(g.text)}</button>
+                  <button key={g.id} type="button" className="v2e-knopf" aria-pressed={o.geste === g.id} data-geste-wahl={g.id} onClick={() => option(i, { geste: g.id })}>{naturAn(karte) ? mitNatur(tt(g.text), g.id, dienste.gesten()) : tt(g.text)}</button>
                 ))}
               </div>
             </div>
@@ -162,7 +162,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
                     <ZpStatus stand="ungemessen">{tt("Offen")}</ZpStatus>
                     {g7 ? <ZpAktion art="sek" disabled={laeuft} data-v2a="pruefen" onClick={() => neuPruefen(d)}>{tt("Quellen neu prüfen")}</ZpAktion> : null}
                     {(d.optionen || []).filter((o) => o && o.geste).map((o) => (
-                      <ZpAktion key={o.id} disabled={laeuft} data-v2a="waehlen" data-option-id={o.id} onClick={() => waehlen(d, o)}>{`${tt("Wählen")}: ${o.name}`}</ZpAktion>
+                      naturAn(karte) ? <NaturWaehlen key={o.id} d={d} o={o} laeuft={laeuft} gesten={dienste.gesten} waehlen={waehlen} /> : <ZpAktion key={o.id} disabled={laeuft} data-v2a="waehlen" data-option-id={o.id} onClick={() => waehlen(d, o)}>{`${tt("Wählen")}: ${o.name}`}</ZpAktion>
                     ))}
                   </>
                 )} />
