@@ -110,9 +110,10 @@ const VERGLEICHE = Object.freeze([
  * @param o.plan         { stunden, gelesen } le plan relu après coup
  * @param o.ausfuehrung  { stunden, gelesen } l'exécution documentée
  * @param o.abgeschlossen la semaine est-elle close ? sinon aucune comparaison
+ * @param o.einheit      l'unité des valeurs dans les textes (défaut « Std. » ; « Schichten », « Personen » pour les cartes de la Vorausblick)
  * → { stand, vergleiche: [{ key, titel, stand, abweichung, text }], verfuegbar: [key], text }
  */
-export function prognoseGegenIst({ prognose = null, plan = null, ausfuehrung = null, abgeschlossen = false } = {}) {
+export function prognoseGegenIst({ prognose = null, plan = null, ausfuehrung = null, abgeschlossen = false, einheit = "Std." } = {}) {   // einheit (20.12, concept:v2_prognose_ist_1220) : défaut « Std. » = la sortie d'hier, au caractère près
   const p = prognose && zahl(prognose.stunden);
   if (p == null) return { stand: "keine_prognose", vergleiche: [], verfuegbar: [], text: "Keine Prognose gespeichert" };
   if (abgeschlossen !== true) return { stand: "offen", vergleiche: [], verfuegbar: [], text: "Woche noch nicht abgeschlossen · kein Vergleich" };
@@ -122,7 +123,7 @@ export function prognoseGegenIst({ prognose = null, plan = null, ausfuehrung = n
     const ist = q && q.gelesen === true ? zahl(q.stunden) : null;
     if (ist == null) return { key, titel, stand: NICHT_GELESEN, abweichung: null, text: `${titel}: ${NICHT_GELESEN}` };
     const ab = Math.round((ist - p) * 10) / 10;
-    return { key, titel, stand: "verglichen", abweichung: ab, text: `${titel}: Prognose ${de(p)} Std. · Ist ${de(ist)} Std. · Abweichung ${ab > 0 ? "+" : ""}${de(ab)} Std.` };
+    return { key, titel, stand: "verglichen", abweichung: ab, text: `${titel}: Prognose ${de(p)} ${einheit} · Ist ${de(ist)} ${einheit} · Abweichung ${ab > 0 ? "+" : ""}${de(ab)} ${einheit}` };
   });
   const verfuegbar = vergleiche.filter((v) => v.stand === "verglichen").map((v) => v.key);
   const wer = verfuegbar.length === 2 ? "beide Vergleiche verfügbar" : verfuegbar.length === 1 ? `nur ${VERGLEICHE.find((v) => v.key === verfuegbar[0]).titel} verfügbar` : "kein Vergleich verfügbar";

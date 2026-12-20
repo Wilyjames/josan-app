@@ -79,9 +79,9 @@ describe("clé AUS : identique à l'octet", () => {
   });
   it("le relais est la seule ligne de V2Selbst.jsx qui change : la ligne d'hier est celle-ci sans vergleichDazu", () => {
     const q = lies("src/modules/v2/ansicht/V2Selbst.jsx");
-    expect(q).toContain("return ueberwachungDazu(vergleichDazu(V2SelbstKern(p), p, katalogRpc));");
+    expect(q).toContain("return ueberwachungDazu(vergleichDazu(V2SelbstKern(p), p, async (n, a) =>");
     expect((q.match(/vergleichDazu/g) || []).length).toBe(2);
-    expect(q).toMatch(/katalogRpc\(name, args\) \{ const \{ supabase \} = await import\("\.\.\/\.\.\/\.\.\/supabase\.js"\); const \{ data, error \} = await supabase\.rpc\(name, args\);/);
+    expect(q).toContain('const { supabase } = await import("../../../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; }));');
   });
 });
 
