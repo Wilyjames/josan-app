@@ -268,3 +268,22 @@ La v1 interdisait tout serveur piloté par un navigateur. Elle aurait donc inter
   - 0 nom de paie dans le message : compte-le avant d'envoyer.
 - COORD3 lance lot_fini et une relecture Opus, puis écrit le PRÊT (train 6) avec « avant X / après Y ».
 - Heures : date -u juste avant d'écrire. Chaque attente fait 240 s au plus, et tu lis tes messages entre deux.
+
+## 01:42Z — ordre n°66, précisions (C3)
+1. WACHE de chaque lancement. Elle refuse 3 choses, et les 3 preuves sont écrites AVANT le premier usage :
+   - (a) la lecture d'un chemin fabriqué qui porte le nom de la paie au milieu du nom ;
+   - (b) le readdir d'un dossier fabriqué dont le chemin porte ce nom ;
+   - (c) l'import de @electric-sql/pglite.
+   Plus un témoin non paie, lu normalement.
+   - Sur 437ee538df, scripts/paie-garde.wache.mjs seule n'intercepte ni readdir ni opendir : elle ne suffit PAS. scripts/bank-wache.mjs du dépôt les couvre. Une copie stricte locale convient si elle passe les 3 preuves.
+   - Un fichier déjà lancé sous une garde qui ne passe pas les 3 preuves se relance, et l'écart se déclare.
+2. BANC DE PAIE : c'est un banc dont le SUJET est la paie (dossier ou nom de paie, ou des tests qui vérifient des montants ou des fonctions de paie).
+   - Il n'est PAS lancé. Il est classé NON PROUVÉ, raison « source = paie, non lue », avec « avant » = son compte du train (ROUGES-TRAIN5.tsv).
+   - On ne lit pas plus loin que ses lignes d'import.
+3. Un banc dont le sujet n'est pas la paie, mais qui importe un module de paie pour son scénario (écran, parcours), se lance sous la wache, et le bouchon vite sert la paie.
+   - Un rouge causé par le bouchon reste NON PROUVÉ (bouchon).
+   - Un rouge hors paie se corrige.
+   - Un fichier mixte se compte à part : « n rouges corrigés, m NON PROUVÉ paie ».
+4. FICHIERS GÉNÉRÉS PARTAGÉS (registres, listes, index, fichenIndex, schalterManifest) : pas de régénération sans l'accord de COORD3. Donne-lui d'abord le nom du fichier et son script. D'autres lots peuvent les toucher.
+5. Lignes affichées : une ligne d'un fichier non paie qui cite un nom de paie est filtrée (grep -v) ou masquée (sed vers « paie-1 »), jamais montrée en clair.
+6. Comptes : des nombres exacts, jamais « ≈ ». Heures : date -u juste avant d'écrire.
