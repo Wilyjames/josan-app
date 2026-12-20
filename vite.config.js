@@ -40,6 +40,18 @@ const AUSSCHLUSS = [...String(process.env.BANK_AUSSCHLUSS || '').split(',').map(
       ...JSON.parse(fs.readFileSync(new URL('./scripts/pglite-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°48 (19.12) : bancs PGlite hors suite, TOUJOURS (liste générée, NON PROUVÉ (PGlite) ; la garde les refuse si on les lance)
       ...JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°52 (19.12) : NON PROUVÉ (serveur sans bouchon, n°52) — toutes les classes A, B, C, D, N, sauf exceptions prouvées (P « serveur possible » comprise), liste générée (scripts/serveur-ausschluss-1219.mjs)
 ]
+// C3 K-PAIE-TOUT (20.12.2026, décision du Chef « droit à tout pour corriger tous les rouges », via COORD3) : MODE TOUT PERMIS, seulement avec
+// PAIE_ECHT=1, PAIE_EXEC_1220=1, PAIE_TOUT_1220=1 ET la wache scripts/bank-wache-paie-exec.mjs chargée. Les fichiers de banc NOMMÉS sur la
+// ligne de commande (chemins existants) sortent de TOUTES les exclusions (PGlite, serveur, BANK_AUSSCHLUSS…), et d'elles seules : un
+// motif qui exclut le fichier lancé est retiré. Rien d'autre ne change ; sans les 3 variables, la liste est celle d'hier. Outil de banc.
+if (process.env.PAIE_ECHT === '1' && process.env.PAIE_EXEC_1220 === '1' && process.env.PAIE_TOUT_1220 === '1' && /bank-wache-paie-exec\.mjs/.test(String(process.env.NODE_OPTIONS || '') + ' ' + process.execArgv.join(' '))) {
+  const pm = (await import('picomatch')).default
+  const gelauncht = process.argv.slice(2).filter((a) => !a.startsWith('-') && /\.(test|spec)\.[cm]?[jt]sx?$/.test(a) && fs.existsSync(a))
+    .map((a) => fileURLToPath(new URL(a, `file://${process.cwd()}/`)).split('\\').join('/').slice(RACINE.length + 1))
+  const vorher = AUSSCHLUSS.length
+  for (let i = AUSSCHLUSS.length - 1; i >= 0; i--) if (gelauncht.some((f) => AUSSCHLUSS[i] === f || pm(AUSSCHLUSS[i], { dot: true })(f))) AUSSCHLUSS.splice(i, 1)
+  process.stderr.write(`[vite.config] MODE TOUT PERMIS : ${gelauncht.length} fichier(s) lancé(s), ${vorher - AUSSCHLUSS.length} exclusion(s) levée(s) pour eux\n`)
+}
 
 // 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : un seul plan, partagé par le plugin et les groupes.
 const PLAN = chunkPlan()

@@ -34,12 +34,19 @@ import cp from "node:child_process";
 import crypto from "node:crypto";
 import wt from "node:worker_threads";
 import { Readable, PassThrough } from "node:stream";
-import { istPaie, istOhneAusnahme, PaieGelesen, gardeKind, journalPfad, refusJournal, refusZahl } from "./paie-garde.mjs";
+import { istPaie, istOhneAusnahme, PaieGelesen, gardeKind, journalPfad, refusJournal, refusZahl, PAIE_TOUT } from "./paie-garde.mjs";
 // VARIANTE n°80/n°81/n°82 (Chef, 20.12.2026, confirmé dans la session COORD3) : bancs NON PROUVÉ exécutés avec le VRAI code de paie.
 // Copie de bank-wache.mjs ; seule différence : avec PAIE_ECHT=1 ET PAIE_EXEC_1220=1, la LECTURE/le CHARGEMENT d'un fichier de paie
 // n'est plus refusé (istGesperrt et les 2 crochets de résolution). PGlite, natif, serveur, git sur la paie : refusés comme avant.
 // Sans ces 2 variables, cette variante refuse la paie exactement comme bank-wache.mjs. Outil de banc : ne part jamais en prod.
 const PAIE_EXEC = process.env.PAIE_ECHT === "1" && process.env.PAIE_EXEC_1220 === "1";
+// MODE « TOUT PERMIS » (C3 K-PAIE-TOUT, 20.12.2026, décision du Chef « droit à tout pour corriger tous les rouges », via COORD3) :
+// avec en PLUS PAIE_TOUT_1220=1 (PAIE_TOUT de paie-garde.mjs : 3 variables ET cette variante chargée), cette wache ne refuse plus
+// PGlite (résolution, lecture, listage) ni le natif (esbuild / rolldown / rollup / vite build, CLI, bindings, binaire, processus fils :
+// rien n'est enveloppé, l'outil tourne tel quel). RESTENT : le journal, git / grep / rg sur la paie (gardeKind), et la GARDE RÉSEAU,
+// ÉTENDUE ici à TOUT processus node de l'arbre (fetch et net.Socket.connect vers un hôte non local → refus + journal) et à chromium
+// (lancé avec un proxy mort et des règles DNS qui ne résolvent que la boucle locale). Sans PAIE_TOUT_1220 : rien ne change.
+const TOUT = PAIE_EXEC && PAIE_TOUT;
 
 const SELBST = fileURLToPath(import.meta.url);
 const IMPORT_ARG = /\s/.test(SELBST) ? `--import "${SELBST}"` : `--import ${SELBST}`;
@@ -52,7 +59,7 @@ if (process.env.NATIF_MODUS && process.env.BANK_WACHE_WURZEL !== String(process.
 
 // ---------- reconnaissance par le NOM seul (jamais par le contenu) ----------
 const LOHN = /lohn/i;
-const PGLITE_SPEC = /^@electric-sql\/pglite(\/|$)/i;
+const PGLITE_SPEC = TOUT ? { test: () => false } : /^@electric-sql\/pglite(\/|$)/i;   // TOUT : PGlite permis
 const PGLITE_PFAD = /(^|\/)node_modules\/@electric-sql\/pglite(\/|$)/i;
 const brut = (p) => (p && typeof p === "object" && typeof p.href === "string" ? p.href : Buffer.isBuffer(p) ? p.toString() : String(p));
 /** Toutes les formes d'un chemin : brute, %-décodée, URL file:// convertie, résolue contre cwd. Une de plus ne retire rien. */
@@ -82,7 +89,7 @@ export function istGesperrt(p) {
 const realDir = new Map();
 /** Chemin sous node_modules/@electric-sql/pglite (toute forme ; dossier parent résolu par realpath, mis en cache ; jamais sur un nom « lohn »). */
 export function istPglitePfad(p) {
-  if (p == null || typeof p === "number") return false;
+  if (TOUT || p == null || typeof p === "number") return false;   // TOUT : PGlite permis
   const f = formen(p);
   if (f.some((x) => PGLITE_PFAD.test(x))) return true;
   if (f.some((x) => LOHN.test(x))) return false;   // un nom « lohn » est refusé ailleurs, sans toucher au disque
@@ -109,7 +116,7 @@ const echtGesperrt = (p) => { const r = echt(p); return r != null && r !== forme
 // porterait un nom neutre et échapperait au refus des processus fils. Par le NOM (toutes formes) puis le chemin RÉEL.
 // LIMITE (déclarée) : un lien DUR vers le binaire n'a pas d'autre nom à juger.
 const NATIF_BIN = /\/node_modules\/(?:esbuild\/bin\/esbuild|@esbuild\/[^/]+\/bin\/[^/]+)$/;
-const natifBinPruefen = (p) => { if (p == null || typeof p === "number") return; for (const k of [...formen(p), echt(p)]) if (k && NATIF_BIN.test(k.split("\\").join("/"))) throw new NatifRefus(k, "natif-binaire-lecture", "binaire natif lu ou copié"); };
+const natifBinPruefen = (p) => { if (TOUT || p == null || typeof p === "number") return; for (const k of [...formen(p), echt(p)]) if (k && NATIF_BIN.test(k.split("\\").join("/"))) throw new NatifRefus(k, "natif-binaire-lecture", "binaire natif lu ou copié"); };
 const pruefeLesen = (p) => { if (typeof p === "number") return; natifBinPruefen(p); if (istPglitePfad(p)) throw new PgliteRefus(p, "pglite-lecture"); if (istGesperrt(p)) throw new PaieGelesen(formen(p)[0]); const r = echtGesperrt(p); if (r) throw new PaieGelesen(r); };
 const pruefeDir = (d) => { if (typeof d === "number") return; if (istPglitePfad(d) || istPglitePfad(path.join(brut(d), "x"))) throw new PgliteRefus(d, "pglite-listage"); if (istGesperrt(d)) throw new PaieVerzeichnis(d); const r = echtGesperrt(d); if (r) throw new PaieVerzeichnis(r); };
 const sync = (orig, pruefe) => function (p, ...r) { pruefe(p); return orig.call(this, p, ...r); };
@@ -193,6 +200,7 @@ const CLI_MODUL = /\/node_modules\/(?:rolldown\/(?:bin\/cli\.mjs|dist\/cli\.mjs)
 const BINDING = /\/node_modules\/(@rolldown\/binding-[^/]+|@esbuild\/[^/]+)\//;
 const BINDING_EIGEN = { "@rolldown": /\/node_modules\/rolldown\//, "@esbuild": /\/node_modules\/esbuild\// };
 function natifModulPruefen(u, parentURL) {
+  if (TOUT) return;   // TOUT : natif permis
   let p; try { p = fileURLToPath(u).split("\\").join("/"); } catch { return; }
   if (CLI_MODUL.test(p)) throw new NatifRefus(p.slice(p.lastIndexOf("/node_modules/") + 14), "natif-cli", "CLI natif non enveloppé");
   const b = BINDING.exec(p);
@@ -240,6 +248,7 @@ function dienst(teile, k) {
   return v != null && Array.isArray(args) && args.length === 2 && args[0] === `--service=${v}` && args[1] === "--ping";
 }
 function natifKindPruefen(teile, k = []) {
+  if (TOUT) return;   // TOUT : natif permis
   const roh = teile.filter((x) => x != null).map((x) => (typeof x === "string" ? x : Array.isArray(x) ? x.join(" ") : "")).join(" ").trim();
   const namen = teile.filter((x) => typeof x === "string").map((x) => path.basename(x));
   for (const [re, was] of NATIF_KOMMANDO) {
@@ -266,6 +275,7 @@ function paketEintraege(dir) {
 }
 /** URL résolue = entrée d'un des 4 paquets natifs → son nom ; sinon null. */
 function natifWerkzeug(url) {
+  if (TOUT) return null;   // TOUT : aucune enveloppe, l'outil natif tourne tel quel
   if (typeof url !== "string" || !url.startsWith("file:")) return null;
   let p; try { p = fileURLToPath(url).split("\\").join("/"); } catch { return null; }
   const i = p.lastIndexOf("/node_modules/"); if (i < 0) return null;
@@ -551,6 +561,37 @@ export function natifHuelle(w, echt, ziel) {
 // ---------- processus fils git / grep / rg (garde commune, pathspec stricte) ----------
 gardeKind(cp, () => true, { pathspecStreng: true });
 
+// ---------- GARDE RÉSEAU du mode TOUT (C3 K-PAIE-TOUT) : aucun hôte non local, dans TOUT processus node et dans chromium ----------
+const LOKAL = new Set(["localhost", "127.0.0.1", "::1", "0.0.0.0", "::ffff:127.0.0.1"]);
+const lointain = (h) => { if (h == null || h === "") return false; const n = String(h).trim().replace(/^\[/, "").replace(/\]$/, "").toLowerCase(); return !!n && !LOKAL.has(n) && !n.endsWith(".localhost"); };
+export class ReseauRefus extends Error {
+  constructor(h) { super(`garde réseau (mode tout permis) : sortie refusée vers ${h}`); this.code = "ECONNREFUSED"; this.syscall = "connect"; this.address = String(h); refusJournal("reseau", String(h), this); }
+}
+const CHROM = /^(?:chrome|chromium|chromium-browser|headless_shell|chrome-headless-shell)(?:\.exe)?$/;
+const CHROM_SPERRE = ["--proxy-server=http://127.0.0.1:9", "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost , EXCLUDE 127.0.0.1"];
+/** chromium lancé (Playwright, Puppeteer…) : ses arguments reçoivent EN DERNIER un proxy mort et des règles DNS (la dernière valeur gagne). */
+function chromSperre(r) {
+  if (!TOUT || typeof r[0] !== "string" || !CHROM.test(path.basename(r[0]))) return;
+  r[1] = [...(Array.isArray(r[1]) ? r[1] : []), ...CHROM_SPERRE];
+}
+if (TOUT) {
+  const net = process.getBuiltinModule("node:net");
+  const vrai = net.Socket.prototype.connect;
+  net.Socket.prototype.connect = function (...a) {
+    const p = a[0]; const o = Array.isArray(p) ? p[0] : p;   // forme interne ([options, cb]) comprise
+    const h = o && typeof o === "object" ? (o.path ? "" : (o.host || o.hostname || "")) : (typeof o === "string" && !/^\d+$/.test(o) ? "" : (typeof a[1] === "string" ? a[1] : ""));
+    if (lointain(h)) { const e = new ReseauRefus(h); process.nextTick(() => { try { this.destroy(e); } catch { /* déjà mort */ } }); return this; }
+    return vrai.apply(this, a);
+  };
+  const vraiFetch = globalThis.fetch;
+  if (typeof vraiFetch === "function") globalThis.fetch = function (u, o) {
+    let h = ""; try { const x = u && typeof u === "object" && u.url ? u.url : (u && u.href) || u; if (typeof x === "string" && /^[a-z][a-z0-9+.-]*:\/\//i.test(x)) h = new URL(x).hostname; } catch { /* relatif */ }
+    if (lointain(h)) return Promise.reject(Object.assign(new TypeError("fetch failed"), { cause: new ReseauRefus(h) }));
+    return vraiFetch.call(this, u, o);
+  };
+  if (process.env.BANK_WACHE_WURZEL === String(process.pid) && wt.isMainThread) process.stderr.write("[bank-wache] MODE TOUT PERMIS (PAIE_TOUT_1220) : PGlite et natif permis ; garde réseau dans tout processus node et chromium ; git sur la paie refusé\n");
+}
+
 // ---------- (a) l'env HÉRITÉ porte la wache ----------
 const hatWache = (no) => typeof no === "string" && no.split(/\s+/).some((t, i, a) => (t === SELBST || t === `"${SELBST}"`) && a[i - 1] === "--import" || t === `--import=${SELBST}`) || (typeof no === "string" && no.includes(IMPORT_ARG));
 function erbeSichern() {   // (a)
@@ -581,7 +622,7 @@ const datei = (r) => {   // (file, args?, options?, cb?) → l'index des options
   return istOpt(r[1]) ? 1 : 2;
 };
 for (const n of ["spawn", "spawnSync", "execFile", "execFileSync", "fork"]) {
-  const orig = cp[n]; cp[n] = function (...r) { natifKindPruefen([r[0], Array.isArray(r[1]) ? r[1] : null], ketten(n, r)); return orig.apply(this, optionen(r, datei(r))); };
+  const orig = cp[n]; cp[n] = function (...r) { natifKindPruefen([r[0], Array.isArray(r[1]) ? r[1] : null], ketten(n, r)); chromSperre(r); return orig.apply(this, optionen(r, datei(r))); };
 }
 for (const n of ["exec", "execSync"]) {
   const orig = cp[n]; cp[n] = function (...r) { natifKindPruefen([r[0]], ketten(n, r)); return orig.apply(this, optionen(r, 1)); };

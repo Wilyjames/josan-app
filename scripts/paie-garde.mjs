@@ -309,10 +309,17 @@ export const paieStackFilter = (_err, frame) => !istPaieStreng(String((frame && 
 //       fil principal, workers et fils, qui chargent la wache) ; vite/vitest : resolveId du plugin paie-bouchon.
 //   (2) LECTURE / OUVERTURE d'un chemin qui contient « node_modules/@electric-sql/pglite » (wasm, data) → PgliteRefus.
 // Chaque refus : exception « garde : PGlite refusé (n°46) » + ligne de journal (spécifieur ou chemin, et pile ; jamais de contenu).
-export const PGLITE_SPEC = /^@electric-sql\/pglite(\/|$)/i;
+// MODE « TOUT PERMIS » (C3 K-PAIE-TOUT, 20.12.2026, décision du Chef « droit à tout pour corriger tous les rouges », via COORD3) :
+// SEULEMENT si PAIE_ECHT=1, PAIE_EXEC_1220=1 et PAIE_TOUT_1220=1 ET la wache chargée est la variante scripts/bank-wache-paie-exec.mjs
+// (NODE_OPTIONS), PGlite n'est plus refusé (résolution, lecture) et la paie n'est plus refusée en lecture par setup-paie-wache.
+// git/grep/rg sur la paie restent refusés (gardeKind). Sans les 3 variables : rien ne change. Outil de banc : ne part jamais en prod.
+export const PAIE_TOUT = process.env.PAIE_ECHT === "1" && process.env.PAIE_EXEC_1220 === "1" && process.env.PAIE_TOUT_1220 === "1"
+  && /bank-wache-paie-exec\.mjs/.test(String(process.env.NODE_OPTIONS || "") + " " + process.execArgv.join(" "));
+export const PGLITE_SPEC = PAIE_TOUT ? { test: () => false } : /^@electric-sql\/pglite(\/|$)/i;
 export const PGLITE_PFAD = /(^|\/)node_modules\/@electric-sql\/pglite(\/|$)/i;
 /** Le chemin (chaîne, Buffer, URL ou chaîne file://, %-encodé ou non) est-il sous node_modules/@electric-sql/pglite ? */
 export const istPglitePfad = (p) => {
+  if (PAIE_TOUT) return false;   // mode tout permis (voir PAIE_TOUT)
   if (typeof p === "number" || p == null) return false;
   const formen = [norm(p), enPfad(p)];
   for (const f of [...formen]) { try { formen.push(decodeURIComponent(f)); } catch { /* forme brute gardée */ } }
