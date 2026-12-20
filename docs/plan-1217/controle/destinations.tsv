@@ -320,3 +320,5 @@ c3/concept-dossier-statistik-1220	e549d76a70	POSÉ PROD 3c602da826 20.12 22:30Z 
 c3/rang-aus-empreinte-1220	82727c02ad	PRÊT (rouge préexistant rang-aus)	n°131
 c3/concept-pilot-passage-1220	e66af6ec29	PRÊT (remplace 7d6d44694b ; base d8742681d1)	n°134
 c3/rouge-pilot-173-174-1220	0b0b9351bf	PRÊT (rouge préexistant)	n°131
+c3/concept-sicht-baustelle-1220	d0c25083c5	prod (lot 18 ; migration COORD2 avant AN)	n°134
+c3/concept-sicht-kanal-1220	a7b740229b	prod (lot 19 ; avec le 18)	n°134
