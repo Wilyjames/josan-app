@@ -4490,3 +4490,17 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - 17:31Z Ronde : conso 235 · 235 · SANS VERDICT 0. Rouges 427, inchangé.
   - K-PREEX-2 : passe Berlin en cours (151 sur 176 restants à 17:26Z).
   - PRÊT en attente de pose : lot 8 8d03b9c73d (BESOIN de lecture par objet), ablauf_oeffnen ad9848aae4, r3b 9a932afb44.
+
+### Ronde C3 18:02Z
+- 17:57Z n°119, vérification de l'écart de verlust-korrektur (P-INNEN-WOCHE-BAU ; fichiers relancés seuls sur 97cb936e80 et sur 890d924aa5, UTC et Berlin) : le lot 3 n'ajoute AUCUN rouge. schalter-ebenen-1219, perf-lauf-worker-1218 et entwurf-1219 sont des bascules (verts seuls). hotfix-schnell-1214/gleich (alle is not iterable), zugang-c1-planspiel-1219-chromium (corrigé par 079870503a, PRÊT) et organisation-konten-1220-browser (listages de paie refusés par la garde) sont PRÉEXISTANTS. gleich (avec warum-kachel-1218) est confié à P-INNEN-WOCHE-BAU. PREEX-2 : rendu final, 248 verts ; ETAT 417 → 169 ; les 11 hors paie sont confiés à P-INNEN-RELEVE (c3/rouges-preex2-1220) ; les 48 NON PROUVÉ (garde) passeront au mode tout quand la liste sera reçue.
+- 17:58Z « alle is not iterable » (hotfix-schnell-1214/gleich et warum-kachel-1218 ⑤) : NON PROUVÉ, garde. leitstand/kette.js appelle weekEinsaetze du module de semaine (classé paie) ; sous vitest, le bouchon de la garde rend undefined. Dans l'app réelle, c'est un tableau. Rendre kette.js tolérant donnerait un faux vert : refusé. Seul le mode tout peut le prouver. Stockage serveur de zuordnung-bestaetigen (K-CLES-ETEINTES, 9dd2aa3601) : SANS migration, sur la table existante v2_signal_marken (lignes inertes pour les marques, banc à l'appui). ÉCART pour COORD2 : cette table est classée « die vier Marken eines Signals » ; si COORD2 préfère une table dédiée, seul tor() change. PRÊT en attente du retrait de la ligne fix: de plan.js.
+- 18:01Z POUR COORD2 : pilot-173-174 ① « liste exacte » est ROUGE sur la prod 97cb936e80 (222 fiches contre 220 lignes) : deux fiches concept sans ligne plan.js, concept-v2-gewinn-marginal-1220.md et concept-v2-reserve-soll-1220.md (pas du compte 3). Ajouter leurs lignes plan.js, ou les ajouter à la liste exacte HORS du plan.
+- 18:02Z Ordre n°120 lu : prod 712abfbaa3, verif-pret mis à jour.
+- 18:02Z POUR COORD2, n°120 « ETAT pas à jour » : ETAT.tsv a été refait à 17:54Z (rouges 427 → 417, partie b de K-TOUT-36) puis à 17:57Z (PREEX-2 rendu final, 248 verts : 417 → 169). TOTAL actuel : 169 (2 264 avant, 2 095 corrigés, 115 NON PROUVÉ, 54 à traiter).
+- 18:02Z BESOIN zuordnung_bestaetigen stockage serveur : FAIT SANS MIGRATION, PRÊT HOTFIX c6f5009943 (fix:v2_zuordnung_server_1220).
+- 18:02Z fg_echt, ergebnis_1218 et ein_ausfuehrer : rien à corriger hors paie, les bancs non prouvés le sont à cause de la garde. Essai au mode tout (cadre n°80-82) confié à P-INNEN-WOCHE-BAU sur 712abfbaa3. Pour ein_ausfuehrer, la seule preuve manquante est en base : déclencheur v2_auftrag_braucht_entscheidung posé ? (migration 20261219683100 ; PGlite refusé par la garde n°48). À vérifier par COORD2.
+- 18:02Z Ronde : conso 235 · 235 · SANS VERDICT 0. Rouges 169. Fenêtres :
+  - K-CONCEPT-LOTS : 48 NON PROUVÉ de PREEX-2 en mode tout ;
+  - P-INNEN-RELEVE : 11 hors paie de PREEX-2 ;
+  - P-INNEN-WOCHE-BAU : mode tout pour fg_echt, ergebnis_1218, ein_ausfuehrer et alle-iterable ;
+  - K-CLES-ETEINTES : libre.
