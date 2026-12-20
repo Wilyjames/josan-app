@@ -20,7 +20,7 @@ const schreiben = (name, text) => { const p = path.join(T, name); fs.writeFileSy
 const OPS = {
   readFileSync: "fs.readFileSync(P)", readFile: "new Promise((a, b) => fs.readFile(P, (e) => (e ? b(e) : a())))",
   promisesReadFile: "fs.promises.readFile(P)", openSync: "fs.openSync(P, 'r')", open: "new Promise((a, b) => fs.open(P, 'r', (e) => (e ? b(e) : a())))",
-  promisesOpen: "fs.promises.open(P, 'r')", createReadStream: "fs.createReadStream(P)", copyFileSync: "fs.copyFileSync(P, P + '.kopie')",
+  promisesOpen: "fs.promises.open(P, 'r')", createReadStream: "new Promise((a, b) => { const s = fs.createReadStream(P); s.on('error', b); s.on('open', () => { s.destroy(); a(); }); })",   // R10 (K-REVUE-3) : le refus arrive par « error » copyFileSync: "fs.copyFileSync(P, P + '.kopie')",
 };
 const DIR_OPS = {
   readdirSync: "fs.readdirSync(P)", readdir: "new Promise((a, b) => fs.readdir(P, (e) => (e ? b(e) : a())))", promisesReaddir: "fs.promises.readdir(P)",
@@ -71,17 +71,24 @@ describe("1. lecture / ouverture refusée par le nom (ce worker ET un fils, env 
       for (const [op, code] of Object.entries(OPS)) {
         if (fall === "kodiert" && op.startsWith("copy")) continue;
         // un chemin DU DÉPÔT n'est essayé que dans un fils : dans ce worker, setup-paie-wache (enveloppe extérieure) le refuserait d'abord
-        if (!fall.startsWith("ausnahmeP") && fall !== "ausnahmeFalsch") expect(await hier(code, F[fall]), `${fall} ${op} (worker)`).toBe("CODE PAIE");
-        if (["readFileSync", "promisesOpen", "createReadStream"].includes(op)) {
+        // train 6 (n°46) : setup-paie-wache COMPTE aussi, dans ce worker, l'URL file:// encodée (son imRepo résout la chaîne « file:… »
+        // sous la racine du dépôt) : sonde VOLONTAIRE et synthétique → elle passe dans un FILS gardé par bank-wache, pour CHAQUE opération
+        if (!fall.startsWith("ausnahmeP") && fall !== "ausnahmeFalsch" && fall !== "kodiert") expect(await hier(code, F[fall]), `${fall} ${op} (worker)`).toBe("CODE PAIE");
+        if (fall === "kodiert" || ["readFileSync", "promisesOpen", "createReadStream"].includes(op)) {
           expect(sonde(op, F[fall]), `${fall} ${op} (fils)`).toBe("CODE PAIE");
           expect(sonde(op, F[fall], {}), `${fall} ${op} (fils env {})`).toBe("CODE PAIE");
         }
       }
     });
   }
-  it("PGlite : lecture et ouverture d'un chemin sous node_modules/@electric-sql/pglite", async () => {
-    for (const [op, code] of Object.entries(OPS)) { if (op.startsWith("copy")) continue; expect(await hier(code, F.pgliteDatei), op).toBe("CODE PGLITE"); }
-    expect(sonde("readFileSync", F.pgliteDatei, {})).toBe("CODE PGLITE");
+  it("PGlite : lecture et ouverture d'un chemin sous node_modules/@electric-sql/pglite (dans un FILS gardé par bank-wache, env hérité ET env {})", () => {
+    // train 6 (n°46) : setup-paie-wache COMPTE, sans condition, toute ouverture PGlite de ce worker comme une tentative (même un chemin
+    // synthétique sous os.tmpdir()) : ces sondes VOLONTAIRES passent dans un fils, où seule bank-wache refuse ; même attente, chaque opération
+    for (const op of Object.keys(OPS)) {
+      if (op.startsWith("copy")) continue;
+      expect(sonde(op, F.pgliteDatei), `${op} (fils)`).toBe("CODE PGLITE");
+      expect(sonde(op, F.pgliteDatei, {}), `${op} (fils env {})`).toBe("CODE PGLITE");
+    }
   });
 });
 

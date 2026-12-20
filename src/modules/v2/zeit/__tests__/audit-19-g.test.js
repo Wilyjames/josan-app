@@ -51,11 +51,11 @@ describe("G1 · ARBITRAGE ⇔ le code qui l'applique", () => {
     expect(ARBITRAGE.preise).toMatch(/nicht gemessen/);
     expect(messText(messwert({ wert: null, einheit: "€" }))).toBe("nicht gemessen");
   });
-  it("erstesBild : lu par AUCUN écran (F7 A10, lot F10) — le jour où un écran le lit, ce banc demande de mettre à jour l'audit", () => {
+  it("erstesBild : lu par la liste FERMÉE du lot F10 (schale/erstesBild.js, l'enveloppe schale/startWahl.js ; clé concept:v2_erstes_bild_1219 AUS) — un autre lecteur demande de mettre à jour l'audit", () => {
     const SRC = new URL("../../../../", import.meta.url).pathname;
     const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (n === "node_modules" || n === "__tests__") return []; return statSync(p).isDirectory() ? alle(p) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
     const leser = alle(SRC).filter((p) => !p.endsWith("v2/zeit/glossar.js") && !p.endsWith("lib/woche.js") && readFileSync(p, "utf8").includes("erstesBild"));
-    expect(leser).toEqual([]);
+    expect(leser.map((p) => p.slice(SRC.length).split("\\").join("/")).sort()).toEqual(["modules/schale/erstesBild.js", "modules/schale/startWahl.js"]);   // F10 (C3, 19.12) : avant, []
   });
 });
 

@@ -33,3 +33,7 @@ export const v2AssistentAn = () => { try { return schalterAn(V2_ASSISTENT) === t
 // livrée AUS : rien lu, rien écrit, « Meine Signale » à l'octet.
 export const V2_SIGNAL_ZUSTAENDE = "concept:v2_signal_zustaende_1218";
 export const v2SignalZustaendeAn = () => { try { return schalterAn(V2_SIGNAL_ZUSTAENDE) === true; } catch { return false; } };
+
+// 12.3 règle 2 (20.12) — les mises à jour informatives d'un même profil en UNE ligne ; livrée AUS : « Meine Signale » à l'octet.
+export const V2_SIGNALE_BUENDELN = "concept:v2_signale_buendeln_1220";
+export const v2SignaleBuendelnAn = () => { try { return schalterAn(V2_SIGNALE_BUENDELN) === true; } catch { return false; } };

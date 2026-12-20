@@ -10,12 +10,12 @@
 //  ABSENTE → la ligne dit « nicht gelesen ». Aucun nom de Mitarbeiter, aucune ville, aucun montant de paie, aucun motif
 //  d'absence : le tableau ne compte que des heures et des unités.
 // ============================================================
-import { kennzahlenTafel } from "../../modell/tafel64.js";
+import { kennzahlenTafel } from "../../modell/tafel64.js"; export { distinkteStunden } from "../../modell/distinkt67.js";   // K-CONCEPT-TAFEL T2 : le moteur 6.7 pour tafelZusatz/distinktKlick.js (seul tafel/ importe les modules de chiffres)
 import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
 import { FRISCHE_TEXT, frische } from "../../modell/messung.js";
 import { FELD_JE_QUELLE } from "../../anschluss/quellenZeit.js";   // C2 I148l : le champ du relais de chaque source
 import { gleicherUmfang } from "../../modell/audit54.js";
-import { bedarfsDeckungLuecke } from "../../modell/wahrheit06.js";
+import { bedarfsDeckungLuecke } from "../../modell/wahrheit06.js"; export { gewinnMarginalVoll } from "../../modell/wahrheit06.js";   // K-CONCEPT-TAFEL T5 : pour tafelZusatz/gewinnTafel.js (seuls V2Tafel.jsx et tafelWelt.js importent ce module, banc audit06-1219)
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const std = (v) => (v && v.segment && Number.isFinite(v.segment.von) && Number.isFinite(v.segment.bis) && v.segment.bis > v.segment.von ? (v.segment.bis - v.segment.von) / 60 : 0);

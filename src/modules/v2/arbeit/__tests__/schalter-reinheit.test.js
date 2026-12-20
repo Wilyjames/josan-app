@@ -31,7 +31,8 @@ describe("concept 11 · C2-EQUIPES · Schlüssel AUS und Reinheit", () => {
       catch (e) { if (e.status === 1) return []; throw e; } };
     const treffer = [...probe("v2/arbeit", "src"), ...probe("[./]arbeit/(index|profile15|schalter)", "src/modules/v2")]
       .filter((f) => !f.startsWith("src/modules/v2/arbeit/"));
-    expect(treffer).toEqual([]);
+    // c3 V2-PROFILE15 (20.12) : UN seul importeur, nommé : l'écran « Organisation » (clé concept:v2_profile15_ecran_1220, AUS = à l'octet, banc profile15-ecran-1220).
+    expect(treffer).toEqual(["src/modules/v2/ansicht/zwilling/OrganisationEcht.jsx"]);
   });
   it("PAIE : le pathspec de git grep exclut tout fichier de paie (git ls-files, mêmes pathspecs : des NOMS seulement, rien n'est lu)", () => {
     const root = join(lot, "../../../..");

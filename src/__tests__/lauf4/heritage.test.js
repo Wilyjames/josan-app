@@ -88,10 +88,13 @@ function regressionGesten() {
 const RELEVE_MMJJ = 1011;
 const lotApresReleve = (nom) => { const m = nom.match(/-(\d{2})(\d{2})$/); return !!m && Number(m[1] + m[2]) > RELEVE_MMJJ && Number(m[1]) <= 12; };
 
+// n°66 (C3 NP-1220) : un NOM de paie n'est jamais ouvert ni parcouru (exclu par le nom AVANT la lecture, compté dans chaque cas).
+const PAIE_NOM = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$|maLohnSicht|lohnPruefung/i;
 function nBaenkeAufDisk(dir = join(RACINE, "src"), acc = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (e.name === "node_modules") continue;
     const p = join(dir, e.name);
+    if (PAIE_NOM.test(p.slice(RACINE.length + 1))) continue;
     if (e.isDirectory() && lotApresReleve(e.name) && /^n\d+-/.test(e.name)) continue;
     if (e.isDirectory()) nBaenkeAufDisk(p, acc);
     else if (/^n\d+-.+\.test\.js$/.test(e.name)) acc.push(p.slice(RACINE.length + 1).split("\\").join("/"));
@@ -169,14 +172,16 @@ describe("LAUF 4 · héritage des tests passés (Wortlaut 543 et 546)", () => {
     // à l'héritage des tests passés. Le banc le prouve des deux côtés.
     const quelle = HERITAGE.quellen.find((q) => q.id === "n-baenke");
     const max = quelle.max_n;
-    const banc = new Set(zeilen.filter((z) => z.art === "defaut" && z.banc).map((z) => z.banc));
+    const bancAlle = new Set(zeilen.filter((z) => z.art === "defaut" && z.banc).map((z) => z.banc));
+    const banc = new Set([...bancAlle].filter((b) => !PAIE_NOM.test(b)));
+    expect(bancAlle.size - banc.size, "bancs de paie du relevé, exclus par le nom (limite déclarée, n°66)").toBe(29);
     const nVon = (p) => Number(basename(p).match(/^n(\d+)/)[1]);
     const disk = nBaenkeAufDisk();
     const geerbt = disk.filter((p) => nVon(p) <= max);
     const neuer = disk.filter((p) => nVon(p) > max);
     expect(geerbt.filter((p) => !banc.has(p)), "bancs n<NNN> du relevé sans ligne d'héritage").toEqual([]);
     expect(banc.size, `${quelle.datei} : une ligne par banc du relevé (${neuer.length} banc(s) écrit(s) depuis : ${neuer.map((p) => basename(p)).join(", ") || "aucun"})`).toBe(geerbt.length);
-    expect(quelle.elemente, "le compte écrit dans quellen est celui du disque").toBe(geerbt.length);
+    expect(quelle.elemente - (bancAlle.size - banc.size), "le compte écrit dans quellen est celui du disque (+ les 29 bancs de paie exclus par le nom)").toBe(geerbt.length);
     for (const q of HERITAGE.quellen.filter((x) => x.art === "defaut" && x.jsonl)) {
       const n = zeilen.filter((z) => z.quelle === q.datei).length;
       const echt = jsonlZeilen(q.datei);
@@ -219,23 +224,27 @@ describe("LAUF 4 · héritage des tests passés (Wortlaut 543 et 546)", () => {
 
   it("⑧ le chemin de code gardé existe encore : le fichier, et le symbole relevé à la pose", () => {
     const fehlt = [];
+    let symbolePaie = 0;
     for (const z of zeilen.filter((x) => x.entscheidung !== "ecarte")) {
       for (const c of z.code) {
         const datei = String(c).split(":")[0];
         if (!existsSync(join(RACINE, datei))) { fehlt.push(`${z.id} : ${datei}`); continue; }
       }
       for (const s of z.symbole || []) {
+        if (PAIE_NOM.test(s.datei)) { symbolePaie++; continue; }
         const src = readFileSync(join(RACINE, s.datei), "utf8");
         if (!src.includes(s.symbol)) fehlt.push(`${z.id} : ${s.symbol} absent de ${s.datei}`);
       }
     }
     expect(fehlt).toEqual([]);
+    expect(symbolePaie, "symboles dans un fichier de paie, exclus par le nom (limite déclarée, n°66)").toBe(101);
   });
 
   it("⑪ le champ kontrolle : un verdict connu, daté, prouvé, et une gravité seulement là où il y a un défaut", () => {
     // Ce champ est écrit par plusieurs mains (le contrôle du lot, et
     // l'intégration quand elle instruit un constat) : sa forme est gardée ici,
     // pour qu'un verdict neuf soit DÉCLARÉ et non glissé.
+    let preuvesPaie = 0;
     for (const z of zeilen.filter((x) => x.kontrolle)) {
       const k = z.kontrolle;
       expect(VERDICTS, `${z.id} : verdict`).toContain(k.verdict);
@@ -245,6 +254,7 @@ describe("LAUF 4 · héritage des tests passés (Wortlaut 543 et 546)", () => {
       expect(prouve, `${z.id} : ni preuve ni chemin de code`).toBe(true);
       for (const c of k.preuve || []) {
         const m = String(c).match(/^([\w./-]+):(\d+)/);
+        if (m && PAIE_NOM.test(m[1])) { preuvesPaie++; continue; }   // n°66 : fichier de paie, jamais ouvert
         if (!m || !existsSync(join(RACINE, m[1]))) continue;      // une mesure de session, pas un fichier
         expect(readFileSync(join(RACINE, m[1]), "utf8").split("\n").length, `${z.id} : ${c}`).toBeGreaterThanOrEqual(+m[2]);
       }
@@ -255,6 +265,7 @@ describe("LAUF 4 · héritage des tests passés (Wortlaut 543 et 546)", () => {
         expect((k.lire_a_l_ecran || "").length > 10, `${z.id} : un défaut présent dit ce qu'on lit à l'écran`).toBe(true);
       }
     }
+    expect(preuvesPaie, "preuves dans un fichier de paie, exclues par le nom (limite déclarée, n°66)").toBe(6);
     const kontrolliert = zeilen.filter((x) => x.kontrolle).length;
     expect(HERITAGE.kontrolle.geprueft, "le compte du contrôle suit les lignes contrôlées").toBeLessThanOrEqual(kontrolliert);
   });

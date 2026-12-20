@@ -17,7 +17,8 @@ import { V2Krise } from "../V2Krise.jsx";
 import { V2Vergleich } from "../V2Vergleich.jsx";
 import { v2KriseAn, v2VergleichAn } from "../schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
-import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn, v2AuditZwillingAn, v2ZwillingReelAn } from "./schalter.js";
+import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn, v2AuditZwillingAn, v2ZwillingReelAn, v2Profile15EcranAn } from "./schalter.js"
+import { OrganisationEcht, organisationErlaubt } from "./OrganisationEcht.jsx";   // V2-PROFILE15 (c3, concept:v2_profile15_ecran_1220 ; AUS : le mode Organisation d'hier)
 import { SzenarienEcht } from "../szenarienEcht/SzenarienEcht.jsx"; import { v2SzenarienEchtAn } from "../szenarienEcht/schalter.js";   // c3 K-SZENARIEN-ECHT : clé concept:v2_szenarien_echt_1219 (AUS : V2Szenarien d'hier)
 import { UnternehmenEcht, KarteEcht } from "./ReelModi.jsx";   // F28 C2-ZWILLING-REEL : Unternehmen et Karte sur le plan réel (clé concept:v2_zwilling_reel_1219)
 import { strategieEcht, OPTION_WAHL, AB_WAHL } from "./echt.js";
@@ -380,7 +381,7 @@ function ModiInhalt() {
   const setModus = (m) => { setModusRoh(m); adresseMerken(MODUS_PARAM, m); };
   const profil = String((verlaufAkteur() || {}).drole || "");
   const m = MODI.find((x) => x.id === modus);
-  const reel = v2ZwillingReelAn(); const sichtbar = kopieGesperrt() ? MODI.filter((x) => x.id === "unternehmen" || x.id === "karte") : MODI;   // echte AN : seulement les modes réels (F28 reel.js), jamais la copie
+  const reel = v2ZwillingReelAn(); const org = kopieGesperrt() && v2Profile15EcranAn() && organisationErlaubt(); const sichtbar = kopieGesperrt() ? MODI.filter((x) => x.id === "unternehmen" || x.id === "karte" || (org && x.id === "organisation")) : MODI;   // echte AN : seulement les modes réels (F28 reel.js), jamais la copie
   return (
     <section className="v2e" aria-label={tt("Digitaler Zwilling")} data-anker="v2.modi">
       <Stil />
@@ -395,6 +396,7 @@ function ModiInhalt() {
       </div>
       {modus === "unternehmen" ? (reel ? <UnternehmenEcht profil={profil} /> : <Unternehmen profil={profil} />) : null}
       {modus === "karte" ? (reel ? <KarteEcht /> : <Karte />) : null}
+      {modus === "organisation" && org ? <OrganisationEcht /> : null}
       {v2KontinuitaetAn() && !reel && (modus === "unternehmen" || modus === "karte") ? <Fachleute id={`modus-${modus}`} schluessel={zwillingSchluessel()} /> : null}
       {modus === "szenarien" && !kopieGesperrt() ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
     </section>

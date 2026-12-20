@@ -312,7 +312,8 @@ describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
       }
     };
     lauf(SRC_DIR);
-    expect(rufer.sort()).toEqual(["modules/ln/hooks.js"]);
+    // 17.12 · V6.reprise ln (58db2633ad8, clé vernetzung:wirkung_ln_1217, AUS) : la porte de l'Zwilling (lnReprise.js) est le 2e appelant, hors écran.
+    expect(rufer.sort()).toEqual(["lib/vernetzung/wirkung/lnReprise.js", "modules/ln/hooks.js"]);
     expect(APP).toMatch(/view==="ln"&&<LnManagementView /);
   });
 

@@ -55,14 +55,20 @@ import { dirname, join } from "node:path";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SRC = join(HERE, "..", "..", "..");
-const lire = (p) => readFileSync(join(SRC, p), "utf8").replace(/\r\n/g, "\n");
+// n°66 (C3 NP-1220) : un fichier dont le NOM est de la paie n'est jamais ouvert (exclu par le nom AVANT la lecture, compté).
+const PAIE_NOM = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$|maLohnSicht|lohnPruefung/i;
+const paie = (p) => PAIE_NOM.test(p);
+const lire = (p) => {
+  if (paie(p)) throw new Error("NON PROUVÉ (paie) : écran de paie, jamais lu (n°66)");
+  return readFileSync(join(SRC, p), "utf8").replace(/\r\n/g, "\n");
+};
 // Pour juger la STRUCTURE (quel cadre enveloppe quelle table), les commentaires
 // — la maison en ecrit de longs, et c'est bien — ne comptent pas : ils
 // eloignent le cadre de sa table sans rien changer au rendu.
 const sansNotes = (s) => s.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
 
 // Les ecrans du territoire, module par module.
-const ECRANS = {
+const ECRANS_ALLE = {
   statistik: [
     "modules/statistik/components/StatistikBereich.jsx",
     "modules/statistik/components/WirtschaftCockpit.jsx",
@@ -84,6 +90,9 @@ const ECRANS = {
     "modules/abschluss/components/MonatsAbschluss.jsx",
   ],
 };
+// n°66 : les écrans de paie sont exclus par le nom de toutes les boucles (6 fichiers, compte asserté en (a)).
+const ECRANS = Object.fromEntries(Object.entries(ECRANS_ALLE).map(([m, fs]) => [m, fs.filter((f) => !paie(f))]));
+const PAIE_AUSGESCHLOSSEN = Object.values(ECRANS_ALLE).flat().filter(paie).length;
 const TOUS = Object.values(ECRANS).flat();
 
 // Les cadres a defilement de la maison (styles.js : .table-scroll, .tbl-wrap,
@@ -108,6 +117,7 @@ describe("(a) loi L3 — chaque tableau de chiffres vit dans un cadre a defileme
   }
 
   it("chaque module porte bien au moins un tableau — le banc mesure quelque chose", () => {
+    expect(PAIE_AUSGESCHLOSSEN, "écrans de paie exclus par le nom (limite déclarée, n°66)").toBe(6);
     const compte = Object.fromEntries(Object.entries(ECRANS).map(([m, fs]) =>
       [m, fs.reduce((n, f) => n + (lire(f).match(/<table\b/g) || []).length, 0)]));
     for (const [m, n] of Object.entries(compte)) expect(n, `${m} : ${n} tableau(x)`).toBeGreaterThan(0);

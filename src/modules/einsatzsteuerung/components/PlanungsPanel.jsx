@@ -40,6 +40,7 @@ import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
 import { satzAbholen, satzHoeren } from "../../../lib/planung/satzPost.js"; import { planungsPanelFixAn, alleBisZumErstenNein } from "../planungsPanel1218.js";   // fix:planungspanel_1218 (AUS : rien ne change)
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { zwillingBlaseLesen } from "../zwillingBlase.js";
+import { tauschVerlaufDazu } from "../../v2/ansicht/tausch/TauschVerlauf.jsx";   // concept §4.1 l.250 (concept:v2_tausch_verlauf_1220, AUS : null)
 import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
 // M1.ba-02 · F-BA02-01 : la Sollbesetzung manquante entre dans « Zu tun » (même règle que le rouge du plan).
 import { sollLueckenDerWoche, abgelehnteDerWoche } from "../sollZuTun.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import { useZwillingStand } from "../../zwillingRegler/etape5/zwillingStand.js"; import { vorschlaegeNachWirkung, lueckeInStunden, ortImRangAn } from "../../zwillingRegler/r36/klassement.js"; import { useLehrenFuerRang } from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import VorschlagWirkung, { LueckeStunden } from "../../zwillingRegler/r36/VorschlagWirkung.jsx"; import AbdeckungSoll from "../../zwillingRegler/q3/AbdeckungSoll.jsx"; import AlleVorschlaege from "../../zwillingRegler/q3/AlleVorschlaege.jsx"; import { useEntwurfMelden } from "../../zwillingRegler/q3/entwurfStand.js";   // Z1 raccordement 3 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)   /* N4 13.12 · 203 suite : Erfahrung dans le brouillon (zwilling:ort_im_rang_1213, AUS : aucune lecture) */
@@ -784,6 +785,7 @@ export default function PlanungsPanel({
         </div>
       ) : null}
       </div>
+      {tauschVerlaufDazu()}{/* concept:v2_tausch_verlauf_1220 (AUS : null, rien rendu) */}
     </section>
   );
 }

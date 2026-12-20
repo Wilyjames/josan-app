@@ -23,7 +23,7 @@ import { tafelBild, lageGelesenAm } from "./tafelWelt.js";
 import { v2Wahrheit06An } from "../../modell/wahrheit06Schalter.js";
 import { v2Audit54An } from "../../modell/audit54Tor.js";   /* C2-SEUL-A06-6 : concept:v2_audit54_1219 AUS = écran identique */
 import { V2T_CSS } from "./stil.js";
-import { tafelQuellenFrischeAn } from "./schalter.js";   /* C2 I148l : fix:v2_tafel_quellen_frische_1219 AUS = écran identique */
+import { tafelQuellenFrischeAn } from "./schalter.js";   /* C2 I148l : fix:v2_tafel_quellen_frische_1219 AUS = écran identique */ import { useTafelZusatz, ZusatzTeile } from "../tafelZusatz/TafelZusatz.jsx";   /* K-CONCEPT-TAFEL (T2 concept:v2_distinkt_klick_1220) : clés AUS = rien calculé ni rendu, écran identique */
 
 const JA = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const NEIN = <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 4.8v3.6M8 10.8v.4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
@@ -65,7 +65,7 @@ export function TafelAnsicht({ bild }) {
         <p className="v2e-leise">{tt("Die Dokumentdeckung steht immer neben den anderen Prozentwerten.")}</p>
         <ul className="v2t-liste" data-v2t-prozente="">{b.prozente.map((z) => (
           <li key={z.key} className="v2t-zeile" data-v2t-prozent={z.key} data-zustand={z.zustand}><span className="v2e-leise">{tt(z.name)}</span><b>{tt(z.quote)}</b><small>{tt(z.zaehler)} {tt("von")} {tt(z.nenner)}</small></li>))}</ul>
-        {b.gleicherUmfang ? <p className="v2e-leise" data-v2t-umfang={b.gleicherUmfang.vergleichbar ? "gleich" : "nicht"}>{tt(b.gleicherUmfang.text)}</p> : null}
+        {b.gleicherUmfang ? <p className="v2e-leise" data-v2t-umfang={b.gleicherUmfang.vergleichbar ? "gleich" : "nicht"}>{tt(b.gleicherUmfang.text)}</p> : null}<ZusatzTeile b={b} />
 
         <h3>{tt("Wie belastbar ist jeder Wert?")}</h3>
         <div data-v2t-achsen="">{b.achsen.map((a) => (
@@ -108,6 +108,6 @@ export function V2Tafel() {
   const luecke = v2Wahrheit06An();
   const umfang54 = v2Audit54An();
   const quellenFrische = tafelQuellenFrischeAn();
-  const bild = useMemo(() => tafelBild(quelle, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) }), [quelle, luecke, umfang54, quellenFrische]);
-  return <TafelAnsicht bild={bild} />;
+  const bild = useMemo(() => tafelBild(quelle, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) }), [quelle, luecke, umfang54, quellenFrische]); const zusatz = useTafelZusatz({ quelle, stand, an, leser });
+  return <TafelAnsicht bild={zusatz ? { ...bild, ...zusatz } : bild} />;
 }

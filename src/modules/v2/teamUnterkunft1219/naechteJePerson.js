@@ -12,8 +12,8 @@
 //     comptée à part, jamais une preuve — R43) ;
 //   · « nicht gelesen »: les Unterkünfte ne sont pas lues → jamais « 0 » ni « fehlt ».
 //  Annulé / storniert / zurückgenommen / gelöscht : exclu (R43), compté à part.
-//  PRIX : décision du Chef en attente → « nicht gemessen ». Un prix n'est calculé que s'il est PASSÉ explicitement
-//  (banc R07) ; la porte (index.js) n'en passe aucun tant que le Chef n'a pas décidé (NACHT_PREIS_ENTSCHIEDEN = null).
+//  PRIX : sans prix passé → « nicht gemessen ». Un prix n'est calculé que s'il est PASSÉ explicitement (banc R07) ;
+//  la porte (index.js) passe 55 € « simuliert » (décision D3) et le seuil d'alerte 70 € (R19 : +15 € = nouvel accord).
 //  PUR : aucune horloge, aucun réseau, aucune paie ; entrées jamais modifiées.
 // ============================================================
 import { aufenthaltNaechte, plusTage } from "../kern/zeit.js";
@@ -54,6 +54,8 @@ const laufText = (l) => (l.length === 1 ? datumDe(l[0]) : `${datumDe(l[0])}–${
  * @param e.baustelle         la Baustelle (filtre les maisons qui en portent une)
  * @param e.akteur            règle des noms
  * @param e.nachtPreis        € par personne-nuit — SEULEMENT si décidé ; absent → « nicht gemessen »
+ * @param e.alarmAb           seuil d'alerte € par nuit (optionnel) ; absent → aucune alerte
+ * @param e.preisBeobachtet   prix constaté (optionnel, sert seulement à l'alerte) ; absent → nachtPreis
  */
 export function naechteJePerson(e = {}) {
   const akteur = e.akteur || null;
@@ -105,7 +107,14 @@ export function naechteJePerson(e = {}) {
   const preis = Number(e.nachtPreis);
   const preisEntschieden = Number.isFinite(preis) && preis > 0;
   const kosten = !preisEntschieden ? { gemessen: false, text: NACHT_TEXT.PREIS_NICHT_GEMESSEN }
-    : { gemessen: true, jeNacht: preis, offen: gelesen ? Math.round((soll - nachgewiesen) * preis * 100) / 100 : null, gesamt: Math.round(soll * preis * 100) / 100 };
+    : { gemessen: true, jeNacht: preis, offen: gelesen && soll ? Math.round((soll - nachgewiesen) * preis * 100) / 100 : null, gesamt: gelesen && soll ? Math.round(soll * preis * 100) / 100 : null };   // nichts gelesen / keine Eingabe : kein Betrag erfunden
+  if (preisEntschieden && e.alarmAb != null) {   // alerte : à partir du seuil (70), pas en dessous (69)
+    const alarmAb = Number(e.alarmAb);
+    const beobachtet = e.preisBeobachtet == null ? preis : Number(e.preisBeobachtet);
+    kosten.alarmAb = alarmAb;
+    kosten.alarm = Number.isFinite(alarmAb) && Number.isFinite(beobachtet) && Math.max(preis, beobachtet) >= alarmAb;
+    kosten.text = `Preis je Nacht: ${preis} € (simuliert)`;
+  }
 
   const zustand = !soll ? "keine_eingabe" : !gelesen ? "nicht gelesen" : nachgewiesen === soll ? "alle_nachgewiesen" : "offen";
   const texte = [];
@@ -119,7 +128,10 @@ export function naechteJePerson(e = {}) {
     if (frei && nachgewiesen < soll) texte.push(`Freie Kapazität ohne Belegung auf den Namen: ${frei} Bettnächte — kein Nachweis.`);
     if (storniert) texte.push(`${storniert} stornierte Belegungen nicht gezählt.`);
   }
-  texte.push(kosten.gemessen ? `Kosten offen (simuliert): ${kosten.offen} € bei ${kosten.jeNacht} € je Nacht.` : NACHT_TEXT.PREIS_NICHT_GEMESSEN);
+  if (kosten.gemessen && kosten.text) texte.push(`${kosten.text}.`);
+  if (kosten.alarm) texte.push(`Achtung: ab ${kosten.alarmAb} € je Nacht ist eine neue Freigabe nötig.`);
+  if (!kosten.gemessen) texte.push(NACHT_TEXT.PREIS_NICHT_GEMESSEN);
+  else if (kosten.offen != null) texte.push(`Kosten offen (simuliert): ${kosten.offen} € bei ${kosten.jeNacht} € je Nacht.`);
   return Object.freeze({ zustand, quelle: gelesen ? "gelesen" : "nicht gelesen", naechte, soll, nachgewiesen, offen: gelesen ? soll - nachgewiesen : null,
     doppelt, storniert, kapazitaet, personen, kosten, texte });
 }

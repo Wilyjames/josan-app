@@ -134,7 +134,7 @@ function faeden(o) {
 }
 
 const MODI = ["kv", "tables"];
-beforeEach(() => { setPausenregel(PAUSE_DEF()); S.props = null; });
+beforeEach(() => { if (typeof PAUSE_DEF === "function") setPausenregel(PAUSE_DEF()); S.props = null; });
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); S.modus = "kv"; });
 
 describe.each(MODI)("R3638 · dokumente = %s", (modus) => {

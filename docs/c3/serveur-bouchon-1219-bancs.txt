@@ -1,5 +1,12 @@
-# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 2, C : 29, D : 48 (dont assemblage natif : 45) ; http neutre (hors classes) : 2
-# A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms)
+# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 5, C : 79, D : 48 (dont assemblage natif : 45) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 46
+# A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms) ; P = lancement de processus non suivi (K-REVUE-4 D1)
+# À LA FUSION DANS UN TRAIN : régénérer (--graphe, puis sans argument) — l'arbre du train diffère de cette branche (ex. c2-langsam-c1-1219/langsam-c1-1219-chromium, absent ici)
+# LIMITES (décision C3, K-REVUE-4 00:13Z) : après L1 et L2, une NOUVELLE forme de lancement de la même famille va en réserve R (ici), sans bloquer, SAUF si un VRAI banc du dépôt s'échappe.
+# LIMITES : réserve — exception prouvée POSSIBLE pour src/__tests__/banc-ohne-prod/enveloppe-sondes.test.js (à faire) ; IMPOSSIBLE pour src/__tests__/sondes-garde/sonde-lauf.test.js (monte un vrai serveur vite).
+# LIMITES R24 (L1, K-REVUE-4 01:17Z) : 6 formes de lancement s'échappent encore — import { Worker as W } puis new W ; new wt.Worker (wt = espace de noms) ; import masqué par join puis m[k](…) ; le même puis m.default["spawnSync"] ; cluster.setupPrimary + cluster.fork ; cp.spawnSync.bind(cp). Le préfiltre « mot de lanceur » laisse passer l'import masqué par join. Aucun vrai banc ne les utilise (compte K-REVUE-4).
+# LIMITES R25 (L2) : ⑩ donne encore PROUVÉ sous un describe conditionnel, après « if (!X) return; », ou avec « return; » en tête de son corps. Correction possible plus tard : describe nu exigé, tout return refusé.
+# LIMITES R26 (famille wache, pas ce lot ; reste RT3 côté C3) : renameSync et linkSync vers un nom de paie ne sont gardés par AUCUNE wache ; le banc de garde s'en sert pour fabriquer son fichier témoin.
+# DÉCLARATION R27 : le témoin R22 utilise un fichier synthétique au nom de paie (contenu « export default 1 », dans un mkdtemp, effacé ensuite). Dans la contre-épreuve où NODE_OPTIONS est vidé, un fils SANS garde LIT ce fichier synthétique : c'est voulu ; ce n'est jamais un fichier du dépôt.
 # LIMITE : détection statique ; une racine calculée à l'exécution est classée B (indécidable)
 ## A
 scripts/m3-css/sticky-peinture.test.js
@@ -255,9 +262,20 @@ src/modules/zwillingRegler/premium/__tests__/browser/band-premium-breite-1219-br
 src/modules/zwillingRegler/premium/__tests__/browser/band-premium-reste-1214-browser.test.js
 src/modules/zwillingRegler/selbst/__tests__/selbst-wahl-browser.test.js
 ## B
+src/__tests__/natif-ausschluss-1219.test.js
+src/__tests__/natif-bouchon-1219.test.js
+src/__tests__/natif-garde-1219.test.js
 src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js
 src/modules/planspiel1215/__tests__/pruefung/probe-streng-1219.test.js
 ## C
+scripts/v10/kampagne/__tests__/verdrahtung-lauf3.test.mjs
+scripts/v10/oeil/__tests__/logout-fix-welt-der-porte.test.mjs
+scripts/v10/schirm/proben/__tests__/woche-kein-datumfeld-motiv.test.mjs
+src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js
+src/__tests__/agenten-11-09-rezepte-dokumentation.test.js
+src/__tests__/agenten-fix-instrument-k1755-k1758-2026-09-03.test.js
+src/__tests__/agenten-fix-instrument-schirm-2026-09-03-soir.test.js
+src/__tests__/agenten-fix-m8-ronde9-k1949-tisch-ohne-messung-2026-09-04.test.js
 src/__tests__/allumage-37-rendu/notiz-rendu-browser.test.js
 src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js
 src/__tests__/css-contraste-1112/banc-contraste.nav.test.js
@@ -266,19 +284,60 @@ src/__tests__/hf-ios/compat-ios-build-1218.test.js
 src/__tests__/hotfix-1113/sicht/planungsassistent-sicht-browser.test.js
 src/__tests__/hotfix-1311-quelle-dokumente/quelle-dokumente-browser.test.js
 src/__tests__/hotfix-ln-papier-3-1113/sicht/lnp3-sicht-browser.test.js
+src/__tests__/lauf4/banc-jourjeu.test.js
+src/__tests__/lauf4/basis-kandidaten.test.js
+src/__tests__/lauf4/ecran-ankren-lecteur.test.js
+src/__tests__/lauf4/ecran-befehle.test.js
+src/__tests__/lauf4/ecran-bloc.test.js
+src/__tests__/lauf4/ecran-jours-murs.test.js
+src/__tests__/lauf4/ecran-konten.test.js
+src/__tests__/lauf4/ecran-leseplan.test.js
+src/__tests__/lauf4/ecran-p5.test.js
+src/__tests__/lauf4/ecran-pruefen.test.js
+src/__tests__/lauf4/ecran-schirmnamen.test.js
+src/__tests__/lauf4/ecran-schritte.test.js
+src/__tests__/lauf4/ext34-ln-ruecknahme-monat-zu-hat-rezept.test.js
+src/__tests__/lauf4/joubar.test.js
+src/__tests__/lauf4/k16-partage-jouables.test.js
 src/__tests__/m3-vitesse-w1-37/wochenplan-verlauf-seite-nav.test.js
+src/__tests__/messung-v10-k1883-captures-hors-racine.test.js
 src/__tests__/mod-unterkunft-1111/p029-uk-karte-format.test.js
+src/__tests__/n379-ein-lesbares-token-ist-keine-offene-sitzung.test.js
+src/__tests__/n380-un-refus-de-trop-nest-pas-un-bruit-inconnu.test.js
+src/__tests__/n395-un-canal-de-toute-l-app-declare-dans-une-seule-sonde.test.js
 src/__tests__/parcours-029-1111/stamm-umbenennen-ohne-recht.test.js
 src/__tests__/parcours-068-1111/kosten-tausender.test.js
 src/__tests__/preuves-1111/p068-azk-ungueltig.test.js
 src/__tests__/preuves-1111/p068-kosten-tausender.test.js
+src/__tests__/push-recette-urteil.test.js
 src/__tests__/recette-r7-1218/rechnen-blockiert-nicht-trocken.test.js
 src/__tests__/recette-r7-1218/zwei-tabs-schirme-trocken.test.js
 src/__tests__/recette-r7-1218/zwei-tabs-trocken.test.js
 src/__tests__/rev-components-1111/p033-f1-doppeltipp-frage.test.js
+src/__tests__/rev-dispoteam-1111/p077-2-team-retour-browser.test.js
 src/__tests__/rev-fuhrpark-1111/p029-fz-adac-abgelaufen.test.js
 src/__tests__/sicht-39-d15/sicht-39-d15-browser.test.js
 src/__tests__/u-app3-1111/gf-l-04-schalter.test.js
+src/__tests__/v10.anmeldung-fenster.test.js
+src/__tests__/v10.be-km-plancher-in-kapitaelchen.test.js
+src/__tests__/v10.be-monat-schirm-verloren.test.js
+src/__tests__/v10.be-passwort-ausnahme.test.js
+src/__tests__/v10.be-recettes-310.test.js
+src/__tests__/v10.be-schluss.test.js
+src/__tests__/v10.be-semoirs-onglets-310.test.js
+src/__tests__/v10.be-sitzung-mitten-im-los.test.js
+src/__tests__/v10.couloir-dreht-das-token.test.js
+src/__tests__/v10.das-datum-stand-auf-der-karte.test.js
+src/__tests__/v10.ein-betrag-vergleicht-sich-nie-mit-includes.test.js
+src/__tests__/v10.eine-differenz-liest-sich-auch-als-abstand.test.js
+src/__tests__/v10.ladewache-echter-geste.test.js
+src/__tests__/v10.moteur.test.js
+src/__tests__/v10.oeil-sol-propre-port-libre.test.js
+src/__tests__/v10.pool-leitet-den-meister-nicht-mehr-ab.test.js
+src/__tests__/v10.schirm-konsole.test.js
+src/__tests__/v10.schirm-ohne-messung.test.js
+src/__tests__/v10.supervision-instrument-ronde2.test.js
+src/__tests__/vt2609/hauswahl-feldsetzen-lauf3.test.js
 src/__tests__/zero-ouv-1111/p029-fz-adac-abgelaufen.test.js
 src/__tests__/zero-ouv-1111/p029-uk-karte-format.test.js
 src/components/__tests__/hf4-p068-azk-an.test.js
@@ -286,6 +345,7 @@ src/components/__tests__/r9-hf4-zahlfeld-paie.test.js
 src/modules/ln/__tests__/hotfix-1113-register-v5-browser.test.js
 src/modules/ln/__tests__/hotfix-1113-register-v5-rendu-browser.test.js
 src/modules/planspiel1215/__tests__/maquette-sichtbar-1218.test.js
+src/modules/planspiel1215/host/__tests__/visuel-1219-browser.test.js
 src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js
 ## D
 src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js
@@ -339,6 +399,53 @@ src/modules/maB3/__tests__/rev-mab3-1111-null-euro.test.js
 ## N
 src/__tests__/k4/duplikat-staging-skript.test.js
 src/__tests__/v10.porte-phantome-rejeu-n436-n437.test.js
+## P
+scripts/v10/kampagne/__tests__/j0-lauf3.test.mjs
+scripts/v10/kampagne/__tests__/konstat-nach-soir-lauf3.test.mjs
+scripts/v10/kampagne/__tests__/orchestre-lauf3.test.mjs
+scripts/v10/schirm/proben/__tests__/l3-recours-datiert.test.mjs
+src/__tests__/banc-ohne-prod/enveloppe-sondes.test.js
+src/__tests__/banc-ohne-prod/hook-dist-factice.test.js
+src/__tests__/c3-szenarien-echt-1219/szenarien-echt-1219.test.jsx
+src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx
+src/__tests__/datenschutz/w1a-datenschutz.test.js
+src/__tests__/design.klassen-existieren.test.js
+src/__tests__/einsatz-ruhig-1215/einsatz-ruhig-1215.test.jsx
+src/__tests__/gewohnheit-ruhig-1215/gewohnheit-ruhig-1215.test.jsx
+src/__tests__/hotfix-wochenplan-1215/hotfix-wochenplan-1215.test.jsx
+src/__tests__/lager-zuordnen-1215/lager-zuordnen-1215.test.jsx
+src/__tests__/lauf4/anc-decision-a-racines.test.js
+src/__tests__/lauf4/portes-menage.test.js
+src/__tests__/lauf4/profile.test.js
+src/__tests__/n398-marqueur-destructif.test.js
+src/__tests__/paie-stack-filter-1219d.test.js
+src/__tests__/parcours-015-1111/tl-abwesenheiten-schirm.test.js
+src/__tests__/parcours-015-1111/tl-antraege-schirm.test.js
+src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx
+src/__tests__/perf-porte-1114/porte-rendu.test.js
+src/__tests__/pglite-ausschluss-1219.test.js
+src/__tests__/piege-proxys-1112/lanceur-proxys.test.js
+src/__tests__/rechte/zurueck-auf-27-10-entscheide-pglite.test.js
+src/__tests__/rechte/zurueck-auf-27-10-erwartung.test.js
+src/__tests__/rechte/zurueck-auf-27-10-main-pglite.test.js
+src/__tests__/rechte/zurueck-auf-27-10-neues-recht-pglite.test.js
+src/__tests__/rechte/zurueck-auf-27-10-pglite.test.js
+src/__tests__/sondes-garde/sonde-lauf.test.js
+src/__tests__/uhrzeit-lesen-1215/uhrzeit-lesen-1215.test.jsx
+src/__tests__/v10.be-semoire.test.js
+src/__tests__/v10.ein-bericht-von-gestern-ist-kein-bericht.test.js
+src/__tests__/wache-fils-1219.test.js
+src/__tests__/wache-rueckruf-1219.test.js
+src/lib/zwilling/__tests__/netz-1c-deno.test.js
+src/modules/planspiel1215/lesen/__tests__/fiche.test.js
+src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js
+src/modules/v2/anschluss/__tests__/domaenen-alle-1219.test.jsx
+src/modules/v2/anschluss/__tests__/kr3-quellen-lesung-1219.test.jsx
+src/modules/v2/anschluss/__tests__/kr3-quellen-zeit-voll-1219.test.jsx
+src/modules/v2/ansicht/__tests__/n91-euro-1219.test.jsx
+src/modules/v2/ansicht/lagekomplett/__tests__/lage-komplett-aus-1219.test.jsx
+src/modules/zwillingRegler/messung/__tests__/messung-alles-1213.test.jsx
+tests/ablaeufe-1216/d5bis-autonomie.test.mjs
 ## Dnatif
 src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js
 src/__tests__/c2-langsam-c1-1219/langsam-c1-1219-chromium.test.js

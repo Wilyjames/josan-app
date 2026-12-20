@@ -14,3 +14,9 @@ export const v2AusfuehrungAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_SCH
 /** AUDIT §19.3 (18.12) : les trois questions du dossier terminé, dans l'écran d'exécution — clé concept:v2_audit_19_1218, AUS. */
 export const AUDIT19_SCHALTER = "concept:v2_audit_19_1218";
 export const audit19An = (karte = schalterAn) => an(karte, AUDIT19_SCHALTER);
+/** LOT concept:v2_geste_nachweis_1220 (20.12) : la preuve propre au geste dans chaque ligne (nachweisAnzeige.js), AUS par défaut. */
+export const GESTE_NACHWEIS_SCHALTER = "concept:v2_geste_nachweis_1220";
+export const gesteNachweisAn = (karte = schalterAn) => an(karte, GESTE_NACHWEIS_SCHALTER);
+/** LOT concept:v2_ausfuehrung_bleibt_1220 (20.12) : ce que le dossier garde malgré la correction (stand.js bleibtImDossier), AUS par défaut. */
+export const AUSFUEHRUNG_BLEIBT_SCHALTER = "concept:v2_ausfuehrung_bleibt_1220";
+export const ausfuehrungBleibtAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_BLEIBT_SCHALTER);

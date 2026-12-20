@@ -6,7 +6,7 @@
 //  Canal « still » seulement : rien n'est poussé, aucun son, aucune écriture. Ne lève jamais.
 // ============================================================
 import { appStand } from "./appStand.js";
-import { v2SignaleAn, v2SignalZustaendeAn } from "./schalter.js";
+import { v2SignaleAn, v2SignalZustaendeAn, v2SignaleBuendelnAn } from "./schalter.js";
 import { markenStand } from "./marken.js";   // R4 : les quatre marques (clé AUS : aucune, signaux « neu » comme avant)
 import { v2Signale, meineV2Signale } from "./signale.js";
 import { tagVon } from "../kern/zeit.js";   // C 19.12 : chemin direct, jamais le barrel kern/index.js (statische Hülle von App.jsx, ma-weg-direkt ①)
@@ -27,7 +27,7 @@ let FAKTEN_TOR = null;
 export function v2FaktenTorSetzen(f) { FAKTEN_TOR = typeof f === "function" ? f : null; }
 export function v2FaktenLesen() { try { const r = FAKTEN_TOR ? FAKTEN_TOR() : null; return Array.isArray(r) ? r : null; } catch { return null; } }
 
-export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null, zustaende = v2SignalZustaendeAn, marken = markenStand, glocke = v2Glocke, l1 = l1An, fakten = v2FaktenLesen, kreislauf = v2SignalKreislaufAn } = {}) {   // L1 : `fakten` = la porte posée par signale1216/anbindung.js (non posée : non lus)
+export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null, zustaende = v2SignalZustaendeAn, marken = markenStand, glocke = v2Glocke, l1 = l1An, fakten = v2FaktenLesen, kreislauf = v2SignalKreislaufAn, buendeln = v2SignaleBuendelnAn } = {}) {   // L1 : `fakten` = la porte posée par signale1216/anbindung.js (non posée : non lus)
   try {
     if (!an()) return [];
     const s = stand();
@@ -38,7 +38,7 @@ export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jet
     const mitL1 = l1() === true;   // L1 : + faits du serveur, actions faites (marques R4), titre et critère de fin ; AUS : l'appel d'hier
     const m = zu ? marken() : null;
     const zusatz = mitL1 ? { fakten: fakten(), getan: zu ? getanAusMarken(m) : null } : {};
-    const zeilen = meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j), ...(zu ? { marken: m } : {}), ...zusatz }), profil, { zustaende: zu, glocke: zu ? glocke() : null, ...(mitL1 ? { l1: true } : {}) });
+    const zeilen = meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j), ...(zu ? { marken: m } : {}), ...zusatz }), profil, { zustaende: zu, glocke: zu ? glocke() : null, ...(mitL1 ? { l1: true } : {}), ...(buendeln() === true ? { buendeln: true } : {}) });   // 12.3 r. 2 (concept:v2_signale_buendeln_1220) : AUS = l'appel d'hier
     return (zu && kreislauf() === true ? kreislaufZeilen(zeilen, { profil, details: kreislaufStand(), marken: m, selbstUid: kreislaufSelbst(), tafel: namenTafel(s), konten: kreislaufKonten(), glocke: glocke() }) : zeilen).map((z) => signalZeileSicht(z, L)).filter(Boolean);   // K-R4 (concept:v2_signal_kreislauf_1219) : qui/quand par état, « nicht gelesen », un fait = une ligne ; AUS : l'appel d'hier
   } catch { return []; }
 }
