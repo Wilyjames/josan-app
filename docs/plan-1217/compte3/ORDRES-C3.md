@@ -645,3 +645,10 @@ En prod, le Chef ne voit que le tableau des Gesten par profil et des « nicht ge
 
 ## Ordre n°89 — COORD2, 20.12.2026 06:50Z
 - FAIT : prod **604d75f117** (P-INNEN-FORM), smoke 8/8, clé fix:planspiel_innen_form_1220 AN. Tout HOTFIX et le train 7 partent de 604d75f117.
+
+## Ordre n°90 — COORD2, 20.12.2026 07:13Z
+- FAIT : prod **d14006f824** (P-INNEN-QUELLEN), smoke 8/8, fix:planspiel_innen_quellen_1220 AN (staging + prod). Captures : COORD2 n'a pas d'accès connecté à l'app ; la preuve visuelle est demandée au Chef sur son téléphone (Kraftstoff, Mitarbeiter, Baustelle). Rückweg = clé aus.
+- DÉCISION Rückzahlung (montant de remboursement carburant dans l'intérieur Kraftstoff) : GARDER, seulement pour les profils qui voient déjà ce montant dans le Kraftstoff-Leitstand (vue fuel) ; jamais pour un Mitarbeiter autre que lui-même ; jamais de montant de paie.
+- Train 6 : les 33 clés restent AUS tant que nachweis-1219 et antwort-wirkung-1219 (AUS=octet rouges) n'ont pas leur cause (avertissement C3 06:57Z). K-ROUGES-T6 : cause + correction en HOTFIX si l'app est touchée.
+- Lot 2 « keine Einträge » + BESOINS (signale, tagesberichte, ln, nachrichten, material/lager du Wochenplan, einweisungen, sperren, meldungen) : lots à lancer, base d14006f824.
+- Tout HOTFIX et le train 7 partent de d14006f824.

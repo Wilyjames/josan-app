@@ -1,4 +1,5 @@
-604d75f1172f0178a97d7413b033ac457462c673
+d14006f8245243c02a97bb86d57d4907bb6ac856
+# date prod 20.12.2026 07:12Z COORD2 : P-INNEN-QUELLEN d14006f824 (index-D-wfI2Ch), smoke 8/8 ; fix:planspiel_innen_quellen_1220 AN
 # date prod 20.12.2026 06:47Z COORD2 : P-INNEN-FORM 604d75f117 (index-GICyACI_), smoke 8/8 ; fix:planspiel_innen_form_1220 AN
 # date prod 20.12.2026 05:40Z COORD2 : TRAIN 6 fde5da020d (index-Bo1Up1gY), 0 migration, smoke 8/8 ; 33 clés nouvelles AUS (allumage après la suite K-TRAIN-6b ; concept:v2_dossier_akte_1220 NE PAS allumer, RÉSERVE 5)
 # date prod 20.12.2026 04:20Z COORD2 : c3/ps-hotfix-1220 189268d7c2 (PS-C1..C6 + P-PS-TEXTE, index-DRPh0rj-), smoke 8/8 ; 11 clés fix:planspiel_*_1220 + innen_signale_1218 + quartiere_echt_1218 AN
