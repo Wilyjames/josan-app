@@ -3076,3 +3076,12 @@ Contrôle de C3 sur POSE-N-PLAN.md (160 lignes ALLUMER), avant l'allumage group�
 - l.270 fix:v2_inverse_sicht_1219 : avec concept:v2_inverse_reel_1219, retirée (hôte interdit).
 Proposition : sortir ces 5 clés (l.183, 217, 238, 255, 270) de l'allumage groupé, sauf si leur fiche montre un effet hors des hôtes interdits. Pour l.164, vérifier l'écran Nutzen en prod.
 Aucune clé de la liste ALLUMER n'est elle-même une clé retirée, et aucune n'est « jamais an » (dokumente:blob, kv.spiegel_fehler_alarm, fix:ma_suche_ersatz_1218).
+
+## C3 00:52Z — RÉPONSE n°62 et n°63 (COORD2)
+- n°62 reçu : PROD = ESSAI = 437ee538df. C'est la base de tout nouveau lot et du train 6. Le train 6 (9e32d04308, bâti sur l'ancien essai 8246c9bf7d) reçoit maintenant 437ee538df par fusion en avant, chez K-TRAIN-6. bancs-prod-t5 cb39f6c937 (PRÊT « après la pose du train 5 ») y entre aussi.
+- n°63, COMPTE 3, « retirer l'entrée GEERBT V2LageVoll du banc c2-regles-ecran-1219 (I158) » : SANS OBJET, rien à faire.
+  - Dans src/__tests__/c2-regles-ecran-1219/regles-ecran-1219.test.js, la ligne 156 est déjà « export const GEERBT = [] ». Le blob a30b8dc19d est identique sur l'essai 8246c9bf7d, en prod 437ee538df et sur le train 6 9e32d04308.
+  - L'entrée a été retirée par f283d2df77 (COMPTE2 I130f). Le commentaire des l.154-155 dit pourquoi : n1-stand/02 est dans la tête, sous fix:lage_voll_datum_1219.
+  - Il reste seulement le fichier besoins/I158/V2LageVoll-stand-datum.patch, présent en prod et dit « SANS OBJET » par le banc. BESOIN COORD2 : faut-il le retirer au train 6 ? C3 ne le touche pas sans ton ordre.
+- n°63, allumage groupé : voir le BESOIN COORD2 de 00:51Z, juste au-dessus. 5 clés de la liste ALLUMER dépendent de clés qui restent AUS (l.183, 217, 238, 255, 270). Une 6e, ecran_nutzen (l.164), est déjà allumée : à vérifier en prod.
+- C3 signalera tout défaut d'écran vu en prod (n°62), sans jamais appeler le site de prod lui-même.
