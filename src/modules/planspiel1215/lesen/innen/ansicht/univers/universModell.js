@@ -22,8 +22,59 @@ const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
 const txt = (v) => (v == null ? "" : String(v).trim());
 
 const standard = (I) => (Array.isArray(I.objekte) ? I.objekte.filter(istObj) : null);
+// Mitarbeiter : objekte = une entrée par personne (déjà filtrée par le lecteur : un Mitarbeiter ne voit que lui-même). Une maison = un
+// fait réellement lu de cette personne (une Tankanfrage, un Antrag) ; la personne elle-même, son nom, ses Schichten et toute source
+// « nicht gelesen » (Tagesberichte, Leistungsnachweise, Nachrichten) ne sont PAS dessinées. Jamais de paie (le lecteur la retire).
+const tagLang = (d) => { const s = typeof d === "string" ? d.slice(0, 10) : ""; return /^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };
+const mitarbeiter = (I) => {
+  if (!Array.isArray(I.objekte)) return null;
+  const aus = [];
+  I.objekte.filter(istObj).forEach((p, pi) => {
+    const lies = (k, art, wort) => { if (!Array.isArray(p[k])) return; p[k].filter(istObj).forEach((z, i) => {
+      const status = txt(z.status);
+      const datum = tagLang(z.datum);
+      aus.push({ id: `${pi}:${art}:${i}`, art, titel: [wort(z), datum].filter(Boolean).join(" · "), zustand: status || undefined, zustandText: status || undefined });
+    }); };
+    lies("kraftstoff", "anfrage", () => "Tankanfrage");
+    lies("antraege", "antrag", (z) => txt(z.art) || "Antrag");
+  });
+  return aus;
+};
+// Baustelle (P-INNEN-UNIVERS-BAU) : avec un ziel, `objekte` = { adresse, schichten, unterkunft, tagesberichte, ln } (sortie de lesenInnenBaustelle) ;
+// sans ziel (aperçu), c'est déjà un tableau. Une maison = une entrée lue ; une source « nicht gelesen » ne donne AUCUNE maison.
+// Aucun nom de personne : seulement des nombres (Personen), jamais le motif d'une absence.
+const tagText = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(typeof d === "string" ? d : ""); return m ? `${m[3]}.${m[2]}.${m[1]}` : null; };
+const bauListe = (v) => (Array.isArray(v) ? v.filter(istObj) : []);
+export function baustelleObjekte(I) {
+  if (Array.isArray(I.objekte)) return standard(I);
+  if (!istObj(I.objekte)) return null;
+  const o = I.objekte, out = [];
+  for (const s of bauListe(o.schichten)) {
+    const personen = Array.isArray(s.mitarbeiter) ? s.mitarbeiter.filter(istObj) : [];
+    const abw = personen.some((p) => p.abwesend === true);
+    const d = tagText(s.datum), zeit = s.von || s.bis ? `${s.von || "—"}–${s.bis || "—"}` : null;
+    out.push({ id: `schicht:${s.datum}-${s.kasten == null ? "x" : s.kasten}`, art: "schicht",
+      titel: ["Schicht", d, s.kasten != null ? `Kasten ${s.kasten}` : null, zeit].filter(Boolean).join(" · "),
+      zustand: personen.length === 0 ? "offen" : abw ? "wartet" : "bereit", zustandText: personen.length === 0 ? "nicht besetzt" : abw ? "mit Abwesenheit" : "besetzt",
+      werte: { von: s.von || null, bis: s.bis || null, kasten: s.kasten == null ? null : s.kasten, personen: personen.length }, innen: null });
+  }
+  bauListe(o.unterkunft).forEach((u, i) => {
+    const von = tagText(u.von), bis = tagText(u.bis);
+    out.push({ id: `unterkunft:${u.von || i}:${i}`, art: "unterkunft", titel: ["Unterkunft", von && bis ? `${von}–${bis}` : von ? `ab ${von}` : bis ? `bis ${bis}` : null].filter(Boolean).join(" "),
+      zustand: "belegt", zustandText: "belegt", werte: { von: u.von || null, bis: u.bis || null }, innen: null });
+  });
+  for (const [art, wort, quelle] of [["tagesbericht", "Tagesbericht", o.tagesberichte], ["ln", "Leistungsnachweis", o.ln]]) {
+    bauListe(quelle).forEach((z, i) => {
+      const d = tagText(z.datum), st = txt(z.status);
+      out.push({ id: `${art}:${i}`, art, titel: d ? `${wort} ${d}` : wort, zustand: st || "ohne Status", zustandText: st || "ohne Status", werte: { datum: z.datum || null }, innen: null });
+    });
+  }
+  return out;
+}
 export const ADAPTER = Object.freeze({
   kraftstoff: standard,
+  mitarbeiter,
+  baustelle: baustelleObjekte,
 });
 
 /** Le texte d'état d'un objet, comme la Liste l'écrit (mot, jamais la clé brute). */
@@ -31,13 +82,21 @@ export function zustandWort(o) {
   return umlautText(zustandKlar(o && o.zustandText) || (o && o.zustand) || NG);
 }
 
+/** Les sources d'où viennent les maisons d'un domaine quand son adaptateur ne dessine qu'une partie des sources de la Liste (le dessin
+ *  seul ; la Liste garde lib/fixPlanspielInnenQuellen1220.js#OBJEKT_QUELLEN, non touché ici). Mitarbeiter : l'adaptateur ne dessine que
+ *  les Tankanfragen et les Anträge → vide « Keine Einträge. » si ces deux-là sont lues, même si Tagesberichte, LN ou Nachrichten ne le sont pas. */
+export const BILD_QUELLEN = Object.freeze({
+  mitarbeiter: Object.freeze(["tankanfragen", "antraege"]),
+  baustelle: Object.freeze(["schichten", "unterkunft", "tagesberichte", "ln"]),   // l'adaptateur ne dessine que ces quatre sources
+});
+
 /** Vide : « Keine Einträge. » si la source des objets est lue (ou rien n'est dit non lu) ; « Objekte: nicht gelesen. » sinon. */
 export function leerText(I, domaene) {
   const k = keineEintraege1220(I, []);
   if (k) return k;
   const ng = (Array.isArray(I.nichtGelesen) ? I.nichtGelesen : []).map((n) => n && n.id).filter(Boolean);
   const st = istObj(I.stand) && istObj(I.stand.quellen) ? I.stand.quellen : null;
-  const qs = OBJEKT_QUELLEN[domaene];
+  const qs = (Object.prototype.hasOwnProperty.call(BILD_QUELLEN, domaene) && BILD_QUELLEN[domaene]) || OBJEKT_QUELLEN[domaene];
   const unlesbar = qs ? qs.some((q) => ng.includes(q) || !st || st[q] !== "gelesen") : ng.length > 0;
   return unlesbar ? OBJEKTE_NG : KEINE_EINTRAEGE;
 }

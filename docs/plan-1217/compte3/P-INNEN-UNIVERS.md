@@ -15,3 +15,13 @@
 13. Pour une fenêtre Sonnet (Baustelle, Mitarbeiter, puis les 15 autres) : 1 ligne dans `UNIVERS_DOMAENEN`, 1 adaptateur dans `universModell.js#ADAPTER` si objekte n'est pas un tableau, 1 banc copié de `__tests__/univers-kraftstoff-1220.test.jsx`. Aucune autre ligne du socle à toucher.
 14. Bancs : AUS/« aus » = référence à l'octet (même processus) ; AN : maisons = objets lus, rien d'inventé, vide → Keine Einträge, clic → fiche, Liste = rendu d'avant ; captures 390 et 1440 (renderToStaticMarkup + page.setContent).
 15. Zoom maximum : la ville ouvre déjà l'intérieur par le même chemin (p3-karte.js zoomAn → p6-seite.js « hinein » → innenAuf → la couche → ansichtFuer) : la vue dessinée s'ouvre donc au clic ET au zoom maximum, sans toucher la ville. Écarts déclarés : l'onglet repart à « Bild » à chaque relecture de l'app ; les Mitarbeiter liés à une Anfrage restent des liens de la fiche, pas des maisons (ce ne sont pas des objets de l'intérieur Kraftstoff).
+
+## Après fusion de Mitarbeiter (c80e264c39c)
+- Décision du socle (clé AUS, dessin seul) : `universModell.js#BILD_QUELLEN` = { mitarbeiter: tankanfragen, antraege } : un Mitarbeiter sans maison voit « Keine Einträge. » quand ces deux sources sont lues, « Objekte: nicht gelesen. » sinon.
+- BESOIN (non fait ici, fichier sous une clé déjà AN en prod) : la même entrée `mitarbeiter: ["tankanfragen", "antraege"]` dans `lib/fixPlanspielInnenQuellen1220.js#OBJEKT_QUELLEN`, pour la Liste. ATTENTION : la Liste de Mitarbeiter montre aussi Tagesberichte, LN, Nachrichten : l'entrée n'y est juste que si les objets de la Liste ne viennent QUE de ces deux sources — à vérifier dans lesen/innen/mitarbeiter.js avant de l'ajouter.
+- Banc Mitarbeiter adapté à la fusion : la fiche se compare à `karte.jsx#Karte` (InnenAnsicht.jsx n'exporte plus ObjektKarte), même assertion.
+
+## Après fusion de Baustelle
+- `UNIVERS_DOMAENEN` = kraftstoff, mitarbeiter, baustelle (liste exacte, toEqual, dans les bancs Kraftstoff et Baustelle).
+- `BILD_QUELLEN.baustelle` = schichten, unterkunft, tagesberichte, ln (les seules sources que l'adaptateur dessine ; dessin seul, lib/fixPlanspielInnenQuellen1220.js non touché).
+- Banc Baustelle : la fiche se compare à `karte.jsx#Karte`, même assertion. Banc capture : sections Mitarbeiter et Baustelle gardées toutes deux.

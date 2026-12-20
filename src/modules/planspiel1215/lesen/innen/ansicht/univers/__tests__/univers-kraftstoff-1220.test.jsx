@@ -12,7 +12,7 @@ import InnenAnsicht from "../../InnenAnsicht.jsx";
 import { Karte, tonVon } from "../karte.jsx";
 import { ansichtFuer } from "../../../../../host/innenAnsichten.js";
 import { UNIVERS_SCHALTER, UNIVERS_DOMAENEN, universAn, universFuer } from "../universSchalter.js";
-import { universModell, zustandWort, HAEUSER_MAX, OBJEKTE_NG } from "../universModell.js";
+import { universModell, zustandWort, HAEUSER_MAX, OBJEKTE_NG, leerText, BILD_QUELLEN } from "../universModell.js";
 import UniversBild, { quartiere } from "../UniversBild.jsx";
 import { universHuelle, UniversSeite } from "../UniversAnsicht.jsx";
 
@@ -57,7 +57,7 @@ describe("AUS : la vue d'hier, à l'octet", () => {
   });
   it("AN mais domaine hors table : la vue d'hier", async () => {
     karte({ [UNIVERS_SCHALTER]: "an" });
-    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff"]);
+    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle"]);
     expect(universFuer("fuhrpark")).toBe(false);
     expect(await ansichtFuer("fuhrpark")).toBe(InnenAnsicht);
   });
@@ -178,6 +178,20 @@ describe("AN : Kraftstoff dessiné", () => {
       expect(s.endsWith(`${ref}</div>`)).toBe(true);
       expect(s.slice(s.indexOf("</div>", s.indexOf('class="pu-reiter"')) + 6)).toBe(`${ref}</div>`);
     }
+  });
+  it("vide, sources du dessin (BILD_QUELLEN) : Mitarbeiter lu sur Tankanfragen et Anträge → « Keine Einträge. », l'une non lue → nicht gelesen", () => {
+    expect(BILD_QUELLEN).toEqual({ mitarbeiter: ["tankanfragen", "antraege"], baustelle: ["schichten", "unterkunft", "tagesberichte", "ln"] });
+    const bau = (ng, st) => ({ domaene: "baustelle", objekte: { schichten: [], unterkunft: [], tagesberichte: [], ln: [] }, stand: { quellen: st }, nichtGelesen: ng.map((id) => ({ id })) });
+    const bLu = { schichten: "gelesen", unterkunft: "gelesen", tagesberichte: "gelesen", ln: "gelesen", material: "nicht gelesen" };
+    expect(leerText(bau(["material"], bLu), "baustelle")).toBe("Keine Einträge.");
+    expect(leerText(bau(["ln"], { ...bLu, ln: "nicht gelesen" }), "baustelle")).toBe(OBJEKTE_NG);
+    const ma = (ng, st) => ({ domaene: "mitarbeiter", objekte: [], stand: { quellen: st }, nichtGelesen: ng.map((id) => ({ id })) });
+    const gelesen = { tankanfragen: "gelesen", antraege: "gelesen", tagesberichte: "nicht gelesen", ln: "nicht gelesen", nachrichten: "nicht gelesen" };
+    expect(leerText(ma(["tagesberichte", "ln", "nachrichten"], gelesen), "mitarbeiter")).toBe("Keine Einträge.");
+    expect(leerText(ma(["antraege"], { ...gelesen, antraege: "nicht gelesen" }), "mitarbeiter")).toBe(OBJEKTE_NG);
+    expect(leerText(ma([], { antraege: "gelesen" }), "mitarbeiter")).toBe(OBJEKTE_NG);   // tankanfragen absente du Stand = pas lue
+    expect(leerText(ma(["x"], {}), "unbekannt")).toBe(OBJEKTE_NG);
+    expect(leerText(ma([], {}), "unbekannt")).toBe("Keine Einträge.");
   });
   it("refus : la vue d'hier seule, sans onglet", () => {
     const V = lesenInnenKraftstoff(quellen(), { profil: "material", heute: HEUTE, rechte: ["material"] });
