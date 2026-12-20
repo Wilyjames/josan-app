@@ -94,7 +94,7 @@ describe("fix:planspiel_innen_quellen_1220", () => {
     const r2 = await innenLesen(KRAFT, { profil: "chefin", heute: "2026-12-18", an: nur(QUELLEN_1220_SCHALTER, INNEN_QUELLEN_SCHALTER), quellen: basis(), jeLaden: mitJ });
     expect(ng(r2)).not.toContain("leitstand");
     // le point d'accroche RÉEL : sa forme (domaine → source → fonction) et sa règle de garde (Auszug, leseFehler)
-    expect(Object.keys(JE_QUELLEN_1220)).toContain("kraftstoff");   // P-INNEN-QUELLEN-B : d'autres domaines s'ajoutent (qm, …)
+    expect(Object.keys(JE_QUELLEN_1220).sort()).toEqual(["kraftstoff", "qm"]);   // liste EXACTE et triée des domaines du point d'accroche sur cette branche (P-INNEN-QUELLEN-B a ajouté qm) ; chaque domaine ajouté plus tard la complète ici
     expect(Object.keys(JE_QUELLEN_1220.kraftstoff).sort()).toEqual(["fahrzeuge", "leitstand"]);
     expect(leitstandAuszug({ kaputt: true })).toBe(null);
     expect(leitstandAuszug(null)).toBe(null);
