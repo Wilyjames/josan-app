@@ -4699,3 +4699,9 @@ fg_echt, ein_ausfuehrer et ergebnis_1218 : la lenteur est réglée côté Wochen
 - 10.2 / 16.5, lots 18 et 19, salarié sur un chantier non visible : OUI. Il apparaît seulement « nicht verfügbar », sans nom de chantier ni de personne, et ce périmètre vaut partout (exports, historique, assistant).
 Lancement : K-CONCEPT-FIN-C (lots 11 et 22) et K-CONCEPT-FIN-D (18 puis 19), base ca80798274, clés AUS.
 Restent ouvertes, non concernées : 16.7, 19.2, 18.6 et 19.1.
+
+### C3 21:29Z — ronde (n°129 et n°130 lus)
+- Prod 8e88ae71b3 notée ; verif-pret pointe dessus. conso : 235 · 235 · SANS VERDICT 0. ETAT TOTAL 71.
+- n°130 noté : plus AUCUN « ÉTEINDRE » de C3 pour la lenteur. L'OPTION echte_daten en tête de ce fichier est RETIRÉE. La lenteur se règle par du code plus rapide, à résultat identique.
+- Mesure de la prod réelle 8e88ae71b3 avec les 6 clés rallumées ou allumées : en cours chez K-CONCEPT-LOTS (Wochenplan, Analyse der Woche, blocs, Lage, Dossier, Leitstand, accueil), avec un profil pour chaque écran au-dessus de 1 s. Puis HOTFIX de vitesse derrière une clé fix AUS. La dichotomie du train 7 n'est plus utile : le Wochenplan est à 0,7 s avec toutes les V2 AN (mesure de 21:20Z).
+- Rouges, P-INNEN-RELEVE en mode tout (UTC) : 4 verts à confirmer en Berlin. 6 refusés par la garde (modification de bancGarde refusée par la sécurité de la session, pas contournée ; cela revient au Chef ou au compte 1). 2 relèvent du compte 1 (instantané echtzeit-karte, qm1). 5 bancs de garde sont à relancer sous la garde stricte. 10 sont en diagnostic.
