@@ -23,7 +23,7 @@ import { sGet } from "../../../lib/storage.js";
 import { PLANSPIEL_PROFILE, katalog1217An } from "./schalter.js";   import { namenNachRecht } from "./namenRecht.js";   // A39 · fix:planspiel_namen_recht_1219 (AUS : la liste d'avant)
 import { STAMMDATEN_SCHLUESSEL } from "./baustellenQuelle.js";
 import { baustellenNamenAus } from "../lesen/baustellen.js";
-import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";
+import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";   import { innenSperren1220, sperrenModell1220 } from "./innenSperrenLesen1220.js";   // L4 1220 (fix:planspiel_innen_sperren_1220, AUS : rien n'est lu, modèle tel quel)
 import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuellenJe, innenStempel } from "./innenQuellenJe.js";   import { innenListenQuellen } from "./innenListen1220.js";   import { innenListenBaustelle } from "./innenListenBaustelle1220.js";   // PS-C6 lot B 1220 (fix:planspiel_innen_listen_quellen_1220, AUS : le même objet)   // QUELLEN 19.12 (planspiel:innen_quellen_1218, AUS : le même objet)
 import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
 
@@ -238,7 +238,7 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
   const opt = { profil, heute, rechte, namen: namenNachRecht(profil, { an }) ?? PLANSPIEL_PROFILE.includes(profil), ziel: e.ziel, kw, selbst: null };
   if (e.domaene === "mitarbeiter") { opt.ma = e.ziel; delete opt.ziel; }
   let modell = null;
-  try { const qq = await innenListenBaustelle(e.domaene, await innenListenQuellen(e.domaene, await jeLaden(e.domaene, quellen || innenQuellen(q || {}), { mod, rechte, an, profil }), { rechte, an }), { rechte, an }); modell = innenStempel(f(qq, opt), qq); } catch { return { art: "fehler", domaene: e.domaene }; }
+  try { const qq = await innenSperren1220(e.domaene, await innenListenBaustelle(e.domaene, await innenListenQuellen(e.domaene, await jeLaden(e.domaene, quellen || innenQuellen(q || {}), { mod, rechte, an, profil }), { rechte, an }), { rechte, an }), { rechte, an }); modell = sperrenModell1220(e.domaene, innenStempel(f(qq, opt), qq), { an }); } catch { return { art: "fehler", domaene: e.domaene }; }
   if (!istObj(modell)) return { art: "fehler", domaene: e.domaene };
   return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell };
 }
