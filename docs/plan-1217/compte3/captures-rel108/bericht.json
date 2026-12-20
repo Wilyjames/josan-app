@@ -1,0 +1,117 @@
+{
+ "baustelle-aus": {
+  "nichtGelesen": [
+   "material",
+   "lager",
+   "tagesberichte",
+   "ln",
+   "signale"
+  ],
+  "material": false,
+  "materialHtml": false,
+  "sperren": "(objekte ≠ liste)",
+  "abwesendHtml": 0,
+  "signaleHtml": "nicht gelesen",
+  "sperrenWort": null,
+  "signale": null,
+  "falle": false
+ },
+ "wochenplan-aus": {
+  "nichtGelesen": [
+   "sperren",
+   "signale"
+  ],
+  "material": false,
+  "materialHtml": false,
+  "sperren": [],
+  "abwesendHtml": 0,
+  "signaleHtml": "nicht gelesen",
+  "sperrenWort": null,
+  "signale": [
+   "schicht_problem:nicht gelesen",
+   "schicht_unbestaetigt:nicht gelesen",
+   "ma_nicht_planbar:nicht gelesen",
+   "pflicht_vor_einsatz:nicht gelesen",
+   "anforderung_ueberfaellig_bestaetigung:nicht gelesen",
+   "anforderung_ueberfaellig_verfuegbarkeit:nicht gelesen"
+  ],
+  "falle": false
+ },
+ "baustelle-an3": {
+  "nichtGelesen": [
+   "tagesberichte",
+   "ln",
+   "signale"
+  ],
+  "material": true,
+  "materialHtml": true,
+  "sperren": "(objekte ≠ liste)",
+  "abwesendHtml": 0,
+  "signaleHtml": "nicht gelesen",
+  "sperrenWort": null,
+  "signale": null,
+  "falle": false
+ },
+ "wochenplan-an3": {
+  "nichtGelesen": [
+   "signale"
+  ],
+  "material": false,
+  "materialHtml": false,
+  "sperren": [
+   "Abwesend am 14.12.2026",
+   "Abwesend am 15.12.2026",
+   "Abwesend am 17.12.2026"
+  ],
+  "abwesendHtml": 3,
+  "signaleHtml": "nicht gelesen",
+  "sperrenWort": "Abwesend",
+  "signale": [
+   "schicht_problem:nicht gelesen",
+   "schicht_unbestaetigt:nicht gelesen",
+   "ma_nicht_planbar:nicht gelesen",
+   "pflicht_vor_einsatz:nicht gelesen",
+   "anforderung_ueberfaellig_bestaetigung:nicht gelesen",
+   "anforderung_ueberfaellig_verfuegbarkeit:nicht gelesen"
+  ],
+  "falle": false
+ },
+ "baustelle-an3meld": {
+  "nichtGelesen": [
+   "tagesberichte",
+   "ln"
+  ],
+  "material": true,
+  "materialHtml": true,
+  "sperren": "(objekte ≠ liste)",
+  "abwesendHtml": 0,
+  "signaleHtml": "1",
+  "sperrenWort": null,
+  "signale": [
+   "material_nicht_bereit:1"
+  ],
+  "falle": false
+ },
+ "wochenplan-an3meld": {
+  "nichtGelesen": [],
+  "material": false,
+  "materialHtml": false,
+  "sperren": [
+   "Abwesend am 14.12.2026",
+   "Abwesend am 15.12.2026",
+   "Abwesend am 17.12.2026"
+  ],
+  "abwesendHtml": 3,
+  "signaleHtml": "1",
+  "sperrenWort": "Abwesend",
+  "signale": [
+   "schicht_problem:1",
+   "schicht_unbestaetigt:0",
+   "ma_nicht_planbar:0",
+   "pflicht_vor_einsatz:0",
+   "anforderung_ueberfaellig_bestaetigung:0",
+   "anforderung_ueberfaellig_verfuegbarkeit:0"
+  ],
+  "falle": false
+ }
+}
