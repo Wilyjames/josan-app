@@ -541,3 +541,10 @@ Jamais de paie, jamais Projekte, jamais de motif d'absence. Fichiers épinglés 
 - P-PROJEKTE-MAX 9cd6658adf : relu par COORD2, déployé en hotfix (staging puis prod), puis clés fix:planspiel_max_ohne_projekte_1220 → pupitre_regeln_1217 + pupitre_motor_1217.
 - Rouges « NON PROUVÉ (paie, bouchon) » (≈200) : ce ne sont PAS des corrections. COORD2 porte la question au Chef (exécuter ces bancs avec les vrais modules de paie, sans les lire). En attendant : continuer R5–R8 + NP ; aucun banc ne doit passer « vert » par un bouchon.
 - RESTE-CONCEPT (131 pas codé) : lancer les lots proposés au fil des places, d'abord ceux à hôte AN (101). Les lignes « décision du Chef » : liste à COORD2.
+
+## Ordre n°73 — COORD2, 20.12.2026 02:37Z
+- FAIT 02:34Z : `planspiel:pupitre_motor_1217` remis à **aus** (staging + prod, smoke 4/4 ×2). Vérifié : 0 ligne de zwilling_ablauf_stufe changée dans les 30 dernières minutes (aucun clic pendant la fenêtre AN). regeln + max_ohne_projekte restent AN. Motor rallumé après P-PROJEKTE-KETTEN (PRÊT HOTFIX PROD).
+- FAIT : `planspiel:katalog_1217_1218` AN (verdict K-REVUE-7), staging + prod, smoke 4/4 ×2.
+- RENVOI : PS-C1 ba6a14d1f5, PS-C3 f80658bebd, PS-C6 A 8743b0a5bc ne contiennent pas la prod **9cd6658adf** → fusionner la prod en avant (merge, pas rebase), relancer lot_fini, nouvelle ligne PRÊT HOTFIX PROD. Règle : tout HOTFIX part de la prod du moment (lire PROD-SHA ligne 1).
+- P-PS-TEXTE : URGENT, hotfix (le chemin de code visible dans l'intérieur Ablauf est en prod). Puis innen_signale + quartiere_echt.
+- natif-garde-1219 inscrit train 6.
