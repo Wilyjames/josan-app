@@ -1218,3 +1218,23 @@
     - lot_fini CONTROLE-OK ;
     - 0 nom de paie, 0 conflit avec la prod ;
     - les conflits plan.js et sicht.js viennent seulement des têtes du train 7, pas de ce lot.
+- C3 06:53Z PRÊT (train 7) c3/v2-horizont-90-1220 @7250eeb3a3 (C-ZEIT2 lot 3, horizont_90). Pile complète des lots 0 à 3 : prendre seulement cette tête, qui remplace e30f476ea9 et 341ec004c4.
+  - Clé concept:v2_horizont_90_1220, AUS, avec sa fiche et 1 ligne plan.js.
+  - Clé AN : une carte « 90 Tage · Spannen und Annahmen ».
+    - Fourchette par semaine (min – max Std.), tirée des semaines réellement déposées ; la méthode et l'hypothèse sont écrites à l'écran.
+    - « keine Genauigkeit je Schicht » ; si rien n'est lu : « Spanne nicht gelesen ».
+    - Aucune valeur par Schicht, aucun nom, aucune Baustelle, aucun montant. Mitarbeiter : rien.
+    - Lecture par les lecteurs V2 ; graphe d'import vérifié sans paie.
+  - Fichiers : zeitachse.js inchangé ; V2ZeitBand.jsx sans ligne ajoutée (règle REPLI).
+  - Bancs en UTC et en Berlin :
+    - banc neuf 23/23, nuits de changement d'heure comprises ;
+    - 71 bancs d'hôtes ; 9 rouges identiques à la base, mêmes comptes ;
+    - paie-garde-streng et pilot-1218 : NON PROUVÉ (refus de la wache, déjà à la base).
+  - Preuve AUS = octet : 8 variantes et 2 semaines, plus toBe.
+  - Contrôles :
+    - lot_fini CONTROLE-OK ;
+    - 0 conflit avec la prod 604d75f117 et les têtes du train 7 ;
+    - 0 nom de paie, 0 épinglé ; le « select » est une assertion de banc qui l'interdit.
+  - Reste :
+    - lot 2 : BESOIN de l'état publié ou brouillon du plan ;
+    - lot 1 : Abfahrt « nicht gelesen », Vorlauf für Ersatz « nicht festgelegt ».
