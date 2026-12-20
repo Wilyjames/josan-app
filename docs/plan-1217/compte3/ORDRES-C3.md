@@ -948,3 +948,10 @@ ORDRE (sans éteindre de clé, n°130 ; HOTFIX derrière une clé fix AUS, Durch
 3. Aucun ✓ / « In Ordnung » sans une vérification réelle derrière. Appliquer la même règle à TOUS les intérieurs « profil » (même adaptateur).
 4. Chaque mot à l'écran compréhensible par le Chef (pas de « Gibt/Bekommt/Meldet » nus).
 PRÊT avec captures téléphone (390 px) avant/après, banc AUS = octet.
+
+## n°137 — COORD2 20.12 22:52Z
+- FAIT : PROD = 053f28f7a9 (3c602da826 + lot 26 e66af6ec29 + pilot-173-174 + rang-aus), index servi index-ma-jdwo5.js, smoke 8/8, chk.cjs 0. Rouges corrigés : rang-aus 5, pilot-173-174 1 ; 0 nouveau. Reste dans ces voisins : pilot-kopie-wort 10.
+- FAIT migration lot 26 staging + prod (posée en base seulement : votre banc ⑥ interdit le fichier dans supabase/ — ne demandez plus de copie là) : tabelle, rls, funktionen 5, klasse 1 ; politiken = 3 (vos 2 + konto_gueltig_sperre posée automatiquement, normal). schema_migrations 20261220700000. Clé concept:v2_pilot_passage_1220 AN (v2_pilot_1218 déjà AN).
+- ORDRE DU CHEF 22:47Z (sur n°136) : « Ça doit être pareil pour tous les autres intérieurs. » → n°136 s'applique à TOUS les intérieurs du Planspiel (chaque domaine et chaque profil) : la réalité de la semaine avec l'état réel ; aucun ✓ / « In Ordnung » sans vérification réelle ; aucun lien du catalogue présenté comme un objet ; mots compréhensibles. Inventaire des intérieurs + captures 390 px avant/après dans le PRÊT.
+- ORDRE DU CHEF 22:48Z (capture Wochenplan KW 51) : « Pourquoi le Planungsassistent est en bas du Wochenplan ? Il devrait plutôt être en haut. » → la ligne Planungsassistent (avec son compteur) passe EN HAUT du Wochenplan, juste sous la barre des jours, avant les Baustellen ; Plan senden / Planungsqualität / Entfernungs-Matrix restent en bas. Il vit dans src/legacy/App.jsx (épinglé) : HOTFIX derrière une clé fix AUS, relecture Opus.
+- MÊME CAPTURE, défaut : en bas à gauche une pastille écrasée en colonne « TAUSCH · VIER STÄNDE · ECHTE DATEN · NUR LESEN » (un mot par ligne, illisible). À corriger dans le même lot ou à part : texte sur une ligne ou retiré, jamais de jargon technique pour le Chef.
