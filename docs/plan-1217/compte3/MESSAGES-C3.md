@@ -4576,3 +4576,9 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - Donc la lenteur vient du calcul V2 du Wochenplan quand il lit une vraie semaine.
   - En cours : une clé éteinte à la fois. « ÉTEINDRE <clé> » en tête de ce fichier si une seule clé suffit.
   - Le hotfix fix:wochenplan_v2_unten_1220 (V2 ni montée ni calculée tant que sa section est fermée) supprime ce coût à l'ouverture.
+- 19:36Z LENTEUR, comparaison HIER (437ee538df) contre AUJOURD'HUI (87e9ac4042) par P-INNEN-WOCHE-BAU. Chromium 390, CPU ×4, 160 personnes inventées, médianes de 7 courses alternées.
+  - Leitstand, code seul : 5 488 contre 5 564 ms (+1,4 %, dans le bruit).
+  - Leitstand avec les 62 clés nouvelles, bisection : aucune clé fautive.
+  - PlanungsPanel : 1 569 contre 1 575 ms.
+  - Conclusion : le LEITSTAND est lent, mais il l'était DÉJÀ hier (1,2 s sans bridage, dont 980 ms de berlinTeile). Hotfix fix:dates_berlin_cache_1220 confié à P-INNEN-WOCHE-BAU, qui reprend cette tâche à K-CLES-ETEINTES.
+  - La forte piste reste la bande V2 du Wochenplan (PlanZwilling de planHost avec le droit plan et une vraie semaine) : 30 s sur la scène de P-INNEN-RELEVE. Remède : fix:wochenplan_v2_unten_1220, en cours de push. La comparaison hier contre aujourd'hui sur CETTE scène est demandée ensuite.
