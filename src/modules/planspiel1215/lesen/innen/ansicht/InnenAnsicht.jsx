@@ -448,7 +448,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {nachObjekten}
 
-            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || laufendNichtGelesen(I, ablaeufe) || ablaeufeZahl1220(ablaeufe.length, laufendNichtGelesen(I, laufend) || laufendNG || zahlText(laufend.length))} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || (laufendNichtGelesen(I, ablaeufe) ? "Abläufe: nicht gelesen." : "Keine Abläufe.")} kinder={ablaeufe.length ? (
+            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || laufendNichtGelesen(I, ablaeufe) || ablaeufeZahl1220(ablaeufe.length, { innen: I, laufend, ng: laufendNG, zahl: zahlText(laufend.length) })} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || (laufendNichtGelesen(I, ablaeufe) ? "Abläufe: nicht gelesen." : "Keine Abläufe.")} kinder={ablaeufe.length ? (
               <>
                 {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} onZiel={onZiel} ablaufZiel={ablaufZiel} /></div>}
                 {laufend.length > 0 ? <AblaufListe liste={laufend} onZiel={onZiel} ablaufZiel={ablaufZiel} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}

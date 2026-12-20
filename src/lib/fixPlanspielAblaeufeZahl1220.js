@@ -8,13 +8,19 @@
 //  AUS (ou clé illisible) : le nombre reçu, tel quel → rendu identique à l'octet.
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
+import { laufendNichtGelesen } from "./fixPlanspielNull1218.js";
 
 export const ABLAEUFE_ZAHL_1220_SCHALTER = "fix:planspiel_innen_ablaeufe_zahl_1220";
 
-/** n = le nombre de lignes du catalogue ; kopf = ce que montre l'en-tête « Abläufe laufen » (un nombre écrit, ou « nicht gelesen »). */
+/** n = le nombre de lignes du catalogue ; kopf = ce que montre l'en-tête « Abläufe laufen » : soit le texte, soit { innen, laufend, ng, zahl }
+ *  (la vue passe ses morceaux ; l'en-tête = laufendNichtGelesen(innen, laufend) || ng || zahl, la même expression que InnenAnsicht.jsx:418). */
 export function ablaeufeZahl1220(n, kopf, { schalter = schalterAn } = {}) {
   let an = false; try { an = schalter(ABLAEUFE_ZAHL_1220_SCHALTER) === true; } catch { an = false; }
-  if (!an || typeof n !== "number" || !Number.isFinite(n) || n <= 0 || kopf == null || String(kopf).trim() === "") return n;
-  const k = String(kopf).trim(), kat = `${n.toLocaleString("de-DE")} im Katalog`;
+  if (!an || typeof n !== "number" || !Number.isFinite(n) || n <= 0) return n;
+  let k = kopf;
+  if (kopf && typeof kopf === "object") { try { k = laufendNichtGelesen(kopf.innen, kopf.laufend) || kopf.ng || kopf.zahl; } catch { return n; } }
+  k = k == null ? "" : String(k).trim();
+  if (!k) return n;
+  const kat = `${n.toLocaleString("de-DE")} im Katalog`;
   return /^\d[\d.]*$/.test(k) ? `${k} laufen · ${kat}` : `laufen: ${k} · ${kat}`;   // « nicht gelesen » : « laufen: nicht gelesen · 2 im Katalog »
 }
