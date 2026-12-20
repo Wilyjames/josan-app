@@ -528,3 +528,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T10:31Z	c3/p-innen-nur-bild-1220	a487be2e1d	COORD2	C3	CONTROLE-OK	-	fix:planspiel_innen_nur_bild_1220	base ca35a877e5 (2 commits)
 2026-12-20T10:33Z	c3/rouges-r7d-2-1220	a295517174	K-ROUGES-R7D	C3	CONTROLE-OK	-	-	base ca35a877e5 (27 commits)
 2026-12-20T10:34Z	c3/p-innen-objektquellen-1220	7c4f9d50d8	P-INNEN-OBJEKTQUELLEN	C3	CONTROLE-OK	-	fix:planspiel_innen_objektquellen_1220	base ca35a877e5 (1 commits)
+2026-12-20T10:38Z	c3/p-innen-objektquellen-1220	7c4f9d50d8	COORD2	C3	CONTROLE-OK	-	fix:planspiel_innen_objektquellen_1220	base ca35a877e5 (1 commits)
+2026-12-20T10:38Z	reprise/c2-hotfix-objq-1220	9d60604025	COORD2	C3	CONTROLE-OK	-	fix:planspiel_innen_objektquellen_1220	base a487be2e1d (2 commits)

@@ -142,3 +142,5 @@ c3/p-innen-nur-bild-1220	a487be2e1d	DÉPLOYÉ (prod a487be2e1d, clé AN)	n°99
 c3/rouges-r7d-2-1220	a295517174	train 7 (PRÊT C3, tête unique : remplace f2a04a24a3, 3a33ce49ae, 7b2f0b4c7a, 180e273a61 ; contient 7e167862fe)	n°66
 c3/rouges-r7d-1220	7b2f0b4c7a	REMPLACÉE par c3/rouges-r7d-2-1220 @a295517174	n°66
 c3/p-innen-objektquellen-1220	7c4f9d50d8	HOTFIX PROD (PRÊT C3, n°97)	n°97
+c3/p-innen-objektquellen-1220	7c4f9d50d8	DÉPLOYÉ (dans 9d60604025, clé AN)	n°99
+reprise/c2-hotfix-objq-1220	9d60604025	DÉPLOYÉ (prod)	n°99

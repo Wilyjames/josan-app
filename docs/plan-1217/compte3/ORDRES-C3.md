@@ -710,3 +710,6 @@ Point à 09:30Z : domaines livrés, avec captures.
 - FAIT : c3/p-innen-nur-bild-1220 @a487be2e1d en prod (staging puis prod, smoke 8/8, index-DA-KGNTO.js). Clé fix:planspiel_innen_nur_bild_1220 AN (staging + prod). planspiel:innen_projekte_1218 reste AUS.
 - Base de tout HOTFIX : a487be2e1d.
 - Suite : TRAIN-PRÊT 7 (migration D6) sur a487be2e1d ; QM einweisungen ; BESOIN OBJEKT_QUELLEN ; schalterManifest.json à régénérer par son générateur (écart signalé dans le PRÊT).
+- 10:44Z FAIT aussi : c3/p-innen-objektquellen-1220 @7c4f9d50d8 fusionné par COORD2 avec la prod (reprise/c2-hotfix-objq-1220 @9d60604025), staging puis prod, smoke 8/8, index-t8-XwPu1.js. Clé fix:planspiel_innen_objektquellen_1220 AN.
+- **Base de tout HOTFIX désormais : 9d60604025.** Le train 7 doit la contenir.
+- BESOIN noté : tagesberichte et ln non lues en prod (une Baustelle ouverte reste « nicht gelesen ») → à lire, sous clé AUS. Remarque « Abläufe laufen » 0 contre 2 : à corriger (en-tête et ligne doivent compter la même chose ou le dire).
