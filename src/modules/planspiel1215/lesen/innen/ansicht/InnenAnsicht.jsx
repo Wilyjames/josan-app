@@ -25,7 +25,7 @@
 //   planspiel:ablauf_innen_1218 est AN (lesen/innen/ablauf.js#ablaufZiel) ; chaque ligne « Abläufe » porte alors
 //   « Ablauf öffnen » → onZiel(« ablauf:<id> »). Absent (clé AUS) : aucun bouton, rien ne change.
 // ============================================================
-import { innenCss } from "./stil.js";   import { form1220 } from "./innenForm1220.js";   export { form1220 };   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // fix:planspiel_null_1218 (AUS : null → comme avant)
+import { innenCss } from "./stil.js";   import { form1220 } from "./innenForm1220.js";   export { form1220 };   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { keineEintraege1220 } from "../../../../../lib/fixPlanspielInnenQuellen1220.js";   /* P-INNEN-QUELLEN 1220 : source des objets LUE et vide → « Keine Einträge. » (AUS : null) */   // fix:planspiel_null_1218 (AUS : null → comme avant)
 import { nichtGelesenAnzeige } from "../quelleWort.js";   import { innenTexteAn, zustandKlar, nichtGelesenKlar } from "../../../../../lib/fixPlanspielInnenTexte1219.js";   // une clé de source → son mot allemand (19.12) ; TEXTE 1219 : fix:planspiel_texte_1219 (AUS = hier)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
@@ -429,7 +429,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {vorObjekten}
 
-            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={objekteNichtGelesen(I, objekte) || objekte.length} leer={objekteNichtGelesen(I, objekte) ? "Objekte: nicht gelesen." : "Keine Objekte gelesen."} kinder={gruppen.length ? gruppen.map((g, gi) => (
+            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={keineEintraege1220(I, objekte) ? 0 : objekteNichtGelesen(I, objekte) || objekte.length} leer={keineEintraege1220(I, objekte) || (objekteNichtGelesen(I, objekte) ? "Objekte: nicht gelesen." : "Keine Objekte gelesen.")} kinder={gruppen.length ? gruppen.map((g, gi) => (
               <Teil key={`${g.art}-${gi}`} titel={label(ART_TEXT, g.art)} anzahl={g.liste.length}
                 offen={g.liste.some((o) => tObj.has(o)) || (tObj.size === 0 && g.liste.length <= KARTEN_MAX && (objekte.length <= OFFEN_MAX || gi === 0))} kinder={
                 g.liste.length <= KARTEN_MAX ? (
