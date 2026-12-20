@@ -496,3 +496,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T06:04Z	c3/v2-dossier-vier-sichten-1220	0a479e7c1e	C-SICHT	C3	CONTROLE-OK	-	concept:v2_dossier_vier_sichten_1220	base fde5da020d (1 commits)
 2026-12-20T06:07Z	c3/v2-baustelle-abschluss-1220	388597fc7a	C-SIGNALE3	C3	CONTROLE-OK	-	concept:v2_abschluss_nachweis_1220,concept:v2_baustelle_abschluss_1220,concept:v2_erste_schicht_bedingungen_1220	base 35613923d9 (7 commits)
 2026-12-20T06:11Z	c3/v2-plan-staende-1220	341ec004c4	C-ZEIT2	C3	CONTROLE-OK	-	concept:v2_naechste_24_std_1220,concept:v2_plan_staende_1220	base 95af267e56 (3 commits)
+2026-12-20T06:14Z	c3/v2-gesten-natur-1220	fd72ffecc4	C-ENTSCH2	C3	CONTROLE-OK	-	concept:v2_gesten_natur_1220	base fde5da020d (1 commits)

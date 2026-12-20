@@ -1155,3 +1155,21 @@
     - 0 conflit avec la prod et les têtes du train 7 ;
     - 0 nom de paie, 0 épinglé ; le seul « select » est l'assertion d'un banc qui l'interdit.
   - BESOIN : l'état publié ou brouillon du plan n'est pas lisible en V2. Il vit dans l'envoi du plan, par personne et par semaine, dans un module qui importe la paie. Il faut une source sans paie de cet état, par exemple un dépôt du relais du plan. Aucune source d'« Annahme » non plus.
+- C3 06:14Z PRÊT (train 7) c3/v2-gesten-natur-1220 @fd72ffecc4 (C-ENTSCH2, gesten_natur 14-10). Clé concept:v2_gesten_natur_1220, AUS, avec sa fiche et 1 ligne plan.js. Base prod fde5da020d.
+  - Clé AN : la nature du geste est lue dans le registre. Il y en a 4 : Vorbereitend, Umkehrbar, Zustimmungspflichtig, Nicht umkehrbar. Un geste inconnu ou dont la nature dépend du cas donne « Art nicht festgelegt ».
+  - Confirmation avant engagement :
+    - Vorbereitend : aucun clic de plus ;
+    - Umkehrbar : « Bestätigen » ;
+    - les autres : case explicite, puis « Verbindlich ausführen ».
+  - Le bouton confirmé appelle la même fonction qu'avant : rien n'est débloqué, envoyé ni écrit en plus.
+  - Fichiers : EntscheidungAnlegen.jsx reste à 175 lignes (règle REPLI) ; gesten.js et entscheidung.js non touchés ; aucune CSS neuve.
+  - Preuve AUS = octet dans le même processus, pour 3 formes AUS. Arbre, rendu et compteurs d'appels sont identiques. Contre-épreuves par mutation faites.
+  - Bancs :
+    - banc neuf 12/12 en UTC et en Berlin ;
+    - 31 bancs d'hôtes, dont 27 verts dans les 2 fuseaux ;
+    - 4 rouges identiques à la base fde5da020d : pilot-kopie-wort, speicher-r6, pilot-173-174, zeit ;
+    - 4 bancs natif non lancés = NON PROUVÉ.
+  - Contrôles :
+    - lot_fini CONTROLE-OK ;
+    - 0 nom de paie, 0 épinglé ; les « select » sont des assertions de banc qui l'interdisent ;
+    - conflits seulement ceux déjà connus (plan.js et sicht.js), à unir au train 7 ; 0 conflit avec afed71e92d.
