@@ -378,3 +378,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T23:53Z	c3/gardes-t6-1219	3206f3ae4e	K-GARDES-T6	C3	CONTROLE-OK	-	-	base 2fc9b21219 (7 commits)
 2026-12-19T23:59Z	c3/gardes-t6-1219	de63a43d29	K-GARDES-T6	C3	CONTROLE-OK	-	-	base 2fc9b21219 (8 commits)
 2026-12-20T00:07Z	c3/serveur-bouchon-1219	07fc5c103a	K-SERVEUR-BOUCHON	C3	CONTROLE-OK	-	-	base 8246c9bf7d (16 commits)
+2026-12-20T00:09Z	c3/gardes-t6-1219	04fa0f0810	K-GARDES-T6	C3	CONTROLE-OK	-	-	base 2fc9b21219 (10 commits)
