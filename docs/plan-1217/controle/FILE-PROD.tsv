@@ -644,3 +644,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T22:35Z	c3/rang-aus-empreinte-1220	82727c02ad	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base d8742681d1 (1 commits)
 2026-12-20T22:42Z	c3/concept-pilot-passage-1220	e66af6ec29	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	concept:v2_pilot_passage_1220	base d8742681d1 (4 commits)
 2026-12-20T22:42Z	c3/rouge-pilot-173-174-1220	0b0b9351bf	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	-	base d8742681d1 (1 commits)
+2026-12-20T22:46Z	reprise/c2-hotfix-h46-1220	053f28f7a9	COORD2	C3	CONTROLE-OK	-	concept:v2_pilot_passage_1220	base 3c602da826 (11 commits)
