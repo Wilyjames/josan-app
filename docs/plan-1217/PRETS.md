@@ -867,3 +867,19 @@
   - lot_fini CONTROLE-OK. 0 nom de paie dans le diff, 0 ligne épinglée.
   - DÉCLARÉ : 1 import de module lancé hors de la wache (aucune lecture d'arbre). Des noms de rôle de paie ont été affichés une fois depuis la table des droits ; c'est masqué depuis.
   - À l'allumage : tant que la vue Vergleich reste AUS (décision), l'exercice est nommé mais ne s'ouvre pas. C'est au Chef de dire si la ligne garde un sens.
+- C3 04:43Z PRÊT (train 7) c3/v2-stufe5-messung-1220 @4888a6e47f (C-NETZ-LN lot 1 : stufe5_messung, concept 14.6 l. 1076). Base 437ee538df, 1 commit. Clé concept:v2_stufe5_messung_1220 AUS, sa fiche, 1 ligne plan.js.
+  - Fichiers : vernetzung/stufe5.js (neuf), vernetzung/ausfuehren.js (+13/-2), plan.js, la fiche, le banc.
+  - Relu : à clé AUS, le contrôle n'est pas appelé, aucune mesure n'est lue, et mitStufe5 rend l'objet tel quel, même objet. Le lecteur de clé n'est appelé qu'au niveau 4, avec un réglage à 5.
+  - AN : disponibilité du niveau 5 (Bereich en liste fermée, jamais Projekte ni paie ; aucune Kette), seuils bornés, version antérieure gelée, mesure avant et après en lecture seule. « nicht gemessen » si illisible. L'ordre au serveur reste celui du niveau 4.
+  - AUS = octet : 126 cas × 4 valeurs, JSON et journal des appels identiques à la référence clé absente, dans le même processus. Contre-épreuve faite.
+  - Bancs : le neuf 20/20, et 49 bancs d'hôte verts en UTC et Berlin. Rouges identiques à la base : pilot-kopie-wort, lot6-konvergenz, speicher-r6, recette, zeit, pilot-1218 (NON PROUVÉ, wache). 10 bancs NON LANCÉS, NON PROUVÉ : PGlite, natif, navigateur.
+  - lot_fini CONTROLE-OK. 0 nom de paie dans le diff, 0 ligne épinglée.
+  - BESOIN (migration, non écrite) : une table versionnée des seuils adaptés (valeur, version, mesure, auteur). D'ici là : « Schwelle unverändert ».
+  - DÉCLARÉ : un git diff avec un positif en préfixe de dossier (contraire à la règle PATHSPEC, sortie vide) ; 2 lignes d'un fichier non paie qui nomment le domaine de paie, affichées avant le masque ; 1 import de module hors de la wache (module pur, non paie).
+- C3 04:43Z PRÊT (train 7) c3/v2-lernen-ln-1220 @9030746539 (C-NETZ-LN lot 2 : lernen_ln, RESTE-CONCEPT 15-12). Empilé sur 4888a6e47f. Base 437ee538df, 2 commits. Clé concept:v2_lernen_ln_1220 AUS, sa fiche, 1 ligne plan.js.
+  - Fichiers : gedaechtnis/lernenLn1220.js (neuf, pur), le banc, la fiche, plan.js. lernen1219.js et ln/ruecklauf.js ne sont pas touchés : 2 bancs interdisent tout importeur.
+  - AN : une observation par semaine de prestation, chaque date de réception gardée (TT.MM.JJJJ, jour de Berlin), médiane sur la 1re remise. Absent → « nicht gelesen » ; pas de 1re remise → « nicht gemessen ». Les justificatifs : « nicht gelesen », car aucun lecteur n'a de jour de prestation.
+  - AUS = octet : la référence est la clé absente, dans le même processus. Une entrée piégée n'est pas lue à clé AUS (0 accès) ; contre-épreuve faite.
+  - Bancs : le neuf 9/9, et 19 bancs de plan.js verts dans les 2 fuseaux. Rouges identiques à la base : pilot-kopie-wort, pilot-1218 (NON PROUVÉ).
+  - lot_fini CONTROLE-OK. 0 nom de paie dans le diff, 0 ligne épinglée.
+  - MOTEUR SANS APPELANT : aucun écran ne l'importe aujourd'hui. Un hôte est à choisir.
