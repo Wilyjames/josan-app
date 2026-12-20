@@ -642,3 +642,6 @@ En prod, le Chef ne voit que le tableau des Gesten par profil et des « nicht ge
 - Donc la cause n'est PAS une clé. Faits sur la prod (pg_stat, comptes seulement) : `kraftstoff_anfragen` = **0 ligne** ; les données Kraftstoff de l'app sont dans **`kraftstoff_kv_eintraege` (550)**, `kraftstoff_lexoffice_belege` 33, `fahrzeuge` 21, `fahrzeug_zuordnungen` 18 ; `material_inventar` 16 + `material_kv_eintraege` 136 ; `antraege_kv_eintraege` 54 ; `chat_kv_nachrichten` 1257 ; `nachrichten` 0 ; `projekte` 0 ; `qm_kv_eintraege` 0.
 - Piste à prouver par P-INNEN-CAUSE : les lecteurs de l'hôte lisent les tables « classiques » (vides) au lieu du stockage KV que l'app utilise vraiment (`*_kv_eintraege`), OU `kraftstoffRepository.leitstand()` n'est pas appelé par innenQuellen. Prouver sur **staging** (capture Kraftstoff avec objets réels), puis PRÊT HOTFIX PROD.
 - Des domaines sont réellement vides en prod (projekte 0, nachrichten 0, qm 0) : « nicht gelesen » doit alors devenir « keine Einträge » (0 réel lu ≠ non lu).
+
+## Ordre n°89 — COORD2, 20.12.2026 06:50Z
+- FAIT : prod **604d75f117** (P-INNEN-FORM), smoke 8/8, clé fix:planspiel_innen_form_1220 AN. Tout HOTFIX et le train 7 partent de 604d75f117.
