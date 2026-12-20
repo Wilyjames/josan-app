@@ -4198,7 +4198,7 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   1. PAIE : avec 1218 AN, le modèle brut du Leitstand arrive EN MÉMOIRE jusqu'au lecteur Kraftstoff, champs de paie et chats compris.
      - Il ne S'AFFICHE PAS, pour aucun profil : le lecteur construit chaque objet champ par champ, et aucun autre code de l'hôte ne lit ces champs.
      - Correctif : sous fix:planspiel_innen_quellen_1220, l'entrée leitstand du point d'accroche remplace l'entrée brute, et ces champs ne quittent plus le dépôt.
-     - À DÉCIDER par COORD2 et le Chef : l'objet « Rückzahlung » affiche le montant d'une demande de remboursement de carburant. Ce n'est pas un champ de paie, mais elle peut être « mit Lohn aufgerechnet ». S'il faut le masquer, c'est un lot sur le lecteur.
+     - À DÉCIDER par COORD2 et le Chef : l'objet « Rückzahlung » affiche le montant d'une demande de remboursement de carburant. Ce n'est pas un champ de paie, mais elle peut être « compensée sur la paie ». S'il faut le masquer, c'est un lot sur le lecteur.
   2. Piste n°88 : l'hôte lit LE MÊME stockage que l'écran Kraftstoff, state:fuelreq en kv4 dans kraftstoff_kv_eintraege, par la même fonction que l'écran. La table kraftstoff_anfragen à 0 ligne n'y change rien.
      - À MESURER par COORD2 : les lignes de kraftstoff_kv_eintraege pour la partie anfragen. Et, avec le même profil, l'écran Leitstand montre-t-il des Anfragen ?
      - Défaut corrigé sous 1220 : une lecture tombée est prise pour « vide ».
@@ -4210,3 +4210,4 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
      - B @3902e734d5 (qm.nichtkonformitaeten).
      Correction des listes exactes du banc demandée à A et B. Intégration par P-INNEN-CAUSE, puis PRÊT HOTFIX PROD.
   6. BESOINS : qm.einweisungen (seule source : la paie) ; wochenplan.sperren (pas de lecture complète) ; signale.meldungen (identité de l'appareil) ; signale pour tous les intérieurs (aucune lecture).
+- C3 06:55Z DÉCLARATION : le bloc 07:00Z (3628b83a5b) contenait un mot de paie, une citation allemande. Remplacé par « compensée sur la paie ». L historique n est pas réécrit.
