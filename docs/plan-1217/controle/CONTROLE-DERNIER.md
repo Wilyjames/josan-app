@@ -1,18 +1,17 @@
-# CONTRÔLE STRICT 2026-12-19T23:45Z — prod 2fc9b21219 — essai 8246c9bf7d
+# CONTRÔLE STRICT 2026-12-20T00:15Z — prod 2fc9b21219 — essai 8246c9bf7d
 
-**Compteurs** : A1=0 · A2=4 · B1=209 · B2=123 · B3=2192 · C1=0 · C2=0 · C3=0 · C4=161 · D=0
+**Compteurs** : A1=0 · A2=3 · B1=215 · B2=124 · B3=2192 · C1=0 · C2=0 · C3=0 · C4=161 · D=0
 
 Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dans la ronde (REGISTRE-ZERO-OUBLI.tsv : branche, sha, verdict, par, heure).
 
 ### A1. BRANCHES SANS VERDICT (ni prod, ni essai, contenu absent de l'essai) — 0
 
-### A2. VERDICTS PÉRIMÉS (la branche a bougé après son verdict) — 4
-- c3/natif-bouchon-1219 d7197b3224 (+25) — verdict écrit pour un autre sha
+### A2. VERDICTS PÉRIMÉS (la branche a bougé après son verdict) — 3
 - mz-chunks-1219 b1b1d19db2 (+1) — verdict écrit pour un autre sha
 - selbst-a6-c2-1219 c78cfb7f0f (+1586) — verdict écrit pour un autre sha
 - zwilling-vorrang-1219 4fefd5917e (+1) — verdict écrit pour un autre sha
 
-### B1. PRÊT ANNONCÉS NI DANS L'ESSAI NI DANS LA PROD — 209
+### B1. PRÊT ANNONCÉS NI DANS L'ESSAI NI DANS LA PROD — 215
 - 000c606cb5 K-LERNEN-ECRAN · pilot/plan.js : clé r9 concept:v2_lernen_1219 (fiche sans ligne du plan → pilot-173
 - 017e5c4185 K-BANCS-PROD-T5 : ohne-id-null-prod3-1219 adapté au train (choix A, D14 train : title retiré, infobu
 - 01ef4407af Merge essai caf66bc093 dans c3/croisement-r9-r4-1219 (ordre COORD3 13:55Z) : les 10 fiches docs/scha
@@ -44,6 +43,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 2dda070cb5 K-TROUS-FILS : stufe-v1 (pathspec + écart par le nom) et jumeau-fonctions-1216 (glob SelbstWahl) sou
 - 2e1a4b21bd K-WACHE-FILS (K-REVUE-3 R4) : note
 - 3022c3a0a0 Merge commit '7c56e9359d' into c3/info-wert-echt-1219
+- 3206f3ae4e K-GARDES-T6 : D3/D4 de K-REVUE-3 — constructor, getBuiltinModule, internes de Module ; 5e exception 
 - 32472b8e8e banc ma-optionen D4 : fusion de la fenêtre comparée à la fusion automatique de ses parents (merge-tr
 - 34466275f2 K-GARDE-ABS 1219 : exception « …lOhne… » au chemin exact APRÈS passage en relatif à la racine (absol
 - 3484ee9219 A7 · fichenIndex.json remis à la version de l'essai (règle 12:11Z : zwilling-fichen-index.mjs interd
@@ -74,6 +74,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 4dc2b52839 K-R5 echt.js : l.17 = la ligne de l'essai, l.18 = l'import K-R5 seul (comme le train 3fe0e405a3) ; _
 - 4f863e8443 K-MESSEN-ECHT : fichenIndex.json et schalterManifest.json comme dans l'essai 06bea5e1ad (règle 12:11
 - 4f8dfe0a98 K-BANCS-ATTRAPE : bancs qui lisaient la paie filtrés par le NOM (/lohn/i), scripts interdits = NON P
+- 50093c2de2 Merge commit '9a092a610c' into c3/train-essai-6
 - 506f9214f9 K-KRISE-ECHT : la clé concept:v2_krise_echt_1219 dans pilot/plan.js (banc pilot-173-174 : chaque fic
 - 51e0f9e9b8 K-WACHE-FILS : note à jour (revue 29 tests)
 - 527be94ac4 RECUP-OUBLIS-2 (ordre n°38) : codiert-getestet, relecture-pose-n, langsam-c1 sur train-essai-4 78d2c
@@ -83,6 +84,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 552a36ae5a Merge remote-tracking branch 'origin/reprise/pose-1218-m' into reprise/c2-kontinuitaet-experte-1219
 - 5573209ec6 K-GARDE-ABS 1219 (relecture K-REVUE-2 D1/D2) : vérifications « . »/« .. » et « lohn » des dossiers A
 - 56b20ac296 K-R4 · nom d'un compte bureau sans fiche Mitarbeiter : le nom du compte de Team (même clé AUS concep
+- 56d6266fca K-NATIF-GARDE étape 2 (K-REVUE-4) : D1 aucun build écrit en mode bouchon, mode non transmis aux peti
 - 583ad3309f C3 lot_fini pglite-ausschluss 9bfe54a671 CONTROLE-OK (K-GARDE-ABS n°48)
 - 587c42980f K-LERNEN-ECRAN · lernen-1219 ⑥ : pilot/plan.js dans la liste fermée (clé nommée dans le plan, aucune
 - 5945bd6608 t04-porte-kraftstoff : réserve A3 — l'effacement `objekt: "maNachtraeglichRepository"` vaut SEULEMEN
@@ -92,6 +94,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 5efcba54d5 C3 20:12Z PRÊT garde-pglite cc7d56f9be (RELU-OK K-REVUE-3)
 - 6092f53571 C3 19:21Z : PRÊT (train 5) css-feinschliff-essai eacbdbe39a
 - 6155fb0764 K-LAGE : la Lage complète par engagement sous concept:v2_lage_komplett_1219 (AUS)
+- 62b7c2e314 K-GARDES-T6 : note, R1 du RELU-OK — prod actuelle 2fc9b21219 (mesurée par K-REVUE-3 : 9 fichiers, VE
 - 64aced8c88 K-R4 · REFUS K-REVUE corrigé : la migration 681900 ne réécrit plus v2_signal_marken_vorwaerts (F39 B
 - 6853aebdb9 K-CSS jinventar.mjs : commentaire corrigé (R1 K-REVUE-2) — paieBouchonVite existe, pour vitest seule
 - 6854d156e1 K-R9R4-PAIE · chaîne V2 → paie coupée (SignalMarken) ; banc lernen-1219-pglite exclu (NON PROUVÉ)
@@ -116,6 +119,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 7bcfa4d13e K-WELT-OHNE-PAIE : garde statique filtre istPaie || /lohn/i sur le chemin entier
 - 7c292e4a93 K-TROUS-FILS : note, rouge connu de vernetzung-banc (demandé par COORD3)
 - 7c673760e5 K-HEUTE-BUERO (D9) : Heute proactif côté bureau, concept:v2_heute_buero_1219 (AUS)
+- 80d51cdb00 C3 23:33Z PRÊT (train 6, après la pose du train 5) bancs-prod-t5 394ff534fb (RELU-OK K-REVUE-2 R3-bi
 - 81926a4ec1 K-LERNEN-ECRAN · fichenIndex.json = version de l'essai 95f36ee9b1 (règle 12:11Z ; fichenIndex ET sch
 - 81e4dfe8cd K-LAGE : plus de code v2· en texte dans les lignes d'Einsatz et l'en-tête du volet (sous concept:v2_
 - 82f1365a7d c2-recup-1219 : doc — selbst_recht retirée = version plus ancienne (40001), l'essai a kein_40001
@@ -131,6 +135,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 8ee845e784 K-WELT-OHNE-PAIE : todo visibles, garde statique, namen.json filtré
 - 90c1e68a62 I162b A61-FINAL (tête 7f29601cca) : 169 bancs (165 I162b + 12 À FAIRE I146b) sous sonde porte + surv
 - 92a827cbf3 Résolution train 5 : c3/ohne-marke-1219 dans le train (Teile.jsx, fichenIndex +1 clé, feinschliff ⑤ 
+- 94c300b90d C3 23:38Z PRÊT (train 6, après la pose du train 5) bancs-prod-t5 a5ce311629 (RELU-OK K-REVUE-2 warum
 - 9535aa5572 c3 K-SZENARIEN-ECHT : « Was willst du wissen? » sur la semaine reelle (cle AUS concept:v2_szenarien_
 - 9a092a610c K-GARDES-T6 : R9, exception exacte importOhnePaie (décision COORD3 23:07Z), banc VERT sur prod et tr
 - 9bfe54a671 n°48 : les bancs PGlite sortent de la suite par défaut (liste générée, versionnée) ; compteur NON PR
@@ -223,11 +228,11 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - fe442bc096 K-R5b (compte 3) : identité des moyens par Schicht, filtre par profil, V1 Unterkunft avec lits — sou
 - feaf66ab5b C3 19:35Z : lot_fini train5-rouges 24b84e6d49
 
-### B2. VERDICT « LIVRER » PAS ENCORE DANS L'ESSAI — 123
+### B2. VERDICT « LIVRER » PAS ENCORE DANS L'ESSAI — 124
 - c3/ausf-echt-1219 5503136bcb (+9)
 - c3/bancs-attrape-1219 b76dd3973a (+2)
 - c3/bancs-l204-experte-1219 c7c0dac899 (+2)
-- c3/bancs-prod-t5-1219 a5ce311629 (+293)
+- c3/bancs-prod-t5-1219 cb39f6c937 (+294)
 - c3/bancs-r1r2-1219 691f5726d7 (+9)
 - c3/c2-recup-1219 82f1365a7d (+42)
 - c3/c2-trancher-1219 2631a1a596 (+1)
@@ -245,7 +250,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - c3/fiches-3-1219 8a834c1460 (+1)
 - c3/fragilitaet-doppel-1219 54208f4412 (+2)
 - c3/garde-pglite-1219 cc7d56f9be (+5)
-- c3/gardes-t6-1219 4f1dbca630 (+28)
+- c3/gardes-t6-1219 62b7c2e314 (+34)
 - c3/gedaechtnis-reinheit-1219 461a279e92 (+1)
 - c3/heute-buero-1219 0d742ce2ae (+2)
 - c3/info-wert-1219 bc51e58b8c (+1)
@@ -261,6 +266,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - c3/montages-c2-durci-1219 77b2b62868 (+1)
 - c3/mz01-kompl-1219 b2db948eae (+230)
 - c3/n91-euro-1219 0e11dd01ad (+3)
+- c3/natif-bouchon-1219 56d6266fca (+26)
 - c3/natif-garde-1219 dbd79f7f01 (+18)
 - c3/ohne-id-null-1219 46ed547357 (+8)
 - c3/ohne-marke-1219 f2e37fc9d9 (+3)
@@ -290,13 +296,13 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - c3/rouges-essai-d2-1219 5945bd6608 (+3)
 - c3/rouges-garde-1219 aeeb7d67a9 (+2)
 - c3/selbst-lesen-1219 4593e3f49d (+4)
-- c3/serveur-bouchon-1219 0837f500ce (+14)
+- c3/serveur-bouchon-1219 2f18a92911 (+16)
 - c3/szenarien-echt-1219 f300afd36c (+10)
 - c3/team-ecran-1219 0a26dc30e9 (+3)
 - c3/teilbar-regel-1219 273b18d2f8 (+1)
 - c3/terrain-bancs-1219 c3019231b5 (+1)
 - c3/train-essai-5 437ee538df (+288)
-- c3/train-essai-6 50093c2de2 (+47)
+- c3/train-essai-6 9e32d04308 (+56)
 - c3/train5-rouges-1219 24b84e6d49 (+207)
 - c3/trous-fils-1219 7c292e4a93 (+13)
 - c3/verdicts-a9-1219 76d2071abf (+1626)
