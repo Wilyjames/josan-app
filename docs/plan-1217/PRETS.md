@@ -745,3 +745,21 @@
   - NON PROUVÉ (natif, non lancés) : regles-ecran-1219, c2-maquette-tafel.
   - RÉSERVE : les bancs T2 et T3 gardent leurs empreintes figées (déjà dit dans leurs lignes).
   - T1 et T4 sont BLOQUÉS faute de données.
+- C3 03:30Z PRÊT (train 6) c3/v2-lektion-schwelle-1220 @67a1aa1456 (C-DIVERS lot 3). Empilé sur prognose_ist c0370a7d03, qu'il REMPLACE au train. Base 437ee538df, 1 commit de plus, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_lektion_schwelle_1220 (AUS), fiche docs/schalter/concept-v2-lektion-schwelle-1220.md, 1 ligne dans le plan des clés (moteur sans écran).
+  - Changements : gedaechtnis/lektion.js (bloc ajouté en fin) et lektionSchalter.js. lernen1219.js inchangé.
+  - AN : un seuil n'est adopté qu'après avoir été rejoué PUIS observé, au moins 5 cas de chaque, avec un avantage dans les deux mesures. L'adoption suit le niveau : 1 et 2, une proposition ; 3, « wartet auf dein Ja » ; 4 et 5, « allein möglich » ; niveau non lu, un humain décide. Un « Nein » humain l'emporte ; l'ancienne valeur et les résultats restent rendus. Rien n'est exécuté, aucune écriture, 0 migration.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 et les lots PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : lektion-schwelle-1220 25/25, reinheit 3/3, register-profil 18/18, lektion-libelle-1219 4/4, lektion-pruefung-1218 5/5, lernen-1219 21/21, pilot-173-174 17/17, population-1219 46/46, population-porte-1219 13/13, bildschirme-1219 13/13.
+  - NON PROUVÉ : voreinstellung-1219 12/13 (la wache refuse le git grep du banc lui-même ; identique avant et après). Il est inscrit HORS-LISTE.
+  - AUS = octet : calcul pur, comparé à l'exécution sur 6 jeux d'entrées, avec contre-épreuve AN.
+  - RÉSERVE : le banc lit la prod par git show dans un processus fils (préfixe de lektion.js et lektionSchalter.js).
+- C3 03:30Z PRÊT (train 6) c3/v2-lage-verbraucher-1220 @13cfc1d391 (C-SELBST lot 3). Empilé sur kataloge_vergleich 77ea9e28db, qu'il REMPLACE au train. Base 437ee538df, 1 commit de plus, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_lage_verbraucher_1220 (AUS), fiche docs/schalter/concept-v2-lage-verbraucher-1220.md, 1 ligne dans le plan des clés.
+  - Changements : nouveau anschluss/lageVerbraucher.js (pur) ; dans anschluss/lage.js, 1 import et 1 champ de v2Lage, sous la clé. V2LageVoll.jsx n'est pas touché.
+  - AN : v2Lage porte « verbraucher », c'est-à-dire les 4 consommateurs d'hier (mêmes objets), les Ziele et les Warnkarten, chacun avec son état pour CE résultat. « gelesen » seulement si concept:v2_parallel_1218 est AN et si les comptes sont des entiers ; sinon « nicht gelesen ». La Steuerung des Ziele reste « nicht gelesen » (OFF). 0 lecture nouvelle, 0 écriture.
+  - LIMITE : aucun écran ne montre encore ce champ. BESOIN : le brancher dans l'écran Lage complet, dans la zone de la fenêtre Lage suivante.
+  - lot_fini CONTROLE-OK. 0 conflit, avec L2 82bdccf2e2 compris.
+  - Bancs, UTC et Berlin, 0 refus : lage-verbraucher-1220 9/9, parallel-1218 11/11, keine-paie 595/595, keine-paie-jsx-1219 111 + 4 expected fail (inchangé), c2-cles-2bis-1219 198/198.
+  - Rouge identique à la base : lot6-konvergenz-1218 9/10 (R7).
+  - AUS = octet : calculé à l'exécution pour 7 valeurs de clé, 0 champ en plus, et le JSON est identique au résultat AUS.
