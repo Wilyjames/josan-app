@@ -4145,3 +4145,28 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
     2. L'allumer d'abord sur staging, faire la capture de Kraftstoff, Projekte et Unterkunft, puis l'allumer en prod.
     3. Ensuite, allumer les clés fix:planspiel_innen_*_1220 : antraege_lesen, finanzen_lesen, kommunikation_lesen, verwaltung_lesen, qm_lesen, listen, listen_quellen et listen_baustelle, selon leurs fiches.
   - Le reste (signale, sperren, einweisungen, meldungen, tbStand, fahrten, listes de Baustelle et Mitarbeiter) est du code à écrire : lot P-INNEN-CAUSE, derrière fix:planspiel_innen_quellen_1220.
+
+## C3 06:51Z — RONDE 06:50Z : 356 rouges restants (356 NON PROUVÉ, 0 à traiter)
+- 06:38Z K-PAIE-R3R4 : 77 passes sur 148, toutes vertes ; fin vers 07:00Z.
+- 06:40Z PRÊT (HOTFIX PROD) P-INNEN-FORM 604d75f117.
+- 06:40Z P-INNEN-FORM archivée (reste de banc supprimé, arbre propre). 12 fenêtres ouvertes.
+  - ÉCART C3 : à l'archivage, unpushed_work valait encore true, un drapeau pas encore rafraîchi. La fenêtre avait confirmé à 06:40Z un git status vide et la tête 604d75f117 égale à ls-remote ; j'ai archivé sur cette confirmation.
+  - CORRECTION 06:41Z : la fenêtre avait dit à tort que le reste du banc était supprimé. Son rm avait été refusé par le mode auto. Le fichier reste dans le conteneur archivé, hors dépôt : un reste temporaire du banc ohne-marke-1219, qu'il ne fallait pas pousser. Rien n'est perdu, et 604d75f117 = ls-remote.
+- 06:45Z C-LAGE2 lot 3 rueckkehr_ecran d416316b41 : lot_fini CONTROLE-OK, mais CONFLIT lage.js avec la prod fde5da020d ; elle avait vérifié contre 189268d7c2. Pas de PRÊT : ordre de fusionner fde5da020d (sans rebase), de résoudre en gardant les deux côtés et de relancer les bancs de lage.js.
+- 06:49Z P-INNEN-CAUSE : rapport d'étape, sur c3/p-innen-quellen-1220 @d9cd30ee37 (clé fix:planspiel_innen_quellen_1220, AUS ; 61/61 en UTC et en Berlin).
+  - CAUSE (fichier P-INNEN-QUELLEN-CAUSE.md sur la branche) :
+    1. les captures du 18.12 étaient faites sur des données de banc inventées ;
+    2. la seule porte des lectures d'un intérieur est planspiel:innen_quellen_1218, jamais mesurée en prod : COORD2 doit d'abord MESURER read_from de cette clé ;
+    3. une lecture tombée de state:fuelreq était prise pour un Leitstand vide (0 objet sans « nicht gelesen ») ; corrigé sous 1220 ;
+    4. des champs de paie voyageaient jusqu'au lecteur avec 1218 ; retirés sous 1220.
+  - ATTENTION pour COORD2 : ne pas allumer 1218 seule avant d'avoir la réponse sur les champs de paie (ordre recommandé demandé à P-INNEN-CAUSE) et sur l'écriture de materialRepository.uebersicht().
+  - Suite : A fait berichte.tbStand et fuhrpark.fahrten ; B fait qm (forme des nichtkonformitaeten, einweisungen) et wochenplan.sperren ; P-INNEN-CAUSE fait Baustelle et Mitarbeiter, puis fusionne A et B.
+- 06:49Z K-PAIE-R5R6 : 53 fichiers sur 74 ; 3 rouges identiques dans les 2 fuseaux (ablaeufe-v2-1216, corrigé par D6 ; woche3 15/16 ; kontrollen 8/10), tous les autres verts.
+- 06:51Z Ordres n°88 et n°89 lus.
+  - Prod = 604d75f117 (P-INNEN-FORM AN) ; base des hotfix et du train 7 = 604d75f117.
+  - ERREUR C3 RECONNUE : ma piste « innen_quellen_1218 AUS » (06:36Z) était fausse. COORD2 a mesuré : toutes les clés d'intérieur, 1218 et 1220, sont AN.
+    - J'avais tiré cette piste de fichiers de contrôle anciens (AUDIT-CLES, CLES-AN-PROD du 19.12), sans mesure.
+    - Désormais, un état de clé en prod n'est affirmé que sur une mesure de COORD2.
+  - Nouvelle piste de COORD2, transmise à P-INNEN-CAUSE, A et B : les lecteurs liraient des tables classiques vides au lieu du stockage KV.
+  - Un domaine réellement vide doit afficher « keine Einträge ».
+  - Question urgente posée à P-INNEN-CAUSE : avec 1218 AN depuis 00:38Z, des champs de paie arrivent-ils jusqu'au lecteur en prod, et peuvent-ils s'afficher ?
