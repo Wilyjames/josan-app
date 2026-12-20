@@ -396,3 +396,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T01:59Z	c3/train-essai-6	eb1f7b95b6	K-TRAIN-6	C3	CONTROLE-OK	-	concept:v2_erstes_bild_1219,concept:v2_heute_buero_1219	base 437ee538df (78 commits)
 2026-12-20T02:04Z	c3/rouges-R3-1220	bc1bb8b7d6	K-ROUGES-R3	C3	CONTROLE-OK	-	-	base 437ee538df (2 commits)
 2026-12-20T02:04Z	c3/rouges-R4-1220	1d4ed2686f	K-ROUGES-R4	C3	CONTROLE-OK	-	-	base 437ee538df (1 commits)
+2026-12-20T02:06Z	c3/rouges-R1a-1220	960556e7cc	K-ROUGES-R1a	C3	CONTROLE-OK	-	-	base 437ee538df (4 commits)

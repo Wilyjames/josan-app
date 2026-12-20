@@ -1,5 +1,5 @@
 lot	fenetre	etat	rouges_restants	avant	corriges	non_prouve_paie	a_traiter
-R1a	K-ROUGES-R1a (Sonnet, lignes 1-35 de R1)	EN COURS : mesure avant ; 32 des 35 importent la paie (bouchon)	35	35	0	0	35
+R1a	K-ROUGES-R1a (Sonnet, archivé 02:06Z)	FINI 02:05Z, 960556e7cc, lot_fini CONTROLE-OK, PRÊT (train 6) ; 1 CORRIGÉ-BANC, 2 CORRIGÉ-ENV, 32 NON PROUVÉ (bouchon)	32	35	3	32	0
 R1b	K-ROUGES-R1b (Sonnet, lignes 36-70 de R1)	FINI 01:52Z, c402a737bb, lot_fini CONTROLE-OK ; 35 NON PROUVÉ (paie, bouchon : 33 ; noms cachés par la garde commune : 2) ; PRÊT après réponse sur la wache	35	35	0	35	0
 R2	K-ROUGES-R2 (Sonnet)	EN COURS : 42 des 52 importent la paie ; 14 premiers rouges = bouchon	52	52	0	0	52
 R3	K-ROUGES-R3 (Sonnet, archivé 02:05Z)	FINI 02:02Z, bc1bb8b7d6, lot_fini CONTROLE-OK, PRÊT (train 6) ; 1 CORRIGÉ-BANC, 2 CORRIGÉ-ENV partiels (5 tests verts sous streng), 36 NON PROUVÉ (bouchon)	36	37	1	36	0
@@ -9,4 +9,4 @@ R6	K-ROUGES-R6 (Sonnet)	EN COURS	37	37	0	0	37
 R7	K-ROUGES-R7 (Sonnet)	EN COURS ; 1 banc de paie, non lancé	37	37	0	0	37
 R8	K-ROUGES-R8 (Sonnet)	EN COURS	37	37	0	0	37
 NON-PROUVE	K-ROUGES-NP (Opus)	EN COURS : 10 traités à 01:53Z (adc571c62c) ; 1 transféré à K-NATIF-N46 (bank-wache-revue, aussi modifié dans le train 6)	34	39	5	5	29
-TOTAL	à 02:05Z		376	383	7	112	264
+TOTAL	à 02:06Z		373	383	10	144	229

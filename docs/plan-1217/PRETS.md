@@ -355,3 +355,12 @@
   - Wache stricte, 0 refus. Pré-greps 0, sauf hotfix-wochenplan-1215 : 2 lignes qui lancent les contrôles fichen-index et schalter-manifest en --pruefen (permis, la base contient 41fac37b44).
   - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:06Z PRÊT (train 6) c3/rouges-R1a-1220 @960556e7cc. Lot R1a de l'ordre n°66 (K-ROUGES-R1a, Sonnet, lignes 1 à 35 de R1), base 437ee538df, 4 commits : 3 fichiers de banc et le rendu docs/c3/R1a-RENDU-1220.tsv. lot_fini CONTROLE-OK 02:06Z. Relu par C3 : aucune assertion affaiblie, la paie est exclue par le nom et comptée.
+  - avant 35 fichiers rouges (441 tests sur 1337) / après 32 fichiers rouges (438 tests), en UTC comme en Berlin :
+    - CORRIGÉ-BANC (1) : design.klassen-existieren (1/9 → 0/9). Le banc lit aussi la feuille DOSSIER_WARUM_CSS, par son chemin exact.
+    - CORRIGÉ-ENV (2) : q10-sombre-a11y-1213 (1/41 → 0/41) et n158-kein-akt-ohne-spur (1/8 → 0/8). Dans les deux, l'entrée de paie du relevé figé est exclue par le nom, et le banc asserte qu'il y en a exactement 1.
+    - NON PROUVÉ (paie, bouchon) : 32 fichiers. Ils importent des modules de paie, que vitest sert en bouchon. C3 a décidé de ne pas faire de lot de bouchons neutres : le bouchon fait partie de la garde, et son mode strict lève exprès.
+  - bank-wache avec ses 3 preuves (PGlite compris), 0 refus. Pré-greps 0.
+  - Déclaré : 2 commits portent un trailer de session mal recopié (pas de réécriture).
+  - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
