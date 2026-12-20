@@ -1,7 +1,7 @@
 {
  "regel": "n°52 — NON PROUVÉ (serveur sans bouchon, n°52) : hors suite par défaut",
  "quelle": "docs/c3/serveur-bouchon-1219-bancs.txt",
- "anzahl": 50,
+ "anzahl": 52,
  "pfade": [
   "src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js",
   "src/__tests__/c2-langsam-c1-1219/langsam-c1-1219-chromium.test.js",
@@ -27,6 +27,8 @@
   "src/__tests__/mod-mab3-1111/p003-f2-tank-beleg-ungueltiger-betrag.test.js",
   "src/__tests__/mod-mab3-1111/p004-ma-material-browser.test.js",
   "src/__tests__/n2-ecrans-1213/schirme-browser.test.js",
+  "src/__tests__/natif-ausschluss-1219.test.js",
+  "src/__tests__/natif-garde-1219.test.js",
   "src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser.test.js",
   "src/__tests__/parcours-075-1111/antraege-qm-browser.test.js",
   "src/__tests__/parcours-076-1111/qm-lage-und-vorschau-browser.test.js",
