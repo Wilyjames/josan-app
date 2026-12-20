@@ -177,3 +177,33 @@ describe("rollup", () => {
     bouchon(); await expect((async () => { const b = await rollup({ input: E("paie"), onwarn() {} }); try { return await b.write({ dir: path.join(T, "dist-bouchon") }); } finally { await b.close(); } })()).rejects.toThrow(/build écrit/);
   });
 });
+
+describe("K-REVUE-4 R12 — un commentaire dans les accolades d'un import n'est pas un nom d'export", () => {
+  it("importNamen ôte /* … */ et // … dans les accolades (une ligne et plusieurs lignes)", async () => {
+    const { importNamen } = await import(pathToFileURL(path.join(process.cwd(), "scripts/bank-wache.mjs")).href);
+    const t = 'import {\n  a, // premier\n  /* un, deux */ b as c,\n  d /* fin */\n} from "./lib/x.js";\nimport { /* seul */ e } from "./lib/x.js";\nexport { f /* g */, // h\n } from "./lib/x.js";\n';
+    const r = importNamen(t, "./lib/x.js");
+    const namen = [...r.namen].sort();
+    expect(namen).toEqual(["a", "b", "d", "e", "f"]);
+    expect(r.standard).toBe(false);
+  });
+});
+
+describe("K-REVUE-4 R20 — la bannière reste après minification (rollup + terser ; esbuild minify)", () => {
+  const BAN = /^\/\* BOUCHON PAIE — pas un build \*\//;
+  const daR = wo("rollup") && wo("@rollup/plugin-terser"); const daE = wo("esbuild");
+  (daR ? it : it.skip)(daR ? "rollup + @rollup/plugin-terser (défaut, puis comments:false) : bannière en tête" : "NON PROUVÉ (paquet absent) : rollup + @rollup/plugin-terser (NATIF_PAKETE)", async () => {
+    const { rollup } = await laden("rollup"); const terser = (await laden("@rollup/plugin-terser")).default;
+    for (const t of [terser(), terser({ format: { comments: false } })]) {
+      bouchon(); const b = await rollup({ input: E("paie"), onwarn() {} });
+      try { expect((await b.generate({ format: "es", plugins: [t] })).output[0].code).toMatch(BAN); } finally { await b.close(); }
+    }
+  }, 30000);
+  (daE ? it : it.skip)(daE ? "esbuild minify (et legalComments:none) : bannière en tête" : "NON PROUVÉ (paquet absent) : esbuild (NATIF_PAKETE)", async () => {
+    const esb = await laden("esbuild");
+    for (const extra of [{ minify: true }, { minify: true, legalComments: "none" }]) {
+      bouchon(); const r = await esb.build({ entryPoints: [E("paie")], bundle: true, write: false, format: "esm", logLevel: "silent", ...extra });
+      expect(r.outputFiles[0].text).toMatch(BAN);
+    }
+  }, 30000);
+});

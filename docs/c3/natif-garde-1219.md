@@ -159,3 +159,21 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
 - R9 (outil) : `bin\/vite(?:[^a-z]|$)`. « bin/vite » en fin de ligne, suivi d'un guillemet, et « bin/vite-node » sont pris ; « .bin/vitest » ne l'est pas. 6 bancs sortent de la liste, car leur seule prise était `.bin/vitest`.
 - R10 : un createReadStream refusé rend un flux détruit qui émet « error » au tick suivant. Aucun throw synchrone, rien n'est ouvert.
 - Mutants nouveaux : E (D6), G (D7), H (D8), L (R6), M (R10), U (R9).
+
+## Étape 2 — après RELU-OK de 56d6266fca (COORD3 23:53Z) : R12, R20, R21, bannière, serveur D4
+- Fusion en avant de natif-garde 96598a8071 (D6, D7, D8, R6–R10) dans natif-bouchon.
+- R12 : `importNamen` ôte les commentaires `/* … */` et `// …` dans les accolades (`import { … }` et `export { … } from`). Avant, un commentaire cassait le build par MISSING_EXPORT : l'échec était bruyant, pas une fuite.
+  - Limite : un commentaire qui contient un guillemet ou un « ; » avant les accolades n'est pas pris par le motif de l'import (même effet bruyant).
+  - Banc natif-bouchon (R12) + mutant Q.
+- Bannière après minification, MESURÉE ici (NATIF_PAKETE : rollup 4.53.3, @rollup/plugin-terser 0.4.4, esbuild 0.25.12) :
+  - esbuild `minify: true`, et aussi avec `legalComments: "none"` : bannière PRÉSENTE (esbuild la pose après la minification).
+  - rollup + terser, AVANT correction : bannière ABSENTE. Rollup n'a pas de postBanner, et terser ôte `banner` (par défaut, comme avec `comments: false`).
+  - Correction : un greffon de SORTIE posé en DERNIER remet la bannière après tout renderChunk. Après correction : PRÉSENTE dans les deux cas.
+  - Sourcemap : la ligne ajoutée n'est pas cartographiée (déclaré).
+  - Banc natif-bouchon (R20) + mutant P. Le test demande rollup + @rollup/plugin-terser dans NATIF_PAKETE, sinon NON PROUVÉ (skip).
+- R20 (écriture par fs) : en mode bouchon, le code du banc peut encore écrire lui-même par fs (generateBundle, ou write:false puis fs.writeFile).
+  - CHOIX : pas de garde fs des écritures. Toute sortie bouchonnée porte la bannière, en tête et après minification.
+  - Une garde partielle des écritures (writeFile, createWriteStream, rename, copyFile, cp, mkdir, fd…) donnerait une fausse assurance.
+  - Ce qui protège dist : le build factice se fait SANS --import ni NATIF_MODUS. Il réécrit dist en entier, sans mode bouchon.
+- R21 : avec pool « threads », le worker vitest est la racine. Un fils du banc devient donc un fils DIRECT et garde le mode bouchon. Il reste couvert par D1 (a) : aucun build écrit en mode bouchon.
+- Serveur D4 du banc natif-bouchon : un serveur vite en middlewareMode, sans port ni navigateur, dans T/scan (os.tmpdir()). Le scan y est refusé par la garde. À la fusion dans le train 6, le json serveur régénéré le classera.

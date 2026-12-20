@@ -309,6 +309,7 @@ const bouchonQuellen = new Map();   // id → source du bouchon (déterministe :
 const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const ID_RE = /^[A-Za-z_$][\w$]*$/;
 /** Noms que `text` (l'importeur) demande au spécifieur `spec` : { namen:Set, standard:bool }. Lecture de la SYNTAXE d'import seulement. */
+const ohneKomm = (x) => x.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");   // R12 (K-REVUE-4) : commentaires dans les accolades
 export function importNamen(text, spec) {
   const q = `["'\`]${reEsc(spec)}["'\`]`;
   const namen = new Set(); let standard = false;
@@ -318,11 +319,11 @@ export function importNamen(text, spec) {
     const ns = /\*\s*as\s+([A-Za-z_$][\w$]*)/.exec(k);
     if (ns) for (const u of text.matchAll(new RegExp(`(?:^|[^\\w$.])${reEsc(ns[1])}\\s*\\.\\s*([A-Za-z_$][\\w$]*)`, "g"))) nimm(u[1]);
     const br = /\{([^}]*)\}/.exec(k);
-    if (br) for (const t of br[1].split(",")) { const n = t.replace(/^\s*type\s+/, "").split(/\s+as\s+/)[0]; nimm(n); }
+    if (br) for (const t of ohneKomm(br[1]).split(",")) { const n = t.replace(/^\s*type\s+/, "").split(/\s+as\s+/)[0]; nimm(n); }   // R12 : commentaires ôtés
     k = k.replace(/\{[^}]*\}/, "").replace(/\*\s*as\s+[A-Za-z_$][\w$]*/, "").replace(/,/g, " ").trim();
     if (k) standard = true;
   }
-  for (const m of text.matchAll(new RegExp(`\\bexport\\s*\\{([^}]*)\\}\\s*from\\s*${q}`, "g"))) for (const t of m[1].split(",")) nimm(t.split(/\s+as\s+/)[0]);
+  for (const m of text.matchAll(new RegExp(`\\bexport\\s*\\{([^}]*)\\}\\s*from\\s*${q}`, "g"))) for (const t of ohneKomm(m[1]).split(",")) nimm(t.split(/\s+as\s+/)[0]);
   return { namen, standard };
 }
 /** Id et source du bouchon pour (importeur, spécifieur). Importeur illisible ou de paie → REFUS (jamais de bouchon « à l'aveugle »). */
@@ -418,11 +419,14 @@ export const BOUCHON_BANNER = "/* BOUCHON PAIE — pas un build */";
 const schreibVerboten = () => bouchonModus();
 const schreibRefus = (was) => new NatifRefus(`${was} (build écrit)`, "natif-bouchon-ecrit", "mode bouchon : aucun build écrit");
 const bannerMit = (b) => (typeof b === "function" ? async (...a) => `${BOUCHON_BANNER}\n${(await b(...a)) || ""}` : `${BOUCHON_BANNER}\n${b || ""}`);
+// R20 (K-REVUE-4, mesuré) : rollup n'a pas de postBanner et terser (défaut) ôte « banner » ; un greffon de SORTIE posé en DERNIER remet
+// la bannière après tout renderChunk (minification comprise). Sourcemap : la ligne ajoutée n'est pas cartographiée (déclaré).
+const BANNER_NACH = { name: "bank-wache-bouchon-banniere", renderChunk(code) { return code.startsWith(BOUCHON_BANNER) ? null : { code: `${BOUCHON_BANNER}\n${code}`, map: null }; } };
 function bundleHuelle(b, post = true) {
   if (!bouchonModus() || !b || typeof b.generate !== "function") return b;
   b.write = () => Promise.reject(schreibRefus("bundle.write"));
   const g = b.generate.bind(b);
-  b.generate = (o, ...r) => g({ ...(o || {}), ...(post ? { postBanner: bannerMit(o && o.postBanner) } : {}), banner: bannerMit(o && o.banner) }, ...r);
+  b.generate = (o, ...r) => g({ ...(o || {}), ...(post ? { postBanner: bannerMit(o && o.postBanner) } : { plugins: [...[].concat((o && o.plugins) || []), BANNER_NACH] }), banner: bannerMit(o && o.banner) }, ...r);
   return b;
 }
 // rolldown : postBanner est posé APRÈS renderChunk et la minification (vite retire le début d'un morceau, bannière comprise) ;

@@ -28,6 +28,8 @@
 //    L : binaire natif lisible / copiable (R6)                           → natif-garde rouge
 //    M : createReadStream refusé en throw synchrone (R10)                → wache-rueckruf rouge
 //    U : outil, « bin/vite » non borné (R9)                              → natif-ausschluss rouge
+//    Q : commentaires gardés dans les accolades d'import (R12)           → natif-bouchon rouge
+//    P : bannière de rollup sans greffon de sortie final (R20)           → natif-bouchon rouge (rollup + terser requis)
 // ============================================================
 import fs from "node:fs";
 
@@ -74,6 +76,10 @@ const BLOECKE = {
     ["const pruefeQuelle = (q) => { natifBinPruefen(q); if", "const pruefeQuelle = (q) => { if"],
   ],
   M: [["  try { pruefeLesen(p); } catch (e) { const s = new Readable({ read() {} }); s.path = brut(p); process.nextTick(() => s.destroy(e)); return s; }", "  pruefeLesen(p);"]],
+  // K-REVUE-4 R12 : commentaires gardés dans les accolades d'import → natif-bouchon rouge
+  Q: [["const ohneKomm = (x) => x.replace(/\\/\\*[\\s\\S]*?\\*\\//g, \" \").replace(/\\/\\/[^\\n]*/g, \" \");", "const ohneKomm = (x) => x;"]],
+  // K-REVUE-4 R20 : sans le greffon de sortie qui remet la bannière de rollup après terser → natif-bouchon rouge (paquets requis)
+  P: [[" : { plugins: [...[].concat((o && o.plugins) || []), BANNER_NACH] }", " : {}"]],
   U: [["|createBuilder|bin\\/vite(?:[^a-z]|$)|deno", "|createBuilder|bin\\/vite|deno"]],
   T: [
     ["  if (PAIE_NAME(basis)) return { paie: basis };\n", "  "],
