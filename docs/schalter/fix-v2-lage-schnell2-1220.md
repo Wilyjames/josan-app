@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["fix:v2_lage_schnell2_1220"]` = "an". Livrée AUS. Aucune ligne dans plan.js (clé fix:).
 **Profil** : tout profil qui ouvre la Lage. Rien de visible : les mêmes textes, avec moins de recalculs.
-**Rückweg** : clé absente, illisible ou différente de "an" → la Lage reçoit `lage.kompass` et `lage.regelkreisLesen` tels quels, et `namenTafel` recalcule à chaque appel. C'est le code d'hier, à l'octet.
+**Rückweg** : clé absente, illisible ou différente de "an" → ProfilZieleVoll reçoit `kompass` et `regelkreisLesen` tels quels, et `namenTafel` recalcule à chaque appel. C'est le code d'hier, à l'octet.
 
 **Pourquoi** : n°130, 2e lot. Mesure de K-CONCEPT-LOTS, avec fix:v2_lage_schnell_1220 AN (1aa8c65e3f) :
 - Lage met encore environ 15,5 s à devenir calme ;
@@ -13,11 +13,11 @@ Deux causes :
 - ② `namenTafel(stand)` recalcule la table des noms (toutes les Schichten de toutes les semaines) pour le même état, à chaque appel.
 
 **Ce que fait la clé** (AN) :
-- ① Lage.jsx passe `kompass` et `regelkreisLesen` par `useStabil` (src/modules/smart/lageStabil.js). Le hook rend l'objet PRÉCÉDENT tant que le nouveau lui est égal en profondeur. La comparaison est prudente :
+- ① ProfilZieleVoll passe ses props `kompass` et `regelkreisLesen` par `useStabil` (src/modules/smart/lageStabil.js). Lage.jsx n'est PAS touché : trois bancs épinglent sa source (entlasten-1215 ④, entete-alle-1058-c, raccord7-1213 ①). Le hook rend l'objet PRÉCÉDENT tant que le nouveau lui est égal en profondeur. La comparaison est prudente :
   - fonctions, Map, Set et objets non simples sont comparés par identité ;
   - un cycle, ou plus de 50 000 nœuds, donne « différent ».
 
-  Même contenu, donc mêmes rendus. Les useMemo des enfants ne recalculent plus que si le contenu change.
+  Même contenu, donc mêmes rendus. Le useMemo de ProfilZieleVoll ne recalcule plus que si le contenu ou `daten` change.
 - ② `namenTafel` garde la dernière table, avec pour clé l'identité de chaque partie lue :
   - `stand.sd` et `stand.sd.mitarbeiter` ;
   - `stand.weeks` ;
@@ -27,7 +27,7 @@ Deux causes :
 
 **Fichiers** :
 - `src/modules/smart/lageStabil.js` (neuf) ;
-- `src/modules/smart/components/Lage.jsx` : 3 lignes complétées sur place, et l'import en bas, car les lignes du haut sont citées par numéro (Lage.jsx:435 / :436 restent à leur place) ;
+- `src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx` : 1 ligne complétée sur place, et l'import en bas (aucune ligne déplacée) ;
 - `src/modules/v2/anschluss/namenSicht.js` : la fonction d'hier est renommée `namenTafelRoh`, et `namenTafel` choisit entre le cache et elle.
 
 Aucun fichier épinglé (App.jsx, MeinZwilling.jsx…) ni de paie (woche.js n'est pas touché).
@@ -42,5 +42,7 @@ Aucun fichier épinglé (App.jsx, MeinZwilling.jsx…) ni de paie (woche.js n'es
 Deux mutations font rougir le banc :
 - clé du cache sans `weeks` → 1 rouge ;
 - `gleichTief` toujours vrai → 2 rouges.
+
+**Non-régression** : 163 bancs qui lisent Lage, namenSicht, smart et anschluss, plus les 16 bancs de ProfilZieleVoll, comparés à la base 1aa8c65e3f : 0 nouveau rouge, en UTC et en Berlin.
 
 **Mesure** : la prod réelle, avant et après, est mesurée par K-CONCEPT-LOTS.
