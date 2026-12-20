@@ -712,7 +712,7 @@
   "bloecke": [
    {
     "datei": "src/modules/v2/anschluss/echt.js",
-    "nachher": " import { grundOhneId } from \"./dossierOhneId1220.js\";   /* fix:v2_dossier_ohne_id_1220 (AUS : le texte du moteur, même chaîne) */",
+    "nachher": "import { grundOhneId } from \"./dossierOhneId1220.js\";   // fix:v2_dossier_ohne_id_1220 (AUS : le texte du moteur, même chaîne)\n",
     "vorher": ""
    },
    {
