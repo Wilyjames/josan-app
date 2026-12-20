@@ -93,6 +93,16 @@ describe("② clé AN = l'exigence 8.2 ④ ⑥ et 8.3", () => {
     for (const z of x.erwerb) expect(z.text).toMatch(new RegExp(`^1 Person mehr \\(\\d+ [A-Z]+\\): [+]?\\d+(,\\d)? Std\\. Dienst möglich · ${PREIS_NICHT_FESTGELEGT}$`));
     expect(PREIS_NICHT_FESTGELEGT).toBe("Preis nicht festgelegt");
   });
+  it("acquisition mesurée SANS les renforts externes fictifs : un vrai gain apparaît quand une fonction manque", () => {
+    const w = welt4Wochen({ wochen: 1, reserve: 0, offen: 0.3, standorte: 4 });
+    const k = rahmenTafel({ weeks: w.wochen, sd: w.stammdaten, verf: null }, { heute: HEUTE });
+    expect(k.erwerb.map((z) => z.text)).toEqual([
+      "1 Person mehr (100 SI): 0 Std. Dienst möglich · Preis nicht festgelegt",
+      "1 Person mehr (150 SA): 0 Std. Dienst möglich · Preis nicht festgelegt",
+      "1 Person mehr (300 SAS): +24 Std. Dienst möglich · Preis nicht festgelegt",
+    ]);
+    expect(lies("src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js")).toMatch(/erwerbWirkung\(\{ mandat: \{ \.\.\.rz\.mandat, robustheit: \[\], hebel: \["intern", "erwerb"\] \}/);
+  });
   it("aucun nom, aucun id, aucune Baustelle, aucun montant", () => {
     const html = r(h(TafelAnsicht, { bild: { ...tafelBild({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, quellen: {} }), rahmen: x } }));
     const teil = html.slice(html.indexOf("data-v2t-rahmen"), html.indexOf("Wie belastbar"));

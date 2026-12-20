@@ -14,6 +14,7 @@
 //   · kilomètres : aucune distance dans l'état → « nicht gemessen » (moteur) ;
 //   · acquisition : une personne de plus pour CHAQUE fonction des postes ouverts, disponible sur tout l'horizon (même situation
 //     rejouée, concept 8.3) ; aucun prix enregistré → « Preis nicht festgelegt », jamais un montant.
+//     Mesurée sans les renforts externes fictifs de realZustand (leviers « intern » + « erwerb »).
 //  À l'écran : des nombres de variantes, de personnes à prévenir et d'heures ; aucun nom, aucun id, aucune Baustelle, aucun
 //  montant. Copie (echte_daten AUS) ou plan non chargé : « nicht gelesen ». Sans droit « plan » (sicht.js) : rien.
 //  Clé concept:v2_reserve_soll_1220, livrée AUS (fiche docs/schalter/concept-v2-reserve-soll-1220.md) : AUS → rien n'est
@@ -64,7 +65,9 @@ export function rahmenTafel(stand, { heute, suche = sucheFuer() } = {}) {
   const seg = [{ von: Math.min(...rz.zustand.engagements.map((e) => e.segment.von)), bis: Math.max(...rz.zustand.engagements.map((e) => e.segment.bis)) }];
   const aktionen = funktionen.map((f, i) => ({ id: `erwerb:${i + 1}`, label: `1 Person mehr (${funktionR2(f)})`,
     ressourcen: [{ typ: "person", id: `erwerb:${i + 1}:1`, verfuegbar: seg, eigenschaften: { funktionen: [f], hebel: "erwerb", bestaetigt: false, fiktiv: true, kosten: { betrag: null, quelle: "nicht erfasst" } } }] }));
-  const erwerb = aktionen.length ? erwerbWirkung({ mandat: { ...rz.mandat, robustheit: [] }, zustand: rz.zustand, aktionen, suche }) : null;
+  // Effet mesuré contre le plan TENU par les personnes de l'entreprise : leviers « intern » + l'acquisition seulement — sans
+  // les renforts externes fictifs de realZustand (« verstaerkung »), qui couvrent d'avance tout poste ouvert (gain toujours 0).
+  const erwerb = aktionen.length ? erwerbWirkung({ mandat: { ...rz.mandat, robustheit: [], hebel: ["intern", "erwerb"] }, zustand: rz.zustand, aktionen, suche }) : null;
   return Object.freeze({
     gelesen: true,
     stand: { kaesten: rz.stand.kaesten, offen: rz.stand.offen },

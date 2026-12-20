@@ -29,6 +29,8 @@ heures de service rendues possibles et coût restant à instruire ». Relevé K-
   « Kilometer nicht gemessen » (aucune distance dans l'état) ;
 - `erwerbWirkung` : une personne de plus par fonction des postes ouverts, disponible sur tout l'horizon (la même situation
   rejouée), « +n Std. Dienst möglich » ; aucun prix enregistré → « Preis nicht festgelegt », jamais un montant ;
+  mesuré contre le plan tenu par les personnes de l'entreprise (leviers « intern » + « erwerb »), SANS les renforts externes
+  fictifs que realZustand propose pour chaque poste ouvert (sinon le gain serait toujours 0) ;
 - copie 17.2 (echte_daten AUS) ou plan non chargé : « nicht gelesen: der Wochenplan ist in dieser Sitzung nicht geladen ».
 - Calcul seulement sous la clé, mémorisé par état (`useMemo`) ; mesuré 210 ms sur le monde fictif de 200 Kästen.
 
