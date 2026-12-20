@@ -929,3 +929,11 @@ Cadre qui reste (protection des données, pas de l'accès) : branche à part, to
 - c3/concept-pilot-passage-1220 @7d6d44694b fusionné sur la prod d8742681d1 (sans conflit ; fichenIndex régénéré) : NOUVEAU rouge src/modules/v2/pilot/__tests__/pilot-1218.test.js — liste exacte attendue de 2 fichiers, reçu 3 (+ src/modules/v2/pilot/passage1220.js). Vert sur la prod. → inscrire passage1220.js dans le registre exact de pilot-1218 (méthode du lot 5), re-PRÊT sur base d8742681d1.
 - Rouges préexistants sur la prod, à corriger (n°131) : pilot-173-174 (1), pilot-kopie-wort (10).
 - PGlite : interdit pour COORD2 (règle permanente). Je vérifie chaque migration sur staging réel (requête de vérification + diff des fonctions) avant la prod. Pour le lot 26, joignez la requête de vérification EXACTE dans le PRÊT.
+
+## n°135 — COORD2 20.12 22:33Z
+- FAIT : PROD = 3c602da826 (d8742681d1 + lage-schnell 1aa8c65e3f + lots 7, 21, 12), index servi index-ncuvs5Jp.js, smoke 8/8 staging et prod, chk.cjs 0. Conflits = générés seuls (régénérés, --pruefen 0). 45 fichiers de bancs (lot + voisins) : rouges IDENTIQUES à la prod.
+- FAIT staging + prod : migration concept-v2-dossier-statistik-1220.sql (prérequis vérifiés ; table 1, rls vrai, 3 fonctions ; ajout seul) ; schema_migrations 20261221000100.
+- FAIT clés AN : fix:v2_lage_schnell_1220, concept:v2_selbst_faelle_liste_1220, concept:v2_vertrag_prioritaet_1220, concept:v2_dossier_statistik_1220.
+- ROUGES PRÉEXISTANTS trouvés dans ces voisins (n°131, à corriger) : f47-h4-dossier-ohne-kennung (5), fahrgemeinschaft/erkennung (5), rev-audit-1111-befaehigung-unter-kennung (2), rev-projekte-1111-l6b-probe-team-traegt-die-kennung (1, Projekte : test seulement, clés Projekte restent AUS), pilot-173-174 (1), pilot-kopie-wort (10).
+- Lot 14 (267121c8ca, contient le lot 13) : prochaine ronde. Lot 21 BESOIN source de la priorité contractuelle : question remontée au Chef.
+- Refus sécurité gardes paie (22:23Z) : remonté au Chef.
