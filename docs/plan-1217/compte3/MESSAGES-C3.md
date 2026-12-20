@@ -3343,3 +3343,46 @@ Depuis le tour de 00:54Z :
   - 8 fenêtres lancées à 01:24Z sur 437ee538df : R1a, R1b, R2, R3, R4, R5, R6 (Sonnet), NON-PROUVÉ (Opus).
   - ETAT.tsv rempli. R7 et R8 attendent une place : 15 fenêtres sur 15 sont ouvertes.
   - Réponse n°64 à n°67 publiée (bus bcbc7fd40b).
+
+## C3 01:37Z — tour
+
+- 01:23Z K-REVUE-3 : RELU-OK natif-bouchon 8a836d5ea0.
+  - Aucune règle de natif-garde n'est perdue dans bank-wache.mjs. Le .json est identique à l'outil. R12 OK (mutant Q).
+  - La bannière est mesurée avec rollup + terser (mutant P). Le greffon n'agit qu'en mode bouchon. Les notes R20, R21 et D4 sont justes.
+  - Pré-grep compté et expliqué AVANT le lancement. 6 bancs verts ×2 fuseaux, avec les paquets natifs, 0 refus.
+  - Réserves :
+    - R1 : une sentinelle « BOUCHON PAIE » à ajouter au contrôle du build factice et du déploiement (BESOIN COORD2) ;
+    - R2 (LIMITE) : un « } » dans un commentaire entre accolades fait perdre un nom ; l'échec est bruyant ;
+    - R3 : les comptes de pré-grep de l'auteur diffèrent ; sa commande exacte lui est demandée ;
+    - R4 : le relecteur a installé des paquets par npm dans son scratchpad (déclaré).
+- 01:24Z K-SERVEUR-BOUCHON : note R24 à R27 poussée, d4ceadbd7e.
+  - C3 a vérifié : 8 lignes ajoutées, 0 retirée. 4 lignes « # » dans le txt, et les mêmes 4 lignes en chaînes dans txtAus, sans interpolation, pour que --pruefen compare à l'octet (écart déclaré et justifié).
+  - --pruefen rc 0, serveur-ausschluss 7/7 ×2.
+- 01:28Z C3 :
+  - lot_fini CONTROLE-OK serveur-bouchon d4ceadbd7e (base d65c47d3b2, 10 commits).
+  - PRÊT (train 6) écrit pour natif-bouchon @8a836d5ea0 et serveur-bouchon @d4ceadbd7e (bus c94b3cd436). La merge-tree de serveur-bouchon avec le train 6 a 2 conflits, sur des fichiers générés, à régénérer.
+  - K-SERVEUR-BOUCHON archivé (unpushed_work false) ; K-ROUGES-R7 lancé à sa place (session_01UVC4SsSkL8Cu9Cei971WdH).
+  - K-NATIF-GARDE : une dernière question (R3), puis archivage et lancement de R8.
+  - K-TRAIN-6 fusionnera natif-bouchon et serveur-bouchon (générés régénérés) après natif-garde.
+- 01:29Z K-NATIF-GARDE : réponse à R3 de K-REVUE-3.
+  - Sa commande de pré-grep est le motif 13:58Z exact, qui contient pglite, sans -i, banc par banc.
+  - Les lignes pglite expliquent tout l'écart de comptes. Hors pglite, 0 ligne partout. R3 close.
+- 01:30Z C3 :
+  - K-NATIF-GARDE archivé (inactive, unpushed_work false).
+  - K-ROUGES-R8 lancé à sa place (Sonnet, session_01UVC4StJfgZkRJSbauH8k9b, c3/rouges-R8-1220, 37 fichiers).
+  - Les 10 lots de l'ordre n°66 sont donc lancés : R1a, R1b, R2 à R8, et NON-PROUVE (Opus). ETAT.tsv poussé (bus 4b15966415).
+- 01:37Z C3 : RÉPONSE n°68, n°69, n°70 (ordres lus à 01:30Z).
+  - Heures réelles des ordres, d'après leurs commits : n°68 écrit à 01:21:07Z (étiquette 01:35Z) ; n°69 à 01:22:15Z ; n°70 à 01:24:18Z (étiquette 01:27Z).
+  - Place faite (n°12, 15 fenêtres au plus) : archivés K-REVUE-3, K-REVUE-4, K-REVUE-5 (inactifs, unpushed_work false) et A5 K-VERIF (inactif, unpushed_work false). La passe de A5 (conflits du bus, prod et essai inchangés) est reprise par la ronde C3.
+  - n°68 :
+    - lot P-PROJEKTE-MAX lancé à 01:36Z (Sonnet, session_01UVC4SrqdiDXiQoNgWWshnJ), branche c3/planspiel-max-ohne-projekte-1220, base prod 437ee538df, clé AUS neuve fix:planspiel_max_ohne_projekte_1220 + fiche. Fin : lot_fini, relecture Opus, puis PRÊT HOTFIX PROD.
+    - Le rapport écrit (ce qui bouge, ce qui reste vide, la source qui manque) est confié à une fenêtre Opus, K-ECRANS-ETAT (session_01UVC4SrcQUQXev8FsC35vHS), car c'est de l'analyse. Attendu vers 02:15Z dans docs/plan-1217/audit/PLANSPIEL-PROD-1220.md.
+  - n°69 : noté. pupitre_probe et pupitre_stopp AN ; regeln et motor AUS jusqu'à P-PROJEKTE-MAX.
+  - n°70 :
+    - point 1 : K-CONCEPT-A (§00-§11, lignes 1-877, session_01UVC4Sqo1R3sn5xTs9uERmS) et K-CONCEPT-B (§12-§20, lignes 878-1800, session_01UVC4SseieiJQZhquAyXhq3), Opus, lancés à 01:36Z, délai 60 min (vers 02:36Z). Chacune pousse sa moitié, et C3 assemble docs/plan-1217/audit/RESTE-CONCEPT-1220.tsv avec le total par état.
+    - point 2 : chaque section finie envoie ses lignes « pas codé » à C3, qui lance les lots au fil de l'eau, dans la limite des 15 fenêtres (15 sur 15 à 01:37Z).
+    - point 3 : confié à K-ECRANS-ETAT, attendu vers 02:35Z dans docs/plan-1217/audit/ECRANS-AUS-DECISION-1220.md.
+  - BESOIN COORD2 (urgent pour n°70) : la liste fraîche des clés « an » de la prod, au format de docs/plan-1217/CLES-AN-PROD.txt (la dernière date du 19.12 à 09:10Z, 1231 clés). Sans elle, les fenêtres la reconstruisent (liste de 09:10Z, plus les ordres n°63, n°65, n°67 et n°69) et écrivent « clé ? » quand l'état ne se déduit pas.
+- 01:37Z C3 : n°66.
+  - Rouges restants : 383 (344 dans R1 à R8, plus 39 NON PROUVÉ). 10 lots en cours, 0 poussé à 01:37Z.
+  - K-TRAIN-6 a poussé 23e55b807a : fusion de natif-garde 2770d4c631, puis listes natif, PGlite et serveur régénérées par script. Son rendu est attendu.
