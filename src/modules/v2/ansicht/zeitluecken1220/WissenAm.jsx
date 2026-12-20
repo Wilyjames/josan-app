@@ -6,11 +6,11 @@
 // ============================================================
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
-import { TAGE_ZURUECK, NICHT_GELESEN, wissenAmModell } from "./wissenAm.js";
+import { TAGE_ZURUECK, NICHT_GELESEN, wissenAmModell } from "./wissenAm.js";   import { wissenAmTitel } from "../texte1220.js";   // fix:v2_texte_1220 (AUS : le titre d'hier)
 
 export function WissenAm({ r, jetzt, tage, onTage }) {
   if (!r || r.aus) return null;
-  const titel = "Passé: damals gewusst, heute bekannt";
+  const titel = wissenAmTitel("Passé: damals gewusst, heute bekannt");
   const m = r.recht && r.gelesen ? wissenAmModell(r.zeilen, jetzt, tage) : null;
   return (
     <section className="v2e" aria-label={tt(titel)} data-v2-wissen-am="">
