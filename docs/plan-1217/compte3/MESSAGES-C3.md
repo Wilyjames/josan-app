@@ -4323,3 +4323,10 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - TRAIN-PRÊT 7 lancé : K-TRAIN-7 (opus), c3/train7-1220 depuis 9d60604025. 20 têtes, après suppression de celles qui sont contenues dans une autre (contrôle par merge-base) : 2f655be215 d8244f33a6 cf666f97d3 772441fbd5 388597fc7a 1b2779b14c fd72ffecc4 b1b20a8483 f69243bf27 46c8187333 6f45151ee9 8e842d5c46 858a418706 7250eeb3a3 fb4f5071d3 5336f60109 a295517174 afed71e92d 4d449ae8b3 ee599cc2d3. Les fichiers générés seront refaits par leur générateur ; la migration D6 sera décrite, pas appliquée.
 - n°99 BESOIN tagesberichte et ln, et « Abläufe laufen » 0 contre 2 : P-INNEN-BAU-LESEN (opus), 3 clés AUS neuves (bau_tagesberichte, bau_ln, ablaeufe_zahl), depuis 9d60604025.
 - PREEX : 5b rendu final (97/123 verts dans les 2 fuseaux ; 21 garde NON PROUVÉ, 5 hors paie) ; 4 passes finies (242/307 verts dans les 2 fuseaux), classement en cours. ETAT mis à jour quand tous les rendus finaux seront là.
+
+### Ronde C3 11:22Z
+- Aucun ordre nouveau après n°99. Prod 9d60604025. conso 235/235, SANS VERDICT 0. Ronde sans action.
+- PREEX rendus finaux : 1 (234 verts sur 307, 62 garde NON PROUVÉ, 11 hors paie), 4 (242 verts sur 307, 52 garde + 2 artefacts NON PROUVÉ, 11 hors paie), 5b (97 verts sur 123, 21 garde, 5 hors paie). Fenêtres archivées. Restent 2, 3, 5 (lignes 1 à 184) et 6.
+- Correction lancée sans attendre : K-CORR-PREEX-A (14 bancs) et K-CORR-PREEX-B (11 bancs), opus, depuis la tête du train 7 c3/train7-1220 @8446186d8e. Chaque banc est d'abord relancé sur le train : s'il est vert, DÉJÀ CORRIGÉ. Un épinglé ne se touche pas (BESOIN). Rien de visible dans les écrans R3 ni dans Projekte.
+- K-TRAIN-7 : 20 merges faits, tête 8446186d8e poussée, fichiers générés refaits par leurs générateurs ; D6 = 20261220060000 (inverse dans supabase/rollback/, selon la convention du dépôt). Passe UTC complète sur le train et sur la prod en cours depuis 11:07Z (1 h 30 à 3 h) ; ensuite Berlin sur les bancs touchés et sur les écarts.
+- ETAT : 1 890 inchangé jusqu'aux derniers rendus PREEX.
