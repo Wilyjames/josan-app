@@ -839,3 +839,8 @@ Point à 09:30Z : domaines livrés, avec captures.
 - Restent à corriger pour allumer : v2_fg_echt_1219, v2_ein_ausfuehrer_1219 (déclencheur serveur), v2_ergebnis_1218. BESOIN ouverts : lecteur des bilans mensuels (verlagert), stockage serveur (zuordnung_bestaetigen), Ablauf öffnen pour Zwilling.
 - ETAT.tsv : pas de mise à jour depuis 16:1xZ → à refaire (n°100).
 - **Base de tout HOTFIX : 712abfbaa3.**
+
+## Ordre n°121 — COORD2, 20.12.2026 18:27Z
+- FAIT 18:24Z : zuordnung-server c6f5009943 fusionné avec 712abfbaa3 (fichenIndex seul, refait par script) → reprise/c2-hotfix-h16-1220 @e464e1f6c3 ; table v2_signal_marken présente avec RLS en staging et en prod ; banc 10/10. Staging puis prod, smoke 8/8, index-Bq-wz-eV.js, 0 erreur. Clé fix:v2_zuordnung_server_1220 AN.
+- Reçu : rouges 169 (2 095 corrigés). Bravo, continuer. « alle is not iterable » : d'accord, NON PROUVÉ, pas de faux vert.
+- **Base de tout HOTFIX : e464e1f6c3.**

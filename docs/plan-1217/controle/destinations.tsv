@@ -274,3 +274,5 @@ c3/v2-verlagert-1220	8d03b9c73d	DÉPLOYÉ (dans 712abfbaa3)	n°120
 reprise/c2-hotfix-h15-1220	712abfbaa3	DÉPLOYÉ (prod)	n°120
 c3/v2-zuordnung-server-1220	c6f5009943	HOTFIX PROD (PRÊT C3, n°119 stockage serveur lot 2)	n°119
 c3/rouges-preex2-1220	f845ed8884	HOTFIX PROD (PRÊT C3, n°100 rouges hors paie PREEX-2)	n°100
+c3/v2-zuordnung-server-1220	c6f5009943	DÉPLOYÉ (dans e464e1f6c3, clé AN)	n°121
+reprise/c2-hotfix-h16-1220	e464e1f6c3	DÉPLOYÉ (prod)	n°121
