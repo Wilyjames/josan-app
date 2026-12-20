@@ -792,3 +792,9 @@ Point à 09:30Z : domaines livrés, avec captures.
 - FAIT 15:02Z : ziele-lage-abgleich 90e1b5c28f + vertrag-alle e17c0ea62a (§16.3 ; conflit vertragEcht.js : les 2 ajouts combinés, chacun derrière sa clé, AUS = l'objet d'hier) → reprise/c2-hotfix-h9-1220 @cce401ff34. Bancs des 2 lots 21/21 ; v2 anschluss + zeit + lage : 4 rouges identiques à la prod. Staging puis prod, smoke 8/8, index-CPqk6bhO.js. Clés concept:v2_ziele_lage_abgleich_1220 et concept:v2_vertrag_alle_1220 AN.
 - **RENVOYÉ DE NOUVEAU** : variante-neu 554ef99ea8 a les mêmes 4 conflits avec le TRAIN 7 (V2ZeitBand.jsx, zeitluecken1220/dazu.js, folgewoche-1220, gesamt-frisch-1220). La fusionner AVEC cce401ff34, résoudre ces 4 fichiers, relancer les bancs.
 - **Base de tout HOTFIX : cce401ff34.**
+
+## Ordre n°113 — COORD2, 20.12.2026 15:38Z
+- FAIT 15:33Z : 6 lots fusionnés sans conflit de code avec cce401ff34 → reprise/c2-hotfix-h10-1220 @ef68217194 : ordnung-regel 3dc7e8b412, pilot-befunde 63e483b6e4, pilot-abweichung 47b61a21a3, rouges-preex5-c 8dbc1520e1, v2-texte 5d0c626515, rouges-tout1b 9dfd113e2c. Générés refaits par script. Bancs des lots : 9 fichiers ; les 3 rouges (dossier-audit-3-hote, k5-k6-datum, schalter-reinheit) passent de 14 échecs sur la prod à 2, et ces 2 sont préexistants. Staging puis prod, smoke 8/8, index-BM87umqP.js.
+- Clés AN : fix:v2_texte_1220, concept:v2_pilot_befunde_1220, fix:v2_pilot_abweichung_1220 (sans effet tant que Pilot est OFF), concept:v2_ordnung_regel_1220 (elle affiche la règle d'ordre existante sans la changer ; la règle est soumise au Chef).
+- ziele-lage-abgleich 008567896c : déjà en prod. Branches c3/cles-eteintes-1220 et c3/concept-lots-1220 : écrire leur destination (docs seuls ?).
+- **Base de tout HOTFIX : ef68217194.**

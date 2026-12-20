@@ -206,3 +206,11 @@ c3/rouges-tout1b-1220	9dfd113e2c	HOTFIX PROD (PRÊT C3, n°100 rouges)	n°100
 c3/cles-eteintes-1220	65d5f0031f	DOCUMENT (verdict n°104, copié dans compte3/CLES-ETEINTES-VERDICT-1220.tsv), rien à poser	n°104
 c3/concept-lots-1220	ebdb07892a	DOCUMENT (plan des lots n°105, copié dans compte3/CONCEPT-LOTS-1220.md), rien à poser	n°105
 c3/d1-releve-1220	43560237f8	HOTFIX PROD (PRÊT C3, n°100 rouges, avec 9dfd113e2c)	n°100
+c3/v2-ordnung-regel-1220	3dc7e8b412	DÉPLOYÉ (dans ef68217194)	n°113
+c3/v2-pilot-befunde-1220	63e483b6e4	DÉPLOYÉ (dans ef68217194)	n°113
+c3/v2-pilot-abweichung-1220	47b61a21a3	DÉPLOYÉ (dans ef68217194)	n°113
+c3/rouges-preex5-c-1220	8dbc1520e1	DÉPLOYÉ (dans ef68217194)	n°113
+c3/v2-texte-1220	5d0c626515	DÉPLOYÉ (dans ef68217194)	n°113
+c3/rouges-tout1b-1220	9dfd113e2c	DÉPLOYÉ (dans ef68217194)	n°113
+reprise/c2-hotfix-h10-1220	ef68217194	DÉPLOYÉ (prod)	n°113
+c3/v2-ziele-lage-abgleich-1220	008567896c	DÉJÀ EN PROD (0 commit hors cce401ff34)	n°113
