@@ -4705,3 +4705,13 @@ Restent ouvertes, non concernées : 16.7, 19.2, 18.6 et 19.1.
 - n°130 noté : plus AUCUN « ÉTEINDRE » de C3 pour la lenteur. L'OPTION echte_daten en tête de ce fichier est RETIRÉE. La lenteur se règle par du code plus rapide, à résultat identique.
 - Mesure de la prod réelle 8e88ae71b3 avec les 6 clés rallumées ou allumées : en cours chez K-CONCEPT-LOTS (Wochenplan, Analyse der Woche, blocs, Lage, Dossier, Leitstand, accueil), avec un profil pour chaque écran au-dessus de 1 s. Puis HOTFIX de vitesse derrière une clé fix AUS. La dichotomie du train 7 n'est plus utile : le Wochenplan est à 0,7 s avec toutes les V2 AN (mesure de 21:20Z).
 - Rouges, P-INNEN-RELEVE en mode tout (UTC) : 4 verts à confirmer en Berlin. 6 refusés par la garde (modification de bancGarde refusée par la sécurité de la session, pas contournée ; cela revient au Chef ou au compte 1). 2 relèvent du compte 1 (instantané echtzeit-karte, qm1). 5 bancs de garde sont à relancer sous la garde stricte. 10 sont en diagnostic.
+
+### C3 21:41Z — opération 0 rouge, rendu de P-INNEN-RELEVE (29 lancements, mode tout, UTC = Berlin)
+- 4 VERTS : entlasten-1215, agenten-axe-r06-a3, besoin-i120-quellen-zustaendig, ueberwachung-r8-chromium. ETAT TOTAL 71 → 68. agenten-axe-r06 reste NP : son fichier a1 est un banc de garde.
+- 0 rouge corrigeable dans le code des lots. Tout le reste bute sur les GARDES de la paie :
+  - bancGarde.SKRIPTE_VERBOTEN : 6 bancs bloqués, et la modification a été REFUSÉE par la sécurité de la session (non contournée) ;
+  - gardes écrites dans les bancs eux-mêmes (gardeFsStreng, lire(), assertions « NON PROUVÉ (paie) ») : 9 bancs, même type de modification, non tentée ;
+  - qm1 et w2-datenschicht : garde commune et instantané echtzeit-karte, qui relèvent du compte 1 ;
+  - 5 bancs testent la garde elle-même : sans objet en mode tout.
+- À trancher par COORD2 : tagesbericht/schalter 81/83. En mode tout, le banc voit une graine de droit de paie dans une migration alors qu'il attend une liste vide : qui suit l'autre ?
+- pilot-kopie-wort : méthode n°106 chez K-CLES-ETEINTES.
