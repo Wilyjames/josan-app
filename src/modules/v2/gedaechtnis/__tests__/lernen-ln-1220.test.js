@@ -51,7 +51,9 @@ describe("① clé AUS : « nicht gelesen », rien n'est touché, à l'octet", (
     let aus = "";
     try { aus = execFileSync("git", ["grep", "-lE", "lernenLn1220|v2_lernen_ln_1220", "--", "src", ...P], { encoding: "utf8" }); } catch (e) { aus = e.stdout || ""; }
     const app = aus.split("\n").filter(Boolean).filter((f) => !/__tests__|\.test\./.test(f));
-    expect(app.sort()).toEqual(["src/modules/v2/gedaechtnis/lernenLn1220.js", "src/modules/v2/pilot/plan.js"]);
+    // TRAIN-PRET-7 (décision C3) : 1b2779b14c livre la fiche concept-v2-lernen-ln-1220.md ; fichenIndex.json, régénéré par son script
+    // (scripts/zwilling-fichen-index.mjs), nomme désormais la clé — registre exact, liste complète.
+    expect(app.sort()).toEqual(["src/modules/v2/gedaechtnis/lernenLn1220.js", "src/modules/v2/pilot/plan.js", "src/modules/zwillingRegler/leitstand/fichenIndex.json"]);
     const plan = fs.readFileSync("src/modules/v2/pilot/plan.js", "utf8").split("\n").filter((l) => l.includes("v2_lernen_ln_1220"));
     expect(plan.length).toBe(1);
     expect(plan[0]).toContain('phase: "vorbereitung", sieht: MOTOR');
