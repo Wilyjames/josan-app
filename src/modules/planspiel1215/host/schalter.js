@@ -140,3 +140,16 @@ export const FAKEZAHLEN_SCHALTER = "fix:planspiel_keine_fakezahlen_1219";
 export function ohneFakezahlenAn(an = schalterAn) {
   try { return an(FAKEZAHLEN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  HOTFIX 20.12. · fix:planspiel_max_ohne_projekte_1220 (ordre n°68, ORDRE DU CHEF) — les gestes « … auf Maximum » du Steuerpult
+//  (« Alles auf Maximum », « <Bereich>: auf Maximum », « Alle Ketten auf Maximum ») montent aussi les Abläufe du Bereich Projekte :
+//  or Projekte reste manuel, comme la paie. Clé AN : ces gestes excluent Projekte (aperçu ET pose : « außer Lohn und Projekte »).
+//  Un Ablauf de Projekte se règle toujours un par un, Geschäftsführung seule, avec la Probe. Clé absente, illisible ou ≠ "an" = AUS :
+//  les gestes d'avant, à l'octet. Fiche : docs/schalter/fix-planspiel-max-ohne-projekte-1220.md.
+// ============================================================
+export const MAX_OHNE_PROJEKTE_SCHALTER = "fix:planspiel_max_ohne_projekte_1220";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function maxOhneProjekteAn(an = schalterAn) {
+  try { return an(MAX_OHNE_PROJEKTE_SCHALTER) === true; } catch { return false; }
+}

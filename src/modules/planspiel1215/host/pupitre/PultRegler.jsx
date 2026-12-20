@@ -45,7 +45,7 @@ const anzahl = (n, eins, viele) => `${n} ${tt(n === 1 ? eins : viele)}`;
 const planSatz = (p) => `${anzahl(p.ablaeufe.length, "Ablauf", "Abläufe")} · ${anzahl(p.bereiche.length, "Bereich", "Bereiche")}`;
 
 /** L'état du réglage, partagé entre la barre et les lignes. `neuLesen` : relire le Steuerpult après un réglage. */
-export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true }) {
+export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true, ohneProjekte = false }) {
   const [grund, setGrund] = useState("");
   const [laeuft, setLaeuft] = useState(null);       // { n, total }
   const [meldung, setMeldung] = useState(null);     // { ton, text }
@@ -71,7 +71,8 @@ export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true 
     darf, chefin: profil === "chefin", grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau,
     ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${a.titel}: ${tt("Stufe")} ${stufe}`, probe: probeAblauf(pult, p) }); else ausfuehren(p, grund); } },
     bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${tt(g.name)}: ${tt("Selbstständigkeit")} ${stufe}`, probe: probeBereich(pult, p) }); else ausfuehren(p, grund); } },
-    maximumZeigen: (domaene, titel) => setVorschau({ plan: maximumPlanFuer(pult, domaene), titel }),
+    ohneProjekte: ohneProjekte === true,
+    maximumZeigen: (domaene, titel) => setVorschau({ plan: ohneProjekte === true ? maximumPlanFuer(pult, domaene, true) : maximumPlanFuer(pult, domaene), titel }),
     maximumJa: () => { if (vorschau && ok) ausfuehren(vorschau.plan, grund); },
     rueckgaengig: () => { if (letzte) ausfuehren(rueckPlan(letzte.gemacht), rueckGrund(letzte.grund), { rueck: true }); },
   };
@@ -97,7 +98,7 @@ export function ReglerLeiste({ r, gruppe }) {
         <input className="pp-grund" type="text" value={r.grund} maxLength={300} onChange={(e) => r.setGrund(e.target.value)} placeholder={tt("Grund (Pflicht, 3 bis 300 Zeichen)")} aria-label={tt("Grund")} disabled={busy} />
       </div>
       <div className="pp-zeile2">
-        <button type="button" className="pp-knopf haupt" data-geste="pupitre-alles-maximum" disabled={busy} onClick={() => r.maximumZeigen(null, tt("Alles auf Maximum (außer Lohn)"))}>{tt("Alles auf Maximum (außer Lohn)")}</button>
+        <button type="button" className="pp-knopf haupt" data-geste="pupitre-alles-maximum" disabled={busy} onClick={() => r.maximumZeigen(null, tt(r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)"))}>{tt(r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)")}</button>
         {gruppe ? <button type="button" className="pp-knopf" data-geste="pupitre-bereich-maximum" disabled={busy} onClick={() => r.maximumZeigen(gruppe.id, `${tt(gruppe.name)}: ${tt("auf Maximum")}`)}>{`${tt(gruppe.name)}: ${tt("auf Maximum")}`}</button> : null}
         {r.letzte ? <button type="button" className="pp-knopf" data-geste="pupitre-rueckgaengig" disabled={busy} onClick={r.rueckgaengig}>{`${tt("Rückgängig")} (${r.letzte.gemacht.length})`}</button> : null}
       </div>
@@ -114,7 +115,7 @@ export function ReglerLeiste({ r, gruppe }) {
           {planGroesse(r.vorschau.plan) ? (
             <>
               <b>{r.vorschau.titel}</b>
-              {r.vorschau.probe ? <ProbeBlick probe={r.vorschau.probe} /> : <p className="pp-meldung">{`${tt("Wird angehoben")}: ${planSatz(r.vorschau.plan)}. ${tt("Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn bleibt manuell.")}`}</p>}
+              {r.vorschau.probe ? <ProbeBlick probe={r.vorschau.probe} /> : <p className="pp-meldung">{`${tt("Wird angehoben")}: ${planSatz(r.vorschau.plan)}. ${tt(r.ohneProjekte ? "Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn und Projekte bleiben manuell." : "Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn bleibt manuell.")}`}</p>}
               <div className="pp-zeile2">
                 <button type="button" className="pp-knopf haupt" data-geste="pupitre-maximum-ja" disabled={busy || !r.ok} title={busy || !r.ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={r.maximumJa}>{r.ok ? `${tt(r.vorschau.probe ? "Ja, übernehmen" : "Ja, anheben")} (${planGroesse(r.vorschau.plan)})` : tt("Erst einen Grund angeben")}</button>
                 <button type="button" className="pp-knopf" onClick={() => r.setVorschau(null)}>{tt("Abbrechen")}</button>

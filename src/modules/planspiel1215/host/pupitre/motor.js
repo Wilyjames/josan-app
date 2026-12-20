@@ -11,7 +11,7 @@
 import { KETTEN } from "../../../../lib/vernetzung/ketten.gen.js";
 import { ketteKopf, ketteStufe } from "../../../zwillingRegler/vernetzung/ketteHilfe.js";
 import { steuerungElemente, leererEntwurf, entwurfAuswerten } from "../../../tagesbericht/netzSteuerung.js";
-import { grundOk } from "./regeln.js";
+import { grundOk, PROJEKTE_DOMAENE } from "./regeln.js";
 
 export const KETTE_MAX = 4;
 export const NETZ_MAX = 3;
@@ -26,11 +26,16 @@ export function stufenAus(pult) {
 }
 
 /** Les chaînes : [{ id, titel, glieder, lohn, stufe (commune, null = gemischt ou nicht gesetzt) }], par titre. */
-export function kettenZeilen(pult, ketten = KETTEN) {
+export function kettenZeilen(pult, ketten = KETTEN, ohneProjekte = false) {
   const stufen = stufenAus(pult);
+  // fix:planspiel_max_ohne_projekte_1220 : les Abläufe du Bereich Projekte (lus dans le Steuerpult) ; clé AUS : rien de plus dans la ligne
+  const projekteIds = new Set();
+  if (ohneProjekte === true) for (const d of (pult && pult.domaenen) || []) if (d.id === PROJEKTE_DOMAENE) for (const a of d.ablaeufe) projekteIds.add(a.id);
   return Object.entries(ketten || {}).map(([id, glieder]) => {
     const kopf = ketteKopf(glieder);
-    return { id, titel: (kopf && kopf.titel) || id, glieder: glieder.filter((g) => !g.paie).length, lohn: glieder.filter((g) => g.paie).length, stufe: ketteStufe(glieder, stufen) };
+    const z = { id, titel: (kopf && kopf.titel) || id, glieder: glieder.filter((g) => !g.paie).length, lohn: glieder.filter((g) => g.paie).length, stufe: ketteStufe(glieder, stufen) };
+    if (ohneProjekte === true) z.projekte = glieder.filter((g) => !g.paie && projekteIds.has(g.id)).length;
+    return z;
   }).filter((z) => z.glieder > 0).sort((a, b) => a.titel.localeCompare(b.titel, "de"));
 }
 
@@ -41,8 +46,9 @@ export function kettePlan(zeile, stufe) {
 }
 
 /** « Alle Ketten auf Maximum » : chaque chaîne qui n'est pas déjà à 4 (jamais baisser une chaîne lue à 5). */
-export function kettenMaximumPlan(zeilen = []) {
-  return { ketten: zeilen.filter((z) => z.glieder > 0 && !(Number.isInteger(z.stufe) && z.stufe >= KETTE_MAX)).map((z) => ({ id: z.id, titel: z.titel, von: z.stufe, nach: KETTE_MAX })) };
+export function kettenMaximumPlan(zeilen = [], ohneProjekte = false) {
+  // clé AN : une chaîne qui compte un Ablauf de Projekte n'est pas montée (le serveur règle la chaîne entière, membres compris)
+  return { ketten: zeilen.filter((z) => z.glieder > 0 && !(Number.isInteger(z.stufe) && z.stufe >= KETTE_MAX) && !(ohneProjekte === true && z.projekte > 0)).map((z) => ({ id: z.id, titel: z.titel, von: z.stufe, nach: KETTE_MAX })) };
 }
 
 /** Exécuter : une chaîne à la fois, arrêt au premier refus. → { gemacht: [{ id, titel, vorher, nach }], fehler } */
