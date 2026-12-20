@@ -8,13 +8,18 @@
 //   · Liste : la vue d'hier, montée telle quelle avec TOUS ses props (rien n'est perdu).
 //  Refus (verweigert) ou intérieur sans liste d'objets lisible : la vue d'hier seule, sans onglet.
 //  Aucune lecture, aucune écriture ; l'état (onglet, objet choisi) vit dans l'enveloppe et repart à « Bild » à chaque relecture.
+//  P-INNEN-NUR-BILD (ordre n°95) : clé fix:planspiel_innen_nur_bild_1220 AN (avec univers AN) → PLUS d'onglets ni de Liste : le dessin
+//  toujours ; clic sur un quartier ou « +n weitere » → le panneau dessiné de ce quartier, paginé (nurBild.jsx) ; clic sur une maison →
+//  sa fiche (la même carte, à l'octet) ; pas de modèle lisible → la vue d'hier seule (jamais d'écran vide). AUS : rendu d'hier à l'octet.
 // ============================================================
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { innenCss } from "../stil.js";
 import { kwText } from "../InnenAnsicht.jsx";
 import { Karte } from "./karte.jsx";
 import { universModell } from "./universModell.js";
 import UniversBild, { TON_FARBE, TON_ICON, TON_WORT } from "./UniversBild.jsx";
+import { nurBildAn } from "./universSchalter.js";
+import { QuartierPanel, quartierVoll, nurBildSchritt } from "./nurBild.jsx";
 
 export const UNIVERS_CSS = `
 .pu-huelle{display:block}
@@ -69,7 +74,7 @@ function Leiste({ pfad, titel, onZiel, onZurueck, aktionen, kw }) {
   );
 }
 
-function Fiche({ wahl, innen, onZiel, ablaufZiel, zurListe, zu }) {
+function Fiche({ wahl, innen, onZiel, ablaufZiel, zurListe, zu, ohneListe = false }) {
   if (!wahl || !wahl.item) return null;
   const { art, item } = wahl;
   let inhalt;
@@ -85,7 +90,7 @@ function Fiche({ wahl, innen, onZiel, ablaufZiel, zurListe, zu }) {
         <p>{istZahl(item.laufend) ? `${item.laufend.toLocaleString("de-DE")} laufend` : "nicht gelesen"}</p>
         <div className="pu-fiche-knoepfe">
           {ziel && <button type="button" className="pi-link" onClick={() => onZiel(ziel)} data-art="ablauf">Ablauf öffnen<span aria-hidden="true"> ↗</span></button>}
-          <button type="button" className="pi-knopf" onClick={zurListe}>In der Liste zeigen</button>
+          {!ohneListe && <button type="button" className="pi-knopf" onClick={zurListe}>In der Liste zeigen</button>}
         </div>
       </>
     );
@@ -94,7 +99,7 @@ function Fiche({ wahl, innen, onZiel, ablaufZiel, zurListe, zu }) {
       <>
         <h3>{item.titel}</h3>
         <p>{`${istZahl(item.anzahl) ? item.anzahl.toLocaleString("de-DE") : "nicht gelesen"} gemeldet`}</p>
-        <div className="pu-fiche-knoepfe"><button type="button" className="pi-knopf" onClick={zurListe}>In der Liste zeigen</button></div>
+        {!ohneListe && <div className="pu-fiche-knoepfe"><button type="button" className="pi-knopf" onClick={zurListe}>In der Liste zeigen</button></div>}
       </>
     );
   }
@@ -113,7 +118,9 @@ const Legende = () => (
 );
 
 /** Le Bild seul (sans onglets), pur : utilisé par l'enveloppe et par les bancs. `wahl` : l'objet choisi (fiche ouverte). */
-export function UniversSeite({ modell, innen, pfad, onZiel, onZurueck, thema, nacht = true, aktionen = null, ablaufZiel = null, wahl = null, onWahl, zurListe, ficheZu }) {
+/** `quartier` (clé nur Bild seulement) : { schluessel, seite } → le panneau de ce quartier à la place du dessin entier ; `nurBild` : sans
+ *  « In der Liste zeigen », quartiers cliquables. Sans ces deux props : le Bild d'hier à l'octet. */
+export function UniversSeite({ modell, innen, pfad, onZiel, onZurueck, thema, nacht = true, aktionen = null, ablaufZiel = null, wahl = null, onWahl, zurListe, ficheZu, nurBild = false, quartier = null, onSeite, quartierZu }) {
   const I = innen;
   const stand = I.stand && typeof I.stand === "object" ? I.stand : {};
   return (
@@ -121,8 +128,10 @@ export function UniversSeite({ modell, innen, pfad, onZiel, onZurueck, thema, na
       <style>{innenCss()}</style>
       <div className="pi-rahmen">
         <Leiste pfad={pfad} titel={modell.titel} onZiel={onZiel} onZurueck={onZurueck} aktionen={aktionen} kw={stand.kw} />
-        <Fiche wahl={wahl} innen={I} onZiel={onZiel} ablaufZiel={ablaufZiel} zurListe={zurListe} zu={ficheZu} />
-        <UniversBild modell={modell} onWahl={onWahl} />
+        <Fiche wahl={wahl} innen={I} onZiel={onZiel} ablaufZiel={ablaufZiel} zurListe={zurListe} zu={ficheZu} ohneListe={nurBild} />
+        {nurBild && quartier && quartierVoll(modell, quartier.schluessel)
+          ? <QuartierPanel modell={modell} schluessel={quartier.schluessel} seite={quartier.seite} onWahl={onWahl} onSeite={onSeite} onZu={quartierZu} />
+          : nurBild ? <UniversBild modell={modell} onWahl={onWahl} nurBild /> : <UniversBild modell={modell} onWahl={onWahl} />}
         {modell.objekteZahl > 0 && <Legende />}
       </div>
     </section>
@@ -134,6 +143,24 @@ export function universHuelle(Liste, domaene, { start = "bild" } = {}) {
   function UniversAnsicht(p) {
     const [reiter, setReiter] = useState(start === "liste" ? "liste" : "bild");
     const [wahl, setWahl] = useState(null);
+    const [quartier, setQuartier] = useState(null);   // nur Bild : { schluessel, seite } du panneau ouvert
+    const huelle = useRef(null);
+    // nur Bild : la fiche choisie est amenée à l'écran (sur téléphone, le dessin est long) ; AUS : la ref reste vide, rien ne bouge
+    useEffect(() => { try { const f = wahl && huelle.current ? huelle.current.querySelector(".pu-fiche") : null; if (f && typeof f.scrollIntoView === "function") f.scrollIntoView({ block: "nearest" }); } catch { /* rien */ } }, [wahl]);
+    if (nurBildAn()) {
+      // P-INNEN-NUR-BILD (clé fix:planspiel_innen_nur_bild_1220 AN) : plus d'onglets ; le détail passe par le dessin
+      const voll = universModell(p.innen, { domaene, alle: true });
+      if (!voll) return <Liste {...p} />;
+      const onWahlNB = (w) => { const r = nurBildSchritt(w); setWahl(r.wahl); if (r.quartier) setQuartier(r.quartier); };
+      return (
+        <div className="pu-huelle" data-nur-bild="" ref={huelle}>
+          <style>{UNIVERS_CSS}</style>
+          <UniversSeite modell={voll} innen={p.innen} pfad={p.pfad} onZiel={p.onZiel} onZurueck={p.onZurueck} thema={p.thema} nacht={p.nacht}
+            aktionen={p.aktionen} ablaufZiel={p.ablaufZiel} wahl={wahl} onWahl={onWahlNB} ficheZu={() => setWahl(null)} nurBild
+            quartier={quartier} onSeite={(s) => { setWahl(null); setQuartier((q) => (q ? { ...q, seite: s } : q)); }} quartierZu={() => { setWahl(null); setQuartier(null); }} />
+        </div>
+      );
+    }
     const modell = universModell(p.innen, { domaene });
     if (!modell) return <Liste {...p} />;
     const onWahl = (w) => { if (w && w.art === "liste") { setWahl(null); setReiter("liste"); return; } setWahl(w || null); };

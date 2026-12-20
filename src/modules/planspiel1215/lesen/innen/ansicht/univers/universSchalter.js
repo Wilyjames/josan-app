@@ -25,7 +25,21 @@ export function universAn({ schalter = schalterAn } = {}) {
   try { return schalter(UNIVERS_SCHALTER) === true; } catch { return false; }
 }
 
-/** Le domaine s'ouvre-t-il dessiné ? (clé AN et domaine dans la table) */
+// P-INNEN-NUR-BILD · 20.12.2026 (ordre n°96) : Projekte dessiné MAIS invisible en prod — seulement si la clé de l'intérieur Projekte
+// (planspiel:innen_projekte_1218, AUS : décision du Chef) ET la clé univers sont AN. Projekte reste hors de UNIVERS_DOMAENEN.
+export const PROJEKTE_SCHALTER = "planspiel:innen_projekte_1218";
+// P-INNEN-NUR-BILD (ordre n°95, « L'intérieur dessiné doit REMPLACER les listes ») : clé AN (et univers AN) → plus d'onglets Bild/Liste,
+// l'intérieur s'ouvre toujours dessiné, le détail passe par le dessin. Fiche : docs/schalter/fix-planspiel-innen-nur-bild-1220.md.
+export const NUR_BILD_SCHALTER = "fix:planspiel_innen_nur_bild_1220";
+const sagtAn = (k, schalter) => { try { return schalter(k) === true; } catch { return false; } };
+
+/** Le domaine s'ouvre-t-il dessiné ? (clé AN et domaine dans la table ; Projekte : en plus, sa clé d'intérieur AN) */
 export function universFuer(domaene, opts) {
+  if (domaene === "projekte") return universAn(opts) && sagtAn(PROJEKTE_SCHALTER, (opts && opts.schalter) || schalterAn);
   return typeof domaene === "string" && UNIVERS_DOMAENEN.includes(domaene) && universAn(opts);
+}
+
+/** « nur Bild » : vrai seulement si univers ET fix:planspiel_innen_nur_bild_1220 disent « an » ; toute erreur = AUS. */
+export function nurBildAn({ schalter = schalterAn } = {}) {
+  return universAn({ schalter }) && sagtAn(NUR_BILD_SCHALTER, schalter);
 }
