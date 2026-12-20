@@ -218,3 +218,6 @@ c3/rouges-tout4a-1220	841c434880	HOTFIX PROD (PRÊT C3, n°100 rouges)	n°100
 c3/rouges-tout4b-1220	03884bc853	HOTFIX PROD (PRÊT C3, n°100 rouges)	n°100
 c3/p-innen-organisation-1220	44f36aa97a	HOTFIX PROD (PRÊT C3, n°102 Organisation ; voir condition v2_zwilling_echt_1218)	n°102
 c3/v2-dossier-statistik-1220	daafe0c42e	BESOIN COORD2 (note seule, lot 12 n°105 : migration colonne bezug), rien à poser	n°105
+c3/p-innen-meldungen-1220	b8204ba26b	HOTFIX PROD (PRÊT C3, n°102 L2+L3, remplace 1a461edcb9)	n°102
+c3/v2-neubewerten-einheit-1220	042010a8bb	HOTFIX PROD (PRÊT C3, n°105 lot 6, remplace 8b28fc62f4)	n°105
+c3/v2-lv-ursache-1220	6c5364c0df	HOTFIX PROD (PRÊT C3, n°105 lot 20, remplace e88459e370)	n°105
