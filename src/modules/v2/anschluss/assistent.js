@@ -15,6 +15,7 @@ import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assiste
 import { berlinTeile } from "../kern/index.js";
 import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js"; import { schalterAn as zielSchalterAn } from "../../../lib/schalterKarte.js";   /* HOTFIX7 : clé echte_daten AN → aucun mot « Kopie » */   // R9.1 « Personal einstellen? »
 import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
+import { kontextMit } from "../gedaechtnis/kontext1220.js";   // 15-28 : le contexte ne garde que les objets encore autorisés (clé concept:v2_assistent_kontext_1220, AUS : même objet)
 import { mitOption } from "./assistentOption1220.js";   // 15-21 : coût et validité de l'option (clé concept:v2_assistent_option_gueltig_1220, AUS : même objet)
 import { mitRahmenLeser } from "../gedaechtnis/rahmenLeser.js";   // A5 (C2-APPELANTS-A) : le cadre 15.3 affiché sous concept:v2_audit_14_15_1219 (AUS : même réponse)
 
@@ -74,12 +75,13 @@ export function v2Antworten(p = {}, welt = {}) {
     fehlendeDaten: ungelesen.map((q) => `${q} nicht gelesen`), aktion: { text: "Im Wochenplan ansehen", geste: null },
     zahlen: [{ name: "Schichten", wert: v.length, einheit: "", quelle: "motor" }, { name: "nicht möglich", wert: offen.length, einheit: "", quelle: "motor" }],
   });
-  return mitOption({
+  return kontextMit(mitOption({
     gemessen: true, kopf: absicht === "anwendung" ? `${kopf} Ausführen kann ich das nicht: du entscheidest im Wochenplan.` : kopf,
     zeilen: [...(zeilen.length ? zeilen : [{ text: "Keine Schicht ist nicht möglich, niemand doppelt eingeplant.", ziel: PLAN }]),
       ...(lage.kopf.v1 ? [{ text: lage.kopf.v1, ziel: PLAN, v1: true }] : [])],   // LOT 4f : la réponse V1 (Machbarkeit) à côté
     grenze, ziel: PLAN, rahmen, lage: lage.kopf,
-  }, typ, welt);
+  }, typ, welt), { profil: L.profil || "", erlaubt: v.map((x) => x.baustelle),
+    genannt: [...offen.map((x) => x.baustelle), ...doppelt.flatMap((d) => d.baustellen || [])] });
 }
 
 /** R9.1 : « Personal einstellen? » (concept 15.3, E2-273…277) — chiffres du moteur seulement, droits du lecteur appliqués. */
