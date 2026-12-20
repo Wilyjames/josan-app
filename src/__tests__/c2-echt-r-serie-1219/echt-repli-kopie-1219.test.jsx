@@ -20,7 +20,7 @@ afterEach(() => { vi.useRealTimers(); aufraeumen(); });
 const R14 = FAELLE.find((f) => f.id === "R14").echt[0].stand;   // un poste ouvert → P1 avec renfort
 // (« +0 € » de ziel/varianten.js — ressources internes, aucun coût modélisé — n'est pas un chiffre de la Kopie : relevé au rapport.)
 const ehrlich = (text) => [/Kosten:? nicht gemessen/.test(text) || "Kosten", !/\d{2,}\s?€|€\s?\d{2,}/.test(text) || "€ ≥ 10",
-  /Unterkunft: 0 von \d+ Schichten geprüft \(Unterkünfte nicht gelesen\)/.test(text) || "Unterkunft", /Material: 0 von \d+ Schichten geprüft \(Material nicht gelesen\)/.test(text) || "Material"].filter((x) => x !== true);
+  /Unterkunft: nicht geprüft \(Unterkünfte nicht gelesen\)/.test(text) || "Unterkunft", /Material: nicht geprüft \(Material nicht gelesen\)/.test(text) || "Material"].filter((x) => x !== true);   // « nicht geprüft (… nicht gelesen) » : wortlaut voulu par 1a81538f91c (R2 R-2, 19.12, COORD)
 
 describe("REPLI KOPIE (R12, R13, R19 · E4, R10, R44, R45) : sur les vraies données, « nicht gemessen », jamais la copie", () => {
   it("porte A61 : faul est une fonction ; écran monté non vide", () => {

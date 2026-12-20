@@ -101,7 +101,6 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
   const imEntwurf = (key, ist) => (key in entwurf.stufen ? entwurf.stufen[key] : ist);
   const wertIm = (k, ist) => (k in entwurf.werte ? entwurf.werte[k] : ist);
   const knopf = (an, text, onClick, titel = "") => <button key={text} type="button" aria-pressed={an} title={titel} disabled={busy} onClick={onClick}>{text}</button>;
-
   return (
     <section className="pp-regeln" data-anker="planspiel-pupitre.motor" aria-label={tt("Motor einstellen")}>
       <h4>{tt("Motor einstellen")}</h4>
@@ -109,7 +108,6 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
       <div className="pp-zeile2">
         <input className="pp-grund" type="text" value={grund} maxLength={300} onChange={(e) => { setGrund(e.target.value); setProbe(null); }} placeholder={tt("Grund (Pflicht, 3 bis 300 Zeichen)")} aria-label={tt("Grund")} disabled={busy} />
       </div>
-
       <h4 className="pp-teil">{tt("Netz-Motor")}</h4>
       {!stand.gelesen ? <p className="pp-hinweis">{`${tt("Netz-Motor")}: ${tt("nicht gemessen")}`}</p> : (
         <>
@@ -159,7 +157,6 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
           ) : null}
         </>
       )}
-
       <h4 className="pp-teil">{tt("Ketten (ein Ablauf startet den nächsten)")}</h4>
       <div className="pp-zeile2">
         <button type="button" className="pp-knopf" data-geste="pupitre-ketten-maximum" disabled={busy} onClick={() => { const p = ohneProjekte === true ? kettenMaximumPlan(ketten, true) : kettenMaximumPlan(ketten); setVorschau(probeAn() ? { plan: p, probe: probeKetten(pult, p) } : { plan: p }); }}>{tt("Alle Ketten auf Maximum")}</button>

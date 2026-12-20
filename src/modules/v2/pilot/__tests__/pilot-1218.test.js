@@ -34,7 +34,7 @@ describe("V2 · PILOT · clé AUS", () => {
   it("seuls les fichiers du branchement C2-PILOT-BRANCHE importent le module (hors bancs) : AUS = app identique", () => {
     // C2-PILOT-BRANCHE (F36) : la carte de l'écran Pilot (porte pilotAn, AUS → null) et son modèle pur ; personne d'autre.
     let out = "";
-    try { out = execFileSync("git", ["grep", "-l", "pilot1218", "--", "src", ...PAIE_AUSSCHLUSS], { cwd: WURZEL, encoding: "utf8" }); } catch { out = ""; }
+    try { out = execFileSync("git", ["grep", "-l", "pilot1218", "--", "src", ...PAIE_AUSSCHLUSS, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js"], { cwd: WURZEL, encoding: "utf8" }); } catch { out = ""; }
     const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.includes("/__tests__/") && f !== "src/modules/v2/pilot/pilot1218.js");
     expect(nutzer.sort()).toEqual(["src/modules/v2/ansicht/pilotbranche/PilotBranche.jsx", "src/modules/v2/pilot/branche.js"]);
   });

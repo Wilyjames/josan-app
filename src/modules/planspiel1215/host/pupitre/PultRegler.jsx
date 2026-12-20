@@ -85,7 +85,6 @@ function rueckPlanRest(letzte, zurueck) {
   const weg = new Set(zurueck.map((x) => `${x.art}:${x.art === "bereich" ? x.domaene : x.id}`));
   return letzte.gemacht.filter((x) => !weg.has(`${x.art}:${x.art === "bereich" ? x.domaene : x.id}`));
 }
-
 /** La barre « Einstellen » au-dessus de la liste. `gruppe` : le Bereich ouvert (null pour Lohn). */
 export function ReglerLeiste({ r, gruppe }) {
   if (!r.darf) return <p className="pp-hinweis">{tt(r.chefin ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p>;
@@ -132,7 +131,6 @@ export function ReglerLeiste({ r, gruppe }) {
     </div>
   );
 }
-
 /** Les boutons de Stufe d'un Ablauf (0 … plafond). Rien pour la paie ni sans droit. */
 export function StufenKnoepfe({ r, a }) {
   const wahl = stufenWahl(a);

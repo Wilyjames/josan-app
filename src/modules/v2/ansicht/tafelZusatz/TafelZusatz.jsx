@@ -8,6 +8,8 @@
 //     réel (rahmenTafel.js) ; seulement avec le droit « plan » (sicht.js) ;
 //   · T5 concept:v2_gewinn_marginal_1220 (concept 6.3, l.212, l.402, l.404-413) : gain marginal avec et sans chaque mesure,
 //     pertes déplacées, lendemain, et gain combiné avec la dernière condition (gewinnTafel.js) ; droit « plan ».
+//   · lot messwert-art concept:v2_messwert_art_1220 (concept 6.2, l.388-394) : la nature de chaque valeur — gemessen, geschätzt (≈,
+//     Methode, Intervall), Prognose, simuliert, unbekannt (artTafel.js, messwertVoll62) ; données réelles seulement.
 //  Données réelles seulement : sur la copie 17.2 (echte_daten AUS), rien n'est calculé ni rendu.
 //  Toutes les clés AUS : `useTafelZusatz` rend null (bild inchangé) et `ZusatzTeile` rend null → écran identique à l'octet.
 // ============================================================
@@ -17,6 +19,7 @@ import { distinktKlickAn, distinktKlick } from "./distinktKlick.js";
 import { reserveSollAn, rahmenTafel } from "./rahmenTafel.js";
 import { gewinnMarginalAn, gewinnTafel } from "./gewinnTafel.js";
 import { heuteIso } from "../../anschluss/QuellenBand.jsx";
+import { messwertArtAn, artTafel } from "./artTafel.js";
 
 /** Le hook de l'hôte : les champs ajoutés à `bild`, ou null si aucune clé n'est AN. */
 export function useTafelZusatz({ quelle, stand, an, leser }) {
@@ -27,7 +30,8 @@ export function useTafelZusatz({ quelle, stand, an, leser }) {
   const rahmen = useMemo(() => (rahmenAn && darfPlan && an ? rahmenTafel(stand, { heute: heuteIso() }) : null), [rahmenAn, darfPlan, an, stand]);
   const gewinnAn = gewinnMarginalAn();
   const gewinn = useMemo(() => (gewinnAn && darfPlan && an ? gewinnTafel(stand, { heute: heuteIso() }) : null), [gewinnAn, darfPlan, an, stand]);
-  return distinkt || rahmen || gewinn ? { ...(distinkt ? { distinkt } : {}), ...(rahmen ? { rahmen } : {}), ...(gewinn ? { gewinn } : {}) } : null;
+  const art = messwertArtAn() && !!quelle && !quelle.kopie;
+  return distinkt || rahmen || gewinn || art ? { ...(distinkt ? { distinkt } : {}), ...(rahmen ? { rahmen } : {}), ...(gewinn ? { gewinn } : {}), ...(art ? { artAn: true } : {}) } : null;
 }
 
 /** T2 (concept 6.7 l.460) : au clic, chaque service voit SES Einsätze, avec les MÊMES libellés que l'autre service. */
@@ -82,8 +86,21 @@ export function GewinnTeil({ g }) {
   );
 }
 
+/** Lot messwert-art (concept 6.2) : la nature de chaque valeur — Gemessen / Geschätzt ≈ / Prognose / Simuliert / Unbekannt — avec ce
+ *  que la nature exige ; ce qui manque est dit (« nicht gelesen »), jamais 0. */
+export function ArtTeil({ b }) {
+  const a = artTafel(b);
+  return (
+    <div data-v2t-art="">
+      <h3>{tt("Art jedes Werts")}</h3>
+      {a.zeilen.length ? <ul className="v2t-liste" data-v2t-arten="">{a.zeilen.map((z) => (
+        <li key={z.key} className="v2t-zeile" data-v2t-art-zeile={z.key} data-art={z.art}><span className="v2e-leise">{tt(z.name)}</span><b>{tt(z.wort)}</b><small>{tt(z.text)}</small></li>))}</ul> : <p className="v2e-leise">{tt("nicht gelesen")}</p>}
+    </div>
+  );
+}
+
 /** Rendu dans TafelAnsicht : rien si `bild` ne porte aucun champ ajouté (clés AUS). */
 export function ZusatzTeile({ b }) {
-  if (!b || (!b.distinkt && !b.rahmen && !b.gewinn)) return null;
-  return <>{b.distinkt ? <DistinktTeil d={b.distinkt} /> : null}{b.rahmen ? <RahmenTeil r={b.rahmen} /> : null}{b.gewinn ? <GewinnTeil g={b.gewinn} /> : null}</>;
+  if (!b || (!b.distinkt && !b.rahmen && !b.gewinn && !b.artAn)) return null;
+  return <>{b.distinkt ? <DistinktTeil d={b.distinkt} /> : null}{b.rahmen ? <RahmenTeil r={b.rahmen} /> : null}{b.gewinn ? <GewinnTeil g={b.gewinn} /> : null}{b.artAn ? <ArtTeil b={b} /> : null}</>;
 }
