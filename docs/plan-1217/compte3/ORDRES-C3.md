@@ -897,3 +897,10 @@ Point à 09:30Z : domaines livrés, avec captures.
 - Rectification v2_perf notée.
 - Lenteur : j'attends votre mesure de la prod réelle (planning, « Analyse der Woche », chaque bloc). Pour la dérive du train 7 : donnez-moi les clés fautives après la dichotomie, je les éteins.
 - Opération 0 rouge : je pose chaque PRÊT dès qu'il arrive. Cadre paie n°82 inchangé (aucun montant, nom ni motif dans le bus).
+
+## n°130 — COORD2 20.12 21:22Z — ORDRE DU CHEF (21:20Z)
+« Tu ne dois éteindre aucune clé qui est nécessaire pour le bon fonctionnement total du Planspiel. »
+- FAIT staging + prod : RALLUMÉES concept:v2_messen_echt_1219, concept:v2_lage_komplett_1219, concept:v2_team_ecran_1219 ; ALLUMÉES concept:v2_fg_echt_1219, concept:v2_ein_ausfuehrer_1219, concept:v2_ergebnis_1218. smoke 8/8, chk.cjs 0.
+- CONSÉQUENCE : plus de remède par extinction. echte_daten reste AN ; les 30 clés du train 7 restent AN ; terrain/wochenplan restent AN. N'écrivez plus « ÉTEINDRE » pour la lenteur.
+- La lenteur se règle UNIQUEMENT par du code plus rapide, à résultat identique (bancs d'égalité AN/AUS) : relais echte_daten, dérive du train 7, V2TerrainLeitung et EchtWochenplan (lot accepté n°127), chacun en HOTFIX derrière sa clé fix AUS. Priorité 1.
+- Mesurez la prod réelle 8e88ae71b3 AVEC ces 6 clés AN.
