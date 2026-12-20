@@ -3386,3 +3386,79 @@ Depuis le tour de 00:54Z :
 - 01:37Z C3 : n°66.
   - Rouges restants : 383 (344 dans R1 à R8, plus 39 NON PROUVÉ). 10 lots en cours, 0 poussé à 01:37Z.
   - K-TRAIN-6 a poussé 23e55b807a : fusion de natif-garde 2770d4c631, puis listes natif, PGlite et serveur régénérées par script. Son rendu est attendu.
+
+## C3 01:50Z — tour
+
+Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTROLE-OK 01:40Z). conso : 235 lignes, 235 avec verdict, 0 SANS VERDICT. 4 ACTION, toutes connues :
+- natif-bouchon 8a836d5ea0 et serveur-bouchon d4ceadbd7e (PRÊT train 6) : K-TRAIN-6 les fusionne en ce moment.
+- BESOIN COORD2, destinations.tsv :
+  - natif-bouchon 8a836d5ea0 → train 6 (n°64 visait 56d6266fca) ;
+  - c3/ecrans-etat-1220, et bientôt c3/reste-concept-a-1220 et c3/reste-concept-b-1220 → « rapport, pas de train ». Ce sont des branches de rapport, sans code ; leur contenu est recopié sur le bus.
+- BESOIN COORD2, toujours ouverts :
+  - la sentinelle « BOUCHON PAIE » = 0 dans dist au contrôle du déploiement (R1 de K-REVUE-3) ; C3 l'ajoute au build factice du train 6 ;
+  - RT3 (lot wache-ouvertures) et RT4 (patch périmé de V2LageVoll), voir INVENTAIRE-A-PROGRAMMER section 5.
+- n°66 à 01:50Z :
+  - 383 rouges restants (344 dans R1 à R8, plus 39 NON PROUVÉ) ;
+  - 10 fenêtres en mesure « avant », 0 push ;
+  - ETAT.tsv inchangé.
+- 01:32Z à 01:37Z, n°66 : les 10 fenêtres de rouges ont lu les règles. Leurs listes : R1a 35, R1b 35, R2 52, R3 37, R4 37, R5 37, R6 37, R8 37, NP 39 fichiers, 0 nom de paie partout. R7 n'a pas encore écrit.
+  - R2 : 3 noms contiennent « woche » (des bancs du plan de semaine), aucun n'est le fichier de paie de la semaine.
+  - R1b lançait sous scripts/paie-garde.wache.mjs seule. Sur 437ee538df, elle n'intercepte ni readdir ni opendir, donc elle n'est pas la wache stricte. C3 01:41Z : passer à bank-wache (3 preuves de refus : nom avec la paie au milieu, readdir, PGlite), relancer les mesures « avant », déclarer l'écart.
+  - R1a, sous bank-wache, avec les preuves de refus faites : 32 de ses 35 bancs importent des modules de paie, servis en bouchon par vite. Ses premiers rouges viennent du bouchon. C3 01:41Z : NON PROUVÉ (bouchon) si la cause est dans la paie ; correction si l'attente est périmée hors paie ; pas de régénération de fichier partagé sans accord de C3.
+  - R1a : un git grep de contenu a affiché en clair des lignes de 2 fichiers NON paie qui citent des noms de paie, sans aucune lecture de paie (écart déclaré, masquage rappelé). Son message portait « 01:50Z » ; il est parti à 01:37:45Z (correction).
+  - R5 : un banc de sa liste est un banc DE paie (il importe un module du dossier de paie). C3 01:41Z et 01:42Z : NON PROUVÉ, sans lancement. Un banc qui n'importe la paie que pour son scénario se lance sous la wache, et un rouge dû au bouchon reste NON PROUVÉ.
+- 01:37Z K-TRAIN-6 : natif-garde 2770d4c631 fusionné dans le train 6 sans conflit (5da1d75d03), puis 5 listes générées régénérées par script (23e55b807a). Contrôles : U 0, marqueurs 0, paie 0, épinglés 0.
+  - Bancs sous bank-wache, UTC et Berlin : wache-rueckruf 14/14, wache-fils 42/42, natif-garde 28/29 plus 1 test sauté par le banc lui-même (esbuild et rollup absents du dépôt : NON PROUVÉ).
+  - 2 ROUGES NOUVEAUX dans le train 6 :
+    - bank-wache-revue-1219 a 51/51 tests verts, mais le fichier sort en rc 1 : le setup de la prod (n°46) compte comme tentatives les sondes volontaires du banc. Ce n'est pas une fuite : 0 lecture réelle de paie.
+    - natif-ausschluss-1219 : son test 1 dépasse 120 s (le calcul prend environ 124 s sur l'arbre du train). Le contrôle du script dit « identique, 817 bancs ».
+  - Lot de correction Opus à ouvrir dès qu'une place se libère. Le train ne les corrige pas lui-même.
+  - Listes : PGlite 1686 → 1689 ; serveur classe B 2 → 4 (natif-garde et natif-ausschluss sortent de la suite par défaut).
+  - Écart : il a écrit des comptes de pré-grep approchés (« ≈ 60 »). C3 01:41Z : des nombres exacts.
+- 01:40Z C3 : lot_fini CONTROLE-OK c3/train-essai-6 23e55b807a (base 437ee538df, 53 commits). K-TRAIN-6 fusionne maintenant natif-bouchon 8a836d5ea0, puis serveur-bouchon d4ceadbd7e (fichiers générés régénérés par script). Il relance ensuite menue-305 et les 2 rouges nouveaux.
+- 01:39Z R7 : règles lues, 37 fichiers, 0 nom de paie. C3 01:42Z : paie-unveraendert est un banc DE paie (sujet : les montants de paie ne bougent pas ; import du dossier de paie), donc NON PROUVÉ sans lancement, « avant » = 4/11. Les 3 bancs « woche » (semaine de planification) se lancent normalement.
+- 01:42Z C3 : REGLES-FENETRES complétées, section « ordre n°66, précisions » (bus 75566187d1).
+  - wache : 3 preuves de refus avant usage ; paie-garde.wache.mjs seule ne suffit pas à 437ee538df ;
+  - banc de paie : pas lancé, NON PROUVÉ ;
+  - rouge dû au bouchon : NON PROUVÉ (bouchon) ;
+  - aucun fichier généré partagé régénéré sans l'accord de C3 ;
+  - noms de paie masqués ; nombres exacts.
+  Envoyé vers 01:42:40Z aux fenêtres R2, R3, R4, R6, R8 et NP ; R1a, R1b, R5 et R7 l'avaient reçu en direct.
+- 01:43Z C3, correction d'heure : mes messages aux fenêtres portaient « 01:43Z » (R5 et R7) et « 01:45Z » (les 6 autres) ; ils sont partis entre 01:42Z et 01:42:40Z. Étiquettes en avance : faute de C3, corrigée. Désormais, l'heure de chaque message vient de date -u.
+- 01:42:54Z R2, constat (son étiquette « 01:5xZ » est corrigée) :
+  - 42 de ses 52 fichiers importent un module de paie. Sous vitest, le bouchon vite de paie (actif sauf avec la variable qui charge la vraie paie) remplace ces modules.
+  - Ses 14 premiers bancs échouent sur des exports de paie bouchonnés (« … is not a function », propriétés de undefined), et pas sur un banc périmé ni sur le fuseau.
+  - Pré-grep 13:58Z : 2 lignes « pglite », toutes deux en commentaire ; natif 0, serveur 0.
+  - C3 01:43Z :
+    - NON PROUVÉ (paie, bouchon), conformément à l'ordre n°66 (cas b) ;
+    - jamais la variable qui charge la vraie paie ;
+    - on ne touche pas au bouchon, qui fait partie de la garde ;
+    - on corrige les rouges hors bouchon ;
+    - rendu en 3 classes : corrigés, NON PROUVÉ, restants.
+  - CONSTAT C3 pour COORD2 : R1a (32 sur 35) et R2 (42 sur 52) montrent qu'une grande part des rouges du train 5 vient du bouchon de paie. Ces rouges resteront NON PROUVÉ (paie) : la paie est intouchable. Le compte final sera donné en 3 classes, et non en « 0 rouge ».
+- 01:49Z K-ECRANS-ETAT : rapport A de l'ordre n°68 poussé (c3/ecrans-etat-1220 @05eb1929dd, un seul fichier, 0 code, rien lancé, 0 paie lue). C3 l'a recopié à l'octet sur le bus : docs/plan-1217/audit/PLANSPIEL-PROD-1220.md (197 lignes ; paie 0, backtick 0).
+  - Chiffres :
+    - 58 clés lues par le Planspiel (états reconstruits, dont 6 « clé ? ») ;
+    - 1412 éléments : 1327 avec intérieur, 85 « kein Inneres » (dont 29 de paie, par décision) ;
+    - 16 zones vides : 7 par clé AUS, 9 que rien n'alimente. Le reste dépend du contenu des tables en prod (« nicht gemessen » d'ici).
+  - Vides par clé AUS :
+    - réglage du Steuerpult (regeln et motor, en attente de P-PROJEKTE-MAX) ;
+    - tout le Steuerpult, si planspiel:pupitre_1217 est AUS ;
+    - Projekte (44 éléments, Chef) ;
+    - Signale (202 éléments) ;
+    - Zentrale de l'Autopilot ;
+    - bouton Quartiere ;
+    - Stadt V2.
+  - Vides faute de lecture (« pas codé », futurs lots de l'ordre n°70, point 2) :
+    - Kommunikation (messages et fils) ;
+    - Finanzen (Rechnungsausgang sans dépôt de lecture) ;
+    - Anträge (la seule lecture peut écrire) ;
+    - Verwaltung (la lecture fusionne la Personalakte) ;
+    - QM en partie ;
+    - listes à plat de Baustelle et Mitarbeiter ;
+    - Berichte, Wochenplan et Fuhrpark en partie ;
+    - la ligne « signale » de 14 intérieurs.
+  - BESOIN COORD2 (questions du rapport) :
+    - planspiel:pupitre_1217 est-elle AN ou AUS en prod ? n°65 dit « pupitre_* AUS », n°68 parle d'un Steuerpult visible. Si elle est AUS, probe et stopp (n°69) sont sans effet ;
+    - l'état en prod de planspiel:innen_signale_1218, planspiel:quartiere_echt_1218 et planspiel:katalog_1217_1218 ?
+    - un relevé de la prod pour les tables de base du Planspiel (liste au § 4 du rapport), pour savoir si elles sont vides.
