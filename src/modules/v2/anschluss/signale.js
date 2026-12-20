@@ -17,7 +17,7 @@ import { dossiersBilden } from "../propagation/dossier.js";
 import { signaleBilden } from "../propagation/benachrichtigung.js";
 import { ZUSTAND_WORT } from "./marken.js";   // R4
 import { auditTerrainAn, ereignisseAusFakten } from "../propagation/audit1218.js"; import { andereVerdikte } from "../propagation/audit1219.js";   // AUDIT 18.12 (A3) : clé AUS = rien ajouté
-import { berlinMinuten } from "../kern/zeit.js"; import { audit12An, ereignisseRejeu, signaleNachAudit12, abschlussStand, abschlussLnAn, lnDossier, lnAbschluss, dossierAkteAn, akteZeilen, abschlussNachweisAn, nachweisDossier, nachweisAbschluss } from "../propagation/audit12.js"; import { zyklusAn, markenAusSpuren } from "../propagation/zyklus.js"; import { readFromKarte } from "../../../lib/schalterKarte.js"; const karteLesen = () => { try { return readFromKarte(); } catch { return {}; } };   // BESOIN I120 (01) : clés concept:v2_audit_12_1219, concept:v2_signal_zyklus_1219 AUS = rien ne change
+import { berlinMinuten } from "../kern/zeit.js"; import { audit12An, ereignisseRejeu, signaleNachAudit12, abschlussStand, abschlussLnAn, lnDossier, lnAbschluss, dossierAkteAn, akteZeilen, abschlussNachweisAn, nachweisDossier, nachweisAbschluss } from "../propagation/audit12.js"; import { zyklusAn, markenAusSpuren } from "../propagation/zyklus.js"; import { readFromKarte } from "../../../lib/schalterKarte.js"; import { ersteSchichtAn, aufnahmeDossier, ersteSchichtBedingungen } from "../personal/ersteSchicht.js"; const karteLesen = () => { try { return readFromKarte(); } catch { return {}; } };   // BESOIN I120 (01) : clés concept:v2_audit_12_1219, concept:v2_signal_zyklus_1219 AUS = rien ne change
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 export { dossierAkteAn, akteZeilen };   // 12.2 l. 908 (concept:v2_dossier_akte_1220) : pour le dossier (SignalMarken.jsx) ; seul ce fichier importe audit12.js
@@ -49,8 +49,8 @@ export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {
   const k = karte === undefined ? karteLesen() : karte; const a12 = audit12An(k); const { dossiers } = dossiersBilden({ ereignisse: a12 ? ereignisseRejeu(ereignisse) : ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement, ...(getan ? { getan } : {}) });   // L1 : getan (moteur A2 : clé audit AUS → ignoré) ; BESOIN I120 (01) : la carte déjà lue (aucune lecture serveur de plus)
   const bilden = (m) => (a12 ? signaleNachAudit12(dossiers, { jetzt, marken: m, antworten, erinnerungen }, k) : signaleBilden(dossiers, { jetzt, marken: m, antworten, erinnerungen })); let signale = bilden(marken); let abgeleitet = null; if (Array.isArray(spuren) && zyklusAn(k)) { const z = markenAusSpuren(marken, dossiers, spuren, { karte: k, signale }); abgeleitet = z.abgeleitet; if (abgeleitet.length) signale = bilden(z.marken); }   // 12.3 r. 3 : la trace d'exécution complète le cycle (porteur = signal, Projekte sans marque déduite si fix:v2_zyklus_traeger_1219)
   const baustelle = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, { baustelle: txt(b.baustelle) || "—", zeit: segmentText(b.segment) }]));
-  const res = !a12 && abgeleitet === null ? { signale, dossiers, baustelle } : { signale, dossiers, baustelle, ...(a12 ? { abschluss: dossiers.map((d) => abschlussStand(d, marken, { karte: k, lnAnnahmen, nachweisStaende })) } : {}), ...(abgeleitet ? { abgeleitet } : {}) };   // clés AUS : l'objet d'hier, à l'identique
-  if (abschlussLnAn(k)) res.lnAbschluss = Object.fromEntries(dossiers.filter(lnDossier).map((d) => [d.id, lnAbschluss(d, { lnAnnahmen })])); if (abschlussNachweisAn(k)) res.nachweisAbschluss = Object.fromEntries(dossiers.filter(nachweisDossier).map((d) => [d.id, nachweisAbschluss(d, { nachweisStaende })]));   // 12.1 l. 897 (concept:v2_abschluss_ln_1220) : AUS = aucun champ   // 12.1 l. 894 (concept:v2_abschluss_nachweis_1220) : AUS = aucun champ ; aucun appelant ne lit la Vorschau aujourd'hui → « nicht gelesen »
+  const es = ersteSchichtAn(k) ? Object.fromEntries(dossiers.filter(aufnahmeDossier).map((d) => [d.id, ersteSchichtBedingungen(d, { lauf: { a, r } })])) : null; const res = !a12 && abgeleitet === null ? { signale, dossiers, baustelle } : { signale, dossiers, baustelle, ...(a12 ? { abschluss: dossiers.map((d) => abschlussStand(d, marken, { karte: k, lnAnnahmen, nachweisStaende, ersteSchicht: es })) } : {}), ...(abgeleitet ? { abgeleitet } : {}) };   // clés AUS : l'objet d'hier, à l'identique
+  if (abschlussLnAn(k)) res.lnAbschluss = Object.fromEntries(dossiers.filter(lnDossier).map((d) => [d.id, lnAbschluss(d, { lnAnnahmen })])); if (abschlussNachweisAn(k)) res.nachweisAbschluss = Object.fromEntries(dossiers.filter(nachweisDossier).map((d) => [d.id, nachweisAbschluss(d, { nachweisStaende })])); if (es) res.ersteSchicht = es;   // 12.1 l. 895 (concept:v2_erste_schicht_bedingungen_1220) : AUS = aucun champ   // 12.1 l. 897 (concept:v2_abschluss_ln_1220) : AUS = aucun champ   // 12.1 l. 894 (concept:v2_abschluss_nachweis_1220) : AUS = aucun champ ; aucun appelant ne lit la Vorschau aujourd'hui → « nicht gelesen »
   return res;
 }
 
@@ -60,7 +60,7 @@ const fristText = (min) => (Number.isInteger(min) ? segmentText({ von: min, bis:
  * Les lignes de « Meine Signale » d'UN profil (forme de signale1216 : { typ, signalName, funktion, kanal, ablauf }).
  * Un profil ne voit que les signaux qui lui sont adressés ; l'escalade n'apparaît qu'au profil d'escalade, à l'échéance.
  */
-export function meineV2Signale({ signale = [], dossiers = [], baustelle = {}, lnAbschluss: lnZu = null, nachweisAbschluss: nwZu = null } = {}, profil, { zustaende = false, glocke = null, l1 = false, buendeln = false } = {}) {   // buendeln (clé concept:v2_signale_buendeln_1220, 12.3 r. 2) : AUS = les lignes d'hier, à l'octet
+export function meineV2Signale({ signale = [], dossiers = [], baustelle = {}, lnAbschluss: lnZu = null, nachweisAbschluss: nwZu = null, ersteSchicht: esZu = null } = {}, profil, { zustaende = false, glocke = null, l1 = false, buendeln = false } = {}) {   // buendeln (clé concept:v2_signale_buendeln_1220, 12.3 r. 2) : AUS = les lignes d'hier, à l'octet
   const zuordnung = glockeZuordnen(glocke);   // R4 : null (Glocke non lue) → aucun rattachement affirmé
   const p = txt(profil);
   if (!p) return [];
@@ -71,8 +71,8 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {}, ln
     const d = dJe.get(s.dossierId);
     const wo = d ? d.engagements.map((id) => baustelle[id]).filter(Boolean) : [];
     const ort = wo.length ? ` · ${wo.map((x) => `${x.baustelle} · ${x.zeit}`).join("; ")}` : "";
-    const ln = lnZu ? lnZu[s.dossierId] || null : null; const nw = nwZu ? nwZu[s.dossierId] || null : null;   // 12.1 l. 897 : présent seulement clé concept:v2_abschluss_ln_1220 AN (v2Signale)   // 12.1 l. 894 : présent seulement clé concept:v2_abschluss_nachweis_1220 AN (v2Signale)
-    if (s.an.profil === p && (s.zustand !== "ergebnis_geprueft" || (ln && !ln.zu) || (nw && !nw.zu))) {   // titre échu : « Ergebnis geprüft » ne clôt pas sans preuve lue   // LN refusé : « Ergebnis geprüft » ne clôt pas sans pièce acceptée lue
+    const ln = lnZu ? lnZu[s.dossierId] || null : null; const nw = nwZu ? nwZu[s.dossierId] || null : null; const es = esZu ? esZu[s.dossierId] || null : null;   // 12.1 l. 897 : présent seulement clé concept:v2_abschluss_ln_1220 AN (v2Signale)   // 12.1 l. 894 : présent seulement clé concept:v2_abschluss_nachweis_1220 AN (v2Signale)
+    if (s.an.profil === p && (s.zustand !== "ergebnis_geprueft" || (ln && !ln.zu) || (nw && !nw.zu) || (es && !es.zu))) {   // titre échu : « Ergebnis geprüft » ne clôt pas sans preuve lue   // LN refusé : « Ergebnis geprüft » ne clôt pas sans pièce acceptée lue
       const z = { typ: `v2:${s.id}`, signalName: `${l1 ? l1Titel(d) : "Schicht ohne Besetzung"}${ort}`, kanal: "still", ablauf: null, v2: true,
         funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}${l1 ? l1Zusatz(d) : ""}` };   // L1 (clé concept:v2_terrain_l1_1218) : titre du catalogue, critère de fin, déjà fait
       // R4 (clé concept:v2_signal_zustaende_1218) : l'état (4 marques, 12.3 r. 3), le dossier et le lien vers lui (12.3 r. 1)
@@ -84,7 +84,7 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {}, ln
         z.zustand = s.zustand;
         z.ziel = { view: "plan", anker: "v2.wochenplan.band", engagements: d ? [...d.engagements] : [] };
       }
-      if (ln) z.funktion += ` · ${ln.zu ? "" : "nicht abgeschlossen: "}${ln.text}`; if (nw) z.funktion += ` · ${nw.zu ? "" : "nicht abgeschlossen: "}${nw.text}`;
+      if (ln) z.funktion += ` · ${ln.zu ? "" : "nicht abgeschlossen: "}${ln.text}`; if (nw) z.funktion += ` · ${nw.zu ? "" : "nicht abgeschlossen: "}${nw.text}`; if (es) z.funktion += ` · ${es.zu ? "" : "nicht abgeschlossen: "}${es.text}`;
       out.push(z);
       if (buendeln && !s.wichtig && s.kanal !== "vorrang" && !s.eskalation) info.set(z, { s, d });
     }

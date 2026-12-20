@@ -145,7 +145,9 @@ export function dossierAkte(d, { objektVersionen = {}, aktionen = [] } = {}) {
  *  3e argument (lot c3/v2-abschluss-ln-1220) : { karte, lnAnnahmen }. Clé concept:v2_abschluss_ln_1220 AUS (ou carte absente) :
  *  l'objet d'hier, à l'identique. AN, dossier d'un LN refusé : fermé seulement si, EN PLUS, la pièce lue est recevable et
  *  acceptée par le destinataire habilité (`lnAbschluss`) ; non lue → « offen », avec « nicht gelesen ». */
-export function abschlussStand(d, marken = {}, { karte = null, lnAnnahmen = null, nachweisStaende = null } = {}) {   // nachweisStaende (lot c3/v2-abschluss-nachweis-1220) : clé AUS = ignoré
+/** 12.1 l. 895 (lot c3/v2-erste-schicht-bedingungen-1220) : dossier « Aufnahme » sans conditions calculées → ouvert, « nicht gelesen ». */
+const ERSTE_SCHICHT_NICHT_GELESEN = Object.freeze({ gelesen: false, zu: false, text: "Bedingungen für den ersten Einsatz: nicht gelesen" });
+export function abschlussStand(d, marken = {}, { karte = null, lnAnnahmen = null, nachweisStaende = null, ersteSchicht = null } = {}) {   // nachweisStaende (lot c3/v2-abschluss-nachweis-1220) : clé AUS = ignoré ; ersteSchicht (lot c3/v2-erste-schicht-bedingungen-1220) : conditions DÉJÀ calculées par l'appelant, clé AN seulement (absent = hier)
   if (!d) return null;
   const kriterium = [...new Set((d.ursachen || []).map((u) => (ereignisDef(u.typ) || {}).abschluss).filter(Boolean))];
   const handeln = empfaengerFuer(d)[0] || null;
@@ -153,11 +155,12 @@ export function abschlussStand(d, marken = {}, { karte = null, lnAnnahmen = null
   const zu = m.ergebnisGeprueft === true;
   const ln = abschlussLnAn(karte) ? lnAbschluss(d, { lnAnnahmen }) : null;
   const nw = abschlussNachweisAn(karte) ? nachweisAbschluss(d, { nachweisStaende }) : null;   // 12.1 l. 894 : dossier d'un titre échu, clé AN seulement
-  if (nw) {
-    const fertig = zu && nw.zu && (!ln || ln.zu);
-    const zusatz = [ln ? ln.text : null, nw.text].filter(Boolean).join(" · ");
+  const es = ersteSchicht && typeof ersteSchicht === "object" && (d.ursachen || []).some((u) => u && u.typ === "aufnahme") ? ersteSchicht[d.id] || ERSTE_SCHICHT_NICHT_GELESEN : null;   // 12.1 l. 895 : nouvelle personne
+  if (nw || es) {
+    const fertig = zu && (!nw || nw.zu) && (!ln || ln.zu) && (!es || es.zu);
+    const zusatz = [ln ? ln.text : null, nw ? nw.text : null, es ? es.text : null].filter(Boolean).join(" · ");
     return { dossierId: d.id, stand: fertig ? "abgeschlossen" : "offen", handeln, kriterium, ...(ln ? { ln: { gelesen: ln.gelesen, zu: ln.zu, text: ln.text } } : {}),
-      nachweis: { gelesen: nw.gelesen, zu: nw.zu, text: nw.text },
+      ...(nw ? { nachweis: { gelesen: nw.gelesen, zu: nw.zu, text: nw.text } } : {}), ...(es ? { ersteSchicht: { gelesen: es.gelesen, zu: es.zu, text: es.text } } : {}),
       text: fertig ? `Ergebnis geprüft · ${zusatz}` : `Offen bis: ${kriterium.join(" · ") || "Kriterium nicht gelesen"} · ${zusatz}` };
   }
   if (ln) {
