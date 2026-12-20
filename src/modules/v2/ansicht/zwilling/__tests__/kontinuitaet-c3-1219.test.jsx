@@ -69,6 +69,9 @@ const FREMD = Object.freeze({
   "V2Zwilling.jsx": [
     // 5be9eb14936 (train 6, V2-PROFILE15, concept:v2_profile15_ecran_1220 AUS) : le mode Organisation, entre « karte » et Fachleute
     ['      {modus === "organisation" && org ? <OrganisationEcht /> : null}\n', ""],
+    // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220, clé fix AUS) : l'import ajouté sur la ligne d'import de Kontinuitaet.jsx et le title du bouton de Reiter, [aujourd'hui, avant]
+    ["import { EinstellungenSuche, Fachleute, StrategieUnterschied } from \"./Kontinuitaet.jsx\";   import { knopfGrundRest } from \"../../../../lib/fixKnopfGrundRest1220.js\";   // fix:knopf_grund_rest_1220 (AUS : \u00e0 l'octet)\n", "import { EinstellungenSuche, Fachleute, StrategieUnterschied } from \"./Kontinuitaet.jsx\";\n"],
+    ["              ? <div className=\"v2e-reihe\">{w.ziele.map((x) => <button key={x.tab} type=\"button\" className=\"v2e-knopf\" data-klein=\"\" data-geste={`v2-steuerung-${x.tab}`} disabled={typeof zuTab !== \"function\"} title={knopfGrundRest(typeof zuTab !== \"function\", \"Reiter hier nicht verf\u00fcgbar\")} onClick={() => zuTab(x.tab)}>{tt(x.label)}</button>)}</div>\n", "              ? <div className=\"v2e-reihe\">{w.ziele.map((x) => <button key={x.tab} type=\"button\" className=\"v2e-knopf\" data-klein=\"\" data-geste={`v2-steuerung-${x.tab}`} disabled={typeof zuTab !== \"function\"} onClick={() => zuTab(x.tab)}>{tt(x.label)}</button>)}</div>\n"],
   ],
   "BueroEcht.jsx": [],
 });

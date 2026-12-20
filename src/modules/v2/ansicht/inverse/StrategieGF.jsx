@@ -9,7 +9,7 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { v2InverseAn, istGeschaeftsfuehrung } from "./schalter.js";
 import { strategieTafel, STANDARD_OPTIONEN, HORIZONTE, datumText } from "./strategieWelt.js";
-import { plusTage } from "../../kern/index.js"; import { mitInverseEcht } from "./InverseEcht.jsx";   /* C2-INVERSE-REEL (8.1 + 8.5 sur le plan réel, concept:v2_inverse_reel_1219) : AUS = le même rendu qu'avant */
+import { plusTage } from "../../kern/index.js"; import { mitInverseEcht } from "./InverseEcht.jsx";   /* C2-INVERSE-REEL (8.1 + 8.5 sur le plan réel, concept:v2_inverse_reel_1219) : AUS = le même rendu qu'avant */   import { knopfGrundRest } from "../../../../lib/fixKnopfGrundRest1220.js";   // fix:knopf_grund_rest_1220 (AUS : à l'octet)
 
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
@@ -43,9 +43,9 @@ export function Inhalt({ heute = heuteBerlin() }) {
             <div className="v2e-vgl-zeile"><span className="v2e-leise">{tt("Kosten")}</span><span data-kosten="">{o.kosten.betrag == null ? tt("nicht gemessen") : o.kosten.text}</span></div>
             <ul className="v2e-leise">{o.annahmen.map((a) => <li key={a}>{tt(a)}</li>)}</ul>
             <div className="v2e-wahl" role="group" aria-label={tt("Annahme ändern")}>
-              <button type="button" data-schritt="ab-" disabled={!r.ab} onClick={() => aendern(o.id, "ab", -7)}>{tt("7 Tage früher")}</button>
+              <button type="button" data-schritt="ab-" disabled={!r.ab} title={knopfGrundRest(!r.ab, "Schon der früheste Termin")} onClick={() => aendern(o.id, "ab", -7)}>{tt("7 Tage früher")}</button>
               <button type="button" data-schritt="ab+" onClick={() => aendern(o.id, "ab", 7)}>{tt("7 Tage später")}</button>
-              {r.anzahl != null ? <button type="button" data-schritt="n-" disabled={r.anzahl <= 1} onClick={() => aendern(o.id, "anzahl", -1)}>{tt("eine weniger")}</button> : null}
+              {r.anzahl != null ? <button type="button" data-schritt="n-" disabled={r.anzahl <= 1} title={knopfGrundRest(r.anzahl <= 1, "Mindestens eine")} onClick={() => aendern(o.id, "anzahl", -1)}>{tt("eine weniger")}</button> : null}
               {r.anzahl != null ? <button type="button" data-schritt="n+" onClick={() => aendern(o.id, "anzahl", 1)}>{`${tt("eine mehr")} (${r.anzahl})`}</button> : null}
             </div>
           </div>

@@ -40,7 +40,7 @@ import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
 // C2-KONTINUITAET-EXPERTE (F38, concept 10.1 · 10.3 · 10.6 · 10.7) : clé concept:v2_kontinuitaet_experte_1219, AUS = à l'octet.
 import { v2KontinuitaetAn, FRAGE_PARAM, MODUS_PARAM, startAusAdresse, adresseMerken, strategieUnterschied, strategieObjekte, zwillingSchluessel } from "./kontinuitaet.js";
-import { EinstellungenSuche, Fachleute, StrategieUnterschied } from "./Kontinuitaet.jsx";
+import { EinstellungenSuche, Fachleute, StrategieUnterschied } from "./Kontinuitaet.jsx";   import { knopfGrundRest } from "../../../../lib/fixKnopfGrundRest1220.js";   // fix:knopf_grund_rest_1220 (AUS : à l'octet)
 
 const Stil = () => <><V2Stil /><style>{V2Z_CSS}</style></>;
 const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
@@ -95,7 +95,7 @@ function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
             <h3>{tt(w.titel)}</h3>
             <p className="v2e-leise">{tt(w.frage)}</p>
             {w.ziele.length
-              ? <div className="v2e-reihe">{w.ziele.map((x) => <button key={x.tab} type="button" className="v2e-knopf" data-klein="" data-geste={`v2-steuerung-${x.tab}`} disabled={typeof zuTab !== "function"} onClick={() => zuTab(x.tab)}>{tt(x.label)}</button>)}</div>
+              ? <div className="v2e-reihe">{w.ziele.map((x) => <button key={x.tab} type="button" className="v2e-knopf" data-klein="" data-geste={`v2-steuerung-${x.tab}`} disabled={typeof zuTab !== "function"} title={knopfGrundRest(typeof zuTab !== "function", "Reiter hier nicht verfügbar")} onClick={() => zuTab(x.tab)}>{tt(x.label)}</button>)}</div>
               : <p className="v2e-leise">{tt("Kein Reiter dafür eingeschaltet.")}</p>}
             {w.link ? (() => { const l = linkVon(w); return <div className="v2e-reihe">{l.verfuegbar
               ? <button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} data-geste="v2-steuerung-ergebnis" aria-expanded={ergebnis} onClick={() => setErgebnis(!ergebnis)}>{tt(l.label)}</button>

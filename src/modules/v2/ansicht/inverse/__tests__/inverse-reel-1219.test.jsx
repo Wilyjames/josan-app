@@ -77,7 +77,7 @@ describe("concept 8.1 · ① clé AUS = même sortie qu'avant", () => {
     expect(sha(sansBericht)).toBe("3247fe62cf7cf452b3c7ac115c7ba0f322dd88267e1bae3a188d8be5c7e5e8ad");
     expect(git("log", "--first-parent", "--format=%h", "ef2a07438c..HEAD", "--", "src/modules/v2/ansicht/V2Vergleich.jsx").trim().split("\n").at(-1)).toMatch(/^9a95400c91/);
     expect(sha(lies("src/modules/v2/ansicht/V2Vergleich.jsx"))).toBe("ac705d021a975456421b0ac8a04b7d9117f853c8d234325e7af68d332550d48a");
-    const neu = lies("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n"), alt = ref("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n");
+    const neu = ["   import { knopfGrundRest } from \"../../../../lib/fixKnopfGrundRest1220.js\";   // fix:knopf_grund_rest_1220 (AUS : \u00e0 l'octet)", " title={knopfGrundRest(!r.ab, \"Schon der fr\u00fcheste Termin\")}", " title={knopfGrundRest(r.anzahl <= 1, \"Mindestens eine\")}"].reduce((t, k) => { expect(t.split(k).length - 1).toBe(1); return t.replace(k, ""); }, lies("src/modules/v2/ansicht/inverse/StrategieGF.jsx")).split("\n"),   /* fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220) : ses 3 compléments nommés, retirés (1 fois chacun) avant le compte */ alt = ref("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n");
     expect(neu.length).toBe(alt.length);
     expect(neu.filter((l, i) => l !== alt[i]).length).toBe(3);
   });
