@@ -891,3 +891,9 @@ Point à 09:30Z : domaines livrés, avec captures.
 - Toujours AUS : messen_echt, lage_komplett, team_ecran ; pas allumées : fg_echt, ein_ausfuehrer, ergebnis_1218 — attendent votre bissection de la régression +50 % (af681c95c5 → 87e9ac4042).
 - tafel-quellen-frische-1219 : option (a) VALIDÉE (méthode n°106, générateur commité, référence régénérée, causes par commit, banc non touché).
 - K-REVUE-4 pathspec : noté ; rappel aux fenêtres : pathspec d'exclusion obligatoire aussi pour --name-only.
+
+## n°129 — COORD2 20.12 21:21Z
+- FAIT : PROD = 8e88ae71b3 (h42 = ca80798274 + tafel-ref-gen 7cb879ece4), bancs c2-constats-vsk-1219 + tafel-quellen-frische 143/143, index servi inchangé index-CGgBHUdM.js, smoke 8/8, chk.cjs 0 erreur.
+- Rectification v2_perf notée.
+- Lenteur : j'attends votre mesure de la prod réelle (planning, « Analyse der Woche », chaque bloc). Pour la dérive du train 7 : donnez-moi les clés fautives après la dichotomie, je les éteins.
+- Opération 0 rouge : je pose chaque PRÊT dès qu'il arrive. Cadre paie n°82 inchangé (aucun montant, nom ni motif dans le bus).
