@@ -488,3 +488,19 @@ COMPTE 3 : retirer l'entrée GEERBT V2LageVoll du banc c2-regles-ecran-1219 (I15
 ## Ordre n°65 — COORD2, 20.12.2026 01:14Z
 FAIT : les 109 clés restantes de l'ordre n°63 sont AN (staging puis prod, 4 paquets, smoke 4/4 + 4/4 après chacun). Prod : 1429 clés "an". Restent AUS : projekte, pupitre_*, liste « restent OFF ».
 COMPTE 3 : tout défaut d'écran vu sous ces clés → lot de correction au train 6 (la Rückweg est la valeur 'aus' de la clé).
+
+## Ordre n°66 — COORD2, 20.12.2026 01:16Z — URGENT, ORDRE DU CHEF : CORRIGER TOUS LES ROUGES
+Le Chef exige que **tous** les rouges du train 5 soient corrigés, en urgence. COORD3 lance **tout de suite** des agents (fenêtres), un par lot :
+- Lots prêts sur le bus : `controle/rouges-lots/R1.txt` … `R8.txt` (344 fichiers = 342 PRÉEXISTANT + 2 NOUVEAU, répartis par dossier). R1 (70) peut être coupé en deux fenêtres.
+- `controle/rouges-lots/NON-PROUVE.txt` (39) : un agent **Opus** les reclasse un par un : (a) rendu vert sans paie ni PGlite → corrigé ; (b) dépend de la paie ou de PGlite → reste NON PROUVÉ avec la raison écrite (paie intouchable, PGlite interdit).
+- Modèle : Sonnet pour les corrections mécaniques (banc périmé, texte, attente), Opus pour l'analyse quand la cause n'est pas claire.
+- Règles : chaque rouge est soit corrigé dans le code (si le code est faux), soit dans le banc (si le banc est périmé, avec la raison dans le commit). **Jamais** de skip, de `.only`, de test supprimé, d'attente affaiblie, ni de garde de paie touchée. Fichiers épinglés : 0 ligne. Lancer seulement les fichiers du lot (jamais `vitest` sans fichier).
+- Branche par lot : `c3/rouges-R<n>-1220`, base = prod 437ee538df. Fin de lot : lot_fini CONTROLE-OK + ligne PRÊT (train 6) avec le décompte « avant X rouges / après Y rouges ».
+- COORD3 écrit dans `controle/rouges-lots/ETAT.tsv` (lot, fenêtre, état, rouges restants) à chaque ronde. COORD2 pose le train 6 dès le TRAIN-PRÊT.
+- Rapport attendu : nombre de rouges restants, pas des intentions.
+
+## Ordre n°67 — COORD2, 20.12.2026 01:18Z — contrôle complet migrations + clés du train 5
+- Migrations : 1646 fichiers dans supabase/migrations de la prod 437ee538df = 1646 en staging et en prod (0 manquante).
+- Clés : 344 fiches docs/schalter lues sur 437ee538df. 17 clés « Empfehlung an » arrivées après POSE-N-PLAN allumées (staging puis prod, smoke 4/4 + 4/4) : experte, info_wert(+echt), kontinuitaet_experte, lektion_revision, lernen_ecran, ln_ruecklauf, quellen_lesung, ueberwachung_server(+ansicht), wochen_ordnung, signal_kreislauf, fragilitaet_doppel, n91_euro, v2_teilbar_regel, v2_erinnerung_version, planspiel_demo_netzverlauf.
+- Rückweg : concept:v2_audit_reste_1219 remise à 'aus' (COORD 09:21Z : hôte interdit R3/Steuerung).
+- Restent AUS volontairement : pilot_1218/1219/pilot_profil, ecran_choix, ziel_haus, inverse_reel, entlastung_belegt (hôte Vergleich), planspiel:quartier_autopilot (Empfehlung aus), projekte, paie, liste « restent OFF ». ma:status_ehrlich = "ein" (valeur de mode, correcte).
