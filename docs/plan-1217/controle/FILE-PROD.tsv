@@ -580,3 +580,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T15:27Z	c3/d1-releve-1220	43560237f8	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base cce401ff34 (1 commits)
 2026-12-20T15:37Z	c3/rouges-tout4a-1220	841c434880	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base cce401ff34 (1 commits)
 2026-12-20T15:45Z	c3/rouges-tout4b-1220	03884bc853	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base ef68217194 (1 commits)
+2026-12-20T15:50Z	c3/p-innen-organisation-1220	44f36aa97a	P-INNEN-RELEVE	C3	CONTROLE-OK	-	fix:planspiel_innen_organisation_1220	base d427e8be69 (4 commits)
