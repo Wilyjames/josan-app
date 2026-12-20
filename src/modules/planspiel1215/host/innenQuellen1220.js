@@ -38,6 +38,27 @@ async function ohneLeseFehler(key, wert) {
   try { const m = await import("../../../lib/leseFehler.js"); return m.leseFehlerFuer(key) ? null : wert; } catch { return null; }
 }
 
+
+/** QM (P-INNEN-QUELLEN-B) : les fiches de nichtkonformitaetenRepository.liste() sous la forme que lit lesen/innen/qm.js — LISTE BLANCHE :
+ *  { id, herkunft (l'art, un mot), ziel: { art, id (seulement pour une Baustelle) }, erfasstAm, status: nkStatus(n), bewertung: { schwere }, massnahmen: [{ frist }] }.
+ *  JAMAIS repris : titel, text, beschreibung, verantwortlich, erklaerungen, ergaenzungen, ursache, sofortmassnahme, la personne visée.
+ *  `statusVon` = nkStatus (lib/audit/nichtkonformitaeten.js). null si ce n'est pas une liste. */
+export function nkAuszug(liste, statusVon) {
+  if (!Array.isArray(liste) || typeof statusVon !== "function") return null;
+  const t = (v) => (v == null ? "" : String(v).trim());
+  return liste.filter((n) => istObj(n) && t(n.id)).map((n) => {
+    const z = istObj(n.ziel) ? n.ziel : {};
+    const art = t(z.art);
+    return {
+      id: t(n.id), herkunft: istObj(n.herkunft) ? t(n.herkunft.art) : t(n.herkunft),
+      ziel: { art, id: art === "baustelle" ? t(z.id) : "" },
+      erfasstAm: t(n.erfasstAm) || null, status: statusVon(n),
+      bewertung: istObj(n.bewertung) ? { schwere: t(n.bewertung.schwere) } : null,
+      massnahmen: (Array.isArray(n.massnahmen) ? n.massnahmen : []).filter((m) => istObj(m) && !m.zurueckgezogenAm).map((m) => ({ frist: t(m.frist).slice(0, 10) || null })),
+    };
+  });
+}
+
 /** LE POINT D'ACCROCHE. Clé AUS : jamais consulté. */
 export const JE_QUELLEN_1220 = Object.freeze({
   kraftstoff: Object.freeze({
@@ -52,6 +73,14 @@ export const JE_QUELLEN_1220 = Object.freeze({
       const m = await import("../../kraftstoff/repository.js");
       const f = await m.kraftstoffRepository.fahrzeuge();
       return Array.isArray(f) ? f : null;
+    },
+  }),
+  qm: Object.freeze({
+    // = nichtkonformitaetenRepository.liste() (l'écran QM), état calculé par nkStatus ; remplace l'entrée brute de JE_DOMAENE.qm. Lecture tombée de state:nichtkonformitaeten → null
+    nichtkonformitaeten: async () => {
+      const m = await import("../../../lib/audit/nichtkonformitaeten.js");
+      const l = await m.nichtkonformitaetenRepository.liste();
+      return ohneLeseFehler(m.NK_KEY, nkAuszug(l, m.nkStatus));
     },
   }),
 });

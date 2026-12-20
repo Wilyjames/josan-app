@@ -27,3 +27,15 @@ Lecture refusée, tombée ou illisible → source non posée → « <source>: ni
 **À allumer avec** : `planspiel:innen_quellen_1218` (à MESURER en prod : son état n'est connu que par les ordres, PLANSPIEL-PROD-1220 § 0 ; sans elle, AUCUNE source d'écran n'arrive dans aucun intérieur) et les clés des intérieurs.
 **Rückweg** : `update public.app_config set value = value - 'fix:planspiel_innen_quellen_1220' where key = 'read_from';`
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ne lit aucun montant de paie ; ni projet.
+
+## Sources ajoutées
+
+| domaine | source | lecture de l'écran (droit) | ce qui change |
+|---|---|---|---|
+| qm | nichtkonformitaeten | `nichtkonformitaetenRepository.liste()` (nurLesen, écran QM ; vue `qmcockpit`/`auditmappe`/`schulungen`) | forme du lecteur : `status = nkStatus(n)`, `bewertung.schwere`, `massnahmen[].frist` (retirées exclues), `herkunft` = l'art ; liste blanche (jamais titel, text, verantwortlich, ni l'id d'une personne visée) ; remplace la liste brute de JE_DOMAENE.qm ; `state:nichtkonformitaeten` tombée → « nicht gelesen » |
+
+**BESOIN (sans lecture d'écran existante, restent « nicht gelesen », rien d'inventé)** :
+- qm.einweisungen : aucune lecture d'écran ; ne se dérive que d'un fichier de la paie → BESOIN.
+- wochenplan.sperren : aucune lecture pure rend la liste complète (ArbZG, Pflicht…) ; `schulungsSperren` n'en est qu'une part dérivée (un « 0 gesperrt » faux pour le reste), son grund n'est jamais lu → BESOIN (si voulu : « gesperrt » seulement, une lecture dédiée à créer).
+- signale.meldungen : `notificationsRepository.list(who)` exige l'identité de l'appareil → BESOIN.
+**Bancs** : `host/__tests__/innen-quellen-b-1220.test.js` (AUS = même objet ; AN = forme ; tombée = nicht gelesen ; liste blanche ; sans vue rien n'est lu ; fichier lecture seule).
