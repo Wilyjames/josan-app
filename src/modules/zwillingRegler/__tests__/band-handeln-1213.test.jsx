@@ -234,7 +234,11 @@ describe("⑥ l'état réel : seul l'écran ln gagne la capacité 9", () => {
     expect(band).toContain("const gehe = (e) => { if (typeof go === \"function\") go(view, e && e.anker ? { anker: e.anker } : undefined); };");
   });
   it("aucune ligne du catalogue d'une règle de la bande n'est rattachée à la seule main (kette / modell / dauerauftrag)", () => {
-    const mig = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.endsWith(".sql")).map((f) => lies(`supabase/migrations/${f}`)).join("\n");
+    // n°66 (C3 NP-1220) : une migration dont le NOM est de la paie n'est jamais lue (exclue par le nom AVANT la lecture, comptée : 79).
+    const alleSql = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.endsWith(".sql"));
+    const ohneLohn = alleSql.filter((f) => !/lohn/i.test(f));
+    expect(alleSql.length - ohneLohn.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(79);
+    const mig = ohneLohn.map((f) => lies(`supabase/migrations/${f}`)).join("\n");
     const anker = new Set([...mig.matchAll(/\{"art":"(?:kette|modell)","element":"[^"]+","id":"([0-9a-f]{10})"/g)].map((m) => m[1]));
     expect(anker.size).toBeGreaterThan(50);
     anker.add("eb9e8e1432");   // la ligne du Dauerauftrag

@@ -1500,7 +1500,8 @@ const IMPORT_META = {
     "la même adresse d'asset, pour le gabarit LNW-FWD",
   "src/lib/dokument/original/laden.js : new URL(\"../../../assets/vorlagen/lnw-infrago.pdf\", import.meta.url)":
     "la même adresse d'asset, pour le gabarit LNW-Infrago",
-  "src/modules/ma-design/seedPalette.js : import.meta.glob(\"../**/seedPalette.*.js\")":
+  // 20.12.2026 (n°66, C3 NP-1220) : le motif a reçu l'exclusion de paie par le NOM (K-TROUS-FILS 28220fd272) ; même glob, deux négations en plus.
+  "src/modules/ma-design/seedPalette.js : import.meta.glob([\"../**/seedPalette.*.js\", \"!../**/*[lL][oO][hH][nN]*/**\", \"!../**/*[lL][oO][hH][nN]*\"])":
     "le SEUL glob de src/, et il charge des modules : l'assembleur des fragments de palette de démonstration. Son motif les nomme par leur fichier (seedPalette.<écran>.js) — mesuré : 11 fragments sous src/modules/, aucun registre (.json) et aucun lecteur ne peut y correspondre. Il est NON eager et sous `import.meta.env.DEV && paletteAktiv()` : en production la condition vaut false dès la compilation, le build n'en garde aucun morceau (le pavé de la l.90-93 dit pourquoi un glob eager, lui, partait dans dist/)",
   "src/main.jsx : import.meta.hot":
     "le crochet de rechargement du serveur de dev (il recharge la page) : undefined dans le build, et il ne nomme aucun module",
@@ -1508,7 +1509,12 @@ const IMPORT_META = {
   //  un glob « eager » sur UN fichier littéral, sans motif. Mesuré : sa fermeture (rejeuRechner.js → rejeuRechner.worker.js,
   //  lib/zwilling/reglerSimulation.js) ne nomme ni diagnose/ ni un .json, et ces fichiers sont eux-mêmes recensés.
   "src/modules/tagesbericht/components/SchrittSteuerung.jsx : import.meta.glob(\"../../zwillingRechner/rejeuRechner.js\", { eager: true })":
-    "un glob eager sur UN fichier littéral (le jumeau du lot R, rejeuRechner.js), pas un motif : pour Vite c'est un import statique de ce seul fichier ; sa fermeture (rejeuRechner.worker.js, lib/zwilling/reglerSimulation.js) ne charge ni registre ni lecteur, et chacun de ces fichiers est recensé ici comme les autres", "src/modules/zwillingRegler/selbst/SelbstWahl.jsx : import.meta.glob(\"../../*/autopilot*/selbst.js\", { eager: true })": "AUTO-1214 lot 3g (14.12) : le point d'inscription des fenêtres autopilote (convention src/modules/<module>/autopilot*/selbst.js, chacune ajoute son interrupteur à la page Selbstständigkeit). Mesuré au 14.12 : AUCUN fichier ne répond au motif ; le motif ne peut nommer que des selbst.js, jamais diagnose/ ni un registre .json", "src/modules/v2/anschluss/laufHintergrund.js : new URL(\"./laufWorker.js\", import.meta.url)": "PERF-LAUF (18.12), épinglé par PLANSPIEL-3 sur ordre de COORD : l'adresse d'un Worker module (new Worker(new URL(…), { type: \"module\" })), clé perf:lauf_worker_1218 ; Vite en fait un chunk de laufWorker.js, dont la fermeture (v2/szenario/gesamt.js, lib/schalterKarte.js) est recensée ici comme le reste ; aucun registre ni lecteur chargé par cette adresse", "src/modules/v2/recette/werkzeug/recette-bericht.mjs : new URL(\"../../../../..\", import.meta.url)": "V2-RECETTE (18.12) : un OUTIL node (recette-bericht.mjs, lancé à la main par recette-lauf.sh) qui calcule la racine du dépôt pour lire les sorties de banc ; aucune source de l'app ne l'importe, le build n'en fait aucun module, et il ne charge ni registre ni lecteur",
+    "un glob eager sur UN fichier littéral (le jumeau du lot R, rejeuRechner.js), pas un motif : pour Vite c'est un import statique de ce seul fichier ; sa fermeture (rejeuRechner.worker.js, lib/zwilling/reglerSimulation.js) ne charge ni registre ni lecteur, et chacun de ces fichiers est recensé ici comme les autres", "src/modules/zwillingRegler/selbst/SelbstWahl.jsx : import.meta.glob([\"../../*/autopilot*/selbst.js\", \"!../../*[lL][oO][hH][nN]*/**\", \"!../../*[lL][oO][hH][nN]*\"], { eager: true })": "AUTO-1214 lot 3g (14.12) : le point d'inscription des fenêtres autopilote (convention src/modules/<module>/autopilot*/selbst.js, chacune ajoute son interrupteur à la page Selbstständigkeit). Mesuré au 14.12 : AUCUN fichier ne répond au motif ; le motif ne peut nommer que des selbst.js, jamais diagnose/ ni un registre .json", "src/modules/v2/anschluss/laufHintergrund.js : new URL(\"./laufWorker.js\", import.meta.url)": "PERF-LAUF (18.12), épinglé par PLANSPIEL-3 sur ordre de COORD : l'adresse d'un Worker module (new Worker(new URL(…), { type: \"module\" })), clé perf:lauf_worker_1218 ; Vite en fait un chunk de laufWorker.js, dont la fermeture (v2/szenario/gesamt.js, lib/schalterKarte.js) est recensée ici comme le reste ; aucun registre ni lecteur chargé par cette adresse", "src/modules/v2/recette/werkzeug/recette-bericht.mjs : new URL(\"../../../../..\", import.meta.url)": "V2-RECETTE (18.12) : un OUTIL node (recette-bericht.mjs, lancé à la main par recette-lauf.sh) qui calcule la racine du dépôt pour lire les sorties de banc ; aucune source de l'app ne l'importe, le build n'en fait aucun module, et il ne charge ni registre ni lecteur",
+};
+/** 20.12.2026 (n°66, C3 NP-1220) : fichiers hors de src/ ou de bancs qu'un fichier de src/ atteint, chacun avec sa raison (liste EXACTE). */
+const AUSSERHALB = {
+  "src/__tests__/mod-gemeinsam-1111/_chromium.js":
+    "l'aide Chromium des bancs, importée par src/modules/v2/recette/cssverdict/buendelnOhnePaie.mjs (verdict CSS R2, 6a6fd767b4, 19.12) : un OUTIL de recette que seuls des bancs importent (aucun fichier de l'app hors __tests__ ne le nomme) ; il ne charge ni registre ni lecteur",
 };
 /** require : chacun avec sa raison. */
 const REQUIRE_NUTZUNG = {
@@ -2366,14 +2372,14 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     expect(c.pfade, "une chaîne ou un gabarit qui nomme diagnose/ ou un .json : épingle-le dans PFADE avec sa raison").toEqual(Object.keys(PFADE).sort());
     expect(c.unbekannt, "une source nue qui n'est pas un paquet installé (un alias, un module virtuel) : le recensement ne sait pas où elle mène").toEqual([]);
     expect(c.unaufgeloest, "une source relative qui ne se résout pas").toEqual([]);
-    expect(c.ausserhalb, "un fichier hors de src/ (ou d'un dossier de bancs) qu'un import de l'app atteint").toEqual([]);
+    expect(c.ausserhalb, "un fichier hors de src/ (ou d'un dossier de bancs) qu'un import de l'app atteint : épingle-le dans AUSSERHALB avec sa raison").toEqual(Object.keys(AUSSERHALB).sort());
     // C3 K-ROUGES-ESSAI-B : le filtre de paie mord (l'app importe bien des modules de paie) et ne retient QUE de la paie, jamais ouverte
     expect(c.paie.length, "imports de l'app vers la paie, écartés par leur nom").toBeGreaterThan(0);
     expect(c.paie.filter((r) => !paieName(r)), "seuls des noms de paie dans c.paie").toEqual([]);
     // refus A9 (R2) — contre-épreuve sur des NOMS fabriqués (aucun fichier lu) : « lohn » partout dans le chemin, sans casse
     expect(["src/a/bLohnC.js", "src/lohn/x.js", "src/modules/x/LOHNtabelle.jsx", "src/a/b/c-lohnsaetze.js"].map(paieName)).toEqual([true, true, true, true]);
     expect(["src/a/b.js", "src/modules/v2/lage.js", "src/lib/l0hn.js"].map(paieName)).toEqual([false, false, false]);
-    for (const [k, warum] of Object.entries({ ...IMPORT_BERECHNET, ...IMPORT_META, ...REQUIRE_NUTZUNG, ...LAUFZEIT, ...PFADE })) expect(warum.length, k).toBeGreaterThan(30);
+    for (const [k, warum] of Object.entries({ ...IMPORT_BERECHNET, ...IMPORT_META, ...AUSSERHALB, ...REQUIRE_NUTZUNG, ...LAUFZEIT, ...PFADE })) expect(warum.length, k).toBeGreaterThan(30);
     // DiagnoseView : la Tafel (export par défaut seul, sans prop), useRegister seul, `{ gate: GATE_SWEEP }` passé tel quel à ⑥.
     expect(c.view, "DiagnoseView ne fait que monter la Tafel et passer le Gate Sweep à ⑥").toEqual({
       importe: { "GateSweepTafel.jsx": ["default"], "registerLaden.js": ["useRegister"] },

@@ -348,7 +348,10 @@ describe("TRANSVERSAL · frontieres nommees, prouvees du cote R06", () => {
       "../../modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
       "../../modules/lohn/components/BueroTab.jsx",
     ];
-    for (const d of dateien) {
+    // n°66 (C3 NP-1220) : le module de paie n'est jamais ouvert (exclu par le nom AVANT la lecture, compté).
+    const PAIE_NOM = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$|maLohnSicht|lohnPruefung/i;
+    expect(dateien.filter((d) => PAIE_NOM.test(d)).length, "modules de paie exclus par le nom (limite déclarée, n°66)").toBe(1);
+    for (const d of dateien.filter((x) => !PAIE_NOM.test(x))) {
       const src = ohneKommentare(readFileSync(new URL(d, import.meta.url), "utf8"));
       expect(src, `${d} juge un droit sans la matrice`).toMatch(/darfSchreiben|rechteDienst/);
       expect(src, `${d} recopie une liste de profils en dur`)
