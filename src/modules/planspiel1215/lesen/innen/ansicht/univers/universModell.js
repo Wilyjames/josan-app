@@ -22,8 +22,27 @@ const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
 const txt = (v) => (v == null ? "" : String(v).trim());
 
 const standard = (I) => (Array.isArray(I.objekte) ? I.objekte.filter(istObj) : null);
+// Mitarbeiter : objekte = une entrée par personne (déjà filtrée par le lecteur : un Mitarbeiter ne voit que lui-même). Une maison = un
+// fait réellement lu de cette personne (une Tankanfrage, un Antrag) ; la personne elle-même, son nom, ses Schichten et toute source
+// « nicht gelesen » (Tagesberichte, Leistungsnachweise, Nachrichten) ne sont PAS dessinées. Jamais de paie (le lecteur la retire).
+const tagLang = (d) => { const s = typeof d === "string" ? d.slice(0, 10) : ""; return /^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };
+const mitarbeiter = (I) => {
+  if (!Array.isArray(I.objekte)) return null;
+  const aus = [];
+  I.objekte.filter(istObj).forEach((p, pi) => {
+    const lies = (k, art, wort) => { if (!Array.isArray(p[k])) return; p[k].filter(istObj).forEach((z, i) => {
+      const status = txt(z.status);
+      const datum = tagLang(z.datum);
+      aus.push({ id: `${pi}:${art}:${i}`, art, titel: [wort(z), datum].filter(Boolean).join(" · "), zustand: status || undefined, zustandText: status || undefined });
+    }); };
+    lies("kraftstoff", "anfrage", () => "Tankanfrage");
+    lies("antraege", "antrag", (z) => txt(z.art) || "Antrag");
+  });
+  return aus;
+};
 export const ADAPTER = Object.freeze({
   kraftstoff: standard,
+  mitarbeiter,
 });
 
 /** Le texte d'état d'un objet, comme la Liste l'écrit (mot, jamais la clé brute). */

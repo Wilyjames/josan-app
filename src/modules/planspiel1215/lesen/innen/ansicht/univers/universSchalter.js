@@ -10,6 +10,7 @@ export const UNIVERS_SCHALTER = "concept:planspiel_innen_univers_1220";
 
 export const UNIVERS_DOMAENEN = Object.freeze([
   "kraftstoff",   // P-INNEN-UNIVERS (Opus), le premier
+  "mitarbeiter",  // P-INNEN-UNIVERS-MA (Sonnet)
 ]);
 
 /** Vrai seulement si la carte dit « an » ; toute erreur = AUS. */
