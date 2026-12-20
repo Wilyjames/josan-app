@@ -70,6 +70,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_lage_verbraucher_1220", phase: "referenz", sieht: MOTOR, was: "Verbraucher des Plans: Ziele und Warnkarten im Register der Lage" },   // c3 (20.12) : concept 16 l.1271, fiche concept-v2-lage-verbraucher-1220.md
   { key: "concept:v2_basis_auftrag_1220", phase: "referenz", sieht: MOTOR, was: "Basis eines Chiffres: aus dem Plan abgeleitet, Auftrag nicht gelesen" },   // c3 (20.12) : concept 19.1c l.1482, fiche concept-v2-basis-auftrag-1220.md
   { key: "concept:v2_vertraege_echt_1218", phase: "referenz", sieht: MOTOR, was: "Verträge 16.3 an den echten Aufrufern" },
+  { key: "concept:v2_vertrag_alle_1220", phase: "referenz", sieht: MOTOR, was: "Verträge 16.3 für alle Objekte: unvollständige markiert" },   // c3 lot 10 (20.12) : §16.3, fiche concept-v2-vertrag-alle-1220.md
   { key: "concept:v2_krise_finition_1218", phase: "vergleich", sieht: LEITUNG, was: "Krise: Feinschliff (Beträge nur für Geld-Profile)" },
   { key: "concept:v2_vergleich_tranche_1218", phase: "vergleich", sieht: LEITUNG, was: "Erste Tranche im Vergleich" },
   { key: "concept:v2_bedingungen_libell_1218", phase: "pilot", sieht: LEITUNG, was: "„Bedingungen“ in der Lage" },
@@ -117,6 +118,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_baustelle_abschluss_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Baustellenende mit Abschlussliste, Restausgaben und Lehren (ohne Namen der Baustelle)" },
   { key: "concept:v2_ziel_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Gleiches Ziel, vier Blickwinkel (echter Plan)" },
   { key: "concept:v2_steuerung_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Zwilling-Steuerung auf echten Daten: vier Wege, beste vergleichbare Woche" },   // K-STEUERUNG-ECHT (compte 3)
+  { key: "concept:v2_ziele_lage_abgleich_1220", phase: "vorbereitung", sieht: MOTOR, was: "Ziele mit Lage abgleichen: Durchgang, Zielabstand, festgestellter Verlust getrennt (Motor; Steuerung bleibt aus)" },   // c3 lot concept §2.1 l. 136, fiche concept-v2-ziele-lage-abgleich-1220.md
   // Referenz — les moteurs (aucun écran) et l'écran du plan
   { key: "concept:v2_ausfuehrung_1216", phase: "referenz", sieht: MOTOR, was: "Motor Ausführung" },
   { key: "concept:v2_dossier_1216", phase: "referenz", sieht: MOTOR, was: "Motor Dossier" },
