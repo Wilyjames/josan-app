@@ -606,3 +606,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T17:22Z	c3/v2-zuordnung-bestaetigen-1220	5d59fb55cb	K-LOTS-2-3	C3	CONTROLE-OK	-	concept:v2_zuordnung_bestaetigen_1220	base 90dcb61c36 (4 commits)
 2026-12-20T17:22Z	c3/v2-verlust-korrektur-1220	f9bce510a4	K-LOTS-2-3	C3	CONTROLE-OK	-	concept:v2_verlust_korrektur_1220	base 90dcb61c36 (3 commits)
 2026-12-20T17:25Z	reprise/c2-hotfix-h14-1220	97cb936e80	COORD2	C3	CONTROLE-OK	-	concept:v2_variante_neu_1220,concept:v2_verlust_korrektur_1220,concept:v2_zuordnung_bestaetigen_1220	base 890d924aa5 (24 commits)
+2026-12-20T17:30Z	c3/p-innen-ablauf-oeffnen-1220	ad9848aae4	P-INNEN-RELEVE	C3	CONTROLE-OK	-	fix:planspiel_innen_ablauf_oeffnen_1220	base 90dcb61c36 (6 commits)
