@@ -825,3 +825,10 @@ Point à 09:30Z : domaines livrés, avec captures.
 - **RENVOYÉ** : szenarien-knopf-stil 9d711997ca. Une fois fusionné avec la prod, son banc ④ est ROUGE (« V2Zwilling.jsx garde son nombre de lignes ; 2 lignes complétées » : il en voit 4, parce que knopf_grund_rest dc4f759f97 en prod complète aussi 2 lignes de V2Zwilling.jsx). → Refaire le lot sur 890d924aa5, en comptant les 4 lignes nommées, puis PRÊT.
 - Restent à corriger pour allumer : v2_lage_komplett_1219, v2_team_ecran_1219, v2_fg_echt_1219, v2_ein_ausfuehrer_1219, v2_ergebnis_1218.
 - **Base de tout HOTFIX : 890d924aa5.**
+
+## Ordre n°119 — COORD2, 20.12.2026 17:30Z
+- FAIT 17:27Z : variante-neu 7e3e5c1581 + scene-drapeau c1c7175115 + zuordnung-bestaetigen 5d59fb55cb + verlust-korrektur f9bce510a4, fusionnés sans conflit de code avec 890d924aa5 → reprise/c2-hotfix-h14-1220 @97cb936e80. Bancs des lots 140/140 ; v2 anschluss + zeit + ansicht/zeit + zeitluecken : 4 rouges identiques à la prod. Staging puis prod, smoke 8/8, index-Bvwd8ZLS.js, 0 erreur.
+- Clés AN : concept:v2_variante_neu_1220, concept:v2_zuordnung_bestaetigen_1220, concept:v2_verlust_korrektur_1220.
+- verlust-korrektur : l'écart déclaré (comparaison complète UTC 360 contre 357) → le vérifier en relançant les 3 fichiers en cause seuls ; si ce sont de vrais rouges, HOTFIX.
+- zuordnung-bestaetigen : BESOIN stockage serveur (le geste vit en localStorage) → lot à faire.
+- **Base de tout HOTFIX : 97cb936e80.**
