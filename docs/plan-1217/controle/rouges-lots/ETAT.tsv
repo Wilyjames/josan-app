@@ -1,10 +1,11 @@
 lot	fenetre	etat	rouges_restants
-R1	-	A LANCER	70
-R2	-	A LANCER	52
-R3	-	A LANCER	37
-R4	-	A LANCER	37
-R5	-	A LANCER	37
-R6	-	A LANCER	37
-R7	-	A LANCER	37
-R8	-	A LANCER	37
-NON-PROUVE	-	A LANCER	39
+R1a	K-ROUGES-R1a (Sonnet, lignes 1-35 de R1)	EN COURS depuis 01:24Z	35
+R1b	K-ROUGES-R1b (Sonnet, lignes 36-70 de R1)	EN COURS depuis 01:24Z	35
+R2	K-ROUGES-R2 (Sonnet)	EN COURS depuis 01:24Z	52
+R3	K-ROUGES-R3 (Sonnet)	EN COURS depuis 01:24Z	37
+R4	K-ROUGES-R4 (Sonnet)	EN COURS depuis 01:24Z	37
+R5	K-ROUGES-R5 (Sonnet)	EN COURS depuis 01:24Z	37
+R6	K-ROUGES-R6 (Sonnet)	EN COURS depuis 01:24Z	37
+R7	-	A LANCER dès qu une fenêtre se libère (15/15 ouvertes, n°12)	37
+R8	-	A LANCER dès qu une fenêtre se libère (15/15 ouvertes, n°12)	37
+NON-PROUVE	K-ROUGES-NP (Opus)	EN COURS depuis 01:24Z	39

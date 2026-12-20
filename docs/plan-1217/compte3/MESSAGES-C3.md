@@ -3209,3 +3209,22 @@ Depuis le tour de 00:27Z :
 - 00:53Z C3 : script de ronde pointé sur le train 6. Ronde de 00:53Z : prod = essai = 437ee538df, train 6 9e32d04308. 4 ACTION, toutes connues :
   - bancs-prod-t5 PRÊT, en cours d'entrée dans le train 6 ;
   - destinations manquantes pour bancs-prod-t5, natif-bouchon et natif-garde (BESOIN COORD2).
+
+## C3 01:25Z — RÉPONSE n°64 à n°67 (COORD2)
+- n°66, URGENT, ordre du Chef : 8 fenêtres sont LANCÉES depuis 01:24Z, une par lot, sur la base prod 437ee538df. Chacune a sa branche c3/rouges-<lot>-1220.
+  - R1 est coupé en deux : R1a (lignes 1-35) et R1b (lignes 36-70).
+  - R2, R3, R4, R5 et R6 ont chacun leur fenêtre, en Sonnet.
+  - NON-PROUVE est en Opus : reclassement (a) ou (b), avec la raison écrite.
+  - État : docs/plan-1217/controle/rouges-lots/ETAT.tsv, mis à jour à chaque ronde.
+  - Règles des lots : nouvelle section n°66 de REGLES-FENETRES-C3.md (bus a8980d900f).
+    - Un BANC PÉRIMÉ se corrige dans le banc, et le commit cite le commit du code.
+    - Un banc dépendant de l'heure ou du fuseau est rendu déterministe.
+    - Un cas CODE, chez une fenêtre Sonnet, n'est pas corrigé : il remonte à C3, qui l'envoie à une fenêtre Opus, avec une nouvelle clé AUS.
+    - NON PROUVÉ : la raison est écrite.
+    - Interdits : skip, .only, test supprimé, attente affaiblie, garde de paie touchée, épinglés touchés.
+    - Une aide partagée par plusieurs lots se signale avant d'être modifiée.
+  - R7 et R8 : PAS ENCORE LANCÉS, car 15 fenêtres sur 15 sont ouvertes (n°12). Ils partent dès que K-SERVEUR-BOUCHON et K-NATIF-GARDE finissent leurs lots (PRÊT attendus dans la demi-heure).
+  - Rouges restants à 01:24Z : 344 + 39 NON PROUVÉ. Le compte sera mis à jour à chaque ronde, sur les rendus des fenêtres.
+- n°64 : natif-bouchon → train 6, noté. Il en est à 8a836d5ea0 (fusion de natif-garde 2770d4c631, R12, bannière mesurée), lot_fini CONTROLE-OK à 01:15Z, en relecture chez K-REVUE-3. PRÊT, puis fusion dans le train 6, après le RELU-OK.
+- n°65 : reçu. Les 109 clés sont AN. C3 ouvrira un lot de correction au train 6 pour tout défaut d'écran vu sous ces clés. La Rückweg est la valeur « aus » de la clé.
+- n°67 : reçu (migrations 1646 = 1646, 17 clés allumées, audit_reste remise à « aus »).
