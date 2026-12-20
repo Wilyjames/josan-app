@@ -6,7 +6,8 @@
 //  ADAPTER[domaene](innen) → la liste d'objets { id, art, titel, zustand, zustandText, werte, innen } ; défaut = innen.objekte.
 //  Une fenêtre qui ajoute Baustelle ou Mitarbeiter (objekte non-tableau) écrit ICI son adaptateur, rien d'autre dans le socle.
 // ============================================================
-import { ART_TEXT, label, umlautText, form1220 } from "../InnenAnsicht.jsx";
+import { ART_TEXT, WERT_TEXT, label, umlautText, form1220 } from "../InnenAnsicht.jsx";
+import { istPaieView } from "../../../../../../lib/hotfixTexte1214.js";
 import { tonVon } from "./karte.jsx";
 import { zustandKlar } from "../../../../../../lib/fixPlanspielInnenTexte1219.js";
 import { keineEintraege1220, OBJEKT_QUELLEN, KEINE_EINTRAEGE } from "../../../../../../lib/fixPlanspielInnenQuellen1220.js";
@@ -71,10 +72,31 @@ export function baustelleObjekte(I) {
   }
   return out;
 }
+// Profil (P-INNEN-UNIVERS-2) : `objekte` = { arbeit, austausch, schirme, schwerpunkt, + une partie de paie }. Le dessin ne lit QUE
+// `austausch` (avec quels profils il échange, et combien) et `schirme` (les écrans qu'il voit) ; il ne lit JAMAIS `arbeit` (qui porte
+// les pas de paie) ni la partie de paie ; un écran ou un profil de paie (hotfixTexte1214.js#istPaieView) n'est pas dessiné.
+// Une source « nicht gelesen » (chaîne) : aucune maison.
+const profil = (I) => {
+  const O = istObj(I.objekte) ? I.objekte : null;
+  if (!O) return Array.isArray(I.objekte) ? standard(I) : null;
+  const out = [];
+  if (Array.isArray(O.austausch)) for (const x of O.austausch.filter(istObj)) {
+    const mit = txt(x.mit); if (!mit || istPaieView(mit)) continue;
+    const n = [x.gibt, x.bekommt, x.meldet].reduce((a, v) => a + (istZahl(v) ? v : 0), 0);
+    out.push({ id: `austausch:${mit}`, art: "profil", titel: txt(x.name) || mit, zustand: n > 0 ? "aktiv" : "ruhend", zustandText: n > 0 ? "im Austausch" : "kein Austausch",
+      werte: { gibt: istZahl(x.gibt) ? x.gibt : NG, bekommt: istZahl(x.bekommt) ? x.bekommt : NG, meldet: istZahl(x.meldet) ? x.meldet : NG }, innen: null });
+  }
+  if (Array.isArray(O.schirme)) for (const v of O.schirme.map(txt).filter(Boolean)) {
+    if (istPaieView(v)) continue;
+    out.push({ id: `schirm:${v}`, art: "schirm", titel: label(WERT_TEXT, v), zustand: "frei", zustandText: "sichtbar", werte: {}, innen: null });
+  }
+  return out;
+};
 export const ADAPTER = Object.freeze({
   kraftstoff: standard,
   mitarbeiter,
   baustelle: baustelleObjekte,
+  profil,
 });
 
 /** Le texte d'état d'un objet, comme la Liste l'écrit (mot, jamais la clé brute). */
@@ -88,6 +110,22 @@ export function zustandWort(o) {
 export const BILD_QUELLEN = Object.freeze({
   mitarbeiter: Object.freeze(["tankanfragen", "antraege"]),
   baustelle: Object.freeze(["schichten", "unterkunft", "tagesberichte", "ln"]),   // l'adaptateur ne dessine que ces quatre sources
+  // P-INNEN-UNIVERS-2, lot 1 : la source d'où le lecteur tire TOUS ses objets (lu dans lesen/innen/<domaine>.js)
+  fuhrpark: Object.freeze(["uebersicht"]),
+  material: Object.freeze(["uebersicht"]),
+  unterkunft: Object.freeze(["unterkuenfte"]),
+  fahrgemeinschaft: Object.freeze(["fahrgemeinschaften", "vorschlaege", "probleme"]),
+  antraege: Object.freeze(["antraege"]),
+  // P-INNEN-UNIVERS-2, lot 2
+  finanzen: Object.freeze(["rechnreg"]),
+  berichte: Object.freeze(["tbStand", "weeks"]),
+  qm: Object.freeze(["nichtkonformitaeten", "auditmappen", "schulungen", "einweisungen", "unfaelle"]),
+  verwaltung: Object.freeze(["verwaltung", "mitarbeiter"]),   // Eintritt / Austritt viennent des Mitarbeiter
+  kommunikation: Object.freeze(["nachrichten", "faeden"]),
+  signale: Object.freeze(["karte", "meldungen"]),
+  zwilling: Object.freeze(["profilNamen"]),
+  wochenplan: Object.freeze(["weeks", "sperren"]),
+  profil: Object.freeze(["dossiers", "schirme"]),   // austausch (dossiers) et schirme seulement
 });
 
 /** Vide : « Keine Einträge. » si la source des objets est lue (ou rien n'est dit non lu) ; « Objekte: nicht gelesen. » sinon. */

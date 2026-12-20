@@ -25,3 +25,11 @@
 - `UNIVERS_DOMAENEN` = kraftstoff, mitarbeiter, baustelle (liste exacte, toEqual, dans les bancs Kraftstoff et Baustelle).
 - `BILD_QUELLEN.baustelle` = schichten, unterkunft, tagesberichte, ln (les seules sources que l'adaptateur dessine ; dessin seul, lib/fixPlanspielInnenQuellen1220.js non touché).
 - Banc Baustelle : la fiche se compare à `karte.jsx#Karte`, même assertion. Banc capture : sections Mitarbeiter et Baustelle gardées toutes deux.
+
+## P-INNEN-UNIVERS-2 (branche c3/p-innen-univers-2-1220, depuis 66d059e3b4) — les 15 autres domaines
+- Lot 1 : fuhrpark, material, unterkunft, fahrgemeinschaft, antraege (vue générique, objekte = tableau) : 1 ligne de domaines + leurs sources dans `BILD_QUELLEN`.
+- Bancs : `__tests__/_faelle2.js` (un cas par domaine : LECTEUR RÉEL, données inventées neutres, voll / leer / ungelesen), `univers-lot2-1220` (AUS à l'octet, maisons = objets lus, Keine Einträge, nicht gelesen, fiche = carte, Liste = avant), `univers-capture-lot2-1220` (Bild et Liste, 390 et 1440). Un domaine de plus = un cas de plus dans la table.
+- Lot 2 : finanzen, berichte, projekte, qm, verwaltung, kommunikation, signale, zwilling (vue générique) ; wochenplan, profil (vues spéciales : la Liste reste la leur). Adaptateur `profil` : austausch + schirme seulement (ni arbeit, ni paie ; `istPaieView` écarté).
+- Pas de cas « vide » quand les maisons viennent d'un catalogue : Signale (Signalarten du plan), Zwilling (relevé fiche.gen.json), Profil (austausch du catalogue), Wochenplan (une KW lue rend toujours sa Woche). Le cas « nicht gelesen » reste testé pour Wochenplan.
+- Correction COORD3 09:05Z : **projekte retiré** (Projekte reste OFF) de UNIVERS_DOMAENEN, BILD_QUELLEN, _faelle2.js et des captures ; 17 domaines ; banc exact : projekte → InnenAnsicht inchangée, même clé AN.
+- QM · einweisungen : le dessin ne lit rien. En prod l'hôte ne passe pas cette source (host/qmLesen1220.js : elle ne se dérive que d'un fichier de la paie) → le lecteur la marque « nicht gelesen » → un QM vide dit « Objekte: nicht gelesen. », jamais « Keine Einträge » (banc). BESOIN : une source d'Einweisungen hors paie, si l'on veut un jour « Keine Einträge » pour QM.

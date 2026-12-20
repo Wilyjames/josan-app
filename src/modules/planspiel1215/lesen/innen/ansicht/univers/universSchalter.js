@@ -12,6 +12,12 @@ export const UNIVERS_DOMAENEN = Object.freeze([
   "kraftstoff",   // P-INNEN-UNIVERS (Opus), le premier
   "mitarbeiter",  // P-INNEN-UNIVERS-MA (Sonnet)
   "baustelle",    // P-INNEN-UNIVERS-BAU (Sonnet)
+  // P-INNEN-UNIVERS-2 (Opus), lot 1 : vue générique (objekte = tableau), sources dessinées dans universModell.js#BILD_QUELLEN
+  "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege",
+  // P-INNEN-UNIVERS-2, lot 2 : vue générique
+  "finanzen", "berichte", "qm", "verwaltung", "kommunikation", "signale",   // projekte : NON (Projekte reste OFF, règle du compte, COORD3 09:05Z)
+  // P-INNEN-UNIVERS-2, lot 2 : zwilling (vue générique) ; wochenplan et profil (vues spéciales : la Liste reste la leur)
+  "zwilling", "wochenplan", "profil",
 ]);
 
 /** Vrai seulement si la carte dit « an » ; toute erreur = AUS. */

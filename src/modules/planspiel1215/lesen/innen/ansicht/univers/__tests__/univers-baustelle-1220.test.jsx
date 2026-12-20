@@ -74,10 +74,10 @@ describe("AUS : la vue d'hier, à l'octet", () => {
     }
   });
   it("la table contient « baustelle » en plus du premier domaine, rien d'autre", () => {
-    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle"]);
+    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege", "finanzen", "berichte", "qm", "verwaltung", "kommunikation", "signale", "zwilling", "wochenplan", "profil"]);
     karte({ [UNIVERS_SCHALTER]: "an" });
     expect(universFuer("baustelle")).toBe(true);
-    expect(universFuer("wochenplan")).toBe(false);
+    expect(universFuer("zentrale")).toBe(false);   // wochenplan est entré dans la table (P-INNEN-UNIVERS-2)
   });
 });
 

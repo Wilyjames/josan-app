@@ -57,9 +57,9 @@ describe("AUS : la vue d'hier, à l'octet", () => {
   });
   it("AN mais domaine hors table : la vue d'hier", async () => {
     karte({ [UNIVERS_SCHALTER]: "an" });
-    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle"]);
-    expect(universFuer("fuhrpark")).toBe(false);
-    expect(await ansichtFuer("fuhrpark")).toBe(InnenAnsicht);
+    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege", "finanzen", "berichte", "qm", "verwaltung", "kommunikation", "signale", "zwilling", "wochenplan", "profil"]);
+    expect(universFuer("zentrale")).toBe(false);
+    expect(await ansichtFuer("ablauf")).toBe((await import("../../AblaufAnsicht.jsx")).default);   // domaine hors table : sa vue d'hier, non enveloppée
   });
 });
 
@@ -180,7 +180,7 @@ describe("AN : Kraftstoff dessiné", () => {
     }
   });
   it("vide, sources du dessin (BILD_QUELLEN) : Mitarbeiter lu sur Tankanfragen et Anträge → « Keine Einträge. », l'une non lue → nicht gelesen", () => {
-    expect(BILD_QUELLEN).toEqual({ mitarbeiter: ["tankanfragen", "antraege"], baustelle: ["schichten", "unterkunft", "tagesberichte", "ln"] });
+    expect(BILD_QUELLEN.mitarbeiter).toEqual(["tankanfragen", "antraege"]); expect(BILD_QUELLEN.baustelle).toEqual(["schichten", "unterkunft", "tagesberichte", "ln"]);   // la table entière : univers-lot2-1220
     const bau = (ng, st) => ({ domaene: "baustelle", objekte: { schichten: [], unterkunft: [], tagesberichte: [], ln: [] }, stand: { quellen: st }, nichtGelesen: ng.map((id) => ({ id })) });
     const bLu = { schichten: "gelesen", unterkunft: "gelesen", tagesberichte: "gelesen", ln: "gelesen", material: "nicht gelesen" };
     expect(leerText(bau(["material"], bLu), "baustelle")).toBe("Keine Einträge.");
