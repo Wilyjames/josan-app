@@ -36,7 +36,7 @@ const { ansichtFuer } = await import("../innenAnsichten.js");
 const { wocheKw51 } = await import("../../lesen/innen/__tests__/_domaenen-hilfe.js");
 
 const SCHALTER = "fix:planspiel_innen_sperren_1220";
-const basisAn = (k) => !String(k).startsWith("concept:") && k !== "planspiel:innen_projekte_1218";
+const basisAn = (k) => !String(k).startsWith("concept:") && k !== "planspiel:innen_projekte_1218" && k !== "fix:planspiel_innen_meldungen_1220";   // fusion prod e01dc77734 + P-INNEN-MELDUNGEN : la capture « vorher » date d'avant cette clé, elle reste hors de la carte
 const AUS = (k) => k !== SCHALTER && basisAn(k);
 const AN = (k) => basisAn(k);
 const HEUTE = "2026-12-16";

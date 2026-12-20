@@ -7,7 +7,7 @@
 //  Les verdicts gardent l'id du kern : le MÊME dans Lage, Wochenplan, Dossier et Vergleich.
 //  PUR : aucune horloge (le jour « heute » est passé par l'écran).
 // ============================================================
-import { anschlussLesen } from "./lesen.js"; import "./namenSicht.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js";   /* HOTFIX7b : clé echte_daten AN → aucun mot « Kopie » */   // HOTFIX N1 (AUDIT-NOMS) : pose la porte des noms de sicht.js (fix:v2_namen_verdikt_1219 ; AUS : rien)
+import { anschlussLesen } from "./lesen.js"; import "./namenSicht.js"; import "./baustelleSicht1220.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js";   /* HOTFIX7b : clé echte_daten AN → aucun mot « Kopie » */ /* concept:v2_sicht_baustelle_1220 : pose la porte des droits par chantier (AUS : rien lu, rien calculé) */   // HOTFIX N1 (AUDIT-NOMS) : pose la porte des noms de sicht.js (fix:v2_namen_verdikt_1219 ; AUS : rien)
 import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } from "./juges/richter.js";
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
 import { koennenTeilen } from "../personal/fragen.js"; import { funktionsLabel, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";   /* R2 (19.12) : écriture officielle des fonctions */

@@ -37,7 +37,29 @@ function quellen(dir = "src", out = []) {
   return out;
 }
 
+// ------------------------------------------------------------
+//  LES EXEMPTÉS, NOMMÉS (chemins exacts, jamais un motif) :
+//  · src/lib/format.js — la définition d'euro() et d'euroSatz() (fix:n91_euro_texte_1220).
+//  · src/modules/v2/ziel/geldText.js — n°91 option A (posé dans ziel, pas kern : kern.test.js fige la liste du kern) (décision COORD3 du 20.12.2026, 22:24Z ; déclarée à COORD2) : les moteurs purs
+//    ziel et gedaechtnis ne peuvent ni lire une clé ni importer lib/format.js (bancs ziel/__tests__/reinheit.test.js et
+//    gedaechtnis/__tests__/reinheit.test.js) ; leurs trois textes d'argent gardent donc leurs octets d'hier par ce seul composeur,
+//    sans clé et sans import. Cause : ziel/kosten.js, gedaechtnis/baustelleAbschluss.js et gedaechtnis/profil.js (gabarits du socle).
+//  Le test ⓪ prouve que ces deux fichiers sont les SEULS exemptés, qu'ils existent, et que geldText.js n'importe rien.
+// ------------------------------------------------------------
+const AUSNAHMEN = new Set(["src/lib/format.js", "src/modules/v2/ziel/geldText.js"]);
+
 describe("n°91 · aucun euro ne se compose à la main", () => {
+  it("⓪ les exemptés : deux chemins exacts, présents ; geldText.js sans import, et sans eux la règle les verrait", () => {
+    expect([...AUSNAHMEN].sort()).toEqual(["src/lib/format.js", "src/modules/v2/ziel/geldText.js"]);
+    const alle = quellen();
+    for (const a of AUSNAHMEN) expect(alle, a).toContain(a);
+    const geld = readFileSync("src/modules/v2/ziel/geldText.js", "utf8");
+    expect(geld, "geldText.js n'importe rien").not.toMatch(/^\s*import\b|\bimport\s*\(|\brequire\s*\(/m);
+    expect(geld, "geldText.js ne lit aucune clé").not.toMatch(/schalter|read_from/i);
+    expect(geld.match(/\$\{([^}]+)\}([ \u00a0]?)(€|(?:EUR|EURO|Euro|eur)\b)/g), "un seul gabarit, celui qu'il remplace").toEqual(["${text} €"]);
+  });
+
+
   // ============================================================
   //  LA LACUNE DE CE BANC, MESURÉE (K3-FEHLER-49, DELTA #36 6537189424)
   // ============================================================
@@ -68,7 +90,7 @@ describe("n°91 · aucun euro ne se compose à la main", () => {
   it("① la règle, sur tout le moteur : aucune monnaie composée à la main, et aucune EN DOUBLE", () => {
     const coupables = [];
     for (const f of quellen()) {
-      if (f.endsWith("lib/format.js")) continue;         // la définition d'euro()
+      if (AUSNAHMEN.has(f)) continue;                     // chemins EXACTS : la définition d'euro(), et kern/geldText.js (voir AUSNAHMEN)
       const src = readFileSync(f, "utf8");
       for (const m of src.matchAll(/\$\{([^}]+)\}([ \u00a0]?)(€|(?:EUR|EURO|Euro|eur)\b)/g)) {
         const [, ausdruck, raum, waehrung] = m;

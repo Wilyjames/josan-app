@@ -11,7 +11,7 @@
 //    attente de confirmation (`extern: true` → « zustimmungspflichtig »).
 //  PUR : importe le kern et autopilotRessourcen/planer.js (pur : planer.js → inventar.js, vérifié par le banc).
 // ============================================================
-import { fnv64 } from "../kern/verdikt.js";
+import { fnv64 } from "../kern/verdikt.js"; import { geldText } from "../ziel/geldText.js";
 import { sicher } from "../../autopilotRessourcen/planer.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -120,7 +120,7 @@ export function mandatPruefen(d, neuerBetrag) {
   if (g == null) return { zustand: "zu_bestaetigen", text: "Kein Kostenrahmen im Mandat", ueber: null };
   const ueber = neuerBetrag - g;
   return ueber > 0
-    ? { zustand: "neue_freigabe", ueber, text: `Rahmen um ${ueber} € überschritten. Neue Freigabe nötig.` }
+    ? { zustand: "neue_freigabe", ueber, text: `Rahmen um ${geldText(ueber)} überschritten. Neue Freigabe nötig.` }
     : { zustand: "im_rahmen", ueber, text: "Im Rahmen des Mandats" };
 }
 

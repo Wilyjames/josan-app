@@ -3,10 +3,10 @@
 //  AN : les montants v2 non-paie s'affichent « 480,00 € » (virgule décimale, 2 décimales, espace insécable avant €, point
 //  comme séparateur de milliers). Prix absent : « Preis nicht festgelegt », jamais un chiffre inventé.
 //  AUS : euroAn() = false → chaque écran garde SON ancienne mise en forme, à l'octet. Aucune paie (aucun montant de paie ici).
-//  Formateur PROPRE : aucun import du formateur commun de lib ; arithmétique en centimes entiers (même résultat en UTC et Europe/Berlin,
-//  indépendant de l'ICU). Fiche : docs/schalter/fix-n91-euro-1219.md.
+//  Arithmétique en centimes entiers (même résultat en UTC et Europe/Berlin, indépendant de l'ICU) ; depuis le n°91 (20.12.2026),
+//  le rendu passe par euro() de lib/format.js, sans ICU non plus. Fiche : docs/schalter/fix-n91-euro-1219.md.
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { euro } from "../../../lib/format.js";
 
 export const EURO_SCHALTER = "fix:n91_euro_1219";
 export const PREIS_FEHLT = "Preis nicht festgelegt";
@@ -20,9 +20,9 @@ export function euroText(n) {
   const x = zahl(n);
   if (!Number.isFinite(x)) return null;
   const c = Math.round(Math.abs(x) * 100);
-  const ganz = String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+$)/g, ".");
-  const rest = String(c % 100).padStart(2, "0");
-  return `${x < 0 && c > 0 ? "−" : ""}${ganz},${rest}${NBSP}€`;
+  // n°91 (20.12.2026) : les centimes entiers passent par le formateur commun (euro() de lib/format.js), puis l'espace devient insécable.
+  // Mêmes octets qu'avant (balayage du banc n91-euro-texte-1220) : c / 100 est exact à deux décimales, euro() ne le rearrondit pas.
+  return (x < 0 && c > 0 ? "−" : "") + euro(c / 100).replace(" ", NBSP);
 }
 /** Avec signe : « +160,00 € », « −160,00 € » ; absent → null. */
 export function euroSigniert(n) {

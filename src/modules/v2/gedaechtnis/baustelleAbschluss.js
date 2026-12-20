@@ -15,7 +15,7 @@
 //  Écran : JAMAIS le nom de la Baustelle, d'une maison ni une ville (« die Baustelle », « eine Unterkunft ») ; aucun id ; aucune paie.
 //  PUR : aucune lecture, aucune écriture, aucune horloge (`jetzt` en minutes est passé par l'appelant).
 // ============================================================
-import { kurzHash } from "../../zwillingZustand/kurzHash.js";
+import { kurzHash } from "../../zwillingZustand/kurzHash.js"; import { geldText } from "../ziel/geldText.js";
 
 export const V2_BAUSTELLE_ABSCHLUSS_SCHALTER = "concept:v2_baustelle_abschluss_1220";
 /** La clé, lue dans la carte read_from déjà lue (aucune lecture de plus). Seul « an » allume. */
@@ -70,7 +70,7 @@ export function baustelleAbschluss(d, { lauf = null, unterkuenfte = null, jetzt 
         : { name: "Unterkunft", stand: "erledigt", hinweis: "keine aktive Unterkunft" });
       for (const u of aktiv) {
         const k = zahl(u.kosten_monat ?? u.kostenMonat);
-        restausgaben.push({ was: "Miete einer Unterkunft", betrag: k !== null && k > 0 ? k : null, text: k !== null && k > 0 ? `Miete einer Unterkunft: ${EURO.format(k)} € im Monat` : `Miete einer Unterkunft: ${PREIS_NICHT_FESTGELEGT}` });
+        restausgaben.push({ was: "Miete einer Unterkunft", betrag: k !== null && k > 0 ? k : null, text: k !== null && k > 0 ? `Miete einer Unterkunft: ${geldText(EURO.format(k))} im Monat` : `Miete einer Unterkunft: ${PREIS_NICHT_FESTGELEGT}` });
       }
     }
     // ③ le matériel prévu sur les Schichten encore planifiées
