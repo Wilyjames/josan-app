@@ -118,13 +118,13 @@ describe("pureté, paie, clé AUS", () => {
       expect(v2BildschirmeAn()).toBe(an);
     }
   });
-  it("AUS = l'app identique à l'octet : aucun fichier de src n'importe bildschirme/ (hors ce banc)", () => {
+  it("AUS = l'app identique à l'octet : un seul fichier de src importe bildschirme/ (hors ce banc), liste fermée : katalogVergleich.js (concept:v2_kataloge_vergleich_1220, AUS = rien rendu)", () => {
     const alle = [];
     const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n)) alle.push(p); } };
     lauf(SRC);
     const importeure = alle.filter((p) => p !== fileURLToPath(import.meta.url) && !p.startsWith(MOD + "/bildschirme.js") && !p.startsWith(join(MOD, "schalter.js"))
       && /from\s+["'][^"']*\/bildschirme\/(bildschirme|schalter)(\.js)?["']/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p));
-    expect(importeure).toEqual([]);
+    expect(importeure).toEqual(["modules/v2/ansicht/selbst/katalogVergleich.js"]);
   });
 });
 
