@@ -18,6 +18,8 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { darfInnen } from "../lesen/innen/_innen.js";
+import { finanzenLesenAn, JE_FINANZEN_1220 } from "./innenFinanzenLesen1220.js";
+import { antraegeLesenAn, JE_ANTRAEGE_1220 } from "./innenAntraegeLesen1220.js";
 
 export const INNEN_QUELLEN_SCHALTER = "planspiel:innen_quellen_1218";
 
@@ -83,7 +85,9 @@ const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || istFeh
 export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE } = {}) {
   let ein = false; try { ein = an(INNEN_QUELLEN_SCHALTER) === true; } catch { ein = false; }
   if (!ein) return basis;
-  const plan = je[domaene];
+  let plan = je[domaene];
+  if (!istObj(plan) && domaene === "finanzen" && je === JE_DOMAENE && finanzenLesenAn(an)) plan = JE_FINANZEN_1220;   // PS-C2 (fix:planspiel_innen_finanzen_lesen_1220, AUS : plan absent, comme hier)
+  if (!istObj(plan) && domaene === "antraege" && je === JE_DOMAENE && antraegeLesenAn(an)) plan = JE_ANTRAEGE_1220;   // PS-C1 (fix:planspiel_innen_antraege_lesen_1220, AUS : plan absent, comme hier)
   if (!istObj(plan)) return basis;
   const ansichten = mod && Array.isArray(mod.ANSICHTEN) ? mod.ANSICHTEN : null;
   if (!ansichten || !darfInnen(rechte, ansichten)) return basis;
