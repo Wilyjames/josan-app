@@ -10,7 +10,8 @@
 //  RIEN dans supabase/). Lue par kern/appTor (aucun import de supabase, aucune paie), une fois par compte, relue toutes les 10 min.
 //   · fonction absente (migration pas posée) → la règle d'hier (aucune restriction) : le code marche sans la migration ;
 //   · `eingeschraenkt: false` → aucune restriction ; `eingeschraenkt: true` → seuls les chantiers listés ;
-//   · toute autre erreur, ou pas encore lu → FERMÉ (Map vide : tout chantier nommé est caché), jamais deviné ouvert.
+//   · toute autre erreur, ou lecture en cours → FERMÉ (Map vide : tout chantier nommé est caché), jamais deviné ouvert ;
+//   · aucun client déposé dans kern/appTor (aucun serveur : bancs, hors ligne avant connexion) → la règle d'aujourd'hui.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
@@ -54,6 +55,7 @@ export async function baustellenLesen1220(client = appSupabase(), jetztMs = Date
 }
 
 function frisch(jetztMs) {
+  const c = appSupabase(); if (!c || typeof c.rpc !== "function") return OFFEN;   // aucun client déposé (pas de serveur, bancs) : la règle d'aujourd'hui ; requête en cours ou erreur : fermé
   const k = wer();
   if (FUER !== k && ZUSTAND !== null) { ZUSTAND = null; VERSION += 1; }   // autre compte : rien de l'ancien
   if ((FUER !== k || jetztMs - GELESEN_UM >= NEU_LESEN_MS) && !LAEUFT) {

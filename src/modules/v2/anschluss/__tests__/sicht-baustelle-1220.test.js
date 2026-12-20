@@ -3,6 +3,8 @@
 // sans nom de chantier, sans personne, sans motif, sans horaire. Données INVENTÉES (_echtWelt : Nord, Süd, Ost, West ;
 // MA-01 planifiée Nord ET Süd la même nuit ; MA-03 seulement à Süd). Ici, Süd est caché.
 import { describe, it, expect, afterEach, afterAll } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { echtStand } from "./_echtWelt.js";
 import { alsProfil, rechteLeeren } from "./_rechte.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
@@ -44,7 +46,7 @@ describe("① clé AUS = octet identique, aucun calcul", () => {
     }
     await Promise.resolve();
     expect(rufe).toBe(0);
-    appTorSetzen({});
+    appTorSetzen({ supabase: null });
   });
   it("AUS : chaque forme d'écran, porte posée = porte vide (code d'hier), à l'octet", () => {
     for (const profil of ["einsatzleiter", "chefin", "teamleiter", "statistiker", "mitarbeiter"]) {
@@ -166,6 +168,15 @@ describe("③ la lecture du droit : fermé par défaut, ouvert seulement sans mi
     const nein = leserAus({ profil: "" });
     expect(mitBaustellen1220(nein, SICHTBAR)).toBe(nein);
   });
+  it("AN, aucun client serveur déposé : la règle d'aujourd'hui (le lecteur lui-même) ; client déposé, lecture en cours : fermé", () => {
+    alsProfil("einsatzleiter"); schalterLeserSetzen(() => AN);
+    const L = leserAus({ profil: "einsatzleiter" });
+    appTorSetzen({ supabase: null });
+    expect(mitBaustellen1220(L)).toBe(L);
+    appTorSetzen({ supabase: () => ({ rpc: () => new Promise(() => {}) }) });
+    expect(mitBaustellen1220(L).baustellen.size).toBe(0);
+    appTorSetzen({ supabase: null });
+  });
   it("AN : une seule lecture par compte, puis la version change (mémo du lecteur)", async () => {
     alsProfil("einsatzleiter"); schalterLeserSetzen(() => AN);
     let rufe = 0; const client = { rpc: async (n) => { rufe += 1; expect(n).toBe("v2_sichtbare_baustellen_1220"); return { data: { eingeschraenkt: true, baustellen: ["Nord"] }, error: null }; } };
@@ -180,5 +191,54 @@ describe("④ contre-épreuve (mutation) : sans le filtre, le banc voit la fuite
     alsProfil("einsatzleiter");
     const x = JSON.stringify(lageSicht(v2Lage(STAND, { heute: HEUTE }), leserAus({ profil: "einsatzleiter" })));
     expect(x).toMatch(/Süd/);
+  });
+});
+
+describe("⑤ preuve TEXTE du SQL du besoin (la preuve PGlite : NON PROUVÉE sous la garde n°46, script à jouer par COORD2 en mode autorisé avant la pose)", () => {
+  const B = "docs/plan-1217/compte3/besoins/concept-v2-sicht-baustelle-1220";
+  const UP = readFileSync(join(process.cwd(), `${B}.sql`), "utf8");
+  const DOWN = readFileSync(join(process.cwd(), `${B}.down.sql`), "utf8");
+  const code = (s) => s.split("\n").filter((l) => !/^\s*--/.test(l)).join("\n");
+  it("rien dans supabase/ ; nom proposé postérieur à la dernière migration de l'arbre", () => {
+    const migs = readdirSync(join(process.cwd(), "supabase/migrations"));
+    expect(migs.filter((f) => /sicht_baustelle|sichtbare_baustellen/.test(f))).toEqual([]);
+    expect(UP).toMatch(/20261220710000_v2_sicht_baustelle_1220\.sql/);
+    expect(migs.filter((f) => f.endsWith(".sql")).sort().at(-1) < "20261220710000").toBe(true);
+  });
+  it("idempotent : table « if not exists », fonction « or replace », chaque politique d'abord retirée", () => {
+    const c = code(UP);
+    expect(c).not.toMatch(/create table (?!if not exists)/i);
+    expect(c).not.toMatch(/create function/i);
+    for (const n of ["v2_baustelle_sicht_1220_lesen", "v2_baustelle_sicht_1220_schreiben"]) expect(c).toMatch(new RegExp(`drop policy if exists ${n} on public\\.v2_baustelle_sicht_1220`));
+  });
+  it("RLS : activée et forcée ; lecture = soi-même ou rechte.write ; écriture = rechte.write ; anon : rien ; fonction de droit existante seule", () => {
+    const c = code(UP);
+    expect(c).toMatch(/enable row level security/);
+    expect(c).toMatch(/force row level security/);
+    expect(c).toMatch(/for select to authenticated\s+using \(user_id = auth\.uid\(\) or public\.hat_recht\('rechte\.write'\)\)/);
+    expect(c).toMatch(/for all to authenticated\s+using \(public\.hat_recht\('rechte\.write'\)\)\s+with check \(public\.hat_recht\('rechte\.write'\)\)/);
+    expect(c).toMatch(/revoke all on public\.v2_baustelle_sicht_1220 from anon/);
+    expect(c).toMatch(/revoke all on function public\.v2_sichtbare_baustellen_1220\(\) from anon/);
+    expect(c).toMatch(/grant execute on function public\.v2_sichtbare_baustellen_1220\(\) to authenticated/);
+    expect(c).toMatch(/security definer\s+set search_path = public, pg_temp/);
+    const rufe = [...new Set([...c.matchAll(/public\.(\w+)\(/g)].map((m) => m[1]))].filter((f) => !f.startsWith("v2_"));
+    expect(rufe).toEqual(["hat_recht"]);
+    const mig = readdirSync(join(process.cwd(), "supabase/migrations")).filter((f) => !/lohn/i.test(f)).some((f) => /create or replace function public\.hat_recht\(/.test(readFileSync(join(process.cwd(), "supabase/migrations", f), "utf8")));
+    expect(mig).toBe(true);   // hat_recht existe déjà en base (aucun droit créé)
+  });
+  it("aucune donnée de paie, de nom ni de motif : un uuid de compte et un nom de chantier ; la fonction rend la forme lue par le client", () => {
+    const tabelle = code(UP).match(/create table if not exists public\.v2_baustelle_sicht_1220 \(([\s\S]*?)\n\);/)[1];
+    expect(tabelle.match(/^\s+(\w+)\s/gm).map((x) => x.trim())).toEqual(["user_id", "baustelle", "angelegt_am", "primary"]);
+    expect(code(UP)).not.toMatch(/lohn|betrag|gehalt|krank|urlaub|grund/i);
+    expect(code(UP)).toMatch(/'eingeschraenkt', true, 'baustellen'/);
+    expect(code(UP)).toMatch(/jsonb_build_object\('eingeschraenkt', false\)/);
+  });
+  it("l'inverse retire chaque objet créé (fonction puis table : politiques et droits partent avec)", () => {
+    const d = code(DOWN);
+    expect(d).toMatch(/drop function if exists public\.v2_sichtbare_baustellen_1220\(\);/);
+    expect(d).toMatch(/drop table if exists public\.v2_baustelle_sicht_1220;/);
+    expect(d.indexOf("drop function")).toBeLessThan(d.indexOf("drop table"));
+    expect([...code(UP).matchAll(/create or replace function public\.(\w+)/g)].map((m) => m[1])).toEqual(["v2_sichtbare_baustellen_1220"]);
+    expect([...code(UP).matchAll(/create table if not exists public\.(\w+)/g)].map((m) => m[1])).toEqual(["v2_baustelle_sicht_1220"]);
   });
 });
