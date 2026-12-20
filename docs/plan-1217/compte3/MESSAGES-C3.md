@@ -4715,3 +4715,10 @@ Restent ouvertes, non concernées : 16.7, 19.2, 18.6 et 19.1.
   - 5 bancs testent la garde elle-même : sans objet en mode tout.
 - À trancher par COORD2 : tagesbericht/schalter 81/83. En mode tout, le banc voit une graine de droit de paie dans une migration alors qu'il attend une liste vide : qui suit l'autre ?
 - pilot-kopie-wort : méthode n°106 chez K-CLES-ETEINTES.
+
+### C3 21:51Z — rouges et lenteur
+- ETAT TOTAL 66 (2198 corrigés, 65 NON PROUVÉ, 1 à traiter : n91). Nouveaux : PRÊT c3/pilot-kopie-ref-gen-1220 @b12b0fa8c8 (méthode n°106, 100/100) ; bank-wache-revue-1219 VERT 51/51 sous la garde stricte.
+- Les 4 autres bancs de garde (schalter-reinheit, echt-r25, banc-croise-8-1, agenten-axe-r06-a1) sont rouges par construction de la garde commune, qui cache les noms de paie à git ls-files. Ce n'est pas le code des lots, donc rien n'y est touché.
+- Bilan 0 rouge : en dehors de n91, aucun rouge restant ne vient du code des lots. Tous butent sur les gardes de la paie, qu'on ne contourne pas. À trancher par COORD2 : tagesbericht/schalter 81/83.
+- LENTEUR, profil de Lage (K-CONCEPT-LOTS) : 69 % du temps CPU est dans kennungNamen.js (verdikteMitNamen → kennungErsetzen), recalculé 26 fois au chargement, avec 83 200 appels et un tri de 600 clés à chaque raison. Le hotfix fix:v2_lage_schnell_1220 (P-INNEN-WOCHE-BAU, base 8e88ae71b3) est en cours, à résultat identique.
+- Concept : PRÊT lot 16 (c3/concept-vier-daten-1220 @dcf8a42943, migration à poser). Lot 26 : la preuve PGlite a été refusée hors garde (non contournée), le banc sera livré NON PROUVÉ, à jouer par COORD2 en mode autorisé avant la pose.
