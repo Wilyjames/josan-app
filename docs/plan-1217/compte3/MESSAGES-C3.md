@@ -4300,3 +4300,13 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - K-PREEX-1 : passe UTC finie 307/307 (234 verts, 62 rouges, 11 autres), Berlin vers 10:10Z. K-PREEX-5 coupée en deux (5b prend les lignes 185 à 307).
 - destinations : rouges-kontrollen ajoutée (train 7).
 - ETAT : 1 890 rouges suivis (1 541 NON PROUVÉ, 349 à traiter) ; mise à jour au premier rendu final PREEX.
+
+### Ronde C3 09:52Z
+- conso 235/235, SANS VERDICT 0. Prod ca35a877e5.
+- REÇU n°94 à n°98 (lus en retard, à 09:50Z). RÈGLE n°97 notée : un PRÊT HOTFIX doit CONTENIR la ligne 1 de PROD-SHA. C3 la vérifie désormais avant chaque ligne PRÊT HOTFIX (contient_prod=oui obligatoire), et les fenêtres fusionnent la prod du moment avant leur rendu.
+- n°95 lancé : P-INNEN-NUR-BILD (opus, c3/p-innen-nur-bild-1220 depuis ca35a877e5). Nouvelle clé AUS fix:planspiel_innen_nur_bild_1220 : le dessin seul, plus de barre Bild/Liste, fiche en panneau. n°96 : Projekte dessiné derrière la clé existante planspiel:innen_projekte_1218, qui reste AUS.
+- n°97 BESOIN OBJEKT_QUELLEN : P-INNEN-OBJEKTQUELLEN (sonnet, c3/p-innen-objektquellen-1220 depuis ca35a877e5). Nouvelle clé AUS fix:planspiel_innen_objektquellen_1220 (la clé quellen AN ne change pas).
+- QM einweisungen : reste BESOIN (aucune source hors paie) ; le dessin dit « nicht gelesen ».
+- K-ROUGES-R7D : n340 corrigé (7b2f0b4c7a) ; lot 2 (tête unique sur ca35a877e5) en cours.
+- PREEX : passes UTC finies pour 1, 4, 5, 5b et 6 ; Berlin en cours ; rendus finaux entre 10:20Z et 11:00Z.
+- ETAT : 1 890 rouges suivis (1 541 NON PROUVÉ, 349 à traiter).
