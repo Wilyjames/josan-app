@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { STUFE_NAME } from "../../lesen/pupitre.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
-import { PULT_FEHLER, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js"; import { probeAn, probeAblauf, probeBereich } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
+import { PULT_FEHLER, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, PROJEKTE_DOMAENE, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js"; import { probeAn, probeAblauf, probeBereich } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 
 export const REGELN_CSS = `.ps-pult .pp-regeln{margin:0 0 .875rem;background:var(--ps-kn,#13283A);border:1px solid #25435A;border-radius:.875rem;padding:.75rem}
 .ps-pult .pp-regeln h4{margin:0 0 .25rem;font-size:var(--fs-md,1rem)}
@@ -45,7 +45,7 @@ const anzahl = (n, eins, viele) => `${n} ${tt(n === 1 ? eins : viele)}`;
 const planSatz = (p) => `${anzahl(p.ablaeufe.length, "Ablauf", "Abläufe")} · ${anzahl(p.bereiche.length, "Bereich", "Bereiche")}`;
 
 /** L'état du réglage, partagé entre la barre et les lignes. `neuLesen` : relire le Steuerpult après un réglage. */
-export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true, ohneProjekte = false }) {
+export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true, ohneProjekte = false, einzeln = false }) {
   const [grund, setGrund] = useState("");
   const [laeuft, setLaeuft] = useState(null);       // { n, total }
   const [meldung, setMeldung] = useState(null);     // { ton, text }
@@ -72,6 +72,7 @@ export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true,
     ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${a.titel}: ${tt("Stufe")} ${stufe}`, probe: probeAblauf(pult, p) }); else ausfuehren(p, grund); } },
     bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${tt(g.name)}: ${tt("Selbstständigkeit")} ${stufe}`, probe: probeBereich(pult, p) }); else ausfuehren(p, grund); } },
     ohneProjekte: ohneProjekte === true,
+    einzeln: ohneProjekte === true && einzeln === true,   // fix:planspiel_ketten_einzeln_1220
     maximumZeigen: (domaene, titel) => setVorschau({ plan: ohneProjekte === true ? maximumPlanFuer(pult, domaene, true) : maximumPlanFuer(pult, domaene), titel }),
     maximumJa: () => { if (vorschau && ok) ausfuehren(vorschau.plan, grund); },
     rueckgaengig: () => { if (letzte) ausfuehren(rueckPlan(letzte.gemacht), rueckGrund(letzte.grund), { rueck: true }); },
@@ -99,7 +100,7 @@ export function ReglerLeiste({ r, gruppe }) {
       </div>
       <div className="pp-zeile2">
         <button type="button" className="pp-knopf haupt" data-geste="pupitre-alles-maximum" disabled={busy} onClick={() => r.maximumZeigen(null, tt(r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)"))}>{tt(r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)")}</button>
-        {gruppe ? <button type="button" className="pp-knopf" data-geste="pupitre-bereich-maximum" disabled={busy} onClick={() => r.maximumZeigen(gruppe.id, `${tt(gruppe.name)}: ${tt("auf Maximum")}`)}>{`${tt(gruppe.name)}: ${tt("auf Maximum")}`}</button> : null}
+        {gruppe && !(r.einzeln && gruppe.id === PROJEKTE_DOMAENE) ? <button type="button" className="pp-knopf" data-geste="pupitre-bereich-maximum" disabled={busy} onClick={() => r.maximumZeigen(gruppe.id, `${tt(gruppe.name)}: ${tt("auf Maximum")}`)}>{`${tt(gruppe.name)}: ${tt("auf Maximum")}`}</button> : null}
         {r.letzte ? <button type="button" className="pp-knopf" data-geste="pupitre-rueckgaengig" disabled={busy} onClick={r.rueckgaengig}>{`${tt("Rückgängig")} (${r.letzte.gemacht.length})`}</button> : null}
       </div>
       {gruppe && bereichRegelbar ? (
