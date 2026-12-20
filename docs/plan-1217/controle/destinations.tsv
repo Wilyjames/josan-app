@@ -336,3 +336,9 @@ c3/v2-lage-schnell2-1220	5d6600b624	prod (hotfix lenteur Lage lot 2)	n°130
 c3/concept-praeferenzen-1220	12cbeed86b	prod (lot 22 ; migration COORD2 avant AN)	n°134
 c3/gf-cockpit-schnell-1220	0316c85811	REMPLACÉ PAR 2b1fb39fc2 (v2 de la même branche, en mesure ; la v1 donne un gain dans le bruit)	n°130
 c3/v2-lage-schnell3-1220	59e6435aad	RIEN À POSER (mesure K-CONCEPT-LOTS 23:55Z : pas de gain net sur les temps, Lage calme 3,1-4,4 s contre 3,3-3,6 s ; seulement moins d'appels)	n°130
+c3/fix-ja-veraltet-1220	ea3dc902ba	POSÉ PROD 173df27d63 20.12 23:46Z (h48) + migration
+c3/concept-sicht-audit-1220	aaeafd2c43	POSÉ PROD 173df27d63 20.12 23:46Z (h48) + migration + cron purge 2 mois
+c3/concept-sicht-baustelle-1220	d0c25083c5	POSÉ PROD 173df27d63 20.12 23:46Z (h48, via a7b740229b) + migration
+c3/concept-sicht-kanal-1220	a7b740229b	POSÉ PROD 173df27d63 20.12 23:46Z (h48)
+c3/n91-euro-1220	a7afd396bf	POSÉ PROD 173df27d63 20.12 23:46Z (h48, option A acceptée)
+c3/concept-dossier-mehrere-1220	267121c8ca	RENVOYÉ n°140 (reinheit rouge : test .jsx dans dossier/ ; + accolade perdue à la fusion avec le lot 12)

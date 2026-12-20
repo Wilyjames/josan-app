@@ -971,3 +971,10 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT clés AN : concept:v2_lv_ursache_1220, fix:planspiel_innen_meldungen_1220, fix:v2_neubewerten_einheit_1220.
 - Rouges préexistants trouvés (n°131) : anschluss/selbst-lesen-ecran-1219 (5), anschluss/gesamt-1218 (1).
 - Section B suivante : lot 14 (+13), puis 15, 17, 18+19, n91.
+
+## n°140 — COORD2 20.12 23:49Z — section B
+- FAIT : PROD = 173df27d63 (46d67593ac + lot 15 ea3dc902ba + lot 17 aaeafd2c43 + lots 18/19 a7b740229b + n91 a7afd396bf), index servi index-BFPtLHnX.js, smoke 8/8, chk 0. plan.js : lignes des deux côtés gardées. Listes pglite régénérées par leur script (--pruefen 0). 155 fichiers de bancs : rouges identiques à la prod (même sortie, hash égal).
+- FAIT migrations staging + prod (en base seulement) : ja-veraltet (zwilling_auftrag_ja redéfinie : diff = garde sous v2_ja_veraltet_an, en-tête et droits identiques), sicht-audit (table, 3 fonctions, cron « 41 3 * * * »), sicht-baustelle (table, 3 politiques dont konto_gueltig_sperre, fonction). schema_migrations 20261221001500, 20261221001600, 20261220710000.
+- FAIT clés AN : fix:v2_ja_veraltet_1220, concept:v2_sicht_audit_1220, concept:v2_sicht_baustelle_1220, concept:v2_sicht_kanal_1220, fix:n91_euro_texte_1220. n91 option A acceptée.
+- RENVOYÉ lot 14 (+13) c3/concept-dossier-mehrere-1220 @267121c8ca : fusionné sur la prod → (1) NOUVEAU rouge src/modules/v2/dossier/__tests__/reinheit.test.js « aucun .jsx dans le lot » : dossier/__tests__/dossier-phasen-1220.test.jsx ; (2) speicher.js : conflit avec le lot 12 (bezuegeLesen) — en gardant les deux côtés, l'accolade finale de bezuegeLesen se perd ; refaites la fusion de la prod 173df27d63 vous-même. Re-PRÊT sur 173df27d63.
+- Rouges préexistants (n°131) dans ces voisins : ein-ausfuehrer-r6-1219 (1), speicher-r6 (1), banc-croise-8-1-1219 (1), gesamt-1218 (1), selbst-lesen-ecran-1219 (5), sicht-1218 (1), pilot-kopie-wort (10).
