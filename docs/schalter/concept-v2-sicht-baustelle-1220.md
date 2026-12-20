@@ -1,7 +1,7 @@
 # concept:v2_sicht_baustelle_1220 — Rechte je Baustelle: verborgene Baustelle nur „nicht verfügbar“ (Konzept §16.5, §10.2)
 
 **Clé** : `read_from["concept:v2_sicht_baustelle_1220"] = "an"` — AUS par défaut (absente). Client seulement
-(`src/modules/v2/anschluss/baustelleSicht1220.js` lit la clé et le droit ; le filtre est dans `src/modules/v2/anschluss/sicht.js`).
+(`src/modules/v2/anschluss/baustelleSicht1220.js` lit la clé et le droit et porte le filtre ; `src/modules/v2/anschluss/sicht.js` l'appelle par ses crochets).
 Écrans servis : tout ce qui passe par `sicht.js` (Lage, Wochenplan, Doppelbelegungen, Dossier, Vergleich, Krise, Josan V2).
 Aucun écran n'est modifié. Il faut l'état réel déposé (`concept:v2_echte_daten_1217`), comme avant.
 
@@ -41,9 +41,10 @@ Aucun droit par chantier n'existe en base (`app_state_lesbar` est par clé). SQL
 **Empfehlung: aus** jusqu'à la pose de la migration ; ensuite `an`. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
 
 ## Fichiers
-`src/modules/v2/anschluss/baustelleSicht1220.js` (neuf : clé, lecture du droit, porte) ; `src/modules/v2/anschluss/sicht.js` (porte
-`baustellenPorteSetzen`, filtre) ; `src/modules/v2/propagation/sichtbarkeit.js` (index Map) ; `src/supabase.js` (ligne complétée : import
-dynamique de la porte, comme `vertretungSicht1219.js`) ; ligne dans `src/modules/v2/pilot/plan.js`.
+`src/modules/v2/anschluss/baustelleSicht1220.js` (neuf : clé, lecture du droit, porte ET filtre) ; `src/modules/v2/anschluss/sicht.js`
+(lignes complétées, aucune ligne ajoutée : porte `baustellenPorteSetzen` et crochets ; sicht.js reste une feuille) ;
+`src/modules/v2/anschluss/echt.js` (ligne complétée : charge la porte, comme `namenSicht.js`) ; `src/modules/v2/propagation/sichtbarkeit.js`
+(index Map) ; ligne dans `src/modules/v2/pilot/plan.js`. `src/supabase.js` : inchangé.
 
 ## Bancs (UTC et Europe/Berlin)
 `src/modules/v2/anschluss/__tests__/sicht-baustelle-1220.test.js` : AUS = octet ; AN = aucun champ de Süd (nom, personne seule, ids) dans

@@ -9,9 +9,9 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { v2Lage } from "../lage.js";
 import { echterPlan, echteDoppelbelegungen, echteVerdikte, _laufLeeren } from "../echt.js";
 import { lageSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht, verdiktFuerLeser, textFuer, leserAus, aktuellerLeser,
-  baustellenPorteSetzen, NICHT_VERFUEGBAR, nichtVerfuegbar, ohneVerborgeneTief, baustelleVerborgen } from "../sicht.js";
+  baustellenPorteSetzen } from "../sicht.js";
 import { V2_SICHT_BAUSTELLE, v2SichtBaustelleAn, baustellenIndex, antwortLesen, mitBaustellen1220, baustellenStand1220,
-  baustellenLesen1220, _baustellenLeeren1220, BAUSTELLE_OFFEN } from "../baustelleSicht1220.js";
+  baustellenLesen1220, _baustellenLeeren1220, BAUSTELLE_OFFEN, PORTE, NICHT_VERFUEGBAR, nichtVerfuegbar, ohneVerborgeneTief, baustelleVerborgen } from "../baustelleSicht1220.js";
 import { verdiktFuer } from "../../propagation/sichtbarkeit.js";
 import { appTorSetzen } from "../../kern/appTor.js";
 
@@ -55,7 +55,7 @@ describe("① clé AUS = octet identique, aucun calcul", () => {
         const mit = formen();
         baustellenPorteSetzen(null);
         const ohne = formen();
-        baustellenPorteSetzen({ mit: (L) => mitBaustellen1220(L), stand: baustellenStand1220 });
+        baustellenPorteSetzen(PORTE);
         expect(mit, profil).toBe(ohne);
       }
     }
