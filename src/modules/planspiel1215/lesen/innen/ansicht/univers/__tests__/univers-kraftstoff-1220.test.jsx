@@ -56,7 +56,7 @@ describe("AUS : la vue d'hier, à l'octet", () => {
   });
   it("AN mais domaine hors table : la vue d'hier", async () => {
     karte({ [UNIVERS_SCHALTER]: "an" });
-    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff"]);
+    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "baustelle"]);
     expect(universFuer("fuhrpark")).toBe(false);
     expect(await ansichtFuer("fuhrpark")).toBe(InnenAnsicht);
   });

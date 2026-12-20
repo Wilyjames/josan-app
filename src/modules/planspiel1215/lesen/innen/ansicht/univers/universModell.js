@@ -21,8 +21,40 @@ const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
 const txt = (v) => (v == null ? "" : String(v).trim());
 
 const standard = (I) => (Array.isArray(I.objekte) ? I.objekte.filter(istObj) : null);
+// Baustelle (P-INNEN-UNIVERS-BAU) : avec un ziel, `objekte` = { adresse, schichten, unterkunft, tagesberichte, ln } (sortie de lesenInnenBaustelle) ;
+// sans ziel (aperçu), c'est déjà un tableau. Une maison = une entrée lue ; une source « nicht gelesen » ne donne AUCUNE maison.
+// Aucun nom de personne : seulement des nombres (Personen), jamais le motif d'une absence.
+const tagText = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(typeof d === "string" ? d : ""); return m ? `${m[3]}.${m[2]}.${m[1]}` : null; };
+const bauListe = (v) => (Array.isArray(v) ? v.filter(istObj) : []);
+export function baustelleObjekte(I) {
+  if (Array.isArray(I.objekte)) return standard(I);
+  if (!istObj(I.objekte)) return null;
+  const o = I.objekte, out = [];
+  for (const s of bauListe(o.schichten)) {
+    const personen = Array.isArray(s.mitarbeiter) ? s.mitarbeiter.filter(istObj) : [];
+    const abw = personen.some((p) => p.abwesend === true);
+    const d = tagText(s.datum), zeit = s.von || s.bis ? `${s.von || "—"}–${s.bis || "—"}` : null;
+    out.push({ id: `schicht:${s.datum}-${s.kasten == null ? "x" : s.kasten}`, art: "schicht",
+      titel: ["Schicht", d, s.kasten != null ? `Kasten ${s.kasten}` : null, zeit].filter(Boolean).join(" · "),
+      zustand: personen.length === 0 ? "offen" : abw ? "wartet" : "bereit", zustandText: personen.length === 0 ? "nicht besetzt" : abw ? "mit Abwesenheit" : "besetzt",
+      werte: { von: s.von || null, bis: s.bis || null, kasten: s.kasten == null ? null : s.kasten, personen: personen.length }, innen: null });
+  }
+  bauListe(o.unterkunft).forEach((u, i) => {
+    const von = tagText(u.von), bis = tagText(u.bis);
+    out.push({ id: `unterkunft:${u.von || i}:${i}`, art: "unterkunft", titel: ["Unterkunft", von && bis ? `${von}–${bis}` : von ? `ab ${von}` : bis ? `bis ${bis}` : null].filter(Boolean).join(" "),
+      zustand: "belegt", zustandText: "belegt", werte: { von: u.von || null, bis: u.bis || null }, innen: null });
+  });
+  for (const [art, wort, quelle] of [["tagesbericht", "Tagesbericht", o.tagesberichte], ["ln", "Leistungsnachweis", o.ln]]) {
+    bauListe(quelle).forEach((z, i) => {
+      const d = tagText(z.datum), st = txt(z.status);
+      out.push({ id: `${art}:${i}`, art, titel: d ? `${wort} ${d}` : wort, zustand: st || "ohne Status", zustandText: st || "ohne Status", werte: { datum: z.datum || null }, innen: null });
+    });
+  }
+  return out;
+}
 export const ADAPTER = Object.freeze({
   kraftstoff: standard,
+  baustelle: baustelleObjekte,
 });
 
 /** Le texte d'état d'un objet, comme la Liste l'écrit (mot, jamais la clé brute). */
