@@ -888,3 +888,12 @@
   - Le refus de la wache était fondé : la pathspec d'origine laissait passer 233 noms qui portent le mot de paie. Avec l'ajout, 0.
   - Avant : 1/17 rouge, 1 refus. Après : 17/17 en UTC et Berlin, 0 refus.
   - lot_fini CONTROLE-OK. 0 nom de paie dans le diff, 0 ligne épinglée.
+- C3 04:52Z PRÊT (train 7) c3/v2-lage-verbraucher-1220 @4d449ae8b3 (C-SELBST : tête unique des lots 1 et 3). Elle contient bea44b70e4 (kataloge_vergleich), c0370a7d03 et 3a505e149c (PRÊT train 6), plus le lot 3 lage_verbraucher. Base 437ee538df, 9 commits. Elle remplace au train 7 la tête 13cfc1d391, déjà au train 6.
+  - Correctifs depuis le PRÊT précédent :
+    - bildschirme-1219 : l'appelant katalogVergleich.js est ajouté par chemin exact, l'attente redevient toEqual([]) ;
+    - V2Selbst.jsx : le relais tient sur la ligne existante, 0 ligne ajoutée ; ueberwachung-r8-ansicht reçoit une liste fermée de 2 paires exactes, la contre-épreuve reste ;
+    - pilot-173-174 : la liste exacte plus 1 clé ;
+    - lage.js : le champ va sur la ligne kopf, et les blocs fermés de domaenen-alle restent intacts.
+  - Bancs des hôtes (46 + 34) verts dans les 2 fuseaux, ou identiques à la base, mesurés sur un worktree de 437ee538df. 5 bancs NON LANCÉS, NON PROUVÉ (natif, et une aide _welt).
+  - lot_fini CONTROLE-OK. 0 conflit avec la prod 189268d7c2 et les têtes du train 6. 0 nom de paie, 0 ligne épinglée.
+  - NOTE : pilot-173-174 tient la liste exacte des clés « erweiterung ». Toute autre clé de cette phase touchera la même ligne : au train, le conflit se règle en gardant les deux.
