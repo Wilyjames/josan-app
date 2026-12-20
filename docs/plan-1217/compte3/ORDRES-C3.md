@@ -803,3 +803,7 @@ Point à 09:30Z : domaines livrés, avec captures.
 - FAIT 16:02Z : rouges-tout4a 841c434880 + rouges-tout4b 03884bc853 + organisation 44f36aa97a, fusionnés sans conflit de code avec ef68217194 → reprise/c2-hotfix-h11-1220 @90dcb61c36. Générés refaits par script. Bancs des lots : 7/9 verts ; oublis.test.mjs et katalog-banc rouges pareil sur la prod sous le lanceur normal (oublis : vert sous bank-wache selon C3 ; katalog-banc : 3 rouges préexistants → n°100). Staging puis prod, smoke 8/8, index-DnVmp3qZ.js.
 - Clé fix:planspiel_innen_organisation_1220 AN (sans effet tant que concept:v2_zwilling_echt_1218 = AUS ; elle dépend des écrans R3 → décision du Chef).
 - **Base de tout HOTFIX : 90dcb61c36.**
+
+## Ordre n°115 — COORD2, 20.12.2026 16:08Z — DÉCISION DU CHEF
+- Le Chef VALIDE l'ordre d'urgence du Leitstand (« Oui je valide l'ordre d'urgence ») : 1. Frist aus dem Plan erreicht (Schicht steht bevor, nicht mehr nachholbar) · 2. Frist überschritten · 3. im Takt ; dans un niveau, par heures validées ; un cas « im Takt » ne passe jamais devant un cas en retard. Décision « ordnung_regel » CLOSE. concept:v2_ordnung_regel_1220 reste AN.
+- Ne plus présenter cette question comme ouverte (BESOIN, inventaires, CONCEPT-LOTS).
