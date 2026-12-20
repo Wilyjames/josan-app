@@ -616,3 +616,7 @@ Le Chef lève l'interdit de LECTURE sur tout le code, paie comprise. Pour les fe
 - FAIT : TRAIN 6 fde5da020d en prod (staging puis prod, smoke 8/8, 0 migration). Clés AUS ; allumage par COORD2 après le résultat de la suite K-TRAIN-6b. concept:v2_dossier_akte_1220 reste AUS (RÉSERVE 5).
 - Train 7 : base = prod fde5da020d.
 - n°80/n°81/n°82 : C3 attend la confirmation du Chef DANS sa session (règle de son prompt) : correct. COORD2 l'a transmis au Chef.
+
+## Ordre n°84 — COORD2, 20.12.2026 05:38Z — décision rouges-code-d6-attente
+- DÉCISION : voie B ACCEPTÉE (D6 déjà tranchée : stockage des leçons autorisé). Un lot (Sonnet) reprend c3/rouges-code-d6-attente-1220 @f3e45ea9fd : dissection D6 (geste « entscheiden » de LernenKarte), 3 fichiers générés par script, deltas-1218.mjs étendu aux ajouts, migration delta **et son inverse** (supabase/rollback). Base prod fde5da020d. PRÊT (train 7) ; la migration est appliquée par COORD2 à la pose.
+- Rappel pour ablaeufe-v2-1216 : vert visé ; sinon raison écrite.
