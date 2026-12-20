@@ -620,3 +620,17 @@
   - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les lots concept PRÊT.
   - Bancs, UTC et Berlin, 0 refus : dossier-folge-1220 8/8, ainsi que audit-19, audit-g3-messung, ausfuehrung-bleibt-1220, ausfuehrung-e, geste-nachweis-1220, i158c et signale-sicht, tous verts. ausfuehrung-audit19-1218-chromium n'est pas lancé (pré-grep) : NON PROUVÉ.
   - RÉSERVE : la référence AUS est relue par git (V2Ausfuehrung.jsx de 4dae41e9ea, dans un processus fils) et posée à côté le temps du banc. Si un train change V2Ausfuehrung.jsx, ou si la garde des fils devient plus stricte, la fenêtre d'assemblage le SIGNALE et ne modifie rien. La règle de 03:02Z interdit cette méthode pour les lots suivants.
+- C3 03:08Z PRÊT (train 6) c3/v2-vergleich-folgewoche-1220 @443f238c6e (C-ZEIT lot 2). Empilé sur le lot 1 5b35d643d7, base 437ee538df, 1 commit de plus, 7 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_vergleich_folgewoche_1220 (AUS), fiche docs/schalter/concept-v2-vergleich-folgewoche-1220.md, 1 ligne dans le plan des clés.
+  - Changements : V2ZeitBand.jsx, 1 montage dans v2ZeitDazu et 1 nom importé ; nouvelle carte dans ansicht/zeitluecken1220 (modèle, rendu, banc). zeitachse inchangé.
+  - Le lot ne touche PAS le module v2/vergleich, qui reste OFF : le banc prouve, par le graphe d'import, qu'aucun de ses fichiers n'est atteint.
+  - AN : la carte « Folgewoche · Lesung und Variante » montre :
+    - l'état de lecture de la semaine suivante ;
+    - la dernière lecture complète, datée, avec son périmètre ;
+    - « noch verwendbar bis » seulement si une durée de validité est décidée, sinon « Gültigkeitsdauer für den Wochenplan nicht festgelegt » ;
+    - la variante qui en dépend, « nur als Annahme ansehbar » tant que la semaine n'est pas lue.
+    Aucun bouton qui agit. Sans droit plan : « kein Zugriff ».
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 1d1e9886f9 et les lots concept PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : folgewoche-1220 24/24, wissen-am-1220 30/30, ecran-zeit-1219 12/12, zeit-schnitt-1219 10/10, prognose-host-1219 20/20, c2-cles-2bis-1219 198/198, c2-maquette-zeit 5/5, c2-zeit-schnitt-1219 5/5, zeit-echt-13-1-13-4-16-6 13/13, pilot-173-174 17/17, einstellen-b-1219 20/20.
+  - NON DISTINGUÉS : 4 des 6 états (chargement, erreur, non publiée, lue sans ligne) s'écrivent « nicht gelesen ». L'hôte Wochenplan de l'app, épinglé et hors V2, ne dépose pas l'état de chargement.
+  - RÉSERVE, la même qu'au lot 1 : la référence AUS est le rendu de la prod écrit tel quel dans le banc (« gestern »), donc figé.
