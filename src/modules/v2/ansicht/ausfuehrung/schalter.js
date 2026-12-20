@@ -26,3 +26,6 @@ export const ausfuehrungBasisAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_
 /** LOT concept:v2_wiederaufnahme_1220 (20.12) : reprise partielle d'un dossier tombé et correction explicite d'un effet déjà reçu (wieder1220.js), AUS par défaut. */
 export const WIEDERAUFNAHME_SCHALTER = "concept:v2_wiederaufnahme_1220";
 export const wiederaufnahmeAn = (karte = schalterAn) => an(karte, WIEDERAUFNAHME_SCHALTER);
+/** LOT concept:v2_storno_bedingungen_1220 (20.12) : en cas de renoncement, annulable ?, coût, autorisation, condition du module (storno1220.js), AUS par défaut. */
+export const STORNO_BEDINGUNGEN_SCHALTER = "concept:v2_storno_bedingungen_1220";
+export const stornoBedingungenAn = (karte = schalterAn) => an(karte, STORNO_BEDINGUNGEN_SCHALTER);

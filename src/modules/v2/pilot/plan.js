@@ -81,6 +81,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_dossier_folge_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung: die Suite eines Dossiers (Restvorfälle, Wiederaufnahme, Korrektur, Lektion, Wirtschaft)" },
   { key: "concept:v2_ausfuehrung_basis_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung: vor jeder Ausführung den heutigen Stand neu lesen" },
   { key: "concept:v2_wiederaufnahme_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung: Wiederaufnahme eines gescheiterten Auftrags und ausdrückliche Korrektur" },
+  { key: "concept:v2_storno_bedingungen_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung: bei Verzicht stornierbar, Kosten, Berechtigung" },
   { key: "concept:v2_vorpruefung_abweichung_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidung anlegen: Abweichungen der Vorprüfung zeigen, gültige Optionen behalten" },
   { key: "concept:v2_dossier_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungsdossier mit einem Ausführer" },
   { key: "concept:v2_experte_1219", phase: "vorbereitung", sieht: PLAN, was: "Wie gerechnet: Fassungen, Regeln, Lesezeiten" },
