@@ -524,3 +524,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T09:14Z	c3/p-innen-univers-2-1220	f6157866d4	COORD2	C3	CONTROLE-OK	-	-	base 66d059e3b4 (4 commits)
 2026-12-20T09:14Z	reprise/c2-hotfix-innen-1220	ca35a877e5	COORD2	C3	CONTROLE-OK	-	-	base eec16398e8 (5 commits)
 2026-12-20T10:17Z	c3/v2-dossier-ohne-id-1220	5336f60109	K-ROUGES-T6	C3	CONTROLE-OK	-	fix:v2_dossier_ohne_id_1220	base ca35a877e5 (4 commits)
+2026-12-20T10:27Z	c3/p-innen-nur-bild-1220	a487be2e1d	P-INNEN-NUR-BILD	C3	CONTROLE-OK	-	fix:planspiel_innen_nur_bild_1220	base ca35a877e5 (2 commits)
