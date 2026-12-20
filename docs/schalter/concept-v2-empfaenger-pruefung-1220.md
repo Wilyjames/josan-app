@@ -4,8 +4,8 @@
 carte que les contrôles reçoivent déjà (`src/modules/v2/autonomie/empfaenger1220.js#empfaengerPruefungAn`, « an » strict).
 Aucune lecture serveur, aucune migration.
 
-**Profil** : Geschäftsführung (Selbstständigkeit, Bildschirm Selbst) — dieselben Profile, die heute die Prüfung „Könnte von
-allein laufen“ sehen. Kein neuer Bildschirm; ein Mitarbeiter sieht nichts Neues.
+**Profil** : kein eigener Bildschirm — Prüfung im Motor (tore.js, zulaessigkeit.js). Wer heute die Prüfung „Könnte von allein
+laufen“ sieht (Geschäftsführung, Bildschirm Selbst), sieht den neuen Grund; ein Mitarbeiter sieht nichts Neues.
 
 **Retour** : concept V2, partie B, §14.5, l. 1059 (RESTE-CONCEPT-1220, ref 14-34), famille Terrain : « Le destinataire réel et son
 éventuel remplacement sont à contrôler. » Avec l'ordre de vérification du §14.6 (point 2 : droit, périmètre, délégation, avant

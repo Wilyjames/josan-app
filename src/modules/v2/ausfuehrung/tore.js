@@ -16,8 +16,7 @@
 //  L'inventaire des gestes de ressources est, lui, IMPORTÉ (autopilotRessourcen/inventar.js, pur, sans import).
 //  PUR : aucun accès réseau, aucune horloge (l'instant est injecté).
 // ============================================================
-import { inventarVon, automatisierbar } from "../../autopilotRessourcen/inventar.js";
-import { empfaengerPruefungAn, empfaengerNoetig, empfaengerPruefen } from "../autonomie/empfaenger1220.js";   // concept:v2_empfaenger_pruefung_1220 (AUS : rien)
+import { inventarVon, automatisierbar } from "../../autopilotRessourcen/inventar.js"; import { empfaengerPruefungAn, empfaengerNoetig, empfaengerPruefen } from "../autonomie/empfaenger1220.js";   // concept:v2_empfaenger_pruefung_1220 (AUS : rien) — même ligne : les preuves d'audit citent tore.js par numéro de ligne
 
 export const V2_SCHALTER = "concept:v2_ausfuehrung_1216";
 // — copie conforme de src/lib/autopilot/autopilot.js:11-13 et :37 (banc tore.test.js : « mêmes constantes que la source ») —
