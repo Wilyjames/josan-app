@@ -883,3 +883,8 @@
   - Bancs : le neuf 9/9, et 19 bancs de plan.js verts dans les 2 fuseaux. Rouges identiques à la base : pilot-kopie-wort, pilot-1218 (NON PROUVÉ).
   - lot_fini CONTROLE-OK. 0 nom de paie dans le diff, 0 ligne épinglée.
   - MOTEUR SANS APPELANT : aucun écran ne l'importe aujourd'hui. Un hôte est à choisir.
+- C3 04:50Z PRÊT (train 6, sinon train 7) c3/rouges-hors-liste-1220 @b3d339f1f4 (K-HORS-LISTE, 2e rouge hors liste : pilot-1218). Il est empilé sur 345cbadc5d (voreinstellung) et le remplace au train. Base 437ee538df, 2 commits, 2 fichiers de banc.
+  - pilot-1218 : l'appel git grep du banc reçoit 4 exclusions littérales de la règle 12:06Z, et rien d'autre. PAIE_AUSSCHLUSS ne change pas (sa contre-épreuve l'exige mot pour mot).
+  - Le refus de la wache était fondé : la pathspec d'origine laissait passer 233 noms qui portent le mot de paie. Avec l'ajout, 0.
+  - Avant : 1/17 rouge, 1 refus. Après : 17/17 en UTC et Berlin, 0 refus.
+  - lot_fini CONTROLE-OK. 0 nom de paie dans le diff, 0 ligne épinglée.

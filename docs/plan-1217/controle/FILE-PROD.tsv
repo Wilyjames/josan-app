@@ -466,3 +466,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T04:39Z	c3/v2-assistent-typen-1220	b8ed3df217	C-ASSIST2	C3	CONTROLE-OK	-	concept:v2_assistent_deckung_1220,concept:v2_assistent_kontext_1220,concept:v2_assistent_option_gueltig_1220,concept:v2_assistent_typen_1220	base 437ee538df (8 commits)
 2026-12-20T04:42Z	c3/v2-stufe5-messung-1220	4888a6e47f	C-NETZ-LN	C3	CONTROLE-OK	-	concept:v2_stufe5_messung_1220	base 437ee538df (1 commits)
 2026-12-20T04:42Z	c3/v2-lernen-ln-1220	9030746539	C-NETZ-LN	C3	CONTROLE-OK	-	concept:v2_lernen_ln_1220,concept:v2_stufe5_messung_1220	base 437ee538df (2 commits)
+2026-12-20T04:50Z	c3/rouges-hors-liste-1220	b3d339f1f4	K-HORS-LISTE	C3	CONTROLE-OK	-	-	base 437ee538df (2 commits)
