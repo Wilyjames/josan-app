@@ -1,0 +1,101 @@
+# INNEN-BRANCHEMENT 1220 — relevé des sources et des liens des intérieurs (ordre n°102, mission 1)
+
+**En tête : 22 sources « nicht gelesen » (aucune lecture dans l'hôte) + 11 sources branchées mais non prouvées au banc (lecture KV/RPC, rien sans réseau) · 4 liens « ne marche pas » (+ 2 intérieurs sans « Ablauf öffnen »).**
+
+20.12.2026, compte 3, fenêtre P-INNEN-RELEVE. Base : prod af681c95c5 (branche reprise/c2-hotfix-bau-1220, git rev-parse = af681c95c5b3ff0e41ea492363c504d054e6db3a). Aucune correction. Aucun accès à la prod, à staging ni à Supabase.
+
+## Écarts déclarés
+1. **État des clés en prod : non lisible dans ce commit.** schalterManifest.json liste les clés que le code lit, pas leur valeur ; les extraits de carte prod présents (clesAnProd.txt, karte-prod-r0-1219.json, prod-an-extrait-n.json, tous du 19.12) ne portent AUCUNE clé planspiel:innen_*. Décision : le relevé prend **toutes les clés planspiel:* et fix:planspiel_* du code AN** (77 littéraux relevés dans src/modules/planspiel1215, src/lib, src/modules/v2), **sauf** planspiel:innen_projekte_1218 (reste AUS) et concept:* (dont concept:planspiel_innen_univers_1220, AUS). Variante calculée aussi : les fix:*_1220 AUS (colonne « sans 1220 »).
+2. **Pas de jsdom dans ce dépôt** (npm ls jsdom : absent ; l'environnement vitest du projet n'a pas de DOM). Le banc passe par le vrai pont (innenMotorBauen#lesen, ce que onZiel ouvre) et rend la vraie vue par renderToStaticMarkup ; les clics sont prouvés par la cible ouverte, pas par un clic DOM.
+3. **Scène inventée, stockage local vide** : les lectures par sGet rendent vide ou null, les RPC ne partent pas. Une source branchée qui passe par le serveur sort donc « nicht gelesen » au banc : elle est classée « branchée, non prouvée » (pas comptée dans les 22).
+
+Banc : scripts/c3-innen-releve-1220/releve.test.jsx (vitest, projet baenke, RELEVE_KEYS, RELEVE_OUT, RELEVE_OHNE_1220). Profil chefin, heute 16.12.2026, scène KW 51 du banc des domaines (wocheKw51). Sorties filtrées (montants, heures).
+
+## Tableau des sources (17 intérieurs + Projekte)
+Légende : **lue** = l'hôte la lit et le lecteur l'accepte au banc ; **branchée, non prouvée** = une lecture existe sous clé AN, rien au banc faute de serveur ; **nicht gelesen** = aucune lecture dans l'hôte.
+
+| intérieur | source | statut (clés prod) | sans fix:*_1220 | d'où vient la donnée / pourquoi pas lue |
+|---|---|---|---|---|
+| Anträge | antraege | branchée, non prouvée | idem | innenAntraegeLesen1220.js : state:sonstige_antraege (sGet) |
+| Anträge | mitarbeiter | lue | lue | Stammdaten (innen.js#innenQuellen) |
+| Anträge | signale | **nicht gelesen** | idem | aucune lecture (innenQuellenJe.js#NICHT_HIER.signale) |
+| Baustelle | baustellen, mitarbeiter, schichten, dossiers | lue | lue | Stammdaten, Wochenplan (_schichten.js), host/quellen.js |
+| Baustelle | fahrzeuge | lue | nicht gelesen | innenQuellen1220.js (fzliste) |
+| Baustelle | unterkunft | lue | nicht gelesen | innenListenBaustelle1220.js (unterkunftRepository) |
+| Baustelle | tagesberichte, ln | branchée, non prouvée | nicht gelesen | innenBauLesen1220.js (RPC / sGet) |
+| Baustelle | material, lager | **nicht gelesen** | idem | aucune lecture : n'existent que dans le Wochenplan (days.mat, exclus par la liste blanche de _schichten.js) |
+| Baustelle | signale | **nicht gelesen** | idem | aucune lecture (section Signale : « nicht gelesen ») |
+| Berichte | weeks, baustellen | lue | lue | Wochenplan, Stammdaten |
+| Berichte | tbStand | branchée, non prouvée | idem | innenQuellen1220.js : RPC tagesbericht_stand |
+| Berichte | signale | **nicht gelesen** | idem | aucune lecture |
+| Fahrgemeinschaft | fahrgemeinschaften, vorschlaege, probleme | lue | lue | JE_DOMAENE (fahrgemeinschaft/repository) |
+| Fahrgemeinschaft | baustellen, mitarbeiter | lue | lue | Stammdaten |
+| Fahrgemeinschaft | signale | **nicht gelesen** | idem | aucune lecture |
+| Finanzen | rechnreg | branchée, non prouvée | idem | innenFinanzenLesen1220.js (sGet) |
+| Finanzen | baustellen | lue | lue | Stammdaten |
+| Finanzen | signale | **nicht gelesen** | idem | aucune lecture |
+| Fuhrpark | uebersicht, mitarbeiter | lue | lue | JE_DOMAENE (fuhrparkRepository.uebersicht), Stammdaten |
+| Fuhrpark | fahrten | lue | nicht gelesen | innenQuellen1220.js (fuhrpark/logic) |
+| Fuhrpark | signale | **nicht gelesen** | idem | aucune lecture |
+| Kommunikation | nachrichten, faeden | branchée, non prouvée | idem | kommunikationQuelle.js (sGet / supabase) |
+| Kommunikation | signale | **nicht gelesen** | idem | aucune lecture |
+| Kraftstoff | leitstand, fahrzeuge | lue | lue | JE_DOMAENE + innenQuellen1220.js (kraftstoffRepository) |
+| Kraftstoff | baustellen, mitarbeiter | lue | lue | Stammdaten |
+| Kraftstoff | signale | **nicht gelesen** | idem | aucune lecture |
+| Material | uebersicht, baustellen, mitarbeiter | lue | lue | JE_DOMAENE, Stammdaten |
+| Material | verwaltung | lue | nicht gelesen | verwaltungLesen1220.js |
+| Material | signale | **nicht gelesen** | idem | aucune lecture |
+| Mitarbeiter | mitarbeiter, schichten, dossiers | lue | lue | Stammdaten, Wochenplan, host/quellen.js |
+| Mitarbeiter | tankanfragen | lue | nicht gelesen | innenQuellen1220.js (Leitstand, vue fuel) |
+| Mitarbeiter | unterkunft, fahrgemeinschaft | lue | nicht gelesen | innenListen1220.js |
+| Mitarbeiter | antraege, tagesberichte, nachrichten | branchée, non prouvée | nicht gelesen | innenQuellen1220.js (sGet / RPC) |
+| Mitarbeiter | ln | **nicht gelesen** | idem | aucune lecture : le LN ne porte pas l'id de fiche du Mitarbeiter (lien compte ↔ fiche absent) |
+| Mitarbeiter | (section Signale) | **nicht gelesen** | idem | le lecteur n'a pas de source Signale |
+| Profil (chefin) | dossiers | lue | lue | host/quellen.js |
+| Profil | schirme | **nicht gelesen** | idem | forme dérivée, aucune lecture (NICHT_HIER.schirme) |
+| Projekte (OFF) | projekte, nachtraege, weeks, baustellen, signale | intérieur AUS (relevé seul) | — | JE_DOMAENE.projekte existe ; clé planspiel:innen_projekte_1218 AUS → « Dieses Innere ist ausgeschaltet. » |
+| QM | nichtkonformitaeten | lue | lue | JE_DOMAENE + innenQuellen1220.js (nkStatus) |
+| QM | auditmappen, schulungen | lue | nicht gelesen | qmLesen1220.js |
+| QM | unfaelle | branchée, non prouvée | nicht gelesen | qmLesen1220.js (arbeitsunfall/repository) |
+| QM | einweisungen | **nicht gelesen** | idem | aucune lecture : la seule source est la paie (interdite à l'intérieur) |
+| QM | baustellen, mitarbeiter | lue | lue | Stammdaten |
+| QM | signale | **nicht gelesen** | idem | aucune lecture |
+| Signale | karte, mitarbeiter | lue | lue | carte read_from, Stammdaten |
+| Signale | meldungen | **nicht gelesen** | idem | notificationsRepository.list(who) demande l'identité de l'appareil, hors de l'hôte |
+| Unterkunft | unterkuenfte, baustellen, mitarbeiter | lue | lue | JE_DOMAENE, Stammdaten |
+| Unterkunft | signale | **nicht gelesen** | idem | aucune lecture |
+| Verwaltung | verwaltung, mitarbeiter | lue | verwaltung : nicht gelesen | verwaltungLesen1220.js, Stammdaten |
+| Verwaltung | signale | **nicht gelesen** | idem | aucune lecture |
+| Wochenplan | weeks, baustellen, mitarbeiter | lue | lue | Wochenplan du Leitstand, Stammdaten |
+| Wochenplan | sperren | **nicht gelesen** | idem | innen.js#innenQuellen passe sperren: null : aucune lecture complète des Sperren |
+| Wochenplan | signale | **nicht gelesen** | idem | aucune lecture |
+| Zwilling | profilNamen | lue | lue | host/quellen.js / DROLE_LABEL |
+| Zwilling | familie, live | **nicht gelesen** | idem | aucune lecture (NICHT_HIER.live) ; section Gesten : « nicht gelesen » |
+
+« Keine Einträge » : aucune ligne au banc (la scène est vide ; les sources lues y rendent 0, ce qui prouve la lecture, pas le contenu de la prod).
+
+## Tableau des liens
+| intérieur | maison → intérieur | fiche → intérieur suivant | Zurück | Ablauf öffnen |
+|---|---|---|---|---|
+| Anträge | marche (15/15) | aucun lien objet dans la scène | marche | marche (11, ouvre l'Ablauf) |
+| Baustelle | marche (14/14) | liens = adresses d'écran (Wochenplan), pas d'intérieur | marche | marche |
+| Berichte | marche (47/47) | **ne marche pas** : kasten:<n> et baustelle (sans id) → « Kein eigenes Inneres » (le pont ne connaît pas ces sortes) ; les autres : marche | marche | marche |
+| Fahrgemeinschaft | marche (9/9) | aucun lien dans la scène | marche | marche |
+| Finanzen | marche (45/45) | aucun lien dans la scène | marche | marche |
+| Fuhrpark | marche (37/37) | aucun lien dans la scène | marche | marche |
+| Kommunikation | marche (11/11) | aucun lien dans la scène | marche | marche |
+| Kraftstoff | marche (23/23) | aucun lien dans la scène | marche | marche |
+| Material | marche (27/27) | aucun lien dans la scène | marche | marche |
+| Mitarbeiter | marche (4/4) | lien = adresse d'écran (Wochenplan) | marche | **ne marche pas** : le modèle n'a aucun Ablauf (pas de bouton) |
+| Profil | marche (185/185) | liens = adresses d'écran | marche | non prouvé (1 texte, aucun Ablauf au modèle) |
+| Projekte (OFF) | 0/44 : AUS (voulu) | — | « Zurück » du cadre seul | — |
+| QM | marche (46/46) | aucun lien dans la scène | marche | marche |
+| Signale | marche (202/202) | marche (12/12 testés : ablauf:*, profil:*) | marche | marche |
+| Unterkunft | marche (17/17) | aucun lien dans la scène | marche | marche |
+| Verwaltung | marche (34/34) | aucun lien dans la scène | marche | marche |
+| Wochenplan | marche (93/93) | **ne marche pas** : kasten:<n> et baustelle (sans id) → « Kein eigenes Inneres » | marche | marche |
+| Zwilling | marche (400/400 testés sur 474) | aucun lien | marche | **ne marche pas** : 0 Ablauf au modèle |
+
+**Zurück « figé »** : non reproduit au banc (bouton actif dans les 17 vues avec onZurueck ; actif aussi sans onZurueck). Le banc a concept:planspiel_innen_univers_1220 AUS : l'enveloppe Bild/Liste n'est pas mesurée — à relever en premier si le Chef a l'univers AN.
+
+**Écran Organisation (chiffres)** : non relevé dans ce premier envoi (hors des 17 lecteurs) — suite.
