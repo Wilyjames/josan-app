@@ -3,7 +3,7 @@
 **Clé** : `read_from["concept:v2_assistent_dossier_1220"] = "an"` — AUS par défaut (absente), client seulement. Il faut AUSSI `concept:v2_assistent_1218` (le domaine V2 de Josan, déjà an en prod)
 et `josan:wissen_voll_1213` (la porte des domaines). Lue par `src/modules/v2/gedaechtnis/nachDossier1220.js` (`nachDossierAn`).
 
-**Profil** : Büro avec la vue « plan » et le droit `ansicht.entscheidungen` (Geschäftsführung, Disposition). Un Mitarbeiter n'a pas la vue : « gehört nicht zu deinem Bereich », rien n'est lu.
+**Profil** : Büro mit der Ansicht „plan“ und dem Recht `ansicht.entscheidungen` (Geschäftsführung, Disposition). Ein Mitarbeiter hat die Ansicht nicht: « gehört nicht zu deinem Bereich », nichts wird gelesen.
 
 **Retour (Rückweg)** : clé absente, illisible ou ≠ "an" → `nachDossierDomaenen()` rend `[]` et `dossierQuelleDazu` rend la liste reçue (même objet) : les domaines de Josan, leur routage et les sources lues à l'ouverture sont ceux d'hier.
 Le banc CALCULE la référence à l'exécution (`anschluss/assistent.js` de la base a119ce6601, tête du lot 2,; mêmes domaines, même routage pour 7 questions). Aucune migration, aucune écriture.
