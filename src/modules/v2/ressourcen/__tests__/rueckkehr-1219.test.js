@@ -87,7 +87,9 @@ describe("concept 16.6 — clé concept:v2_ressource_rueckkehr_1219 AUS = app id
     const alle = (d) => readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory()
       ? (x.name === "__tests__" || x.name === "node_modules" ? [] : alle(join(d, x.name))) : (/\.(js|jsx)$/.test(x.name) ? [join(d, x.name)] : [])));
     const nutzer = alle(SRC).filter((f) => /ressourcen\/rueckkehr\.js$/.test(f) === false && /from\s+["'][^"']*\/rueckkehr\.js["']/.test(readFileSync(f, "utf8")));
-    expect(nutzer.map((f) => relative(SRC, f))).toEqual([]);
+    // TRAIN-PRET-7 (décision C3) : 858a418706 (concept:v2_rueckkehr_ecran_1220, AUS = octet, fiche concept-v2-rueckkehr-ecran-1220.md)
+    // monte le moteur dans anschluss/rueckkehrEcht1220.js — seul appelant, registre exact.
+    expect(nutzer.map((f) => relative(SRC, f)).sort()).toEqual(["modules/v2/anschluss/rueckkehrEcht1220.js"]);
   });
 });
 
