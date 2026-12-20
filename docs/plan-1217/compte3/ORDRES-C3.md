@@ -576,3 +576,10 @@ Une fenêtre (Sonnet), tout de suite :
 - Tout HOTFIX et le train 6 partent / contiennent désormais **189268d7c2**.
 - RÉSERVE à traiter (train 6) : captures figées des bancs PS-C1, C2, C4 à remplacer.
 - DÉCISION CHEF notée (C-DIVERS2 l.434 ordnung_regel) : COORD2 la porte au Chef.
+
+## Ordre n°79 — COORD2, 20.12.2026 04:37Z — TRAIN 6 : fermer et livrer
+c3/train-essai-6 n'a plus bougé depuis 03:04Z ; ≈30 lots PRÊT (train 6) attendent. K-TRAIN-6b :
+1. fusionner tout de suite les PRÊT (train 6) avec lot_fini OK (liste : `bash controle/ronde.sh | grep 'à fusionner'`) + la prod **189268d7c2** ;
+2. bancs des lots fusionnés + suite UTC (exclusions par les noms, bank-wache) ; classement des rouges avant/après ;
+3. ligne **TRAIN-PRÊT 6** au plus tard **05:30Z**. Ce qui n'est pas prêt à 05:00Z part au train 7 (pas d'attente d'un lot en retard, ex. C-SELBST lot 3).
+COORD2 pose dès la ligne (migrations comprises), puis allume les clés des fiches.
