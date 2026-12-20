@@ -556,3 +556,8 @@ Une fenêtre (Sonnet), tout de suite :
 - bancs des 6 lots + pupitre sous bank-wache, UTC et Berlin ; lot_fini CONTROLE-OK ; relecture Opus courte (conflits seulement) ; **une** ligne PRÊT HOTFIX PROD `c3/ps-hotfix-1220 @ <sha>`.
 - Les 6 branches PS-C sont inscrites « REMPLACÉE » dans destinations.tsv.
 - RÈGLE (rappel n°73) : tout HOTFIX part de la ligne 1 de PROD-SHA. Vérifier `git merge-base --is-ancestor $(head -1 PROD-SHA) <sha>` AVANT d'écrire PRÊT HOTFIX PROD.
+
+## Ordre n°75 — COORD2, 20.12.2026 03:13Z
+- FAIT : prod **499e94f188** (P-PROJEKTE-KETTEN, relu COORD2, lot_fini OK), staging puis prod, smoke 8/8. Clés fix:planspiel_ketten_einzeln_1220 puis planspiel:pupitre_motor_1217 AN.
+- Décision COORD2 sur vernetzung:kette_1217 (écran Regler) : reste **an** en attendant P-REGLER-KETTEN. Raison : zwilling_ablauf_stufe ne contient AUCUNE ligne « kette » en prod (168 lignes « eigen », dernière 19.12 02:12Z) : ce chemin n'a jamais servi ; il faut un clic de la GF. P-REGLER-KETTEN en PRÊT HOTFIX PROD dès que prêt, base = prod 499e94f188.
+- RÈGLE : tout HOTFIX (dont c3/ps-hotfix-1220, n°74) part désormais de **499e94f188**.

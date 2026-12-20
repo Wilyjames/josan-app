@@ -1,4 +1,5 @@
-9cd6658adfc3cdb0a0d44df967b92ede063592ec
+499e94f1886f609073ad708c1d62a11f5aaa8e97
+# date prod 20.12.2026 03:10Z COORD2 : P-PROJEKTE-KETTEN 499e94f188 (index-ChS8wkr2), smoke 8/8 ; clés ketten_einzeln + pupitre_motor AN (motor était aus 02:34Z-03:12Z)
 # date prod 20.12.2026 02:15Z COORD2 : P-PROJEKTE-MAX 9cd6658adf (index-DrhUkqGv), smoke 8/8 ; clés max_ohne_projekte + pupitre_regeln + pupitre_motor AN
 # 2026-12-20T00:33Z GRANDE MISE À JOUR : prod 437ee538df = TRAIN 5 (essai 8246c9bf7d + 423 commits, contient prod 2fc9b21219), index-RC8QdwZs ; 32 migrations appliquées en prod (20261218540200 → 20261219693000) ; classement n°60 : 0 NOUVEAU (A/K), 2 NOUVEAU (S) corrigés au train 6, 39 NON PROUVÉ (paie/PGlite) ; staging puis prod smoke 8/8 ; essai poussé en avance rapide sur 437ee538df. Clés nouvelles : AUS, allumage une par une ensuite.
 # 2026-12-19T22:52Z prod 2fc9b21219 = hotfix compte 3 K-OHNE-ID-NULL-PROD partie 3 (Warum, TerrainLeitung ; RELU-OK K-REVUE-2 22:40Z) sur prod be0b77c3a3, index-ChPQ0T3w ; clé concept:v2_ohne_id_null_1219 déjà AN

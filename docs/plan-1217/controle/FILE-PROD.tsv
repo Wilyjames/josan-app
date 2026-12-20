@@ -425,3 +425,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T02:56Z	c3/v2-ablaeufe-dossier-1220	3a505e149c	C-DIVERS	C3	CONTROLE-OK	-	concept:v2_ablaeufe_dossier_1220	base 437ee538df (1 commits)
 2026-12-20T03:00Z	c3/v2-assistent-option-gueltig-1220	a82c06928f	C-ASSISTENT	C3	CONTROLE-OK	-	concept:v2_assistent_option_gueltig_1220	base 437ee538df (1 commits)
 2026-12-20T03:01Z	c3/v2-distinkt-klick-1220	c9dc227182	K-LOTS-TAFEL	C3	CONTROLE-OK	-	concept:v2_distinkt_klick_1220	base 437ee538df (2 commits)
+2026-12-20T03:05Z	c3/planspiel-ketten-einzeln-1220	499e94f188	COORD2	C3	CONTROLE-OK	-	fix:planspiel_ketten_einzeln_1220	base 9cd6658adf (1 commits)
