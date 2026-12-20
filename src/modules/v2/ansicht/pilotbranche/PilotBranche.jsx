@@ -18,7 +18,7 @@ import { useLeser } from "../../anschluss/leserHook.js";
 import { vergleichEcht } from "../../vergleich/echt.js";
 import { v2VergleichAn } from "../../vergleich/schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
-import { p3An, p3Messung, quelleText } from "../../pilot/p3Messung.js";   /* C2-PILOT-P3 : concept:v2_pilot_p3_1219 ; AUS : null */
+import { p3An, p3Messung, quelleText } from "../../pilot/p3Messung.js";   /* C2-PILOT-P3 : concept:v2_pilot_p3_1219 ; AUS : null */ import { usePassage1220 } from "../../pilot/passage1220.js"; import { PassageFreigabe } from "./PassageFreigabe.jsx";   /* lot 26 : concept:v2_pilot_passage_1220 ; AUS : null, rien lu */
 
 /** Téléphone : cartes empilées (aucun tableau à défilement latéral) ; repli des détails ≥ 2.75rem. */
 const BRANCHE_CSS = `.v2e [data-pilot^=branche] summary{min-height:2.75rem;display:flex;align-items:center}.v2e [data-pop-zeile]{border-top:1px solid var(--linie-weich);padding:.625rem 0}@container v2e (max-width:40rem){.v2e [data-pop-zeile] dl{display:block}.v2e [data-pop-zeile] dd{margin:0 0 .25rem}}`;
@@ -26,7 +26,7 @@ const NG = ({ w = "nicht gemessen" }) => <span className="v2e-ng">{tt(w)}</span>
 const ICH_TEXT = { sieht: "Sie sehen diesen Bildschirm", nicht: "nicht in der Population", "nicht gelesen": "Ihr Profil: nicht gelesen" };
 
 /** Le contenu (sans lecture) : modèle déjà calculé. Exporté pour les bancs. */
-export function PilotBrancheInhalt({ m }) {
+export function PilotBrancheInhalt({ m, passage = null, profil = null }) {
   const { population: pop, vorschlag: v } = m;
   return (
     <div className="v2e-karte" data-pilot="branche"><style>{BRANCHE_CSS}</style>
@@ -80,22 +80,22 @@ export function PilotBrancheInhalt({ m }) {
         <h4>{tt("Nächster Schritt")}</h4>
         <p data-p4={m.p4.naechste}><b>{tt(m.p4.naechste === "vorbereitung" ? "Vorbereitung" : "Pilot bleibt nur lesen")}</b></p>
         {m.p4.gruende.length ? <ul>{m.p4.gruende.map((g) => <li key={g}>{tt(g)}</li>)}</ul> : null}
-      </section>
+      </section>{passage ? <PassageFreigabe passage={passage} profil={profil} /> : null}
     </div>
   );
 }
 
-function PilotBranche({ karte = null, heute = null, ich = undefined }) {
+function PilotBranche({ karte = null, heute = null, ich = undefined, passagePorten = null }) {
   const wer = ich !== undefined ? ich : verlaufAkteur();
   const stand = useAppStand();
   const L = useLeser();
   const echt = v2EchteDatenAn() && v2VergleichAn() && !!(L && L.darf && L.darf.plan);   // les trois : données réelles, comparaison V1/V2, droit « plan »
   const tag = heute || heuteIso();   // I24 (B-P1) : le MÊME jour que la population, et la comparaison suit minuit (jour dans les dépendances)
   const vergleich = useMemo(() => { if (!echt) return null; try { return vergleichEcht(stand, { heute: tag }); } catch { return null; } }, [echt, stand, tag]);
-  const p3Schalter = p3An();
+  const p3Schalter = p3An(); const passage = usePassage1220(passagePorten ? { porten: passagePorten } : {}); const rollen = passage && passage.modell.rollen;   // lot 26 : clé AUS → null, aucun effet, aucune lecture
   const p3 = useMemo(() => p3Messung({ an: () => p3Schalter }), [p3Schalter]);   // clé AUS → null : befunde et p3Quellen absents, sortie inchangée
-  const m = useMemo(() => brancheModell({ karte, heute, ich: wer, vergleich, ...(p3 ? { befunde: p3.befunde, p3Quellen: p3.quellen } : {}) }), [karte, heute, wer, vergleich, p3]);
-  return <PilotBrancheInhalt m={m} />;
+  const m = useMemo(() => brancheModell({ karte, heute, ich: wer, vergleich, ...(p3 ? { befunde: p3.befunde, p3Quellen: p3.quellen } : {}), ...(rollen ? { rollen } : {}) }), [karte, heute, wer, vergleich, p3, rollen]);
+  return passage ? <PilotBrancheInhalt m={m} passage={passage} profil={L && L.profil} /> : <PilotBrancheInhalt m={m} />;
 }
 
 /** L'hôte : clé concept:v2_pilot_1218 AUS → null (l'écran Pilot reste identique). */

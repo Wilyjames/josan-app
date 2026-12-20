@@ -36,7 +36,7 @@ describe("V2 · PILOT · clé AUS", () => {
     let out = "";
     try { out = execFileSync("git", ["grep", "-l", "pilot1218", "--", "src", ...PAIE_AUSSCHLUSS, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js"], { cwd: WURZEL, encoding: "utf8" }); } catch { out = ""; }
     const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.includes("/__tests__/") && f !== "src/modules/v2/pilot/pilot1218.js");
-    expect(nutzer.sort()).toEqual(["src/modules/v2/ansicht/pilotbranche/PilotBranche.jsx", "src/modules/v2/pilot/branche.js"]);
+    expect(nutzer.sort()).toEqual(["src/modules/v2/ansicht/pilotbranche/PilotBranche.jsx", "src/modules/v2/pilot/branche.js", "src/modules/v2/pilot/passage1220.js"]);   // + passage1220.js : lot 26 n°105 (concept:v2_pilot_passage_1220, AUS ; cause 212bfc1e392) — le cite en commentaire seulement (l. 4), ne l'importe pas
   });
   it("contre-épreuve paie : le parcours de `git grep` exclut tous les fichiers de paie (noms seulement, aucun contenu lu)", () => {
     const quelle = fs.readFileSync(path.join(WURZEL, "docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8");
