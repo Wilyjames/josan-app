@@ -25,6 +25,8 @@
 import { ereignisDef, ereignisNormalisieren } from "./ereignisse.js";
 import { signaleBilden } from "./benachrichtigung.js";
 import { signalVon } from "../../signale1216/signalPlan.js";
+import { abschlussNachweisAn, nachweisAbschluss } from "./abschlussNachweis.js";   // 12.1 l. 894 (concept:v2_abschluss_nachweis_1220) : AUS = rien
+export { V2_ABSCHLUSS_NACHWEIS_SCHALTER, abschlussNachweisAn, nachweisDossier, nachweisAbschluss, nachweisZustand, nachweisStaendeAusVorschau } from "./abschlussNachweis.js";
 
 export const V2_AUDIT_12_SCHALTER = "concept:v2_audit_12_1219";
 
@@ -143,13 +145,21 @@ export function dossierAkte(d, { objektVersionen = {}, aktionen = [] } = {}) {
  *  3e argument (lot c3/v2-abschluss-ln-1220) : { karte, lnAnnahmen }. Clé concept:v2_abschluss_ln_1220 AUS (ou carte absente) :
  *  l'objet d'hier, à l'identique. AN, dossier d'un LN refusé : fermé seulement si, EN PLUS, la pièce lue est recevable et
  *  acceptée par le destinataire habilité (`lnAbschluss`) ; non lue → « offen », avec « nicht gelesen ». */
-export function abschlussStand(d, marken = {}, { karte = null, lnAnnahmen = null } = {}) {
+export function abschlussStand(d, marken = {}, { karte = null, lnAnnahmen = null, nachweisStaende = null } = {}) {   // nachweisStaende (lot c3/v2-abschluss-nachweis-1220) : clé AUS = ignoré
   if (!d) return null;
   const kriterium = [...new Set((d.ursachen || []).map((u) => (ereignisDef(u.typ) || {}).abschluss).filter(Boolean))];
   const handeln = empfaengerFuer(d)[0] || null;
   const m = (marken && handeln && marken[`${d.id}|${handeln}`]) || {};
   const zu = m.ergebnisGeprueft === true;
   const ln = abschlussLnAn(karte) ? lnAbschluss(d, { lnAnnahmen }) : null;
+  const nw = abschlussNachweisAn(karte) ? nachweisAbschluss(d, { nachweisStaende }) : null;   // 12.1 l. 894 : dossier d'un titre échu, clé AN seulement
+  if (nw) {
+    const fertig = zu && nw.zu && (!ln || ln.zu);
+    const zusatz = [ln ? ln.text : null, nw.text].filter(Boolean).join(" · ");
+    return { dossierId: d.id, stand: fertig ? "abgeschlossen" : "offen", handeln, kriterium, ...(ln ? { ln: { gelesen: ln.gelesen, zu: ln.zu, text: ln.text } } : {}),
+      nachweis: { gelesen: nw.gelesen, zu: nw.zu, text: nw.text },
+      text: fertig ? `Ergebnis geprüft · ${zusatz}` : `Offen bis: ${kriterium.join(" · ") || "Kriterium nicht gelesen"} · ${zusatz}` };
+  }
   if (ln) {
     const fertig = zu && ln.zu;
     return { dossierId: d.id, stand: fertig ? "abgeschlossen" : "offen", handeln, kriterium, ln: { gelesen: ln.gelesen, zu: ln.zu, text: ln.text },
