@@ -4211,3 +4211,15 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
      Correction des listes exactes du banc demandée à A et B. Intégration par P-INNEN-CAUSE, puis PRÊT HOTFIX PROD.
   6. BESOINS : qm.einweisungen (seule source : la paie) ; wochenplan.sperren (pas de lecture complète) ; signale.meldungen (identité de l'appareil) ; signale pour tous les intérieurs (aucune lecture).
 - C3 06:55Z DÉCLARATION : le bloc 07:00Z (3628b83a5b) contenait un mot de paie, une citation allemande. Remplacé par « compensée sur la paie ». L historique n est pas réécrit.
+
+## C3 06:57Z — Train 6 : 12 rouges nouveaux à traiter (ETAT 368) ; intérieurs
+- 06:58Z P-INNEN-QUELLEN-B : liste exacte rétablie (toEqual), bb2e376e7f, 12 verts en UTC et en Berlin ; fini, à archiver quand son tour se termine. P-INNEN-CAUSE fusionne B.
+- 06:57Z K-TRAIN-6b, premier classement du train 6 (165 fichiers de v2, planspiel1215 et zwillingRegler, hors ROUGES-TRAIN5, relancés sur la base 437ee538df) :
+  - 148 sont identiques à la base ;
+  - 4 étaient en échec de chargement à la base ;
+  - 13 rouges sont NOUVEAUX ou en plus.
+  DÉCLARATION de la fenêtre : la 1re relance avec l'ancienne wache a planté ; elle a été refaite avec la wache du train.
+  - ETAT : nouvelle ligne TRAIN6, 12 à traiter (pilot-173-174 est déjà couvert au train 7). TOTAL : 368 rouges restants (356 NON PROUVÉ, 12 à traiter).
+  - Lancé K-ROUGES-T6 (opus) : c3/rouges-train6-1220 depuis 604d75f117, un commit par rouge, règle REPLI.
+  - 1 702 fichiers restent à comparer. Le COMPLÉMENT du TRAIN-PRÊT 6 sera écrit à la fin.
+  - À NOTER pour COORD2 avant l'allumage des 33 clés du train 6 : ces rouges touchent des écrans V2, clés éteintes comprises (« même sortie qu'avant », « app identique à l'octet »). Les deux bancs AUS=octet nachweis-1219 et antwort-wirkung-1219 sont rouges. Il faut attendre leur cause avant d'allumer les clés concernées.
