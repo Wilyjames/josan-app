@@ -2,8 +2,7 @@
 //  fix:v2_lage_schnell3_1220 — n°130, 3e lot : weekEinsaetzeLage = weekEinsaetze, valeur pour valeur. Clé absente / « aus » /
 //  « AN » / « true » / vide / « an ». lib/woche.js est de la PAIE : il n'est ni ouvert ni chargé ici, il est remplacé par une
 //  attrape NOMMÉE (weekEinsaetze, fonction pure inventée sur la forme { blocks: [{ pers: [{ perDay }] }] } : une liste NEUVE
-//  d'objets neufs à chaque appel, comme l'original). L'égalité sur les vraies données est prouvée hors banc, en mode tout
-//  (voir la fiche docs/schalter/fix-v2-lage-schnell3-1220.md).
+//  d'objets neufs à chaque appel, comme l'original). Le contrat du cache (copies, recalcul) est celui de weekEinsaetzeCache.js.
 //   ① AUS : weekEinsaetzeLage appelle weekEinsaetze à CHAQUE fois (même compte d'appels qu'hier).
 //   ② AN : mêmes valeurs (toEqual) sur une semaine dense inventée ; une seule rechnung par semaine ; une liste neuve de
 //      copies à chaque appel (trier, annoter ou vider la sienne ne touche pas celle du suivant).
