@@ -6,13 +6,11 @@
 //  ① clé AN : les trois gestes et leurs compteurs ; la liste des Stornos et la réconciliation ; l'anomalie ; dates TT.MM.JJJJ ;
 //     un Ausfall (autre libellé) n'apparaît JAMAIS (aucun motif) ; Schichten non lues : gestes inactifs, rien d'inventé ;
 //  ② le moteur pur (offeneSchichten gesten, stornoSchichten, anomalieVon) : les chiffres du besoin net ne changent pas ;
-//  ③ clé AUS (absente, « aus », « AN », « ») : l'écran = V2LageVoll.jsx + modell.js de la prod 437ee538df, À L'OCTET,
-//     et offeneSchichten rend le même objet ; contre-épreuve : clé AN ≠ base.
+//  ③ clé AUS (absente, « aus », « AN », « »)  : la référence = le même écran, clé ABSENTE, dans le même processus (aucun git,
+//     aucun fichier) ; « aus », « AN », « », un lecteur qui lève et une clé qui lève lui sont égaux À L'OCTET ; preuve pure (AUS = même
+//     objet ou même valeur) ; contre-épreuves : AN ≠ référence, un octet changé rougit. (COORD3 04:23Z, règle 03:02Z)
 //  Données INVENTÉES.
 // ============================================================
-import fs from "node:fs";
-import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h, Fragment } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -21,13 +19,10 @@ import { kopieVerdikte, KOPIE_JETZT } from "../kopie.js";
 import { LageVollAnsicht } from "../V2LageVoll.jsx";
 import { offeneSchichten } from "../modell.js";
 import { stornoSchichten, anomalieVon, istStorno, mitGesten } from "../dreiGesten1220.js";
-import { stornoListeDazu, stornoKnopfDazu, anomalieDazu, ueberfaelligWort, schichtDatum } from "../DreiGesten.jsx";
+import { stornoListeDazu, stornoKnopfDazu, anomalieDazu, ueberfaelligWort, schichtDatum, gestenOffen } from "../DreiGesten.jsx";
 
 const K = "fix:v2_lage_drei_gesten_1220";
 const AUS = [{}, { [K]: "aus" }, { [K]: "AN" }, { [K]: "" }];
-const WURZEL = path.resolve(__dirname, "../../../../../..");
-const BASIS = "437ee538df";
-const DIR = "src/modules/v2/ansicht/lage";
 afterEach(() => schalterLeserSetzen(null));
 
 const HEUTE = "2026-12-16";
@@ -116,40 +111,41 @@ describe("② moteur pur", () => {
   });
 });
 
-/** La base 437ee538df : V2LageVoll.jsx + modell.js, écrits à côté sous des noms temporaires. */
-async function basisLaden(tag) {
-  const zeigen = (f) => execFileSync("git", ["show", `${BASIS}:${DIR}/${f}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
-  const m = path.join(WURZEL, DIR, `.basis-modell-${tag}.tmp.js`), j = path.join(WURZEL, DIR, `.basis-voll-${tag}.tmp.jsx`);
-  const jsx = zeigen("V2LageVoll.jsx");
-  expect(jsx.split('from "./modell.js"').length).toBe(2);
-  fs.writeFileSync(m, zeigen("modell.js"));
-  fs.writeFileSync(j, jsx.replace('from "./modell.js"', `from "./.basis-modell-${tag}.tmp.js"`));
-  return { mod: await import(/* @vite-ignore */ j), modell: await import(/* @vite-ignore */ m), weg: () => { fs.rmSync(m, { force: true }); fs.rmSync(j, { force: true }); } };
-}
 
-describe("③ clé AUS = V2LageVoll.jsx + modell.js de la prod 437ee538df, à l'octet", () => {
-  it("absente, « aus », « AN », « » × 3 modes × Einsätze lus / non lus / vides × réelle / copie", async () => {
-    const b = await basisLaden("dg");
-    try {
-      let n = 0;
-      for (const karte of AUS) for (const startModus of ["prognose", "festgestellt", "simulation"]) for (const einsaetze of [EINS, null, []]) for (const quelle of [echt(), kopie()]) {
-        schalterLeserSetzen(() => karte);
-        const p = { quelle, kette: null, einsaetze, heute: HEUTE, startModus };
-        const neu = r(h(LageVollAnsicht, p));
-        expect(neu, `${JSON.stringify(karte)} · ${startModus}`).toBe(r(h(b.mod.LageVollAnsicht, p)));
-        expect(neu).not.toMatch(/v2l-stornos|Überfällige filtern|data-v2l-anomalie/);
-        n += 1;
-      }
-      expect(n).toBe(72);
-      expect(offeneSchichten(EINS, { heute: HEUTE })).toEqual(b.modell.offeneSchichten(EINS, { heute: HEUTE }));
-    } finally { b.weg(); }
+/** Les variantes AUS de la clé, comparées à la référence = la même carte SANS la clé (même processus, aucun fichier, aucun git). */
+const varianten = (ctx) => [
+  ["« aus »", () => ({ ...ctx, [K]: "aus" })], ["« AN »", () => ({ ...ctx, [K]: "AN" })], ["« »", () => ({ ...ctx, [K]: "" })],
+  ["lecteur qui lève", () => { throw new Error("carte illisible"); }],
+  ["clé qui lève", () => new Proxy({ ...ctx }, { get: (t, k) => { if (k === K) throw new Error("clé illisible"); return t[k]; } })],
+];
+const rendu = (leser, p) => { schalterLeserSetzen(leser); return r(h(LageVollAnsicht, p)); };
+
+describe("③ clé AUS = la référence clé ABSENTE, à l'octet (même processus)", () => {
+  it("« aus », « AN », « », lecteur qui lève, clé qui lève = la référence (clé ABSENTE), à l'octet, sur chaque scène", () => {
+    const SZENEN = [];
+    for (const startModus of ["prognose", "festgestellt", "simulation"]) for (const einsaetze of [EINS, null, []]) for (const quelle of [echt(), kopie()])
+      SZENEN.push({ quelle, kette: null, einsaetze, heute: HEUTE, startModus });
+    let n = 0;
+    for (const ctx of [{}]) for (const p of SZENEN) {
+      const ref = rendu(() => ({ ...ctx }), p);
+      for (const [name, leser] of varianten(ctx)) { expect(rendu(leser, p), `${name} · ${JSON.stringify(ctx)} · ${p.startModus}`).toBe(ref); n += 1; }
+    }
+    expect(n).toBe(90);
   });
-  it("contre-épreuve : clé AN ≠ base", async () => {
-    const b = await basisLaden("dgk");
-    try {
-      schalterLeserSetzen(() => ({ [K]: "an" }));
-      const p = { quelle: echt(), kette: null, einsaetze: EINS, heute: HEUTE };
-      expect(r(h(LageVollAnsicht, p))).not.toBe(r(h(b.mod.LageVollAnsicht, p)));
-    } finally { b.weg(); }
+  it("pur : AUS → gestenOffen rend le MÊME objet ; les aides rendent la valeur d'avant", () => {
+    const o = offeneSchichten(EINS, { heute: HEUTE });
+    for (const [, leser] of [["absente", () => ({})], ...varianten({})]) {
+      schalterLeserSetzen(leser);
+      expect(gestenOffen(o, EINS)).toBe(o);
+      expect(ueberfaelligWort()).toBe("Überfällige");
+      expect(schichtDatum("2026-12-14")).toBe("2026-12-14");
+    }
+  });
+  it("contre-épreuves : clé AN change le rendu ; un octet changé dans la référence rougit", () => {
+    const p = { quelle: echt(), kette: null, einsaetze: EINS, heute: HEUTE };
+    const ref = rendu(() => ({}), p);
+    expect(ref).not.toMatch(/v2l-stornos|Überfällige filtern|data-v2l-anomalie/);
+    expect(rendu(() => ({ [K]: "an" }), p)).not.toBe(ref);
+    expect(rendu(() => ({ [K]: "aus" }), p)).not.toBe(ref.replace(/>([^<])/, ">#"));
   });
 });

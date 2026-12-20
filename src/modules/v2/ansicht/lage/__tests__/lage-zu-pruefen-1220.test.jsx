@@ -5,13 +5,11 @@
 //     dans AUCUN groupe) ; la somme des groupes = le total ; le volet dit le « Lösungsweg », sans id technique ;
 //  ② sans aucune mesure des points isolés : « fragil » dit « nicht gemessen », jamais 0 ;
 //  ③ le moteur pur dienstGruppen / wegText ;
-//  ④ clé AUS (absente, « aus », « AN », « ») × fermeture AN/AUS : l'écran = V2LageVoll.jsx + modell.js de la prod 437ee538df,
-//     À L'OCTET ; contre-épreuve : clé AN ≠ base.
+//  ④ clé AUS (absente, « aus », « AN », « ») × fermeture AN/AUS  : la référence = le même écran, clé ABSENTE, dans le même processus (aucun git,
+//     aucun fichier) ; « aus », « AN », « », un lecteur qui lève et une clé qui lève lui sont égaux À L'OCTET ; preuve pure (AUS = même
+//     objet ou même valeur) ; contre-épreuves : AN ≠ référence, un octet changé rougit. (COORD3 04:23Z, règle 03:02Z)
 //  Données INVENTÉES.
 // ============================================================
-import fs from "node:fs";
-import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -24,9 +22,6 @@ import { dienstGruppen, wegText, DIENST_GRUPPEN } from "../zuPruefen1220.js";
 const K = "fix:v2_lage_zu_pruefen_1220";
 const F = "fix:v2_fermeture_1219";
 const AUS = [{}, { [K]: "aus" }, { [K]: "AN" }, { [K]: "" }];
-const WURZEL = path.resolve(__dirname, "../../../../../..");
-const BASIS = "437ee538df";
-const DIR = "src/modules/v2/ansicht/lage";
 afterEach(() => schalterLeserSetzen(null));
 
 const JETZT = 29923200;
@@ -108,41 +103,44 @@ describe("③ moteur pur", () => {
   });
 });
 
-/** La base 437ee538df : V2LageVoll.jsx + modell.js, écrits à côté sous des noms temporaires. */
-async function basisLaden(tag) {
-  const zeigen = (f) => execFileSync("git", ["show", `${BASIS}:${DIR}/${f}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
-  const m = path.join(WURZEL, DIR, `.basis-modell-${tag}.tmp.js`), j = path.join(WURZEL, DIR, `.basis-voll-${tag}.tmp.jsx`);
-  const jsx = zeigen("V2LageVoll.jsx");
-  expect(jsx.split('from "./modell.js"').length).toBe(2);
-  fs.writeFileSync(m, zeigen("modell.js"));
-  fs.writeFileSync(j, jsx.replace('from "./modell.js"', `from "./.basis-modell-${tag}.tmp.js"`));
-  return { mod: await import(/* @vite-ignore */ j), weg: () => { fs.rmSync(m, { force: true }); fs.rmSync(j, { force: true }); } };
-}
 
-describe("④ clé AUS = V2LageVoll.jsx + modell.js de la prod 437ee538df, à l'octet", () => {
-  it("absente, « aus », « AN », « » × fermeture AN/AUS × 3 modes × 4 sources", async () => {
-    const b = await basisLaden("zp");
-    try {
-      const QS = [echt([], { quellen: {} }), echt(VERDIKTE), echt(VERDIKTE.map(({ einzelpunkte, ...v }) => v)), kopie()];
-      let n = 0;
-      for (const aus of AUS) for (const ferm of [{}, { [F]: "an" }]) for (const startModus of ["prognose", "festgestellt", "simulation"]) for (const quelle of QS) {
-        const karte = { ...aus, ...ferm };
-        schalterLeserSetzen(() => karte);
-        const p = { quelle, kette: null, heute: "2026-12-18", startModus };
-        const neu = r(h(LageVollAnsicht, p));
-        expect(neu, `${JSON.stringify(karte)} · ${startModus}`).toBe(r(h(b.mod.LageVollAnsicht, p)));
-        expect(neu).not.toContain("data-v2l-weg");
-        n += 1;
-      }
-      expect(n).toBe(96);
-    } finally { b.weg(); }
+/** Les variantes AUS de la clé, comparées à la référence = la même carte SANS la clé (même processus, aucun fichier, aucun git). */
+const varianten = (ctx) => [
+  ["« aus »", () => ({ ...ctx, [K]: "aus" })], ["« AN »", () => ({ ...ctx, [K]: "AN" })], ["« »", () => ({ ...ctx, [K]: "" })],
+  ...(Object.keys(ctx).length ? [] : [["lecteur qui lève", () => { throw new Error("carte illisible"); }]]),   // une carte illisible perd aussi le contexte : comparée seulement à la référence vide
+  ["clé qui lève", () => new Proxy({ ...ctx }, { get: (t, k) => { if (k === K) throw new Error("clé illisible"); return t[k]; } })],
+];
+const rendu = (leser, p) => { schalterLeserSetzen(leser); return r(h(LageVollAnsicht, p)); };
+
+describe("④ clé AUS = la référence clé ABSENTE, à l'octet (même processus), fermeture AN et AUS", () => {
+  it("« aus », « AN », « », lecteur qui lève, clé qui lève = la référence (clé ABSENTE), à l'octet, sur chaque scène", () => {
+    const SZENEN = [];
+    for (const startModus of ["prognose", "festgestellt", "simulation"]) for (const quelle of [echt([], { quellen: {} }), echt(VERDIKTE), echt(VERDIKTE.map(({ einzelpunkte, ...v }) => v)), kopie()])
+      SZENEN.push({ quelle, kette: null, heute: "2026-12-18", startModus });
+    let n = 0;
+    for (const ctx of [{}, { [F]: "an" }]) for (const p of SZENEN) {
+      const ref = rendu(() => ({ ...ctx }), p);
+      for (const [name, leser] of varianten(ctx)) { expect(rendu(leser, p), `${name} · ${JSON.stringify(ctx)} · ${p.startModus}`).toBe(ref); n += 1; }
+    }
+    expect(n).toBe(108);   // 12 scènes × (5 variantes sans contexte + 4 avec fermeture AN)
   });
-  it("contre-épreuve : clé AN ≠ base", async () => {
-    const b = await basisLaden("zpk");
-    try {
-      schalterLeserSetzen(() => ({ [K]: "an" }));
-      const p = { quelle: echt(VERDIKTE), kette: null, heute: "2026-12-18" };
-      expect(r(h(LageVollAnsicht, p))).not.toBe(r(h(b.mod.LageVollAnsicht, p)));
-    } finally { b.weg(); }
+  it("pur : AUS → einsatzListe = la référence (clé absente), fermeture AN et AUS ; aucun Lösungsweg", () => {
+    for (const fermeture of [false, true]) {
+      schalterLeserSetzen(() => ({}));
+      const ref = einsatzListe(VERDIKTE, { jetzt: JETZT, fermeture });
+      for (const [, leser] of varianten({})) {
+        schalterLeserSetzen(leser);
+        const l = einsatzListe(VERDIKTE, { jetzt: JETZT, fermeture });
+        expect(l).toEqual(ref);
+        expect(l.gruppen.flatMap((g) => g.eintraege).some((v) => "weg" in v)).toBe(false);
+      }
+    }
+  });
+  it("contre-épreuves : clé AN change le rendu ; un octet changé dans la référence rougit", () => {
+    const p = { quelle: echt(VERDIKTE), kette: null, heute: "2026-12-18" };
+    const ref = rendu(() => ({}), p);
+    expect(ref).not.toContain("data-v2l-weg");
+    expect(rendu(() => ({ [K]: "an" }), p)).not.toBe(ref);
+    expect(rendu(() => ({ [K]: "aus" }), p)).not.toBe(ref.replace(/>([^<])/, ">#"));
   });
 });

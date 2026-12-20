@@ -4,13 +4,11 @@
 //  ① clé AN : le bloc « Fünf Fragen » rend les 5 questions dans l'ordre du concept, chacune avec une réponse tirée de la Lage
 //     ou « nicht gelesen » ; aucune réponse inventée (Lage non lue → 5 × « nicht gelesen ») ;
 //  ② le moteur pur lageFuenfFragen : réponses, premier obstacle, « Kein Hindernis » ;
-//  ③ clé AUS (absente, « aus », « AN », « ») : l'écran = le V2LageVoll.jsx de la prod 437ee538df, À L'OCTET
-//     (3 modes × réelle lue / non lue / copie) ; contre-épreuve : clé AN ≠ base.
+//  ③ clé AUS (absente, « aus », « AN », « »)  : la référence = le même écran, clé ABSENTE, dans le même processus (aucun git,
+//     aucun fichier) ; « aus », « AN », « », un lecteur qui lève et une clé qui lève lui sont égaux À L'OCTET ; preuve pure (AUS = même
+//     objet ou même valeur) ; contre-épreuves : AN ≠ référence, un octet changé rougit. (COORD3 04:23Z, règle 03:02Z)
 //  Données INVENTÉES (copie de référence 17.2 et une chaîne fabriquée).
 // ============================================================
-import fs from "node:fs";
-import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -18,13 +16,11 @@ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { kopieVerdikte, KOPIE_JETZT } from "../kopie.js";
 import { LageVollAnsicht } from "../V2LageVoll.jsx";
 import { lageFuenfFragen, erstesHindernis } from "../fuenfFragen1220.js";
+import { fuenfFragenDazu } from "../FuenfFragen.jsx";
 import { FRAGEN } from "../../../versprechen/versprechen.js";
 
 const K = "concept:v2_fuenf_fragen_1220";
 const AUS = [{}, { [K]: "aus" }, { [K]: "AN" }, { [K]: "" }];
-const WURZEL = path.resolve(__dirname, "../../../../../..");
-const BASIS = "437ee538df";
-const HOST = "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 afterEach(() => schalterLeserSetzen(null));
 
 const echt = (o) => ({ verdikte: [], kopie: false, jetzt: 29923200, bis: null, stand: "2026-12-18", kopf: null, quellen: {}, ...o });
@@ -88,33 +84,38 @@ describe("② moteur pur", () => {
   });
 });
 
-describe("③ clé AUS = le V2LageVoll.jsx de la prod 437ee538df, à l'octet", () => {
-  it("absente, « aus », « AN », « » × 3 modes × réelle lue / non lue / copie", async () => {
-    const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-fuenf-fragen-1220.tmp.jsx");
-    fs.writeFileSync(tmp, execFileSync("git", ["show", `${BASIS}:${HOST}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));
-    try {
-      const alt = await import(/* @vite-ignore */ tmp);
-      const QS = [echt(), echt({ quellen: { Wochenplan: "gelesen" } }), kopie()];
-      let n = 0;
-      for (const karte of AUS) for (const startModus of ["prognose", "festgestellt", "simulation"]) for (const quelle of QS) for (const kette of [null, KETTE]) {
-        schalterLeserSetzen(() => karte);
-        const p = { quelle, kette, heute: "2026-12-18", startModus };
-        const neu = r(h(LageVollAnsicht, p));
-        expect(neu, `${JSON.stringify(karte)} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));
-        expect(neu).not.toContain("data-v2l-fragen");
-        n += 1;
-      }
-      expect(n).toBe(72);
-    } finally { fs.rmSync(tmp, { force: true }); }
+
+/** Les variantes AUS de la clé, comparées à la référence = la même carte SANS la clé (même processus, aucun fichier, aucun git). */
+const varianten = (ctx) => [
+  ["« aus »", () => ({ ...ctx, [K]: "aus" })], ["« AN »", () => ({ ...ctx, [K]: "AN" })], ["« »", () => ({ ...ctx, [K]: "" })],
+  ["lecteur qui lève", () => { throw new Error("carte illisible"); }],
+  ["clé qui lève", () => new Proxy({ ...ctx }, { get: (t, k) => { if (k === K) throw new Error("clé illisible"); return t[k]; } })],
+];
+const rendu = (leser, p) => { schalterLeserSetzen(leser); return r(h(LageVollAnsicht, p)); };
+
+describe("③ clé AUS = la référence clé ABSENTE, à l'octet (même processus)", () => {
+  it("« aus », « AN », « », lecteur qui lève, clé qui lève = la référence (clé ABSENTE), à l'octet, sur chaque scène", () => {
+    const SZENEN = [];
+    for (const startModus of ["prognose", "festgestellt", "simulation"]) for (const quelle of [echt(), echt({ quellen: { Wochenplan: "gelesen" } }), kopie()]) for (const kette of [null, KETTE])
+      SZENEN.push({ quelle, kette, heute: "2026-12-18", startModus });
+    let n = 0;
+    for (const ctx of [{}]) for (const p of SZENEN) {
+      const ref = rendu(() => ({ ...ctx }), p);
+      for (const [name, leser] of varianten(ctx)) { expect(rendu(leser, p), `${name} · ${JSON.stringify(ctx)} · ${p.startModus}`).toBe(ref); n += 1; }
+    }
+    expect(n).toBe(90);
   });
-  it("contre-épreuve : clé AN ≠ base", async () => {
-    const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-fuenf-fragen-1220-k.tmp.jsx");
-    fs.writeFileSync(tmp, execFileSync("git", ["show", `${BASIS}:${HOST}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));
-    try {
-      const alt = await import(/* @vite-ignore */ tmp);
-      schalterLeserSetzen(() => ({ [K]: "an" }));
-      const p = { quelle: kopie(), kette: KETTE, heute: "2026-12-18" };
-      expect(r(h(LageVollAnsicht, p))).not.toBe(r(h(alt.LageVollAnsicht, p)));
-    } finally { fs.rmSync(tmp, { force: true }); }
+  it("pur : AUS → fuenfFragenDazu rend null sans rien calculer, pour chaque variante", () => {
+    for (const [, leser] of [["absente", () => ({})], ...varianten({})]) {
+      schalterLeserSetzen(leser);
+      expect(fuenfFragenDazu({ kopf: null, liste: null, glieder: [], gelesen: true, entscheidung: () => { throw new Error("appelé"); } })).toBe(null);
+    }
+  });
+  it("contre-épreuves : clé AN change le rendu ; un octet changé dans la référence rougit", () => {
+    const p = { quelle: kopie(), kette: KETTE, heute: "2026-12-18" };
+    const ref = rendu(() => ({}), p);
+    expect(ref).not.toContain("data-v2l-fragen");
+    expect(rendu(() => ({ [K]: "an" }), p)).not.toBe(ref);
+    expect(rendu(() => ({ [K]: "aus" }), p)).not.toBe(ref.replace(/>([^<])/, ">#"));
   });
 });

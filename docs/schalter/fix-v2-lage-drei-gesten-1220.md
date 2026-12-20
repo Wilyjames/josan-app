@@ -67,8 +67,7 @@ L'écran est identique, à l'octet, à `V2LageVoll.jsx` + `modell.js` de la prod
 - ① AN : les trois gestes et leurs compteurs ; Schichten non lues → gestes inactifs ; liste des Stornos et réconciliation ; un Ausfall
   n'apparaît jamais ; anomalie et chaîne des preuves ; dates ; les aides AUS ne rendent rien ;
 - ② le moteur pur : les chiffres du besoin net sont inchangés ; AUS → le même objet ;
-- ③ AUS = 437ee538df à l'octet, soit 72 rendus (4 valeurs AUS × 3 modes × Einsätze lus / non lus / vides × réelle / copie), plus
-  `offeneSchichten` identique et une contre-épreuve AN.
+- ③ AUS = la référence (clé ABSENTE, même processus, aucun git ni fichier) à l'octet : « aus », « AN », « », un lecteur qui lève et une clé qui lève, sur chaque scène ; preuve pure ; contre-épreuves (AN ≠ référence, un octet changé rougit).
 
 ## Standardwerte
 
