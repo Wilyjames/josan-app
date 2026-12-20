@@ -64,7 +64,7 @@ Avec `concept:v2_fuenf_fragen_1220` AN, la question 2 compte les quatre groupes.
 - ① AN : quatre groupes dans l'ordre ; l'état inconnu tombe en « zu prüfen » ; somme = total ; Lösungsweg sans id ; « nicht gelesen » si la Lage n'est pas lue ; priorité sur fermeture ;
 - ② « fragil » non mesuré ;
 - ③ le moteur pur ;
-- ④ AUS = 437ee538df à l'octet : 96 rendus (4 valeurs AUS × fermeture AN/AUS × 3 modes × 4 sources), plus une contre-épreuve AN.
+- ④ AUS = la référence (clé ABSENTE, même processus, aucun git ni fichier) à l'octet : « aus », « AN », « », un lecteur qui lève et une clé qui lève, sur chaque scène ; preuve pure ; contre-épreuves (AN ≠ référence, un octet changé rougit).
 
 ## Standardwerte
 

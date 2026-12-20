@@ -55,7 +55,7 @@ Facultatif : `fix:v2_lage_zu_pruefen_1220`, avec lequel la question 2 compte les
 `src/modules/v2/ansicht/lage/__tests__/fuenf-fragen-1220.test.jsx` :
 - ① AN : les 5 questions dans l'ordre et leurs réponses (copie lue, Lage réelle non lue, Lage réelle lue vide), et les règles d'écran ;
 - ② le moteur pur ;
-- ③ AUS (absente, « aus », « AN », « ») = 437ee538df à l'octet, soit 72 rendus (3 modes × 3 sources × chaîne mesurée ou non), avec une contre-épreuve AN.
+- ③ AUS = la référence (clé ABSENTE, même processus, aucun git ni fichier) à l'octet : « aus », « AN », « », un lecteur qui lève et une clé qui lève, sur chaque scène ; preuve pure ; contre-épreuves (AN ≠ référence, un octet changé rougit).
 
 ## Standardwerte
 
