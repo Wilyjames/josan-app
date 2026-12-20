@@ -25,6 +25,7 @@ import { STAMMDATEN_SCHLUESSEL } from "./baustellenQuelle.js";
 import { baustellenNamenAus } from "../lesen/baustellen.js";
 import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";
 import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuellenJe, innenStempel } from "./innenQuellenJe.js";   import { innenListenQuellen } from "./innenListen1220.js";   import { innenListenBaustelle } from "./innenListenBaustelle1220.js";   // PS-C6 lot B 1220 (fix:planspiel_innen_listen_quellen_1220, AUS : le même objet)   // QUELLEN 19.12 (planspiel:innen_quellen_1218, AUS : le même objet)
+import { innenSignaleQuellen, innenSignaleSektion } from "./innenSignale1220.js";   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : le même objet)
 import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -238,7 +239,7 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
   const opt = { profil, heute, rechte, namen: namenNachRecht(profil, { an }) ?? PLANSPIEL_PROFILE.includes(profil), ziel: e.ziel, kw, selbst: null };
   if (e.domaene === "mitarbeiter") { opt.ma = e.ziel; delete opt.ziel; }
   let modell = null;
-  try { const qq = await innenListenBaustelle(e.domaene, await innenListenQuellen(e.domaene, await jeLaden(e.domaene, quellen || innenQuellen(q || {}), { mod, rechte, an, profil }), { rechte, an }), { rechte, an }); modell = innenStempel(f(qq, opt), qq); } catch { return { art: "fehler", domaene: e.domaene }; }
+  try { const qq = innenSignaleQuellen(e.domaene, await innenListenBaustelle(e.domaene, await innenListenQuellen(e.domaene, await jeLaden(e.domaene, quellen || innenQuellen(q || {}), { mod, rechte, an, profil }), { rechte, an }), { rechte, an }), { an, codes: mod.SIGNALE }); modell = innenSignaleSektion(e.domaene, innenStempel(f(qq, opt), qq), qq, { an, ma: opt.ma }); } catch { return { art: "fehler", domaene: e.domaene }; }   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : qq et le modèle eux-mêmes)
   if (!istObj(modell)) return { art: "fehler", domaene: e.domaene };
   return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell };
 }
