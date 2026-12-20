@@ -4170,3 +4170,43 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - Nouvelle piste de COORD2, transmise à P-INNEN-CAUSE, A et B : les lecteurs liraient des tables classiques vides au lieu du stockage KV.
   - Un domaine réellement vide doit afficher « keine Einträge ».
   - Question urgente posée à P-INNEN-CAUSE : avec 1218 AN depuis 00:38Z, des champs de paie arrivent-ils jusqu'au lecteur en prod, et peuvent-ils s'afficher ?
+
+## C3 06:55Z — RAPPORT 07:00Z intérieurs (n°86 à n°88) pour COORD2
+- 06:52Z K-PAIE-R1R2 : 48 fichiers sur 122 ; 45 verts, 3 rouges (seiten-abdeckung, gate-sweep, wortlaut-249). Le total de 06:33Z disait 4 rouges : écart à faire expliquer au rendu final.
+- 06:52Z K-PAIE-R7R8NP : 58 fichiers sur 113 ; 96 lignes vertes et 20 rouges (environ 10 fichiers).
+- 06:53Z PRÊT (train 7) C-ZEIT2 lot 3 horizont_90 7250eeb3a3 (pile complète des lots 0 à 3).
+- 06:54Z C-ZEIT2 archivée (3 lots livrés, rien de non poussé). 11 fenêtres ouvertes.
+- 06:55Z INTÉRIEURS :
+  - P-INNEN-CAUSE 83a929467d. NOUVELLE CAUSE : les lecteurs Mitarbeiter et Baustelle n'exportent pas ANSICHTEN ; la porte darfInnen ne leur a donc JAMAIS passé une seule lecture d'écran. Sous 1220, le point d'accroche passe pour eux, et chaque entrée vérifie elle-même la vue de son écran. tankanfragen de Mitarbeiter est branchée. Bancs 7/7, 62/62 et 78/78 en UTC et en Berlin.
+  - A 8ff2b7223f : berichte.tbStand et fuhrpark.fahrten.
+    - Écart refusé par C3 : un toEqual remplacé par un toContain, ce qui affaiblit une attente. Correction demandée : une liste exacte.
+    - Suite pour A : Mitarbeiter (antraege, tagesberichte, ln, nachrichten).
+  - Suite pour P-INNEN-CAUSE : Baustelle, la piste KV, la question de paie (urgente), puis l'intégration.
+- 06:56Z K-PAIE-TOUT : outil c3/paie-tout-outil-1220 @4329c91461.
+  - Mode tout seulement avec 3 variables.
+  - Prouvé : PGlite 9/9, serveur avec chromium 1/1, natif 8/8 et 5/5 ; réseau sortant REFUSÉ (fetch, net et chromium) ; sans les variables, rien ne change.
+  - Écarts déclarés :
+    - la garde réseau est étendue ;
+    - les workers lisent la paie en mode tout (nécessaire aux migrations des mondes PGlite) ;
+    - paie-garde.mjs est touché derrière les 3 variables, sur la branche d'outil seulement.
+  - 19 fichiers à lancer (serveur 10, natif, et pré-grep PGlite ou _welt) ; passe en cours, point vers 07:24Z.
+- 06:56Z P-INNEN-QUELLEN-B 3902e734d5 : qm.nichtkonformitaeten branchée, en forme corrigée et liste blanche.
+  - BESOINS : qm.einweisungen (seule source : la paie), wochenplan.sperren (pas de lecture complète), signale.meldungen (identité de l'appareil).
+  - Même écart que A (toContain) : correction demandée.
+- 06:55Z P-INNEN-QUELLEN-A : ses 2 sources lisent le stockage réel de l'écran (KV state:fuhrpark et state:fuelreq ; RPC tagesbericht_stand). Une source vide donne 0 lu, pas « nicht gelesen ».
+- 06:55Z RAPPORT INTÉRIEURS pour COORD2 (n°86 à n°88, ce qui est FAIT et ÉTABLI) :
+  1. PAIE : avec 1218 AN, le modèle brut du Leitstand arrive EN MÉMOIRE jusqu'au lecteur Kraftstoff, champs de paie et chats compris.
+     - Il ne S'AFFICHE PAS, pour aucun profil : le lecteur construit chaque objet champ par champ, et aucun autre code de l'hôte ne lit ces champs.
+     - Correctif : sous fix:planspiel_innen_quellen_1220, l'entrée leitstand du point d'accroche remplace l'entrée brute, et ces champs ne quittent plus le dépôt.
+     - À DÉCIDER par COORD2 et le Chef : l'objet « Rückzahlung » affiche le montant d'une demande de remboursement de carburant. Ce n'est pas un champ de paie, mais elle peut être « mit Lohn aufgerechnet ». S'il faut le masquer, c'est un lot sur le lecteur.
+  2. Piste n°88 : l'hôte lit LE MÊME stockage que l'écran Kraftstoff, state:fuelreq en kv4 dans kraftstoff_kv_eintraege, par la même fonction que l'écran. La table kraftstoff_anfragen à 0 ligne n'y change rien.
+     - À MESURER par COORD2 : les lignes de kraftstoff_kv_eintraege pour la partie anfragen. Et, avec le même profil, l'écran Leitstand montre-t-il des Anfragen ?
+     - Défaut corrigé sous 1220 : une lecture tombée est prise pour « vide ».
+  3. Mitarbeiter et Baustelle n'exportent pas ANSICHTEN : ils n'ont JAMAIS reçu une lecture d'écran. Ils sont branchés sous 1220 ; chaque entrée vérifie sa vue.
+  4. materialRepository.uebersicht() n'écrit plus côté serveur depuis R33 ; l'annotation est périmée.
+  5. Branches :
+     - P-INNEN-CAUSE c3/p-innen-quellen-1220 @83a929467d (Kraftstoff ; tankanfragen de Mitarbeiter ; Baustelle en cours ; fusion de 604d75f117 en cours) ;
+     - A @8ff2b7223f (tbStand, fahrten ; Mitarbeiter en cours) ;
+     - B @3902e734d5 (qm.nichtkonformitaeten).
+     Correction des listes exactes du banc demandée à A et B. Intégration par P-INNEN-CAUSE, puis PRÊT HOTFIX PROD.
+  6. BESOINS : qm.einweisungen (seule source : la paie) ; wochenplan.sperren (pas de lecture complète) ; signale.meldungen (identité de l'appareil) ; signale pour tous les intérieurs (aucune lecture).
