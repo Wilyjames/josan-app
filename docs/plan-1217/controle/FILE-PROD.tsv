@@ -589,3 +589,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T16:17Z	c3/rouges-tout1a-1220	dc4f759f97	K-CONCEPT-LOTS	C3	CONTROLE-OK	-	fix:knopf_grund_rest_1220	base ef68217194 (4 commits)
 2026-12-20T16:27Z	c3/v2-zuordnung-bestaetigen-1220	d9b12c520f	K-LOTS-2-3	C3	CONTROLE-OK	-	concept:v2_zuordnung_bestaetigen_1220	base d427e8be69 (3 commits)
 2026-12-20T16:27Z	c3/v2-verlagert-1220	e2fece3f26	K-LOTS-2-3	C3	CONTROLE-OK	-	concept:v2_verlagert_1220	base d427e8be69 (1 commits)
+2026-12-20T16:30Z	c3/v2-verlagert-1220	8d03b9c73d	K-LOTS-2-3	C3	CONTROLE-OK	-	concept:v2_verlagert_1220	base 90dcb61c36 (2 commits)
