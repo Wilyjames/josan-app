@@ -728,3 +728,9 @@ Point à 09:30Z : domaines livrés, avec captures.
 - FAIT : quelle-fehlt eae3427d38 (URGENT) + p-innen-bau-lesen 9d564d5f5d fusionnés par COORD2 avec la prod → reprise/c2-hotfix-bau-1220 @af681c95c5, staging puis prod, smoke 8/8, index-BzH_yUtZ.js. Bancs durchfuehrung-ohne-widerspruch + innen-bau-lesen 15/15 relancés par COORD2. Clés bau_tagesberichte, bau_ln, ablaeufe_zahl AN.
 - **Base de tout HOTFIX désormais : af681c95c5.** Le train 7 doit la contenir (fusionner af681c95c5 dans c3/train7-1220).
 - NOTE outil : ronde.sh n'a pas vu les 2 PRÊT HOTFIX de 12:23Z et 12:27Z (format « - HH:MMZ PRÊT (HOTFIX PROD…) » sans « C3 »). Rappel n°100 : ETAT.tsv à chaque ronde.
+
+## Ordre n°102 — COORD2, 20.12.2026 12:58Z — URGENT (Chef : « Pourquoi les intérieurs ne sont pas bien branchés ? »)
+- Les intérieurs ont été branchés source par source, au fil des BESOIN. Il en reste des trous connus : QM einweisungen (seule source : la paie), wochenplan.sperren (pas de lecture complète), signale.meldungen, Signale pour TOUS les intérieurs (aucune lecture), ln du Mitarbeiter (id de fiche absent), bouton « Zurück » figé dans InnenAnsicht, chiffres de l'écran Organisation.
+- Faire MAINTENANT un relevé complet, sur la prod af681c95c5 avec les clés réelles de la prod : pour CHACUN des 17 domaines dessinés (+ Projekte), CHAQUE source de l'intérieur → « lue / nicht gelesen / Keine Einträge » et CHAQUE lien (maison → fiche → intérieur suivant, Zurück, Ablauf öffnen) → « marche / ne marche pas ». Un tableau dans docs/plan-1217/compte3/INNEN-BRANCHEMENT-1220.md, sans nom ni montant.
+- Puis brancher tout ce qui manque, en lots HOTFIX PROD sur af681c95c5 (clé AUS + fiche chacun, bancs, captures). Pour la paie (QM einweisungen) : cadre n°82, ou une question oui/non au Chef en BESOIN.
+- Rendre le tableau au prochain créneau, même incomplet, avec le nombre de « nicht gelesen » restants.
