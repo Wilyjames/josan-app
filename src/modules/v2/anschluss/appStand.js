@@ -11,7 +11,7 @@
 //  unterkuenfte, katalog — zusatz.js) ; `appStand()` rend le plan complété de ces parts (rien sans plan déposé).
 //  PUR (aucun import hors du lot).
 // ============================================================
-import { v2EchteDatenAn } from "./schalter.js";
+import { v2EchteDatenAn, appStandRelaisAn } from "./schalter.js";   // + fix:app_stand_relais_1220 (AUS : rien ne change)
 
 const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "week"];
 let STAND = null;
@@ -37,7 +37,7 @@ const wecken = () => {
 
 /** Dépose l'état reçu par le relais (clé AUS : rien). Mêmes références qu'avant : rien ne change, personne n'est réveillé. */
 export function appStandMelden(p, { an = v2EchteDatenAn, jetzt = uhr } = {}) {
-  if (!an() || !p || typeof p !== "object") return false;
+  if (!an() || !p || typeof p !== "object") return false; if (appStandRelaisAn()) return meldenFlach(p, jetzt);   /* fix:app_stand_relais_1220 */
   if (STAND && FELDER.every((k) => STAND[k] === (p[k] ?? null))) return false;
   const alt = STAND;
   STAND = Object.freeze(Object.fromEntries(FELDER.map((k) => [k, p[k] ?? null])));
@@ -98,4 +98,36 @@ export const appStandVersion = () => VERSION;
 export const appStandZeiten = () => ZEITEN;
 export function appStandAbonnieren(f) { HOERER.add(f); return () => HOERER.delete(f); }
 /** Bancs seulement. */
-export function _appStandLeeren() { STAND = null; TEIL = null; MIT = null; SELBST = null; SELBST_MIT = null; ZEITEN = Object.freeze({}); VERSION += 1; }
+export function _appStandLeeren() { ZULETZT = null; STAND = null; TEIL = null; MIT = null; SELBST = null; SELBST_MIT = null; ZEITEN = Object.freeze({}); VERSION += 1; }
+// fix:app_stand_relais_1220 (20.12.2026, n°124 « l'app est devenue lente ») — l'app redonne au relais du Wochenplan de NOUVELLES
+// références au CONTENU identique (même tableau élément par élément, même objet champ par champ) : chaque dépôt réveillait les ~30
+// abonnés useAppStand de l'app. AN : un champ égal en surface garde l'ANCIENNE référence ; personne n'est réveillé tant qu'aucune
+// valeur lue ne change. L'heure de lecture (appStandZeiten) reçoit les MÊMES valeurs que sous AUS (la référence reçue est suivie à
+// part, dans ZULETZT) ; on ne réveille que si l'une de ces valeurs change. AUS (défaut) : rien ne change.
+// Fiche : docs/schalter/fix-app-stand-relais-1220.md ; banc : src/__tests__/c3-app-stand-relais-1220/relais-gleich-1220.test.js.
+let ZULETZT = null;
+function flachGleich(a, b) {
+  if (a === b) return true;
+  if (a == null || b == null || typeof a !== "object" || typeof b !== "object") return false;
+  if (Array.isArray(a) || Array.isArray(b)) { if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; }
+  const pa = Object.getPrototypeOf(a), pb = Object.getPrototypeOf(b);
+  if (pa !== pb || (pa !== Object.prototype && pa !== null)) return false;
+  const ka = Object.keys(a), kb = Object.keys(b); if (ka.length !== kb.length) return false;
+  for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || a[k] !== b[k]) return false;
+  return true;
+}
+function meldenFlach(p, jetzt) {
+  const ein = Object.fromEntries(FELDER.map((k) => [k, p[k] ?? null]));
+  const vorher = STAND && ZULETZT && ZULETZT.stand === STAND ? ZULETZT.ein : STAND;   // les références que AUS aurait gardées (ZULETZT vaut pour CE STAND seulement)
+  if (vorher && FELDER.every((k) => vorher[k] === ein[k])) return false;
+  const t = jetzt();
+  const z = { ...ZEITEN }; let zeitNeu = false;
+  for (const k of FELDER) if (ein[k] != null && (!vorher || vorher[k] !== ein[k]) && z[k] !== t) { z[k] = t; zeitNeu = true; }
+  const neu = Object.fromEntries(FELDER.map((k) => [k, STAND && flachGleich(STAND[k], ein[k]) ? STAND[k] : ein[k]]));
+  const standNeu = !STAND || FELDER.some((k) => STAND[k] !== neu[k]);
+  if (zeitNeu) ZEITEN = Object.freeze(z);
+  if (standNeu) STAND = Object.freeze(neu);
+  ZULETZT = { stand: STAND, ein };
+  if (standNeu || zeitNeu) { VERSION += 1; wecken(); }
+  return true;
+}

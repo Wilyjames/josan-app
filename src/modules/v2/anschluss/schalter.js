@@ -37,3 +37,6 @@ export const v2SignalZustaendeAn = () => { try { return schalterAn(V2_SIGNAL_ZUS
 // 12.3 règle 2 (20.12) — les mises à jour informatives d'un même profil en UNE ligne ; livrée AUS : « Meine Signale » à l'octet.
 export const V2_SIGNALE_BUENDELN = "concept:v2_signale_buendeln_1220";
 export const v2SignaleBuendelnAn = () => { try { return schalterAn(V2_SIGNALE_BUENDELN) === true; } catch { return false; } };
+// fix:app_stand_relais_1220 (AUS) : le relais du Wochenplan ne réveille ses abonnés que si une valeur lue change (anschluss/appStand.js).
+export const APP_STAND_RELAIS = "fix:app_stand_relais_1220";
+export const appStandRelaisAn = () => { try { return schalterAn(APP_STAND_RELAIS) === true; } catch { return false; } };
