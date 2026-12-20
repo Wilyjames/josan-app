@@ -112,6 +112,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_dossier_vier_sichten_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Akte gemeinsamen Ursprungs, jeder Fakt mit seinem Stand, jedes Profil sieht seinen Teil" },   // lot c3 20.12 (12.2 l. 906)
   { key: "concept:v2_verdikt_rolle_1220", phase: "vorbereitung", sieht: PLAN, was: "Lage: derselbe Fall, je Rolle im erlaubten Detail" },   // lot c3 20.12 (17.1 L3, l. 1304)
   { key: "concept:v2_sicht_baustelle_1220", phase: "vorbereitung", sieht: PLAN, was: "Rechte je Baustelle: verborgene Baustelle nur „nicht verfügbar“" },   // c3 lot 18 (20.12, §16.5 ; décision du Chef 21:22Z)
+  { key: "concept:v2_sicht_kanal_1220", phase: "vorbereitung", sieht: PLAN, was: "Rechte je Baustelle auch in Export, Verlauf und Assistent" },   // c3 lot 19 (20.12, §10.2 / §16.5 ; décision du Chef 21:22Z)
   { key: "concept:v2_zuordnung_bestaetigen_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Dossier: „Zuordnung bestätigen“ bei Vorschlägen nur nach Text (lokal)" },
   { key: "concept:v2_abschluss_ln_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: LN abgelehnt erst erledigt, wenn eine annehmbare Fassung beim berechtigten Empfänger angekommen ist" },
   { key: "concept:v2_dossier_akte_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: auslösendes Ereignis, Vorfall, erreichte Objekte mit Version, schon getan (lesbar, ohne Kennungen)" },
