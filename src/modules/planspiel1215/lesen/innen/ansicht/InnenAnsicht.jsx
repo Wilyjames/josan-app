@@ -26,7 +26,7 @@
 //   « Ablauf öffnen » → onZiel(« ablauf:<id> »). Absent (clé AUS) : aucun bouton, rien ne change.
 // ============================================================
 import { innenCss } from "./stil.js";   import { form1220 } from "./innenForm1220.js";   export { form1220 };   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { keineEintraege1220 } from "../../../../../lib/fixPlanspielInnenQuellen1220.js";   import { ablaeufeZahl1220 } from "../../../../../lib/fixPlanspielAblaeufeZahl1220.js";   /* P-INNEN-BAU-LESEN C : « N laufen · M im Katalog » (AUS : le nombre) */   /* P-INNEN-QUELLEN 1220 : source des objets LUE et vide → « Keine Einträge. » (AUS : null) */   // fix:planspiel_null_1218 (AUS : null → comme avant)
-import { kastenLinks1220 } from "../../../../../lib/fixPlanspielInnenLiensKasten1220.js";   import { nichtGelesenAnzeige } from "../quelleWort.js";   import { innenTexteAn, zustandKlar, nichtGelesenKlar } from "../../../../../lib/fixPlanspielInnenTexte1219.js";   // une clé de source → son mot allemand (19.12) ; TEXTE 1219 : fix:planspiel_texte_1219 (AUS = hier)
+import { kastenLinks1220 } from "../../../../../lib/fixPlanspielInnenLiensKasten1220.js";   import { nichtGelesenAnzeige } from "../quelleWort.js";   import { innenTexteAn, zustandKlar, nichtGelesenKlar } from "../../../../../lib/fixPlanspielInnenTexte1219.js";   import { knopfGrundRest } from "../../../../../lib/fixKnopfGrundRest1220.js";   /* fix:knopf_grund_rest_1220 (AUS : à l'octet) */   // une clé de source → son mot allemand (19.12) ; TEXTE 1219 : fix:planspiel_texte_1219 (AUS = hier)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
 export const INNEN_SCHLUESSEL = INNEN_ANSICHT_SCHALTER;
@@ -388,7 +388,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
       <style>{innenCss()}</style>
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
-          <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
+          <button type="button" className="pi-knopf" disabled={!zurueck} title={knopfGrundRest(!zurueck, "Schon auf der obersten Ebene")} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
           <ol className="pi-pfad">
             {pfadVoll.map((p, i) => {
               const letzt = i === pfadVoll.length - 1;

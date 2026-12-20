@@ -39,6 +39,10 @@ const KOMPLEMENTE = Object.freeze({
   "src/modules/v2/ansicht/inverse/InverseEcht.jsx": Object.freeze([
     [' import { EntlastungBelegt } from "./EntlastungBelegt.jsx";   /* C3 K-ENTLASTUNG-BELEGT : concept:v2_entlastung_belegt_1219 (+ echte_daten) ; AUS : rend null, à l\'octet */', ""],
     ["<EntlastungBelegt stand={stand} heute={heute} horizontTage={horizont} option={{ id: o.id, art: o.art, anzahl: r.anzahl, verfuegbarAb: o.verfuegbarAb }} funktion={s.funktion} />", ""],
+    // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220, clé fix AUS) : son import et les title des deux boutons bloqués, nommés
+    ["   import { knopfGrundRest } from \"../../../../lib/fixKnopfGrundRest1220.js\";   // fix:knopf_grund_rest_1220 (AUS : \u00e0 l'octet)", ""],
+    [" title={knopfGrundRest(!r.ab, \"Schon der fr\u00fcheste Termin\")}", ""],
+    [" title={knopfGrundRest(r.anzahl <= 1, \"Mindestens eine\")}", ""],
   ]),
   "src/modules/v2/ziel/strategie.js": Object.freeze([
     ["export function einheiten(o, bis) {", "function einheiten(o, bis) {"],
