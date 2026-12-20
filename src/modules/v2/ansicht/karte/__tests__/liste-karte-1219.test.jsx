@@ -141,7 +141,7 @@ describe("concept 10.2 « Liste oder Karte » · ④ gardes", () => {
   });
   it("V2LageVoll.jsx : aucune ligne ajoutée ; les 4 compléments présents, une fois chacun", () => {
     const s = lies(HOST);
-    expect(s.split("\n").length).toBe(basis(HOST).split("\n").length + 1);   // +1 exact : 4a7d93629a (K-SELBST-LESEN, « const selbst = useSelbstStand(stand, leser) », sous fix:v2_selbst_lesen_1219), voulu et compté 157 par C3 n°70 (lage-voll-c1-1219) ; rien d'autre
+    expect(s.split("\n").length).toBe(basis(HOST).split("\n").length);
     for (const f of ['import { useListeKarte } from "../karte/ListeKarte.jsx";', "const lk = useListeKarte();", "{lk.knopf}</div>", "{lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map("])
       expect(s.split(f).length - 1, f).toBe(1);
   });
