@@ -57,7 +57,7 @@ it("relevé", async () => {
     const L = { art: r && r.art };
     const m = r && r.modell;
     // fiche → intérieur suivant : chaque lien du modèle, ouvert par le pont
-    const ziele = [...new Set([...(m && Array.isArray(m.links) ? m.links.map((l) => l.nach) : []), ...(m && Array.isArray(m.objekte) ? m.objekte.map((o) => o.innen).filter(Boolean) : [])])];
+    const ziele = [...new Set([...(m && Array.isArray(m.links) ? m.links.map((l) => l.nach) : []), ...(m && Array.isArray(m.objekte) ? m.objekte.map((o) => (typeof o.innen === "string" && o.innen ? `innen:${o.innen}` : null)).filter(Boolean) : [])])];
     L.ziele = [];
     for (const z of ziele.slice(0, 12)) { let x = null; try { x = await motor.lesen(z); } catch (e) { x = { art: "throw" }; } L.ziele.push([String(typeof z === "string" ? z : JSON.stringify(z)).replace(/[0-9a-f]{8,}/g, "#"), x ? x.art : null, x && x.modell && x.modell.domaene || x && x.domaene || null]); }
     // la vue rendue : Zurück, liens, « Ablauf öffnen »

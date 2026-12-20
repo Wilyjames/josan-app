@@ -1,6 +1,8 @@
 # INNEN-BRANCHEMENT 1220 — relevé des sources et des liens des intérieurs (ordre n°102, mission 1)
 
-**En tête : 22 sources « nicht gelesen » (aucune lecture dans l'hôte) + 11 sources branchées mais non prouvées au banc (lecture KV/RPC, rien sans réseau) · 4 liens « ne marche pas » (+ 2 intérieurs sans « Ablauf öffnen »).**
+**En tête (mise à jour 20.12., 2e envoi) : 26 sources « nicht gelesen » (22 dans les intérieurs + 4 dans l'écran Organisation) + 11 sources branchées mais non prouvées au banc · 2 liens « ne marche pas » (`kasten:<n>` dans Wochenplan et Berichte ; corrigé par L1 sous clé AUS) + 2 intérieurs sans « Ablauf öffnen » · Zurück : marche partout (non reproduit, univers AN et nur Bild AN compris).**
+
+**Correction du 1er envoi** : j'avais compté 4 liens morts (`kasten:<n>` et `baustelle`, dans Wochenplan et Berichte). Mesure refaite avec la vue réelle : le lien d'un objet `innen: "baustelle"` est rendu `innen:baustelle` (pas `baustelle`) et il ouvre l'aperçu des Baustellen de la KW → **marche**. Mon premier banc ouvrait la valeur brute `baustelle`. Restent 2 liens morts : `kasten:<n>`.
 
 20.12.2026, compte 3, fenêtre P-INNEN-RELEVE. Base : prod `af681c95c5` (branche `reprise/c2-hotfix-bau-1220`, `git rev-parse` = af681c95c5b3ff0e41ea492363c504d054e6db3a). Aucune correction. Aucun accès à la prod, à staging ni à Supabase.
 
@@ -79,7 +81,7 @@ Légende : **lue** = l'hôte la lit et le lecteur l'accepte au banc ; **branché
 |---|---|---|---|---|
 | Anträge | marche (15/15) | aucun lien objet dans la scène | marche | marche (11, ouvre l'Ablauf) |
 | Baustelle | marche (14/14) | liens = adresses d'écran (Wochenplan), pas d'intérieur | marche | marche |
-| Berichte | marche (47/47) | **ne marche pas** : `kasten:<n>` et `baustelle` (sans id) → « Kein eigenes Inneres » (le pont ne connaît pas ces sortes) ; les autres : marche | marche | marche |
+| Berichte | marche (47/47) | **ne marche pas** : `kasten:<n>` (pastille grise « Kein eigenes Inneres » : ni la vue ni le pont ne connaissent la sorte « kasten ») ; `innen:baustelle` → aperçu des Baustellen de la KW : marche ; `baustelle:<id>` : marche | marche | marche |
 | Fahrgemeinschaft | marche (9/9) | aucun lien dans la scène | marche | marche |
 | Finanzen | marche (45/45) | aucun lien dans la scène | marche | marche |
 | Fuhrpark | marche (37/37) | aucun lien dans la scène | marche | marche |
@@ -93,9 +95,25 @@ Légende : **lue** = l'hôte la lit et le lecteur l'accepte au banc ; **branché
 | Signale | marche (202/202) | marche (12/12 testés : ablauf:*, profil:*) | marche | marche |
 | Unterkunft | marche (17/17) | aucun lien dans la scène | marche | marche |
 | Verwaltung | marche (34/34) | aucun lien dans la scène | marche | marche |
-| Wochenplan | marche (93/93) | **ne marche pas** : `kasten:<n>` et `baustelle` (sans id) → « Kein eigenes Inneres » | marche | marche |
+| Wochenplan | marche (93/93) | **ne marche pas** : `kasten:<n>` (Schicht → son Kasten : pastille grise) ; `innen:baustelle` et `baustelle:<id>` : marche | marche | marche |
 | Zwilling | marche (400/400 testés sur 474) | aucun lien | marche | **ne marche pas** : 0 Ablauf au modèle |
 
-**Zurück « figé »** : non reproduit au banc (bouton actif dans les 17 vues avec `onZurueck` ; actif aussi sans `onZurueck`). Le banc a `concept:planspiel_innen_univers_1220` AUS : l'enveloppe Bild/Liste n'est pas mesurée — à relever en premier si le Chef a l'univers AN.
+**Zurück « figé »** : **non reproduit.** Preuves :
+- banc de rendu (17 vues, univers AUS) : le bouton est actif, avec ou sans `onZurueck` ;
+- scène locale `scripts/c3-zurueck-szene/szene.html` + `run.mjs` (vrai `innenMotorBauen` + `InnenSchicht` + vues réelles, Chromium 390, vite local, données inventées), variantes univers AUS, `concept:planspiel_innen_univers_1220` AN, et `fix:planspiel_innen_nur_bild_1220` AN, 10 intérieurs : niveau 1 → Zurück → niveau 0 → Zurück → la ville, à chaque fois ; en Bild, maison → fiche → lien → niveau 1 → Zurück → niveau 0 ;
+- VRAIE ville de la scène du dépôt (`host/__tests__/browser/planspiel.html`, `scripts/c3-zurueck-szene/stadt.mjs`, clé univers ajoutée à la volée dans le navigateur, aucun fichier changé ; vue univers bien montée : `data-univers` présent) : Wochenplan, Mitarbeiter, Berichte, Fuhrpark, univers AUS / AN / nur Bild AN : `1->0`, puis `0->ville`, aucune erreur de page.
+- Non mesuré : les montages Quartiere / Zentrale (le bouton « Quartiere » n'apparaît pas dans la scène avec `?montage=1`). C'est le seul chemin où Zurück efface d'abord une `auswahl` (`host/innenSchicht.jsx:140`) : à relever sur une capture du Chef. **L7 n'est donc pas codé.**
 
-**Écran Organisation (chiffres)** : non relevé dans ce premier envoi (hors des 17 lecteurs) — suite.
+## Écran Organisation (V2 Digitaler Zwilling, mode « Organisation »)
+Monté par `src/modules/v2/ansicht/zwilling/V2Zwilling.jsx:399` sous `concept:v2_profile15_ecran_1220`, SANS `daten` → `organisationBild({ tabelle: rechteTabelle(), konten: null, abwesend: null, plagen: null })` (`src/modules/v2/arbeit/organisation.js:76`), et `alleProfile({})` sans `fakten`. Banc : `scripts/c3-innen-releve-1220/organisation.test.jsx` (profil chefin, table des droits inventée ou absente).
+
+| chiffre (15 profils) | statut | d'où / pourquoi |
+|---|---|---|
+| Profil (Rechte) | lue | `lib/rechteSpeicher.js#rechteTabelle` (table lue par l'app) ; table absente → « Rechte nicht gelesen » (15/15) |
+| Konten | **nicht gelesen** (15/15) | `konten` jamais passé : aucune lecture des comptes par profil |
+| Personen (+ « mit mehreren Funktionen », « Funktion besetzt ») | **nicht gelesen** (15/15) | même source `konten` ; `abwesend` jamais passé (« Abwesend » seulement, jamais le motif) |
+| Kapazität aus Arbeitszeiten | **nicht gemessen** (15/15) | `plagen` (plages de travail) jamais passé |
+| Ergebnisse (34 valeurs) | **nicht gelesen** (34/34) | `alleProfile({})` : aucun `fakten` par profil n'est lu |
+
+## Lots
+- **L1** `fix:planspiel_innen_liens_kasten_1220` (AUS) : branche `c3/p-innen-liens-kasten-1220` @ 5281cdc9a1 (contient af681c95c5). Fiche `docs/schalter/fix-planspiel-innen-liens-kasten-1220.md`.
