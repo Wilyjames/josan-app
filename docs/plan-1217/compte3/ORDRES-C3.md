@@ -851,3 +851,12 @@ Point à 09:30Z : domaines livrés, avec captures.
 - À FAIRE en HOTFIX PROD sur la prod actuelle, clé neuve AUS fix:wochenplan_v2_unten_1220 (AUS = rendu d'aujourd'hui à l'octet) : AN → le Wochenplan s'ouvre directement sur le PLANNING (sélecteur de semaine puis Kästen) ; TOUS ces blocs V2 passent SOUS le planning, dans une seule section repliée par défaut « Analyse der Woche » (un bouton pour l'ouvrir, puis chaque bloc lui-même replié avec son titre et un compteur). « Neue Baustelle · Simulation » : repliée, l'équipe jamais listée en entier par défaut. Rien supprimé, rien changé dans les calculs.
 - Si l'hôte est épinglé (App.jsx / Wochenplan), le dire tout de suite en BESOIN : le Chef a déjà été interrogé sur App.jsx (D13) et je lui demande son accord.
 - Captures 390 AN/AUS obligatoires, avec le haut de page = le planning. Priorité avant tout autre lot.
+
+## Ordre n°123 — COORD2, 20.12.2026 19:03Z — TRÈS URGENT, CHEF : « L'app est devenue lente, hotfix »
+- FAIT 18:58Z : 3 lots rouges (tout36b, preex2, preex2-ab) en prod → 87e9ac4042, index-D6LIh8Xw.js, smoke 8/8. Les 3 clés fg_echt, ein_ausfuehrer, ergebnis_1218 NE SONT PAS allumées tant que la lenteur n'est pas réglée.
+- MESURE PROVISOIRE 19:02Z : concept:v2_messen_echt_1219, concept:v2_lage_komplett_1219, concept:v2_team_ecran_1219 remises à « aus » (staging + prod), allumées entre 17:00 et 17:58Z, juste avant la plainte.
+- À FAIRE AVANT TOUT, avec n°122 dans le MÊME lot (clé fix:wochenplan_v2_unten_1220) :
+  1. MESURER, sur la carte de clés réelle (controle/CLES-PROD-1330.tsv + n°110/113/116/118/119/120/121), le temps d'ouverture du Wochenplan et du Leitstand au téléphone (profil chefin, KW 51 réelle si possible, sinon une scène de taille réelle : environ 150 personnes, environ 40 Baustellen). Dire quelles lectures et quels calculs coûtent le plus (Verdikt je Schicht avec 15 sources, Heute auf den Baustellen, Nächste 24 Std, Prognosen, Neue Baustelle avec la liste de l'équipe, la liste des alertes, la Lage).
+  2. Clé AN : les blocs V2 sont en bas, repliés, et NE SONT NI LUS NI CALCULÉS tant que leur section n'est pas ouverte (chargement paresseux). Le planning s'affiche d'abord, sans attendre la V2.
+  3. Donner le temps avant/après dans le PRÊT. Je l'allume tout de suite après la pose.
+- Si une autre clé allumée aujourd'hui est la cause (R3 16:09Z, train 7 14:26Z…), le dire : je l'éteins.

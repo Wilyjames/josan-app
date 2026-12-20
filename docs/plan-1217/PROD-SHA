@@ -1,4 +1,5 @@
-e464e1f6c3cb067e1f082f33babf9785c9827da6
+87e9ac4042dc39e292c9cc3efc9a1065982f1cd1
+# date prod 20.12.2026 18:58Z COORD2 : intégration reprise/c2-hotfix-h17-1220 87e9ac4042 = prod e464e1f6c3 + rouges-tout36b 079870503a + rouges-preex2 5af0c8d2e6 + rouges-preex2-ab 7d8dd54a6c (index-D6LIh8Xw.js), smoke 8/8 ; LENTEUR signalée par le Chef 19:0xZ → clés messen_echt, lage_komplett, team_ecran remises à « aus » (staging + prod)
 # date prod 20.12.2026 18:24Z COORD2 : intégration reprise/c2-hotfix-h16-1220 e464e1f6c3 = prod 712abfbaa3 + v2-zuordnung-server c6f5009943 (table v2_signal_marken existante, RLS vérifiée staging + prod) (index-Bq-wz-eV.js), smoke 8/8 ; clé fix:v2_zuordnung_server_1220 AN 18:26Z ; 0 erreur
 # date prod 20.12.2026 17:56Z COORD2 : intégration reprise/c2-hotfix-h15-1220 712abfbaa3 = prod 97cb936e80 + ablauf-oeffnen ad9848aae4 + szenarien-knopf-stil adb0a82ecf + allumer-r3b 9a932afb44 + v2-verlagert 8d03b9c73d (index-B-3F2xl9.js), smoke 8/8 ; 5 clés AN 17:58Z ; 0 erreur
 # date prod 20.12.2026 17:27Z COORD2 : intégration reprise/c2-hotfix-h14-1220 97cb936e80 = prod 890d924aa5 + variante-neu 7e3e5c1581 (§13.6) + scene-drapeau c1c7175115 + zuordnung-bestaetigen 5d59fb55cb (§12.2) + verlust-korrektur f9bce510a4 (§6.4) (index-Bvwd8ZLS.js), smoke 8/8 ; 3 clés AN 17:29Z ; page de connexion 0 erreur

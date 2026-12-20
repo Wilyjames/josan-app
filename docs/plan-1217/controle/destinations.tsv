@@ -278,3 +278,7 @@ c3/v2-zuordnung-server-1220	c6f5009943	DÉPLOYÉ (dans e464e1f6c3, clé AN)	n°1
 reprise/c2-hotfix-h16-1220	e464e1f6c3	DÉPLOYÉ (prod)	n°121
 c3/rouges-preex2-1220	5af0c8d2e6	HOTFIX PROD (PRÊT C3, rouges PREEX-2, remplace f845ed8884)	n°100
 c3/rouges-preex2-ab-1220	7d8dd54a6c	HOTFIX PROD (PRÊT C3, n°100 rouges PREEX-2 A et B)	n°100
+c3/rouges-tout36b-1220	079870503a	DÉPLOYÉ (dans 87e9ac4042)	n°123
+c3/rouges-preex2-1220	5af0c8d2e6	DÉPLOYÉ (dans 87e9ac4042)	n°123
+c3/rouges-preex2-ab-1220	7d8dd54a6c	DÉPLOYÉ (dans 87e9ac4042)	n°123
+reprise/c2-hotfix-h17-1220	87e9ac4042	DÉPLOYÉ (prod)	n°123
