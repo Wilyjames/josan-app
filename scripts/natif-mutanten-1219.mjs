@@ -14,6 +14,12 @@
 //    R : sans les refus R1 (CLI, binding, experimental, fils natifs)     → rouge (R1)
 //    T : outil sans le test du NOM avant lecture                         → natif-ausschluss rouge
 //    K : throw synchrone remis dans readdir / opendir à callback          → wache-rueckruf rouge (fdir / tinyglobby)
+//    E : sans le refus des commandes en CHAÎNE (D6)                      → natif-garde rouge
+//    G : service esbuild reconnu par le seul motif du chemin (D7)         → natif-garde rouge (appelant forgé par vm) — esbuild requis
+//    H : refus child_process remis en throw synchrone (D8)                → wache-rueckruf rouge
+//    L : binaire natif lisible / copiable (R6)                           → natif-garde rouge
+//    M : createReadStream refusé en throw synchrone (R10)                → wache-rueckruf rouge
+//    U : outil, « bin/vite » non borné (R9)                              → natif-ausschluss rouge
 // ============================================================
 import fs from "node:fs";
 
@@ -31,12 +37,22 @@ const BLOECKE = {
   D: [["const esbMit = (o) => ({ ...(o || {}), plugins: [esbVor(), ", "const esbMit = (o) => ({ ...(o || {}), plugins: ["]],
   R: [
     ["      if (u && !vonHuelle) natifModulPruefen(u, ctx.parentURL);   // R1\n", ""],
-    ["natifKindPruefen([r[0], Array.isArray(r[1]) ? r[1] : null]); ", ""],
-    ["natifKindPruefen([r[0]]); ", ""],
+    ["natifKindPruefen([r[0], Array.isArray(r[1]) ? r[1] : null], ketten(n, r)); ", ""],
+    ["natifKindPruefen([r[0]], ketten(n, r)); ", ""],
     ['    if (w === "rolldown-experimental") { api[n] = function () { throw new NatifRefus(`rolldown/experimental.${n}`, "natif-experimental", "scan / dev non enveloppés"); }; continue; }\n', ""],
   ],
   // K-TRAIN-5 22:40Z, banc src/__tests__/wache-rueckruf-1219.test.js : throw SYNCHRONE remis dans readdir / opendir à callback
   K: [['for (const f of ["readdir", "opendir"]) fs[f] = mitRueckruf(fs[f], (d, opt) => pruefeListe(d, opt));', 'for (const f of ["readdir", "opendir"]) { const o = fs[f]; fs[f] = function (d, opt, ...r) { pruefeListe(d, opt); return o.call(this, d, opt, ...r); }; }']],
+  // K-REVUE-3 : D6 (chaîne), D7 (service esbuild), D8 (child_process asynchrone), R6 (binaire lu), R10 (createReadStream), R9 (outil)
+  E: [["  for (const c of k) { const m = NATIF_KETTE.exec(c); if (m) throw new NatifRefus(`${m[1]} (commande en chaîne)`, \"natif-kind\", \"processus natif non enveloppé\"); }   // D6\n", ""]],
+  G: [['    if (was === "binaire esbuild" && dienst(teile, k)) return;', '    if (was === "binaire esbuild" && /\\/node_modules\\/esbuild\\/lib\\//.test(aufrufer())) return;']],
+  H: [['  const istRefus = (e) => e instanceof Error && (e.code === "PAIE" || e.code === "NATIF" || e.code === "PGLITE");', "  const istRefus = () => false;"]],
+  L: [
+    ["const pruefeLesen = (p) => { if (typeof p === \"number\") return; natifBinPruefen(p); if", "const pruefeLesen = (p) => { if (typeof p === \"number\") return; if"],
+    ["const pruefeQuelle = (q) => { natifBinPruefen(q); if", "const pruefeQuelle = (q) => { if"],
+  ],
+  M: [["  try { pruefeLesen(p); } catch (e) { const s = new Readable({ read() {} }); s.path = brut(p); process.nextTick(() => s.destroy(e)); return s; }", "  pruefeLesen(p);"]],
+  U: [["|createBuilder|bin\\/vite(?:[^a-z]|$)|deno", "|createBuilder|bin\\/vite|deno"]],
   T: [
     ["  if (PAIE_NAME(basis)) return { paie: basis };\n", "  "],
     ["const k = basis + e; if (PAIE_NAME(k)) return { paie: basis }; if", "const k = basis + e; if"],

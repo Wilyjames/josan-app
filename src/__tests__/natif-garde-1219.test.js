@@ -15,6 +15,7 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import cp from "node:child_process";
 import crypto from "node:crypto";
+import vm from "node:vm";
 
 const T = fs.mkdtempSync(path.join(os.tmpdir(), "natif-garde-"));
 const LESEN = path.join(T, "lesen.ndjson");
@@ -37,18 +38,21 @@ const DATEIEN = {
   "src/e_pg_pfad.js": 'import x from "../node_modules/@electric-sql/pglite/index.js";\nexport default x;\n',
   [`${PG.join("/")}/package.json`]: '{"name":"@electric-sql/pglite","version":"0.0.0","main":"index.js","type":"module"}\n',
   [`${PG.join("/")}/index.js`]: "export default 1;\n",
+  "node_modules/esbuild/bin/esbuild": "synthetique\n",                 // R6 : binaires natifs SYNTHÉTIQUES (nom seul jugé)
+  "node_modules/@esbuild/linux-x64/bin/esbuild": "synthetique\n",
 };
 for (const [rel, text] of Object.entries(DATEIEN)) { const p = path.join(T, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); }
 const E = (n) => path.join(T, "src", `e_${n}.js`);
 
 afterAll(() => {
   const dirs = new Set();
-  for (const rel of [...Object.keys(DATEIEN), "lesen.ndjson"]) {
+  for (const rel of [...Object.keys(DATEIEN), "lesen.ndjson", "r1-out.js", "neutre-lien", "kopie-bin"]) {   // R7 : r1-out.js aussi
     try { fs.unlinkSync(path.join(T, rel)); } catch { /* déjà absent */ }
     for (let d = path.dirname(rel); d !== "."; d = path.dirname(d)) dirs.add(d);
   }
   for (const d of [...dirs].sort((a, b) => b.length - a.length)) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide ou absent */ }
-  for (const d of ["scan", "dist", ""]) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide ou absent */ }
+  try { fs.rmSync(path.join(T, "vite-cache"), { recursive: true, force: true }); } catch { /* absent */ }   // R8 : le cache vite du banc, dossier PROPRE (jamais T entier : faux pglite)
+  for (const d of ["kopie-dir", "scan", "dist", ""]) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide ou absent */ }
 });
 
 const lesen = () => (fs.existsSync(LESEN) ? fs.readFileSync(LESEN, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
@@ -174,7 +178,7 @@ describe("R2 — esbuild : un greffon de l'appelant rend un contenu pour un chem
 });
 
 describe("D4 — serveur vite : le scan des dépendances (rolldown/experimental scan) est REFUSÉ ; noDiscovery + entries [] → pas de scan", () => {
-  const server = async (od) => { const { createServer } = await import("vite"); return createServer({ configFile: false, root: path.join(T, "scan"), logLevel: "silent", server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: od }); };
+  const server = async (od) => { const { createServer } = await import("vite"); return createServer({ configFile: false, root: path.join(T, "scan"), logLevel: "silent", cacheDir: path.join(T, "vite-cache"), server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: od }); };   // R8 : cacheDir propre
   const scanRefus = () => journal().filter((z) => z.art === "natif-experimental" && z.pid === process.pid).length;
   it("avec découverte (entries index.html) : refus « rolldown/experimental.scan » au journal, xLohnA jamais lu", async () => {
     const n0 = scanRefus();
@@ -183,6 +187,7 @@ describe("D4 — serveur vite : le scan des dépendances (rolldown/experimental 
     await s.close();
     expect(scanRefus()).toBeGreaterThan(n0);
     expect(imJournal("scan/xLohnA.js")).toBe(false);   // ni lu par Node (aucun refus de lecture), ni par le scan natif (refusé avant)
+    expect(fs.existsSync(path.join(T, "scan/.vite"))).toBe(false);   // R8 : rien laissé sous la racine du serveur
   }, 30000);
   it("noDiscovery: true + entries: [] : aucun scan, 0 refus", async () => {
     const n0 = journal().filter((z) => z.pid === process.pid).length;
@@ -236,5 +241,50 @@ describe("rollup", () => {
     await expect(r(E("milieu"))).rejects.toThrow(PAIE);
     await expect(r(E("pg_spez"))).rejects.toThrow(PGLITE);
     await expect(reqP("rollup").rollup({ input: E("paie"), onwarn() {} })).rejects.toThrow(PAIE);
+  });
+});
+
+describe("K-REVUE-3 D6 — commande en CHAÎNE (exec, shell: true, sh -c) : l'outil en position de mot → REFUS", () => {
+  it("execSync, spawnSync(sh -c), spawnSync({ shell: true }), chemin .bin → REFUS ; un nom voisin (esbuild-wasm, @rollup/…) passe", () => {
+    expect(() => cp.execSync("echo x; esbuild --version")).toThrow(/esbuild \(commande en chaîne\)/);
+    expect(() => cp.execSync("FOO=1 node_modules/.bin/rolldown -v")).toThrow(/rolldown|CLI rolldown/);
+    expect(() => cp.spawnSync("sh", ["-c", "true && rollup -v"])).toThrow(/rollup \(commande en chaîne\)/);
+    expect(() => cp.spawnSync("bash", ["-lc", "(esbuild x)"])).toThrow(/esbuild \(commande en chaîne\)/);
+    expect(() => cp.spawnSync("true; rolldown x", { shell: true })).toThrow(/rolldown \(commande en chaîne\)/);
+    expect(() => cp.execFileSync("x", ["esbuild"], { shell: true })).toThrow(/esbuild \(commande en chaîne\)/);
+    expect(String(cp.execSync("echo esbuild-wasm @rollup/plugin-x vite-plugin-esbuild"))).toMatch(/esbuild-wasm/);
+    expect(String(cp.execFileSync("echo", ["esbuild"]))).toMatch(/esbuild/);   // forme fichier SANS shell : un argument n'est pas une commande
+  });
+});
+
+describe("K-REVUE-3 D7 — service esbuild : chemin RÉEL de lib/main.js enveloppé ET args exacts, sinon REFUS", () => {
+  const da = wo("esbuild");
+  (da ? it : it.skip)(da ? "build neutre passe (service admis) ; appelant forgé (vm, faux main.js) / autres args / autre version → REFUS" : "NON PROUVÉ (paquet absent)", async () => {
+    const esb = await laden("esbuild");
+    const r = await esb.build({ entryPoints: [E("neutral")], bundle: true, write: false, format: "esm" });
+    expect(r.outputFiles.length).toBe(1);
+    const bin = path.join(path.dirname(path.dirname(da)), "..", "@esbuild/linux-x64/bin/esbuild");
+    const als = (fname, args) => vm.runInThisContext("(cp, b, a) => cp.spawnSync(b, a)", { filename: fname })(cp, bin, args);
+    expect(() => als(path.join(T, "node_modules/esbuild/lib/main.js"), [`--service=${esb.version}`, "--ping"])).toThrow(/binaire esbuild/);
+    const main = fs.realpathSync(path.join(path.dirname(da), "main.js"));
+    expect(() => als(main, ["--version"])).toThrow(/binaire esbuild/);
+    expect(() => als(main, ["--service=0.0.1", "--ping"])).toThrow(/binaire esbuild/);
+    expect(() => als(main, [`--service=${esb.version}`, "--ping", "x"])).toThrow(/binaire esbuild/);
+  }, 30000);
+});
+
+describe("K-REVUE-3 R6 — le binaire natif ne se lit ni ne se copie (nom, puis chemin réel d'un lien)", () => {
+  it("readFileSync / copyFileSync / cpSync / lien neutre → REFUS natif-binaire-lecture", () => {
+    for (const rel of ["node_modules/esbuild/bin/esbuild", "node_modules/@esbuild/linux-x64/bin/esbuild"]) {
+      const p = path.join(T, rel);
+      expect(() => fs.readFileSync(p)).toThrow(/binaire natif/);
+      expect(() => fs.copyFileSync(p, path.join(T, "kopie-bin"))).toThrow(/binaire natif/);
+      expect(() => fs.cpSync(path.dirname(p), path.join(T, "kopie-dir"), { recursive: true })).toThrow(/binaire natif/);
+      expect(fs.existsSync(path.join(T, "kopie-dir/esbuild"))).toBe(false);
+    }
+    fs.symlinkSync(path.join(T, "node_modules/esbuild/bin/esbuild"), path.join(T, "neutre-lien"));
+    expect(() => fs.readFileSync(path.join(T, "neutre-lien"))).toThrow(/binaire natif/);
+    expect(fs.existsSync(path.join(T, "kopie-bin"))).toBe(false);
+    expect(journal().filter((z) => z.art === "natif-binaire-lecture" && z.pid === process.pid).length).toBeGreaterThanOrEqual(7);
   });
 });

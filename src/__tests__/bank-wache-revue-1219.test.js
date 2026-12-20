@@ -20,7 +20,7 @@ const schreiben = (name, text) => { const p = path.join(T, name); fs.writeFileSy
 const OPS = {
   readFileSync: "fs.readFileSync(P)", readFile: "new Promise((a, b) => fs.readFile(P, (e) => (e ? b(e) : a())))",
   promisesReadFile: "fs.promises.readFile(P)", openSync: "fs.openSync(P, 'r')", open: "new Promise((a, b) => fs.open(P, 'r', (e) => (e ? b(e) : a())))",
-  promisesOpen: "fs.promises.open(P, 'r')", createReadStream: "fs.createReadStream(P)", copyFileSync: "fs.copyFileSync(P, P + '.kopie')",
+  promisesOpen: "fs.promises.open(P, 'r')", createReadStream: "new Promise((a, b) => { const s = fs.createReadStream(P); s.on('error', b); s.on('open', () => { s.destroy(); a(); }); })",   // R10 (K-REVUE-3) : le refus arrive par « error » copyFileSync: "fs.copyFileSync(P, P + '.kopie')",
 };
 const DIR_OPS = {
   readdirSync: "fs.readdirSync(P)", readdir: "new Promise((a, b) => fs.readdir(P, (e) => (e ? b(e) : a())))", promisesReaddir: "fs.promises.readdir(P)",

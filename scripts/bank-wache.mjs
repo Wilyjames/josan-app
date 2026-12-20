@@ -31,6 +31,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { syncBuiltinESMExports } from "node:module";
 import cp from "node:child_process";
 import wt from "node:worker_threads";
+import { Readable } from "node:stream";
 import { istPaie, istOhneAusnahme, PaieGelesen, gardeKind, journalPfad, refusJournal, refusZahl } from "./paie-garde.mjs";
 
 const SELBST = fileURLToPath(import.meta.url);
@@ -93,7 +94,12 @@ export class PaieVerzeichnis extends Error {
 const ROH_REALPATH = fs.realpathSync.native;
 const echt = (p) => { try { return ROH_REALPATH(p); } catch { return null; } };   // R4
 const echtGesperrt = (p) => { const r = echt(p); return r != null && r !== formen(p)[formen(p).length - 1] && istGesperrt(r) ? r : null; };   // R4
-const pruefeLesen = (p) => { if (typeof p === "number") return; if (istPglitePfad(p)) throw new PgliteRefus(p, "pglite-lecture"); if (istGesperrt(p)) throw new PaieGelesen(formen(p)[0]); const r = echtGesperrt(p); if (r) throw new PaieGelesen(r); };
+// K-REVUE-3 R6 : le BINAIRE natif (esbuild/bin/esbuild, @esbuild/*/bin/*) ne se lit ni ne se copie : une copie hors de node_modules
+// porterait un nom neutre et échapperait au refus des processus fils. Par le NOM (toutes formes) puis le chemin RÉEL.
+// LIMITE (déclarée) : un lien DUR vers le binaire n'a pas d'autre nom à juger.
+const NATIF_BIN = /\/node_modules\/(?:esbuild\/bin\/esbuild|@esbuild\/[^/]+\/bin\/[^/]+)$/;
+const natifBinPruefen = (p) => { if (p == null || typeof p === "number") return; for (const k of [...formen(p), echt(p)]) if (k && NATIF_BIN.test(k.split("\\").join("/"))) throw new NatifRefus(k, "natif-binaire-lecture", "binaire natif lu ou copié"); };
+const pruefeLesen = (p) => { if (typeof p === "number") return; natifBinPruefen(p); if (istPglitePfad(p)) throw new PgliteRefus(p, "pglite-lecture"); if (istGesperrt(p)) throw new PaieGelesen(formen(p)[0]); const r = echtGesperrt(p); if (r) throw new PaieGelesen(r); };
 const pruefeDir = (d) => { if (typeof d === "number") return; if (istPglitePfad(d) || istPglitePfad(path.join(brut(d), "x"))) throw new PgliteRefus(d, "pglite-listage"); if (istGesperrt(d)) throw new PaieVerzeichnis(d); const r = echtGesperrt(d); if (r) throw new PaieVerzeichnis(r); };
 const sync = (orig, pruefe) => function (p, ...r) { pruefe(p); return orig.call(this, p, ...r); };
 // K-TRAIN-5 22:40Z : API À CALLBACK (dernier argument = fonction) → le refus est rendu PAR LE CALLBACK (process.nextTick), jamais levé
@@ -106,7 +112,13 @@ const mitRueckruf = (orig, pruefe) => function (p, ...r) {
 };
 const prom = (orig, pruefe) => function (p, ...r) { try { pruefe(p); } catch (e) { return Promise.reject(e); } return orig.call(this, p, ...r); };
 // lectures et ouvertures (et copies d'un fichier : la source est lue)
-for (const f of ["readFileSync", "openSync", "createReadStream", "copyFileSync"]) if (typeof fs[f] === "function") fs[f] = sync(fs[f], pruefeLesen);
+for (const f of ["readFileSync", "openSync", "copyFileSync"]) if (typeof fs[f] === "function") fs[f] = sync(fs[f], pruefeLesen);
+// K-REVUE-3 R10 : createReadStream refusé → un flux DÉTRUIT qui émet « error » au tick suivant (comme un ENOENT de Node), jamais un throw
+// synchrone ; le refus est au journal (constructeur) et l'original n'est pas appelé : rien n'est ouvert.
+fs.createReadStream = ((o) => function (p, ...r) {
+  try { pruefeLesen(p); } catch (e) { const s = new Readable({ read() {} }); s.path = brut(p); process.nextTick(() => s.destroy(e)); return s; }
+  return o.call(this, p, ...r);
+})(fs.createReadStream);
 for (const f of ["readFile", "open", "copyFile"]) if (typeof fs[f] === "function") fs[f] = mitRueckruf(fs[f], pruefeLesen);
 for (const f of ["readFile", "open", "copyFile"]) if (typeof fs.promises[f] === "function") fs.promises[f] = prom(fs.promises[f], pruefeLesen);
 // ---------- listages : REFUS, jamais de filtre ----------
@@ -137,7 +149,7 @@ fs.promises.rm = ((o) => function (p, opt, ...r) { try { if (rekursiv(opt)) abst
 // ---------- copie d'arbre (cpSync, cp, promises.cp) ----------
 // K-REVUE-3 D2 : la racine seule ne suffit pas. Une fonction filter est injectée : elle LÈVE (PaieGelesen / PgliteRefus /
 // PaieVerzeichnis) pour chaque source refusée, AVANT que l'élément soit lu ou listé, puis chaîne le filter déjà fourni.
-const pruefeQuelle = (q) => { if (istPglitePfad(q)) throw new PgliteRefus(q, "pglite-lecture"); if (istGesperrt(q)) throw new PaieGelesen(formen(q)[0]); const r = echtGesperrt(q); if (r) throw new PaieGelesen(r); };
+const pruefeQuelle = (q) => { natifBinPruefen(q); if (istPglitePfad(q)) throw new PgliteRefus(q, "pglite-lecture"); if (istGesperrt(q)) throw new PaieGelesen(formen(q)[0]); const r = echtGesperrt(q); if (r) throw new PaieGelesen(r); };
 const mitFilter = (opt) => { const o = opt && typeof opt === "object" ? opt : {}; const vor = typeof o.filter === "function" ? o.filter : null; return { ...o, filter: (q, z) => { pruefeQuelle(q); return vor ? vor(q, z) : true; } }; };   // D2
 fs.cpSync = ((o) => function (q, z, opt) { pruefeQuelle(q); return o.call(this, q, z, mitFilter(opt)); })(fs.cpSync);
 fs.cp = ((o) => function (q, z, opt, cb) { if (typeof opt === "function") { cb = opt; opt = undefined; } try { pruefeQuelle(q); } catch (e) { if (typeof cb === "function") { process.nextTick(cb, e); return undefined; } throw e; } return o.call(this, q, z, mitFilter(opt), cb); })(fs.cp);
@@ -194,14 +206,37 @@ function aufrufer() {
   }
   return "";
 }
-function natifKindPruefen(teile) {
+// K-REVUE-3 D6 : une commande en CHAÎNE (exec / execSync, option shell, sh|bash -c "…") qui nomme l'outil en position de mot, avec ou
+// sans npx ni chemin. Plus large que la forme fichier : « git grep esbuild » passé en CHAÎNE est refusé aussi (faux positif DÉCLARÉ ;
+// la forme execFile("git", [...]) reste libre). LIMITE : alias, variable ($X) et eval du shell ne sont pas décidés.
+const NATIF_KETTE = /(?:^|[\s;&|("'`])(?:npx\s+(?:-\S+\s+)*)?(?:[^\s;&|("'`]*\/)?(esbuild|rolldown|rollup)(?=$|[\s;&|)"'`@])/;
+const SHELL = /^(?:ba|da|z|k|a)?sh$/;
+const optVon = (r) => r.slice(1).find((x) => x != null && typeof x === "object" && !Array.isArray(x));
+/** Les commandes en chaîne d'un appel child_process (nom de l'API, arguments). */
+function ketten(n, r) {
+  if (n === "exec" || n === "execSync") return [String(r[0] ?? "")];
+  const args = Array.isArray(r[1]) ? r[1].map(String) : []; const k = [];
+  const o = optVon(r); if (o && o.shell) k.push([String(r[0] ?? ""), ...args].join(" "));
+  if (SHELL.test(path.basename(String(r[0] ?? "")))) { const i = args.findIndex((a) => /^-[a-z]*c[a-z]*$/.test(a)); if (i >= 0 && args[i + 1] != null) k.push(args[i + 1]); }
+  return k;
+}
+// K-REVUE-3 D7 : le service d'esbuild n'est admis que (1) lancé depuis le chemin RÉEL d'un esbuild/lib/main.js ENVELOPPÉ par cette garde
+// (inscrit par natifHuelle) ET (2) avec EXACTEMENT ["--service=<version de ce paquet>", "--ping"]. Tout autre appelant ou argument : refus.
+const ESBUILD_DIENST = new Map();   // chemin réel de lib/main.js → version
+function dienst(teile, k) {
+  if (k.length) return false;
+  const a = aufrufer(); const v = ESBUILD_DIENST.get(echt(a) || a); const args = teile[1];
+  return v != null && Array.isArray(args) && args.length === 2 && args[0] === `--service=${v}` && args[1] === "--ping";
+}
+function natifKindPruefen(teile, k = []) {
   const roh = teile.filter((x) => x != null).map((x) => (typeof x === "string" ? x : Array.isArray(x) ? x.join(" ") : "")).join(" ").trim();
   const namen = teile.filter((x) => typeof x === "string").map((x) => path.basename(x));
   for (const [re, was] of NATIF_KOMMANDO) {
-    if (!re.test(roh) && !namen.some((n) => re.test(n))) continue;
-    if (was === "binaire esbuild" && /\/node_modules\/esbuild\/lib\//.test(aufrufer())) return;   // le service d'esbuild, lancé par son API enveloppée
+    if (!re.test(roh) && !namen.some((n) => re.test(n)) && !k.some((c) => re.test(c))) continue;
+    if (was === "binaire esbuild" && dienst(teile, k)) return;   // D7 : le service d'esbuild, lancé par son API enveloppée
     throw new NatifRefus(was, "natif-kind", "processus natif non enveloppé");
   }
+  for (const c of k) { const m = NATIF_KETTE.exec(c); if (m) throw new NatifRefus(`${m[1]} (commande en chaîne)`, "natif-kind", "processus natif non enveloppé"); }   // D6
 }
 const NATIF_PRAEFIX = `${pathToFileURL(SELBST).href}.natif/`;   // URL des enveloppes générées (aucun fichier sur disque)
 const NATIF_NAMEN = { esbuild: ["build", "context", "buildSync"], rolldown: ["rolldown", "build", "watch"], rollup: ["rollup", "watch"], vite: ["build"], "rolldown-experimental": ["scan", "dev"] };
@@ -231,7 +266,7 @@ function natifWerkzeug(url) {
 function natifQuelle(w, ziel) {
   const z = JSON.stringify(ziel);
   return [`import * as echt from ${z};`, `import { natifHuelle } from ${JSON.stringify(pathToFileURL(SELBST).href)};`, `export * from ${z};`,
-    `const h = natifHuelle(${JSON.stringify(w)}, echt);`, ...NATIF_NAMEN[w].map((n) => `export const ${n} = h.api.${n};`),
+    `const h = natifHuelle(${JSON.stringify(w)}, echt, ${z});`, ...NATIF_NAMEN[w].map((n) => `export const ${n} = h.api.${n};`),
     "export default h.standard;", "const cjs = h.cjs;", 'export { cjs as "module.exports" };', ""].join("\n");
 }
 // --- contrôles par le NOM, avant toute lecture ---
@@ -332,8 +367,11 @@ const esbNach = (loader) => ({
 });
 const esbMit = (o) => ({ ...(o || {}), plugins: [esbVor(), ...((o && o.plugins) || []), esbNach(o && o.loader)] });
 /** Enveloppe d'un des 4 paquets (appelée par le module généré). */
-export function natifHuelle(w, echt) {
+export function natifHuelle(w, echt, ziel) {
   const basis = echt.default && (typeof echt.default === "object" || typeof echt.default === "function") ? echt.default : echt;
+  if (w === "esbuild" && typeof ziel === "string" && ziel.startsWith("file:")) {   // D7 : ce lib/main.js (chemin RÉEL) et sa version
+    const v = echt.version ?? basis.version; try { if (v != null) ESBUILD_DIENST.set(ROH_REALPATH(fileURLToPath(ziel)), String(v)); } catch { /* absent : pas de service admis */ }
+  }
   const orig = (n) => (typeof echt[n] === "function" ? echt[n] : typeof basis[n] === "function" ? basis[n].bind(basis) : undefined);
   const api = {};
   for (const n of NATIF_NAMEN[w]) {
@@ -417,14 +455,37 @@ const datei = (r) => {   // (file, args?, options?, cb?) → l'index des options
   return istOpt(r[1]) ? 1 : 2;
 };
 for (const n of ["spawn", "spawnSync", "execFile", "execFileSync", "fork"]) {
-  const orig = cp[n]; cp[n] = function (...r) { natifKindPruefen([r[0], Array.isArray(r[1]) ? r[1] : null]); return orig.apply(this, optionen(r, datei(r))); };
+  const orig = cp[n]; cp[n] = function (...r) { natifKindPruefen([r[0], Array.isArray(r[1]) ? r[1] : null], ketten(n, r)); return orig.apply(this, optionen(r, datei(r))); };
 }
 for (const n of ["exec", "execSync"]) {
-  const orig = cp[n]; cp[n] = function (...r) { natifKindPruefen([r[0]]); return orig.apply(this, optionen(r, 1)); };
+  const orig = cp[n]; cp[n] = function (...r) { natifKindPruefen([r[0]], ketten(n, r)); return orig.apply(this, optionen(r, 1)); };
+}
+// K-REVUE-3 D8 : les API ASYNCHRONES ne lèvent jamais un refus (paie, PGlite, natif — de cette garde OU de gardeKind) : exec / execFile
+// avec callback → callback(err) au tick suivant ; sans callback, et spawn / fork → un ChildProcess qui émet « error » au tick suivant
+// (comme un ENOENT de Node). L'original n'est PAS appelé. Une erreur qui n'est pas un refus (TypeError d'arguments) est levée telle quelle.
+// L'enveloppe reste la PLUS EXTÉRIEURE : une couche posée plus tard (setup-paie-wache) est ré-enveloppée à l'affectation.
+{
+  const istRefus = (e) => e instanceof Error && (e.code === "PAIE" || e.code === "NATIF" || e.code === "PGLITE");
+  const MARKE = Symbol("bank-wache-asynchron");
+  const asynchron = (n, f) => {
+    const h = function (...r) {
+      try { return f.apply(this, r); } catch (e) {
+        if (!istRefus(e)) throw e;
+        const c = new cp.ChildProcess(); const cb = (n === "exec" || n === "execFile") && typeof r[r.length - 1] === "function" ? r[r.length - 1] : null;
+        process.nextTick(() => { if (cb) cb(e, "", ""); else c.emit("error", e); });
+        return c;
+      }
+    };
+    h[MARKE] = true; return h;
+  };
+  for (const n of ["spawn", "execFile", "exec", "fork"]) {
+    let akt = asynchron(n, cp[n]);
+    Object.defineProperty(cp, n, { configurable: true, enumerable: true, get: () => akt, set: (v) => { akt = typeof v === "function" && !v[MARKE] ? asynchron(n, v) : v; } });
+  }
 }
 if (typeof process.execve === "function") {
   const orig = process.execve;
-  process.execve = function (file, args, env) { natifKindPruefen([file, Array.isArray(args) ? args : null]); if (env != null) return orig.call(this, file, args, envMit(env)); erbeSichern(); return orig.call(this, file, args, process.env); };
+  process.execve = function (file, args, env) { natifKindPruefen([file, Array.isArray(args) ? args : null], ketten("execve", [file, args])); if (env != null) return orig.call(this, file, args, envMit(env)); erbeSichern(); return orig.call(this, file, args, process.env); };
 }
 
 // ---------- (c) worker_threads ----------

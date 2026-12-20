@@ -86,3 +86,28 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
 - K-TRAIN-5 (22:40Z) : un refus de listage ou de lecture par une API À CALLBACK (readdir, opendir, readFile, open, copyFile, rm, cp) est rendu PAR LE CALLBACK (process.nextTick), jamais levé en synchrone. fdir et tinyglobby ne rattrapent pas un throw, et vitest mourait. Le refus reste au journal ; l'original n'est pas appelé. Promesses : rejet ; sync : throw.
   - Banc `src/__tests__/wache-rueckruf-1219.test.js` (8).
   - Mutant K (throw synchrone remis) → rouge, avec des erreurs non rattrapées.
+
+## Corrections K-REVUE-3, refus léger de dbd79 (23:27Z) : D6, D7, D8, R6–R10, classe A
+- Classe A (23:01Z) : les 3 bancs signalés (p002-ist-formular-schliesst, p002-zeiten-erfassen-ziel, teamfil-anhang-doppeltipp) passent par `_browser.js`, qui fait `createServer` de vite. Avant dbd79, un serveur vite n'était pas un site natif : ils étaient absents de 6ea29, 8ed1 et 418a. Depuis D4 (dbd79), ils sont « scan », i-garde.
+  - Banc : natif-ausschluss-1219 (4) lit la classe A de `docs/c3/serveur-bouchon-1219-bancs.txt` sur une réf. git NOMMÉE (`origin/c3/serveur-bouchon-1219`, ou `NATIF_SERVEUR_REF`). Chaque banc présent dans l'arbre doit être au .json, sinon ROUGE avec son nom. Un nom de paie est exclu par le nom et seulement compté.
+- D6 : une commande en CHAÎNE est refusée quand elle nomme esbuild, rolldown ou rollup en position de mot (avec ou sans npx, avec ou sans chemin). Cela couvre exec et execSync, l'option `shell`, et `sh|bash|… -c "…"`.
+  - Faux positif déclaré : `exec("git grep esbuild")` est refusé. La forme fichier, `execFile("git", ["grep", "esbuild"])`, reste libre.
+  - Limite : alias, variables `$X` et `eval` du shell ne sont pas décidés.
+- D7 : le service esbuild n'est admis que si deux conditions tiennent.
+  - (1) L'appelant est le chemin RÉEL d'un `esbuild/lib/main.js` que la garde a enveloppé (inscrit par natifHuelle avec la version du paquet).
+  - (2) Les args sont exactement `["--service=<version>", "--ping"]`.
+  - Contre-épreuve : un appelant forgé par `vm.runInThisContext` (faux main.js), d'autres args ou une autre version sont REFUSÉS.
+  - Limite : un vm qui reprend le chemin réel exact ET les args exacts lance le service. Le service ne parle que son protocole stdin, et tout build passe par l'API enveloppée.
+- D8 : les API child_process asynchrones ne lèvent plus un refus (paie, PGlite, natif, ni celui de gardeKind).
+  - exec / execFile avec callback : le refus arrive par le callback au tick suivant.
+  - Sans callback, spawn et fork : ils rendent un ChildProcess qui émet « error ».
+  - L'original n'est pas appelé. Une erreur d'argument (TypeError) reste levée.
+  - L'enveloppe reste la plus extérieure : une couche posée plus tard (setup-paie-wache) est ré-enveloppée à l'affectation (accesseur sur child_process).
+  - Le ChildProcess rendu n'a ni stdout ni stdin (déclaré).
+- R6 : le binaire natif (`node_modules/esbuild/bin/esbuild`, `node_modules/@esbuild/*/bin/*`) ne se lit ni ne se copie (lecture, open, copie, cp). Le refus porte sur le nom, puis sur le chemin réel d'un lien (journal « natif-binaire-lecture »).
+  - Limite : un lien DUR n'a pas d'autre nom à juger.
+- R7 : l'afterAll de natif-garde efface `r1-out.js`.
+- R8 : le serveur vite de natif-garde a un `cacheDir` propre (`<T>/vite-cache`), effacé seul. T n'est jamais effacé en récursif, à cause du faux pglite. `scan/.vite` absent est vérifié.
+- R9 (outil) : `bin\/vite(?:[^a-z]|$)`. « bin/vite » en fin de ligne, suivi d'un guillemet, et « bin/vite-node » sont pris ; « .bin/vitest » ne l'est pas. 6 bancs sortent de la liste, car leur seule prise était `.bin/vitest`.
+- R10 : un createReadStream refusé rend un flux détruit qui émet « error » au tick suivant. Aucun throw synchrone, rien n'est ouvert.
+- Mutants nouveaux : E (D6), G (D7), H (D8), L (R6), M (R10), U (R9).

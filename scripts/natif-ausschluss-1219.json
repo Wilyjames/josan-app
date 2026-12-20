@@ -1,19 +1,16 @@
 {
  "regel": "RÈGLE NATIF (C3 21:37Z) / K-NATIF-GARDE — SORTI = compte de paie > 0 (ou entrées introuvables) ET non protégé par la garde native : NOMMÉ, hors suite",
  "werkzeug": "scripts/natif-ausschluss-1219.mjs",
- "anzahl": 808,
+ "anzahl": 802,
  "zaehlung": {
-  "ii-0": 17,
+  "ii-0": 14,
   "i-garde": 757,
-  "SORTI": 34,
+  "SORTI": 31,
   "i-garde-mit-paie (la garde REFUSERA)": 728
  },
  "sorti": [
-  "scripts/c3-oublis/__tests__/oublis.test.mjs",
-  "scripts/m3-css/ma-remesure.test.js",
   "src/__tests__/audit-jede-quelle-parst-und-keine-prop-steht-zweimal.test.js",
   "src/__tests__/audit2-perf/p3-sw-menage-garde-le-build-courant.test.js",
-  "src/__tests__/bank-wache-revue-1219.test.js",
   "src/__tests__/c2-garde-hotes-1219.test.js",
   "src/__tests__/c2-seul-vsk-r45-r58-1219/r58-hote-architektur.test.js",
   "src/__tests__/ext21/liens-rename.test.js",
@@ -910,33 +907,14 @@
    "urteil": "i-garde"
   },
   {
-   "banc": "scripts/c3-oublis/__tests__/oublis.test.mjs",
-   "sites": [
-    "scripts/c3-oublis/__tests__/oublis.test.mjs"
-   ],
-   "eintraege": 6,
-   "dyn": false,
-   "scan": false,
-   "module": 0,
-   "paieStatisch": 6,
-   "paieGesamt": 6,
-   "geschuetzt": false,
-   "gruende": [
-    "aucun appel d'un outil enveloppé dans le code (mot natif seulement en commentaire ou outil non enveloppé)"
-   ],
-   "urteil": "SORTI"
-  },
-  {
    "banc": "scripts/m3-css/m3-mid.test.js",
    "sites": [
-    "scripts/m3-css/ma-remesure.test.js",
-    "scripts/m3-css/sticky-peinture.mjs",
-    "scripts/m3-css/sticky-peinture.test.js"
+    "scripts/m3-css/sticky-peinture.mjs"
    ],
-   "eintraege": 2,
+   "eintraege": 1,
    "dyn": false,
    "scan": true,
-   "module": 4281,
+   "module": 4279,
    "paieStatisch": 4,
    "paieGesamt": 91,
    "geschuetzt": true,
@@ -944,32 +922,14 @@
    "urteil": "i-garde"
   },
   {
-   "banc": "scripts/m3-css/ma-remesure.test.js",
-   "sites": [
-    "scripts/m3-css/ma-remesure.test.js"
-   ],
-   "eintraege": 0,
-   "dyn": false,
-   "scan": false,
-   "module": 0,
-   "paieStatisch": 0,
-   "paieGesamt": 0,
-   "geschuetzt": false,
-   "gruende": [
-    "aucun appel d'un outil enveloppé dans le code (mot natif seulement en commentaire ou outil non enveloppé)"
-   ],
-   "urteil": "SORTI"
-  },
-  {
    "banc": "scripts/m3-css/sticky-peinture.test.js",
    "sites": [
-    "scripts/m3-css/sticky-peinture.mjs",
-    "scripts/m3-css/sticky-peinture.test.js"
+    "scripts/m3-css/sticky-peinture.mjs"
    ],
-   "eintraege": 2,
+   "eintraege": 1,
    "dyn": false,
    "scan": true,
-   "module": 4281,
+   "module": 4279,
    "paieStatisch": 4,
    "paieGesamt": 91,
    "geschuetzt": true,
@@ -1614,23 +1574,6 @@
    "urteil": "i-garde"
   },
   {
-   "banc": "src/__tests__/bank-wache-revue-1219.test.js",
-   "sites": [
-    "src/__tests__/bank-wache-revue-1219.test.js"
-   ],
-   "eintraege": 9,
-   "dyn": false,
-   "scan": false,
-   "module": 2,
-   "paieStatisch": 7,
-   "paieGesamt": 7,
-   "geschuetzt": false,
-   "gruende": [
-    "aucun appel d'un outil enveloppé dans le code (mot natif seulement en commentaire ou outil non enveloppé)"
-   ],
-   "urteil": "SORTI"
-  },
-  {
    "banc": "src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js",
    "sites": [
     "src/__tests__/c2-aus-octet-global-1219/_basisBuendel.mjs",
@@ -2156,13 +2099,12 @@
   {
    "banc": "src/__tests__/css-contraste-1112/banc-contraste.nav.test.js",
    "sites": [
-    "src/__tests__/css-contraste-1112/banc-contraste.mjs",
-    "src/__tests__/css-contraste-1112/banc-contraste.nav.test.js"
+    "src/__tests__/css-contraste-1112/banc-contraste.mjs"
    ],
-   "eintraege": 2,
+   "eintraege": 1,
    "dyn": false,
    "scan": true,
-   "module": 4281,
+   "module": 4279,
    "paieStatisch": 4,
    "paieGesamt": 91,
    "geschuetzt": true,
@@ -5398,13 +5340,12 @@
   {
    "banc": "src/__tests__/m3-vitesse-w1-37/wochenplan-verlauf-seite-nav.test.js",
    "sites": [
-    "scripts/r33/boot-bank/bank.mjs",
-    "src/__tests__/m3-vitesse-w1-37/wochenplan-verlauf-seite-nav.test.js"
+    "scripts/r33/boot-bank/bank.mjs"
    ],
-   "eintraege": 7,
+   "eintraege": 5,
    "dyn": true,
    "scan": true,
-   "module": 4285,
+   "module": 4283,
    "paieStatisch": 8,
    "paieGesamt": 91,
    "geschuetzt": true,
@@ -9321,35 +9262,19 @@
    "urteil": "i-garde"
   },
   {
-   "banc": "src/__tests__/wache-fils-1219.test.js",
-   "sites": [
-    "src/__tests__/wache-fils-1219.test.js"
-   ],
-   "eintraege": 1,
-   "dyn": false,
-   "scan": false,
-   "module": 2,
-   "paieStatisch": 0,
-   "paieGesamt": 0,
-   "geschuetzt": false,
-   "gruende": [
-    "aucun appel d'un outil enveloppé dans le code (mot natif seulement en commentaire ou outil non enveloppé)"
-   ],
-   "urteil": "ii-0"
-  },
-  {
    "banc": "src/__tests__/wache-rueckruf-1219.test.js",
    "sites": [
     "src/__tests__/wache-rueckruf-1219.test.js"
    ],
-   "eintraege": 0,
-   "dyn": false,
+   "eintraege": 1,
+   "dyn": true,
    "scan": false,
    "module": 0,
-   "paieStatisch": 0,
-   "paieGesamt": 0,
+   "paieStatisch": 1,
+   "paieGesamt": 1,
    "geschuetzt": false,
    "gruende": [
+    "CLI natif (binaire ou CLI qui importe son dist en relatif)",
     "aucun appel d'un outil enveloppé dans le code (mot natif seulement en commentaire ou outil non enveloppé)"
    ],
    "urteil": "SORTI"
@@ -11888,23 +11813,6 @@
    "urteil": "i-garde"
   },
   {
-   "banc": "src/modules/v2/anschluss/__tests__/kr3-quellen-lesung-1219.test.jsx",
-   "sites": [
-    "src/modules/v2/anschluss/__tests__/_basisAbdruck.js"
-   ],
-   "eintraege": 1,
-   "dyn": false,
-   "scan": false,
-   "module": 1,
-   "paieStatisch": 0,
-   "paieGesamt": 0,
-   "geschuetzt": false,
-   "gruende": [
-    "aucun appel d'un outil enveloppé dans le code (mot natif seulement en commentaire ou outil non enveloppé)"
-   ],
-   "urteil": "ii-0"
-  },
-  {
    "banc": "src/modules/v2/anschluss/__tests__/kr3-quellen-minute-1219-browser.test.jsx",
    "sites": [
     "src/__tests__/mod-gemeinsam-1111/_chromium.js",
@@ -11919,23 +11827,6 @@
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde"
-  },
-  {
-   "banc": "src/modules/v2/anschluss/__tests__/kr3-quellen-zeit-voll-1219.test.jsx",
-   "sites": [
-    "src/modules/v2/anschluss/__tests__/_basisAbdruck.js"
-   ],
-   "eintraege": 1,
-   "dyn": false,
-   "scan": false,
-   "module": 1,
-   "paieStatisch": 0,
-   "paieGesamt": 0,
-   "geschuetzt": false,
-   "gruende": [
-    "aucun appel d'un outil enveloppé dans le code (mot natif seulement en commentaire ou outil non enveloppé)"
-   ],
-   "urteil": "ii-0"
   },
   {
    "banc": "src/modules/v2/anschluss/__tests__/lot7-fortschritt-1218-chromium.test.js",
