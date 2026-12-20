@@ -13,7 +13,7 @@
 //   · rien de lu → « nicht gelesen » ; rien de mesuré → « nicht gemessen » ; jamais un faux 0.
 //  PUR : importe seulement ./lesen/register.js (pur).
 // ============================================================
-import { GESCHLOSSEN } from "./lesen/register.js";
+import { GESCHLOSSEN } from "./lesen/register.js"; import { geldText } from "../ziel/geldText.js";
 
 export const TITEL = "Was du entschieden hast und was daraus wurde";
 const OFFEN = ["Vorgeschlagen", "In Prüfung", "Entschieden"];
@@ -23,7 +23,7 @@ const SPUR_ART = Object.freeze({
   planungsfall_erinnert: { text: "Erinnerungen zu offenen Planungsfällen", einheit: "Glocken", faelleGemessen: false },
   tausch_umgesetzt: { text: "Schichttausch automatisch eingetragen", einheit: "Anträge", faelleGemessen: true },
 });
-const euro = (x) => `${Math.round(x).toLocaleString("de-DE")} €`;
+const euro = (x) => geldText(Math.round(x).toLocaleString("de-DE"));
 
 /** Le niveau de preuve d'UNE ligne du registre (assainie). */
 export function registerStufe(e = {}) {

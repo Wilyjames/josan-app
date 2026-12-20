@@ -6,7 +6,7 @@
 //  jamais 0. PUR (l0 messung seulement). Recette : R53 (43/176 → 24 %, 133 offen ; file commune à part), R54 (sept
 //  justificatifs sans montant → total inconnu, sous-total et zéros identifiables).
 // ============================================================
-import { messwert, anteil, summe } from "../../l0/messung.js";
+import { messwert, anteil, summe } from "../../l0/messung.js"; import { euroSatz } from "../../../../lib/format.js";
 
 const ganz = (n) => Number.isInteger(n) && n >= 0;
 const de = (x, st = 1) => Number(x).toLocaleString("de-DE", { minimumFractionDigits: st === 2 ? 2 : 0, maximumFractionDigits: st });
@@ -50,8 +50,8 @@ export function kraftstoffLibell(betraege = []) {
   if (!Array.isArray(betraege)) return { satz: "Kraftstoffkosten nicht gelesen", zahl: "nicht gelesen", umfang: "", aktion: null, ton: "ungemessen" };
   const s = summe(betraege.map((w) => messwert({ wert: Number.isFinite(w) ? w : null, einheit: "€" })));
   const nullen = s.nullen ? ` · ${s.nullen} × 0 € (erfasst)` : "";
-  if (s.zustand === "vollstaendig") return { satz: `Gesamtkosten ${de(s.summe, 2)} €`, zahl: `${betraege.length} Belege${nullen}`, umfang: "", aktion: "Belege prüfen", ton: "gut" };
-  if (s.zustand === "teilweise") return { satz: "Gesamtkosten offen", zahl: `${s.fehlen} ${s.fehlen === 1 ? "Betrag fehlt" : "Beträge fehlen"} · bekannt: ${de(s.summe, 2)} €${nullen}`, umfang: `${betraege.length} Belege`, aktion: "Belege prüfen", ton: "warnung" };
+  if (s.zustand === "vollstaendig") return { satz: `Gesamtkosten ${euroSatz(s.summe, de(s.summe, 2))}`, zahl: `${betraege.length} Belege${nullen}`, umfang: "", aktion: "Belege prüfen", ton: "gut" };
+  if (s.zustand === "teilweise") return { satz: "Gesamtkosten offen", zahl: `${s.fehlen} ${s.fehlen === 1 ? "Betrag fehlt" : "Beträge fehlen"} · bekannt: ${euroSatz(s.summe, de(s.summe, 2))}${nullen}`, umfang: `${betraege.length} Belege`, aktion: "Belege prüfen", ton: "warnung" };
   return { satz: "Gesamtkosten offen", zahl: betraege.length ? `${s.fehlen} ${s.fehlen === 1 ? "Betrag fehlt" : "Beträge fehlen"} · kein Betrag bekannt` : "keine Belege", umfang: "", aktion: betraege.length ? "Belege prüfen" : null, ton: betraege.length ? "warnung" : "ungemessen" };
 }
 
