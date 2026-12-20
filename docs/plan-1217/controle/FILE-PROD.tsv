@@ -642,3 +642,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T22:26Z	c3/pilot-kopie-ref-gen-1220	f3cbd4e94d	K-CLES-ETEINTES	C3	CONTROLE-OK	-	-	base d8742681d1 (4 commits)
 2026-12-20T22:34Z	c3/gf-cockpit-schnell-1220	0316c85811	P-INNEN-RELEVE	C3	CONTROLE-OK	-	fix:gf_cockpit_schnell_1220	base 8e88ae71b3 (1 commits)
 2026-12-20T22:35Z	c3/rang-aus-empreinte-1220	82727c02ad	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base d8742681d1 (1 commits)
+2026-12-20T22:42Z	c3/concept-pilot-passage-1220	e66af6ec29	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	concept:v2_pilot_passage_1220	base d8742681d1 (4 commits)
+2026-12-20T22:42Z	c3/rouge-pilot-173-174-1220	0b0b9351bf	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	-	base d8742681d1 (1 commits)
