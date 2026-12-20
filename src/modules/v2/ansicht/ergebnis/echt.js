@@ -13,7 +13,7 @@
 import { STUFEN } from "../../gedaechtnis/beweis.js";
 import { wochenLauf, versatzHypothese } from "../../gedaechtnis/wochenLauf.js";
 import { reihenAusHistorie } from "../../gedaechtnis/wochen.js";
-import { nachtAbfahrtLektion, lastKontrolle, KEINE_KONTROLLGRUPPE } from "../../gedaechtnis/lektionPruefung.js";
+import { nachtAbfahrtLektion, lastKontrolle, KEINE_KONTROLLGRUPPE } from "../../gedaechtnis/lektionPruefung.js"; import { kanalSicht, v2SichtKanalAn } from "../../propagation/kanal1220.js";   // concept:v2_sicht_kanal_1220 (feuille pure)
 
 const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
@@ -59,11 +59,11 @@ export function ergebnisEchtInhalt({ dossiers = null, je = null, kette = null } 
 }
 
 /** Les lectures (rpc et lecteurs injectables) → { dossiers, je, kette }, chaque source null si elle n'a pas été lue. */
-export async function ergebnisLesen({ rpc, dossierLesen, messungenLesen, karte = undefined } = {}) {
+export async function ergebnisLesen({ rpc, dossierLesen, messungenLesen, karte = undefined, leser = null } = {}) {   // concept:v2_sicht_kanal_1220 : `leser` (bancs) ; sinon le lecteur V2 de la session, chargé seulement clé AN
   const out = { dossiers: null, je: null, kette: null };
   try {
     const d = await dossierLesen(null, { rpc, karte });
-    if (d && d.lief && Array.isArray(d.dossiers)) out.dossiers = d.dossiers;
+    if (d && d.lief && Array.isArray(d.dossiers)) out.dossiers = v2SichtKanalAn() ? kanalSicht(d.dossiers, leser ? leser() : (await import("../../anschluss/sicht.js")).aktuellerLeser(), "verlauf") : d.dossiers;   // historique : un dossier d'un chantier caché ne compte pas (AUS : le même tableau)
   } catch { /* nicht gelesen */ }
   if (out.dossiers) {   // aucun dossier : la clé des mesures décide encore (AUS → « nicht gelesen », AN → 0 Messungen)
     try {

@@ -15,7 +15,7 @@
 //     les trois passent par la MÊME fonction.
 //   · Audit : qui (profil), quoi (empreinte du verdict), quand, quel geste — aucun nom, aucun contenu.
 // ============================================================
-import { fnv64 } from "../kern/verdikt.js";   /* n°100 ma-weg-direkt : chemin direct, pas le barrel (cause d9b12c520f : la hülle d App.jsx passe par ZuordnungBestaetigen1220.jsx) */ import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : GELD_PROFILE.includes)
+import { fnv64 } from "../kern/verdikt.js";   /* n°100 ma-weg-direkt : chemin direct, pas le barrel (cause d9b12c520f : la hülle d App.jsx passe par ZuordnungBestaetigen1220.jsx) */ import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js"; import { kanalErlaubt } from "./kanal1220.js"; export { kanalSicht, V2_SICHT_KANAL, v2SichtKanalAn, NICHT_VERFUEGBAR } from "./kanal1220.js";   // fix:rollen_recht_1219 (AUS : GELD_PROFILE.includes) ; concept:v2_sicht_kanal_1220 (lot 19)
 
 /** Liste protégée du serveur (zwillingZustand/zustand.js:19), servie à ses seuls titulaires. */
 export const GESCHUETZT = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen", "lohn_pruefung", "krankmeldung"]);
@@ -63,8 +63,12 @@ export function verdiktFuer(v, leser = {}, kontext = {}) {
   if (!v || !profil || (leser.zugriff && leser.zugriff.ok === false)) return null;
   if (GESCHUETZT.includes(txt(kontext.art))) return null;   // pas même son existence
   const basis = { id: v.id, zustand: v.zustand, kopie: true };
-  const sichtbar = !Array.isArray(leser.sichtbareBaustellen) || !txt(kontext.baustelle)
-    || leser.sichtbareBaustellen.some((b) => txt(b).toLowerCase() === txt(kontext.baustelle).toLowerCase());
+  const bm = leser.baustellen instanceof Map ? leser.baustellen : null;   // concept:v2_sicht_baustelle_1220 : l'index en Map (posé par la porte, clé AN seulement)
+  const sichtbar = bm ? (!txt(kontext.baustelle) || bm.has(txt(kontext.baustelle).toLowerCase())) : (!Array.isArray(leser.sichtbareBaustellen) || !txt(kontext.baustelle)
+    || leser.sichtbareBaustellen.some((b) => txt(b).toLowerCase() === txt(kontext.baustelle).toLowerCase()));
+  if (!sichtbar && bm) {   // AN : ni l'id (il porte la référence), ni l'état du chantier caché
+    return { id: fnv64(txt(v.id)), zustand: "zu_bestaetigen", kopie: true, gruende: [{ code: "NICHT_SICHTBAR", text: "Auf diesem Zeitfenster nicht verfügbar", quelle: null }], fehlend: [], quellen: {} };
+  }
   if (!sichtbar) {
     return { ...basis, zustand: v.zustand === "bereit" ? "bereit" : "zu_bestaetigen",
       gruende: [{ code: "NICHT_SICHTBAR", text: "Auf diesem Zeitfenster nicht verfügbar", quelle: null }], fehlend: [], quellen: {} };
@@ -85,7 +89,7 @@ export function verdiktFuer(v, leser = {}, kontext = {}) {
 }
 
 /** La même règle pour la vue, l'export et l'assistant (R31) : une seule porte. */
-export const fuerKanal = (v, leser, kontext, kanal = "ansicht") => (["ansicht", "export", "assistent"].includes(kanal) ? verdiktFuer(v, leser, kontext) : null);
+export const fuerKanal = (v, leser, kontext, kanal = "ansicht") => (kanalErlaubt(kanal) ? verdiktFuer(v, leser, kontext) : null);   // concept:v2_sicht_kanal_1220 : AN, + « verlauf » (historique) ; AUS : les trois d'hier
 
 /** Une ligne d'audit : jamais un nom, jamais un contenu. */
 export function auditEintrag({ profil, verdiktId, geste, jetzt } = {}) {
