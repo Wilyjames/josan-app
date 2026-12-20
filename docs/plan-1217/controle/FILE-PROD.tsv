@@ -634,3 +634,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T22:05Z	c3/concept-sicht-audit-1220	b6b2f7a456	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	concept:v2_sicht_audit_1220	base ca80798274 (1 commits)
 2026-12-20T22:06Z	c3/concept-dossier-phasen-1220	fd622b79fa	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	concept:v2_dossier_phasen_1220	base ca80798274 (1 commits)
 2026-12-20T22:06Z	c3/fix-ja-veraltet-1220	ea3dc902ba	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	fix:v2_ja_veraltet_1220	base ca80798274 (1 commits)
+2026-12-20T22:06Z	c3/concept-selbst-faelle-liste-1220	18c90298ba	K-CONCEPT-FIN-A	C3	CONTROLE-OK	-	concept:v2_selbst_faelle_liste_1220	base ca80798274 (3 commits)
+2026-12-20T22:06Z	c3/concept-vertrag-prioritaet-1220	6428c74578	K-CONCEPT-FIN-A	C3	CONTROLE-OK	-	concept:v2_vertrag_prioritaet_1220	base ca80798274 (3 commits)
+2026-12-20T22:07Z	c3/concept-dossier-statistik-1220	e549d76a70	K-CONCEPT-FIN-A	C3	CONTROLE-OK	-	concept:v2_dossier_statistik_1220	base ca80798274 (3 commits)
