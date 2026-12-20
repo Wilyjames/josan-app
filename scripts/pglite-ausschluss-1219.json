@@ -1358,6 +1358,7 @@
   "src/lib/vernetzung/__tests__/ausfuehrer-v5-pglite.test.js",
   "src/lib/vernetzung/__tests__/bereich-stopp-pglite.test.js",
   "src/lib/vernetzung/__tests__/ereignis-v7-pglite.test.js",
+  "src/lib/vernetzung/__tests__/ja-veraltet-1220-pglite.test.js",
   "src/lib/vernetzung/__tests__/kette-v4-pglite.test.js",
   "src/lib/vernetzung/__tests__/leser-v2-pglite.test.js",
   "src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js",
