@@ -6,6 +6,8 @@
 //    On ne compare que des empreintes (sha256) : aucun chiffre n'apparaît, même en échec.
 // ② les dépendances du useMemo neuf couvrent TOUT ce que l'appel lit (une dépendance oubliée = chiffre périmé).
 // ③ AUS : la clé absente, illisible ou autre que « an » laisse le calcul dans le grand useMemo (jahrVorab = null).
+// ④ v2 : une source de l'année encore en lecture (Statistik, Firmenquellen, Lohnkosten, Erlös je Schicht) → AN : aucun
+//    calcul, rien de chiffré, aucune panne déclarée (l'état « pas encore de plan ») ; les sources lues → l'année.
 import { createElement } from "react";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -36,9 +38,14 @@ vi.mock("../../statistik/firmenkosten.js", async (orig) => ({ ...(await orig()),
   return { lohnFehlt: false, geld: { fuelModus: { tag: 1 }, valid: [{ date: "2026-10-05", name: "Person A", net: 480 + n }, { date: "2025-01-02", name: "Person B", net: 60 }] },
     res: { summe: { erloes: 1000 + n, lohn: 400, kraftstoff: 50, kfz: 30, kosten: 600, zuKassieren: 7 }, zeilen: [{ marge: 3 }, { defizit: true }, { erloesFehlt: true }] } };
 } }));
+const quellen = { laedt: false };
+vi.mock("../../statistik/firmenQuellen.js", async (orig) => { const o = await orig(); return { ...o, useFirmenQuellen: () => { const q = o.useFirmenQuellen(); return quellen.laedt ? { ...q, data: undefined, isLoading: true } : q; } }; });
 const { default: GfCockpit, useGfZahlen } = await import("../components/GfCockpit.jsx");
 const { gfCockpitSchnellAn, GF_COCKPIT_SCHNELL_SCHALTER } = await import("../gfCockpitSchnell1220.js");
 
+// Les lectures restent au repos (enabled: false → isLoading faux, aucune donnée) : sinon, au rendu serveur, chaque requête
+// est « en lecture » et la clé AN attendrait ses sources (c'est le ④ qui prouve l'attente, avec une source forcée en lecture).
+const qc = () => new QueryClient({ defaultOptions: { queries: { enabled: false, retry: false } } });
 const ersetzer = (_k, v) => v instanceof Map ? { __map: [...v.entries()] } : v instanceof Set ? { __set: [...v] } : typeof v === "function" ? "ƒ" : v;
 const abdruck = (x) => createHash("sha256").update(JSON.stringify(x, ersetzer)).digest("hex");
 
@@ -54,10 +61,10 @@ const welten = () => ({
 const zahlen = (w) => {
   let r = null;
   const Probe = () => { r = useGfZahlen({ data: w.data, fin: {}, fuelwk: {}, week: null, lnState: {}, waState: {}, mitarbeiter: w.mitarbeiter }); return null; };
-  renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(Probe)));
+  renderToStaticMarkup(createElement(QueryClientProvider, { client: qc() }, createElement(Probe)));
   return r;
 };
-const schirm = (w, akteur) => renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() },
+const schirm = (w, akteur) => renderToStaticMarkup(createElement(QueryClientProvider, { client: qc() },
   createElement(GfCockpit, { view: "gfcockpit", akteur, toast: () => {}, mitarbeiter: w.mitarbeiter, data: w.data, fin: {}, fuelwk: {}, week: null, lnState: {}, waState: {} })));
 const mit = (wert, f) => { const alt = karte.wert; karte.wert = wert; try { return f(); } finally { karte.wert = alt; } };
 
@@ -126,5 +133,21 @@ describe("③ la clé", () => {
     for (const w of [undefined, "aus", "AN", true, "1", ""]) expect(mit(w, () => gfCockpitSchnellAn()), String(w)).toBe(false);
     expect(mit("an", () => gfCockpitSchnellAn())).toBe(true);
     karte.wirft = true; try { expect(mit("an", () => gfCockpitSchnellAn())).toBe(false); } finally { karte.wirft = false; }
+  });
+});
+
+describe("④ v2 : l'année seulement quand ses sources sont lues", () => {
+  const W = () => ({ ...welten().jahr, fin: {}, fuelwk: {} });
+  it("une source de l'année en lecture : AN n'appelle pas le calcul, ne chiffre rien et ne déclare aucune panne ; AUS calcule", () => {
+    quellen.laedt = true;
+    try {
+      const w = W();
+      appels.length = 0; const aus = mit(undefined, () => zahlen(w)); expect(appels.splice(0).length).toBe(1); expect(aus.geldFehler).toBe(false);
+      const an = mit("an", () => zahlen(w)); expect(appels.splice(0).length).toBe(0);
+      expect(an.geldFehler).toBe(false); expect(an.stundenJeName.size).toBe(0);
+      const leer = mit("an", () => zahlen({ data: { weeks: [], stammdaten: {} }, mitarbeiter: w.mitarbeiter }));
+      expect(abdruck(an.kennzahlen), "attente = l'état « pas encore de plan »").toBe(abdruck(leer.kennzahlen));
+    } finally { quellen.laedt = false; }
+    const fertig = mit("an", () => zahlen(W())); expect(fertig.stundenJeName.size).toBe(1);   // sources lues : l'année est là
   });
 });
