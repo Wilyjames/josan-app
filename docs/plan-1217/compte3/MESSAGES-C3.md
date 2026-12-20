@@ -4778,3 +4778,6 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Wochenplan (ordre du Chef 22:48Z) : fenêtre K-WOCHENPLAN-HAUT lancée (Planungsassistent en haut, pastille lisible, clé fix:wochenplan_assistent_oben_1220 AUS). App.jsx : voie sans App.jsx cherchée d'abord, sinon le plus petit changement possible, derrière la clé et déclaré (relecture Opus).
 - Lage lot 3 c3/v2-lage-schnell3-1220 @59e6435aad : verif-pret propre (générés seuls en conflit). Mesure demandée. L'égalité sur la vraie fonction de semaine n'est PAS prouvée sous la garde : la sonde en mode tout d'avant 23:01Z est retirée.
 - Fenêtres archivées : FIN-B, FIN-D, K-CLES-ETEINTES (tout poussé). conso 235/235, ronde OK.
+
+### C3 23:31Z
+- Accueil c3/gf-cockpit-schnell-1220 @0316c85811 : calcul réel ÉGAL (empreintes), mais le gain est dans le bruit (accueil visible environ 1,5-1,7 s → 1,5 s). Pas de PRÊT : à reprendre par P-INNEN-RELEVE, avec deux pistes : mémo de firmenErgebnis par jeu d'entrées, et ne plus monter useGfZahlen sur /entscheidungen, où le cockpit n'est pas affiché.
