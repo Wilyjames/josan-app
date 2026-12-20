@@ -454,3 +454,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T03:49Z	c3/v2-assistent-deckung-1220	14496508d3	C-ASSISTENT	C3	CONTROLE-OK	-	concept:v2_assistent_deckung_1220,concept:v2_assistent_kontext_1220,concept:v2_assistent_option_gueltig_1220	base 437ee538df (7 commits)
 2026-12-20T03:52Z	c3/planspiel-quartiere-text-1220	3bff55e56d	P-PS-TEXTE	C3	CONTROLE-OK	-	fix:planspiel_ablauf_ohne_pfad_1220,fix:planspiel_quartiere_text_1220,fix:planspiel_signale_familie_1220	base 499e94f188 (7 commits)
 2026-12-20T03:53Z	c3/v2-gesamt-frisch-1220	95af267e56	C-ZEIT	C3	CONTROLE-OK	-	concept:v2_gesamt_frisch_1220,concept:v2_vergleich_folgewoche_1220,concept:v2_wissen_am_1220	base 437ee538df (4 commits)
+2026-12-20T04:03Z	c3/v2-tausch-verlauf-1220	5ecefc1f52	C-DIVERS2	C3	CONTROLE-OK	-	concept:v2_tausch_verlauf_1220	base 437ee538df (1 commits)
+2026-12-20T04:04Z	c3/v2-assistent-dossier-1220	5a4403e211	C-ENTSCH	C3	CONTROLE-OK	-	concept:v2_assistent_dossier_1220,concept:v2_ausfuehrung_bleibt_1220,concept:v2_dossier_folge_1220,concept:v2_geste_nachweis_1220,concept:v2_vorpruefung_abweichung_1220	base 437ee538df (6 commits)

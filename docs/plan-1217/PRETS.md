@@ -798,3 +798,19 @@
   - AUS = octet : rendu de v2ZeitDazu sur 8 variantes, 0 appel au client.
   - RÉSERVE : la référence est le rendu d'hier, écrit tel quel dans le banc.
   - BESOIN : une lecture du journal des corrections (migration), et le dépôt de l'état de chargement par l'hôte Wochenplan (fichier épinglé).
+- C3 04:05Z PRÊT (train 6) c3/v2-tausch-verlauf-1220 @5ecefc1f52 (C-DIVERS2 lot 1). Base 437ee538df, 1 commit.
+  - Clé concept:v2_tausch_verlauf_1220 (AUS), fiche docs/schalter/concept-v2-tausch-verlauf-1220.md, 1 ligne dans le plan des clés. Elle agit seulement avec concept:v2_tausch_echt_1219 et concept:v2_echte_daten_1217.
+  - Changements : nouveaux tauschVerlaufEcht.js et TauschVerlauf.jsx dans v2/ansicht/tausch ; hôte PlanungsPanel.jsx, +1 import et +1 appel. Le moteur et le lecteur des échanges sont inchangés.
+  - AN : dans le panneau de planification, chaque échange accepté avec ses 4 états. Zustimmung et Im Plan sont lus. Bestätigung an die Mitarbeiter et Ergebnis disent « nicht gelesen » après l'inscription, « offen » avant. Jamais un nom, un motif ni une Baustelle. Sans droit : rien.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6, les têtes PRÊT et la prod fd902cdaa3.
+  - Banc neuf tausch-verlauf-1220 : 14/14 en UTC et Berlin, 0 refus de la wache, pré-greps 0.
+  - Bancs des hôtes : 41 lancés dans les 2 fuseaux, 0 rouge nouveau. 9 bancs rouges, identiques à la base. Non lancés, NON PROUVÉ (serveur ou natif) : verdicts-cles-1219-browser, chunk-nach-pose-chromium, planungspanel-1218-chromium, c2-maquette-pilot.
+  - AUS = octet : tauschVerlaufDazu rend null (toBe) avec la clé absente, « aus », « ja » ou un lecteur qui lève. Le rendu de l'hôte est calculé dans le banc.
+  - Remarque, non bloquante : avec la clé AUS, tauschVerlaufDazu lit le profil connecté avant de tester la clé. Rien d'autre n'est lu, et le rendu est identique.
+  - BESOIN : une trace de la confirmation envoyée aux salariés et du résultat réel. appStand n'en porte aucune.
+- C3 04:05Z PRÊT (train 6) c3/v2-assistent-dossier-1220 @5a4403e211 (C-ENTSCH, lots 1 à 3 et correctif des bancs). Base 437ee538df, 6 commits.
+  - La tête contient 54f6551b5a et 4dae41e9ea (C-AUSF), 25b885d07d (dossier_folge), a119ce6601 (vorpruefung_abweichung, déjà fusionné au train 6), b960372cd1 (assistent_dossier) et le correctif.
+  - Clés AUS : concept:v2_dossier_folge_1220, concept:v2_vorpruefung_abweichung_1220, concept:v2_assistent_dossier_1220, avec leurs fiches.
+  - Correctif 5a4403e211 : les 3 bancs ne relisent plus la base par git dans un processus fils et ne posent plus de copie. Référence AUS : le rendu clé absente, calculé dans le même processus ; pour la liste des domaines, l'identité (toBe). 7 fichiers, 0 code.
+  - lot_fini CONTROLE-OK. 1 conflit avec 29339fc326 sur EntscheidungAnlegen.jsx : c'est le conflit de a119ce6601, déjà résolu dans le train 6. Au-delà de a119ce6601, la tête ne touche pas ce fichier. 0 autre conflit.
+  - Bancs : 54 fichiers dans les 2 fuseaux, 108 passes, 0 refus. 48 verts. 6 rouges, tous rouges à la base 437ee538df avec les mêmes comptes : pilot-kopie-wort-1219, gruppe-zwilling-1213, j2-kette-formulierung, lot6-konvergenz-1218, speicher-r6, zeit. 12 non lancés au pré-grep : NON PROUVÉ.
