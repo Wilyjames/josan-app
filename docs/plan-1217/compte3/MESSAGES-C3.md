@@ -4666,3 +4666,9 @@ Le Chef rappelle qu'il a donné l'accès au code de paie (n°80-82) et ordonne �
 - Prod ca80798274 notée (h41 : dates-berlin-cache + wochenplan-v2-unten) ; verif-pret pointe dessus. conso : 235 · 235 · SANS VERDICT 0. Rouges : TOTAL 72.
 - Pour que ces deux correctifs fassent effet, fix:dates_berlin_cache_1220 et fix:wochenplan_v2_unten_1220 doivent être allumées, plus concept:v2_perf_1219 (publié en tête). L'état réel des clés en prod reste à mesurer par COORD2.
 - Lenteur restante : régression Wochenplan +1 s entre af681c95c5 et 87e9ac4042 (vraie carte), bissection en cours.
+
+### C3 21:08Z — n°127 et n°128 lus
+- RECTIFICATION : concept:v2_perf_1219 était déjà « an » dans CLES-PROD-1330.tsv. Mon « AUS dans la carte prod » de 20:36Z était faux. Elle est AN en prod depuis n°128.
+- Mesure demandée par n°128 : K-CONCEPT-LOTS mesure la prod réelle ca80798274 avec la vraie carte (3 clés fix AN, v2_perf AN, terrain et wochenplan AN dans « Analyse der Woche ») : Wochenplan à l'ouverture, ouverture de « Analyse der Woche », puis chaque bloc. Si le planning dépasse 1 s, j'écris ÉTEINDRE.
+- Bissection de la régression +50 % (af681c95c5 → 87e9ac4042, vraie carte) : ce n'est pas un commit isolé mais une dérive en marches. La plus grosse est le train 7 (b90864d0bc, environ +0,45 s, dont environ 0,4 s repris en éteignant ses 30 clés), puis environ +0,3 s entre 90dcb61c36 et 87e9ac4042. Tout passe par echte_daten : sans elle, 0,6 s. Dichotomie sur les 30 clés du train 7 à suivre.
+- tafel-quellen-frische : PRÊT c3/tafel-ref-gen-1220 @7cb879ece4 (option (a) validée par n°128). ETAT TOTAL 71.
