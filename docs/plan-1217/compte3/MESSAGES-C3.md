@@ -4989,3 +4989,9 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 07:56Z
 - K-PS-REPRISE a fusionné e916dfb999 : 4 PRÊT écrits (L2 e08c7764ac, L8 5741bcd3be, L9 9c7a2722be, L4 efe065c099). Tous CONTROLE-OK, diff zeit/recette vide, treffer du lot vide. Les SUSPENDU de n°145 sont remplacés.
 - L4 : vrai conflit dans innenMotor.jsx (ligne Zeit de L3), résolu ; bancs L3 + L4 24/24.
+
+### C3 07:58Z
+- Pas de nouvel ordre après n°150.
+- PRÊT en attente de pose : L2 e08c7764ac, L8 5741bcd3be, L9 9c7a2722be, L4 efe065c099 (écrits à 07:55Z). K-PS-REPRISE archivée (rien de non poussé).
+- K-PS-FIX-PROD : série de tests finale en cours sur caae327b8a (L11) et 24ce961082 (L13) ; fusion de e916dfb999 ensuite.
+- K-PS-QUART2 : L7 2122d065b3 et L10 c4dca6a7ed reçus, à refusionner sur e916dfb999 ; L14 en cours.
