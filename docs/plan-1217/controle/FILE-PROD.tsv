@@ -817,3 +817,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T22:47Z	c2/ps-seit-blick-echt-1221	d93ac386a0	C2-SINN	COORD2	CONTROLE-OK	-	fix:planspiel_seit_blick_echt_1221	base 44d024c73d (1 commits)
 2026-12-21T22:58Z	c2/planspiel-machbarkeit-1221-h79	60ef9d4807	C2-KONZEPT-ABDECKUNG	2	CONTROLE-OK	-	planspiel:machbarkeit_1221	base 44d024c73d (1 commits)
 2026-12-21T23:09Z	c2/rouges-suite-p5-1221	034b160114	C2-ROUGES	COORD2	CONTROLE-OK	-	-	base ea05d52206 (12 commits)
+2026-12-21T23:15Z	c2/rouges-suite-p6-1221	3eeeb70e54	C2-ROUGES	COORD2	CONTROLE-OK	-	-	base ea05d52206 (14 commits)

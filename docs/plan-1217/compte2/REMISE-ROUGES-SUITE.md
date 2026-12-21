@@ -13,7 +13,7 @@
 | p7 | c2/rouges-suite-p7-1221 @870c342466 | vraies fautes de code (UniversBild, sammler, passage1220, unterkunftStorno, ARCHITEKTUR §1b) |
 | p8 | c2/rouges-suite-p8-1221 @ac1b725d85 | rundgang.gen.json en allemand (FAELLE_DE), écran inchangé |
 
-## PAS ENCORE POUSSÉS (worktrees du scratchpad, à reprendre)
+## p5 et p6 : POUSSÉS ET PRÊTS (22.12) — p5 034b160114, p6 3eeeb70e54 (contient p5)
 - **p5** `c2/rouges-suite-p5-1221` (local, tête 7a57c2ce0a) : catalogues Abläufe (passage1220 hors Ablauf), vernetzung + echtzeit-karte lisent la paie
   (I154j défait, src/lib/echtzeitKarte.js refait), i157d, t4, c2-fichen, allumer, post-pose et zahlen-1215 sans bouchon, tutorial (mémo),
   urgence-2210 (délai 60 s), r2-kreuz (+clé mz_rechte), aus-octet-global (base = prod du bus), fn-assistent. Contrôle des voisins (518) en cours.
