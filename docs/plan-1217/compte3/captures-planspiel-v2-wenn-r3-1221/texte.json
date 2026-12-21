@@ -1,0 +1,93 @@
+{
+ "avant-probe": {
+  "titel": "AVANT · Planspiel › Karte › « Probe » (clé AUS : la fiche d'hier ; §1.2 §1.4 §2.4 §2.5 §8.1–§8.5 §10.3 §10.7 absents)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "← Zurück Stadt › Probe Einstellen KW 52 · 2026 Probe Stand 21.12.2026 · KW 52 · 2026 · · · · · · · · · · · · Auswertungen · 18 +6 weitere · Quartier · 1 · Sim · 1 · · · · · · · · · Uw · 9 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ },
+ "avant-wenn": {
+  "titel": "AVANT · Planspiel › Wenn? (les leviers, gris ; aucun écran R3)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Mein Zwilling Planspiel ● Echt Echte Daten · Stand: nicht gelesen Karte Liste Dein Betrieb als Stadt ▲ Live unterbrochen seit 03:56 · Stand 03:56 ‹ KW 51 · 14.12.–20.12. letzte abgeschlossene Woche › Quartiere Seit deinem letzten Blick Verlauf nicht gelesen AUS DER APP Was wäre, wenn? × Hebel · Geschäftsführung · Keine Entscheidung länger als 2 Werktage offen (Urlaub, Vorschuss, Sonderfälle) Diese Hebel bleiben grau. Urlaubsantrag genehmigen / ablehnen Vorschuss genehmigen / ablehnen Hebel · Geschäftsführung · LV-Hüllen im Takt des Baufortschritts verbraucht Hebel: Wochenkontingent freigeben. Was ein Hebel bewirkt, rechnet die App noch nicht: nicht gemessen. Wochenkontingent freigeben Hebel · Geschäftsführung · Alle Kreisläufe grün oder mit laufender Aktion Hebel: Planungs-Strategie wählen. Was ein Hebel bewirkt, rechnet die App noch nicht: nicht gemessen. Planungs-Strategie wählen Lohn Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt. Bleibt grau. Machbarkeit Die Machbarkeit prüft und entscheidet ein Mensch in der App. Hier wird sie nicht durchgespielt. Bleibt grau. Nicht gelesen: Wirkung der Hebel · LV-Hüllen im Takt des Baufortschritts verbraucht · Wirkung der Hebel · Alle Kreisläufe grün oder mit laufender Aktion Überblick Läuft Bau­stellen Mein Platz Wenn? Einstellen 8 Z Der Zwilling 1 7 Der Mitarbeiter Steuerpult des Zwillings Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Mensch"
+ },
+ "apres-probe-oben": {
+  "titel": "APRÈS · Planspiel › Karte › « Probe » › intérieur (haut : les trois entrées)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "← Zurück Stadt Probe · Was wäre, wenn? Einstellen Was wäre, wenn? · vorher ausprobieren Hier steht die Zwilling-Steuerung selbst, mit ihren Proben: Szenarien und Krise, Vergleich und Strategie, Katalog und Selbstständigkeit. Eine Probe schreibt nichts in den Betrieb; was die Steuerung sonst einstellen lässt, gilt hier wie dort. Daten: echte Lesungen. Wo eine Lesung fehlt, steht „nicht gelesen“ oder „nicht gemessen“. Szenarien und Krise Vergleich, Strategie und Abwägung Grenzen des Abbilds: Katalog und Selbstständigkeit Alle Objekte des Orts „Probe“ Szenarien und Krise Eine Person, ein Fahrzeug oder eine Baustelle fällt weg: der Zwilling rechnet die Woche neu und zeigt, wo sie bricht; darunter die Krise mit drei Plänen, den Fristen und dem schwächsten Punkt. Nichts wird gespeichert. Szenarien auf der echten Woche: an Szenarien (Übung): an Krise: an Krise auf echten Daten: an Krise, ganzer Ablauf: an Fristen und Fragilität: aus Echte Fristen: an Zwilling-Steuerung Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt. Ziele Bahnhöfe Fristen Szenarien Vergleich Selbstständigkeit Übersicht Dossier Einstellen Schwellen Planspiel Der Regler konnte nicht gelesen werden. Die Verbindung ist gerade gestört. Nichts wurde verändert. Erneut laden Digitaler Zwilling: vier Ansichten und Organisation Unternehmen, Karte, Szenarien, Organisation: derselbe Zwilling aus vier Blickwinkeln. Hier noch nicht zu sehen: diese Ansicht steht heute nur unter „Tagesberichte Team"
+ },
+ "apres-1-2-2-4-8-3-szenarien": {
+  "titel": "APRÈS (montage du composant, lecture du Regler inventée et vide) · §1.2 §2.4 §8.3 · Szenarien (Zwilling-Steuerung montée, onglet Szenarien)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Zwilling-Steuerung Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt. Ziele Glieder Fristen Szenarien Vergleich Selbstständigkeit Übersicht Dossier Einstellen Schwellen Planspiel neu · V2 SZENARIEN Was willst du wissen? Simulation · keine Änderungen am Einsatzplan Jemand fällt aus Ein Fahrzeug fällt weg Neue Baustelle Ziel suchen Wochenplan: nicht gelesen Rechte nicht gelesen: hier wird nichts angezeigt. SIMULATION Wer fehlt — und wer übernimmt? Der Zwilling verteilt den ganzen Katalog neu und zeigt vorher und nachher. Eine Übung ändert nie etwas; ein Entwurf wird erst mit „Übernehmen“ wirksam. ERSATZ-SIMULATION Wer fehlt? Administrator Geschäftsführung Teamleiter Einsatzleitung Statistiker Kraftstoff Fuhrpark Verwaltung Lohnbuchhaltung Materialwirtschaft LN-Management Projektmanager Unterkunft Fahrgemeinschaft Qualitätsmanagement Zuerst mindestens ein Profil wählen, das fehlt. Durchspielen GESPEICHERT Zwei Szenarien nebeneinander Noch kein Szenario gespeichert Spiel oben eine Abwesenheit durch und speichere sie als Übung oder Entwurf — dann lassen sich zwei Szenarien hier nebeneinander vergleichen."
+ },
+ "apres-1-2-2-4-vergleich": {
+  "titel": "APRÈS (montage du composant, lecture du Regler inventée et vide) · §1.2 §2.4 · Vergleich (onglet Vergleich)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Zwilling-Steuerung Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt. Ziele Glieder Fristen Szenarien Vergleich Selbstständigkeit Übersicht Dossier Einstellen Schwellen Planspiel Rechte nicht gelesen: hier wird nichts angezeigt. neu · V2 ZIEL SUCHEN · ECHTER PLAN nicht gelesen: der Wochenplan ist in dieser Sitzung nicht geladen. Öffne den Wochenplan, dann kommt diese Ansicht von selbst. neu · V2 STRATEGIE · NUR GESCHÄFTSFÜHRUNG Was bringt welche Option in 30 oder 90 Tagen? Übung (fiktiv): ein zusätzlicher Auftrag N für vier Wochen, Auftrag A bleibt geschützt. Jede Option ist eine Annahme, bis Datum, Kosten und Personen bestätigt sind. 30 Tage 90 Tage Ohne Option: 144 Std. Dienst im Zeitraum Schulung mehrerer Freiwilliger Verfügbar ab 04.01.2027 Mehr Dienst möglich 128 Std. Kosten nicht gemessen Übungsannahme: die Schulung dauert 2 Wochen. Angenommen: 2 Geschulte sind zu diesen Zeiten frei (nicht geprüft). Gemessen wird der Bedarf der Gruppe, keine Einzelperson. 7 Tage früher 7 Tage später eine weniger eine mehr (2) Umorganisation Verfügbar ab 18.01.2027 Mehr Dienst möglich 32 Std. Kosten nicht gemessen Übungsannahme: Standort D (Übung) gibt ab Tag 28 eine SI-Kraft ab. 7 Tage früher 7 Tage später Einstellung Verfügbar ab 01.02.2027 Mehr Dienst möglich 0 Std. Kosten nicht gemessen Übungsannahme: Suche, Auswahl und Kündigungsfrist dauern 6 Wochen. Eine geplante Einstellung zählt nie zum bestätigten Personal. 7 Tage früher 7 Tage später eine weniger"
+ },
+ "apres-8-1-8-5-strategie": {
+  "titel": "APRÈS (montage du composant, lecture du Regler inventée et vide) · §8.1 §8.5 §1.4 · Strategie 30 / 90 Tage (onglet Vergleich)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Zwilling-Steuerung Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt. Ziele Glieder Fristen Szenarien Vergleich Selbstständigkeit Übersicht Dossier Einstellen Schwellen Planspiel Rechte nicht gelesen: hier wird nichts angezeigt. neu · V2 ZIEL SUCHEN · ECHTER PLAN nicht gelesen: der Wochenplan ist in dieser Sitzung nicht geladen. Öffne den Wochenplan, dann kommt diese Ansicht von selbst. neu · V2 STRATEGIE · NUR GESCHÄFTSFÜHRUNG Was bringt welche Option in 30 oder 90 Tagen? Übung (fiktiv): ein zusätzlicher Auftrag N für vier Wochen, Auftrag A bleibt geschützt. Jede Option ist eine Annahme, bis Datum, Kosten und Personen bestätigt sind. 30 Tage 90 Tage Ohne Option: 144 Std. Dienst im Zeitraum Schulung mehrerer Freiwilliger Verfügbar ab 04.01.2027 Mehr Dienst möglich 128 Std. Kosten nicht gemessen Übungsannahme: die Schulung dauert 2 Wochen. Angenommen: 2 Geschulte sind zu diesen Zeiten frei (nicht geprüft). Gemessen wird der Bedarf der Gruppe, keine Einzelperson. 7 Tage früher 7 Tage später eine weniger eine mehr (2) Umorganisation Verfügbar ab 18.01.2027 Mehr Dienst möglich 32 Std. Kosten nicht gemessen Übungsannahme: Standort D (Übung) gibt ab Tag 28 eine SI-Kraft ab. 7 Tage früher 7 Tage später Einstellung Verfügbar ab 01.02.2027 Mehr Dienst möglich 0 Std. Kosten nicht gemessen Übungsannahme: Suche, Auswahl und Kündigungsfrist dauern 6 Wochen. Eine geplante Einstellung zählt nie zum bestätigten Personal. 7 Tage früher 7 Tage später eine weniger"
+ },
+ "apres-8-2-choix": {
+  "titel": "APRÈS (montage du composant, lecture du Regler inventée et vide) · §8.2 · Gewissheit und Abwägung (onglet Vergleich)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Zwilling-Steuerung Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt. Ziele Glieder Fristen Szenarien Vergleich Selbstständigkeit Übersicht Dossier Einstellen Schwellen Planspiel Rechte nicht gelesen: hier wird nichts angezeigt. neu · V2 ZIEL SUCHEN · ECHTER PLAN nicht gelesen: der Wochenplan ist in dieser Sitzung nicht geladen. Öffne den Wochenplan, dann kommt diese Ansicht von selbst. neu · V2 STRATEGIE · NUR GESCHÄFTSFÜHRUNG Was bringt welche Option in 30 oder 90 Tagen? Übung (fiktiv): ein zusätzlicher Auftrag N für vier Wochen, Auftrag A bleibt geschützt. Jede Option ist eine Annahme, bis Datum, Kosten und Personen bestätigt sind. 30 Tage 90 Tage Ohne Option: 144 Std. Dienst im Zeitraum Schulung mehrerer Freiwilliger Verfügbar ab 04.01.2027 Mehr Dienst möglich 128 Std. Kosten nicht gemessen Übungsannahme: die Schulung dauert 2 Wochen. Angenommen: 2 Geschulte sind zu diesen Zeiten frei (nicht geprüft). Gemessen wird der Bedarf der Gruppe, keine Einzelperson. 7 Tage früher 7 Tage später eine weniger eine mehr (2) Umorganisation Verfügbar ab 18.01.2027 Mehr Dienst möglich 32 Std. Kosten nicht gemessen Übungsannahme: Standort D (Übung) gibt ab Tag 28 eine SI-Kraft ab. 7 Tage früher 7 Tage später Einstellung Verfügbar ab 01.02.2027 Mehr Dienst möglich 0 Std. Kosten nicht gemessen Übungsannahme: Suche, Auswahl und Kündigungsfrist dauern 6 Wochen. Eine geplante Einstellung zählt nie zum bestätigten Personal. 7 Tage früher 7 Tage später eine weniger"
+ },
+ "apres-1-4-8-5-krise": {
+  "titel": "APRÈS (montage du composant, lecture du Regler inventée et vide) · §1.4 §8.5 · Krise (même onglet, sous les Szenarien)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Zwilling-Steuerung Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt. Ziele Glieder Fristen Szenarien Vergleich Selbstständigkeit Übersicht Dossier Einstellen Schwellen Planspiel neu · V2 SZENARIEN Was willst du wissen? Simulation · keine Änderungen am Einsatzplan Jemand fällt aus Ein Fahrzeug fällt weg Neue Baustelle Ziel suchen Wochenplan: nicht gelesen Rechte nicht gelesen: hier wird nichts angezeigt. SIMULATION Wer fehlt — und wer übernimmt? Der Zwilling verteilt den ganzen Katalog neu und zeigt vorher und nachher. Eine Übung ändert nie etwas; ein Entwurf wird erst mit „Übernehmen“ wirksam. ERSATZ-SIMULATION Wer fehlt? Administrator Geschäftsführung Teamleiter Einsatzleitung Statistiker Kraftstoff Fuhrpark Verwaltung Lohnbuchhaltung Materialwirtschaft LN-Management Projektmanager Unterkunft Fahrgemeinschaft Qualitätsmanagement Zuerst mindestens ein Profil wählen, das fehlt. Durchspielen GESPEICHERT Zwei Szenarien nebeneinander Noch kein Szenario gespeichert Spiel oben eine Abwesenheit durch und speichere sie als Übung oder Entwurf — dann lassen sich zwei Szenarien hier nebeneinander vergleichen."
+ },
+ "apres-8-4-fristen": {
+  "titel": "APRÈS · §8.4 · Fristen und Fragilität : clé concept:v2_fristen_fragil_1219 « aus » (BLOQUÉ, liste « restent OFF »)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Szenarien auf der echten Woche: an Szenarien (Übung): an Krise: an Krise auf echten Daten: an Krise, ganzer Ablauf: an Fristen und Fragilität: aus Echte Fristen: an"
+ },
+ "apres-2-5-kataloge": {
+  "titel": "APRÈS (montage du composant, lecture du Regler inventée et vide) · §2.5 · Katalog und Selbstständigkeit (onglet Selbstständigkeit)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Zwilling-Steuerung Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt. Ziele Glieder Fristen Szenarien Vergleich Selbstständigkeit Übersicht Dossier Einstellen Schwellen Planspiel Selbstständigkeit: nicht gelesen. Bitte später erneut öffnen. ERST DIE KENNUNGEN, DANN JEDE QUOTE Katalog und Autonomie-Einstellungen im Vergleich Verglichen werden die Zeilen selbst, nicht ihre Anzahl. Lohn-Zeilen werden nicht gelesen und nicht mitgezählt. Katalog und Autonomie-Einstellungen: nicht gelesen neu · V2 SELBSTSTÄNDIGKEIT · ÜBERWACHUNG Was läuft ohne offenen Browser? nicht gelesen Befunde: nicht gelesen „Nicht mehr gemeldet“ heißt nicht „erledigt“: niemand hat den Befund zuletzt gemessen. Neu lesen alle Bereiche · 0 am Server · 2 nur mit offenem Browser Fuhrpark · 6 am Server Kraftstoff und Geld · 3 am Server Leistungsnachweise · 4 am Server Material · 4 am Server Personal und Dokumente · 5 am Server Planung · 6 am Server System · 14 am Server Tagesberichte und Abläufe · 4 am Server Unterkunft · 1 am Server Zwilling und Vernetzung · 8 am Server · 1 nur mit offenem Browser Bereich nach dem Namen des Server-Jobs. Ob ein Job wirklich läuft, sagt nur seine letzte Ausführung. Für Fachleute: jede Zeile einzeln"
+ },
+ "apres-andere-profil": {
+  "titel": "APRÈS · profil hors Leitung : la fiche d'hier",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "← Zurück Stadt › Probe Einstellen nicht gelesen Probe Stand 21.12.2026 · nicht gelesen · · · · · · · · · · · · Auswertungen · 18 +6 weitere · Quartier · 1 · Sim · 1 · · · · · · · · · Uw · 9 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ },
+ "apres-10-3-10-7-blockiert": {
+  "titel": "APRÈS · §10.3 §10.7 · Digitaler Zwilling : BLOQUÉ (seul hôte inscrit : Tagesberichte Team › Cockpit), la cause est dite",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Digitaler Zwilling: vier Ansichten und Organisation Unternehmen, Karte, Szenarien, Organisation: derselbe Zwilling aus vier Blickwinkeln. Hier noch nicht zu sehen: diese Ansicht steht heute nur unter „Tagesberichte Team › Cockpit“. Sie kommt in den Planspiel, sobald ein Weg ohne neue Verbindung zur V2 freigegeben ist. Digitaler Zwilling, vier Ansichten: an Zwilling auf dem echten Plan: an Organisation: an"
+ },
+ "apres-probe-regler": {
+  "titel": "APRÈS · Planspiel › Probe › la Zwilling-Steuerung montée (scène sans serveur : « Der Regler konnte nicht gelesen werden »)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Szenarien und Krise Eine Person, ein Fahrzeug oder eine Baustelle fällt weg: der Zwilling rechnet die Woche neu und zeigt, wo sie bricht; darunter die Krise mit drei Plänen, den Fristen und dem schwächsten Punkt. Nichts wird gespeichert. Szenarien auf der echten Woche: an Szenarien (Übung): an Krise: an Krise auf echten Daten: an Krise, ganzer Ablauf: an Fristen und Fragilität: aus Echte Fristen: an Zwilling-Steuerung Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt. Ziele Bahnhöfe Fristen Szenarien Vergleich Selbstständigkeit Übersicht Dossier Einstellen Schwellen Planspiel Der Regler konnte nicht gelesen werden. Die Verbindung ist gerade gestört. Nichts wurde verändert. Erneut laden"
+ }
+}
