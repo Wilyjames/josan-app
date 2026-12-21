@@ -1,6 +1,7 @@
 // ============================================================
-//  PLANSPIEL · L5 P-V2-WENN-R3 (compte 3, 21.12.2026) — la VUE du lieu « Probe » dans la couche des intérieurs. Elle ne dessine
-//  rien de neuf : elle MONTE les écrans R3 qui existent déjà dans la Zwilling-Steuerung (host/wennR31221.js dit quand) :
+//  PLANSPIEL · L5 P-V2-WENN-R3 (compte 3, 21.12.2026) — la VUE du lieu « Probe » dans la couche des intérieurs du Planspiel
+//  (rangée sous v2/ansicht : seul le registre de l'hôte, planspiel1215/host/innenAnsichten.js#ZUSATZ_ANSICHTEN, l'importe). Elle ne dessine
+//  rien de neuf : elle MONTE les écrans R3 qui existent déjà dans la Zwilling-Steuerung (planspiel1215/host/wennR31221.js dit quand) :
 //   · Szenarien (§1.2, §2.4, §8.3) : v2/ansicht/zwilling/V2Zwilling.jsx#V2Szenarien (→ szenarienEcht/SzenarienEcht.jsx sur la
 //     semaine réelle, fragilité resilienz/fragilitaet.js) ;
 //   · Vergleich (§1.2, §1.4, §2.4, §8.1, §8.2, §8.5) : v2/ansicht/V2Vergleich.jsx (avec mitStrategie → inverse/StrategieGF.jsx et
@@ -11,18 +12,18 @@
 //  Chaque écran garde SA clé et SES lectures : clé AUS → la vue dit « ausgeschaltet » ; lecture absente → l'écran dit lui-même
 //  « nicht gelesen ». Aucune donnée inventée montrée comme réelle, aucun ✓, aucune clé allumée ici.
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
-import { V2Szenarien, V2Modi } from "../../v2/ansicht/zwilling/V2Zwilling.jsx";
-import { V2Vergleich } from "../../v2/ansicht/V2Vergleich.jsx";
-import { V2Krise } from "../../v2/ansicht/V2Krise.jsx";
-import { KatalogVergleich } from "../../v2/ansicht/selbst/KatalogVergleich.jsx";
-import { echtesRpc } from "../../v2/ansicht/selbst/SelbstFaelle.jsx";
-import { v2EchteDatenAn } from "../../v2/anschluss/schalter.js";
-import { kopieGesperrt } from "../../v2/anschluss/OhneKopie.jsx";
-import { v2SichtbarFuerIch, V2_ECRAN_KRISE, V2_ECRAN_VERGLEICH } from "../../v2/ansicht/schalter.js";
-import { v2SzenarienAn, v2ModiAn, v2ZwillingReelAn } from "../../v2/ansicht/zwilling/schalter.js";
-import { v2SzenarienEchtAn } from "../../v2/ansicht/szenarienEcht/schalter.js";
-import { katalogeVergleichAn } from "../../v2/ansicht/selbst/katalogVergleichSchalter.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js";
+import { V2Szenarien, V2Modi } from "../zwilling/V2Zwilling.jsx";
+import { V2Vergleich } from "../V2Vergleich.jsx";
+import { V2Krise } from "../V2Krise.jsx";
+import { KatalogVergleich } from "../selbst/KatalogVergleich.jsx";
+import { echtesRpc } from "../selbst/SelbstFaelle.jsx";
+import { v2EchteDatenAn } from "../../anschluss/schalter.js";
+import { kopieGesperrt } from "../../anschluss/OhneKopie.jsx";
+import { v2SichtbarFuerIch, V2_ECRAN_KRISE, V2_ECRAN_VERGLEICH } from "../schalter.js";
+import { v2SzenarienAn, v2ModiAn, v2ZwillingReelAn } from "../zwilling/schalter.js";
+import { v2SzenarienEchtAn } from "../szenarienEcht/schalter.js";
+import { katalogeVergleichAn } from "../selbst/katalogVergleichSchalter.js";
 import { TEILE, AUS_TEXT, schalterStand } from "./wennR3Modell1221.js";
 
 const CSS = `

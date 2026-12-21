@@ -18,8 +18,8 @@ import ZUORDNUNG from "../../lesen/innen/zuordnung.gen.json";
 const { WENN_R3_SCHALTER, WENN_R3_OBJEKTE, wennR3Was, wennR3Lesen, wennR3An } = await import("../wennR31221.js");
 const { innenMotorBauen } = await import("../innenMotor.jsx");
 const { INNEN_MOTOR_SCHALTER, INNEN_SCHALTER, innenWas } = await import("../innen.js");
-const { ANSICHTEN } = await import("../innenAnsichten.js");
-const { TEILE, LOS_TEILE, SCHALTER_WORT, AUS_TEXT, schalterStand } = await import("../wennR3Modell1221.js");
+const { ZUSATZ_ANSICHTEN, ansichtFuer } = await import("../innenAnsichten.js");
+const { TEILE, LOS_TEILE, SCHALTER_WORT, AUS_TEXT, schalterStand } = await import("../../../v2/ansicht/wennR3Planspiel/wennR3Modell1221.js");
 
 const ECHT = "concept:v2_echte_daten_1217";
 // les clés R3 allumées le 20.12 (ordre n°116) et celles que lisent les écrans montés ; fristen_fragil : liste « restent OFF »
@@ -72,8 +72,9 @@ describe("② clé AN", () => {
     const r = await I.lesen({ domaene: "wennr3" });
     expect(r).toMatchObject({ art: "innen", domaene: "wennr3", modell: { titel: "Probe · Was wäre, wenn?", heute: "2026-12-21" } });
     expect(bauen("bauleiter").was("org.sim")).not.toEqual({ art: "innen", ref: { domaene: "wennr3" } });
-    const v = await ANSICHTEN.wennr3();
+    const v = await ZUSATZ_ANSICHTEN.wennr3();
     expect(typeof v.default).toBe("function");
+    expect(await ansichtFuer("wennr3")).toBe(v.default);   // le registre des intérieurs la trouve
   });
   it("« Alle Objekte des Orts » : l'intérieur d'hier du lieu s'il existe, jamais le montage (pas de boucle)", async () => {
     setzen({ [INNEN_MOTOR_SCHALTER]: "an", [WENN_R3_SCHALTER]: "an", [INNEN_SCHALTER.zwilling]: "an" });
@@ -97,7 +98,7 @@ describe("② clé AN", () => {
 });
 
 describe("③ la vue : les 11 parties, les écrans existants, rien d'inventé", () => {
-  const malen = async (karte) => { setzen(karte); const { default: V } = await ANSICHTEN.wennr3(); return renderToStaticMarkup(createElement(V, { innen: { titel: "Probe · Was wäre, wenn?" }, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Probe" }], onZiel() {}, onZurueck() {} })); };
+  const malen = async (karte) => { setzen(karte); const { default: V } = await ZUSATZ_ANSICHTEN.wennr3(); return renderToStaticMarkup(createElement(V, { innen: { titel: "Probe · Was wäre, wenn?" }, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Probe" }], onZiel() {}, onZurueck() {} })); };
   it("le modèle : chaque partie du lot portée par au moins un écran ; chaque clé a ses mots", () => {
     const getragen = new Set(TEILE.flatMap((t) => t.teile));
     for (const t of LOS_TEILE) expect(getragen.has(t)).toBe(true);
@@ -144,8 +145,8 @@ describe("③ la vue : les 11 parties, les écrans existants, rien d'inventé", 
     const h = await malen(alle({ [ECHT]: "an" }));
     expect(h).not.toContain("<select");
     const fs = await import("node:fs");
-    for (const f of ["WennR3Ansicht1221.jsx", "wennR31221.js", "wennR3Modell1221.js"]) {
-      const src = fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+    for (const f of ["../../../v2/ansicht/wennR3Planspiel/WennR3Ansicht1221.jsx", "../wennR31221.js", "../../../v2/ansicht/wennR3Planspiel/wennR3Modell1221.js"]) {
+      const src = fs.readFileSync(new URL(f, import.meta.url), "utf8");
       expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();
       expect(src).not.toMatch(/\(\?<[=!]/);
     }
