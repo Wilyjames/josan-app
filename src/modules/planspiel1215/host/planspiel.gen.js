@@ -16096,7 +16096,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function kreisBauen() {   // la lumière qui fait le tour du Regelkreis : la gare où ça coince → Sinne → autour de l'anneau → Stimme → le profil qui tient la gare → la gare
     const ak = appK(), eng = (ak ? ak.engpass || 1 : (PL.kette ? PL.kette().engpass : A.kette().engpass) || 3), e = ORT[`g${eng}`], si = ORT["org.sinne"], st = ORT["org.stimme"], h = A.glied(eng) ? A.glied(eng).profil : null, hp = h && ORT[`prof.${h}`] ? `prof.${h}` : "prof.einsatzleiter", w = gleisWeg("org.stimme", hp), p = ORT[hp];
     const d = `${bogen({ x: e.x, y: e.y - 16 }, { x: si.x, y: si.y - si.hh }, 150)} L${si.x} ${si.y} A${RING.rx} ${RING.ry} 0 1 1 ${st.x} ${st.y} ${w ? w.replace(/^M[^L]*L/, "L") : ""} ${bogen({ x: p.x, y: p.y - p.hh }, { x: e.x, y: e.y - 16 }, 40).replace(/^M/, "L")}`;
-    gKreis.textContent = ""; kreisP = el("path", { d, fill: "none", stroke: "none" }, gKreis); kreisL = kreisP.getTotalLength(); kreisG = el("g", { class: "kreis-licht" }, gKreis); el("circle", { r: 17, class: "fx-hof" }, kreisG); el("circle", { r: 5.5, class: "kreis-p" }, kreisG); if (appK()) kreisG.style.display = "none";   // FIDÉLITÉ 16.12 : la lumière qui tourne n'est pas un fait lu
+    gKreis.textContent = ""; kreisP = el("path", { d, fill: "none", stroke: "none" }, gKreis); kreisL = kreisP.getTotalLength(); kreisG = el("g", { class: "kreis-licht" }, gKreis); el("circle", { r: 17, class: "fx-hof" }, kreisG); el("circle", { r: 5.5, class: "kreis-p" }, kreisG); if (appK()) { const c0 = kreisP.getPointAtLength(0); kreisG.setAttribute("transform", `translate(${c0.x.toFixed(1)} ${c0.y.toFixed(1)})`); }   // VIVANT 21.12 (Chef) : la lumière fait le tour du Regelkreis aussi dans l'app (avant : cachée, FIDÉLITÉ 16.12) ; posée au départ de son tour (mouvement réduit : elle y reste)
   }
   // KORREKTUR 16.12 (audit 3 D1) : l'horloge ne tourne que s'il y a quelque chose à bouger. Elle s'arrête d'elle-même quand
   // la ville est quittée (hôte détaché ou caché), quand l'onglet est caché, et quand plus rien ne bouge : une caméra posée,
@@ -16106,8 +16106,24 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // HOTFIX 16.12 (Chefin) : dans l'app, la ville VIT tant qu'elle est à l'écran (onglet visible, ville affichée, sans
   // prefers-reduced-motion) : décor continu à 20 images/s, les dossiers lus roulent, l'autopilot allumé se voit agir.
   // Elle s'arrête toujours quand l'onglet est caché, quand on quitte la ville, et avec prefers-reduced-motion (état fixe lisible).
-  const stillNach = () => (PL.appLeben && PL.appLeben() ? 0 : STILL_NACH);   // FIDÉLITÉ 16.12 : dans l'app, aucun décor en boucle
+  // VIVANT 21.12 (Chef : « pourquoi la ville est-elle morte ? ») : le HOTFIX ci-dessus rétabli — FIDÉLITÉ 16.12 l'avait écrasé
+  //  (stillNach = 0 : le décor ne tournait JAMAIS dans l'app). Dans l'app : Infinity, la ville vit tant qu'elle est à l'écran ;
+  //  l'horloge s'arrête toujours d'elle-même (onglet caché, ville quittée) et PL.ruhig() (prefers-reduced-motion) la fige.
+  //  « Dans l'app » = l'hôte est là (PL.app.an()), même avant la première lecture (sinon la ville restait 12 s puis morte).
+  const stillNach = () => ((PL.app && PL.app.an && PL.app.an()) || (PL.appLeben && PL.appLeben()) ? Infinity : STILL_NACH);
   const ZUSTAND_FARBE = () => ({ ok: MINT, zb: GELB, eng: ROT });
+  // VIVANT 21.12 : les dossiers LUS (« Was läuft? ») roulent de profil en profil, une pastille par Ablauf tour à tour, couleur par
+  //  état ; l'autopilot allumé (lu) : la main dorée agit sur les Hände toutes les 7 s. Rien d'inventé : liste non lue → rien.
+  let lebenT = 0, lebenI = 0, handT = 0;
+  function lebenTakt(dt) {
+    const L = PL.appLeben ? PL.appLeben() : null; if (!L) return;
+    lebenT += dt; handT += dt;
+    if (L.zuege.length && lebenT >= Math.max(1.1, 3.2 / Math.min(4, L.zuege.length))) { lebenT = 0; const d = L.zuege[lebenI++ % L.zuege.length], f = ZUSTAND_FARBE()[d.zustand] || MINT, von = `prof.${d.von}`, nach = d.nach ? `prof.${d.nach}` : "org.gedaechtnis";
+      const weg = gleisWeg(von, nach), p = wo(von), q = wo(nach);
+      if (p && q && (weg || p !== q)) lauf(weg || bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }, 60), (g) => { el("circle", { r: 16, class: "fx-hof" }, g); el("circle", { r: 7.5, fill: f, stroke: "#06141D", "stroke-width": 2 }, g); }, { cls: "sp-gleis", dauer: 2.6 }); }
+    if (L.autopilot === true && handT >= 7) { handT = 0; const p = wo("org.haende"); if (p) { const hx = p.x + p.w / 2 - 2, hy = p.y - p.h / 2 + 4, g = el("g", { class: "fx-hand", transform: `translate(${hx} ${hy})` }, gFx); el("circle", { r: 19 }, g); bild(g, "hand", 0, 0, 24); let t = 0;
+      fxDazu((dt) => { t += dt; g.style.opacity = t < 0.4 ? t / 0.4 : t > 2.6 ? Math.max(0, (3.2 - t) / 0.6) : 1; g.setAttribute("transform", `translate(${hx} ${hy - Math.sin(Math.min(1, t / 1.6) * Math.PI) * 8})`); if (t > 3.2) { g.remove(); return false; } return true; }); } }
+  }
   // FIDÉLITÉ 16.12 : un fait observé (p1b-app.js PL.appFakten) → une pastille glisse UNE fois du profil d'avant au profil qui a
   // le pas, et l'heure reste affichée quelques secondes. Rien d'autre ne bouge.
   function fakt(f) {
@@ -16129,7 +16145,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     FX = FX.filter((f) => { try { return f(dt) !== false; } catch (er) { return false; } });
     ruf("takt", dt);
     const dekor = !PL.ruhig() && !pausiert && wach < stillNach() && !!cache; still(!dekor);   // perf:planspiel_ouverture_1219 : AN, le décor (longueurs des voies) attend l'image ; AUS : l'image est déjà là
-    if (dekor) { wach += dt; zeit += dt; dekorDt += dt; }
+    if (dekor) { wach += dt; zeit += dt; dekorDt += dt; lebenTakt(dt); }
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
       for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
       if (kreisP) { const q = (zeit / 22) % 1, c = kreisP.getPointAtLength(kreisL * q); kreisG.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); } }
