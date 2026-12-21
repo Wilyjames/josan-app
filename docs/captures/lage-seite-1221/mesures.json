@@ -1,0 +1,548 @@
+{
+ "an-390-hell": {
+  "gebrochen": [],
+  "zerdrueckt": [],
+  "raus": [],
+  "breite": [
+   390,
+   390
+  ],
+  "seiteHoehe": 5924,
+  "kopfVersatz": 0,
+  "kopfZeilen": 2,
+  "abstaende": [
+   6,
+   6
+  ],
+  "hoehen": [
+   71,
+   71
+  ],
+  "chipH": 21,
+  "zeileFs": 13,
+  "zeilenText": [
+   "nicht möglich Baustelle Talbrücke West (erfunden) Mi 23.12. 14:00–22:00 · Team D",
+   "nicht möglich Baustelle Ostring Mitte (erfunden) Mo 28.12. 22:00–06:00 · Team C",
+   "nicht möglich Baustelle Hafenkante Süd (erfunden) Di 22.12. 06:00–14:00 · Team B"
+  ],
+  "zeileDetail": 0,
+  "metaMehrzeilig": 0,
+  "pillen": 0,
+  "pillenUngelesen": 0,
+  "pillenText": [],
+  "zusammen": "Quellen: 11 gelesenWochenplan: gelesenStammdaten",
+  "stempel": 0,
+  "titel": [
+   {
+    "t": "Einordnung",
+    "vor": null,
+    "nach": 8
+   },
+   {
+    "t": "Kette dieses Einsatzes",
+    "vor": 20,
+    "nach": 8
+   },
+   {
+    "t": "Was du entscheiden kannst",
+    "vor": 20,
+    "nach": 8
+   }
+  ],
+  "kette": [
+   47,
+   47
+  ],
+  "listeRoll": false,
+  "voletRoll": false,
+  "innenRoll": [],
+  "karteH": 2330,
+  "vh": 844,
+  "satzBreite": 100
+ },
+ "aus-390-hell": {
+  "gebrochen": [],
+  "zerdrueckt": [],
+  "raus": [],
+  "breite": [
+   390,
+   390
+  ],
+  "seiteHoehe": 7581,
+  "kopfVersatz": 0,
+  "kopfZeilen": 2,
+  "abstaende": [
+   6,
+   6
+  ],
+  "hoehen": [
+   127,
+   127
+  ],
+  "chipH": 28,
+  "zeileFs": 16,
+  "zeilenText": [
+   "nicht möglich Baustelle Talbrücke West (erfunden) Mi 23.12. 14:00–22:00 · Team D blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo",
+   "nicht möglich Baustelle Ostring Mitte (erfunden) Mo 28.12. 22:00–06:00 · Team C blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo",
+   "nicht möglich Baustelle Hafenkante Süd (erfunden) Di 22.12. 06:00–14:00 · Team B blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo"
+  ],
+  "zeileDetail": 26,
+  "metaMehrzeilig": 0,
+  "pillen": 12,
+  "pillenUngelesen": 0,
+  "pillenText": [
+   "Wochenplan: gelesen",
+   "Stammdaten: gelesen",
+   "Verfügbarkeit: gelesen",
+   "Mitarbeiter-Dokumente: gelesen",
+   "Schulungen: gelesen",
+   "Fahrzeuge: gelesen",
+   "Fahrzeug-Zuordnungen: gelesen",
+   "Führerscheine: gelesen",
+   "Unterkünfte: gelesen",
+   "Material: gelesen",
+   "Vertretungsplan: gelesen",
+   "fahrzeuge: gelesen"
+  ],
+  "zusammen": null,
+  "stempel": 1,
+  "titel": [
+   {
+    "t": "Einordnung",
+    "vor": null,
+    "nach": 10
+   },
+   {
+    "t": "Kette dieses Einsatzes",
+    "vor": 10,
+    "nach": 10
+   },
+   {
+    "t": "Was du entscheiden kannst",
+    "vor": 10,
+    "nach": 10
+   }
+  ],
+  "kette": [
+   26,
+   51
+  ],
+  "listeRoll": false,
+  "voletRoll": false,
+  "innenRoll": [],
+  "karteH": 3752,
+  "vh": 844,
+  "satzBreite": 100
+ },
+ "an-390-dunkel": {
+  "gebrochen": [],
+  "zerdrueckt": [],
+  "raus": [],
+  "breite": [
+   390,
+   390
+  ],
+  "seiteHoehe": 5924,
+  "kopfVersatz": 0,
+  "kopfZeilen": 2,
+  "abstaende": [
+   6,
+   6
+  ],
+  "hoehen": [
+   71,
+   71
+  ],
+  "chipH": 21,
+  "zeileFs": 13,
+  "zeilenText": [
+   "nicht möglich Baustelle Talbrücke West (erfunden) Mi 23.12. 14:00–22:00 · Team D",
+   "nicht möglich Baustelle Ostring Mitte (erfunden) Mo 28.12. 22:00–06:00 · Team C",
+   "nicht möglich Baustelle Hafenkante Süd (erfunden) Di 22.12. 06:00–14:00 · Team B"
+  ],
+  "zeileDetail": 0,
+  "metaMehrzeilig": 0,
+  "pillen": 0,
+  "pillenUngelesen": 0,
+  "pillenText": [],
+  "zusammen": "Quellen: 11 gelesenWochenplan: gelesenStammdaten",
+  "stempel": 0,
+  "titel": [
+   {
+    "t": "Einordnung",
+    "vor": null,
+    "nach": 8
+   },
+   {
+    "t": "Kette dieses Einsatzes",
+    "vor": 20,
+    "nach": 8
+   },
+   {
+    "t": "Was du entscheiden kannst",
+    "vor": 20,
+    "nach": 8
+   }
+  ],
+  "kette": [
+   47,
+   47
+  ],
+  "listeRoll": false,
+  "voletRoll": false,
+  "innenRoll": [],
+  "karteH": 2330,
+  "vh": 844,
+  "satzBreite": 100
+ },
+ "aus-390-dunkel": {
+  "gebrochen": [],
+  "zerdrueckt": [],
+  "raus": [],
+  "breite": [
+   390,
+   390
+  ],
+  "seiteHoehe": 7581,
+  "kopfVersatz": 0,
+  "kopfZeilen": 2,
+  "abstaende": [
+   6,
+   6
+  ],
+  "hoehen": [
+   127,
+   127
+  ],
+  "chipH": 28,
+  "zeileFs": 16,
+  "zeilenText": [
+   "nicht möglich Baustelle Talbrücke West (erfunden) Mi 23.12. 14:00–22:00 · Team D blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo",
+   "nicht möglich Baustelle Ostring Mitte (erfunden) Mo 28.12. 22:00–06:00 · Team C blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo",
+   "nicht möglich Baustelle Hafenkante Süd (erfunden) Di 22.12. 06:00–14:00 · Team B blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo"
+  ],
+  "zeileDetail": 26,
+  "metaMehrzeilig": 0,
+  "pillen": 12,
+  "pillenUngelesen": 0,
+  "pillenText": [
+   "Wochenplan: gelesen",
+   "Stammdaten: gelesen",
+   "Verfügbarkeit: gelesen",
+   "Mitarbeiter-Dokumente: gelesen",
+   "Schulungen: gelesen",
+   "Fahrzeuge: gelesen",
+   "Fahrzeug-Zuordnungen: gelesen",
+   "Führerscheine: gelesen",
+   "Unterkünfte: gelesen",
+   "Material: gelesen",
+   "Vertretungsplan: gelesen",
+   "fahrzeuge: gelesen"
+  ],
+  "zusammen": null,
+  "stempel": 1,
+  "titel": [
+   {
+    "t": "Einordnung",
+    "vor": null,
+    "nach": 10
+   },
+   {
+    "t": "Kette dieses Einsatzes",
+    "vor": 10,
+    "nach": 10
+   },
+   {
+    "t": "Was du entscheiden kannst",
+    "vor": 10,
+    "nach": 10
+   }
+  ],
+  "kette": [
+   26,
+   51
+  ],
+  "listeRoll": false,
+  "voletRoll": false,
+  "innenRoll": [],
+  "karteH": 3752,
+  "vh": 844,
+  "satzBreite": 100
+ },
+ "an-1280-hell": {
+  "gebrochen": [],
+  "zerdrueckt": [],
+  "raus": [],
+  "breite": [
+   1280,
+   1280
+  ],
+  "seiteHoehe": 1895,
+  "kopfVersatz": 0,
+  "kopfZeilen": 1,
+  "abstaende": [
+   6,
+   6
+  ],
+  "hoehen": [
+   49,
+   49
+  ],
+  "chipH": 19,
+  "zeileFs": 12,
+  "zeilenText": [
+   "nicht möglich Baustelle Talbrücke West (erfunden) Mi 23.12. 14:00–22:00 · Team D",
+   "nicht möglich Baustelle Ostring Mitte (erfunden) Mo 28.12. 22:00–06:00 · Team C",
+   "nicht möglich Baustelle Hafenkante Süd (erfunden) Di 22.12. 06:00–14:00 · Team B"
+  ],
+  "zeileDetail": 0,
+  "metaMehrzeilig": 0,
+  "pillen": 0,
+  "pillenUngelesen": 0,
+  "pillenText": [],
+  "zusammen": "Quellen: 11 gelesenWochenplan: gelesenStammdaten",
+  "stempel": 0,
+  "titel": [
+   {
+    "t": "Einordnung",
+    "vor": null,
+    "nach": 8
+   },
+   {
+    "t": "Kette dieses Einsatzes",
+    "vor": 20,
+    "nach": 8
+   },
+   {
+    "t": "Was du entscheiden kannst",
+    "vor": 20,
+    "nach": 8
+   }
+  ],
+  "kette": [
+   44,
+   44
+  ],
+  "listeRoll": true,
+  "voletRoll": true,
+  "innenRoll": [
+   "v2e-karte",
+   "v2l-volet"
+  ],
+  "karteH": 768,
+  "vh": 800,
+  "satzBreite": 44
+ },
+ "aus-1280-hell": {
+  "gebrochen": [],
+  "zerdrueckt": [],
+  "raus": [],
+  "breite": [
+   1280,
+   1280
+  ],
+  "seiteHoehe": 3873,
+  "kopfVersatz": 0,
+  "kopfZeilen": 1,
+  "abstaende": [
+   6,
+   6
+  ],
+  "hoehen": [
+   88,
+   88
+  ],
+  "chipH": 28,
+  "zeileFs": 16,
+  "zeilenText": [
+   "nicht möglich Baustelle Talbrücke West (erfunden) Mi 23.12. 14:00–22:00 · Team D blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo",
+   "nicht möglich Baustelle Ostring Mitte (erfunden) Mo 28.12. 22:00–06:00 · Team C blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo",
+   "nicht möglich Baustelle Hafenkante Süd (erfunden) Di 22.12. 06:00–14:00 · Team B blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo"
+  ],
+  "zeileDetail": 26,
+  "metaMehrzeilig": 0,
+  "pillen": 12,
+  "pillenUngelesen": 0,
+  "pillenText": [
+   "Wochenplan: gelesen",
+   "Stammdaten: gelesen",
+   "Verfügbarkeit: gelesen",
+   "Mitarbeiter-Dokumente: gelesen",
+   "Schulungen: gelesen",
+   "Fahrzeuge: gelesen",
+   "Fahrzeug-Zuordnungen: gelesen",
+   "Führerscheine: gelesen",
+   "Unterkünfte: gelesen",
+   "Material: gelesen",
+   "Vertretungsplan: gelesen",
+   "fahrzeuge: gelesen"
+  ],
+  "zusammen": null,
+  "stempel": 1,
+  "titel": [
+   {
+    "t": "Einordnung",
+    "vor": null,
+    "nach": 10
+   },
+   {
+    "t": "Kette dieses Einsatzes",
+    "vor": 10,
+    "nach": 10
+   },
+   {
+    "t": "Was du entscheiden kannst",
+    "vor": 10,
+    "nach": 10
+   }
+  ],
+  "kette": [
+   25,
+   49
+  ],
+  "listeRoll": false,
+  "voletRoll": false,
+  "innenRoll": [],
+  "karteH": 2686,
+  "vh": 800,
+  "satzBreite": 44
+ },
+ "an-1280-dunkel": {
+  "gebrochen": [],
+  "zerdrueckt": [],
+  "raus": [],
+  "breite": [
+   1280,
+   1280
+  ],
+  "seiteHoehe": 1895,
+  "kopfVersatz": 0,
+  "kopfZeilen": 1,
+  "abstaende": [
+   6,
+   6
+  ],
+  "hoehen": [
+   49,
+   49
+  ],
+  "chipH": 19,
+  "zeileFs": 12,
+  "zeilenText": [
+   "nicht möglich Baustelle Talbrücke West (erfunden) Mi 23.12. 14:00–22:00 · Team D",
+   "nicht möglich Baustelle Ostring Mitte (erfunden) Mo 28.12. 22:00–06:00 · Team C",
+   "nicht möglich Baustelle Hafenkante Süd (erfunden) Di 22.12. 06:00–14:00 · Team B"
+  ],
+  "zeileDetail": 0,
+  "metaMehrzeilig": 0,
+  "pillen": 0,
+  "pillenUngelesen": 0,
+  "pillenText": [],
+  "zusammen": "Quellen: 11 gelesenWochenplan: gelesenStammdaten",
+  "stempel": 0,
+  "titel": [
+   {
+    "t": "Einordnung",
+    "vor": null,
+    "nach": 8
+   },
+   {
+    "t": "Kette dieses Einsatzes",
+    "vor": 20,
+    "nach": 8
+   },
+   {
+    "t": "Was du entscheiden kannst",
+    "vor": 20,
+    "nach": 8
+   }
+  ],
+  "kette": [
+   44,
+   44
+  ],
+  "listeRoll": true,
+  "voletRoll": true,
+  "innenRoll": [
+   "v2e-karte",
+   "v2l-volet"
+  ],
+  "karteH": 768,
+  "vh": 800,
+  "satzBreite": 44
+ },
+ "aus-1280-dunkel": {
+  "gebrochen": [],
+  "zerdrueckt": [],
+  "raus": [],
+  "breite": [
+   1280,
+   1280
+  ],
+  "seiteHoehe": 3873,
+  "kopfVersatz": 0,
+  "kopfZeilen": 1,
+  "abstaende": [
+   6,
+   6
+  ],
+  "hoehen": [
+   88,
+   88
+  ],
+  "chipH": 28,
+  "zeileFs": 16,
+  "zeilenText": [
+   "nicht möglich Baustelle Talbrücke West (erfunden) Mi 23.12. 14:00–22:00 · Team D blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo",
+   "nicht möglich Baustelle Ostring Mitte (erfunden) Mo 28.12. 22:00–06:00 · Team C blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo",
+   "nicht möglich Baustelle Hafenkante Süd (erfunden) Di 22.12. 06:00–14:00 · Team B blockiert · Team nicht vollständig: 1 × SiPo fehlt Kette bricht bei 2 · Geplant: Posten offen: 1 × SiPo"
+  ],
+  "zeileDetail": 26,
+  "metaMehrzeilig": 0,
+  "pillen": 12,
+  "pillenUngelesen": 0,
+  "pillenText": [
+   "Wochenplan: gelesen",
+   "Stammdaten: gelesen",
+   "Verfügbarkeit: gelesen",
+   "Mitarbeiter-Dokumente: gelesen",
+   "Schulungen: gelesen",
+   "Fahrzeuge: gelesen",
+   "Fahrzeug-Zuordnungen: gelesen",
+   "Führerscheine: gelesen",
+   "Unterkünfte: gelesen",
+   "Material: gelesen",
+   "Vertretungsplan: gelesen",
+   "fahrzeuge: gelesen"
+  ],
+  "zusammen": null,
+  "stempel": 1,
+  "titel": [
+   {
+    "t": "Einordnung",
+    "vor": null,
+    "nach": 10
+   },
+   {
+    "t": "Kette dieses Einsatzes",
+    "vor": 10,
+    "nach": 10
+   },
+   {
+    "t": "Was du entscheiden kannst",
+    "vor": 10,
+    "nach": 10
+   }
+  ],
+  "kette": [
+   25,
+   49
+  ],
+  "listeRoll": false,
+  "voletRoll": false,
+  "innenRoll": [],
+  "karteH": 2686,
+  "vh": 800,
+  "satzBreite": 44
+ }
+}

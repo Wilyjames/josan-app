@@ -141,6 +141,7 @@ describe("css:v2_lage_seite_1221 — la page Lage V2 dans Chromium (données inv
       expect(m.raus, `${wo} : débordements`).toEqual([]);
       expect(m.breite[0], `${wo} : défilement en largeur`).toBeLessThanOrEqual(m.breite[1]);
       expect(m.kopfVersatz, `${wo} : tête Einsätze alignée`).toBeLessThanOrEqual(2);
+      if (breite >= 1280) expect(m.satzBreite, `${wo} : « Bestätigung nicht gemessen » n'est plus écrasée (fix:v2_lage_kopf_raster_1221, fusionnée)`).toBeGreaterThanOrEqual(40);
       expect(m.abstaende[1] - m.abstaende[0], `${wo} : écarts réguliers entre les lignes`).toBeLessThanOrEqual(1);
       if (breite >= 1280) expect(m.hoehen[1] - m.hoehen[0], `${wo} : lignes de même hauteur`).toBeLessThanOrEqual(1);
       expect(m.chipH, `${wo} : pastille à la mesure du texte`).toBeLessThanOrEqual(Math.ceil(m.zeileFs * 1.75));
