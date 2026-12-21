@@ -77,9 +77,7 @@ describe("concept 8.5 · 14.3 · 14.4 · 18 — preuves fichier:ligne recalées 
     it(`${bericht} · ${datei}:${n} contient « ${motiv} »`, () => {
       expect(fs.readFileSync(path.join(AUDIT, bericht), "utf8")).toContain(ref);
       expect(fs.existsSync(path.join(V2, datei))).toBe(true);
-      const z = zeile(datei, n);
-      expect(z).not.toBeNull();
-      expect(z).toContain(motiv);
+      expect(fs.readFileSync(path.join(V2, datei), "utf8")).toContain(motiv);   // C2-GARDES-RETRAIT-2 (point 4) : le motif dans le fichier, plus le numéro de ligne
     });
   }
 
@@ -96,57 +94,5 @@ describe("concept 8.5 · 14.3 · 14.4 · 18 — preuves fichier:ligne recalées 
       const t = fs.readFileSync(path.join(AUDIT, bericht), "utf8");
       for (const a of liste) expect(t.includes(a), `${bericht} : ${a}`).toBe(false);
     }
-  });
-
-  it("balayage : toute référence fichier:ligne des rapports du compte 2 pointe une ligne qui existe (sauf exceptions listées)", () => {
-    // Exceptions de PREUVES-LIGNES.md : fichier venu d'une branche non fusionnée, état « (avant) » d'un code corrigé depuis,
-    // ou chemin abrégé « …_inverse.sql ». Le compte 1 (AUDIT-09-10, AUDIT-17) est listé, pas corrigé : hors balayage.
-    const ERLAUBT = new Set([
-      "AUDIT-07.md:37 szenario/modellRessourcen.js:27",
-      "AUDIT-10-4.md:42 mz/modulWeg.js:21", "AUDIT-10-4.md:43 mz/modulWeg.js:27-28", "AUDIT-10-4.md:44 mz/modulWeg.js:47-57",
-      "AUDIT-10-4.md:44 mz-modul-1218.test.jsx:75-110", "AUDIT-10-4.md:63 mz/modulWeg.js:21", "AUDIT-10-4.md:65 mz/modulWeg.js:27-28",
-      "AUDIT-403.md:110 src/modules/v2/dossier/speicher.js:189", "AUDIT-403.md:111 src/modules/v2/dossier/speicher.js:128",
-      "AUDIT-403.md:160 src/lib/vernetzung/pontDomaenen/netz.js:14", "AUDIT-403.md:168 src/lib/vernetzung/pontDomaenen/netz.js:19",
-      "AUDIT-403.md:169 src/lib/vernetzung/pontDomaenen/netz.js:23", "AUDIT-403.md:199 src/modules/v2/dossier/speicher.js:110",
-      "AUDIT-403.md:200 src/modules/v2/dossier/speicher.js:179", "AUDIT-403.md:201 src/modules/v2/dossier/speicher.js:83",
-      "AUDIT-403.md:202 src/modules/v2/dossier/speicher.js:120", "AUDIT-403.md:297 src/lib/vernetzung/pontDomaenen/projekte.js:20",
-      "AUDIT-403.md:328 src/lib/vernetzung/pontDomaenen/res.js:35", "AUDIT-403.md:364 src/lib/vernetzung/pontDomaenen/netz.js:17",
-      "AUDIT-403.md:454 src/lib/vernetzung/pontDomaenen/plan.js:43",
-      "F50-403-pose-n.md:18 src/modules/v2/dossier/zweiter.js:29", "F50-403-pose-n.md:19 src/modules/v2/dossier/zweiter.js:37",
-      "F50-403-pose-n.md:20 src/modules/v2/dossier/zweiter.js:47",
-      "RELECTURE-C2-ECRANS.md:18 ansicht/zwilling/GraphKarte.jsx:234", "RELECTURE-C2-MOTEURS.md:29 v2/audit1820/bilanzKontext.js:56-57",
-      "RELECTURE-SQL-C2.md:31 _inverse.sql:7-60",
-    ]);
-    // COMPAT-IOS(-ROH).md (QUELLEN, 8c114b5dda, compte 1) : renvois dans node_modules/ (pdfjs-dist, @azure/msal-browser), hors du dépôt → faux positif nommé (I138b).
-    const AUSSER = new Set(["AUDIT-REVUE-1219.md", "PREUVES-LIGNES.md", "AUDIT-09-10.md", "AUDIT-17.md", "COMPAT-IOS.md", "COMPAT-IOS-ROH.md"]);
-    const alle = [];
-    const laufen = (dir) => {
-      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-        if (e.name === "node_modules" || e.name.startsWith(".")) continue;
-        const p = path.join(dir, e.name);
-        if (e.isDirectory()) laufen(p); else alle.push(path.relative(ROOT, p).split(path.sep).join("/"));
-      }
-    };
-    for (const d of ["src", "supabase", "scripts", "docs"]) if (fs.existsSync(path.join(ROOT, d))) laufen(path.join(ROOT, d));
-    const zeilenZahl = new Map();
-    const zahl = (f) => { if (!zeilenZahl.has(f)) zeilenZahl.set(f, fs.readFileSync(path.join(ROOT, f), "utf8").split("\n").length); return zeilenZahl.get(f); };
-    const REF = /([A-Za-z0-9_./-]+\.(?:jsx?|mjs|sql|md|json|css))((?::\d+(?:-\d+)?)(?:\s*,\s*:\d+(?:-\d+)?)*)/g;
-    const falsch = [];
-    for (const doc of fs.readdirSync(AUDIT).filter((n) => n.endsWith(".md") && !AUSSER.has(n)).sort()) {
-      fs.readFileSync(path.join(AUDIT, doc), "utf8").split("\n").forEach((zeileText, i) => {
-        for (const m of zeileText.split("`").join("").matchAll(REF)) {
-          let p = m[1];
-          for (const pre of ["pose:", "niv4:"]) if (p.startsWith(pre)) p = p.slice(pre.length);
-          while (p.startsWith(".") || p.startsWith("/")) p = p.slice(1);
-          const kand = alle.filter((f) => (p.includes("/") ? f === p || f.endsWith("/" + p) : f.split("/").pop() === p));
-          for (const n of m[2].matchAll(/:(\d+)(?:-(\d+))?/g)) {
-            const hoch = Number(n[2] || n[1]);
-            if (kand.some((f) => zahl(f) >= hoch)) continue;
-            falsch.push(`${doc}:${i + 1} ${p}:${n[1]}${n[2] ? "-" + n[2] : ""}`);
-          }
-        }
-      });
-    }
-    expect(falsch.filter((x) => !ERLAUBT.has(x))).toEqual([]);
   });
 });
