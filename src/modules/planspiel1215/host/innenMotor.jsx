@@ -20,6 +20,7 @@ import { stempelAusInnen } from "../../v2/quellen/stempel.js";
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
 import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
 import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
+import { gedaechtnisOrtWas, gedaechtnisOrtLesen, GEDAECHTNIS_ORT_DOMAENE } from "./gedaechtnisOrt1221.js";   // L6 P-V2-GEDAECHTNIS-ORT 1221 (planspiel:v2_gedaechtnis_ort_1221, AUS : rien)
 
 // les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
 export const MONTAGE_LESER = Object.freeze({
@@ -117,6 +118,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   const was = (id) => {
     // MONTAGES · E6 : un élément de l'Autopilot ouvre la Zentrale (clé du quartier ET Leitung ; sinon son intérieur)
     try { const z = innenMotorAn(an) ? zentraleWas(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }
+    try { const g = innenMotorAn(an) ? gedaechtnisOrtWas(id, { profil, ...(an ? { an } : {}) }) : null; if (g) return g; } catch { /* son intérieur */ }   // L6 1221 : le Gedächtnis V2 (AUS : null)
     try { return innenWas(id, optWas()); } catch { return null; }
   };
   // QUELLEN : la minute de lecture d'un modèle lu à l'ouverture (Zentrale, Quartiere) ; les autres : celle de la lecture de l'hôte
@@ -142,6 +144,9 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     // ABLÄUFE 1218 : clé AUS, un lien « ablauf:<id> » (Signale, gehoert_zu) suit le chemin d'hier — rien ne s'ouvre, à l'octet
     if (r && typeof r === "object" && r.domaene === "ablauf" && typeof ref === "string" && !innenDomaeneAn("ablauf", an)) r = ref.trim();
     if (typeof r === "string") { const w = was(r); if (w && w.art === "kein") return { art: "kein", id: r, text: w.text }; r = w && w.art === "innen" ? w.ref : r; }
+    if (r && typeof r === "object" && r.domaene === GEDAECHTNIS_ORT_DOMAENE) {   // L6 1221 : l'intérieur d'hier + les écrans V2 (seul was() le donne, clé AN)
+      return gedaechtnisOrtLesen(r, { profil, heute, zwillingLesen: (z) => innenLesen(z, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an }) });
+    }
     // ABLÄUFE 1218 : un Ablauf lit à l'ouverture les lectures brutes du Steuerpult (pultRohLesen : Stufen, Autopilot, Aufträge,
     // Netz-Verlauf ; chacune peut tomber seule → « nicht gelesen ») ; hors « Jetzt » (ZEIT), rien de ce qui n'est lu QUE pour
     // maintenant n'est passé (CV:937). Clé AUS : innenLesen rend « aus » sans rien lire.
