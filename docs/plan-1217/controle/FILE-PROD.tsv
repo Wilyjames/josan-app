@@ -761,3 +761,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T17:49Z	reprise/c2-hotfix-h71-1221	ba76e0521a	COORD2	C2	CONTROLE-OK	-	fix:planspiel_innen_bild_quellen_1221	base 7ddc0be2d0 (5 commits)
 2026-12-21T18:10Z	c2/css-v2-p1-1221	b1ac09a198	C2-CSS	COORD2	CONTROLE-OK	-	-	base 7ddc0be2d0 (2 commits)
 2026-12-21T18:19Z	c2/planspiel-flux-1221	edfab61d90	C2-PS-FLUX	COORD2	CONTROLE-OK	-	-	base ba76e0521a (4 commits)
+2026-12-21T18:20Z	reprise/c2-hotfix-h72-1221	66a0cfc5a5	COORD2	C2	CONTROLE-OK	-	-	base ba76e0521a (8 commits)
