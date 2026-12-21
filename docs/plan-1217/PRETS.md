@@ -1713,3 +1713,13 @@
   CONTROLE-OK 3df3adf4ea, base 7ddc0be2d0.
 - C2-CSS-PAGES-V2 21.12 PRÊT c2/css-v2-p3-1221 @f1dd5cacac — EMPILÉ sur P2, base 7ddc0be2d0, +1 commit, clé css:v2_wochenplan_terrain_ergebnis_1221 (AUS, fiche, Empfehlung: an), style seul, sans migration. Wochenplan/Zeit, Terrain · MA, Ergebnis (barres de même longueur), Stadt. Bancs pur (47) + Chromium (43) UTC et Berlin. Voisins src/modules/v2 + zwillingRegler + planspiel1215 sur P3 (contient P2) : 0 échec nouveau vs prod (rahmen-audit08 vu une fois en parallèle, vert seul sur P3 et prod). Générés à jour (fichen-index régénéré ; manifest, montages-fremd --pruefen 0). Captures docs/captures/css-v2-1221/p3. Ordre de pose : P1 → P2 → P3 (P3 seul suffit, il contient P1 et P2).
   CONTROLE-OK f1dd5cacac, base 7ddc0be2d0.
+- 18:37Z PRÊT c2/gardes-retrait-p1-1221 a00daf9cd4 (C2-GARDES P1 ; aucune clé). Listes fermées d'importeurs de la V2 retirées : V2_HOSTS (zeit), R33 réduit aux clés AUS (recette), « modèle V2 lu QUE par anschluss/ansicht » (lot6), 11 bancs de lots du Planspiel « n'importe RIEN de la V2 / import() de SES cibles ».
+  - Base prod h71 ba76e0521a. Code de l'app inchangé ; seuls des bancs. Lint : aucune erreur nouvelle.
+  - Voisins (avec P2 et P3 réunis) : 555 bancs, 5989 tests en Berlin ; 0 ligne d'échec nouvelle (8 rouges, tous déjà sur la prod). Générés --pruefen 0. CONTROLE-OK.
+- 18:37Z PRÊT c2/gardes-retrait-p2-1221 09fc595a68 (C2-GARDES P2 ; aucune clé). Gardes H4 du Planspiel retirées (liste fermée des fonctions serveur, écran, épinglés, lecteurs, paie, 4 aus-octet).
+  - GARDÉ : aucune écriture directe en base depuis le Planspiel ; garde-cles réduite à tagesbericht:aufbewahrung_loeschen et netz:testmodus_1201.
+  - Ouvre L14 §7.3 (v2_praeferenz_*) côté garde. Voisins : voir P1 (même comparaison). Générés --pruefen 0. CONTROLE-OK.
+- 18:37Z PRÊT c2/gardes-retrait-p3-1221 e74e8e5a9a (C2-GARDES P3 ; aucune clé). 286 épinglages de nombre de lignes retirés dans 236 bancs (App.jsx 22520/22521, styles.js, roles.js…) + empreinte de V2Vergleich.jsx.
+  - lot_fini note 21 bancs de paie touchés (assertions de nombre de lignes seulement). Voisins : voir P1. Générés --pruefen 0. CONTROLE-OK.
+- 18:37Z PRÊT c2/gardes-retrait-p4-1221 37e55259e6 (C2-GARDES P4 ; aucune clé). keine-paie, keine-paie-jsx-1219, paie-garde-graphe-1219 retirés.
+  - Voisins v2/__tests__, kern, kanal : 0 ligne d'échec nouvelle ; 11 rouges de la prod disparaissent (ils bloquaient V2Pilot, pilotHost, PilotBranche, PassageFreigabe, passage1220). Générés --pruefen 0. CONTROLE-OK.

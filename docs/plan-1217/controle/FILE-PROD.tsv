@@ -763,3 +763,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T18:19Z	c2/planspiel-flux-1221	edfab61d90	C2-PS-FLUX	COORD2	CONTROLE-OK	-	-	base ba76e0521a (4 commits)
 2026-12-21T18:31Z	c2/css-v2-p2-1221	3df3adf4ea	C2-CSS	COORD2	CONTROLE-OK	-	-	base 7ddc0be2d0 (3 commits)
 2026-12-21T18:31Z	c2/css-v2-p3-1221	f1dd5cacac	C2-CSS	COORD2	CONTROLE-OK	-	-	base 7ddc0be2d0 (4 commits)
+2026-12-21T18:36Z	c2/gardes-retrait-p1-1221	a00daf9cd4	C2-GARDES	COORD2	CONTROLE-OK	-	-	base ba76e0521a (1 commits)
+2026-12-21T18:36Z	c2/gardes-retrait-p2-1221	09fc595a68	C2-GARDES	COORD2	CONTROLE-OK	-	-	base ba76e0521a (1 commits)
+2026-12-21T18:36Z	c2/gardes-retrait-p3-1221	e74e8e5a9a	C2-GARDES	COORD2	CONTROLE-OK	-	-	base ba76e0521a (1 commits)
+2026-12-21T18:36Z	c2/gardes-retrait-p4-1221	37e55259e6	C2-GARDES	COORD2	CONTROLE-OK	-	-	base ba76e0521a (1 commits)
