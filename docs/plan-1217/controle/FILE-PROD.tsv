@@ -662,3 +662,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T00:00Z	c3/concept-dossier-mehrere2-1221	fbccae2351	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	concept:v2_dossier_mehrere_auftraege_1220,concept:v2_dossier_phasen_1220	base 173df27d63 (5 commits)
 2026-12-21T00:00Z	c3/rouges-n140-1221	03b43aef32	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base 173df27d63 (1 commits)
 2026-12-21T00:03Z	c3/np-tout-corr-1220	a9ded3c0e3	K-NP-TOUT	C3	CONTROLE-OK	-	-	base 3c602da826 (1 commits)
+2026-12-21T00:08Z	c3/np-tout-corr-1220	f97bba1b73	K-NP-TOUT	C3	CONTROLE-OK	-	-	base 053f28f7a9 (3 commits)
