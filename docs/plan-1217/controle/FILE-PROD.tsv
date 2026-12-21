@@ -824,3 +824,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T21:37Z	c2/ps-konzept-krise-p2b-1221	4e7ea572e9	C2-PSK	COORD2	CONTROLE-OK	-	planspiel:konzept_engagement_1221,planspiel:konzept_krise_1640_1221	base 9aa9461332 (9 commits)
 2026-12-21T21:37Z	c2/ps-konzept-krise-p3b-1221	473b3566f6	C2-PSK	COORD2	CONTROLE-OK	-	planspiel:konzept_engagement_1221,planspiel:konzept_inverse_1221,planspiel:konzept_krise_1640_1221	base 9aa9461332 (10 commits)
 2026-12-21T21:37Z	c2/ps-konzept-krise-p4b-1221	8d380074fd	C2-PSK	COORD2	CONTROLE-OK	-	planspiel:konzept_engagement_1221,planspiel:konzept_inverse_1221,planspiel:konzept_krise_1640_1221,planspiel:konzept_neu_ab_1221	base 9aa9461332 (11 commits)
+2026-12-21T23:44Z	c2/rouges-urgent-p1-1221	58a886139b	COORD2	C2	CONTROLE-OK	-	fix:planspiel_seit_blick_echt_1221,planspiel:machbarkeit_1221	base 042658976e (6 commits)
