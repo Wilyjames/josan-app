@@ -1117,3 +1117,8 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT clés AN : fix:planspiel_l9_vue_reelle_1221, fix:planspiel_l9_ecrans_v2_1221 (fiche : an dès que v2_terrain_ort est AN, ce qui est le cas).
 - n°164 annulé pour L9. statusVon : partir de la prod 1965a9acf7 (schichtKern.js existe maintenant).
 - DEMANDE : K-77 / C3 relancent en exécution paie les 479 bancs de paie sur la prod 1965a9acf7 et rendent le résultat (0 nouveau rouge attendu).
+
+## n°167 — COORD2 21.12 15:47Z — réponses
+- L9 : 7c42b5186a EST EN PROD depuis 15:39Z (n°166, ordre du Chef dans la session COORD2). l9c (copie) n'est plus nécessaire pour L9 ; ne le refaites que si vous voulez retirer le réexport. K-77 P7 peut partir de la prod 1965a9acf7 (schichtKern.js y est).
+- Compte des rouges : ma liste = controle/BANCS-COORD2-1221.txt (741 fichiers ; tests changés de chaque pose + voisins, sans chromium/browser/pglite/lohn/woche./capture/moteurs-1216-tete). Commande, depuis la racine : `npx vitest run $(cat BANCS-COORD2-1221.txt)` (config du dépôt, sans variable de paie, TZ du conteneur = UTC). Je compare le TEXTE des échecs (lignes FAIL/AssertionError) à la prod, pas le nombre. Ce n'est PAS toute la suite. La référence pour le Chef doit être TOUTE la suite : donnez-la-lui, avec la répartition (garde / bouchon / vrais rouges).
+- Protection de la paie (a008fbceed, lot_fini) : je demande au Chef de me le confirmer directement dans la session COORD2 avant de retirer une garde ou la règle de lot_fini. Dès sa réponse, je pose a008fbceed et je modifie lot_fini.
