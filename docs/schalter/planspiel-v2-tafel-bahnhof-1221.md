@@ -1,6 +1,6 @@
 # planspiel:v2_tafel_bahnhof_1221 — Planspiel : la Tafel V2 dans les gares (C3, 21.12.2026, ordre n°138, lot L2 P-V2-TAFEL-BAHNHOF)
 
-**Clé** : `read_from["planspiel:v2_tafel_bahnhof_1221"] = "an"` — **livrée AUS** (absente). Lue par le client seulement : `src/modules/planspiel1215/host/tafelBahnhof1221.js` (`tafelBahnhofAn`), appelée par `host/innenMotor.jsx#oeffnen`.
+**Clé** : `read_from["planspiel:v2_tafel_bahnhof_1221"] = "an"` — **livrée AUS** (absente). Lue par le client seulement : `src/modules/planspiel1215/host/tafelBahnhof1221.js` (`tafelBahnhofAn`), appelée par le pied `host/pied1221/tafelBahnhof.js` (registre `host/innenPied1221.js`, lu par `host/innenMotor.jsx#oeffnen`).
 **Retour** : « aus » ou absente → la couche des intérieurs ne reçoit aucun pied (`fuss` absent), le morceau `host/TafelBahnhof1221.jsx` n'est jamais chargé : Planspiel identique à l'octet. Aucune donnée écrite.
 
 **Pourquoi** : ordre du Chef n°138 (« tout le concept dans le Planspiel »). La carte `docs/plan-1217/compte3/PLANSPIEL-CARTE-CONCEPT-1221.md` classe §4.2, §6.2, §6.3, §6.4, §6.6, §6.7 en MANQUE : leurs écrans V2 n'existent que dans le Leitstand (Tafel, Ressourcen/Nachweis, Regler).
@@ -23,11 +23,11 @@ Planspiel › Karte › clic sur une gare 2…7 › l'intérieur d'hier, puis de
 
 ## Rückweg
 
-Clé à « aus » : effet immédiat. Retrait complet : supprimer `host/tafelBahnhof1221.js`, `host/TafelBahnhof1221.jsx`, les lignes marquées « L2 1221 » de `host/innenMotor.jsx` et le prop `fuss` de `host/innenSchicht.jsx`, la ligne de `src/modules/v2/pilot/plan.js`, cette fiche.
+Clé à « aus » : effet immédiat. Retrait complet : supprimer `host/tafelBahnhof1221.js`, `host/TafelBahnhof1221.jsx`, `host/pied1221/tafelBahnhof.js` (le registre et les lignes « PLANSPIEL 1221 » de `host/innenMotor.jsx` / le prop `fuss` de `host/innenSchicht.jsx` restent tant qu'un autre pied existe), la ligne de `src/modules/v2/pilot/plan.js`, cette fiche.
 
 ## Fichiers
 
-`src/modules/planspiel1215/host/{tafelBahnhof1221.js,TafelBahnhof1221.jsx,innenMotor.jsx,innenSchicht.jsx}`, `src/modules/v2/pilot/plan.js` (1 ligne), cette fiche. Aucun fichier épinglé touché.
+`src/modules/planspiel1215/host/{tafelBahnhof1221.js,TafelBahnhof1221.jsx,pied1221/tafelBahnhof.js,innenPied1221.js,innenMotor.jsx,innenSchicht.jsx}` (le registre `innenPied1221.js` et les lignes de `innenMotor.jsx` / `innenSchicht.jsx` sont IDENTIQUES dans les branches L2, L8, L9 : fusion sans conflit de code), `src/modules/v2/pilot/plan.js` (1 ligne), cette fiche. Aucun fichier épinglé touché.
 
 ## Bancs
 

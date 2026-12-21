@@ -2,6 +2,7 @@
 //  PLANSPIEL · L2 P-V2-TAFEL-BAHNHOF (compte 3, 21.12.2026, ordre n°138) — la Tafel V2 DANS les gares du Planspiel.
 //  Clé planspiel:v2_tafel_bahnhof_1221, livrée AUS (lecteur pur de la carte : exactement « an »).
 //  AUS : rien n'est chargé, la couche des intérieurs ne reçoit aucun pied (`fuss` absent) → Planspiel identique à l'octet.
+//  Branché par le pied host/pied1221/tafelBahnhof.js (registre host/innenPied1221.js).
 //  AN : l'intérieur d'une gare (g2…g7) porte, sous la vue d'hier, la section « Tafel V2 dieses Bahnhofs »
 //  (host/TafelBahnhof1221.jsx, chargée à la demande), qui MONTE les écrans V2 existants (rien n'est réécrit) :
 //   §6.2 / §6.3 / §6.4 / §6.7 : tafel/V2Tafel.jsx (avec tafelZusatz : art, gewinn, distinkt ; tafelWelt : verlust) ;

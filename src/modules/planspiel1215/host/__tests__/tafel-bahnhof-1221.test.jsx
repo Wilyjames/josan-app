@@ -20,6 +20,8 @@ import { innenMotorBauen } from "../innenMotor.jsx";
 import { InnenSchicht } from "../innenSchicht.jsx";
 import { TafelBahnhof, TAFEL_BAHNHOF_CSS, ZusatzHinweis } from "../TafelBahnhof1221.jsx";
 import { SCHLUESSEL } from "../../../v2/pilot/plan.js";
+import { PIEDS, piedFuer } from "../innenPied1221.js";
+import * as PIED from "../pied1221/tafelBahnhof.js";
 
 const RACINE = resolve(__dirname, "../../../../..");
 const MOTOR = "planspiel:innen_ansicht_1218";
@@ -52,6 +54,18 @@ describe("① la clé", () => {
   it("les gares : g2…g7 ; g1 (Projekte), g8, un autre lieu : null", () => {
     expect([2, 3, 4, 5, 6, 7].map((n) => bahnhofNr(`g${n}`))).toEqual([2, 3, 4, 5, 6, 7]);
     for (const id of ["g1", "g8", "g", "ort.kanal", "bs.A", null, undefined, " g4 "]) expect(bahnhofNr(id)).toBe(id === " g4 " ? 4 : null);
+  });
+});
+
+describe("①b le registre des pieds (host/innenPied1221.js)", () => {
+  it("le pied des gares est dans le registre ; clé AUS : aucun pied ; AN : props de la gare", () => {
+    expect(PIEDS).toContain(PIED);
+    expect(piedFuer("g4", { an: () => false })).toBeNull();
+    expect(piedFuer("g4", { an: (k) => k === TAFEL_BAHNHOF_SCHALTER })).toEqual({ pied: PIED, props: { nr: 4 } });
+    expect(piedFuer("g1", { an: () => true, pieds: [PIED] })).toBeNull();
+    expect(piedFuer("g4", { an: () => true, pieds: [{ passt: () => { throw new Error("x"); }, an: () => true, laden: async () => null }] })).toBeNull();
+    expect(PIED.dazu({ _q: { leitstand: { historie: { zeilen: [] } } } })).toEqual({ historie: [] });
+    expect(PIED.dazu({})).toEqual({ historie: null });
   });
 });
 
