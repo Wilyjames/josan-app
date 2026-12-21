@@ -1,0 +1,30 @@
+{
+ "avant-apres-13-2-13-4-13-5": {
+  "titel": "AVANT (fix:l3_ecrans_v2_1221 AUS) · APRÈS · §13.2 / §13.4 / §13.5 Bezugszeit, vier Daten, Prognose gegen Ist",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Bezugszeit, vier Daten je Fakt, Prognose gegen Ist Jeder Fakt zeigt vier Daten: Wirkung, Meldung, Eingang bei Josan, letzte Prüfung. Jede Vorhersage wird an ihrem Stichtag mit dem Ist verglichen. Bezugszeit, Prognose gegen Ist, Prognosefehler je Horizont: nicht verfügbar Vier Daten je Fakt: nicht verfügbar Damals gewusst, heute bekannt: nicht verfügbar"
+ },
+ "apres-apres-13-2-13-4-13-5": {
+  "titel": "APRÈS (fix:l3_ecrans_v2_1221 AN) · APRÈS · §13.2 / §13.4 / §13.5 Bezugszeit, vier Daten, Prognose gegen Ist",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Bezugszeit, vier Daten je Fakt, Prognose gegen Ist Jeder Fakt zeigt vier Daten: Wirkung, Meldung, Eingang bei Josan, letzte Prüfung. Jede Vorhersage wird an ihrem Stichtag mit dem Ist verglichen. neu · V2 Aktueller Stand · Bezugszeit Mo 21.12.2026 12:17 (Berliner Zeit) Genau: Letzter Stand je Herkunft, datiert Rückblick 7 Tage Jetzt 24 Std. 7 Tage 30 Tage 90 Tage VIER DATEN JE FAKT (BERLINER ZEIT) Fakten: nicht gelesen PROGNOSE GEGEN IST · JEDES ZIEL ZU SEINEM STICHTAG, NIE ADDIERT Prognose: nicht gemessen LISTE ZUR BEZUGSZEIT · PLAN, ENTWURF UND ANNAHME GETRENNT Liste: nicht gelesen PROGNOSEFEHLER JE HORIZONT · GEGEN DIE LETZTE VERGLEICHBARE WOCHE 24 Std.: nicht gemessen 7 Tage: nicht gemessen 30 Tage: nicht gemessen 90 Tage: nicht gemessen über 90 Tage: nicht gemessen Prognose gegen Ist (echte Daten): nicht gelesen · Lesung aus neu · V2 VIER DATEN JE FAKT · NUR LESEN Ein Mitarbeiter sieht hier nur sich selbst: keine Fakten anderer. Eine späte Korrektur ändert das Ergebnis, nicht was damals bekannt war. neu · V2 PASSÉ: DAMALS GEWUSST, HEUTE BEKANNT · NUR LESEN Keine Berechtigung für diese Ansicht: hier wird nichts angezeigt."
+ },
+ "avant-apres-13-6": {
+  "titel": "AVANT (fix:l3_ecrans_v2_1221 AUS) · APRÈS · §13.6 Folgewoche, Variante ursprünglich / neu berechnet",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Folgewoche: ursprüngliche und neu berechnete Variante Ist die nächste Woche gelesen? Nach einer neuen Version des Wochenplans bleibt die ursprüngliche Variante erhalten; die neu berechnete steht daneben, mit den betroffenen Posten. Folgewoche · Lesung und Variante: nicht verfügbar Variante · ursprünglich und neu berechnet: nicht verfügbar"
+ },
+ "apres-apres-13-6": {
+  "titel": "APRÈS (fix:l3_ecrans_v2_1221 AN) · APRÈS · §13.6 Folgewoche, Variante ursprünglich / neu berechnet",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Folgewoche: ursprüngliche und neu berechnete Variante Ist die nächste Woche gelesen? Nach einer neuen Version des Wochenplans bleibt die ursprüngliche Variante erhalten; die neu berechnete steht daneben, mit den betroffenen Posten. Folgewoche · Lesung und Variante: nicht gelesen · Lesung aus neu · V2 VARIANTE · URSPRÜNGLICH UND NEU BERECHNET · NUR LESEN Variante: kein Zugriff"
+ }
+}
