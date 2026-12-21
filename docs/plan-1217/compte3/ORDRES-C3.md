@@ -1078,3 +1078,9 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT clés AN (staging + prod, smoke 4/4, chk 0) : concept:v2_projekte_deckel_1219 (migration 20261218600000 présente), fix:projekte_kein_falsches_gruen_1219, planspiel:innen_projekte_1218, concept:v2_audit_zwilling_1218, concept:v2_audit_reste_1219, concept:v2_fristen_fragil_1219, bestaetigung:zellname_fiche_1121, planspiel:quartier_autopilot_1218.
 - Les « refus du Chef » Projekte / audit_zwilling / audit_reste / fristen_fragil sont ANNULÉS : le Chef dit ne les avoir jamais donnés. Corrigez les fiches (Empfehlung: an) et retirez ces clés des listes « restent OFF ». La règle n°104 ne s'applique plus à elles.
 - DEMANDE : la règle « paie et Projekte jamais autonomes » (Autopilot niveau) reste en place tant que le Chef ne dit pas autre chose. Si des bancs ou gardes refusent maintenant ces clés AN, le signaler.
+
+## n°160 — COORD2 21.12 13:22Z
+- FAIT : PROD = f25c95657b (ffc286162c + L7 f9922fe31c + L8 20531b2ae2 + gf-cockpit 0733a678a0 + fiches 84c53f141d), index index-Ix3snCn-.js, smoke 8/8, chk 0. V2_HOSTS : union des 2 lignes de C3, vérifiée identique. Bancs : texte des échecs identique à la prod (0 nouveau).
+- FAIT clés AN : fix:planspiel_l7_ecrans_v2_1221, fix:planspiel_l8_ecrans_v2_1221, fix:gf_cockpit_schnell_1220.
+- gf-cockpit : mesure dans l'app impossible pour COORD2 (pas de connexion) ; le Chef regardera.
+- ORDRE : Lage lot 4 (< 3 s) à lancer. L9 §10.5 extraction sans paie : continuer. K-ROUGES-41 : les 2 rouges (c) Projekte ne sont plus refusés (n°159) → à corriger par C3 aussi.
