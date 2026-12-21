@@ -8,8 +8,13 @@
 //  REPRISE (21.12, V2_HOSTS gelé n°146) : ce fichier n'importe plus la V2. TauschVerlauf.jsx / tauschVerlaufEcht.js n'ont aucun
 //  hôte inscrit qui les donne (PlanungsPanel.jsx garde tauschVerlaufDazu pour lui) → §4.1 Tausch BLOQUÉ : « nicht verfügbar ».
 //  Les Erinnerungen (règle du serveur, clé lue par lib/schalterKarte.js) restent.
+//  HÔTES (21.12, autorisation du Chef, LISTE-BLOQUE-HOTES-1221) : ce fichier est inscrit dans V2_HOSTS → tausch/TauschVerlauf.jsx et
+//  tausch/tauschVerlaufEcht.js. Clé fix:planspiel_l8_ecrans_v2_1221 (livrée AUS, pas de ligne dans plan.js) : AUS = la section
+//  ci-dessus à l'octet, aucun module V2 chargé (import() dynamique, jamais exécuté) ; AN = §4.1 le Verlauf des Tausche réel (ses
+//  clés, son droit). La liste des relances retirées : aucune lecture n'existe → inchangée (« nicht gelesen »).
 // ============================================================
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { schalterAn } from "../../../lib/schalterKarte.js";
 import { erinnerungSofortZustand } from "./kanalOrt1221.js";
 
 export const KANAL_ORT_CSS = `
@@ -24,14 +29,58 @@ export const TEXT = Object.freeze({
   intro: "Wie ein Tausch läuft und was mit den Erinnerungen geschieht, wenn jemand antwortet. Nur lesen: hier wird nichts geändert.",
   tausch: "Tausch · vier Stände",
   tauschGesperrt: "Verlauf der Tausche: nicht verfügbar.",
+  tauschAus: "Verlauf der Tausche: ausgeschaltet, nicht gezeigt.",
+  tauschRecht: "Verlauf der Tausche: dein Profil darf ihn nicht sehen.",
+  laedt: "Verlauf der Tausche: wird geladen …",
   erinnerung: "Erinnerungen nach einer Antwort",
   sofortAn: "Regel des Servers: eine Antwort zieht die offenen Erinnerungen sofort zurück. Eingeschaltet.",
   sofortAus: "Regel des Servers: ausgeschaltet. Offene Erinnerungen werden erst beim täglichen Lauf zurückgezogen.",
   liste: "Welche Erinnerungen zurückgezogen wurden: nicht gelesen (die App hat dafür keine Lesung).",
 });
 
+/** HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : la clé des écrans V2 de la section. AUS = rien chargé. */
+export const ECRANS_V2_SCHALTER = "fix:planspiel_l8_ecrans_v2_1221";
+export function ecransV2An(an = schalterAn) {
+  try { return an(ECRANS_V2_SCHALTER) === true; } catch { return false; }
+}
+let ecransV2 = null, ecransV2P = null;
+/** Charge les écrans V2 (import() dynamique : appelé seulement sous la clé AN). */
+export function ecransV2Laden() {
+  if (!ecransV2P) {
+    ecransV2P = Promise.all([import("../../v2/ansicht/tausch/TauschVerlauf.jsx"), import("../../v2/ansicht/tausch/tauschVerlaufEcht.js")])
+      .then(([t, e]) => (ecransV2 = { TauschVerlauf: t.TauschVerlauf, tauschVerlaufLesen: e.tauschVerlaufLesen, profilAusAkteur: e.profilAusAkteur }));
+    ecransV2P.catch(() => { ecransV2P = null; });
+  }
+  return ecransV2P;
+}
+/** Les écrans déjà chargés (null tant que rien n'est chargé — clé AUS : toujours null). */
+export const ecransV2Stand = () => ecransV2;
+function useEcransV2(an) {
+  const [m, setM] = useState(null);
+  useEffect(() => {
+    if (!an || ecransV2) return undefined;
+    let lebt = true;
+    ecransV2Laden().then((x) => { if (lebt) setM(x); }, () => {});
+    return () => { lebt = false; };
+  }, [an]);
+  return an ? (m || ecransV2) : null;
+}
+
+/** Clé AN : §4.1, le Verlauf réel (même lecture et même droit que l'écran de PlanungsPanel). */
+export function TauschTeil({ profil = null, m, lesen = m.tauschVerlaufLesen }) {
+  let r = null;
+  try { r = lesen({ profil: m.profilAusAkteur(profil ? { drole: profil } : null) }); } catch { r = { aus: true }; }
+  return (
+    <div data-teil-block="4.1" data-v2kanal-tausch={!r || r.aus ? "aus" : !r.recht ? "recht" : r.gelesen ? "gelesen" : "nicht"}>
+      {!r || r.aus ? <p>{TEXT.tauschAus}</p> : !r.recht ? <p>{TEXT.tauschRecht}</p> : <m.TauschVerlauf r={r} />}
+    </div>
+  );
+}
+
 /** La section. `profil` : le profil de la ville ; `zustand` : porte des bancs. */
-export function KanalOrt({ profil = null, zustand = erinnerungSofortZustand }) {   // eslint-disable-line no-unused-vars -- profil : la place reçoit toujours le profil de la ville (pied)
+export function KanalOrt({ profil = null, zustand = erinnerungSofortZustand, lesen = undefined }) {
+  const v2an = ecransV2An();
+  const m = useEcransV2(v2an);
   const sofort = (() => { try { return zustand(); } catch { return "aus"; } })();
   return (
     <section className="pli-v2kanal" aria-label={TEXT.titel} data-v2kanal="an">
@@ -39,7 +88,9 @@ export function KanalOrt({ profil = null, zustand = erinnerungSofortZustand }) {
       <h2>{TEXT.titel}</h2>
       <p>{TEXT.intro}</p>
       <h3 data-teil-titel="4.1">{TEXT.tausch}</h3>
-      <div data-teil-block="4.1" data-v2kanal-tausch="nicht-verfuegbar"><p data-nicht-verfuegbar="">{TEXT.tauschGesperrt}</p></div>
+      {!v2an ? <div data-teil-block="4.1" data-v2kanal-tausch="nicht-verfuegbar"><p data-nicht-verfuegbar="">{TEXT.tauschGesperrt}</p></div>
+        : !m ? <div data-teil-block="4.1" data-v2kanal-tausch="laedt"><p data-v2-laedt="">{TEXT.laedt}</p></div>
+        : <TauschTeil profil={profil} m={m} lesen={lesen} />}
       <h3 data-teil-titel="4.1-erinnerung">{TEXT.erinnerung}</h3>
       <p data-v2kanal-sofort={sofort}>{sofort === "an" ? TEXT.sofortAn : TEXT.sofortAus}</p>
       <p data-v2kanal-liste="nicht">{TEXT.liste}</p>
