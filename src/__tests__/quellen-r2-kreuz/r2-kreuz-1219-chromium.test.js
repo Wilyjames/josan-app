@@ -29,7 +29,8 @@ const R2_AN = ["echte_daten_1217", "dossier_1216", "gedaechtnis_1216", "l0_1216"
   "ecran_lage_1217", "ecran_lage_voll_1218", "ecran_wochenplan_1217", "ecran_dossier_1217", "ecran_mz_1217", "ecran_terrain_1217",
   "zwilling_echt_1218", "audit_terrain_1218", "terrain_l1_1218"].map(C)                                                           // hôtes + avec R2
   .concat(["fix:v2_leitung_kennung_1219", "fix:v2_bestaetigt_ungelesen_1219", "fix:v2_namen_verdikt_1219", "fix:v2_lage_null_1219", "fix:v2_geld_sicht_1218"])
-  .concat([C("ohne_id_null_1219")]);   // K-OHNE-ID-NULL (ORDRE N°12) : aucune Kennung, « nicht gelesen » au lieu de 0 ; contre-épreuve = KREUZ_KARTE sans elle
+  .concat([C("ohne_id_null_1219")])
+  .concat(["fix:v2_mz_rechte_ungelesen_1219"]);   // C2-ROUGES-SUITE (21.12) : AN en prod (app_config lu par COORD2 à 19:16Z) ; sans elle, « Geprüft: 0 Einsätze … nicht gelesen »   // K-OHNE-ID-NULL (ORDRE N°12) : aucune Kennung, « nicht gelesen » au lieu de 0 ; contre-épreuve = KREUZ_KARTE sans elle
 const R2_AUS = ["ecran_vergleich_1217", "ecran_krise_1217", "ecran_stadt_1217", "ecran_modi_1218", "ecran_szenarien_1218", "ecran_steuerung_1218",
   "zwilling_suite_1218", "ergebnis_1218", "ergebnis_echt_1219", "krise_voll_1218", "vergleich_tranche_1218"].map(C);
 const KARTE = process.env.KREUZ_KARTE ? JSON.parse(process.env.KREUZ_KARTE)
