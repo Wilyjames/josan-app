@@ -1,0 +1,100 @@
+# C2-ROUGES-SUITE · prod ea05d52206 · vitest config du dépôt, 16 lots, JSON · UTC puis TZ=Europe/Berlin · 21.12.2026
+# TOTAL UTC : 93 fichiers, 215 tests (207 + 8 suites) ; Berlin : 94 fichiers, 216 tests
+fichier	rouges_UTC	rouges_Berlin	classe	paquet
+scripts/allumage-1218/allumer.test.mjs	1	1	banc périmé ou code (voir paquets)	
+scripts/c2-allumage-post-pose/post-pose.chromium.test.mjs	5	5	Chromium / délai sous charge	
+scripts/c2-fichen/__tests__/pruefen.test.js	1	1	banc périmé ou code (voir paquets)	
+scripts/c2-sicht-ma-hors-v2/sicht-ma-hors-v2.chromium.test.mjs	0	1	Chromium / délai sous charge	
+scripts/c3-oublis/__tests__/oublis.test.mjs	1	1	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/_kasten-ohne-paie/garde-statique.test.js	2	2	banc périmé ou code (voir paquets)	
+src/__tests__/agenten-migrationen-drei-entscheidungen.test.js	1	1	résidu de garde de paie dans le banc	
+src/__tests__/audit-g3-20261104/aud-d10-301-die-virgule-tombe-plus.test.js	1	1	résidu de garde de paie dans le banc	
+src/__tests__/bank-wache-revue-1219.test.js	46	46	garde de paie retirée (auto-test de la garde)	
+src/__tests__/bugs947/l01/S025-7.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/c2-echt-r-serie-1219/echt-r-serie-1219.test.jsx	3	3	banc périmé ou code (voir paquets)	
+src/__tests__/c2-inventar-outils-1219.test.js	2	2	généré ou registre périmé	
+src/__tests__/c2-ma-nur-id-1219/i157d-1219.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx	10	10	généré ou registre périmé	
+src/__tests__/c2-prevision-glossaire-1219/prognose-echt-1219.test.jsx	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/design.schrift-einheitlich.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/droits-fuites/b2-tour2-appelants.test.js	1	1	résidu de garde de paie dans le banc	
+src/__tests__/echtzeit-karte-chat-bilanz.test.js	1	1	instantané/générateur sous garde de paie	
+src/__tests__/garde-pglite-1219.test.js	1	1	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/gate-sweep.test.js	5	5	résidu de garde de paie dans le banc	
+src/__tests__/hf-lesbar-1215/zahlen-1215-chromium.test.js	8	8	Chromium / délai sous charge	
+src/__tests__/interaktion.invalidation-clefs.test.js	1	1	résidu de garde de paie dans le banc	
+src/__tests__/interaktion.notif-ziele-existent.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/interaktion.repository-methodes.test.js	1	1	résidu de garde de paie dans le banc	
+src/__tests__/k4/k4-plus-inventar.test.js	1	1	généré ou registre périmé	
+src/__tests__/lauf4/heritage.test.js	1	1	généré ou registre périmé	
+src/__tests__/lauf4/kontrollen.test.js	1	1	généré ou registre périmé	
+src/__tests__/lauf4/leser-anker-poser.test.js	1	1	généré ou registre périmé	
+src/__tests__/lauf4/liens.test.js	2	2	généré ou registre périmé	
+src/__tests__/lauf4/waechter-bank-parameter-an-toren.test.js	0	1	généré ou registre périmé	
+src/__tests__/lauf4/woche3.test.js	1	1	généré ou registre périmé	
+src/__tests__/lenteur-0611/l1b-faul-vorladen.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/m12-audit-glocke-1205/lot5-aus-prod.test.jsx	2	2	banc périmé ou code (voir paquets)	
+src/__tests__/m2-reste-1112/k436-gemeldet-nur-doppelschicht.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/m8-nuit-1122/gate-sweep-refus-am-zustand.test.js	2	2	banc périmé ou code (voir paquets)	
+src/__tests__/n2-ecrans-1213/keine-nativen-felder.test.js	1	1	résidu de garde de paie dans le banc	
+src/__tests__/n301-das-kreuz-lag-unter-der-kopfzeile.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/n340-zwei-fragen-eine-nummer.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/paie-bouchon-formen-1219d.test.js	2	2	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/paie-garde-abs-1219.test.js	2	2	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/paie-garde-breit-1219e.test.js	1	1	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/paie-garde-mig-grep-1219d.test.js	1	1	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/paie-wache.test.js	6	6	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/parcours-015-1111/garde-p015.test.js	1	1	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/profils-1111/verw-c-sondes.rouge.test.js	1	1	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/qcm-los-r2/c8-kaskade-im-gate-sweep.test.js	0	1	banc périmé ou code (voir paquets)	
+src/__tests__/quellen-factice/factice-erreichbar-1219.test.js	1	1	résidu de garde de paie dans le banc	
+src/__tests__/quellen-r2-kreuz/r2-kreuz-1219-chromium.test.js	10	10	Chromium / délai sous charge	
+src/__tests__/r355-css-kommentare-build.test.js	1	1	résidu de garde de paie dans le banc	
+src/__tests__/seiten-abdeckung.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/serveur-ausschluss-1219.test.js	4	4	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/serveur-bouchon-1219.test.js	5	5	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/__tests__/sim5-doppelbelegung-eine-person-steht-nicht-zweimal-in-derselben-schicht.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/sprache-1218/francais-sichtbar.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/t36/importe-aufgeloest.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/t44/ferie-ecarts-m5.test.js	1	1	banc périmé ou code (voir paquets)	
+src/__tests__/urgence-2210-nichts-wartet-auf-ok.test.js	1	0	Chromium / délai sous charge	
+src/__tests__/w2-datenschicht.test.js	2	2	instantané/générateur sous garde de paie	
+src/__tests__/wortlaut-249-keine-eingabe-schreit-buchstabenweise.test.js	1	1	résidu de garde de paie dans le banc	
+src/__tests__/wortlaut-477-migrationen.test.js	3	3	résidu de garde de paie dans le banc	
+src/data/__tests__/s01-quellen-register.test.js	3	3	résidu de garde de paie dans le banc	
+src/lib/__tests__/agenten-axe-r06-a1-a4-a10-a14-a15-die-matrix.test.js	1	1	résidu de garde de paie dans le banc	
+src/lib/__tests__/n320-sein-eigener-plan-verschwand-vor-seinen-augen.test.js	1	1	banc périmé ou code (voir paquets)	
+src/lib/__tests__/n91-euro-in-den-texten.test.js	1	1	banc périmé ou code (voir paquets)	
+src/lib/__tests__/qm1-das-fuenfzehnte-profil.test.js	1	1	résidu de garde de paie dans le banc	
+src/lib/__tests__/w4-kv-eigen-adapter.test.js	1	1	banc périmé ou code (voir paquets)	
+src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js	1	1	banc périmé ou code (voir paquets)	
+src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js	1	0	Chromium / délai sous charge	
+src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js	1	1	banc périmé ou code (voir paquets)	
+src/modules/lohn/__tests__/m3-lohn-audit-fix-1208-an-paie.test.js	1	1	résidu de garde de paie dans le banc	
+src/modules/planspiel1215/lesen/__tests__/ablaeufe-v2-1216.test.js	2	2	généré ou registre périmé	
+src/modules/statistik/__tests__/agenten-responsive-zahlen.test.jsx	3	3	résidu de garde de paie dans le banc	
+src/modules/tagesbericht/__tests__/schalter.test.js	2	2	résidu de garde de paie dans le banc	
+src/modules/telPremium/__tests__/t4-fachbereiche-chromium.test.jsx	1	0	Chromium / délai sous charge	
+src/modules/telPremium/__tests__/t4-regeln.test.js	1	1	banc périmé ou code (voir paquets)	
+src/modules/tutorial/__tests__/t33-ein-kapitel-je-domaene.test.js	1	1	résidu de garde de paie dans le banc	
+src/modules/v2/__tests__/keine-paie-jsx-1219.test.js	5	5	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/modules/v2/__tests__/keine-paie.test.js	5	5	banc périmé ou code (voir paquets)	
+src/modules/v2/__tests__/paie-garde-graphe-1219.test.js	1	1	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/modules/v2/anschluss/__tests__/gesamt-1218.test.js	1	1	banc périmé (déplacement vers schichtKern.js, 7c42b5186aa)	
+src/modules/v2/anschluss/__tests__/registre-1217.test.js	0	1	banc périmé ou code (voir paquets)	
+src/modules/v2/anschluss/__tests__/selbst-lesen-ecran-1219.test.jsx	5	5	banc périmé ou code (voir paquets)	
+src/modules/v2/ansicht/inverse/__tests__/entlastung-belegt-1219.test.jsx	1	1	banc périmé ou code (voir paquets)	
+src/modules/v2/ansicht/tafelZusatz/__tests__/tafel-reserve-soll-1220.test.jsx	2	2	dépend de la date du jour	
+src/modules/v2/architektur/__tests__/architektur-16-1-2.test.js	1	1	banc périmé ou code (voir paquets)	
+src/modules/v2/ausfuehrung/__tests__/ein-ausfuehrer-r6-1219.test.js	1	1	banc périmé ou code (voir paquets)	
+src/modules/v2/gedaechtnis/__tests__/reinheit.test.js	2	2	banc périmé ou code (voir paquets)	
+src/modules/v2/gedaechtnis/__tests__/voreinstellung-1219.test.js	1	1	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/modules/v2/pilot/__tests__/pilot-1218.test.js	1	1	garde de paie → démontée par C2-GARDES-RETRAIT-2	GARDES-RETRAIT-2
+src/modules/v2/quellen/__tests__/quellen-montage-1218.test.jsx	1	1	banc périmé ou code (voir paquets)	
+src/modules/zeitbefund/__tests__/z5-le-jour-vient-de-l-hote.test.js	1	1	résidu de garde de paie dans le banc	
+src/modules/zwillingRegler/__tests__/modul-verhalten-1213.test.jsx	1	1	banc périmé ou code (voir paquets)	
+tests/ablaeufe-1216/d1-dissection.test.js	1	1	généré ou registre périmé	
+tests/ablaeufe-1216/dlohn-banc.test.mjs	1	1	généré ou registre périmé	
+tests/ablaeufe-1216/katalog-banc.test.mjs	1	1	instantané/générateur sous garde de paie	
+tests/ablaeufe-1216/vernetzung-banc.test.mjs	1	1	instantané/générateur sous garde de paie	
