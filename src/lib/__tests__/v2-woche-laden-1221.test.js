@@ -1,0 +1,56 @@
+// fix:v2_wochenplan_selbst_1221 — src/lib/v2Zufuhr.js `v2WocheLaden` : le Wochenplan lu par le chemin de l'app (index → fenêtre
+// passée/courante/suivante → wochenLesen en LECTURE PURE basis:false), base SIMULÉE (jamais la vraie). Échec → null.
+import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
+
+const listWeeks = vi.fn();
+const wochenLesen = vi.fn();
+const sGet = vi.fn();
+const sSet = vi.fn();
+vi.mock("../../data/repositories/planung.js", () => ({ planungRepository: { listWeeks: (...a) => listWeeks(...a) }, wochenLesen: (...a) => wochenLesen(...a) }));
+vi.mock("../storage.js", async (orig) => ({ ...(await orig()), sGet: (...a) => sGet(...a), sSet: (...a) => sSet(...a) }));
+
+import { v2WocheLaden } from "../v2Zufuhr.js";
+
+const woche = (tag, monday) => ({ tag, monday, blocks: [] });
+const DB = { "app:stammdaten": { mitarbeiter: [{ id: "e01", name: "Person A" }] }, "state:verf": { x: 1 }, "state:antraege": [], "state:qualis": [] };
+beforeEach(() => {
+  vi.useFakeTimers(); vi.setSystemTime(new Date("2026-12-21T10:00:00Z"));
+  listWeeks.mockReset(); wochenLesen.mockReset(); sGet.mockReset(); sSet.mockReset();
+  sGet.mockImplementation(async (k, d) => (k in DB ? DB[k] : d));
+});
+afterAll(() => vi.useRealTimers());
+
+describe("v2WocheLaden", () => {
+  it("lit la semaine passée, la courante, la suivante — en lecture pure — et choisit la semaine du jour", async () => {
+    listWeeks.mockResolvedValue(["01.06-07.06.26", "14.12-20.12.26", "21.12-27.12.26", "28.12-03.01.27", "26.04-02.05.27", "21.12-27.12.26"]);
+    wochenLesen.mockImplementation(async (tags) => tags.map((t) => woche(t, { "14.12-20.12.26": "2026-12-14T11:00:00.000Z", "21.12-27.12.26": "2026-12-21T11:00:00.000Z", "28.12-03.01.27": "2026-12-28T11:00:00.000Z" }[t])));
+    const r = await v2WocheLaden();
+    expect(wochenLesen).toHaveBeenCalledTimes(1);
+    expect(wochenLesen.mock.calls[0][0]).toEqual(["14.12-20.12.26", "21.12-27.12.26", "28.12-03.01.27"]);
+    expect(wochenLesen.mock.calls[0][1]).toEqual({ basis: false, werfen: true });
+    expect(r.weeks.map((w) => w.tag)).toEqual(["14.12-20.12.26", "21.12-27.12.26", "28.12-03.01.27"]);
+    expect(r.week.tag).toBe("21.12-27.12.26");
+    expect(r.sd).toBe(DB["app:stammdaten"]);
+    expect(r.verf).toBe(DB["state:verf"]);
+    expect(sSet).not.toHaveBeenCalled();
+  });
+  it("index illisible ou refusé → null (nicht gelesen)", async () => {
+    listWeeks.mockResolvedValue(null);
+    expect(await v2WocheLaden()).toBe(null);
+    listWeeks.mockRejectedValue(new Error("42501"));
+    expect(await v2WocheLaden()).toBe(null);
+    expect(wochenLesen).not.toHaveBeenCalled();
+  });
+  it("lecture d'une semaine en échec → null, jamais une semaine vide inventée", async () => {
+    listWeeks.mockResolvedValue(["21.12-27.12.26"]);
+    wochenLesen.mockRejectedValue(new Error("réseau"));
+    expect(await v2WocheLaden()).toBe(null);
+  });
+  it("index lu, aucune semaine dans la fenêtre → weeks [] (lu), week null", async () => {
+    listWeeks.mockResolvedValue(["01.06-07.06.26"]);
+    const r = await v2WocheLaden();
+    expect(r.weeks).toEqual([]);
+    expect(r.week).toBe(null);
+    expect(wochenLesen).not.toHaveBeenCalled();
+  });
+});

@@ -36,10 +36,10 @@ export function zusatzAnstossen({ an = v2EchteDatenAn, sofort = false } = {}) {
 }
 
 export const heuteIso = () => tagVon(Math.floor(Date.now() / 60000));
-export const useAppStand = () => useSyncExternalStore(appStandAbonnieren, appStand, appStand);
+export const useAppStand = () => { useWocheSelbst(); return useSyncExternalStore(appStandAbonnieren, appStand, appStand); };   // fix:v2_wochenplan_selbst_1221 : AUS → useWocheSelbst ne fait rien
 /** LOT 4e : le refus (sans profil, sans droit plan, ou droits pas lus) : une phrase, aucun chiffre, aucun lieu. */
 export const Verweigert = ({ L }) => <p className="v2e-leise" data-v2-verweigert="">{tt(verweigertText(L))}</p>; const SELBST_SATZ = `Noch kein Wochenplan geöffnet: Wochenplan nicht gelesen (${NICHT_SELBST[0].grund}) Die übrigen Quellen liest die V2 selbst, nur lesend.`;   // fix:v2_selbst_lesen_1219
-const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit", "Mitarbeiter-Dokumente", "Schulungen"];   // les deux dernières : lues par le relais (LOT 4c) ; non lues, elles empêchent « bereit »
+import { wocheSelbstAn, wocheSelbstAnstossen, NEU_LESEN_MS as WOCHE_NEU_MS } from "./wocheSelbst1221.js"; const useWocheSelbst = () => useEffect(() => { if (!wocheSelbstAn()) return undefined; wocheSelbstAnstossen({ abstand: 60000 }); const t = setInterval(() => wocheSelbstAnstossen({ abstand: 60000 }), WOCHE_NEU_MS); return () => clearInterval(t); }, []); const SELBST_SATZ_1221 = "Wochenplan noch nicht gelesen: die App lädt die Woche. Die übrigen Quellen liest die V2 selbst, nur lesend.";   /* fix:v2_wochenplan_selbst_1221 AN : la V2 fait lire le Wochenplan par l app (porte v2Zufuhr) ; plus de « bitte die Woche öffnen » ; AUS : rien */ const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit", "Mitarbeiter-Dokumente", "Schulungen"];   // les deux dernières : lues par le relais (LOT 4c) ; non lues, elles empêchent « bereit »
 
 /** PERF-LAUF (clé perf:lauf_worker_1218 AN) : tant que le calcul n'est pas en cache, le bandeau se lit en deux tranches
  *  (echtLesenVorabSchritte) au lieu de tout calculer pendant le rendu. Clé AUS : rien (null), jamais appelé à vide. */
@@ -68,7 +68,7 @@ import { messwertLueckenAn, sollIstAusLauf } from "./messwertLuecken1220.js"; im
   return (
     <div className="v2e-kopie" role="note" style={{ flexDirection: "column", alignItems: "flex-start" }} data-v2-quellen="" data-gelesen={q.gelesen ? "ja" : "nein"}>
       <p><b>{tt("Echte Daten · nur lesen")}</b> · {tt("nichts wird gespeichert, niemand wird benachrichtigt")}{q.von ? (quellenZeitVollAn() && v2QuellenZeitAn() ? ` · ${datumText(q.von)} – ${datumText(q.bis)}` : datumDe(` · ${q.von} – ${q.bis}`)) : ""}</p>
-      {q.gelesen ? null : <p>{tt(q.selbst ? SELBST_SATZ : "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}</p>}
+      {q.gelesen ? null : <p>{tt(q.selbst ? (wocheSelbstAn() ? SELBST_SATZ_1221 : SELBST_SATZ) : "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}</p>}
       {v2QuellenZeitAn() ? (quellenZeitVollAn() ? <QuellenZeitVoll q={q} stand={stand} L={L} anstossen={zusatzAnstossen} /> : <QuellenZeit q={q} stand={stand} L={L} />) : <div className="v2e-quellen" aria-label={tt("Quellen")}>
         {ZEIGEN.map((k) => { const s = qs[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
       </div>}{messwertLueckenAn() && v2QuellenZeitAn() && L.darf.plan && q.von ? <MesswertBand {...sollIstAusLauf(q.gelesen && !q.selbst ? laufBereit(stand, { heute: heuteIso() }) : null, { von: q.von, bis: q.bis, gelesen: ZEIGEN.filter((k) => qs[k] === "gelesen"), wochenplanGelesen: qs.Wochenplan === "gelesen" })} /> : null}
