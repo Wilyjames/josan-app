@@ -1,0 +1,47 @@
+// L5 P-V2-WENN-R3 · 21.12.2026 — les captures avant / après du lot (banc de la carte : carte-390.mjs --vues=vues-wenn-r3-1221.mjs
+// --sortie=docs/plan-1217/compte3/captures-planspiel-v2-wenn-r3-1221). « avant » = la scène de la carte (clé AUS, absente) ;
+// « après » = la même + planspiel:v2_wenn_r3_1221 AN, les 27 clés R3 allumées le 20.12 (ordre n°116) que lisent les écrans montés,
+// les clés de lecture que la carte note AN en prod, et concept:v2_echte_daten_1217 (données réelles : dans la scène, rien n'est
+// lu → « nicht gelesen » / « nicht gemessen »). concept:v2_fristen_fragil_1219 (liste « restent OFF ») n'est PAS simulée AN.
+// DONNÉES INVENTÉES, aucune requête externe.
+const ort = (id) => async (p) => {
+  await p.waitForFunction(() => !!(window.PL_APP && window.PL_APP.innen), null, { timeout: 60000 }).catch(() => {});   // la couche des intérieurs arrive après la lecture des Stammdaten
+  const ok = await p.evaluate((i) => { const g = document.querySelector(`.ps1215 .o[data-o="${i}"]`); if (!g) return false;
+    for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; }, id);
+  if (!ok) throw new Error(`lieu ${id} introuvable`);
+  await p.waitForTimeout(2500);
+};
+const zu = (sel, vor = null) => async (p) => {
+  await ort("org.sim")(p);
+  await p.waitForSelector("[data-planspiel-wenn-r3]", { timeout: 60000 });
+  if (vor) { await p.click(vor); await p.waitForTimeout(1200); }
+  await p.waitForSelector(sel, { timeout: 30000 });
+  await p.evaluate((x) => document.querySelector(x).scrollIntoView({ block: "start" }), sel);
+  await p.waitForTimeout(900);
+};
+const frage = (k) => async (p) => { await p.click(`[data-frage="${k}"]`); await p.waitForTimeout(1500); };
+const R3 = ["concept:v2_ecran_krise_1217", "concept:v2_ecran_vergleich_1217", "concept:v2_ecran_stadt_1217", "concept:v2_ecran_szenarien_1218", "concept:v2_ecran_modi_1218", "concept:v2_ecran_steuerung_1218",
+  "concept:v2_ecran_choix_1219", "concept:v2_inverse_reel_1219", "concept:v2_inverse_1219", "concept:v2_entlastung_belegt_1219", "concept:v2_abwaegung_rang_1219",
+  "concept:v2_krise_echt_1219", "concept:v2_krise_finition_1218", "concept:v2_krise_voll_1218", "concept:v2_zwilling_echt_1218", "concept:v2_zwilling_suite_1218",
+  "concept:v2_kataloge_vergleich_1220", "concept:v2_vergleich_folgewoche_1220", "concept:v2_zwilling_reel_1219",
+  // AN en prod hors des 27 (ordres n°93, n°116, n°118) : lues par les écrans montés
+  "concept:v2_echte_daten_1217", "concept:v2_szenarien_echt_1219", "concept:v2_fristen_echt_1219", "concept:v2_profile15_ecran_1220"];
+const AN = `an=planspiel:v2_wenn_r3_1221,${R3.join(",")}`;
+const AVANT = "p=chefin&alle=1", APRES = `p=chefin&alle=1&${AN}`;
+const TXT = ".pli, .pl-innen, .pl-seite:not([hidden])";
+const T = (id) => `[data-teil="${id}"]`;
+export const VUES = [
+  { id: "avant-probe", query: AVANT, titel: "AVANT · Planspiel › Karte › « Probe » (clé AUS : la fiche d'hier ; §1.2 §1.4 §2.4 §2.5 §8.1–§8.5 §10.3 §10.7 absents)", tun: ort("org.sim"), text: TXT },
+  { id: "avant-wenn", query: AVANT, titel: "AVANT · Planspiel › Wenn? (les leviers, gris ; aucun écran R3)", tun: frage("wenn"), text: ".pl-seite:not([hidden]), .pl-panel, body" },
+  { id: "apres-probe-oben", query: APRES, titel: "APRÈS · Planspiel › Karte › « Probe » › intérieur (haut)", tun: ort("org.sim"), text: TXT },
+  { id: "apres-1-2-2-4-8-3-szenarien", query: APRES, titel: "APRÈS · §1.2 §2.4 §8.3 · Szenarien (semaine réelle, fragilité)", tun: zu(T("szenarien")), text: T("szenarien") },
+  { id: "apres-1-2-2-4-vergleich", query: APRES, titel: "APRÈS · §1.2 §2.4 · Vergleich der Varianten", tun: zu(T("vergleich")), text: T("vergleich") },
+  { id: "apres-8-1-8-5-strategie", query: APRES, titel: "APRÈS · §8.1 §8.5 §1.4 · Strategie 30 / 90 Tage (Jumeau inversé, niveau stratégique, heures gagnées)", tun: zu(`${T("vergleich")} [data-anker="v2.strategie"], ${T("vergleich")} [data-anker="v2.inverse.echt"]`), text: T("vergleich") },
+  { id: "apres-8-2-choix", query: APRES, titel: "APRÈS · §8.2 · Gewissheit und Abwägung (Choix, Rang)", tun: zu(`${T("vergleich")} [data-anker="v2.choix"]`), text: T("vergleich") },
+  { id: "apres-1-4-8-5-krise", query: APRES, titel: "APRÈS · §1.4 §8.5 · Krise (drei Pläne, Krise auf echten Daten)", tun: zu(T("krise")), text: T("krise") },
+  { id: "apres-8-4-fristen", query: APRES, titel: "APRÈS · §8.4 · Fristen und Fragilität : clé concept:v2_fristen_fragil_1219 « aus » (BLOQUÉ, liste « restent OFF »)", tun: zu(`${T("krise")} .pwr-schalter`), text: `${T("krise")} .pwr-schalter` },
+  { id: "apres-10-3-modi", query: APRES, titel: "APRÈS · §10.3 · Digitaler Zwilling, vier Ansichten", tun: zu(T("modi")), text: T("modi") },
+  { id: "apres-10-7-organisation", query: APRES, titel: "APRÈS · §10.7 · Organisation (Zustände zu prüfen)", tun: zu(T("modi"), '[data-modus-wahl="organisation"]'), text: T("modi") },
+  { id: "apres-2-5-kataloge", query: APRES, titel: "APRÈS · §2.5 · Katalog und Selbstständigkeit verglichen", tun: zu(T("kataloge")), text: T("kataloge") },
+  { id: "apres-andere-profil", query: `p=teamleiter&alle=1&${AN}`, titel: "APRÈS · profil hors Leitung : la fiche d'hier", tun: ort("org.sim"), text: TXT },
+];

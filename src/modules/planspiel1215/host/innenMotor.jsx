@@ -20,6 +20,7 @@ import { stempelAusInnen } from "../../v2/quellen/stempel.js";
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
 import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
 import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
+import { wennR3Was, wennR3Lesen, WENN_R3_DOMAENE, WENN_R3_ELEMENT, WENN_R3_OBJEKTE } from "./wennR31221.js";   // L5 P-V2-WENN-R3 1221 (planspiel:v2_wenn_r3_1221 ; AUS : null, le clic d'hier)
 
 // les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
 export const MONTAGE_LESER = Object.freeze({
@@ -114,7 +115,9 @@ export function refAus(ref, zielDomaene = null) {
  */
 export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBauen = createRoot, zielTabelle = ZIEL_TABELLE, montageLeser = MONTAGE_LESER }) {
   const optWas = () => ({ an, appBaustellen: app.baustellen || null, quellen: app._innenQ || null });
+  let ohneWennR3 = 0;   // L5 1221 : pendant la lecture de « Alle Objekte des Orts », « org.sim » garde son intérieur d'hier (pas de boucle)
   const was = (id) => {
+    try { const z = innenMotorAn(an) && !ohneWennR3 ? wennR3Was(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }   // L5 1221 : le lieu « Probe » → les écrans R3 (AUS : null)
     // MONTAGES · E6 : un élément de l'Autopilot ouvre la Zentrale (clé du quartier ET Leitung ; sinon son intérieur)
     try { const z = innenMotorAn(an) ? zentraleWas(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }
     try { return innenWas(id, optWas()); } catch { return null; }
@@ -135,6 +138,11 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
       let rechte = null; try { rechte = ansichtenVon(profil) || []; } catch { rechte = []; }
       const woche = app.zeit && typeof app.zeit.montag === "string" ? app.zeit.montag : null;   // ZEIT 1218 : la semaine de la ville (AUS : app.zeit absent)
       return gelesenUm(await quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, woche, ...L }));
+    }
+    if (ref && typeof ref === "object" && ref.domaene === WENN_R3_DOMAENE || ref === WENN_R3_OBJEKTE) {   // L5 1221 (AUS : « aus », rien lu) ; « Alle Objekte des Orts » : l'intérieur d'hier, sans le montage
+      const w0 = (() => { ohneWennR3 += 1; try { return innenWas(WENN_R3_ELEMENT, optWas()); } catch { return null; } finally { ohneWennR3 -= 1; } })();
+      if (ref === WENN_R3_OBJEKTE) { if (!(w0 && w0.art === "innen")) return { art: "kein", id: WENN_R3_ELEMENT, text: "Kein Inneres." }; ohneWennR3 += 1; try { return await lesen(w0.ref); } finally { ohneWennR3 -= 1; } }
+      return wennR3Lesen(ref, { profil, heute, objekte: !!(w0 && w0.art === "innen"), ...(an ? { an } : {}) });
     }
     let zd = null;
     if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
