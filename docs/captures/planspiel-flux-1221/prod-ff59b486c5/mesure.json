@@ -1,0 +1,90 @@
+{
+ "gen": "src/modules/planspiel1215/host/_tmp/prod.gen.js",
+ "sekunden": 20,
+ "bericht": {
+  "390-katalog": {
+   "sek": 20,
+   "flussProMinute": 0,
+   "pastillen": 0,
+   "bilderJeSek": 60,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "fileDraht": 0,
+   "fileKatalog": 0,
+   "fileFliessen": false,
+   "legende": null,
+   "still": true,
+   "fehler": []
+  },
+  "390-daten": {
+   "sek": 20,
+   "flussProMinute": 0,
+   "pastillen": 0,
+   "bilderJeSek": 60,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "fileDraht": 0,
+   "fileKatalog": 0,
+   "fileFliessen": false,
+   "legende": null,
+   "still": true,
+   "fehler": []
+  },
+  "390-reduced": {
+   "sek": 20,
+   "flussProMinute": 0,
+   "pastillen": 0,
+   "bilderJeSek": 60.1,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "fileDraht": 0,
+   "fileKatalog": 0,
+   "fileFliessen": false,
+   "legende": null,
+   "still": true,
+   "fehler": []
+  },
+  "1280-katalog": {
+   "sek": 20,
+   "flussProMinute": 0,
+   "pastillen": 0,
+   "bilderJeSek": 60.1,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "fileDraht": 0,
+   "fileKatalog": 0,
+   "fileFliessen": false,
+   "legende": null,
+   "still": true,
+   "fehler": []
+  },
+  "1280-daten": {
+   "sek": 20,
+   "flussProMinute": 0,
+   "pastillen": 0,
+   "bilderJeSek": 60,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "fileDraht": 0,
+   "fileKatalog": 0,
+   "fileFliessen": false,
+   "legende": null,
+   "still": true,
+   "fehler": []
+  },
+  "1280-reduced": {
+   "sek": 20,
+   "flussProMinute": 0,
+   "pastillen": 0,
+   "bilderJeSek": 60.1,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "fileDraht": 0,
+   "fileKatalog": 0,
+   "fileFliessen": false,
+   "legende": null,
+   "still": true,
+   "fehler": []
+  }
+ }
+}

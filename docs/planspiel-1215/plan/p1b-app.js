@@ -254,6 +254,15 @@
         text: d.zustand === "ueberfaellig" ? "überfällig" : d.zustand === "wartet" ? "wartet" : "läuft", ort: `prof.${erstes(d.jetzt)}` }));
     return { gelesen: !!(st && st.gelesen && st.gelesen.liste), zuege, autopilot: st && typeof st.autopilot === "boolean" ? st.autopilot : null };
   };
+  // FLUX 21.12 (Chef : « on ne voit aucune interaction entre les éléments ») : les flux RÉELS que l'hôte calcule
+  //  (host/fluss1221.js, accesseur non énumérable PL_APP.fluss) posés sur les bâtiments de la ville. Un bout est un profil,
+  //  un domaine du catalogue 1217 (« d:plan ») ou un organe (« @sinne »…). Domaine → quartier : le profil qui tient le
+  //  domaine (Planung → Einsatzleitung, Konformität → Verwaltung …) ; Lohn : jamais. Hors app ou rien posé : null.
+  const FLUSS_ORT = { "@sinne": "org.sinne", "@zeit": "ort.zeit", "@tuerme": "zw.tuerme", "@haende": "org.haende", "@netz": "netz", "@gedaechtnis": "org.gedaechtnis",
+    "d:plan": "prof.einsatzleiter", "d:terrain": "prof.teamleiter", "d:ln": "prof.lnb", "d:res": "prof.material", "d:verw": "prof.verwaltung", "d:komm": "ort.kanal",
+    "d:netz": "netz", "d:projekte": "prof.projektmanager", "d:geld": "prof.chefin", "d:notation": "prof.qm" };
+  PL.flussOrt = (b) => { const s = String(b || ""); if (s === "lohn" || s === "d:lohn") return null; const id = FLUSS_ORT[s] || (/^[a-z_]+$/.test(s) ? `prof.${s}` : null); return id && PL.ORT.has(id) ? id : null; };
+  PL.appFluss = () => { const A = APP(); if (!A) return null; let F = null; try { F = A.fluss; } catch { F = null; } return F && typeof F === "object" ? F : null; };
   // FIDÉLITÉ 16.12 : la ville ne bouge que sur un FAIT observé entre deux lectures (un dossier passe au pas suivant, démarre ou
   // se termine), avec son heure ; jamais en boucle. L'heure : celle du dernier pas fait (tâche lue), sinon l'heure à laquelle
   // la relecture l'a vu, dite « erkannt ».

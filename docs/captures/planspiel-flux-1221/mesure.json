@@ -1,0 +1,188 @@
+{
+ "gen": "src/modules/planspiel1215/host/planspiel.gen.js",
+ "sekunden": 60,
+ "bericht": {
+  "390-katalog": {
+   "sek": 60,
+   "flussProMinute": 0,
+   "pastillen": 0,
+   "bilderJeSek": 59.5,
+   "saccaden": 0,
+   "maxBildMs": 33,
+   "fileDraht": 0,
+   "fileKatalog": 0,
+   "fileFliessen": true,
+   "legende": "Flüsse: was fließt wohinAlle zeigenVerbindungen · fließen dauerndDrähte nicht gelesenSignal → Ablauf, den es startetFolgen 44Ablauf → nächster Ablauf in einem anderen BereichSignale 26Bereich → Profil, das das Signal bekommtWas passiert ist · Netz-Verlauf im ZeitrafferVorschläge nicht gelesenein Draht hat ausgelöstVorgänge nicht gelesendas Netz öffnet einen SchrittErledigt nicht gelesenSchritt fertig → nächster SchrittAktionen nicht gelesendie Hände haben ausgeführtNetz-Verlauf: nicht gelesen · keine Punkte",
+   "still": false,
+   "fehler": []
+  },
+  "390-daten": {
+   "sek": 60,
+   "flussProMinute": 34,
+   "pastillen": 34,
+   "bilderJeSek": 53.3,
+   "saccaden": 4,
+   "maxBildMs": 67,
+   "fileDraht": 38,
+   "fileKatalog": 0,
+   "fileFliessen": true,
+   "legende": "Flüsse: was fließt wohinAlle zeigenVerbindungen · fließen dauerndDrähte 149 lebendSignal → Ablauf, den es startetFolgen 44Ablauf → nächster Ablauf in einem anderen BereichSignale 26Bereich → Profil, das das Signal bekommtWas passiert ist · Netz-Verlauf im ZeitrafferVorschläge 27ein Draht hat ausgelöstVorgänge 87das Netz öffnet einen SchrittErledigt 53Schritt fertig → nächster SchrittAktionen 46die Hände haben ausgeführtZeitraffer: 1 s = 30 min · 7 Tage · jetzt gezeigt: 16.12.2026 01:35",
+   "still": false,
+   "fehler": [],
+   "auswahl": {
+    "alle": {
+     "draht": 38,
+     "folge": 19,
+     "signal": 14,
+     "gedrueckt": [
+      "alle",
+      "draht",
+      "folge",
+      "signal",
+      "vorschlag",
+      "vorgang",
+      "erledigt",
+      "aktion"
+     ]
+    },
+    "folgen": {
+     "draht": 0,
+     "folge": 19,
+     "signal": 0,
+     "gedrueckt": [
+      "folge"
+     ]
+    },
+    "folgenUndVorgaenge": {
+     "draht": 0,
+     "folge": 19,
+     "signal": 0,
+     "gedrueckt": [
+      "folge",
+      "vorgang"
+     ]
+    },
+    "wiederAlle": {
+     "draht": 38,
+     "folge": 19,
+     "signal": 14,
+     "gedrueckt": [
+      "alle",
+      "draht",
+      "folge",
+      "signal",
+      "vorschlag",
+      "vorgang",
+      "erledigt",
+      "aktion"
+     ]
+    }
+   }
+  },
+  "390-reduced": {
+   "sek": 60,
+   "flussProMinute": 0,
+   "pastillen": 0,
+   "bilderJeSek": 60,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "fileDraht": 0,
+   "fileKatalog": 0,
+   "fileFliessen": false,
+   "legende": null,
+   "still": true,
+   "fehler": []
+  },
+  "1280-katalog": {
+   "sek": 60,
+   "flussProMinute": 0,
+   "pastillen": 0,
+   "bilderJeSek": 59.7,
+   "saccaden": 0,
+   "maxBildMs": 34,
+   "fileDraht": 0,
+   "fileKatalog": 0,
+   "fileFliessen": true,
+   "legende": "Flüsse: was fließt wohinAlle zeigenVerbindungen · fließen dauerndDrähte nicht gelesenSignal → Ablauf, den es startetFolgen 44Ablauf → nächster Ablauf in einem anderen BereichSignale 26Bereich → Profil, das das Signal bekommtWas passiert ist · Netz-Verlauf im ZeitrafferVorschläge nicht gelesenein Draht hat ausgelöstVorgänge nicht gelesendas Netz öffnet einen SchrittErledigt nicht gelesenSchritt fertig → nächster SchrittAktionen nicht gelesendie Hände haben ausgeführtNetz-Verlauf: nicht gelesen · keine Punkte",
+   "still": false,
+   "fehler": []
+  },
+  "1280-daten": {
+   "sek": 60,
+   "flussProMinute": 34,
+   "pastillen": 34,
+   "bilderJeSek": 55.8,
+   "saccaden": 1,
+   "maxBildMs": 50,
+   "fileDraht": 38,
+   "fileKatalog": 0,
+   "fileFliessen": true,
+   "legende": "Flüsse: was fließt wohinAlle zeigenVerbindungen · fließen dauerndDrähte 149 lebendSignal → Ablauf, den es startetFolgen 44Ablauf → nächster Ablauf in einem anderen BereichSignale 26Bereich → Profil, das das Signal bekommtWas passiert ist · Netz-Verlauf im ZeitrafferVorschläge 27ein Draht hat ausgelöstVorgänge 87das Netz öffnet einen SchrittErledigt 53Schritt fertig → nächster SchrittAktionen 46die Hände haben ausgeführtZeitraffer: 1 s = 30 min · 7 Tage · jetzt gezeigt: 16.12.2026 01:35",
+   "still": false,
+   "fehler": [],
+   "auswahl": {
+    "alle": {
+     "draht": 38,
+     "folge": 19,
+     "signal": 14,
+     "gedrueckt": [
+      "alle",
+      "draht",
+      "folge",
+      "signal",
+      "vorschlag",
+      "vorgang",
+      "erledigt",
+      "aktion"
+     ]
+    },
+    "folgen": {
+     "draht": 0,
+     "folge": 19,
+     "signal": 0,
+     "gedrueckt": [
+      "folge"
+     ]
+    },
+    "folgenUndVorgaenge": {
+     "draht": 0,
+     "folge": 19,
+     "signal": 0,
+     "gedrueckt": [
+      "folge",
+      "vorgang"
+     ]
+    },
+    "wiederAlle": {
+     "draht": 38,
+     "folge": 19,
+     "signal": 14,
+     "gedrueckt": [
+      "alle",
+      "draht",
+      "folge",
+      "signal",
+      "vorschlag",
+      "vorgang",
+      "erledigt",
+      "aktion"
+     ]
+    }
+   }
+  },
+  "1280-reduced": {
+   "sek": 60,
+   "flussProMinute": 0,
+   "pastillen": 0,
+   "bilderJeSek": 60,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "fileDraht": 0,
+   "fileKatalog": 0,
+   "fileFliessen": false,
+   "legende": null,
+   "still": true,
+   "fehler": []
+  }
+ }
+}

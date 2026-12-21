@@ -755,6 +755,103 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (L.autopilot === true && handT >= 7) { handT = 0; const p = wo("org.haende"); if (p) { const hx = p.x + p.w / 2 - 2, hy = p.y - p.h / 2 + 4, g = el("g", { class: "fx-hand", transform: `translate(${hx} ${hy})` }, gFx); el("circle", { r: 19 }, g); bild(g, "hand", 0, 0, 24); let t = 0;
       fxDazu((dt) => { t += dt; g.style.opacity = t < 0.4 ? t / 0.4 : t > 2.6 ? Math.max(0, (3.2 - t) / 0.6) : 1; g.setAttribute("transform", `translate(${hx} ${hy - Math.sin(Math.min(1, t / 1.6) * Math.PI) * 8})`); if (t > 3.2) { g.remove(); return false; } return true; }); } }
   }
+  // FLUX 21.12 (Chef : « on ne voit aucune interaction entre les éléments ») : des flux de VRAIES données circulent SEULS
+  //  entre les quartiers (PL.appFluss, host/fluss1221.js) :
+  //   · fils continus : les Drähte vivants (cyan) et les liens configurés du catalogue 1217 (suites d'un domaine à l'autre,
+  //     signaux vers les profils ; or pâle), épaisseur selon le nombre ; ils coulent tant que la ville vit (classe still : arrêt) ;
+  //   · pastilles : chaque ligne du Verlauf du Netz (Vorschlag d'un Draht, Vorgang ouvert/fermé, Aktion exécutée) part du
+  //     quartier qui émet vers celui qui reçoit, rejouée dans l'ordre réel en Zeitraffer, l'échelle et l'heure affichées.
+  //  Rien d'inventé : source pas lue → rien ne circule et la légende le dit (« nicht gelesen »). Mouvement réduit : rien.
+  // DIMENSIONS 21.12 (Chef : « on doit pouvoir sélectionner ce qu'on veut voir, par dimension ; on peut aussi tout voir ») :
+  //  chaque sorte de flux est une dimension, avec sa couleur, sa forme (fil qui coule = lien ; point qui roule = ce qui s'est
+  //  passé) et une phrase. La légende est un sélecteur : « Alle » montre tout ; un clic sur une dimension quand tout est
+  //  montré ne garde qu'elle ; ensuite chaque clic l'ajoute ou la retire. Le choix vaut pour cette ville ouverte.
+  const FL_DIM = [
+    { k: "draht", gruppe: "linie", farbe: "#6FE3FF", name: "Drähte", satz: "Signal → Ablauf, den es startet" },
+    { k: "folge", gruppe: "linie", farbe: "#F2C45A", name: "Folgen", satz: "Ablauf → nächster Ablauf in einem anderen Bereich" },
+    { k: "signal", gruppe: "linie", farbe: "#D6A0FF", name: "Signale", satz: "Bereich → Profil, das das Signal bekommt" },
+    { k: "vorschlag", gruppe: "punkt", farbe: "#5FA8FF", name: "Vorschläge", satz: "ein Draht hat ausgelöst" },
+    { k: "vorgang", gruppe: "punkt", farbe: "#7FF0B4", name: "Vorgänge", satz: "das Netz öffnet einen Schritt" },
+    { k: "erledigt", gruppe: "punkt", farbe: "#F4F7FA", name: "Erledigt", satz: "Schritt fertig → nächster Schritt" },
+    { k: "aktion", gruppe: "punkt", farbe: "#FF9A5A", name: "Aktionen", satz: "die Hände haben ausgeführt" }];
+  const FL_FARBE = Object.fromEntries(FL_DIM.map((d) => [d.k, d.farbe]));
+  const FL_AN = new Set(FL_DIM.map((d) => d.k));
+  let gFluss = null, flussLeg = null, flussVon = undefined, flussPruefT = 9, flussUhr = 0, flussI = 0, flussRunde = -1, flussLegT = 9;
+  const DAT = (() => { try { return new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }); } catch (e) { return null; } })();
+  const dat = (t) => (DAT ? DAT.format(new Date(t)).replace(",", "") : new Date(t).toISOString().slice(0, 16));   // TT.MM.JJJJ hh:mm, heure de Berlin
+  function flussLaenge(N) { return Math.max(45, Math.min(600, N.ereignisse.length * 1.6)); }   // une pastille toutes les ≈ 1,6 s en moyenne, une boucle entre 45 s et 10 min
+  function flussMassstab(N) { const s = (N.bis - N.von) / 1000 / flussLaenge(N), m = s / 60; return m >= 90 ? `${(m / 60).toFixed(1).replace(".", ",")} Std.` : `${Math.max(1, Math.round(m))} min`; }
+  function flussZeigen() {   // la sélection appliquée : fils, points en vol, boutons
+    if (gFluss) gFluss.querySelectorAll(".fluss-weg").forEach((p) => { p.style.display = FL_AN.has(p.dataset.dim) ? "" : "none"; });
+    gFx.querySelectorAll(".fluss-ding").forEach((g) => { g.style.display = FL_AN.has(g.dataset.dim) ? "" : "none"; });
+    if (flussLeg) { const alle = FL_AN.size === FL_DIM.length; flussLeg.querySelectorAll("button[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === "alle" ? alle : FL_AN.has(b.dataset.k)))); }
+  }
+  function flussWahl(k) {
+    if (k === "alle") FL_DIM.forEach((d) => FL_AN.add(d.k));
+    else if (FL_AN.size === FL_DIM.length) { FL_AN.clear(); FL_AN.add(k); }
+    else { if (FL_AN.has(k)) FL_AN.delete(k); else FL_AN.add(k); if (!FL_AN.size) FL_DIM.forEach((d) => FL_AN.add(d.k)); }
+    flussZeigen(); wecken();
+  }
+  function flussBauen(F) {
+    if (!gFluss) { gFluss = el("g", { class: "fluss" }, null); welt.insertBefore(gFluss, gHaus); }
+    gFluss.textContent = ""; const paare = new Map();
+    const dazu = (liste, art) => (liste || []).forEach((w) => { const a = PL.flussOrt(w.von), b = PL.flussOrt(w.nach); if (!a || !b || a === b) return; const k = `${art}|${a}|${b}`; paare.set(k, (paare.get(k) || 0) + w.n); });
+    if (F.katalog) { dazu(F.katalog.folgen, "folge"); dazu(F.katalog.signale, "signal"); }
+    if (F.draehte) dazu(F.draehte.wege, "draht");
+    const NAME = (k) => FL_DIM.find((d) => d.k === k);
+    paare.forEach((n, k) => { const [art, a, b] = k.split("|"), p = wo(a), q = wo(b); if (!p || !q) return;
+      const d = bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 4 }, art === "draht" ? null : 90);
+      const pf = el("path", { d, class: `fluss-weg fluss-${art}`, fill: "none", "stroke-width": f1(Math.min(art === "draht" ? 8 : 6, 2.4 + Math.sqrt(n) * (art === "draht" ? 1.1 : 0.8))) }, gFluss); pf.dataset.n = n; pf.dataset.dim = art;
+      el("title", {}, pf).textContent = `${NAME(art).name} (${NAME(art).satz}): ${(PL.info(a) || { name: a }).name} → ${(PL.info(b) || { name: b }).name} · ${n}`; });
+    flussZeigen();
+  }
+  function flussZahl(F, k) {
+    const N = F.netz, D = F.draehte, K = F.katalog, s = (l) => (l || []).reduce((x, w) => x + w.n, 0);
+    if (k === "draht") return D ? `${D.lebend} lebend` : "nicht gelesen";
+    if (k === "folge") return K ? String(s(K.folgen)) : "nicht gelesen";
+    if (k === "signal") return K ? String(s(K.signale)) : "nicht gelesen";
+    return N ? String(N.ereignisse.filter((e) => e.art === k).length) : "nicht gelesen";
+  }
+  function flussLegende(F) {
+    if (!host) return;
+    if (!flussLeg) {
+      flussLeg = document.createElement("div"); flussLeg.className = "pl-fluss-leg"; host.appendChild(flussLeg);
+      ["pointerdown", "wheel", "keydown", "dblclick"].forEach((n) => flussLeg.addEventListener(n, (ev) => ev.stopPropagation()));
+      const kopf = document.createElement("button"); kopf.type = "button"; kopf.className = "pl-fluss-kopf"; kopf.textContent = "Flüsse: was fließt wohin";
+      const eng = typeof matchMedia === "function" && matchMedia("(max-width:40rem)").matches; kopf.setAttribute("aria-expanded", String(!eng)); flussLeg.appendChild(kopf);
+      const inhalt = document.createElement("div"); inhalt.className = "pl-fluss-inhalt"; inhalt.hidden = eng; flussLeg.appendChild(inhalt);
+      kopf.addEventListener("click", () => { const auf = kopf.getAttribute("aria-expanded") !== "true"; kopf.setAttribute("aria-expanded", String(auf)); inhalt.hidden = !auf; });
+      const knopf = (k, html, titel) => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.className = "pl-fluss-dim"; b.innerHTML = html; if (titel) b.title = titel; b.addEventListener("click", () => flussWahl(k)); return b; };
+      const alle = document.createElement("div"); alle.className = "pl-fluss-reihe"; alle.appendChild(knopf("alle", "<b>Alle zeigen</b>", "Alle Dimensionen gleichzeitig")); inhalt.appendChild(alle);
+      for (const [gr, titel] of [["linie", "Verbindungen · fließen dauernd"], ["punkt", "Was passiert ist · Netz-Verlauf im Zeitraffer"]]) {
+        const h = document.createElement("div"); h.className = "pl-fluss-gruppe"; h.textContent = titel; inhalt.appendChild(h);
+        const r = document.createElement("div"); r.className = "pl-fluss-reihe"; inhalt.appendChild(r);
+        for (const d of FL_DIM.filter((x) => x.gruppe === gr)) r.appendChild(knopf(d.k, `<i class="pl-fluss-sw ${gr}" style="--fl:${d.farbe}"></i><span><b>${d.name}</b> <em data-z="${d.k}"></em><small>${d.satz}</small></span>`, `${d.name}: ${d.satz}`));
+      }
+      const st = document.createElement("div"); st.className = "pl-fluss-stand"; inhalt.appendChild(st);
+      flussZeigen();
+    }
+    flussLeg.querySelectorAll("em[data-z]").forEach((e) => { const t = flussZahl(F, e.dataset.z); if (e.textContent !== t) e.textContent = t; });
+    const N = F.netz, st = flussLeg.querySelector(".pl-fluss-stand");
+    const t = N ? (N.ereignisse.length ? `Zeitraffer: 1 s = ${flussMassstab(N)} · ${N.tage} Tage · jetzt gezeigt: ${dat(N.von + ((flussUhr % flussLaenge(N)) / flussLaenge(N)) * (N.bis - N.von))}` : `Netz-Verlauf: in ${N.tage} Tagen nichts gelaufen`) : "Netz-Verlauf: nicht gelesen · keine Punkte";
+    if (st && st.textContent !== t) st.textContent = t;
+  }
+  function flussPastille(e) {
+    if (!FL_AN.has(e.art)) return;
+    const a = PL.flussOrt(e.von), b = PL.flussOrt(e.nach); if (!a || !b || a === b) return; const p = wo(a), q = wo(b); if (!p || !q) return;
+    if (gFx.querySelectorAll(".fluss-ding").length > 14) return;   // au plus 14 en vol : un pic réel reste lisible
+    const f = FL_FARBE[e.art] || "#7FF0B4";   // l'arc direct (pas de recherche de voie à chaque départ : aucune saccade)
+    lauf(bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }), (g) => { g.classList.add("fluss-ding"); g.dataset.dim = e.art; el("circle", { r: 22, fill: f, "fill-opacity": 0.22 }, g); el("circle", { r: 9.5, fill: f, stroke: "#06141D", "stroke-width": 2.5 }, g); const D = FL_DIM.find((x) => x.k === e.art); el("title", {}, g).textContent = `${D ? `${D.name}: ${D.satz}` : ""}${e.name ? ` · ${e.name}` : ""}${e.nr ? ` · Schritt ${e.nr}` : ""} · ${dat(e.t)}`; }, { cls: `sp-fluss sp-fluss-${e.art}`, dauer: 2.4 });
+  }
+  function flussTakt(dt) {
+    flussPruefT += dt; if (flussPruefT >= 2) { flussPruefT = 0; const F = PL.appFluss ? PL.appFluss() : null; if (F !== flussVon) { flussVon = F; flussI = 0; flussUhr = 0; flussRunde = -1; if (F) flussBauen(F); else if (gFluss) gFluss.textContent = ""; } }
+    const F = flussVon; if (!F) { if (flussLeg) { flussLeg.remove(); flussLeg = null; } return; }
+    flussLegT += dt; if (flussLegT >= 1) { flussLegT = 0; flussLegende(F); }
+    const N = F.netz; if (!N || !N.ereignisse.length) return;
+    flussUhr += dt; const L = flussLaenge(N), runde = Math.floor(flussUhr / L); if (runde !== flussRunde) { flussRunde = runde; flussI = 0; }
+    const tv = N.von + ((flussUhr % L) / L) * (N.bis - N.von); let n = 0;
+    while (flussI < N.ereignisse.length && N.ereignisse[flussI].t <= tv) { const e = N.ereignisse[flussI++]; if (n++ < 3) flussPastille(e); }   // plus de 3 dans la même image : comptées, pas dessinées
+  }
   // FIDÉLITÉ 16.12 : un fait observé (p1b-app.js PL.appFakten) → une pastille glisse UNE fois du profil d'avant au profil qui a
   // le pas, et l'heure reste affichée quelques secondes. Rien d'autre ne bouge.
   function fakt(f) {
@@ -777,6 +874,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     ruf("takt", dt);
     const dekor = !PL.ruhig() && !pausiert && wach < stillNach() && !!cache; still(!dekor);   // perf:planspiel_ouverture_1219 : AN, le décor (longueurs des voies) attend l'image ; AUS : l'image est déjà là
     if (dekor) { wach += dt; zeit += dt; dekorDt += dt; lebenTakt(dt); }
+    if (dekor) flussTakt(dt);   // FLUX 21.12 : les flux réels, seulement quand la ville vit
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
       for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
       if (kreisP) { const q = (zeit / 22) % 1, c = kreisP.getPointAtLength(kreisL * q); kreisG.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); } }

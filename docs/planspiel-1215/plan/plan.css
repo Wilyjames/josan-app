@@ -154,6 +154,15 @@
 .pl-svg .bz.leise .bz-linie{stroke-width:1.5;stroke-opacity:.62;stroke-dasharray:2 7;animation:none}
 /* KORREKTUR 16.12 (audit 3 D1) : ville immobile (aucun geste depuis 12 s, onglet caché, ville quittée) → plus aucune animation */
 .pl-svg.still .puls,.pl-svg.still .dreh,.pl-svg.still .bake,.pl-svg.still .welle,.pl-svg.still .bz-linie{animation-play-state:paused}
+/* FLUX 21.12 : les fils réels entre quartiers (Drähte vivants, liens du catalogue 1217) coulent ; arrêt avec la ville (still) et le mouvement réduit */
+.pl-svg .fluss-weg{stroke-linecap:round;stroke-dasharray:6 6;animation:pl-fluss-w 1.4s linear infinite;pointer-events:none}
+.pl-svg .fluss-draht{stroke:rgba(111,227,255,.78)}
+.pl-svg .fluss-folge{stroke:rgba(242,196,90,.6);animation-duration:2.6s}
+.pl-svg .fluss-signal{stroke:rgba(214,160,255,.6);animation-duration:2.6s}
+.pl-svg .sp-fluss{stroke:rgba(159,234,255,.5);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round}
+.pl-svg.still .fluss-weg{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.pl-svg .fluss-weg{animation:none}}
+@keyframes pl-fluss-w{to{stroke-dashoffset:-24}}
 /* FIDÉLITÉ 16.12 : seuls battent ce qui est lu — le goulot mesuré et un dossier en cours (CSS, aucune image calculée) */
 .pl-svg .zug-puls{transform-box:fill-box;transform-origin:center;animation:pl-puls 2.4s ease-out infinite}
 .pl-svg.still .puls.echt,.pl-svg.still .zug-puls{animation-play-state:running}
