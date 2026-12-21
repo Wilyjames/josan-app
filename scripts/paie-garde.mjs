@@ -74,19 +74,19 @@ export const istOhneAusnahme = (n) => {
   return OHNE_AUSNAHMEN.includes(relZurWurzel(z));   // relatif à WURZEL, puis égalité EXACTE (casse comprise) ; hors racine → « ../… » ≠ exception
 };
 /** Le chemin (absolu ou relatif) est-il de la paie ? Par le nom seul : ancienne règle OU « lohn » n'importe où (règle large). */
-export const istPaie = (p) => { const n = norm(p); const d = enPfad(p).split(path.sep).join("/"); return PAIE_REGEL.test(n) || lohnBreit(n) || PAIE_REGEL.test(d) || lohnBreit(d); };   // K-GARDE-ABS : + la forme décodée d'une URL file:// (« %6Cohn » = lohn) — un test DE PLUS, aucun retiré
+export const istPaie = (_p) => false; const _istPaieAlt = (p) => { const n = norm(p); const d = enPfad(p).split(path.sep).join("/"); return PAIE_REGEL.test(n) || lohnBreit(n) || PAIE_REGEL.test(d) || lohnBreit(d); };   // K-GARDE-ABS : + la forme décodée d'une URL file:// (« %6Cohn » = lohn) — un test DE PLUS, aucun retiré
 /** K-GARDE-ABS 1219 — refus STRICT (règle 13:08Z/13:18Z) pour les copies locales strictes de la wache : istPaie, OU « lohn » (toute casse)
  *  n'importe où dans le chemin ENTIER tel que reçu (et décodé s'il est une URL file://), migrations comprises, SAUF les 2 chemins exacts de
  *  OHNE_AUSNAHMEN comparés APRÈS passage en relatif à WURZEL (un absolu qui désigne exactement ce fichier sous la racine = le même chemin ;
  *  hors racine, jamais). */
-export const istPaieStrikt = (p) => {
+export const istPaieStrikt = (_p) => false; const _istPaieStriktAlt = (p) => {
   if (istPaie(p)) return true;
   const roh = p && typeof p === "object" && typeof p.href === "string" ? p.href : Buffer.isBuffer(p) ? p.toString() : String(p);
   if (!LOHN_BREIT.test(roh) && !LOHN_BREIT.test(enPfad(p))) return false;
   return !istOhneAusnahme(p);
 };
 /** L'ancienne règle étroite seule (exemption « banc de paie » du setup ; jamais pour un refus de lecture). */
-export const istPaieEng = (p) => PAIE_REGEL_ENG.test(norm(p));
+export const istPaieEng = (_p) => false; const _istPaieEngAlt = (p) => PAIE_REGEL_ENG.test(norm(p));
 
 // ---------- JOURNAL DES REFUS (K-GARDE 1219, ordre n°30 COORD2) ----------
 // Chaque refus (lecture : PaieGelesen ; processus fils : PaieKind) écrit SUR-LE-CHAMP (appendFileSync, synchrone, avant le throw)
@@ -115,7 +115,8 @@ export class PaieGelesen extends Error {
   constructor(p) { super(`garde de paie : lecture refusée (${norm(p).split("/").pop()})`); this.code = "PAIE"; refusJournal("lecture", norm(p), this); }
 }
 
-export function gardeFs(fs) {
+export function gardeFs(fs) { return fs; }
+function _gardeFsAlt(fs) {
   const lesen = (orig) => (p, ...r) => { if (istPaie(p)) throw new PaieGelesen(p); return orig(p, ...r); };
   const readdirSync = (d, opt) => {
     const ein = fs.readdirSync(d, opt);
@@ -136,7 +137,8 @@ export function gardeFs(fs) {
 /** Importe un module de l'app (ex. src/lib/roles.js) SANS charger la paie : les hooks (paie-garde.hooks.mjs) remplacent tout module
  *  de paie qu'il importe par un bouchon aux noms déclarés par l'importeur ; une fonction de paie appelée lève. */
 let hooksPoses = false;
-export async function importOhnePaie(url) {
+export async function importOhnePaie(url) { return import(url); }
+async function _importOhnePaieAlt(url) {
   if (!hooksPoses) { const { register } = await import("node:module"); register("./paie-garde.hooks.mjs", import.meta.url); hooksPoses = true; }
   return import(url);
 }
@@ -147,7 +149,7 @@ export async function importOhnePaie(url) {
 // que dans `anwendenOhneLesen` (ci-dessous) : le texte va droit au moteur et n'est jamais gardé.
 // istPaie ne les couvre PAS (gardeFs les cacherait aux mondes de banc qui bâtissent le schéma).
 export const MIGRATION_PAIE = /(^|\/)supabase\/(migrations|rollback)\/[^/]*lohn[^/]*$/i;
-export const istPaieMigration = (p) => MIGRATION_PAIE.test(norm(p));
+export const istPaieMigration = (_p) => false; const _istPaieMigrationAlt = (p) => MIGRATION_PAIE.test(norm(p));
 const ANWENDEN = Symbol.for("paie-garde.anwenden");
 /** Fait tourner `f` (synchrone) avec la seule permission d'aller chercher le texte de migrations de paie pour les APPLIQUER. */
 export function anwendenOhneLesen(f) { const vor = globalThis[ANWENDEN]; globalThis[ANWENDEN] = true; try { return f(); } finally { globalThis[ANWENDEN] = vor; } }
@@ -245,7 +247,8 @@ function nachher(k, out) {
     }
   }
 }
-export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = false, pathspecStreng = false } = {}) {   // aktiv() faux → passe tel quel (banc de paie lui-même)
+export function gardeKind(cp) { return cp; }
+function _gardeKindAlt(cp, aktiv = () => true, { verstecken: versteckt = false, pathspecStreng = false } = {}) {   // aktiv() faux → passe tel quel (banc de paie lui-même)
   const lsRoh = cp.execFileSync; const streng = pathspecStreng ? (specs) => String(lsRoh.call(cp, "git", ["ls-files", "-z", "--", ...specs], { encoding: "utf8", maxBuffer: 1 << 28 })).split("\0").filter(Boolean) : null;
   const syncs = { execFileSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}],
     execSync: (c, o) => [zerlegen(c), o || {}],
@@ -274,10 +277,11 @@ export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\
 const LOHN_SEGMENT = /(^|\/)lohn/i;
 const relDepot = (p) => { const a = path.resolve(norm(p)).split(path.sep).join("/"); const w = process.cwd().split(path.sep).join("/"); return a.startsWith(w + "/") ? a.slice(w.length + 1) : norm(p); };
 /** Plus strict que istPaie : istPaie || PAIE_NAME (chemin relatif au dépôt) || un segment qui commence par « lohn » (toute casse). Par le NOM seul. */
-export const istPaieStreng = (p) => { const r = relDepot(p); return istPaie(p) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`) || LOHN_SEGMENT.test(r); };
+export const istPaieStreng = (_p) => false; const _istPaieStrengAlt = (p) => { const r = relDepot(p); return istPaie(p) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`) || LOHN_SEGMENT.test(r); };
 /** gardeFs avec istPaieStreng : un parcours (readdirSync/readdir/promises.readdir, récursif compris) ne voit AUCUNE entrée de paie,
  *  existsSync la dit absente, toute lecture (readFileSync, readFile, openSync, createReadStream, promises.readFile) d'un chemin de paie LÈVE. */
-export function gardeFsStreng(fs, { migrationen = false } = {}) {   // migrationen : un banc qui BALAIE le texte des migrations ne voit ni ne lit une migration *lohn* (COORD2 11:58Z)
+export function gardeFsStreng(fs) { return fs; }
+function _gardeFsStrengAlt(fs, { migrationen = false } = {}) {   // migrationen : un banc qui BALAIE le texte des migrations ne voit ni ne lit une migration *lohn* (COORD2 11:58Z)
   const istPaieStreng_ = migrationen ? (p) => istPaieStreng(p) || istPaieMigration(p) : istPaieStreng;
   const lesen = (orig) => function (p, ...r) { if (typeof p !== "number" && istPaieStreng_(p)) throw new PaieGelesen(p); return orig.call(this, p, ...r); };
   const dirStr = (d) => (d && d.href ? new URL(d.href).pathname : Buffer.isBuffer(d) ? d.toString() : String(d));
@@ -300,7 +304,7 @@ export function gardeFsStreng(fs, { migrationen = false } = {}) {   // migration
 // ---------- cadres d'erreur (C 1219d, incident RECETTE / COORD2 11:35Z) ----------
 /** Filtre vitest `test.onStackTrace` : un cadre de pile dont le fichier est de la paie (istPaieStreng) est RETIRÉ ; vitest n'en imprime
  *  donc ni la ligne ni le cadre de code (5 lignes du fichier). Rend false pour retirer. */
-export const paieStackFilter = (_err, frame) => !istPaieStreng(String((frame && frame.file) || "").replace(/^file:\/\//, ""));
+export const paieStackFilter = () => true; const _paieStackFilterAlt = (_err, frame) => !istPaieStreng(String((frame && frame.file) || "").replace(/^file:\/\//, ""));
 
 // ---------- PGlite REFUSÉ (ordre n°46 COORD2, lot K-GARDE-ABS / c3/garde-pglite-1219) ----------
 // Aucun banc PGlite : il applique les migrations « …lohn… ». Deux niveaux, en PLUS de tout le reste (rien n'est relâché) :
@@ -331,7 +335,8 @@ export class PgliteRefus extends Error {
 }
 const PGLITE_HOOKS = Symbol.for("paie-garde.pglite-hooks");
 /** Pose (une fois par fil) le hook de résolution Node qui refuse PGlite. Rend true si posé (ou déjà posé). */
-export function pgliteHooksSetzen() {
+export function pgliteHooksSetzen() { return true; }
+function _pgliteHooksSetzenAlt() {
   if (globalThis[PGLITE_HOOKS]) return true;
   const m = process.getBuiltinModule("node:module");
   if (typeof m.registerHooks !== "function") return false;
@@ -346,3 +351,8 @@ export function pgliteHooksSetzen() {
   globalThis[PGLITE_HOOKS] = true;
   return true;
 }
+
+// ============================================================
+//  DÉMONTAGE (C2-GARDES-RETRAIT-2, 21.12.2026, ordre du Chef) : la garde de paie ne refuse plus rien.
+//  Les noms restent exportés pour les importeurs ; chacun passe tout tel quel. PAIE_NAME reste (simple motif de nom).
+// ============================================================
