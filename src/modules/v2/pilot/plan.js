@@ -123,6 +123,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_abschluss_nachweis_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Nachweis läuft ab erst erledigt mit gültigem Nachweis zum Termin oder zulässiger Ersatzzuteilung" },
   { key: "concept:v2_erste_schicht_bedingungen_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: neue Person erst erledigt, wenn die Bedingungen für den ersten Einsatz erfüllt sind" },
   { key: "concept:v2_baustelle_abschluss_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Baustellenende mit Abschlussliste, Restausgaben und Lehren (ohne Namen der Baustelle)" },
+  { key: "concept:v2_unterkunft_storno_1220", phase: "vorbereitung", sieht: Object.freeze(["unterkunft", "verwaltung"]), was: "Meine Signale: stornierte Unterkunft mit vom Büro erfassten Restkosten, sonst „Preis nicht festgelegt“" },   // K-CONCEPT-FIN-C lot 11 (§12.1 l. 893, décision du Chef 20.12 21:22Z)
   { key: "concept:v2_ziel_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Gleiches Ziel, vier Blickwinkel (echter Plan)" },
   { key: "concept:v2_steuerung_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Zwilling-Steuerung auf echten Daten: vier Wege, beste vergleichbare Woche" },   // K-STEUERUNG-ECHT (compte 3)
   { key: "concept:v2_ziele_lage_abgleich_1220", phase: "vorbereitung", sieht: MOTOR, was: "Ziele mit Lage abgleichen: Durchgang, Zielabstand, festgestellter Verlust getrennt (Motor; Steuerung bleibt aus)" },   // c3 lot concept §2.1 l. 136, fiche concept-v2-ziele-lage-abgleich-1220.md
@@ -292,6 +293,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_vertrag_felder_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Lage: Bedarf mit fester Kennung, festem Umfang, Zeitraum, Gültigkeit und Herkunft" },   // C3 n°70 lot 1 : fiche concept-v2-vertrag-felder-1220.md
   { key: "concept:v2_teil_neuberechnung_1220", phase: "vorbereitung", sieht: MOTOR, was: "Nur geänderte Bereiche neu rechnen, Ergebnis gleich der vollen Rechnung" },   // C3 n°70 lot 2 : fiche concept-v2-teil-neuberechnung-1220.md
   { key: "concept:v2_rueckkehr_ecran_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Lage: Rückkehr von Fahrzeug und Material mit Datum, Material je Zeitraum" },   // C3 n°70 lot 3 : fiche concept-v2-rueckkehr-ecran-1220.md
+  { key: "concept:v2_praeferenzen_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Szenarien: vom Büro erfasste Vorlieben (Fahrzeug, Material, Projekt, Büro) nur bei Gleichstand, nie als Pflicht" },   // K-CONCEPT-FIN-C lot 22 (§7.3, décision du Chef 20.12 21:22Z)
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },
