@@ -2,12 +2,17 @@
 
 Base : prod 66a0cfc5a5 (h72). Carte : `compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md` (mission 1, rendue, COORD2 prévenu).
 
-## Fait
-| Paquet | Branche @ sha | Clé (AUS, fiche Empfehlung: an) | État |
+## Fait (mise à jour)
+| Paquet | Branche @ sha | Clé | État |
 |---|---|---|---|
-| P1 simulations dans « Wenn? » | c2/planspiel-wenn-simulation-1221 @ dfc86192c1 | planspiel:wenn_simulation_1221 | PRÊT, CONTROLE-OK, poussé ; 11/11 UTC+Berlin ; voisins 0 ligne ajoutée |
-| P2 Machbarkeit par Baustelle | c2/planspiel-machbarkeit-1221 @ eb08985f33 (contient P1 : même ligne de spaet.js) | planspiel:machbarkeit_1221 | commité ; bancs 25/25 UTC+Berlin ; **voisins pas encore mesurés, pas poussé** |
-| Rouges voisins de la prod (ordre du Chef « les rouges présents doivent être corrigés ») | c2/rouges-voisins-1221 (pas encore commité au moment de cette remise : arbre `scratchpad/rg`) | — | 1) pruefen GEWOLLT_AUS sans audit_zwilling (n°159) ; 2-3) ablaeufe-v2-1216 : passage1220 dans KEIN_ABLAUF (code-scannen.mjs) + rassembler.mjs relancé ; 4) pilot-1218 : PAIE_NAME élargie `(^|\/)[^/]*lohn[^/]*\/` (tout dossier « lohn », = l'exclusion `**/*lohn*/**`) dans d2-alt-spuren.mjs ET les 18 copies épinglées (src, scripts ; archive docs/c3 laissée) — mesure paie (534 fichiers de bancs) en cours |
+| P1 simulations « Wenn? » | c2/planspiel-wenn-simulation-1221 @ dfc86192c1 | planspiel:wenn_simulation_1221 | PRÊT, CONTROLE-OK |
+| P2 Machbarkeit par Baustelle (contient P1) | c2/planspiel-machbarkeit-1221 @ 888e0d7fa8 | planspiel:machbarkeit_1221 | PRÊT, CONTROLE-OK ; voisins 0 ligne ajoutée UTC+Berlin |
+| Rouges présents (ordre du Chef) | c2/rouges-voisins-1221 @ afc9e6eeee | — | poussé ; vérification finale en cours (scratchpad/final.sh : voisins + lot paie 534 fichiers, UTC+Berlin, contre prod) |
+
+Rouges corrigés sur c2/rouges-voisins-1221 : pruefen GEWOLLT_AUS (n°159) ; ablaeufe-v2-1216 ①② (passage1220 → KEIN_ABLAUF, rassembler relancé) ;
+pilot-1218 (PAIE_NAME : dossier « lohn » à toute profondeur sous src/__tests__, dans d2-alt-spuren et ses 18 copies) ;
+liens LAUF 4 ④ (délai 120 s, 18,7 s mesurées pour 20) ⑦⑧⑨ (liens.mjs et --plan relancés) ; aus-octet-global contre-épreuve prod (PROD_ABWEICHUNGEN vide).
+Rouges vus et NON traités (lot paie, 534 fichiers, prod 123 rouges) : à répartir — liste dans scratchpad/paie-prod.json.fails (à recopier sur le bus).
 
 ## Reste (par ordre)
 1. Mesurer P2 sur les voisins (scratchpad/voisins.sh, UTC+Berlin, contre prod) ; pousser ; lot_fini ; PRÊT ; message COORD2.
