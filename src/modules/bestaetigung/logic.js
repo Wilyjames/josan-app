@@ -24,7 +24,7 @@
 // ============================================================
 import { dayDate, berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11) ; M9 (01.12) F4 e2 : + berlinTag, berlinTagPlus, berlinInstant (hier : dayDate seul)
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
-import { sKey, gehoertZu, alleSchichtenVonKern } from "../../lib/schichtKern.js"; export { sKey, gehoertZu };   // L9 SCHICHT-KERN (21.12) : réexport à l'identique
+import { sKey, gehoertZu, alleSchichtenVonKern, leseLegacyConf, statusFuer, vergleicheSchnappschuss, wochenStatusKern } from "../../lib/schichtKern.js"; export { sKey, gehoertZu, leseLegacyConf, statusFuer, vergleicheSchnappschuss };   // L9 SCHICHT-KERN (21.12) : réexport à l'identique
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (01.12) F4 : + schalterAn (hier : sans)
 import { nurIchAn, meineId } from "../maHeute/nurIch1219.js";   // I157d (19.12) : ma:sicht_nur_ich_1219 (une seule clé, une seule fonction) ; AUS = rien
@@ -146,135 +146,20 @@ export const rueckwirkendeFaellige = (faellige, now = new Date()) =>
 export const RUECKWIRKEND_TEXT =
   "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.";
 
-/** Liste ce qui a changé entre la version confirmée et l'actuelle —
- *  alimente le bandeau « Geändert — bitte neu bestätigen ».
- *  §3.4 : la liste vient de `bestaetigungErneutNoetig`, seul juge de ce qui
- *  compte. Deux calculs pour une même question donneraient un bandeau qui
- *  liste un changement là où la porte n'en voit aucun. */
-export function vergleicheSchnappschuss(alt, neu) {
-  if (!alt || !neu) return [];
-  const gruende = bestaetigungErneutNoetig({ alt, neu }).gruende;
-  // Quand la Baustelle change, le Treffpunkt change avec elle : le dire deux
-  // fois noie l'information qui compte.
-  const ortNeu = gruende.some((g) => g.feld === "b");
-  return gruende.filter((g) => !(ortNeu && g.feld === "t"))
-    .map((g) => ({ feld: g.wort, alt: g.alt, neu: g.neu }));
-}
+// vergleicheSchnappschuss : déplacée MOT POUR MOT dans lib/schichtKern.js (L9b, 21.12), réexportée en tête.
 
 // ------------------------------------------------------------
 //  Rétrocompat : l'ANCIEN format state:conf reste lisible tel quel
 // ------------------------------------------------------------
-/** "iso" | "iso|whatsapp" → { st:'bestaetigt', ts, v:null } (sans version :
- *  comportement v1 exact, pas de détection de changement). */
-export function leseLegacyConf(val) {
-  if (!val || typeof val !== "string") return null;
-  const [ts, quelle] = val.split("|");
-  return { st: "bestaetigt", ts: ts || "", v: null, snap: null, quelle: quelle || "app" };
-}
+// leseLegacyConf : déplacée MOT POUR MOT dans lib/schichtKern.js (L9b, 21.12), réexportée en tête.
 
 // ------------------------------------------------------------
 //  Résolution du statut d'UN Einsatz
 // ------------------------------------------------------------
-/** Fusionne l'entrée v1 (semaine entière) et l'entrée tri-état (par Schicht).
- *  L'horodatage le plus récent fait foi ; un marquage v1 (dispo/WhatsApp)
- *  postérieur à un refus le supplante — et inversement. */
-export function statusFuer(e, monday, legacyVal, eintrag, hatConf2Woche = false) {
-  const legacy = leseLegacyConf(legacyVal);
-  // Cahier §2 : « Une ancienne confirmation ne doit jamais confirmer
-  // automatiquement les futures planifications. » Si la semaine possède une
-  // entrée tri-état et que CETTE Schicht n'y figure pas, elle a été ajoutée
-  // APRÈS — l'entrée v1 « semaine entière » ne la couvre pas : elle repart
-  // à « offen », à confirmer séparément.
-  if (!eintrag && legacy && hatConf2Woche) return { st: "offen", ts: null, neuNachBestaetigung: true };
-  let E = eintrag || null;
-  if (!E) E = legacy;
-  // Last-write-wins SYMÉTRIQUE (Wortlaut 18.07 : la dernière décision gagne,
-  // quelle que soit la source) : l'entrée à l'horodatage le plus récent fait foi.
-  else if (legacy && String(legacy.ts || "") > String(E.ts || "")) E = legacy;
-  if (!E) return { st: "offen", ts: null };
-  // Test final 09.08 · S-005 — LA CONFIRMATION VERSIONNÉE ÉTAIT DÉSARMÉE PAR
-  // LA PROJECTION DE SA PROPRE DÉCISION.
-  //
-  // Un marquage v1 (`state:conf`) est une marque de SEMAINE : il ne porte
-  // aucune empreinte (`leseLegacyConf` rend v:null, snap:null). Or chaque
-  // confirmation écrit d'abord l'entrée tri-état, PUIS sa projection v1 — une
-  // demi-seconde plus tard, donc avec un horodatage plus récent. Le
-  // last-write-wins choisissait donc systématiquement l'entrée sans empreinte,
-  // et le contrôle « la Schicht a-t-elle bougé depuis ? » ne s'exécutait
-  // jamais : on pouvait déplacer une Schicht de 20:00 à 22:00, tout le monde
-  // restait vert et les heures continuaient de compter.
-  //
-  // Le LWW garde tout son sens quand les deux sources disent des choses
-  // DIFFÉRENTES. Quand elles disent la même — bestätigt et bestätigt — il n'y
-  // a pas de conflit de décision : seule l'une des deux sait à quelle version
-  // elle se rapporte. On lui emprunte donc son empreinte.
-  if (E !== eintrag && eintrag && E.st === "bestaetigt" && eintrag.st === "bestaetigt"
-    && E.v == null && eintrag.v != null)
-    E = { ...E, v: eintrag.v, snap: eintrag.snap, aktuelleVersion: eintrag.aktuelleVersion };
+// statusFuer : déplacée MOT POUR MOT dans lib/schichtKern.js (L9b, 21.12, décision du Chef), réexportée en tête.
 
-  if (E.st === "bestaetigt") {
-    // Règle verte : bestätigt vaut à la version confirmée.
-    if (E.aktuelleVersion != null && E.v != null && !gleicherFingerprint(E.v, E.aktuelleVersion))
-      return { ...E, st: "geaendert", aenderungen: E.aenderungen || [] };
-    if (E.v != null && E.snap) {
-      const neu = schnappschuss(e, monday);
-      if (!gleicherFingerprint(fingerprint(neu), E.v))
-        return { ...E, st: "geaendert", aenderungen: vergleicheSchnappschuss(E.snap, neu) };
-    }
-    // R34 · B5 (réponse du propriétaire, 27.10) — l'ordre du 22.10 tient : une
-    // heure changée ne périme pas la confirmation. Mais elle se VOIT : le
-    // statut reste « bestätigt » et porte l'heure confirmée, que l'écran du
-    // Mitarbeiter et le Wochenboard marquent « Uhrzeit geändert ».
-    const uAlt = E.snap && E.snap.u;
-    if (uAlt && normZeit(uAlt) !== normZeit(e && e.uhrzeit))
-      return { ...E, st: "bestaetigt", uhrzeitAlt: uAlt, uhrzeitNeu: (e && e.uhrzeit) || "" };
-    return { ...E, st: "bestaetigt" };
-  }
-  // ------------------------------------------------------------
-  //  07.11.2026 · PS-02 (audit plan-schicht) — UN REFUS VAUT POUR LA VERSION
-  //  REFUSÉE. Le refus (et le « pendeln ») porte désormais l'empreinte de la
-  //  Schicht qu'il refuse (kv.antwort). Si la Dispo la modifie ensuite, c'est
-  //  une NOUVELLE proposition (Wortlaut 558 ③ « ajoutées ou modifiées ») :
-  //  elle repart « offen » — demandée, renvoyée par « Plan senden », cloche.
-  //  Ici l'HEURE compte aussi : l'ordre du 22.10 (clause 553 et suivantes,
-  //  « ce qui a été bestätigt reste bestätigt ») protège une confirmation ;
-  //  un refus « zu früh » suivi d'un nouvel horaire est justement la question
-  //  à reposer. Un refus ancien sans empreinte reste un refus (on ne
-  //  re-sollicite pas un homme sur une version qu'on ne sait pas comparer).
-  // ------------------------------------------------------------
-  if ((E.st === "abgelehnt" || E.st === "pendeln") && E === eintrag && E.v != null && E.snap) {
-    const neu = schnappschuss(e, monday);
-    if (!gleicherFingerprint(fingerprint(neu), E.v) || normZeit(E.snap.u || "") !== normZeit(neu.u || ""))
-      return { st: "offen", ts: null, neueVersion: true, vorher: E.st, vorherTs: E.ts || null,
-        vorherGrund: E.grund || null, aenderungen: vergleicheSchnappschuss(E.snap, neu) };
-  }
-  return E; // pendeln / abgelehnt (avec grund éventuel)
-}
-
-/** Statuts de TOUTE la semaine : Map e.id → statut résolu.
- *  Les Einsätze non zählenden (storniert / Ausfall) sont exclus — pas de
- *  Bestätigung possible (aligné sur la RPC qui refuse un Schicht storniert). */
-export function wochenStatus(week, conf, conf2) {
-  const map = new Map();
-  if (!week) return map;
-  const a22 = a22LesenAn();   // HF 19.11 (homonym-lesen) : lu une fois par semaine, pas par Schicht
-  for (const e of weekEinsaetze(week)) {
-    // `unbestaetigt` (porte de confirmation) : la Schicht ne compte pas ENCORE,
-    // mais elle doit rester dans la liste — c'est ici qu'on la confirme.
-    if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
-    const wk = conf2 && (a22 ? mitFicheEintrag(wochenEintragFusion(conf2, week.tag, e.name, e.maId, a22), conf2, week.tag, e.name, e.maId) : zellEintrag(conf2, week.tag, e.name, e.maId));   // HF 19.11 : la clé par maId (A22) se lit aussi · CONF2-2 (21.11) : AUS = conf2[wKey(cellule)] ; AN : + l'entrée écrite sous la fiche pour cette cellule
-    const proSchicht = (wk && wk.schichten) || {};
-    // clé exacte (kv, avec pers) puis clé sans pers (backend tables, P3)
-    const eintrag = proSchicht[sKey(e)] || proSchicht[`b${e.block}:t${e.tag}`] || null;
-    let st = statusFuer(e, week.monday, conf && wochenEintrag(conf, week.tag, e.name, e.maId, a22), eintrag,
-      Object.keys(proSchicht).length > 0);
-    if (st && st === eintrag && altesNeinNeuGefragt(week, e, eintrag))
-      st = { st: "offen", ts: null, neueVersion: true, vorher: eintrag.st, vorherTs: eintrag.ts || null,
-        vorherGrund: eintrag.grund || null, aenderungen: [] };
-    map.set(e.id, st);
-  }
-  return map;
-}
+// L9b (21.12) : le corps vit MOT POUR MOT dans lib/schichtKern.js#wochenStatusKern ; la liste d'Einsätze et altesNeinNeuGefragt sont d'ici.
+export function wochenStatus(week, conf, conf2) { return wochenStatusKern(week, conf, conf2, weekEinsaetze, altesNeinNeuGefragt); }
 
 // ------------------------------------------------------------
 //  07.11.2026 · PLAN-MINEURS — m1 de PS-02 (C.aud-plan) : un refus (ou un

@@ -12,6 +12,12 @@ import { statusWirkung as originalStatusWirkung } from "../lohn.js";
 import { weekEinsaetze, schnappschuss, effektiveZelle, setBestaetigungsTor, setDurchfuehrung } from "../woche.js";
 import { alleSchichtenVon, gehoertZu, sKey } from "../../modules/bestaetigung/logic.js";
 import { WOCHEN, STATUS, TOR, DURCHFUEHRUNG, NAMEN, WER } from "./schicht-kern-1221.daten.js";
+// L9b statusVon (21.12, décision du Chef) : les fonctions de confirmation déplacées
+import ALT_B from "./fixtures/schicht-kern-1221b-alt.json";
+import { fingerprint, gleicherFingerprint, normZeit, normOrt, normFeld } from "../woche.js";
+import { leseLegacyConf, statusFuer, vergleicheSchnappschuss, wochenStatus } from "../../modules/bestaetigung/logic.js";
+import { bestaetigungErneutNoetig } from "../../modules/bestaetigung/versionierung.js";
+import { messenB } from "./schicht-kern-1221b.messen.js";
 
 const json = (x) => JSON.parse(JSON.stringify(x));
 
@@ -37,5 +43,12 @@ describe("② le nouveau chemin = l'ancien, à l'octet", () => {
       neu.snap = WOCHEN.flatMap((w) => weekEinsaetze(w).map((e) => [schnappschuss(e, w.monday), sKey(e), WER.map((x) => gehoertZu(e, x))]));
       expect(JSON.stringify(json(neu))).toBe(JSON.stringify(ALT));
     } finally { setBestaetigungsTor(null); setDurchfuehrung({}); }
+  });
+});
+
+describe("③ L9b statusVon : le nouveau chemin = l'ancien, à l'octet (normalisations, empreintes, statusFuer, wochenStatus)", () => {
+  it("la référence de l'ancien chemin (fixtures/schicht-kern-1221b-alt.json)", () => {
+    const neu = messenB({ weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit, normOrt, normFeld, leseLegacyConf, statusFuer, vergleicheSchnappschuss, bestaetigungErneutNoetig, wochenStatus });
+    expect(JSON.stringify(neu)).toBe(JSON.stringify(ALT_B));
   });
 });

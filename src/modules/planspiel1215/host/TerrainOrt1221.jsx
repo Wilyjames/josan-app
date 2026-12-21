@@ -23,6 +23,11 @@
 //  d'absence retirés par ohneAbwesenheit (le filtre de l'écran, non réécrit). Anträge non lus → rien n'est montré (« nicht gelesen ») :
 //  jamais un jour d'absence. Les confirmations (statusVon) ne sont pas lues ici : « Bestätigung: nicht gelesen », jamais un faux statut.
 //  Le nom apparaît à l'écran seulement. Clé AUS : la phrase d'hier, à l'octet, rien chargé.
+//  STATUTS (L9b, 21.12, décision du Chef : « Tant que c'est dans le concept, ça doit être accepté. ») : sous la NOUVELLE clé
+//  fix:planspiel_l9b_status_1221 (AUS, pas de ligne dans plan.js), avec la vue réelle AN, les confirmations sont lues : les 2 lignes KV
+//  state:conf et state:conf2 (table app_state, lecture directe, sans lib/storage.js), et statusVon = le statut de
+//  lib/schichtKern.js#wochenStatusOhnePaie (statusFuer, mot pour mot). Absentes, illisibles ou refusées (RLS) → « nicht gelesen ».
+//  Clé AUS : la vue réelle d'avant (« Bestätigung: nicht gelesen »), aucune lecture.
 // ============================================================
 import React, { useEffect, useMemo, useState } from "react";
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -58,6 +63,8 @@ export const TEXT = Object.freeze({
   echtSchichten: "Seine Schichten (echt, ohne Abwesenheitstage):",
   echtLeer: "Keine Schicht in dieser und der nächsten Woche.",
   bestaetigung: "Bestätigung: nicht gelesen",
+  bestaetigungWort: Object.freeze({ bestaetigt: "bestätigt", offen: "offen", geaendert: "geändert — neu zu bestätigen", abgelehnt: "abgelehnt", pendeln: "pendeln" }),
+  statusLaedt: "Bestätigungen: werden gelesen …",
 });
 
 /** HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : la clé des écrans V2 de la section. AUS = rien chargé. */
@@ -101,7 +108,7 @@ export function vueReelleLaden() {
   if (!vueReelleP) {
     vueReelleP = Promise.all([import("../../v2/anschluss/appStand.js"), import("../../v2/ansicht/terrain/maEcht.js"), import("../../../lib/schichtKern.js")])
       .then(([a, e, k]) => (vueReelle = { appStand: a.appStand, appStandAbonnieren: a.appStandAbonnieren, wochenUmHeute: e.wochenUmHeute, schichtenAusWoche: e.schichtenAusWoche,
-        ohneAbwesenheit: e.ohneAbwesenheit, weekEinsaetzeOhnePaie: k.weekEinsaetzeOhnePaie, alleSchichtenVonKern: k.alleSchichtenVonKern }));
+        ohneAbwesenheit: e.ohneAbwesenheit, weekEinsaetzeOhnePaie: k.weekEinsaetzeOhnePaie, alleSchichtenVonKern: k.alleSchichtenVonKern, wochenStatusOhnePaie: k.wochenStatusOhnePaie }));
     vueReelleP.catch(() => { vueReelleP = null; });
   }
   return vueReelleP;
@@ -122,12 +129,45 @@ export function echtePersonen(weeks, jetzt, k) {
   return [...m.values()].sort((a, b) => a.name.localeCompare(b.name, "de") || a.maId.localeCompare(b.maId));
 }
 const NICHT_GELESEN_STATUS = () => ({ st: "nicht gelesen" });
-/** Les Schichten réelles d'une personne, jours d'absence retirés ; Anträge non lus → null (rien n'est montré). */
-export function echteSchichten({ weeks, antraege }, person, jetzt, k) {
+/** L9b : la clé des statuts. AUS = aucune lecture, « nicht gelesen ». */
+export const STATUS_SCHALTER = "fix:planspiel_l9b_status_1221";
+export function statusAn(lesen = schalterAn) {
+  try { return lesen(STATUS_SCHALTER) === true; } catch { return false; }
+}
+/** Les 2 lignes KV des confirmations (state:conf v1, state:conf2 tri-état), lues en direct (table app_state, lecture seule). */
+export const KV_TABELLE = "app_state";
+export const KV_SCHLUESSEL = Object.freeze(["state:conf", "state:conf2"]);
+const kvWert = (v) => {
+  if (v && typeof v === "object" && !Array.isArray(v)) return v;
+  if (typeof v === "string") { try { const x = JSON.parse(v); return x && typeof x === "object" && !Array.isArray(x) ? x : null; } catch { return null; } }
+  return null;
+};
+/** → { conf, conf2 } | null (absentes, illisibles, refusées : « nicht gelesen »). Ne lève jamais. */
+export async function bestaetigungenLesen({ client = null } = {}) {
+  try {
+    const sb = client || (await import("../../v2/kern/appTor.js")).appSupabase();   // le client déposé (sans paie) ; absent → null
+    if (!sb || typeof sb.from !== "function") return null;
+    const { data, error } = await sb.from(KV_TABELLE).select("key,value").in("key", [...KV_SCHLUESSEL]);
+    if (error || !Array.isArray(data)) return null;
+    const m = new Map(data.map((r) => [r && r.key, r ? kvWert(r.value) : null]));
+    const conf = m.get("state:conf"), conf2 = m.get("state:conf2");
+    return conf && conf2 ? { conf, conf2 } : null;
+  } catch { return null; }
+}
+/** statusVon pour l'écran : le statut de la semaine (wochenStatusOhnePaie) de l'Einsatz ; sans lecture → « nicht gelesen ». */
+export function statusVonAus(bst, weeks, jetzt, k) {
+  if (!bst) return NICHT_GELESEN_STATUS;
+  const map = new Map();
+  for (const w of k.wochenUmHeute(weeks, jetzt)) if (w) for (const [id, st] of k.wochenStatusOhnePaie(w, bst.conf, bst.conf2)) map.set(id, st);
+  return (e) => { const st = e && map.get(String(e.id)); return st && st.st ? st : { st: "nicht gelesen" }; };
+}
+/** Les Schichten réelles d'une personne, jours d'absence retirés ; Anträge non lus → null (rien n'est montré). `bst` : les confirmations lues. */
+export function echteSchichten({ weeks, antraege }, person, jetzt, k, bst = null) {
   if (!Array.isArray(antraege)) return null;
   const porte = { alleSchichtenVon: (week, name, maId) => k.alleSchichtenVonKern(week, name, maId) };
   const opt = { maId: person.maId || null, jetzt, porte };
-  const roh = k.wochenUmHeute(weeks, jetzt).flatMap((w) => (w ? k.schichtenAusWoche(w, person.name, NICHT_GELESEN_STATUS, opt) : []));
+  const statusVon = statusVonAus(bst, weeks, jetzt, k);
+  const roh = k.wochenUmHeute(weeks, jetzt).flatMap((w) => (w ? k.schichtenAusWoche(w, person.name, statusVon, opt) : []));
   return k.ohneAbwesenheit(roh, { id: person.maId || null, name: person.name }, antraege);
 }
 const ttmmjjjj = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "(Datum nicht gelesen)");
@@ -142,8 +182,23 @@ function useVueReelle(ja) {
   }, [ja]);
   return ja ? (k || vueReelle) : null;
 }
-/** Clé AN : la vue réelle d'une personne choisie. `k` : les modules chargés ; `stand` / `jetzt` : portes des bancs. */
-export function VueReelle({ m, k, stand = undefined, jetzt = null, anfangsWahl = null }) {
+/** L9b : les confirmations, lues une fois sous la clé des statuts. → undefined (lecture en cours) | null | { conf, conf2 }. */
+function useBestaetigungen(an, lesen) {
+  const [b, setB] = useState(undefined);
+  useEffect(() => {
+    if (!an) return undefined;
+    let lebt = true;
+    Promise.resolve().then(() => lesen()).then((x) => { if (lebt) setB(x && x.conf && x.conf2 ? x : null); }, () => { if (lebt) setB(null); });
+    return () => { lebt = false; };
+  }, [an, lesen]);
+  return an ? b : null;
+}
+const statusWort = (st) => (st && Object.prototype.hasOwnProperty.call(TEXT.bestaetigungWort, st) ? `Bestätigung: ${TEXT.bestaetigungWort[st]}` : TEXT.bestaetigung);
+/** Clé AN : la vue réelle d'une personne choisie. `k` : les modules chargés ; `stand` / `jetzt` / `bst` / `lesen` : portes des bancs. */
+export function VueReelle({ m, k, stand = undefined, jetzt = null, anfangsWahl = null, bst: bstPorte = undefined, lesen = bestaetigungenLesen, schalter = schalterAn }) {
+  const sAn = statusAn(schalter);
+  const bstGelesen = useBestaetigungen(sAn && bstPorte === undefined, lesen);
+  const bst = !sAn ? null : bstPorte !== undefined ? bstPorte : bstGelesen;
   const z = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   const [wahl, setWahl] = useState(anfangsWahl);
   let st = stand; if (st === undefined) { try { st = k.appStand(); } catch { st = null; } }
@@ -152,16 +207,17 @@ export function VueReelle({ m, k, stand = undefined, jetzt = null, anfangsWahl =
   const personen = echtePersonen(weeks, z, k);
   if (!personen.length) return <p data-v2terrain-echt="keine">{TEXT.echtKeine}</p>;
   const p = personen.find((x) => personKey(x) === wahl) || null;
-  const schichten = p ? echteSchichten({ weeks, antraege: st.antraege }, p, z, k) : null;
+  const schichten = p ? echteSchichten({ weeks, antraege: st.antraege }, p, z, k, bst || null) : null;
   return (
     <div data-v2terrain-echt="an">
       <p>{TEXT.echtWahl}</p>
       <div className="pli-v2terrain-reihe">{personen.map((x) => <button key={personKey(x)} type="button" className="pli-v2terrain-knopf" aria-pressed={personKey(x) === wahl} onClick={() => setWahl(personKey(x))}>{x.name}</button>)}</div>
       {!p ? null : schichten === null ? <p data-v2terrain-echt="ohne-antraege">{TEXT.echtOhneAntraege}</p> : (
         <>
-          <div data-teil-block="10.5-echt"><m.TerrainMaKarte sicht={m.maSicht({ schichten, gelesen: false, online: true, jetztMs: z.getTime() })} /></div>
+          {sAn && bst === undefined ? <p data-v2terrain-status="laedt" data-v2-laedt="">{TEXT.statusLaedt}</p> : null}
+          <div data-teil-block="10.5-echt" data-v2terrain-status={!sAn ? undefined : bst ? "gelesen" : "nicht"}><m.TerrainMaKarte sicht={m.maSicht({ schichten, gelesen: !!bst, online: true, jetztMs: z.getTime() })} /></div>
           <p>{TEXT.echtSchichten}</p>
-          {schichten.length ? <ul data-v2terrain-schichten="">{schichten.map((s) => <li key={s.id}>{`am ${ttmmjjjj(s.datum)}${s.uhrzeit ? `, ${s.uhrzeit}` : ""}${s.baustelle ? ` · ${s.baustelle}` : ""} · ${TEXT.bestaetigung}`}</li>)}</ul>
+          {schichten.length ? <ul data-v2terrain-schichten="">{schichten.map((s) => <li key={s.id}>{`am ${ttmmjjjj(s.datum)}${s.uhrzeit ? `, ${s.uhrzeit}` : ""}${s.baustelle ? ` · ${s.baustelle}` : ""} · ${bst ? statusWort(s.status) : TEXT.bestaetigung}`}</li>)}</ul>
             : <p data-v2terrain-schichten="leer">{TEXT.echtLeer}</p>}
         </>
       )}

@@ -18,8 +18,8 @@ import { dayDate } from "../../lib/dates.js";
 // confirmation, rien ne remonte ») doit juger une empreinte au même endroit
 // que l'écran qui l'affiche, sinon les deux divergent. Ré-exportées ici :
 // l'API de ce module ne bouge pas.
-export { normZeit, normOrt, normFeld, gleicherFingerprint } from "../../lib/woche.js";
-import { normFeld } from "../../lib/woche.js";
+export { normZeit, normOrt, normFeld, gleicherFingerprint } from "../../lib/schichtKern.js";   // L9b (21.12) : le module neutre (lib/woche.js réexporte les mêmes)
+import { normFeld } from "../../lib/schichtKern.js";
 
 export const FELD_WORT = { d: "Datum", u: "Uhrzeit", b: "Baustelle", t: "Treffpunkt",
   f: "Funktion", bed: "wichtige Bedingung" };

@@ -1,5 +1,5 @@
 import { clean, gleicherName, namensSchluessel, isX, splitUhrzeit, parseHM, slug } from "./format.js"; import { abwesenheitInKraft } from "../modules/abwesenheit/regeln.js";
-import { effektiveZelle, schnappschuss, weekEinsaetzeKern } from "./schichtKern.js"; export { effektiveZelle, schnappschuss };   // L9 SCHICHT-KERN (21.12) : module neutre, réexport à l'identique
+import { effektiveZelle, schnappschuss, weekEinsaetzeKern, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint } from "./schichtKern.js"; export { effektiveZelle, schnappschuss, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint };   // L9 SCHICHT-KERN (21.12) : module neutre, réexport à l'identique
 import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus, tagStart } from "./dates.js"; import { zellEintrag, zellnameFicheAn, mitFicheEintrag } from "../modules/bestaetigung/zellnameFiche.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
@@ -80,58 +80,8 @@ export function setBestaetigungsTor(t){TOR=t?{...(TOR||{}),...t}:null;einsatzWel
 // passer un Mitarbeiter de Sicherungsposten à Bahnübergangsposten changeait
 // son travail, sa PSA et sa responsabilité — sans lui redemander un mot.
 // schnappschuss : déplacée dans ./schichtKern.js (L9, 21.12), réexportée en tête de fichier.
-// F-PLAN-12 · les cinq champs étaient collés par un « | » BRUT. Une Baustelle
-// qui en porte un (« Strecke 6340 | km 12 ») décalait tout : la fonction se
-// comparait au Treffpunkt, et changer un homme de Sicherungsposten à
-// Bahnübergangsposten ne se voyait plus — sa confirmation restait acquise.
-// Le séparateur s'échappe donc, lui et la contre-oblique qui l'échappe.
-// Une empreinte dont aucun champ ne porte « | » ni « \ » s'écrit EXACTEMENT
-// comme avant : tout le parc déjà enregistré reste lisible tel quel.
-const fpEsc=(v)=>String(v??"").replace(/\\/g,"\\\\").replace(/\|/g,"\\|");
-/** Les champs d'une empreinte, « \| » et « \\ » rendus à leur caractère. */
-const fpTeile=(v)=>{const s=String(v??"");const out=[];let cur="";
-  for(let i=0;i<s.length;i++){const c=s[i];
-    if(c==="\\"&&i+1<s.length){cur+=s[++i];continue;}
-    if(c==="|"){out.push(cur);cur="";continue;}
-    cur+=c;}
-  out.push(cur);return out;};
-/** Une empreinte ÉCRITE AVANT l'échappement, dont un champ portait « | », se
- *  relit en ancrant les positions sûres — date et heure par le début, fonction
- *  et Treffpunkt par la fin — et en rendant le reste à la Baustelle. La
- *  confirmation déjà donnée reste ainsi reconnue : on ne redemande pas un mot
- *  à un homme parce que le format a changé sous lui. */
-const fpAltAnkern=(t)=>{if(t.length<=5)return t;const r=t.slice(2),f=r.pop(),tp=r.pop();return[t[0],t[1],r.join("|"),tp,f];};
-export const fingerprint=(snap)=>snap?[snap.d,snap.u,snap.b,snap.t,snap.f||""].map(fpEsc).join("|"):"";
-
-// ---------- §3.4 : ce qui change VRAIMENT une Schicht ----------
-// « Une correction administrative sans impact n'annule pas la confirmation. »
-// Les deux moitiés de la phrase comptent autant : redemander une confirmation
-// pour un espace en trop dans « 07:00 - 15:00 » apprend au Mitarbeiter à
-// cliquer sans lire — et le jour où l'horaire change vraiment, il clique
-// sans lire.
-/** Une heure se lit pareil écrite « 7:00-15:00 », « 07:00 - 15:00 » ou
- *  « 07.00–15.00 ». Ce n'est pas un changement de Schicht. */
-export function normZeit(v){return String(v??"").replace(/\s+/g,"").replace(/[.]/g,":")
-  .replace(/[–—]/g,"-").replace(/\b(\d):/g,"0$1:").toLowerCase();}
-/** Un lieu ne change pas parce qu'on corrige une majuscule ou un double
- *  espace. Il change quand c'est un AUTRE lieu. */
-export function normOrt(v){return clean(v).replace(/\s+/g," ").toLowerCase();}
-export function normFeld(feld,wert){
-  if(feld==="u")return normZeit(wert);
-  if(feld==="f")return funktionsSchluessel(wert);if(feld==="b"||feld==="t")return normOrt(wert);
-  return clean(wert).toLowerCase();}
-/** Deux empreintes désignent-elles la MÊME Schicht ? La comparaison passe des
- *  deux côtés par la normalisation — les empreintes déjà enregistrées restent
- *  valables, on n'invalide pas tout le parc en déployant.
- *  Les empreintes à QUATRE champs (écrites avant que la fonction n'y entre)
- *  se comparent sans la fonction : ce qui n'a jamais été enregistré ne peut
- *  pas avoir changé. */
-export function gleicherFingerprint(a,b){
-  const A=fpAltAnkern(fpTeile(a)),B=fpAltAnkern(fpTeile(b));
-  const gleich=(i,feld)=>normFeld(feld,A[i])===normFeld(feld,B[i]);
-  if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Proprietaire (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.
-  if(A.length<5||B.length<5)return true; // fonction inconnue d'un côté
-  return gleich(4,"f");}
+// fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint (et fpEsc, fpTeile, fpAltAnkern) : déplacées MOT POUR MOT dans
+// ./schichtKern.js (L9b, 21.12, décision du Chef), réexportées en tête de fichier.
 const NICHT_BESTAETIGT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht bestätigt"};
 // Test final 09.08 · S-071 — LE PASSÉ PROTÉGÉ SE DÉCIDE ICI, UNE SEULE FOIS.
 // Le module Lohn portait une SECONDE porte de confirmation (`zaehltMit`,
