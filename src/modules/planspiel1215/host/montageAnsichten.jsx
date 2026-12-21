@@ -5,6 +5,7 @@
 // ============================================================
 import ZentraleAnsicht from "../lesen/innen/ansicht/ZentraleAnsicht.jsx";
 import QuartiereAnsicht from "../lesen/innen/ansicht/QuartiereAnsicht.jsx";
+import { TeamDazu, SprungKnopf } from "./quartiereTeamTor1221.jsx";   // L7 P-V2-QUARTIERE-TEAM 1221 (AUS : innen.team1221 absent, rien de plus)
 
 /** E6 : `innen` = la sortie de lesenZentrale ; `auswahl` / `onAuswahl` : tenus par la couche (host/innenSchicht.jsx). */
 export function ZentraleStufe({ innen, auswahl = null, onAuswahl, onZiel, onZurueck, pfad, thema, nacht, aktionen, anker, filter, standZusatzFuer = null }) {
@@ -13,5 +14,7 @@ export function ZentraleStufe({ innen, auswahl = null, onAuswahl, onZiel, onZuru
 
 /** E5 : `innen` = la sortie de lesenQuartiere. */
 export function QuartiereStufe({ innen, auswahl = null, onAuswahl, onZiel, onZurueck, pfad, thema, nacht, aktionen, standZusatzFuer = null }) {
-  return <QuartiereAnsicht quartiere={innen} auswahl={auswahl} onAuswahl={onAuswahl} onZiel={onZiel} onZurueck={onZurueck} pfad={pfad} thema={thema} nacht={nacht} aktionen={aktionen} standZusatzFuer={standZusatzFuer} />;
+  const team = !auswahl && innen && typeof innen === "object" && innen.team1221 ? innen.team1221 : null;   // L7 1221 : sous la vue d'ensemble seulement
+  const basis = <QuartiereAnsicht quartiere={innen} auswahl={auswahl} onAuswahl={onAuswahl} onZiel={onZiel} onZurueck={onZurueck} pfad={pfad} thema={thema} nacht={nacht} aktionen={team ? <>{aktionen}<SprungKnopf /></> : aktionen} standZusatzFuer={standZusatzFuer} />;
+  return team ? <>{basis}<TeamDazu team={team} /></> : basis;
 }

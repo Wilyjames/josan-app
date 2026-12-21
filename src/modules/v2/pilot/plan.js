@@ -91,6 +91,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_storno_bedingungen_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung: bei Verzicht stornierbar, Kosten, Berechtigung" },
   { key: "concept:v2_vorpruefung_abweichung_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidung anlegen: Abweichungen der Vorprüfung zeigen, gültige Optionen behalten" },
   { key: "concept:v2_assistent_dossier_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Assistent: Was ist nach meiner Entscheidung passiert?" },
+  { key: "planspiel:v2_assistent_stimme_1221", phase: "vorbereitung", sieht: PLAN, was: "Planspiel: im Ort „Stimme“ den Josan-Assistenten der V2 fragen (nur lesen, Aktionen nur geprüft)" },   // C3 21.12 (ordre n°138, L10 P-V2-ASSISTENT-STIMME, §15.3)
   { key: "concept:v2_dossier_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungsdossier mit einem Ausführer" },
   { key: "concept:v2_experte_1219", phase: "vorbereitung", sieht: PLAN, was: "Wie gerechnet: Fassungen, Regeln, Lesezeiten" },
   { key: "concept:v2_erinnerung_sofort_1218", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter"]), was: "Erledigte Erinnerung verschwindet sofort (Glocke)" },
@@ -303,6 +304,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_teil_neuberechnung_1220", phase: "vorbereitung", sieht: MOTOR, was: "Nur geänderte Bereiche neu rechnen, Ergebnis gleich der vollen Rechnung" },   // C3 n°70 lot 2 : fiche concept-v2-teil-neuberechnung-1220.md
   { key: "concept:v2_rueckkehr_ecran_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Lage: Rückkehr von Fahrzeug und Material mit Datum, Material je Zeitraum" },   // C3 n°70 lot 3 : fiche concept-v2-rueckkehr-ecran-1220.md
   { key: "concept:v2_praeferenzen_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Szenarien: vom Büro erfasste Vorlieben (Fahrzeug, Material, Projekt, Büro) nur bei Gleichstand, nie als Pflicht" },   // K-CONCEPT-FIN-C lot 22 (§7.3, décision du Chef 20.12 21:22Z)
+  { key: "planspiel:v2_quartiere_team_1221", phase: "vorbereitung", sieht: PLAN, was: "Planspiel: in „Quartiere“ Team und Nächte einer neuen Baustelle, Posten nach Vertragspriorität, Bett, Material, Fahrzeug und doppelte Entnahme" },   // C3 21.12 (ordre n°138, L7 P-V2-QUARTIERE-TEAM)
+  { key: "planspiel:v2_praeferenzen_1221", phase: "vorbereitung", sieht: PLAN, was: "Planspiel: unter „Quartiere“ die Vorlieben des Büros (Fahrzeug, Material, Büro) ansehen, merken, entfernen — nur bei Gleichstand" },   // C3 21.12 (ordre n°138, L14 P-V2-PRAEFERENZEN, §7.3)
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },

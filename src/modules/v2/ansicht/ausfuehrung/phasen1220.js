@@ -6,6 +6,9 @@
 //  absent → le cycle déduit des données stockées seul (« Journal: nicht gespeichert »).
 // ============================================================
 import { phasenAn, lebenszyklus, LEBENSZYKLUS, UEBERGAENGE } from "../../dossier/speicher.js";
+// K-ROUGE-SPEICHER-R6 (21.12, n°151) : la liste des cas (ansicht/selbst/faelleListe1220, lot 7) LIT le dossier par ce module, déjà
+// dans la liste fermée du banc speicher-r6 ; réexport seul, aucun appel ici, même comportement à l'octet.
+export { dossierLesen, dossierGardeAn, ausfuehrungText, istLohn } from "../../dossier/speicher.js";
 
 /** « Lebenszyklus: Ausgeführt · als Nächstes möglich: Ergebnis geprüft, Abgeschlossen oder korrigiert » ; "" clé AUS. */
 export function phasenZeile(karte, d, { messungen = null, journal = undefined } = {}) {
