@@ -14,7 +14,8 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BEDINGUNGEN } from "../stundenKette.js";
 import { fristGefunden } from "./fristenWirken.js";
 import { fristenWirkenAn } from "./schalter.js";
-import { BEDINGUNG_PARAMETER, BEAUFTRAGT_PARAMETER } from "./bedingungParameter.js";
+import { BEDINGUNG_PARAMETER, BEDINGUNG_PARAMETER_EINGESTELLT, BEAUFTRAGT_PARAMETER } from "./bedingungParameter.js";
+import { schalterAn } from "../../../data/backendFlag.js";   // C2-PS-EING paquet 2 : planspiel:eingestellt_real_1221
 
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const EINHEIT = Object.freeze({ werktage: ["Werktag", "Werktage"], tage: ["Tag", "Tage"], stunden: ["Stunde", "Stunden"] });
@@ -74,7 +75,7 @@ export default function WeitereStellschrauben({ fristen = [], zuFrist = () => {}
           <li key={b.key} className="zws-ziel" data-bedingung={b.key}>
             <b>{tt(b.label)}</b><small>{tt(DROLE_LABEL[b.profil] || b.profil)}</small>
             <ul className="zws-p">
-              {(BEDINGUNG_PARAMETER[b.key] || []).map((p) => <Parameter key={`${p.art}:${p.element}`} p={p} fristen={fristen} zuFrist={zuFrist} />)}
+              {((schalterAn("planspiel:eingestellt_real_1221") ? BEDINGUNG_PARAMETER_EINGESTELLT : BEDINGUNG_PARAMETER)[b.key] || []).map((p) => <Parameter key={`${p.art}:${p.element}`} p={p} fristen={fristen} zuFrist={zuFrist} />)}
             </ul>
           </li>
         ))}

@@ -10,7 +10,7 @@
 //  PUR : importe ./tore.js et ../autonomie/zulaessigkeit.js.
 // ============================================================
 import { autopilotLage, torPruefen, AUTOPILOT_DOMAENEN, EINSPRUCH_MINUTEN } from "./tore.js";
-import { STANDARD_STUFE } from "../autonomie/zulaessigkeit.js";
+import { STANDARD_STUFE, STANDARD_STUFE_REAL, REAL_STANDARD_SCHLUESSEL } from "../autonomie/zulaessigkeit.js";
 
 export const VOREINSTELLUNG = Object.freeze({
   stufe: Object.freeze({ wert: STANDARD_STUFE._sonst, quelle: "autonomie/zulaessigkeit.js:40 STANDARD_STUFE { _sonst: 2 } = serveur coalesce(…, 2) (zwilling_selbst_stufe_mit)" }),
@@ -19,23 +19,27 @@ export const VOREINSTELLUNG = Object.freeze({
 
 const lesbar = (s) => !!s && typeof s === "object";
 
-/** Les niveaux par domaine : ceux lus, sinon 2 pour chaque domaine (jamais plus). */
-export function stufenEingestellt(stufen = null) {
+/** Paquet 2 (planspiel:eingestellt_real_1221 AN dans la carte) : le défaut est 4 ; AUS : 2. */
+export const standardWert = (karte = null) => (karte && typeof karte === "object" && karte[REAL_STANDARD_SCHLUESSEL] === "an" ? STANDARD_STUFE_REAL._sonst : VOREINSTELLUNG.stufe.wert);
+
+/** Les niveaux par domaine : ceux lus, sinon le défaut (2 ; 4 sous la clé du paquet 2). */
+export function stufenEingestellt(stufen = null, karte = null) {
+  const standard = standardWert(karte);
   const out = {};
   for (const d of AUTOPILOT_DOMAENEN) {
     const n = lesbar(stufen) ? stufen[d] : undefined;
-    out[d] = Number.isInteger(n) && n >= 1 && n <= 5 ? n : VOREINSTELLUNG.stufe.wert;
+    out[d] = Number.isInteger(n) && n >= 1 && n <= 5 ? n : standard;
   }
   return out;
 }
 
 /** autopilotLage avec les niveaux par défaut quand ils ne sont pas lus. Rend aussi `voreingestellt`. */
 export function autopilotLageEingestellt({ karte = {}, stufen = null } = {}) {
-  return { ...autopilotLage({ karte, stufen: stufenEingestellt(stufen) }), voreingestellt: lesbar(stufen) ? [] : ["stufen"] };
+  return { ...autopilotLage({ karte, stufen: stufenEingestellt(stufen, karte) }), voreingestellt: lesbar(stufen) ? [] : ["stufen"] };
 }
 
 /** torPruefen avec les niveaux par défaut quand ils ne sont pas lus. Les clés, le droit et les protections restent ceux de tore.js. */
 export function torPruefenEingestellt(op, lage = {}, o = {}) {
   const L = lage && typeof lage === "object" ? lage : {};
-  return { ...torPruefen(op, { ...L, stufen: stufenEingestellt(L.stufen) }, o), voreingestellt: lesbar(L.stufen) ? [] : ["stufen"] };
+  return { ...torPruefen(op, { ...L, stufen: stufenEingestellt(L.stufen, L.karte) }, o), voreingestellt: lesbar(L.stufen) ? [] : ["stufen"] };
 }

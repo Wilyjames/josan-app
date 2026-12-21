@@ -9,7 +9,7 @@
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";
 import { VERNETZUNG_SCHALTER } from "./stufe.js";
-import { ausfuehrerAn, vernetzungQuellen } from "./leser.js";
+import { ausfuehrerAn, vernetzungQuellen, REAL_STANDARD_SCHALTER } from "./leser.js";
 import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
 import { stufeFuer } from "./stufe.js";
 import { ABLAUF_DOMAENE } from "./domaenen.gen.js";
@@ -114,7 +114,8 @@ export function automatikStufe({ ablauf, schritt = null } = {}) {
   if (!d || !wirkungAn(d)) return null;
   const q = laufQuellen();
   const r = stufeFuer({ ablauf: txt(ablauf), schritt: txt(schritt) || null }, q);
-  if (!r || r.quelle === "standard") return null;
+  if (!r) return null;
+  if (r.quelle === "standard" && !an(REAL_STANDARD_SCHALTER)) return null;   // paquet 2 (planspiel:eingestellt_real_1221 AN) : le standard 4 agit aussi
   return Math.max(0, Math.min(4, Number(r.wirksam) || 0));
 }
 /** Bancs seulement. */
