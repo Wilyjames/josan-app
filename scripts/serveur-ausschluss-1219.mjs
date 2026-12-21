@@ -503,7 +503,7 @@ export const ausTxt = (txt) => {
 // dépendances de vite lit l'app en NATIF, hors wache ; un serveur http est exclu aussi, par prudence). Seule exception : un banc dont la
 // config EFFECTIVE fixe optimizeDeps { noDiscovery: true, entries: [], include: [] }, prouvé banc par banc (liste fermée ci-dessous,
 // chaque entrée vérifiée par ausnahmeBeweis : le littéral du réglage ET le cas de banc qui mesure la config effective).
-export const AUSNAHMEN = Object.freeze([["src/__tests__", "serveur-bouchon-1219.test.js"].join("/")]);   // écrit joint : sinon prozessZiele (outil pglite) lit ce littéral comme un fils de ce fichier
+export const AUSNAHMEN = Object.freeze([]);   // C2-GARDES-RETRAIT-2 : serveur-bouchon-1219 (garde de paie) supprimé   // écrit joint : sinon prozessZiele (outil pglite) lit ce littéral comme un fils de ce fichier
 export const AUSNAHME_BEWEIS = Object.freeze([
   'const OHNE_DEPS_OPT = { name: "ohne-deps-optimierung-1219", enforce: "post", config: { order: "post", handler(c) { c.optimizeDeps = { ...(c.optimizeDeps || {}), noDiscovery: true, include: [], entries: [] }; } } };',
   'it("⑩ RÈGLE NATIF (ii) : aucun pré-assemblage natif dans ces serveurs',
