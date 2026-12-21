@@ -16,6 +16,7 @@ import { lesenWasWaere } from "../lesen/wasWaere.js";     // O4 fusionné (15.12
 import { lesenLaeuft } from "../lesen/laeuft.js";
 import { lesenGeschichten } from "../lesen/geschichten.js";   // O9 fusionné (15.12.)         // O8 fusionné (15.12.) ; O7 (fiche.js) : chargé par import() à l'ouverture (fiche.gen.json 1,4 Mo)
 import { quellenFuer } from "./quellenLeser.js";
+import { ficheVertragSpaet } from "./ficheVertrag1221.js"; import { neuMalen } from "./neuMalen.js";   // L13 1221 (AUS : rien)
 import { lesenFil } from "../lesen/fil.js";   // JUMEAU LIVE 1218 · E3 (planspiel:seit_blick_1218) : le fil, seulement si l'hôte a lu le Verlauf
 
 const FAKTISCH = "faktisch";
@@ -61,10 +62,11 @@ export function alleLesen(quellen, { profil, heute, versuche = [], zeitraum }, l
 export function ficheLeser(lesenFiche, quellen, { profil, heute, zeitraum }) {
   let Q = null; try { Q = quellenFuer(quellen || {}, { heute, karte: (quellen && quellen.karte) || null, profil, zeitraum }).fiche; } catch { Q = null; }   // ZEIT 1218 : zeitraum (AUS : undefined)
   const cache = new Map();
-  return (element) => {
+  const L = (element) => {
     if (!lesenFiche || !Q || !element) return null;
     if (cache.has(element)) return cache.get(element);
     let r = null; try { const x = lesenFiche(Q, { profil, heute, element }); r = x && Array.isArray(x.eintraege) && x.eintraege[0] ? { ...x.eintraege[0], nichtGemessen: x.nichtGemessen || [] } : null; } catch { r = null; }
     cache.set(element, r); return r;
   };
+  return zeitraum ? L : ficheVertragSpaet(L, { heute, malen: neuMalen });   // L13 P-FICHE-VERTRAG 1221 (planspiel:fiche_vertrag_1221 ; AUS : L tel quel, rien chargé ; autre semaine : L)
 }
