@@ -120,11 +120,11 @@
    "tranches": [
     [
      1,
-     224,
-     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture."
+     226,
+     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture. · Nachgelesen 21.12 (Diff seit e404b39bb1): I156 / I157c (1b043a9add, 90378ec428 ; ma:sicht_nur_ich_1219, AUS : rien) : useMaKetteDaten passe par maHeute/nurIch1219.js — la prochaine Schicht par eigeneEinsaetze(nextShifts(…), meId), la Fahrgemeinschaft par eigeneFahrgemeinschaften(fgListe, meId, name) avant fgDerSchicht, le véhicule par eigenesFahrzeug(meinFahrzeug(…), meId) (protocole sans id ou à l'id d'un autre : pas le mien), l'Unterkunft par eigeneUnterkuenfte(ukQ.data, meId) avant maUnterkunftAm. Lecture seule, profil mitarbeiter."
     ]
    ],
-   "lignes": 224
+   "lignes": 226
   },
   "src/modules/maHeute/components/FuerDichPlatz.jsx": {
    "tranches": [
@@ -270,16 +270,16 @@
    "tranches": [
     [
      1,
-     140,
-     "Logique pure de Heute : abZeit (« ab 09:00 » → 09:00), teamUngelesenSumme, aktuelleWoche, heuteSchichten (inclut la nuit commencée hier, vortag), schichtEndeMin, meineSchicht (maId sous maheute:homonym_maid_1121 + mae:client, sinon nom), ohneHomonymSchichten, tagesSchichten (équipe, Sakra via sakraOf/sakraBinIch, ref checkinRef, startIso), schichtPhase (vor/laeuft/nach, minutes réelles malgré changement d'heure), wocheMoSo, AUFGABEN_GRUPPEN, aufgabenGruppieren, aufgabenRing. Aucune écriture. L.11 : déclaration exportée et commentaire JSDoc placés après le code sur la même ligne (lisibilité)."
+     147,
+     "Logique pure de Heute : abZeit (« ab 09:00 » → 09:00), teamUngelesenSumme, aktuelleWoche, heuteSchichten (inclut la nuit commencée hier, vortag), schichtEndeMin, meineSchicht (maId sous maheute:homonym_maid_1121 + mae:client, sinon nom), ohneHomonymSchichten, tagesSchichten (équipe, Sakra via sakraOf/sakraBinIch, ref checkinRef, startIso), schichtPhase (vor/laeuft/nach, minutes réelles malgré changement d'heure), wocheMoSo, AUFGABEN_GRUPPEN, aufgabenGruppieren, aufgabenRing. Aucune écriture. L.11 : déclaration exportée et commentaire JSDoc placés après le code sur la même ligne (lisibilité). · Nachgelesen 21.12 (Diff seit 62006825d6): fix:zeit_berlin_ma_1218 (6f4d11032c, AUS = rien) : wocheMoSo prend la semaine lundi–dimanche de Berlin (berlinLokalMittag) et range les Schichten par schichtTagBerlin. I157c (90378ec428, ma:sicht_nur_ich_1219, AUS = rien) : meineSchicht exige le nom ET meineId(case, fiche) ; ohneHomonymSchichten rend [] sans fiche et s'applique sans les deux clés d'avant ; fgDerSchicht reconnaît la Fahrgemeinschaft par le maId seul (clé et absagen sans le nom). R-MA1 (553798cb01) : wocheMoSo marque chaque jour ohneId quand une case à son nom ou le compte n'a pas de maId (WocheKarte dit « nicht gelesen », jamais « frei »). Pur, aucune écriture."
     ],
     [
-     141,
-     275,
-     "Suite pure : verfuegbarkeitOffen (3 semaines à venir chacune avec au moins un jour posé), fgOffen (Fahrgemeinschaften Bestätigt/Problem sans empfangen ni absage, nom vide exclu), neuInTeam, kopfDatum (KW ISO), alleszurSchichtZeilen (Kontakte, Hinweise, Arbeit & Sicherung, Dokumente, Material, Schicht-Chat), fgDerSchicht, heuteHauptSchicht, neuInTeamGemischt (schonDa filtre les messages futurs), fristHeuteZahl (null si une source n'est pas lue). Aucune écriture. Incohérence : fgDerSchicht l.213 ne protège pas le nom blanc comme fgOffen l.166 (rev-maheute 2) : un name \"  \" matche un fahrer/mitfahrer sans nom."
+     148,
+     283,
+     "Suite pure : verfuegbarkeitOffen (3 semaines à venir chacune avec au moins un jour posé), fgOffen (Fahrgemeinschaften Bestätigt/Problem sans empfangen ni absage, nom vide exclu), neuInTeam, kopfDatum (KW ISO), alleszurSchichtZeilen (Kontakte, Hinweise, Arbeit & Sicherung, Dokumente, Material, Schicht-Chat), fgDerSchicht, heuteHauptSchicht, neuInTeamGemischt (schonDa filtre les messages futurs), fristHeuteZahl (null si une source n'est pas lue). Aucune écriture. Incohérence : fgDerSchicht l.213 ne protège pas le nom blanc comme fgOffen l.166 (rev-maheute 2) : un name \"  \" matche un fahrer/mitfahrer sans nom. · Nachgelesen 21.12 (Diff seit 62006825d6): fix:zeit_berlin_ma_1218 (6f4d11032c, AUS = rien) : wocheMoSo prend la semaine lundi–dimanche de Berlin (berlinLokalMittag) et range les Schichten par schichtTagBerlin. I157c (90378ec428, ma:sicht_nur_ich_1219, AUS = rien) : meineSchicht exige le nom ET meineId(case, fiche) ; ohneHomonymSchichten rend [] sans fiche et s'applique sans les deux clés d'avant ; fgDerSchicht reconnaît la Fahrgemeinschaft par le maId seul (clé et absagen sans le nom). R-MA1 (553798cb01) : wocheMoSo marque chaque jour ohneId quand une case à son nom ou le compte n'a pas de maId (WocheKarte dit « nicht gelesen », jamais « frei »). Pur, aucune écriture."
     ]
    ],
-   "lignes": 275
+   "lignes": 283
   },
   "src/modules/maHeute/maKette.js": {
    "tranches": [
@@ -660,7 +660,7 @@
  "manques": [],
  "bugs": [
   "src/modules/maTeamB1/TeamMaB1.jsx:133 — oeffneDirekt pose archiviert: !!(aktiv && aktiv.archiviert) : le fil privé hérite du drapeau d'archivage du fil précédemment ouvert, et non de sa propre Schicht/conversation ; un privé ouvert depuis le Plan (aktiv null) n'est jamais jugé archivé.",
-  "src/modules/maHeute/logic.js:213 — fgDerSchicht compare les noms sans exclure le nom blanc (fgOffen l.166 le fait, rev-maheute 2) : un name composé d'espaces matche un fahrer/mitfahrer sans nom, la carte Fahrgemeinschaft de la Schicht peut s'afficher pour une autre voiture.",
+  "src/modules/maHeute/logic.js:220 — fgDerSchicht compare les noms sans exclure le nom blanc (fgOffen l.166 le fait, rev-maheute 2) : un name composé d'espaces matche un fahrer/mitfahrer sans nom, la carte Fahrgemeinschaft de la Schicht peut s'afficher pour une autre voiture.",
   "src/modules/maDesign2/stunden/Stunden.jsx:294 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué.",
   "src/modules/maDesign2/stunden/Stunden.jsx:164 — l'effet qui lit state:antraege et state:buero dépend de vwMa.urlaubKonto : relectures inutiles à chaque changement du compte, et aucune relecture après un nouvel Antrag (seul meineN relit, pour MeineMeldungen).",
   "src/modules/maDesign2/stunden/Stunden.jsx:232 — commentaires VW-18 qui renvoient à l.226/l.225 alors que le code est en l.230/l.229 (références périmées).",

@@ -426,7 +426,7 @@
    ],
    "endSignal": {
     "was": "notification Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
-    "beleg": "src/modules/bestaetigung/repository.js:1071",
+    "beleg": "src/modules/bestaetigung/repository.js:1076",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -780,7 +780,7 @@
    ],
    "endSignal": {
     "was": "verlauf bestaetigung_zurueckgenommen (spure, avec motif)",
-    "beleg": "src/modules/bestaetigung/repository.js:468",
+    "beleg": "src/modules/bestaetigung/repository.js:473",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -2065,7 +2065,7 @@
    ],
    "endSignal": {
     "was": "cloche zuweisungStatusNotif (abgelehnt + Grund) vers l'Einsatzplanung",
-    "beleg": "src/modules/bestaetigung/repository.js:401",
+    "beleg": "src/modules/bestaetigung/repository.js:406",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3741,7 +3741,7 @@
    ],
    "endSignal": {
     "was": "cloche zuweisungStatusNotif « bestätigt » à l'Einsatzplanung",
-    "beleg": "src/modules/bestaetigung/repository.js:403",
+    "beleg": "src/modules/bestaetigung/repository.js:408",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3764,7 +3764,7 @@
    "ereignis": {
     "art": "system",
     "was": "chargement — Wochenplan Dispo (hôte src/legacy/App.jsx:7641, hors part)",
-    "beleg": "src/modules/bestaetigung/repository.js:1049",
+    "beleg": "src/modules/bestaetigung/repository.js:1054",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -3772,7 +3772,7 @@
      "geste": "bestaetigung.abwesenheitAbgleichen",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan (automatisch)",
-     "beleg": "src/modules/bestaetigung/repository.js:1049"
+     "beleg": "src/modules/bestaetigung/repository.js:1054"
     },
     {
      "geste": "bestaetigung.planungsfallErledigen",
@@ -3783,7 +3783,7 @@
    ],
    "endSignal": {
     "was": "verlauf planungs_fall_entschieden",
-    "beleg": "src/modules/bestaetigung/repository.js:962",
+    "beleg": "src/modules/bestaetigung/repository.js:967",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3829,7 +3829,7 @@
    ],
    "endSignal": {
     "was": "verlauf whatsapp_rueckmeldung_zurueckgenommen (Grund)",
-    "beleg": "src/modules/bestaetigung/repository.js:819",
+    "beleg": "src/modules/bestaetigung/repository.js:824",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3900,7 +3900,7 @@
    ],
    "endSignal": {
     "was": "verlauf schicht_bestaetigt stellvertretend",
-    "beleg": "src/modules/bestaetigung/repository.js:224",
+    "beleg": "src/modules/bestaetigung/repository.js:228",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3934,7 +3934,7 @@
    ],
    "endSignal": {
     "was": "cloche zuweisungStatusNotif an die Einsatzplanung (« X hat bestätigt / abgesagt / ist unsicher »), mit Instant",
-    "beleg": "src/modules/bestaetigung/repository.js:403",
+    "beleg": "src/modules/bestaetigung/repository.js:408",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3967,7 +3967,7 @@
    "ereignis": {
     "art": "signal",
     "was": "geste:app.kastenDuplizieren — Wochenplan Dispo (dupB) src/legacy/App.jsx:8568 — hors part",
-    "beleg": "src/modules/bestaetigung/repository.js:555",
+    "beleg": "src/modules/bestaetigung/repository.js:560",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -3975,12 +3975,12 @@
      "geste": "bestaetigung.bloeckeVerschieben",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan",
-     "beleg": "src/modules/bestaetigung/repository.js:555"
+     "beleg": "src/modules/bestaetigung/repository.js:560"
     }
    ],
    "endSignal": {
     "was": "verlauf bestaetigungen_verschoben",
-    "beleg": "src/modules/bestaetigung/repository.js:558",
+    "beleg": "src/modules/bestaetigung/repository.js:563",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -4048,7 +4048,7 @@
    ],
    "endSignal": {
     "was": "cloche zuweisungStatusNotif woche:true « Ganze Woche bestätigt » an die Einsatzplanung",
-    "beleg": "src/modules/bestaetigung/repository.js:438",
+    "beleg": "src/modules/bestaetigung/repository.js:443",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -4069,7 +4069,7 @@
    "ereignis": {
     "art": "signal",
     "was": "geste:app.bestaetigungZuruecknehmen — Hôte App.jsx (toggleConf, vue WhatsApp/Plan) src/legacy/App.jsx:12825 — hors part",
-    "beleg": "src/modules/bestaetigung/repository.js:466",
+    "beleg": "src/modules/bestaetigung/repository.js:471",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -4077,12 +4077,12 @@
      "geste": "bestaetigung.wocheZuruecknehmen",
      "profil": "einsatzleiter",
      "ecran": "App.jsx (toggleConf)",
-     "beleg": "src/modules/bestaetigung/repository.js:466"
+     "beleg": "src/modules/bestaetigung/repository.js:471"
     }
    ],
    "endSignal": {
     "was": "verlauf bestaetigung_zurueckgenommen (Grund)",
-    "beleg": "src/modules/bestaetigung/repository.js:468",
+    "beleg": "src/modules/bestaetigung/repository.js:473",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -5318,8 +5318,8 @@
    "titel_de": "Planungsstrategie und Gewichtung einstellen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:695",
+    "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:724",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5327,7 +5327,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:695"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:724"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -5339,12 +5339,12 @@
      "geste": "einsatzsteuerung.relaisSchicken",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen › Prüfen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:295"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
     }
    ],
    "endSignal": {
     "was": "cloche question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:295",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5477,7 +5477,7 @@
      "geste": "einsatzsteuerung.kastenAusSatzAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:270"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:293"
     },
     {
      "geste": "einsatzsteuerung.zelleNameWaehlen",
@@ -18541,7 +18541,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "D5.autopilotPlanung.tauschImPlanEintragen — Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:29); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
+    "D5.autopilotPlanung.tauschImPlanEintragen — Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:30); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
    ],
    "niveau": {
     "regler": "keiner",
@@ -18680,20 +18680,20 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Ein Antrag typ tausch wechselt auf status genehmigt (Entscheidung der Disposition bleibt menschlich)",
-    "beleg": "src/modules/autopilotPlanung/tauschAuto.js:29"
+    "beleg": "src/modules/autopilotPlanung/tauschAuto.js:30"
    },
    "schritte": [
     {
      "geste": "planung.tauschUmsetzen",
      "profil": "jedes",
      "ecran": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:99",
-     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:49"
+     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:50"
     },
     {
      "geste": "autopilot.planungMelden",
      "profil": "jedes",
      "ecran": "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx:46",
-     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:40"
+     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:41"
     }
    ],
    "endSignal": {
@@ -20686,7 +20686,7 @@
     {
      "geste": "leitstand.vorwarnungMelden",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:183",
+     "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:187",
      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:170"
     }
    ],
@@ -25138,14 +25138,14 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Plan-, Ist-, Durchführungs- oder Bestätigungsstand bzw. ein Lohnschalter ändert sich; die Module melden es an einsatzWelt.",
-    "beleg": "src/lib/woche.js:46"
+    "beleg": "src/lib/woche.js:47"
    },
    "schritte": [
     {
      "geste": "woche.weekEinsaetze",
      "profil": "system",
      "ecran": null,
-     "beleg": "src/lib/woche.js:835"
+     "beleg": "src/lib/woche.js:832"
     },
     {
      "geste": "lohn.lohnVoll",
