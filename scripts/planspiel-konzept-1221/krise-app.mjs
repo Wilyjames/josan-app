@@ -29,6 +29,8 @@ const MIT_1640 = flag("mit-1640");   // P2 : + planspiel:konzept_krise_1640_1221
 const S1640 = "planspiel:konzept_krise_1640_1221";
 const INVERSE = flag("inverse");   // P3 : planspiel:konzept_inverse_1221 — Karte › « Der Zwilling » › « Vom Ziel her rechnen »
 const SINV = "planspiel:konzept_inverse_1221";
+const NEU_AB = flag("neu-ab");   // P4 : planspiel:konzept_neu_ab_1221 — partie 8 de la crise (variantes A et B)
+const SNAB = "planspiel:konzept_neu_ab_1221";
 const BREITEN = String(arg("breiten", "390,1280")).split(",").map(Number);
 
 if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
@@ -57,9 +59,9 @@ const welt0 = (await db.query("select value from public.app_config where key = '
 const PROD = Object.fromEntries(fs.readFileSync(KARTE_TSV, "utf8").split("\n").filter((l) => l && !l.startsWith("#") && l.includes("\t")).map((l) => { const i = l.indexOf("\t"); const roh = l.slice(i + 1).trim(); let v; try { v = JSON.parse(roh); } catch { v = roh; } return [l.slice(0, i).trim(), v]; }));
 const OHNE_K = /^(kvs:|lies_zeile\.|schreib_zeile\.|eigen_zeile\.|eigen_lesen|eigen_eintrag)/;
 const BASIS = { ...welt0, ...Object.fromEntries(Object.entries(PROD).filter(([k, v]) => (v === "an" || v === "ein") && !OHNE_K.test(k))) };
-delete BASIS[SCHALTER]; delete BASIS[S1640]; delete BASIS[SINV];
+delete BASIS[SCHALTER]; delete BASIS[S1640]; delete BASIS[SINV]; delete BASIS[SNAB];
 log(`carte : ${Object.keys(BASIS).length} clés (prod AN : ${Object.values(PROD).filter((v) => v === "an" || v === "ein").length})`);
-async function karte(an) { const k = { ...BASIS, ...(an ? { [SCHALTER]: "an", ...(MIT_1640 ? { [S1640]: "an" } : {}), ...(INVERSE ? { [SINV]: "an" } : {}) } : {}) }; await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); }
+async function karte(an) { const k = { ...BASIS, ...(an ? { [SCHALTER]: "an", ...(MIT_1640 ? { [S1640]: "an" } : {}), ...(INVERSE ? { [SINV]: "an" } : {}), ...(NEU_AB ? { [SNAB]: "an" } : {}) } : {}) }; await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); }
 
 async function sitzung(drole, breite, an) {
   const konto = KONTEN.find((k) => k.drole === drole); if (!konto) throw new Error("aucun compte pour " + drole);
@@ -136,6 +138,18 @@ async function sitzung(drole, breite, an) {
       erg.echt = await page.evaluate(() => { const e = document.querySelector("[data-krise-echt-1221]"); return e ? e.innerText.replace(/\s+/g, " ").trim().slice(0, 600) : null; });
       if (AUS) { await page.evaluate(() => document.querySelector("[data-krise-echt-1221]").scrollIntoView({ block: "start" })); await page.waitForTimeout(300); await page.screenshot({ path: path.join(AUS, `${drole}-${breite}-5-echt.png`) }); }
     }
+    if (NEU_AB) {   // P4 : variantes A et B (§7.7) : charger, choisir deux personnes dans A, un jour fixe dans B
+      await page.click('[data-geste="neu-ab"]'); await page.waitForSelector("[data-varianten-ab]", { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(800);
+      const teamA = await page.$$('[data-variante="A"] [data-geste="neu-ab-team"]');
+      for (const b of teamA.slice(0, 2)) { await b.click(); await page.waitForTimeout(400); }
+      const teamB = await page.$$('[data-variante="B"] [data-geste="neu-ab-team"]');
+      for (const b of teamB.slice(0, 3)) { await b.click(); await page.waitForTimeout(400); }
+      const termB = await page.$$('[data-variante="B"] [data-geste="neu-ab-termin"]'); if (termB[1]) { await termB[1].click(); await page.waitForTimeout(400); }
+      erg.ab = await page.evaluate(() => { const v = (n) => { const e = document.querySelector(`[data-variante="${n}"]`); return e ? e.innerText.replace(/\s+/g, " ").trim().slice(0, 700) : null; };
+        return { A: v("A"), B: v("B"), euro: /€/.test((document.querySelector("[data-neu-ab-1221]") || {}).innerText || ""), stdA: !!document.querySelector('[data-variante="A"] [data-std-bereit]'), stdB: !!document.querySelector('[data-variante="B"] [data-std-bereit]') }; });
+      if (AUS) { await page.evaluate(() => document.querySelector("[data-neu-ab-1221]").scrollIntoView({ block: "start" })); await page.waitForTimeout(300); await page.screenshot({ path: path.join(AUS, `${drole}-${breite}-6-neu-ab.png`) }); }
+    }
     // la ville : fermer le tiroir et regarder la marque
     const karteKnopf = await page.$('[data-geste="krise-1221-karte"]');
     if (karteKnopf) await karteKnopf.click(); erg.karteKnopf = !!karteKnopf;
@@ -184,12 +198,13 @@ for (const breite of BREITEN) for (const an of (breite === BREITEN[0] ? [false, 
   if (r.hausLabels) log("   maisons : " + r.hausLabels.join(" | "));
   if (r.p2) log("   16:40 : " + JSON.stringify(r.p2).slice(0, 1200));
   if (r.echt) log("   dossier réel : " + r.echt);
+  if (r.ab) log("   A/B : " + JSON.stringify(r.ab));
   if (r.ziel) for (const k of ["ziel", "rang", "frag", "fristen", "strat"]) log(`   ${k} : ${r[k]}`);
   for (const k of (r.konsole || [])) log("   console : " + k);
 }
 const j = arg("json", ""); if (j) fs.writeFileSync(j, JSON.stringify({ karte: KARTE_TSV, schalter: SCHALTER, erg: ERG }, null, 1));
 const rotInverse = INVERSE ? ERG.filter((e) => e.schalter === "AN" && (e.griff !== "ok" || !e.sektion || e.select || e.isoDaten || e.nullEuro || (e.schreibenWaehrend || []).length || (e.teile || []).length !== 5 || !e.ziel || !e.frag || !e.strat || !e.marken.length || !e.karteKnopf || e.innenNachKarte || !e.markenNachZu)) : null;
 const rot = rotInverse ? [...ERG.filter((e) => e.schalter === "AUS" && (e.griff !== "ok" || e.sektion || e.marken)), ...rotInverse] : [...ERG.filter((e) => e.schalter === "AUS" && (e.griff !== "ok" || e.sektion || e.marken)),
-  ...ERG.filter((e) => e.schalter === "AN" && (e.griff !== "ok" || !e.sektion || !e.art || e.select || e.isoDaten || (e.schreibenWaehrend || []).length || (e.art === "gelesen" && (e.plaene.length !== 3 || !e.marken.length || !e.karteKnopf || e.innenNachKarte || !e.markenNachZu || (MIT_1640 && (!e.wahlKnopf || !e.p2 || e.p2.spalten !== 3 || e.p2.chronik < 2 || !e.echt || /wird geladen|nicht geladen/.test(e.echt)))))))];
+  ...ERG.filter((e) => e.schalter === "AN" && (e.griff !== "ok" || !e.sektion || !e.art || e.select || e.isoDaten || (e.schreibenWaehrend || []).length || (e.art === "gelesen" && (e.plaene.length !== 3 || !e.marken.length || !e.karteKnopf || e.innenNachKarte || !e.markenNachZu || (NEU_AB && (!e.ab || !e.ab.A || !e.ab.B || e.ab.euro || !e.ab.stdA || !e.ab.stdB)) || (MIT_1640 && (!e.wahlKnopf || !e.p2 || e.p2.spalten !== 3 || e.p2.chronik < 2 || !e.echt || /wird geladen|nicht geladen/.test(e.echt)))))))];
 log(rot.length ? `ROUGE : ${rot.length} sessions` : "VERT : AUS sans section ni marque ; AN : geste → calcul → tiroir + ville, aucune écriture");
 server.close(); process.exit(rot.length ? 1 : 0);
