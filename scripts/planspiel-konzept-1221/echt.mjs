@@ -118,7 +118,7 @@ async function sitzung(APP, drole, breite, an) {
 
 const ERG = [];
 const LAEUFE_ALLE = [["chefin", 1280, false], ["chefin", 1280, true], ["chefin", 390, true], ["einsatzleiter", 390, true], ["verwaltung", 1280, true]];
-const LAEUFE = flag("kurz") ? LAEUFE_ALLE.slice(0, 3) : LAEUFE_ALLE;
+const LAEUFE = flag("nur-aus") ? LAEUFE_ALLE.slice(0, 1) : flag("kurz") ? LAEUFE_ALLE.slice(0, 3) : LAEUFE_ALLE;
 const ich = await serve(DIST);
 for (const [drole, breite, an] of LAEUFE) {
   await karte(an);
@@ -129,17 +129,23 @@ for (const [drole, breite, an] of LAEUFE) {
 }
 ich.server.close();
 let gleich = null;
+const unterschied = (x, y) => (x && x.texte && y && y.texte ? [...new Set([...Object.keys(x.texte), ...Object.keys(y.texte)])].filter((k) => x.texte[k] !== y.texte[k]) : ["(lecture ratée)"]);
+const DIFFS = {};
 if (BASIS_DIST) {
   const pr = await serve(BASIS_DIST); await karte(false);
   const r = await sitzung(pr.url, "chefin", 1280, false).catch((e) => ({ griff: "erreur : " + String(e).slice(0, 200) }));
+  // le bruit : une 2e lecture de la PROD (heure, état du monde) — un écart qui existe aussi prod ↔ prod n'est pas dû au paquet
+  const r2 = flag("bruit") ? await sitzung(pr.url, "chefin", 1280, false).catch((e) => ({ griff: "erreur : " + String(e).slice(0, 200) })) : null;
   pr.server.close();
   ERG.push({ build: "prod", drole: "chefin", breite: 1280, schalter: "AUS", ...r });
   const a = ERG.find((e) => e.build === "branche" && e.schalter === "AUS");
-  const diff = a && a.texte && r.texte ? [...new Set([...Object.keys(a.texte), ...Object.keys(r.texte)])].filter((k) => a.texte[k] !== r.texte[k]) : ["(lecture ratée)"];
-  gleich = diff.length === 0;
-  log(`AUS branche = AUS prod : ${gleich ? "OUI" : "NON"} (${Object.keys((a && a.texte) || {}).length} fiches et questions comparées)${diff.length ? " · diffèrent : " + diff.slice(0, 8).join(", ") : ""}`);
+  const diff = unterschied(a, r), bruit = r2 ? new Set(unterschied(r, r2)) : new Set();
+  for (const k of diff) DIFFS[k] = { branche: ((a && a.texte && a.texte[k]) || "").slice(0, 1500), prod: ((r.texte && r.texte[k]) || "").slice(0, 1500), prod2: r2 && r2.texte ? (r2.texte[k] || "").slice(0, 1500) : null, bruit: bruit.has(k) };
+  const echt = diff.filter((k) => !bruit.has(k));
+  gleich = echt.length === 0;
+  log(`AUS branche = AUS prod : ${gleich ? "OUI" : "NON"} (${Object.keys((a && a.texte) || {}).length} fiches et questions comparées ; ${diff.length} écarts dont ${diff.length - echt.length} aussi prod ↔ prod)${echt.length ? " · diffèrent : " + echt.slice(0, 8).join(", ") : ""}`);
 }
-const aus = arg("json", ""); if (aus) fs.writeFileSync(aus, JSON.stringify({ schalter: SCHALTER, tz: TZ, gleichAus: gleich, erg: ERG.map(({ texte, ...x }) => ({ ...x, texte: Object.keys(texte || {}).length })) }, null, 1));
+const aus = arg("json", ""); if (aus) fs.writeFileSync(aus, JSON.stringify({ schalter: SCHALTER, tz: TZ, gleichAus: gleich, diffs: DIFFS, erg: ERG.map(({ texte, ...x }) => ({ ...x, texte: Object.keys(texte || {}).length })) }, null, 1));
 const rot = ERG.filter((e) => e.build === "branche" && (e.griff !== "ok" || e.ok !== true || (e.schreib || []).length || (e.regeln && e.regeln.select > 0) || (e.konsole || []).length));
 if (gleich === false) rot.push({ grund: "AUS ≠ prod" });
 log(rot.length ? `ROUGE : ${rot.length}` : "VERT");
