@@ -40,7 +40,11 @@ Au téléphone (390) : seuls #4 et #5 sont les mêmes défauts.
 
 ## Correction : `css:v2_lage_desktop_1221` (AUS, fiche `docs/schalter/css-v2-lage-desktop-1221.md`, Empfehlung: an)
 
-- **Ordre** (≥ 64rem, #13) : Gruß, puis la **Kette der Stunde** du Leitstand (« Jede beauftragte Stunde bis in die
+- **Ordre** — **clé à part `css:v2_lage_desktop_ordre_1221`** (demande COORD2) ; source : message du Chef dans la session
+  C2-LAGE-DESKTOP (21.12, ~18:00Z), mot pour mot « Normalement c est la que dois commencer la page comme avant..ce qui est en
+  haut doit etre integrer plus bas ou en bas de page », avec sa capture annotée (cercle rouge de « Kette der Stunde · Jede
+  beauftragte Stunde bis in die Bilanz » vers le bas) : `docs/captures/lage-desktop-1221/chef-annotation-1221.jpg`.
+  (≥ 64rem, #13) : Gruß, puis la **Kette der Stunde** du Leitstand (« Jede beauftragte Stunde bis in die
   Bilanz »), les 4 tuiles, Bilanz, Regelkreis, Fakt/Prognose, Ausnahmen… ; la tête du Leitstand (« … Std. zu prüfen »,
   semaine) ferme le bloc Leitstand ; puis le reste de la page ; **en bas** (avant « Mehr ») : ligne Josan, Lage V2,
   Kennzahlen · Zähler und Nenner, Stammdaten. `order` CSS seulement (DOM inchangé). Einsatzleitung (pas de Leitstand ni de
@@ -65,4 +69,4 @@ prod à 1280 et 1440) : allumer cette clé **avec ou après** le correctif de t�
 Hauteur de page (GF) : 15 003 → 14 626 (1280), 14 263 → 13 122 (1440), 12 800 → 12 350 (1920). Einsatzleitung :
 6 671 → 5 848 (1440). 390 : rendu identique hors #4/#5. Aucun défilement horizontal, 0 erreur de page.
 
-Captures **après** : `docs/captures/lage-desktop-1221/nachher-*.png`.
+Captures **après** : `docs/captures/lage-desktop-1221/nachher-*.png` (les deux clés AN).

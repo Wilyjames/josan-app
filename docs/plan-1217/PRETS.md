@@ -1736,3 +1736,10 @@
   - Voisins src/modules/v2 complets vs prod : Berlin 0 nouveau ; UTC 0 nouveau hors c2-cles-2bis-1219 (course sur un fichier temporaire d'un autre banc, Teile.vorher-ohne-id ; rouge aussi en prod Berlin ; vert seul en UTC et Berlin). Générés refaits, --pruefen 0 ×3.
   - DÉPENDANCE : allumer avec ou après le correctif de tête « Bestätigung nicht gemessen » de COORD2 (avec la largeur lisible, elle est écrasée aussi à 1920).
   CONTROLE-OK e8c93ca943, base 7ddc0be2d0.
+- 21.12 PRÊT c2/lage-desktop-1221 afe050631c (C2-DESKTOP ; remplace e8c93ca943 : demande COORD2, l'ordre séparé ; base 7ddc0be2d0, 3 commits, sans migration). DEUX clés AUS, Empfehlung: an :
+  - css:v2_lage_desktop_1221 = grille, largeur 78rem, titres 17/13 px, Kette/Umfang une seule fois, Signale (plus aucun `order`) ; fiche docs/schalter/css-v2-lage-desktop-1221.md ;
+  - css:v2_lage_desktop_ordre_1221 = l'ordre seul (≥64rem) : la page commence par la Kette der Stunde du Leitstand, Josan + Lage V2 + Zähler und Nenner + Stammdaten en bas ; fiche docs/schalter/css-v2-lage-desktop-ordre-1221.md. Source : message du Chef dans la session C2-LAGE-DESKTOP (« Normalement c est la que dois commencer la page comme avant..ce qui est en haut doit etre integrer plus bas ou en bas de page ») + capture annotée docs/captures/lage-desktop-1221/chef-annotation-1221.jpg.
+  - Vraie app vérifiée : grille seule (ordre de la prod, 1248 px, titres alignés) ; les deux AN (page qui commence par le Leitstand).
+  - Banc lage-desktop-1221 20/20 (+ heuteBuero + c2-cles-2bis) 246/246 UTC et Berlin ; AUS (les deux) = HTML prod à l'octet. Voisins v2 complets (e8c93ca943, même code hors découpe) : Berlin 0 nouveau, UTC 0 nouveau hors course c2-cles-2bis (vert seul). Générés --pruefen 0 ×3.
+  - Allumer la grille avec ou après la tête de COORD2 (en prod h71).
+  CONTROLE-OK afe050631c, base 7ddc0be2d0.
