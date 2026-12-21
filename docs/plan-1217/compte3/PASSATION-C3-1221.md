@@ -143,3 +143,20 @@ L'état de chaque fenêtre sera ajouté plus bas, à mesure qu'elles répondent.
   2. le moteur et les réglages du Steuerpult (planspiel:pupitre_motor_1217, pupitre_regeln_1217) ont changé plusieurs fois d'état. Le moteur a été remis à aus le 20.12 vers 02:34Z ; CLES-PROD-1330.tsv les dit an. État actuel à vérifier ;
   3. les flux entre quartiers (Abläufe, Ketten, Netz-Motor) ne s'affichent que si leurs lectures rendent des données.
 - À FAIRE par l'autre compte : comparer le concept (« animation au centre », interactions entre les éléments) au code, puis lancer un vrai lot « ville vivante » : mouvement des flux, liens entre les quartiers, réaction aux gestes, avec de vraies données.
+
+## HOTFIX À FAIRE (liste unique, par ordre de priorité) — pour l'autre compte
+1. **Retirer la protection de la paie** : poser c3/sans-garde-paie-1221 a008fbceed (vite.config.js, tests seuls). Retirer aussi la règle « paie » de lot_fini et des portes du bus. Décision du Chef.
+2. **Recompter tous les rouges** sur a008fbceed, toute la suite, en UTC et Berlin. Puis corriger les vraies erreurs (environ 301 fichiers et 833 tests, classe A provisoire de K-ROUGES-RESTE), en paquets. Reprendre aussi les 104 de GARDE-K77 (étape dans ETAT-K77.md).
+3. **Planspiel vivant** (le Chef : « toujours immobile, aucune interaction entre les éléments ») :
+   - vérifier en prod pupitre_1217, pupitre_motor_1217 et pupitre_regeln_1217 ;
+   - comparer le concept (« animation au centre ») au code ;
+   - lancer un lot « ville vivante » : flux qui bougent, liens entre quartiers, réaction aux gestes, avec de vraies données.
+4. **L9 §10.5, vue téléphone réelle d'un salarié pour la direction**, plus le statut de confirmation. Base : c3/planspiel-hotes-l9b-1221 c4ca161580 (réexport ; acceptable si la règle de paie tombe), ou bien la voie par copie (l9c, l9d) de n°164. COORD2 : confirmer la table KV, les clés state:conf et state:conf2, et la RLS.
+5. **K-77 P7 f21ad8ec4b** (3 rouges) : le refaire sur la base retenue pour L9.
+6. **Lage en moins de 3 s** : mesurer dans l'app, avec la prod d38e6bccfa (lot 4 posé). Si c'est encore au-dessus de 3 s, profiler et faire un lot 5.
+7. **Accueil de la direction (gf-cockpit)** : la mesure de vitesse dans l'app n'a jamais été faite (COORD2 sans connexion) ; c'est au Chef de regarder.
+8. **CSS des autres pages V2** : la Lage et « Heute zuerst » sont refaites ; les autres pages V2 n'ont pas été revues alors que le Chef a jugé ces pages « horribles ». Faire un relevé visuel de chaque page à 390 et 1280, puis les corriger.
+9. **Petits rouges connus en prod** :
+   - garde-ecran (innenQuellen1220.js:132, compteur « || 0 ») : corrigé dans K-77 P1, à vérifier en prod ;
+   - gate-sweep et w2-datenschicht : instantanés à refaire par leurs scripts ;
+   - ablaeufe-v2-1216 et motor-id-1217 : attendent une migration delta (COORD2).
