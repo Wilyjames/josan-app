@@ -207,7 +207,8 @@ describe("⑤ la lecture du bureau", () => {
 
 // INV (13.12, ordre Z1) : posées après 661000, elles redéfinissent zwilling_ereignis_melden (N4) ; l'inverse de 661000 refuse
 // (55000) tant que leur corps est en place — il n'efface plus en silence la clause « material » de 730700.
-const NACH_661000 = ["20261213730000_n4_zwilling_objekt_material", "20261213730700_n4_zwilling_ereignis_n3_material"]
+const NACH_661000 = ["20261213730000_n4_zwilling_objekt_material", "20261213730700_n4_zwilling_ereignis_n3_material",
+  "20261218200000_v2_ueberwachung", "20261218595600_zwilling_ereignis_frist_vorwaerts"]   // rouges pose n (DOSSIER, 19.12) : 200000 (V2-TERRAIN R8) redéfinit zwilling_fakten_melden de 730000 ; C2-PATCHS-SQL (19.12) : 595600 (F44) redéfinit aussi zwilling_ereignis_melden — ordre de pose
   .filter((f) => fs.existsSync(path.join(process.cwd(), `supabase/migrations/${f}.sql`)));
 describe("⑥ l'inverse", () => {
   it("INV (13.12) témoin : les md5 « posé » de la garde sont ceux des trois corps du fichier 20261213661000", () => {
@@ -224,7 +225,7 @@ describe("⑥ l'inverse", () => {
     await db.exec("begin");
     try {
       await ohne(CLE);
-      expect(NACH_661000).toHaveLength(2);
+      expect(NACH_661000).toHaveLength(4);   // 730000, 730700, 200000 (rouges pose n) et 595600 (C2-PATCHS-SQL) — [1] reste 730700
       expect((await eins("select prosrc from pg_proc where proname = 'zwilling_ereignis_melden'")).prosrc).toContain("zwilling_material_objekt_an");
       const vor = await korpus();
       await db.exec("savepoint s1");

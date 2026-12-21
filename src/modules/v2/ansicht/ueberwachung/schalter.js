@@ -4,3 +4,6 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
 
 export const V2_UEBERWACHUNG = "concept:v2_ueberwachung_1218";
 export const ueberwachungAn = () => { try { return schalterAn(V2_UEBERWACHUNG) === true; } catch { return false; } };
+// I163d (19.12) : les dates de la surveillance en TT.MM.JJJJ (zeit/anzeigeDatum.js) — clé fix:v2_ueberwachung_datum_1219, livrée AUS.
+export const V2_UEBERWACHUNG_DATUM = "fix:v2_ueberwachung_datum_1219";
+export const ueberwachungDatumAn = () => { try { return schalterAn(V2_UEBERWACHUNG_DATUM) === true; } catch { return false; } };

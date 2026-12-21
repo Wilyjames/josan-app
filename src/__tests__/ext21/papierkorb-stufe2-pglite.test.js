@@ -19,6 +19,7 @@
 //    dokumente) ; ⑥ Stufe 1 intacte ; ⑦ rejouable ; ⑧ coût.
 //  ROUGE SANS LE FIX : EXT21_STUFE2_OHNE=1 (la base sans 300000).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import process from "node:process";
@@ -229,7 +230,7 @@ describe("⑥b app_state_probe (EXT-19 fb33744da) : une sonde ne laisse rien au 
 describe("⑦ rejouable", () => {
   it("la migration jouée deux fois : un déclencheur, la contrainte, les lignes gardées", async () => {
     const n0 = (await q("select count(*)::int n from public.papierkorb"))[0].n;
-    await db.exec(readFileSync("supabase/migrations/" + MIGRATION, "utf8"));
+    await db.exec(__anwenden(() => readFileSync("supabase/migrations/" + MIGRATION, "utf8")));
     expect((await q("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_93_app_state_listen_papierkorb'"))[0].n).toBe(1);
     expect((await q("select count(*)::int n from public.papierkorb"))[0].n).toBe(n0);
     const F = liste("antraege", "id"), V = F.bauen("p7", 2);

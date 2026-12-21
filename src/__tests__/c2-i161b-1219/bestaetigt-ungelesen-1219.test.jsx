@@ -8,6 +8,8 @@
 //  echte_daten absente → le correctif ne mord pas). Porte A61 remplie. Aucun fichier de paie ouvert (woche.js est exécuté
 //  par la chaîne de la Lage, jamais lu par ce banc).
 // ============================================================
+import "../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
+import { itMitPaie } from "../_kasten-ohne-paie/kasten.js";
 import process from "node:process";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createElement as h } from "react";
@@ -23,10 +25,11 @@ import { appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appS
 import { alsProfil } from "../../modules/v2/anschluss/__tests__/_rechte.js";
 import { echtStand } from "../../modules/v2/anschluss/__tests__/_echtWelt.js";
 import { V2LageVoll } from "../../modules/v2/ansicht/lage/V2LageVoll.jsx";
+import { lageErgebnis, _lageErgebnisVergessen } from "../../modules/zwillingRegler/leitstandPremium/lageErgebnis.js";   // T4 (C1) : la Lage reçoit le RÉSULTAT par la prop `lage`, calculé comme par l'hôte Leitstand.jsx
 import { V2LageKopf } from "../../modules/v2/ansicht/V2LageKopf.jsx";
 import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung, bestaetigungGelesen, V2_BESTAETIGT_UNGELESEN } from "../../modules/v2/ansicht/quote/quoteEcht.js";
 
-const STRENG = process.env.I161B_STRENG !== "0";   // 19.12 (V2 r2-fix) : patch C1 I161b/01 POSÉ sur cette branche → strict par défaut ; I161B_STRENG=0 = ancien constat
+const STRENG = process.env.I161B_STRENG !== "0";   // 19.12 (V2 r2-fix, fusion prod) : patch C1 I161b/01 POSÉ → strict par défaut ; I161B_STRENG=0 = ancien constat
 if (typeof TOR.appTorTeil("faul") !== "function") TOR.appTorSetzen({ faul: FAUL.faul });
 const ECHT = "concept:v2_echte_daten_1217";
 const BASIS = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_lage_voll_1218": "an", [ECHT]: "an" };
@@ -40,7 +43,8 @@ function zeigen(k, { schirm = "voll" } = {}) {
   alsProfil("chefin"); _readFromFuerBank(k); schalterLeserSetzen(() => k);
   const s = echtStand();
   _appStandLeeren(); appStandMelden(s, { an: () => true });
-  const props = { daten: { weeks: s.weeks }, faelle: [], heute: "2026-12-19", onGehZu: () => {} };
+  _lageErgebnisVergessen();
+  const props = { lage: lageErgebnis({ weeks: s.weeks }, [], "2026-12-19"), heute: "2026-12-19", onGehZu: () => {} };   // T4 : comme l'hôte (Leitstand.jsx)
   const el = schirm === "voll" ? h(V2LageVoll, props) : h(V2LageKopf, props);
   const html = renderToStaticMarkup(h(QueryClientProvider, { client: new QueryClient() }, el));
   return { html, text: txt(html) };
@@ -74,10 +78,10 @@ describe("I161b · le maillon 3 « Bestätigt » sans source lue", () => {
     try { expect(bestaetigungGelesen()).toBe(true); expect(ohneUngeleseneBestaetigung(r)).toBe(r); }
     finally { TOR.appTorSetzen({ bestaetigungsTorGeladen: null }); }
   });
-  it(`ÉCRAN AUS (clé absente) : la Lage d'aujourd'hui, ${STRENG ? "patch posé" : "sans patch"} — le faux vert « 68,5 von 68,5 Std. bestätigt · 100 % »`, () => {
+  itMitPaie(`ÉCRAN AUS (clé absente) : la Lage d'aujourd'hui, ${STRENG ? "patch posé" : "sans patch"} — le faux vert « 68,5 von 68,5 Std. bestätigt · 100 % »`, () => {
     for (const schirm of ["voll", "kopf"]) expect(zeigen(BASIS, { schirm }).text, schirm).toMatch(FALSCH_GRUEN);
   });
-  it(`ÉCRAN AN ${STRENG ? "(patch I161b/01 posé) : « Bestätigung nicht gelesen », jamais 100 %" : "(sans patch : BESOIN C1 I161b/01, le faux vert reste)"}`, () => {
+  itMitPaie(`ÉCRAN AN ${STRENG ? "(patch I161b/01 posé) : « Bestätigung nicht gelesen », jamais 100 %" : "(sans patch : BESOIN C1 I161b/01, le faux vert reste)"}`, () => {
     for (const schirm of ["voll", "kopf"]) {
       const { text, html } = zeigen(AN, { schirm });
       expect(html.includes("data-v2-kopie"), schirm).toBe(false);
@@ -89,11 +93,11 @@ describe("I161b · le maillon 3 « Bestätigt » sans source lue", () => {
       } else expect(text, `${schirm} : le constat a changé — retirer le BESOIN C1 I161b/01`).toMatch(FALSCH_GRUEN);
     }
   });
-  it("CONTRE-ÉPREUVE · echte_daten absente : le correctif ne mord pas (même texte qu'AUS)", () => {
+  itMitPaie("CONTRE-ÉPREUVE · echte_daten absente : le correctif ne mord pas (même texte qu'AUS)", () => {
     const k = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_lage_voll_1218": "an", [V2_BESTAETIGT_UNGELESEN]: "an" };
     expect(zeigen(k).text).toMatch(FALSCH_GRUEN);
   });
-  it("CONTRE-ÉPREUVE · porte de confirmation déclarée chargée : le chiffre de la chaîne est rendu tel quel (le correctif ne masque rien)", () => {
+  itMitPaie("CONTRE-ÉPREUVE · porte de confirmation déclarée chargée : le chiffre de la chaîne est rendu tel quel (le correctif ne masque rien)", () => {
     TOR.appTorSetzen({ bestaetigungsTorGeladen: true });
     try { for (const schirm of ["voll", "kopf"]) expect(zeigen(AN, { schirm }).text, schirm).toMatch(FALSCH_GRUEN); }
     finally { TOR.appTorSetzen({ bestaetigungsTorGeladen: null }); }

@@ -1,7 +1,7 @@
 {
  "_quelle": "node scripts/adapt-jumeau-1216/entsprechung.mjs — ne pas modifier à la main",
  "alt": "v2-1207",
- "neu": "dissection-1216 (format 1, D1+D2+D3+D4+D5)",
+ "neu": "dissection-1216 (format 1, D1+D2+D3+D4+D5+D6)",
  "zaehlung": {
   "lohn": 22,
   "repris": 107,

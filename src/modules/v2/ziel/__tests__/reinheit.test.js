@@ -10,7 +10,10 @@ const V2 = resolve(__dirname, "../..");
 const PAIE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$/;
 const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" ? [] : alle(p)) : /\.m?js$/.test(n) ? [p] : []; });
 const dateien = alle(DIR);
-const erlaubt = (d) => d.includes("/v2/kern/") || d.includes("/v2/ziel/") || d.endsWith("/v2/personal/motor.js");
+// C2-SOLVEUR-REPRISE : + modell/ressourcen.js (préférences, F1 c2-solveur ; n'importe que kern) et personal/suchenSchnell.js
+// (parcours rapide du moteur R-B, F13 c2-perf ; aucun import) — tous deux purs, la règle « verboten » ci-dessous les vérifie.
+const erlaubt = (d) => d.includes("/v2/kern/") || d.includes("/v2/ziel/") || d.endsWith("/v2/personal/motor.js")
+  || d.endsWith("/v2/personal/suchenSchnell.js") || d.endsWith("/v2/modell/ressourcen.js");
 
 describe("ziel · reinheit", () => {
   for (const f of dateien) it(f.slice(V2.length), () => {

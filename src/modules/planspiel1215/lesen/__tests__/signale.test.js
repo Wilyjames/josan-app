@@ -61,10 +61,14 @@ describe("① les tables recopiées sont celles de la prod", () => {
   it("GESCHUETZT = ZWILLING_GESCHUETZT (entscheidungen.js)", () => {
     expect([...GESCHUETZT]).toEqual([...ZWILLING_GESCHUETZT]);
   });
-  it("EREIGNIS_ALT = la liste d'hier de zwilling_ereignis_profile (dernier corps, 20261213170000)", () => {
-    const dateien = fs.readdirSync(path.join(WURZEL, "supabase/migrations")).filter((f) => f.endsWith(".sql")).sort();
+  it("EREIGNIS_ALT = la liste d'hier de zwilling_ereignis_profile (dernier corps, 20261219503600 = 20261213170000 + chat_problem)", () => {
+    // n°66 (C3 NP-1220) : une migration dont le NOM est de la paie n'est jamais lue (exclue par le nom AVANT la lecture, comptée : 79).
+    // Limite déclarée : « le dernier corps » s'entend hors migrations de paie.
+    const alleSql = fs.readdirSync(path.join(WURZEL, "supabase/migrations")).filter((f) => f.endsWith(".sql"));
+    const dateien = alleSql.filter((f) => !/lohn/i.test(f)).sort();
+    expect(alleSql.length - dateien.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(79);
     const letzte = dateien.filter((f) => /function public\.zwilling_ereignis_profile\(/.test(lies(`supabase/migrations/${f}`))).pop();
-    expect(letzte).toBe("20261213170000_zwilling_concept_reste.sql");
+    expect(letzte).toBe("20261219503600_v2_chat_ereignis.sql");   // F55 (compte 2) : redéfinit profile — corps d'hier + le bras chat_problem
     const sql = lies(`supabase/migrations/${letzte}`);
     const koerper = sql.slice(sql.indexOf("function public.zwilling_ereignis_profile("));
     const gefunden = {};

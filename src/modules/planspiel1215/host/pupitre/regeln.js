@@ -56,9 +56,10 @@ export function bereichPlan(gruppe, stufe) {
  *  2 · chaque Ablauf sous son plafond → son plafond (ligne propre) ; sauf s'il tient déjà sa Stufe du Bereich (ou du défaut)
  *      et que le Bereich monté en 1 suffit à l'amener à son plafond (pas de ligne propre inutile).
  */
-export function maximumPlanFuer(pult, domaene = null) {
+export const PROJEKTE_DOMAENE = "projekte";   // fix:planspiel_max_ohne_projekte_1220 : ce Bereich n'est jamais monté par un « … auf Maximum »
+export function maximumPlanFuer(pult, domaene = null, ohneProjekte = false) {
   if (!pult || !Array.isArray(pult.domaenen)) return { bereiche: [], ablaeufe: [] };
-  const gruppen = pult.domaenen.filter((g) => domaene == null || g.id === domaene);
+  const gruppen = pult.domaenen.filter((g) => (domaene == null || g.id === domaene) && !(ohneProjekte === true && g.id === PROJEKTE_DOMAENE));
   const bereiche = [];
   const ablaeufe = [];
   for (const g of gruppen) {
@@ -68,6 +69,7 @@ export function maximumPlanFuer(pult, domaene = null) {
     if (b) bereiche.push(...b.bereiche);
     for (const a of g.ablaeufe) {
       if (!a || a.paie || a.amMaximum !== false) continue;
+      if (ohneProjekte === true && (a.domaene === PROJEKTE_DOMAENE || g.id === PROJEKTE_DOMAENE)) continue;
       const d = reglerDeckel(a);
       if (d == null) continue;
       if (a.eigen && a.eigen.quelle === "eigen" && a.eigen.stufe === d) continue;

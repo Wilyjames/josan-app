@@ -28,6 +28,7 @@ import { bestandNiedrigNotifikationen, BESTAND_NIEDRIG_PRAEFIX } from "../module
 import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
 import { fahrzeugBedarf, bedarfWochen } from "../modules/fuhrpark/planBedarf.js";
 import { rechnungOffenListe } from "../modules/todo/logic.js"; import { rechnungWoche } from "../lib/hotfixChiffresEinsatz1215.js"; import { weekIndexForDate } from "../lib/woche.js";   // hotfix:chiffres_einsatz_1215
+import { lvUrsacheAn, lvUrsachen } from "../lib/lvUrsache1220.js"; const lvKarte = () => { try { return readFromKarte() || {}; } catch { return {}; } };   // lot 20 (concept:v2_lv_ursache_1220, §4.2) : AUS = lvAlarmQuelle d'hier
 import { mitVerbrauch } from "../modules/projekte/lvVerbrauch1213.js"; import { N3_SCHALTER, n3An } from "../lib/business1213.js";   // Z1 N3 (13.12)
 import { ansichtenVon } from "../lib/roles.js"; import { sGet, sGetStand } from "../lib/storage.js"; import { lnRepository } from "../modules/ln/repository.js"; import { rechnungRepository, RECHNUNG_QK } from "../modules/ln/rechnungRepository.js"; import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js"; import { arbeitsunfallRepository } from "../modules/arbeitsunfall/repository.js";
 import { q2An } from "../modules/zwillingRegler/q2/schalter.js"; import { problemGemeldetQuelle } from "../modules/zwillingRegler/q2/chatProblem.js"; import { themenVon } from "../lib/roles.js"; import { zeitbefundLnAn, zeitbefundStatusAus, lnZeitbefundOffenQuelle } from "../modules/ln/zeitbefundLn1214.js";   /* MANQUE n°282 (14.12) */   // Z1 Q2 6.K2
@@ -105,14 +106,14 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
   const tag = sig ? berlinTag(new Date()) : "";
   const anfD = stand(q.anf), tauschD = stand(q.tausch), lvD = stand(q.lv), matD = stand(q.mat), fpD = stand(q.fp); const zbIstD = stand(q.zbIst), zbLnD = stand(q.zbLn);
   const lnD = stand(q.ln), dokD = stand(q.dok), regD = stand(q.reg), zuoD = stand(q.zuo), vbD = q.vb && q.vb.isError ? undefined : stand(q.vb); const torD = q.tor && q.tor.isError && q.tor.error && q.tor.error.code === "42501" ? undefined : stand(q.tor); const msgsD = stand(q.msgs);   // 6.V5 : un compte dont le profil PRINCIPAL n'est ni Administrator ni GF se tait (le serveur juge)   // Z1 N3 : un Verbandbuch refusé se tait (jamais « nicht gemessen » chez un profil sans lesen.verbandbuch)
-  return useMemo(() => {
+  const c2W = useMemo(() => {
     if (!sig || !profil) return C2_LEER;
     const w = {}; const rfWoche = rechnungWoche(week, data && data.weeks, weekIndexForDate);   // hotfix:chiffres_einsatz_1215 : « Rechnung fehlt » mesurée sur la semaine EN COURS, pas sur celle ouverte à l'écran (AUS : `week`)
     if (an.anforderung_ueberfaellig) Object.assign(w, anforderungQuellen(anfD));
     if (ab.tausch) w.tauschOffen = tauschOffenQuelle(tauschD === undefined ? undefined : tauschD && tauschD.antraege);
     if (an.lv_alarm && lvDarf) {
       if (lvD === undefined || lvD === null) w.lvAlarm = lvD;
-      else { const tr = trackerAn(); const basis = (tr ? lvAlarmeTracker : lvAlarme)(lvD.projekte, { reg: lvD.reg, zuordnung: lvD.zuordnung, nachtraege: lvD.nachtraege, trackerAn: tr, heute: tag }); w.lvAlarm = lvAlarmQuelle((n3An(N3_SCHALTER.lvVerbrauch) ? mitVerbrauch(basis, lvD.projekte, { nachtraege: lvD.nachtraege }) : basis).meldungen); }   // Z1 N3 HAUT 2 : + la consommation (AUS : hier)
+      else { const tr = trackerAn(); const basis = (tr ? lvAlarmeTracker : lvAlarme)(lvD.projekte, { reg: lvD.reg, zuordnung: lvD.zuordnung, nachtraege: lvD.nachtraege, trackerAn: tr, heute: tag }); const lvM = (n3An(N3_SCHALTER.lvVerbrauch) ? mitVerbrauch(basis, lvD.projekte, { nachtraege: lvD.nachtraege }) : basis).meldungen; w.lvAlarm = lvUrsacheAn(lvKarte()) ? lvUrsachen(lvM, lvD.projekte) : lvAlarmQuelle(lvM); }   // Z1 N3 HAUT 2 : + la consommation (AUS : hier)
     }
     if (an.bestand_niedrig) {
       w.bestandNiedrig = matD === undefined || matD === null || !Array.isArray(matD.inventar) ? (matD === undefined ? undefined : null)
@@ -133,10 +134,10 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     if (q2p) w.problemGemeldet = problemGemeldetQuelle(msgsD, data); if (zbLn) w.lnZeitbefundOffen = lnZeitbefundOffenQuelle({ weeks: data && data.weeks, status: zbIstD, ln: zbLnD, heute: tag });   /* MANQUE n°282 */   // Z1 Q2 6.K2 : le problème déclaré, lié à sa Schicht
     for (const k of Object.keys(w)) if (w[k] === undefined) delete w[k];
     return Object.keys(w).length ? Object.freeze(w) : C2_LEER;
-  }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag, lnD, dokD, regD, zuoD, vbD, torD, msgsD, zbIstD, zbLnD]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag, lnD, dokD, regD, zuoD, vbD, torD, msgsD, zbIstD, zbLnD]); useChatEreignisse(c2W.problemGemeldet); return c2W;   /* V2 F16 · zwilling:chat_ereignis_1219 (AUS : aucun effet) */   // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** Z1 N3 : la fenêtre de « Rechnung fehlt » en jours (read_from["business:rechnung_fehlt_fenster_tage"], 7 à 730 ; défaut 90). */
 export function rechnungFehltFenster() {
   try { const v = +((readFromKarte() || {})["business:rechnung_fehlt_fenster_tage"]); return Number.isFinite(v) && v >= 7 && v <= 730 ? Math.round(v) : 90; } catch { return 90; }
-}
+} import { useChatEreignisse, einmalTorSetzen } from "../modules/v2/ansicht/kanal/chatHost.js"; import { zustandNeuLesen } from "../modules/zwillingZustand/laden.js"; einmalTorSetzen({ rpc: async (n, a) => { const { supabase } = await import("../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; }, nachher: () => zustandNeuLesen() });   /* C2-RELECTURE : la porte réseau de v2/kanal/einmal.js, posée ici hors v2 (= laden.js echtesRpc + zustandNeuLesen) ; AUS : jamais appelée */   // V2 F16 (19.12) : import en bas, sur la dernière ligne existante (aucune ligne décalée ni ajoutée ; C2-ROUGES-POSE-N)

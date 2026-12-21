@@ -11,7 +11,7 @@
 //  Les personnes : `maId` si présent, sinon « name:<clé> » (homonymes : jamais fusionnés sur un nom seul quand un
 //  identifiant existe).
 // ============================================================
-import { schichtSegment, tagSegment } from "../../kern/index.js";
+import { schichtSegment, tagSegment } from "../../kern/zeit.js";
 
 /** La Schicht en instants de Berlin (kern) ; heure illisible : la journée de Berlin, signalée. */
 function segmentVon(datum, von, bis) {

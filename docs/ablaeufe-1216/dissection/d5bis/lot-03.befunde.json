@@ -789,7 +789,7 @@
    "id": "ROW.planspiel.katalogZeileEinstellen",
    "art": "nie_gelesen",
    "regler": "Einstellen-Schluessel {ort org.haende, zeile} je Katalogzeile in der Fiche",
-   "beleg": "src/modules/planspiel1215/lesen/fiche.js:162",
+   "beleg": "src/modules/planspiel1215/lesen/fiche.js:169",
    "anschluss_de": "Adapter auf zwilling_katalog_verteilung (Empfaengerprofile je Zeile) bzw. Stufe je Zeile anlegen."
   },
   {
@@ -1106,7 +1106,7 @@
    "beleg": "src/modules/planspiel1215/gesten/netzSteuerung.js:72",
    "schreibt": "RPC netz_steuerung_simulation_melden (Zeile 67) und netz_steuerung_anwenden (werte, stufen 0-3)",
    "profil": "master/chefin (netzLeitung)",
-   "rechtZeile": "src/modules/planspiel1215/host/quellen.js:68"
+   "rechtZeile": "src/modules/planspiel1215/host/quellen.js:85"
   },
   {
    "id": "planspiel.einstellen.ja",

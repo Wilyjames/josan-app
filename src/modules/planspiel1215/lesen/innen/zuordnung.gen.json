@@ -7348,184 +7348,224 @@
    "hinweis": "nur der Zustand « abwesend », nie der Grund"
   },
   "sig.anforderung_ueberfaellig_anschlaege": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "anforderung_ueberfaellig_anschlaege"
-   }
+    "element": "sig.anforderung_ueberfaellig",
+    "code": "anforderung_ueberfaellig"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.anforderung_ueberfaellig_bestaetigung": {
-   "domaene": "wochenplan",
-   "datei": "lesen/innen/wochenplan.js",
-   "leser": "lesenInnenWochenplan",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "anforderung_ueberfaellig_bestaetigung"
-   }
+    "element": "sig.bestaetigung_offen",
+    "code": "bestaetigung_offen"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.anforderung_ueberfaellig_checkliste": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "anforderung_ueberfaellig_checkliste"
-   }
+    "element": "sig.anforderung_ueberfaellig",
+    "code": "anforderung_ueberfaellig"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.anforderung_ueberfaellig_kraftstoff": {
-   "domaene": "kraftstoff",
-   "datei": "lesen/innen/kraftstoff.js",
-   "leser": "lesenInnenKraftstoff",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "anforderung_ueberfaellig_kraftstoff"
-   }
+    "element": "sig.kraftstoff_anfrage",
+    "code": "kraftstoff_anfrage"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.anforderung_ueberfaellig_ln": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "anforderung_ueberfaellig_ln"
-   }
+    "element": "sig.ln_fehlt",
+    "code": "ln_fehlt"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.anforderung_ueberfaellig_verfuegbarkeit": {
-   "domaene": "wochenplan",
-   "datei": "lesen/innen/wochenplan.js",
-   "leser": "lesenInnenWochenplan",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "anforderung_ueberfaellig_verfuegbarkeit"
-   }
+    "element": "sig.anforderung_ueberfaellig",
+    "code": "anforderung_ueberfaellig"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.aufgabe_blockiert": {
    "domaene": "signale",
    "datei": "lesen/innen/signale.js",
    "leser": "lesenInnenSignale",
-   "anker": "signale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.aufgabe_blockiert",
     "code": "aufgabe_blockiert"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.aufgabe_ueberfaellig": {
    "domaene": "signale",
    "datei": "lesen/innen/signale.js",
    "leser": "lesenInnenSignale",
-   "anker": "signale",
+   "anker": "objekte",
    "filter": {
-    "code": "aufgabe_ueberfaellig"
-   }
+    "element": "sig.aufgabe_faellig",
+    "code": "aufgabe_faellig"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.beleg_fehlt": {
-   "domaene": "kraftstoff",
-   "datei": "lesen/innen/kraftstoff.js",
-   "leser": "lesenInnenKraftstoff",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "beleg_fehlt"
-   }
+    "element": "sig.tankbeleg_mahnung",
+    "code": "tankbeleg_mahnung"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.bericht_kritisch": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.bericht_kritisch",
     "code": "bericht_kritisch"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.bestand_niedrig": {
-   "domaene": "material",
-   "datei": "lesen/innen/material.js",
-   "leser": "lesenInnenMaterial",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.bestand_niedrig",
     "code": "bestand_niedrig"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.dokument_auffaelligkeit": {
-   "domaene": "verwaltung",
-   "datei": "lesen/innen/verwaltung.js",
-   "leser": "lesenInnenVerwaltung",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.dokument_auffaelligkeit",
     "code": "dokument_auffaelligkeit"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.einweisung_fehlt": {
-   "domaene": "qm",
-   "datei": "lesen/innen/qm.js",
-   "leser": "lesenInnenQm",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.einweisung_fehlt",
     "code": "einweisung_fehlt"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.fahrt_nach_planaenderung": {
-   "domaene": "fahrgemeinschaft",
-   "datei": "lesen/innen/fahrgemeinschaft.js",
-   "leser": "lesenInnenFahrgemeinschaft",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.fahrt_nach_planaenderung",
     "code": "fahrt_nach_planaenderung"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.fahrzeug_bedarf": {
-   "domaene": "fuhrpark",
-   "datei": "lesen/innen/fuhrpark.js",
-   "leser": "lesenInnenFuhrpark",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "fahrzeug_bedarf"
-   }
+    "element": "sig.fz_bedarf",
+    "code": "fz_bedarf"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.fahrzeug_tuev_laeuft_ab": {
-   "domaene": "fuhrpark",
-   "datei": "lesen/innen/fuhrpark.js",
-   "leser": "lesenInnenFuhrpark",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "fahrzeug_tuev_laeuft_ab"
-   }
+    "element": "sig.fz_tuev",
+    "code": "fz_tuev"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.fuehrerschein_laeuft_ab": {
-   "domaene": "fuhrpark",
-   "datei": "lesen/innen/fuhrpark.js",
-   "leser": "lesenInnenFuhrpark",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.fuehrerschein_laeuft_ab",
     "code": "fuehrerschein_laeuft_ab"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.kette_schritt_wartet": {
    "domaene": "signale",
    "datei": "lesen/innen/signale.js",
    "leser": "lesenInnenSignale",
-   "anker": "signale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.kette_schritt_wartet",
     "code": "kette_schritt_wartet"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.kontrolle_offen": {
-   "domaene": "qm",
-   "datei": "lesen/innen/qm.js",
-   "leser": "lesenInnenQm",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.kontrolle_offen",
     "code": "kontrolle_offen"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.kraftstoff_offen": {
-   "domaene": "kraftstoff",
-   "datei": "lesen/innen/kraftstoff.js",
-   "leser": "lesenInnenKraftstoff",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "kraftstoff_offen"
-   }
+    "element": "sig.kraftstoff_anfrage",
+    "code": "kraftstoff_anfrage"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.licht": {
    "domaene": "signale",
@@ -7537,76 +7577,92 @@
    }
   },
   "sig.ln_abgelehnt": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "ln_abgelehnt"
-   }
+    "element": "sig.ln_klaerung",
+    "code": "ln_klaerung"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.ln_fehlt": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.ln_fehlt",
     "code": "ln_fehlt"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.ln_freigabe_ohne_empfaenger": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.ln_freigabe_ohne_empfaenger",
     "code": "ln_freigabe_ohne_empfaenger"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.ln_korrektur_angefordert": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "ln_korrektur_angefordert"
-   }
+    "element": "sig.ln_korrektur",
+    "code": "ln_korrektur"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.ln_ruecklauf_zu_pruefen": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "ln_ruecklauf_zu_pruefen"
-   }
+    "element": "sig.ln_eingereicht",
+    "code": "ln_eingereicht"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.ln_scan_ohne_zuordnung": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "ln_scan_ohne_zuordnung"
-   }
+    "element": "sig.ln_zuordnung",
+    "code": "ln_zuordnung"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.ln_unterschrift_fehlt": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.ln_unterschrift_fehlt",
     "code": "ln_unterschrift_fehlt"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.ln_zuordnung_abweichung": {
-   "domaene": "berichte",
-   "datei": "lesen/innen/berichte.js",
-   "leser": "lesenInnenBerichte",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "ln_zuordnung_abweichung"
-   }
+    "element": "sig.ln_zuordnung",
+    "code": "ln_zuordnung"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.lohn_abrechnung_ungesehen": {
    "keinInneres": "kein Inneres (Lohn)"
@@ -7618,76 +7674,92 @@
    "domaene": "signale",
    "datei": "lesen/innen/signale.js",
    "leser": "lesenInnenSignale",
-   "anker": "signale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.lv_alarm",
     "code": "lv_alarm"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.ma_nicht_planbar": {
-   "domaene": "wochenplan",
-   "datei": "lesen/innen/wochenplan.js",
-   "leser": "lesenInnenWochenplan",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "ma_nicht_planbar"
-   }
+    "element": "sig.nachweis_blockiert_einsatz",
+    "code": "nachweis_blockiert_einsatz"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.material_nicht_bereit": {
-   "domaene": "material",
-   "datei": "lesen/innen/material.js",
-   "leser": "lesenInnenMaterial",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.material_nicht_bereit",
     "code": "material_nicht_bereit"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.material_rueckgabe_ueberfaellig": {
-   "domaene": "material",
-   "datei": "lesen/innen/material.js",
-   "leser": "lesenInnenMaterial",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "material_rueckgabe_ueberfaellig"
-   }
+    "element": "sig.material_rueckgabe_faellig",
+    "code": "material_rueckgabe_faellig"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.monat_nicht_abschliessbar": {
    "keinInneres": "kein Inneres (Lohn)"
   },
   "sig.nachweis_laeuft_ab": {
-   "domaene": "verwaltung",
-   "datei": "lesen/innen/verwaltung.js",
-   "leser": "lesenInnenVerwaltung",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "nachweis_laeuft_ab"
-   }
+    "element": "sig.dokument_ablauf",
+    "code": "dokument_ablauf"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.nk_bewertung_offen": {
-   "domaene": "qm",
-   "datei": "lesen/innen/qm.js",
-   "leser": "lesenInnenQm",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.nk_bewertung_offen",
     "code": "nk_bewertung_offen"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.nk_frist_ueberschritten": {
-   "domaene": "qm",
-   "datei": "lesen/innen/qm.js",
-   "leser": "lesenInnenQm",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "nk_frist_ueberschritten"
-   }
+    "element": "sig.nk_frist",
+    "code": "nk_frist"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.nk_wirksamkeit_offen": {
-   "domaene": "qm",
-   "datei": "lesen/innen/qm.js",
-   "leser": "lesenInnenQm",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "nk_wirksamkeit_offen"
-   }
+    "element": "sig.nk_frist",
+    "code": "nk_frist"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.ohne": {
    "domaene": "signale",
@@ -7700,58 +7772,70 @@
    "hinweis": "nur die Fiche (kein Haus in der Stadt)"
   },
   "sig.pflicht_vor_einsatz": {
-   "domaene": "qm",
-   "datei": "lesen/innen/qm.js",
-   "leser": "lesenInnenQm",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "pflicht_vor_einsatz"
-   }
+    "element": "sig.nachweis_blockiert_einsatz",
+    "code": "nachweis_blockiert_einsatz"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.rechnung_fehlt": {
-   "domaene": "finanzen",
-   "datei": "lesen/innen/finanzen.js",
-   "leser": "lesenInnenFinanzen",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.rechnung_fehlt",
     "code": "rechnung_fehlt"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.schicht_problem": {
-   "domaene": "baustelle",
-   "datei": "lesen/innen/baustelle.js",
-   "leser": "lesenInnenBaustelle",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "schicht_problem"
-   }
+    "element": "sig.problem_gemeldet",
+    "code": "problem_gemeldet"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.schicht_unbestaetigt": {
-   "domaene": "wochenplan",
-   "datei": "lesen/innen/wochenplan.js",
-   "leser": "lesenInnenWochenplan",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "schicht_unbestaetigt"
-   }
+    "element": "sig.bestaetigung_offen",
+    "code": "bestaetigung_offen"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sig.tausch_offen": {
-   "domaene": "antraege",
-   "datei": "lesen/innen/antraege.js",
-   "leser": "lesenInnenAntraege",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
+    "element": "sig.tausch_offen",
     "code": "tausch_offen"
-   }
+   },
+   "hinweis": "Signal der Stadt"
   },
   "sig.unterkunft_fehlt": {
-   "domaene": "unterkunft",
-   "datei": "lesen/innen/unterkunft.js",
-   "leser": "lesenInnenUnterkunft",
-   "anker": "signale",
+   "domaene": "signale",
+   "datei": "lesen/innen/signale.js",
+   "leser": "lesenInnenSignale",
+   "anker": "objekte",
    "filter": {
-    "code": "unterkunft_fehlt"
-   }
+    "element": "sig.unterkunft_entscheidung",
+    "code": "unterkunft_entscheidung"
+   },
+   "hinweis": "Signal der Stadt (im Signal-Plan V2 abgelöst)"
   },
   "sim.ereignisse": {
    "domaene": "zwilling",

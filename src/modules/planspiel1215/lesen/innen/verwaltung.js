@@ -15,7 +15,7 @@
 //  La KW = celle de « heute » : documents qui expirent jusqu'à la fin de la KW (ou déjà expirés), ou datés dans la KW.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
+  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw, standKw } from "./kw.js";
@@ -53,6 +53,7 @@ export function lesenInnenVerwaltung(quellen = {}, { profil = null, heute = null
   if (!Array.isArray(q.signale)) nichtGelesen.push(nichtGelesenEintrag("signale"));
   if (!g) nichtGelesen.push(nichtGelesenEintrag("kw"));
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
+  const sicht = nurSelbst(profil, selbst), team = bueroSicht(profil);   // M4 : un Mitarbeiter ne voit que SES Nachweise ; Eintritt/Austritt : rien
 
   const typ = new Map();
   for (const t of liste(V && V.typen)) if (istObj(t) && txt(t.id)) typ.set(txt(t.id), t);
@@ -61,7 +62,7 @@ export function lesenInnenVerwaltung(quellen = {}, { profil = null, heute = null
   const ab = { nachweis: [] };
   if (g) {
     for (const d of liste(V && V.dokumente)) {
-      if (!istObj(d) || !txt(d.id) || d.geloescht) continue;
+      if (!istObj(d) || !txt(d.id) || d.geloescht || !sicht(d.mitarbeiterId)) continue;
       const t = typ.get(txt(d.typId));
       if (!erlaubt(t)) continue;                                   // paie, santé, Personalakte ou type inconnu : ne sort pas
       const ablauf = isoTag(d.ablaufAm), aus = isoTag(d.ausgestelltAm);
@@ -75,7 +76,7 @@ export function lesenInnenVerwaltung(quellen = {}, { profil = null, heute = null
       if (txt(d.mitarbeiterId)) { links.push({ von: id, nach: `mitarbeiter:${txt(d.mitarbeiterId)}`, art: "von" }); N.add(txt(d.mitarbeiterId), ""); }
       if (faellig) ab.nachweis.push(id);
     }
-    for (const m of liste(MA)) {
+    for (const m of liste(team ? MA : null)) {
       if (!txt(m.id)) continue;
       for (const [k, wort] of [["eintritt", "Neueinstellung"], ["austritt", "Austritt"]]) {
         const d = isoTag(m[k]);

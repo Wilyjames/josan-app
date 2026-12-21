@@ -5,6 +5,7 @@
 //  Le point de départ est la matrice du banc l6-v2-pflicht-upsert-widerruf (le Widerruf légitime passe
 //  toujours) ; s'y ajoutent les cas forgés, refusés sous AN. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als } from "../droits-fuites/_basis.js";
 import { spielen } from "../bugs947/l15/_pglite-dekor.js";
@@ -111,7 +112,7 @@ describe("V3 F2 · C37 — l'exemption Widerruf ne vaut que pour l'ancien déten
   });
   it("le rollback rend le corps de production", async () => {
     const fs = await import("node:fs");
-    await db.exec(fs.readFileSync("supabase/rollback/20261130194000_fuhrpark_widerruf_nur_vorhalter_inverse.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261130194000_fuhrpark_widerruf_nur_vorhalter_inverse.sql", "utf8")));
     expect(await prosrcMd5()).toBe("12f47bd39ce56664eb9e6960456f57f3");
     await spielen(db, M);
     expect(await prosrcMd5()).not.toBe("12f47bd39ce56664eb9e6960456f57f3");

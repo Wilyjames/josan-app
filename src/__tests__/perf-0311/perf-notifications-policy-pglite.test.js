@@ -19,6 +19,7 @@
 //  la policy de Q7, son plan et sa visibilité sont prouvés par q7-securite-1213/q7-glocke-eigene-kopie-pglite.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -58,7 +59,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) if (f !== NACHFOLGER) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   for (const k of KONTEN) {
     await q("insert into auth.users (id, email) values ($1, $2)", [k.id, k.email]);

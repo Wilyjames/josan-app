@@ -256,6 +256,7 @@ describe("8.2 · variantes identiques et ordre stable (R02)", () => {
   });
 });
 
+// concept 8.1 (mandat du jumeau inversé : valeur manquante → hypothèse visible ou question ciblée)
 describe("8.1 · mandat incomplet → hypothèses visibles et questions ciblées", () => {
   it("chaque champ manquant est nommé", () => {
     const m = mandatLesen({}, zustand09());

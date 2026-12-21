@@ -17,7 +17,7 @@
 //  PUR quant aux imports (aucun réseau) : les effets passent tous par les fonctions injectées.
 // ============================================================
 import { antwortEmpfangen, naechsterSchritt, ausfuehrungsStand } from "../dossier/entscheidung.js";
-import { torPruefen, MAX_GESTEN_PRO_LAUF } from "./tore.js";
+import { torPruefen, MAX_GESTEN_PRO_LAUF } from "./tore.js"; import { einAusfuehrerAn, nurVernetzung } from "./einAusfuehrer.js";   /* K-R6 : concept:v2_ein_ausfuehrer_1219 (AUS : rien) */
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -50,7 +50,7 @@ export async function ausfuehren(dossier, deps = {}) {
     else if (befund === "nicht_da") melde(op, "nicht_vorhanden", "Beim Modul nicht vorhanden: darf mit demselben Schlüssel erneut gehen.");
     else melde(op, "unklar", "Ob die Operation angekommen ist, ist unklar: ein Mensch prüft beim Modul.");
   }
-  if (!v2An) return { lauf: "aus", dossier: d, protokoll, stand: ausfuehrungsStand(d) };
+  if (!v2An) return { lauf: "aus", dossier: d, protokoll, stand: ausfuehrungsStand(d) }; if (einAusfuehrerAn(lage.karte)) return nurVernetzung(d, protokoll, ausfuehrungsStand(d));   /* K-R6 : un seul exécuteur (Vernetzung) */
   if (!pruefung || pruefung.sperre) return { lauf: "gesperrt", dossier: d, protokoll: [...protokoll, ...(pruefung && pruefung.sperre ? [{ op: null, stand: "gesperrt", grund: pruefung.sperre }] : [{ op: null, stand: "gesperrt", grund: "Keine Prüfung direkt vor der Ausführung." }])], stand: ausfuehrungsStand(d) };
   const nichtDa = new Set(protokoll.filter((p) => p.stand === "nicht_vorhanden").map((p) => p.op));
   const ungueltig = new Map((pruefung.ungueltig || []).map((u) => [u.op, u.grund]));
@@ -69,7 +69,7 @@ export async function ausfuehren(dossier, deps = {}) {
     const tor = torPruefen(op, lage, { recht: rechte[op.id], ...(freigaben[op.id] || {}) });
     if (tor.modus !== "allein") { melde(op, tor.modus, tor.grund); continue; }
     const hand = haende[op.geste];
-    if (typeof hand !== "function") { melde(op, "ohne_hand", "Keine Tür des Moduls angeschlossen."); continue; }
+    if (typeof hand !== "function") { melde(op, "ohne_hand", lage.karte && lage.karte["fix:v2_sprache_1219"] === "an" ? "Keine Schnittstelle des Moduls angeschlossen." : "Keine Tür des Moduls angeschlossen.");   /* fix:v2_sprache_1219 (E-L1 ; AUS : à l'octet) */ continue; }
     if (gesendet >= max) { melde(op, "naechster_lauf", "Höchstzahl je Lauf erreicht."); continue; }
     gesendet += 1;
     d = antwortEmpfangen(d, { schluessel: op.schluessel, status: "gesendet", antwortId: `${op.schluessel}#${op.versuche + 1}`, zeit: lage.jetzt ?? null }).dossier;

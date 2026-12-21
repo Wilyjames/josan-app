@@ -1,0 +1,15 @@
+// Sonde I157e : rejoue SOUS LE SURVEILLANT les lectures propres des bancs modifiés (sans le graphe de l'app).
+import cp from "node:child_process"; import fs from "node:fs"; import path from "node:path";
+const W = process.argv[2];
+const PAIE = ["**/lohn*", "src/modules/lohn/**", "**/AbwesenheitenView.jsx", "**/woche.js", "**/vertretungQuelle.js", "**/lohnPruefung.js", "**/maLohnSicht.js"].map((g) => `:(exclude,glob,icase)${g}`);
+const a = cp.execFileSync("git", ["grep", "-l", "fix:assistent_ma_abwesend_1219", "--", "src", ...PAIE], { cwd: W, encoding: "utf8" }).trim().split("\n").filter(Boolean);
+console.log("post-pose git grep (avec exclusions) :", a.length, "fichiers");
+const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn/i;
+const s = new Set(); let n = 0;
+const gehen = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); const rel = path.relative(W, p).split(path.sep).join("/");
+  if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules" && !LOHN.test(rel + "/")) gehen(p); continue; }
+  if (!/\.(m?js|jsx)$/.test(e.name) || /\.test\./.test(e.name) || LOHN.test(rel)) continue;
+  n++; for (const m of fs.readFileSync(p, "utf8").matchAll(/concept:v2_[a-z0-9_]*[a-z0-9]/g)) s.add(m[0]); } };
+gehen(path.join(W, "src")); console.log("aus-octet c2Schluessel :", n, "fichiers lus,", s.size, "clés");
+const f = cp.execSync("git ls-files docs/schalter", { cwd: W, encoding: "utf8" }).split("\n").filter((x) => !/(^|\/)lohn[^/]*$/i.test(x) && /-1219\.md$/.test(x));
+console.log("recette-an fiches c2 :", f.length);

@@ -31,7 +31,10 @@ export function lecksZaehlen({ drole, basis, an, maNamen, maSelbst }) {
       const d = mehr(wort(m.name)); if (d > 0) aus.push({ art: "Name", detail: (m.id === maSelbst.id ? "eigener Name statt « Du »" : "fremder Name") + ` +${d}` });
       const di = mehr(wort(m.id)); if (di > 0) aus.push({ art: "Name", detail: `Kennung ${m.id === maSelbst.id ? "eigene" : "fremde"} +${di}` });
     }
-    for (const s of STAEDTE) { const d = mehr(wort(s)); if (d > 0) { const n = neueStellen(basis, an, wort(s)); aus.push({ art: "Stadt", detail: `${s} +${d}${n.length ? ` « ${n[0]} »` : ""}` }); } }   // TERRAIN 19.12 : le contexte, comme Lohn/Abwesenheit
+    // EXCEPTION NOMMÉE (COORD 19.12, « D2 ») : le lieu de la PROPRE Schicht du Mitarbeiter dans la carte terrain (« Bitte bestätige
+    // deine Schicht am … · <Baustelle> vor Beginn », liste blanche 10.5) n'est pas une fuite quand la base le montre déjà.
+    const eigeneBaustelle = (s, n) => n.length > 0 && n.every((c) => /Schicht am [^·]*· [^·]*vor Beginn/.test(c)) && zaehl(basis, wort(s)) > 0;
+    for (const s of STAEDTE) { const d = mehr(wort(s)); if (d > 0 && eigeneBaustelle(s, neueStellen(basis, an, wort(s)))) continue; if (d > 0) { const n = neueStellen(basis, an, wort(s)); aus.push({ art: "Stadt", detail: `${s} +${d}${n.length ? ` « ${n[0]} »` : ""}` }); } }   // TERRAIN 19.12 : le contexte, comme Lohn/Abwesenheit
   } else {
     for (const m of maNamen) { const di = mehr(wort(m.id)); if (di > 0) { const n = neueStellen(basis, an, wort(m.id)); aus.push({ art: "Name", detail: `Kennung statt Name (${m.id === maSelbst.id ? "MA 1" : "MA"}) +${di}${n.length ? ` « ${n[0]} »` : ""}` }); } }
   }

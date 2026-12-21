@@ -23,6 +23,25 @@ import { nichtGelesenText } from "./quelleWort.js";
 import { BUERO } from "../signale.js";   // = BUERO_LISTE du lecteur RPC de la Vernetzung (non importable ici : tire Supabase ; le banc vérifie l'égalité)   // la KW : une seule source (PLANSPIEL-3, lesen/innen/kw.js)
 
 export const NICHT_GELESEN = "nicht gelesen";
+/** GESTEN 1219 (P-48, décision COORD) : « 0 Gesten » écrit en dur n'est pas une lecture. Clé AUS : rien ne change (octet). AN : le lecteur
+ *  rend ce qu'il lit, sinon « nicht gelesen ». Lue dans quellen.karte (readFromKarte, passée par l'hôte à chaque lecteur). */
+export const GESTEN_NULL_SCHALTER = "fix:planspiel_gesten_null_1219";
+export const gestenNullAn = (q) => !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[GESTEN_NULL_SCHALTER] === "an");
+// HOTFIX 20.12. (ordre n°68/71, relecture K-REVUE-7) : l'intérieur Ablauf montrait « Bildschirm : src/…jsx:231 » (chemin de code du
+// catalogue). Clé fix:planspiel_ablauf_ohne_pfad_1220 : AN = ni chemin, ni nom de fichier, ni numéro de ligne à l'écran ; la ligne
+// « Bildschirm » disparaît (aucun nom allemand d'écran n'existe dans le code : rien n'est inventé). Absente / illisible / ≠ "an" = AUS = d'avant.
+export const ABLAUF_OHNE_PFAD_SCHALTER = "fix:planspiel_ablauf_ohne_pfad_1220";
+export const ablaufOhnePfadAn = (q) => !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[ABLAUF_OHNE_PFAD_SCHALTER] === "an");
+/** Un texte qui porte un chemin de code, un nom de fichier ou « fichier:ligne » (une heure comme « 16:00 » n'en est pas un). */
+export const PFAD_IM_TEXT = /src\/|\.m?jsx?\b|[A-Za-z_)]:\d+/;
+/** Le titre d'un Ablauf (`x.name`, `x.schritte[].titel`) : clé fix:planspiel_ablauf_ohne_pfad_1220 AN (`ohnePfad`), un titre qui porte un nom
+ *  de fichier prend le titre de son premier pas sans chemin (texte du catalogue), sinon « Ablauf » ; sinon le titre tel quel. */
+export const ablaufTitelVon = (x, ohnePfad) => {
+  const n = txt(x && x.name);
+  if (!ohnePfad || !PFAD_IM_TEXT.test(n)) return n;
+  const s = liste(x.schritte).map((y) => txt(y && y.titel)).find((t) => t && !PFAD_IM_TEXT.test(t));
+  return s || "Ablauf";
+};
 /** La Leitung (chefin, master). */
 export const LEITUNG = Object.freeze(["chefin", "master"]);
 export { BUERO };
@@ -89,6 +108,26 @@ export function namenRegel(profil, { selbst = null, mitarbeiter = null } = {}) {
     },
     karte: () => (buero || ma ? k : undefined),
   };
+}
+
+/**
+ * QUI SE VOIT (C2-SICHT-MA M1–M9, ordre COORD 19.12) — UNE fois, ici : un filtre `(maId) => bool` pour les objets et les liens
+ * qui portent une personne.
+ *  · profil du BUREAU (BUERO) → tout ;
+ *  · Mitarbeiter avec `selbst` → lui seul (par id : un homonyme n'est pas lui) ;
+ *  · sinon → personne.
+ * Chaque lecteur l'appelle AVANT de pousser l'objet et le lien d'une personne. Une absence reste « Abwesenheit » (ablaufTitelSicher).
+ */
+export function nurSelbst(profil, selbst) {
+  const p = txt(profil), s = txt(selbst);
+  if (bueroSicht(p)) return () => true;
+  if (p === "mitarbeiter" && s) return (maId) => txt(maId) === s;
+  return () => false;
+}
+/** Vrai pour un profil du bureau (les comptes d'équipe se montrent) ; faux pour un Mitarbeiter (un compte d'équipe ne se montre pas).
+ *  La MÊME décision que namenRegel (une seule liste du bureau, aucun test de profil de plus ici). */
+export function bueroSicht(profil) {
+  return namenRegel(profil).karte() !== undefined;
 }
 
 /** Le lien profond d'un écran du catalogue (« schirm » : fichier:ligne) d'après la table du domaine ; null si inconnu. */
@@ -206,9 +245,17 @@ export function signaleBauen(roh, codes, objektVon) {
 export const nachId = (a, b) => (a.art === b.art ? a.id.localeCompare(b.id) : a.art.localeCompare(b.art));
 export const nachLink = (a, b) => `${a.von}\u0000${a.nach}\u0000${a.art}`.localeCompare(`${b.von}\u0000${b.nach}\u0000${b.art}`);
 
-/** Le jour ISO (AAAA-MM-JJ) d'une date (ISO ou « JJ.MM.AA(AA) ») ; "" si illisible. */
+/** Le jour ISO (AAAA-MM-JJ) d'une date (ISO ou « JJ.MM.AA(AA) ») ; "" si illisible.
+ *  F40 (relecture C2 pose m, B1/B2/B4) : un horodatage ISO qui porte son fuseau (« …T23:00:00.000Z », « …+01:00 ») est
+ *  un instant ; son jour est celui de Berlin (le lundi 14.12 rangé « 2026-12-13T23:00:00.000Z » est le 14.12, pas le 13). */
+const BERLIN_TAG = (() => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }); } catch { return null; } })();
+const MIT_ZONE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/i;
 export function isoTag(roh) {
   const s = txt(roh);
+  if (BERLIN_TAG && MIT_ZONE.test(s)) {
+    const d = new Date(s);
+    if (Number.isFinite(d.getTime())) return BERLIN_TAG.format(d);
+  }
   if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
   const m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
   if (!m) return "";

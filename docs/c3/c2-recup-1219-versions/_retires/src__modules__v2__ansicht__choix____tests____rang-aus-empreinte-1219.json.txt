@@ -1,0 +1,58 @@
+{
+ "vergleich · chefin · inverse an · choix an": [
+  "5cfc65bb9b6f27fb7ed1cce72d85fb8710d607c413d42045868a0dd51f26a222",
+  44241
+ ],
+ "vergleich · chefin · inverse an · choix aus": [
+  "6bbd6975567aea5e34c15e7497b71ae2e309abdf71bf1509ba1a452c6b48c3bf",
+  32201
+ ],
+ "vergleich · chefin · inverse aus · choix an": [
+  "ea250cec7b17caf187bd96c5ca8f3ff8689453a8217d43c0f460b7a530997b4b",
+  30826
+ ],
+ "vergleich · chefin · inverse aus · choix aus": [
+  "8d5d5de62d7d30b0ab2e69ac62b3ed2f3823aa836d352d0eb6469d4953057631",
+  18786
+ ],
+ "vergleich · disposition · inverse an · choix an": [
+  "ea250cec7b17caf187bd96c5ca8f3ff8689453a8217d43c0f460b7a530997b4b",
+  30826
+ ],
+ "vergleich · disposition · inverse an · choix aus": [
+  "8d5d5de62d7d30b0ab2e69ac62b3ed2f3823aa836d352d0eb6469d4953057631",
+  18786
+ ],
+ "vergleich · disposition · inverse aus · choix an": [
+  "ea250cec7b17caf187bd96c5ca8f3ff8689453a8217d43c0f460b7a530997b4b",
+  30826
+ ],
+ "vergleich · disposition · inverse aus · choix aus": [
+  "8d5d5de62d7d30b0ab2e69ac62b3ed2f3823aa836d352d0eb6469d4953057631",
+  18786
+ ],
+ "vergleich · mitarbeiter · inverse an · choix an": [
+  "ea250cec7b17caf187bd96c5ca8f3ff8689453a8217d43c0f460b7a530997b4b",
+  30826
+ ],
+ "vergleich · mitarbeiter · inverse an · choix aus": [
+  "8d5d5de62d7d30b0ab2e69ac62b3ed2f3823aa836d352d0eb6469d4953057631",
+  18786
+ ],
+ "vergleich · mitarbeiter · inverse aus · choix an": [
+  "ea250cec7b17caf187bd96c5ca8f3ff8689453a8217d43c0f460b7a530997b4b",
+  30826
+ ],
+ "vergleich · mitarbeiter · inverse aus · choix aus": [
+  "8d5d5de62d7d30b0ab2e69ac62b3ed2f3823aa836d352d0eb6469d4953057631",
+  18786
+ ],
+ "choix · chefin": [
+  "8fc7b49fe7e6e7d416bc9c4e106eb223cf709ea11e4540de0e1b4e210424571f",
+  12040
+ ],
+ "choix · disposition": [
+  "8fc7b49fe7e6e7d416bc9c4e106eb223cf709ea11e4540de0e1b4e210424571f",
+  12040
+ ]
+}

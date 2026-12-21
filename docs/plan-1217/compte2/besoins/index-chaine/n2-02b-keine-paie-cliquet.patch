@@ -1,0 +1,16 @@
+diff --git a/src/modules/v2/__tests__/keine-paie.test.js b/src/modules/v2/__tests__/keine-paie.test.js
+index ae73a733f0..02a93ffa98 100644
+--- a/src/modules/v2/__tests__/keine-paie.test.js
++++ b/src/modules/v2/__tests__/keine-paie.test.js
+@@ -29,11 +29,9 @@ describe("V2 sans paie, même transitivement", () => {
+ // A61 — relevé du 19.12 (e19e77461b) : chaque entrée a son premier maillon dans docs/plan-1217/audit/A61-KEINE-PAIE-JSX.md.
+ // A61 (C, 19.12) : QuellenBand sans import() (Zufuhr hors V2, src/lib/v2Zufuhr.js) et V2Krise par la porte → 49 → 17.
+ const ROUGE_JSX_19_12 = [
+-  "ansicht/V2LageKopf.jsx",
+   "ansicht/V2Selbst.jsx",
+   "ansicht/ausfuehrung/V2Ausfuehrung.jsx",
+   "ansicht/entscheidung/EntscheidungAnlegen.jsx",
+-  "ansicht/lage/V2LageVoll.jsx",
+   "ansicht/libellen/PlanAbdeckung.jsx",
+   "ansicht/mz/V2MeinZwilling.jsx",
+   "ansicht/mz/host.jsx",

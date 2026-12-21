@@ -44,7 +44,7 @@
 //      permissions de lecture de la paie.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import {
   DISPO_ALLOW, DROLE_LABEL, DROLE_IC, DROLE_DESC, DROLE_ORDER, DROLE_START,
   ROLE_TOPICS, SCHREIB_BEREICHE, ALLE_PROFILE, startAnsicht, metierAnsicht, LAGE_ANSICHT, darfSchreiben,

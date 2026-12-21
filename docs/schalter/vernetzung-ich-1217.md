@@ -1,5 +1,7 @@
 # Clé `vernetzung:ich_1217` — V9c : la porte de lecture de l'identité de session (« ich ») pour le Zwilling
 
+**Profil** : Büro mit Zwilling-Regler — „Aufträge des Zwillings“ im Namen der eigenen Sitzung; die Porten prüfen die Rechte der Sitzung selbst. Rechte unverändert.
+
 read_from["vernetzung:ich_1217"] = "an" · par défaut AUS (clé absente) · client seulement · aucune migration · pas d'entrée ETAT-CIBLE (aucune migration ne la lit).
 
 **Ce que fait la clé** :

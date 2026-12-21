@@ -14,7 +14,8 @@
 // ============================================================
 import { NICHT_GELESEN, txt, liste, istObj } from "./innen/_innen.js";
 
-export { AUDIT_PLANSPIEL_SCHALTER } from "./fil.js";
+/** Clé de l'audit (C2) : le lecteur du fil (C1) a cédé la place à celui de V2 (E3, lesen/fil.js), décision COORD 18.12. 22:18. */
+export const AUDIT_PLANSPIEL_SCHALTER = "planspiel:audit_1218";
 
 export const ZUSTAENDE = Object.freeze({
   vollstaendig: { wort: "vollständig gelesen", zeichen: "✓" },

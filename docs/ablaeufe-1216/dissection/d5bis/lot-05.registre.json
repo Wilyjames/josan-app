@@ -236,7 +236,7 @@
     [
      1,
      133,
-     "Kopf des Reglers (Schlüssel zwilling:regler_1213): Tabs Ziele/Szenarien/Selbstständigkeit/Übersicht/Verlauf; Importe reglerPorten, STUFEN, KettenZiele, Premium-Tabs; Formatierer wt/zahl/zeit, HERKUNFT des Soll; CSS des Panels. Keine Logik mit Wirkung."
+     "Kopf des Reglers (Schlüssel zwilling:regler_1213): Tabs Ziele/Szenarien/Selbstständigkeit/Übersicht/Verlauf; Importe reglerPorten, STUFEN, KettenZiele, Premium-Tabs; Formatierer wt/zahl/zeit, HERKUNFT des Soll; CSS des Panels. Keine Logik mit Wirkung. · Nachgelesen 19.12c (Diff seit 93edc60ba5): AUDIT-SELBST D5 (fix:ziele_soll_1219, AUS : à l'octet) : le Soll de la liste par listeSoll1219 / listeSollText1219 (serveur, sinon « nicht gelesen » au lieu de 90 « abgeleitet ») et la tuile sans Soll par kachelOhneSoll1219 (au lieu de « – »). Ansicht nur."
     ],
     [
      134,
@@ -246,7 +246,7 @@
     [
      211,
      332,
-     "Ziele: je Ablauf-Modell Ist-Quote fristgerecht (4 Wochen), Soll (Standard 90 wenn null), Erreichbar; Ziel-Detail: Soll setzen über P.sollSetzen (nur bei darf_regeln vom Server), Frist-Varianten mit Rejeu, Durchspielen über P.vorschau('frist'), Speichern als Übung/Entwurf über P.speichern, Übernehmen = speichern+P.annehmen (Leitung). Ändert Fristen der Abläufe nach menschlichem Klick, keine Autonomie."
+     "Ziele: je Ablauf-Modell Ist-Quote fristgerecht (4 Wochen), Soll (Standard 90 wenn null), Erreichbar; Ziel-Detail: Soll setzen über P.sollSetzen (nur bei darf_regeln vom Server), Frist-Varianten mit Rejeu, Durchspielen über P.vorschau('frist'), Speichern als Übung/Entwurf über P.speichern, Übernehmen = speichern+P.annehmen (Leitung). Ändert Fristen der Abläufe nach menschlichem Klick, keine Autonomie. · Nachgelesen 19.12c (Diff seit 93edc60ba5): AUDIT-SELBST D5 (fix:ziele_soll_1219, AUS : à l'octet) : le Soll de la liste par listeSoll1219 / listeSollText1219 (serveur, sinon « nicht gelesen » au lieu de 90 « abgeleitet ») et la tuile sans Soll par kachelOhneSoll1219 (au lieu de « – »). Ansicht nur."
     ],
     [
      333,
@@ -526,17 +526,17 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx": {
-   "lignes": 212,
+   "lignes": 216,
    "tranches": [
     [
      1,
-     100,
-     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel."
+     102,
+     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2)."
     ],
     [
-     101,
-     212,
-     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung."
+     103,
+     216,
+     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2)."
     ]
    ]
   },

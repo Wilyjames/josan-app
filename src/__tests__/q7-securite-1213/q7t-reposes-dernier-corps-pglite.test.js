@@ -10,6 +10,7 @@
 //  d'avant le 13.12 — les deux derniers corps de chaque fonction avant le 13.12 entrent dans son histoire).
 //  ERFUNDENE DATEN : aucune donnée, seulement le catalogue.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -61,7 +62,7 @@ describe("Q7t — chaque fonction re-posée part du dernier corps", () => {
       for (const f of migrationsListe()) {
         const heute = f.startsWith("20261213");
         if (heute && stand === null) stand = new Map([...vorher].map(([sig, v]) => [sig, v.neu]));
-        await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8")));
+        await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8"))));
         const geaendert = (await db.query(HASH)).rows.filter((r) => hash.get(r.sig) !== r.h);
         if (!geaendert.length) continue;
         for (const r of geaendert) hash.set(r.sig, r.h);

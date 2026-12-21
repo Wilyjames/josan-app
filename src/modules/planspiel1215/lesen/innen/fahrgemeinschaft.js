@@ -16,7 +16,7 @@
 //   · signale     = la file des signaux : [{ code|regel|typ, objektId? }].
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
+  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw, standKw } from "./kw.js";
@@ -57,6 +57,7 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute 
   if (!Array.isArray(q.signale)) nichtGelesen.push(nichtGelesenEintrag("signale"));
   if (!g) nichtGelesen.push(nichtGelesenEintrag("kw"));
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
+  const sicht = nurSelbst(profil, selbst), team = bueroSicht(profil);   // M6 : un Mitarbeiter ne voit que SES Fahrgemeinschaften
 
   const objekte = [], links = [];
   const ab = { vorschlag: [], pflege: [], probleme: [] };
@@ -67,6 +68,7 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute 
     imKw.add(txt(f.id));
     const mit = liste(f.mitfahrer).filter(istObj);
     const fahrer = istObj(f.fahrer) ? f.fahrer : { maId: f.fahrerId, name: "" };
+    if (!team && !sicht(fahrer.maId) && !mit.some((m) => sicht(m.maId))) return;
     objekte.push({ id, art, titel: art === "vorschlag" ? "Vorschlag Fahrgemeinschaft" : "Fahrgemeinschaft",
       zustand: stat(f.status || (art === "vorschlag" ? "Vorschlag" : "")), zustandText: stat(f.status || (art === "vorschlag" ? "Vorschlag" : "")),
       stand: NICHT_GELESEN,
@@ -74,8 +76,8 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute 
       innen: null });
     const bs = txt(f.baustelle), bid = bs && bauId ? bauId(bs) : null;
     if (bid) links.push({ von: id, nach: `baustelle:${bid}`, art: "fahrt_zu" });
-    if (txt(fahrer.maId)) { links.push({ von: id, nach: `mitarbeiter:${txt(fahrer.maId)}`, art: "fahrer" }); N.add(txt(fahrer.maId), txt(fahrer.name)); }
-    for (const m of mit) if (txt(m.maId)) { links.push({ von: id, nach: `mitarbeiter:${txt(m.maId)}`, art: "mitfahrer" }); N.add(txt(m.maId), txt(m.name)); }
+    if (txt(fahrer.maId) && sicht(fahrer.maId)) { links.push({ von: id, nach: `mitarbeiter:${txt(fahrer.maId)}`, art: "fahrer" }); N.add(txt(fahrer.maId), txt(fahrer.name)); }
+    for (const m of mit) if (txt(m.maId) && sicht(m.maId)) { links.push({ von: id, nach: `mitarbeiter:${txt(m.maId)}`, art: "mitfahrer" }); N.add(txt(m.maId), txt(m.name)); }
     if (txt(f.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(f.fahrzeugId)}`, art: "mit_fahrzeug" });
     const st = txt(f.status);
     if (art === "vorschlag" || st === "Vorschlag" || st === "Änderung erforderlich") ab.vorschlag.push(id);
@@ -87,6 +89,7 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute 
   for (const p of liste(PR)) {
     if (!txt(p.id)) continue;
     const zuKw = txt(p.fgId) && imKw.has(txt(p.fgId));
+    if (!team && !zuKw) continue;   // un problème hors de ses propres Fahrgemeinschaften : bureau seulement
     const offen = txt(p.status) !== "geklaert";
     if (!zuKw && !(offen && g && (!isoTag(p.ts || p.createdAt) || isoTag(p.ts || p.createdAt) <= g.bis))) continue;
     const id = `problem:${txt(p.id)}`;

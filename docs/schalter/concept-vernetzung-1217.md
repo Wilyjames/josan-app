@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["concept:vernetzung_1217"]` = "an". La clé est AUS par défaut. C'est la clé maîtresse de la VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md`) : chaque lot V2–V12 a en plus sa propre clé (`vernetzung:<lot>_1217`) et n'agit que si les deux sont « an ».
 
+**Profil** : Kein Bildschirm: Hauptschalter der Vernetzung (eine Lesefunktion für Client und Server, ohne eigenen Aufrufer); wirkt nur zusammen mit den Schaltern der einzelnen Lots. Rechte unverändert.
+
 **Pourquoi** : le niveau d'autonomie vit aujourd'hui à quatre endroits qui ne se parlent pas (Katalogzeile, domaine de l'autopilote, Netz-Steuerung 0–3, constantes de `katalog.js`). Les dissections D1–D5 et D-LOHN montrent que presque aucun réglage n'agit (2 245 « Regler ohne Wirkung »). Il faut un seul point de lecture.
 
 **Lot V1 (17.12.2026)** — le lecteur unique, sans appelant :

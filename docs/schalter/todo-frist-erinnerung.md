@@ -48,3 +48,5 @@ abgewiesen ; das zählt als erledigter Tour (kein Rejeu, keine Fehlermeldung).
 
 Dispo-Hülle (der `KoordinationWaechter` ist dort gemountet) → Glocken « Heute fällig » / « überfällig » beim
 Träger der Aufgabe.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5577` (`KoordinationWaechter`).

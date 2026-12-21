@@ -4,6 +4,8 @@
 **Rückweg** : clé absente, illisible ou différente de "an" → `appDaten.jsx` ne lit rien de plus et ne pose aucun champ `baustellen` ; `PL.appBaustellen()` rend `undefined` ; la ville dessine les 3 « Projekte der Woche » d'aujourd'hui, à l'octet.
 N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel » de « Mein Zwilling », profils du bureau).
 
+**Profil** : Büro-Profile im Planspiel (Mein Zwilling): alle Baustellen je KW, Namen der Mitarbeiter nur fürs Büro; nur Lesen. Rechte unverändert.
+
 **Pourquoi** : demande du Chef (18.12.) — « montre-moi toutes les Baustellen dans le Planspiel » ; « les Baustellen varient en fonction du Kalenderwoche … je ne veux pas quelque chose de figé ». Le Planspiel de prod ne dessinait que les 3 projets les plus chargés de la semaine (`host/quellenLeser.js` `projekteDerWoche`, `.slice(0, 3)`) et aucune Baustelle (inventaire `docs/planspiel-1215/jumeau-1218/INVENTAIRE-PROD.md`, ligne corrigée le 18.12.). Concept : CV:268 (un détail reste limité aux droits du lecteur), CV:298 et CV:352 (identité d'un objet), CV:931 et CV:953 (chaque chiffre avec sa date et sa source, sinon « nicht gelesen »), CV:1403 / R34 (état = icône + mot + couleur).
 
 **Ce que fait la clé**
@@ -26,5 +28,12 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 
 **Bancs** : `src/modules/planspiel1215/lesen/__tests__/baustellen.test.js`, `src/modules/planspiel1215/host/__tests__/baustellen-1218.test.js` (dont « aucun autre champ des Stammdaten ne sort », « le nom de la personne pour le bureau seulement, rien d'autre d'elle » et « PLANSPIEL_PROFILE = BUERO_PROFILE »), `src/modules/planspiel1215/host/__tests__/baustellen-browser-1218.test.js` (Chromium : AUS rien, AN quartier, curseur, liste, fiche, 390 / 768 / 1280 / 1440 / 1920 clair et sombre), `planspiel-1215-garde/garde-aus-octet-baustellen.test.jsx` (AUS : la scène et la porte rendent comme avant le lot, à l'octet), gardes `planspiel-1215-garde/*`, banc `planspiel-1215-sicherheit.test.js`. Captures : `docs/planspiel-1215/jumeau-1218/captures/baustellen/`.
 
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — demande du Chef (toutes les Baustellen par KW). Toutes les données sont réelles : semaines déjà lues par le Leitstand, carnet des Stammdaten (noms seulement). Une semaine non lue dit « nicht gelesen », le carnet vide « 0 Namen ». La clé retire les 3 projets figés d'aujourd'hui. Aucune écriture, aucun montant, aucune adresse ; maillon 6 (Lohn) jamais lu ; hors R3.
+**Note Projekte** (à trancher par COORD s'il le juge utile) : la clé MONTRE le titre du projet auquel une Baustelle est rattachée, et seulement pour les profils dont le Leitstand lit déjà les projets (Leitung, Projektmanager, Statistiker). Ailleurs : « Projekt: nicht gelesen ». Lecture seule : aucun projet réglé, calculé ou écrit ; ni LV ni montant. Je ne la compte pas comme « touche les Projekte ».
+**À allumer avec** : `fix:planspiel_namen_recht_1219` (noms du bureau par droit) ; `planspiel:jumeau_live_1218` (le quartier suit les sonnettes, facultatif). N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:baustellen_1218' where key = 'read_from';`
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun calcul de paie, aucun réglage de projet.
 ## Ergänzung K-FICHES (compte 3, 19.12.2026)
 - **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

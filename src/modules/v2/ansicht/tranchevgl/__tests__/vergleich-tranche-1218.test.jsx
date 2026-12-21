@@ -2,10 +2,11 @@
 // dans le comparateur, avec un identifiant commun ». Clé concept:v2_vergleich_tranche_1218 AUS = octet.
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+vi.mock("../../../../../lib/schalterKarte.js", async (o) => { const m = await o(), K = "concept:v2_echte_daten_1217"; return { ...m, readFromKarte: () => ({ ...m.readFromKarte(), [K]: "aus" }), schalterAn: (d) => d !== K && m.schalterAn(d) }; });   // KOPIE-BANK (V2-RECETTE 19.12, rallumage R0–R2) : ce banc affirme la copie → concept:v2_echte_daten_1217 figée AUS
 import { referenzVerdikte, dossier172 } from "../../tranche172.js";
 import { V2Vergleich } from "../../V2Vergleich.jsx";
 import { trancheVergleich } from "../modell.js";

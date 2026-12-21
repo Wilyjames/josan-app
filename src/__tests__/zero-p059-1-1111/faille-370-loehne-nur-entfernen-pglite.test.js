@@ -11,6 +11,7 @@
 //  migration rejouée ne greffe pas deux fois) ; ROLLBACK (clé retirée de
 //  read_from → AUS). Tout est INVENTÉ.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll } from "vitest";
@@ -51,7 +52,7 @@ describe("la migration 428900 : greffe unique, rejouable", () => {
   it.each(GEPFROPFT)("%s : la marque est là une fois ; rejouer ne regreffe pas", async (fn) => {
     const vor = await def(fn);
     expect(vor.split("428900 loehne_entfernen_lohn").length - 1).toBe(1);
-    await db.exec(fs.readFileSync(MIGRATION, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(MIGRATION, "utf8")));
     expect(await def(fn)).toBe(vor);
   });
   it("les rôles de prod avec lohn.write (baseline) : administrator, geschaeftsfuehrung, lohn", () => {

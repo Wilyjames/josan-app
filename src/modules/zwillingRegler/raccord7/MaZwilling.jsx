@@ -23,6 +23,7 @@ import { maStand, naechsteSchicht } from "./stimme.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import MaZwillingPremium from "../premium/MaZwillingPremium.jsx";   // Z1 D1 (13.12)
 import { maEinfachAn } from "../../maHeute/components/DeinStand.jsx";
 import { useMaJumeau, MaJumeauTeile } from "./MaJumeauTeil.jsx";   // ADAPT-JUMEAU-2 lot 6 (concept:jumeau_ablaeufe_1216 ; AUS : rien)
+import { eigeneEinsaetze } from "../../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : la liste telle quelle)
 
 const CSS = `
 .mzw{display:flex;flex-direction:column;gap:10px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--linie-weich,var(--linie));border-radius:16px;background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 7%,var(--flaeche)),var(--flaeche) 60%);color:var(--tinte);min-width:0;max-width:100%;box-sizing:border-box}
@@ -158,7 +159,7 @@ function MitQuellen({ daten, me, name }) {
   const quellen = useZwillingQuellen({ sicht: "ma", ma, daten });
   const s = useMemo(() => maStand(ketteBauen({ ma, heute: heuteIso(), sicht: "ma", quellen })), [ma, quellen]);
   const weeks = daten && daten.weeks;
-  const naechste = useMemo(() => { try { return naechsteSchicht(nextShifts({ weeks: Array.isArray(weeks) ? weeks : [] }, name)); } catch { return null; } }, [weeks, name]);
+  const naechste = useMemo(() => { try { return naechsteSchicht(eigeneEinsaetze(nextShifts({ weeks: Array.isArray(weeks) ? weeks : [] }, name), ma.id)); } catch { return null; } }, [weeks, name, ma.id]);
   return <MaZwillingDarstellung s={s} naechste={naechste} />;
 }
 

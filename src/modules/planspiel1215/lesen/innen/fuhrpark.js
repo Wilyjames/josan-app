@@ -18,7 +18,7 @@
 //  Montants rendus : Versicherungsbeitrag, Kfz-Kosten, somme des Fahrten. Jamais : coût de panne, Bußgeld, Abzug.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
+  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
 import { mitKw, tagVon, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
@@ -84,11 +84,12 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
 
   const objekte = [], links = [];
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
+  const sicht = nurSelbst(profil, selbst), team = bueroSicht(profil);   // M8 : un Mitarbeiter ne voit pas qui conduit quoi chez les autres
   if (!Array.isArray(q.mitarbeiter)) nichtGelesen.push(nichtGelesenEintrag("mitarbeiter"));
   const imAblauf = new Map(ABLAUF_IDS.map((id) => [id, U ? [] : null]));
   const add = (ab, id) => { const l = imAblauf.get(ab); if (l && !l.includes(id)) l.push(id); };
   const ma = (von, maId, art, name) => {
-    if (!txt(maId)) return;
+    if (!txt(maId) || !sicht(maId)) return;
     links.push({ von, nach: `mitarbeiter:${txt(maId)}`, art });
     N.add(maId, name);
   };
@@ -110,7 +111,7 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
   }
 
   for (const z of liste(U && U.zuordnungen)) {
-    if (!istObj(z) || !txt(z.fahrzeugId)) continue;
+    if (!istObj(z) || !txt(z.fahrzeugId) || (!team && !sicht(z.mitarbeiterId))) continue;
     const bis = isoTag(z.bis);
     if (bis && tag && bis < tag) continue;   // seulement les Zuordnungen en cours ou à venir
     const id = `zuordnung:${txt(z.id || `${z.fahrzeugId}-${isoTag(z.von) || "offen"}`)}`;
@@ -135,7 +136,7 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
   }
 
   for (const a of liste(U && U.fahrzeugAnfragen)) {
-    if (!istObj(a) || !txt(a.id)) continue;
+    if (!istObj(a) || !txt(a.id) || (!team && !sicht(a.maId))) continue;
     const id = `fahrzeuganfrage:${txt(a.id)}`, st = txt(a.status) || "offen";
     objekte.push({ id, art: "fahrzeuganfrage", titel: "Fahrzeug-Anfrage", zustand: st,
       zustandText: st === "erledigt" ? "beantwortet" : "offen", stand: txt(a.erledigtAm || a.createdAt) || NICHT_GELESEN,
@@ -146,7 +147,7 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
   }
 
   for (const p of liste(U && U.protokolle)) {
-    if (!istObj(p) || !txt(p.id)) continue;
+    if (!istObj(p) || !txt(p.id) || (!team && !sicht(p.maId))) continue;
     const id = `protokoll:${txt(p.id)}`, art = txt(p.art);
     objekte.push({ id, art: "protokoll", titel: art === "rueckgabe" ? "Rückgabe-Protokoll" : "Übernahme-Protokoll",
       zustand: p.widerrufen ? "widerrufen" : "unterschrieben", zustandText: p.widerrufen ? "widerrufen" : "unterschrieben",

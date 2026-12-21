@@ -11,6 +11,8 @@
 //
 //  NOTE D'ADAPTATION (10.09, étape 1) : voir vt10f-g4-fuhrpark.test.js.
 // ============================================================
+import "../../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
+import { itMitPaie, describeMitPaie } from "../../_kasten-ohne-paie/kasten.js";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { sGet } from "../../../lib/storage.js";
@@ -68,8 +70,8 @@ describe("Profil Fuhrpark — input (T02 signale) → action propre → output (
 //                      action propre : décision d'Annahme (son domaine).
 //                      output : consommé par le Lohn (retenue confirmée).
 // ============================================================
-describe("Profil Kraftstoff — input (T02 dépose) → action propre → output (Lohn)", () => {
-  it("le cycle complet laisse une retenue lisible par un tiers (Lohn)", async () => {
+describeMitPaie("Profil Kraftstoff — input (T02 dépose) → action propre → output (Lohn)", () => {
+  itMitPaie("le cycle complet laisse une retenue lisible par un tiers (Lohn)", async () => {
     const AKT_KS = { name: "VT10F-G4-PROFIL Kraftstoff-Manager", drole: "kraftstoff" };
     const AKT_LOHN = { name: "VT10F-G4-PROFIL Lohn", drole: "lohn" };
     // INPUT — d'un autre domaine (T02).

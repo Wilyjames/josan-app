@@ -6,7 +6,7 @@
 //  · le lecteur d'un fil retire SA copie ;
 //  · un salarié retire ce qu'il a émis, et sa copie (droits-fuites, repris tel quel).
 import { describe, it, expect, beforeEach, beforeAll } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 

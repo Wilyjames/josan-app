@@ -106,3 +106,5 @@ Nach höchstens 5 Minuten ist die Lupe wieder die von vorher. Keine Daten wurden
   EIN = kein Treffer für ein Profil ohne `finanzen`/`ln`, Treffer mit Sprung für `finanzen` bzw. `ln`.
 - Am Bildschirm (lokal): Profil Einsatzleitung, Lupe › „rechnung“ oder eine Rechnungsnummer →
   AUS: Zeile „🧾 Nr. … · Kunde · Baustelle“ ausgegraut; EIN: keine Rechnungszeile.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).

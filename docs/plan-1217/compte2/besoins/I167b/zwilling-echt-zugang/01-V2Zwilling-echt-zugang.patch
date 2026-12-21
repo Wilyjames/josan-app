@@ -1,0 +1,22 @@
+diff --git a/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx b/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx
+index 534faa75b2..6287b7ede5 100644
+--- a/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx
++++ b/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx
+@@ -20,7 +20,7 @@ import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEc
+ import { UnternehmenEcht, KarteEcht } from "./ReelModi.jsx";   // F28 C2-ZWILLING-REEL : Unternehmen et Karte sur le plan réel (clé concept:v2_zwilling_reel_1219)
+ import { strategieEcht, OPTION_WAHL, AB_WAHL } from "./echt.js";
+ import { appStand } from "../../anschluss/appStand.js";
+-import { BueroEcht } from "./BueroEcht.jsx";
++import { BueroEcht } from "./BueroEcht.jsx"; import { echtZugangDazu } from "./echtZugang.jsx";   /* C2-ZWILLING-ECHT-ZUGANG (I167b) */
+ import { stundenText } from "../../kern/index.js";
+ import { kriseVollAn } from "../krise/schalter.js";
+ import { Krise1640 } from "../krise/Krise1640.jsx";
+@@ -297,7 +297,7 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
+ 
+ /** `zuTab` : ouvre un onglet de l'hôte (Vergleich) ; `hier` : l'écran Krise est rendu ici (il n'est pas déjà dessous). */
+ export function V2Szenarien({ zuTab = null, hier = false }) {
+-  if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return <section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>;
++  if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return echtZugangDazu(<section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>, { Strategie: StrategieEcht, Buero: BueroEcht });   /* C2-ZWILLING-ECHT-ZUGANG (I167b) : fix:v2_zwilling_echt_zugang_1219 ; AUS : l'élément lui-même */
+   return <SzenarienInhalt zuTab={zuTab} hier={hier} />;
+ }
+ 

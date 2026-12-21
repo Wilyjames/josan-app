@@ -139,11 +139,14 @@ describe("S112-7 / S117-3 — zero est un reglage", () => {
   });
 
   it("plus une seule lecture de seuil ne passe par le || en JavaScript", () => {
+    let paieAusgeschlossen = 0;
     for (const f of ["einsatzleitung", "fahrgemeinschaft", "fuhrpark", "koordination",
       "kraftstoff", "ln", "lohn", "material", "projekte", "statistik", "unterkunft", "verwaltung"]) {
+      if (/lohn/i.test(f)) { paieAusgeschlossen++; continue; }   // n°66 (C3 NP-1220) : le livre de paie n'est jamais ouvert (exclu par le nom, compté)
       const src = readFileSync(`src/modules/dokumentation/buecher/${f}.js`, "utf8");
       expect(src).not.toMatch(/Number\(schwellen\.\w+\) \|\|/);
     }
+    expect(paieAusgeschlossen, "livres de paie exclus par le nom (limite déclarée, n°66)").toBe(1);
   });
 });
 

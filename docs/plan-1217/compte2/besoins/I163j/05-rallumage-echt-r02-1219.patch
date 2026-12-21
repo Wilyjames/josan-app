@@ -1,0 +1,23 @@
+diff --git a/src/modules/v2/recette/__tests__/rallumage-echt-r02-1219.test.jsx b/src/modules/v2/recette/__tests__/rallumage-echt-r02-1219.test.jsx
+index e03282ca37..caa464e172 100644
+--- a/src/modules/v2/recette/__tests__/rallumage-echt-r02-1219.test.jsx
++++ b/src/modules/v2/recette/__tests__/rallumage-echt-r02-1219.test.jsx
+@@ -15,6 +15,18 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { describe, it, expect, vi, afterEach } from "vitest";
++// I163j (C2-WACHE-TRANSITIF, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
++// de paie atteints (rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.
++vi.mock("../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // rechte.js:15, roles.js:1
++vi.mock("../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));   // backendFlag.js:413, lnAbgleich.js:28, lnOptimierung.js:38, zeitbefund/*
++vi.mock("../../../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
++// lib/woche.js (zwillingRegler/stundenKette.js:22 → conceptReste/ampel.js:12) : ~50 noms importés par 217 appelants — une ATTRAPPE
++// sans ouvrir le fichier : chaque nom est une fonction qui lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions),
++// vaut "" comme texte et une liste vide comme itérable. Aucune valeur de paie.
++vi.mock("../../../../lib/woche.js", () => new Proxy({ __esModule: true }, { has: (t, k) => typeof k === "string" && k !== "then", get: (t, k) => {
++  if (k === "__esModule") return true; if (typeof k === "symbol" || k === "then") return undefined;
++  const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(k) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error(`banc : appel de paie refusé (src/lib/woche.js · ${k})`); };
++  f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; } }));
+ import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12 06:55) : la liste complète, appliquée AVANT toute lecture
+ vi.mock("react", async (orig) => (await import("../../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
+ import { createElement as h } from "react";

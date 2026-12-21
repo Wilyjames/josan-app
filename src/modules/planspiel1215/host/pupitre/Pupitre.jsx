@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { pultLesen } from "./pupitreDaten.js";
 import { STUFE_NAME, STATUS_TEXT, reglerDeckel } from "../../lesen/pupitre.js";
-import { pupitreRegelnAn, pupitreMotorAn, pupitreStoppAn } from "../schalter.js";
+import { pupitreRegelnAn, pupitreMotorAn, pupitreStoppAn, maxOhneProjekteAn, kettenEinzelnAn } from "../schalter.js";
 import StoppLeiste from "./StoppLeiste.jsx";   // LOT 4 STOPP JE BEREICH (planspiel:pupitre_stopp_1217)
 import MotorPult from "./MotorPult.jsx";   // P3 MOTEUR (planspiel:pupitre_motor_1217)
 import { useRegler, ReglerLeiste, StufenKnoepfe } from "./PultRegler.jsx";   // P2 RÉGLER (planspiel:pupitre_regeln_1217)
@@ -18,9 +18,9 @@ export const PULT_CSS = `.ps-pult{margin-top:.75rem;background:var(--ps-nacht2,#
 .ps-pult h3{margin:0;font-size:var(--fs-lg,1.125rem);letter-spacing:.01em}
 .ps-pult .pp-unter{margin:.25rem 0 .75rem;color:var(--tx-body,#B9CEDC);font-size:var(--fs-sm,.875rem)}
 .ps-pult .pp-chips{display:flex;flex-wrap:wrap;gap:.375rem;margin:0 0 .75rem}
-.ps-pult .pp-chip{white-space:nowrap;flex:0 0 auto;width:auto;max-width:none;display:inline-flex;align-items:center;gap:.375rem;border:1px solid #25435A;background:var(--ps-kn,#13283A);color:#E8F0F6;border-radius:999rem;padding:.25rem .625rem;font-size:var(--fs-xs,.75rem);line-height:1.4}
-.ps-pult .pp-chip[data-an="ja"]{border-color:rgba(61,220,151,.5);color:var(--st-ok,#3DDC97)}
-.ps-pult .pp-chip[data-an="nein"]{color:var(--tx-muted,#8FA6B8)}
+.ps-pult .pp-motorchip{white-space:nowrap;flex:0 0 auto;width:auto;max-width:none;display:inline-flex;align-items:center;gap:.375rem;border:1px solid #25435A;background:var(--ps-kn,#13283A);color:#E8F0F6;border-radius:999rem;padding:.25rem .625rem;font-size:var(--fs-xs,.75rem);line-height:1.4}
+.ps-pult .pp-motorchip[data-an="ja"]{border-color:rgba(61,220,151,.5);color:var(--st-ok,#3DDC97)}
+.ps-pult .pp-motorchip[data-an="nein"]{color:var(--tx-muted,#8FA6B8)}
 .ps-pult .pp-kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;margin-bottom:.875rem}
 .ps-pult .pp-kachel{background:var(--ps-kn,#13283A);border:1px solid #1D3549;border-radius:.75rem;padding:.625rem .75rem}
 .ps-pult .pp-kachel b{display:block;font-size:var(--fs-xl,1.25rem);color:var(--ps-gold,#FFD27A)}
@@ -106,12 +106,14 @@ function AblaufZeile({ a, offen, umschalten, knoepfe = null }) {
 
 const FILTER = [["alle", "Alle"], ["darunter", "Unter dem Maximum"], ["auftraege", "Mit Aufträgen"]];
 
-export default function Pupitre({ profil = null, lesen = null, start = null, bereich = "plan", regelnAn = pupitreRegelnAn, porten = null, motorAn = pupitreMotorAn, motorPorten = null, stoppAn = pupitreStoppAn, stoppPorten = null }) {
+export default function Pupitre({ profil = null, lesen = null, start = null, bereich = "plan", regelnAn = pupitreRegelnAn, porten = null, motorAn = pupitreMotorAn, motorPorten = null, stoppAn = pupitreStoppAn, stoppPorten = null, maxOhneProjekteGate = maxOhneProjekteAn, kettenEinzelnGate = kettenEinzelnAn }) {
   const [pult, setPult] = useState(start);
   const [stand, setStand] = useState(0);   // P2 : relire après un réglage
   const [regeln] = useState(() => { try { return regelnAn() === true; } catch { return false; } });
   const [motor] = useState(() => { try { return motorAn() === true; } catch { return false; } });
   const [stopp] = useState(() => { try { return stoppAn() === true; } catch { return false; } });
+  const [ohneProjekte] = useState(() => { try { return maxOhneProjekteGate() === true; } catch { return false; } });   // fix:planspiel_max_ohne_projekte_1220
+  const [einzeln] = useState(() => { try { return kettenEinzelnGate() === true; } catch { return false; } });   // fix:planspiel_ketten_einzeln_1220
   const [fehler, setFehler] = useState(false);
   const [wahl, setWahl] = useState(bereich);
   const [filter, setFilter] = useState("alle");
@@ -124,7 +126,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
     Promise.resolve().then(() => (lesen ? lesen({ profil }) : pultLesen({ profil }))).then((p) => { if (lebt) setPult(p); }, () => { if (lebt) setFehler(true); });
     return () => { lebt = false; };
   }, [profil, lesen, start, stand]);
-  const r = useRegler({ pult, profil, porten, neuLesen: async () => setStand((n) => n + 1), aktiv: regeln });
+  const r = useRegler({ pult, profil, porten, neuLesen: async () => setStand((n) => n + 1), aktiv: regeln, ohneProjekte, einzeln });
   const gruppe = useMemo(() => (!pult ? null : wahl === "lohn" ? pult.lohn : pult.domaenen.find((d) => d.id === wahl) || pult.domaenen[0]), [pult, wahl]);
   const liste = useMemo(() => {
     if (!gruppe) return [];
@@ -135,7 +137,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
   if (fehler) return <section className="ps-pult" data-anker="planspiel-pupitre"><p className="pp-unter" role="alert">{tt("Das Steuerpult lädt gerade nicht. Öffne den Reiter noch einmal.")}</p></section>;
   if (!pult) return <section className="ps-pult" data-anker="planspiel-pupitre"><p className="pp-unter" role="status">{tt("Das Steuerpult wird geladen …")}</p></section>;
   const s = pult.schluessel;
-  const chip = (an, text) => <span key={text} className="pp-chip" data-an={an == null ? "" : an ? "ja" : "nein"}>{`${tt(text)}: ${an == null ? tt("nicht gemessen") : an ? tt("an") : tt("aus")}`}</span>;
+  const chip = (an, text) => <span key={text} className="pp-motorchip" data-an={an == null ? "" : an ? "ja" : "nein"}>{`${tt(text)}: ${an == null ? tt("nicht gemessen") : an ? tt("an") : tt("aus")}`}</span>;
   const sm = pult.summe;
   return (
     <section className="ps-pult" data-anker="planspiel-pupitre" aria-label={tt("Steuerpult des Zwillings")}>
@@ -148,7 +150,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
         {chip(s ? s.kette : null, "Ketten-Regler")}
       </div>
       <div className="pp-kacheln">
-        <div className="pp-kachel"><b>{`${sm.amMaximum} / ${sm.ablaeufe}`}</b><span>{tt("Abläufe am Maximum")}</span></div>
+        <div className="pp-kachel"><b>{sm.ablaeufe > 0 && sm.nichtGemessen === sm.ablaeufe ? tt("nicht gemessen") : `${sm.amMaximum} / ${sm.ablaeufe}${sm.nichtGemessen > 0 ? ` · ${sm.nichtGemessen} ${tt("nicht gemessen")}` : ""}`}</b><span>{tt("Abläufe am Maximum")}</span></div>
         <div className="pp-kachel"><b>{zahl(sm.wartetJa)}</b><span>{tt("warten auf Ja")}</span></div>
         <div className="pp-kachel"><b>{zahl(sm.einspruch)}</b><span>{tt("Einspruchsfrist läuft")}</span></div>
         <div className="pp-kachel"><b>{zahl(sm.ausgefuehrt)}</b><span>{tt("selbst ausgeführt")}</span></div>
@@ -158,7 +160,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
       <div className="pp-reiter" role="group" aria-label={tt("Bereich")}>
         {pult.domaenen.map((d) => (
           <button key={d.id} type="button" aria-pressed={wahl === d.id} data-bereich={d.id} onClick={() => { setWahl(d.id); setOffen(null); setZeigen(SEITE); }}>
-            {tt(d.name)}<em>{`${d.zahl.amMaximum}/${d.zahl.ablaeufe}`}</em>
+            {tt(d.name)}<em>{d.zahl.ablaeufe > 0 && d.zahl.nichtGemessen === d.zahl.ablaeufe ? tt("nicht gemessen") : `${d.zahl.amMaximum}/${d.zahl.ablaeufe}${d.zahl.nichtGemessen > 0 ? ` · ${d.zahl.nichtGemessen} ${tt("nicht gemessen")}` : ""}`}</em>
           </button>
         ))}
         <button type="button" aria-pressed={wahl === "lohn"} data-bereich="lohn" onClick={() => { setWahl("lohn"); setOffen(null); setZeigen(SEITE); }}>{tt("Lohn")}<em>{tt("manuell")}</em></button>
@@ -167,7 +169,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
         <div className="pp-chips" role="group" aria-label={tt(gruppe.name)}>
           {chip(gruppe.wirkungAn, "Ausführer im Bereich")}
           {chip(gruppe.lueckenAn, "Lücken geschlossen")}
-          <span className="pp-chip">{`${tt("Selbstständigkeit des Bereichs")}: ${gruppe.autopilot == null ? tt("nicht gemessen") : `${tt("Stufe")} ${gruppe.autopilot}`}`}</span>
+          <span className="pp-motorchip">{`${tt("Selbstständigkeit des Bereichs")}: ${gruppe.autopilot == null ? tt("nicht gemessen") : `${tt("Stufe")} ${gruppe.autopilot}`}`}</span>
         </div>
       ) : null}
       {regeln ? <ReglerLeiste r={r} gruppe={wahl === "lohn" ? null : gruppe} /> : null}
@@ -181,7 +183,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
       </ul>
       {!liste.length ? <p className="pp-hinweis">{tt("Keine Abläufe in dieser Auswahl.")}</p> : null}
       {liste.length > zeigen ? <button type="button" className="pp-mehr" onClick={() => setZeigen(zeigen + SEITE)}>{`${tt("Mehr zeigen")} (${liste.length - zeigen})`}</button> : null}
-      {motor ? <MotorPult pult={pult} profil={profil} porten={motorPorten} neuLesen={async () => setStand((n) => n + 1)} /> : null}
+      {motor ? <MotorPult pult={pult} profil={profil} porten={motorPorten} neuLesen={async () => setStand((n) => n + 1)} ohneProjekte={ohneProjekte} einzeln={einzeln} /> : null}
       <p className="pp-hinweis">{tt("Stufen: 1 Signal · 2 Vorschlag · 3 nach Ja · 4 allein mit Einspruch und Rückgängig · 5 noch nicht gebaut. Das Maximum ist das, was der Code des Schritts erlaubt.")}</p>
     </section>
   );

@@ -17,7 +17,7 @@ const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const BASIS_MD5 = {   // git show de1b1cdadb:<fichier> | md5sum
   "../../ln/components/LnManagementView.jsx": "e7ef29dd76b1adf761fa23ac444d59ca",
   "../../ln/components/LnZentrale.jsx": "82ec49f933bcbd2025b9cacff5f7ac7e",
-  "../../smart/components/Lage.jsx": "1d196a3b3866385da5baef5b7355eef6",
+  "../../smart/components/Lage.jsx": "b8f67b2bf9ee4b1d5da9e0d821485ea4",   // K-ROUGES-R7D (20.12, REPLI entlasten-1215 : 601 → 600 lignes) : md5 mis à jour — l'import heuteBueroDazu du bas replié sur la ligne existante de c3oxUtc, aucun autre octet ; avant : cffaa03f8d6904cc36f4ef9229d744da · K-HEUTE-BUERO (19.12.2026, relecture K-REVUE-5 D2) : md5 mis à jour — l.432 enveloppée par heuteBueroDazu + 1 import en bas (concept:v2_heute_buero_1219, AUS : élément tel quel) ; avant : 1d196a3b3866385da5baef5b7355eef6
   "../../projektierung/components/ProjektierungBereich.jsx": "972eae110fb9ace0929b7c9291efcc35",   // audit modA (08.12) : md5 mis à jour — la liste illisible et les réglages non lus se disent (hier : 03ed5cd1521eb58380a26be2bcd58718) · M9 (01.12) : md5 mis à jour — pdfZeigen rejoint l'import existant de ../ergebnis.js, réserve M3 (5) du lot g-2 (hier : 8e386b624b57939f37105e2ad6697253, avant : 838f0681319effa71a000c406dfe4445, base de1b1cdadb)
   "../../mitteilungen/components/MitteilungenZentrale.jsx": "730ec5c363e8cf220d74acdbc738fc90",
 };
@@ -98,6 +98,10 @@ function ohne1058c(rel, s) {
     s = s.replace(/ const bandAn = !imTeam && enteteVueAn\("msgs"\);[^\n]*/, "");
     s = s.replace("{!imTeam && !bandAn && <ModulKopf", "{!imTeam && <ModulKopf");
     s = s.replace('{bandAn ? null : <ModulBereiche anker="mitteilungen"', '<ModulBereiche anker="mitteilungen"').replace("onWahl={setBereich} />}", "onWahl={setBereich} />");
+    // fix:kein_falsches_gruen_1219 (e4371fd176e, lot A, AUS) : « lecture tombée ≠ zéro » dans Mitteilungen — pas de 1058-c : retiré aussi (paires exactes, les 3 lignes d'e4371fd176e).
+    s = s.replace("import { tt } from \"../../../i18n.js\"; import { keinFalschesGruenAn } from \"../../../lib/keinFalschesGruen1219.js\";", () => "import { tt } from \"../../../i18n.js\";");
+    s = s.replace("  const teilGelesen = keinFalschesGruenAn() && schlange.ungelesen.length > 0; const gesamtText = teilGelesen ? (zahlen.gesamt ? `mind. ${zahlen.gesamt}` : \"nicht gelesen\") : zahlen.gesamt;   /* fix:kein_falsches_gruen_1219 : une source non lue → le compte n'est pas « 0 » */ const chips = [{ id: \"alle\", label: \"Alle\", n: gesamtText }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))]", () => "  const chips = [{ id: \"alle\", label: \"Alle\", n: zahlen.gesamt }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))]");
+    s = s.replace("        kennzahl={{ wert: gesamtText, label: zahlen.gesamt === 1 && !teilGelesen ? \"wartet\" : \"warten\" }} />}", () => "        kennzahl={{ wert: zahlen.gesamt, label: zahlen.gesamt === 1 ? \"wartet\" : \"warten\" }} />}");
   }
   return s;
 }

@@ -13,8 +13,9 @@
 //    casse  — casse : dit comment, et qui le reprend.
 //  Fonctionnel : b6bis-wa-leser-pglite.test.js (lecteurs JS et SQL nourris d'une carte avec clés « # »).
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
+import { istPaie } from "../../../scripts/paie-garde.mjs";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 
@@ -27,6 +28,7 @@ function scan() {
       const p = path.posix.join(d, n.name);
       if (n.isDirectory()) { if (n.name === "node_modules" || n.name === "__tests__" || p === "src/modules/lohn") continue; lauf(p); continue; }
       if (!/\.(js|jsx|mjs|sql|ts)$/.test(n.name) || /\.test\./.test(n.name)) continue;
+      if (istPaie(p) || /lohn/i.test(p)) continue;   // K-TOUT-4a (20.12) : la paie n'est jamais ouverte (règle de scripts/bank-wache.mjs) ; aucun fichier classé n'en est
       const z = fs.readFileSync(path.join(ROOT, p), "utf8").split("\n").filter((l) => RE.test(l)).length;
       if (z) out[p] = z;
     }
@@ -142,12 +144,14 @@ export const LESER = {
   "supabase/migrations/20261130180000_hf_b6bis_kv_tabellen_lesen_maid.sql": [6, "filtre", "kv_tabellen_lesen (branche tables, domaine wa) : clés par nom des tables, clés ^[^_#]+# du KV telles quelles"],
   "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql": [5, "nom", "G4-fix : bestaetigung_erinnern et bestaetigung_einsatzplanung_erinnern re-émis (dernière déf.) — lecture de state:wa inchangée (corps de 150200 / 180100, + « gesendet » dans daten)"], "supabase/migrations/20261217120600_vernetzung_ereignis.sql": [1, "nennt", "C23 : libellé d'une ligne de données (l.65, « kv:state:wa ») de la table des événements Vernetzung V7 ; ne lit pas la valeur (relu le 17.12)"],
   "supabase/migrations/20261218520000_v2_erinnerung_sofort_l3.sql": [2, "nom", "V2-TERRAIN L3 (18.12, concept:v2_erinnerung_sofort_1218, AUS = rien lu) : déclencheur v2_erinnerung_sofort sur state:conf2 ; l.44 lit state:wa ENTIÈRE comme les ticks G4-fix 20261130198600 (même lecture, même fusion « ohne: » de state:wa_ohne) et la passe au MÊME juge bestaetigung_offen_anwesend (p_wa ->> wk par nom, kv_ts) ; l.14 commentaire. Fonction SECURITY DEFINER, exécution retirée à public/anon/authenticated : ne rend rien, ne pose aucune cloche, ne fait que poser zurueckgezogen_am sur les rappels de confirmation devenus sans objet — aucune donnée d'un MA montrée à un autre"],
+  "supabase/migrations/20261219506301_v2_erinnerung_version_server.sql": [1, "nom", "L3-version (053564a1ea, écrite, non appliquée ; K-TOUT-4a 20.12 classée) : redéfinit v2_erinnerung_sofort — l.76 lit state:wa ENTIÈRE comme 20261218520000, filtre « ohne: » (l.86), la passe au MÊME juge bestaetigung_offen_anwesend (p_wa ->> wk par nom) ; clé AN : une réponse sur une version dépassée ne compte pas"],
   "supabase/rollback/20261123110000_homonym_conf2_fusion_inverse.sql": [1, "nennt", "inverse (commentaire)"],
   "supabase/rollback/20261129960000_hf_b6bis_woche_gesendet_per_maid_inverse.sql": [2, "nom", "inverse : B6 par nom (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960100_hf_b6bis_wkarte_maid_schluessel_inverse.sql": [1, "nennt", "inverse (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid_inverse.sql": [1, "nennt", "inverse : la parité d'avant (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261130180000_hf_b6bis_kv_tabellen_lesen_maid_inverse.sql": [1, "nennt", "inverse : la porte de 20261030130400, sans fusion — rendrait « casse » la lecture par tables (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261130198600_g4fix_glocke_neues_senden_inverse.sql": [5, "nom", "inverse G4-fix : les corps de 150200 / 180100 (JAMAIS JOUÉ D'OFFICE)"],
+  "supabase/rollback/20261219506301_v2_erinnerung_version_server_inverse.sql": [1, "nom", "inverse de 20261219506301 (053564a1ea) : remet v2_erinnerung_sofort de 20261218520000 — l.18 même lecture de state:wa entière (JAMAIS JOUÉ D'OFFICE)"],
 };
 /** Lecteurs INDIRECTS (ne nomment pas state:wa : la reçoivent par une liste importée ou un paramètre). */
 export const INDIREKT = {

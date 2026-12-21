@@ -9,7 +9,7 @@
 //  Drehbuch : elle se prouve, elle ne se raconte pas.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs"; const HORS_PAIE = /(^|[^\w-])(lohn-abzuege-vorschuss|vorschuss-summe-abgezogen)([^\w-]|$)/;   // ancre lohn-abzuege-vorschuss (lue « vorschuss-summe-abgezogen ») : preuve dans la paie, non vérifiable – décision COORD 09:16Z
 import { liesDrehbuch } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { ankerPruefen } from "../../../scripts/v10/lauf4/code-anker.mjs";
 import { LOTS_K7, dateienFuer } from "../../../scripts/v10/lauf4/leser-anker.mjs";
@@ -49,7 +49,7 @@ describe("LAUF 4 · le port des résolus de la table signée", () => {
         //    est donc la PAIRE table + lieu de rendu, et c'est ce que porte
         //    `ankerQuelle` (« …sichten.js:70 (rendu …TeamleiterBereich.jsx:443) »).
         const parTableGelee = / \(rendu src\/.+:\d+\)$/.test(l.ankerQuelle);
-        if (!/^[.#[]/.test(l.anker) && !parTableGelee)
+        if (!/^[.#[]/.test(l.anker) && !parTableGelee && !HORS_PAIE.test(l.anker))
           expect(ankerPruefen(l.anker).vorschlag, `${l.anker} doit être au relevé`).toBeUndefined();
         if (parTableGelee) tablesGelees++;
       }

@@ -145,7 +145,45 @@ for k, name, typ, heim, code, dienst, status in rows:
 STADT_SIGNALE = "ort.kanal"
 if STADT_SIGNALE in aus and "keinInneres" not in aus[STADT_SIGNALE]:
     aus[STADT_SIGNALE] = ziel("SG", "objekte", hinweis="Lage: die Signale der Woche")
-# 2c) la porte d'Anträge dans la ville (PLANSPIEL-2 → PLANSPIEL-3, 19.12 ; clé fix:planspiel_antraege_tuer_1219, AUS) :
+# 2c) chaque Signal de la ville ouvre l'intérieur Signale, filtré sur SON type (ordre du Chef « tous les Signale visibles »,
+#     COORD 19.12 ; PLANSPIEL-2). Le type vient du plan V2 (src/modules/signale1216/signalPlan.js, lu tel quel) : le même
+#     type, sinon le type V2 qui le remplace (sa liste « vorher » nomme « regel:<code> » ou « glocke:<code> »). Rien d'inventé :
+#     un signal sans type V2 garde son intérieur de domaine ; la paie et l'absence gardent leur règle (jamais le motif).
+def signal_plan(datei="src/modules/signale1216/signalPlan.js"):
+    q = open(datei, encoding="utf-8").read()
+    i = q.index("export const SIGNALE = Object.freeze([")
+    k = q[i:q.index("\n]);", i)]
+    typen, vorher = set(), {}
+    for teil in re.split(r"\n\s*T\(", k)[1:]:
+        m = re.match(r'\s*"([a-z0-9_]+)"', teil)
+        if not m: continue
+        typ = m.group(1); typen.add(typ)
+        v = re.search(r"vorher:\s*\[([^\]]*)\]", teil)
+        for alt in (re.findall(r'"(?:regel|glocke):([a-z0-9_]+)"', v.group(1)) if v else []): vorher.setdefault(alt, set()).add(typ)
+    return typen, vorher
+SIG_TYPEN, SIG_VORHER = signal_plan()
+PAIE_SIG = re.compile(r"lohn|vorschuss|gehalt", re.I)
+for k in sorted(aus):
+    if not k.startswith("sig.") or "keinInneres" in aus[k] or ABWESENHEIT.search(k): continue
+    c = k[4:]
+    typ = c if c in SIG_TYPEN else (sorted(SIG_VORHER[c])[0] if len(SIG_VORHER.get(c, ())) == 1 else None)
+    if not typ or PAIE_SIG.search(typ): continue
+    aus[k] = ziel("SG", "objekte", filter={"element": f"sig.{typ}", "code": typ},
+                  hinweis="Signal der Stadt" if typ == c else "Signal der Stadt (im Signal-Plan V2 abgelöst)")
+# 2d) les 5 signaux SANS Ablauf (fenêtre P, 19.12) : chacun a SON lecteur (lesen/innen/signalOhneAblauf.js#LESER_JE_TYP, lu tel
+#     quel), ancre « signale », filtre sur son code. Ces types (bg_anzeige_frist, push_fehlt, kv_spiegel_fehler, dauerauftrag, nachricht)
+#     ne sont pas (encore) des éléments de la ville : la règle ne s'applique qu'à un « sig.<type> » présent dans la fiche.
+def leser_ohne_ablauf(datei="src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"):
+    if not os.path.exists(datei): return {}
+    q = open(datei, encoding="utf-8").read()
+    m = re.search(r"LESER_JE_TYP\s*=\s*Object\.freeze\(\{([^}]*)\}\)", q)
+    return dict(re.findall(r'([a-z0-9_]+):\s*"(signalInnen[A-Za-z0-9]+)"', m.group(1))) if m else {}
+LESER_OHNE_ABLAUF = leser_ohne_ablauf()
+for k in sorted(aus):
+    if k.startswith("sig.") and k[4:] in LESER_OHNE_ABLAUF and "keinInneres" not in aus[k]:
+        aus[k] = {"domaene": "signale", "datei": "lesen/innen/signale.js", "leser": LESER_OHNE_ABLAUF[k[4:]], "anker": "signale",
+                  "filter": {"code": k[4:]}, "hinweis": "Signal ohne Ablauf"}
+# 2e) la porte d'Anträge dans la ville (PLANSPIEL-2 → PLANSPIEL-3, 19.12 ; clé fix:planspiel_antraege_tuer_1219, AUS) :
 #     aucun lieu peint n'ouvrait l'intérieur Anträge (ses 16 éléments habitent ailleurs, aucun n'est un lieu). La gare g3
 #     (« Hier bestätigt der Mitarbeiter seine Schicht ») ouvre, clé AN, les Anträge de la semaine (Schichttausch, Abwesenheit :
 #     l'état seulement). Le Wochenplan garde ses portes g2 et bed.gleis. AUS : l'entrée de g3 est lue comme avant, à l'octet ;
@@ -167,7 +205,7 @@ assert len(aus) == len(rows) == len(zeilen)
 zaehl = collections.Counter((z.get("domaene") or "—", "kein" if "keinInneres" in z else "ja") for z in aus.values())
 roh = json.dumps({"_quelle": "scripts/planspiel-1218/zuordnung.py (classement : scripts/planspiel-1218/inventar.py ; surcharge : zuordnung-p2.json)",
            "anzahl": len(aus), "elemente": dict(sorted(aus.items()))}, ensure_ascii=False, indent=1)
-# « tueren » (§ 2c) sur UNE ligne, après « elemente » : le texte de « elemente » reste celui d'avant, ligne pour ligne
+# « tueren » (§ 2e) sur UNE ligne, après « elemente » : le texte de « elemente » reste celui d'avant, ligne pour ligne
 if tueren: roh = roh[:-2] + ',\n "tueren": ' + json.dumps(tueren, ensure_ascii=False) + "\n}"
 open(JSON_AUS, "w").write(roh)
 lignes = ["# PLANSPIEL — LA table élément → intérieur (LOT 10, généré)", "",

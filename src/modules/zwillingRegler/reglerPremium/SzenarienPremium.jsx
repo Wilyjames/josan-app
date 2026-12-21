@@ -13,6 +13,7 @@ import { profilName } from "../components/VerteilungRegler.jsx";
 import { Held, Teil, Marke, Leer, Balken } from "../premium/leitstandBausteine.jsx";
 import { signiert } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
+import { farbeAn } from "../farbePremium.js";
 import { ersatzVergleich, fristVergleich, berlinTag, berlinUhr } from "./modell.js";
 import { q6An } from "../q6/schalter.js";   // Q6 l.166 : le Personal- / Baustelle-Ausfall s'übernimmt dans le plan
 import { PLAN_ARTEN } from "../leitstand/simulator.js";
@@ -193,7 +194,7 @@ export default function SzenarienPremium({ daten, P, melden, neu }) {
               {liste.map((s) => {
                 const k = ab.a === s.id ? "A" : ab.b === s.id ? "B" : null;
                 return (
-                  <li key={s.id} className="zr-sz" data-szenario={s.id} {...(k ? { "data-wahl": "" } : {})}>
+                  <li key={s.id} className="zr-sz" data-szenario={s.id} {...(k ? { "data-wahl": "" } : {})} {...(k && farbeAn() ? { "data-zp-ab": k } : {})}>
                     <button type="button" className="zr-sz-buchstabe" style={{ border: 0, cursor: "pointer", font: "inherit" }} aria-pressed={!!k} aria-label={tt(k ? `Als ${k} markiert — abwählen` : "Zum Vergleich markieren")} onClick={() => markieren(s.id)} title={tt("Zum Vergleich markieren")}>{k || "A/B"}</button>
                     <div>
                       <div className="zpl-reihe">

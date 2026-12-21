@@ -9,7 +9,11 @@ import { fileURLToPath } from "node:url";
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(HIER, "../..");
 const DISS = path.join(WURZEL, "docs/ablaeufe-1216/dissection");
-const lies = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+// K-TROUS-FILS : un chemin de paie (« lohn » n'importe où dans le chemin entier, /i, ou un des fichiers de paie nommés) est écarté PAR LE NOM,
+// AVANT toute lecture : jamais ouvert. Une source de paie écartée rend une liste vide ; l'écriture du fichier est alors refusée (voir plus bas).
+const PAIE_WEG = (p) => /lohn|abwesenheitenview|vertretungquelle/i.test(String(p)) || /(^|[\\/])woche\.js$/i.test(String(p));
+let PAIE_UEBERSPRUNGEN = false;
+const lies = (p) => { if (PAIE_WEG(p)) { PAIE_UEBERSPRUNGEN = true; return { regler_ohne_wirkung: [], schutz: [] }; } return JSON.parse(fs.readFileSync(p, "utf8")); };
 const K = lies(path.join(HIER, "KATALOG.json"));
 const SRC = { D2: lies(path.join(DISS, "D2.json")), D4: lies(path.join(DISS, "D4.json")), D5: lies(path.join(DISS, "D5.json")), DL: lies(path.join(DISS, "lohn/DL.json")) };
 const kurz = (x, n = 240) => { const s = String(x ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
@@ -147,10 +151,15 @@ const OUT = {
   lots: LOTS.map((l) => ({ ...l, ...jeLot[l.id] })),
   regler_ohne_wirkung: row, schutz, luecken, loeschen,
 };
+// K-TROUS-FILS : lu par le banc zuordnung-ohne-paie-1219 (contrôle de tout ce qui ne dépend pas d'une source de paie).
+export const OUT_FUER_BANC = OUT;
 const M = ["# VERNETZUNG — Lose (erzeugt)", "", "Erzeugt durch `docs/ablaeufe-1217/vernetzung-bauen.mjs` aus `KATALOG.json` und den Dissektionen. Die Beschreibung jedes Loses steht in `VERNETZUNG.md`.", "",
   `Summe : ${OUT.zaehlung.regler_ohne_wirkung} Regler ohne Wirkung · ${OUT.zaehlung.schutz} Schutz → Regler · ${OUT.zaehlung.luecken} Lücken · ${OUT.zaehlung.loeschen} alte Abläufe zu löschen · ${OUT.lots.length} Lose.`, "",
   "| Los | Teil | Titel | Schlüssel (AUS) | nach | Regler o. W. | Schutz | Lücken | Löschen | Muster / Ereignis |", "|---|---|---|---|---|---:|---:|---:|---:|---|"];
 for (const l of OUT.lots) M.push(`| ${l.id} | ${l.teil} | ${l.titel} | \`${l.schluessel}\` | ${l.nach.join(", ") || "—"} | ${l.regler_ohne_wirkung} | ${l.schutz} | ${l.luecken} | ${l.loeschen} | ${[...Object.entries(l.muster), ...Object.entries(l.ereignis)].map(([k, v]) => `${k} ${v}`).join(" · ") || "—"} |`);
 const ausg = [[path.join(HIER, "VERNETZUNG-ZUORDNUNG.json"), JSON.stringify(OUT, null, 1) + "\n"], [path.join(HIER, "VERNETZUNG-LOSE.md"), M.join("\n") + "\n"]];
-if (process.argv.includes("--check")) { const alt = ausg.filter(([f, c]) => !fs.existsSync(f) || fs.readFileSync(f, "utf8") !== c); alt.forEach(([f]) => console.log("NICHT AKTUELL", path.relative(WURZEL, f))); process.exit(alt.length ? 1 : 0); }
-if (import.meta.url === `file://${process.argv[1]}`) { for (const [f, c] of ausg) fs.writeFileSync(f, c); console.log(JSON.stringify(OUT.zaehlung)); for (const l of OUT.lots) console.log(l.id, l.regler_ohne_wirkung, l.schutz, l.luecken, l.loeschen); }
+// K-TROUS-FILS : ce contrôle et l'écriture ne tournent QUE quand le script est lancé lui-même (avant : un import par domaenen-bauen.mjs --check
+// déclenchait aussi ce contrôle, par hasard). Une source de paie écartée par le nom ne peut pas être comparée : « non vérifié », jamais « à jour ».
+const ALS_SKRIPT = import.meta.url === `file://${process.argv[1]}`;
+if (ALS_SKRIPT && process.argv.includes("--check")) { if (PAIE_UEBERSPRUNGEN) { console.log("NICHT GEPRÜFT : une source de paie est écartée par le nom (jamais lue)."); process.exit(2); } const alt = ausg.filter(([f, c]) => !fs.existsSync(f) || fs.readFileSync(f, "utf8") !== c); alt.forEach(([f]) => console.log("NICHT AKTUELL", path.relative(WURZEL, f))); process.exit(alt.length ? 1 : 0); }
+if (import.meta.url === `file://${process.argv[1]}`) { if (PAIE_UEBERSPRUNGEN) { console.error("vernetzung-bauen : une source de paie est écartée par le nom (jamais lue) ; écriture refusée, le fichier committé garde ses lignes de paie."); process.exit(2); } for (const [f, c] of ausg) fs.writeFileSync(f, c); console.log(JSON.stringify(OUT.zaehlung)); for (const l of OUT.lots) console.log(l.id, l.regler_ohne_wirkung, l.schutz, l.luecken, l.loeschen); }

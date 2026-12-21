@@ -4,12 +4,16 @@
 //  ② réelle, Wochenplan lu, aucune intervention : le VRAI 0 reste (« 0 · Prognose », compteurs 0, « 0 Einsätze »).
 //  ③ copie (kopie) : rendu inchangé (les chiffres de la copie).
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { LageVollAnsicht } from "../V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT } from "../kopie.js";
 
+// fix:lage_voll_c1_1219 (19.12, V2-SELBST, ordre COORD) : la ligne du total (l.89) est sous cette clé ; AUS = l'écran d'avant (banc lage-voll-c1-1219).
+beforeEach(() => schalterLeserSetzen(() => ({ "fix:lage_voll_c1_1219": "an" })));
+afterEach(() => schalterLeserSetzen(null));
 const JETZT = 29923200;   // minutes, un instant quelconque
 const echt = (o) => ({ verdikte: [], kopie: false, jetzt: JETZT, bis: null, stand: "Fr 18.12.2026", kopf: null, quellen: {}, ...o });
 const gesamt = (html) => (html.match(/data-v2l-gesamt="">([^<]*)</) || [])[1];

@@ -40,6 +40,7 @@
 //   ⑪ (r4, k97p B1) une Vertretung que D1 désigne (titulaire en fenêtre d'absence, sans jour urlaub/krank/frei)
 //     porte l'étape et RELAIE (42501 avec le bouchon d'avant) ; le titulaire absent ne relaie plus (42501)
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -182,13 +183,13 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     await schalter({});
     // SANS D1 : la garde ⓪ lève P0001, et rien ne reste (ni table, ni fonction)
     expect((await eins("select to_regprocedure('public.tagesbericht_traeger_am(text,date)')::text p")).p, "D1 absente").toBeNull();
-    const ohneD1 = await meldung(db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8"))));
+    const ohneD1 = await meldung(db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8")))));
     expect(ohneD1).toMatch(/^P0001 D1 \(20261125200000_tagesbericht_vertretung\) doit être posée avant 20261125270000/);
     expect(await eins("select to_regclass('public.tagesbericht_ablaeufe')::text t")).toEqual({ t: null });
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, `${f} sans D1`).toBeNull();
     // D1 (fixture, md5 épinglé), puis la nôtre
     expect(md5(fs.readFileSync(D1_FIXTURE, "utf8")).slice(0, 12)).toBe(D1_MD5);
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(D1_FIXTURE, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(D1_FIXTURE, "utf8"))));
     // Q6 : la fonction « geteilt » est partagée (case de D1) — sans elle, deux titulaires = konflikt
     await q("update public.tagesbericht_funktionen set geteilt = true where id = 'geteilt'");
     await spielen(db, MIG);
@@ -414,14 +415,14 @@ describe("Tagesbericht · G2 · Ablauf (serveur)", () => {
     const D1 = "select to_regprocedure('public.tagesbericht_traeger_am(text,date)')::text p";
     const d1Vorher = (await eins(D1)).p;
     expect(fs.readFileSync(INVERSE, "utf8").replace(/--[^\n]*/g, ""), "l'inverse ne touche jamais le nom de D1").not.toMatch(/tagesbericht_traeger_am/);
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE, "utf8"))));
     expect((await eins(D1)).p, "tagesbericht_traeger_am tel quel").toBe(d1Vorher);
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
     expect(await code(lesen("gf"))).toBe("42883");
     expect(await stand(), "table et modèles gardés").toEqual(zeilen);
     expect(await code(rpc("bea", "select public.tagesbericht_lesen(null, '2026-11-01', '2026-11-20') r")), "la base marche").toBe("ok");
     expect(await code(rpc("gf", "select public.tagesbericht_team('2026-11-01', '2026-11-20') r"))).toBe("ok");
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE, "utf8"))));   // l'inverse se rejoue
     await spielen(db, MIG);
     await spielen(db, MIG);
     expect(await lesen("gf")).toEqual(vorher);

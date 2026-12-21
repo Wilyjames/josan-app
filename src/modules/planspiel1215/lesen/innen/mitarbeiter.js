@@ -30,13 +30,14 @@
 //  le Mitarbeiter lui-même (betrachter « mitarbeiter », option `selbst` = son id) → lui seul ; sinon { verweigert: true }.
 // ============================================================
 import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
+import { ablaufOeffnenAn } from "../../../../lib/fixPlanspielInnenAblaufOeffnen1220.js";   // P-INNEN-ABLAUF-OEFFNEN (AUS : rien)
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 // BUERO = la même liste que la BUERO_LISTE du lecteur RPC de la Vernetzung (le banc compare les deux) ; leserRpc.js n'est pas
 // importé : il tire Supabase (garde H4 ④).
 import { BUERO } from "../signale.js";
 import { namenRegel, quellenStand, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "./_innen.js";   // LA règle des noms et la garde d'absence F43 B3 (PLANSPIEL-2)
 const ABWESENHEIT_SCHRITT = "Schritt einer Abwesenheit";   // le pas d'une absence, comme lesen/zentrale.js
-import { nichtGelesenText } from "./quelleWort.js";   // le mot allemand d'une source (19.12)
+import { nichtGelesenText } from "./quelleWort.js";   // le mot allemand d'une source (19.12)   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
 
 export const INNEN_MITARBEITER_SCHALTER = "planspiel:innen_mitarbeiter_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -98,6 +99,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche gewählt: die Woche ist nicht gelesen." });
   const Q = Object.fromEntries(QUELLEN.map((k) => [k, quelle(q, k)]));
+  const AO = ablaufOeffnenAn(q);   // P-INNEN-ABLAUF-OEFFNEN (fix:planspiel_innen_ablauf_oeffnen_1220, AUS : faux, le modèle d'avant)
   for (const k of QUELLEN) if (!Q[k]) nichtGelesen.push({ id: k, text: nichtGelesenText(k) });
 
   // qui : la liste des MA (Stammdaten), sinon les ids vus dans les sources ; ordre des ids (jamais un rang)
@@ -163,7 +165,8 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
         const name = abw ? ABWESENHEIT_TITEL : txt(folge.modell && folge.modell.name) || "Ablauf";
         ablaeufe.push({ ketteId: txt(k.id), name, lohn: /lohn/i.test(mid) || undefined,
           schritt: jetzt && !/lohn/i.test(mid) ? (abw ? ABWESENHEIT_SCHRITT : txt(jetzt.titel)) : null, frist,
-          fertig: lage.filter((z) => z.stand === "erledigt").length, gesamt: lage.length });
+          fertig: lage.filter((z) => z.stand === "erledigt").length, gesamt: lage.length,
+          ...(AO && !abw && !/lohn/i.test(mid) && mid ? { ablaufId: mid, laufend: jetzt ? 1 : 0 } : {}) });   // P-INNEN-ABLAUF-OEFFNEN : AN, l'id du modèle (ni paie, ni absence)
       }
     }
 
@@ -180,7 +183,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
   const raus = eintraege.map(({ key, ...r }) => (sicht.namen ? { id: key, ...r } : r));
   // F43 B1 : un compte qui ne voit que lui-même (Mitarbeiter, « Du ») ne compte que lui-même — jamais les absences ni les
   //  chiffres des collègues
-  const gezeigt = sicht.alle ? null : new Set(alle);
+  const gezeigt = sicht.alle && !txt(ma) ? null : new Set(alle);   // F40 B3 : aussi le bureau qui a choisi `ma`
   const meins = (z) => !gezeigt || gezeigt.has(txt(z.ma));
   const zahl = (k) => (Q[k] ? Q[k].filter((z) => meins(z) && (k === "unterkunft" || k === "antraege" ? imZeitraum(z) : inW(z))).length : NICHT_GELESEN);
   const ablaeufe = raus.flatMap((m) => (Array.isArray(m.ablaeufe) ? m.ablaeufe.map((a) => ({ ...a, bei: m.anzeige })) : []));

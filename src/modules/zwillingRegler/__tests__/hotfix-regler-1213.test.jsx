@@ -7,7 +7,7 @@
 //   ③ l'écran : clé AUS = l'écran d'aujourd'hui ; AN = premium, sans grille vide, sans <select>, sans champ date
 //   ④ Selbstständigkeit, Szenarien, Verlauf : ce qui manque pour monter, avant/après, mots sans identifiant technique
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";

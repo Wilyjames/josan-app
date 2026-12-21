@@ -119,3 +119,53 @@ export function abweichungen(prognose, ziele = []) {
     return { name, zustand: "gemessen", abweichung: d, text: `${name}: ${d > 0 ? "+" : d < 0 ? "−" : "±"}${zahlDe(Math.abs(d))} ${wert.einheit}` };
   });
 }
+
+/**
+ * AUDIT 19 G5 (concept 19.2 « Soll / Ist : chacun avec unité, période et source ») — ce qu'une mesure ne dit pas, sans rien
+ * changer à `messwert` (ses objets restent identiques) : [] si période et source sont dites, sinon « Zeitraum » / « Quelle ».
+ */
+export function messwertLuecken(m) {
+  if (!m || typeof m !== "object") return ["Einheit", "Zeitraum", "Quelle"];
+  const l = [];
+  if (!m.einheit) l.push("Einheit");
+  if (m.fenster == null) l.push("Zeitraum");
+  if (m.quelle == null || m.quelle === "") l.push("Quelle");
+  return l;
+}
+
+// ------------------------------------------------------------
+//  Concept 19.2 « Soll / Ist : chacun avec unité, période et source » — la ligne affichable d'une mesure (clé fix:v2_messwert_luecken_1220,
+//  portée par anschluss/messwertLuecken1220.js ; ici PUR, rien n'est lu). `messwert` garde ses objets (il accepte quelle = null et un
+//  fenster absent : c'est l'AFFICHAGE qui doit dire ce qui manque). Une période ou une source absente s'écrit, jamais un blanc ni 0.
+// ------------------------------------------------------------
+const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
+/** La période d'une mesure en « TT.MM.JJJJ – TT.MM.JJJJ » ; absente ou illisible → null. */
+export function fensterAnzeige(f) {
+  if (!f || typeof f !== "object" || !ISO_TAG.test(txt(f.von)) || !ISO_TAG.test(txt(f.bis))) return null;
+  return `${deDatum(txt(f.von))} – ${deDatum(txt(f.bis))}`;
+}
+
+/**
+ * La ligne d'une mesure avec ses trois bases. rolle = « Soll » | « Ist ».
+ * → { rolle, wert (texte), einheit, zeitraum (texte), quelle (texte), luecken: ["Einheit"|"Zeitraum"|"Quelle"], vollstaendig, text }.
+ * Période absente ou illisible : « nicht gemessen » ; source absente : « nicht gelesen » ; unité absente : « nicht gemessen ».
+ */
+export function messwertBezug(rolle, m) {
+  const luecken = messwertLuecken(m);
+  const zeitraum = m && typeof m === "object" ? fensterAnzeige(m.fenster) : null;
+  if (zeitraum == null && !luecken.includes("Zeitraum")) luecken.push("Zeitraum");
+  const einheit = m && typeof m === "object" && txt(m.einheit) ? txt(m.einheit) : NICHT_GEMESSEN;
+  const quelleText = m && typeof m === "object" && txt(m.quelle) ? txt(m.quelle) : NICHT_GELESEN;
+  const wertText = messText(m);
+  const wert = wertText === NICHT_GEMESSEN ? `${NICHT_GEMESSEN} (${einheit})` : wertText;
+  const z = zeitraum == null ? NICHT_GEMESSEN : zeitraum;
+  return { rolle, wert: wertText, einheit, zeitraum: z, quelle: quelleText, luecken, vollstaendig: luecken.length === 0,
+    text: `${rolle}: ${wert} · Zeitraum: ${z} · Quelle: ${quelleText}` };
+}
+
+/** Soll und Ist, chacun avec sa ligne ; `luecken` = ce qui manque, par rôle (« Ist: Quelle »), [] si tout est dit. */
+export function sollIst(soll, ist) {
+  const zeilen = [messwertBezug("Soll", soll), messwertBezug("Ist", ist)];
+  return { zeilen, luecken: zeilen.flatMap((z) => z.luecken.map((l) => `${z.rolle}: ${l}`)), vollstaendig: zeilen.every((z) => z.vollstaendig) };
+}
+

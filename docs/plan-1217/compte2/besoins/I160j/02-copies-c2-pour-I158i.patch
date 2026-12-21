@@ -1,0 +1,26 @@
+diff --git a/src/modules/v2/anschluss/__tests__/fahrer-echt-r09-1219.test.js b/src/modules/v2/anschluss/__tests__/fahrer-echt-r09-1219.test.js
+index e2a5e7fdac..97076e325f 100644
+--- a/src/modules/v2/anschluss/__tests__/fahrer-echt-r09-1219.test.js
++++ b/src/modules/v2/anschluss/__tests__/fahrer-echt-r09-1219.test.js
+@@ -24,7 +24,7 @@ import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../werkzeugTor.js";
+ import { aktuellerLeser, verdikteSicht, VERLAUF_RECHT } from "../sicht.js";
+ import { ereignisseAusVerdikten } from "../../propagation/index.js";
+ 
+-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
++const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+ const ECHT = "concept:v2_echte_daten_1217";
+ const FAHRER = "fix:v2_fahrer_echt_1219";
+ const H = "2026-12-16";
+diff --git a/src/modules/v2/ansicht/prognose134/__tests__/prognose-host-1219.test.jsx b/src/modules/v2/ansicht/prognose134/__tests__/prognose-host-1219.test.jsx
+index aca77e35e1..1aff487fa6 100644
+--- a/src/modules/v2/ansicht/prognose134/__tests__/prognose-host-1219.test.jsx
++++ b/src/modules/v2/ansicht/prognose134/__tests__/prognose-host-1219.test.jsx
+@@ -26,7 +26,7 @@ import { prognoseHostLesen, NOCH_NICHT } from "../hostLesen.js";
+ import { PrognoseEcht } from "../PrognoseEcht.jsx";
+ import { V2_PROGNOSE_ECHT, KEIN_RECHT } from "../prognoseEcht.js";
+ 
+-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
++const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+ const ECHT = "concept:v2_echte_daten_1217";
+ const ZEIT = { [V2_ECRAN_ZEIT]: "an", [ZEIT_GENAU_SCHLUESSEL]: "an" };
+ const JETZT = new Date("2026-12-19T10:00:00Z");

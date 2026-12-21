@@ -1,0 +1,42 @@
+// ============================================================
+//  V2 · HEUTE BÜRO · HeuteBuero.jsx (K-HEUTE-BUERO, décision D9, 19.12.2026) — Josan parle le premier sur l'accueil du bureau.
+//  Modèle : josan.ma_heute (modules/assistent/maHeute.js) côté Mitarbeiter ; son chemin passe par AssistentFrage (épinglé),
+//  donc ici un point d'entrée voisin : l'accueil Lage (smart/components/Lage.jsx, ligne existante complétée + import en bas).
+//  « 3 Schichten heute offen · 2 Anträge warten » — comptes réels (zaehlen.js) ; « nicht gelesen » si une source manque.
+//  Profils : chefin, master, einsatzleiter (Disposition). Tout autre profil, et le Mitarbeiter (qui n'a pas cet accueil) : rien.
+//  Clé concept:v2_heute_buero_1219 AUS, ou concept:v2_echte_daten_1217 AUS : `heuteBueroDazu` rend l'élément TEL QUEL
+//  (même objet) — aucun hook, aucun calcul, l'accueil est identique à l'octet. Rien n'est écrit ni envoyé.
+// ============================================================
+import { useMemo } from "react";
+import { tt } from "../../../../i18n.js";
+import { heuteBueroAn } from "./schalter.js";
+import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
+import { useLeser } from "../../anschluss/leserHook.js";
+import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
+import { fuerProfil, offeneSchichtenHeute, wartendeAntraege, heuteBueroTeile } from "./zaehlen.js";
+
+/** La vue (pure pour les bancs). */
+export function HeuteBueroAnsicht({ schichten = null, antraege = null }) {
+  const teile = heuteBueroTeile({ schichten, antraege });
+  return (
+    <p className="sx-satz" role="status" data-anker="lage.heute.buero">
+      <b>Josan</b>: {teile.map((t, i) => <span key={t.key} data-heute-buero={t.key} data-gelesen={t.zahl == null ? "nein" : "ja"}>{i ? " · " : ""}{t.zahl == null ? tt(t.text) : <><b>{t.zahl}</b> {tt(t.text)}</>}</span>)}
+    </p>
+  );
+}
+
+/** Les comptes réels du jour, par les lecteurs existants. */
+export function HeuteBuero() {
+  const stand = useAppStand();
+  const leser = useLeser();
+  const heute = heuteIso();
+  const schichten = useMemo(() => { if (!stand) return null; try { return offeneSchichtenHeute(v2LageFuerLeser(stand, { heute, leser }), heute); } catch { return null; } }, [stand, leser, heute]);
+  const antraege = useMemo(() => { try { return wartendeAntraege(stand, leser); } catch { return null; } }, [stand, leser]);
+  return <HeuteBueroAnsicht schichten={schichten} antraege={antraege} />;
+}
+
+/** La porte de l'hôte : AUS ou profil hors liste → l'élément reçu, tel quel (même objet). */
+export function heuteBueroDazu(drole, el) {
+  if (!heuteBueroAn() || !fuerProfil(drole)) return el;
+  return <><HeuteBuero />{el}</>;
+}

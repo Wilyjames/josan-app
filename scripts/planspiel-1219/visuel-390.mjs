@@ -15,7 +15,7 @@
 //   · kontrast     : contraste < 4,5 (texte normal) ou < 3 (≥ 24 px, ou ≥ 18,66 px gras), fond effectif des ancêtres.
 //  Le texte peint dans le <canvas> de la ville n'est pas mesurable ici : il est dit « non mesuré ».
 //  Usage : node scripts/planspiel-1219/visuel-390.mjs [--wurzel=<arbre>] [--profile=…] [--breiten=360,390,414,1280]
-//          [--aus=docs/plan-1217/pose-m/visuel-390] [--ohne-bilder] [--kein-bericht] [--nur-bericht]   (les deux derniers : le banc visuel-1219)
+//          [--aus=docs/plan-1217/pose-m/visuel-390] [--ohne-bilder] [--kein-bericht] [--nur-bericht] [--fix] [--innen] [--ziele=id,…] [--an=clé1,clé2] [--bericht=<md>]   (les deux derniers : le banc visuel-1219)
 //  Sortie : <aus>/befunde.json, <aus>/captures/*.jpg, docs/plan-1217/pose-m/PLANSPIEL-VISUEL-390.md.
 // ============================================================
 import { createServer } from "vite";
@@ -36,12 +36,16 @@ const CAP = path.relative(path.dirname(BERICHT), path.join(AUS, "captures")).spl
 const SZENE_REL = "scripts/planspiel-1219/szene";
 const REITER = [["ueberblick", "Überblick"], ["laeuft", "Läuft"], ["platz", "Mein Platz"], ["stellen", "Einstellen"]];
 const FICHEN = [["baustelle", "Baustelle", "bs.A"], ["mitarbeiter", "Mitarbeiter", "prof.mitarbeiter"], ["ablauf", "Ablauf (Netz der Abläufe)", "netz"], ["signal", "Signal", "ort.kanal"]];
+// LIVRAISON §B (--innen) : les intérieurs (couche .pli) — les fiches ci-dessus plus les lieux dont l'intérieur est de PLANSPIEL-3 ;
+// --ziele=id1,id2 pour une autre liste
+const INNEN_ZIELE = typeof ARG.ziele === "string" ? ARG.ziele.split(",").filter(Boolean).map((id) => [id.replace(/[^a-z0-9]+/gi, "-"), id, id])
+  : [...FICHEN, ["i-unterkunft", "Unterkunft", "prof.unterkunft"], ["i-fahrgemeinschaft", "Fahrgemeinschaft", "prof.fahrgemeinschaft"], ["i-fuhrpark", "Fuhrpark", "prof.fuhrpark"], ["i-kraftstoff", "Kraftstoff", "prof.kraftstoff"], ["i-material", "Material", "prof.material"], ["i-qm", "QM", "prof.qm"], ["i-verwaltung", "Verwaltung", "prof.verwaltung"], ["i-teamleiter", "Teamleiter", "prof.teamleiter"], ["i-chefin", "Geschäftsführung", "prof.chefin"], ["q-quartiere", "Quartiere (V2)", "@quartiere"], ["q-zentrale", "Zentrale (Autopilot)", "@zentrale"]];   // §B : quartiere_echt / quartier_autopilot, ouverts par PL.innenStart
 // captures : toutes à 390 ; aux autres largeurs, chefin seulement (le rapport reste lisible)
 const MIT_BILD = (p, b) => !ARG["ohne-bilder"] && (b === 390 || p === "chefin");
 
 /** Le relevé, exécuté DANS la page. `wurzel` = sélecteur de la zone mesurée ; `mobil` = cible tactile mesurée. */
 function relevePage({ mobil }) {
-  const zone = [...document.querySelectorAll(".ps1215, .pl-seite, .pl-kopf, .pl-fragen, [data-geste^='planspiel-reiter']")];
+  const zone = [...document.querySelectorAll(".ps1215, .pl-seite, .pl-kopf, .pl-fragen, .pli, .ps-pult, [data-geste^='planspiel-reiter']")];   // §B : .ps-pult = le Steuerpult (planspiel:pupitre_1217), sous la ville
   const raus = new Set();
   const sichtbar = (e) => { const s = getComputedStyle(e); if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const name = (e) => { let s = e.tagName.toLowerCase(); if (e.classList.length) s += "." + [...e.classList].slice(0, 3).join("."); for (const a of ["data-o", "data-frage", "data-geh", "data-reiter", "data-f", "data-geste"]) if (e.hasAttribute(a)) { s += `[${a}=${e.getAttribute(a)}]`; break; } return s; };
@@ -125,7 +129,7 @@ async function zustand(browser, basis, profil, breite, thema) {
   const page = await ctx.newPage(); const fehler = [], fremd = [];
   page.on("pageerror", (e) => fehler.push(e.message.slice(0, 160)));
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.host); return r.abort(); });
-  await page.goto(`${basis}/${SZENE_REL}/visuel.html?p=${profil}${thema === "dunkel" ? "&dark=1" : ""}${ARG.fix ? "&fix=1" : ""}`, { timeout: 180000 });
+  await page.goto(`${basis}/${SZENE_REL}/visuel.html?p=${profil}${thema === "dunkel" ? "&dark=1" : ""}${ARG.fix ? "&fix=1" : ""}${ARG.innen ? "&innen=1" : ""}${typeof ARG.an === "string" ? `&an=${encodeURIComponent(ARG.an)}` : ""}`, { timeout: 180000 });
   await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 180000 });
   await page.click('[data-geste="planspiel-reiter-planspiel"]');
   await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 180000 });
@@ -139,20 +143,23 @@ async function zustand(browser, basis, profil, breite, thema) {
     let bild = null;
     if (MIT_BILD(profil, breite)) { bild = `captures/${profil}-${breite}-${thema}-${vue}.jpg`; await page.screenshot({ path: path.join(AUS, bild), type: "jpeg", quality: 55 }); }
     // le texte de la vue (panneau ouvert) : la preuve « clé AUS = le même texte qu'en prod » compare ceci entre deux arbres
-    const text = await page.evaluate(() => { const x = document.querySelector(".pl-seite:not([hidden])"); return x ? x.innerText.replace(/\s+/g, " ").trim() : ""; });
+    const text = await page.evaluate(() => { const x = document.querySelector(".pli") || document.querySelector(".pl-innen") || document.querySelector(".pl-seite:not([hidden])"); const p = document.querySelector(".ps-pult"); return [x, p].filter(Boolean).map((e) => e.innerText.replace(/\s+/g, " ").trim()).join(" ¶ "); });   // §B : + le texte du Steuerpult s'il est là (AUS : absent, texte inchangé)
     out.push({ profil, breite, thema, vue, titel, bild, text, ...r });
   };
   for (const [k, t] of REITER) { const b = await page.$(`button[data-frage="${k}"]`); if (!b) { out.push({ profil, breite, thema, vue: k, titel: t, fehlt: true, befunde: [] }); continue; } await b.click(); await messen(k, t); }
-  for (const [k, t, id] of FICHEN) {
+  for (const [k, t, id] of (ARG.innen ? INNEN_ZIELE : FICHEN)) {
     let ok = false;
     // le geste d'un doigt sur la maison (pointerdown, pointerup, click) — le chemin du téléphone ; Entrée seule n'ouvre rien en prod
-    ok = await page.evaluate((i) => { const g = document.querySelector(`.ps1215 .o[data-o="${i}"]`); if (!g) return false;
+    ok = await page.evaluate((i) => { if (i[0] === "@") { const PL = window.PL; return !!(PL && typeof PL.innenStart === "function" && PL.innenStart(i.slice(1))); } const g = document.querySelector(`.ps1215 .o[data-o="${i}"]`); if (!g) return false;
       for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; }, id);
     if (!ok) { out.push({ profil, breite, thema, vue: k, titel: t, fehlt: true, befunde: [] }); continue; }
-    ok = await page.waitForFunction(() => { const b = document.querySelector(".pl-seite:not([hidden]) .pl-blatt"); return !!b && b.innerText.trim().length > 0; }, null, { timeout: 15000 }).then(() => true, () => false);
+    // --innen : l'intérieur (couche .pli) ; sinon la fiche. Un lieu sans intérieur ouvre sa fiche : compté tel quel (vue « …·fiche »)
+    ok = await page.waitForFunction((innen) => { const p = innen && (document.querySelector(".pli") || document.querySelector(".pl-innen")); if (p && p.innerText.trim().length > 0 && !/Wird gelesen/.test(p.innerText)) return true; const b = document.querySelector(".pl-seite:not([hidden]) .pl-blatt"); return !!b && b.innerText.trim().length > 0; }, !!ARG.innen, { timeout: 15000 }).then(() => true, () => false);
     if (!ok) { out.push({ profil, breite, thema, vue: k, titel: t, fehlt: true, befunde: [] }); continue; }
-    await messen(k, t);
+    const innenOffen = ARG.innen ? await page.evaluate(() => !!(document.querySelector(".pli") || document.querySelector(".pl-innen"))) : false;
+    await messen(innenOffen || !ARG.innen ? k : `${k}·fiche`, innenOffen || !ARG.innen ? t : `${t} (fiche, kein Inneres)`);
     await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+    if (ARG.innen) for (let n = 0; n < 3 && (await page.evaluate(() => !!(document.querySelector(".pli") || document.querySelector(".pl-innen")))); n++) { await page.keyboard.press("Escape"); await page.waitForTimeout(400); }
   }
   await ctx.close();
   return { out, fehler, fremd };
@@ -174,7 +181,8 @@ async function main() {
   // la scène est servie depuis l'arbre mesuré
   const ziel = path.join(WURZEL, SZENE_REL);
   if (path.resolve(ziel) !== path.resolve(HIER, "szene")) { fs.mkdirSync(ziel, { recursive: true }); for (const f of fs.readdirSync(path.join(HIER, "szene"))) fs.copyFileSync(path.join(HIER, "szene", f), path.join(ziel, f)); }
-  const server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), server: { port: 0, host: "127.0.0.1" }, logLevel: "error", clearScreen: false });
+  const { paieAttrappe } = await import(path.join(WURZEL, "scripts/paie-attrappe/vite-plugin.mjs"));   // C3 K-BANCS-ATTRAPE 19.12 : la paie servie par son NOM, jamais lue (comme c3/rebase-planspiel-relais-boden)
+  const server = await createServer({ root: WURZEL, plugins: [paieAttrappe()], configFile: path.join(WURZEL, "vite.config.js"), server: { port: 0, host: "127.0.0.1" }, logLevel: "error", clearScreen: false });
   await server.listen();
   const basis = `http://127.0.0.1:${server.httpServer.address().port}`;
   const browser = await chromium.launch();

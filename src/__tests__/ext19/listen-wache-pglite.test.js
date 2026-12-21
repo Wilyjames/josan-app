@@ -14,6 +14,7 @@
 //  Plus : DELETE de la ligne refusé ; trg_19 listen après la Notbremse
 //  dokumente, avant trg_95 ; rejouable. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import process from "node:process";
@@ -195,7 +196,7 @@ describe("ordre et reprise", () => {
   });
   it("rejouable : la migration une seconde fois, une seule garde, même configuration", async () => {
     const vor = await q("select * from public.app_state_listen_wache order by 1, 2");
-    await db.exec(readFileSync("supabase/migrations/" + MIGRATION, "utf8"));
+    await db.exec(__anwenden(() => readFileSync("supabase/migrations/" + MIGRATION, "utf8")));
     expect(await q("select * from public.app_state_listen_wache order by 1, 2")).toEqual(vor);
     expect((await q(`select count(*)::int n from pg_trigger where tgname = '${TRIGGER}'`))[0].n).toBe(1);
   });

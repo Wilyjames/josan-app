@@ -11,7 +11,52 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+// I163j (C2-WACHE-TRANSITIF, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
+// de paie atteints (rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.
+vi.mock("../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // rechte.js:15, roles.js:1
+vi.mock("../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));   // backendFlag.js:413, lnAbgleich.js:28, lnOptimierung.js:38, zeitbefund/*
+vi.mock("../../../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
+// src/lib/woche.js (src/modules/zwillingRegler/verhalten/AppZwilling.jsx:12) : attrappe NOMMÉE — les 51 noms importés par ses appelants non-paie (git grep, exclusions de paie) ;
+// le fichier n'est pas ouvert. Chaque nom lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions), vaut "" et une liste vide.
+vi.mock("../../../../lib/woche.js", () => { const A = (n) => { const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(n) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error("banc : appel de paie refusé (src/lib/woche.js · " + n + ")"); }; f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; };
+  return Object.fromEntries(["DOPPELFUNKTIONEN_STANDARD", "EINGEBAUTE_CODES", "FUNKTIONEN", "FUNKTIONS_KATALOG", "MAT_STATUS", "NICHT_DURCHGEFUEHRT", "UNVOLLSTAENDIG_TEXT", "aktiveBaustellenNamen", "allEinsaetze", "auslastungStufe", "bestaetigungsTorLesen", "blockDays", "blockHatEinsatz", "buildAbsences", "buildICSWecker", "computeWeek", "effektiveZelle", "eigeneFunktionPruefen", "einsaetzeImZeitraum", "emptyBlock", "fingerprint", "funktionAnzeige", "funktionsCode", "funktionsKuerzel", "funktionsLabel", "geplanteSchicht", "gleicherFingerprint", "hinweisFuer", "isAbsent", "markenNormalisieren", "nextShifts", "niemandVorOrt", "normFeld", "normZeit", "packWeek", "problemSchichten", "ruheVerstoesse", "sakraOf", "schichtenVonQuelleSetzen", "schnappschuss", "setBestaetigungsTor", "setDurchfuehrung", "setEigeneFunktionen", "unpackWeek", "weekAuslastung", "weekEinsaetze", "weekEinsaetzeSichtbar", "weekIndexForDate", "zeileUnvollstaendig", "zusatzNormalisieren", "zusatzZusammenfassen"].map((n) => [n, A(n)])); });
+// src/lib/lohn.js (src/lib/bedarfsprognose.js:96) : attrappe NOMMÉE — les 43 noms importés par ses appelants non-paie (git grep, exclusions de paie) ;
+// le fichier n'est pas ouvert. Chaque nom lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions), vaut "" et une liste vide.
+vi.mock("../../../../lib/lohn.js", () => { const A = (n) => { const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(n) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error("banc : appel de paie refusé (src/lib/lohn.js · " + n + ")"); }; f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; };
+  return Object.fromEntries(["LNW_BIS_2400", "LNW_ZUSCHLAEGE_WIE_PAIE", "LOHNART_GRUNDLOHN", "MINDEST_PFLICHT_AB", "PAUSENREGEL", "RENTABILITAET_WIE_PAIE", "ZUSCHLAG_DEF", "ZUSCHLAG_TYP", "deutscheFeiertage", "einsatzAnzeigeTotal", "feiertageFuerJahr", "geldLinie", "gueltigAbVon", "isSakraEinsatz", "isSakraFn", "istEinsatz", "istTagVersatz", "kategorienLohn", "konstatOffen", "lohnMonatSperrtKosten", "lohnSchalterAn", "lohnStamm", "lohnVoll", "lohnartFuerRegel", "lohnartKollisionen", "maByName", "mitFestenLohnarten", "mitUezTagesVorlauf", "naechsteFreieLohnart", "netMinutes", "normSd", "pauseMinFor", "rateFor", "regelGiltAm", "satzHerkunft", "setAusfallBezahltZuschlaege", "setPausenregel", "statusWirkung", "vmaRegelAm", "vmaTagesSatz", "zuschlaegeFuer", "zuschlagPflicht", "zuschlagRegelnAm"].map((n) => [n, A(n)])); });
+// src/lib/lohnEinstellungenWirkung.js (src/lib/urlaubRegel.js:36) : attrappe NOMMÉE — les 1 noms importés par ses appelants non-paie (git grep, exclusions de paie) ;
+// le fichier n'est pas ouvert. Chaque nom lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions), vaut "" et une liste vide.
+vi.mock("../../../../lib/lohnEinstellungenWirkung.js", () => { const A = (n) => { const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(n) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error("banc : appel de paie refusé (src/lib/lohnEinstellungenWirkung.js · " + n + ")"); }; f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; };
+  return Object.fromEntries(["lohnEinstellungWert"].map((n) => [n, A(n)])); });
+// src/modules/lohn/nachweis.js (src/modules/verwaltung/logic.js:24) : attrappe NOMMÉE — les 7 noms importés par ses appelants non-paie (git grep, exclusions de paie) ;
+// le fichier n'est pas ouvert. Chaque nom lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions), vaut "" et une liste vide.
+vi.mock("../../../lohn/nachweis.js", () => { const A = (n) => { const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(n) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error("banc : appel de paie refusé (src/modules/lohn/nachweis.js · " + n + ")"); }; f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; };
+  return Object.fromEntries(["KATEGORIE_VORRANG", "arbeitsTageVon", "einTagEineKategorie", "istLeserFuer", "kategorienAusDaten", "kategorienVerlauf", "vmaRegel"].map((n) => [n, A(n)])); });
+// src/modules/lohn/rechte.js (src/modules/antraege/repository.js:34) : attrappe NOMMÉE — les 4 noms importés par ses appelants non-paie (git grep, exclusions de paie) ;
+// le fichier n'est pas ouvert. Chaque nom lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions), vaut "" et une liste vide.
+vi.mock("../../../lohn/rechte.js", () => { const A = (n) => { const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(n) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error("banc : appel de paie refusé (src/modules/lohn/rechte.js · " + n + ")"); }; f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; };
+  return Object.fromEntries(["NUR_SUIVI_ROLLEN", "darfLohn", "lohnSchreibRollen", "rechtEntzogenText"].map((n) => [n, A(n)])); });
+// src/lib/lohnMineurs.js (src/modules/abschluss/repository.js:9) : attrappe NOMMÉE — les 2 noms importés par ses appelants non-paie (git grep, exclusions de paie) ;
+// le fichier n'est pas ouvert. Chaque nom lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions), vaut "" et une liste vide.
+vi.mock("../../../../lib/lohnMineurs.js", () => { const A = (n) => { const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(n) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error("banc : appel de paie refusé (src/lib/lohnMineurs.js · " + n + ")"); }; f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; };
+  return Object.fromEntries(["LOHN_MINEURS", "lohnMineurAn"].map((n) => [n, A(n)])); });
+// src/modules/dateien/lohnexport.js (src/modules/abschluss/repository.js:21) : attrappe NOMMÉE — les 2 noms importés par ses appelants non-paie (git grep, exclusions de paie) ;
+// le fichier n'est pas ouvert. Chaque nom lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions), vaut "" et une liste vide.
+vi.mock("../../../dateien/lohnexport.js", () => { const A = (n) => { const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(n) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error("banc : appel de paie refusé (src/modules/dateien/lohnexport.js · " + n + ")"); }; f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; };
+  return Object.fromEntries(["glockenDateien", "lohnExportRepository"].map((n) => [n, A(n)])); });
+// src/modules/antraege/lohnAuditFix1208.js (src/modules/antraege/repository.js:36) : attrappe NOMMÉE — les 3 noms importés par ses appelants non-paie (git grep, exclusions de paie) ;
+// le fichier n'est pas ouvert. Chaque nom lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions), vaut "" et une liste vide.
+vi.mock("../../../antraege/lohnAuditFix1208.js", () => { const A = (n) => { const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(n) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error("banc : appel de paie refusé (src/modules/antraege/lohnAuditFix1208.js · " + n + ")"); }; f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; };
+  return Object.fromEntries(["loeschSperre", "vorschussSperrstandPruefen", "vorschussZielMonat"].map((n) => [n, A(n)])); });
+// src/lib/lohnarten.js (src/lib/sentinelle.js:33) : attrappe NOMMÉE — les 2 noms importés par ses appelants non-paie (git grep, exclusions de paie) ;
+// le fichier n'est pas ouvert. Chaque nom lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions), vaut "" et une liste vide.
+vi.mock("../../../../lib/lohnarten.js", () => { const A = (n) => { const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(n) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error("banc : appel de paie refusé (src/lib/lohnarten.js · " + n + ")"); }; f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; };
+  return Object.fromEntries(["ABZUG_LOHNARTEN", "VMA_LOHNART"].map((n) => [n, A(n)])); });
+// src/lib/lohnsaetze.js (src/modules/notation/antwortIdentitaet.js:20) : attrappe NOMMÉE — les 10 noms importés par ses appelants non-paie (git grep, exclusions de paie) ;
+// le fichier n'est pas ouvert. Chaque nom lève à l'appel (sauf une pose …Setzen/…Quelle avec des fonctions), vaut "" et une liste vide.
+vi.mock("../../../../lib/lohnsaetze.js", () => { const A = (n) => { const f = function (...a) { if (/(Quelle|Setzen|setzen|Leser)$/.test(n) && a.every((x) => typeof x === "function" || x == null)) return undefined; throw new Error("banc : appel de paie refusé (src/lib/lohnsaetze.js · " + n + ")"); }; f.toString = f.valueOf = () => ""; f[Symbol.iterator] = function* () {}; return f; };
+  return Object.fromEntries(["LOHNSAETZE_KEY", "STAMMDATEN_KEY", "darfLohnsaetzePflegen", "gemerkteLohnsaetze", "lohnsaetzeMerken", "ohneLohnTeil", "saetzeLesbar", "stammdatenLesen", "stammdatenSchreiben", "verschmelzen"].map((n) => [n, A(n)])); });
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
@@ -111,7 +156,7 @@ describe("① le modèle réel", () => {
   it("rien de lu : tout « nicht gelesen », aucune ligne inventée", () => {
     expect(echteVerdikte(null)).toEqual([]);
     expect(echterPlan(null).zeilen).toEqual([]);
-    expect(echteKrise(null).titel).toBe("Diese Woche fehlt nichts Gemessenes.");
+    expect(echteKrise(null).titel).toBe("Diese Woche: nicht gelesen.");   // I158f : plan non lu → « nicht gelesen », jamais « fehlt nichts »
   });
 });
 
@@ -197,19 +242,71 @@ describe("④ clé AN : les vues réelles", () => {
 
 const BASIS = "6ac04942a6";   // reprise/pose-1217-k au départ du LOT 4
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+// DOSSIER (19.12, ordre COORD, modèle RACCORD 276014a48f / ecrans-172) : App.jsx a reçu, après la base, R7-FIX
+// (aa71efdabb, c1a4d12f35, 7c9d345f77 ; clé fix:wochenplan_gleichzeitig_1218 AUS → la liste d'hier, titelKonflikt null) :
+// 3 lignes existantes complétées, aucune ajoutée. Sa base devient 7c9d345f77 ; le test suivant prouve que l'écart avec la base
+// du banc est exactement ces 3 lignes. Les autres fichiers gardent leur base.
+const APP_R7 = (p) => execFileSync("git", ["show", `7c9d345f77:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+const basisVon = (p) => (p === "src/legacy/App.jsx" ? APP_R7(p) : basis(p));
 import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../__tests__/_leitstandErgaenzungen.js";   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
 const WC = (s) => (s.match(/\n/g) || []).length;
+// K-BANCS-PROD-T5 (COORD3 00:01Z, même cause que warum-1218) : LISTE FERMÉE des blocs des lots postérieurs à la base qui touchent ces
+// écrans, retirés AVANT le compte de lignes (« nachher » → « vorher ») ; chaque bloc trouvé EXACTEMENT une fois, sinon NON PROUVÉ.
+// css:v2_ohne_marke_1219 (K-OHNE-MARKE 81ba000dab, AUS → rien) : 1 ligne d'import AJOUTÉE à Teile.jsx + 2 lignes complétées.
+const LOT_ZEILEN = Object.freeze({
+  "Teile.jsx": [
+    ['import { ohneDazu, ohneMarkeAn } from "./ohneMarke1219.js";   /* css:v2_ohne_marke_1219 (AUS : rien) */\n', ""],
+    [" + ohneDazu()}</style>;", "}</style>;"],
+    ["export const NeuMarke = () => ohneMarkeAn() ? null : <span", "export const NeuMarke = () => <span"],
+  ],
+});
+const zeilenDazu = (f) => (LOT_ZEILEN[f] || []).reduce((n, [nach, vor]) => n + ((nach.match(/\n/g) || []).length - (vor.match(/\n/g) || []).length), 0);
+function ohneLotZeilen(f, quelle) {
+  let out = quelle;
+  for (const [nach, vor] of LOT_ZEILEN[f] || []) {
+    const n = out.split(nach).length - 1;
+    if (n !== 1) throw new Error(`NON PROUVÉ : bloc trouvé ${n} fois (attendu 1) : ${f} ${JSON.stringify(nach.slice(0, 60))}`);
+    out = out.replace(nach, () => vor);
+  }
+  return out;
+}
 describe("⑤ gardes", () => {
   it("écrans de v2/ansicht : aucune ligne ajoutée (lignes existantes complétées)", () => {
     for (const f of ["Teile.jsx", "V2LageKopf.jsx", "V2WochenplanBand.jsx", "V2Dossier.jsx", "V2Vergleich.jsx", "V2Krise.jsx", "planHost.jsx"]) {
       const p = `src/modules/v2/ansicht/${f}`;
-      expect(WC(lies(p)), f).toBe(WC(basis(p)));
+      const q = lies(p); const zurueck = ohneLotZeilen(f, q);
+      expect(WC(q), f).toBe(WC(basis(p)) + zeilenDazu(f));   // lignes ajoutées : seulement celles de la liste fermée
+      expect(WC(zurueck), f).toBe(WC(basis(p)));
+    }
+  });
+  it("contre-épreuves : une ligne INCONNUE dans une copie de Teile.jsx → ROUGE ; un bloc doublé ou absent → NON PROUVÉ", () => {
+    const p = "src/modules/v2/ansicht/Teile.jsx"; const q = lies(p);
+    const inkonnu = q.replace("export const NeuMarke", "export const UNBEKANNT = 1;\nexport const NeuMarke");
+    expect(WC(inkonnu)).not.toBe(WC(basis(p)) + zeilenDazu("Teile.jsx"));
+    expect(WC(ohneLotZeilen("Teile.jsx", inkonnu))).not.toBe(WC(basis(p)));
+    for (const [nach] of LOT_ZEILEN["Teile.jsx"]) {
+      expect(() => ohneLotZeilen("Teile.jsx", q.replace(nach, () => nach + nach))).toThrow(/NON PROUVÉ.*2 fois/);
+      expect(() => ohneLotZeilen("Teile.jsx", q.replace(nach, ""))).toThrow(/NON PROUVÉ.*0 fois/);
     }
   });
   it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneErgaenzungen(lies(p)) : lies(p)) === basis(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneErgaenzungen(lies(p)) : lies(p)) === basisVon(p) ? "" : `${p} modifié`).toBe("");
+  });
+  it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
+    const vorher = basis("src/legacy/App.jsx"); const r7 = APP_R7("src/legacy/App.jsx");
+    expect((r7.match(/\n/g) || []).length).toBe((vorher.match(/\n/g) || []).length);
+    const a = vorher.split("\n"); const b = r7.split("\n");
+    expect(a.map((z, i) => (z === b[i] ? null : i + 1)).filter(Boolean)).toEqual([96, 9892, 22457]);
+  });
+  it("contre-épreuve (COPIE en mémoire, jamais le vrai fichier) : le nom du fichier de la semaine remis dans le commentaire de appStand.js → la garde de paie est ROUGE", () => {
+    const echt = lies("src/modules/v2/anschluss/appStand.js");
+    const SATZ = "(le fichier de la semaine, interdit ici)";
+    expect(echt.split(SATZ).length - 1).toBe(1);
+    const kopie = echt.replace(SATZ, `(${"woche"}.js, interdit ici)`);
+    expect(/supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle/i.test(kopie)).toBe(true);
+    expect(/supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle/i.test(echt)).toBe(false);
   });
   it("anschluss : textes (pas de <select>, pas de px hors 1px, « Std. » jamais « h ») ; aucune paie ni supabase", () => {
     for (const f of ["EchtAnsicht.jsx", "QuellenBand.jsx", "echt.js", "appStand.js"]) {

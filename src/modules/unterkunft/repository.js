@@ -180,10 +180,10 @@ const _roh = {
     return u;
   },
 
-  async aendern(id, patch, akteur) {
+  async aendern(id, patch, akteur, gzOpt = null) {
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
-    if (!u) throw new Error("Unterkunft nicht gefunden.");
+    if (!u) throw new Error("Unterkunft nicht gefunden."); if (gzOpt && gzOpt.basis && gleichzeitigAn()) { const behalten = new Set(gzOpt.behalten || []); const gz = gleichzeitigeFelder({ felder: Object.keys(patch || {}).filter((k) => !behalten.has(k)), vorher: gzOpt.basis, meins: patch, aktuell: u }); if (gz.length) throw gleichzeitigFehler(gz, u); }   /* fix:fuhrpark_gleichzeitig_1218 (AUS = rien lu) : la même maison changée dans deux onglets → rien ne s'écrit, l'écran demande */
     const neu = { ...u, ...patch, id: u.id, belegungen: u.belegungen, zahlungen: u.zahlungen || [] };
     const fehler = unterkunftFehler(("vertragsBeginn" in (patch || {}) || "vertragsEnde" in (patch || {})) ? neu : { ...neu, vertragsEnde: "" }); if (!fehler) { let bekannt; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of kostenPatchMonate({ alt: u, neu, vertraege: await _vertraege.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft ändern"); } // TRAIN 5 · porte ⑭ : un mois clos qui RELIRAIT la fiche (repli kostenMonat de monatsKostenAm, aucun contrat ne couvre) est demandé — calcul : monatsTore.js ; la forme d'abord, pour que chaque refus nomme sa faute ; un magasin illisible vaut ouvert
     if (fehler) throw new Error(fehler);
@@ -2643,7 +2643,7 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
 //  les profils du domaine Unterkunft lisent et ferment tout).
 // ------------------------------------------------------------
 export { UK_PROBLEM_KEY, UK_PROBLEM_SCHALTER, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe, ukMeineMeldungen } from "./problemFall.js";
-import { UK_PROBLEM_KEY, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe } from "./problemFall.js";
+import { gleichzeitigAn, gleichzeitigeFelder, gleichzeitigFehler } from "../fuhrpark/gleichzeitig.js"; import { UK_PROBLEM_KEY, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe } from "./problemFall.js";
 async function ukMaIdVonName(name) {
   try { const sd = await sGet("app:stammdaten", {}); const m = ((sd && sd.mitarbeiter) || []).find((x) => gleicherName(x.name, name));
     return m && m.id != null ? String(m.id) : null; } catch { return null; }

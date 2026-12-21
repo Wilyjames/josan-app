@@ -4,6 +4,8 @@
 **Rückweg** : clé absente, illisible ou différente de "an" → `host/puls.js` rend une fonction d'arrêt vide : aucun abonnement, aucune minuterie, aucun import, aucune lecture ; la ville d'aujourd'hui, à l'octet (garde ⑦ étendue : `planspiel-1215-garde/garde-aus-octet-live.test.jsx`). Éteindre en cours de route : au prochain montage de la scène, le pouls ne redémarre pas ; la ville n'écrit rien, il n'y a rien à annuler.
 N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel » de « Mein Zwilling », profils du bureau).
 
+**Profil** : Büro-Profile mit Planspiel („Mein Zwilling“, Reiter „Planspiel“) — Live-Zeile im Kopf der Stadt und gezieltes Neulesen; nur lesend, kein Lohn. Rechte unverändert.
+
 **Pourquoi** : ordre de la Chefin (18.12) — le Planspiel, jumeau en temps réel de toute l'application. Étude `docs/plan-1217/etude-v2/ETUDE-3-planspiel-temps-reel.md` (§D.3, §D.10, lots E1-E2), noms de clés validés par la coordination le 18.12.
 
 **Ce que fait la clé**
@@ -21,5 +23,11 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 
 **Bancs** : `src/modules/planspiel1215/host/__tests__/puls-1218.test.js`, `puls-sonnettes-1218.test.js`, `lesen/__tests__/klingel.test.js`, gardes `planspiel-1215-garde/*` (dont `garde-serveur.test.js` et `garde-aus-octet-live.test.jsx`) et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
 
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — relectures ciblées sur des sonnettes qui existent déjà ; aucun canal neuf, aucune écriture. Le bandeau dit « Live: nicht gemessen » ou « Stand nicht gelesen » plutôt qu'une heure inventée. Verdict PLANSPIEL VERT (40 états, 0 erreur) ; paie jamais relue ; hors R3.
+**À allumer avec** : rien d'obligatoire ; profite à `planspiel:baustellen_1218` et `planspiel:seit_blick_1218`. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:jumeau_live_1218' where key = 'read_from';` (le pouls ne redémarre pas au prochain montage).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni paie ni projet relus.
 ## Ergänzung K-FICHES (compte 3, 19.12.2026)
 - **Standardwerte** : höchstens eine Neulesung je 2 s nach dem ersten Signal; Zeitgeber 60 s als Netz (siehe oben).

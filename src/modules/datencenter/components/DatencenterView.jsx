@@ -507,7 +507,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               zahl={situationen.anzahl > 0 ? situationen.anzahl : null} />
           </div>
 
-          {blick === "dossiers" && <DatencenterDossiers dossiers={dossiers} onFiche={ficheVonEintrag} />}
+          {blick === "dossiers" && <DatencenterDossiers dossiers={dossiers} onFiche={ficheVonEintrag} nichtGelesen={!dz.laedt && !!dz.quellenFehler} />}
           {blick === "situationen" &&
             <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks} darfSchreiben={darfDateien} drole={drole} neuBerechnen={lz.refresh} auffaelligkeiten={veilleErgebnis} kandidaten={kandidaten} dokName={dokNameVonWurzel}
               toast={toast} onFiche={ficheVonEintrag} registerFehler={lz.registerFehler} />}

@@ -19,6 +19,8 @@
 //  PUR.
 // ============================================================
 
+import { EMPFAENGER_SCHLUESSEL, empfaengerNoetig, empfaengerPruefen } from "./empfaenger1220.js";   // concept:v2_empfaenger_pruefung_1220 (AUS : rien)
+
 export const MEISTER = "zwilling:autopilot_1214";
 export const DOMAENEN = Object.freeze(["netz", "plan", "terrain", "ln", "geld", "res", "verw", "komm"]);
 export const EIGENE_BEREICHE = Object.freeze(["zentral", "projekte"]);   // pas de clé de domaine : leur propre réglage
@@ -37,7 +39,13 @@ export const BEREICH = Object.freeze({ netz: "ablaeufe", plan: "planung", terrai
 // 120200 : coalesce(…, 2). AUTO-MAX (20261217202100, décision de la Chefin du 17.12 « tout au maximum sauf la paie ») :
 // Projekte n'a plus de départ fixe à 2 — comme le serveur (zwilling_selbst_stufe_mit : ligne, sinon Bereich, sinon global,
 // sinon 2 ; plafond par ligne), Projekte suit son Bereich puis le réglage « für alle Bereiche ».
+// A14 (audit DOSSIER 14-40/14-50, 19.12) : clé concept:v2_projekte_deckel_1219 AN → Projekte plafonné à 2, quel que soit le
+// réglage (Bereich ou « für alle Bereiche ») — comme le client (lib/vernetzung/wirkung/projekte.js PROJEKTE_DECKEL), niveau4.js
+// (Projekte « bei dir ») et la migration 20261218600000_projekte_deckel. Les projets ne deviennent JAMAIS automatiques. AUS : inchangé.
 export const STANDARD_STUFE = Object.freeze({ _sonst: 2 });
+export const PROJEKTE_DECKEL_SCHLUESSEL = "concept:v2_projekte_deckel_1219";
+export const PROJEKTE_HOECHST = 2;   // recopié de lib/vernetzung/wirkung/projekte.js PROJEKTE_DECKEL (banc de concordance)
+export const PROJEKTE_DECKEL_TEXT = "Projekte: höchstens Stufe 2 auf Wunsch des Chefs, der Zwilling legt nur einen Entwurf vor";
 export const EINSPRUCH_STUNDEN = 24;
 export const LOHN_SATZ = "Lohn: immer Stufe 1, menschlich";
 
@@ -64,7 +72,7 @@ export function vertragsModus(stufe) {
  * stufe5Verfuegbar : true seulement si zwilling:stufe5_1213 est « an » ET la ligne a un seuil réglable (120200 ③).
  * → { wert|null, herkunft, skala, modus, gedeckelt?, text }
  */
-export function effektiveStufe(domaene, seite, { stufe5Verfuegbar = false } = {}) {
+export function effektiveStufe(domaene, seite, { stufe5Verfuegbar = false, projekteDeckel = false } = {}) {
   const bereich = BEREICH[domaene];
   if (!bereich) return { wert: null, herkunft: "unbekannt", skala: null, modus: null, text: "Bereich unbekannt" };
   if (!seite || typeof seite !== "object") return { wert: null, herkunft: "nicht gelesen", skala: "Selbstständigkeit 1–5", modus: null, text: "Stufe nicht gelesen" };
@@ -75,10 +83,13 @@ export function effektiveStufe(domaene, seite, { stufe5Verfuegbar = false } = {}
   else { wert = STANDARD_STUFE[bereich] || STANDARD_STUFE._sonst; herkunft = "Grundeinstellung (nicht eingestellt)"; }
   let gedeckelt = false;
   if (wert === 5 && stufe5Verfuegbar !== true) { wert = 4; gedeckelt = true; }   // le niveau 5 indisponible ne se force pas
+  const projekteGedeckelt = projekteDeckel === true && domaene === "projekte" && wert > PROJEKTE_HOECHST;   // A14 (clé AN seulement)
+  if (projekteGedeckelt) wert = PROJEKTE_HOECHST;
   const skala = domaene === "netz" ? "Selbstständigkeit 1–5 · der Netz-Motor hat zusätzlich eine eigene Skala 0–3 je Schritt" : "Selbstständigkeit 1–5";
   const modus = vertragsModus(wert);
   const modusText = { vorschlag: "schlägt vor", nach_ja: "nach deinem Ja", allein: "allein, du kannst widersprechen" }[modus];
-  return { wert, herkunft, skala, modus, gedeckelt, text: `Stufe ${wert} (${modusText}) · ${herkunft}${gedeckelt ? " · Stufe 5 nicht verfügbar, auf 4 begrenzt" : ""}` };
+  const r = { wert, herkunft, skala, modus, gedeckelt, text: `Stufe ${wert} (${modusText}) · ${herkunft}${gedeckelt ? " · Stufe 5 nicht verfügbar, auf 4 begrenzt" : ""}` };
+  return projekteGedeckelt ? { ...r, projekteGedeckelt: true, text: `${r.text} · ${PROJEKTE_DECKEL_TEXT}` } : r;
 }
 
 /**
@@ -142,8 +153,16 @@ export function gesteZulaessig(geste = {}, lage = {}) {
     }
   }
 
+  // ②bis (concept:v2_empfaenger_pruefung_1220, C3 20.12, concept 14.5 Terrain) : le destinataire réel et son remplaçant, AVANT
+  // l'exécution. Clé AUS : rien. Il n'ajoute qu'un blocage (point 2) ou un hinweis, jamais il n'en retire.
+  if (k && k[EMPFAENGER_SCHLUESSEL] === "an" && empfaengerNoetig({ domaene, op: g })) {
+    const e = empfaengerPruefen(g.empfaenger);
+    if (!e.ok) blockaden.push(b(2, e.code, e.text, "empfaenger"));
+    else if (e.an === "vertretung") hinweise.push(e.text);
+  }
+
   // ④ niveau effectif + origine, niveau 5, sources
-  const stufe = bekannt ? effektiveStufe(domaene, L.seite, { stufe5Verfuegbar: L.stufe5Verfuegbar === true }) : { wert: null, herkunft: "unbekannt", modus: null, text: "Stufe unbekannt" };
+  const stufe = bekannt ? effektiveStufe(domaene, L.seite, { stufe5Verfuegbar: L.stufe5Verfuegbar === true, projekteDeckel: !!k && k[PROJEKTE_DECKEL_SCHLUESSEL] === "an" }) : { wert: null, herkunft: "unbekannt", modus: null, text: "Stufe unbekannt" };
   if (bekannt) {
     if (stufe.wert == null) blockaden.push(b(4, "stufe_nicht_gelesen", "Stufe nicht gelesen", "zwilling_selbststaendigkeit_lesen"));
     else {
@@ -176,5 +195,5 @@ export function gesteZulaessig(geste = {}, lage = {}) {
   blockaden.sort((x, y) => x.punkt - y.punkt);
   const koennte = blockaden.length === 0;
   const text = koennte ? `Könnte von allein laufen · ${stufe.text}` : `Läuft nicht von allein · ${blockaden[0].text}${blockaden.length > 1 ? ` · ${blockaden.length - 1} weitere ${blockaden.length === 2 ? "Grund" : "Gründe"}` : ""}`;
-  return { geste: id, domaene, noetig, koennte, ausgefuehrt: false, stufe, blockaden, punkte: PUNKT_TEXT, hinweise, text };
+  return { geste: id, domaene, noetig, koennte, ausgefuehrt: false, stufe, blockaden, punkte: k && k["fix:v2_sprache_1219"] === "an" ? Object.freeze({ ...PUNKT_TEXT, 1: "Schritt und eigene Schutzregel" }) : PUNKT_TEXT, hinweise, text };   // fix:v2_sprache_1219 (E-L4 ; AUS : à l'octet)
 }

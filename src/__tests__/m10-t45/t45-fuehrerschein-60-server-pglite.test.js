@@ -9,6 +9,7 @@
 //   ⑤ volume : 1 500 permis au palier 60 — plafond 500, < 1 s
 //   ⑥ droits · ⑦ inverse
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -140,7 +141,7 @@ describe("T4a Führerschein 60 · ⑦ inverse", () => {
   it("les deux fonctions tombent, aucune ligne effacée", async () => {
     const n0 = await alle();
     await db.exec("update public.app_config set value = value - 'fuhrpark:tuev_60_server_1204' - 'fuhrpark:fuehrerschein_60_server_1204' - 'fuhrpark:adac_frist_1204' - 'material:miete_ende_server_1204' - 'material:bestand_niedrig_server_1204' where key = 'read_from'");   // M10-A1 intégration 4 : les inverses refusent 55000 sous clé AN (banc a1-t45-inverse-garde) — on éteint d'abord, comme la fiche le demande
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261204200110_fuhrpark_fuehrerschein_60_server_inverse.sql"), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261204200110_fuhrpark_fuehrerschein_60_server_inverse.sql"), "utf8")));
     expect((await q("select to_regprocedure('public.fuhrpark_fs60_ticken(timestamptz, boolean)') a, to_regprocedure('public._fz_fs60_soll(jsonb, jsonb, timestamptz)') b"))[0]).toEqual({ a: null, b: null });
     expect((await q("select to_regprocedure('public._fz_fs_karte(jsonb, jsonb)') k"))[0].k).not.toBeNull();
     expect(await alle()).toBe(n0);

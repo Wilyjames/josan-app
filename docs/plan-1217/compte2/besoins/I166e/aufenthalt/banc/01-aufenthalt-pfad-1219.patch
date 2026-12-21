@@ -1,0 +1,91 @@
+diff --git a/src/modules/v2/ressourcen/aufenthalt1219/__tests__/aufenthalt-pfad-1219.test.jsx b/src/modules/v2/ressourcen/aufenthalt1219/__tests__/aufenthalt-pfad-1219.test.jsx
+new file mode 100644
+index 0000000000..20709ea44d
+--- /dev/null
++++ b/src/modules/v2/ressourcen/aufenthalt1219/__tests__/aufenthalt-pfad-1219.test.jsx
+@@ -0,0 +1,85 @@
++// ============================================================
++//  I166e (C2, 19.12.2026) — H2 / R07 SUR LE CHEMIN RÉEL, avec le patch C1 besoins/I166e/aufenthalt/01 posé.
++//  Relais (concept:v2_echte_daten_1217 = "an") → echt.js lauf → gesamtEcht.weltAusLesung → pruefText → écran EchtWochenplan.
++//  AUS : empreinte = celle mesurée sur la tête SANS le patch (AUS_SHA). AN : la limite du séjour est dite, sans prix, sans nom.
++//  Données inventées (KW51/2026, Baustelle Ost, MA-01…MA-02). À lancer en TZ=UTC ET TZ=Europe/Berlin.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { createHash } from "node:crypto";
++import { createElement as h } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
++import { appStandMelden, appStandTeilMelden, appStand, _appStandLeeren } from "../../../anschluss/appStand.js";
++import { lauf, _laufLeeren, echteVerdikte } from "../../../anschluss/echt.js";
++import { _werkzeugeLeeren } from "../../../anschluss/werkzeugTor.js";
++import { EchtWochenplan } from "../../../anschluss/EchtAnsicht.jsx";
++import { alsProfil, rechteLeeren } from "./_rechteLokal1219.js";   // sans paie (I160h) : _rechte.js charge lohnKontoProfile.js
++
++const ECHT = "concept:v2_echte_daten_1217";
++const KLEMME = "fix:v2_aufenthalt_grenze_1219";
++const H = "2026-12-16";
++const AUS_SHA = process.env.I166E_AUS_SHA || "bd78ee2c841cf265";
++const P = [["MA-01", "e01"], ["MA-02", "e02"]];
++const TAGE = ["2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21"];
++const kasten = (titel, tage, uhr, leute) => {
++  const days = Array.from({ length: 7 }, () => ({})); const titles = Array(7).fill("");
++  for (const t of tage) { days[t] = { uhrzeit: uhr }; titles[t] = titel; }
++  return { titles, days, soll: [{ funktion: "SIPO", anzahl: leute.length }],
++    pers: leute.map(([k, id]) => ({ perDay: Array.from({ length: 7 }, (_, i) => (tage.includes(i) ? { gemeldet: k, maId: id, funktion: "SIPO" } : {})) })) };
++};
++const woche = (blocks) => ({ tag: "KW51-2026", monday: "2026-12-14T11:00:00.000Z", blocks });
++function relais(belegungen) {
++  const w = woche([kasten("Ost", [0, 1, 2, 3, 4], "06:00-14:00", P)]);
++  appStandMelden({ weeks: [w], week: w, antraege: [], sd: { mitarbeiter: P.map(([k, id]) => ({ id, kuerzel: k })) },
++    verf: Object.fromEntries(P.map(([, id]) => [id, Object.fromEntries(TAGE.map((t) => [t, "ja"]))])),
++    qualis: P.map(([, maId]) => ({ maId, name: "Prüfungsschein SIPO", ablauf: "2027-06-30" })) });
++  appStandTeilMelden({ unterkuenfte: [{ id: "H1", name: "Haus Ost", baustelle: "Ost", plaetze: 4, status: "Aktiv", belegungen }] });
++  return lauf(appStand(), { heute: H });
++}
++const NEUNZIG = [{ id: "b1", maId: "e01", von: "2026-11-14", bis: "2027-02-11" }, { id: "b2", maId: "e02", von: "2026-12-14", bis: "2026-12-18" }];
++const karte = (an) => schalterLeserSetzen(() => ({ [ECHT]: "an", ...(an ? { [KLEMME]: an } : {}) }));
++function bild() {
++  const l = relais(NEUNZIG);
++  alsProfil("einsatzleiter");
++  const html = renderToStaticMarkup(h(EchtWochenplan, null));
++  const gruende = echteVerdikte(appStand(), { heute: H }).map((v) => v.gruende);
++  return { l, html, gruende, sha: createHash("sha256").update(JSON.stringify({ pruef: l.pruef, gruende, html })).digest("hex").slice(0, 16) };
++}
++
++beforeEach(() => { _appStandLeeren(); _laufLeeren(); _werkzeugeLeeren(); vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-16T10:00:00Z")); });
++afterEach(() => { _appStandLeeren(); _laufLeeren(); _werkzeugeLeeren(); schalterLeserSetzen(null); rechteLeeren(); vi.useRealTimers(); });
++
++describe("H2 / R07 · chemin réel", () => {
++  it("AUS (clé absente, « aus », « ja ») = l'empreinte de la tête sans patch, à l'octet", () => {
++    for (const v of [null, "aus", "ja"]) {
++      _appStandLeeren(); _laufLeeren(); karte(v);
++      const b = bild();
++      if (process.env.I166E_MESSEN) console.log(`[I166E] AUS_SHA=${b.sha}`);
++      expect(b.sha).toBe(AUS_SHA);
++      expect(b.html).not.toContain("Aufenthalt über die gelesene Woche");
++    }
++  });
++  it("AN : chaque Schicht d'Ost dit la limite (90 Personennächte, 7 geprüft, 83 nicht geprüft) ; MA-02 dans la semaine n'ajoute rien", () => {
++    karte("an");
++    const b = bild();
++    const satz = "Aufenthalt über die gelesene Woche hinaus — 90 Personennächte erfasst, 7 in der gelesenen Woche 14.12.2026–20.12.2026 geprüft, 83 nicht geprüft. Kein Preis berechnet.";
++    const ost = Object.entries(b.l.pruef);
++    expect(ost.length).toBe(5);
++    for (const [, p] of ost) expect(p.bett).toEqual({ geprueft: true, grenze: satz });
++    for (const g of b.gruende) expect(g.at(-1)).toMatch(new RegExp(`^Geprüft: Personal, Unterkunft.*\\. ${satz.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
++    expect(b.html).toContain("Unterkunft: Aufenthalt über die gelesene Woche hinaus in 5 von 5 Schichten (nur diese Woche geprüft, kein Preis berechnet)");
++    expect(b.html).not.toContain("data-v2-kopie");
++    for (const x of ["€", "Haus Ost", "MA-01", "e01", "miete"]) expect(b.gruende.flat().join(" ")).not.toContain(x);
++    expect(b.sha).not.toBe(AUS_SHA);
++  });
++  it("AN, séjour entièrement dans la semaine : rien n'est ajouté (même verdicts que AUS sauf la clé du cache)", () => {
++    karte("an");
++    const l = relais([{ id: "b1", maId: "e01", von: "2026-12-14", bis: "2026-12-18" }]);
++    for (const p of Object.values(l.pruef)) expect(p.bett).toEqual({ geprueft: true });
++  });
++  it("contre-épreuve : sans le patch, AN ne dit rien → ce banc est ROUGE (le prédicat AN ci-dessus échoue)", () => {
++    karte("an");
++    const l = relais(NEUNZIG);
++    expect(Object.values(l.pruef).every((p) => p.bett && typeof p.bett.grenze === "string")).toBe(true);
++  });
++});

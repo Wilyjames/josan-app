@@ -21,21 +21,21 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx": {
-   "lignes": 141,
+   "lignes": 144,
    "tranches": [
     [
      1,
-     50,
-     "Kopf, Imports (stundenKette, useStundenKetteDaten, sollSetzen, ketteBerechnen, modell.js); berlinHeute, DETAILS_MAX=12; ReglerHuelle-Rahmen; ZielZeile rendert ein Ablauf-Ziel (Ist, Soll, Gap, Trend, Hebel) als Knopf — reine Anzeige."
+     53,
+     "Kopf, Imports (stundenKette, useStundenKetteDaten, sollSetzen, ketteBerechnen, modell.js); berlinHeute, DETAILS_MAX=12; ReglerHuelle-Rahmen; ZielZeile rendert ein Ablauf-Ziel (Ist, Soll, Gap, Trend, Hebel) als Knopf — reine Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : ReglerHuelle pose data-zp-farbe et la feuille ZP_FARBE_TOKENS + REGLER_FARBE_CSS (farbeStil.js) seulement si farbeAn() ; AUS : ni attribut ni feuille. Ansicht nur."
     ],
     [
-     51,
-     90,
+     54,
+     93,
      "ZielePremium: liest Kettendaten (useStundenKetteDaten, nur wenn stundenKetteAn), berechnet ketteZiele, lädt P.ziel für bis zu 12 aktive Ablauf-Ziele parallel; Detailansicht über ZielDetailPremium mit darf=daten.darf_regeln; Gesamtziel, Engpass, nicht erfasste Glieder werden zusammengestellt."
     ],
     [
-     91,
-     141,
+     94,
+     144,
      "Render: Held Gesamtziel (Kette oder Ablauf-Fristquote), Karte Kette der Stunde mit KettenZielBand und Soll-Setzen (echtesSollSetzen, darf aus kd.soll.darf_regeln), Liste der Abläufe nach Gap sortiert, ruhige Abläufe einklappbar. Schreibt selbst nichts außer über Soll-Setzer der Kette."
     ]
    ]
@@ -191,17 +191,17 @@
    ]
   },
   "src/modules/zwillingRegler/selbst/selbst.js": {
-   "lignes": 89,
+   "lignes": 90,
    "tranches": [
     [
      1,
      52,
-     "selbstAn = autopilotMeisterAn (Schalter zwilling:autopilot_1214); SELBST_STUFEN 1–5 Sätze (5 = passe auch Schwellen an), SELBST_BEREICHE (10 Bereiche, Lohn kein Bereich, immer Stufe 1), Texte; vorschauSatz baut 'N Aktionen laufen von allein · nach Ja · bleiben bei dir: Lohn, Projekte…' aus Servervorschau."
+     "selbstAn = autopilotMeisterAn (Schalter zwilling:autopilot_1214); SELBST_STUFEN 1–5 Sätze (5 = passe auch Schwellen an), SELBST_BEREICHE (10 Bereiche, Lohn kein Bereich, immer Stufe 1), Texte; vorschauSatz baut 'N Aktionen laufen von allein · nach Ja · bleiben bei dir: Lohn, Projekte…' aus Servervorschau. · Nachgelesen 19.12 (Diff seit dc158d345f): RACCORD C1 (fix:selbst_rueckgaengig_1218) : neue Tür `zuruecknehmen` (zwilling_selbststaendigkeit_zuruecknehmen mit p_version_erwartet, 40001 wenn die Version sich bewegt hat) ; AUS : keine Tür mehr ; `setzen` unverändert, eine Zeile tiefer. · Nachgelesen 19.12c (Diff seit 93edc60ba5): A23 : commentaires seuls — vorschauSatz : N, M, K, X comptés par le serveur (zwilling_selbst_vorschau, count(*) zwilling_katalog ; netz_automatik_heute), plus de nombres d'exemple 661/104/765. Code inchangé."
     ],
     [
      53,
-     89,
-     "selbstPorten: RPC zwilling_selbststaendigkeit_lesen und zwilling_selbststaendigkeit_setzen (p_stufe, p_domaene, p_grund null) — der globale/bereichsweise Autonomie-Regler; netz_automatik_heute unter lesbarAn; Registry selbstSchalterRegistrieren/Liste/Leeren für Fenster-Zusatzschalter (id bereich:name, lesen/setzen Pflicht)."
+     90,
+     "selbstPorten: RPC zwilling_selbststaendigkeit_lesen und zwilling_selbststaendigkeit_setzen (p_stufe, p_domaene, p_grund null) — der globale/bereichsweise Autonomie-Regler; netz_automatik_heute unter lesbarAn; Registry selbstSchalterRegistrieren/Liste/Leeren für Fenster-Zusatzschalter (id bereich:name, lesen/setzen Pflicht). · Nachgelesen 19.12 (Diff seit dc158d345f): RACCORD C1 (fix:selbst_rueckgaengig_1218) : neue Tür `zuruecknehmen` (zwilling_selbststaendigkeit_zuruecknehmen mit p_version_erwartet, 40001 wenn die Version sich bewegt hat) ; AUS : keine Tür mehr ; `setzen` unverändert, eine Zeile tiefer."
     ]
    ]
   },
@@ -211,7 +211,7 @@
     [
      1,
      50,
-     "Kopf: Katalog als einzige Verteiltabelle (Schalter zwilling:katalog_verteilung_1213); BUERO_PROFILE (15 Profile), TERRAIN_PROFILE, cockpit; verteilungAn, eineVerteilungAn (zwilling:eine_verteilung_1213); profileDerZeile entfaltet cockpit in alle Büroprofile."
+     "Kopf: Katalog als einzige Verteiltabelle (Schalter zwilling:katalog_verteilung_1213); BUERO_PROFILE (15 Profile), TERRAIN_PROFILE, cockpit; verteilungAn, eineVerteilungAn (zwilling:eine_verteilung_1213); profileDerZeile entfaltet cockpit in alle Büroprofile. · Nachgelesen 19.12c (Diff seit 93edc60ba5): A61 (DOSSIER) : schalterAn importé de lib/schalterKarte.js (lecteur pur de la même carte read_from) au lieu de data/backendFlag.js. Même lecture."
     ],
     [
      51,
@@ -1126,7 +1126,7 @@
     [
      1,
      81,
-     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2)."
+     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2). · Nachgelesen 19.12d (Diff seit 884df560b8): E2 fix:namen_ohne_id_1219 (AUS : comme hier) : l'affichage d'une personne sans nom dit « eine Person », jamais une maId ; l'appariement garde nameVon. Aucune écriture neuve."
     ]
    ]
   },

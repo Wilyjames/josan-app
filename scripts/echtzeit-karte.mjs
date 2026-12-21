@@ -21,6 +21,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { istPaie } from "./lib/paie-pfad.mjs";
 
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const KARTE_REL = "src/lib/echtzeitKarte.js";
@@ -69,6 +70,7 @@ const NUR_PRAEFIX = new Set(["state:", "app:", "plan:"]);
 function alleDateien(dir, aus = []) {
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
+    if (istPaie(p)) { (aus.paie ||= []).push(p); continue; }   // I154j : la paie n'est ni lue ni parcourue
     const st = statSync(p);
     if (st.isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alleDateien(p, aus); }
     else if (/\.(js|jsx|mjs)$/.test(n) && !/\.test\./.test(n)) aus.push(p);
@@ -186,8 +188,42 @@ function lesungen(abs, code, info, qkName, offen = [], istKnoten = () => false) 
   return aus;
 }
 
-export function karteBerechnen(racine = RACINE) {
+// ---- I154j : garde de paie -----------------------------------------------------------------------------------------
+// Les fichiers de paie (scripts/lib/paie-pfad.mjs) ne sont JAMAIS lus. Leur part de la carte (des racines de requêtes
+// de paie, des clés qu'ils sont seuls à nommer) vient d'un instantané FIGÉ, tiré UNE fois par différence entre la carte
+// committée et la carte calculée sans eux : scripts/echtzeit-karte.gesperrt.json. Aucun fichier de paie n'a été ouvert
+// pour le tirer. Si la liste des NOMS de paie change, le script s'arrête : l'instantané est à renouveler par le compte 1.
+// Limite voulue : un changement DANS un fichier de paie (même nom) n'est plus suivi par la carte.
+const GESPERRT = join(RACINE, "scripts/echtzeit-karte.gesperrt.json");
+export function sperreAnwenden(karte, paieNamen, sperre = JSON.parse(readFileSync(GESPERRT, "utf8"))) {
+  const vorher = sperre.paieNamen.length, jetzt = paieNamen.length;
+  if (JSON.stringify(sperre.paieNamen) !== JSON.stringify(paieNamen)) {
+    throw new Error(`echtzeit-karte : la liste des fichiers de paie a changé (${vorher} → ${jetzt}) — instantané scripts/echtzeit-karte.gesperrt.json à renouveler par le compte 1`);
+  }
+  const ziele = new Map(Object.entries(karte.ziele).map(([k, w]) => [k, new Set(w)]));
+  for (const [k, w] of Object.entries(sperre.zieleWeg)) for (const x of w) { ziele.get(k)?.delete(x); if (ziele.get(k)?.size === 0) ziele.delete(k); }
+  for (const [k, w] of Object.entries(sperre.zielePlus)) { if (!ziele.has(k)) ziele.set(k, new Set()); for (const x of w) ziele.get(k).add(x); }
+  const bekannt = new Set(karte.bekannt);
+  for (const k of sperre.bekanntWeg) bekannt.delete(k);
+  for (const k of sperre.bekanntPlus) bekannt.add(k);
+  const offen = karte.offen.filter((x) => !sperre.offenWeg.includes(x));
+  return {
+    ziele: Object.fromEntries([...ziele.keys()].sort().map((k) => [k, [...ziele.get(k)].sort()])),
+    bekannt: [...bekannt].sort(),
+    offen: offen.sort(),
+  };
+}
+
+export function karteBerechnen(racine = RACINE, { mitSperre = true } = {}) {
+  const roh = karteOhnePaie(racine);
+  // Une autre racine (banc, arbre jetable) : l'instantané n'est pas mêlé ; la paie reste sautée.
+  const { paieNamen, ...ohne } = roh;
+  return mitSperre && resolve(racine) === RACINE ? sperreAnwenden(ohne, paieNamen) : ohne;
+}
+
+function karteOhnePaie(racine) {
   const dateien = alleDateien(join(racine, "src"));
+  const paieNamen = (dateien.paie || []).map((p) => relative(racine, p).split("\\").join("/")).sort();
   const infos = new Map();
   const qkName = new Map();
   for (const abs of dateien) {
@@ -232,7 +268,7 @@ export function karteBerechnen(racine = RACINE) {
     }
   }
   const sortiert = (m) => Object.fromEntries([...m.keys()].sort().map((k) => [k, [...m.get(k)].sort()]));
-  return { ziele: sortiert(ziele), bekannt: [...bekannt].sort(), offen: offen.sort() };
+  return { ziele: sortiert(ziele), bekannt: [...bekannt].sort(), offen: offen.sort(), paieNamen };
 }
 
 export function karteQuelle(karte) {

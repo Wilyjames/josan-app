@@ -26,6 +26,7 @@ import { dayDate, berlinTag, berlinTagPlus, berlinInstant } from "../../lib/date
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (01.12) F4 : + schalterAn (hier : sans)
+import { nurIchAn, meineId } from "../maHeute/nurIch1219.js";   // I157d (19.12) : ma:sicht_nur_ich_1219 (une seule clé, une seule fonction) ; AUS = rien
 import { wochenEintrag, wochenEintragSchluessel, a22LesenAn, wochenEintragFusion } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : l'entrée d'une semaine se lit maId d'abord sous A22 ; AUS : conf2[wKey(tag, nom)], comme hier
 import { kopieVon, hatKopieInWoche, inhaltGleich, personInhalt } from "../../lib/planKopie.js"; import { planAm } from "../../lib/schichtStand.js";   // PLAN-MINEURS 07.11 · m1 PS-02
 
@@ -447,7 +448,21 @@ export const alleSchichtenVon = (week, name, maId = null) =>
     // LAUF 4 · M3 : sous la clé d'un nom de cellule, un homonyme d'un AUTRE maId
     // n'entre pas dans ce que la personne couvre.
     .filter((e) => !maId || !e.maId || String(e.maId).trim() === String(maId).trim())
-    .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+    // I157d (ma:sicht_nur_ich_1219, AUS = rien) : AN, avec un maId d'appelant, une case SANS maId (l'homonyme) n'est pas à lui ;
+    // et chaque Schicht porte le maId de sa case, pour que le magasin trie un geste du MA calculé sans maId (cloche, befehle l. 223).
+    .filter((e) => !maId || !nurIchAn() || meineId(e.maId, maId))
+    .map((e) => (nurIchAn() ? { schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: String(e.maId || "").trim() || null }
+      : { schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+
+/** I157d — le geste du Mitarbeiter (cloche, « Bestätigen », Ganze Woche) ne déplie une confirmation v1 que sur SES Schichten :
+ *  AN, seules les Schichten dont la case porte son maId (une Schicht sans maId n'est à personne ; sans maId d'appelant : aucune).
+ *  Une Schicht calculée sous AUS (file hors ligne d'avant l'allumage) n'a pas de champ maId : elle passe comme hier.
+ *  AUS : la liste telle quelle (même référence). Rien n'est retiré → même référence. */
+export function eigeneSchichtenVon(alle, maId, an = nurIchAn()) {
+  if (!an || !Array.isArray(alle)) return alle;
+  const r = alle.filter((s) => !!s && (!("maId" in s) || meineId(s.maId, maId)));
+  return r.length === alle.length ? alle : r;
+}
 
 /** Bilan Dispo de la semaine : MA tout-verts / MA planifiés + minutes
  *  bestätigt (règle verte : SEUL le vert compte dans les heures bestätigt —
@@ -567,7 +582,7 @@ export function optimistischeAntwort(daten, week, e, status, grund = null, jetzt
   const schichten = { ...(alt.schichten || {}) };
   const legacy = leseLegacyConf(k === alt0 ? conf[k] : wochenEintrag(conf, week.tag, e.name, e.maId, an));
   if (legacy && !(k in conf2))
-    for (const s of alleSchichtenVon(week, e.name))
+    for (const s of eigeneSchichtenVon(alleSchichtenVon(week, e.name), e.maId))   // I157d : AN, la case de l'homonyme (sans maId) ne se déplie plus sous la clé du MA ; AUS = la liste telle quelle
       if (!schichten[s.schichtKey])
         schichten[s.schichtKey] = { st: "bestaetigt", ts: legacy.ts, quelle: legacy.quelle,
           v: fingerprint(s.snap), snap: s.snap };

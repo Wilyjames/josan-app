@@ -8,7 +8,7 @@
 //  (planspiel:quartiere_echt_1218 ET concept:v2_echte_daten_1217) avant de monter cette vue.
 //  PROPS : quartiere (sortie de lesenQuartiere), auswahl, onAuswahl(id), onZiel(ziel), onZurueck(), pfad, thema, nacht, aktionen.
 // ============================================================
-import InnenAnsicht, { kwText, datumText } from "./InnenAnsicht.jsx";
+import InnenAnsicht, { kwText, datumText } from "./InnenAnsicht.jsx";   import { knopfGrund } from "../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */
 import { innenCss } from "./stil.js";   import { objekteNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // HOTFIX 1219 (PLANSPIEL-3, COORD 09:19) : fix:planspiel_null_1218
 
 export { QUARTIERE_ECHT_SCHALTER } from "../../quartiere.js";
@@ -51,7 +51,7 @@ function Kachel({ q, onAuswahl }) {
   );
 }
 
-export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl, onZiel, onZurueck, pfad = [], thema, nacht = false, aktionen = null }) {
+export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl, onZiel, onZurueck, pfad = [], thema, nacht = false, aktionen = null, standZusatzFuer = null }) {
   const R = quartiere && typeof quartiere === "object" ? quartiere : { quartiere: [], stand: {} };
   const liste = Array.isArray(R.quartiere) ? R.quartiere : [];
   const gewaehlt = auswahl ? liste.find((q) => q.id === auswahl) : null;
@@ -60,7 +60,7 @@ export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl,
     const innen = gewaehlt.innen && !gewaehlt.innen.verweigert ? { ...gewaehlt.innen, namen: gewaehlt.innen.namen || R.namen } : { verweigert: true };
     return <InnenAnsicht innen={innen} pfad={[...basisPfad.slice(0, -1), { ...basisPfad[basisPfad.length - 1], ziel: basisPfad[basisPfad.length - 1].ziel || "quartiere" }, { titel: gewaehlt.titel }]}
       onZiel={(z) => (z === "quartiere" && typeof onAuswahl === "function" ? onAuswahl(null) : typeof onZiel === "function" ? onZiel(z) : undefined)}
-      onZurueck={typeof onAuswahl === "function" ? () => onAuswahl(null) : onZurueck} thema={thema} nacht={nacht} aktionen={aktionen} />;
+      onZurueck={typeof onAuswahl === "function" ? () => onAuswahl(null) : onZurueck} thema={thema} nacht={nacht} aktionen={aktionen} standZusatz={typeof standZusatzFuer === "function" ? standZusatzFuer(innen) : null} />;
   }
   const st = R.stand || {};
   const woche = st.woche && typeof st.woche === "object" ? `${datumText(st.woche.von)} – ${datumText(st.woche.bis)}` : NG;
@@ -71,8 +71,8 @@ export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl,
       <style>{".pi-innen .pi-kachel{font:inherit;text-align:left;cursor:pointer;color:inherit;min-height:2.75rem}.pi-innen .pi-kachel:hover{border-color:var(--pi-akzent)}.pi-innen .pi-kachel:focus-visible{outline:.1875rem solid var(--pi-akzent);outline-offset:.125rem}"}</style>
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
-          <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
-          <ol className="pi-pfad" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          <button type="button" className="pi-knopf" disabled={!zurueck} title={knopfGrund(!zurueck, "Schon auf der obersten Ebene")} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
+          <ol className="pi-pfad">
             {basisPfad.map((p, i) => (
               <li key={`${i}${p.titel}`} style={{ display: "contents" }}>
                 {i > 0 && <span className="pi-sep" aria-hidden="true">›</span>}

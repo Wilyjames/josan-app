@@ -11,6 +11,7 @@
 import { clean, gleicherName } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 import { schalterAn } from "../../data/backendFlag.js";
+import { nurIchAn } from "../maHeute/nurIch1219.js";   // I157d (19.12) : ma:sicht_nur_ich_1219 (une seule clé, une seule fonction) ; AUS = rien
 
 //  P3 P90 · mi-6 (14.11.2026, audit mae tour 4 PREUVE-T8.md:196) — DEUX FICHES
 //  AU MÊME NOM. `maByName` est un `.find` : il rend le PREMIER homonyme. Sans
@@ -41,6 +42,7 @@ export function istMeineSchicht(e, me, name) {
   const zelle = clean(e.maId || "");
   const fiche = clean((me && me.id) || "");
   if (zelle && fiche) return zelle === fiche;
+  if (nurIchAn()) return false;   // I157d : AN, une case sans maId (ou une fiche sans id) n'est jamais « ma » Schicht — plus de repli au nom
   return gleicherName(e.name, name);
 }
 

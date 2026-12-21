@@ -1,5 +1,7 @@
 # vernetzung:wirkung_<domaine>_1217
 
+**Profil** : Büro mit Zwilling-Regler — „Mein Zwilling“, „Aufträge des Zwillings“ je Bereich; Lohn nur nach Ja, eingestellt von der Geschäftsführung im Planspiel. Rechte unverändert.
+
 **Clés** (une par domaine, chacune = "an" dans `read_from`) : `vernetzung:wirkung_verw_1217`, `vernetzung:wirkung_plan_1217`, `vernetzung:wirkung_terrain_1217`, `vernetzung:wirkung_ln_1217`, `vernetzung:wirkung_projekte_1217`, `vernetzung:wirkung_res_1217`, `vernetzung:wirkung_komm_1217`, `vernetzung:wirkung_netz_1217`, `vernetzung:wirkung_geld_1217` et `vernetzung:wirkung_notation_1217`.
 - Chacune agit **avec** la maîtresse `concept:vernetzung_1217` et la clé des exécuteurs `vernetzung:ausfuehrer_1217` (V5).
 - Toutes sont AUS par défaut.

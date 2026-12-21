@@ -17,3 +17,5 @@ La cible d'une cloche `view: "unterkunft"` porte l'ancre `mitarbeiter-unterkunft
 
 ## Qui perd quoi
 Rien : le Mitarbeiter arrive sur son logement au lieu du haut du profil.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19892` (`maZielAnker`).

@@ -1,3 +1,58 @@
+# H6 PRÊT · #149 / #166 / #174 PRÊTS (19.12.2026, ~03:45 UTC)
+
+## PASSÉ
+- H6 reprise/p-liste-1218 @ d7b74cd00e (fusion essai f049a4fa31 ; appDaten : ZEIT/A39 gardés, H6 sur 2 lignes complétées) : bancs UTC+Berlin verts (montagen rouge jusqu'au n°110), sécurité 9/9 ×2, build 164.
+- n°110 p-pose-n-rouges-1219 cdf3928281 (sécurité 9/9 ×2) · #149a c2-patch-lookbehind-gen-1219 ffb50cc632 · choix-tor c2-patch-choix-tor-1219 aa0c92d489 · #174 p-garde-chiffres-1219 4a92fcc8c1 · audit-final 01 3f95ea3634 / 02 7836f988ac · #166 c2-patch-rouges-tete-1219 0463f7aa3d.
+- Toutes les adaptations de patchs : aucune ligne ajoutée dans un fichier d'une autre équipe (replis, ou fichier neuf lib/vorErsatz.js).
+
+## PRÉSENT
+- Rien en cours ; attente COORD.
+
+## FUTUR
+- rouges-tete/02 si COORD le demande.
+
+# AUDIT A13/A18/A22 PRÊT · H6 poussé (19.12.2026, ~02:10 UTC)
+
+## PASSÉ
+- signal-innen n°47 PRÊT ae2f463136 ; sécurité Planspiel après fusion 9/9 UTC + Berlin.
+- reprise/p-audit-a13-1219 @ 82b9389adb (base pose-1218-n-essai e1a1bffb40) : A13 fix:v2_eskalation_katalog_1219, A18 fix:v2_signal_was_text_1219, A22 fix:v2_signal_domaenen_1219, stufe-v1 probe.js. Verts UTC+Berlin ; rouges de base signalés (signal-eintraege, lot6 useC2Quellen, wache 31 autres). A17 → compte 2.
+- reprise/p-liste-1218 @ 22c91dd331 : H6, Liste en couche depuis appDaten (2 lignes complétées), fusion planspiel3-sicht-ma ; bancs liste-h6-appdaten 4, liste-h6-chromium 5 (390/1280 clair/sombre), liste 30, liste-1218 18+8, innen-motor 21, baustellen 13, gardes ×11, sicht-ma 13, design.klassen 9 — UTC+Berlin. Build 162, 0 hôte.
+
+## PRÉSENT
+- Sécurité Planspiel H6 en cours (UTC puis Berlin). wache H6 rouge : 78 Stellen de la base planspiel3-sicht-ma (non classées chez QUELLEN), 0 de mes fichiers ; fusion QUELLEN = conflits de code d'autres équipes, non tranchés.
+
+## FUTUR
+- PRÊT H6 après sécurité ; attendre COORD.
+
+# LOT signal-innen PRÊT · puis AUDIT A13/A18/A22/A17 · puis H6 (19.12.2026, ~01:20 UTC)
+
+## PASSÉ
+- reprise/p-signal-innen-1218 @ 970820391b : la garde kv_spiegel_fehler suit les destinataires du catalogue (signalPlan `an`), aucun nom de rôle ; fusion QUELLEN 069ceafdd9 puis 39742937cf ; rollen-inventar --neu = 0.
+- Bancs UTC+Berlin verts : signal-ohne-ablauf 13, signale-innen 9, paie-ohne-innen 3, profil-innen 13, innen-1218 13, rechte-matrix 16, gardes ×11, keine-paie 224, rollen-inventar-wache 13/13. Build 157, 0 hôte. Sécurité Planspiel 9/9 UTC+Berlin (avant fusion) ; relance après fusion en cours.
+
+## PRÉSENT
+- H6 préparé (worktree, non poussé) : wip-h6 def606e0e8 sur p-liste-1218 + planspiel3-sicht-ma-1218 ; appDaten.jsx 2 lignes complétées ; banc liste-h6-appdaten à lancer.
+
+## FUTUR
+- Corrections d'audit A13, A18, A22, A17 (AVANT H6), chacune derrière une clé AUS avec banc ; puis H6 PRÊT.
+
+# LOT « les 5 signaux sans Ablauf ont un intérieur » (19.12.2026, ~00:45 UTC)
+
+Branche : reprise/p-signal-innen-1218 (sur planspiel3-abdeckung b89a76fbd4) @ f76fea00b4.
+
+## PASSÉ
+- lesen/innen/signalOhneAblauf.js : un lecteur par type (bg_anzeige_frist, push_fehlt, kv_spiegel_fehler, dauerauftrag, nachricht),
+  la définition du catalogue + ses Glocken déjà lues (sortie de lesenInnenSignale resserrée, KW incluse) ; accident sans personne,
+  Spiegel pour l'Admin seul, jamais titel/text/details. Re-export par signale.js (1 ligne complétée, noms signalInnen*).
+- Clé existante planspiel:innen_signale_1218 ; fiche planspiel-innen-signale-ohne-ablauf-1218.md.
+- Bancs UTC + Berlin : signal-ohne-ablauf 13, signale-innen 9, paie-ohne-innen 3, profil-innen 13, innen-1218 13, rechte-matrix 16,
+  gardes ×11, keine-paie 224 ; sécurité Planspiel 9/9 UTC (Berlin en fond).
+
+## FUTUR
+- PLANSPIEL / PLANSPIEL-2 : dessiner sig.<typ> et poser les 5 entrées de table (LESER_JE_TYP).
+
+---
+
 # LOT P-B finitions crise (18.12.2026, ~22:40 UTC)
 
 Branche : reprise/p-lots-09-1218 = 6a43136fc0 (pose l finale) + merge de reprise/p-audit-09-10-1218 (c876b4e0f6 ; conflits NACH,

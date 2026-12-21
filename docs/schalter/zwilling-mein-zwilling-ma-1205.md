@@ -28,3 +28,5 @@ Ce qui ne change pas : le serveur (aucune migration), les droits, l'écran Büro
 **Bancs.** `src/__tests__/k2-mein-zwilling-ma-1205/mein-zwilling-ma.test.jsx` (AUS au caractère près sous la carte prod 1377
 e4dcc23de24f, AN, aucune lecture, montage) ; `…/rechte-ma-pglite.test.js` (droits : ce que le serveur rend à chaque rôle) ;
 `…/mein-zwilling-ma-browser.test.js` (Chromium : 390/1280, clair/sombre, 3 moments de Heute, AUS/AN, repli).
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19961` (`LageMitarbeiter`).

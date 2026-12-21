@@ -16,7 +16,7 @@
 import FICHE from "../fiche.gen.json";
 import { klar } from "../fiche.js";
 import { linkAdresse } from "../../../../lib/navigation/adresse.js";
-import { NICHT_GELESEN, txt, liste, istObj, darfInnen, verweigert, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag } from "./_innen.js";
+import { NICHT_GELESEN, txt, liste, istObj, darfInnen, verweigert, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, gestenNullAn } from "./_innen.js";
 import { mitKw } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
 
 export const DOMAENE = "zwilling";
@@ -76,7 +76,7 @@ function lesenInnenZwillingOhneKw(quellen = {}, { profil = null, heute = null, r
   if (!quartier || !E[quartier]) {
     return { domaene: DOMAENE, titel: "Zwilling", ziel: z || NICHT_GELESEN, familie: NICHT_GELESEN,
       stand: { ...standBauen(q, QUELLEN, tag), familien: Object.keys(FAMILIEN) },
-      objekte: [], links: [], ablaeufe: [], signale: [], gesten: [], nichtGelesen: [nichtGelesenEintrag("familie"), ...nichtGelesen] };
+      objekte: [], links: [], ablaeufe: [], signale: [], gesten: gestenNullAn(q) ? NICHT_GELESEN : [], nichtGelesen: [nichtGelesenEintrag("familie"), ...nichtGelesen] };
   }
 
   const ids = [quartier, ...Object.keys(E).filter((k) => k !== quartier && E[k].heim === quartier)];
@@ -109,7 +109,7 @@ function lesenInnenZwillingOhneKw(quellen = {}, { profil = null, heute = null, r
     stand: { ...standBauen(q, QUELLEN, tag), haeuser: objekte.length - 1, programmiert, geplant, geschuetzt },
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
-    ablaeufe: [], signale: [], gesten: [],
+    ablaeufe: [], signale: [], gesten: gestenNullAn(q) ? NICHT_GELESEN : [],   // GESTEN 1219 : aucune geste lue ici → AN « nicht gelesen », AUS [] (hier)
     nichtGelesen,
   };
 }

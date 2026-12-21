@@ -25,3 +25,17 @@ complétée : `kriseVollDazu(<Inhalt />)`).
 aus der App »). L'app n'a pas de prix pour le renfort ni la location (lot H) : sur données réelles, cet écran n'apparaît pas.
 Bandeau « Simulation · keine Änderungen am Einsatzplan ». Rien n'est réservé, demandé, envoyé ni écrit. Aucune migration. Paie : rien lu.
 Pupitre (P) et Stopp : non touchés.
+
+## Einstellung (plan 1217, compte 2 §2bis — C2-KRISE, concept 9.1–9.6)
+**Empfehlung: an** — zusammen mit `concept:v2_ecran_krise_1217` (sonst unsichtbar). Nichts ist vom Benutzer einzustellen ; jede
+Vorgabe steht im Code, mit Quelle :
+- Frist jeder Zusage : spätestens Dienstbeginn Mo 14.12., 22:00 (= `gueltigBis` des Mandats) — concept 9.5 (16:12, « limite de
+  validité ») ; `src/modules/v2/ansicht/krise/uebung.js` (`FRIST`, `BEDINGUNGEN`).
+- Verantwortliche Stelle : Disposition für E-A — concept 9.5 (16:20) ; die anderen « nicht festgelegt » (der Konzepttext nennt sie nicht, nichts erfunden).
+- Freigabe (Mandat) : 470 € — concept 9.5 « Exemple de mandat » (Testdaten) ; Überschreitung → neue Freigabe, erreichte Schritte bleiben.
+- Rückfall : P0 (A+B) erlaubt — concept 9.5 (16:12) ; Rückzug jetzt 320 € + Storno des Mietwagens.
+- Storno des Mietwagens : « nicht gemessen » (Vorgabe, nie 0) ; die zwei Annahmen des Konzepts 9.6 : kostenlos (320 € / 160 €) · 90 € fällig (410 € / 70 €).
+- Preise : Beispielpreise aus concept 9.1 und 9.5 (E-A 320 €, E-B 400 €, V-L 90 €, Bett 55 € → 70 €), als « Testdaten » benannt.
+- Signale : keine — alles auf der Kopie, nichts wird gesendet ; kein Eintrag in `signalPlan.js` nötig.
+- Lohn/Projekte : manuell, auf Wunsch des Chefs — kein Lohn gelesen ; über den Auftrag C entscheidet die Leitung von Hand
+  (die vier Befehle bereiten nur vor, sie nehmen nichts an und lehnen nichts ab).

@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { STUFE_NAME } from "../../lesen/pupitre.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
-import { PULT_FEHLER, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js";
+import { PULT_FEHLER, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, PROJEKTE_DOMAENE, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js"; import { probeAn, probeAblauf, probeBereich } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 
 export const REGELN_CSS = `.ps-pult .pp-regeln{margin:0 0 .875rem;background:var(--ps-kn,#13283A);border:1px solid #25435A;border-radius:.875rem;padding:.75rem}
 .ps-pult .pp-regeln h4{margin:0 0 .25rem;font-size:var(--fs-md,1rem)}
@@ -45,7 +45,7 @@ const anzahl = (n, eins, viele) => `${n} ${tt(n === 1 ? eins : viele)}`;
 const planSatz = (p) => `${anzahl(p.ablaeufe.length, "Ablauf", "Abläufe")} · ${anzahl(p.bereiche.length, "Bereich", "Bereiche")}`;
 
 /** L'état du réglage, partagé entre la barre et les lignes. `neuLesen` : relire le Steuerpult après un réglage. */
-export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true }) {
+export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true, ohneProjekte = false, einzeln = false }) {
   const [grund, setGrund] = useState("");
   const [laeuft, setLaeuft] = useState(null);       // { n, total }
   const [meldung, setMeldung] = useState(null);     // { ton, text }
@@ -69,9 +69,11 @@ export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true 
   };
   return {
     darf, chefin: profil === "chefin", grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau,
-    ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) ausfuehren(p, grund); },
-    bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) ausfuehren(p, grund); },
-    maximumZeigen: (domaene, titel) => setVorschau({ plan: maximumPlanFuer(pult, domaene), titel }),
+    ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${a.titel}: ${tt("Stufe")} ${stufe}`, probe: probeAblauf(pult, p) }); else ausfuehren(p, grund); } },
+    bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${tt(g.name)}: ${tt("Selbstständigkeit")} ${stufe}`, probe: probeBereich(pult, p) }); else ausfuehren(p, grund); } },
+    ohneProjekte: ohneProjekte === true,
+    einzeln: ohneProjekte === true && einzeln === true,   // fix:planspiel_ketten_einzeln_1220
+    maximumZeigen: (domaene, titel) => setVorschau({ plan: ohneProjekte === true ? maximumPlanFuer(pult, domaene, true) : maximumPlanFuer(pult, domaene), titel }),
     maximumJa: () => { if (vorschau && ok) ausfuehren(vorschau.plan, grund); },
     rueckgaengig: () => { if (letzte) ausfuehren(rueckPlan(letzte.gemacht), rueckGrund(letzte.grund), { rueck: true }); },
   };
@@ -83,7 +85,6 @@ function rueckPlanRest(letzte, zurueck) {
   const weg = new Set(zurueck.map((x) => `${x.art}:${x.art === "bereich" ? x.domaene : x.id}`));
   return letzte.gemacht.filter((x) => !weg.has(`${x.art}:${x.art === "bereich" ? x.domaene : x.id}`));
 }
-
 /** La barre « Einstellen » au-dessus de la liste. `gruppe` : le Bereich ouvert (null pour Lohn). */
 export function ReglerLeiste({ r, gruppe }) {
   if (!r.darf) return <p className="pp-hinweis">{tt(r.chefin ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p>;
@@ -97,8 +98,8 @@ export function ReglerLeiste({ r, gruppe }) {
         <input className="pp-grund" type="text" value={r.grund} maxLength={300} onChange={(e) => r.setGrund(e.target.value)} placeholder={tt("Grund (Pflicht, 3 bis 300 Zeichen)")} aria-label={tt("Grund")} disabled={busy} />
       </div>
       <div className="pp-zeile2">
-        <button type="button" className="pp-knopf haupt" data-geste="pupitre-alles-maximum" disabled={busy} onClick={() => r.maximumZeigen(null, tt("Alles auf Maximum (außer Lohn)"))}>{tt("Alles auf Maximum (außer Lohn)")}</button>
-        {gruppe ? <button type="button" className="pp-knopf" data-geste="pupitre-bereich-maximum" disabled={busy} onClick={() => r.maximumZeigen(gruppe.id, `${tt(gruppe.name)}: ${tt("auf Maximum")}`)}>{`${tt(gruppe.name)}: ${tt("auf Maximum")}`}</button> : null}
+        <button type="button" className="pp-knopf haupt" data-geste="pupitre-alles-maximum" disabled={busy} onClick={() => r.maximumZeigen(null, tt(r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)"))}>{tt(r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)")}</button>
+        {gruppe && !(r.einzeln && gruppe.id === PROJEKTE_DOMAENE) ? <button type="button" className="pp-knopf" data-geste="pupitre-bereich-maximum" disabled={busy} onClick={() => r.maximumZeigen(gruppe.id, `${tt(gruppe.name)}: ${tt("auf Maximum")}`)}>{`${tt(gruppe.name)}: ${tt("auf Maximum")}`}</button> : null}
         {r.letzte ? <button type="button" className="pp-knopf" data-geste="pupitre-rueckgaengig" disabled={busy} onClick={r.rueckgaengig}>{`${tt("Rückgängig")} (${r.letzte.gemacht.length})`}</button> : null}
       </div>
       {gruppe && bereichRegelbar ? (
@@ -114,9 +115,9 @@ export function ReglerLeiste({ r, gruppe }) {
           {planGroesse(r.vorschau.plan) ? (
             <>
               <b>{r.vorschau.titel}</b>
-              <p className="pp-meldung">{`${tt("Wird angehoben")}: ${planSatz(r.vorschau.plan)}. ${tt("Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn bleibt manuell.")}`}</p>
+              {r.vorschau.probe ? <ProbeBlick probe={r.vorschau.probe} /> : <p className="pp-meldung">{`${tt("Wird angehoben")}: ${planSatz(r.vorschau.plan)}. ${tt(r.ohneProjekte ? "Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn und Projekte bleiben manuell." : "Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn bleibt manuell.")}`}</p>}
               <div className="pp-zeile2">
-                <button type="button" className="pp-knopf haupt" data-geste="pupitre-maximum-ja" disabled={busy || !r.ok} title={busy || !r.ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={r.maximumJa}>{r.ok ? `${tt("Ja, anheben")} (${planGroesse(r.vorschau.plan)})` : tt("Erst einen Grund angeben")}</button>
+                <button type="button" className="pp-knopf haupt" data-geste="pupitre-maximum-ja" disabled={busy || !r.ok} title={busy || !r.ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={r.maximumJa}>{r.ok ? `${tt(r.vorschau.probe ? "Ja, übernehmen" : "Ja, anheben")} (${planGroesse(r.vorschau.plan)})` : tt("Erst einen Grund angeben")}</button>
                 <button type="button" className="pp-knopf" onClick={() => r.setVorschau(null)}>{tt("Abbrechen")}</button>
               </div>
             </>
@@ -130,7 +131,6 @@ export function ReglerLeiste({ r, gruppe }) {
     </div>
   );
 }
-
 /** Les boutons de Stufe d'un Ablauf (0 … plafond). Rien pour la paie ni sans droit. */
 export function StufenKnoepfe({ r, a }) {
   const wahl = stufenWahl(a);

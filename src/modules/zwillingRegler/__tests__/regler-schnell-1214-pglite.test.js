@@ -11,6 +11,7 @@
 //   ④ l'inverse rend la base d'hier : les deux lectures redeviennent celles de HIER, la fonction et l'index disparaissent
 //  DONNÉES INVENTÉES (comptes de banc _welt.js).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
@@ -126,7 +127,7 @@ describe("HOTFIX 120800 — la Zwilling-Steuerung, même réponse, en une requê
   it("④ l'inverse rend les lectures d'hier, au caractère", async () => {
     const dbB = HEUTE.db || HEUTE, b = helfer(dbB);
     const vor = [await b.lesen("zwilling_regler_lesen"), await b.lesen("zwilling_autonomie_lesen")];
-    await dbB.exec(fs.readFileSync(`supabase/rollback/${MIG.replace(".sql", "_inverse.sql")}`, "utf8"));
+    await dbB.exec(__anwenden(() => fs.readFileSync(`supabase/rollback/${MIG.replace(".sql", "_inverse.sql")}`, "utf8")));
     expect([await b.lesen("zwilling_regler_lesen"), await b.lesen("zwilling_autonomie_lesen")]).toEqual(vor);
     expect((await b.q("select to_regprocedure('public.zwilling_autonomie_stufen()') is null f, to_regclass('public.zwilling_anker_katalog_idx') is null i"))[0]).toEqual({ f: true, i: true });
   }, 600000);

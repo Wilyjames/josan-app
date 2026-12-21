@@ -1,10 +1,10 @@
 // ============================================================
 //  A5 (COMPTE 3) — banc de scripts/c3-oublis/oublis.mjs sur un dépôt git TEMPORAIRE (branches factices, refs
 //  refs/remotes/origin/* posées à la main, dates de commit fixées). Aucun fichier de l'app n'est lu.
-//   ① classement : DEDANS-ESSAI, SANS-VERDICT, VERDICT (VERDICTS-OUBLIES / LOTS-OUBLIES INTÉGRÉ / PRETS / LIVRAISON §A),
+//   ① classement : DEDANS-ESSAI, SANS-VERDICT, VERDICT (VERDICTS-OUBLIES / LOTS-OUBLIES INTÉGRÉ / PRETS / LIVRAISON §A / FILE-PROD.tsv),
 //      PÉRIMÉ (verdict sur l'ancien sha), branche trop vieille ignorée ;
 //   ② ce qui n'est PAS un verdict : colonne verdict vide, LOTS-OUBLIES « À VÉRIFIER », une ligne de LIVRAISON §B ;
-//   ③ cherry et « fichiers ≠ essai » ; un fichier de paie de la branche n'est ni compté ni nommé ;
+//   ③ commits hors essai et « fichiers ≠ essai » ; un fichier de paie de la branche n'est ni compté ni nommé ;
 //   ④ --cles : clé absente signalée, clé de §B / de fiche (nom ou texte) non signalée, bancs ignorés, paie jamais lue ;
 //   ⑤ --md : tableaux ; ⑥ contre-épreuves : on pose le verdict manquant → SANS VERDICT tombe à 0 ; on met la pointe
 //      à jour dans le registre → le PÉRIMÉ disparaît ; la clé d'un fichier de paie n'apparaît jamais ; le banc exige le surveillant (NODE_OPTIONS).
@@ -46,6 +46,7 @@ function bus({ verdictOubli = "", shaBouge = null } = {}) {
       "## B. Clés", "| clé | écran |", "|---|---|", "| fix:connue_1219 | x |",
       `| reprise/seulementb-1219 | ${court(S.seulementb)} | **LIVRER** |`].join("\n"),
     [`${D}/PRETS.md`]: `## COORD2\n- PRÊT X reprise/prete-1219 ${court(S.prete)} (bancs 3/3)\n`,
+    [`${D}/controle/FILE-PROD.tsv`]: `date\tbranche\tsha\tfenetre\tcompte\tstatut\n2026-12-19T10:50Z\tc3/fichee-1219\t${court(S.fichee)}\tA9\tC3\tCONTROLE-OK\t-\n`,
     [`${D}/coord-compte1/LOTS-OUBLIES.md`]: ["# LOTS", "## À VÉRIFIER (oubli possible) — COMPTE 1 — 1", "| branche | sha | d | a | f | s |", "|---|---|---|---|---|---|",
       `| averifier-1219 | ${court(S.averifier)} | x | x | 1/1 | sujet |`,
       "## INTÉGRÉ autrement — 1", "| branche | sha | d | a | f | s |", "|---|---|---|---|---|---|",
@@ -56,7 +57,7 @@ function bus({ verdictOubli = "", shaBouge = null } = {}) {
 }
 
 beforeAll(() => {
-  expect(process.env.NODE_OPTIONS || "", "le banc doit tourner SOUS le surveillant de paie").toMatch(/paie-garde\.wache\.mjs/);
+  expect(process.env.NODE_OPTIONS || "", "le banc doit tourner SOUS le surveillant de paie").toMatch(/paie-garde\.wache\.mjs|bank-wache\.mjs/);   // K-TOUT-4a (20.12) : scripts/bank-wache.mjs (K-WACHE-FILS 70c0d03fd5) REMPLACE paie-garde.wache.mjs et le transmet aux fils par NODE_OPTIONS
   R = fs.mkdtempSync(path.join(os.tmpdir(), "c3-oublis-"));
   g(["init", "-q", "-b", "main"]); g(["config", "user.name", "banc"]); g(["config", "user.email", "banc@local"]);
   const base = commit({ "src/a.js": "export const a = 1;\n", "docs/schalter/concept-fiche-1219.md": "# fiche\n", "docs/schalter/autre.md": "cite `perf:citee_1219`\n" }, "base", "2026-12-12");   // borne : ≥ --depuis (12.12) compte
@@ -67,6 +68,8 @@ beforeAll(() => {
     "src/cles.js": "if (an('fix:connue_1219') || an(\"perf:inconnue_1219\") || an('concept:fiche_1219') || an(`perf:citee_1219`)) {}\n",
     "src/__tests__/x.test.js": "an('fix:banc_1219')\n",
     "src/lib/lohnTabelle.js": "an('fix:paie_1219')\n",
+    "src/modules/x/austrittLohnGlocke.js": "an('fix:mitte_paie_1219')\n",
+    "docs/schalter/f2-gruppe-lohn-buero.md": "`fix:inconnue_paie_1219`\n",
   }, "essai", "2026-12-18"));
   pose("reprise/pose-1218-n-essai", S.essai);
   pose("reprise/dedans-1219", base);                                    // ancêtre de l'essai (et de la prod)
@@ -79,6 +82,7 @@ beforeAll(() => {
   S.prete = branche("prete-1219", { "src/prete.js": "1\n" });
   S.integree = branche("integree-1219", { "src/integree.js": "1\n" });
   S.averifier = branche("averifier-1219", { "src/averifier.js": "1\n" });
+  S.fichee = (g(["checkout", "-q", "-B", "w-fichee", base]), commit({ "src/fichee.js": "1\n" }, "fichee")); pose("c3/fichee-1219", S.fichee);   // lot_fini → FILE-PROD.tsv
   S.seulementb = branche("seulementb-1219", { "src/b.js": "1\n" });
   S.vieille = branche("vieille-1210", { "src/vieille.js": "1\n" }, "2026-12-10");
   // une branche dont le contenu est déjà dans l'essai par un autre sha (cherry -)
@@ -102,6 +106,7 @@ describe("A5 · oublis.mjs", () => {
     expect(etat(res, "livree-1219").etat).toBe("VERDICT");
     expect(etat(res, "prete-1219").etat).toBe("VERDICT");
     expect(etat(res, "integree-1219").etat).toBe("VERDICT");
+    expect(res.lignes.find((l) => l.nom === "c3/fichee-1219").etat).toBe("VERDICT");   // FILE-PROD.tsv (sortie de lot_fini)
     expect(etat(res, "bouge-1219")).toMatchObject({ etat: "PERIME", shaVerdict: court(S.bougeAvant) });
     expect(etat(res, "vieille-1210")).toBeUndefined();
     expect(res.lignes.find((l) => l.nom === "reprise/plan-1217" || l.nom === "reprise/pose-1218-n-essai")).toBeUndefined();
@@ -113,15 +118,16 @@ describe("A5 · oublis.mjs", () => {
     expect(etat(res, "seulementb-1219").etat).toBe("SANS-VERDICT");    // cité seulement dans §B
     expect(etat(res, "copie-1219").etat).toBe("SANS-VERDICT");
   });
-  it("③ cherry, fichiers ≠ essai, paie ni comptée ni nommée", () => {
+  it("③ commits hors essai, fichiers ≠ essai, paie ni comptée ni nommée", () => {
     const res = lancer({ repo: R });
-    expect(etat(res, "oubli-1219")).toMatchObject({ cherryPlus: 1, fichiers: 1, fichiersDiff: 1 });
-    expect(etat(res, "copie-1219")).toMatchObject({ cherryPlus: 0, cherryMoins: 1, fichiers: 1, fichiersDiff: 0 });
-    expect(etat(res, "bouge-1219")).toMatchObject({ cherryPlus: 2 });
+    expect(etat(res, "oubli-1219")).toMatchObject({ horsEssai: 1, fichiers: 1, fichiersDiff: 1 });
+    expect(etat(res, "copie-1219")).toMatchObject({ horsEssai: 1, fichiers: 1, fichiersDiff: 0 })   // contenu déjà dans l'essai par un autre sha : 0 fichier ≠;
+    expect(etat(res, "bouge-1219")).toMatchObject({ horsEssai: 2 });
     const txt = rendre(res, { md: true, tous: true });
     expect(txt).not.toMatch(/lohn|geheim/i);
     expect(estPaie("src/modules/lohn/geheim.js") && estPaie("src/lib/woche.js") && estPaie("docs/schalter/lohn-x.md") && estPaie("dist/assets/LohnView-1.js") && estPaie("src/x/AbwesenheitenView.jsx")).toBe(true);
     expect(estPaie("src/modules/v2/zeit/zeit.js")).toBe(false);
+    expect(estPaie("src/modules/stammdaten/austrittLohnGlocke.js") && estPaie("docs/schalter/f2-gruppe8-lohn-buero.md") && estPaie("supabase/migrations/2026_x_lohn_rollen.sql")).toBe(true);   // lohn au milieu (12:06Z)
   });
   it("④ --cles", () => {
     const res = lancer({ repo: R, cles: true });
@@ -149,6 +155,7 @@ describe("A5 · oublis.mjs", () => {
     // la clé du fichier de paie de l'essai n'est jamais vue (le fichier n'est pas lu) ; on ôte la clé de §B → elle est signalée
     const avec = lancer({ repo: R, cles: true });
     expect(avec.cles.absentes).not.toContain("fix:paie_1219");
+    expect(avec.cles.absentes).not.toContain("fix:mitte_paie_1219");   // lohn au milieu du nom : jamais lu
     expect(avec.cles.absentes).toEqual(["perf:inconnue_1219"]);
   });
 });

@@ -2,6 +2,7 @@
 //  ① après l'arbre : les sept fonctions des Dokumente portent work_mem=16MB, et gardent leur search_path
 //  ② l'inverse retire work_mem et lui seul ; la migration rejouée le repose (idempotente)
 //  ③ la migration n'écrit aucune ligne (aucun insert/update/delete dans le fichier)
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../m2-s-droits/_welt.js";
@@ -23,10 +24,10 @@ describe("dokumente work_mem", () => {
     for (const f of SIEBEN) { expect(k[f], f).toMatch(/work_mem=16MB/); expect(k[f], f).toMatch(/search_path=/); }
   });
   it("② l'inverse retire work_mem seul ; rejouée, la migration le repose", async () => {
-    await W.exec(fs.readFileSync(INV, "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync(INV, "utf8")));
     let k = await konfig();
     for (const f of SIEBEN) { expect(k[f], f).not.toMatch(/work_mem/); expect(k[f], f).toMatch(/search_path=/); }
-    await W.exec(fs.readFileSync(MIG, "utf8")); await W.exec(fs.readFileSync(MIG, "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync(MIG, "utf8"))); await W.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
     k = await konfig();
     for (const f of SIEBEN) expect(k[f], f).toMatch(/work_mem=16MB/);
   });

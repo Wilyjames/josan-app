@@ -60,7 +60,7 @@ describe("V9c · ② clé AUS", () => {
 describe("V9c · ③ clé AN", () => {
   beforeEach(() => laden(true));
   it("plafonds ; l'Aushang reste à 2 avec la raison des destinataires", () => {
-    expect([ID.senden, ID.zurueck, ID.loeschen, ID.regel, ID.doku, ID.aushang].map((id) => gesteDeckel(gesteVon(id), {}))).toEqual([4, 3, 3, 4, 3, 2]);
+    expect([ID.senden, ID.zurueck, ID.loeschen, ID.regel, ID.doku, ID.aushang].map((id) => gesteDeckel(gesteVon(id), {}))).toEqual([4, 3, 2, 2, 2, 2]);   // LOT projekte-deckel (18.12) : les pas pj.* plafonnés à 2 (règle du Chef)
     R.zurueck = false; expect(gesteDeckel(gesteVon(ID.senden), {})).toBe(3);
     expect(gesteVon(ID.aushang).deckelGrund).toBe(ICH_GRUENDE.EMPFAENGER);
   });

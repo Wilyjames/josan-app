@@ -255,3 +255,13 @@ export function bestandEinmal(anfragen = [], bestand = [], belegt = []) {
   return out;
 }
 
+
+/**
+ * AUDIT 19 G4 (concept 19.2 « Journée-personne : sa disponibilité sur une heure précise reste à vérifier ») — fonction voisine,
+ * PURE : `gemeinsameTage` rend exactement le même objet qu'avant ; ceci dit seulement ce que son résultat ne prouve pas.
+ * @param r le résultat de gemeinsameTage
+ * @returns {{ stundeGeprueft: false, stundeText: string }} — l'heure n'est jamais lue par gemeinsameTage
+ */
+export function personentagStunde(r) {
+  return { stundeGeprueft: false, stundeText: r && r.machbar ? "Tag frei, Uhrzeit nicht geprüft" : "Uhrzeit nicht geprüft" };
+}

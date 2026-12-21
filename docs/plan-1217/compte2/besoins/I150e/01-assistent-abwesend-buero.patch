@@ -1,0 +1,389 @@
+From 0b79f90ef579c4617803421531492f8f76c5c615 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 06:54:02 +0100
+Subject: [PATCH] =?UTF-8?q?I150e=20(a)=20:=20fix:assistent=5Fma=5Fabwesend?=
+ =?UTF-8?q?=5F1219=20=C3=A9tendue=20au=20bureau=20=E2=80=94=20=C2=AB=20abw?=
+ =?UTF-8?q?esend=20=C2=BB=20seulement,=20aucun=20compteur=20par=20motif=20?=
+ =?UTF-8?q?(Abwesenheiten,=20Meine=20Antr=C3=A4ge)=20;=20AUS=20=3D=2085=20?=
+ =?UTF-8?q?r=C3=A9ponses=20=C3=A0=20l'octet=20(aus-gold.json)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013TyqLGUGR84WTXhEybtAfo
+---
+ .../fix-assistent-ma-abwesend-1219.md         | 34 ++++----
+ .../abwesend-buero-1219.test.js               | 72 +++++++++++++++
+ .../c2-abwesend-buero-1219/aus-gold.json      | 87 +++++++++++++++++++
+ .../assistent-ma-1219.test.js                 | 32 +++----
+ src/lib/assistent/wissen/gruppe-betrieb.js    | 43 +++++++--
+ 5 files changed, 232 insertions(+), 36 deletions(-)
+ create mode 100644 src/__tests__/c2-abwesend-buero-1219/abwesend-buero-1219.test.js
+ create mode 100644 src/__tests__/c2-abwesend-buero-1219/aus-gold.json
+
+diff --git a/docs/schalter/fix-assistent-ma-abwesend-1219.md b/docs/schalter/fix-assistent-ma-abwesend-1219.md
+index b1ce74721f..afa07c05d7 100644
+--- a/docs/schalter/fix-assistent-ma-abwesend-1219.md
++++ b/docs/schalter/fix-assistent-ma-abwesend-1219.md
+@@ -1,25 +1,29 @@
+-# `fix:assistent_ma_abwesend_1219` — l'assistant ne dit jamais au Mitarbeiter le motif d'une absence, même la sienne
++# `fix:assistent_ma_abwesend_1219` — l'assistant ne dit jamais le motif d'une absence : seulement « abwesend », pour tous les profils
+ 
+ **Clé** : `read_from["fix:assistent_ma_abwesend_1219"] = "an"` — AUS par défaut (absente), client seulement. Lue par
+-`src/lib/assistent/wissen/gruppe-betrieb.js` (domaine `meine_antraege`, `MA_ABWESEND_SCHALTER`).
++`src/lib/assistent/wissen/gruppe-betrieb.js` (`nurAbwesendAn()`, `MA_ABWESEND_SCHALTER`) : domaines `meine_antraege` et `abwesenheit`.
+ 
+-**Profil** : nur das Mitarbeiter-Konto (kein Büro-Profil, drole leer) im Assistenten; jedes Büro-Profil sieht die Antwort wie bisher.
++**Profil** : jedes Profil im Assistenten — das Mitarbeiter-Konto (seit I151c) und, seit I150e, auch das Büro (Geschäftsführung, Disposition, Teamleitung, Administrator). Niemand liest einen Abwesenheitsgrund, nur „abwesend“.
+ 
+-**Empfehlung: an** — règle du Chef pour le compte Mitarbeiter (« seulement abwesend »), mesurée par le banc
+-`src/__tests__/c2-assistent-ma-1219/assistent-ma-1219.test.js` : clé AUS, « Meine Anträge » est la seule réponse du Mitarbeiter qui
+-nomme un motif (« Urlaub 17.12.: genehmigt », « Krankmeldungen: 1 »), sous les réglages PROD et C2.
++**Empfehlung: an** — règle du Chef (« jamais de motif d'absence à l'écran, seulement abwesend, aucun compteur par motif »). Mesurée par
++les bancs `src/__tests__/c2-assistent-ma-1219/assistent-ma-1219.test.js` (Mitarbeiter) et
++`src/__tests__/c2-abwesend-buero-1219/abwesend-buero-1219.test.js` (bureau) : clé AUS, le bureau lit « Urlaub », « krank »,
++« Krankmeldungen » ; clé AN, plus aucun motif.
+ 
+-**Rückweg** : clé absente ou ≠ "an" → App identique : la réponse de « Meine Anträge » est celle d'hier, à l'octet (banc, clé AUS).
+-Rien n'est écrit, aucune migration : rien ne reste en base.
++**Rückweg** : clé absente ou ≠ "an" (y compris "aus", "AUS", "", false) → App identique : chaque réponse est celle d'avant, à l'octet
++(banc bureau : 85 réponses = `aus-gold.json`, relevé sur le code d'avant le correctif). Rien n'est écrit, aucune migration : rien ne reste en base.
+ 
+-**Ce que fait la clé AN** (Mitarbeiter seulement, `!p.drole`) :
+-- la ligne d'un congé : « Abwesend 17.12.: genehmigt » au lieu de « Urlaub 17.12.: genehmigt » ;
+-- le compte des arrêts : « Weitere Abwesenheiten gemeldet: 1 » au lieu de « Krankmeldungen: 1 » ;
+-- statut, dates et autres demandes : inchangés. Un compte du bureau (chefin, Einsatzleitung…) : inchangé (contre-épreuve du banc).
++**Ce que fait la clé AN** :
++- Mitarbeiter et bureau, « Meine Anträge » : un congé comme un arrêt se dit « Abwesend 17.12.: genehmigt », à sa place dans la liste ;
++  plus de compteur « Krankmeldungen: n » ni « Weitere Abwesenheiten gemeldet: n » (aucun compteur par motif) ;
++- bureau, « Abwesenheiten » : « Mittwoch, 16.12.: 2 Personen abwesend. » puis « Bruno Fremd: abwesend 16.12.–18.12. » — le nom et la
++  période restent (le bureau planifie avec), le motif jamais ; un seul compteur, toutes absences confondues ; source « Anträge
++  (Abwesenheiten) » ; exemple « Welche Abwesenheiten sind offen? » ; limite « Abwesenheiten nenne ich ohne Grund. » ;
++- l'exemple de « Meine Anträge » devient « Ist meine Abwesenheit genehmigt? ». Statuts, dates et autres demandes : inchangés.
+ 
+ **Valeurs par défaut** : aucune valeur à poser — la clé est un interrupteur (`schalterAn(MA_ABWESEND_SCHALTER) === true`, source
+-`src/lib/assistent/wissen/gruppe-betrieb.js`) ; les deux libellés sont écrits dans ce fichier.
++`src/lib/assistent/wissen/gruppe-betrieb.js`) ; les libellés sont écrits dans ce fichier.
+ 
+-**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucune paie n'est lue ni affichée ; le banc vérifie aussi l'absence de tout montant.
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucune paie n'est lue ni affichée ; les bancs vérifient aussi l'absence de tout montant.
+ 
+-**Banc** : `src/__tests__/c2-assistent-ma-1219/assistent-ma-1219.test.js` (UTC et Europe/Berlin).
++**Bancs** : `src/__tests__/c2-assistent-ma-1219/assistent-ma-1219.test.js`, `src/__tests__/c2-abwesend-buero-1219/abwesend-buero-1219.test.js` (UTC et Europe/Berlin).
+diff --git a/src/__tests__/c2-abwesend-buero-1219/abwesend-buero-1219.test.js b/src/__tests__/c2-abwesend-buero-1219/abwesend-buero-1219.test.js
+new file mode 100644
+index 0000000000..239d0f4096
+--- /dev/null
++++ b/src/__tests__/c2-abwesend-buero-1219/abwesend-buero-1219.test.js
+@@ -0,0 +1,72 @@
++// I150e · C2-ABWESEND-BUERO (COORDINATION 2, 19.12.2026) — règle du Chef : JAMAIS de motif d'absence à l'écran, seulement
++// « abwesend », aucun compteur par motif, pour TOUS les profils. La clé fix:assistent_ma_abwesend_1219 (I151c, MA seul) est
++// étendue au bureau (Disposition = einsatzleiter, teamleiter ; GF = chefin ; master) — domaines « Abwesenheiten » et
++// « Meine Anträge » de src/lib/assistent/wissen/gruppe-betrieb.js.
++//   AUS (absente, "aus", "AUS", "", false) : chaque réponse = aus-gold.json, relevé sur le code d'AVANT le correctif, à l'octet ;
++//   AN : 0 motif (Urlaub, Krank…, Krankmeldung), « abwesend » dit, les noms restent pour le bureau (il planifie avec).
++// Monde : celui du banc I151c (c2-assistent-ma-1219). Aucun fichier de paie n'est lu ni importé ici.
++import fs from "node:fs";
++import path from "node:path";
++import { describe, it, expect, afterAll } from "vitest";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import { wissenStellen } from "../../lib/assistent/wissen/stellen.js";
++import { welt, verstoesse } from "../c2-assistent-ma-1219/assistent-ma-1219.test.js";
++
++const HIER = path.dirname(new URL(import.meta.url).pathname);
++const GOLD = path.join(HIER, "aus-gold.json");
++const SCHALTER = "fix:assistent_ma_abwesend_1219";
++const JOSAN = ["josan:wissen_voll_1213", "josan:wissen_kette_1213", "josan:katalog_ziel_1214"];
++afterAll(() => schalterLeserSetzen(null));
++const setzen = (wert) => schalterLeserSetzen(() => ({ ...Object.fromEntries(JOSAN.map((k) => [k, "an"])), ...(wert === undefined ? {} : { [SCHALTER]: wert }) }));
++const lesbar = (r) => !r ? "" : [r.refus && r.refus.text, r.antwort && r.antwort.kopf, ...((r.antwort && r.antwort.zeilen) || []).map((z) => z && z.text),
++  r.antwort && r.antwort.grenze, r.antwort && r.antwort.quelle].filter(Boolean).join("\n");
++export const FRAGEN = Object.freeze(["Wer ist heute abwesend?", "Wer ist abwesend?", "Welche Urlaubsanträge sind offen?", "Wer hat Urlaub?",
++  "Wie viele sind krank?", "Wer ist krank?", "Abwesenheiten", "Wer ist nächste Woche abwesend?", "Wann hat jemand Urlaub?", "Wie steht mein Antrag?",
++  "Ist mein Urlaub genehmigt?", "Ist meine Krankmeldung angekommen?", "Welche Anträge sind offen?", "Was ist offen?", "Wer arbeitet heute?",
++  "Wie sieht der Wochenplan aus?", "Was kannst du?"]);
++export const PROFILE = Object.freeze({
++  chefin: { drole: "chefin", person: { name: "Gabi Chef" } },
++  einsatzleiter: { drole: "einsatzleiter", person: { name: "Dieter Dispo" } },
++  teamleiter: { drole: "teamleiter", person: { name: "Tina Team" } },
++  master: { drole: "master", person: { name: "Max Admin" } },
++  chefin_als_anna: { drole: "chefin", person: { name: "Anna Selbst", maId: "ma-selbst-11" } },
++});
++export function alleAntworten(wert) {
++  setzen(wert);
++  const out = {};
++  for (const [pn, k] of Object.entries(PROFILE)) for (const f of FRAGEN) out[`${pn} · ${f}`] = lesbar(wissenStellen(f, k, welt()));
++  return out;
++}
++if (process.env.I150E_GOLD === "schreiben") fs.writeFileSync(GOLD, JSON.stringify(alleAntworten(undefined), null, 1) + "\n");
++
++describe("I150e · assistant du bureau — clé AUS : les réponses d'avant, à l'octet", () => {
++  const gold = JSON.parse(fs.readFileSync(GOLD, "utf8"));
++  for (const [name, wert] of [["absente", undefined], ['"aus"', "aus"], ['"AUS"', "AUS"], ['""', ""], ["false", false]]) {
++    it(`clé ${name} : ${Object.keys(gold).length} réponses = aus-gold.json`, () => expect(alleAntworten(wert)).toEqual(gold));
++  }
++  it("contre-épreuve : sous AUS, le détecteur mord (le bureau lit Urlaub / krank / Krankmeldungen)", () => {
++    const m = Object.values(JSON.parse(fs.readFileSync(GOLD, "utf8"))).map((t) => verstoesse(t).motif).filter(Boolean).flat();
++    expect(new Set(m)).toEqual(expect.objectContaining({}));
++    expect(m.some((x) => /^Urlaub/.test(x))).toBe(true);
++    expect(m.some((x) => /^[Kk]rank/.test(x))).toBe(true);
++  });
++});
++
++describe("I150e · assistant du bureau — clé AN : « abwesend » seulement, aucun compteur par motif", () => {
++  it("0 motif, pour chaque profil du bureau et chaque question", () => {
++    const an = alleAntworten("an");
++    const fehler = Object.entries(an).filter(([, t]) => verstoesse(t).motif).map(([k, t]) => `${k} → ${verstoesse(t).motif.join(",")}`);
++    expect(fehler).toEqual([]);
++  });
++  it("le bureau voit qui est absent, et quand — dit « abwesend »", () => {
++    const an = alleAntworten("an");
++    for (const pn of ["chefin", "einsatzleiter"]) {
++      expect(an[`${pn} · Wer ist heute abwesend?`]).toBe("Mittwoch, 16.12.: 2 Personen abwesend.\nBruno Fremd: abwesend 16.12.–18.12.\nAnna Selbst: abwesend 16.12.\nAbwesenheiten nenne ich ohne Grund.\nAnträge (Abwesenheiten)");
++      expect(an[`${pn} · Abwesenheiten`]).toMatch(/^Abwesenheiten: 1 Antrag offen\.\nAbwesend: Anna Selbst, 21\.12\.–22\.12\. \(/);
++    }
++  });
++  it("aucun compteur par motif : ni « Krankmeldungen: n », ni « n Urlaub, n Krankmeldung », ni « Weitere Abwesenheiten »", () => {
++    const t = Object.values(alleAntworten("an")).join("\n");
++    expect(t).not.toMatch(/Krankmeldung|Urlaub|krank|Weitere Abwesenheiten/i);
++  });
++});
+diff --git a/src/__tests__/c2-abwesend-buero-1219/aus-gold.json b/src/__tests__/c2-abwesend-buero-1219/aus-gold.json
+new file mode 100644
+index 0000000000..3f9ee3516b
+--- /dev/null
++++ b/src/__tests__/c2-abwesend-buero-1219/aus-gold.json
+@@ -0,0 +1,87 @@
++{
++ "chefin · Wer ist heute abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin · Wer ist abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin · Welche Urlaubsanträge sind offen?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin · Wer hat Urlaub?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin · Wie viele sind krank?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin · Wer ist krank?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin · Abwesenheiten": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin · Wer ist nächste Woche abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin · Wann hat jemand Urlaub?": "Genehmigte Urlaube ab heute: 2.\nAnna Selbst: 16.12.\nAnna Selbst: 17.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin · Wie steht mein Antrag?": "Von dir liegt kein Antrag vor.\nAnträge (eigene)",
++ "chefin · Ist mein Urlaub genehmigt?": "Von dir liegt kein Antrag vor.\nAnträge (eigene)",
++ "chefin · Ist meine Krankmeldung angekommen?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin · Welche Anträge sind offen?": "Anträge: 3 Anträge warten auf Entscheidung (1 Schicht-Tausch, 2 Vorschuss).\nSchicht-Tausch: Anna Selbst — beantragt\nVorschuss: Anna Selbst — in Prüfung\nVorschuss: Bruno Fremd — in Prüfung\nBeträge nenne ich nicht; sie stehen im Antrag selbst.\nAnträge (Schicht-Tausch, Vorschuss)",
++ "chefin · Was ist offen?": "Das ist gerade offen in deinem Bereich (7 Bereiche):\nEs droht: 1 Woche mit Lücke\nZeitmeldungen: 1 Meldung offen\nTagesbericht: 11 Tage nicht erfasst\nAbwesenheiten: 1 Antrag offen\nAnträge: 3 Anträge warten\nBenachrichtigungen: 4 ungelesen\nRechnungen: 2 aktive Baustellen ohne Rechnung\n48 Bereiche sind auf diesem Gerät noch nicht gelesen.",
++ "chefin · Wer arbeitet heute?": "Mittwoch, 16.12.: 3 Personen im Einsatz.\nBaustelle Nord · Früh · 06:00-14:00: Anna Selbst, Bruno Fremd\nGleis Zweitanna · Nacht · 22:00-06:00: Anna Selbst\nWochenplan",
++ "chefin · Wie sieht der Wochenplan aus?": "Woche KW51: 15 Einsätze, 3 Personen auf 2 Baustellen.\nMontag, 14.12.: 3 Personen\nDienstag, 15.12.: 3 Personen\nMittwoch, 16.12.: 3 Personen\nDonnerstag, 17.12.: 3 Personen\nFreitag, 18.12.: 3 Personen\nFrühschicht: 10 Einsätze\nNachtschicht: 5 Einsätze\nWochenplan",
++ "chefin · Was kannst du?": "Ich lese für dich 71 Bereiche der App. Frag mich zum Beispiel:\nEngpass der Kette: „Was ist der Engpass?“\nSoll und Ist der Kette: „Wie stehen Soll und Ist der Kette?“\nBedingungen der Kette: „Welche Bedingungen blockieren Stunden?“\nMein Regelkreis: „Wie steht mein Regelkreis?“\nWarum rot: „Warum ist Nachgewiesen rot?“\nKette der Stunde: „Wo verlieren wir diese Woche Stunden?“\nWas droht, was kommt: „Was droht?“\nFür dich offen: „Was ist für mich offen?“\nRegler und Selbstständigkeit: „Welche Stufe der Selbstständigkeit gilt?“\nErfahrung und Lehren: „Welche Lehren gelten diese Woche?“\nKetten: „Welche Ketten laufen?“\nNetz und Signale: „Welche Signale bekomme ich?“\nBilanz der Woche: „Wie ist die Bilanz der Woche?“\nZustand des Zwillings: „Wie aktuell ist der Zwilling?“\nMeine Schicht: „Wann ist meine nächste Schicht?“\nMeine Anträge: „Ist mein Urlaub genehmigt?“\nUnbesetzte Schichten: „Welche Schichten sind diese Woche unbesetzt?“\nSchichten mit Problem: „Welche Schichten haben ein Problem?“\nSchicht-Bestätigungen: „Welche Schichten sind noch nicht bestätigt?“\nIst-Zeiten und Stundenzettel: „Welche Ist-Zeiten sind offen?“\nZeitmeldungen: „Welche Stunden-Reklamationen sind offen?“\nDurchführung: „Welche Schichten sind noch nicht als durchgeführt bestätigt?“\nBautagebuch: „Wie steht das Bautagebuch diese Woche?“\nMein Tagesbericht: „Wie vollständig ist mein Tagesbericht?“\nAbteilungsberichte: „Welche Berichte sind noch nicht bearbeitet?“\nAbwesenheiten: „Welche Urlaubsanträge sind offen?“\nAnträge (Tausch, Vorschuss): „Welche Schicht-Tausch-Anträge sind offen?“\nAufgaben: „Welche Aufgaben sind überfällig?“\nEntscheidungsliste: „Was steht in der Entscheidungsliste?“\nEinsatzsteuerung: „Was ist in der Einsatzsteuerung zu tun?“\nMitteilungen und Chat: „Habe ich ungelesene Nachrichten?“\nBenachrichtigungen: „Wie viele Benachrichtigungen habe ich?“\nWochenplan: „Wie sieht der Wochenplan aus?“\nFahrzeuge: „Wer fährt welches Fahrzeug?“\nFahrzeug-Zuordnungen: „Welches Auto ist wem zugeordnet?“\nTÜV & Wartung: „Welche Fahrzeuge brauchen bald TÜV?“\nFahrzeugpostfach: „Welche Fahrzeug-Anfragen sind offen?“\nFührerscheine: „Welche Fahrer haben keinen gültigen Führerschein?“\nKraftstoff-Anfragen: „Wie viele Kraftstoff-Anfragen sind offen?“\nTankbelege: „Welche Tankbelege fehlen noch?“\n… und 31 weitere Bereiche: frag einfach in deinen Worten.",
++ "einsatzleiter · Wer ist heute abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "einsatzleiter · Wer ist abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "einsatzleiter · Welche Urlaubsanträge sind offen?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "einsatzleiter · Wer hat Urlaub?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "einsatzleiter · Wie viele sind krank?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "einsatzleiter · Wer ist krank?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "einsatzleiter · Abwesenheiten": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "einsatzleiter · Wer ist nächste Woche abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "einsatzleiter · Wann hat jemand Urlaub?": "Genehmigte Urlaube ab heute: 2.\nAnna Selbst: 16.12.\nAnna Selbst: 17.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "einsatzleiter · Wie steht mein Antrag?": "Von dir liegt kein Antrag vor.\nAnträge (eigene)",
++ "einsatzleiter · Ist mein Urlaub genehmigt?": "Von dir liegt kein Antrag vor.\nAnträge (eigene)",
++ "einsatzleiter · Ist meine Krankmeldung angekommen?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "einsatzleiter · Welche Anträge sind offen?": "Anträge: 3 Anträge warten auf Entscheidung (1 Schicht-Tausch, 2 Vorschuss).\nSchicht-Tausch: Anna Selbst — beantragt\nVorschuss: Anna Selbst — in Prüfung\nVorschuss: Bruno Fremd — in Prüfung\nBeträge nenne ich nicht; sie stehen im Antrag selbst.\nAnträge (Schicht-Tausch, Vorschuss)",
++ "einsatzleiter · Was ist offen?": "Das ist gerade offen in deinem Bereich (6 Bereiche):\nEs droht: 1 Woche mit Lücke\nZeitmeldungen: 1 Meldung offen\nTagesbericht: 11 Tage nicht erfasst\nAbwesenheiten: 1 Antrag offen\nAnträge: 3 Anträge warten\nBenachrichtigungen: 4 ungelesen\n27 Bereiche sind auf diesem Gerät noch nicht gelesen.",
++ "einsatzleiter · Wer arbeitet heute?": "Mittwoch, 16.12.: 3 Personen im Einsatz.\nBaustelle Nord · Früh · 06:00-14:00: Anna Selbst, Bruno Fremd\nGleis Zweitanna · Nacht · 22:00-06:00: Anna Selbst\nWochenplan",
++ "einsatzleiter · Wie sieht der Wochenplan aus?": "Woche KW51: 15 Einsätze, 3 Personen auf 2 Baustellen.\nMontag, 14.12.: 3 Personen\nDienstag, 15.12.: 3 Personen\nMittwoch, 16.12.: 3 Personen\nDonnerstag, 17.12.: 3 Personen\nFreitag, 18.12.: 3 Personen\nFrühschicht: 10 Einsätze\nNachtschicht: 5 Einsätze\nWochenplan",
++ "einsatzleiter · Was kannst du?": "Ich lese für dich 46 Bereiche der App. Frag mich zum Beispiel:\nMein Regelkreis: „Wie steht mein Regelkreis?“\nWarum rot: „Warum ist Nachgewiesen rot?“\nWas droht, was kommt: „Was droht?“\nFür dich offen: „Was ist für mich offen?“\nRegler und Selbstständigkeit: „Welche Stufe der Selbstständigkeit gilt?“\nErfahrung und Lehren: „Welche Lehren gelten diese Woche?“\nKetten: „Welche Ketten laufen?“\nNetz und Signale: „Welche Signale bekomme ich?“\nZustand des Zwillings: „Wie aktuell ist der Zwilling?“\nMeine Schicht: „Wann ist meine nächste Schicht?“\nMeine Anträge: „Ist mein Urlaub genehmigt?“\nUnbesetzte Schichten: „Welche Schichten sind diese Woche unbesetzt?“\nSchichten mit Problem: „Welche Schichten haben ein Problem?“\nSchicht-Bestätigungen: „Welche Schichten sind noch nicht bestätigt?“\nIst-Zeiten und Stundenzettel: „Welche Ist-Zeiten sind offen?“\nZeitmeldungen: „Welche Stunden-Reklamationen sind offen?“\nDurchführung: „Welche Schichten sind noch nicht als durchgeführt bestätigt?“\nBautagebuch: „Wie steht das Bautagebuch diese Woche?“\nMein Tagesbericht: „Wie vollständig ist mein Tagesbericht?“\nAbwesenheiten: „Welche Urlaubsanträge sind offen?“\nAnträge (Tausch, Vorschuss): „Welche Schicht-Tausch-Anträge sind offen?“\nAufgaben: „Welche Aufgaben sind überfällig?“\nEinsatzsteuerung: „Was ist in der Einsatzsteuerung zu tun?“\nMitteilungen und Chat: „Habe ich ungelesene Nachrichten?“\nBenachrichtigungen: „Wie viele Benachrichtigungen habe ich?“\nWochenplan: „Wie sieht der Wochenplan aus?“\nFahrzeuge: „Wer fährt welches Fahrzeug?“\nFahrzeug-Zuordnungen: „Welches Auto ist wem zugeordnet?“\nTÜV & Wartung: „Welche Fahrzeuge brauchen bald TÜV?“\nFahrzeugpostfach: „Welche Fahrzeug-Anfragen sind offen?“\nFührerscheine: „Welche Fahrer haben keinen gültigen Führerschein?“\nUnterkunft: „Wie viele Betten sind heute frei?“\nFehlende Unterkünfte: „Wer hat für den Plan noch keine Unterkunft?“\nFahrgemeinschaften: „Wo ist der Treffpunkt der Fahrgemeinschaft morgen?“\nMaterialbestand: „Wie viel Material ist im Lager?“\nNachbestellung: „Was muss nachbestellt werden?“\nMaterial-Ausgabe: „Wer hat welches Material?“\nDokument-Auffälligkeiten: „Gibt es Auffälligkeiten in den Dokumenten?“\nBaustellen-Postfach: „Was liegt im Postfach?“\nMitarbeiter: „Wie viele aktive Mitarbeiter haben wir?“\n… und 6 weitere Bereiche: frag einfach in deinen Worten.",
++ "teamleiter · Wer ist heute abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "teamleiter · Wer ist abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "teamleiter · Welche Urlaubsanträge sind offen?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "teamleiter · Wer hat Urlaub?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "teamleiter · Wie viele sind krank?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "teamleiter · Wer ist krank?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "teamleiter · Abwesenheiten": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "teamleiter · Wer ist nächste Woche abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "teamleiter · Wann hat jemand Urlaub?": "Genehmigte Urlaube ab heute: 2.\nAnna Selbst: 16.12.\nAnna Selbst: 17.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "teamleiter · Wie steht mein Antrag?": "Von dir liegt kein Antrag vor.\nAnträge (eigene)",
++ "teamleiter · Ist mein Urlaub genehmigt?": "Von dir liegt kein Antrag vor.\nAnträge (eigene)",
++ "teamleiter · Ist meine Krankmeldung angekommen?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "teamleiter · Welche Anträge sind offen?": "Anträge: 3 Anträge warten auf Entscheidung (1 Schicht-Tausch, 2 Vorschuss).\nSchicht-Tausch: Anna Selbst — beantragt\nVorschuss: Anna Selbst — in Prüfung\nVorschuss: Bruno Fremd — in Prüfung\nBeträge nenne ich nicht; sie stehen im Antrag selbst.\nAnträge (Schicht-Tausch, Vorschuss)",
++ "teamleiter · Was ist offen?": "Das ist gerade offen in deinem Bereich (7 Bereiche):\nEs droht: 1 Woche mit Lücke\nZeitmeldungen: 1 Meldung offen\nTagesbericht: 11 Tage nicht erfasst\nAbwesenheiten: 1 Antrag offen\nAnträge: 3 Anträge warten\nBenachrichtigungen: 4 ungelesen\nRechnungen: 2 aktive Baustellen ohne Rechnung\n34 Bereiche sind auf diesem Gerät noch nicht gelesen.",
++ "teamleiter · Wer arbeitet heute?": "Mittwoch, 16.12.: 3 Personen im Einsatz.\nBaustelle Nord · Früh · 06:00-14:00: Anna Selbst, Bruno Fremd\nGleis Zweitanna · Nacht · 22:00-06:00: Anna Selbst\nWochenplan",
++ "teamleiter · Wie sieht der Wochenplan aus?": "Woche KW51: 15 Einsätze, 3 Personen auf 2 Baustellen.\nMontag, 14.12.: 3 Personen\nDienstag, 15.12.: 3 Personen\nMittwoch, 16.12.: 3 Personen\nDonnerstag, 17.12.: 3 Personen\nFreitag, 18.12.: 3 Personen\nFrühschicht: 10 Einsätze\nNachtschicht: 5 Einsätze\nWochenplan",
++ "teamleiter · Was kannst du?": "Ich lese für dich 56 Bereiche der App. Frag mich zum Beispiel:\nMein Regelkreis: „Wie steht mein Regelkreis?“\nWarum rot: „Warum ist Nachgewiesen rot?“\nWas droht, was kommt: „Was droht?“\nFür dich offen: „Was ist für mich offen?“\nRegler und Selbstständigkeit: „Welche Stufe der Selbstständigkeit gilt?“\nErfahrung und Lehren: „Welche Lehren gelten diese Woche?“\nKetten: „Welche Ketten laufen?“\nNetz und Signale: „Welche Signale bekomme ich?“\nBilanz der Woche: „Wie ist die Bilanz der Woche?“\nZustand des Zwillings: „Wie aktuell ist der Zwilling?“\nMeine Schicht: „Wann ist meine nächste Schicht?“\nMeine Anträge: „Ist mein Urlaub genehmigt?“\nUnbesetzte Schichten: „Welche Schichten sind diese Woche unbesetzt?“\nSchichten mit Problem: „Welche Schichten haben ein Problem?“\nSchicht-Bestätigungen: „Welche Schichten sind noch nicht bestätigt?“\nIst-Zeiten und Stundenzettel: „Welche Ist-Zeiten sind offen?“\nZeitmeldungen: „Welche Stunden-Reklamationen sind offen?“\nDurchführung: „Welche Schichten sind noch nicht als durchgeführt bestätigt?“\nBautagebuch: „Wie steht das Bautagebuch diese Woche?“\nMein Tagesbericht: „Wie vollständig ist mein Tagesbericht?“\nAbteilungsberichte: „Welche Berichte sind noch nicht bearbeitet?“\nAbwesenheiten: „Welche Urlaubsanträge sind offen?“\nAnträge (Tausch, Vorschuss): „Welche Schicht-Tausch-Anträge sind offen?“\nAufgaben: „Welche Aufgaben sind überfällig?“\nEntscheidungsliste: „Was steht in der Entscheidungsliste?“\nEinsatzsteuerung: „Was ist in der Einsatzsteuerung zu tun?“\nMitteilungen und Chat: „Habe ich ungelesene Nachrichten?“\nBenachrichtigungen: „Wie viele Benachrichtigungen habe ich?“\nWochenplan: „Wie sieht der Wochenplan aus?“\nKraftstoff-Anfragen: „Wie viele Kraftstoff-Anfragen sind offen?“\nTankbelege: „Welche Tankbelege fehlen noch?“\nKraftstoff-Plausibilität: „Welche Tankanfragen sind auffällig?“\nUnterkunft: „Wie viele Betten sind heute frei?“\nFehlende Unterkünfte: „Wer hat für den Plan noch keine Unterkunft?“\nFahrgemeinschaften: „Wo ist der Treffpunkt der Fahrgemeinschaft morgen?“\nMaterialbestand: „Wie viel Material ist im Lager?“\nNachbestellung: „Was muss nachbestellt werden?“\nMaterial-Ausgabe: „Wer hat welches Material?“\nDokument-Auffälligkeiten: „Gibt es Auffälligkeiten in den Dokumenten?“\nBaustellen-Postfach: „Was liegt im Postfach?“\n… und 16 weitere Bereiche: frag einfach in deinen Worten.",
++ "master · Wer ist heute abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "master · Wer ist abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "master · Welche Urlaubsanträge sind offen?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "master · Wer hat Urlaub?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "master · Wie viele sind krank?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "master · Wer ist krank?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "master · Abwesenheiten": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "master · Wer ist nächste Woche abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "master · Wann hat jemand Urlaub?": "Genehmigte Urlaube ab heute: 2.\nAnna Selbst: 16.12.\nAnna Selbst: 17.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "master · Wie steht mein Antrag?": "Von dir liegt kein Antrag vor.\nAnträge (eigene)",
++ "master · Ist mein Urlaub genehmigt?": "Von dir liegt kein Antrag vor.\nAnträge (eigene)",
++ "master · Ist meine Krankmeldung angekommen?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "master · Welche Anträge sind offen?": "Anträge: 3 Anträge warten auf Entscheidung (1 Schicht-Tausch, 2 Vorschuss).\nSchicht-Tausch: Anna Selbst — beantragt\nVorschuss: Anna Selbst — in Prüfung\nVorschuss: Bruno Fremd — in Prüfung\nBeträge nenne ich nicht; sie stehen im Antrag selbst.\nAnträge (Schicht-Tausch, Vorschuss)",
++ "master · Was ist offen?": "Das ist gerade offen in deinem Bereich (7 Bereiche):\nEs droht: 1 Woche mit Lücke\nZeitmeldungen: 1 Meldung offen\nTagesbericht: 11 Tage nicht erfasst\nAbwesenheiten: 1 Antrag offen\nAnträge: 3 Anträge warten\nBenachrichtigungen: 4 ungelesen\nRechnungen: 2 aktive Baustellen ohne Rechnung\n48 Bereiche sind auf diesem Gerät noch nicht gelesen.",
++ "master · Wer arbeitet heute?": "Mittwoch, 16.12.: 3 Personen im Einsatz.\nBaustelle Nord · Früh · 06:00-14:00: Anna Selbst, Bruno Fremd\nGleis Zweitanna · Nacht · 22:00-06:00: Anna Selbst\nWochenplan",
++ "master · Wie sieht der Wochenplan aus?": "Woche KW51: 15 Einsätze, 3 Personen auf 2 Baustellen.\nMontag, 14.12.: 3 Personen\nDienstag, 15.12.: 3 Personen\nMittwoch, 16.12.: 3 Personen\nDonnerstag, 17.12.: 3 Personen\nFreitag, 18.12.: 3 Personen\nFrühschicht: 10 Einsätze\nNachtschicht: 5 Einsätze\nWochenplan",
++ "master · Was kannst du?": "Ich lese für dich 71 Bereiche der App. Frag mich zum Beispiel:\nEngpass der Kette: „Was ist der Engpass?“\nSoll und Ist der Kette: „Wie stehen Soll und Ist der Kette?“\nBedingungen der Kette: „Welche Bedingungen blockieren Stunden?“\nMein Regelkreis: „Wie steht mein Regelkreis?“\nWarum rot: „Warum ist Nachgewiesen rot?“\nKette der Stunde: „Wo verlieren wir diese Woche Stunden?“\nWas droht, was kommt: „Was droht?“\nFür dich offen: „Was ist für mich offen?“\nRegler und Selbstständigkeit: „Welche Stufe der Selbstständigkeit gilt?“\nErfahrung und Lehren: „Welche Lehren gelten diese Woche?“\nKetten: „Welche Ketten laufen?“\nNetz und Signale: „Welche Signale bekomme ich?“\nBilanz der Woche: „Wie ist die Bilanz der Woche?“\nZustand des Zwillings: „Wie aktuell ist der Zwilling?“\nMeine Schicht: „Wann ist meine nächste Schicht?“\nMeine Anträge: „Ist mein Urlaub genehmigt?“\nUnbesetzte Schichten: „Welche Schichten sind diese Woche unbesetzt?“\nSchichten mit Problem: „Welche Schichten haben ein Problem?“\nSchicht-Bestätigungen: „Welche Schichten sind noch nicht bestätigt?“\nIst-Zeiten und Stundenzettel: „Welche Ist-Zeiten sind offen?“\nZeitmeldungen: „Welche Stunden-Reklamationen sind offen?“\nDurchführung: „Welche Schichten sind noch nicht als durchgeführt bestätigt?“\nBautagebuch: „Wie steht das Bautagebuch diese Woche?“\nMein Tagesbericht: „Wie vollständig ist mein Tagesbericht?“\nAbteilungsberichte: „Welche Berichte sind noch nicht bearbeitet?“\nAbwesenheiten: „Welche Urlaubsanträge sind offen?“\nAnträge (Tausch, Vorschuss): „Welche Schicht-Tausch-Anträge sind offen?“\nAufgaben: „Welche Aufgaben sind überfällig?“\nEntscheidungsliste: „Was steht in der Entscheidungsliste?“\nEinsatzsteuerung: „Was ist in der Einsatzsteuerung zu tun?“\nMitteilungen und Chat: „Habe ich ungelesene Nachrichten?“\nBenachrichtigungen: „Wie viele Benachrichtigungen habe ich?“\nWochenplan: „Wie sieht der Wochenplan aus?“\nFahrzeuge: „Wer fährt welches Fahrzeug?“\nFahrzeug-Zuordnungen: „Welches Auto ist wem zugeordnet?“\nTÜV & Wartung: „Welche Fahrzeuge brauchen bald TÜV?“\nFahrzeugpostfach: „Welche Fahrzeug-Anfragen sind offen?“\nFührerscheine: „Welche Fahrer haben keinen gültigen Führerschein?“\nKraftstoff-Anfragen: „Wie viele Kraftstoff-Anfragen sind offen?“\nTankbelege: „Welche Tankbelege fehlen noch?“\n… und 31 weitere Bereiche: frag einfach in deinen Worten.",
++ "chefin_als_anna · Wer ist heute abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin_als_anna · Wer ist abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin_als_anna · Welche Urlaubsanträge sind offen?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin_als_anna · Wer hat Urlaub?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin_als_anna · Wie viele sind krank?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin_als_anna · Wer ist krank?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin_als_anna · Abwesenheiten": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin_als_anna · Wer ist nächste Woche abwesend?": "Mittwoch, 16.12.: 1 Person im Urlaub, 1 krank gemeldet.\nAnna Selbst: Urlaub 16.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin_als_anna · Wann hat jemand Urlaub?": "Genehmigte Urlaube ab heute: 2.\nAnna Selbst: 16.12.\nAnna Selbst: 17.12.\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin_als_anna · Wie steht mein Antrag?": "Deine Anträge: 4 warten noch auf eine Antwort.\nUrlaub 17.12.: genehmigt\nStunden-Reklamation: offen — wartet auf Prüfung\nSchicht-Tausch: beantragt\nVorschuss: in Prüfung\nKrankmeldungen: 1\nAnträge (eigene)",
++ "chefin_als_anna · Ist mein Urlaub genehmigt?": "Deine Anträge: 4 warten noch auf eine Antwort.\nUrlaub 17.12.: genehmigt\nStunden-Reklamation: offen — wartet auf Prüfung\nSchicht-Tausch: beantragt\nVorschuss: in Prüfung\nKrankmeldungen: 1\nAnträge (eigene)",
++ "chefin_als_anna · Ist meine Krankmeldung angekommen?": "Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).\nKrankmeldungen in Prüfung: 1\nUrlaub: Anna Selbst, 16.12. (genehmigt)\nUrlaub: Anna Selbst, 17.12. (genehmigt)\nKrankmeldungen nenne ich nur als Zahl, ohne Namen und ohne Grund.\nAnträge (Urlaub, Krankmeldung)",
++ "chefin_als_anna · Welche Anträge sind offen?": "Anträge: 3 Anträge warten auf Entscheidung (1 Schicht-Tausch, 2 Vorschuss).\nSchicht-Tausch: Anna Selbst — beantragt\nVorschuss: Anna Selbst — in Prüfung\nVorschuss: Bruno Fremd — in Prüfung\nBeträge nenne ich nicht; sie stehen im Antrag selbst.\nAnträge (Schicht-Tausch, Vorschuss)",
++ "chefin_als_anna · Was ist offen?": "Das ist gerade offen in deinem Bereich (7 Bereiche):\nEs droht: 1 Woche mit Lücke\nZeitmeldungen: 1 Meldung offen\nTagesbericht: 11 Tage nicht erfasst\nAbwesenheiten: 1 Antrag offen\nAnträge: 3 Anträge warten\nBenachrichtigungen: 4 ungelesen\nRechnungen: 2 aktive Baustellen ohne Rechnung\n48 Bereiche sind auf diesem Gerät noch nicht gelesen.",
++ "chefin_als_anna · Wer arbeitet heute?": "Mittwoch, 16.12.: 3 Personen im Einsatz.\nBaustelle Nord · Früh · 06:00-14:00: Anna Selbst, Bruno Fremd\nGleis Zweitanna · Nacht · 22:00-06:00: Anna Selbst\nWochenplan",
++ "chefin_als_anna · Wie sieht der Wochenplan aus?": "Woche KW51: 15 Einsätze, 3 Personen auf 2 Baustellen.\nMontag, 14.12.: 3 Personen\nDienstag, 15.12.: 3 Personen\nMittwoch, 16.12.: 3 Personen\nDonnerstag, 17.12.: 3 Personen\nFreitag, 18.12.: 3 Personen\nFrühschicht: 10 Einsätze\nNachtschicht: 5 Einsätze\nWochenplan",
++ "chefin_als_anna · Was kannst du?": "Ich lese für dich 71 Bereiche der App. Frag mich zum Beispiel:\nEngpass der Kette: „Was ist der Engpass?“\nSoll und Ist der Kette: „Wie stehen Soll und Ist der Kette?“\nBedingungen der Kette: „Welche Bedingungen blockieren Stunden?“\nMein Regelkreis: „Wie steht mein Regelkreis?“\nWarum rot: „Warum ist Nachgewiesen rot?“\nKette der Stunde: „Wo verlieren wir diese Woche Stunden?“\nWas droht, was kommt: „Was droht?“\nFür dich offen: „Was ist für mich offen?“\nRegler und Selbstständigkeit: „Welche Stufe der Selbstständigkeit gilt?“\nErfahrung und Lehren: „Welche Lehren gelten diese Woche?“\nKetten: „Welche Ketten laufen?“\nNetz und Signale: „Welche Signale bekomme ich?“\nBilanz der Woche: „Wie ist die Bilanz der Woche?“\nZustand des Zwillings: „Wie aktuell ist der Zwilling?“\nMeine Schicht: „Wann ist meine nächste Schicht?“\nMeine Anträge: „Ist mein Urlaub genehmigt?“\nUnbesetzte Schichten: „Welche Schichten sind diese Woche unbesetzt?“\nSchichten mit Problem: „Welche Schichten haben ein Problem?“\nSchicht-Bestätigungen: „Welche Schichten sind noch nicht bestätigt?“\nIst-Zeiten und Stundenzettel: „Welche Ist-Zeiten sind offen?“\nZeitmeldungen: „Welche Stunden-Reklamationen sind offen?“\nDurchführung: „Welche Schichten sind noch nicht als durchgeführt bestätigt?“\nBautagebuch: „Wie steht das Bautagebuch diese Woche?“\nMein Tagesbericht: „Wie vollständig ist mein Tagesbericht?“\nAbteilungsberichte: „Welche Berichte sind noch nicht bearbeitet?“\nAbwesenheiten: „Welche Urlaubsanträge sind offen?“\nAnträge (Tausch, Vorschuss): „Welche Schicht-Tausch-Anträge sind offen?“\nAufgaben: „Welche Aufgaben sind überfällig?“\nEntscheidungsliste: „Was steht in der Entscheidungsliste?“\nEinsatzsteuerung: „Was ist in der Einsatzsteuerung zu tun?“\nMitteilungen und Chat: „Habe ich ungelesene Nachrichten?“\nBenachrichtigungen: „Wie viele Benachrichtigungen habe ich?“\nWochenplan: „Wie sieht der Wochenplan aus?“\nFahrzeuge: „Wer fährt welches Fahrzeug?“\nFahrzeug-Zuordnungen: „Welches Auto ist wem zugeordnet?“\nTÜV & Wartung: „Welche Fahrzeuge brauchen bald TÜV?“\nFahrzeugpostfach: „Welche Fahrzeug-Anfragen sind offen?“\nFührerscheine: „Welche Fahrer haben keinen gültigen Führerschein?“\nKraftstoff-Anfragen: „Wie viele Kraftstoff-Anfragen sind offen?“\nTankbelege: „Welche Tankbelege fehlen noch?“\n… und 31 weitere Bereiche: frag einfach in deinen Worten."
++}
+diff --git a/src/__tests__/c2-assistent-ma-1219/assistent-ma-1219.test.js b/src/__tests__/c2-assistent-ma-1219/assistent-ma-1219.test.js
+index 84be2aa33f..beb797fb0e 100644
+--- a/src/__tests__/c2-assistent-ma-1219/assistent-ma-1219.test.js
++++ b/src/__tests__/c2-assistent-ma-1219/assistent-ma-1219.test.js
+@@ -175,17 +175,17 @@ describe("C2 · assistant MA — aide et contre-épreuve bureau (I151c)", () =>
+     expect(r.antwort.domain).toBe("hilfe");
+     expect(r.antwort.zeilen).toHaveLength(4);
+     const beispiele = aktiveDomaenen().filter((d) => darfDomain(d, MA)).map((d) => d.beispiel);
+-    let t = lesbar(r); for (const b of beispiele) t = t.split(b).join("");
+-    expect(verstoesse(t)).toEqual({});
+-    // l'exemple fixe « Ist mein Urlaub genehmigt? » nomme un motif : c'est la phrase type de l'app, pas une donnée (rapport §3)
+-    expect(beispiele).toContain("Ist mein Urlaub genehmigt?");
++    // I150e : sous la clé, l'exemple fixe ne nomme plus de motif — l'aide entière est propre, sans rien retrancher
++    expect(verstoesse(lesbar(r))).toEqual({});
++    expect(beispiele).toContain("Ist meine Abwesenheit genehmigt?");
++    setzen(REGLAGES["c2+josan"]);   // AUS : l'exemple d'avant, tel quel
++    expect(aktiveDomaenen().filter((d) => darfDomain(d, MA)).map((d) => d.beispiel)).toContain("Ist mein Urlaub genehmigt?");
+   });
+-  it("la même question de « Meine Anträge » posée par un compte du bureau (chefin, même personne) montre le motif, clé AN ou AUS", () => {
+-    for (const keys of [REGLAGES.c2, [...REGLAGES.c2, MA_ABWESEND_SCHALTER]]) {
+-      setzen(keys);
+-      const v = verstoesse(lesbar(wissenStellen("Ist mein Urlaub genehmigt?", CHEFIN_ALS_ANNA, welt())));
+-      expect(v.motif).toBeDefined();
+-    }
++  it("I150e : « Meine Anträge » posée par un compte du bureau (chefin, même personne) — AUS : le motif ; AN : plus jamais", () => {
++    setzen(REGLAGES.c2);
++    expect(verstoesse(lesbar(wissenStellen("Ist mein Urlaub genehmigt?", CHEFIN_ALS_ANNA, welt()))).motif).toBeDefined();
++    setzen([...REGLAGES.c2, MA_ABWESEND_SCHALTER]);
++    expect(verstoesse(lesbar(wissenStellen("Ist mein Urlaub genehmigt?", CHEFIN_ALS_ANNA, welt()))).motif).toBeUndefined();
+   });
+   it("les questions du bureau : le Mitarbeiter est refusé ; la chefin voit le motif ou l'autre personne", () => {
+     setzen([...REGLAGES["c2+josan"], MA_ABWESEND_SCHALTER]);
+@@ -221,8 +221,9 @@ describe(`C2 · ${MA_ABWESEND_SCHALTER} — AUS à l'octet, AN exact (I151c)`, (
+   // AUS : la réponse d'avant le correctif (tête 286ad596a3), écrite ici telle qu'elle sortait ; AN : seulement « Abwesend ».
+   const ZEILEN_AUS = ["Urlaub 17.12.: genehmigt", "Stunden-Reklamation: offen — wartet auf Prüfung", "Schicht-Tausch: beantragt",
+     "Vorschuss: in Prüfung", "Krankmeldungen: 1"];
+-  const ZEILEN_AN = ["Abwesend 17.12.: genehmigt", "Stunden-Reklamation: offen — wartet auf Prüfung", "Schicht-Tausch: beantragt",
+-    "Vorschuss: in Prüfung", "Weitere Abwesenheiten gemeldet: 1"];
++  // I150e : la Krankmeldung se dit « Abwesend » comme l'Urlaub, à sa place ; plus de compteur par motif
++  const ZEILEN_AN = ["Abwesend 17.12.: genehmigt", "Abwesend 21.12.–22.12.: eingereicht", "Stunden-Reklamation: offen — wartet auf Prüfung",
++    "Schicht-Tausch: beantragt", "Vorschuss: in Prüfung"];
+   const antwortVon = (keys, kontext) => { setzen(keys); return wissenStellen("Ist mein Urlaub genehmigt?", kontext, welt()); };
+   it("clé AUS (prod, c2) : la réponse du Mitarbeiter est celle d'avant, à l'octet", () => {
+     for (const keys of [REGLAGES.prod, REGLAGES.c2]) {
+@@ -236,12 +237,13 @@ describe(`C2 · ${MA_ABWESEND_SCHALTER} — AUS à l'octet, AN exact (I151c)`, (
+     expect(r.antwort.zeilen.map((z) => z.text)).toEqual(ZEILEN_AN);
+     expect(verstoesse(lesbar(r))).toEqual({});
+   });
+-  it("clé AN : la chefin et l'Einsatzleitung (même personne) lisent toujours le motif, à l'octet de la réponse AUS", () => {
++  it("I150e · clé AN : la chefin et l'Einsatzleitung (même personne) lisent « Abwesend » comme le Mitarbeiter ; AUS : la réponse d'avant", () => {
+     for (const drole of ["chefin", "einsatzleiter"]) {
+       const an = antwortVon([...REGLAGES.c2, MA_ABWESEND_SCHALTER], { ...CHEFIN_ALS_ANNA, drole });
+       const aus = antwortVon(REGLAGES.c2, { ...CHEFIN_ALS_ANNA, drole });
+-      expect(lesbar(an)).toBe(lesbar(aus));
+-      expect(an.antwort.zeilen.map((z) => z.text)).toEqual(ZEILEN_AUS);
++      expect(aus.antwort.zeilen.map((z) => z.text)).toEqual(ZEILEN_AUS);
++      expect(an.antwort.zeilen.map((z) => z.text)).toEqual(ZEILEN_AN);
++      expect(verstoesse(lesbar(an)).motif).toBeUndefined();
+     }
+   });
+ });
+diff --git a/src/lib/assistent/wissen/gruppe-betrieb.js b/src/lib/assistent/wissen/gruppe-betrieb.js
+index e3c1a52540..12a2a5f8be 100644
+--- a/src/lib/assistent/wissen/gruppe-betrieb.js
++++ b/src/lib/assistent/wissen/gruppe-betrieb.js
+@@ -246,8 +246,10 @@ const abwStatus = (s) => ABW_STATUS[txt(s)] || txt(s) || "eingereicht";
+ const lebend = (a) => a && !a.deletedAt && !a.geloescht;
+ 
+ const abwesenheit = {
+-  id: "abwesenheit", titel: "Abwesenheiten", ansicht: ["abwesenheiten", "urlaubverw"], quelle: "Anträge (Urlaub, Krankmeldung)",
+-  beispiel: "Welche Urlaubsanträge sind offen?",
++  id: "abwesenheit", titel: "Abwesenheiten", ansicht: ["abwesenheiten", "urlaubverw"],
++  // I150e (clé fix:assistent_ma_abwesend_1219, AUS = les deux textes d'avant) : AN, ni « Urlaub » ni « Krankmeldung » à l'écran.
++  get quelle() { return nurAbwesendAn() ? "Anträge (Abwesenheiten)" : "Anträge (Urlaub, Krankmeldung)"; },
++  get beispiel() { return nurAbwesendAn() ? "Welche Abwesenheiten sind offen?" : "Welche Urlaubsanträge sind offen?"; },
+   objekte: {
+     de: ["abwesenheit", "abwesenheiten", "abwesend", "urlaub", "urlaubsantrag", "urlaubsantrage", "krankmeldung", "krankmeldungen", "krank", "frei", "wer ist abwesend", "wer hat urlaub", "wer ist krank", "fehlzeit", "fehlzeiten", "urlab", "urluab", "abwesenhiet"],
+     fr: ["absence", "absences", "absent", "absents", "conge", "conges", "vacances", "demande de conge", "arret maladie", "malade", "qui est absent"],
+@@ -262,6 +264,7 @@ const abwesenheit = {
+     if (!Array.isArray(A)) return nichtGemessen(this.titel, ziel);
+     const heute = heuteIso(welt);
+     const abw = A.filter((a) => lebend(a) && (a.typ === "urlaub" || a.typ === "krank"));
++    if (nurAbwesendAn()) return abwesenheitOhneGrund(p, welt, abw, ziel, heute);   // I150e : AN, « abwesend » seulement, aucun compteur par motif
+     const offen = abw.filter((a) => abwesenheitUnentschieden(a.status));
+     const offenUrlaub = offen.filter((a) => a.typ === "urlaub");
+     const offenKrank = offen.filter((a) => a.typ === "krank").length;
+@@ -342,9 +345,36 @@ const zeitmeldung = {
+ };
+ 
+ export const MA_ABWESEND_SCHALTER = "fix:assistent_ma_abwesend_1219";
++// I150e (19.12.2026) : la clé vaut pour TOUS les profils (règle du Chef : jamais de motif d'absence à l'écran, seulement
++// « abwesend », aucun compteur par motif). AUS (absente, "aus", "AUS", "", false) : les réponses d'avant, à l'octet.
++export function nurAbwesendAn() { try { return schalterAn(MA_ABWESEND_SCHALTER) === true; } catch { return false; } }
++const AUS_ZU = ["abgelehnt", "zurueckgezogen", "storniert"];
++/** Le domaine « Abwesenheiten » sous la clé : chaque absence (Urlaub comme Krankmeldung) se dit « abwesend », avec son nom
++ *  (le bureau planifie avec), sa période et son statut ; jamais le motif ; un seul compteur, toutes absences confondues. */
++function abwesenheitOhneGrund(p, welt, abw, ziel, heute) {
++  const offen = abw.filter((a) => abwesenheitUnentschieden(a.status));
++  const zeile = (a) => ({ text: `Abwesend: ${txt(a.name) || "—"}, ${spanne(a.von, a.bis)} (${abwStatus(a.status)})`, ziel });
++  const grenze = "Abwesenheiten nenne ich ohne Grund.";
++  if (p.ueberblick) return antwort(`Abwesenheiten: ${zahlWort(offen.length, "Antrag", "Anträge")} offen`, offen.map(zeile), { ziel });
++  const imZeitraum = (a, iso) => txt(a.von).slice(0, 10) <= iso && txt(a.bis || a.von).slice(0, 10) >= iso;
++  const gilt = (a) => (a.typ === "urlaub" ? txt(a.status) === "genehmigt" : !AUS_ZU.includes(txt(a.status)));
++  const tag = (p.zeit && p.zeit.iso) || heute;
++  const heuteWeg = abw.filter((a) => gilt(a) && imZeitraum(a, tag));
++  if (hat(p, ABSICHT.WER) || /abwesend|absent|off\b|izinli|nieobecn/.test(String(p.text || "").toLowerCase())) {
++    return antwort(`${isoLabel(tag)}: ${zahlWort(heuteWeg.length, "Person", "Personen")} abwesend.`,
++      heuteWeg.map((a) => ({ text: `${txt(a.name)}: abwesend ${spanne(a.von, a.bis)}`, ziel })), { ziel, grenze });
++  }
++  if (hat(p, ABSICHT.WANN)) {
++    const kommend = abw.filter((a) => gilt(a) && txt(a.bis || a.von).slice(0, 10) >= heute).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
++    return antwort(`Abwesenheiten ab heute: ${kommend.length}.`, kommend.map((a) => ({ text: `${txt(a.name)}: abwesend ${spanne(a.von, a.bis)}`, ziel })), { ziel, grenze });
++  }
++  const entschieden = abw.filter((a) => ["genehmigt", "abgelehnt"].includes(txt(a.status)) && txt(a.bis || a.von).slice(0, 10) >= heute);
++  if (!offen.length) return antwort(`Abwesenheiten: kein Antrag offen. ${zahlWort(heuteWeg.length, "Person ist", "Personen sind")} heute abwesend.`, entschieden.slice(0, 8).map(zeile), { ziel, grenze });
++  return antwort(`Abwesenheiten: ${zahlWort(offen.length, "Antrag", "Anträge")} offen.`, [...offen.map(zeile), ...entschieden.slice(0, 6).map(zeile)], { ziel, grenze });
++}
+ const meineAntraege = {
+   id: "meine_antraege", titel: "Meine Anträge", ansicht: null, quelle: "Anträge (eigene)", ueberblick: false,
+-  beispiel: "Ist mein Urlaub genehmigt?",
++  get beispiel() { return nurAbwesendAn() ? "Ist meine Abwesenheit genehmigt?" : "Ist mein Urlaub genehmigt?"; },   // I150e
+   objekte: {
+     de: ["mein urlaub", "meinen urlaub", "mein antrag", "meine antrage", "mein urlaubsantrag", "meine nachmeldung", "meine reklamation", "ist mein urlaub"],
+     fr: ["mon conge", "mes conges", "ma demande", "mes demandes", "ma reclamation"],
+@@ -364,13 +394,14 @@ const meineAntraege = {
+     const krank = meine.filter((a) => a.typ === "krank").length;
+     // I151c (19.12.2026, clé fix:assistent_ma_abwesend_1219, AUS = la réponse d'hier) : pour le Mitarbeiter (drole null), jamais le
+     // motif d'une absence, même la sienne — « Abwesend » seulement (règle du Chef, banc c2-assistent-ma-1219). Le bureau : inchangé.
+-    const nurAbwesend = !p.drole && (() => { try { return schalterAn(MA_ABWESEND_SCHALTER) === true; } catch { return false; } })();
+-    const zeilen = meine.filter((a) => a.typ !== "krank").slice(0, 10).map((a) => {
++    const nurAbwesend = nurAbwesendAn();   // I150e : pour tous les profils (avant : le Mitarbeiter seul)
++    const zeilen = meine.filter((a) => nurAbwesend || a.typ !== "krank").slice(0, 10).map((a) => {
++      if (nurAbwesend && (a.typ === "urlaub" || a.typ === "krank")) return { text: `Abwesend ${spanne(a.von, a.bis)}: ${abwStatus(a.status)}` };   // I150e : aucun compteur par motif
+       if (a.typ === "urlaub") return { text: `${nurAbwesend ? "Abwesend" : "Urlaub"} ${spanne(a.von, a.bis)}: ${abwStatus(a.status)}` };
+       if (istZeitMeldung(a.typ)) return { text: `${ZEIT_MELDUNG_META[a.typ].label}: ${zeitMeldungStatus(a).text}` };
+       return { text: `${typInfo(a.typ).label}: ${statusInfo(a.status).label}` };
+     });
+-    if (krank) zeilen.push({ text: nurAbwesend ? `Weitere Abwesenheiten gemeldet: ${krank}` : `Krankmeldungen: ${krank}` });
++    if (krank && !nurAbwesend) zeilen.push({ text: `Krankmeldungen: ${krank}` });
+     if (!zeilen.length) return antwort("Von dir liegt kein Antrag vor.", []);
+     const offen = meine.filter((a) => (a.typ === "urlaub" || a.typ === "krank") ? abwesenheitUnentschieden(a.status) : antragWartetAufEntscheidung(a.status)).length;
+     return antwort(`Deine Anträge: ${zahlWort(offen, "wartet", "warten")} noch auf eine Antwort.`, zeilen);
+-- 
+2.43.0
+

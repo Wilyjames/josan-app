@@ -18,7 +18,7 @@
 //  JAMAIS : l'écran « medizinisch » (santé) et l'écran « notation » (aucune note de personne) — pas d'intérieur.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
+  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw, ueberlapptKw, standKw } from "./kw.js";
@@ -64,6 +64,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, kw = n
   if (!Array.isArray(q.signale)) nichtGelesen.push(nichtGelesenEintrag("signale"));
   if (!g) nichtGelesen.push(nichtGelesenEintrag("kw"));
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
+  const sicht = nurSelbst(profil, selbst), team = bueroSicht(profil);   // M7 : un Mitarbeiter ne voit que SES Schulungen et Einweisungen
   const objekte = [], links = [];
   const ab = { kontrolle: [], schulung: [] };
   const bau = (name) => { const id = txt(name) && bauId ? bauId(name) : null; return id ? `baustelle:${id}` : null; };
@@ -92,7 +93,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, kw = n
         stand: NICHT_GELESEN, werte: { von: isoTag(a.von) || NICHT_GELESEN, bis: isoTag(a.bis) || NICHT_GELESEN }, innen: null });
     }
     for (const s of liste(SC)) {
-      if (!txt(s.id)) continue;
+      if (!txt(s.id) || !sicht(s.mitarbeiterId)) continue;
       const ablauf = isoTag(s.ablaufAm), datum = isoTag(s.datum);
       const faellig = !!ablauf && ablauf <= g.bis;
       if (!faellig && !inKw(datum, g)) continue;
@@ -103,7 +104,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, kw = n
       if (faellig) ab.schulung.push(id);
     }
     for (const e of liste(EW)) {
-      if (!txt(e.id) || !(inKw(isoTag(e.datum), g) || e.erledigt !== true)) continue;
+      if (!txt(e.id) || !sicht(e.maId) || !(inKw(isoTag(e.datum), g) || e.erledigt !== true)) continue;
       const id = `einweisung:${txt(e.id)}`;
       objekte.push({ id, art: "einweisung", titel: "Einweisung", zustand: e.erledigt === true ? "erledigt" : "fehlt", zustandText: e.erledigt === true ? "erledigt" : "fehlt",
         stand: isoTag(e.datum) || NICHT_GELESEN, werte: {}, innen: null });
@@ -111,7 +112,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, kw = n
       const b = bau(e.baustelle); if (b) links.push({ von: id, nach: b, art: "baustelle" });
     }
     for (const u of liste(UN)) {
-      if (!txt(u.id) || !(inKw(isoTag(u.datum), g) || (txt(u.status) && !/abgeschlossen|erledigt/.test(txt(u.status))))) continue;
+      if (!txt(u.id) || !team || !(inKw(isoTag(u.datum), g) || (txt(u.status) && !/abgeschlossen|erledigt/.test(txt(u.status))))) continue;
       const id = `unfall:${txt(u.id)}`;
       objekte.push({ id, art: "unfall", titel: "Arbeitsunfall", zustand: txt(u.status) || NICHT_GELESEN, zustandText: txt(u.status) || NICHT_GELESEN,
         stand: isoTag(u.datum) || NICHT_GELESEN, werte: {}, innen: null });

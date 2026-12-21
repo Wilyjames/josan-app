@@ -1,0 +1,50 @@
+diff --git a/src/modules/v2/audit104/__tests__/heute-zuerst-host-1219-chromium.test.js b/src/modules/v2/audit104/__tests__/heute-zuerst-host-1219-chromium.test.js
+index 72245c121d..7aec5ddc33 100644
+--- a/src/modules/v2/audit104/__tests__/heute-zuerst-host-1219-chromium.test.js
++++ b/src/modules/v2/audit104/__tests__/heute-zuerst-host-1219-chromium.test.js
+@@ -10,6 +10,45 @@
+ //  DONNÉES INVENTÉES. Aucune paie.
+ // ============================================================
+ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
++// I169b (compte 2, recette BUEHNE-KERN + modèle I163i) : côté vitest, l'hôte (tagesbericht/index.js, backendFlag.js, styles.js) tire
++// statiquement la paie. Chaque module de paie atteint (traceur _paieSpur, arrêt au NOM, imports statiques) est REMPLACÉ PAR SON NOM :
++// factory vi.mock, le fichier n'est jamais lu ni chargé. Une seule attrape (`paieAttrappe`) : réponses neutres de la recette pour
++// kontoProfile, istLohnRecht, lohnEntscheidAn, lohnEinstellungWert (la valeur standard) et les poses de lecteur (…Setzen/…Quelle/…Leser) ;
++// tout autre nom vaut "" (texte, CSS) ou une liste vide (itération) et lève « banc : appel de paie » s'il est APPELÉ. Côté navigateur,
++// le paquet rolldown passe par le greffon paieHorsScene (I163i, _chromium.js, BESOIN C1). Contrôle : scripts/paie-garde.wache.mjs « 0 paie ».
++const { paieAttrappe } = vi.hoisted(() => {
++  const NEUTRE = { kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false, lohnEntscheidAn: () => false,
++    lohnEinstellungWert: (...a) => a[a.length - 1], LOHN_ENTSCHEIDE_SCHALTER: "", REFONTE_LOHN_CSS: "" };
++  const wert = (name) => {
++    const f = function () { throw new Error(`banc : appel de paie (${name})`); };
++    return new Proxy(f, { get: (z, k) => (k === Symbol.toPrimitive ? () => "" : k === Symbol.iterator ? [][Symbol.iterator].bind([]) : k === "toString" ? () => "" : k === "length" ? 0 : k === "then" ? undefined : wert(`${name}.${String(k)}`)) });
++  };
++  const modul = () => new Proxy({}, { has: (_, k) => k !== "then" && k !== "__esModule", get: (_, k) => (k === "then" || k === "__esModule" ? undefined : k in NEUTRE ? NEUTRE[k]
++    : typeof k === "string" && /(Setzen|Quelle|Leser)$/.test(k) ? () => undefined : wert(String(k))) });
++  return { paieAttrappe: modul };
++});
++vi.mock("../../../../lib/lohnKontoProfile.js", () => paieAttrappe());
++vi.mock("../../../../lib/lohnEntscheide1111.js", () => paieAttrappe());
++vi.mock("../../../lohn/lohnGruppeQuelle.js", () => paieAttrappe());
++vi.mock("../../../../styles/refonte/lohn.js", () => paieAttrappe());
++vi.mock("../../../../lib/lohnEinstellungenWirkung.js", () => paieAttrappe());
++vi.mock("../../../../lib/woche.js", () => paieAttrappe());
++vi.mock("../../../../lib/lohnsaetze.js", () => paieAttrappe());
++vi.mock("../../../../lib/lohn.js", () => paieAttrappe());
++vi.mock("../../../lohn/nachweis.js", () => paieAttrappe());
++vi.mock("../../../../lib/lohnMineurs.js", () => paieAttrappe());
++vi.mock("../../../statistik/lohnSichtbarkeit.js", () => paieAttrappe());
++vi.mock("../../../../lib/lohnarten.js", () => paieAttrappe());
++vi.mock("../../../dateien/lohnexport.js", () => paieAttrappe());
++vi.mock("../../../lohn/vertragsWochen.js", () => paieAttrappe());
++vi.mock("../../../lohn/rechte.js", () => paieAttrappe());
++vi.mock("../../../antraege/lohnAuditFix1208.js", () => paieAttrappe());
++vi.mock("../../../fuhrpark/lohnEntscheidung.js", () => paieAttrappe());
++vi.mock("../../../dokumentation/buecher/lohn.js", () => paieAttrappe());
++vi.mock("../../../lohn/auditFix1208.js", () => paieAttrappe());
++vi.mock("../../../lohn/mindestGrund.js", () => paieAttrappe());
++vi.mock("../../../zeitbefund/maLohnSicht.js", () => paieAttrappe());
++vi.mock("../../../tagesbericht/vertretungQuelle.js", () => paieAttrappe());
+ import { createElement as hh } from "react";
+ import { renderToStaticMarkup } from "react-dom/server";
+ import fs from "node:fs";

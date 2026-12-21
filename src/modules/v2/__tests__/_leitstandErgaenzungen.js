@@ -5,7 +5,7 @@
 //  ce qu'il remplace (`alt`). `leitstandOhneErgaenzungen` retire exactement ces textes, sur LEUR ligne seulement : un
 //  complément absent de la liste reste, et la comparaison à l'octet tombe (contre-épreuve : leitstand-ergaenzungen-1218).
 //  Un lot pas encore fusionné : son texte est absent, rien n'est retiré, la comparaison reste juste.
-//  Prochain : SELBST (l.343 / l.346), à ajouter par SELBST avec son PRÊT.
+//  SELBST (VITESSE 3) : l.343 (<BeiSicht>…</BeiSicht> autour de la vue Planspiel) et l.346 (son import), ajoutés avec son PRÊT.
 // ============================================================
 export const LEITSTAND = "src/modules/zwillingRegler/leitstand/Leitstand.jsx";
 
@@ -14,6 +14,11 @@ export const LEITSTAND_ERGAENZUNGEN = Object.freeze([
   { lot: "MZ-A", zeile: 348, neu: ' import { kachelGehZu, kachelRueckZeitraum } from "../../v2/ansicht/warum/kachelWeg.js";', alt: "" },
   { lot: "QUELLEN-L4", zeile: 318, neu: "{bedingungenLibellDazu(bed)}{/* QUELLEN L4 (concept:v2_bedingungen_libell_1218 ; AUS : rien) */}", alt: "" },
   { lot: "QUELLEN-L4", zeile: 350, neu: ' import { bedingungenLibellDazu } from "../../v2/ansicht/bedingungen/BedingungenLibell.jsx";', alt: "" },
+  { lot: "SELBST", zeile: 343, neu: "<BeiSicht>", alt: "" },   // VITESSE 3 (perf:start_schlank_1218) : la vue Planspiel montée à la vue
+  { lot: "SELBST", zeile: 343, neu: "</BeiSicht>", alt: "" },
+  { lot: "SELBST", zeile: 346, neu: 'import { BeiSicht } from "../../../lib/startSchlank.jsx";   /* VITESSE 3 (perf:start_schlank_1218 ; AUS : les enfants tels quels) */   ', alt: "" },
+  { lot: "T4", zeile: 343, neu: " lage={lageErgebnis(daten, faelle, heute)}", alt: "" },   // T4 (QUELLEN, COORD) : la Lage V2 reçoit le RÉSULTAT de la semaine (leitstandPremium/lageErgebnis.js), plus de chaîne vers la paie
+  { lot: "T4", zeile: 347, neu: ' import { lageErgebnis } from "../leitstandPremium/lageErgebnis.js";', alt: "" },
 ].map(Object.freeze));
 
 /** Leitstand.jsx sans les compléments permis (ligne par ligne ; un texte ailleurs que sur sa ligne n'est PAS retiré). */

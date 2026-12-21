@@ -12,7 +12,7 @@
 //  Rien n'est inventé : sans heure → « Stand nicht gemessen » ; sans source → « Quelle nicht angegeben · nicht gelesen ».
 // ============================================================
 import { quelleBewerten } from "../zeit/zeitachse.js";
-import { berlinTeile } from "../kern/index.js";
+import { berlinTeile } from "../kern/zeit.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { nachbarWochen } from "../anschluss/quellenZeit.js";
 

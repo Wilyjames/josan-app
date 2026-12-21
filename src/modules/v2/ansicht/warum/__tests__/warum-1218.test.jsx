@@ -13,10 +13,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+vi.mock("../../../../../lib/schalterKarte.js", async (o) => { const m = await o(), K = "concept:v2_echte_daten_1217"; return { ...m, readFromKarte: () => ({ ...m.readFromKarte(), [K]: "aus" }), schalterAn: (d) => d !== K && m.schalterAn(d) }; });   // KOPIE-BANK (V2-RECETTE 19.12, rallumage R0–R2) : ce banc affirme la copie → concept:v2_echte_daten_1217 figée AUS
 import { V2_WARUM, warumAn } from "../schalter.js";
 import { warumBaum, fallLink, fallLinkLesen, fallOeffnen, fallVersion, privatFrei } from "../modell.js";
 import { merken, zurueckholen, anwenden, pileTiefe, _pileLeeren } from "../ruecksprung.js";
@@ -145,18 +146,89 @@ describe("⑤ clé", () => {
 
 describe("⑥ gardes", () => {
   const BASIS = "d6d256a42d";
+  // LISTE FERMÉE des ajouts connus de Teile.jsx depuis la base (« nachher » → « vorher »), appliqués dans cet ordre.
+  const TEILE_BLOECKE = Object.freeze([
+    // K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219, AUS → la valeur reçue)
+    ['import { kennungText, kennungTitel } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ', ""],
+    ['<span className="v2e-id" title={kennungTitel(v.id)}>{kennungText(v.kurz)}</span>', '<span className="v2e-id" title={v.id}>{v.kurz}</span>'],
+    // css:v2_ohne_marke_1219 (K-OHNE-MARKE 81ba000dab, AUS → rien) : 1 ligne AJOUTÉE + 2 lignes complétées
+    ['import { ohneDazu, ohneMarkeAn } from "./ohneMarke1219.js";   /* css:v2_ohne_marke_1219 (AUS : rien) */\n', ""],
+    [" + ohneDazu()}</style>;", "}</style>;"],
+    ["export const NeuMarke = () => ohneMarkeAn() ? null : <span", "export const NeuMarke = () => <span"],
+    // css:v2_feinschliff_1219 (AUS → "")
+    [' import { feinDazu } from "./feinschliff1219.js";   /* css:v2_feinschliff_1219 (AUS : "") */', ""],
+    [" + feinDazu()}</style>;", "}</style>;"],
+    // fix:v2_r2_cibles_1219 (fusion prod → essai, AUS → "")
+    [' import { ciblesDazu } from "./tippziele1219.js";   /* fix:v2_r2_cibles_1219 (AUS : "") */', ""],
+    [" + ciblesDazu()}</style>;", "}</style>;"],
+    // I154p (fix:v2_daumen_ziel_1219, AUS → "")
+    [' import { daumenCss } from "./daumen/stil.js";   /* I154p : fix:v2_daumen_ziel_1219 (AUS : "", la feuille d\'hier à l\'octet) */', ""],
+    ["<style>{(v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS) + daumenCss()}</style>;", "<style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;"],
+    // V2-VISUEL #160 (44379aae8a, en prod)
+    ['import { V2E_CSS, V2E_ECHT_CSS } from "./stil.js";', 'import { V2E_CSS } from "./stil.js";'],
+    ['<style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;   /* RECETTE VISUELLE 19.12 : données réelles AN → V2E_ECHT_CSS (cartes à 390) ; AUS : V2E_CSS seul, à l\'octet */', "<style>{V2E_CSS}</style>;"],
+    // V2-MZ Lot C (concept:v2_warum_1218) et QUELLEN (concept:v2_quellen_1218), AUS → rien
+    [' import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */', ""],
+    [' import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */', ""],
+    ["{stempelDazu(v.quellen)}{children}", "{children}"],
+    ["{children}{warumDazu(v)}", "{children}"],
+  ]);
+  const TEILE_ZEILEN_DAZU = TEILE_BLOECKE.reduce((n, [nach, vor]) => n + ((nach.match(/\n/g) || []).length - (vor.match(/\n/g) || []).length), 0);
+  /** Teile.jsx moins la liste fermée : chaque bloc trouvé EXACTEMENT une fois, sinon NON PROUVÉ. */
+  function teileZurueck(quelle, { ab = 0, bis = TEILE_BLOECKE.length } = {}) {
+    let out = quelle;
+    for (const [nach, vor] of TEILE_BLOECKE.slice(ab, bis)) {
+      const n = out.split(nach).length - 1;
+      if (n !== 1) throw new Error(`NON PROUVÉ : bloc trouvé ${n} fois (attendu 1) : ${JSON.stringify(nach.slice(0, 60))}`);
+      out = out.replace(nach, () => vor);
+    }
+    return out;
+  }
+  it("Teile.jsx, contre-épreuves : une ligne INCONNUE ajoutée → ROUGE ; un bloc doublé ou absent → NON PROUVÉ", () => {
+    const p = "src/modules/v2/ansicht/Teile.jsx"; const q = lies(p);
+    const inkonnu = q.replace("export const NeuMarke", "export const UNBEKANNT = 1;\nexport const NeuMarke");
+    expect(WC(inkonnu)).not.toBe(WC(alt(p)) + TEILE_ZEILEN_DAZU);
+    expect(teileZurueck(inkonnu)).not.toBe(alt(p));
+    // chaque bloc est muté dans le texte où il est cherché (après les blocs qui le précèdent)
+    TEILE_BLOECKE.forEach(([nach], i) => {
+      const t = teileZurueck(q, { bis: i });
+      expect(t.split(nach).length - 1, `bloc ${i}`).toBe(1);
+      expect(() => teileZurueck(t.replace(nach, () => nach + nach), { ab: i }), `bloc ${i}`).toThrow(/NON PROUVÉ.*2 fois/);
+      expect(() => teileZurueck(t.replace(nach, ""), { ab: i }), `bloc ${i}`).toThrow(/NON PROUVÉ.*0 fois/);
+    });
+  });
   const alt = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
+  // DOSSIER (19.12, ordre COORD, modèle RACCORD 276014a48f / ecrans-172) : App.jsx a reçu, après la base, R7-FIX
+  // (aa71efdabb, c1a4d12f35, 7c9d345f77 ; clé fix:wochenplan_gleichzeitig_1218 AUS → la liste d'hier, titelKonflikt null) :
+  // 3 lignes existantes complétées, aucune ajoutée. Sa base devient 7c9d345f77 ; le test suivant prouve que l'écart avec la base
+  // du banc est exactement ces 3 lignes. Les autres fichiers gardent leur base.
+  const APP_R7 = (p) => execFileSync("git", ["show", `7c9d345f77:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+  const altVon = (p) => (p === "src/legacy/App.jsx" ? APP_R7(p) : alt(p));
   const WC = (s) => (s.match(/\n/g) || []).length;
   it("Teile.jsx : aucune ligne ajoutée ; seules la ligne d'import et `{children}` complétées", () => {
     const p = "src/modules/v2/ansicht/Teile.jsx";
-    expect(WC(lies(p))).toBe(WC(alt(p)));
-    const zurueck = lies(p).replace(' import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */', "").replace(' import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */', "").replace("{stempelDazu(v.quellen)}{children}", "{children}").replace("{children}{warumDazu(v)}", "{children}");
+    expect(WC(lies(p))).toBe(WC(alt(p)) + TEILE_ZEILEN_DAZU);   // lignes ajoutées : seulement celles de la liste fermée (ohne-marke : 1)
+    expect(WC(teileZurueck(lies(p)))).toBe(WC(alt(p)));
+    // I154p (fix:v2_daumen_ziel_1219, AUS → "") : 2 lignes existantes complétées (import de daumen/stil.js, `+ daumenCss()` dans V2Stil) — défaites mot pour mot
+    // K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219, AUS → la valeur reçue) : import de ohneIdNull.js + Kennung/title de VerdiktBlock — défaits mot pour mot
+    // fusion prod → essai (SELBST 19.12) : + fix:v2_r2_cibles_1219 de la prod (AUS → "") sur les mêmes 2 lignes — défait mot pour mot
+    // K-BANCS-PROD-T5 (COORD3 23:29Z) : la chaîne de .replace devient une LISTE FERMÉE (TEILE_BLOECKE, mêmes remplacements mot pour
+    // mot), chaque bloc trouvé EXACTEMENT une fois, sinon ROUGE « NON PROUVÉ : bloc trouvé n fois ». + css:v2_ohne_marke_1219 (81ba000dab,
+    // AUS → rien : 1 ligne d'import AJOUTÉE, ohneDazu() dans V2Stil, ohneMarkeAn() dans NeuMarke) et css:v2_feinschliff_1219 (AUS → "" :
+    // import, feinDazu() dans V2Stil), défaits mot pour mot. Le compte de lignes reste comparé APRÈS ce retrait et sur l'arbre (ci-dessus).
+    const zurueck = teileZurueck(lies(p));
     expect(zurueck).toBe(alt(p));
   });
   it("App.jsx, AssistentFrage.jsx, fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === alt(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === altVon(p) ? "" : `${p} modifié`).toBe("");
+  });
+  it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
+    const vorher = alt("src/legacy/App.jsx"); const r7 = APP_R7("src/legacy/App.jsx");
+    expect((r7.match(/\n/g) || []).length).toBe((vorher.match(/\n/g) || []).length);
+    const a = vorher.split("\n"); const b = r7.split("\n");
+    expect(a.map((z, i) => (z === b[i] ? null : i + 1)).filter(Boolean)).toEqual([96, 9892, 22457]);
   });
   it("warum/ : aucun import supabase, zustand ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/ansicht/warum");

@@ -12,6 +12,7 @@
 //   ④ der MA: sein eigener Eintrag ganz, der fremde ohne auVorhanden;
 //   ⑤ ein Krank OHNE AU bekommt kein auVorhanden; Rejouable.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -55,7 +56,7 @@ beforeAll(async () => {
   await db.exec(DECOR);
   const dateien = migrationsListe();
   for (const f of dateien.filter((x) => x < ERSTE)) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   await q("insert into public.mitarbeiter (name, source_key) values ('Anna Muster', 'ma-1'), ('Bert Beispiel', 'ma-2')");
   await q("insert into auth.users (id, email) values ($1, 'ma-1@r33.test')", [MA1]);
@@ -123,7 +124,7 @@ describe("R3.3 F2 · auVorhanden", () => {
 
   it("rejouable: ein zweiter Lauf ändert weder Spec noch Version", async () => {
     const spec1 = (await q("select spec from public.app_state_eigen_spec where grundschluessel = 'state:antraege'"))[0].spec;
-    await db.exec(fs.readFileSync(new URL("../../../supabase/migrations/20261029110000_r33_au_vorhanden.sql", import.meta.url), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(new URL("../../../supabase/migrations/20261029110000_r33_au_vorhanden.sql", import.meta.url), "utf8")));
     const spec2 = (await q("select spec from public.app_state_eigen_spec where grundschluessel = 'state:antraege'"))[0].spec;
     expect(spec2).toEqual(spec1);
     expect(Number((await volleZeile()).version)).toBe(2);

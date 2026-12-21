@@ -10,8 +10,8 @@ import { stundenText } from "../kern/index.js";
 import { zielSuche } from "./varianten.js";
 import { serviceMinuten } from "./suche.js";
 
-const bereit = (mandat, zustand) => {
-  const r = zielSuche({ ...mandat, robustheit: [] }, zustand, { analyse: false });
+const bereit = (mandat, zustand, suche = zielSuche) => {
+  const r = suche({ ...mandat, robustheit: [] }, zustand, { analyse: false });
   const v = r.sparsam || r.referenz;
   return { minuten: v ? v.volumen.minuten : 0, abgedeckt: v ? v.abgedeckt : [] };
 };
@@ -21,15 +21,15 @@ const bereit = (mandat, zustand) => {
  * @param o.zustand   état de référence
  * @param o.aktionen  [{ id, label, ressourcen: [Ressource] }] mesures candidates (ressources ajoutées sur la copie)
  */
-export function gewinnRechnen({ mandat = {}, zustand = {}, aktionen = [] } = {}) {
+export function gewinnRechnen({ mandat = {}, zustand = {}, aktionen = [], suche = zielSuche } = {}) {
   const mit = (liste) => ({ ...zustand, ressourcen: [...(zustand.ressourcen || []), ...liste.flatMap((a) => a.ressourcen || [])] });
-  const vorher = bereit(mandat, zustand);
+  const vorher = bereit(mandat, zustand, suche);
   const einzeln = aktionen.map((a) => {
-    const n = bereit(mandat, mit([a]));
+    const n = bereit(mandat, mit([a]), suche);
     return { id: a.id, label: a.label, nachher: n.minuten, gewinn: n.minuten - vorher.minuten, text: `${a.label}: ${stundenText(n.minuten - vorher.minuten)}` };
   });
-  const alle = bereit(mandat, mit(aktionen));
-  const noetig = aktionen.filter((a) => bereit(mandat, mit(aktionen.filter((b) => b !== a))).minuten < alle.minuten).map((a) => a.id);
+  const alle = bereit(mandat, mit(aktionen), suche);
+  const noetig = aktionen.filter((a) => bereit(mandat, mit(aktionen.filter((b) => b !== a)), suche).minuten < alle.minuten).map((a) => a.id);
   const eng = new Map((zustand.engagements || []).map((e) => [e.engagementId, e]));
   const ziel = [...eng.keys()];
   const exponiert = ziel.filter((id) => !vorher.abgedeckt.includes(id)).reduce((s, id) => s + serviceMinuten(eng.get(id)), 0);

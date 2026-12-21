@@ -101,6 +101,7 @@ describe("kern · Formen des Vertrags", () => {
     expect(pruefeRessource({ typ: "auto", id: "", verfuegbar: null }).fehler.length).toBe(4);
     expect(pruefeZuteilung({ ressourceId: "p1", engagementId: "A", segment: s, rolle: "SI" }).ok).toBe(true);
   });
+  // concept 1.1 : l'engagement de service est l'unité de décision ; mêmes ressources testées contre tous les engagements
   it("eine Ressource, ein Zeitpunkt, ein Engagement", () => {
     const k = zuteilungKonflikte([
       { ressourceId: "X", engagementId: "A", segment: segment(0, 480), rolle: "SI" },
@@ -121,6 +122,7 @@ describe("kern · Verdikt", () => {
     expect(stabileId("b:A|2026-12-14|22:00", segment(s.von, s.bis + 1), "personal")).not.toBe(a);
     expect(fnv64("")).toBe("cbf29ce484222325");
   });
+  // concept 1.4 : sans information lue, pas de « bereit » — la recommandation reste à vérifier
   it("Regel 1 : „bereit“ mit einer nicht gelesenen Quelle wird „zu_bestaetigen“", () => {
     const v = verdikt({ engagementId: "A", segment: s, domaene: "personal", zustand: "bereit", quellen: { wochenplan: "gelesen", unterkunft: "nicht gelesen" } });
     expect(v.zustand).toBe("zu_bestaetigen");
@@ -152,10 +154,10 @@ describe("kern · Verdikt", () => {
 describe("kern · Reinheit (transitiv)", () => {
   it("jede Datei des Kerns : kein supabase, kein Paket, kein Netz, bleibt im Kern", () => {
     const dateien = readdirSync(KERN).filter((f) => f.endsWith(".js"));
-    expect(dateien.sort()).toEqual(["appTor.js", "index.js", "verdikt.js", "vertrag.js", "zeit.js"]);   // I161b (19.12) : appTor.js, la porte copiée d'A61 (même liste que reprise/c2-seul-i161b-1219, sans appFaul.js)
-    // A61 (QUELLEN), repris pour I161b : appTor.js NOMME supabase (elle rend le client DÉPOSÉ) sans rien importer ;
-    // pour ce fichier seulement (chemin exact), contrôle PLUS STRICT que reinheit : la liste exacte de ses imports (vide).
-    const TOR = { "appTor.js": [] };
+    expect(dateien.sort()).toEqual(["appFaul.js", "appTor.js", "index.js", "verdikt.js", "vertrag.js", "zeit.js"]);   // + A61 (QUELLEN) : la porte (aucun import) et appFaul (n'importe que ./appTor.js), purs comme le reste du kern
+    // A61 (QUELLEN) : la porte vers l'app. appTor.js NOMME supabase (elle rend le client DÉPOSÉ par src/supabase.js) sans rien importer ;
+    // pour ces deux fichiers seulement (chemins exacts), contrôle PLUS STRICT que reinheit : la liste exacte de leurs imports.
+    const TOR = { "appTor.js": [], "appFaul.js": ["./appTor.js"] };
     const importe = (f) => [...readFileSync(resolve(KERN, f), "utf8").matchAll(/(?:\bfrom\s+|\bimport\s*\(?\s*)["']([^"']+)["']/g)].map((m) => m[1]);
     for (const f of dateien) {
       if (Object.hasOwn(TOR, f)) { expect(importe(f), f).toEqual(TOR[f]); continue; }

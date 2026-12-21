@@ -36,8 +36,10 @@ if (HAUPT) {
 
   // 1. la règle reconnaît la paie par le NOM, casse comprise
   const JA = ["src/lib/lohn.js", "src/lib/lohnsaetze.js", "src/modules/lohn/x/y.js", "src/components/LohnAusgleichHinweis.jsx", "docs/schalter/lohn-abc.md",
-    "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/lib/woche.js", "src/x/vertretungQuelle.js", "src/x/lohnPruefung.js", "src/modules/zeitbefund/maLohnSicht.js", "dist/assets/Lohn-abc.js"];
-  const NEIN = ["src/lib/wochen.js", "src/lib/geld.js", "src/modules/planspiel1215/host/innen.js", "scripts/paie-attrappe/noms.mjs"];
+    "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/lib/woche.js", "src/x/vertretungQuelle.js", "src/x/lohnPruefung.js", "src/modules/zeitbefund/maLohnSicht.js", "dist/assets/Lohn-abc.js",
+    "src/a/bLohnC.js", "src/modules/ln/xdigitalOhneDokument.js", "src/modules/stammdaten/austrittLohnGlocke.js", "src/modules/ln/sub/digitalOhneDokument.js"];   // contre-épreuve 13:18Z : tout autre chemin /lohn/i reste de la paie
+  const NEIN = ["src/lib/wochen.js", "src/lib/geld.js", "src/modules/planspiel1215/host/innen.js", "scripts/paie-attrappe/noms.mjs",
+    "src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"];   // 13:18Z : les 2 chemins exacts ne sont pas de la paie
   pruef(JA.every(istPaie), `règle : ${JA.length} chemins de paie reconnus (casse comprise)`);
   pruef(!NEIN.some(istPaie), `règle : ${NEIN.length} chemins non-paie laissés`);
 

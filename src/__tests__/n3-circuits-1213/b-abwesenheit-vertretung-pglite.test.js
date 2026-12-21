@@ -4,6 +4,7 @@
 //   ① clé AUS : J+3 « info » (le corps d'hier) ; ② clé AN : « wichtig », même id, même texte, même destinataire ;
 //   ③ parité avec le client (auMahnungen) ; J+7 / J+14 inchangés ; ④ inverse = corps d'hier, droits
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
@@ -46,7 +47,7 @@ describe("N3 · AU serveur · ① AUS / ② AN", () => {
 describe("N3 · AU serveur · ④ droits, inverse", () => {
   it("aucun profil connecté n'appelle la règle ; l'inverse remet le corps de 20261130170000", async () => {
     for (const k of ["verwaltung", "lohn", "ma"]) expect(await als(db, k, () => code(db.query("select * from public._au_fehlt_soll('[]'::jsonb, '[]'::jsonb, now())")))).toBe("42501");
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261213200300_n3_au_prioritaet_inverse.sql"), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261213200300_n3_au_prioritaet_inverse.sql"), "utf8")));
     await schalter({ "fix:glocke_prioritaet_zusage_au_1213": "an" });
     expect((await soll("2026-12-04T09:00:00Z")).map((x) => x.p)).toEqual(["info"]);
     const src = (await q("select prosrc from pg_proc where oid = 'public._au_fehlt_soll(jsonb, jsonb, timestamptz)'::regprocedure"))[0].prosrc;

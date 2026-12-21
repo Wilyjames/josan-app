@@ -18,7 +18,7 @@ const KARTE = { an: new Set() };
 vi.mock("../../../data/backendFlag.js", async (orig) => {
   const echt = await orig();
   return { ...echt, schalterAn: (k) => KARTE.an.has(k), readFromKarte: () => Object.fromEntries([...KARTE.an].map((k) => [k, "an"])) };
-});
+}); import { schalterLeserSetzen } from "../../../lib/schalterKarte.js"; schalterLeserSetzen(() => Object.fromEntries([...KARTE.an].map((k) => [k, "an"])));   // DOSSIER (19.12, A61) : zwillingRegler lit le lecteur pur — la même carte que le mock
 
 import { entscheidungen, entscheidungenFuer, regelkreisLesen, ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 import { DROLE_ORDER } from "../../../lib/roles.js";

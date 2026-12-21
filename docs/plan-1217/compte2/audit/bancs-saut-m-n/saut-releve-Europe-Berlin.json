@@ -1,0 +1,322 @@
+{
+ "tz": "Etc/GMT-1",
+ "saut": [
+  "20261218540200_v2_dossier_vorpruefung.sql",
+  "20261218540300_v2_ticks_datum_sicher.sql",
+  "20261218550000_v2_dossier_zweiter.sql",
+  "20261218560000_fix_403_rest.sql",
+  "20261218570000_v2_dossier_zweiter_entscheider.sql",
+  "20261218580000_selbst_rueckgaengig_version.sql",
+  "20261218581000_vernetzung_rueckgaengig_reservieren.sql",
+  "20261218590000_v2_dossier_zwei_tabs.sql",
+  "20261218595000_v2_dossier_grund.sql",
+  "20261218595100_v2_r10_schicht_offen_schliessen.sql",
+  "20261218595200_v2_l2_konflikt_gedeckt.sql",
+  "20261218595300_v2_ueberwachung_puls_gruppen.sql",
+  "20261218595400_v2_signal_marken_serverzeit.sql",
+  "20261218595600_zwilling_ereignis_frist_vorwaerts.sql",
+  "20261218600000_projekte_deckel.sql",
+  "20261219503600_v2_chat_ereignis.sql"
+ ],
+ "m_baum_gegen_m_welt": [],
+ "pro_migration": {
+  "20261218540200_v2_dossier_vorpruefung.sql": {
+   "ms": 348,
+   "neu": [
+    "c:zwilling_entscheidung_vorpruefungen.entscheidung_id",
+    "c:zwilling_entscheidung_vorpruefungen.geaendert",
+    "c:zwilling_entscheidung_vorpruefungen.geprueft_am",
+    "c:zwilling_entscheidung_vorpruefungen.geprueft_von",
+    "c:zwilling_entscheidung_vorpruefungen.gueltig",
+    "c:zwilling_entscheidung_vorpruefungen.id",
+    "c:zwilling_entscheidung_vorpruefungen.nicht_gelesen",
+    "c:zwilling_entscheidung_vorpruefungen.relesen",
+    "f:v2_dossier_vorgeprueft(text)",
+    "f:v2_dossier_vorpruefung_an()",
+    "f:zwilling_entscheidung_vorpruefen(text,jsonb)",
+    "i:zwilling_entscheidung_vorpruefungen_e_idx",
+    "i:zwilling_entscheidung_vorpruefungen_pkey",
+    "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_entscheidung_id_fkey",
+    "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_entscheidung_id_not_null",
+    "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_geaendert_not_null",
+    "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_geprueft_am_not_null",
+    "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_gueltig_not_null",
+    "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_id_not_null",
+    "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_nicht_gelesen_not_null",
+    "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_pkey",
+    "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_relesen_not_null",
+    "r:zwilling_entscheidung_vorpruefungen"
+   ],
+   "weg": [],
+   "geaendert": [
+    "f:zwilling_entscheidung_entscheiden(text,text,text,uuid)"
+   ],
+   "rechte": []
+  },
+  "20261218540300_v2_ticks_datum_sicher.sql": {
+   "ms": 355,
+   "neu": [
+    "f:v2_datum_oder_null(text)",
+    "f:v2_ts_oder_null(text)"
+   ],
+   "weg": [],
+   "geaendert": [
+    "f:v2_befund_l2_ticken(timestamp with time zone)",
+    "f:v2_ereignisse_r10_ticken(timestamp with time zone)"
+   ],
+   "rechte": []
+  },
+  "20261218550000_v2_dossier_zweiter.sql": {
+   "ms": 350,
+   "neu": [
+    "c:zwilling_entscheidung_zweite.entscheidung_id",
+    "c:zwilling_entscheidung_zweite.gesetzt_am",
+    "c:zwilling_entscheidung_zweite.gesetzt_von",
+    "c:zwilling_entscheidung_zweite.verlauf",
+    "c:zwilling_entscheidung_zweite.zweiter",
+    "f:v2_dossier_zweite_zeile(zwilling_entscheidung_zweite)",
+    "f:v2_dossier_zweiter_an()",
+    "f:zwilling_entscheidung_zweite_lesen(text[])",
+    "f:zwilling_entscheidung_zweiter_setzen(text,uuid)",
+    "f:zwilling_entscheidungen_meine()",
+    "i:zwilling_entscheidung_zweite_pkey",
+    "i:zwilling_entscheidung_zweite_wer_idx",
+    "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_entscheidung_id_fkey",
+    "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_entscheidung_id_not_null",
+    "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_gesetzt_am_not_null",
+    "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_pkey",
+    "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_verlauf_check",
+    "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_verlauf_not_null",
+    "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_zweiter_not_null",
+    "r:zwilling_entscheidung_zweite"
+   ],
+   "weg": [],
+   "geaendert": [],
+   "rechte": []
+  },
+  "20261218560000_fix_403_rest.sql": {
+   "ms": 367,
+   "neu": [],
+   "weg": [],
+   "geaendert": [
+    "f:autopilot_stufen_lesen()",
+    "f:dispo_chat_angeheftet_lesen()",
+    "f:dispo_dm_stumm_lesen()",
+    "f:team_reaktionen_lesen(text)",
+    "f:vertrag_kontingent_freigaben_lesen(text[])",
+    "f:zwilling_ablauf_stufen_lesen()",
+    "f:zwilling_auftraege_lesen(text[])",
+    "f:zwilling_eine_hand_lesen()",
+    "f:zwilling_schutz_regler_lesen()"
+   ],
+   "rechte": []
+  },
+  "20261218570000_v2_dossier_zweiter_entscheider.sql": {
+   "ms": 359,
+   "neu": [],
+   "weg": [],
+   "geaendert": [
+    "f:zwilling_entscheidung_zweiter_setzen(text,uuid)"
+   ],
+   "rechte": []
+  },
+  "20261218580000_selbst_rueckgaengig_version.sql": {
+   "ms": 363,
+   "neu": [
+    "f:zwilling_selbststaendigkeit_zuruecknehmen(integer,text,integer)"
+   ],
+   "weg": [],
+   "geaendert": [],
+   "rechte": []
+  },
+  "20261218581000_vernetzung_rueckgaengig_reservieren.sql": {
+   "ms": 349,
+   "neu": [
+    "f:zwilling_auftrag_rueckgaengig_abschliessen(uuid,boolean,text)",
+    "f:zwilling_auftrag_rueckgaengig_reservieren(uuid)"
+   ],
+   "weg": [],
+   "geaendert": [
+    "k:zwilling_auftraege.zwilling_auftraege_status_check"
+   ],
+   "rechte": []
+  },
+  "20261218590000_v2_dossier_zwei_tabs.sql": {
+   "ms": 352,
+   "neu": [
+    "c:zwilling_entscheidung_reservierung.entscheidung_id",
+    "c:zwilling_entscheidung_reservierung.option",
+    "c:zwilling_entscheidung_reservierung.reserviert_am",
+    "c:zwilling_entscheidung_reservierung.reserviert_von",
+    "f:v2_dossier_zwei_tabs_an()",
+    "f:zwilling_entscheidung_reservieren(text,text)",
+    "i:zwilling_entscheidung_reservierung_pkey",
+    "k:zwilling_entscheidung_reservierung.zwilling_entscheidung_reservierung_entscheidung_id_fkey",
+    "k:zwilling_entscheidung_reservierung.zwilling_entscheidung_reservierung_entscheidung_id_not_null",
+    "k:zwilling_entscheidung_reservierung.zwilling_entscheidung_reservierung_option_not_null",
+    "k:zwilling_entscheidung_reservierung.zwilling_entscheidung_reservierung_pkey",
+    "k:zwilling_entscheidung_reservierung.zwilling_entscheidung_reservierung_reserviert_am_not_null",
+    "r:zwilling_entscheidung_reservierung"
+   ],
+   "weg": [],
+   "geaendert": [
+    "f:zwilling_entscheidung_entscheiden(text,text,text,uuid)"
+   ],
+   "rechte": []
+  },
+  "20261218595000_v2_dossier_grund.sql": {
+   "ms": 351,
+   "neu": [],
+   "weg": [],
+   "geaendert": [
+    "f:v2_dossier_verbotene_schluessel(jsonb)"
+   ],
+   "rechte": []
+  },
+  "20261218595100_v2_r10_schicht_offen_schliessen.sql": {
+   "ms": 358,
+   "neu": [],
+   "weg": [],
+   "geaendert": [
+    "f:v2_ereignisse_r10_ticken(timestamp with time zone)"
+   ],
+   "rechte": []
+  },
+  "20261218595200_v2_l2_konflikt_gedeckt.sql": {
+   "ms": 356,
+   "neu": [],
+   "weg": [],
+   "geaendert": [
+    "f:v2_befund_l2_ticken(timestamp with time zone)"
+   ],
+   "rechte": []
+  },
+  "20261218595300_v2_ueberwachung_puls_gruppen.sql": {
+   "ms": 368,
+   "neu": [],
+   "weg": [],
+   "geaendert": [
+    "f:zwilling_ueberwachung_stand()"
+   ],
+   "rechte": []
+  },
+  "20261218595400_v2_signal_marken_serverzeit.sql": {
+   "ms": 344,
+   "neu": [],
+   "weg": [],
+   "geaendert": [
+    "f:v2_signal_marken_vorwaerts()"
+   ],
+   "rechte": []
+  },
+  "20261218595600_zwilling_ereignis_frist_vorwaerts.sql": {
+   "ms": 362,
+   "neu": [],
+   "weg": [],
+   "geaendert": [
+    "f:zwilling_ereignis_melden(text,text,text,text,date)"
+   ],
+   "rechte": []
+  },
+  "20261218600000_projekte_deckel.sql": {
+   "ms": 373,
+   "neu": [
+    "c:zwilling_projekte_deckel_vorher.art",
+    "c:zwilling_projekte_deckel_vorher.gesichert_am",
+    "c:zwilling_projekte_deckel_vorher.id",
+    "c:zwilling_projekte_deckel_vorher.vorher",
+    "i:zwilling_projekte_deckel_vorher_pkey",
+    "k:zwilling_projekte_deckel_vorher.zwilling_projekte_deckel_vorher_art_check",
+    "k:zwilling_projekte_deckel_vorher.zwilling_projekte_deckel_vorher_art_not_null",
+    "k:zwilling_projekte_deckel_vorher.zwilling_projekte_deckel_vorher_gesichert_am_not_null",
+    "k:zwilling_projekte_deckel_vorher.zwilling_projekte_deckel_vorher_id_not_null",
+    "k:zwilling_projekte_deckel_vorher.zwilling_projekte_deckel_vorher_pkey",
+    "r:zwilling_projekte_deckel_vorher"
+   ],
+   "weg": [],
+   "geaendert": [],
+   "rechte": []
+  },
+  "20261219503600_v2_chat_ereignis.sql": {
+   "ms": 363,
+   "neu": [
+    "f:zwilling_chat_ereignis_an()"
+   ],
+   "weg": [],
+   "geaendert": [
+    "f:zwilling_ereignis_profile(text)",
+    "f:zwilling_ereignis_titel(text,date)"
+   ],
+   "rechte": []
+  }
+ },
+ "zeilen_aller": [
+  "tabellen_klassen: 584:127adfe70c37073b95b7d86ad15e402a → 588:a32267ae4e475030e63d612a7bfd2d90",
+  "zwilling_ablauf_deckel: 422:8870248a52d992d4263a99ee673e122e → 422:c65b0abdac25e3f75898fab66529c011",
+  "zwilling_entscheidung_reservierung: — → 0:",
+  "zwilling_entscheidung_vorpruefungen: — → 0:",
+  "zwilling_entscheidung_zweite: — → 0:",
+  "zwilling_projekte_deckel_vorher: — → 18:4df4cd7406eb64e76d7c0efa78bfc715"
+ ],
+ "inverse": {},
+ "nach_inverse_gegen_m": [
+  "c:zwilling_entscheidung_reservierung.entscheidung_id",
+  "c:zwilling_entscheidung_reservierung.option",
+  "c:zwilling_entscheidung_reservierung.reserviert_am",
+  "c:zwilling_entscheidung_reservierung.reserviert_von",
+  "c:zwilling_entscheidung_vorpruefungen.entscheidung_id",
+  "c:zwilling_entscheidung_vorpruefungen.geaendert",
+  "c:zwilling_entscheidung_vorpruefungen.geprueft_am",
+  "c:zwilling_entscheidung_vorpruefungen.geprueft_von",
+  "c:zwilling_entscheidung_vorpruefungen.gueltig",
+  "c:zwilling_entscheidung_vorpruefungen.id",
+  "c:zwilling_entscheidung_vorpruefungen.nicht_gelesen",
+  "c:zwilling_entscheidung_vorpruefungen.relesen",
+  "c:zwilling_entscheidung_zweite.entscheidung_id",
+  "c:zwilling_entscheidung_zweite.gesetzt_am",
+  "c:zwilling_entscheidung_zweite.gesetzt_von",
+  "c:zwilling_entscheidung_zweite.verlauf",
+  "c:zwilling_entscheidung_zweite.zweiter",
+  "f:zwilling_chat_ereignis_an()",
+  "i:zwilling_entscheidung_reservierung_pkey",
+  "i:zwilling_entscheidung_vorpruefungen_e_idx",
+  "i:zwilling_entscheidung_vorpruefungen_pkey",
+  "i:zwilling_entscheidung_zweite_pkey",
+  "i:zwilling_entscheidung_zweite_wer_idx",
+  "k:zwilling_entscheidung_reservierung.zwilling_entscheidung_reservierung_entscheidung_id_fkey",
+  "k:zwilling_entscheidung_reservierung.zwilling_entscheidung_reservierung_entscheidung_id_not_null",
+  "k:zwilling_entscheidung_reservierung.zwilling_entscheidung_reservierung_option_not_null",
+  "k:zwilling_entscheidung_reservierung.zwilling_entscheidung_reservierung_pkey",
+  "k:zwilling_entscheidung_reservierung.zwilling_entscheidung_reservierung_reserviert_am_not_null",
+  "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_entscheidung_id_fkey",
+  "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_entscheidung_id_not_null",
+  "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_geaendert_not_null",
+  "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_geprueft_am_not_null",
+  "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_gueltig_not_null",
+  "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_id_not_null",
+  "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_nicht_gelesen_not_null",
+  "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_pkey",
+  "k:zwilling_entscheidung_vorpruefungen.zwilling_entscheidung_vorpruefungen_relesen_not_null",
+  "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_entscheidung_id_fkey",
+  "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_entscheidung_id_not_null",
+  "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_gesetzt_am_not_null",
+  "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_pkey",
+  "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_verlauf_check",
+  "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_verlauf_not_null",
+  "k:zwilling_entscheidung_zweite.zwilling_entscheidung_zweite_zweiter_not_null",
+  "r:zwilling_entscheidung_reservierung",
+  "r:zwilling_entscheidung_vorpruefungen",
+  "r:zwilling_entscheidung_zweite"
+ ],
+ "zeilen_inverse": [
+  "tabellen_klassen: 584:127adfe70c37073b95b7d86ad15e402a → 587:cf04f399eed2c078a6c4b7b575a611d1",
+  "zwilling_entscheidung_reservierung: — → 0:",
+  "zwilling_entscheidung_vorpruefungen: — → 0:",
+  "zwilling_entscheidung_zweite: — → 0:"
+ ],
+ "realler_gegen_n": [],
+ "n": {
+  "eintraege": 18426,
+  "m_eintraege": 18353
+ }
+}

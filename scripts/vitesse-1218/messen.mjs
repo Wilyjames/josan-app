@@ -52,7 +52,7 @@ if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
   // `vite build` (argv « build ») : vite.config.js pose build-schalter.json comme pour la production
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir${flag("sourcemap") ? " --sourcemap" : ""}`, { stdio: ["ignore", "ignore", "inherit"], env });
 }
-{ const echt = fs.readdirSync(path.join(DIST, "assets")).filter((f) => f.endsWith(".js")).some((f) => /https:\/\/[a-z0-9]{20}\.supabase\.co/.test(fs.readFileSync(path.join(DIST, "assets", f), "utf8")));
+{ const echt = fs.readdirSync(path.join(DIST, "assets")).filter((f) => f.endsWith(".js") && !/lohn/i.test(f))   /* A5 : un morceau de paie n'est jamais lu (par le nom, avant lecture) */.some((f) => /https:\/\/[a-z0-9]{20}\.supabase\.co/.test(fs.readFileSync(path.join(DIST, "assets", f), "utf8")));
   if (echt) { console.error("le build porte un hôte Supabase réel — arrêt (refaire avec --neu-bauen)."); process.exit(2); } }
 
 // ---------- serveur statique ----------
@@ -62,11 +62,12 @@ const statisch = http.createServer((req, res) => {
   let f = path.join(DIST, p);
   if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
   const typ = MIME[path.extname(f)] || "application/octet-stream";
+  const cache = flag("prod-cache") && p.startsWith("/assets/") ? { "cache-control": "public, max-age=31536000, immutable" } : {};   // VITESSE 4 : comme public/_headers en prod
   // comme la production : texte servi compressé (gzip niveau 9, mis en cache), le reste tel quel
   if (/text|json|javascript|svg|manifest/.test(typ) && /gzip/.test(req.headers["accept-encoding"] || "")) {
     if (!GZ.has(f)) GZ.set(f, zlib.gzipSync(fs.readFileSync(f), { level: 9 }));
-    res.writeHead(200, { "content-type": typ, "content-encoding": "gzip" }); return res.end(GZ.get(f)); }
-  res.writeHead(200, { "content-type": typ });
+    res.writeHead(200, { "content-type": typ, "content-encoding": "gzip", ...cache }); return res.end(GZ.get(f)); }
+  res.writeHead(200, { "content-type": typ, ...cache });
   fs.createReadStream(f).pipe(res);
 });
 await new Promise((r) => statisch.listen(0, "127.0.0.1", r));
@@ -82,9 +83,13 @@ if (fs.existsSync(PROD)) {
   const neu = { ...((rf && rf.value) || {}), ...prodSchluessel };
   await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(neu)]);
 }
+for (const k of String(arg("an", "")).split(",").filter(Boolean)) prodSchluessel[k] = "an"; for (const k of String(arg("aus", "")).split(",").filter(Boolean)) prodSchluessel[k] = "aus";   // START-RPC : --aus <clés>   // VITESSE 3 : --an perf:start_schlank_1218
+if (arg("an", "") || arg("aus", "")) { const rf = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0]; await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify({ ...((rf && rf.value) || {}), ...prodSchluessel })]); }
 console.error(`[welt] clés de prod posées : ${Object.keys(prodSchluessel).length}`);
+if (flag("dok-koepfe")) { await db.query("select public.dokumente_kopf_stand_setzen(a.key, a.value, a.version, a.updated_at) from public.app_state a where a.key = 'state:dokumente'"); console.error("[welt] têtes de state:dokumente posées (chemin normal, comme le rattrapage de 20261030240100)"); }   // VITESSE 4 : sans elles, dokumente_koepfe_stand_seit tombe sur le repli « ganz » (8 Mo) — artefact du double
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const rest = new PgRest(db, nutzer);
+const RPC_LOG = [];   // START-RPC 1218
 const supa = http.createServer(async (req, res) => {
   const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,PATCH,PUT,DELETE,HEAD,OPTIONS", "access-control-expose-headers": "*" };
   if (req.method === "OPTIONS") { res.writeHead(204, cors); return res.end(); }
@@ -92,6 +97,9 @@ const supa = http.createServer(async (req, res) => {
   const body = teile.length ? Buffer.concat(teile).toString("utf8") : undefined;
   let a; try { a = await rest.behandeln({ method: req.method, url: SUPA + req.url, headers: req.headers, body }); }
   catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
+  try { const u = new URL(SUPA + req.url); const name = u.pathname.replace(/^\/rest\/v1\//, ""); if (/^rpc\/|^(zwilling|autopilot|netz|vernetzung)/.test(name)) { let code = null; if (a.status >= 400) { try { code = JSON.parse(a.body || "{}").code || null; } catch { code = null; } } RPC_LOG.push({ ms: Date.now(), m: req.method, name, status: a.status, code, body: (body || "").slice(0, 8000) }); } } catch { /* journal du banc seulement */ }   // START-RPC : chaque RPC, statut + code PostgREST
+  if (flag("supa-gzip") && /gzip/.test(req.headers["accept-encoding"] || "") && (a.body || "").length > 1024) {   // VITESSE 4 : comme l'API Supabase en prod (JSON compressé) ; sans l'option : brut comme avant
+    res.writeHead(a.status, { "content-type": "application/json", "content-encoding": "gzip", ...cors, ...(a.headers || {}) }); return res.end(zlib.gzipSync(a.body, { level: 6 })); }
   res.writeHead(a.status, { "content-type": "application/json", ...cors, ...(a.headers || {}) });
   res.end(a.body || "");
 });
@@ -111,6 +119,10 @@ await ctx.routeWebSocket(/.*/, (ws) => {   // temps réel : le join est confirm�
   });
 });
 const page = await ctx.newPage();
+if (flag("konsole")) { page.on("pageerror", (e) => console.error("[pageerror] " + String(e && e.stack || e).slice(0, 600))); page.on("console", (m) => { if (m.type() === "error") console.error("[console.error] " + m.text().slice(0, 400)); }); }   // VITESSE 3 : --konsole
+const BEOB = [];   // VITESSE 4
+if (arg("beobachte", "")) { await page.addInitScript((sel) => { let alt = ""; setInterval(() => { try { const e = document.querySelector(sel); const r = e ? e.getBoundingClientRect() : null; const st = e ? getComputedStyle(e) : null; const z = !e ? "fehlt" : `da ${Math.round(r.width)}x${Math.round(r.height)} ${st.display}/${st.visibility}/${st.opacity} kinder=${e.children.length} [${[...e.children].slice(0, 6).map((k) => k.tagName.toLowerCase() + "." + String(k.className && k.className.baseVal != null ? k.className.baseVal : k.className).split(" ")[0]).join(",")}] text=${(e.children.length ? "" : (e.textContent || "").slice(0, 30))}`; if (z !== alt) { alt = z; console.log("[beob] " + Math.round(performance.now()) + " " + z); } } catch {} }, 250); }, arg("beobachte", "")); page.on("console", (m) => { if (m.text().startsWith("[beob]")) { console.error(m.text()); BEOB.push(m.text().slice(7)); } }); }   // VITESSE 4 : --beobachte <css>
+if (flag("stapel")) { await page.addInitScript(() => { const ap = Node.prototype.appendChild; Node.prototype.appendChild = function (k) { try { const h = k && (k.href || k.src) || ""; if (/geteilt-spaet/.test(h)) console.log("[spaet-stapel] " + h.split("/").pop() + " " + (new Error().stack || "").split("\n").slice(2, 9).join(" | ")); } catch {} return ap.call(this, k); }; }); page.on("console", (m) => { if (m.text().startsWith("[spaet-stapel]")) console.error(m.text().slice(0, 900)); }); }   // VITESSE 3 : qui insère geteilt-spaet
 await page.addInitScript(() => {
   window.__lt = []; window.__lcp = 0; window.__mut = 0;
   const mo = () => { try { new MutationObserver(() => { window.__mut = performance.now(); }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true }); } catch { /* */ } };
@@ -120,6 +132,7 @@ await page.addInitScript(() => {
 });
 const cdp = await ctx.newCDPSession(page);
 await cdp.send("Network.enable");
+if (flag("stapel")) { await cdp.send("Debugger.enable"); await cdp.send("Debugger.setAsyncCallStackDepth", { maxDepth: 32 }); }   // VITESSE 3 : piles asynchrones (qui a lancé la lecture)
 await cdp.send("Network.setCacheDisabled", { cacheDisabled: false });
 if (NETZ === "fast3g") await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 562.5, downloadThroughput: (1474.56 * 1024) / 8, uploadThroughput: (675 * 1024) / 8 });
 if (CPU > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
@@ -127,7 +140,8 @@ if (CPU > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
 // journal réseau (horloge du banc, ms)
 const T = () => performance.now();
 const netz = new Map();   // requestId → { url, s, e, b, typ }
-cdp.on("Network.requestWillBeSent", (e) => { if (!netz.has(e.requestId)) netz.set(e.requestId, { url: e.request.url, s: T(), e: -1, b: 0, typ: e.type, m: e.request.method, body: (e.request.postData || "").slice(0, 160) }); });
+const stapel = (ini) => { const f = []; if (ini && ini.url && !(ini.stack && ini.stack.callFrames && ini.stack.callFrames.length)) f.push("@" + String(ini.url).split("/").pop() + ":" + ini.lineNumber + ":" + ini.columnNumber); for (let st = ini && ini.stack; st && f.length < 30; st = st.parent) for (const c of st.callFrames || []) { if (f.length >= 30) break; f.push((c.functionName || "?") + "@" + String(c.url).split("/").pop() + ":" + c.lineNumber + ":" + c.columnNumber); } return f; };   // VITESSE 3 : qui demande
+cdp.on("Network.requestWillBeSent", (e) => { if (!netz.has(e.requestId)) netz.set(e.requestId, { url: e.request.url, s: T(), e: -1, b: 0, typ: e.type, m: e.request.method, body: (e.request.postData || "").slice(0, 160), init: e.initiator && e.initiator.type, stk: stapel(e.initiator) }); });
 cdp.on("Network.loadingFinished", (e) => { const x = netz.get(e.requestId); if (x) { x.e = T(); x.b = e.encodedDataLength; } });
 cdp.on("Network.loadingFailed", (e) => { const x = netz.get(e.requestId); if (x) { x.e = T(); x.fehl = true; } });
 const offen = () => [...netz.values()].some((x) => x.e < 0 && !/websocket/i.test(x.typ || ""));
@@ -166,7 +180,7 @@ await page.fill("input[type=password]", PASSWORT);
 const sZeit0 = await seitenZeit();
 if (arg("abdeckung")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.startPreciseCoverage", { callCount: false, detailed: false }); }
 if (arg("profil")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.setSamplingInterval", { interval: 1000 }); await cdp.send("Profiler.start"); }
-const t0 = T();
+const t0 = T(); const t0Wand = Date.now();   // START-RPC
 await page.evaluate(() => document.querySelector("form button[type=submit]").click());
 let menue = null;
 const bisMenue = T() + 240000;
@@ -175,7 +189,7 @@ while (T() < bisMenue) {
   if (s && !s.boot && s.nav && !(await page.locator("input[type=password]").count())) { menue = T(); break; }
   await new Promise((r) => setTimeout(r, 50));
 }
-const tRuhe = await ruhe(3000);
+const tRuhe = flag("frueh") ? T() : await ruhe(3000); const tRuheWand = Date.now();   // VITESSE 4 : --frueh = les écrans s'ouvrent dès le menu (pendant la vague de démarrage) ; START-RPC : tRuheWand
 // --profil <fichier> : profil CPU de la connexion au calme, temps PROPRE par fichier source (sourcemaps du build --sourcemap)
 if (arg("profil")) {
   const { profile } = await cdp.send("Profiler.stop");
@@ -205,17 +219,20 @@ aus.start = { menue_ms: menue ? Math.round(menue - t0) : null, ruhe_ms: Math.rou
   js_kb_bis_menue: kb(bis.filter(istJs)), js_n_bis_menue: bis.filter(istJs).length, req_n_bis_menue: bis.length,
   js_kb_bis_ruhe: kb(fenster(t0, tRuhe).filter(istJs)), req_n_bis_ruhe: fenster(t0, tRuhe).length,
   lange: await lange(sZeit0) };
+aus.start.rpc = RPC_LOG.filter((x) => x.ms >= t0Wand && x.ms <= tRuheWand).map((x) => ({ ...x, ms: x.ms - t0Wand }));   // START-RPC : les RPC du démarrage (connexion → calme), statut et code
 { // fin de la vague de démarrage : le dernier départ de requête avant le premier trou de 5 s (après le menu) — ne dépend
   // pas d'une requête lente restée ouverte (une relecture périodique de 30 s, sous Fast 3G, ne se termine pas toujours)
   const starts = [...netz.values()].map((x) => x.s).filter((x) => x >= (menue ?? t0)).sort((a, b) => a - b);
   let ende = menue ?? t0; for (const x of starts) { if (x - ende > 5000) break; ende = x; }
   aus.start.welle_ende_ms = Math.round(ende - t0);
-  aus.start.req_n_welle = fenster(t0, ende).length; aus.start.js_kb_welle = kb(fenster(t0, ende).filter(istJs)); }
+  aus.start.req_n_welle = fenster(t0, ende).length; aus.start.js_kb_welle = kb(fenster(t0, ende).filter(istJs));
+  aus.start.js_liste = fenster(tNav, ende).filter(istJs).sort((a, b) => a.s - b.s).map((x) => `${Math.round(x.s - t0)} ${Math.round(x.b / 1024)}k ${x.init || "?"} ${new URL(x.url).pathname.replace("/assets/", "")}${flag("stapel") && x.stk && x.stk.length ? " ⟵ " + x.stk.slice(0, 6).join(" ⟵ ") : ""}`); }
 { // les requêtes Supabase du démarrage, par nom (table, rpc, clé app_state) : relectures en double, minuteries
   const n = {}; for (const x of fenster(t0, tRuhe)) if (x.url.startsWith(SUPA)) { const u = new URL(x.url); const k = (u.pathname.replace(/^\/(rest|auth|storage|functions)\/v1\//, "") + (/key=eq\.([^&]+)/.exec(u.search) ? "[" + decodeURIComponent(/key=eq\.([^&]+)/.exec(u.search)[1]) + "]" : "")).slice(0, 80); n[k] = (n[k] || 0) + 1; }
   aus.start.supabase_n = Object.values(n).reduce((a, b) => a + b, 0);
   aus.start.supabase_doppelt = Object.entries(n).filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, c]) => c + "× " + k);
-  aus.start.supabase_alle = Object.keys(n).sort(); }
+  aus.start.supabase_alle = Object.keys(n).sort();
+  aus.start.supabase_detail = fenster(t0, tRuhe).filter((x) => x.url.startsWith(SUPA) && x.m !== "OPTIONS").sort((a, b) => a.s - b.s).map((x) => ({ ms: Math.round(x.s - t0), m: x.m, p: decodeURIComponent(new URL(x.url).pathname + new URL(x.url).search).slice(0, 200), body: x.body, stk: x.stk })); }
 
 // --abdeckung <fichier> : le code chargé jusqu'au calme et JAMAIS exécuté, par fichier source (sourcemaps du build --sourcemap).
 // Une fonction jamais appelée = ses octets « morts au démarrage » ; le corps du module (niveau supérieur) compte comme exécuté.
@@ -247,33 +264,45 @@ if (arg("abdeckung")) {
 // ---------- ③ écrans ----------
 const NAV = "nav button, nav a, .side-nav button, .side-nav a, [role=tab], .ma-nav button";
 const punkte = () => page.evaluate((sel) => [...document.querySelectorAll(sel)].map((x) => (x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0]).filter(Boolean), NAV);
-if (flag("erkunden")) { console.log(JSON.stringify((await punkte()).filter((t) => t.length > 2))); }
+if (flag("erkunden")) { console.log(JSON.stringify((await punkte()).filter((t) => t.length > 2))); console.log("VIEWS " + JSON.stringify(await page.evaluate(() => [...new Set([...document.querySelectorAll("[data-view]")].map((x) => x.dataset.view))]))); }
 aus.schirme = [];
 for (const name of String(arg("schirme", "")).split("|").filter(Boolean)) {
-  const [label, ...weiter] = name.split(">");
+  // VITESSE 4 : chaque étape « clic@<css> » ; avec <css>, l'étape est prête quand <css> est visible (temps depuis SON clic),
+  // sans attendre le calme du réseau (jamais atteint sous Fast 3G). bereit_ms = la dernière étape ; schritte = toutes.
+  const stufen = name.split(">").map((x) => { const i = x.lastIndexOf("@"); return i > 0 ? { t: x.slice(0, i), sel: x.slice(i + 1) } : { t: x, sel: null }; });
+  const bereitSel = stufen[stufen.length - 1].sel; const label = stufen[0].t; const weiter = stufen.slice(1);
   const sZ = await seitenZeit(); const tk = T();
   const klick = async (t) => page.evaluate(({ sel, t }) => { const pm = /^(view|anker|geste):(.+)$/.exec(t.trim());   // view:<id> = [data-view], anker:<x> = [data-anker], geste:<x> = [data-geste]
     if (pm) { const el = document.querySelector(`[data-${pm[1]}="${pm[2]}"]`); if (el) { (el.querySelector("button, summary") && pm[1] === "anker" ? el.querySelector("button, summary") : el).click(); return true; } return false; }
     const z = t.trim().toLowerCase(); const norm = (x) => (x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0].replace(/[›»]/g, "").trim().toLowerCase();
     const el = [...document.querySelectorAll(sel)].find((x) => norm(x) === z) || [...document.querySelectorAll("button, a, [role=tab]")].find((x) => norm(x) === z);
     if (el) { el.click(); return true; } return false; }, { sel: NAV, t });
-  let ok = await klick(label);
-  for (const w of weiter) { await page.waitForTimeout(300); await ruhe(1500, 60000); ok = ok && await klick(w); }
-  let te = await ruhe(2000, 90000);
+  const warte = async (sel, t0s) => { try { await page.locator(sel).first().waitFor({ state: "visible", timeout: Number(arg("warte-max", "60000")) }); return Math.round(T() - t0s); } catch { return null; } };
+  const schritte = []; let bereitMs = null;
+  let tS = T(); let ok = await klick(label);
+  if (stufen[0].sel) { bereitMs = await warte(stufen[0].sel, tS); schritte.push({ t: label, ms: bereitMs }); }
+  for (const w of weiter) {
+    if (/^pause:\d+$/.test(w.t)) { await page.waitForTimeout(Number(w.t.slice(6))); continue; }
+    if (/^hover:/.test(w.t)) { tS = T(); try { await page.hover(`[data-geste="${w.t.slice(6)}"]`, { timeout: 10000 }); } catch { ok = false; } continue; }   // VITESSE 4 : « hover:<geste> » = la souris passe sur le bouton (pointerover) avant le clic   // VITESSE 4 : « pause:<ms> » = la personne lit l'écran avant le clic suivant
+    if (!stufen[stufen.indexOf(w) - 1].sel && !/^(pause|hover):/.test(stufen[stufen.indexOf(w) - 1].t)) { await page.waitForTimeout(300); await ruhe(1500, 60000); }
+    if (w.t !== "-") { tS = T(); ok = ok && await klick(w.t); }   // « -@<css> » : pas de clic, on attend <css> depuis l'étape précédente
+    if (w.sel) { bereitMs = await warte(w.sel, tS); schritte.push({ t: w.t, ms: bereitMs }); }
+  }
+  let te = flag("frueh") ? T() : await ruhe(2000, 90000);   // VITESSE 4 : --frueh, pas d'attente du calme après l'écran
   // rendu : jusqu'à 1 s sans mutation du DOM (horloge de la page), au plus 60 s
-  for (let i = 0; i < 600; i++) { const m = await page.evaluate(() => [window.__mut, performance.now()]); if (m[1] - m[0] > 1000) break; await new Promise((r) => setTimeout(r, 100)); }
+  if (!flag("frueh")) for (let i = 0; i < 600; i++) { const m = await page.evaluate(() => [window.__mut, performance.now()]); if (m[1] - m[0] > 1000) break; await new Promise((r) => setTimeout(r, 100)); }
   const mutMs = Math.round((await page.evaluate(() => window.__mut)) - sZ);
   const l = fenster(tk, te);
   const h = await page.evaluate(() => ((document.querySelector("main h1, main h2, h1, h2") || {}).innerText || "").slice(0, 60)).catch(() => "");
   const nn = {}; for (const x of l) if (x.url.startsWith(SUPA)) { const u = new URL(x.url); const k = (u.pathname.replace(/^\/(rest|auth|storage|functions)\/v1\//, "") + (/key=eq\.([^&]+)/.exec(u.search) ? "[" + decodeURIComponent(/key=eq\.([^&]+)/.exec(u.search)[1]) + "]" : "")).slice(0, 80); nn[k] = (nn[k] || 0) + 1; }
-  aus.schirme.push({ supabase_top: Object.entries(nn).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, c]) => c + "× " + k), schirm: name, gefunden: ok, ms: Math.max(Math.round(te - tk), mutMs), netz_ms: Math.max(0, Math.round(te - tk)), js_kb: kb(l.filter(istJs)), js_n: l.filter(istJs).length, req_n: l.length, lange: await lange(sZ), titel: h });
+  aus.schirme.push({ bereit_ms: bereitMs, bereit_sel: bereitSel, schritte, detail: flag("detail") ? fenster(tk, te).filter((x) => istJs(x) || x.url.startsWith(SUPA)).filter((x) => x.m !== "OPTIONS").sort((a, b) => a.s - b.s).map((x) => `${Math.round(x.s - tk)}→${x.e < 0 ? "offen" : Math.round(x.e - tk)} ${Math.round(x.b / 1024)}k ${istJs(x) ? new URL(x.url).pathname.replace("/assets/", "") : decodeURIComponent(new URL(x.url).pathname.replace("/rest/v1/", "") + (/key=eq\.([^&]+)/.exec(new URL(x.url).search) ? "[" + /key=eq\.([^&]+)/.exec(new URL(x.url).search)[1] + "]" : ""))}`) : undefined, supabase_top: Object.entries(nn).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, c]) => c + "× " + k), schirm: name, gefunden: ok, ms: Math.max(Math.round(te - tk), mutMs), netz_ms: Math.max(0, Math.round(te - tk)), js_kb: kb(l.filter(istJs)), js_n: l.filter(istJs).length, req_n: l.length, lange: await lange(sZ), titel: h });
   if (!ok) aus.schirme[aus.schirme.length - 1].menu = await punkte();
   if (flag("erkunden")) console.log(name, JSON.stringify(await page.evaluate(() => ({ anker: [...new Set([...document.querySelectorAll("main [data-anker]")].map((x) => x.dataset.anker))].filter((a) => !/^(menue|nav\.|schale|mobbar)/.test(a)).slice(0, 60), geste: [...new Set([...document.querySelectorAll("main [data-geste]")].map((x) => x.dataset.geste))].slice(0, 40) }))));
 }
 aus.offen_am_ende = [...netz.values()].filter((x) => x.e < 0).map((x) => `${Math.round(x.s - t0)} ${x.typ} ${x.url.slice(0, 110)}`).slice(0, 12);
 aus.fremd_abgewiesen = [...netz.values()].filter((x) => x.fehl && !x.url.startsWith(APP) && !x.url.startsWith(SUPA)).length;
 await browser.close(); statisch.close(); supa.close();
-if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify(aus, null, 1));
+aus.beob = BEOB; if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify(aus, null, 1));
 // --protokoll <fichier> : chaque requête Supabase (ms depuis la connexion, méthode, chemin, clé, début du corps)
 if (arg("protokoll")) fs.writeFileSync(arg("protokoll"), [...netz.values()].filter((x) => x.url.startsWith(SUPA)).sort((a, b) => a.s - b.s)
   .map((x) => { const u = new URL(x.url); return `${Math.round(x.s - t0)}\t${x.m}\t${u.pathname.replace(/^\/(rest|auth)\/v1\//, "")}\t${decodeURIComponent(u.search).slice(0, 140)}\t${x.body}`; }).join("\n") + "\n");

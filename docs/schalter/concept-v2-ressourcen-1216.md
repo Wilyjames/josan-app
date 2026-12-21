@@ -2,6 +2,8 @@
 
 **Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen).
 
+**Clé** : `read_from["concept:v2_ressourcen_1216"]` = "an" (AUS par défaut). Rückweg : voir plus bas ; inventaire 16.6 `v2/__tests__/rueckweg-16-6-1219.test.js`.
+
 **Livrée : AUS.** Lot R-C du concept V2 (docs/v2-1216/CONTRAT.md, rapport docs/v2-1216/rapports/R-C.md).
 
 ## Ce que la clé couvre

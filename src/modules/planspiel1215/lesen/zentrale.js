@@ -15,7 +15,7 @@
 import { pupitreLesen, DOMAENEN, DOMAENE_NAME, STUFE_NAME, reglerDeckel } from "./pupitre.js";
 import { netzDeckel } from "../../../lib/vernetzung/stufe.js";
 import { NICHT_GELESEN, LEITUNG, txt, liste, istObj, isoTag } from "./innen/_innen.js";
-import { kwVon } from "./innen/kw.js";
+import { kwVon } from "./innen/kw.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : LEITUNG.includes) */
 
 export const DOMAENE = "zentrale";
 export const QUARTIER_AUTOPILOT_SCHALTER = "planspiel:quartier_autopilot_1218";
@@ -146,7 +146,7 @@ export function lesenZentrale(quellen = {}, { profil = null, heute = null } = {}
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
   const kw = (tag && kwVon(tag)) || NICHT_GELESEN;
-  const darf = LEITUNG.includes(txt(profil));
+  const darf = rechtOderListe1219("sonder.vollzugriff", txt(profil), LEITUNG);
   const kopf = { domaene: DOMAENE, titel: "Autopilot / Vernetzung", stand: { heute: tag || NICHT_GELESEN, kw } };
   const Q = [
     { id: "quartier:eingestellt", schluessel: "eingestellt", seite: "eingestellt", titel: "Eingestellt" },

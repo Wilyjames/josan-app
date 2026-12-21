@@ -4,10 +4,11 @@
 // Lecture seule : aucun geste nouveau, les seuls liens sont ceux du lecteur (<a href>). Clé planspiel:innen_ansicht_1218 (AUS),
 // lue par l'hôte. Rien d'importé hors de lesen/** et react.
 import InnenAnsicht from "./InnenAnsicht.jsx";
+import { BaustelleListen, listenAn } from "./listen1220.jsx";   // PS-C6 1220 (fix:planspiel_innen_listen_1220, AUS : rien de plus)
 import { pfadOder, SPEZIAL_CSS, wochenTage, kwText, zeitraum, liste, gelesen, NICHT_GELESEN, NICHT_GEMESSEN } from "./_spezial.js";
 
 function Menge({ m }) {
-  const zahlTxt = typeof m.menge === "number" && Number.isFinite(m.menge) ? `${m.menge}${m.einheit ? " " + m.einheit : ""}` : NICHT_GEMESSEN;
+  const zahlTxt = typeof m.menge === "number" && Number.isFinite(m.menge) ? `${String(m.menge).replace(".", ",")}${m.einheit ? " " + m.einheit : ""}` : NICHT_GEMESSEN;
   return <li>{m.name || "Material"} · <span className="p3a-leise">{zahlTxt}</span>{m.ausLager ? <span className="p3a-leise"> · Lager</span> : null}</li>;
 }
 
@@ -23,6 +24,8 @@ export function SchichtKarte({ s }) {
       </ul>
       {liste(s.material).length ? <><h4 className="p3a-leise p3a-unter">Material</h4><ul>{liste(s.material).map((m, i) => <Menge key={i} m={m} />)}</ul></> : null}
       {liste(s.fahrzeuge).length ? <><h4 className="p3a-leise p3a-unter">Fahrzeuge</h4><ul>{liste(s.fahrzeuge).map((f, i) => <li key={i}>{f}</li>)}</ul></> : null}
+      {listenAn() && s.material === NICHT_GELESEN ? <p className="p3a-leise p3a-unter">Material: {NICHT_GELESEN}</p> : null}
+      {listenAn() && s.fahrzeuge === NICHT_GELESEN ? <p className="p3a-leise p3a-unter">Fahrzeuge: {NICHT_GELESEN}</p> : null}
     </>
   );
   return s.link ? <a className="p3a-schicht" href={s.link} title="Im Wochenplan öffnen">{kopf}</a>
@@ -61,6 +64,7 @@ export function BaustelleFrise({ innen }) {
           })}
         </div>
       )}
+      {listenAn() ? <BaustelleListen innen={innen} /> : null}
     </div>
   );
 }

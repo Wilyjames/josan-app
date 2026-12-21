@@ -27,7 +27,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { C } from "../styles/tokens.js";
-import { MA_REITER, MA_START_REITER, schaleFuer } from "./maSchale.js";
+import { MA_REITER, MA_START_REITER, schaleFuer, heuteKarteLesen, heuteBlockAn } from "./maSchale.js";   // MSK.A : la Heute-Karte et sa clé (ma:heute_block_1219), même chunk
 
 const ladeApp = () => import("../legacy/App.jsx");
 const App = faul(ladeApp);
@@ -55,7 +55,45 @@ const S = {
   wort: { maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   an: { color: C.prim },   // comme .tabbar button.on
   laedt: { margin: 0, padding: "12px 16px", color: C.muted, fontFamily: "var(--jf)" },   // 01-B12 : la coque dit qu'elle charge
+  // QCM MSK.A (19.12, clé ma:heute_block_1219, AUS : rien de ceci n'est rendu) — « Heute » und die nächste Schicht.
+  // Inline, sans classe neuve (design.klassen-existieren) ; tailles en rem et var(--fs-*), couleurs des jetons C.
+  karte: { margin: "0 1rem", padding: "1rem", border: `1px solid ${C.line}`, borderRadius: ".75rem", fontFamily: "var(--jf)", color: C.ink },
+  kTitel: { fontSize: "var(--fs-sm)", color: C.muted, marginBottom: ".25rem" },
+  kOrt: { fontWeight: 600, fontSize: "var(--fs-lg)", overflowWrap: "anywhere" },
+  kZeit: { fontVariantNumeric: "tabular-nums" },
+  kNaechste: { marginTop: ".875rem", paddingTop: ".75rem", borderTop: `1px solid ${C.line}` },
 };
+
+// MSK.A — le jour d'aujourd'hui, calculé ici : ce fichier n'importe rien de `src/` (F4). Même calcul que
+// `lib/dates.js#isoDay`, sur l'horloge du téléphone (MSP.2 : les téléphones sont à l'heure allemande).
+const heuteIso = (d = new Date()) => { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const tagKurz = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${WT[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)).getUTCDay()]} ${m[3]}.${m[2]}.` : ""; };
+
+/** MSK.A — le bloc. `karte` = heuteKarteLesen(…) : la carte de CE compte pour AUJOURD'HUI, ou null (absente, d'un autre
+ *  compte, d'hier, illisible, ou ma:heute_karte AUS côté App) → « nicht gelesen », jamais un faux ni un 0. Aucun nom :
+ *  la Schicht est celle du Mitarbeiter lui-même (« Deine »), avec son lieu (exception D2). */
+function HeuteBlock({ karte }) {
+  return (
+    <section style={S.karte} data-testid="ma-schlank-heute" aria-label={tt("Deine Schichten")}>
+      <div style={S.kTitel}>{tt("Heute")}</div>
+      {!karte ? <div>{tt("nicht gelesen")}</div>
+        : karte.heute ? (
+          <div data-testid="ma-schlank-heute-zeile">
+            <div style={S.kOrt}>{karte.heute.ort}</div>
+            {karte.heute.zeit ? <div style={S.kZeit}>{karte.heute.zeit}</div> : null}
+          </div>
+        ) : <div>{tt("Heute kein Einsatz.")}</div>}
+      {karte && karte.naechste ? (
+        <div style={S.kNaechste} data-testid="ma-schlank-naechste">
+          <div style={S.kTitel}>{tt("Nächste Schicht")}</div>
+          <div style={S.kOrt}>{karte.naechste.ort}</div>
+          <div style={S.kZeit}>{tagKurz(karte.naechste.tag)}{karte.naechste.zeit ? " · " + karte.naechste.zeit : ""}</div>
+        </div>
+      ) : null}
+    </section>
+  );
+}
 
 export default function MaSchlank(props) {
   const { account } = props;
@@ -83,6 +121,8 @@ export default function MaSchlank(props) {
   };
   const jetzt = gewaehlt || (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || MA_START_REITER;
   const name = (account && (account.name || account.anzeigename)) || "";
+  // MSK.A : clé AUS → null, la coque d'hier à l'octet ; AN → la carte de CE compte pour AUJOURD'HUI (téléphone partagé).
+  const heuteBlock = heuteBlockAn() ? <HeuteBlock karte={heuteKarteLesen({ konto: account && account.id, heute: heuteIso() })} /> : null;
   return (
     <div className="ma-schlank" data-anker="ma-schlank">
       <header style={S.kopf}><span>JOSAN</span>{name ? <span style={{ fontWeight: 400 }}>{name}</span> : null}</header>
@@ -98,6 +138,7 @@ export default function MaSchlank(props) {
           (src/__tests__/k3/ma-start-rest.test.js ③) cite le texte littéral
           « role="status" …>{tt("Wird geladen …")} » : son fait est intact, et je
           n'ai touché à aucune de ses assertions. */}
+      {heuteBlock}
       {gewaehlt
         ? <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geöffnet …")}</p>
         : <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geladen …")}</p>}

@@ -61,7 +61,7 @@
   let rolle = "chefin", ebene = null;   // qui règle (le profil choisi), et pour quel niveau quand un réglage en a plusieurs (rw)
   // règle de la Chefin (15.12.) : chaque profil VOIT ; seuls la Geschäftsführung et l'Administrator RÈGLENT
   const LEITUNG = ["chefin", "master"], NUR_LEITUNG = "Das stellen nur die Geschäftsführung und der Administrator ein.";
-  const darfStellen = () => LEITUNG.includes(rolle);
+  const darfStellen = () => LEITUNG.includes(rolle) && !(PL.nurLesen && PL.nurLesen());   // ZEIT 1218 : hors « Jetzt », personne ne règle (AUS : PL.nurLesen() = false)
   const key = (s) => (s.rw.length > 1 && ebene && ebene !== s.rw[0] ? `${s.k}@${ebene}` : s.k);
   const hat = (s) => Object.keys(MOTOR.w).some((k) => k === s.k || k.startsWith(`${s.k}@`));
   const wert = (s, k) => { const kk = k || key(s); return Object.prototype.hasOwnProperty.call(MOTOR.w, kk) ? MOTOR.w[kk] : kk === s.k ? s.s : null; };
@@ -80,6 +80,7 @@
   // ce que le moteur refuse (le texte de refus réel quand le relevé le donne)
   function pruefen(s, v) {
     if (s.art === "sperre" || s.zu) return PL.klar(s.reg[0] || "Dieser Wert wird hier nicht gestellt.");
+    if (PL.nurLesen && PL.nurLesen()) return PL.NUR_JETZT;   // ZEIT 1218 : aucune écriture hors de « Jetzt »
     if (!darfStellen()) return NUR_LEITUNG;
     if (s.prog === false) return "Noch nicht programmiert: im Konzept vorgesehen, die App kennt diese Einstellung noch nicht.";
     if ((s.art === "wahl" || s.art === "stufe") && v != null) { const o = (s.opt || []).find((x) => String(x.w) === String(v)), nein = optSperre(o || { w: v, n: v }); if (nein) return nein; }

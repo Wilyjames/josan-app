@@ -42,3 +42,5 @@ Zählung im Trockenen (Prod, nur lesend, 08.12), nach der Migration (33 → 18 o
 - Schreibt nichts: der Schlüssel ändert nur den Bildschirm; eine zusätzliche Lesung von `state:fuhrpark` pro Laden des Cockpits,
   nur wenn ein Protokoll-Vorschlag offen ist. « Alle vermerken » = n mal dieselbe Entscheidung wie « Ja ».
 - **Lohn**: kein Betrag ändert sich (keine Lohn-Tabelle, -Funktion oder -Ansicht gelesen oder geschrieben).
+
+**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.

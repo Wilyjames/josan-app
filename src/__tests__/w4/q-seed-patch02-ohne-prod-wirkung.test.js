@@ -14,7 +14,7 @@
 //     lot J les y met, NACH_W4 les tient hors du bloc W4 joué, comme la loi de 6494868053).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { saatBlock, saatAusMigration, NACH_W4 } from "../../../scripts/w4/rechte-saat.mjs";
 

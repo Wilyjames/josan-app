@@ -17,6 +17,7 @@
 //   ④ TÉMOIN rouge-avant : AVANT la migration, la même identité Mitarbeiter
 //     recevait bien l'exception 42501.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -106,7 +107,7 @@ beforeAll(async () => {
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   expect(dateien.includes(NEU), "la migration neuve est dans le dossier").toBe(true);
   const spielen = async (f) => {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   };
   // 22.10.2026 — « AVANT la migration » veut dire : les seules migrations qui
@@ -116,7 +117,7 @@ beforeAll(async () => {
   // témoin ④ ne voyait plus jamais l'exception d'avant. Le témoin mesure
   // l'histoire : il se joue dans l'ordre de l'histoire.
   for (const f of dateien.filter((x) => x < NEU)) await spielen(f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await db.exec(`
     insert into auth.users (id, email) values ('${PLANER}', 'planer1410@test'), ('${MA}', 'ma1410@test');
     insert into public.mitarbeiter (id, name, source_key) values ('${MA_UUID}', 'Anna Muster', 'ma-a');

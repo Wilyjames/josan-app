@@ -13,7 +13,7 @@ export const v2EchteDatenAn = () => { try { return schalterAn(V2_ECHTE_DATEN) ==
 /** → { daten, echt: boolean, grund: string|null } */
 export function datenWahl({ fiktiv, echt, an = v2EchteDatenAn } = {}) {
   const kopie = () => (typeof fiktiv === "function" ? fiktiv() : null);
-  if (!an() || typeof echt !== "function") return { daten: kopie(), echt: false, grund: null };
+  if (!an() || typeof echt !== "function") return an() ? { daten: null, echt: false, grund: "Echte Daten nicht gelesen" } : { daten: kopie(), echt: false, grund: null };   // I160b (besoin C1) : clé AN sans lecteur réel → « nicht gelesen », jamais la copie (comme HOTFIX7) ; AUS : la ligne d'avant
   try {
     const d = echt();
     if (d == null) return { daten: null, echt: false, grund: "Echte Daten nicht gelesen" };   // HOTFIX7 : clé AN → JAMAIS la copie ; null = « nicht gelesen »
@@ -33,3 +33,7 @@ export const v2AssistentAn = () => { try { return schalterAn(V2_ASSISTENT) === t
 // livrée AUS : rien lu, rien écrit, « Meine Signale » à l'octet.
 export const V2_SIGNAL_ZUSTAENDE = "concept:v2_signal_zustaende_1218";
 export const v2SignalZustaendeAn = () => { try { return schalterAn(V2_SIGNAL_ZUSTAENDE) === true; } catch { return false; } };
+
+// 12.3 règle 2 (20.12) — les mises à jour informatives d'un même profil en UNE ligne ; livrée AUS : « Meine Signale » à l'octet.
+export const V2_SIGNALE_BUENDELN = "concept:v2_signale_buendeln_1220";
+export const v2SignaleBuendelnAn = () => { try { return schalterAn(V2_SIGNALE_BUENDELN) === true; } catch { return false; } };

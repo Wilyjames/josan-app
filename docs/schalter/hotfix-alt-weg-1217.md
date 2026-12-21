@@ -5,6 +5,8 @@ Client : `src/lib/altWeg1217.js` (`altWegAn`, `istAltAblauf`, `ohneAlteAblaeufe`
 (`node scripts/alt-weg-1217/alt-weg.mjs`) ; appelant : `src/modules/tagesbericht/netzVorschlaege.js` (`lesen`).
 Serveur : `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql` (ÉCRITE) — sauvegarde jsonb, effacement, porte BEFORE INSERT.
 
+**Profil** : Büro-Profile mit Netz-Vorschlägen (Tagesbericht): alte Abläufe v1 verschwinden; der Server löscht sie mit Sicherung. Lohn nie gelöscht. Rechte unverändert.
+
 **Rückweg** : clé absente ou ≠ "an" → le client rend la même liste (même objet) ; la porte serveur laisse tout passer ; la
 migration n'efface rien si la clé est AUS au moment où elle tourne. Retour des données : l'inverse
 `supabase/rollback/20261217201900_alt_ablaeufe_weg_inverse.sql` remet chaque ligne sauvée à l'identique et retire la porte.

@@ -10,7 +10,7 @@
 //      la fiche commence sous l'en-tête ; au téléphone, la fiche est la feuille du bas, au-dessus de la barre ; aucun libellé
 //      de la barre ne déborde ; aucune étiquette visible sous un panneau ;
 //   ④ AN, plein écran : la ville couvre la fenêtre, le titre et les outils flottent, on en sort ;
-//   ⑤ RELEVES=<dossier> : les captures « après » (390 et 1280, clair et sombre, échelle 2, la fenêtre) — la même scène que
+//   ⑤ les captures « après » (toujours prises ; sans RELEVES dans un dossier temporaire, contrôlées puis effacées ; RELEVES=<dossier> : gardées) (390 et 1280, clair et sombre, échelle 2, la fenêtre) — la même scène que
 //      les captures « avant » (docs/plan-1217/planspiel-design/avant : ?p=chefin&an=1&pult=1&live=1), plus ?design=1 ; « avant »
 //      tenait dans la fenêtre (la page n'était pas plus haute), « après » montre la même fenêtre : le Steuerpult, sous la ville,
 //      n'est pas dans le cadre, ni avant ni après. Et les autres largeurs de la règle (768, 1440, 1920, clair et sombre,
@@ -29,7 +29,8 @@ const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html"
 const RELEVES = process.env.RELEVES || "";
 let server, browser, basis;
 beforeAll(async () => {
-  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
+  const { paieAttrappe } = await import(path.join(WURZEL, "scripts/paie-attrappe/vite-plugin.mjs"));   // C3 K-BANCS-ATTRAPE 19.12 : la paie servie par son NOM, jamais lue (comme c3/rebase-planspiel-relais-boden)
+  server = await createServer({ root: WURZEL, plugins: [paieAttrappe()], configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
   await server.listen(); basis = "http://127.0.0.1:" + server.httpServer.address().port; browser = await chromium.launch();
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
@@ -73,7 +74,7 @@ const lage = (page) => page.evaluate(() => {
   };
 });
 const schnitt = (a, b) => !!(a && b) && Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.u, b.u) - Math.max(a.o, b.o) > 1;
-const knips = async (page, name) => { if (!RELEVES) return; const ziel = path.join(RELEVES, path.dirname(name)); fs.mkdirSync(ziel, { recursive: true }); await page.screenshot({ path: path.join(RELEVES, `${name}.png`) }); };
+const knips = async (page, name, wohin = RELEVES) => { if (!wohin) return; const ziel = path.join(wohin, path.dirname(name)); fs.mkdirSync(ziel, { recursive: true }); await page.screenshot({ path: path.join(wohin, `${name}.png`) }); };
 
 describe("DESIGN PREMIUM 1218 · la mise en page premium, Chromium", () => {
   it("① clé AUS : la porte et la ville d'aujourd'hui", async () => {
@@ -153,12 +154,25 @@ describe("DESIGN PREMIUM 1218 · la mise en page premium, Chromium", () => {
     await context.close();
   }, 300000);
 
-  it.skipIf(!RELEVES)("⑤ les captures « après » (même scène que « avant », plus ?design=1)", async () => {
+  // C 19.12 (skip = rouge) : ⑤ tourne toujours. Sans RELEVES, les captures vont dans un dossier temporaire, chacune est contrôlée
+  // (fichier PNG non vide), puis le dossier est effacé ; avec RELEVES=<dossier>, elles y restent, comme avant.
+  it("⑤ les captures « après » (même scène que « avant », plus ?design=1)", async () => {
+    const wohin = RELEVES || fs.mkdtempSync(path.join(process.env.TMPDIR || "/tmp", "design-releves-"));
+    const namen = [];
     for (const breite of [390, 1280, 768, 1440, 1920]) for (const dark of [false, true]) {
       const paar = breite === 390 || breite === 1280;   // la paire avant/après : échelle 2 ; les autres largeurs : échelle 1
       const { context, page } = await oeffnen({ query: "p=chefin&an=1&pult=1&live=1", breite, hoehe: breite === 390 ? 844 : 900, dark, skala: paar ? 2 : 1, warten: 2500 });
-      await knips(page, `${paar ? "" : "largeurs/"}${breite}-${dark ? "dunkel" : "hell"}`);
+      const name = `${paar ? "" : "largeurs/"}${breite}-${dark ? "dunkel" : "hell"}`;
+      await knips(page, name, wohin); namen.push(name);
       await context.close();
     }
+    try {
+      expect(namen).toHaveLength(10);
+      for (const n of namen) {
+        const b = fs.readFileSync(path.join(wohin, `${n}.png`));
+        expect(b.subarray(0, 8).toString("hex"), n).toBe("89504e470d0a1a0a");   // signature PNG
+        expect(b.length, n).toBeGreaterThan(10000);
+      }
+    } finally { if (!RELEVES) fs.rmSync(wohin, { recursive: true, force: true }); }
   }, 600000);
 });

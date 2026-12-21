@@ -134,7 +134,7 @@
 
     // ---------- la place libre pour la ville (à côté de la fiche, au-dessus du lecteur) ----------
     // Tant que la caméra montre « la ville entière », elle se recadre dans la place qui reste : rien d'important ne passe sous un panneau.
-    function einsatz(sofort) {
+    const LAYOUT_1219 = () => { try { return typeof window.PL_BLATT_LAYOUT_1219 === "function" && window.PL_BLATT_LAYOUT_1219() === true; } catch (e) { return false; } }; let EINS_RAF = 0, EINS_SOFORT = false, BLATT_RAF = 0, BLATT_PLAN = null; function einsatz(sofort) { if (LAYOUT_1219()) { EINS_SOFORT = EINS_SOFORT || !!sofort; if (!EINS_RAF) EINS_RAF = requestAnimationFrame(() => { EINS_RAF = 0; const s = EINS_SOFORT; EINS_SOFORT = false; if (wurzel.isConnected) einsatzMessen(s); }); return; } einsatzMessen(sofort); }   /* perf:planspiel_blatt_layout_1219 (AUS : einsatz mesure tout de suite, comme avant ; AN : les mesures de la place libre sont regroupées au prochain cadre, aucune mise en page forcée au milieu d'un rendu) */ function einsatzMessen(sofort) {
       const r = buehne.getBoundingClientRect(), schmal = r.width < 700, e = { l: 0, r: 0, o: 0, u: 0 }, nav = fragenEl.getBoundingClientRect();
       e.u = Math.max(0, r.bottom - nav.top) + 8;
       if (PL.design) { const k = $(".pl-kopf").getBoundingClientRect(); if (k.height > 0) e.o = Math.max(0, k.bottom - r.top) + 8; }   // DESIGN PREMIUM 1218 : l'en-tête flotte sur la ville
@@ -158,7 +158,7 @@
     }
     function oeffneZeile(n, vonKarte) { if (!PL.kat()[n]) return; if (S.aktiv()) S.ende(); deckeZu(); startAus(); VON_KARTE = !!vonKarte; B.zeileOeffnen(n); }
     function inSicht(z) { const p = K.zuSchirm(z.x, z.y - z.h / 2), r = buehne.getBoundingClientRect(), s = seite.hidden ? null : seite.getBoundingClientRect(), schmal = r.width < 700; return p.x > 30 && p.y > 30 && p.x < (s && !schmal ? s.left - r.left : r.width) - 30 && p.y < (s && schmal ? s.top - r.top : r.height) - 30; }
-    PL.auf("blatt", (id, zeile) => { seiteZeigen(); karteFuer(id, zeile); const z = zeile != null ? K.hausZeile(zeile) : id && !PL.ORT.has(id) ? K.haus(id) : null; if (z && !VON_KARTE && !inSicht(z)) K.hausZeigen(z); VON_KARTE = false; });
+    PL.auf("blatt", (id, zeile) => { if (LAYOUT_1219()) { BLATT_PLAN = { id, zeile, vk: VON_KARTE }; VON_KARTE = false; seiteZeigen(); if (!BLATT_RAF) BLATT_RAF = requestAnimationFrame(() => { BLATT_RAF = 0; const b = BLATT_PLAN; BLATT_PLAN = null; if (!b || !wurzel.isConnected) return; karteFuer(b.id, b.zeile); const z = b.zeile != null ? K.hausZeile(b.zeile) : b.id && !PL.ORT.has(b.id) ? K.haus(b.id) : null; if (z && !b.vk && !inSicht(z)) K.hausZeigen(z); }); return; } seiteZeigen(); karteFuer(id, zeile); const z = zeile != null ? K.hausZeile(zeile) : id && !PL.ORT.has(id) ? K.haus(id) : null; if (z && !VON_KARTE && !inSicht(z)) K.hausZeigen(z); VON_KARTE = false; });   // perf:planspiel_blatt_layout_1219 : AN, la fiche est rendue et le panneau montré tout de suite ; la caméra (karteFuer, inSicht) suit au prochain cadre, une seule fois pour plusieurs fiches ouvertes dans le même cadre
     PL.auf("stand", () => { if (FRAGE && !offenKarte() && !S.aktiv()) frageMalen(); });
     PL.auf("geh", (id, reiter) => oeffne(id, reiter));
     PL.auf("haus", (ref) => { const m = /^kat:(\d+)$/.exec(String(ref)), z = m ? K.hausZeile(+m[1]) : K.haus(ref); if (z) K.hausZeigen(z); else sagen("Dieses Element hat kein eigenes Haus: es gehört zu einem Gebäude."); });
@@ -300,7 +300,7 @@
     };
     document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && vollAn()) vollSetzen(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && vollAn() && !document.fullscreenElement) { vollSetzen(false); } });
-    $(".pl-werk").addEventListener("click", (e) => { const b = e.target.closest("[data-z],[data-auf]"); if (!b) return; if (b.dataset.auf) return deckeAuf(b.dataset.auf); if (b.dataset.z === "voll") return voll(); if (b.dataset.z === "ganz") K.ganz(); else K.zoom(b.dataset.z === "ein" ? 1.45 : 1 / 1.45); });
+    $(".pl-werk").addEventListener("click", (e) => { const b = e.target.closest("[data-z],[data-auf],[data-quartiere]"); if (!b) return; if (b.hasAttribute("data-quartiere")) return quartiereAuf(null); if (b.dataset.auf) return deckeAuf(b.dataset.auf); if (b.dataset.z === "voll") return voll(); if (b.dataset.z === "ganz") K.ganz(); else K.zoom(b.dataset.z === "ein" ? 1.45 : 1 / 1.45); });
     fragenEl.addEventListener("click", (e) => { const b = e.target.closest("[data-frage]"); if (b) frage(b.dataset.frage); });
     frageEl.addEventListener("click", (e) => {
       const t = e.target.closest("[data-fzu],[data-fach],[data-auf],[data-lauf],[data-zurueck],[data-alleszurueck],[data-stgeh]"), d = t ? t.dataset : {};
@@ -337,10 +337,33 @@
       INNEN_EL = document.createElement("section"); INNEN_EL.className = "pl-innen";
       wurzel.appendChild(INNEN_EL); wurzel.setAttribute("data-innen", "");
       const ok = I.oeffnen(INNEN_EL, id, { kw: PL.bauWoche ? PL.bauWoche() : null, titel: info ? info.name : null, viertel: bau ? "Baustellen" : heim && heim !== id ? PL.name(heim) : null, zu: () => innenZu(vorher),
-        einstellen: bau || /^bs\./.test(id) ? null : () => { innenZu(null); oeffne(id, "stellen", { vonKarte: true }); } });   // les fiches des Baustellen (p8) n'ont pas d'onglet Einstellen
+        einstellen: bau || /^bs\./.test(id) || (PL.nurLesen && PL.nurLesen()) ? null : () => { innenZu(null); oeffne(id, "stellen", { vonKarte: true }); } });   // les fiches des Baustellen (p8) n'ont pas d'onglet Einstellen ; ZEIT 1218 : hors « Jetzt », rien à régler
       if (!ok) { innenZu(vorher); return false; }
       return true;
     }
+    // MONTAGES 1218 · E5 : le bouton « Quartiere » de l'en-tête ouvre les quartiers V2 réels dans la même couche (PL_APP.innen :
+    // quartiereDa = les deux clés et un profil du bureau ; AUS : jamais posé, la ville d'hier)
+    function quartiereKnopf() {
+      const I = APP && APP.innen, werk = $(".pl-werk"); if (!werk) return;
+      const da = !!(I && typeof I.quartiereDa === "function" && I.quartiereDa()), alt = werk.querySelector("[data-quartiere]");
+      if (da && !alt) werk.insertAdjacentHTML("afterbegin", `<button class="pl-wk quartiere" data-quartiere="" aria-haspopup="dialog">Quartiere</button>`);
+      else if (!da && alt) alt.remove();
+    }
+    function quartiereAuf(auswahl, wo) {
+      const I = APP && APP.innen, oeffnen = I && (wo === "zentrale" ? I.zentraleOeffnen : I.quartiereOeffnen); if (typeof oeffnen !== "function") return false;
+      if (S.aktiv()) S.ende(); deckeZu(); startAus(); tipp.hidden = true; if (offenKarte()) B.schliessen();
+      const vorher = document.activeElement;
+      innenZu(null);
+      INNEN_EL = document.createElement("section"); INNEN_EL.className = "pl-innen";
+      wurzel.appendChild(INNEN_EL); wurzel.setAttribute("data-innen", "");
+      if (!oeffnen(INNEN_EL, { zu: () => innenZu(vorher), auswahl: typeof auswahl === "string" ? auswahl : null })) { innenZu(vorher); return false; }
+      return true;
+    }
+    // MONTAGES 1218 · E3 : le journal « Seit deinem letzten Blick » (host/seitHost.jsx) ouvre l'univers d'un bâtiment touché — un
+    // quartier V2 (E5) ou la Zentrale (E6) ; false = pas d'univers ici (clés AUS, profil) : le journal souligne alors ses lignes
+    PL.innenStart = (domaene, auswahl) => (domaene === "quartiere" ? quartiereAuf(auswahl) : domaene === "zentrale" ? quartiereAuf(null, "zentrale") : false);
+    const neuZeichnenSeite = K.neuZeichnen;   // les lectures arrivent après la ville : le bouton suit chaque repeinture
+    if (typeof neuZeichnenSeite === "function") K.neuZeichnen = (...x) => { const r = neuZeichnenSeite(...x); try { quartiereKnopf(); } catch (e) { /* ville pas prête */ } return r; };
     K.an("klick", (id, e) => { if (innenAuf(id)) return; oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
     K.an("haus", (z) => { if (z.id && innenAuf(z.id)) return; if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
     K.an("hinein", (id) => { innenAuf(id); });   // INTÉRIEURS 1218 : zoomer au-delà du maximum sur un élément ouvre son univers (AUS : rien)

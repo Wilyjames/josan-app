@@ -5,8 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
 import K from "../../../ablaeufeKatalog1217.gen.json";
 import AblaufAnsicht, { ABLAUF_INNEN_SCHALTER } from "../AblaufAnsicht.jsx";
-import { ART_TEXT, WERT_TEXT } from "../InnenAnsicht.jsx";
-import { lesenInnenAblauf } from "../../ablauf.js";
+import InnenAnsicht, { ART_TEXT, WERT_TEXT } from "../InnenAnsicht.jsx";
+import { lesenInnenAblauf, ablaufZiel } from "../../ablauf.js";
 import { regelUi, regelPaie } from "../../../../__tests__/planspiel-1215-garde/_regeln.js";
 import { quellen, HEUTE, PLAN } from "./_zentrale-demo.js";
 
@@ -68,5 +68,29 @@ describe("vue de l'intérieur d'un Ablauf", () => {
     const src = fs.readFileSync(f, "utf8");
     expect(regelUi(f, src)).toEqual([]);
     expect(regelPaie(f, src)).toEqual([]);
+  });
+});
+
+// 19.12 (demande PLANSPIEL, montage ③) : chaque Ablauf s'ouvre aussi depuis la liste « Abläufe » d'un intérieur de domaine.
+describe("liste « Abläufe » d'un intérieur de domaine → « Ablauf öffnen »", () => {
+  const innen = { titel: "T", stand: {}, objekte: [], ablaeufe: [{ ablaufId: PLAN, name: "Mit Innen", laufend: 1 }, { ablaufId: "gibt_es_nicht", name: "Ohne Innen", laufend: 1 }] };
+  it("ablaufZiel : « ablauf:<id 1217> » pour un Ablauf du catalogue, null sinon", () => {
+    expect(ablaufZiel(PLAN)).toMatch(/^ablauf:/);
+    expect(ablaufZiel("gibt_es_nicht")).toBeNull();
+    expect(ablaufZiel(null)).toBeNull();
+  });
+  it("clé AN (ablaufZiel passé) : un bouton par Ablauf qui a un intérieur, il appelle onZiel(« ablauf:<id> »)", () => {
+    const onZiel = vi.fn();
+    const knoepfe = entfalten(InnenAnsicht({ innen, onZiel, ablaufZiel, anker: "ablaeufe" })).filter((e) => e.type === "button" && e.props["data-art"] === "ablauf");
+    expect(knoepfe.length).toBe(1);
+    expect(knoepfe[0].props["aria-label"]).toBe("Ablauf öffnen: Mit Innen");
+    knoepfe[0].props.onClick();
+    expect(onZiel).toHaveBeenCalledWith(ablaufZiel(PLAN));
+  });
+  it("clé AUS (pas d'ablaufZiel) ou pas d'onZiel : aucun bouton, rendu inchangé", () => {
+    const ohne = renderToStaticMarkup(h(InnenAnsicht, { innen, onZiel: () => {} }));
+    expect(ohne).not.toMatch(/Ablauf öffnen/);
+    expect(renderToStaticMarkup(h(InnenAnsicht, { innen, ablaufZiel }))).not.toMatch(/Ablauf öffnen/);
+    expect(ohne).toBe(renderToStaticMarkup(h(InnenAnsicht, { innen, onZiel: () => {}, ablaufZiel: null })));
   });
 });

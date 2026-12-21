@@ -95,7 +95,7 @@ describe("Correctifs Verwaltung · Dokumente & Befähigungen", () => {
     await person(page, "Anna Probe");
     const dok = page.locator('[data-anker="verwaltung.dokument"]').first();
     await expect.poll(() => dok.innerText(), { timeout: 20000 }).toContain("geprüft · Kurt Kontrolle");
-    await dok.getByRole("button", { name: "✎" }).click();
+    await dok.getByRole("button", { name: "Bearbeiten" }).click();
     const F = '[data-anker="verwaltung.dokument-form"]';
     await page.locator(F + " input[type=date]").nth(1).fill("2028-06-30");
     await page.locator('[data-anker="verwaltung.dokument-speichern"]').click();
@@ -115,7 +115,7 @@ describe("Correctifs Verwaltung · Dokumente & Befähigungen", () => {
     await person(page, "Anna Probe");
     const dok = page.locator('[data-anker="verwaltung.dokument"]').first();
     await expect.poll(() => dok.innerText(), { timeout: 20000 }).toContain("geprüft · Kurt Kontrolle");
-    await dok.getByRole("button", { name: "✎" }).click();
+    await dok.getByRole("button", { name: "Bearbeiten" }).click();
     await page.locator('[data-anker="verwaltung.dokument-form"] input[type=date]').nth(0).fill("2026-09-15");
     await page.locator('[data-anker="verwaltung.dokument-speichern"]').click();
     await expect.poll(() => toasts(page).then((t) => t.join("|")), { timeout: 20000 }).toContain("Dokument gespeichert");
@@ -176,7 +176,7 @@ describe("Correctifs Verwaltung · Dokumente & Befähigungen", () => {
 
   it("⑦ Speichern dauert : der gesperrte Knopf sagt « Wird gespeichert … », ein Doppeltipp sendet einmal", async () => {
     const { page, fehler } = await oeffnen("langsam", '[data-anker="verwaltung.dokument"]');
-    await page.locator('[data-anker="verwaltung.dokument"]').first().getByRole("button", { name: "✎" }).click();
+    await page.locator('[data-anker="verwaltung.dokument"]').first().getByRole("button", { name: "Bearbeiten" }).click();
     const knopf = page.locator('[data-anker="verwaltung.dokument-speichern"]');
     expect(await knopf.textContent()).toBe("Speichern");
     await knopf.dblclick({ force: true });
@@ -205,7 +205,7 @@ describe("Correctifs Verwaltung · Dokumente & Befähigungen", () => {
 
   it("P096-09 offline : Speichern sagt « Noch nicht gesendet … », nicht « ✓ Dokument gespeichert »", async () => {
     const { page, fehler } = await oeffnen("langsam", '[data-anker="verwaltung.dokument"]');
-    await page.locator('[data-anker="verwaltung.dokument"]').first().getByRole("button", { name: "✎" }).click();
+    await page.locator('[data-anker="verwaltung.dokument"]').first().getByRole("button", { name: "Bearbeiten" }).click();
     await page.context().setOffline(true);
     await page.locator('[data-anker="verwaltung.dokument-speichern"]').click();
     await expect.poll(() => page.evaluate(() => typeof window.__bank.los), { timeout: 10000 }).toBe("function");

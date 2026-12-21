@@ -23,3 +23,5 @@ update public.app_config set value = value - 'planung:uebertragen_ersetzt_melden
 ```
 
 Banc : `src/lib/__tests__/uebertragen-ersetzt-1122.test.js`.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

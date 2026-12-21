@@ -32,6 +32,7 @@ export function inventar() {
     for (const m of s.matchAll(/kv_spiegel_an\(\s*'{1,2}([a-z0-9_]+)'/g)) out.kv_spiegel.add(m[1]);
     for (const m of s.matchAll(/key\s*=\s*'read_from'[^;]{0,200}?\bvalue\s*(?:->>|\?)\s*'([a-z0-9_.:]+)'/g)) out.read_from.add(m[1]);
     for (const m of s.matchAll(/\bvalue\s*(?:->>|\?)\s*'([a-z0-9_.:]+)'[^;]{0,200}?key\s*=\s*'read_from'/g)) out.read_from.add(m[1]);
+    for (const m of s.matchAll(/\bvalue\s*->>\s*'([a-z0-9_.:]+)'(?=[^;]{0,300}?key\s*=\s*'read_from')/g)) out.read_from.add(m[1]);   // C 19.12 (AUDIT-CLÉS) : CHAQUE clé d'un même SELECT (le motif ci-dessus consomme et n'en voit que la première) — schreib_zeile.eventlog, verlauf:kv, netz:eskalation_katalog_1213
     for (const m of s.matchAll(/\bautopilot_(?:darf|an)\(\s*'([a-z]+)'/g)) if (m[1] !== "netz") out.read_from.add(`autopilot:${m[1]}_1214`);   // FUSION POSE 3 (14.12) : le lecteur commun d'AUTO (20261214120400) lit read_from['autopilot:' || domaine || '_1214'] (sauf netz) — ces gardes-là aussi
   }
   return Object.entries(out).flatMap(([q, s]) => [...s].map((k) => `${q}|${k}`)).sort();

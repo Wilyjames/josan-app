@@ -25,6 +25,7 @@
 //   ANNAHMEN (WELT_ANNAHMEN) und werden mit ausgegeben.
 // · EXIT 0: gemessen ; 1: --staging ohne Token ; 2: Aufruf/Basis fehlerhaft. Schreibt nichts außer stdout.
 // =============================================================================
+import { anwendenOhneLesen as __anwenden } from "../paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import process from "node:process";
 import path from "node:path";
 import fs from "node:fs";
@@ -256,10 +257,10 @@ export async function pgliteBasis({ wurzel = process.cwd() } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(SUPABASE_DEKOR);
   for (const f of await migrationsReihenfolge(mig)) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(mig, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(mig, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
-  await db.exec(fs.readFileSync(path.join(wurzel, "supabase", "seed.sql"), "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(path.join(wurzel, "supabase", "seed.sql"), "utf8")));
   await db.exec("grant usage on schema public to authenticated, anon; grant select, insert, update, delete on all tables in schema public to authenticated;");
   await db.query("insert into auth.users (id, email) values ($1, 'master@d2-egress.test')", [MASTER]);
   await db.query("insert into public.profiles (id, email, role, drole, name) values ($1, 'master@d2-egress.test', 'dispo', 'master', 'master')", [MASTER]);

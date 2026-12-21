@@ -1,5 +1,7 @@
 # Clé `vernetzung:admin_tuer_1217` — V9a : les Zugänge par la porte admin-accounts, hors de la fenêtre
 
+**Profil** : Büro mit Zwilling-Regler — „Aufträge des Zwillings“ für Zugänge; die Porte admin-accounts prüft wie heute in der Kontoverwaltung (gleiche Gardes). Rechte unverändert.
+
 read_from["vernetzung:admin_tuer_1217"] = "an" · par défaut AUS (clé absente) · client seulement · aucune migration.
 
 **Ce que fait la clé** :

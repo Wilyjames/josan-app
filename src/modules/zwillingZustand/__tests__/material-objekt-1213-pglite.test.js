@@ -102,7 +102,8 @@ describe("① le fichier", () => {
     const spaeter = fs.readdirSync(dir).filter((f) => f > "20261213730000_n4_zwilling_objekt_material.sql").filter((f) => /function public\.zwilling_(fakten|ereignis)_melden\(/.test(fs.readFileSync(path.join(dir, f), "utf8")));
     // 20261213730700 : le correctif N4 (corps de N3 661000 + la même clause), prouvé par material-objekt-730700-pglite
     // 20261218200000 (V2-TERRAIN R8, 18.12) : corps de 730000 + les lignes « ende » et le pouls, prouvé par ueberwachung-r8-pglite (son inverse rend 730000 à l'octet, garde md5)
-    expect(spaeter).toEqual(["20261213730700_n4_zwilling_ereignis_n3_material.sql", "20261218200000_v2_ueberwachung.sql"]);
+    // 20261218595600 (C2-PATCHS-SQL, 19.12, F44) : corps de 730700 + la frist qui ne recule pas, prouvé par c2-patchs-sql/f44-ereignis-frist-pglite (inverse = 730700 à l'octet)
+    expect(spaeter).toEqual(["20261213730700_n4_zwilling_ereignis_n3_material.sql", "20261218200000_v2_ueberwachung.sql", "20261218595600_zwilling_ereignis_frist_vorwaerts.sql"]);
   });
 });
 

@@ -126,9 +126,11 @@ describe("R8, R1, R4, R5 — déjà en place (preuve sur le code)", () => {
     expect(s).toMatch(/setInterval\(lies, NEU_LESEN_MS\)/);
     expect(s).toMatch(/visibilitychange|focus/);
   });
-  it("R1 : seules les Fristen se règlent (Fristen d'étape), les maillons n'ont pas de paramètre ; R4 : Vorwoche rejouée ; R5 : Übung", () => {
+  it("R1 : les Fristen se règlent ; les maillons 2 à 7 ont leurs paramètres (GLIED_PARAMETER, fix2), le maillon 1 aucun ; R4 : Vorwoche rejouée ; R5 : Übung", async () => {
     expect(src("zwillingRegler/leitstand/ReglerVoll.jsx")).toContain("P.fristSetzen(");
-    expect(src("zwillingRegler/leitstand/ReglerVoll.jsx")).not.toMatch(/gliedParameter|glied_parameter/);
+    const { GLIED_PARAMETER } = await import("../leitstand/ReglerVoll.jsx");   // correction 13.12 (Q1, z1/c-reste-1213) : l'ancienne assertion « aucun paramètre » était fausse (regex sensible à la casse)
+    expect(Object.keys(GLIED_PARAMETER).map(Number).sort()).toEqual([2, 3, 4, 5, 6, 7]);
+    expect(GLIED_PARAMETER[1]).toBeUndefined();
     expect(src("zwillingRegler/leitstand/Leitstand.jsx")).toMatch(/Vorwoche \(rejouée\)/);
     expect(src("zwillingRegler/etape7/ReglerSeite.jsx")).toContain('speichern("training")');
   });

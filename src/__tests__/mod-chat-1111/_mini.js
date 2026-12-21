@@ -21,6 +21,7 @@ export function miniReact() {
     useMemo: (f, deps) => { const i = lager.m++; const alt = lager.memo[i]; if (alt && gleich(alt.deps, deps)) return alt.wert; const wert = f(); lager.memo[i] = { deps, wert }; return wert; },
     useCallback: (f) => f,
     useEffect: () => {},
+    useSyncExternalStore: (abo, lesen) => lesen(),   // K-PREEX-5 (20.12) : useLeseFehler (lib/leseFehlerHook.js) — l'état du magasin, lu une fois par rendu
   };
   const start = () => { lager.i = 0; lager.r = 0; lager.m = 0; };
   return { hooks, start, lager };

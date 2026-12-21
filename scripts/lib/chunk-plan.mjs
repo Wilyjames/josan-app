@@ -56,6 +56,14 @@ export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js",
 export const MA_DAZU = ["/src/modules/smart/components/LageMitarbeiter.jsx", "/src/modules/chat/maKanaele/MaTeamKanaele.jsx",
   "/src/modules/maB3/KraftstoffEinstieg.jsx", "/src/modules/kraftstoff/components/KraftstoffBereich.jsx",
   "/src/modules/maB3/MaterialMaEinstieg.jsx", "/src/modules/ma-profil/ProfilMaquette.jsx", "/src/components/MaDokument.jsx"];
+/** VITESSE 4 · V2-MZ (19.12.2026, interrupteur de BUILD `perf:mz_schnell_1218` = VITE_PERF_MZ_SCHNELL_1218=an, AUS par
+ *  défaut) : « Mein digitaler Zwilling » (morceau tagesbericht) importait STATIQUEMENT geteilt-spaet (≈ 911 Ko gz) pour ~22
+ *  de ses modules partagés (tagesbericht/hooks.js, conceptReste/EinZustand.jsx, q2/useSchlange.js, PlanspielTor.jsx…) :
+ *  ouvert pendant le démarrage, l'écran attendait la fin de geteilt-spaet (mesuré : +26 s sous Fast 3G). AN : ce que la
+ *  Hülle statique de tagesbericht/index.js partage (≥ 2 importeurs, ou chargé aussi par import()) va dans `geteilt-mz`,
+ *  fermé sur ses dépendances statiques, hors du boot — même règle que geteilt-ma. AUS : rien, le découpage d'hier.
+ *  Fiche : docs/schalter/perf-mz-schnell-1218.md. Banc : src/__tests__/vitesse4-mz/geteilt-mz-1219.test.js */
+export const MZ_WURZELN = ["/src/modules/tagesbericht/index.js"];
 /** PR-ma-l-04 : écran MA à la demande (onglet « antr ») fondu DANS geteilt-ma, pour rester sous MAX_ASSETS
  *  (public/sw.js) — le morceau de plus est payé par le morceau de moins. */
 export const MA_EIGEN = ["/src/modules/notation/components/MaStellungnahme.jsx"];
@@ -104,7 +112,7 @@ export function huelleVon(wurzel, info, menge = new Set()) {
 }
 
 /** Rein : aus dem Modulgraphen START und HÜLLE berechnen. `ids` = alle Modul-IDs, `info(id)` = { isEntry, importedIds, dynamicallyImportedIds }. */
-export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN) {
+export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN, mzWurzeln = []) {
   const start = new Set();
   for (const id of ids) if (info(id) && info(id).isEntry) huelleVon(id, info, start);
   for (const s of startDazu) for (const id of ids) if (norm(id).endsWith(s)) huelleVon(id, info, start);
@@ -131,20 +139,29 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   // fermé sur ses dépendances statiques : un module tiré à la fois par geteilt-ma et par un écran retomberait sinon
   // dans geteilt-spaet (2 morceaux), et l'écran le tirerait de nouveau.
   for (const id of [...maGeteilt]) for (const x of huelleVon(id, info)) if (!huelle.has(x) && !NM.test(x) && SRC.test(norm(x))) maGeteilt.add(x);
-  return { start, huelle, ma, maGeteilt };
+  // geteilt-mz (VITESSE 4, AN seulement : mzWurzeln vide sous AUS → ensemble vide, rien ne change)
+  const mzGeteilt = new Set(); const frei = (x) => !huelle.has(x) && !maGeteilt.has(x) && !NM.test(x) && SRC.test(norm(x));
+  for (const m of mzWurzeln) for (const w of ids) if (norm(w).endsWith(m)) for (const x of huelleVon(w, info)) {
+    if (x === w || !frei(x)) continue;
+    const j = info(x) || {};
+    if ((j.importers || []).length >= 2 || (j.dynamicImporters || []).length > 0) mzGeteilt.add(x);
+  }
+  for (const id of [...mzGeteilt]) for (const x of huelleVon(id, info)) if (frei(x)) mzGeteilt.add(x);
+  return { start, huelle, ma, maGeteilt, mzGeteilt };
 }
 
 /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
 export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
-  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() };
+  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), mzGeteilt: new Set() };
   const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
+  const mzAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MZ_SCHNELL_1218 === "an";   // VITESSE 4 · V2-MZ : interrupteur de BUILD, AUS par défaut (« an » seul)
   const plugin = {
     name: "k4-chunk-plan",
     apply: "build",
-    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() }; },
+    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), mzGeteilt: new Set() }; },
     buildEnd() {
       const ids = [...this.getModuleIds()];
-      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen);
+      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen, mzAn ? MZ_WURZELN : []);
     },
   };
   // FIX-VITESSE 1216 (audit 3 C1 ①, point 3) — interrupteur de BUILD `perf:vendor_export_1216`, AUS par défaut :
@@ -166,6 +183,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     // PR-ma-l-04 : même raison d'ordre — la Hülle des écrans MA est fermée (ses dépendances y sont toutes) ; elle
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
+    ...(mzAn ? [{ name: "geteilt-mz", test: (id) => plan.mzGeteilt.has(id), priority: 11 }] : []),   // VITESSE 4 · V2-MZ (AN seulement) : AVANT geteilt-spaet, même raison d'ordre que geteilt-ma
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },   { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
     { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 14 petits morceaux à la demande en un fichier (14 → 1), APRÈS demodata : il ne prend que les restes
     ...(exportAn ? [{ name: "vendor-export", test: (id) => VENDOR_EXPORT_MIT.some((k) => norm(id).endsWith(k)), priority: 3 }] : []),   // C3 (17.12) : AN, les modules à la demande des seules bibliothèques d'export, EN DERNIER (ils ne prennent que les restes) : leur morceau propre disparaît

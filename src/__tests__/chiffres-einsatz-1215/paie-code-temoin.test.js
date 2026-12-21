@@ -5,11 +5,11 @@ import { istPaieCode } from "./_paieCode.js";
 
 describe("chiffres-einsatz ⑤ témoin — la paie du code", () => {
   it("rouge : un fichier de paie de src/, supabase/ ou scripts/", () => {
-    for (const f of ["src/lib/lohn.js", "src/lib/lohnsaetze.js", "src/modules/lohn/components/X.jsx", "supabase/migrations/20990101000000_lohn_x.sql", "scripts/v10/schirm/proben/lohn-y.mjs", "src/modules/x/LohnBlatt.jsx"])
+    for (const f of ["src/lib/lohn.js", "src/lib/lohnsaetze.js", "src/modules/lohn/components/X.jsx", "supabase/migrations/20990101000000_lohn_x.sql", "scripts/v10/schirm/proben/lohn-y.mjs", "src/modules/x/LohnBlatt.jsx", "src/modules/planspiel1215/lesen/innen/signalOhneAblaufLohn.js"])
       expect(istPaieCode(f), f).toBe(true);
   });
   it("vert : la dissection, les docs, un fichier sans « lohn »", () => {
-    for (const f of ["docs/ablaeufe-1216/dissection/lohn/DL.md", "docs/stand-1216/D-LOHN.md", "tests/ablaeufe-1216/dlohn-banc.test.mjs", "src/lib/storage.js", "supabase/migrations/20990101000000_x.sql"])
+    for (const f of ["docs/ablaeufe-1216/dissection/lohn/DL.md", "docs/stand-1216/D-LOHN.md", "tests/ablaeufe-1216/dlohn-banc.test.mjs", "src/lib/storage.js", "supabase/migrations/20990101000000_x.sql", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"])
       expect(istPaieCode(f), f).toBe(false);
   });
 });

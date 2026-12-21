@@ -1,0 +1,16 @@
+// ESPION fs (décision COORD 08:00Z) : une lecture DIRECTE du banc (pile contenant SPION_BANC) d'un chemin de paie LÈVE avant la lecture ;
+// le chargement transitif par l'app (pile sans le banc) est toléré et compté à part. Processus fils git/grep : arguments vérifiés si le banc les lance.
+import fs from "node:fs"; import cp from "node:child_process"; import { syncBuiltinESMExports } from "node:module";
+import { istPaie, PaieGelesen } from "./paie-garde.mjs"; import { threadId } from "node:worker_threads";
+const schreib = fs.writeFileSync; const ZIEL = process.env.SPION_ZAEHLER;
+const melden = () => { if (ZIEL) schreib(`${ZIEL}.${process.pid}.${threadId}`, `${direkt} ${transitiv}\n`); };
+const BANC = process.env.SPION_BANC || "\u0000"; let direkt = 0, transitiv = 0;
+const vomBanc = () => (new Error().stack || "").includes(BANC);
+const garde = (orig) => function (p, ...r) { if (istPaie(p)) { if (vomBanc()) throw new PaieGelesen(p); transitiv++; melden(); } else if (vomBanc()) { direkt++; melden(); } return orig.call(this, p, ...r); };
+for (const f of ["readFileSync", "readFile", "openSync", "createReadStream"]) fs[f] = garde(fs[f]);
+fs.promises.readFile = garde(fs.promises.readFile);
+for (const f of ["execFileSync", "execFile", "spawnSync", "spawn", "execSync", "exec"]) { const o = cp[f]; cp[f] = function (c, a, ...r) { const nurNamen = c === "git" && Array.isArray(a) && ["ls-files", "ls-tree", "rev-parse", "status"].includes(a[0]);   // des NOMS seulement, aucun contenu
+  if (!nurNamen && vomBanc() && [c, ...(Array.isArray(a) ? a : [a])].some((x) => typeof x === "string" && !/^:(\(exclude|!)/.test(x) && x.split(/\s+/).some((t) => istPaie(t.replace(/^[^:]*:/, ""))))) throw new PaieGelesen(String(c)); return o.call(this, c, a, ...r); }; }
+{ const selbst = new URL(import.meta.url).pathname; const no = process.env.NODE_OPTIONS || ""; if (!no.includes(selbst)) process.env.NODE_OPTIONS = `${no} --import ${selbst}`.trim(); }
+syncBuiltinESMExports();
+

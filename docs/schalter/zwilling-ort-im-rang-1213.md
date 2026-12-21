@@ -28,3 +28,5 @@ lu dans le plan de la semaine (`kundeAusWochen`), la fonction est celle du poste
   `PlanungsPanel.jsx` (une ligne modifiée et une ligne d'import, nombre de lignes constant).
 - AUS : aucune lecture, le rang et la raison d'hier à l'identique.
 - Banc : `src/__tests__/n4-modules-1213/g-erfahrung-rang.test.jsx`.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

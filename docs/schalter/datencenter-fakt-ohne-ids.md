@@ -66,3 +66,5 @@ nouvelle ligne `fakt` commence par `h1:` et ne porte aucun id.
 
 Retirer la clé de `read_from`. Les lignes déjà écrites en `h1:` restent
 comparables : la lecture suit la forme de chaque ligne.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „datencenter“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5931` (`view==="datencenter"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

@@ -67,7 +67,7 @@ export function selbstLibell({ automatisch = null, beiDir = null } = {}) {
  * La file commune est un compte INDÉPENDANT (R53) : jamais additionné aux tâches propres.
  */
 export function mzLibell({ eigene = null, gemeinsam = null, vollstaendig = true } = {}) {
-  const liste = ganz(gemeinsam) ? `${gemeinsam} Punkte in der gemeinsamen Liste` : "gemeinsame Liste nicht gelesen";
+  const liste = ganz(gemeinsam) ? `${gemeinsam} ${gemeinsam === 1 ? "Punkt" : "Punkte"} in der gemeinsamen Liste` : "gemeinsame Liste nicht gelesen";   // 19.12 (MZ) : « 1 Punkt », jamais « 1 Punkte » (rendu seulement clé concept:v2_libellen_1218 AN)
   if (!vollstaendig || !ganz(eigene)) return { satz: "Eigene Aufgaben noch nicht vollständig geprüft", zahl: liste, umfang: "", aktion: "Erneut prüfen", ton: "ungemessen" };
   if (eigene === 0) return { satz: "Heute keine eigenen Schritte oder Aufträge offen", zahl: liste, umfang: "", aktion: "Wo werde ich gebraucht?", ton: "gut" };
   return { satz: `${eigene} ${eigene === 1 ? "eigener Schritt" : "eigene Schritte"} heute offen`, zahl: liste, umfang: "", aktion: "Meine Aufgaben öffnen", ton: "warnung" };

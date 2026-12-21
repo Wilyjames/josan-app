@@ -11,7 +11,8 @@
 import { KETTEN } from "../../../../lib/vernetzung/ketten.gen.js";
 import { ketteKopf, ketteStufe } from "../../../zwillingRegler/vernetzung/ketteHilfe.js";
 import { steuerungElemente, leererEntwurf, entwurfAuswerten } from "../../../tagesbericht/netzSteuerung.js";
-import { grundOk } from "./regeln.js";
+import { grundOk, PROJEKTE_DOMAENE } from "./regeln.js";
+import GEN from "../../lesen/pupitre.gen.json";   // fix:planspiel_ketten_einzeln_1220 : le Bereich de chaque Ablauf (GEN.ablaeufe[id].d)
 
 export const KETTE_MAX = 4;
 export const NETZ_MAX = 3;
@@ -26,29 +27,49 @@ export function stufenAus(pult) {
 }
 
 /** Les chaînes : [{ id, titel, glieder, lohn, stufe (commune, null = gemischt ou nicht gesetzt) }], par titre. */
-export function kettenZeilen(pult, ketten = KETTEN) {
+/** fix:planspiel_ketten_einzeln_1220 : un Ablauf est de Projekte d'après GEN ; inconnu de GEN = Projekte (fermé par défaut). */
+export function istProjekteAblauf(id, gen = GEN) {
+  const a = gen && gen.ablaeufe && typeof gen.ablaeufe === "object" && Object.prototype.hasOwnProperty.call(gen.ablaeufe, id) ? gen.ablaeufe[id] : null;
+  return !(a && typeof a === "object" && typeof a.d === "string" && a.d !== PROJEKTE_DOMAENE);
+}
+
+export function kettenZeilen(pult, ketten = KETTEN, ohneProjekte = false, einzeln = false, gen = GEN) {
   const stufen = stufenAus(pult);
+  // fix:planspiel_max_ohne_projekte_1220 : les Abläufe du Bereich Projekte (lus dans le Steuerpult) ; clé AUS : rien de plus dans la ligne
+  const projekteIds = new Set();
+  if (ohneProjekte === true) for (const d of (pult && pult.domaenen) || []) if (d.id === PROJEKTE_DOMAENE) for (const a of d.ablaeufe) projekteIds.add(a.id);
   return Object.entries(ketten || {}).map(([id, glieder]) => {
     const kopf = ketteKopf(glieder);
-    return { id, titel: (kopf && kopf.titel) || id, glieder: glieder.filter((g) => !g.paie).length, lohn: glieder.filter((g) => g.paie).length, stufe: ketteStufe(glieder, stufen) };
+    const z = { id, titel: (kopf && kopf.titel) || id, glieder: glieder.filter((g) => !g.paie).length, lohn: glieder.filter((g) => g.paie).length, stufe: ketteStufe(glieder, stufen) };
+    if (ohneProjekte === true) z.projekte = glieder.filter((g) => !g.paie && (einzeln === true ? istProjekteAblauf(g.id, gen) : projekteIds.has(g.id))).length;
+    return z;
   }).filter((z) => z.glieder > 0).sort((a, b) => a.titel.localeCompare(b.titel, "de"));
 }
 
 /** Une chaîne → { ketten: [{ id, titel, von, nach }] } ou null (hors 0–4, déjà posée, sans membre réglable). */
-export function kettePlan(zeile, stufe) {
+export function kettePlan(zeile, stufe, einzeln = false) {
+  if (einzeln === true && zeile && zeile.projekte > 0) return null;   // fix:planspiel_ketten_einzeln_1220 : jamais une Kette qui compte un Ablauf de Projekte
   if (!zeile || zeile.glieder < 1 || !Number.isInteger(stufe) || stufe < 0 || stufe > KETTE_MAX || zeile.stufe === stufe) return null;
   return { ketten: [{ id: zeile.id, titel: zeile.titel, von: zeile.stufe, nach: stufe }] };
 }
 
 /** « Alle Ketten auf Maximum » : chaque chaîne qui n'est pas déjà à 4 (jamais baisser une chaîne lue à 5). */
-export function kettenMaximumPlan(zeilen = []) {
-  return { ketten: zeilen.filter((z) => z.glieder > 0 && !(Number.isInteger(z.stufe) && z.stufe >= KETTE_MAX)).map((z) => ({ id: z.id, titel: z.titel, von: z.stufe, nach: KETTE_MAX })) };
+export function kettenMaximumPlan(zeilen = [], ohneProjekte = false) {
+  // clé AN : une chaîne qui compte un Ablauf de Projekte n'est pas montée (le serveur règle la chaîne entière, membres compris)
+  return { ketten: zeilen.filter((z) => z.glieder > 0 && !(Number.isInteger(z.stufe) && z.stufe >= KETTE_MAX) && !(ohneProjekte === true && z.projekte > 0)).map((z) => ({ id: z.id, titel: z.titel, von: z.stufe, nach: KETTE_MAX })) };
+}
+
+/** fix:planspiel_ketten_einzeln_1220 : combien de Ketten « … auf Maximum » aurait montées sans la règle des Abläufe de Projekte. */
+export function kettenProjekteOffen(zeilen = []) {
+  return zeilen.filter((z) => z.glieder > 0 && z.projekte > 0 && !(Number.isInteger(z.stufe) && z.stufe >= KETTE_MAX)).length;
 }
 
 /** Exécuter : une chaîne à la fois, arrêt au premier refus. → { gemacht: [{ id, titel, vorher, nach }], fehler } */
-export async function kettenAnwenden(plan, grund, porten, schritt = null) {
+export async function kettenAnwenden(plan, grund, porten, schritt = null, gesperrt = null) {
   const g = String(grund == null ? "" : grund).trim();
   const gemacht = [];
+  // fix:planspiel_ketten_einzeln_1220 : un plan qui contient une Kette de la liste fermée n'envoie RIEN (ni cette Kette, ni les autres)
+  if (gesperrt && plan.ketten.some((k) => gesperrt.has(k.id))) return { gemacht, fehler: { code: "einzeln", id: String(plan.ketten.find((k) => gesperrt.has(k.id)).id) } };
   if (!grundOk(g)) return { gemacht, fehler: { code: "22023", id: "" } };
   const total = plan.ketten.length;
   for (const k of plan.ketten) {

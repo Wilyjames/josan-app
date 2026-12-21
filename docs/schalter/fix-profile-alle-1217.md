@@ -4,6 +4,8 @@
 Rückweg : clé AUS → `profileZeile()` rend "" et la phrase sous le titre de « Mein digitaler Zwilling » est celle d'hier, à
 l'octet (banc ①). Aucune migration.
 
+**Profil** : Alle Büro-Profile mit „Mein digitaler Zwilling“: die Kopfzeile nennt alle getragenen Profile. Rechte unverändert (Vereinigung der Profile).
+
 **Ce que fait la clé** (mission FIX-PROFILS : « l'écran doit MONTRER tous les profils portés, pas un seul ») : la phrase
 d'en-tête de « Mein digitaler Zwilling » (et sa section dans la Lage) se termine par « Deine Profile: Geschäftsführung ·
 Einsatzleitung. » — chaque profil que porte le compte (l'union, `verlaufAkteur().droles`, à défaut le profil actif), en clair.

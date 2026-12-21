@@ -4,6 +4,8 @@
 Retour : clé absente ou différente de "an" → le Steuerpult tel quel, à l'octet (rendu), aucune écriture.
 N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la ville du Planspiel).
 
+**Profil** : Einstellen des Motors nur Geschäftsführung (`chefin`, mit Freigabe des Servers); andere Büro-Profile mit Steuerpult sehen „Einstellen: nur die Geschäftsführung.“ ohne Knopf. Rechte unverändert.
+
 **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P, lot P3) — « Sur le Planspiel, on doit pouvoir régler tout le système, tout le moteur également. C'est ça le but du jumeau numérique. » Seule la Geschäftsführung règle.
 
 **Ce que fait la clé** (lot P3, RÉGLER LE MOTEUR) : sous la liste des Abläufe, la partie « Motor einstellen ».
@@ -18,5 +20,11 @@ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la 
 
 **Bancs** : `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-motor-1217.test.jsx`, `pupitre-regeln-1217.test.jsx`, `pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*`, `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
 
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — réglage du Netz-Motor et des Ketten, Geschäftsführung seule (`chefin` ET `darf` du serveur), par les gestes existants. Une Probe et un Grund sont exigés avant « Übernehmen » ; il y a un Rückgängig. Rien d'inventé ; la paie n'est jamais réglée (garde-fou Lohn : 0) ; hors R3. Ordre de la Chefin : « depuis le Planspiel régler tout le moteur ».
+**À allumer avec** : `planspiel:pupitre_1217` (obligatoire) et `planspiel:pupitre_probe_1218` (la Probe avant chaque réglage).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:pupitre_motor_1217' where key = 'read_from';` (les réglages déjà posés restent ; « Rückgängig » les défait).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Les Ketten touchent les membres hors paie ; la Projekte-Stufe reste plafonnée à 2 par le serveur (migration 600000 de la pose n).
 ## Ergänzung K-FICHES (compte 3, 19.12.2026)
 - **Standardwerte** : Netz-Motor liest die letzten 28 Einträge des Verlaufs (`steuerungRepository.verlauf(28)`, siehe oben).

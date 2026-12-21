@@ -1,0 +1,76 @@
+diff --git a/docs/schalter/fix-v2-panne-je-fahrzeug-1219.md b/docs/schalter/fix-v2-panne-je-fahrzeug-1219.md
+new file mode 100644
+index 0000000000..b51b3bc4c1
+--- /dev/null
++++ b/docs/schalter/fix-v2-panne-je-fahrzeug-1219.md
+@@ -0,0 +1,21 @@
++# `fix:v2_panne_je_fahrzeug_1219` — R22 : une panne de véhicule = un dossier, un signal (I160e, compte 2, 19.12.2026)
++
++**Clé** : `read_from["fix:v2_panne_je_fahrzeug_1219"] = "an"` — AUS par défaut. Lue par `src/modules/v2/propagation/panneFahrzeug1219.js` (`panneJeFahrzeugAn`).
++Seul « an » allume ; carte absente, illisible ou toute autre valeur = AUS.
++**Empfehlung: an** — rien n'est écrit ni envoyé de plus : la clé change seulement le regroupement des signaux V2 (moins de doublons).
++Utile seulement avec `fix:v2_signal_domaenen_1219` AN (sans elle, aucune panne de véhicule ne fait de signal).
++
++**Profil** : Fuhrpark (handelt), Einsatzleitung und Fahrgemeinschaft (im Blick) — dieselben Empfänger wie heute, nur einmal statt einmal je Schicht.
++**Lohn/Projekte : manuell, auf Wunsch des Chefs** — la paie n'est pas lue.
++
++**Pourquoi** (banc `szenario/__tests__/echt-r33-i160d-1219.test.js`, R 22) : `propagation/ereignisse.js:156` rangeait une panne sous
++`fahrzeug|<Schicht>` ; F1 en panne lundi et mardi faisait 2 dossiers et 2 signaux au même libellé pour le profil Fuhrpark.
++
++| AUS (standard) | AN |
++|---|---|
++| clé d'objet `fahrzeug|<engagementId>`, à l'octet d'hier (empreinte du banc) | clé d'objet `fahrzeug|kz:<Kennzeichen>` (lu dans le motif FZ_PANNE) : 1 dossier, N meldungen, 1 signal par profil |
++
++Sans Kennzeichen lisible : la Schicht, comme hier. Deux véhicules en panne pour une même équipe : un événement par véhicule.
++
++**Standardwerte** : AUS. **Rückweg** : clé absente ou ≠ "an" → l'objektRef d'hier, aucun autre changement.
++**Fichiers** : `propagation/panneFahrzeug1219.js` (neuf, pur), `propagation/ereignisse.js` (2 lignes complétées, aucune ajoutée).
+diff --git a/src/modules/v2/propagation/ereignisse.js b/src/modules/v2/propagation/ereignisse.js
+index bbd376da07..408a3e4829 100644
+--- a/src/modules/v2/propagation/ereignisse.js
++++ b/src/modules/v2/propagation/ereignisse.js
+@@ -17,7 +17,7 @@
+ // ============================================================
+ 
+ import { l2DefId } from "./l2.js";   // V2-TERRAIN L2 (18.12) : clé concept:v2_befund_l2_1218, AUS = rien ne change
+-import { r10DefId } from "./r10.js";   // V2-TERRAIN R10 (18.12) : clé concept:v2_ereignisse_r10_1218, AUS = rien ne change
++import { r10DefId } from "./r10.js"; import { panneRefs } from "./panneFahrzeug1219.js";   // V2-TERRAIN R10 (18.12) : clé concept:v2_ereignisse_r10_1218, AUS = rien ne change
+ 
+ /** Les profils qui réagissent, recopiés de `zwilling_ereignis_profile` (branche `v_alt`, la liste sûre). */
+ export const SERVER_PROFILE = Object.freeze({
+@@ -153,7 +153,7 @@ export function ereignisseAusVerdikten(verdikte = []) {
+     const codes = new Set(v.gruende.map((g) => g.code));
+     if (v.domaene === "fahrzeug") {
+       if (codes.has("FAHRER_FEHLT")) add("fahrer_fehlt", v, `fahrer|${v.engagementId}`, "fahrzeug");
+-      if (codes.has("FZ_PANNE") && v.fehlend.some((f) => f.typ === "fahrzeug")) add("panne", v, `fahrzeug|${v.engagementId}`, "fahrzeug");
++      if (codes.has("FZ_PANNE") && v.fehlend.some((f) => f.typ === "fahrzeug")) for (const ref of panneRefs(v)) add("panne", v, ref, "fahrzeug");   // I160e R22 (fix:v2_panne_je_fahrzeug_1219) : AUS = [la Schicht], la ligne d'hier
+     } else if (v.domaene === "bett" && v.fehlend.length) add("unterkunft_weg", v, `bett|${v.engagementId}`, "unterkunft");
+     else if (v.domaene === "material" && codes.has("MAT_FEHLT")) add("material_fehlt", v, `material|${v.engagementId}`, "material");
+     else if (v.domaene === "buero" && codes.has("BUERO_UNGEDECKT")) add("verantwortlich_fehlt", v, `funktion|${v.funktionId || v.engagementId}`, "funktion");
+diff --git a/src/modules/v2/propagation/panneFahrzeug1219.js b/src/modules/v2/propagation/panneFahrzeug1219.js
+new file mode 100644
+index 0000000000..4ef1666dc2
+--- /dev/null
++++ b/src/modules/v2/propagation/panneFahrzeug1219.js
+@@ -0,0 +1,21 @@
++// ============================================================
++//  I160e (C2, 19.12.2026) · R22 — UNE panne = UN dossier. Clé fix:v2_panne_je_fahrzeug_1219 (AUS par défaut).
++//  AUS : la clé d'objet d'une panne reste la Schicht (`fahrzeug|<engagementId>`), à l'octet d'hier.
++//  AN  : la clé est le VÉHICULE (`fahrzeug|kz:<Kennzeichen>`), lu dans le motif FZ_PANNE du verdict
++//        (ressourcen/fahrzeug.js : « <Kennzeichen>: Fahrzeug in der Werkstatt… ») : une panne qui touche deux
++//        Schichten ne fait plus qu'un dossier et un signal par profil (dossiersBilden regroupe par objektRef).
++//  Sans Kennzeichen lisible : la Schicht, comme hier. PUR ; aucun nom, aucun motif.
++// ============================================================
++import { schalterAn } from "../../../lib/schalterKarte.js";
++
++export const PANNE_JE_FAHRZEUG = "fix:v2_panne_je_fahrzeug_1219";
++export const panneJeFahrzeugAn = () => { try { return schalterAn(PANNE_JE_FAHRZEUG) === true; } catch { return false; } };
++
++/** Les clés d'objet des pannes d'un verdict véhicule : AUS → [la Schicht] ; AN → un par véhicule en panne (trié). */
++export function panneRefs(v, an = panneJeFahrzeugAn) {
++  const alt = [`fahrzeug|${v.engagementId}`];
++  if (!an()) return alt;
++  const kz = [...new Set((Array.isArray(v.gruende) ? v.gruende : []).filter((g) => g && g.code === "FZ_PANNE" && typeof g.text === "string")
++    .map((g) => g.text.split(": ")[0].trim()).filter(Boolean))].sort();
++  return kz.length ? kz.map((k) => `fahrzeug|kz:${k}`) : alt;
++}

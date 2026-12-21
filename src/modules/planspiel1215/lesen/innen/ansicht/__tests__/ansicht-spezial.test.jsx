@@ -24,7 +24,7 @@ describe("vues spéciales — règles UI", () => {
       const src = fs.readFileSync(path.join(dir, f), "utf8");
       expect(src, f).not.toMatch(/<select/i);
       expect([...src.matchAll(/(\d*\.?\d+)px/g)].map((m) => m[1]).filter((n) => n !== "1"), f).toEqual([]);
-      for (const i of [...src.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1])) expect(i, f).toMatch(/^(react|\.\/InnenAnsicht\.jsx|\.\/_spezial\.js|\.\.\/kw\.js)$/);
+      for (const i of [...src.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1])) expect(i, f).toMatch(/^(react|\.\/InnenAnsicht\.jsx|\.\/_spezial\.js|\.\.\/kw\.js|\.\/listen1220\.jsx)$/);
     }
     expect(SPEZIAL_CSS).toMatch(/:focus-visible/);
     for (const j of ["--pi-hoch", "--pi-fl", "--pi-tinte", "--pi-leise", "--pi-ln", "--pi-akzent", "--pi-ok", "--pi-warn"]) expect(SPEZIAL_CSS, j).toContain(`var(${j},`);

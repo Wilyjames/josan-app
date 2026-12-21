@@ -123,6 +123,7 @@ describe("rbPruefer : le juge de R-B pour les personnes au format R-B", () => {
   });
 });
 
+// concept 8.5 (niveau stratégique de la direction, moteur strategieVergleich)
 describe("8.5 niveau stratégique", () => {
   const w = klein();
   const { mandat, zustand } = realZustand(w, { mitRichter: false });

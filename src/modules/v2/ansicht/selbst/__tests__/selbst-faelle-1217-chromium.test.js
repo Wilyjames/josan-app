@@ -56,8 +56,8 @@ const FAELLE = (tage) => ({ tage, von: "2026-12-18", bis: "2026-12-18", bereiche
 const bank = (darf) => { const d = JSON.parse(JSON.stringify({ ...SEITE, darf })); window.__gesetzt = []; window.__tage = [];
   return { lesen: async () => JSON.parse(JSON.stringify(d)), faelle: async (t) => { window.__tage.push(t); return FAELLE(t); },
     setzen: async ({ stufe, bereich }) => { window.__gesetzt.push({ stufe, bereich }); const b = d.bereiche.find((x) => x.bereich === bereich); const vorher = b.stufe; b.stufe = stufe; b.wirksam = stufe == null ? d.global : stufe; return { bereich, stufe, vorher }; } }; };
-window.__zeigen = ({ darf = true, nurLesen = false, libellen = false } = {}) => {
-  const karte = { "concept:v2_ecran_selbst_1217": "an", "concept:v2_selbst_faelle_1217": "an", ...(libellen ? { "concept:v2_libellen_1218": "an" } : {}) };
+window.__zeigen = ({ darf = true, nurLesen = false, libellen = false, geld = false } = {}) => {
+  const karte = { "concept:v2_ecran_selbst_1217": "an", "concept:v2_selbst_faelle_1217": "an", ...(libellen ? { "concept:v2_libellen_1218": "an" } : {}), ...(geld ? { "fix:selbst_geld_zeile_1219": "an" } : {}) };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   const w = document.getElementById("wurzel");
   if (window.__root) window.__root.unmount();
@@ -162,6 +162,34 @@ describe("V2-SELBST · Fälle je Bereich dans Chromium (clés AN)", () => {
       expect(await page.locator('[data-geste="v2-stopp"]').count()).toBe(0);
       expect(page.anfragen, wo).toEqual([]);
       expect(page.fehler, wo).toEqual([]);
+      await page.context().close();
+    }, 180000);
+  }
+});
+
+// AUDIT-SELBST D3 (19.12, fix:selbst_geld_zeile_1219 AN) : Geld est une ligne ordinaire — après Abläufe & Netz, la phrase
+// Lexoffice en sous-texte, ses Fälle « nicht gemessen » (jamais 0), son bouton (ici déjà à 1 : « Wieder starten » → null).
+describe("AUDIT-SELBST D3 · Geld, ligne ordinaire (Chromium)", () => {
+  for (const breite of [390, 1280]) {
+    it(`Geld · ${breite}`, async (ctx) => {
+      if (!c.browser) return ctx.skip(c.grund);
+      const page = await seite({ breite, dunkel: false });
+      await page.evaluate(() => window.__zeigen({ geld: true }));
+      await page.locator(Z("geld")).waitFor();
+      const reihe = await page.locator('[data-v2s-zeile]:not([data-ausgeschlossen])').evaluateAll((l) => l.map((x) => x.getAttribute("data-bereich")));
+      expect(reihe.indexOf("geld")).toBe(reihe.indexOf("ablaeufe") + 1);
+      expect(await page.locator('[data-v2s-zeile][data-ausgeschlossen]').evaluateAll((l) => l.map((x) => x.getAttribute("data-bereich")))).toEqual(["lohn"]);
+      const text = await page.locator(Z("geld")).innerText();
+      expect(text).toContain("nur nach deinem Ja an Lexoffice");
+      expect(text).toContain("nicht gemessen");
+      expect(text).not.toMatch(/(^|\s)0 F/);
+      await page.locator(`${Z("geld")} button[data-geste="v2-stopp"]`).click();
+      await page.waitForFunction(() => window.__gesetzt.length === 1);
+      expect(await page.evaluate(() => window.__gesetzt)).toEqual([{ stufe: null, bereich: "geld" }]);
+      expect(await page.evaluate(breitOk)).toSatisfy(([a, b]) => a <= b);
+      await knipsen(page, `selbst-geld-d3-${breite}`);
+      expect(page.anfragen).toEqual([]);
+      expect(page.fehler).toEqual([]);
       await page.context().close();
     }, 180000);
   }

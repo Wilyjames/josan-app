@@ -29,7 +29,7 @@ export function hatRecht(name, drole = AKTUELL, fallback = null) {
   const rollen = Array.isArray(drole) ? drole.map(String) : (istLohnRecht(name) && drole != null && String(drole) !== "" ? kontoProfile(drole) : [String(drole == null ? "" : drole)]);   // HOTFIX 24.11 (lohnKontoProfile.js) : un droit lohn.* du profil actif compte les autres profils du compte, comme le serveur
   const liste = liveRollen(name) || standardRollen(name) || fallback || [];
   return rollen.some((r) => liste.includes(r)) || jeKontoGilt(name, rollen);   // Q6 (20261113432720) : + la ligne du compte connecté, sous read_from["rechte.je_konto"] = "ein" seulement (en bas)
-}
+} import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ hatRecht });   // A61 (QUELLEN) : le droit déposé pour la V2 (kern/appTor.js), qui n'importe plus ce fichier
 
 /** Les profils qui portent ce droit (table, sinon standard). */
 export const rollenMitRecht = (name) => liveRollen(name) || standardRollen(name) || [];

@@ -1,0 +1,30 @@
+diff --git a/src/modules/v2/anschluss/__tests__/anschluss-lesen-1217.test.js b/src/modules/v2/anschluss/__tests__/anschluss-lesen-1217.test.js
+index dc87165170..59cfb619c4 100644
+--- a/src/modules/v2/anschluss/__tests__/anschluss-lesen-1217.test.js
++++ b/src/modules/v2/anschluss/__tests__/anschluss-lesen-1217.test.js
+@@ -109,12 +109,24 @@ describe("16.7 · clé concept:v2_echte_daten_1217 (AUS = la copie fictive, le l
+   });
+ });
+ 
++// C2 I154c (19.12.2026) — deux PORTES A61 voulues nomment « supabase » (un nom de fonction, AUCUN import de supabase) :
++//   · kern/appTor.js               — REPRISE cead9902aa (A61 (2), la porte : le client est déposé par l'app, jamais importé) ;
++//   · anschluss/vertretungSicht1219.js — REPRISE 7d82e819c6 (A56 n°29, lit par appSupabase de kern/appTor.js).
++// Elles sont admises par leur CHEMIN EXACT et pour ce seul motif. Tout autre fichier qui nomme supabase, tout import de
++// supabase, tout paquet, tout réseau reste rouge. Le refus de la paie et de woche.js reste TOTAL (dateien ET lohn vides).
++const PORTEN_A61 = new Set([
++  resolve(__dirname, "..", "..", "kern", "appTor.js") + ": nennt supabase",
++  resolve(__dirname, "..", "vertretungSicht1219.js") + ": nennt supabase",
++]);
++const ausserPorten = (verboten) => verboten.filter((v) => !PORTEN_A61.has(v));
++
+ describe("16.7 · lecture seule, sans paie", () => {
+   for (const f of ["index.js", "lesen.js", "quellen.js", "datenFehlen.js", "schalter.js", "fingerabdruck.js", "neuberechnen.js"]) {
+     it(`${f} : aucune chaîne vers la paie, woche.js, supabase, réseau`, () => {
+       const r = reinheit(resolve(__dirname, "..", f));
+       expect(r.dateien.filter((x) => PAIE.test(x))).toEqual([]);
+-      expect(r.verboten).toEqual([]);
++      expect(r.lohn).toEqual([]);
++      expect(ausserPorten(r.verboten)).toEqual([]);
+     });
+   }
+ });

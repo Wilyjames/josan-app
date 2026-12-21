@@ -53,7 +53,7 @@ describe("V6.ln · projekte · notation · ② ③ gestes, plafonds, couverture"
     expect(soll.filter((k) => !haben.has(k))).toEqual([]);
     expect([...haben].filter((k) => !soll.includes(k))).toEqual([]);
   });
-  fall("V6.ln", LN_GESTEN, LN_AUSLOESER, 47, 17, "ln.ln.erloes.erloesZuordnen", "Die Porte nimmt den Datensatz der Ansicht (Eintrag, Register, Box): ein Entwurf trägt nur einfache Werte — der Zwilling schlägt vor: höchstens Stufe 2", { 1: 11, 2: 14, 3: 14, 4: 8 });
-  fall("V6.projekte", PROJEKTE_GESTEN, PROJEKTE_AUSLOESER, 29, 18, "pj.projektierung.pruefung.pdfAblegen", "Das PDF oder die Datei entsteht in der offenen Ansicht (Druckmotor, Gerät): ohne sie nichts abzulegen oder zu senden: höchstens Stufe 1", { 1: 8, 2: 14, 3: 3, 4: 4 });
+  fall("V6.ln", LN_GESTEN, LN_AUSLOESER, 47, 17, "ln.ln.erloes.erloesZuordnen", "Die Porte nimmt den Datensatz der Ansicht (Eintrag, Register, Box): ein Entwurf trägt nur einfache Werte — der Zwilling schlägt vor: höchstens Stufe 2", { 1: 11, 2: 15, 3: 13, 4: 8 });   // LOT projekte-deckel : ln.nachtragAbrechnen 3 → 2 (Nachtrag = Projekt)
+  fall("V6.projekte", PROJEKTE_GESTEN, PROJEKTE_AUSLOESER, 29, 18, "pj.projektierung.pruefung.pdfAblegen", "Das PDF oder die Datei entsteht in der offenen Ansicht (Druckmotor, Gerät): ohne sie nichts abzulegen oder zu senden: höchstens Stufe 1", { 1: 9, 2: 20 });   // LOT projekte-deckel (18.12) : plus aucun pas pj.* au-dessus de 2
   fall("V6.notation", NOTATION_GESTEN, NOTATION_AUSLOESER, 7, 3, "nt.notation.schuldfrage.schuldEntscheiden", "Art. 22 DSGVO: eine Entscheidung über eine Person (Note, Schuld, Löschung einer Bewertung) trifft nicht die Maschine allein — nur ein Mensch: höchstens Stufe 1", { 1: 4, 3: 1, 4: 2 });
 });

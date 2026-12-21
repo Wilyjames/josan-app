@@ -21,7 +21,7 @@ import { RUECKBAU_SCHALTER } from "../schalter.js";
 import { VERTEILUNG_SCHALTER as KATALOG } from "../../stand.js";
 
 const ALT = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "zwilling:verteilung_1204": "an" };
-beforeEach(() => { KARTE.an = new Set(); schalterLeserSetzen(() => ALT); });
+beforeEach(() => { KARTE.an = new Set(); schalterLeserSetzen(() => ({ ...ALT, ...Object.fromEntries([...KARTE.an].map((k) => [k, "an"])) })); });   // DOSSIER (19.12, A61) : + la carte du mock (zwillingRegler lit le lecteur pur)
 afterEach(() => { schalterLeserSetzen(null); });
 
 describe("① la carte qui double le catalogue", () => {

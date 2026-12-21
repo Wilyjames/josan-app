@@ -16,7 +16,9 @@ export const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 // Règle de C (paie-garde.mjs, 19.12) — insensible à la casse ; à garder ALIGNÉE avec elle (C : gardeFsStreng).
 export const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
 const norm = (p) => String(p && p.href ? new URL(p.href).pathname : p).split(path.sep).join("/");
-export const istPaie = (p) => PAIE_REGEL.test(norm(p));
+// C2 1219e (ordre COORD2 13:38Z) : + la règle LARGE de C (« lohn » n'importe où dans le chemin, src/__tests__/*lohn*/ compris) AVANT toute lecture.
+import { istPaie as istPaieC } from "../paie-garde.mjs";
+export const istPaie = (p) => PAIE_REGEL.test(norm(p)) || istPaieC(p);
 
 const ENDUNG = /\.(m?js|jsx)$/;
 const KANDIDATEN = ["", ".js", ".jsx", ".mjs", "/index.js", "/index.jsx"];

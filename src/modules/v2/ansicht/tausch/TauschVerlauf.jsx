@@ -1,0 +1,41 @@
+// ============================================================
+//  V2 · ANSICHT · tausch/TauschVerlauf.jsx (compte 3, 20.12.2026, concept §4.1 l.250) — l'échange en quatre états, lu sur les vraies demandes.
+//  Par échange accepté : le jour et les quatre états (Zustimmung · Im Plan · Bestätigung an die Mitarbeiter · Ergebnis). Jamais un nom,
+//  un motif, une Baustelle. Une étape sans source lue s'écrit « nicht gelesen ». Clé concept:v2_tausch_verlauf_1220 (AUS) :
+//  `tauschVerlaufDazu` rend `null` (même valeur, rien dans l'arbre). Pas de droit (Mitarbeiter, autres profils) : `null`, rien lu.
+//  Hôte : einsatzsteuerung/components/PlanungsPanel.jsx (1 import, 1 appel).
+// ============================================================
+import { tt } from "../../../../i18n.js";
+import { V2Stil, NeuMarke } from "../Teile.jsx";
+import { tauschVerlaufLesen, profilAusAkteur } from "./tauschVerlaufEcht.js";
+
+export function TauschVerlauf({ r }) {
+  if (!r || r.aus || !r.recht) return null;
+  return (
+    <section className="v2e" aria-label={tt("Tausch · vier Stände")} data-v2-tausch-verlauf="">
+      <V2Stil />
+      <div className="v2e-karte v2e-neu">
+        <NeuMarke />
+        <p className="v2e-ueber">{tt("Tausch · vier Stände · echte Daten · nur lesen")}</p>
+        <p className="v2e-satz" {...(r.gelesen ? {} : { "data-v2-nicht-gelesen": "" })}>{tt(r.text)}</p>
+        {r.gelesen ? (
+          <ul>
+            {r.zeilen.map((z, i) => (
+              <li key={`${z.tag}-${i}`} data-tausch={z.stand}>
+                {tt("Tausch")} {z.tag}: {z.schritte.map((s) => `${tt(s.name)} · ${tt(s.stand)}`).join(" — ")}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+/** Pour l'hôte : `null` quand la clé est AUS, illisible ou que le profil n'a pas le droit ; sinon l'écran. */
+export function tauschVerlaufDazu(ich) {
+  try {
+    const r = tauschVerlaufLesen({ profil: profilAusAkteur(ich) });
+    return r.aus || !r.recht ? null : <TauschVerlauf r={r} />;
+  } catch { return null; }
+}

@@ -20,6 +20,7 @@ import { KOMPASS_SCHWERPUNKT } from "../../../../lib/kompass.js";
 import { WO_PROFIL } from "../../../tagesbericht/ablaufSicht.js";
 import { VERTRETUNG_VORSCHLAG } from "../../../zwillingRegler/vertretungVorschlag.js";
 import { lesenFiche, ELEMENT_IDS, CODE, BAHNHOF, NICHT_GEMESSEN, NICHT_GELESEN, profilSchritte, zeilenAn, kanalVon, klar, GESCHUETZT_STANDARD } from "../fiche.js";
+import { istPaieName } from "../../../../__tests__/_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const PROFIL_NAMEN = DROLE_LABEL;
@@ -312,9 +313,11 @@ describe("O7 · contre-calcul", () => {
       const m = RELEVE.elemente[id].motor; if (!m || !m.datei) continue;
       if (/katalogModelle-1204/.test(m.datei)) { zaehle("registre · source interdite remplacée par profilVerteilungV2", false, id); continue; }
       const d = m.datei.split(/[ #·]/)[0];
-      if (!cache.has(d)) cache.set(d, fs.existsSync(path.join(WURZEL, d)) && fs.statSync(path.join(WURZEL, d)).isFile() ? fs.readFileSync(path.join(WURZEL, d), "utf8") : null);
+      const paieDatei = istPaieName(d);   // C3 K-BANCS-ATTRAPE 19.12 : un fichier de PAIE n'est jamais lu (présence par stat seul ; « nom dans le fichier » : NON PROUVÉ)
+      if (!cache.has(d)) cache.set(d, fs.existsSync(path.join(WURZEL, d)) && fs.statSync(path.join(WURZEL, d)).isFile() ? (paieDatei ? "" : fs.readFileSync(path.join(WURZEL, d), "utf8")) : null);
       const text = cache.get(d);
       zaehle("registre · fichier présent", text != null, id, d);
+      if (paieDatei) continue;
       // les noms de code de la colonne « funktion » (camelCase, snake_case, MAJUSCULES) : au moins un se trouve dans le fichier
       const woerter = (String(m.funktion || "").match(/[A-Za-z_$][A-Za-z0-9_$]*/g) || []).filter((w) => /[a-z][A-Z]|_|^[A-Z]{2,}/.test(w) && w.length > 3);
       if (text != null && woerter.length) zaehle("registre · nom dans le fichier", woerter.some((w) => text.includes(w)), id, `${woerter[0]} @ ${d}`);

@@ -23,6 +23,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "
 import { join, relative, basename } from "node:path";
 import { execFileSync } from "node:child_process";
 import { ALLE as RECETTE_FAELLE, geprueft } from "../../src/modules/v2/recette/katalog.js";
+import { istPaie, istPaieMigration } from "../paie-garde.mjs";
 
 const R = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
 const V2 = join(R, "src/modules/v2");
@@ -30,7 +31,10 @@ const arg = (n, d = null) => { const i = process.argv.indexOf(n); return i > 0 &
 const AUS = arg("--aus", join(R, "docs/v2-1216/REGISTRE-LIVRAISON.md"));
 const RF = arg("--read-from", join(R, "docs/v2-1216/registre/read_from.json"));
 const git = (...a) => { try { return execFileSync("git", a, { cwd: R, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
-const lies = (p) => { try { return readFileSync(p, "utf8"); } catch { return ""; } };
+// C2 1219e (ordre COORD2 14:14Z) : un chemin de paie (« lohn » n'importe où, règle commune istPaie) ou une migration *lohn* n'est
+// JAMAIS lu : il est sauté AVANT la lecture (rend "", comme un fichier absent) ; les parcours ne descendent pas dedans.
+const paieWeg = (p) => istPaie(p) || istPaieMigration(p) || /lohn/i.test(relative(R, String(p)));
+const lies = (p) => { if (paieWeg(p)) return ""; try { return readFileSync(p, "utf8"); } catch { return ""; } };
 const sek = (s) => s.split(".").map(Number);
 const sekSort = (a, b) => { const [x, y] = [sek(a), sek(b)]; return x[0] - y[0] || x[1] - y[1]; };
 const zelle = (s) => String(s == null || s === "" ? "—" : s).replace(/\|/g, "\\|").replace(/\n/g, " ");
@@ -39,7 +43,7 @@ const zelle = (s) => String(s == null || s === "" ? "—" : s).replace(/\|/g, "\
 const KEY_RE = /["'`]([a-z0-9]+:[a-z0-9_]+)["'`]/g;
 function alleDateien(d, filter) {
   if (!existsSync(d)) return [];
-  return readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alleDateien(p, filter) : filter(p) ? [p] : []; });
+  return readdirSync(d).flatMap((n) => { const p = join(d, n); if (paieWeg(p)) return []; return statSync(p).isDirectory() ? alleDateien(p, filter) : filter(p) ? [p] : []; });   // C2 1219e : la paie n'est ni parcourue ni lue
 }
 const istCode = (p) => /\.(m?js|jsx)$/.test(p);
 const istTest = (p) => /\.test\.(m?js|jsx)$/.test(p) && !/\/_[^/]*$/.test(p);
@@ -150,7 +154,7 @@ function funktion({ id, dateien, tests, schluessel, dir = null }) {
   ];
   let stand = "—";
   for (const [n, ok] of stufen) { if (!ok) break; stand = n; }
-  const revision = git("log", "-1", "--format=%h %cs", "--", ...code) || "—";
+  const revision = (code.length ? git("log", "-1", "--format=%h %cs", "--", ...code) : fiches.length ? git("log", "-1", "--format=%h %cs", "--", ...fiches.map(fiche)) : "") || "—";   // 19.12 (C) : sans fichier de code, jamais « git log -1 » nu (= HEAD, --check jamais vert) ; la fiche, sinon « — »
   // les cas de recette (katalog.js) : le moteur du cas est dans le code de la fonction, ou son test est un banc de la fonction
   const faelle = RECETTE_FAELLE.filter((c) => (dir && c.motor.modul === rel(dir)) || (c.test && bank.includes(c.test))).map((c) => ({ id: c.id, g: geprueft(c.id) }));
   const sektionen = new Set();
@@ -190,8 +194,12 @@ for (const d of dirs) {
     continue;
   }
   const text = code.map(lies).join("\n");
-  const eigen = [...new Set([...text.matchAll(/["'`](concept:v2_[a-z0-9_]+_121[67])["'`]/g)].map((m) => m[1]))]
+  // BESOIN C2-REGISTRE / C2-EQUIPE (19.12) : clés _121\d ; la plus ancienne génération de clé du dossier reste seule principale
+  // (1216/1217 inchangées ; 1218/1219 seulement pour un dossier sans clé plus ancienne — sinon zeit perdrait « aktiviert »).
+  const kandidaten = [...new Set([...text.matchAll(/["'`](concept:v2_[a-z0-9_]+_121\d)["'`]/g)].map((m) => m[1]))]
     .filter((k) => k.includes(`v2_${d}_`) || k.includes(`v2_${{ anschluss: "echte_daten" }[d] || d}_`));
+  const erste = Math.min(...kandidaten.map((k) => Number(k.slice(-4))));
+  const eigen = kandidaten.filter((k) => Number(k.slice(-4)) === erste);
   FUNKTIONEN.push(funktion({ id: d, dateien: code, tests, schluessel: eigen, dir: join(V2, d) }));
 }
 // le registre lui-même (4.4) : un script du dépôt, sans clé

@@ -1,5 +1,6 @@
 // Harnais pglite partagé du lot notif-bout-en-bout : toutes les migrations du
 // dépôt, dans l'ordre, sur un décor minimal (vault, cron, net).
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -43,7 +44,7 @@ export async function basisDb() {
     .filter((f) => !Object.values(VORHER).includes(f))
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   for (const f of dateien) {
-    try { await db.exec(ohneExt(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneExt(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
   await db.exec("set timezone to 'UTC'");

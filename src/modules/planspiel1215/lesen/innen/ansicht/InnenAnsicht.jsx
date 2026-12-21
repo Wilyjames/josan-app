@@ -21,9 +21,12 @@
 //   objet sans art/titel (Mitarbeiter) → objektRender d'abord, sinon carte « Objekt ».
 //   onZiel reçoit l'id liée (« baustelle:<id> », « mitarbeiter:<id> », « fahrzeug:<id> »…), l'étape du fil (pfad[i].ziel),
 //   ou « innen:<domaine> » quand l'objet porte son propre intérieur (o.innen, ex. maisons du Zwilling).
+//   ablaufZiel(ablaufId) → « ablauf:<id> » | null (19.12, PLANSPIEL-2) : l'hôte le passe quand la clé
+//   planspiel:ablauf_innen_1218 est AN (lesen/innen/ablauf.js#ablaufZiel) ; chaque ligne « Abläufe » porte alors
+//   « Ablauf öffnen » → onZiel(« ablauf:<id> »). Absent (clé AUS) : aucun bouton, rien ne change.
 // ============================================================
-import { innenCss } from "./stil.js";   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // fix:planspiel_null_1218 (AUS : null → comme avant)
-import { nichtGelesenAnzeige } from "../quelleWort.js";   import { innenTexteAn, zustandKlar, nichtGelesenKlar } from "../../../../../lib/fixPlanspielInnenTexte1219.js";   // une clé de source → son mot allemand (19.12) ; TEXTE 1219 : fix:planspiel_texte_1219 (AUS = hier)
+import { innenCss } from "./stil.js";   import { form1220 } from "./innenForm1220.js";   export { form1220 };   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { keineEintraege1220 } from "../../../../../lib/fixPlanspielInnenQuellen1220.js";   import { ablaeufeZahl1220 } from "../../../../../lib/fixPlanspielAblaeufeZahl1220.js";   /* P-INNEN-BAU-LESEN C : « N laufen · M im Katalog » (AUS : le nombre) */   /* P-INNEN-QUELLEN 1220 : source des objets LUE et vide → « Keine Einträge. » (AUS : null) */   // fix:planspiel_null_1218 (AUS : null → comme avant)
+import { kastenLinks1220 } from "../../../../../lib/fixPlanspielInnenLiensKasten1220.js";   import { nichtGelesenAnzeige } from "../quelleWort.js";   import { innenTexteAn, zustandKlar, nichtGelesenKlar } from "../../../../../lib/fixPlanspielInnenTexte1219.js";   import { knopfGrundRest } from "../../../../../lib/fixKnopfGrundRest1220.js";   /* fix:knopf_grund_rest_1220 (AUS : à l'octet) */   // une clé de source → son mot allemand (19.12) ; TEXTE 1219 : fix:planspiel_texte_1219 (AUS = hier)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
 export const INNEN_SCHLUESSEL = INNEN_ANSICHT_SCHALTER;
@@ -92,7 +95,7 @@ export function label(tabelle, k) {
 }
 const GELD = /^(betrag\w*|beitrag|netto|brutto|eingegangen|offen|summe|erloes|kosten)$/i;
 const ZUSTAND_TON = [
-  [{ test: (z) => /gestoppt|nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i.test(String(z).replace(/teilweise gestoppt/gi, "\u0000")) }, "gefahr"],   // sans lookbehind (iOS < 16.4) : « teilweise gestoppt » n'est pas « gestoppt »
+  [{ test: (z) => { const s = String(z); return /nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i.test(s) || [...s.matchAll(/gestoppt/gi)].some((m) => !/^teilweise $/i.test(s.slice(Math.max(0, m.index - 10), m.index))); } }, "gefahr"],   // sans lookbehind (iOS < 16.4), égal à l'ancien motif à lookbehind (fuzz 0 écart) : « gestoppt » compte sauf si les 10 caractères d'avant sont « teilweise »
   [/bald|offen|niedrig|pruefung|prüfung|leitung|erwartet|wartet|gemeldet|befristet|künftig|unterwegs|werkstatt|bestellt|zu bestätigen|knapp|zugeordnet|nicht geprüft|teilweise gestoppt|nicht belegt|einspruch|fällig|vorschlag/i, "warn"],
   [/gültig|gueltig|bezahlt|erledigt|akzeptiert|vorhanden|vorrätig|laufend|eingereicht|verfuegbar|verfügbar|geliefert|abgelegt|unterschrieben|bereit|frei|\baktiv|läuft|ausgeführt|eingestellt/i, "ok"],
 ];
@@ -251,7 +254,7 @@ function ObjektZeile({ innen, o, onZiel, links: roh, treffer }) {
   const links = mitInnen(o, roh);
   return (
     <li className={treffer ? "pi-zeile pi-treffer" : "pi-zeile"} data-treffer={treffer ? "" : undefined} style={{ "--pi-z": farbe(o.zustand) }}>
-      <span className="pi-t">{o.titel || o.anzeige || o.id || "Objekt"}</span>
+      <span className="pi-t">{form1220(o.titel || o.anzeige || o.id || "Objekt")}</span>
       <Zustand z={o.zustand} text={o.zustandText} />
       {o.stand && o.stand !== NG && <span className="pi-k">{wertText("stand", o.stand)}</span>}
       {links.slice(0, 3).map((l, i) => <LinkKnopf key={`${l.nach}${l.art}${i}`} innen={innen} nach={l.nach} art={l.art} titel={l.titel} onZiel={onZiel} />)}
@@ -270,12 +273,18 @@ function Mehr({ n, gezeigt, schluessel, onAlle }) {
     : <p className="pi-leer">+{zahlText(n - gezeigt)} weitere</p>;
 }
 
-function AblaufListe({ liste }) {
+function AblaufListe({ liste, onZiel, ablaufZiel }) {
+  const zielVon = (a) => {
+    if (typeof onZiel !== "function" || typeof ablaufZiel !== "function") return null;
+    try { const z = ablaufZiel(a.ablaufId || a.id); return typeof z === "string" && z.startsWith("ablauf:") ? z : null; } catch { return null; }
+  };
   return (
-    <ul className="pi-liste">{liste.map((a, i) => (
+    <ul className="pi-liste">{liste.map((a, i) => { const ziel = zielVon(a); return (
       <li key={`${a.ablaufId || a.id || "ablauf"}-${i}`} className="pi-zeile" style={{ display: "block" }}>
         <span className="pi-t">{umlautText(a.name || a.ablaufId)}</span>{" "}
         <span className="pi-k">{istZahl(a.laufend) ? `${zahlText(a.laufend)} laufend` : NG}</span>
+        {ziel && <>{" "}<button type="button" className="pi-link" onClick={() => onZiel(ziel)} data-art="ablauf"
+          aria-label={`Ablauf öffnen: ${umlautText(a.name || a.ablaufId)}`}>Ablauf öffnen<span aria-hidden="true"> ↗</span></button></>}
         {Array.isArray(a.schritte) && a.schritte.length > 0 && (
           <ol className="pi-schritte">{a.schritte.map((s, i) => (
             <li key={`${s.nr}-${i}`} className="pi-schritt" data-offen={istZahl(s.offen) && s.offen > 0 ? "" : undefined}>
@@ -284,7 +293,7 @@ function AblaufListe({ liste }) {
           ))}</ol>
         )}
       </li>
-    ))}</ul>
+    ); })}</ul>
   );
 }
 
@@ -292,7 +301,7 @@ function SignalListe({ liste, innen, onZiel }) {
   return (
     <ul className="pi-liste">{liste.map((s, i) => (
       <li key={`${s.code || s.id || "signal"}-${i}`} className="pi-zeile" style={{ "--pi-z": istZahl(s.anzahl) && s.anzahl > 0 ? "var(--pi-warn)" : "var(--pi-leise)" }}>
-        <span className="pi-t">{umlautText(s.titel || s.code)}</span>
+        <span className="pi-t">{umlautText(form1220(s.titel || s.code))}</span>
         <span className="pi-zustand" data-ton={istZahl(s.anzahl) && s.anzahl > 0 ? "warn" : "neutral"}><span aria-hidden="true">{istZahl(s.anzahl) && s.anzahl > 0 ? "◷ " : "· "}</span>{istZahl(s.anzahl) ? zahlText(s.anzahl) : NG}</span>
         {(s.objekte || []).slice(0, 3).map((id, i) => <LinkKnopf key={`${id}-${i}`} innen={innen} nach={id} art="signal" onZiel={onZiel} />)}
       </li>
@@ -327,14 +336,14 @@ export function trifft(filter, was, x) {
 export const ANKER = Object.freeze(["stand", "objekte", "ablaeufe", "signale", "gesten"]);
 
 export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, thema, nacht = false, objektRender, vorObjekten, nachObjekten, titelZusatz,
-  anker = null, filter = null, aktionen = null, alle = null, onAlle = null, standZusatz = null }) {
+  anker = null, filter = null, aktionen = null, alle = null, onAlle = null, standZusatz = null, ablaufZiel = null }) {
   const I = innen && typeof innen === "object" ? innen : { verweigert: true };
   const stand = I.stand && typeof I.stand === "object" ? I.stand : {};
   const titel = I.titel || (pfad.length ? pfad[pfad.length - 1].titel : "Innen");
   const objekteListe = Array.isArray(I.objekte);   // lesenInnenBaustelle rend un objet : la vue spéciale le dessine
   const objekte = objekteListe ? I.objekte.filter((o) => o && typeof o === "object") : [];
   const alleLinks = Array.isArray(I.links) ? I.links : [];
-  const linksVon = (id) => alleLinks.filter((l) => l.von === id);
+  const linksVon = (id) => kastenLinks1220(I, alleLinks.filter((l) => l.von === id));   // P-INNEN-LIENS-KASTEN (fix:planspiel_innen_liens_kasten_1220, AUS : le même tableau)
   const gruppen = [];
   for (const o of objekte) {
     const art = typeof o.art === "string" && o.art ? o.art : "objekt";
@@ -379,8 +388,8 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
       <style>{innenCss()}</style>
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
-          <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
-          <ol className="pi-pfad" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          <button type="button" className="pi-knopf" disabled={!zurueck} title={knopfGrundRest(!zurueck, "Schon auf der obersten Ebene")} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
+          <ol className="pi-pfad">
             {pfadVoll.map((p, i) => {
               const letzt = i === pfadVoll.length - 1;
               return (
@@ -420,7 +429,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {vorObjekten}
 
-            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={objekteNichtGelesen(I, objekte) || objekte.length} leer={objekteNichtGelesen(I, objekte) ? "Objekte: nicht gelesen." : "Keine Objekte gelesen."} kinder={gruppen.length ? gruppen.map((g, gi) => (
+            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={keineEintraege1220(I, objekte) ? 0 : objekteNichtGelesen(I, objekte) || objekte.length} leer={keineEintraege1220(I, objekte) || (objekteNichtGelesen(I, objekte) ? "Objekte: nicht gelesen." : "Keine Objekte gelesen.")} kinder={gruppen.length ? gruppen.map((g, gi) => (
               <Teil key={`${g.art}-${gi}`} titel={label(ART_TEXT, g.art)} anzahl={g.liste.length}
                 offen={g.liste.some((o) => tObj.has(o)) || (tObj.size === 0 && g.liste.length <= KARTEN_MAX && (objekte.length <= OFFEN_MAX || gi === 0))} kinder={
                 g.liste.length <= KARTEN_MAX ? (
@@ -439,12 +448,12 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {nachObjekten}
 
-            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || laufendNichtGelesen(I, ablaeufe) || ablaeufe.length} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || (laufendNichtGelesen(I, ablaeufe) ? "Abläufe: nicht gelesen." : "Keine Abläufe.")} kinder={ablaeufe.length ? (
+            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || laufendNichtGelesen(I, ablaeufe) || ablaeufeZahl1220(ablaeufe.length, { innen: I, laufend, ng: laufendNG, zahl: zahlText(laufend.length) })} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || (laufendNichtGelesen(I, ablaeufe) ? "Abläufe: nicht gelesen." : "Keine Abläufe.")} kinder={ablaeufe.length ? (
               <>
-                {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} /></div>}
-                {laufend.length > 0 ? <AblaufListe liste={laufend} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}
+                {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} onZiel={onZiel} ablaufZiel={ablaufZiel} /></div>}
+                {laufend.length > 0 ? <AblaufListe liste={laufend} onZiel={onZiel} ablaufZiel={ablaufZiel} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}
                 {ruhend.length > 0 && <Teil titel="Ruhend oder nicht gelesen" anzahl={ruhend.length} offen={false} kinder={<>
-                  <AblaufListe liste={kappen(ruhend, "ablaeufe", alle)} />
+                  <AblaufListe liste={kappen(ruhend, "ablaeufe", alle)} onZiel={onZiel} ablaufZiel={ablaufZiel} />
                   <Mehr n={ruhend.length} gezeigt={kappen(ruhend, "ablaeufe", alle).length} schluessel="ablaeufe" onAlle={onAlle} /></>} />}
               </>
             ) : null} />
@@ -462,7 +471,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
             <Teil id={ank === "gesten" ? "pi-gesten" : undefined} titel="Gesten" anzahl={gestenText || gesten.length} offen={tGes.length > 0 || ank === "gesten"} leer={gestenText || "Keine Gesten."} kinder={gesten.length ? (
               <><ul className="pi-liste">{kappen([...tGes, ...gesten.filter((g) => !tGes.includes(g))], "gesten", alle).map((g, i) => (
                 <li key={`${g.gesteId || g.id || "geste"}-${i}`} className={tGes.includes(g) ? "pi-zeile pi-treffer" : "pi-zeile"} data-treffer={tGes.includes(g) ? "" : undefined}>
-                  <span className="pi-t">{umlautText(g.titel || g.gesteId)}</span>
+                  <span className="pi-t">{umlautText(form1220(g.titel || g.gesteId))}</span>
                   {Array.isArray(g.fuer) && g.fuer.length > 0 && <span className="pi-k">für {zahlText(g.fuer.length)}</span>}
                   {typeof g.link === "string" && g.link.startsWith("/") ? <a className="pi-knopf" href={g.link}>Öffnen <span aria-hidden="true">→</span></a> : <span className="pi-k">kein Link</span>}
                 </li>

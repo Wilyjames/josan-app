@@ -33,3 +33,5 @@ Konzept TB.2 v7 §4 „C“, Los **C1-d** („référentiel « Signale » + tuil
 ## Rückweg
 
 `read_from["tagesbericht:signale"] = "aus"` (UPDATE ||). Die gesetzten Zeilen von `tagesbericht_signale` bleiben (sie gehören zu `tagesbericht:vorrat`).
+
+**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.

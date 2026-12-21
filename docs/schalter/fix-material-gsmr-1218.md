@@ -5,6 +5,8 @@ le matériel écrit « GSM-R » (ou « Gsmr », « GMSR ») est l'article du Lag
 Excel doit le reconnaître à l'avenir. Clé lue côté client seulement (`src/lib/materialGsmr1218.js`, appelée par
 `materialSchluessel` dans `src/modules/material/materialName.js`). Aucune migration → pas d'entrée dans `ETAT-CIBLE.json`.
 
+**Profil** : Büro-Profile mit Zugang zu Material / Lager: „GSM-R“ aus dem Plan wird dem Lagerartikel „Orange-GSMR“ zugeordnet. Rechte unverändert.
+
 **Le défaut** : la clé de comparaison de « GSM-R », « Gsmr », « GMSR » est `gsmr` (sigles de la maison) ; celle de
 « Orange-GSMR » est `orang gsmr` (le pluriel « -e » tombe). Depuis que l'article s'appelle « Orange-GSMR », un « GSM-R »
 du plan ne se rattache plus (ni par la clé, ni par le début de la clé) : « Nicht im Lagerbestand ».

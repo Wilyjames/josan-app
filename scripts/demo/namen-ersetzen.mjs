@@ -22,7 +22,7 @@
 //    node scripts/demo/namen-ersetzen.mjs            → remplace, et compte
 //    node scripts/demo/namen-ersetzen.mjs --pruefen  → compte seulement (code 1 s'il en reste)
 // ============================================================
-import fs from "node:fs";
+import { gardeFs } from "../paie-garde.mjs"; import fsRoh from "node:fs"; const fsG = gardeFs(fsRoh); const fs = fsG;
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";

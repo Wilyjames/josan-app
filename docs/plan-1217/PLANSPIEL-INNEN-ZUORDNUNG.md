@@ -7,23 +7,23 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 
 | Intérieur | éléments servis |
 |---|---|
-| antraege | 16 |
-| baustelle | 15 |
-| berichte | 59 |
-| fahrgemeinschaft | 10 |
-| finanzen | 46 |
-| fuhrpark | 40 |
+| antraege | 15 |
+| baustelle | 14 |
+| berichte | 47 |
+| fahrgemeinschaft | 9 |
+| finanzen | 45 |
+| fuhrpark | 37 |
 | kommunikation | 11 |
-| kraftstoff | 26 |
-| material | 30 |
+| kraftstoff | 23 |
+| material | 27 |
 | mitarbeiter | 4 |
 | profil | 185 |
 | projekte | 44 |
-| qm | 52 |
-| signale | 164 |
-| unterkunft | 18 |
-| verwaltung | 36 |
-| wochenplan | 97 |
+| qm | 46 |
+| signale | 202 |
+| unterkunft | 17 |
+| verwaltung | 34 |
+| wochenplan | 93 |
 | zwilling | 474 |
 
 | kein Inneres : raison | éléments |
@@ -940,53 +940,53 @@ Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.js
 | `sicht.mein` | — | — | — | kein Inneres (kein Haus in der Stadt, nur die Fiche) |
 | `sicht.regler` | — | — | — | kein Inneres (kein Haus in der Stadt, nur die Fiche) |
 | `sig.abwesenheit_offen` | antraege | objekte | {"titel": "Abwesenheit"} | nur der Zustand « abwesend », nie der Grund |
-| `sig.anforderung_ueberfaellig_anschlaege` | berichte | signale | {"code": "anforderung_ueberfaellig_anschlaege"} |  |
-| `sig.anforderung_ueberfaellig_bestaetigung` | wochenplan | signale | {"code": "anforderung_ueberfaellig_bestaetigung"} |  |
-| `sig.anforderung_ueberfaellig_checkliste` | berichte | signale | {"code": "anforderung_ueberfaellig_checkliste"} |  |
-| `sig.anforderung_ueberfaellig_kraftstoff` | kraftstoff | signale | {"code": "anforderung_ueberfaellig_kraftstoff"} |  |
-| `sig.anforderung_ueberfaellig_ln` | berichte | signale | {"code": "anforderung_ueberfaellig_ln"} |  |
-| `sig.anforderung_ueberfaellig_verfuegbarkeit` | wochenplan | signale | {"code": "anforderung_ueberfaellig_verfuegbarkeit"} |  |
-| `sig.aufgabe_blockiert` | signale | signale | {"code": "aufgabe_blockiert"} |  |
-| `sig.aufgabe_ueberfaellig` | signale | signale | {"code": "aufgabe_ueberfaellig"} |  |
-| `sig.beleg_fehlt` | kraftstoff | signale | {"code": "beleg_fehlt"} |  |
-| `sig.bericht_kritisch` | berichte | signale | {"code": "bericht_kritisch"} |  |
-| `sig.bestand_niedrig` | material | signale | {"code": "bestand_niedrig"} |  |
-| `sig.dokument_auffaelligkeit` | verwaltung | signale | {"code": "dokument_auffaelligkeit"} |  |
-| `sig.einweisung_fehlt` | qm | signale | {"code": "einweisung_fehlt"} |  |
-| `sig.fahrt_nach_planaenderung` | fahrgemeinschaft | signale | {"code": "fahrt_nach_planaenderung"} |  |
-| `sig.fahrzeug_bedarf` | fuhrpark | signale | {"code": "fahrzeug_bedarf"} |  |
-| `sig.fahrzeug_tuev_laeuft_ab` | fuhrpark | signale | {"code": "fahrzeug_tuev_laeuft_ab"} |  |
-| `sig.fuehrerschein_laeuft_ab` | fuhrpark | signale | {"code": "fuehrerschein_laeuft_ab"} |  |
-| `sig.kette_schritt_wartet` | signale | signale | {"code": "kette_schritt_wartet"} |  |
-| `sig.kontrolle_offen` | qm | signale | {"code": "kontrolle_offen"} |  |
-| `sig.kraftstoff_offen` | kraftstoff | signale | {"code": "kraftstoff_offen"} |  |
+| `sig.anforderung_ueberfaellig_anschlaege` | signale | objekte | {"element": "sig.anforderung_ueberfaellig", "code": "anforderung_ueberfaellig"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.anforderung_ueberfaellig_bestaetigung` | signale | objekte | {"element": "sig.bestaetigung_offen", "code": "bestaetigung_offen"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.anforderung_ueberfaellig_checkliste` | signale | objekte | {"element": "sig.anforderung_ueberfaellig", "code": "anforderung_ueberfaellig"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.anforderung_ueberfaellig_kraftstoff` | signale | objekte | {"element": "sig.kraftstoff_anfrage", "code": "kraftstoff_anfrage"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.anforderung_ueberfaellig_ln` | signale | objekte | {"element": "sig.ln_fehlt", "code": "ln_fehlt"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.anforderung_ueberfaellig_verfuegbarkeit` | signale | objekte | {"element": "sig.anforderung_ueberfaellig", "code": "anforderung_ueberfaellig"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.aufgabe_blockiert` | signale | objekte | {"element": "sig.aufgabe_blockiert", "code": "aufgabe_blockiert"} | Signal der Stadt |
+| `sig.aufgabe_ueberfaellig` | signale | objekte | {"element": "sig.aufgabe_faellig", "code": "aufgabe_faellig"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.beleg_fehlt` | signale | objekte | {"element": "sig.tankbeleg_mahnung", "code": "tankbeleg_mahnung"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.bericht_kritisch` | signale | objekte | {"element": "sig.bericht_kritisch", "code": "bericht_kritisch"} | Signal der Stadt |
+| `sig.bestand_niedrig` | signale | objekte | {"element": "sig.bestand_niedrig", "code": "bestand_niedrig"} | Signal der Stadt |
+| `sig.dokument_auffaelligkeit` | signale | objekte | {"element": "sig.dokument_auffaelligkeit", "code": "dokument_auffaelligkeit"} | Signal der Stadt |
+| `sig.einweisung_fehlt` | signale | objekte | {"element": "sig.einweisung_fehlt", "code": "einweisung_fehlt"} | Signal der Stadt |
+| `sig.fahrt_nach_planaenderung` | signale | objekte | {"element": "sig.fahrt_nach_planaenderung", "code": "fahrt_nach_planaenderung"} | Signal der Stadt |
+| `sig.fahrzeug_bedarf` | signale | objekte | {"element": "sig.fz_bedarf", "code": "fz_bedarf"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.fahrzeug_tuev_laeuft_ab` | signale | objekte | {"element": "sig.fz_tuev", "code": "fz_tuev"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.fuehrerschein_laeuft_ab` | signale | objekte | {"element": "sig.fuehrerschein_laeuft_ab", "code": "fuehrerschein_laeuft_ab"} | Signal der Stadt |
+| `sig.kette_schritt_wartet` | signale | objekte | {"element": "sig.kette_schritt_wartet", "code": "kette_schritt_wartet"} | Signal der Stadt |
+| `sig.kontrolle_offen` | signale | objekte | {"element": "sig.kontrolle_offen", "code": "kontrolle_offen"} | Signal der Stadt |
+| `sig.kraftstoff_offen` | signale | objekte | {"element": "sig.kraftstoff_anfrage", "code": "kraftstoff_anfrage"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
 | `sig.licht` | signale | signale | {"code": "licht"} |  |
-| `sig.ln_abgelehnt` | berichte | signale | {"code": "ln_abgelehnt"} |  |
-| `sig.ln_fehlt` | berichte | signale | {"code": "ln_fehlt"} |  |
-| `sig.ln_freigabe_ohne_empfaenger` | berichte | signale | {"code": "ln_freigabe_ohne_empfaenger"} |  |
-| `sig.ln_korrektur_angefordert` | berichte | signale | {"code": "ln_korrektur_angefordert"} |  |
-| `sig.ln_ruecklauf_zu_pruefen` | berichte | signale | {"code": "ln_ruecklauf_zu_pruefen"} |  |
-| `sig.ln_scan_ohne_zuordnung` | berichte | signale | {"code": "ln_scan_ohne_zuordnung"} |  |
-| `sig.ln_unterschrift_fehlt` | berichte | signale | {"code": "ln_unterschrift_fehlt"} |  |
-| `sig.ln_zuordnung_abweichung` | berichte | signale | {"code": "ln_zuordnung_abweichung"} |  |
+| `sig.ln_abgelehnt` | signale | objekte | {"element": "sig.ln_klaerung", "code": "ln_klaerung"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.ln_fehlt` | signale | objekte | {"element": "sig.ln_fehlt", "code": "ln_fehlt"} | Signal der Stadt |
+| `sig.ln_freigabe_ohne_empfaenger` | signale | objekte | {"element": "sig.ln_freigabe_ohne_empfaenger", "code": "ln_freigabe_ohne_empfaenger"} | Signal der Stadt |
+| `sig.ln_korrektur_angefordert` | signale | objekte | {"element": "sig.ln_korrektur", "code": "ln_korrektur"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.ln_ruecklauf_zu_pruefen` | signale | objekte | {"element": "sig.ln_eingereicht", "code": "ln_eingereicht"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.ln_scan_ohne_zuordnung` | signale | objekte | {"element": "sig.ln_zuordnung", "code": "ln_zuordnung"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.ln_unterschrift_fehlt` | signale | objekte | {"element": "sig.ln_unterschrift_fehlt", "code": "ln_unterschrift_fehlt"} | Signal der Stadt |
+| `sig.ln_zuordnung_abweichung` | signale | objekte | {"element": "sig.ln_zuordnung", "code": "ln_zuordnung"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
 | `sig.lohn_abrechnung_ungesehen` | — | — | — | kein Inneres (Lohn) |
 | `sig.lohn_ist_abweichung` | — | — | — | kein Inneres (Lohn) |
-| `sig.lv_alarm` | signale | signale | {"code": "lv_alarm"} |  |
-| `sig.ma_nicht_planbar` | wochenplan | signale | {"code": "ma_nicht_planbar"} |  |
-| `sig.material_nicht_bereit` | material | signale | {"code": "material_nicht_bereit"} |  |
-| `sig.material_rueckgabe_ueberfaellig` | material | signale | {"code": "material_rueckgabe_ueberfaellig"} |  |
+| `sig.lv_alarm` | signale | objekte | {"element": "sig.lv_alarm", "code": "lv_alarm"} | Signal der Stadt |
+| `sig.ma_nicht_planbar` | signale | objekte | {"element": "sig.nachweis_blockiert_einsatz", "code": "nachweis_blockiert_einsatz"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.material_nicht_bereit` | signale | objekte | {"element": "sig.material_nicht_bereit", "code": "material_nicht_bereit"} | Signal der Stadt |
+| `sig.material_rueckgabe_ueberfaellig` | signale | objekte | {"element": "sig.material_rueckgabe_faellig", "code": "material_rueckgabe_faellig"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
 | `sig.monat_nicht_abschliessbar` | — | — | — | kein Inneres (Lohn) |
-| `sig.nachweis_laeuft_ab` | verwaltung | signale | {"code": "nachweis_laeuft_ab"} |  |
-| `sig.nk_bewertung_offen` | qm | signale | {"code": "nk_bewertung_offen"} |  |
-| `sig.nk_frist_ueberschritten` | qm | signale | {"code": "nk_frist_ueberschritten"} |  |
-| `sig.nk_wirksamkeit_offen` | qm | signale | {"code": "nk_wirksamkeit_offen"} |  |
+| `sig.nachweis_laeuft_ab` | signale | objekte | {"element": "sig.dokument_ablauf", "code": "dokument_ablauf"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.nk_bewertung_offen` | signale | objekte | {"element": "sig.nk_bewertung_offen", "code": "nk_bewertung_offen"} | Signal der Stadt |
+| `sig.nk_frist_ueberschritten` | signale | objekte | {"element": "sig.nk_frist", "code": "nk_frist"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.nk_wirksamkeit_offen` | signale | objekte | {"element": "sig.nk_frist", "code": "nk_frist"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
 | `sig.ohne` | signale | signale | {"code": "ohne"} | nur die Fiche (kein Haus in der Stadt) |
-| `sig.pflicht_vor_einsatz` | qm | signale | {"code": "pflicht_vor_einsatz"} |  |
-| `sig.rechnung_fehlt` | finanzen | signale | {"code": "rechnung_fehlt"} |  |
-| `sig.schicht_problem` | baustelle | signale | {"code": "schicht_problem"} |  |
-| `sig.schicht_unbestaetigt` | wochenplan | signale | {"code": "schicht_unbestaetigt"} |  |
-| `sig.tausch_offen` | antraege | signale | {"code": "tausch_offen"} |  |
-| `sig.unterkunft_fehlt` | unterkunft | signale | {"code": "unterkunft_fehlt"} |  |
+| `sig.pflicht_vor_einsatz` | signale | objekte | {"element": "sig.nachweis_blockiert_einsatz", "code": "nachweis_blockiert_einsatz"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.rechnung_fehlt` | signale | objekte | {"element": "sig.rechnung_fehlt", "code": "rechnung_fehlt"} | Signal der Stadt |
+| `sig.schicht_problem` | signale | objekte | {"element": "sig.problem_gemeldet", "code": "problem_gemeldet"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.schicht_unbestaetigt` | signale | objekte | {"element": "sig.bestaetigung_offen", "code": "bestaetigung_offen"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
+| `sig.tausch_offen` | signale | objekte | {"element": "sig.tausch_offen", "code": "tausch_offen"} | Signal der Stadt |
+| `sig.unterkunft_fehlt` | signale | objekte | {"element": "sig.unterkunft_entscheidung", "code": "unterkunft_entscheidung"} | Signal der Stadt (im Signal-Plan V2 abgelöst) |
 | `sim.ereignisse` | zwilling | objekte | {"element": "sim.ereignisse"} · ziel org.sim |  |
 | `soll.g1` | projekte | objekte | {"element": "soll.g1"} | im Haus g1 |
 | `soll.g2` | wochenplan | objekte | {"element": "soll.g2"} | im Haus g2 |

@@ -16,6 +16,7 @@
 //  VT-LNS, fixtures propres. À corriger à l'étape 2 si l'API définitive
 //  diverge.
 // ============================================================
+import "../../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import {

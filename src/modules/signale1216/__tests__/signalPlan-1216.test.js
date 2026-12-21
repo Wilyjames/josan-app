@@ -244,7 +244,7 @@ describe("⑧ le Planspiel lit la source sous la clé, AUS à l'octet", async ()
 describe("⑨ C8 K7 : les trous de K6 sous hotfix:signal_trous_1217 (AUS par défaut)", () => {
   const MIT = { ...AN, [TROUS_SCHALTER]: "an" };
   it("seul assistent_relais porte la clé ; le pas d4 existe ; aucune source d'avant reprise (la cloche reste telle quelle)", () => {
-    expect(SIGNALE.filter((s) => s.schalter).map((s) => [s.typ, s.schalter])).toEqual([["assistent_relais", TROUS_SCHALTER], ["entscheidung_auftrag", "concept:v2_ausfuehrung_1218"]]);   // + R4 (18.12) : voir ⑩
+    expect(SIGNALE.filter((s) => s.schalter && !(s.typ in C2_SCHALTER)).map((s) => [s.typ, s.schalter])).toEqual([["assistent_relais", TROUS_SCHALTER], ["entscheidung_auftrag", "concept:v2_ausfuehrung_1218"], ...C2_BESOINS.map(([t, k]) => [t, k])]);   // + R4 (18.12) : voir ⑩ ; + BESOINS C2 : voir ⑪
     const s = signalVon("assistent_relais");
     expect([s.ablauf, s.an, s.kanal, s.vorher]).toEqual(["d4_smart_relais_antwort#1", ["traeger"], "sofort", undefined]);
     expect(schrittVon(s.ablauf).profil).toBe("teamleiter");
@@ -291,5 +291,81 @@ describe("⑩ R4 (18.12) : le signal d'un dossier de décision, sous concept:v2_
   });
   it("aucune ligne au serveur : le plan 20261216300000 ne nomme pas entscheidung_auftrag", () => {
     expect(readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8")).not.toContain("entscheidung_auftrag");
+  });
+});
+
+// ⑪ BESOINS du compte 2 (fenêtre DOSSIER, 18.12) : une entrée par besoin, chacune sous SA clé C2 (absente de read_from = AUS)
+const C2_BESOINS = [
+  ["v2_pilot_anhalten", "concept:v2_pilot_1219", ["chefin"], "sofort"],   // B2
+  ["v2_vergleich_abweichung", "concept:v2_vergleich_1219", ["einsatzleiter"], "digest", "d1_app_dossier#2"],   // B3 (version du patch 04 : avec son pas)
+  ["v2_freigabe_neu_pruefen", "concept:v2_neuberechnen_1219", ["chefin", "einsatzleiter"], "sofort"],   // B4
+  ["ressource_zurueck", "concept:v2_ressource_rueckkehr_1219", ["einsatzleiter", "fuhrpark"], "digest"],   // B5
+];
+describe("⑪ BESOINS C2 : chaque signal sous sa clé C2, AUS = plan identique", () => {
+  const C2_TYPEN = C2_BESOINS.map(([t]) => t);
+  it("forme : clé, destinataires, canal ; aucun pas (raison donnée) ; aucune source d'avant ; GF seulement sa propre décision", () => {
+    for (const [t, k, an, kanal, ablauf = null] of C2_BESOINS) {
+      const s = signalVon(t);
+      expect([t, s.schalter, s.an, s.kanal, s.ablauf, s.vorher]).toEqual([t, k, an, kanal, ablauf, undefined]);
+      if (!ablauf) expect(s.ohneAblauf.length).toBeGreaterThan(10);
+      if (an.includes("chefin")) expect(s.eigene).toBe(true);
+    }
+  });
+  it("clés AUS (absentes, « aus », « AN », « ein ») : aucune lecture ne voit ces signaux", () => {
+    for (const v of [undefined, "aus", "AN", "ein"]) {
+      const k = v === undefined ? AN : { ...AN, ...Object.fromEntries(C2_BESOINS.map(([, key]) => [key, v])) };
+      for (const t of C2_TYPEN) expect([t, kanalFuer(t, k)]).toEqual([t, null]);
+      expect(planspielPlan(k).map((z) => z.typ).filter((t) => C2_TYPEN.includes(t))).toEqual([]);
+      for (const p of BUERO) expect(signaleFuerProfil(p, k).map((x) => x.typ).filter((t) => C2_TYPEN.includes(t))).toEqual([]);
+    }
+    expect(JSON.stringify(planspielPlan(AN))).toBe(JSON.stringify(planspielPlan({ ...AN, ...Object.fromEntries(C2_BESOINS.map(([, key]) => [key, "aus"])) })));
+  });
+  it("clé AN : le canal, chez chaque profil du bureau destinataire ; sans concept:signale_v2_1216 : rien", () => {
+    for (const [t, k, an, kanal] of C2_BESOINS) {
+      const MIT = { ...AN, [k]: "an" };
+      expect([t, kanalFuer(t, MIT)]).toEqual([t, kanal]);
+      for (const p of an.filter((x) => BUERO.includes(x))) expect([t, p, signaleFuerProfil(p, MIT).map((x) => x.typ).includes(t)]).toEqual([t, p, true]);
+      expect([t, kanalFuer(t, { [k]: "an" })]).toEqual([t, null]);
+    }
+  });
+  it("aucune ligne au serveur : le plan 20261216300000 ne nomme aucun de ces signaux", () => {
+    const sql = readFileSync("supabase/migrations/20261216300000_signale_v2.sql", "utf8");
+    for (const t of C2_TYPEN) expect([t, sql.includes(t)]).toEqual([t, false]);
+  });
+});
+
+// C2-BESOINS (compte 2, docs/plan-1217/compte2/besoins/BESOINS.md) : les signaux des branches C2, chacun sous SA clé
+// (AUS par défaut). Liste fermée : un signal sous une autre clé fait rougir ⑨ ; v2_pilot_anhalten et v2_vergleich_abweichung sont dans ⑪ (DOSSIER) ; ici, chaque type présent porte la sienne.
+const C2_SCHALTER = Object.freeze({
+  lektion_revision: "concept:v2_signal_eintraege_1219", v2_falsch_bereit: "concept:v2_signal_eintraege_1219",
+  v2_nachweis_neu_pruefen: "concept:v2_signal_eintraege_1219", team_posten_ohne_loesung: "concept:v2_signal_eintraege_1219",
+  rechnung_offen: "concept:v2_events_factures_1219", auftrag_geaendert: "concept:v2_events_factures_1219",
+  chat_problem: "zwilling:chat_ereignis_1219", stammdaten_unvollstaendig: "concept:v2_stammqualitaet_1219",
+  quelle_veraltet: "concept:v2_maxalter_1219",
+});
+
+describe("⑫ C2-BESOINS (patches du compte 2, hors ⑪) : chaque signal C2 sous sa clé, AUS à l'octet", () => {
+  const c2 = SIGNALE.filter((s) => s.typ in C2_SCHALTER);
+  it("chaque signal C2 présent porte exactement sa clé ; aucun ne reprend une source d'avant", () => {
+    for (const s of c2) expect([s.typ, s.schalter, (s.vorher || []).length]).toEqual([s.typ, C2_SCHALTER[s.typ], 0]);
+  });
+  it("clé C2 absente, « aus » ou autre : aucune lecture ne le voit (signale_v2 AN ou non)", () => {
+    for (const v of [undefined, "aus", "AN", "ein"]) {
+      for (const s of c2) {
+        const k = v === undefined ? AN : { ...AN, [s.schalter]: v };
+        expect(kanalFuer(s.typ, k)).toBeNull();
+        expect(planspielPlan(k).map((z) => z.typ)).not.toContain(s.typ);
+        for (const p of BUERO) expect(signaleFuerProfil(p, k).map((x) => x.typ)).not.toContain(s.typ);
+      }
+    }
+    expect(planspielPlan().map((z) => z.typ).filter((t) => t in C2_SCHALTER)).toEqual([]);
+  });
+  it("clé C2 « an » (et signale_v2 « an ») : le signal arrive au porteur, jamais à Lohn", () => {
+    for (const s of c2) {
+      const k = { ...AN, [s.schalter]: "an" };
+      expect(kanalFuer(s.typ, k)).toBe(s.kanal);
+      for (const p of s.an.filter((x) => BUERO.includes(x))) expect(signaleFuerProfil(p, k).map((x) => x.typ)).toContain(s.typ);
+      expect(signaleFuerProfil("lohn", k).map((x) => x.typ)).not.toContain(s.typ);
+    }
   });
 });

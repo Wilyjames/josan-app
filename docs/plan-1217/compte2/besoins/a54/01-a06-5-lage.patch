@@ -1,0 +1,65 @@
+diff --git a/src/modules/v2/ansicht/lage/V2LageVoll.jsx b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+index c8a15505a5..127df012e6 100644
+--- a/src/modules/v2/ansicht/lage/V2LageVoll.jsx
++++ b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+@@ -18,12 +18,20 @@ import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
+ import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
+ import { useLeser } from "../../anschluss/leserHook.js";
+ import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";   import { appStandZeiten } from "../../anschluss/appStand.js"; import { lageWidersprueche } from "../../quellen/widerspruchLage.js"; import { widerspruchBandDazu } from "../../quellen/WiderspruchBand.jsx";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */
++import { frist as frist54 } from "../../modell/audit54Tor.js"; import { berlinMinuten, istIsoTag } from "../../kern/index.js";   /* C2-A54 (A06-5, concept:v2_audit54_1219 AUS) */
+ import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
+ import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js"; import { useListeKarte } from "../karte/ListeKarte.jsx";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */
+ import { V2L_CSS } from "./stil.js"; import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx"; import { useLageUmfang, umfangQuelleDazu, umfangTextDazu, umfangWahlDazu } from "../umfang/LageUmfang.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+ 
+ const SIM = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6 8h8M6 11h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
+ 
++/** A06-5 (6.5) : la marque d'une Schicht sans réponse au jour passé. Clé A54 AUS → `<b>überfällig</b>` (comme avant) ;
++ *  AN → la date d'échéance et le responsable (fristStandMitDatum) ; sans responsable lu → « warnung », jamais rouge. */
++export function UeberfaelligMarke({ iso, heute }) {
++  const f = istIsoTag(iso) && istIsoTag(heute) ? frist54({ faelligAm: berlinMinuten(iso, "00:00") }, berlinMinuten(heute, "00:00")) : null;
++  return f ? <b data-ton={f.ton}>{tt(f.text)}</b> : <b>{tt("überfällig")}</b>;
++}
++
+ /** La vue (pure pour les tests : tout arrive par props). */
+ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", onGehZu = null, dossierAn = false, startModus = "prognose", profil = "" }) {
+   const [modus, setModus] = useState(startModus);
+@@ -79,7 +87,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
+           </div>
+         </div>
+         {zeig69 ? (zeig69.length ? <ul className="v2l-offen" data-v2l-liste69={liste69}>{zeig69.map((s) => (
+-          <li key={s.id}><span>{s.iso} · {tt("Baustelle")} {s.baustelle}</span><span>{s.stunden}{s.ueberfaellig ? <> · <b>{tt("überfällig")}</b></> : null}</span></li>))}</ul>
++          <li key={s.id}><span>{s.iso} · {tt("Baustelle")} {s.baustelle}</span><span>{s.stunden}{s.ueberfaellig ? <> · <UeberfaelligMarke iso={s.iso} heute={heute} /></> : null}</span></li>))}</ul>
+           : <p className="v2l-leer" data-v2l-liste69={liste69}>{tt(liste69 === "ueberfaellig" ? "Keine überfällige Antwort." : "Keine offene Schicht.")}</p>) : null}
+         {!offen.gelesen ? <p className="v2e-leise">{tt("Einzelne Schichten nicht gelesen · Stornos stehen in „Schichten prüfen“")}</p> : null}
+       </div>
+diff --git a/src/modules/v2/ansicht/lage/__tests__/lage-a54-1219.test.jsx b/src/modules/v2/ansicht/lage/__tests__/lage-a54-1219.test.jsx
+new file mode 100644
+index 0000000000..c493e9728c
+--- /dev/null
++++ b/src/modules/v2/ansicht/lage/__tests__/lage-a54-1219.test.jsx
+@@ -0,0 +1,25 @@
++// C2-A54-APPELANTS (patch compte 1, A06-5) — le rouge de délai de la Lage porte une date et un responsable.
++// Clé concept:v2_audit54_1219 AUS : la marque est `<b>überfällig</b>`, comme avant (à l'octet). AN : la date d'échéance
++// (jour de Berlin) et le responsable ; responsable inconnu → « Warnung », jamais rouge.
++import { describe, it, expect, afterEach } from "vitest";
++import { createElement as h } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
++import { UeberfaelligMarke } from "../V2LageVoll.jsx";
++
++describe("A06-5 · Lage « überfällig »", () => {
++  afterEach(() => schalterLeserSetzen(null));
++  it("AUS : la marque d'avant, à l'octet", () => {
++    expect(r(h(UeberfaelligMarke, { iso: "2026-12-14", heute: "2026-12-19" }))).toBe("<b>überfällig</b>");
++  });
++  it("AN : date d'échéance écrite ; sans responsable lu → Warnung, pas de rouge", () => {
++    schalterLeserSetzen(() => ({ "concept:v2_audit54_1219": "an" }));
++    const html = r(h(UeberfaelligMarke, { iso: "2026-12-14", heute: "2026-12-19" }));
++    expect(html).toBe('<b data-ton="warnung">überfällig seit 14.12.2026 · zuständig unbekannt</b>');
++    expect(html).not.toMatch(/gefahr/);
++  });
++  it("AN : jour illisible → la marque d'avant", () => {
++    schalterLeserSetzen(() => ({ "concept:v2_audit54_1219": "an" }));
++    expect(r(h(UeberfaelligMarke, { iso: "", heute: "2026-12-19" }))).toBe("<b>überfällig</b>");
++  });
++});

@@ -1,0 +1,100 @@
+diff --git a/src/modules/v2/anschluss/__tests__/_rechte.js b/src/modules/v2/anschluss/__tests__/_rechte.js
+index 8f5a7cf9b1..8a856d1cde 100644
+--- a/src/modules/v2/anschluss/__tests__/_rechte.js
++++ b/src/modules/v2/anschluss/__tests__/_rechte.js
+@@ -1,16 +1,45 @@
+ // V2-RACCORD LOT 4e · bancs : un profil courant et la table des droits (le STANDARD du code, rechteKatalog.js, pour les
+ // droits du Verlauf que sicht.js lit), posés par les mêmes portes que l'app (akteurKarte, rechteSpeicher).
++// I163k (compte 2, 19.12.2026, RÈGLE C1 07:44Z) — SANS PAIE À LA SOURCE : ce module n'importe plus lib/rechteKatalog.js
++// (→ roles.js → lohnKontoProfile.js, lu par Vite = lecture de paie) ni sicht.js. La table standard est RELEVÉE ici, à l'identique
++// et dans le même ordre que l'ancien standardZeilen() (pour chaque droit de VERLAUF_RECHT, standardRollen(droit) passé par
++// DROLE_ZU_ROLLE) : 140 lignes { rolle, permission }, relevées le 19.12.2026 sur la tête f6a860c6f8 sous paie-garde.wache.mjs
++// (lohnKontoProfile, lohnEntscheide1111, lohn/lohnGruppeQuelle en vi.mock par nom) : « [wache] 279 lectures, 0 paie ». Aucune ligne
++// ne touche la paie. Concordance : rechte-tabelle-1219.test.js (même dossier) rougit dès que le standard du code change.
++// Seules portes importées : lib/akteurKarte.js (aucun import) et lib/rechteSpeicher.js (→ rechteModulKarte.js).
+ import { akteurLeserSetzen } from "../../../../lib/akteurKarte.js";
+-import { setRechteZeilen, DROLE_ZU_ROLLE } from "../../../../lib/rechteSpeicher.js";
+-import { standardRollen } from "../../../../lib/rechteKatalog.js";
+-import { VERLAUF_RECHT } from "../sicht.js";
++import { setRechteZeilen } from "../../../../lib/rechteSpeicher.js";
++
++/** [droit, [rôles…]] dans l'ordre de l'ancien calcul (droits de VERLAUF_RECHT, puis standardRollen). */
++export const STANDARD_TABELLE = Object.freeze([
++  ["ansicht.plan", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "materialwirtschaft", "ln_manager", "projektmanager", "qualitaetsmanagement"]],
++  ["ansicht.antr", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "verwaltung", "lohn", "qualitaetsmanagement"]],
++  ["ansicht.abwesenheiten", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "verwaltung", "lohn", "qualitaetsmanagement"]],
++  ["ansicht.dokumente", ["administrator", "geschaeftsfuehrung", "verwaltung", "qualitaetsmanagement"]],
++  ["ansicht.schulungen", ["administrator", "geschaeftsfuehrung", "verwaltung", "qualitaetsmanagement"]],
++  ["ansicht.urlaubverw", ["administrator", "geschaeftsfuehrung", "verwaltung", "lohn", "qualitaetsmanagement"]],
++  ["ansicht.psakleidung", ["administrator", "geschaeftsfuehrung", "verwaltung", "qualitaetsmanagement"]],
++  ["ansicht.kosten", ["administrator", "geschaeftsfuehrung", "verwaltung", "qualitaetsmanagement"]],
++  ["ansicht.fzliste", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "fahrgemeinschaft", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
++  ["ansicht.fzzuord", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "fahrgemeinschaft", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
++  ["ansicht.fzprotokoll", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
++  ["ansicht.fzpostfach", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
++  ["ansicht.fzfuehrerschein", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
++  ["ansicht.fzadac", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
++  ["ansicht.fzwartung", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
++  ["ansicht.fzereignis", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
++  ["ansicht.fzfahrten", ["administrator", "geschaeftsfuehrung", "einsatzleiter", "kraftstoff", "fuhrpark", "qualitaetsmanagement"]],
++  ["ansicht.fzversicherung", ["administrator", "geschaeftsfuehrung", "kraftstoff", "fuhrpark", "verwaltung", "qualitaetsmanagement"]],
++  ["ansicht.fzkosten", ["administrator", "geschaeftsfuehrung", "kraftstoff", "fuhrpark", "verwaltung", "qualitaetsmanagement"]],
++  ["ansicht.unterkunft", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "verwaltung", "qualitaetsmanagement"]],
++  ["ansicht.material", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "materialwirtschaft", "qualitaetsmanagement"]],
++  ["ansicht.matverfolgung", ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "materialwirtschaft", "qualitaetsmanagement"]],
++].map((z) => Object.freeze([z[0], Object.freeze(z[1])])));
+ 
+ /** Les lignes { rolle, permission } du standard pour les droits que lit sicht.js. */
+ export function standardZeilen() {
+   const z = [];
+-  for (const recht of [...new Set(Object.values(VERLAUF_RECHT).flat())]) {
+-    for (const d of standardRollen(recht) || []) if (DROLE_ZU_ROLLE[d]) z.push({ rolle: DROLE_ZU_ROLLE[d], permission: recht });
+-  }
++  for (const [permission, rollen] of STANDARD_TABELLE) for (const rolle of rollen) z.push({ rolle, permission });
+   return z;
+ }
+ /** La session devient ce profil (drole), avec la table standard. */
+diff --git a/src/modules/v2/anschluss/__tests__/rechte-tabelle-1219.test.js b/src/modules/v2/anschluss/__tests__/rechte-tabelle-1219.test.js
+new file mode 100644
+index 0000000000..93ceef3121
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/rechte-tabelle-1219.test.js
+@@ -0,0 +1,38 @@
++// ============================================================
++//  I163k (compte 2, 19.12.2026) — CONCORDANCE de la table relevée de _rechte.js avec le standard du code.
++//  _rechte.js n'importe plus rechteKatalog.js (paie dans le graphe). Ce banc, lui, recalcule l'ancien standardZeilen()
++//  (VERLAUF_RECHT de sicht.js × standardRollen de rechteKatalog.js × DROLE_ZU_ROLLE) avec les modules de paie remplacés par
++//  vi.mock (noms relevés chez les importeurs : rechte.js:15, roles.js:1, backendFlag.js:413), et exige l'égalité EXACTE, ordre compris.
++//  Il rougit dès qu'un droit du Verlauf ou un rôle standard change : relever alors la table (voir l'en-tête de _rechte.js).
++//  Preuve sans paie : node --import paie-garde.wache.mjs → « [wache] … 0 paie ».
++// ============================================================
++import { describe, it, expect, vi } from "vitest";
++vi.mock("../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // rechte.js:15, roles.js:1
++vi.mock("../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));   // backendFlag.js:413
++vi.mock("../../../lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
++import { DROLE_ZU_ROLLE } from "../../../../lib/rechteSpeicher.js";
++import { standardRollen } from "../../../../lib/rechteKatalog.js";
++import { VERLAUF_RECHT } from "../sicht.js";
++import { standardZeilen, STANDARD_TABELLE } from "./_rechte.js";
++
++const berechnet = () => {
++  const z = [];
++  for (const recht of [...new Set(Object.values(VERLAUF_RECHT).flat())]) for (const d of standardRollen(recht) || []) if (DROLE_ZU_ROLLE[d]) z.push({ rolle: DROLE_ZU_ROLLE[d], permission: recht });
++  return z;
++};
++describe("_rechte.js — table relevée = standard du code", () => {
++  it("mêmes lignes, même ordre (140)", () => {
++    expect(standardZeilen()).toEqual(berechnet());
++    expect(standardZeilen()).toHaveLength(140);
++  });
++  it("aucune ligne de paie ; tous les droits du Verlauf sont couverts", () => {
++    expect(standardZeilen().filter((x) => /lohn/i.test(x.permission))).toEqual([]);
++    expect(STANDARD_TABELLE.map(([p]) => p)).toEqual([...new Set(Object.values(VERLAUF_RECHT).flat())].filter((p) => berechnet().some((x) => x.permission === p)));
++  });
++  it("_rechte.js n'importe ni rechteKatalog, ni roles, ni sicht, ni aucun module de paie (lecture du texte)", async () => {
++    const fs = await import("node:fs");
++    const t = fs.readFileSync(new URL("./_rechte.js", import.meta.url), "utf8");
++    const importe = [...t.matchAll(/^import[^;]*from\s+"([^"]+)"/gm)].map((m) => m[1]);
++    expect(importe).toEqual(["../../../../lib/akteurKarte.js", "../../../../lib/rechteSpeicher.js"]);
++  });
++});

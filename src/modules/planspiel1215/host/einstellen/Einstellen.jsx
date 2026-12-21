@@ -7,27 +7,28 @@
 import { useState } from "react";
 import { zeilenFuer, probeMachen, jaMachen, zuruecknehmen, wertText, schrittWert, TEXT, GRUND_MIN, GRUND_MAX } from "./steuerung.js";
 
-// VISUEL 1219 (PLANSPIEL-3, audit du téléphone) : même crème et or, mais le gris et l'or foncé des textes passent le
-// contraste 4,5:1 sur la crème (avant : gris 2,9:1, or foncé 4,4:1 — illisibles au soleil sur un téléphone).
-const F = Object.freeze({ creme: "#fbf6ea", creme2: "#f4ecd8", gold: "#b8913a", goldTief: "#735716", tinte: "#3b3122", grau: "#665e50", grauHell: "#e6e0d3", rot: "#9b3b2a", gruen: "#4c6b3a" });
+// VISUEL 1219 (PLANSPIEL-3, audit du téléphone) + arbitrage COORD 07:07 : même crème et or ; gris, grauText et or foncé passent
+// AA 4,5:1 sur le fond réel — grau #665e50 : 5,93 crème · 5,43 crème2 · 4,87 grauHell (zeileGrau/aus) ; grauText #6b6252 (ZUGANG-C1,
+// compte 2) : 5,57 · 5,10 · 4,57 ; goldTief #735716 : 6,27 · 5,75 · 5,14 (avant : grau 2,88, goldTief 4,67/4,28).
+const F = Object.freeze({ creme: "#fbf6ea", creme2: "#f4ecd8", gold: "#b8913a", goldTief: "#735716", tinte: "#3b3122", grau: "#665e50", grauText: "#6b6252", grauHell: "#e6e0d3", rot: "#9b3b2a", gruen: "#4c6b3a" });
 
 const S = {
   box: { background: F.creme, color: F.tinte, border: `1px solid ${F.grauHell}`, borderRadius: "0.75rem", padding: "1rem", display: "grid", gap: "0.75rem", fontSize: "var(--fs-lg)" },
-  titel: { fontWeight: 700, fontSize: "var(--fs-xl)", margin: 0 },
-  hinweis: { color: F.goldTief, fontSize: "var(--fs-md)", margin: 0 },
+  titel: { fontWeight: 700, fontSize: "var(--fs-xl)", margin: "0rem" },
+  hinweis: { color: F.goldTief, fontSize: "var(--fs-md)", margin: "0rem" },
   zeile: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", width: "100%", textAlign: "left", background: F.creme2, color: F.tinte, border: `1px solid ${F.grauHell}`, borderRadius: "0.5rem", padding: "0.6rem 0.75rem", cursor: "pointer", font: "inherit" },
   zeileGrau: { background: F.grauHell, color: F.grau, cursor: "not-allowed" },
   punkt: (c) => ({ display: "inline-block", width: "0.6rem", height: "0.6rem", borderRadius: "50%", background: c, marginRight: "0.5rem", flex: "none" }),
-  klein: { fontSize: "var(--fs-md)", color: F.grau },
+  klein: { fontSize: "var(--fs-md)", color: F.grauText },   // ZUGANG-C1 : #6b6252 = 5.10:1 sur creme2, 5.57:1 sur creme (AA 4.5:1)
   zahlen: { display: "flex", gap: "1rem", flexWrap: "wrap" },
   knopf: { background: F.creme2, color: F.tinte, border: `1px solid ${F.gold}`, borderRadius: "0.5rem", padding: "0.5rem 0.9rem", cursor: "pointer", font: "inherit" },
   haupt: { background: F.gold, color: F.creme, border: `1px solid ${F.goldTief}`, borderRadius: "0.5rem", padding: "0.55rem 1rem", cursor: "pointer", font: "inherit", fontWeight: 700 },
   aus: { background: F.grauHell, color: F.grau, border: `1px solid ${F.grauHell}`, cursor: "not-allowed" },
   an: { background: F.gold, color: F.creme },
   reihe: { display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" },
-  nein: { color: F.rot, margin: 0 },
-  ja: { color: F.gruen, margin: 0 },
-  probe: { background: F.creme2, borderLeft: `0.25rem solid ${F.gold}`, padding: "0.5rem 0.75rem", margin: 0 },
+  nein: { color: F.rot, margin: "0rem" },
+  ja: { color: F.gruen, margin: "0rem" },
+  probe: { background: F.creme2, borderLeft: `0.25rem solid ${F.gold}`, padding: "0.5rem 0.75rem", margin: "0rem" },
   eingabe: { font: "inherit", color: F.tinte, background: "#fffdf7", border: `1px solid ${F.gold}`, borderRadius: "0.4rem", padding: "0.45rem 0.6rem", width: "100%", boxSizing: "border-box" },
 };
 
@@ -45,7 +46,7 @@ function Zeile({ z, onWahl }) {
   return (
     <button type="button" data-key={z.key} data-stand={z.stand} disabled={zu} aria-disabled={zu} title={zu ? z.warum : undefined}
       style={zu ? { ...S.zeile, ...S.zeileGrau } : S.zeile} onClick={zu ? undefined : () => onWahl(z.key)}>
-      <span style={{ display: "flex", alignItems: "center", minWidth: 0, overflowWrap: "anywhere" }}><Punkt z={z} />{z.name}</span>
+      <span style={{ display: "flex", alignItems: "center", minWidth: "0%", overflowWrap: "anywhere" }}><Punkt z={z} />{z.name}</span>
       <small style={{ ...S.klein, flex: "none" }}>{zu ? "Schloss" : z.stand === "nicht" ? "in der App" : wertText(z, z.heute)}</small>
     </button>
   );

@@ -6,9 +6,9 @@
 //  PUR.
 // ============================================================
 import {
-  verdikt as kernVerdikt, schlechtester, nacht, aufenthaltNaechte, enthaelt, ueberlappt, istSegment,
+  nacht, aufenthaltNaechte, enthaelt, ueberlappt, istSegment,
   tagSegment, tagVon, berlinMinuten, plusTage, istIsoTag, stundenText,
-} from "../kern/index.js";
+} from "../kern/zeit.js"; import { verdikt as kernVerdikt, schlechtester } from "../kern/verdikt.js";   // C 19.12 : chemins directs (statische Hülle d'App.jsx)
 
 export { schlechtester, aufenthaltNaechte, ueberlappt, istSegment, tagSegment, tagVon, berlinMinuten, plusTage, istIsoTag, stundenText };
 

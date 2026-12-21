@@ -881,17 +881,17 @@
    ]
   },
   "src/modules/zwillingRegler/raccord7/MaZwilling.jsx": {
-   "lignes": 171,
+   "lignes": 172,
    "tranches": [
     [
      1,
-     97,
-     "Mitarbeiter-Band Mein Zwilling: Kopf mit Schalter raccord_7_1213, Importe (nextShifts aus lib/woche.js, ketteBauen, useZwillingQuellen, maStand), CSS mzw, Ikon, Tagesformat, Faden- und Teil-Komponenten zur Anzeige eigener Fäden mit Zustand, Am-Zug und Blockiert-Grund. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige."
+     98,
+     "Mitarbeiter-Band Mein Zwilling: Kopf mit Schalter raccord_7_1213, Importe (nextShifts aus lib/woche.js, ketteBauen, useZwillingQuellen, maStand), CSS mzw, Ikon, Tagesformat, Faden- und Teil-Komponenten zur Anzeige eigener Fäden mit Zustand, Am-Zug und Blockiert-Grund. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige. · Nachgelesen 19.12d (Diff seit 884df560b8): I156 ma:sicht_nur_ich_1219 (AUS : la liste telle quelle) : la prochaine Schicht filtrée par eigeneEinsaetze(…, ma.id). Ansicht nur."
     ],
     [
-     98,
-     171,
-     "MaTiroir Schublade nur zum Lesen (Meine Schicht, Meine Aufgaben, Was mich betrifft, nicht lesbar); MaZwillingDarstellung mit Premium-Variante, Knöpfe öffnen nur die Schublade; MitQuellen baut Kette Sicht ma und nächste Schicht; MaZwilling nur unter Schalter, nicht in geliehener Ansicht, ausgeblendet bei ma:zwilling_einfach; keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige."
+     99,
+     172,
+     "MaTiroir Schublade nur zum Lesen (Meine Schicht, Meine Aufgaben, Was mich betrifft, nicht lesbar); MaZwillingDarstellung mit Premium-Variante, Knöpfe öffnen nur die Schublade; MitQuellen baut Kette Sicht ma und nächste Schicht; MaZwilling nur unter Schalter, nicht in geliehener Ansicht, ausgeblendet bei ma:zwilling_einfach; keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige. · Nachgelesen 19.12d (Diff seit 884df560b8): I156 ma:sicht_nur_ich_1219 (AUS : la liste telle quelle) : la prochaine Schicht filtrée par eigeneEinsaetze(…, ma.id). Ansicht nur."
     ]
    ]
   },
@@ -991,32 +991,32 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx": {
-   "lignes": 248,
+   "lignes": 249,
    "tranches": [
     [
      1,
-     68,
-     "Kopf, Importe und Ergebnisanzeigen: ErsatzErgebnis vergleicht Katalogzeilen ohne Empfänger und Profillast vorher/nachher (ersatzVergleich), FristErgebnis vergleicht verspätete Schritte (fristVergleich); reine Anzeige."
+     69,
+     "Kopf, Importe und Ergebnisanzeigen: ErsatzErgebnis vergleicht Katalogzeilen ohne Empfänger und Profillast vorher/nachher (ersatzVergleich), FristErgebnis vergleicht verspätete Schritte (fristVergleich); reine Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : import farbeAn ; data-zp-ab sur le scénario choisi seulement si farbeAn() (AUS : rien). Ansicht nur."
     ],
     [
-     69,
-     150,
+     70,
+     151,
      "SzenarienPremium Logik: planFragen ruft P.uebernehmen(id,false) für Rückfrage, planUebernehmen ruft P.uebernehmen(id,true), bei neue_baustelle projektVorlageSetzen und Navigation zu Projekte, sonst aktionenAnwenden schreibt Wochenplan (writeWeekZusammengefuehrt) und P.angewendet; Ersatz-Simulation P.vorschau vertretung, speichern als Übung oder Entwurf (Entwurf nur darf); A/B-Nachspielen; Kopfkarte."
     ],
     [
-     151,
-     248,
-     "Anzeige der Ersatz-Simulation mit Profilwahl und Vertretungswahl, Durchspielen/Speichern-Knöpfe, gespeicherte Szenarien mit A/B-Markierung, Verwerfen (eigene oder darf), Im Plan übernehmen bzw. Als Projekt anlegen und Übernehmen (P.annehmen) nur für darf_regeln und Entwurf, Rückfrage-Dialog; alles menschliche Gesten ohne Stufenabfrage."
+     152,
+     249,
+     "Anzeige der Ersatz-Simulation mit Profilwahl und Vertretungswahl, Durchspielen/Speichern-Knöpfe, gespeicherte Szenarien mit A/B-Markierung, Verwerfen (eigene oder darf), Im Plan übernehmen bzw. Als Projekt anlegen und Übernehmen (P.annehmen) nur für darf_regeln und Entwurf, Rückfrage-Dialog; alles menschliche Gesten ohne Stufenabfrage. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : import farbeAn ; data-zp-ab sur le scénario choisi seulement si farbeAn() (AUS : rien). Ansicht nur."
     ]
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/UebersichtVerlaufPremium.jsx": {
-   "lignes": 109,
+   "lignes": 112,
    "tranches": [
     [
      1,
-     109,
-     "UebersichtPremium zeigt Matrix der Profile (Konten oder Titulare, Vertretung, Fristen, Zeilen je Stufe 1-4, Abwesende) mit Filtern; VerlaufPremium gruppiert zwilling_regler_verlauf nach Berliner Tag mit vorher/nachher, Profil und Grund, Filter Fristen/Soll/Selbstständigkeit/Szenarien; nur Anzeige."
+     112,
+     "UebersichtPremium zeigt Matrix der Profile (Konten oder Titulare, Vertretung, Fristen, Zeilen je Stufe 1-4, Abwesende) mit Filtern; VerlaufPremium gruppiert zwilling_regler_verlauf nach Berliner Tag mit vorher/nachher, Profil und Grund, Filter Fristen/Soll/Selbstständigkeit/Szenarien; nur Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : farbeAn() lu une fois ; AN : « Vertretung: » + nom ou « Keine Vertretung » (zr-mit/zr-ohne-vertretung) ; AUS : le span d'hier. Ansicht nur."
     ]
    ]
   },

@@ -85,7 +85,7 @@
    ],
    "endSignal": {
     "name": "keins — START_ZIEL kennt sperrpause/panne nicht, es startet kein Ablauf",
-    "beleg": "src/modules/planspiel1215/lesen/signale.js:72"
+    "beleg": "src/modules/planspiel1215/lesen/signale.js:75"
    },
    "weiter": [],
    "weiter_soll": [
@@ -100,7 +100,7 @@
    ],
    "verkettung_stufe": {
     "art": "keine",
-    "beleg": "src/modules/planspiel1215/lesen/signale.js:72"
+    "beleg": "src/modules/planspiel1215/lesen/signale.js:75"
    },
    "katalog_alt": []
   },
@@ -420,7 +420,7 @@
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:200",
+   "beleg": "src/modules/zwillingMa/quellen.js:202",
    "text_de": "Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273).",
    "marke": "Lohn — D-LOHN"
   },
@@ -435,37 +435,37 @@
    "id": "neue_baustelle",
    "urteil": "identisch",
    "durch": null,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:73"
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:76"
   },
   {
    "id": "baustellenende",
    "urteil": "identisch",
    "durch": null,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:74"
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:77"
   },
   {
    "id": "neueinstellung",
    "urteil": "identisch",
    "durch": null,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:75"
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:78"
   },
   {
    "id": "nachweis_ablauf",
    "urteil": "identisch",
    "durch": null,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:76"
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:79"
   },
   {
    "id": "abwesenheit_ersatz",
    "urteil": "identisch",
    "durch": null,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:77"
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:80"
   },
   {
    "id": "ln_anforderung",
    "urteil": "identisch",
    "durch": null,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:78"
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:81"
   }
  ],
  "schreibgesten": [

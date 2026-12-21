@@ -1,0 +1,37 @@
+-- Inverse de 20261218570000_v2_dossier_zweiter_entscheider.sql : rend à public.zwilling_entscheidung_zweiter_setzen le corps de
+-- 20261218550000 (refus de erstellt_von seulement). Rien d'autre.
+create or replace function public.zwilling_entscheidung_zweiter_setzen(p_id text, p_zweiter uuid)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  ich uuid;
+  e public.zwilling_entscheidungen;
+  z public.zwilling_entscheidung_zweite;
+begin
+  if not public.v2_dossier_zweiter_an() then raise exception 'Zweite verantwortliche Person ist aus' using errcode = '55000'; end if;
+  ich := public.zwilling_regler_garde();
+  select * into e from public.zwilling_entscheidungen where id = p_id for update;
+  if not found then raise exception 'Unbekannte Entscheidung' using errcode = '22023'; end if;
+  if e.phase = 'verworfen' then raise exception 'Entscheidung ist verworfen' using errcode = '22023'; end if;
+  if ich is distinct from e.erstellt_von and ich is distinct from e.entschieden_von and public.zwilling_regler_leitung(ich) is null then
+    raise exception 'Nur die verantwortliche Person oder die Leitung' using errcode = '42501';
+  end if;
+  if p_zweiter is null or cardinality(public.zwilling_konto_profile(p_zweiter)) = 0 then
+    raise exception 'Zweite Person muss ein Büro-Konto sein' using errcode = '22023';
+  end if;
+  if p_zweiter = e.erstellt_von then raise exception 'Zweite Person muss eine andere Person sein' using errcode = '22023'; end if;
+  select * into z from public.zwilling_entscheidung_zweite where entscheidung_id = e.id for update;
+  if found and z.zweiter = p_zweiter then return public.v2_dossier_zweite_zeile(z) || jsonb_build_object('neu', false); end if;
+  if found then
+    update public.zwilling_entscheidung_zweite set zweiter = p_zweiter, gesetzt_von = ich, gesetzt_am = now(),
+      verlauf = verlauf || jsonb_build_array(jsonb_build_object('vorher', z.zweiter, 'nachher', p_zweiter, 'wer', ich, 'zeit', now()))
+     where entscheidung_id = e.id returning * into z;
+  else
+    insert into public.zwilling_entscheidung_zweite (entscheidung_id, zweiter, gesetzt_von, verlauf)
+    values (e.id, p_zweiter, ich, jsonb_build_array(jsonb_build_object('vorher', null, 'nachher', p_zweiter, 'wer', ich, 'zeit', now())))
+    returning * into z;
+  end if;
+  return public.v2_dossier_zweite_zeile(z) || jsonb_build_object('neu', true);
+end;
+$$;
+revoke all on function public.zwilling_entscheidung_zweiter_setzen(text, uuid) from public, anon;
+grant execute on function public.zwilling_entscheidung_zweiter_setzen(text, uuid) to authenticated, service_role;

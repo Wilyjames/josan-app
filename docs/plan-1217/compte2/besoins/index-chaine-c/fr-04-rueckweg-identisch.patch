@@ -1,0 +1,26 @@
+diff --git a/docs/schalter/concept-v2-ecran-zeit-schnitt-1219.md b/docs/schalter/concept-v2-ecran-zeit-schnitt-1219.md
+index cd27a5ee12..20afedbd4c 100644
+--- a/docs/schalter/concept-v2-ecran-zeit-schnitt-1219.md
++++ b/docs/schalter/concept-v2-ecran-zeit-schnitt-1219.md
+@@ -39,7 +39,7 @@ prévisions enregistrées avec leur Ist.
+ **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Rien ici ne calcule ni n'affiche de paie ; aucun montant, aucun motif
+ d'absence, aucune ville.
+ 
+-**Rückweg** : clé absente ou ≠ « an » (ou moteur audit13 AUS) → l'écran zeit rend exactement le même HTML qu'avant, sans
++**Rückweg** : clé absente ou ≠ « an » (ou moteur audit13 AUS) → l'écran zeit rend exactement le même HTML qu'avant (app identique), sans
+ nœud ni calcul (prouvé par le banc). En base : rien n'est écrit, aucune migration ni table. Après l'arrêt de la clé, rien
+ ne reste et rien n'est à défaire.
+ 
+diff --git a/docs/schalter/concept-v2-zugang-c1-1219.md b/docs/schalter/concept-v2-zugang-c1-1219.md
+index 9fde929e99..f6eedec042 100644
+--- a/docs/schalter/concept-v2-zugang-c1-1219.md
++++ b/docs/schalter/concept-v2-zugang-c1-1219.md
+@@ -8,7 +8,7 @@ dès la pose qui contient ce lot ; elle ne change que la taille des cibles au t
+ (≤ 37.5em oder grober Zeiger) werden Knöpfe, „summary“ und Segmente mindestens 2.75rem hoch und breit (WCAG 2.5.5).
+ Am Schreibtisch ändert sich nichts. Ein Mitarbeiter-Konto sieht diese Bildschirme nicht.
+ 
+-**Rückweg** : clé absente ou ≠ "an" → `ZugangC1Stil` rend `null` (aucun nœud ; V2Stil et Teile.jsx ne sont pas touchés)
++**Rückweg** : clé absente ou ≠ "an" → app identique : `ZugangC1Stil` rend `null` (aucun nœud ; V2Stil et Teile.jsx ne sont pas touchés)
+ et `lageKetteStil()` rend l'objet d'avant `{ listStyle: "none", margin: 0, padding: 0 }`. Banc
+ `zugangc1/__tests__/zugang-c1-aus-1219.test.jsx` : empreintes sha256 de Lage voll, Lage, Dossier et Krise (P) clé AUS =
+ celles d'une pose PURE, une entrée par pose (pose-1218-m @ e1543740a3, pose-1218-n @ d740a110be), chacune écrite sur la

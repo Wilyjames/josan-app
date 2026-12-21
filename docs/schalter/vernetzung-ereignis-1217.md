@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["vernetzung:ereignis_1217"]` = "an", **avec** la maîtresse `concept:vernetzung_1217` et `vernetzung:ausfuehrer_1217` (V5) = "an". La clé est AUS par défaut. Lot V7 de la VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md` ⑤).
 
+**Profil** : Kein eigener Bildschirm: Folgen eines beendeten Ablaufs laufen über „Aufträge des Zwillings“ (Büro mit Zwilling-Regler); Server-Meldung nur Geschäftsführung. Kein Lohn, Rechte unverändert.
+
 **Ce que fait la clé** : le signal de fin d'un Ablauf devient le départ de ses suites.
 
 - **Registre** : les suites (`weiter`) du catalogue unique, soit **419** suites, depuis 324 Abläufe vers 257.

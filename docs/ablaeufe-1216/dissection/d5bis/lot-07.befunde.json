@@ -230,12 +230,12 @@
      "nr": 2,
      "geste": "regler.szenarioUebernehmen",
      "titel_de": "Rückfrage (bestaetigt false), dann Ja (bestaetigt true); Server prüft Planänderung",
-     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92",
+     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:93",
      "schreibt": "RPC zwilling_szenario_uebernehmen + Verlauf",
      "profil": "chefin",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
-     "schirm": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:231",
+     "schirm": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:232",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Stufe gelesen; immer Rückfrage plus Ja.",
       "2": "Regler ohne Wirkung: keine Stufe gelesen; immer Rückfrage plus Ja.",
@@ -246,14 +246,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92",
+      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:93",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:79"
+      "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:80"
      },
      "schutz": null
     },
@@ -266,7 +266,7 @@
      "profil": "chefin",
      "auch": [],
      "rechtZeile": "src/data/repositories/planung.js:937",
-     "schirm": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:103",
+     "schirm": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Stufe gelesen.",
       "2": "Regler ohne Wirkung: keine Stufe gelesen.",
@@ -277,7 +277,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:103",
+      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
       "4": null,
       "5": null
      },
@@ -292,7 +292,7 @@
      "nr": 4,
      "geste": "regler.szenarioAngewendet",
      "titel_de": "Anzahl angewendeter/abgelehnter Zellen dem Server melden",
-     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
+     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105",
      "schreibt": "RPC zwilling_szenario_angewendet",
      "profil": "chefin",
      "auch": [],
@@ -308,21 +308,21 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
+      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104"
+      "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105"
      },
      "schutz": null
     }
    ],
    "endSignal": {
     "name": "Meldung „Im Plan übernommen: n Schichten“",
-    "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:106"
+    "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:107"
    },
    "weiter": [],
    "weiter_soll": [
@@ -738,7 +738,7 @@
    "id": "ROW.szenarioUebernahme",
    "art": "nie_gelesen",
    "regler": "Autonomiestufe der betroffenen Katalogzeile",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:79",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:80",
    "anschluss_de": "Szenario-Übernahme bleibt Stufe 3; Stufe dokumentieren oder lesen."
   },
   {
@@ -925,35 +925,35 @@
   },
   {
    "id": "regler.szenarioSpeichern",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:116",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
    "schreibt": "RPC zwilling_szenario_speichern (Übung/Entwurf); auch VergleichPremium.jsx:240/252, AusfallUebernehmen.jsx:32, fgUebernehmen.js:47",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"
   },
   {
    "id": "regler.szenarioUebernehmen",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:93",
    "schreibt": "RPC zwilling_szenario_uebernehmen",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180"
   },
   {
    "id": "regler.szenarioAnnehmen",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:210",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:211",
    "schreibt": "RPC zwilling_szenario_annehmen",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"
   },
   {
    "id": "regler.szenarioVerwerfen",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:208",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:209",
    "schreibt": "RPC zwilling_szenario_verwerfen",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"
   },
   {
    "id": "regler.szenarioAngewendet",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105",
    "schreibt": "RPC zwilling_szenario_angewendet",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180"

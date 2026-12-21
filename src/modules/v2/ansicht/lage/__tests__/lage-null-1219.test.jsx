@@ -60,23 +60,22 @@ describe("① clé AUS : le calcul d'avant", () => {
   });
   it("source : chaque ligne changée de modell.js garde l'expression de la prod à l'octet derrière lageNullAn()", () => {
     const alt = prod("src/modules/v2/ansicht/lage/modell.js").split("\n"), neu = lies("src/modules/v2/ansicht/lage/modell.js").split("\n");
-    const weg = alt.filter((l) => !neu.includes(l)), dazu = neu.filter((l) => !alt.includes(l));
-    expect(weg.length).toBe(9); expect(dazu.length).toBe(10);   // + R2 croisement QUELLEN (97862c5632) : Dokumentdeckung et Experte « objekte » complétées derrière planPostenAn()   // + R2 R-8 (19.12) : signature et « version » d'experte() complétées (echte AN : « Stand … », l'id en donnée)   // + R2 R-6 (19.12) : 2 lignes de prod complétées derrière planPostenAn() (kette7 maillon 2, Bedarfsdeckung)
-    expect(dazu.filter((l) => /planPostenAn\(\)/.test(l))).toHaveLength(6);   // R-6 ×2 + R-8 « version » + Einsatzbereitschaft basis + Dokumentdeckung + Experte « objekte »
-    expect(dazu.filter((l) => !/planPostenAn\(\)|lageNullAn\(\)|^export function |^import /.test(l))).toEqual([]);   // toute autre ligne changée = signature ou import
-    expect(dazu.filter((l) => /lageNull1219\.js/.test(l))).toHaveLength(1);
+    const dazu = neu.filter((l) => !alt.includes(l));
+    // Borné aux seules lignes du lot lageNull (d'autres lots de l'essai changent aussi modell.js) : 1 import, 2 usages, 1 signature.
+    // Fusion prod (SELBST 19.12) : les lignes R2 de la prod (derrière planPostenAn(), p. ex. Dokumentdeckung) sont comptées par leur propre banc (plan-posten-r6) ; ici, le lot lageNull seul.
+    const lot = dazu.filter((l) => /lageNull|bereitschaftUnbestimmt|horizontGelesen/.test(l) && !/key: "dokument"/.test(l));   // la ligne Einsatzbereitschaft porte aussi la « basis » R2 (planPostenAn) : elle reste du lot
+    expect(lot).toHaveLength(3);
+    expect(lot.filter((l) => /lageNull1219\.js/.test(l))).toHaveLength(1);
+    expect(lot.filter((l) => /lageNullAn\(\)/.test(l))).toHaveLength(2);
+    expect(neu.filter((l) => /lageNull|bereitschaftUnbestimmt|horizontGelesen/.test(l) && !/key: "dokument"/.test(l))).toHaveLength(3);   // aucun autre usage ailleurs dans modell.js (hors la ligne R2 Dokumentdeckung)
+    expect(neu.filter((l) => /lageNullAn\(\)/.test(l) && /planPostenAn\(\)/.test(l)).map((l) => l.match(/key: "(\w+)"/)[1])).toEqual(["bereitschaft", "dokument"]);   // R2 : les lignes croisées, nommées
+    // les 2 lignes d'avant remplacées par le lot ne sont plus là telles quelles, leur expression vit derrière lageNullAn()
+    expect(neu).not.toContain('    const gelesen = h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher;');
+    expect(neu.join("\n")).toContain("export function zeitleiste(verdikte = [], { jetzt = null, bis = null, historie = false } = {}) {");
     expect(neu.join("\n")).toContain('wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis:');
     expect(neu.join("\n")).toContain(': (h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher);');
     expect(alt.join("\n")).toContain('const gelesen = h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher;');
-    // HOTFIX7 (19.12) : V2LageVoll.jsx n'est plus celui de la prod à l'octet — chaque ligne changée est NOMMÉE : la ligne
-    // NULL-STATT-0 (a131179421, 7 lignes : « nicht gelesen » au lieu d'un plantage ou d'un 0) et les 3 lignes HOTFIX7 (pas de Simulation sur la copie, clé echte_daten AN).
-    const vAlt = prod("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n"), vNeu = lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n");
-    expect(vAlt.length).toBe(vNeu.length);
-    const anders = vNeu.filter((l, i) => l !== vAlt[i]);
-    expect(anders).toHaveLength(17); expect(anders.filter((l) => /datumDe|datum1219/.test(l))).toHaveLength(3);   // + 2 lignes fix:v2_r2_datum_1219 (import, « Stand ») ; la 3e (Experte) est la ligne R-8 déjà comptée
-    expect(anders.filter((l) => /UngeleseneBestaetigung/.test(l))).toHaveLength(3); expect(anders.filter((l) => /rechnungAm|data-v2-rechnung/.test(l))).toHaveLength(2);   // + 2 lignes R2 R-8   // + 3 lignes I161b (19.12, fix:v2_bestaetigt_ungelesen_1219)
-    expect(anders.filter((l) => !/kopieGesperrt|UngeleseneBestaetigung|rechnungAm|data-v2-rechnung/.test(l) && /NULL-STATT-0|lageGelesen|quelle && quelle\.verdikte|h\.anzahl == null \|\|/.test(l))).toHaveLength(7);
-    expect(anders.filter((l) => /kopieGesperrt/.test(l))).toHaveLength(3);
+    expect(lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx")).not.toMatch(/lageNull|historie:/);   // le lot ne touche pas la vue (borné : d'autres lots peuvent la changer)
   });
 });
 

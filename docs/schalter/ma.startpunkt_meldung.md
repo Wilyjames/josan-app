@@ -52,3 +52,5 @@ Dans cet ordre, staging d'abord : `read_from["ma:startpunkt_meldung"] = "an"` (d
 Retirer `ma:startpunkt_meldung_profil` suffit à taire l'écran vivant, sans toucher à la clé du train 41.
 
 Banc : les clauses `T44.9 · la cloche du profil exige LES DEUX clés` dans `src/__tests__/qcm/b9-startpunkt-sagt-sich-weiter.test.js` — elles séparent les deux clés **dans les deux sens**.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).

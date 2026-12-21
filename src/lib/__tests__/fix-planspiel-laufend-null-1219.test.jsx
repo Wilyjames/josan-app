@@ -4,6 +4,7 @@
 // ② AN (+ fix:planspiel_null_1218 AN), intérieurs sans source (tous les domaines, chefin) : plus aucun « 0 laufend ».
 // ③ AN, sources toutes lues : un vrai « 0 laufend » reste 0 ; une ligne avec des objets garde son nombre.
 // ④ gardes : ni paie, ni supabase, ni écriture. DONNÉES INVENTÉES.
+import "../../__tests__/c2-vsk-1219/_ohnePaie.js";   // I170c (C2) : EN PREMIER — la paie remplacée par des attrappes, jamais lue (banc prouvable sous paie-garde.wache)
 import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -19,7 +20,7 @@ import InnenAnsicht from "../../modules/planspiel1215/lesen/innen/ansicht/InnenA
 
 const WURZEL = path.resolve(__dirname, "../../..");
 const VIEW = "src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx";
-const VUE_BASIS = "39289e771c";   // FUSION hotfix-planspiel-1219 (COORD 07:25Z) : avant, la prod 0cfa530676 ; la vue de PLANSPIEL-2 (39289e771c) y ajoute 6 lignes — la règle de ① reste entière (même nombre de lignes, une seule ligne complétée + son import)
+const VUE_BASIS = "a76c7c27e9";   // ESSAI POSE N (COORD2 11:45Z) : la vue de l'essai AVANT laufend-null (fusion 188, même 488 lignes : elle porte déjà le lot planspiel:ablauf_innen_1218, 69fbf7081e, +9 lignes AblaufListe onZiel/ablaufZiel, et les 6 lignes de PLANSPIEL-2 39289e771c). La règle de ① reste entière : même nombre de lignes, une seule ligne complétée + son import. Avant : FUSION hotfix-planspiel-1219 (COORD 07:25Z) : avant, la prod 0cfa530676 ; la vue de PLANSPIEL-2 (39289e771c) y ajoute 6 lignes — la règle de ① reste entière (même nombre de lignes, une seule ligne complétée + son import)
 const text = (html) => html.replace(/<style[^>]*>[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const nullLaufend = (t) => (t.match(/(?:^|[^\d,.:/-])0 laufend/g) || []).length;
 const karte = (k) => schalterLeserSetzen(() => k);
@@ -55,7 +56,7 @@ describe("fix:planspiel_laufend_null_1219", () => {
     const alt = execFileSync("git", ["show", `${VUE_BASIS}:${VIEW}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
     const neu = fs.readFileSync(path.join(WURZEL, VIEW), "utf8").split("\n");
     expect(neu.length).toBe(alt.length);
-    const geaendert = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b && !/fixPlanspielNull1218\.js/.test(a) && !/NichtGelesen\(/.test(a));
+    const geaendert = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b && !/fixPlanspielNull1218\.js/.test(a) && !/NichtGelesen\(/.test(a) && !/innenTexteAn|zustandKlar|nichtGelesenKlar|form1220|fixPlanspielInnenTexte1219/.test(a) && !/kastenLinks1220|fixPlanspielInnenLiensKasten1220/.test(a) && !/knopfGrundRest\(!zurueck, "Schon auf der obersten Ebene"\)|fixKnopfGrundRest1220/.test(a));   // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220) : ses 2 lignes (import, title de Zurück), nommées   // P-INNEN-LIENS-KASTEN (n°102, L1) : ses 2 lignes (import, linksVon), nommées   // fusion prod → essai (SELBST 19.12) : les lignes du lot TEXTE de la prod (fix:planspiel_texte_1219, 1693844e41/231b359e5f/156991ab7d), nommées
     expect(geaendert).toHaveLength(1);
     expect(geaendert[0][0]).toContain("laufendZeilen(I, Array.isArray(I.ablaeufe) ? I.ablaeufe.filter(Boolean) : [])");
     expect(geaendert[0][1]).toContain("const ablaeufe = Array.isArray(I.ablaeufe) ? I.ablaeufe.filter(Boolean) : [];");

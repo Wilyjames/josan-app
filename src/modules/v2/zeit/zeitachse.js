@@ -13,7 +13,7 @@
 //  PUR : importe seulement le kern et l0.
 // ============================================================
 import { abweichungen, messwert, NICHT_GEMESSEN } from "../l0/messung.js";
-import { berlinTeile, istIsoTag } from "../kern/zeit.js";
+import { berlinTeile, istIsoTag, isoWoche } from "../kern/zeit.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -176,9 +176,16 @@ export function naechsteWoche({ stand, letzteVollstaendig = null, versuch = null
     alter: letzteVollstaendig ? jetzt - letzteVollstaendig.zeitpunkt : null };
 }
 
-/** Une réponse ne vaut que pour la semaine demandée : une réponse tardive de la semaine précédente est ignorée. */
+/** Une réponse ne vaut que pour la semaine demandée : une réponse tardive de la semaine précédente est ignorée.
+ *  fix:v2_antwort_woche_1220 (lot 4, n°105) : la semaine peut être donnée par `montag` (« AAAA-MM-JJ ») OU, à défaut, par
+ *  `zeitpunkt` (minute epoch) — ramené au lundi de SA semaine en heure de Berlin (bord dimanche 23:59 / lundi 00:00 Berlin,
+ *  quel que soit le fuseau de l'appareil). Avec `montag` (la forme d'hier), la réponse est la même qu'hier. */
 export function antwortGilt(antwort, ausgewaehlt) {
-  return !!antwort && !!ausgewaehlt && antwort.montag === ausgewaehlt.montag && antwort.anfrageId === ausgewaehlt.anfrageId;
+  return !!antwort && !!ausgewaehlt && wocheDerAntwort(antwort) === wocheDerAntwort(ausgewaehlt) && antwort.anfrageId === ausgewaehlt.anfrageId;
+}
+function wocheDerAntwort(x) {
+  if (x.montag !== undefined || !Number.isInteger(x.zeitpunkt)) return x.montag;   // la forme d'hier, inchangée
+  return isoWoche(berlinTeile(x.zeitpunkt).tag).montag;
 }
 
 /** Après reprise : si la version a changé, l'originale est gardée et une variante recalculée dit les postes touchés. */

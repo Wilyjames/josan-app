@@ -5,6 +5,8 @@ après la pose k) : des 403 « Nur für das Büro » restaient sur `zwilling_sch
 seulement pour des comptes Mitarbeiter **neufs**. Clé lue côté client seulement (`src/lib/vernetzung/leserRpc.js`). Aucune
 migration → pas d'entrée dans `ETAT-CIBLE.json`. Agit avec `zwilling:freigabe_vorab_1216` (AN en prod).
 
+**Profil** : Kein Bildschirm: Mitarbeiter-Konten und Konten ohne Büro-Profil rufen die Regler-Lesungen nicht mehr auf; Büro-Profile wie bisher. Rechte unverändert.
+
 **Cause** : la première carte des clés arrive avant que l'app pose l'acteur de la session (effet de session d'App.jsx) ;
 l'acteur est encore inconnu, la règle du bureau rend « inconnu » et l'appel partait ; le serveur refusait.
 

@@ -1,0 +1,15 @@
+diff --git a/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx b/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
+index f0697a2bda..a603cd0e46 100644
+--- a/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
++++ b/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
+@@ -36,8 +36,8 @@ describe("① clé AUS = rien", () => {
+     // lots (C2 aus-octet-global, rechte-v2-weitere, c2-zugang) importent l'écran pour le mesurer : liste exacte, rien d'autre. + V2-MZ (19.12, ordre COORD) : namen-releve-1219, le relevé des noms (AUDIT-NOMS), par son nom exact.
+     const rel = treffer.map((p) => p.slice(src.length + 1)).sort();
+     expect(rel.filter((p) => !p.includes("__tests__"))).toEqual(["modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);   // HÔTE NOMMÉ, le seul
+-    expect(rel.filter((p) => p.includes("__tests__"))).toEqual(["__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js",
+-      "modules/v2/__tests__/rechte-v2-weitere-1219.test.jsx", "modules/v2/anschluss/__tests__/kopie-stand-null-1219.test.jsx", "modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx", "modules/v2/ansicht/__tests__/namen-releve-1219.test.jsx"]);   // + kopie-stand-null-1219 (hotfix7, TERRAIN) : le rendu forcé « stand null » sans copie, qui monte l'écran pour le prouver
++    expect(rel.filter((p) => p.includes("__tests__"))).toEqual(["__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js", "__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js",
++      "modules/v2/__tests__/rechte-v2-weitere-1219.test.jsx", "modules/v2/anschluss/__tests__/kopie-stand-null-1219.test.jsx", "modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx", "modules/v2/ansicht/__tests__/namen-releve-1219.test.jsx"]);   // + kopie-stand-null-1219 (hotfix7, TERRAIN) : le rendu forcé « stand null » sans copie, qui monte l'écran pour le prouver ; + sans-kopie-1219 (I159, compte 2, 9512b89275) : la contre-épreuve « Kopie forcée », par son nom exact
+   });
+ });
+ 

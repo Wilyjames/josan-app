@@ -63,7 +63,7 @@ describe("V2 · Krise complète dans Chromium (clés AN)", () => {
       // ① sous la copie d'aujourd'hui
       const reihe = await page.evaluate(() => { const a = document.querySelector('[data-anker="v2.krise.plaene"]'); const b = document.querySelector('[data-anker="v2.krise.1640"]'); return !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)); });
       expect(reihe).toBe(true);
-      expect(await page.locator(`${K} [data-titel]`).innerText()).toBe("A und B bleiben geschützt. Für C fehlt noch: Bett-C und eine neue Freigabe.");
+      expect(await page.locator(`${K} [data-titel]`).innerText()).toBe("A und B bleiben geschützt. Für C fehlt noch: ein Bett und eine neue Freigabe.");
       expect(await page.locator(`${K} [data-anker="v2.krise.1640.plan"]`).innerText()).toContain("480 €");
       const spalten = await page.locator(`${K} [data-spalte]`).evaluateAll((l) => l.map((x) => Math.round(x.getBoundingClientRect().top)));
       expect(spalten.length).toBe(3);

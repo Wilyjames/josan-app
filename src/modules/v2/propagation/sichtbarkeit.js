@@ -15,7 +15,7 @@
 //     les trois passent par la MÊME fonction.
 //   · Audit : qui (profil), quoi (empreinte du verdict), quand, quel geste — aucun nom, aucun contenu.
 // ============================================================
-import { fnv64 } from "../kern/index.js";
+import { fnv64 } from "../kern/verdikt.js";   /* n°100 ma-weg-direkt : chemin direct, pas le barrel (cause d9b12c520f : la hülle d App.jsx passe par ZuordnungBestaetigen1220.jsx) */ import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : GELD_PROFILE.includes)
 
 /** Liste protégée du serveur (zwillingZustand/zustand.js:19), servie à ses seuls titulaires. */
 export const GESCHUETZT = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen", "lohn_pruefung", "krankmeldung"]);
@@ -46,7 +46,7 @@ export function zugriff({ profil, eigeneProfile = [], vertretung = null } = {}, 
 
 /** Un agrégat de montants, publiable seulement s'il couvre au moins MIN_AGGREGAT éléments. */
 export function aggregat(werte = [], profil) {
-  if (!GELD_PROFILE.includes(profil)) return { wert: null, text: "nicht freigegeben" };
+  if (!rechtOderListe1219("sonder.v2_betraege_sehen", profil, GELD_PROFILE)) return { wert: null, text: "nicht freigegeben" };
   const l = (Array.isArray(werte) ? werte : []).filter((x) => Number.isFinite(x));
   if (l.length < MIN_AGGREGAT) return { wert: null, text: "nicht freigegeben" };
   return { wert: Math.round(l.reduce((a, b) => a + b, 0) * 100) / 100, anzahl: l.length };
@@ -91,4 +91,15 @@ export const fuerKanal = (v, leser, kontext, kanal = "ansicht") => (["ansicht", 
 export function auditEintrag({ profil, verdiktId, geste, jetzt } = {}) {
   if (!txt(profil) || !txt(verdiktId) || !Number.isInteger(jetzt)) return null;
   return Object.freeze({ wer: { profil: txt(profil) }, was: fnv64(txt(verdiktId)), geste: txt(geste) || "gelesen", wann: jetzt });
+}
+
+/**
+ * §16.5 (clé concept:v2_zuordnung_bestaetigen_1220) — ce qu'un profil voit d'une proposition « zu_bestaetigen » : seulement la
+ * Leitung (identifiants de personnes/profils → Leitung, règle ci-dessus). Jamais l'identifiant d'événement (il contient la
+ * référence de l'objet) : une clé courte (empreinte) et la phrase fixe. → [{ schluessel, grund }]
+ */
+export function zuordnungFuer(vorschlaege = [], profil) {
+  if (!LEITUNG.includes(txt(profil))) return [];
+  return (Array.isArray(vorschlaege) ? vorschlaege : []).filter((v) => v && v.stand === "zu_bestaetigen" && txt(v.a) && txt(v.b))
+    .map((v) => ({ schluessel: fnv64([txt(v.a), txt(v.b)].sort().join("|")), grund: "Nur ähnlicher Text — Zuordnung bitte bestätigen" }));
 }

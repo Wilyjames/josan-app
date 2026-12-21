@@ -25,8 +25,9 @@
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 import process from "node:process";
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, writeFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { liesDrehbuch, DREHBUCH_DIR } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { zustandSetzen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { schnappschussDatei, schnappschussLesen, veilleVon } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
@@ -35,7 +36,9 @@ import { einsatzFinden } from "../../../scripts/v10/lauf4/banc/aufrufer.mjs";
 import { LAUF4_DIR } from "../../../scripts/v10/lauf4/vergleich.mjs";
 
 const AN = process.env.K2_ANKER === "1";
-const SORTIE = join(LAUF4_DIR, "BANC-ANKER.json");
+// I155f (règle C2 : « skipped » n'est pas vert) : le banc JOUE toujours. Sans K2_ANKER=1, il écrit dans un dossier temporaire —
+// jamais dans l'arbre qu'il mesure (la raison de la garde, BUGS-947 R1-3) ; avec K2_ANKER=1, dans LAUF-4/ comme avant.
+const SORTIE = join(AN ? LAUF4_DIR : mkdtempSync(join(tmpdir(), "banc-anker-")), "BANC-ANKER.json");
 
 const schirmVon = (g) => (g.rezept && g.rezept.schirm) || (g.ecran && g.ecran.schirm) || null;
 
@@ -65,7 +68,7 @@ const schirmVon = (g) => (g.rezept && g.rezept.schirm) || (g.ecran && g.ecran.sc
 //  « le banc n'a pas rendu <clef> », jamais une ancre absente.
 const IDENTITE_ETABLIE = new Set([]);
 
-describe.skipIf(!AN)("LAUF 4 · la table du balisage du banc", () => {
+describe("LAUF 4 · la table du balisage du banc", () => {
   it("rend les écrans que le banc sait rendre, jour par jour", async () => {
     vi.useFakeTimers({ now: new Date(2026, 10, 25, 6), toFake: ["Date"] });
     const { gesten } = liesDrehbuch(DREHBUCH_DIR);
@@ -113,6 +116,9 @@ describe.skipIf(!AN)("LAUF 4 · la table du balisage du banc", () => {
     // tout le reste est COMPTÉ dans le rapport, jamais tu, jamais deviné.
     expect(Object.keys(rapport.nonRendus).length + Object.keys(rapport.identiteNonEtablie).length)
       .toBeGreaterThan(0);
+    // ce qui est écrit se relit (table + rapport), à l'endroit du mode
+    expect(JSON.parse(readFileSync(SORTIE, "utf8"))).toEqual(table);
+    expect(SORTIE.startsWith(LAUF4_DIR)).toBe(AN);
   }, 900000);
 });
 

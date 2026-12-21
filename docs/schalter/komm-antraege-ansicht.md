@@ -72,3 +72,5 @@ rollback;
 update public.app_config set value = value || '{"komm:antraege_ansicht": "eigene"}'::jsonb where key = 'read_from';
 update public.app_config set value = value - 'komm:antraege_ansicht' where key = 'read_from';
 ```
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

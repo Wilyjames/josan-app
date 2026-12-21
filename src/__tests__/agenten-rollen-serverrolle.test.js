@@ -81,7 +81,7 @@
 //  aligné sur DROLE_ORDER / DISPO_ALLOW (src/lib/roles.js). »
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { DROLE_ORDER, DISPO_ALLOW } from "../lib/roles.js";
 
 const MIGRATIONEN = new URL("../../supabase/migrations/", import.meta.url);

@@ -38,13 +38,14 @@ const GRUND_TEXT = Object.freeze({
   rueckgaengig: "Wieder zurückgenommen",
 });
 
-/** « 18.12. 21:05 » en heure de Berlin (indépendant du fuseau de l'appareil) ; "" si illisible. */
-export function zeitBerlin(iso) {
+/** « 18.12. 21:05 » en heure de Berlin (indépendant du fuseau de l'appareil) ; "" si illisible.
+ *  RACCORD I158c (19.12) : `mitJahr` (clé fix:ausfuehrung_anzeige_1219, anzeige1219.js) → « 18.12.2026 21:05 » (TT.MM.JJJJ). */
+export function zeitBerlin(iso, mitJahr = false) {
   const d = new Date(iso);
   if (iso == null || Number.isNaN(d.getTime())) return "";
-  const t = Object.fromEntries(new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+  const t = Object.fromEntries(new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", ...(mitJahr ? { year: "numeric" } : {}), hour: "2-digit", minute: "2-digit", hour12: false })
     .formatToParts(d).map((p) => [p.type, p.value]));
-  return `${t.day}.${t.month}. ${t.hour}:${t.minute}`;
+  return mitJahr ? `${t.day}.${t.month}.${t.year} ${t.hour}:${t.minute}` : `${t.day}.${t.month}. ${t.hour}:${t.minute}`;
 }
 
 /**
@@ -91,7 +92,7 @@ export function rueckgaengigSatz(d, geste = null) {
 }
 
 /** Une ligne du dossier pour l'écran : option choisie, quand (Berlin), état. Aucun nom, aucun montant. */
-export function dossierZeile(d) {
+export function dossierZeile(d, { mitJahr = false } = {}) {   // RACCORD I158c : options de anzeige1219.js ; sans elles, comme avant
   const z = ausfuehrungsZustand(d);
   const o = d && Array.isArray(d.optionen) ? d.optionen.find((x) => x && x.id === d.gewaehlt) : null;
   const fehlend = d && d.diagnose && Array.isArray(d.diagnose.fehlendeLesung) ? d.diagnose.fehlendeLesung : [];
@@ -99,9 +100,9 @@ export function dossierZeile(d) {
     id: d && d.id ? String(d.id) : "",
     objekt: d && d.objekt ? String(d.objekt) : "nicht gelesen",
     option: o ? String(o.name || o.id) : (d && d.phase === "entschieden" ? "nicht gelesen" : ""),
-    entschiedenAm: d ? zeitBerlin(d.entschieden_am) : "",
-    ausgefuehrtAm: d && d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am) : "",
-    einspruchBis: d && d.auftrag ? zeitBerlin(d.auftrag.einspruch_bis) : "",
+    entschiedenAm: d ? zeitBerlin(d.entschieden_am, mitJahr) : "",
+    ausgefuehrtAm: d && d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am, mitJahr) : "",
+    einspruchBis: d && d.auftrag ? zeitBerlin(d.auftrag.einspruch_bis, mitJahr) : "",
     nichtGelesen: fehlend.map(String),
     ...z,
   };
@@ -127,16 +128,17 @@ export function dossierAusAdresse(adresse) {
  * Tout vient du dossier stocké (R6) et de l'ordre lu par jointure ; ce qui manque est dit « nicht gelesen », rien n'est déduit.
  * @returns {{ versprochen: string, getan: string, belege: string }}
  */
-export function dreiFragen(d, messungen = null) {   // G3 (clé v2audit:g3_messung_1218) : `messungen` = les observations du dossier ; null = sans G3, comme avant
+export function dreiFragen(d, messungen = null, { mitJahr = false, messungNichtGelesen = false } = {}) {   // RACCORD I158c : options de anzeige1219.js   // G3 (clé v2audit:g3_messung_1218) : `messungen` = les observations du dossier ; null = sans G3, comme avant
   if (!d || typeof d !== "object") return { versprochen: "nicht gelesen", getan: "nicht gelesen", belege: "nicht gelesen" };
   const m = d.mandat && typeof d.mandat === "object" ? d.mandat : {};
   const ziel = String(m.ziel || "").trim();
   const o = Array.isArray(d.optionen) ? d.optionen.find((x) => x && x.id === d.gewaehlt) : null;
   const versprochen = [ziel ? `Ziel: ${ziel}` : "Ziel: nicht gelesen", o ? `gewählt: ${o.name || o.id}` : ""].filter(Boolean).join(" · ");
   const z = ausfuehrungsZustand(d);
-  const wann = d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am) : "";
+  const wann = d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am, mitJahr) : "";
   let getan = z.zustand === "erfolgreich" && wann ? `${z.text} am ${wann}` : z.text;
-  if (Array.isArray(messungen) && ["erfolgreich", "ohne_wirkung"].includes(z.zustand)) {   // G3 : le résultat mesuré, la dernière observation
+  if (messungNichtGelesen && ["erfolgreich", "ohne_wirkung"].includes(z.zustand)) getan += " · Ergebnis nicht gelesen";   // lecture des mesures en échec
+  else if (Array.isArray(messungen) && ["erfolgreich", "ohne_wirkung"].includes(z.zustand)) {   // G3 : le résultat mesuré, la dernière observation
     const m = messungen[messungen.length - 1];
     getan += m ? ` · gemessen: ${m.ergebnis} (${m.population}, ${m.referenzzeit}; Quelle: ${m.quelle})` : " · Ergebnis nicht gemessen";
   }
@@ -149,4 +151,39 @@ export function dreiFragen(d, messungen = null) {   // G3 (clé v2audit:g3_messu
     fehlt.length ? `nicht gelesen: ${fehlt.join(", ")}` : "",
   ].filter(Boolean).join(" · ");
   return { versprochen, getan, belege };
+}
+
+// ============================================================
+//  LOT concept:v2_ausfuehrung_bleibt_1220 (compte 3, 20.12.2026) — concept 14.4 (l. 1045) : « Le dossier garde les effets qui
+//  demeurent malgré la correction. » Ajout seulement (clé AUS : rien de ce qui suit n'est appelé). Ce que le dossier garde
+//  VRAIMENT après un « Rückgängig » : l'ordre avec ses dates (ausgeführt, rückgängig) et le Verlauf du dossier. Ce que le
+//  geste a changé HORS du dossier (un message déjà reçu, une réservation) : le registre des gestes ne le dit pas → « nicht gelesen ».
+// ============================================================
+const verlaufAnzahl = (d) => (d && Array.isArray(d.verlauf) ? d.verlauf.length : null);
+
+/** Ce qui demeure dans le dossier malgré la correction : liste de phrases (allemand, TT.MM.JJJJ), jamais inventée. */
+export function bleibtImDossier(d) {
+  if (!d || typeof d !== "object") return ["nicht gelesen"];
+  const a = d.auftrag && typeof d.auftrag === "object" ? d.auftrag : null;
+  const t = [];
+  if (a) {
+    const aus = zeitBerlin(a.ausgefuehrt_am, true), rueck = zeitBerlin(a.rueckgaengig_am, true);
+    if (aus) t.push(`Auftrag bleibt eingetragen (ausgeführt ${aus})`);
+    if (rueck) t.push(`rückgängig ${rueck}`);
+  }
+  const n = verlaufAnzahl(d);
+  t.push(n == null ? "Verlauf nicht gelesen" : `Verlauf: ${n} ${n === 1 ? "Eintrag bleibt" : "Einträge bleiben"}`);
+  return t;
+}
+
+/** Variante de rueckgaengigSatz (clé concept:v2_ausfuehrung_bleibt_1220) : `bleibt` dit ce que le dossier garde ; l'effet hors dossier reste « nicht gelesen ». */
+export function rueckgaengigSatzBleibt(d, geste = null) {
+  const r = rueckgaengigSatz(d, geste);
+  if (!r.moeglich) return r;
+  return { ...r, bleibt: `${bleibtImDossier(d).join(", ")} · Wirkung außerhalb des Dossiers: nicht gelesen` };
+}
+
+/** Après la correction : une ligne de plus sur un dossier dont l'ordre est rückgängig gemacht ; sinon "". */
+export function bleibtNachKorrektur(d) {
+  return ausfuehrungsZustand(d).auftragStatus === "rueckgaengig" ? `${bleibtImDossier(d).join(", ")} · Wirkung außerhalb des Dossiers: nicht gelesen` : "";
 }

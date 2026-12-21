@@ -1,0 +1,81 @@
+diff --git a/src/__tests__/c2-zugang-daumen-1219/daumen-v2stil-an.test.jsx b/src/__tests__/c2-zugang-daumen-1219/daumen-v2stil-an.test.jsx
+new file mode 100644
+index 0000000000..f632ed2f8c
+--- /dev/null
++++ b/src/__tests__/c2-zugang-daumen-1219/daumen-v2stil-an.test.jsx
+@@ -0,0 +1,42 @@
++// ============================================================
++//  I154p · fix:v2_daumen_ziel_1219 — banc du PATCH C1 besoins/I154p (Teile.jsx) : V2Stil clé AN = feuille d'hier + DAUMEN_CSS.
++//   ① clé AUS (absente, « aus », « AUS », « », « true », « ein ») : daumenCss() = "" ; la feuille de V2Stil = celle d'hier, à
++//      l'octet : V2E_CSS (sha256 de la prod 0cfa530676) seule, ou V2E_CSS + V2E_ECHT_CSS si echte_daten est AN ;
++//   ② clé AN : daumenCss() = DAUMEN_CSS ; ≥ 2.75rem, aucun px, « :root .v2e » devant (V2Stil AN : banc du patch C1) ;
++//   ③ la fiche docs/schalter/fix-v2-daumen-ziel-1219.md : Profil (allemand), Empfehlung: an, Rückweg, Lohn/Projekte, Standardwerte.
++//  Ce banc ne lit QUE la fiche (pas de parcours de src/). Rejoué en UTC et Europe/Berlin, sous paie-garde.wache.mjs
++//  (voie a C1 08:00Z : le chargement transitif est toléré ; aucune lecture directe de paie).
++// ============================================================
++import fs from "node:fs";
++import path from "node:path";
++import crypto from "node:crypto";
++import process from "node:process";
++import { describe, it, expect, afterEach, vi } from "vitest";
++// Sous paie-garde.wache.mjs : data/backendFlag.js (→ lib/roles.js) importe trois modules de paie ; doubles vides (fabrique vi.mock,
++// fichiers jamais ouverts). Aucun calcul de paie n'est en jeu dans ce banc.
++vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: () => [] }));
++vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheideQuelle: () => {} }));
++vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
++import { createElement as h } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import { _readFromFuerBank } from "../../data/backendFlag.js";
++import { V2E_CSS, V2E_ECHT_CSS } from "../../modules/v2/ansicht/stil.js";
++import { V2Stil } from "../../modules/v2/ansicht/Teile.jsx";
++import { DAUMEN_CSS, daumenCss } from "../../modules/v2/ansicht/daumen/stil.js";
++import { DAUMEN_ZIEL_SCHALTER, daumenZielAn } from "../../modules/v2/ansicht/daumen/schalter.js";
++
++const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
++const PROD_V2E = "90785aab3bb257339a8da69b54607212cd421c8eda78fa1ad61e5c29c5a60253";   // git show 0cfa530676:src/modules/v2/ansicht/stil.js → V2E_CSS
++const ECHT = "concept:v2_echte_daten_1217";
++const setzen = (k) => { _readFromFuerBank(k); schalterLeserSetzen(() => k); };
++afterEach(() => { _readFromFuerBank({}); schalterLeserSetzen(null); });
++
++describe("I154p · V2Stil clé AN (patch Teile.jsx)", () => {
++  it("V2Stil = la feuille d'hier + DAUMEN_CSS, avec et sans données réelles", () => {
++    setzen({ [DAUMEN_ZIEL_SCHALTER]: "an" });
++    expect(r(h(V2Stil))).toBe(r(h("style", null, V2E_CSS + DAUMEN_CSS)));
++    setzen({ [DAUMEN_ZIEL_SCHALTER]: "an", [ECHT]: "an" });
++    expect(r(h(V2Stil))).toBe(r(h("style", null, V2E_CSS + V2E_ECHT_CSS + DAUMEN_CSS)));
++  });
++});
+diff --git a/src/modules/v2/ansicht/Teile.jsx b/src/modules/v2/ansicht/Teile.jsx
+index 4e9e729845..02c8ae5ca8 100644
+--- a/src/modules/v2/ansicht/Teile.jsx
++++ b/src/modules/v2/ansicht/Teile.jsx
+@@ -3,10 +3,10 @@
+ //  « Kopie », la pastille de verdict (icône + mot + id, jamais la couleur seule) et le bloc de verdict.
+ // ============================================================
+ import { tt } from "../../../i18n.js";
+-import { V2E_CSS, V2E_ECHT_CSS } from "./stil.js"; import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */ import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
++import { V2E_CSS, V2E_ECHT_CSS } from "./stil.js"; import { daumenCss } from "./daumen/stil.js";   /* I154p : fix:v2_daumen_ziel_1219 (AUS : "", la feuille d'hier à l'octet) */ import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */ import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+ import { KOPIE_SATZ } from "./tranche172.js"; import { QuellenBand } from "../anschluss/QuellenBand.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : rien) */
+ 
+-export const V2Stil = () => <style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;   /* RECETTE VISUELLE 19.12 : données réelles AN → V2E_ECHT_CSS (cartes à 390) ; AUS : V2E_CSS seul, à l'octet */
++export const V2Stil = () => <style>{(v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS) + daumenCss()}</style>;   /* RECETTE VISUELLE 19.12 : données réelles AN → V2E_ECHT_CSS (cartes à 390) ; AUS : V2E_CSS seul, à l'octet */
+ export const NeuMarke = () => <span className="v2e-marke" data-v2-neu="">{tt("neu · V2")}</span>;
+ 
+ const WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
+diff --git a/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx b/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx
+index 6e597a9fdf..46cddf310b 100644
+--- a/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx
++++ b/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx
+@@ -157,7 +157,10 @@ describe("⑥ gardes", () => {
+   it("Teile.jsx : aucune ligne ajoutée ; seules la ligne d'import et `{children}` complétées", () => {
+     const p = "src/modules/v2/ansicht/Teile.jsx";
+     expect(WC(lies(p))).toBe(WC(alt(p)));
+-    const zurueck = lies(p).replace('import { V2E_CSS, V2E_ECHT_CSS } from "./stil.js";', 'import { V2E_CSS } from "./stil.js";').replace('<style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;   /* RECETTE VISUELLE 19.12 : données réelles AN → V2E_ECHT_CSS (cartes à 390) ; AUS : V2E_CSS seul, à l\'octet */', "<style>{V2E_CSS}</style>;")   // + V2-VISUEL #160 (44379aae8a, en prod) : 2 lignes existantes complétées (import de stil.js, V2Stil) — défaites mot pour mot
++    // I154p (fix:v2_daumen_ziel_1219, AUS → "") : 2 lignes existantes complétées (import de daumen/stil.js, `+ daumenCss()` dans V2Stil) — défaites mot pour mot
++    const zurueck = lies(p).replace(' import { daumenCss } from "./daumen/stil.js";   /* I154p : fix:v2_daumen_ziel_1219 (AUS : "", la feuille d\'hier à l\'octet) */', "")
++      .replace("<style>{(v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS) + daumenCss()}</style>;", "<style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;")
++      .replace('import { V2E_CSS, V2E_ECHT_CSS } from "./stil.js";', 'import { V2E_CSS } from "./stil.js";').replace('<style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;   /* RECETTE VISUELLE 19.12 : données réelles AN → V2E_ECHT_CSS (cartes à 390) ; AUS : V2E_CSS seul, à l\'octet */', "<style>{V2E_CSS}</style>;")   // + V2-VISUEL #160 (44379aae8a, en prod) : 2 lignes existantes complétées (import de stil.js, V2Stil) — défaites mot pour mot
+       .replace(' import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */', "").replace(' import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */', "").replace("{stempelDazu(v.quellen)}{children}", "{children}").replace("{children}{warumDazu(v)}", "{children}");
+     expect(zurueck).toBe(alt(p));
+   });

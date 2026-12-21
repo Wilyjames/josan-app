@@ -30,7 +30,7 @@ import { unterkunftRepository, unterkunftVertragRepository } from "../unterkunft
 import { maUnterkunftAm } from "../unterkunft/logic.js";
 import { notificationsRepository, notifKey } from "../notifications/repository.js";
 import { DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
-import { istPerson } from "./kette.js";
+import { istPerson } from "./kette.js"; import { eigeneEinsaetze, eigeneUnterkuenfte, meineId, nurIchAn } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 
 const fehlerText = (e) => String((e && e.message) || e || "Lesefehler");
 /** Lesung d'une requête TanStack : en cours → undefined (pas lue), échec → ok:false, sinon ok:true. */
@@ -149,16 +149,18 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
   return useMemo(() => {
     const q = {};
     const jetztD = jetzt || new Date();
-    const meinAntrag = (a) => a && (istPerson(a.maId || a.mitarbeiterId, a.name, { id: maId, name }));
+    const nurIch = nurIchAn() && !buero;   // I157c (ma:sicht_nur_ich_1219, AUS : rien) : vue MA, une ligne sans id (ou à l'id d'un autre) n'est jamais la mienne — jamais le nom
+    const ich = (id, nm) => (nurIch ? meineId(id, maId) : istPerson(id, nm, { id: maId, name }));
+    const meinAntrag = (a) => a && (ich(a.maId || a.mitarbeiterId, a.name));
     // ---- Schichten
     if (!weeks) q.schichten = nein("Plan nicht geladen");
     else if (!woche) q.schichten = { ok: true, daten: { faellige: [], geaenderte: [], abgelehnte: [], bestaetigt: 0 } };
     else if (best.laedt) q.schichten = undefined;
     else {
       const zuE = (e) => ({ id: e.id, datum: isoDay(dayDate(woche.monday, e.tag)), baustelle: e.baustelle });
-      const eigene = weekEinsaetze(woche).filter((e) => istPerson(e.maId, e.name, { id: maId, name }));
+      const eigene = weekEinsaetze(woche).filter((e) => ich(e.maId, e.name));
       q.schichten = { ok: true, daten: {
-        faellige: (best.faellige || []).map(zuE), geaenderte: (best.geaenderte || []).map(zuE), abgelehnte: (best.abgelehnte || []).map(zuE),
+        faellige: eigeneEinsaetze(best.faellige || [], maId, nurIch).map(zuE), geaenderte: eigeneEinsaetze(best.geaenderte || [], maId, nurIch).map(zuE), abgelehnte: eigeneEinsaetze(best.abgelehnte || [], maId, nurIch).map(zuE),
         bestaetigt: eigene.filter((e) => (best.statusVon(e) || {}).st === "bestaetigt").length } };
     }
     // ---- Anträge (anciens : Urlaub, Krank, Gespräch, Nachmeldung… ; sonstige : Tausch, Vorschuss)
@@ -173,7 +175,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
       const ab = vorTagen(heute, 14);
       const ohneIst = [];
       for (const w of weeks) for (const e of weekEinsaetze(w)) {
-        if (!istPerson(e.maId, e.name, { id: maId, name }) || !(e.wirk ? e.wirk.zaehlt : true)) continue;
+        if (!ich(e.maId, e.name) || !(e.wirk ? e.wirk.zaehlt : true)) continue;
         const datum = isoDay(dayDate(w.monday, e.tag));
         if (!datum || datum < ab || datum >= heute) continue;
         if (!ist.daten || !ist.daten[e.id]) ohneIst.push({ id: e.id, datum, baustelle: e.baustelle });
@@ -197,7 +199,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
       anfragen: (d && Array.isArray(d.anfragen) ? d.anfragen : []).map((a) => ({ id: a.id, status: a.status, nummer: a.nummer, createdAt: a.createdAt,
         schichtInfo: a.schichtInfo ? { datum: a.schichtInfo.datum } : null, rueckzahlungStatus: a.rueckzahlungStatus || null,
         ablehnungsgrund: a.ablehnungsgrund || null, belegFehlt: belegFehlt(a, jetztD) })),
-      lohnabzuege: (d && Array.isArray(d.lohnabzuege) ? d.lohnabzuege : []).filter((l) => l && (!l.maId || l.maId === maId)),
+      lohnabzuege: (d && Array.isArray(d.lohnabzuege) ? d.lohnabzuege : []).filter((l) => l && (nurIch ? meineId(l.maId, maId) : (!l.maId || l.maId === maId))),
     })) : nein("Keine Mitarbeiter-ID");
     // ---- Fuhrpark
     q.fuhrpark = ausQuery(fzQ, (u) => {
@@ -214,12 +216,12 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
     q.material = ausQuery(matQ, (d) => {
       const inv = (d && d.inventar) || [], bw = (d && d.bewegungen) || [];
       return { halte: meinMaterialOhneUnterwegs(inv, bw, name, maId), uebergaben: offeneUebergaben(bw, maId, name),
-        verluste: bw.filter((b) => b && (b.typ === "verlust" || b.typ === "schaden") && (istPerson(b.empfaengerId, b.empfaenger, { id: maId, name }) || istPerson(b.werId, b.wer, { id: maId, name })))
+        verluste: bw.filter((b) => b && (b.typ === "verlust" || b.typ === "schaden") && (ich(b.empfaengerId, b.empfaenger) || ich(b.werId, b.wer)))
           .map((b) => ({ id: b.id, typ: b.typ, artikel: b.artikelName || b.artikel || "", datum: b.datum || b.ts, abzug: b.abzug ? { status: b.abzug.status, betrag: b.abzug.betrag } : null })) };
     });
     // ---- Unterkunft (la Belegung du jour, comme l'Einsatztabelle la pose ; la Kaution du contrat, au bureau)
     q.unterkunft = ausQuery(ukQ, (l) => {
-      const t = maUnterkunftAm(Array.isArray(l) ? l : [], maId || name, heute);
+      const t = maUnterkunftAm(nurIch ? eigeneUnterkuenfte(Array.isArray(l) ? l : [], maId, true) : Array.isArray(l) ? l : [], maId || name, heute);
       const out = { zuweisung: t ? { name: t.unterkunft.name || t.unterkunft.bezeichnung || "", von: t.belegung.von, bis: t.belegung.bis || "" } : null };
       if (buero && t) {
         const v = ukvQ.isSuccess && Array.isArray(ukvQ.data) ? ukvQ.data.find((x) => x && x.unterkunftId === t.unterkunft.id && !x.beendet) : undefined;

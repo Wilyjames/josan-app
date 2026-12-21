@@ -1,0 +1,352 @@
+From 799848e97481f06647b8703ca27b666329043778 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 07:07:57 +0100
+Subject: [PATCH] =?UTF-8?q?I163b=20(1)=20:=20fix:v2=5Fausfuehrung=5Fdatum?=
+ =?UTF-8?q?=5F1219=20=E2=80=94=20l'=C3=A9cran=20d'ex=C3=A9cution=20des=20d?=
+ =?UTF-8?q?ossiers=20(v2/ansicht/ausfuehrung)=20dit=20ses=20dates=20TT.MM.?=
+ =?UTF-8?q?JJJJ=20(zeit/anzeigeDatum.js)=20et=20=C2=AB=20Ergebnis=20nicht?=
+ =?UTF-8?q?=20gelesen=20=C2=BB=20quand=20la=20lecture=20des=20mesures=20to?=
+ =?UTF-8?q?mbe=20;=20AUS=20=3D=20page=20identique=20=C3=A0=20l'octet=20au?=
+ =?UTF-8?q?=20code=20d'avant=20(Chromium,=20sha=2053ecf928859d535a)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Lignes d'origine : stand.js zeitBerlin et dreiFragen (REPRISE, LOT E / G3), V2Ausfuehrung.jsx l. 85 et 123 (REPRISE).
+c2-cles-2bis : 63 clés (après I163 reprise/c2-seul-5-fiches-1219).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013TyqLGiywHUnkEq4jnMcXq
+---
+ .../schalter/fix-v2-ausfuehrung-datum-1219.md |  31 +++++
+ .../ausfuehrung-datum.chromium.test.mjs       | 125 ++++++++++++++++++
+ .../v2/__tests__/c2-cles-2bis-1219.test.js    |   3 +-
+ .../v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx  |   9 +-
+ .../v2/ansicht/ausfuehrung/schalter.js        |   4 +
+ src/modules/v2/ansicht/ausfuehrung/stand.js   |  22 +--
+ 6 files changed, 180 insertions(+), 14 deletions(-)
+ create mode 100644 docs/schalter/fix-v2-ausfuehrung-datum-1219.md
+ create mode 100644 scripts/c2-ausfuehrung-datum/ausfuehrung-datum.chromium.test.mjs
+
+diff --git a/docs/schalter/fix-v2-ausfuehrung-datum-1219.md b/docs/schalter/fix-v2-ausfuehrung-datum-1219.md
+new file mode 100644
+index 0000000000..593fb08d11
+--- /dev/null
++++ b/docs/schalter/fix-v2-ausfuehrung-datum-1219.md
+@@ -0,0 +1,31 @@
++# `fix:v2_ausfuehrung_datum_1219` — l'écran d'exécution des dossiers dit ses dates TT.MM.JJJJ et « nicht gelesen » quand les mesures ne sont pas lues
++
++**Clé** : `read_from["fix:v2_ausfuehrung_datum_1219"] = "an"` — AUS par défaut (absente), client seulement. Lecteur :
++`src/modules/v2/ansicht/ausfuehrung/schalter.js#ausfuehrungDatumAn` (`karte(clé) === true` : « an » strict ; absente, « aus »,
++« AUS », "", `false` → AUS). Lot I163b (compte 2, 19.12.2026), défauts remontés par I158c et I150e.
++
++**Profil** : nur das Büro (Chefin, Einsatzleitung), das die Ausführung der Entscheidungen des Zwillings öffnet (Leitstand,
++„Ausführung der Entscheidungen“, hinter `concept:v2_ausfuehrung_1218`); Mitarbeiter sehen dieses Fenster nicht.
++
++**Ce que fait la clé AN** (`stand.js`, `V2Ausfuehrung.jsx`) :
++* « Entschieden am », « Ausgeführt am », « Einspruch bis » et « Getan: Ausgeführt am … » disent « 18.12.2026, 21:05 » (heure de
++  Berlin, `src/modules/v2/zeit/anzeigeDatum.js`) au lieu de « 18.12. 21:05 » (règle d'écran : TT.MM.JJJJ).
++* Quand la lecture des mesures (`messungenLesen`, clé `v2audit:g3_messung_1218`) tombe, « Getan » dit « Ergebnis nicht gelesen »
++  au lieu de « Ergebnis nicht gemessen » : on ne sait pas, on ne dit pas qu'il n'y a pas de mesure. Lecture réussie et vide :
++  « nicht gemessen », comme avant.
++Rien d'autre ne change ; aucune lecture de plus, aucune écriture.
++
++**Empfehlung: an** : la date sans année est ambiguë au passage de l'année, et « nicht gemessen » affirme une absence que la lecture
++tombée ne prouve pas.
++
++**Valeurs par défaut** : aucune valeur à régler — interrupteur (source : `ansicht/ausfuehrung/schalter.js`), le format vient de
++`zeit/anzeigeDatum.js` (TT.MM.JJJJ, heure de Berlin).
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** La clé ne lit ni n'affiche aucune donnée de paie ni de projet.
++
++**Rückweg** : clé absente ou ≠ "an" (« aus », « AUS », "", false) → App identique : l'écran est identique à l'octet au code
++d'avant (banc Chromium : même sha 53ecf928859d535a, mesures lues ou tombées). Rien n'est écrit, aucune migration : rien ne
++reste en base, rien n'est à défaire.
++
++**Banc** : `scripts/c2-ausfuehrung-datum/ausfuehrung-datum.chromium.test.mjs` (UTC et Europe/Berlin) ;
++`src/modules/v2/__tests__/c2-cles-2bis-1219.test.js` (lecteur strict, fiche, index).
+diff --git a/scripts/c2-ausfuehrung-datum/ausfuehrung-datum.chromium.test.mjs b/scripts/c2-ausfuehrung-datum/ausfuehrung-datum.chromium.test.mjs
+new file mode 100644
+index 0000000000..f2589cbfd6
+--- /dev/null
++++ b/scripts/c2-ausfuehrung-datum/ausfuehrung-datum.chromium.test.mjs
+@@ -0,0 +1,125 @@
++// ============================================================
++//  I163b · C2-AUSFUEHRUNG-DATUM (compte 2, 19.12.2026) — clé fix:v2_ausfuehrung_datum_1219 : l'écran d'exécution des dossiers
++//  (v2/ansicht/ausfuehrung, stand.js zeitBerlin + dreiFragen, V2Ausfuehrung.jsx) dit ses dates TT.MM.JJJJ (zeit/anzeigeDatum.js)
++//  et, quand la lecture des mesures tombe, « Ergebnis nicht gelesen » au lieu de « Ergebnis nicht gemessen ». VRAI Chromium :
++//   • AUS (absente, "aus", "AUS", "", false) : la page entière identique à l'octet (même sha), lecture des mesures réussie ou tombée ;
++//   • AN ("an") : « 18.12.2026, 21:05 » partout où l'AUS dit « 18.12. 21:05 » ; mesures tombées → « nicht gelesen » ; rien d'autre ;
++//   • écran monté et non vide ; porte A61 remplie (faul est une fonction) ; 0 requête réseau, 0 erreur de page.
++//  Aucune paie : ni lue, ni importée, ni affichée. Données inventées.
++// ============================================================
++import fs from "node:fs";
++import path from "node:path";
++import crypto from "node:crypto";
++import process from "node:process";
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { seite } from "../../src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js";
++import { chromiumOeffnen, einSkript } from "../../src/__tests__/mod-gemeinsam-1111/_chromium.js";
++
++const UHR = "2026-12-16T08:00:00Z";
++const SCHALTER = "fix:v2_ausfuehrung_datum_1219";
++const BASIS = { "concept:v2_ausfuehrung_1218": "an", "concept:v2_dossier_1218": "an", "concept:v2_audit_19_1218": "an", "v2audit:g3_messung_1218": "an" };
++const BUEHNE = `
++import { createElement as h } from "react";
++import { createRoot } from "react-dom/client";
++import { _readFromFuerBank } from "src/data/backendFlag.js";
++import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
++import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
++import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen } from "src/modules/v2/kern/appTor.js";
++appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile });
++window.__porte = typeof __faul;
++import { V2Ausfuehrung } from "src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx";
++// données inventées : un dossier exécuté (décidé 18.12. 21:05 Berlin, exécuté 22:30), un dossier qui attend son Ja (Einspruch)
++const D = (id, status) => ({ id, objekt: "Baustelle " + id.slice(-1), phase: "entschieden", gewaehlt: "var-a", effekt: "wartet_ja", mandat: { ziel: "Schicht besetzt" },
++  optionen: [{ id: "var-a", name: "Erinnern" }], entschieden_am: "2026-12-18T20:05:00Z", diagnose: { quellen: { wochenplan: "gelesen" } },
++  auftrag: { id: "a-" + id, geste: "x", status, ausgefuehrt_am: status === "ausgefuehrt" ? "2026-12-18T21:30:00Z" : null, einspruch_bis: status === "einspruch_frist" ? "2026-12-19T07:00:00Z" : null } });
++const ruhe = () => new Promise((r) => setTimeout(() => requestAnimationFrame(() => setTimeout(r, 40)), 40));
++window.__anfragen = [];
++window.__zeigen = async (karte, messFaellt) => {
++  _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole: "chefin" }));
++  const rpc = async (name, a) => {
++    window.__anfragen.push(name);
++    if (name === "zwilling_entscheidungen_lesen") return [D("ent-0000000000000001", "ausgefuehrt"), D("ent-0000000000000002", "einspruch_frist")];
++    if (name === "zwilling_entscheidung_messungen_lesen") return messFaellt ? { fehler: true, code: "PGRST301" } : [];
++    return { fehler: true, code: "42883" };
++  };
++  const dienste = { rpc, gesteVon: () => null, ja: async () => ({}), nein: async () => ({}), rueckgaengig: async () => ({}), auftragLesen: async () => null };
++  if (window.__root) window.__root.unmount();
++  const w = document.getElementById("wurzel"); w.innerHTML = "";
++  window.__root = createRoot(w);
++  window.__root.render(h(V2Ausfuehrung, { dienste, adresse: "" }));
++  await ruhe(); await ruhe();
++  return { html: w.innerHTML, text: w.innerText, porte: window.__porte };
++};
++`;
++// L'assemblage de _chromium.js#zusammensetzen à l'identique, plus import.meta.env FACTICE (src/supabase.js le lit au chargement).
++const ENV_FACTICE = JSON.stringify({ DEV: false, PROD: true, MODE: "production", VITE_SUPABASE_URL: "https://factice.invalid", VITE_SUPABASE_KEY: "factice",
++  VITE_SUPABASE_URL_PRODUKTION: "https://factice.invalid", VITE_SUPABASE_KEY_PRODUKTION: "factice", VITE_SUPABASE_URL_STAGING: "", VITE_SUPABASE_KEY_STAGING: "" });
++async function buendeln(quelle) {
++  const { rolldown } = await import("rolldown");
++  const dir = fs.mkdtempSync(path.join(process.cwd(), "node_modules", ".ausfuehrung-datum-"));
++  const eingang = path.join(dir, "eingang.jsx");
++  fs.writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
++  try {
++    return await einSkript((zusatz) => rolldown({ input: eingang,
++      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env": ENV_FACTICE } },
++      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
++        resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz], logLevel: "silent" }));
++  } catch (e) { const g = String((e && e.message) || e).split("\n")[0]; return `window.__buendelFehler = ${JSON.stringify(g)}; throw new Error(${JSON.stringify(g)});`; }
++  finally { fs.rmSync(dir, { recursive: true, force: true }); }
++}
++const sha = (s) => crypto.createHash("sha256").update(String(s)).digest("hex").slice(0, 16);
++const R = { absente: {}, aus: { [SCHALTER]: "aus" }, AUS: { [SCHALTER]: "AUS" }, vide: { [SCHALTER]: "" }, false: { [SCHALTER]: false }, an: { [SCHALTER]: "an" } };
++let b, ERG = { anfragen: 0, fehler: [], r: {} };
++beforeAll(async () => {
++  const c = await chromiumOeffnen();
++  b = c.browser ? { browser: c.browser, skript: await buendeln(BUEHNE) } : { grund: c.grund };
++  if (!b.browser) return;
++  const page = await seite(b, { breite: 390, dunkel: false });
++  await page.clock.setFixedTime(new Date(UHR));
++  ERG.lade = page.fehler.slice();
++  // les écrans `faul()` (lazy) se chargent au premier rendu : on rend jusqu'à ce que la page ne change plus (comme t36/e2)
++  let vorher = "";
++  for (let runde = 0; runde < 30; runde++) { const r = await page.evaluate((x) => window.__zeigen(x, false), BASIS); if (r.html === vorher) break; vorher = r.html; }
++  for (const [n, k] of Object.entries(R)) for (const f of [false, true]) ERG.r[n + (f ? "_faellt" : "")] = await page.evaluate(([x, y]) => window.__zeigen(x, y), [{ ...BASIS, ...k }, f]);
++  ERG.rpc = await page.evaluate(() => [...new Set(window.__anfragen)].sort());
++  if (process.env.AUSFUEHRUNG_DATUM_AUS) fs.writeFileSync(process.env.AUSFUEHRUNG_DATUM_AUS, JSON.stringify(Object.fromEntries(Object.entries(ERG.r).map(([n, r]) => [n, { text: r.text.slice(0, 1200), sha: sha(r.html) }])), null, 1));
++  ERG.anfragen = page.anfragen.length; ERG.fehler = page.fehler.slice();
++  await page.context().close();
++}, 600000);
++afterAll(async () => { if (b && b.browser) await b.browser.close(); });
++
++const AUS_N = ["aus", "AUS", "vide", "false"];
++describe("I163b · fix:v2_ausfuehrung_datum_1219 — l'écran d'exécution : TT.MM.JJJJ, mesures non lues (Chromium)", () => {
++  it("la scène s'assemble ; porte A61 : faul est une fonction ; 0 requête réseau, 0 erreur de page", () => {
++    expect(b.browser, b.grund).toBeTruthy();
++    expect(b.skript).not.toMatch(/__buendelFehler/);
++    expect(ERG.r.absente.porte).toBe("function");
++    expect(ERG.anfragen).toBe(0);
++    expect(ERG.fehler).toEqual([]);
++    expect(ERG.rpc).toEqual(["zwilling_entscheidung_messungen_lesen", "zwilling_entscheidungen_lesen"]);
++  });
++  it("écran monté et non vide : les deux dossiers, les trois questions", () => {
++    for (const r of Object.values(ERG.r)) { expect(r.text.length).toBeGreaterThan(200); expect(r.text).toMatch(/Baustelle 1/); expect(r.text).toMatch(/Baustelle 2/); expect(r.text).toMatch(/Getan: /); }
++  });
++  it("AUS (absente, \"aus\", \"AUS\", \"\", false) : la page identique à l'octet — dates « 18.12. 21:05 », mesures tombées « nicht gemessen » comme avant", () => {
++    for (const s of ["", "_faellt"]) for (const n of AUS_N) expect(sha(ERG.r[n + s].html), n + s).toBe(sha(ERG.r["absente" + s].html));
++    expect(sha(ERG.r.absente.html)).toBe("53ecf928859d535a");   // le sha du code d'AVANT le correctif (tête 83688946a1 + I158, mesuré en UTC et Berlin)
++    expect(ERG.r.absente_faellt.html).toBe(ERG.r.absente.html);   // AUS : la lecture tombée ne se voit pas (le défaut corrigé sous AN)
++    expect(ERG.r.absente.text).toContain("Entschieden am 18.12. 21:05");
++    expect(ERG.r.absente.text).toContain("Getan: Ausgeführt am 18.12. 22:30 · Ergebnis nicht gemessen");
++    expect(ERG.r.absente.text).toContain("Einspruch bis 19.12. 08:00");
++  });
++  it("AN : TT.MM.JJJJ partout ; mesures lues = « nicht gemessen », mesures tombées = « nicht gelesen » ; rien d'autre ne change", () => {
++    const an = ERG.r.an, anF = ERG.r.an_faellt, aus = ERG.r.absente;
++    expect(an.text).toContain("Entschieden am 18.12.2026, 21:05");
++    expect(an.text).toContain("Ausgeführt am 18.12.2026, 22:30");
++    expect(an.text).toContain("Einspruch bis 19.12.2026, 08:00");
++    expect(an.text).toContain("Getan: Ausgeführt am 18.12.2026, 22:30 · Ergebnis nicht gemessen");
++    expect(anF.text).toContain("Getan: Ausgeführt am 18.12.2026, 22:30 · Ergebnis nicht gelesen");
++    expect(anF.text).not.toMatch(/Ergebnis nicht gemessen/);   // (« —nicht gemessen » en tête = la pastille de ZpKopf, pas une mesure)
++    expect(an.text).not.toMatch(/\b\d{2}\.\d{2}\. \d{2}:\d{2}/);   // plus aucune date sans année
++    const neu = (x) => x.replace(/(\d{2})\.(\d{2})\. (\d{2}):(\d{2})/g, (_, t, m, hh, mm) => `${t}.${m}.2026, ${hh}:${mm}`);
++    expect(an.html).toBe(neu(aus.html));
++    expect(anF.html).toBe(neu(aus.html).replace("Ergebnis nicht gemessen", "Ergebnis nicht gelesen"));
++  });
++});
+diff --git a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+index 645d4fb856..189da397ea 100644
+--- a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
++++ b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+@@ -92,6 +92,7 @@ const LECTEUR = {
+   "fix:v2_sans_kopie_1219": "ansicht/ohnekopie/schalter.js",   // I159 (C2-SANS-KOPIE) : clé c2, fiche c2
+   "concept:v2_rechnungen_echt_1219": "gedaechtnis/lesen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
+   "fix:ma_plan_std_1219": "../maDesign2/plan/Plan.jsx",   // I150e/02b : clé c2 hors src/modules/v2 (en-tête de semaine du Plan MA) ; lecteur strict schalterAn(…) === true
++  "fix:v2_ausfuehrung_datum_1219": "ansicht/ausfuehrung/schalter.js",   // I163b : dates TT.MM.JJJJ et mesures non lues de l'écran d'exécution ; lecteur strict === true
+ };
+ const CLES = Object.keys(LECTEUR);
+ // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
+@@ -159,7 +160,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
+     expect(ohne).toEqual([]);
+   });
+   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+-    expect(CLES.length).toBe(66);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/02b : + fix:ma_plan_std_1219
++    expect(CLES.length).toBe(67);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/02b : + fix:ma_plan_std_1219 ; I163b : + fix:v2_ausfuehrung_datum_1219
+     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
+     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
+   });
+diff --git a/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx b/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
+index 7b56c4811c..49ed491a4e 100644
+--- a/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
++++ b/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
+@@ -18,7 +18,7 @@ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldun
+ import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
+ import { appSupabase, appTorTeil, appHatRecht } from "../../kern/appTor.js"; const torGesten = () => appTorTeil("vernetzungGesten");   // A61 (DOSSIER) : la base, le droit et les gestes de l'exécuteur unique par la porte (déposés par supabase.js, rechte.js, lib/vernetzung/ausfuehren.js) ; porte vide → l'échec
+ import { dossierLesen, messungAn, messungenLesen, messungErfassen, dossierGardeAn } from "../../dossier/speicher.js"; import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js"; const gardeBuero = (karte) => (dossierGardeAn(karte) ? zwillingBuero : undefined);   // A44-E (19.12) : clé fix:v2_dossier_garde_1219 — AN : sans profil du bureau, aucun appel ; AUS : undefined, l'appel d'avant
+-import { v2AusfuehrungAn, audit19An } from "./schalter.js";
++import { v2AusfuehrungAn, audit19An, ausfuehrungDatumAn } from "./schalter.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";
+ import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js"; import { useLeser } from "../../anschluss/leserHook.js"; import { ohneGeldTief } from "../../anschluss/sicht.js";   /* HOTFIX7b (RECETTE « aucun € ») : montants filtrés hors droit Geld */
+ import { INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js"; import { NUR_BUERO } from "../../../../lib/zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2
+ import { V2Zweiter } from "../zweiter/V2Zweiter.jsx"; import { zweiterSichtbar } from "../zweiter/zweiterStand.js";   /* A60 : le droit (appHatRecht), injecté dans zweiterStand (pur) */   // A32 (audit DOSSIER K1) : clé v2audit:k1_zweiter_1218, AUS : null
+@@ -66,6 +66,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
+   const fokus = dossierAusAdresse(adresse); const L = useLeser(); const ohneBetrag = (s) => ohneGeldTief(s, L, () => true);   // sans droit Geld (profil lu des droits, jamais du nom du rôle) : « Betrag nicht freigegeben »
+   const drei = audit19An(karte);
+   const mess = drei && messungAn(karte);   // AUDIT §19 G3 (clé v2audit:g3_messung_1218, AUS : rien lu, rien montré)
++  const neu = ausfuehrungDatumAn(karte) ? anzeigeDatum : null;   // I163b : fix:v2_ausfuehrung_datum_1219 — dates TT.MM.JJJJ, mesures non lues dites « nicht gelesen » ; AUS : comme avant
+   const [je, setJe] = useState({});
+   const [formular, setFormular] = useState(null);   // { id, werte } : la mesure en cours de saisie
+ 
+@@ -82,7 +83,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
+       if (f.lief) l = [...f.dossiers, ...l];
+     }
+     setListe(fokus ? [...l.filter((d) => d.id === fokus), ...l.filter((d) => d.id !== fokus)] : l);
+-    if (mess) { const m = await messungenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte, buero: gardeBuero(karte), bueroProfile: BUERO_PROFILE }); setJe(m.lief ? m.je : {}); }
++    if (mess) { const m = await messungenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte, buero: gardeBuero(karte), bueroProfile: BUERO_PROFILE }); setJe(m.lief ? m.je : neu ? false : {}); }
+   };
+   const feld = (k, v) => setFormular((f) => (f ? { ...f, werte: { ...f.werte, [k]: v } } : f));
+   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+@@ -106,7 +107,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
+       {!liste.length ? <ZpLeer titel={tt("Keine Entscheidungen gespeichert")} neutral /> : (
+         <ZpListe>
+           {liste.map((d) => {
+-            const z = dossierZeile(d);
++            const z = dossierZeile(d, neu);
+             const g = d.auftrag ? dienste.gesteVon(d.auftrag.geste) : null;
+             const akt = erlaubteAktionen(d, g);
+             const rs = rueckgaengigSatz(d, g);
+@@ -120,7 +121,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
+               z.nichtGelesen.length ? `${tt("nicht gelesen")}: ${z.nichtGelesen.join(", ")}` : "",
+               akt.includes("neu_entscheiden") ? tt("Neu entscheiden: das Dossier neu rechnen (ein neuer Auftrag, kein zweiter Versuch desselben)") : "",
+               frage === d.id ? `${tt(rs.stelltHer)} · ${tt("Bleibt")}: ${tt(rs.bleibt)}` : "",
+-              ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d, mess ? je[d.id] || [] : null)) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
++              ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d, mess ? (je === false ? false : je[d.id] || []) : null, neu)) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
+             ].filter(Boolean).join(" · ");
+             return (
+               <ZpZeile key={d.id} titel={ohneBetrag(z.objekt)} meta={ohneBetrag(meta)} data-dossier={d.id} data-zustand={z.zustand} data-signal={SIGNAL_STATUS.includes(z.auftragStatus) ? SIGNAL_TYP : undefined} data-fokus={d.id === fokus ? "ja" : undefined}
+diff --git a/src/modules/v2/ansicht/ausfuehrung/schalter.js b/src/modules/v2/ansicht/ausfuehrung/schalter.js
+index 7d38dec7ad..dcd5723fcb 100644
+--- a/src/modules/v2/ansicht/ausfuehrung/schalter.js
++++ b/src/modules/v2/ansicht/ausfuehrung/schalter.js
+@@ -14,3 +14,7 @@ export const v2AusfuehrungAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_SCH
+ /** AUDIT §19.3 (18.12) : les trois questions du dossier terminé, dans l'écran d'exécution — clé concept:v2_audit_19_1218, AUS. */
+ export const AUDIT19_SCHALTER = "concept:v2_audit_19_1218";
+ export const audit19An = (karte = schalterAn) => an(karte, AUDIT19_SCHALTER);
++/** I163b (19.12) : l'écran d'exécution dit les dates TT.MM.JJJJ (zeit/anzeigeDatum.js) et « Ergebnis nicht gelesen » quand la
++ *  lecture des mesures tombe (au lieu de « nicht gemessen ») — clé fix:v2_ausfuehrung_datum_1219, AUS : l'écran d'avant, à l'octet. */
++export const AUSFUEHRUNG_DATUM_SCHALTER = "fix:v2_ausfuehrung_datum_1219";
++export const ausfuehrungDatumAn = (karte = schalterAn) => { try { return karte(AUSFUEHRUNG_DATUM_SCHALTER) === true; } catch { return false; } };
+diff --git a/src/modules/v2/ansicht/ausfuehrung/stand.js b/src/modules/v2/ansicht/ausfuehrung/stand.js
+index cb42b5a92e..4dd60e65da 100644
+--- a/src/modules/v2/ansicht/ausfuehrung/stand.js
++++ b/src/modules/v2/ansicht/ausfuehrung/stand.js
+@@ -9,6 +9,7 @@
+ //  20261217120400 ; « Rückgängig » seulement si le geste de la Vernetzung sait défaire (gesten.js rueckgaengig).
+ //  Reprise : un ordre en échec ne se rejoue pas (un schluessel = un ordre) → « Neu entscheiden » = un nouveau dossier.
+ //  Clé concept:v2_ausfuehrung_1218 ; AUS : l'écran n'est pas monté. Aucun import.
++//  I163b (fix:v2_ausfuehrung_datum_1219) : `neu` = le format de date passé par l'écran sous la clé AN (zeit/anzeigeDatum.js) ; null = AUS.
+ // ============================================================
+ 
+ export const ZUSTAND_TEXT = Object.freeze({
+@@ -38,10 +39,12 @@ const GRUND_TEXT = Object.freeze({
+   rueckgaengig: "Wieder zurückgenommen",
+ });
+ 
+-/** « 18.12. 21:05 » en heure de Berlin (indépendant du fuseau de l'appareil) ; "" si illisible. */
+-export function zeitBerlin(iso) {
++/** « 18.12. 21:05 » en heure de Berlin (indépendant du fuseau de l'appareil) ; "" si illisible.
++ *  I163b, `neu` (clé fix:v2_ausfuehrung_datum_1219 AN) = anzeigeDatum : « 18.12.2026, 21:05 » (TT.MM.JJJJ, heure de Berlin). */
++export function zeitBerlin(iso, neu = null) {
+   const d = new Date(iso);
+   if (iso == null || Number.isNaN(d.getTime())) return "";
++  if (typeof neu === "function") return neu(d.toISOString());
+   const t = Object.fromEntries(new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+     .formatToParts(d).map((p) => [p.type, p.value]));
+   return `${t.day}.${t.month}. ${t.hour}:${t.minute}`;
+@@ -91,7 +94,7 @@ export function rueckgaengigSatz(d, geste = null) {
+ }
+ 
+ /** Une ligne du dossier pour l'écran : option choisie, quand (Berlin), état. Aucun nom, aucun montant. */
+-export function dossierZeile(d) {
++export function dossierZeile(d, neu = null) {   // I163b : `neu` = clé fix:v2_ausfuehrung_datum_1219 AN
+   const z = ausfuehrungsZustand(d);
+   const o = d && Array.isArray(d.optionen) ? d.optionen.find((x) => x && x.id === d.gewaehlt) : null;
+   const fehlend = d && d.diagnose && Array.isArray(d.diagnose.fehlendeLesung) ? d.diagnose.fehlendeLesung : [];
+@@ -99,9 +102,9 @@ export function dossierZeile(d) {
+     id: d && d.id ? String(d.id) : "",
+     objekt: d && d.objekt ? String(d.objekt) : "nicht gelesen",
+     option: o ? String(o.name || o.id) : (d && d.phase === "entschieden" ? "nicht gelesen" : ""),
+-    entschiedenAm: d ? zeitBerlin(d.entschieden_am) : "",
+-    ausgefuehrtAm: d && d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am) : "",
+-    einspruchBis: d && d.auftrag ? zeitBerlin(d.auftrag.einspruch_bis) : "",
++    entschiedenAm: d ? zeitBerlin(d.entschieden_am, neu) : "",
++    ausgefuehrtAm: d && d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am, neu) : "",
++    einspruchBis: d && d.auftrag ? zeitBerlin(d.auftrag.einspruch_bis, neu) : "",
+     nichtGelesen: fehlend.map(String),
+     ...z,
+   };
+@@ -127,16 +130,17 @@ export function dossierAusAdresse(adresse) {
+  * Tout vient du dossier stocké (R6) et de l'ordre lu par jointure ; ce qui manque est dit « nicht gelesen », rien n'est déduit.
+  * @returns {{ versprochen: string, getan: string, belege: string }}
+  */
+-export function dreiFragen(d, messungen = null) {   // G3 (clé v2audit:g3_messung_1218) : `messungen` = les observations du dossier ; null = sans G3, comme avant
++export function dreiFragen(d, messungen = null, neu = null) {   // G3 (clé v2audit:g3_messung_1218) : `messungen` = les observations du dossier ; null = sans G3, comme avant ; I163b `neu` (clé AN) : dates TT.MM.JJJJ, `messungen === false` = lecture tombée
+   if (!d || typeof d !== "object") return { versprochen: "nicht gelesen", getan: "nicht gelesen", belege: "nicht gelesen" };
+   const m = d.mandat && typeof d.mandat === "object" ? d.mandat : {};
+   const ziel = String(m.ziel || "").trim();
+   const o = Array.isArray(d.optionen) ? d.optionen.find((x) => x && x.id === d.gewaehlt) : null;
+   const versprochen = [ziel ? `Ziel: ${ziel}` : "Ziel: nicht gelesen", o ? `gewählt: ${o.name || o.id}` : ""].filter(Boolean).join(" · ");
+   const z = ausfuehrungsZustand(d);
+-  const wann = d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am) : "";
++  const wann = d.auftrag ? zeitBerlin(d.auftrag.ausgefuehrt_am, neu) : "";
+   let getan = z.zustand === "erfolgreich" && wann ? `${z.text} am ${wann}` : z.text;
+-  if (Array.isArray(messungen) && ["erfolgreich", "ohne_wirkung"].includes(z.zustand)) {   // G3 : le résultat mesuré, la dernière observation
++  if (typeof neu === "function" && messungen === false && ["erfolgreich", "ohne_wirkung"].includes(z.zustand)) getan += " · Ergebnis nicht gelesen";   // I163b : la lecture des mesures est tombée — rien n'est dit « nicht gemessen »
++  else if (Array.isArray(messungen) && ["erfolgreich", "ohne_wirkung"].includes(z.zustand)) {   // G3 : le résultat mesuré, la dernière observation
+     const m = messungen[messungen.length - 1];
+     getan += m ? ` · gemessen: ${m.ergebnis} (${m.population}, ${m.referenzzeit}; Quelle: ${m.quelle})` : " · Ergebnis nicht gemessen";
+   }
+-- 
+2.43.0
+

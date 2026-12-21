@@ -2,7 +2,7 @@
 // lecture fixe (lundi 14.12.2026, 18:00 Berlin : les deux Einsätze de 22 Uhr sont « à venir »). Simulation = la même copie
 // avec la Verstärkung fictive Y. PUR.
 import { dossier172, eingabe } from "../tranche172.js";
-import { berlinMinuten } from "../../kern/index.js";
+import { berlinMinuten } from "../../kern/zeit.js";
 
 export const KOPIE_JETZT = berlinMinuten("2026-12-14", "18:00");
 export const KOPIE_STAND = "Mo 14.12.2026, 18:00";

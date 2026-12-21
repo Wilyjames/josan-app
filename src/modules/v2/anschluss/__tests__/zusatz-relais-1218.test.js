@@ -64,7 +64,10 @@ describe("relais partiel", () => {
     const laden = readFileSync(join(process.cwd(), "src/modules/zwillingRegler/leitstand/laden.js"), "utf8");
     expect(laden).not.toMatch(/v2ZusatzMelden|v2\/anschluss/);
     const band = readFileSync(join(process.cwd(), "src/modules/v2/anschluss/QuellenBand.jsx"), "utf8");
-    expect(band).toMatch(/import\("\.\.\/\.\.\/\.\.\/lib\/storage\.js"\)/);
+    expect(band).not.toMatch(/import\(/);   // A61 (C) : plus aucun import() dans QuellenBand (keine-paie)
+    expect(band).toContain('appTorTeil("v2Zufuhr")');
+    expect(readFileSync(join(process.cwd(), "src/lib/v2Zufuhr.js"), "utf8")).toMatch(/import\("\.\/storage\.js"\)/);   // la même lecture, hors V2
+    expect(readFileSync(join(process.cwd(), "src/supabase.js"), "utf8")).toContain('v2Zufuhr: () => import("./lib/v2Zufuhr.js")');
     const { zusatzAnstossen } = await import("../QuellenBand.jsx");
     expect(zusatzAnstossen({ an: () => false })).toBe(null);
     expect(readFileSync(join(process.cwd(), "src/modules/v2/anschluss/zusatz.js"), "utf8")).not.toMatch(/^import .*(storage|zwillingRegler|supabase)/m);

@@ -10,6 +10,7 @@
 //   ④ anon refusé ; hors chat:konv:% ignoré ; bornes ; rien d'écrit ; rejouable.
 //  ROUGE SANS LA MIGRATION (EXT32_CHAT_OHNE=1). DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import process from "node:process";
@@ -131,7 +132,7 @@ describe("EXT-32 P10/P11 — chat_faden_bilanz", () => {
     const viele = Array.from({ length: 205 }, (_, i) => (i === 202 ? [K("a_lohn_m1")] : [K("fehlt" + i)]));
     expect(await q("select gruppe from public.chat_faden_bilanz($1::jsonb, 'gf')", [JSON.stringify(viele)])).toEqual([]);
     expect((await q("select provolatile v, prosecdef s from pg_proc where proname = 'chat_faden_bilanz'"))[0]).toEqual({ v: "s", s: false });
-    await db.exec(readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
+    await db.exec(__anwenden(() => readFileSync(`supabase/migrations/${MIGRATION}`, "utf8")));
     expect((await q("select count(*)::int n from pg_proc where proname = 'chat_faden_bilanz'"))[0].n).toBe(1);
   });
 });

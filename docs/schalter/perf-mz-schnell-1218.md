@@ -23,6 +23,20 @@ connectée fait partie de la clé) ; une erreur est partagée puis oubliée.
 
 Allumer : `read_from["perf:mz_schnell_1218"] = "an"`. **Rückweg** : la remettre à « aus » (ou l'ôter).
 
+## Partie BUILD : `geteilt-mz` (interrupteur de build `VITE_PERF_MZ_SCHNELL_1218`)
+Mesuré (banc VITESSE `scripts/vitesse-1218/messen.mjs`, Fast 3G, CPU ×4, chefin) : ouvert pendant le démarrage, l'écran
+n'apparaissait qu'à la fin du morceau `geteilt-spaet` (≈ 911 Ko gz, +26 s) : le morceau `tagesbericht` l'importait
+statiquement pour ~22 de ses modules partagés (tagesbericht/hooks.js, conceptReste/EinZustand.jsx, q2/useSchlange.js,
+planspiel1215/host/PlanspielTor.jsx…). Les réseaux de MZ, eux, ne coûtent qu'≈ 1,3 s.
+
+| AUS (défaut : variable absente ou ≠ « an ») | AN (`VITE_PERF_MZ_SCHNELL_1218=an` au build) |
+|---|---|
+| le découpage d'hier — dist identique octet pour octet (vérifié) | ce que la Hülle statique de `tagesbericht/index.js` partage va dans `geteilt-mz` (fermé, hors du boot) : MZ ne tire plus `geteilt-spaet` |
+
+Même code, mêmes modules, même ordre d'évaluation : seul le rangement des fichiers change (un fichier de plus sous assets/,
+borne MAX_ASSETS 400). Allumer : ajouter `"VITE_PERF_MZ_SCHNELL_1218": "an"` à `build-schalter.json`. **Rückweg** : ôter la ligne et rebâtir.
+Banc : `src/__tests__/vitesse4-mz/geteilt-mz-1219.test.js` (AUS : liste de groupes d'hier ; AN : geteilt-mz entre geteilt-ma et geteilt-spaet ; le plan).
+
 ## Banc
 `src/modules/tagesbericht/__tests__/mz-schnell-1218.test.js` (AUS : 3 appels ; AN : 1 ; copies ; rien gardé ; changement de compte ; erreur).
 Mesure AVANT/APRÈS : `docs/plan-1217/MESURE-VITESSE4.md`, section MZ.

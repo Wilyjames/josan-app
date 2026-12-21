@@ -11,7 +11,7 @@
 //  La règle vit avec le catalogue du Planspiel (≈ 2 Mo) : chargée PAR import() seulement clé AN ; avant qu'elle soit là,
 //  une Kennung devient « eine Person » (jamais l'id). Aucun lookbehind (iOS 15) : les bords d'une Kennung, à la main.
 // ============================================================
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";   // + useMemo : fix:v2_lage_schnell_1220
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { personSchluessel } from "../../personal/lesen/planLesen.js";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";   // le magasin lui-même (QuellenBand.jsx tire la paie : jamais d'ici)
@@ -42,6 +42,7 @@ export function kennungTafel(mitarbeiter) {
 export function kennungErsetzen(text, { tafel, wort }) {
   let s = String(text == null ? "" : text);
   if (!s || !tafel || !tafel.size) return s;
+  if (lageSchnellAn()) return kennungErsetzenSchnell(s, tafel, wort);   // fix:v2_lage_schnell_1220 (AUS : la boucle d'hier, ci-dessous)
   const keys = [...tafel.keys()].sort((a, b) => b.length - a.length);
   let out = "", i = 0;
   while (i < s.length) {
@@ -76,7 +77,42 @@ export function useKennungNamen() {
   const L = useLeser();
   const [regel, setRegel] = useState(null);
   useEffect(() => { if (!an || regel) return; let lebt = true; regelLaden().then((f) => { if (lebt) setRegel(() => f); }, () => {}); return () => { lebt = false; }; }, [an, regel]);
-  if (!an) return null;
   const mitarbeiter = stand && stand.sd && Array.isArray(stand.sd.mitarbeiter) ? stand.sd.mitarbeiter : null;
+  const profil = L && L.profil; const schnell = an && lageSchnellAn();
+  const fest = useMemo(() => (schnell ? (verdikte) => verdikteMitNamen(verdikte, { profil, selbst: null, mitarbeiter, namenRegel: regel }) : null), [schnell, profil, mitarbeiter, regel]);   // fix:v2_lage_schnell_1220 : la MÊME fonction tant que profil, Stammdaten et règle ne changent pas
+  if (!an) return null;
+  if (fest) return fest;
   return (verdikte) => verdikteMitNamen(verdikte, { profil: L && L.profil, selbst: null, mitarbeiter, namenRegel: regel });
+}
+
+// fix:v2_lage_schnell_1220 (20.12.2026, n°130 « Lage lente ») — profil de la prod réelle (K-CONCEPT-LOTS, 150 MA) : 69 % du temps de
+// Lage ici. ① `useKennungNamen` rendait une NOUVELLE fonction à chaque rendu : le useMemo de V2TerrainLeitung (deps [verdikte, echt, kn])
+// recalculait tout à chaque rendu (26 fois). AN : la même fonction tant que le profil, les Stammdaten (référence) et la règle ne
+// changent pas (namenRegel est pure : profil + Stammdaten). ② `kennungErsetzen` triait les ≈ 600 Kennungen à CHAQUE raison et
+// les essayait toutes à chaque début de mot. AN : triées UNE fois par table (WeakMap), rangées par 1er caractère en gardant l'ordre
+// du tri d'hier (plus longue d'abord, ordre d'insertion à longueur égale) : le premier essai qui tient est le même → même texte.
+// AUS (défaut) : rien ne change. Fiche : docs/schalter/fix-v2-lage-schnell-1220.md.
+export const LAGE_SCHNELL_SCHALTER = "fix:v2_lage_schnell_1220";
+export function lageSchnellAn(an = schalterAn) { try { return an(LAGE_SCHNELL_SCHALTER) === true; } catch { return false; } }
+const NACH_ERSTEM = new WeakMap();   // tafel → Map(1er caractère → clés, dans l'ordre du tri d'hier)
+function nachErstem(tafel) {
+  let m = NACH_ERSTEM.get(tafel);
+  if (m) return m;
+  m = new Map();
+  for (const k of [...tafel.keys()].sort((a, b) => b.length - a.length)) { const c = k[0]; const l = m.get(c); if (l) l.push(k); else m.set(c, [k]); }
+  NACH_ERSTEM.set(tafel, m);
+  return m;
+}
+function kennungErsetzenSchnell(s, tafel, wort) {
+  const idx = nachErstem(tafel);
+  let out = "", i = 0;
+  while (i < s.length) {
+    let hit = null;
+    if (i === 0 || !WORT.test(s[i - 1])) {
+      const keys = idx.get(s[i]);
+      if (keys) for (const k of keys) { if (s.startsWith(k, i) && (i + k.length === s.length || !WORT.test(s[i + k.length]))) { hit = k; break; } }
+    }
+    if (hit) { out += wort(tafel.get(hit)); i += hit.length; } else { out += s[i]; i += 1; }
+  }
+  return out;
 }

@@ -26,7 +26,7 @@ import { createElement as h, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
-import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import { akteurLeserSetzen } from "src/lib/akteurKarte.js"; import { setVerlaufAkteur } from "src/lib/verlauf.js";   // A59 : l'acteur posé aussi par le chemin de l'app (verlauf.js pose son lecteur à son chargement ; avant, bestaetigung/hooks.js, importé par V2TerrainMa, l'amenait plus tôt)
 import { setRechteZeilen } from "src/lib/rechteSpeicher.js";
 import { TerrainMaKarte } from "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx";
 import { maSicht } from "src/modules/v2/ansicht/terrain/maModell.js";
@@ -75,7 +75,7 @@ const stand = (week) => ({ ...basis, verf, weeks: [W51, W52], week });
 // LOT 4e (pose k) : le Wochenplan réel passe par le filtre de droits — profil courant et table des droits posés ici
 const RECHTE = [{ rolle: "einsatzleiter", permission: "ansicht.plan" }];
 window.__plan = (mitRecht = true) => {
-  akteurLeserSetzen(() => ({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" }));
+  akteurLeserSetzen(() => ({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" })); setVerlaufAkteur({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" });
   setRechteZeilen(mitRecht ? RECHTE : [{ rolle: "einsatzleiter", permission: "ansicht.antr" }]);
   _appStandLeeren(); appStandMelden(stand(W51)); mount(h(V2WochenplanBand));
 };

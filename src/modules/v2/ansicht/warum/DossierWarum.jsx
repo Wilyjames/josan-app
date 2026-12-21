@@ -12,10 +12,10 @@ import { tt } from "../../../../i18n.js";
 import { warumAn } from "./schalter.js";
 import { bedingungen, warumKette, haengtAb, ressourcen172, nachweis172, NICHT_FREIGEGEBEN } from "./dossier.js";
 import { merken, zurueckholen, anwenden } from "./ruecksprung.js";
-import { VerdiktChip } from "../Teile.jsx";
+import { kennungText, kennungTitel } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { VerdiktChip } from "../Teile.jsx";
 
 const ZUSTAND = { geprueft: ["✓", "geprüft"], offen: ["⏳", "offen"], unbekannt: ["?", "unbekannt"], noch_nicht: ["—", "noch nicht"] };
-const LISTE = { listStyle: "none", paddingLeft: 0, margin: 0 };
+const LISTE = { listStyle: "none", paddingLeft: "0rem", margin: "0rem" };   // ZUGANG-C1 : une longueur nulle en rem, jamais en pixels
 
 const reserveText = (z) => Object.entries(z.reserve).map(([f, n]) => `${f}: ${n}`).join(" · ") || tt("nicht gemessen");
 
@@ -60,7 +60,7 @@ export function DossierWarum({ d, szenario = "normal", mitY = false, start = nul
       <div className="v2e-wahl" role="group" aria-label={tt("Schicht wählen")}>
         {d.bedarf.map((b) => <button key={b.id} type="button" aria-pressed={wahl === b.id} data-warum-baustelle={b.id} onClick={() => setWahl(b.id)}>{tt("Baustelle")} {b.id}</button>)}
       </div>
-      <p className="v2e-reihe"><VerdiktChip v={v} vor={`${wahl} · `} /><span className="v2e-id" title={v ? v.id : ""}>{v ? v.kurz : ""}</span><span className="v2e-leise">{d.tag}</span></p>
+      <p className="v2e-reihe"><VerdiktChip v={v} vor={`${wahl} · `} /><span className="v2e-id" title={kennungTitel(v ? v.id : "")}>{kennungText(v ? v.kurz : "")}</span><span className="v2e-leise">{d.tag}</span></p>
       <ol className="v2e-stapel" data-warum-kette="" style={LISTE}>
         {kette.filter((k) => k.zustand !== "noch_nicht").map((k) => <li key={k.schritt} data-schritt={k.schritt} data-zustand={k.zustand}><div className="v2e-reihe"><Zustand z={k.zustand} /><b>{tt(k.titel)}</b></div><p className="v2e-leise">{tt(k.text)}</p></li>)}
         {spaeter.length ? (
@@ -83,7 +83,7 @@ export function DossierWarum({ d, szenario = "normal", mitY = false, start = nul
             <div className="v2e-wahl" role="group" aria-label={tt("Person wählen")}>
               {ressourcen172({ mitY }).map((r) => <button key={r} type="button" aria-pressed={person === r} data-person={r} onClick={() => setPerson(person === r ? null : r)}>{r}</button>)}
             </div>
-            {abh ? (abh.posten.length ? <ul>{abh.posten.map((p) => <li key={p.knoten} data-posten={p.knoten} data-schicht={p.schicht}>{tt("Baustelle")} {p.baustelle} · {p.funktion} · {tt(p.wie)} · <span className="v2e-id" title={p.schicht}>{p.kurz}</span></li>)}</ul>
+            {abh ? (abh.posten.length ? <ul>{abh.posten.map((p) => <li key={p.knoten} data-posten={p.knoten} data-schicht={p.schicht}>{tt("Baustelle")} {p.baustelle} · {p.funktion} · {tt(p.wie)} · <span className="v2e-id" title={kennungTitel(p.schicht)}>{kennungText(p.kurz)}</span></li>)}</ul>
               : <p className="v2e-leise">{tt("Nichts hängt auf der Kopie davon ab.")}</p>)
               : <p className="v2e-leise">{tt("Tippe eine Person an: alle Schichten, die von ihr abhängen, mit derselben Kennung für jeden Bereich.")}</p>}
           </>
@@ -127,7 +127,7 @@ export function useWochenplanRueck({ auf, setAuf, dossier, setDossier }) {
   if (!warumAn()) return null;
   const zu = () => {
     setDossier(false);
-    const r = zurueckholen();
+    let r = zurueckholen(); while (r && !String(r.anker).startsWith("wochenplan:")) r = zurueckholen();   // Lot C·F : ce qui a été ouvert DANS le dossier (un « Warum? » arrivé par le lien) se ferme avec lui
     if (!r) return;
     if (r.auswahl) setAuf(r.auswahl);
     setTimeout(() => anwenden(r), 0);

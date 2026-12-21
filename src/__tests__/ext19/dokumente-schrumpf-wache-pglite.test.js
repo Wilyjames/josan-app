@@ -49,6 +49,7 @@
 //  → CPU 47 (rouge : PGlite attend en brûlant, le CPU voit aussi l'attente) ;
 //  +≈15 ms → 11, vert mais visible.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs"; import process from "node:process";   // train-r351 28.10.2026 · Lint : process importé (no-undef, l.36–37)
 import { setzen, lesen } from "../w4/_ma-schreiben.js";
@@ -350,9 +351,9 @@ describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", ()
 
 describe("⑤ rejouable", () => {
   it("la migration jouée une seconde fois : une seule garde, même effet", async () => {
-    await db.exec(readFileSync("supabase/migrations/" + MIGRATION, "utf8"));
-    await db.exec(readFileSync("supabase/migrations/" + GESTE, "utf8"));
-    if (!OHNE_KOLLISION) await db.exec(readFileSync("supabase/migrations/" + KOLLISION, "utf8"));
+    await db.exec(__anwenden(() => readFileSync("supabase/migrations/" + MIGRATION, "utf8")));
+    await db.exec(__anwenden(() => readFileSync("supabase/migrations/" + GESTE, "utf8")));
+    if (!OHNE_KOLLISION) await db.exec(__anwenden(() => readFileSync("supabase/migrations/" + KOLLISION, "utf8")));
     const n = await q("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname like 'trg_19_app_state_dokumente%'");
     expect(n[0].n).toBe(1);
     const L = liste(10);

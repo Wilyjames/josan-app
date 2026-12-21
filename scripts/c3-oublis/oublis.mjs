@@ -5,12 +5,14 @@
 //
 //  Pour chaque branche origin/* dont le dernier commit est ≥ --depuis (défaut 2026-12-12) :
 //    · ancêtre de la prod ? de l'essai ?  (si oui : dedans, rien à faire)
-//    · git cherry vs essai (commits « + » = absents de l'essai par leur contenu de patch)
+//    · commits hors essai (git rev-list --count essai..branche : aucun contenu lu ; git cherry écarté, ordre COORD2 n°14 :
+//      son patch-id porte sur le diff ENTIER, paie comprise)
 //    · fichiers ≠ essai : parmi les fichiers que la branche change (hors paie), combien diffèrent encore de l'essai
 //    · croisement avec les registres du bus (lus par `git show <bus>:<fichier>`) :
 //        compte3/VERDICTS-OUBLIES.md + compte3/verdicts/*.md (colonne verdict non vide)
 //        LIVRAISON-COMPLETE.md §A (toute section sauf « ## B. »)
-//        PRETS.md + compte2/PRETS.md (lignes PRÊT / REFUS / REMPLAC / ARCHIV)
+//        PRETS.md + compte2/PRETS.md + compte3/MESSAGES-C3.md (lignes PRÊT / REFUS / REMPLAC / ARCHIV)
+//        controle/FILE-PROD.tsv (sortie de lot_fini) + REGISTRE-ZERO-OUBLI.tsv (toute ligne)
 //        coord-compte1/LOTS-OUBLIES.md (sections INTÉGRÉ / REMPLACÉ / ARCHIVE / REFUSÉ seulement)
 //  Sortie : SANS VERDICT (ni dedans, ni verdict) ; PÉRIMÉ (verdict posé sur un autre sha que la pointe = branche bougée
 //  après son verdict) ; total.  --md : tableaux Markdown.  --cles : clés lues par src/ (hors paie, hors bancs) absentes
@@ -27,10 +29,11 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$|(^|\/)LohnAusgleichHinweis\.jsx$|(^|\/)LohnkostenAblage\.jsx$|(^|\/)docs\/schalter\/lohn-|(^|\/)src\/styles\/refonte\/lohn\.js$|(^|\/)dist\/.*lohn/i;
-export const estPaie = (p) => PAIE_NAME.test(String(p)) || /(^|\/)lohn/i.test(String(p));
+// 12:06Z (COORD2) : /lohn/i sur le CHEMIN ENTIER (lohn au milieu du nom compris : austrittLohnGlocke.js, *-lohn-*.md, …_lohn_rollen.sql)
+export const estPaie = (p) => PAIE_NAME.test(String(p)) || /lohn/i.test(String(p));
 
 export const EXCLUSIONS = [
-  ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
+  ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
   ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js",
   ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/LohnAusgleichHinweis.jsx",
   ":(exclude,icase,glob)**/LohnkostenAblage.jsx", ":(exclude,icase,glob)docs/schalter/lohn-*", ":(exclude,icase,glob)dist/*lohn*",
@@ -95,11 +98,14 @@ export function lireRegistres(git, bus) {
   }
   // 3) LOTS-OUBLIES : seulement les catégories qui valent verdict
   table(lire("coord-compte1/LOTS-OUBLIES.md"), "LOTS-OUBLIES", { garder: (s) => /INT[ÉE]GR|REMPLAC|ARCHIVE|REFUS/i.test(s) && !/V[ÉE]RIFIER|EN COURS/i.test(s) });
-  // 4) PRETS : lignes libres ; chaque nom de branche cité reçoit le premier sha qui le suit
-  for (const f of ["PRETS.md", "compte2/PRETS.md"]) {
+  // 4) PRETS / MESSAGES-C3 (lignes PRÊT…) et registres TSV de COORD2 (FILE-PROD = sortie de lot_fini, REGISTRE-ZERO-OUBLI :
+  //    toute ligne vaut verdict) — mêmes registres que controle_strict.py ; chaque nom de branche cité reçoit le 1er sha qui le suit
+  for (const f of ["PRETS.md", "compte2/PRETS.md", "compte3/MESSAGES-C3.md", "controle/FILE-PROD.tsv", "REGISTRE-ZERO-OUBLI.tsv"]) {
+    const tsv = f.endsWith(".tsv");
     for (const l of lire(f).split("\n")) {
-      if (!/PR[ÊE]T|REFUS|REMPLAC|ARCHIV/i.test(l)) continue;
-      const re = /[`*]?((?:origin\/)?(?:reprise\/)?[a-z0-9][a-z0-9._+-]*(?:\/[a-z0-9._+-]+)*-1[0-9]{3}[a-z]?)\b/gi;
+      if (!tsv && !/PR[ÊE]T|REFUS|REMPLAC|ARCHIV/i.test(l)) continue;
+      const re = tsv ? /(?:^|\t)((?:origin\/)?[a-z0-9][a-z0-9._+-]*(?:\/[a-z0-9._+-]+)*)(?=\t)/gi
+        : /[`*]?((?:origin\/)?(?:reprise\/)?[a-z0-9][a-z0-9._+-]*(?:\/[a-z0-9._+-]+)*-1[0-9]{3}[a-z]?)\b/gi;
       let m; const vus = new Set();
       while ((m = re.exec(l))) {
         const nom = normNom(m[1]); if (vus.has(nom)) continue; vus.add(nom);
@@ -122,9 +128,7 @@ export function listerBranches(git, depuis, exclues) {
 export function analyserBranche(git, b, { prod, essai }) {
   const r = { ...b, prod: !!prod && estAncetre(git, b.sha, prod), essai: estAncetre(git, b.sha, essai) };
   if (r.prod || r.essai) return r;
-  const ch = lignes(git(["cherry", essai, b.sha], { ok: true }));
-  r.cherryPlus = ch.filter((l) => l.startsWith("+")).length;
-  r.cherryMoins = ch.filter((l) => l.startsWith("-")).length;
+  r.horsEssai = Number((git(["rev-list", "--count", "--no-merges", `${essai}..${b.sha}`], { ok: true }) || "0").trim());
   const mb = (git(["merge-base", essai, b.sha], { ok: true }) || "").trim();
   const touches = mb ? sansPaie(lignes(git(["diff", "--name-only", mb, b.sha, "--", ".", ...EXCLUSIONS]))) : [];
   const diff = new Set(sansPaie(lignes(git(["diff", "--name-only", essai, b.sha, "--", ".", ...EXCLUSIONS]))));
@@ -184,13 +188,13 @@ export function rendre(res, { md = false, tous = false } = {}) {
   const sans = res.lignes.filter((l) => l.etat === "SANS-VERDICT");
   const perimes = res.lignes.filter((l) => l.etat === "PERIME");
   const out = [];
-  const det = (l) => `cherry +${l.cherryPlus ?? "?"} · fichiers ≠ essai ${l.fichiersDiff ?? "?"}/${l.fichiers ?? "?"}`;
+  const det = (l) => `commits hors essai ${l.horsEssai ?? "?"} · fichiers ≠ essai ${l.fichiersDiff ?? "?"}/${l.fichiers ?? "?"}`;
   out.push(`# oublis.mjs — ${res.heure} · prod ${court10(res.prod)} · essai ${court10(res.essai)} · bus ${court10(res.bus)} · depuis ${res.depuis}`);
   if (md) {
-    out.push("", `## SANS VERDICT — ${sans.length}`, "", "| branche | sha | date | cherry + | fichiers ≠ essai |", "|---|---|---|---|---|");
-    for (const l of sans) out.push(`| ${l.nom} | ${court10(l.sha)} | ${l.date.slice(0, 16)} | ${l.cherryPlus} | ${l.fichiersDiff}/${l.fichiers} |`);
-    out.push("", `## PÉRIMÉS (branche bougée après son verdict) — ${perimes.length}`, "", "| branche | sha actuel | sha du verdict | source | cherry + | fichiers ≠ essai |", "|---|---|---|---|---|---|");
-    for (const l of perimes) out.push(`| ${l.nom} | ${court10(l.sha)} | ${l.shaVerdict} | ${[...new Set(l.verdicts.map((v) => v.source))].join(", ")} | ${l.cherryPlus} | ${l.fichiersDiff}/${l.fichiers} |`);
+    out.push("", `## SANS VERDICT — ${sans.length}`, "", "| branche | sha | date | commits hors essai | fichiers ≠ essai |", "|---|---|---|---|---|");
+    for (const l of sans) out.push(`| ${l.nom} | ${court10(l.sha)} | ${l.date.slice(0, 16)} | ${l.horsEssai} | ${l.fichiersDiff}/${l.fichiers} |`);
+    out.push("", `## PÉRIMÉS (branche bougée après son verdict) — ${perimes.length}`, "", "| branche | sha actuel | sha du verdict | source | commits hors essai | fichiers ≠ essai |", "|---|---|---|---|---|---|");
+    for (const l of perimes) out.push(`| ${l.nom} | ${court10(l.sha)} | ${l.shaVerdict} | ${[...new Set(l.verdicts.map((v) => v.source))].join(", ")} | ${l.horsEssai} | ${l.fichiersDiff}/${l.fichiers} |`);
     if (tous) {
       out.push("", "## TOUTES", "", "| branche | sha | état | détail |", "|---|---|---|---|");
       for (const l of res.lignes) out.push(`| ${l.nom} | ${court10(l.sha)} | ${l.etat} | ${l.etat.startsWith("DEDANS") ? "" : det(l)} |`);

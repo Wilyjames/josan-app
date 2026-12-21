@@ -8,6 +8,7 @@
 //   ④ un report posé sur l'appareil A est lu par l'appareil B ;
 //   ⑤ lever = mise à jour de l'état ; la migration se rejoue.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -86,10 +87,10 @@ beforeAll(async () => {
     .filter((f) => !Object.values(VORHER).includes(f))
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   for (const f of dateien) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await db.exec(`
     insert into auth.users (id, email) values ('${GERAET_A}', 'a@test'), ('${GERAET_B}', 'b@test'), ('${OHNE}', 'o@test'), ('${MA}', 'ma@test');
     insert into public.profiles (id, email, role) values ('${GERAET_A}', 'a@test', 'dispo'), ('${GERAET_B}', 'b@test', 'dispo'),

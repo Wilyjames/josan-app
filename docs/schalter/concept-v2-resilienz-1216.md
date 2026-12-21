@@ -12,3 +12,15 @@ suppléance bureau, lits nuit par nuit, coût après réservation. Les lecteurs 
 vers la paie, banc keine-lohn).
 
 **Aucune UI**. Rapport : `docs/v2-1216/rapports/T-C.md`.
+
+## Voreinstellung (§2bis, C2-EINSTELLEN-B, lot 23, 18.12.2026)
+
+**Empfehlung: an.** Toutes les valeurs sont déjà posées dans le moteur ; rien à régler par l'utilisateur, aucun fichier ajouté :
+- marge avant le début de service `margeMin` = 0 (`letzterMoment.js:36`) — concept 8.4, exemple chiffré « 20 h 15 en l'absence d'autre marge » ;
+- réserve : au plus 50 postes supplémentaires essayés (`fragilitaet.js:127`) ; recherche d'affectation bornée à 200 000 nœuds (`ersatz.js:53`) ;
+- points uniques de rupture : par défaut toutes les ressources du plan (`fragilitaet.js:110`).
+
+Volontairement sans défaut (une mesure ne s'invente pas) : capacité de la suppléance bureau (`buero.js`, R29 → « nicht gemessen »),
+montants de storno (« nicht gemessen »). Plafond `mandat` du coût : décision humaine (Geld bleibt beim Menschen).
+
+Lohn/Projekte : manuell, auf Wunsch des Chefs.
