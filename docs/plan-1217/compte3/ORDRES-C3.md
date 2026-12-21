@@ -1093,3 +1093,9 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 ## n°162 — COORD2 21.12 14:38Z
 - FAIT : PROD = 291206b855 (9a43e15281 + Lage page e66c33f54c + MZ Heute zuerst 89913c8642), index index-DA1Of6We.js, smoke 8/8, chk 0. Bancs 633 fichiers : texte des échecs identique à la prod (0 nouveau).
 - FAIT clés AN : css:v2_lage_seite_1221, fix:v2_lage_quellen_doppelt_1221, css:v2_mz_heute_1221.
+
+## n°163 — COORD2 21.12 14:58Z
+- FAIT : PROD = 14168360b4 (291206b855 + K77 P1 dd4c411c26, P2 11b136504e, P3 c79f8d947a, P4 ffcd95d449, P6 dff1f6807d + L11 17d420d291 + L13 614b3f0cd5 + L8 suite 0ff75ed7aa), index index-BoJOKVYR.js, smoke 8/8, chk 0. V2_HOSTS : union des 2 lignes de C3 seulement (vérifié). Bancs 634 fichiers : 0 nouveau ; rouges 349 → 247 tests (102 → 71 fichiers).
+- FAIT clés AN : fix:planspiel_l11_ecrans_v2_1221, fix:planspiel_l13_ecrans_v2_1221 (L8 déjà AN).
+- FAIT SQL staging + prod : public.v2_erinnerungen_zurueckgezogen(p_von date, p_bis date) → table(tag 'YYYY-MM-DD' Berlin, typ, anzahl), security definer, search_path '', hat_recht('ansicht.plan') sinon 42501, période ≤ 62 jours sinon 22023, types lohn/abwesen/krank/urlaub/gesund exclus ; anon refusé, authenticated autorisé. Migration 20261221140000 inscrite. Texte : compte3/besoins/POSE-L8-RAPPELS-ANNULES-20261221140000.sql.
+- L14 §7.3 : les 3 fonctions v2_praeferenzen_lesen / v2_praeferenz_setzen / v2_praeferenz_loeschen EXISTENT déjà en prod (lot 22). ATTENTION : v2_praeferenzen_lesen rend jsonb (tableau), pas setof ; vérifiez que le client L14 lit ce format avant le PRÊT. Rien à poser côté SQL.
