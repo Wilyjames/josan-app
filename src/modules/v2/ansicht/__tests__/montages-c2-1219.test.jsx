@@ -10,9 +10,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
-import { FREMD_ZEILEN, FREMD_STUECKE } from "./_montagesFremd.js";   // C2-ROUGES-POSE-N : paires exactes des autres lots (1058-c)
 import { createElement as h, Fragment } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen, schalterAn } from "../../../../lib/schalterKarte.js";
@@ -25,8 +23,6 @@ import { stammDazu, istBueroKonto } from "../stammqualitaet/stammHost.jsx";
 import { V2LageKopf } from "../V2LageKopf.jsx";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
-const BASIS = "9f927aafe1";   // origin/reprise/c2-integration-1219 au départ
-const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const karte = (k) => schalterLeserSetzen(() => k);
 const ich = (a) => akteurLeserSetzen(() => a);
@@ -99,39 +95,8 @@ describe("③ « Vom Büro zu erfassen » sous la Lage", () => {
   });
 });
 
-describe("④ hôtes : lignes existantes complétées, aucune ligne ajoutée", () => {
-  // C2-ROUGES-POSE-N (méthode 1058-c) : les lignes complétées par d'autres lots reprennent leur texte de base, paire exacte par paire exacte
-  // (_montagesFremd.js) ; restent les lignes de C2-MONTAGES, comptées avec la même limite (4) et la même forme.
-  const ohneFremd = (p, t) => {
-    const z = new Map((FREMD_ZEILEN[p] || []).map(([heute, basis]) => [heute, basis]));
-    return (FREMD_STUECKE[p] || []).reduce((s, [x, y]) => s.replace(x, y), t.split("\n").map((l) => (z.has(l) ? z.get(l) : l)).join("\n"));
-  };
-  const HOTES = ["src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/V2Dossier.jsx", "src/modules/v2/ansicht/V2Vergleich.jsx",
-    "src/modules/v2/ansicht/V2Krise.jsx", "src/modules/v2/ansicht/lage/V2LageVoll.jsx", "src/modules/v2/anschluss/QuellenBand.jsx"];
-  it("même nombre de lignes qu'à la base ; seules les lignes de porte, d'import et de retour changent", () => {
-    for (const p of HOTES) {
-      // C2-INTEGRATION : dans l'intégration, d'autres lots complètent aussi ces hôtes (audit-reste avant montages, fristen-fragil après) →
-      // base = l'intégration juste avant montages (4b0bf31525) ; pour V2Krise, fristen-fragil @a6f77b358c (sans montages). Même règle, même limite.
-      const imInt = (() => { try { execFileSync("git", ["merge-base", "--is-ancestor", "4b0bf31525", "HEAD"], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } })();
-      const ref = !imInt ? null : p.endsWith("V2Krise.jsx") && lies(p).includes("fristenDazu") ? "a6f77b358c" : p.endsWith("QuellenBand.jsx") && lies(p).includes("echtLesenVorabSchritte") ? "d25b2dccd9" : "4b0bf31525";   // C2-ROUGES-POSE-N : QuellenBand de la pose m (PERF-LAUF R7, sans montages) quand R7 est là
-      const a = (ref ? execFileSync("git", ["show", `${ref}:${p}`], { cwd: WURZEL, encoding: "utf8" }) : basis(p)).split("\n"); const b = ohneFremd(p, lies(p)).split("\n");
-      expect([p, b.length]).toEqual([p, a.length]);
-      const geaendert = a.map((l, i) => (l === b[i] ? null : i)).filter((i) => i !== null);
-      expect(geaendert.length, p).toBeLessThanOrEqual(4);
-      for (const i of geaendert) expect(b[i], p).toMatch(/^import |v2SichtbarFuerIch|stammDazu|maxAlterFuer/);
-      // C2-BANCS-UNIQUES (I90), refait sur _montagesFremd (A8, compte 3) : le mot seul restait dans l'import si l'APPEL était retiré
-      // (mutation montages-stamm-retire VERTE) → chaque appel posé par le montage 7c62bc90a8 (« w( ») est encore appelé, au moins autant de fois.
-      for (const w of ["v2SichtbarFuerIch", "stammDazu", "maxAlterFuer"]) {
-        const n = (t) => t.split(`${w}(`).length - 1, am = (c) => { try { return execFileSync("git", ["show", `${c}:${p}`], { cwd: WURZEL, encoding: "utf8" }); } catch { return ""; } };
-        // A7 (compte 3, réserve K-REVUE) : am() rend "" si le commit est absent (clone superficiel, objet manquant) → gesetzt = 0 et la garde
-        // se taisait. Les 6 hôtes existent à 7c62bc90a8 ET à son parent : un texte vide est donc une lecture impossible, jamais un « rien posé ».
-        expect(am("7c62bc90a8"), `${p} : git show 7c62bc90a8 vide — historique absent (clone superficiel ?) : git fetch --unshallow, la garde ${w}( ne peut pas mesurer`).not.toBe("");
-        expect(am("7c62bc90a8^"), `${p} : git show 7c62bc90a8^ vide — historique absent (clone superficiel ?) : git fetch --unshallow, la garde ${w}( ne peut pas mesurer`).not.toBe("");
-        const gesetzt = n(am("7c62bc90a8")) - n(am("7c62bc90a8^"));
-        if (gesetzt > 0) expect(n(lies(p)) - n(am("7c62bc90a8^")), `${p} ${w}( appelé`).toBeGreaterThanOrEqual(gesetzt);
-      }
-    }
-  });
+describe("④ fichiers nouveaux du montage", () => {
+  // 22.12 (C2-GARDES-RETRAIT-4, point 3) : la règle « lignes figées des 6 hôtes » (_montagesFremd.js) est retirée.
   it("pas de <select>, pas de px hors 1px dans les fichiers nouveaux", () => {
     const s = lies("src/modules/v2/ansicht/stammqualitaet/stammHost.jsx");
     expect(s).not.toMatch(/<select/);
