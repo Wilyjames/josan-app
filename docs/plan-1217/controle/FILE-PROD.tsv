@@ -693,3 +693,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T06:26Z	reprise/c2-hotfix-h55-1221	597fd2c7b4	COORD2	C3	CONTROLE-OK	-	planspiel:rundgang_recette_1221	base ebbec784f9 (10 commits)
 2026-12-21T06:28Z	c3/planspiel-gedaechtnis-fix-1221	01cefbe22c	K-PS-QUART2	C3	CONTROLE-OK	-	-	base ebbec784f9 (1 commits)
 2026-12-21T06:34Z	c3/planspiel-v2-zeit-ort-1221	0cd11f901e	K-PS-REPRISE	C3	CONTROLE-OK	-	planspiel:v2_zeit_ort_1221	base ebbec784f9 (6 commits)
+2026-12-21T06:59Z	reprise/c2-hotfix-h56-1221	e916dfb999	COORD2	C3	CONTROLE-OK	-	planspiel:v2_zeit_ort_1221	base 597fd2c7b4 (10 commits)
