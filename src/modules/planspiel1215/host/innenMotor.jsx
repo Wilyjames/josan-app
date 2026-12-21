@@ -19,6 +19,7 @@ import { zentraleWas, zentraleAn, zentraleLesen, quartiereAn, quartiereLesen, qu
 import { stempelAusInnen } from "../../v2/quellen/stempel.js";
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
 import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
+import { tafelBahnhofAn, bahnhofNr } from "./tafelBahnhof1221.js";   // L2 P-V2-TAFEL-BAHNHOF 1221 (planspiel:v2_tafel_bahnhof_1221, AUS : rien chargé, aucun pied)
 import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
 
 // les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
@@ -203,7 +204,12 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
     s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtMit} standZusatz={standZusatz} kopfZeile={zeitZeile()}
-      fokusHalten={innenDomaeneAn("ablauf", an)} />);   // ABLÄUFE 1218 : clé AUS, la couche d'hier
+      fokusHalten={innenDomaeneAn("ablauf", an)} {...(s.Fuss ? { fuss: <s.Fuss nr={s.bahnhof} historie={tafelHistorie()} /> } : {})} />);   // ABLÄUFE 1218 : clé AUS, la couche d'hier · L2 1221 : sans gare ou clé AUS, aucun pied
+  };
+  // L2 P-V2-TAFEL-BAHNHOF 1221 : le Verlauf de la chaîne DÉJÀ lu par le Planspiel (leitstand.historie) ; pas lu → null (« nicht gelesen »)
+  const tafelHistorie = () => { const d = app._q && app._q.leitstand; return d && d.historie && Array.isArray(d.historie.zeilen) ? d.historie.zeilen : null; };
+  const tafelLaden = (s, nr) => {
+    import("./TafelBahnhof1221.jsx").then((m) => { if (app._innenSchicht === s && m && typeof m.TafelBahnhof === "function") { s.Fuss = m.TafelBahnhof; s.bahnhof = nr; malen(); } }, () => { /* pas chargé : la couche d'hier */ });
   };
   const schliessen = () => {
     const s = app._innenSchicht; app._innenSchicht = null;
@@ -223,6 +229,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0,
       zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen && !ablauf ? () => { schliessen(); einstellen(); } : null } };
     malen();
+    const nr = bahnhofNr(id); if (nr && tafelBahnhofAn(...(an ? [an] : []))) tafelLaden(app._innenSchicht, nr);   // L2 1221 (AUS : rien)
     return true;
   };
   // MONTAGES · E5 : le bouton « Quartiere » de l'en-tête (clés ET profil du bureau ; sinon rien ne s'ouvre)

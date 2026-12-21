@@ -1,0 +1,82 @@
+{
+ "avant-g4": {
+  "titel": "AUS · Planspiel › Karte › gare 4 (Planspiel d'hier, aucune Tafel)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "← Zurück Stadt › Tagesberichte und LN Einstellen KW 52 · 2026 Tagesberichte und LN Stand 21.12.2026 · KW 52 · 2026 · · · · Tagesbericht · 4 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand",
+  "tz": "Europe/Berlin"
+ },
+ "avant-g6": {
+  "titel": "AUS · Planspiel › Karte › gare 6",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "← Zurück Stadt › Finanzen Einstellen KW 52 · 2026 Finanzen Stand 21.12.2026 · KW 52 · 2026 Objekte: nicht gelesen.",
+  "tz": "Europe/Berlin"
+ },
+ "apres-g4-teile": {
+  "titel": "AN · gare 4 › « Tafel V2 dieses Bahnhofs » : la liste des parties",
+  "ok": true,
+  "notiz": "Tafel V2 dieses Bahnhofs · Bahnhof 4 · Durchgeführt Dieselben Kennzahlen wie im Leitstand, hier am Bahnhof. Nur lesen: hier wird nichts geändert. Was hier zu se",
+  "fehler": [],
+  "text": "Tafel V2 dieses Bahnhofs · Bahnhof 4 · Durchgeführt Dieselben Kennzahlen wie im Leitstand, hier am Bahnhof. Nur lesen: hier wird nichts geändert. Was hier zu sehen ist Art jedes Werts: gemessen, geschätzt ≈, Prognose, simuliert · eingeschaltet Gewinn je Maßnahme, neu gerechnet · eingeschaltet Kennzahlen mit Zähler und Nenner, Verlust und Korrekturen · eingeschaltet Zwei Kennzahlen abgleichen: hängt dieses Bahnhof mit anderen zusammen? · eingeschaltet Bedrohte Stunden, jede nur einmal (Klick: Einsätze je Dienst) · eingeschaltet Belege und Nachweis der Machbarkeit · eingeschaltet neu · V2 KENNZAHLEN · ZÄHLER UND NENNER Stand: 2026-12-21 · Umfang: 0 Einsätze dieser Woche (gelesener Umfang) Alle acht Kennzahlen mit Zähler und Nenner Alle acht Kennzahlen Bedarfsdeckung nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen zulässig zugeteilte Std. ÷ fest bestellte Std. Ohne vom Plan unabhängige Bestellung: „Basis Plan“ und fehlende Deckung zeigen. Bestätigung des Plans nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen bestätigte Std. ÷ geplante Std. derselben Menge Auch die Bestätigung der bereits fälligen Schichten zeigen. Einsatzbereitschaft nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit allen Pflichtbedingungen geprüft ÷ fällige Std. Teilteams und unbekannte Herkünfte getrennt zeigen. Nachweis im Zeitraum nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit rechtzeit",
+  "tz": "Europe/Berlin"
+ },
+ "apres-6.4": {
+  "titel": "AN · gare 4 › §6.4 Kennzahlen mit Zähler und Nenner, Verlust und Korrekturen",
+  "ok": true,
+  "notiz": "Bedarfsdeckung nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen zulässig zugeteilte Std. ÷ fest bestellte Std. Ohne vom Plan unabhängi",
+  "fehler": [],
+  "text": "Tafel V2 dieses Bahnhofs · Bahnhof 4 · Durchgeführt Dieselben Kennzahlen wie im Leitstand, hier am Bahnhof. Nur lesen: hier wird nichts geändert. Was hier zu sehen ist Art jedes Werts: gemessen, geschätzt ≈, Prognose, simuliert · eingeschaltet Gewinn je Maßnahme, neu gerechnet · eingeschaltet Kennzahlen mit Zähler und Nenner, Verlust und Korrekturen · eingeschaltet Zwei Kennzahlen abgleichen: hängt dieses Bahnhof mit anderen zusammen? · eingeschaltet Bedrohte Stunden, jede nur einmal (Klick: Einsätze je Dienst) · eingeschaltet Belege und Nachweis der Machbarkeit · eingeschaltet neu · V2 KENNZAHLEN · ZÄHLER UND NENNER Stand: 2026-12-21 · Umfang: 0 Einsätze dieser Woche (gelesener Umfang) Alle acht Kennzahlen mit Zähler und Nenner Alle acht Kennzahlen Bedarfsdeckung nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen zulässig zugeteilte Std. ÷ fest bestellte Std. Ohne vom Plan unabhängige Bestellung: „Basis Plan“ und fehlende Deckung zeigen. Bestätigung des Plans nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen bestätigte Std. ÷ geplante Std. derselben Menge Auch die Bestätigung der bereits fälligen Schichten zeigen. Einsatzbereitschaft nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit allen Pflichtbedingungen geprüft ÷ fällige Std. Teilteams und unbekannte Herkünfte getrennt zeigen. Nachweis im Zeitraum nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit rechtzeit",
+  "tz": "Europe/Berlin"
+ },
+ "apres-6.2": {
+  "titel": "AN · gare 4 › §6.2 Art jedes Werts / Wie belastbar",
+  "ok": true,
+  "notiz": "Art jedes Werts Bedarfsdeckung Unbekannt — (Herkunft nicht gelesen) · zuständig: Disposition · nächste Prüfung: beim nächsten Lesen (höchstens alle 5 Min.) Best",
+  "fehler": [],
+  "text": "Tafel V2 dieses Bahnhofs · Bahnhof 4 · Durchgeführt Dieselben Kennzahlen wie im Leitstand, hier am Bahnhof. Nur lesen: hier wird nichts geändert. Was hier zu sehen ist Art jedes Werts: gemessen, geschätzt ≈, Prognose, simuliert · eingeschaltet Gewinn je Maßnahme, neu gerechnet · eingeschaltet Kennzahlen mit Zähler und Nenner, Verlust und Korrekturen · eingeschaltet Zwei Kennzahlen abgleichen: hängt dieses Bahnhof mit anderen zusammen? · eingeschaltet Bedrohte Stunden, jede nur einmal (Klick: Einsätze je Dienst) · eingeschaltet Belege und Nachweis der Machbarkeit · eingeschaltet neu · V2 KENNZAHLEN · ZÄHLER UND NENNER Stand: 2026-12-21 · Umfang: 0 Einsätze dieser Woche (gelesener Umfang) Alle acht Kennzahlen mit Zähler und Nenner Alle acht Kennzahlen Bedarfsdeckung nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen zulässig zugeteilte Std. ÷ fest bestellte Std. Ohne vom Plan unabhängige Bestellung: „Basis Plan“ und fehlende Deckung zeigen. Bestätigung des Plans nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen bestätigte Std. ÷ geplante Std. derselben Menge Auch die Bestätigung der bereits fälligen Schichten zeigen. Einsatzbereitschaft nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit allen Pflichtbedingungen geprüft ÷ fällige Std. Teilteams und unbekannte Herkünfte getrennt zeigen. Nachweis im Zeitraum nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit rechtzeit",
+  "tz": "Europe/Berlin"
+ },
+ "apres-6.3": {
+  "titel": "AN · gare 4 › §6.3 Gewinn je Maßnahme",
+  "ok": true,
+  "notiz": "Gewinn je Maßnahme: nicht gelesen. Dein Recht „Plan“ ist nicht gelesen.",
+  "fehler": [],
+  "text": "Tafel V2 dieses Bahnhofs · Bahnhof 4 · Durchgeführt Dieselben Kennzahlen wie im Leitstand, hier am Bahnhof. Nur lesen: hier wird nichts geändert. Was hier zu sehen ist Art jedes Werts: gemessen, geschätzt ≈, Prognose, simuliert · eingeschaltet Gewinn je Maßnahme, neu gerechnet · eingeschaltet Kennzahlen mit Zähler und Nenner, Verlust und Korrekturen · eingeschaltet Zwei Kennzahlen abgleichen: hängt dieses Bahnhof mit anderen zusammen? · eingeschaltet Bedrohte Stunden, jede nur einmal (Klick: Einsätze je Dienst) · eingeschaltet Belege und Nachweis der Machbarkeit · eingeschaltet neu · V2 KENNZAHLEN · ZÄHLER UND NENNER Stand: 2026-12-21 · Umfang: 0 Einsätze dieser Woche (gelesener Umfang) Alle acht Kennzahlen mit Zähler und Nenner Alle acht Kennzahlen Bedarfsdeckung nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen zulässig zugeteilte Std. ÷ fest bestellte Std. Ohne vom Plan unabhängige Bestellung: „Basis Plan“ und fehlende Deckung zeigen. Bestätigung des Plans nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen bestätigte Std. ÷ geplante Std. derselben Menge Auch die Bestätigung der bereits fälligen Schichten zeigen. Einsatzbereitschaft nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit allen Pflichtbedingungen geprüft ÷ fällige Std. Teilteams und unbekannte Herkünfte getrennt zeigen. Nachweis im Zeitraum nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit rechtzeit",
+  "tz": "Europe/Berlin"
+ },
+ "apres-6.7": {
+  "titel": "AN · gare 4 › §6.7 Bedrohte Stunden, jede nur einmal",
+  "ok": true,
+  "notiz": "Bedrohte Stunden, jede nur einmal Bedrohte Stunden: nicht gelesen",
+  "fehler": [],
+  "text": "Tafel V2 dieses Bahnhofs · Bahnhof 4 · Durchgeführt Dieselben Kennzahlen wie im Leitstand, hier am Bahnhof. Nur lesen: hier wird nichts geändert. Was hier zu sehen ist Art jedes Werts: gemessen, geschätzt ≈, Prognose, simuliert · eingeschaltet Gewinn je Maßnahme, neu gerechnet · eingeschaltet Kennzahlen mit Zähler und Nenner, Verlust und Korrekturen · eingeschaltet Zwei Kennzahlen abgleichen: hängt dieses Bahnhof mit anderen zusammen? · eingeschaltet Bedrohte Stunden, jede nur einmal (Klick: Einsätze je Dienst) · eingeschaltet Belege und Nachweis der Machbarkeit · eingeschaltet neu · V2 KENNZAHLEN · ZÄHLER UND NENNER Stand: 2026-12-21 · Umfang: 0 Einsätze dieser Woche (gelesener Umfang) Alle acht Kennzahlen mit Zähler und Nenner Alle acht Kennzahlen Bedarfsdeckung nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen zulässig zugeteilte Std. ÷ fest bestellte Std. Ohne vom Plan unabhängige Bestellung: „Basis Plan“ und fehlende Deckung zeigen. Bestätigung des Plans nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen bestätigte Std. ÷ geplante Std. derselben Menge Auch die Bestätigung der bereits fälligen Schichten zeigen. Einsatzbereitschaft nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit allen Pflichtbedingungen geprüft ÷ fällige Std. Teilteams und unbekannte Herkünfte getrennt zeigen. Nachweis im Zeitraum nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit rechtzeit",
+  "tz": "Europe/Berlin"
+ },
+ "apres-6.6": {
+  "titel": "AN · gare 4 › §6.6 Zwei Kennzahlen abgleichen",
+  "ok": true,
+  "notiz": "Zwei Kennzahlen abgleichen",
+  "fehler": [],
+  "text": "Tafel V2 dieses Bahnhofs · Bahnhof 4 · Durchgeführt Dieselben Kennzahlen wie im Leitstand, hier am Bahnhof. Nur lesen: hier wird nichts geändert. Was hier zu sehen ist Art jedes Werts: gemessen, geschätzt ≈, Prognose, simuliert · eingeschaltet Gewinn je Maßnahme, neu gerechnet · eingeschaltet Kennzahlen mit Zähler und Nenner, Verlust und Korrekturen · eingeschaltet Zwei Kennzahlen abgleichen: hängt dieses Bahnhof mit anderen zusammen? · eingeschaltet Bedrohte Stunden, jede nur einmal (Klick: Einsätze je Dienst) · eingeschaltet Belege und Nachweis der Machbarkeit · eingeschaltet neu · V2 KENNZAHLEN · ZÄHLER UND NENNER Stand: 2026-12-21 · Umfang: 0 Einsätze dieser Woche (gelesener Umfang) Alle acht Kennzahlen mit Zähler und Nenner Alle acht Kennzahlen Bedarfsdeckung nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen zulässig zugeteilte Std. ÷ fest bestellte Std. Ohne vom Plan unabhängige Bestellung: „Basis Plan“ und fehlende Deckung zeigen. Bestätigung des Plans nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen bestätigte Std. ÷ geplante Std. derselben Menge Auch die Bestätigung der bereits fälligen Schichten zeigen. Einsatzbereitschaft nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit allen Pflichtbedingungen geprüft ÷ fällige Std. Teilteams und unbekannte Herkünfte getrennt zeigen. Nachweis im Zeitraum nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit rechtzeit",
+  "tz": "Europe/Berlin"
+ },
+ "apres-4.2": {
+  "titel": "AN · gare 5 › §4.2 Belege und Nachweis",
+  "ok": true,
+  "notiz": "Belege und Nachweis",
+  "fehler": [],
+  "text": "Tafel V2 dieses Bahnhofs · Bahnhof 5 · Nachgewiesen Dieselben Kennzahlen wie im Leitstand, hier am Bahnhof. Nur lesen: hier wird nichts geändert. Was hier zu sehen ist Art jedes Werts: gemessen, geschätzt ≈, Prognose, simuliert · eingeschaltet Gewinn je Maßnahme, neu gerechnet · eingeschaltet Kennzahlen mit Zähler und Nenner, Verlust und Korrekturen · eingeschaltet Zwei Kennzahlen abgleichen: hängt dieses Bahnhof mit anderen zusammen? · eingeschaltet Bedrohte Stunden, jede nur einmal (Klick: Einsätze je Dienst) · eingeschaltet Belege und Nachweis der Machbarkeit · eingeschaltet neu · V2 KENNZAHLEN · ZÄHLER UND NENNER Stand: 2026-12-21 · Umfang: 0 Einsätze dieser Woche (gelesener Umfang) Alle acht Kennzahlen mit Zähler und Nenner Alle acht Kennzahlen Bedarfsdeckung nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen zulässig zugeteilte Std. ÷ fest bestellte Std. Ohne vom Plan unabhängige Bestellung: „Basis Plan“ und fehlende Deckung zeigen. Bestätigung des Plans nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen bestätigte Std. ÷ geplante Std. derselben Menge Auch die Bestätigung der bereits fälligen Schichten zeigen. Einsatzbereitschaft nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit allen Pflichtbedingungen geprüft ÷ fällige Std. Teilteams und unbekannte Herkünfte getrennt zeigen. Nachweis im Zeitraum nicht gelesen · nicht gemessen Zähler: nicht gelesen Nenner: nicht gelesen Std. mit rechtzeit",
+  "tz": "Europe/Berlin"
+ },
+ "apres-g6": {
+  "titel": "AN · gare 6 (paie-1) › « nur sichtbar »",
+  "ok": true,
+  "notiz": "Tafel V2 dieses Bahnhofs · Bahnhof 6 · Freigegeben Freigegeben: nur sichtbar. Die Tafel V2 liest an diesem Bahnhof nichts.",
+  "fehler": [],
+  "text": "Tafel V2 dieses Bahnhofs · Bahnhof 6 · Freigegeben Freigegeben: nur sichtbar. Die Tafel V2 liest an diesem Bahnhof nichts.",
+  "tz": "Europe/Berlin"
+ }
+}
