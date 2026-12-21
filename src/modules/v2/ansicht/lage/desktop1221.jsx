@@ -32,6 +32,10 @@ export const lageDesktopAn = () => { try { return schalterAn(V2_LAGE_DESKTOP) ==
 /** 2e clé (COORD2, 21.12) : l'ordre de la page seulement, séparé de la grille. */
 export const V2_LAGE_DESKTOP_ORDRE = "css:v2_lage_desktop_ordre_1221";
 export const lageOrdreAn = () => { try { return schalterAn(V2_LAGE_DESKTOP_ORDRE) === true; } catch { return false; } };
+/** 3e clé (C2-NEU-UNTEN, 21.12) — Chef : « Sur le téléphone, pourquoi la Lage ne commence pas par Kette der Stunde ? »
+ *  Le même ordre à TOUTES les largeurs (390 compris). AUS : aucune feuille. */
+export const V2_LAGE_ORDRE_MOBIL = "css:v2_lage_ordre_mobil_1221";
+export const lageOrdreMobilAn = () => { try { return schalterAn(V2_LAGE_ORDRE_MOBIL) === true; } catch { return false; } };
 
 const S = '[data-anker="lage.schirm"]';
 const V2 = `${S} [data-anker="v2.lage.voll"]`;
@@ -88,9 +92,22 @@ ${S} [data-anker="zwilling.leitstand.premium"]>:is([data-anker="zwilling.leitsta
 }
 `;
 
-/** Les feuilles des deux clés, posées dans la page Lage (avant ses blocs). Les deux AUS → null (aucun nœud). */
-export function lageDesktopStilDazu({ an = lageDesktopAn, ordre = lageOrdreAn } = {}) {
-  const a = an(), o = ordre();
-  if (!a && !o) return null;
-  return <>{a ? <style data-v2-lage-desktop="">{DESKTOP_CSS}</style> : null}{o ? <style data-v2-lage-ordre="">{ORDRE_CSS}</style> : null}</>;
+/** Les règles d'ordre, sans largeur : la page et le bloc Leitstand. */
+const ORDRE_REGELN = ORDRE_CSS.replace(/^\s*@media[^{]*\{|\}\s*$/g, "").trim();
+/** css:v2_lage_ordre_mobil_1221 : le même ordre que ORDRE_CSS, à toutes les largeurs. `order` n'agit que dans un conteneur
+ *  flex ou grid : la page (.lage) et le bloc premium du Leitstand (.zpl) sont posés en colonne flex sous 64rem (au-dessus, la
+ *  grille de css:v2_lage_desktop_1221 garde la main). Aucun overflow posé : pas de second défilement. */
+export const ORDRE_MOBIL_CSS = `
+${ORDRE_REGELN}
+@media not all and (min-width:64rem){
+${S}{display:flex;flex-direction:column}
+${S} [data-anker="zwilling.leitstand.premium"]{display:flex;flex-direction:column}
+}
+`;
+
+/** Les feuilles des trois clés, posées dans la page Lage (avant ses blocs). Toutes AUS → null (aucun nœud). */
+export function lageDesktopStilDazu({ an = lageDesktopAn, ordre = lageOrdreAn, mobil = lageOrdreMobilAn } = {}) {
+  const a = an(), o = ordre(), m = mobil();
+  if (!a && !o && !m) return null;
+  return <>{a ? <style data-v2-lage-desktop="">{DESKTOP_CSS}</style> : null}{o ? <style data-v2-lage-ordre="">{ORDRE_CSS}</style> : null}{m ? <style data-v2-lage-ordre-mobil="">{ORDRE_MOBIL_CSS}</style> : null}</>;
 }
