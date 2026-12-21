@@ -3,8 +3,9 @@
 //   ① AUS (absente, « aus », illisible) : aucun élément n'est détourné (zeitOrtWas null pour TOUS les éléments de la table),
 //      la lecture rend « aus » sans rien lire, la vue n'est jamais chargée par le moteur → le clic d'hier, à l'octet ;
 //   ② AN : « ort.zeit » → l'intérieur « zeitort » pour la Leitung seulement ; les autres éléments et profils : hier ;
-//   ③ la vue : les six parties (§2.3, §13.2, §13.4, §13.5, §13.6, §16.8) présentes, en mots du Chef ; données réelles
-//      AN et cartes AUS → « nicht gelesen · Lesung aus », aucun chiffre inventé ; copie → marquée ; aucun ✓.
+//   ③ la vue : les parties (§2.3, §13.2, §13.4, §13.5, §13.6, §16.8) présentes, en mots du Chef ; §13.x BLOQUÉ (V2_HOSTS gelé,
+//      n°146) → « nicht verfügbar », aucun chiffre inventé ; §2.3 et §16.8 = la V2 vivante (zeitOrt1221.gen.json, --pruefen 0) ;
+//      aucun fichier du lot hors v2 n'importe la V2 ; aucun ✓.
 //  Lancé en UTC et en Europe/Berlin (TZ=… npx vitest run …). DONNÉES : aucune (rien n'est lu dans ce banc).
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -89,31 +90,29 @@ describe("② clé AN", () => {
 
 describe("③ la vue : six parties, rien d'inventé", () => {
   const malen = async (karte) => { setzen(karte); const { default: V } = await Z.zeitort(); return renderToStaticMarkup(createElement(V, { innen: { titel: "Zeit" }, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Zeit" }], onZiel() {}, onZurueck() {} })); };
-  it("copie (données réelles AUS) : les six parties, copie marquée", async () => {
-    const h = await malen({ [ZEIT_ORT_SCHALTER]: "an" });
-    for (const t of ["2.3", "13.2-13.4-13.5", "13.6", "16.8"]) expect(h).toContain(`data-teil="${t}"`);
-    expect(h).toContain('data-daten="kopie"');
-    expect(h).toContain("data-v2-kopie");
-    expect(h).toContain("Vier Daten je Fakt");                       // 13.2
-    expect(h).toContain("Prognosefehler je Horizont");               // 13.4
-    expect(h).toContain("Prognose gegen Ist");                       // 13.5
-    expect(h).toContain('data-karte="13.6-variante"');                // 13.6 : la carte réelle n'existe qu'avec les données réelles : dite
-    expect(h).toContain('data-karte="13.6-folgewoche"');
-    expect(h).toContain(AUS_TEXT);
-    expect(h).toContain("Fehlende Personentage und offene Stellen"); // 2.3
-    expect(h).toContain("Deckung nicht gemessen");
-    expect(h).toContain("Machbarkeit nicht gemessen");
-    expect(h).toContain("Neu rechnen oder neue Zustimmung");         // 16.8
-    expect(h).not.toMatch(/✓|✔/);
+  it("les parties présentes ; §13.2–13.6 « nicht verfügbar » (BLOQUÉ, V2_HOSTS gelé), avec ou sans données réelles", async () => {
+    for (const karte of [{ [ZEIT_ORT_SCHALTER]: "an" }, { [ZEIT_ORT_SCHALTER]: "an", [ECHT]: "an" }]) {
+      const h = await malen(karte);
+      for (const t of ["2.3", "13.2-13.4-13.5", "13.6", "16.8"]) expect(h).toContain(`data-teil="${t}"`);
+      for (const k of ["13.4", "13.2", "13.2-wissen", "13.6-folgewoche", "13.6-variante"]) expect(h).toMatch(new RegExp(`data-nicht-verfuegbar="" data-karte="${k}">[^<]*: nicht verfügbar<`));
+      expect(h).toContain("Fehlende Personentage und offene Stellen"); // 2.3
+      expect(h).toContain("Deckung nicht gemessen");
+      expect(h).toContain("Machbarkeit nicht gemessen");
+      expect(h).toContain("Neu rechnen oder neue Zustimmung");         // 16.8
+      expect(h).not.toMatch(/✓|✔/);
+      expect(h).not.toMatch(/\d+ Personentage fehlen/);
+    }
   });
-  it("données réelles AN, cartes AUS : « nicht gelesen · Lesung aus », aucun fait ni prévision inventés", async () => {
-    const h = await malen({ [ZEIT_ORT_SCHALTER]: "an", [ECHT]: "an" });
-    expect(h).toContain('data-daten="echt"');
-    for (const k of ["13.4", "13.2", "13.2-wissen", "13.6-folgewoche", "13.6-variante"]) expect(h).toContain(`data-karte="${k}"`);
-    expect(h).toContain('data-v2z-leer="fakten"');
-    expect(h).toContain('data-v2z-leer="prognose"');
-    expect(h).not.toContain("data-v2-kopie");
-    expect(h).not.toMatch(/\d+ Personentage fehlen/);
+  it("zeitOrt1221.gen.json = la V2 vivante (--pruefen 0, UTC et Berlin) ; aucun fichier du lot hors v2 n'importe la V2", async () => {
+    const { execFileSync } = await import("node:child_process");
+    const fs = await import("node:fs");
+    const p = await import("node:path");
+    const wurzel = p.resolve(p.dirname(new URL(import.meta.url).pathname), "../../../../..");
+    for (const TZ of ["UTC", "Europe/Berlin"]) execFileSync(process.execPath, [p.join(wurzel, "scripts/planspiel-zeit-ort-1221/zeit-ort-gen.mjs"), "--pruefen"], { cwd: wurzel, stdio: "pipe", env: { ...process.env, TZ } });
+    const { zeitOrtDaten } = await import("../../../../../scripts/planspiel-zeit-ort-1221/zeit-ort-gen.mjs");
+    const GEN = JSON.parse(fs.readFileSync(new URL("../zeitOrt1221.gen.json", import.meta.url), "utf8"));
+    expect(GEN).toEqual(zeitOrtDaten());
+    for (const f of ["ZeitOrtAnsicht1221.jsx", "zeitOrt1221.js", "zeitOrtModell1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
   });
   it("§16.8 : la décision du moteur seulement avec fix:v2_neubewerten_einheit_1220 AN", async () => {
     const aus = await malen({ [ZEIT_ORT_SCHALTER]: "an" });
@@ -135,7 +134,7 @@ describe("③ la vue : six parties, rien d'inventé", () => {
     expect(m.erklaerung).toMatch(/messen Verschiedenes/);
   });
   it("règles d'écran : pas de <select>, pas de px sauf 1px, tailles var(--fs-*)", async () => {
-    const h = await malen({ [ZEIT_ORT_SCHALTER]: "an", [ECHT]: "an" });
+    const h = await malen({ [ZEIT_ORT_SCHALTER]: "an", [ECHT]: "an", [EINHEIT]: "an" });
     expect(h).not.toContain("<select");
     const fs = await import("node:fs");
     for (const f of ["ZeitOrtAnsicht1221.jsx", "zeitOrt1221.js", "zeitOrtModell1221.js"]) {
