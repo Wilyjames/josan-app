@@ -105,7 +105,7 @@ function AblaufZeile({ a, offen, umschalten, knoepfe = null }) {
   );
 }
 
-const FILTER = [["alle", "Alle"], ["darunter", "Unter dem Maximum"], ["auftraege", "Mit Aufträgen"]];
+const FILTER = [["alle", "Alle"], ["darunter", "Unter dem Maximum"], ["auftraege", "Mit Aufträgen"]]; export function stadtNachRegeln(w = typeof window !== "undefined" ? window : null) { try { const A = w && w.PL_APP; if (A && typeof A.pulsRelesen === "function") Promise.resolve(A.pulsRelesen([{ quelle: "zwilling" }])).catch(() => {}); const K = w && w.PL && w.PL.karte; if (K && typeof K.fxHand === "function") K.fxHand("org.haende"); } catch { /* ville absente */ } }   // VIVANT 21.12 (Chef : « le Steuerpult ne règle rien ») : après un réglage, la VILLE relit aussi le jumeau (PL_APP.pulsRelesen, sonnette « zwilling » : Stufen, autonomie, puis repeinture ; avant : seul le pupitre se relisait) et la main dorée agit sur les Hände
 
 export default function Pupitre({ profil = null, lesen = null, start = null, bereich = "plan", regelnAn = pupitreRegelnAn, porten = null, motorAn = pupitreMotorAn, motorPorten = null, stoppAn = pupitreStoppAn, stoppPorten = null, maxOhneProjekteGate = maxOhneProjekteAn, kettenEinzelnGate = kettenEinzelnAn, pilotPultGate = v2PilotPultAn }) {
   const [pult, setPult] = useState(start);
@@ -128,7 +128,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
     Promise.resolve().then(() => (lesen ? lesen({ profil }) : pultLesen({ profil }))).then((p) => { if (lebt) setPult(p); }, () => { if (lebt) setFehler(true); });
     return () => { lebt = false; };
   }, [profil, lesen, start, stand]);
-  const r = useRegler({ pult, profil, porten, neuLesen: async () => setStand((n) => n + 1), aktiv: regeln, ohneProjekte, einzeln });
+  const r = useRegler({ pult, profil, porten, neuLesen: async () => { setStand((n) => n + 1); stadtNachRegeln(); }, aktiv: regeln, ohneProjekte, einzeln });
   const gruppe = useMemo(() => (!pult ? null : wahl === "lohn" ? pult.lohn : pult.domaenen.find((d) => d.id === wahl) || pult.domaenen[0]), [pult, wahl]);
   const liste = useMemo(() => {
     if (!gruppe) return [];
@@ -158,7 +158,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
         <div className="pp-kachel"><b>{zahl(sm.ausgefuehrt)}</b><span>{tt("selbst ausgeführt")}</span></div>
         <div className="pp-kachel"><b>{zahl(sm.rueckgaengig)}</b><span>{tt("Rückgängig möglich")}</span></div>
       </div>
-      {stopp ? <StoppLeiste pult={pult} profil={profil} porten={stoppPorten} neuLesen={async () => setStand((n) => n + 1)} /> : null}
+      {stopp ? <StoppLeiste pult={pult} profil={profil} porten={stoppPorten} neuLesen={async () => { setStand((n) => n + 1); stadtNachRegeln(); }} /> : null}
       <div className="pp-reiter" role="group" aria-label={tt("Bereich")}>
         {pult.domaenen.map((d) => (
           <button key={d.id} type="button" aria-pressed={wahl === d.id} data-bereich={d.id} onClick={() => { setWahl(d.id); setOffen(null); setZeigen(SEITE); }}>
@@ -185,7 +185,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
       </ul>
       {!liste.length ? <p className="pp-hinweis">{tt("Keine Abläufe in dieser Auswahl.")}</p> : null}
       {liste.length > zeigen ? <button type="button" className="pp-mehr" onClick={() => setZeigen(zeigen + SEITE)}>{`${tt("Mehr zeigen")} (${liste.length - zeigen})`}</button> : null}
-      {motor ? <MotorPult pult={pult} profil={profil} porten={motorPorten} neuLesen={async () => setStand((n) => n + 1)} ohneProjekte={ohneProjekte} einzeln={einzeln} /> : null}<RundgangPlatz profil={profil} />{/* L12 (planspiel:rundgang_recette_1221 ; AUS : null) */}
+      {motor ? <MotorPult pult={pult} profil={profil} porten={motorPorten} neuLesen={async () => { setStand((n) => n + 1); stadtNachRegeln(); }} ohneProjekte={ohneProjekte} einzeln={einzeln} /> : null}<RundgangPlatz profil={profil} />{/* L12 (planspiel:rundgang_recette_1221 ; AUS : null) */}
       <p className="pp-hinweis">{tt("Stufen: 1 Signal · 2 Vorschlag · 3 nach Ja · 4 allein mit Einspruch und Rückgängig · 5 noch nicht gebaut. Das Maximum ist das, was der Code des Schritts erlaubt.")}</p>
       {pilotPult ? <PilotPultPlatz profil={profil} /> : null}
     </section>{lageOrtDazu({ profil })}{/* PLANSPIEL · LAGE 1221 : la section « Lage » après le Steuerpult (AUS : null) */}

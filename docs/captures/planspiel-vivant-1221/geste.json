@@ -1,0 +1,5 @@
+{
+ "_quoi": "scripts/planspiel-vivant-1221/geste.mjs — PL_APP.ohneFakezahlen (fix:planspiel_keine_fakezahlen_1219 AN) ; geste Entrée sur un bâtiment ; liens bz-linie vers les autres quartiers, comptés 14 s après le geste (au-delà des anciennes 12 s). Le 3e lien est « leise » : sans animation par conception.",
+ "apres_f5494ac": {"390":{"geklickt":"org.gedaechtnis","linien":3,"laufend":2,"still":false},"1280":{"geklickt":"org.gedaechtnis","linien":3,"laufend":2,"still":false}},
+ "prod_ea05d52206": {"390":{"geklickt":"org.gedaechtnis","linien":3,"laufend":0,"still":true},"1280":{"geklickt":"org.gedaechtnis","linien":3,"laufend":0,"still":true}}
+}
