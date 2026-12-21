@@ -326,12 +326,10 @@ const karteB = (wert, extra = {}) => ({ ...Object.fromEntries(BASIS.map((k) => [
 // (c) changement de contenu C1 ; (d) autre = vrai écart.
 // Relevé du 19.12 (essai contre la prod PROD-SHA, rendue au moment du banc) : aucune classe (d). K-EMPREINTES : contre la prod d'aujourd'hui
 // « P · stadt » et « P · terrainMa » ne sont plus des écarts (constat du banc) : ils sortent de la liste.
-export const PROD_ABWEICHUNGEN = {
-  "A · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
-  "P · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
-  "P · lage": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
-  "P · terrainLeitung": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
-};
+// ROUGES VOISINS 21.12 (C2, « les rouges présents doivent être corrigés ») : contre la prod 66a0cfc5a5 (h72), le banc ne mesure
+// plus AUCUN écart — les quatre d'hier (A · lageVoll, P · lageVoll, P · lage, P · terrainLeitung : C2-ZUGANG, NULL-STATT-0,
+// C LANGUE) sont dans la prod. Même règle que K-EMPREINTES ci-dessus : un écart qui n'en est plus un sort de la liste.
+export const PROD_ABWEICHUNGEN = {};
 let PROD = null;
 let PROD_BASIS = [];
 const karteP = () => Object.fromEntries(PROD_BASIS.map((k) => [k, "an"]));
