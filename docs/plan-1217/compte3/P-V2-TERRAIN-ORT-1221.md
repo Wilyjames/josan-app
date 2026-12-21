@@ -1,7 +1,7 @@
 # L9 P-V2-TERRAIN-ORT — résultat par partie (C3, 21.12.2026, ordre n°138)
 
 Clé : `planspiel:v2_terrain_ort_1221`, livrée AUS (fiche `docs/schalter/planspiel-v2-terrain-ort-1221.md`, 1 ligne `src/modules/v2/pilot/plan.js`).
-Base : prod 173df27d63. Carte : `PLANSPIEL-CARTE-CONCEPT-1221.md` (branche c3/planspiel-carte-1221 @4db629b9e0).
+Base : prod 173df27d63, prod c4640bbdd1 fusionnée en avant (L6 gardé). Carte : `PLANSPIEL-CARTE-CONCEPT-1221.md` (branche c3/planspiel-carte-1221 @4db629b9e0).
 Montage : l'intérieur de « Der Mitarbeiter macht die Stunde » (prof.mitarbeiter) reçoit, par le registre des pieds (`host/innenPied1221.js` + `host/pied1221/terrainOrt.js`, lignes identiques à L2 et L8 dans `innenMotor.jsx` / `innenSchicht.jsx`), la section « Terrain und Telefon » (`host/TerrainOrt1221.jsx`, chargée à la demande) qui MONTE `v2/ansicht/terrain/V2TerrainLeitung.jsx` et `TerrainMaKarte`. Aucun fichier épinglé touché.
 
 | § | Partie | Résultat | Chemin dans le Planspiel (clé AN) | Captures 390 (avant / après) |
@@ -16,6 +16,8 @@ Montage : l'intérieur de « Der Mitarbeiter macht die Stunde » (prof.mitarbeit
 - Voisins (planspiel1215, v2/pilot, v2/__tests__, v2/ansicht/terrain, bancs des générés) en UTC et Europe/Berlin : 29 rouges, tous déjà en prod 173df27d63 (dont 3 de terrain/am-datum-1219, rouges en prod aussi) ; 0 nouveau rouge.
 
 ## Écarts déclarés
+
+- Condition : la section ne montre les deux vues que si `concept:v2_ecran_terrain_1217` est AN. En prod elle est AN (ORDRES-C3 n°128, COORD2 20.12 20:58Z : « RALLUMÉES » ; absente de CLES-AN-PROD du 19.12 09:10Z, relevé plus ancien). Si elle repassait AUS, avec SEULEMENT `planspiel:v2_terrain_ort_1221` AN la section reste visible mais dit seulement « Das Terrain-Bild der V2 ist ausgeschaltet, nicht gezeigt. » : §10.5 n'est alors pas faisable.
 
 - Registre des pieds, lignes de `innenMotor.jsx` / `innenSchicht.jsx` et banc de capture : IDENTIQUES aux branches L2 et L8. Conflits attendus à la fusion des lots : `HORS_V2` de `pilot-173-174.test.js` (union des fiches) et les générés fichenIndex.json / schalterManifest.json (relancer leurs scripts).
 - V2TerrainLeitung garde sa règle des noms (fix:v2_leitung_kennung_1219, namenRegel du bureau) : rien n'y est changé.
