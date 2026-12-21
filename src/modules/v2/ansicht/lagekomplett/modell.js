@@ -7,7 +7,7 @@
 //  PUR : aucune horloge (jetzt en minutes, passé par l'écran), aucun React. Donnée absente = « nicht gelesen », jamais 0.
 //  Le maillon 6 (Freigegeben) n'est JAMAIS lu : aucun Lohn dans le Zwilling. Aucun id technique, aucun motif d'absence.
 // ============================================================
-import { GLIEDER } from "../../zeit/zahlen.js";
+import { GLIEDER } from "../../zeit/zahlen.js"; import { lageFreigabeAn } from "../lage/freigabe1221.js";   /* fix:v2_lage_freigabe_1221 (AUS : rien) */
 import { berlinMinuten, istIsoTag } from "../../kern/zeit.js";
 
 const NG = "nicht gelesen";
@@ -109,16 +109,16 @@ export function ketteEinsatz(v, einsaetze = null, { jetzt = null } = {}) {
       if (q.Wochenplan !== "gelesen") z = { zustand: "ungelesen", wert: NG };
       else { const f = ARRAY(v && v.fehlend).map(String).filter(Boolean); z = f.length ? { zustand: "offen", wert: `Posten offen: ${f.join(", ")}` } : { zustand: "erfuellt", wert: "Team vollständig" }; }
     } else if (g.nr === 3) z = stufe(sch, 3, "bestätigt");
-    else if (g.nr === 6) z = { zustand: "nie", wert: `${NG} · kein Lohn im Zwilling` };
+    else if (g.nr === 6 && !lageFreigabeAn()) z = { zustand: "nie", wert: `${NG} · kein Lohn im Zwilling` };   // fix:v2_lage_freigabe_1221 AN : les stufen[6] de l'hôte
     else if (vorbei === false) z = { zustand: "faellig_nicht", wert: "noch nicht fällig" };
-    else z = stufe(sch, g.nr, g.nr === 4 ? "durchgeführt" : g.nr === 5 ? "nachgewiesen" : "in der Bilanz");
+    else z = stufe(sch, g.nr, g.nr === 4 ? "durchgeführt" : g.nr === 5 ? "nachgewiesen" : g.nr === 6 ? "freigegeben" : "in der Bilanz");
     return { nr: g.nr, label: g.label, zustand: z.zustand, text: GLIED_ZUSTAND_TEXT[z.zustand], wert: sauber(z.wert) };
   });
   const offen = glieder.find((g) => g.zustand === "offen");
   const ungel = glieder.find((g) => g.zustand === "ungelesen");
   const bruch = offen ? { nr: offen.nr, label: offen.label, art: "offen", text: `Kette bricht bei ${offen.nr} · ${offen.label}: ${offen.wert}` }
     : ungel ? { nr: ungel.nr, label: ungel.label, art: "ungelesen", text: `Kette ${NG} ab ${ungel.nr} · ${ungel.label}` } : null;
-  const satz = bruch ? bruch.text : "Kette geschlossen bis zum letzten fälligen Glied · Freigabe nicht gelesen";
+  const satz = bruch ? bruch.text : lageFreigabeAn() ? "Kette geschlossen bis zum letzten fälligen Glied" : "Kette geschlossen bis zum letzten fälligen Glied · Freigabe nicht gelesen";
   return { glieder, bruch, satz };
 }
 

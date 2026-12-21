@@ -24,8 +24,20 @@ laissait le Wochenplan « nicht gelesen » avec la raison « bitte die Woche öf
   seulement si l'app l'a allumé — `tagesberichtVertretungAn` —, `vertretungRepository.planLesen` sur lundi de la semaine du
   jour + 11 jours, projeté par `planProjizieren`), déposé comme part (`vertretungsplan`) ; refus du serveur (leitung seule) ou
   échec → rien, « nicht gelesen » ;
+- étape 3 : la **porte de confirmation** (`v2BestaetigungLaden`) — l'app la charge au démarrage, mais le résultat « porte chargée »
+  (appTor `bestaetigungsTorGeladen`, lu par `quote/quoteEcht.js`) n'était posé que par la page de confirmation : la V2 le pose
+  (porte déjà chargée) ou la porte est lue par le chemin de l'app (`bestaetigungRepository.list` de la semaine du jour), AVANT
+  le dépôt ; la Lage (V2LageVoll) relit la garde à chaque relais. « Bestätigung » est mesurée sans ouvrir la confirmation ;
+  échec → « nicht gelesen », jamais 100 % ;
 - la Wochenplanung ouverte garde la main : son relais n'est jamais écrasé par la lecture autonome ;
 - la raison « Nur über die Wochenplanung der App lesbar: bitte die Woche öffnen. » n'est plus affichée (QuellenBand).
+
+**Les 3 sources « nicht gelesen » de la capture** (« Quellen: 3 nicht gelesen · 12 gelesen », relevé par banc) : Wochenplan,
+**Fahrzeuge** (sans semaine lue, pas de période pour le contrôle TÜV : « kein Zeitraum (von/bis) für die TÜV-Prüfung ») et
+Vertretungsplan — les trois lues sous AN. Führerscheine se lit avec sa clé `fix:v2_fahrer_echt_1219`. Freigabe : clé voisine
+`fix:v2_lage_freigabe_1221`. Restent « nicht gelesen » (données que l'app ne tient pas ou que la Lage ne calcule pas) : « Art
+des Auftrags (fest, Rahmen, angefragt, Hypothese) », Fünf Fragen 4 (« Optionen » : calculées dans le Dossier seulement),
+« Zuständig · Vertretung » d'un Einsatz sans responsable déclaré.
 
 **Profil** : Alle Profile mit Disposition (GF, Administrateur, Chefin, Einsatzleitung, Büro) — die Lage zeigt beim Öffnen der
 App die echten Werte des Wochenplans (aktuelle und folgende Woche, so wie die App sie geladen hat). Nur Profile mit
@@ -38,9 +50,10 @@ jamais de faux 0. Aucune écriture (la base d'écriture de l'app n'est pas touch
 **Rückweg** : clé absente ou ≠ "an" → `useAppStand` ne lance rien, `wocheSelbstAnstossen`/`wocheSelbstMelden` ne font rien :
 appStand inchangé, les écrans rendent l'octet d'avant.
 
-**Fichiers** : `src/modules/v2/anschluss/wocheSelbst1221.js` (neuf), `src/lib/v2Zufuhr.js` (`v2WocheLaden`, `v2VertretungLaden` ajoutés),
+**Fichiers** : `src/modules/v2/anschluss/wocheSelbst1221.js` (neuf), `src/lib/v2Zufuhr.js` (`v2WocheLaden`, `v2VertretungLaden`, `v2BestaetigungLaden` ajoutés), `ansicht/lage/V2LageVoll.jsx` (la garde Bestätigung relue au relais, aucune ligne ajoutée),
 `src/modules/v2/anschluss/QuellenBand.jsx` (`useAppStand` déclenche ; phrase sans « bitte die Woche öffnen » sous AN ; aucune
 ligne ajoutée). Aucun hôte épinglé touché (App.jsx intouché).
 
 **Bancs** : `src/modules/v2/anschluss/__tests__/woche-selbst-1221.test.jsx` (écran, AUS à l'octet, échec, droits),
-`src/lib/__tests__/v2-woche-laden-1221.test.js` (le chemin de l'app, base simulée).
+`src/lib/__tests__/v2-woche-laden-1221.test.js` (le chemin de l'app, base simulée),
+`src/modules/v2/anschluss/__tests__/lage-alles-gelesen-1221.test.jsx` (scène complète, clés AN : plus rien de la capture).

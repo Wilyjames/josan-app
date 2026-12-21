@@ -5,7 +5,7 @@
 //  (leitstandRechnen : kette, einsaetze) ; une valeur sans source dit « nicht gemessen » / « nicht gelesen », jamais 0.
 //  La paie n'est pas lue : le maillon 6 « Freigegeben » est dit sans être lu.
 // ============================================================
-import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js";
+import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js"; import { lageFreigabeAn } from "./freigabe1221.js";
 import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js"; import { zuPruefenAn, dienstGruppen } from "./zuPruefen1220.js";   // C3 n°70 L2 : fix:v2_lage_zu_pruefen_1220 (AUS : les groupes d'avant, à l'octet)
 import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js"; import { basisText } from "./basisAuftrag1220.js";   // C3 n°70 : concept:v2_basis_auftrag_1220 (AUS : « Basis Plan » à l'octet)
@@ -81,7 +81,7 @@ export function kette7(kette, verdikte = []) {
   const offen = verdikte.reduce((s, v) => s + (Array.isArray(v.fehlend) ? v.fehlend.reduce((a, f) => a + (parseInt(String(f), 10) || 0), 0) : 0), 0);
   const voll = verdikte.filter((v) => Array.isArray(v.fehlend) && v.fehlend.length === 0).length;
   return GLIEDER.map((g) => {
-    if (g.nr === 6) return { nr: 6, label: g.label, wert: "nicht gelesen", zusatz: "kein Lohn im Zwilling", gemessen: false };
+    if (g.nr === 6 && !lageFreigabeAn()) return { nr: 6, label: g.label, wert: "nicht gelesen", zusatz: "kein Lohn im Zwilling", gemessen: false };   // fix:v2_lage_freigabe_1221 AN : le maillon 6 de l'hôte, comme les autres
     const x = finde(g.nr);
     const gem = !!(x && x.gemessen === true && Number.isFinite(Number(x.wirksam)));
     const zus = g.nr === 2 && verdikte.length ? (planPostenAn() ? planZusatz(verdikte) : `${postenOffenText(offen, `Posten offen: ${offen}`)} · Teams vollständig: ${voll} von ${verdikte.length}`) : "";
