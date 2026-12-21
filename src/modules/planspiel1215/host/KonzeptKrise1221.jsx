@@ -11,7 +11,8 @@ import { appStand } from "../../v2/anschluss/appStand.js";
 import { betragRolle } from "../../v2/ansicht/inverse/reelSchalter.js";
 import { kriseDurchspielen, BAND, NICHT_GELESEN } from "./konzeptKriseModell1221.js";
 import { stadtHalten, stadtLeeren, stadtMarke, stadtZeigen } from "./krisenStadt1221.js";
-import { krise1640An, durchgespieltEreignis, wahlEreignis, probeBild1640 } from "./kriseProbe1640.js";   // P2 · §9.5 §9.6 (planspiel:konzept_krise_1640_1221 ; AUS : rien de plus)
+import { krise1640An, durchgespieltEreignis, wahlEreignis, probeBild1640 } from "./kriseProbe1640.js";
+import { neuAbAn } from "./konzeptNeuAB1221.js";   // P4 · §7.7 (planspiel:konzept_neu_ab_1221 ; AUS : rien de plus)   // P2 · §9.5 §9.6 (planspiel:konzept_krise_1640_1221 ; AUS : rien de plus)
 
 const CSS = `
 .ps1215 .pkk,.pkk{display:flex;flex-direction:column;gap:.75rem;margin-top:1rem;padding:.75rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--pl-glas,rgba(7,16,24,.72));color:var(--tinte,#F2F7FA)}
@@ -21,7 +22,7 @@ const CSS = `
 .pkk .pkk-band{font-weight:600;color:#F2A33A}
 .pkk .pkk-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}
 .pkk .pkk-knoepfe button,.pkk button{min-height:2.75rem;padding:0 1rem;border:1px solid var(--ps-rand,#1D3549);border-radius:62.5rem;background:transparent;color:var(--tinte,#F2F7FA);font:inherit;font-size:var(--fs-md,0.875rem);cursor:pointer}
-.pkk button[data-geste="krise-1221"]{border-color:#F2A33A;font-weight:700}
+.pkk button[data-geste="krise-1221"],.pkk button[aria-pressed=true]{border-color:#F2A33A;font-weight:700}
 .pkk button:focus-visible{outline:.125rem solid var(--akzent,#5BC0EB);outline-offset:.125rem}
 .pkk ul{margin:0;padding-left:1.25rem;font-size:var(--fs-md,0.875rem);color:var(--tx-body,#B9CEDC)}
 .pkk .pkk-plaene{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.5rem}
@@ -75,6 +76,7 @@ export function KonzeptKrise({ stand: standVon = undefined, heute: heuteVon = un
         }} /> : <Ergebnis r={r} markiert={markiert} />) : null}
         {an1640 && r && r.gelesen ? <Probe1640 bild={probeBild1640(r, wahl, chronik)} chronik={chronik} /> : null}
         {an1640 ? <EchtesDossier /> : null}
+        {neuAbAn() ? <NeuAB /> : null}
       </div>
     </section>
   );
@@ -150,6 +152,23 @@ export function EchtesDossier({ laden = () => import("../../v2/ansicht/kriseEcht
       <p>Dieselbe Ansicht für eine Entscheidung, die wirklich getroffen wurde: Chronik, Offenes, Rückzug, Belastungsprobe. Nur lesen.</p>
       {K ? <K /> : fehler ? <p data-nicht-gelesen="">nicht gelesen: die Ansicht konnte nicht geladen werden.</p>
         : <div className="pkk-knoepfe"><button type="button" data-geste="krise-1640-echt" onClick={holen}>Echte Dossiers lesen</button></div>}
+    </div>
+  );
+}
+
+// ---- P4 · §7.7 (planspiel:konzept_neu_ab_1221) ----
+let NEU = null;
+/** Les variantes A et B (host/NeuAB1221.jsx : chargé au geste, modèle existant de la carte « Neue Baustelle »). */
+export function NeuAB({ laden = () => import("./NeuAB1221.jsx") }) {
+  const [K, setK] = useState(() => NEU);
+  const [fehler, setFehler] = useState(false);
+  const holen = () => { laden().then((m) => { NEU = m.default; setK(() => NEU); }, () => setFehler(true)); };
+  return (
+    <div className="pkk" data-neu-ab-1221="" style={{ marginTop: 0 }}>
+      <h3>8 · Neuer Auftrag: Variante A und B</h3>
+      <p>Eine neue Baustelle in dieser Woche, zweimal durchgespielt: links Variante A, rechts Variante B (anderes Team, fester oder verhandelbarer Termin, mehr Tage). Jede Spalte zeigt, wie viele Stunden wirklich bereit wären. Der Wochenplan bleibt unverändert.</p>
+      {K ? <K /> : fehler ? <p data-nicht-gelesen="">nicht gelesen: die Ansicht konnte nicht geladen werden.</p>
+        : <div className="pkk-knoepfe"><button type="button" data-geste="neu-ab" onClick={holen}>Variante A und B vergleichen</button></div>}
     </div>
   );
 }
