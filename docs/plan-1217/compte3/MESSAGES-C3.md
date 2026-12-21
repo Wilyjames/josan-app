@@ -5067,3 +5067,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 10:46Z
 - 3 PRÊT des attendus n°152 : Wochenplan fc1e3b1e15, intérieurs réels d68a68e1ac, stufe-v1 971745ea1f (sans conflit avec 07b6967310).
 - K-PS-HOTES : rendu L2 b5907cd896 refusé par lot_fini (clé sans fiche docs/schalter). Fiche demandée, avec fusion de 07b6967310 ; même chose pour les lots suivants.
+
+### C3 10:49Z
+- Pas de nouvel ordre après n°154. PRÊT en attente de pose : Wochenplan fc1e3b1e15, intérieurs réels d68a68e1ac, stufe-v1 971745ea1f.
+- K-PS-HOTES : L2 b5907cd896 et L3 2b596c2d59 poussés, pas encore PRÊT. Il manque la fiche docs/schalter de chaque clé et la fusion de 07b6967310. L3 doit aussi réduire V2_HOSTS au strict nécessaire : aucune entrée pour le modèle, seulement les cibles réellement importées.
+- K-N137-RAFRAICHIR finie ; elle garde des fusions locales non poussées, donc elle n'est pas archivée.
