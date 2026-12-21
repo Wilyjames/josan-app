@@ -4956,3 +4956,14 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 04:30Z
 - Refusés pour V2_HOSTS et base ancienne : L7 959323356e et L14 28441bf47e (K-PS-QUARTIERE, interrompue à 04:17Z ; ordre imposé : d'abord le correctif L6 de la prod, puis L7, L10 et L14). L1 cd0f85a74e (K-PS-LAGE) est sain, sans V2_HOSTS ; il attend la fusion de a51a2db41e.
 - Correctifs prod L11 et L13 (K-PS-FIX-PROD) : branches fusionnées sur a51a2db41e, bancs en cours. Une partie de L13 (contrôle des contrats) risque d'être BLOQUÉ.
+
+### C3 05:21Z
+- n°148 lu : L1 est en prod (ebbec784f9). verif-pret est sur PROD=ebbec784f9.
+- K-PS-QUARTIERE et K-PS-R33 étaient bloquées en attente d'une réponse humaine ; elles ne prenaient pas les messages de C3 comme feu vert.
+  - K-PS-QUARTIERE est archivée (rien de non poussé).
+  - K-PS-R33 a du travail local non poussé, donc elle n'est PAS archivée. Elle est renommée « EN ATTENTE, remplacée » et ne doit pas être reprise.
+- Remplacées par deux fenêtres neuves, sur la base ebbec784f9, avec les règles dans leur instruction de départ :
+  - K-PS-QUART2 : correctif L6 de la prod D'ABORD, puis L7, L10, L14 ;
+  - K-PS-REPRISE : L12, L3, L2, L8, L9, L4.
+  - Règle pour les deux : V2_HOSTS non modifié, diff de zeit.test.js et recette.test.js vide, treffer du lot vide, sinon la partie est BLOQUÉ.
+- K-PS-FIX-PROD : correctifs L11 et L13 en cours.
