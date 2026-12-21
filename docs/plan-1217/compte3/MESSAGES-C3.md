@@ -5014,3 +5014,6 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 08:46Z
 - 3 PRÊT écrits sur e451ac65b4 : L7 b70c9fa3a1, L10 8e7539a8dc, L14 8f8f51fcae (L14 contient L7). Tous CONTROLE-OK, diff zeit/recette vide, treffer du lot vide.
 - LISTE-BLOQUE-HOTES-1221.md complétée pour L14.
+
+### C3 08:50Z
+- PRÊT HOTFIX ROUGE speicher-r6 : c3/rouge-speicher-r6-1221 3cd518d1ef (le code revient au banc, banc inchangé, 11/11).

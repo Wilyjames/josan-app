@@ -1563,3 +1563,7 @@
   - §7.3 voir, ajouter, retirer BLOQUÉ : côté V2, pas d'hôte pour la porte appTor ; côté Planspiel, la garde garde-serveur H4 ③ interdit les fonctions serveur absentes du relevé 6346443653 (v2_praeferenzen_lesen, v2_praeferenz_setzen, v2_praeferenz_loeschen). Pas de contournement. Projekt BLOQUÉ (domaine refusé). Affichage « Hier nicht verfügbar. ».
   - Banc du lot 13/13 ; garde-serveur 12/12 ; praeferenzen-1220 419/419 ; UTC et Berlin. Voisins larges : 0 nouveau rouge. Captures 390 refaites.
   - Entre L7, L10 et L14 : conflits seulement dans pilot-173-174 (HORS_V2, union) et dans les 2 générés (fichenIndex, schalterManifest : à régénérer par leurs scripts).
+- 08:50Z PRÊT HOTFIX ROUGE c3/rouge-speicher-r6-1221 3cd518d1ef (K-ROUGE-SPEICHER-R6, rouge préexistant speicher-r6, n°151) — base e451ac65b4, CONTROLE-OK, 0 épinglé, 1 commit, 3 fichiers.
+  - Avant : speicher-r6 ① rouge (14 importeurs de speicher.js au lieu des 12 attendus ; en trop : ansicht/selbst/FaelleListe1220.jsx et faelleListe1220.js). Après : 11/11 vert, UTC et Berlin.
+  - Le code revient au banc ; le banc est INCHANGÉ. Les deux fichiers selbst importent maintenant par ansicht/ausfuehrung/phasen1220.js (déjà dans la liste du banc), qui réexporte les mêmes fonctions. Rien de visible ne change : pas de clé, pas de ligne dans plan.js.
+  - Bancs : selbst-faelle-liste-1220 10/10 ; gesten-natur-1220 12/12 ; R33 24/24 ; voisins v2/dossier + ansicht/selbst 263/263 ; ansicht/ausfuehrung 78/78 ; 0 nouveau rouge. Aucun banc PGlite lancé ; rien dans supabase/.
