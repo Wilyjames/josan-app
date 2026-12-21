@@ -16,15 +16,7 @@ import { katalogSatz } from "../../../../lib/lesbarZahlen1215.js";
 import { katalogSatzKlar } from "../../../../lib/hotfixChiffresRegler1215.js";
 import { katalogStand } from "../katalog.js";
 import { serverBauen } from "../../../../__tests__/zwei-tabs-c1/_zwei-tabs.js";
-import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
-import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
-import { join as __join, relative as __relativ } from "node:path";
-import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
-const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
-// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
-// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
-const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
-const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
+import { readdirSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4, point 9) : plus de filtre local de paie
 
 afterEach(() => schalterLeserSetzen(null));
 const V = (allein, bleiben, nach = 0) => ({ stufe: 3, aktionen: allein + bleiben + nach, allein, nach_ja: nach, bleiben, warum: { lohn: 3, projekte: bleiben - 3 } });
@@ -55,7 +47,7 @@ describe("① les phrases suivent la lecture (aucun chiffre figé)", () => {
 describe("② le code affiché n'écrit pas 661 / 104 / 765", () => {
   const ohneKommentare = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
   const DATEIEN = ["src/modules/zwillingRegler/selbst", "src/modules/v2/ansicht/selbst", "src/modules/v2/autonomie", "src/lib/lesbarZahlen1215.js", "src/lib/hotfixChiffresRegler1215.js"]
-    .flatMap((p) => (fs.statSync(p).isDirectory() ? __ohnePaie(p).filter((f) => /\.jsx?$/.test(f)).map((f) => path.join(p, f)) : [p]));
+    .flatMap((p) => (fs.statSync(p).isDirectory() ? readdirSync(p).filter((f) => /\.jsx?$/.test(f)).map((f) => path.join(p, f)) : [p]));
   it("hors commentaires, le seul endroit est le témoin d'archive INVENTAR_1214 (katalog.js)", () => {
     const treffer = [];
     for (const f of DATEIEN) {
@@ -66,7 +58,7 @@ describe("② le code affiché n'écrit pas 661 / 104 / 765", () => {
   });
   it("INVENTAR_1214 n'est importé par aucun fichier de l'app (bancs seulement)", () => {
     const funde = [];
-    const lauf = (d) => { for (const e of __ohnePaie(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (!/__tests__|node_modules/.test(e.name)) lauf(p); } else if (/\.jsx?$/.test(e.name) && p !== path.join("src", "modules", "v2", "autonomie", "katalog.js") && fs.readFileSync(p, "utf8").includes("INVENTAR_1214")) funde.push(p); } };
+    const lauf = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (!/__tests__|node_modules/.test(e.name)) lauf(p); } else if (/\.jsx?$/.test(e.name) && p !== path.join("src", "modules", "v2", "autonomie", "katalog.js") && fs.readFileSync(p, "utf8").includes("INVENTAR_1214")) funde.push(p); } };
     lauf("src");
     expect(funde).toEqual([]);
   });
@@ -95,21 +87,4 @@ describe("③ le serveur compte le catalogue (PGlite, toutes les migrations)", (
       expect(v.allein + v.bleiben).toBe(v.aktionen);
     }
   }, 120_000);
-});
-
-describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
-  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
-    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
-    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
-    // I170e (COORD2 10:41Z) : la PREUVE devient prouvable sous le surveillant (qui cache les vrais noms de paie) — des NOMS
-    // fabriqués passés au même prédicat que __ohnePaie (__istPaie), AVANT toute lecture : fs espionné, 0 appel. La garde reste.
-    { const __spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
-      try {
-        const __namen = ["LohnX.jsx", "lohnY.js", "AbwesenheitenView.jsx", "Normal.jsx"];
-        expect(__namen.filter((n) => !__istPaie(__join(__paieWurzel, "src/components", n)))).toEqual(["Normal.jsx"]);
-        expect(__spione.map((s) => s.mock.calls.length)).toEqual([0, 0, 0, 0]);
-      } finally { __spione.forEach((s) => s.mockRestore()); } }
-    expect(vus.length).toBeGreaterThan(50);
-    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
-  });
 });
