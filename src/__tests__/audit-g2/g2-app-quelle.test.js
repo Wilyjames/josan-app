@@ -14,9 +14,7 @@ const APP = mitN148Delta(quelle());   // alignement n°148 (M3 q9r8) : delta NOM
 const BOARD = fs.readFileSync(path.join(process.cwd(), "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"), "utf8");
 const PK = fs.readFileSync(path.join(process.cwd(), "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx"), "utf8");
 
-describe("App.jsx — invariant", () => {
-  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré (22520 lignes", () => { expect(appAllein().split("\n").length - 1).…).
-});
+// RETRAIT DES GARDES (21.12.2026, ordre du Chef) : l'épinglage du nombre de lignes d'App.jsx (22520) est retiré ; bloc vide supprimé (vitest refuse un describe sans test).
 
 describe("AUD-D07-G2-001 · le verrou « Monat abgeschlossen » du Cockpit lit la date construite", () => {
   it("plus de `e.date?monthKey(e.date)` sur les boutons Ist", () => {
