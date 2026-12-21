@@ -808,8 +808,12 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       el("title", {}, pf).textContent = `${NAME(art).name} (${NAME(art).satz}): ${(PL.info(a) || { name: a }).name} → ${(PL.info(b) || { name: b }).name} · ${n}`; });
     flussZeigen();
   }
+  // HOTFIX 21.12 (fix:planspiel_flux_lesen_1221, l'hôte pose F.stand ; AUS : jamais posé) : « nicht gelesen » seulement si la
+  //  lecture est FINIE et que la source a échoué ; pendant la lecture : « wird gelesen … »
+  const flussLiest = (F) => !!(F && F.stand && F.stand.fix && !F.stand.gelesen);
   function flussZahl(F, k) {
     const N = F.netz, D = F.draehte, K = F.katalog, s = (l) => (l || []).reduce((x, w) => x + w.n, 0);
+    if (flussLiest(F) && (k === "draht" ? !D : k === "folge" || k === "signal" ? !K : !N)) return "wird gelesen …";
     if (k === "draht") return D ? `${D.lebend} lebend` : "nicht gelesen";
     if (k === "folge") return K ? String(s(K.folgen)) : "nicht gelesen";
     if (k === "signal") return K ? String(s(K.signale)) : "nicht gelesen";
@@ -818,10 +822,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function flussLegende(F) {
     if (!host) return;
     if (!flussLeg) {
-      flussLeg = document.createElement("div"); flussLeg.className = "pl-fluss-leg"; host.appendChild(flussLeg);
+      // HOTFIX 21.12 (fix:planspiel_flux_lesen_1221 ; AUS : posée sur la carte, en haut à gauche, comme hier) : la légende va dans
+      //  le tiroir du bas « Zeichen » (repliable) — elle ne recouvre plus le titre, la recherche, la semaine ni le journal
+      const fix = !!(F && F.stand && F.stand.fix), tiroir = fix && host.parentElement ? host.parentElement.querySelector(".pl-zeichen") : null;
+      flussLeg = document.createElement("div"); flussLeg.className = tiroir ? "pl-fluss-leg fx1221" : "pl-fluss-leg"; if (tiroir) { tiroir.setAttribute("data-fluss1221", ""); const sm = tiroir.querySelector("summary"); if (sm && !sm.querySelector(".fx1221-z")) { const z = document.createElement("span"); z.className = "fx1221-z"; z.textContent = "· Flüsse"; sm.appendChild(z); } tiroir.insertBefore(flussLeg, sm ? sm.nextSibling : tiroir.firstChild); } else host.appendChild(flussLeg);
       ["pointerdown", "wheel", "keydown", "dblclick"].forEach((n) => flussLeg.addEventListener(n, (ev) => ev.stopPropagation()));
-      const kopf = document.createElement("button"); kopf.type = "button"; kopf.className = "pl-fluss-kopf"; kopf.textContent = "Flüsse: was fließt wohin";
-      const eng = typeof matchMedia === "function" && matchMedia("(max-width:40rem)").matches; kopf.setAttribute("aria-expanded", String(!eng)); flussLeg.appendChild(kopf);
+      const kopf = document.createElement("button"); kopf.type = "button"; kopf.className = "pl-fluss-kopf"; kopf.textContent = tiroir ? "Flüsse" : "Flüsse: was fließt wohin";
+      const eng = !tiroir && typeof matchMedia === "function" && matchMedia("(max-width:40rem)").matches; kopf.setAttribute("aria-expanded", String(!eng)); flussLeg.appendChild(kopf);
       const inhalt = document.createElement("div"); inhalt.className = "pl-fluss-inhalt"; inhalt.hidden = eng; flussLeg.appendChild(inhalt);
       kopf.addEventListener("click", () => { const auf = kopf.getAttribute("aria-expanded") !== "true"; kopf.setAttribute("aria-expanded", String(auf)); inhalt.hidden = !auf; });
       const knopf = (k, html, titel) => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.className = "pl-fluss-dim"; b.innerHTML = html; if (titel) b.title = titel; b.addEventListener("click", () => flussWahl(k)); return b; };
@@ -836,7 +843,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     }
     flussLeg.querySelectorAll("em[data-z]").forEach((e) => { const t = flussZahl(F, e.dataset.z); if (e.textContent !== t) e.textContent = t; });
     const N = F.netz, st = flussLeg.querySelector(".pl-fluss-stand");
-    const t = N ? (N.ereignisse.length ? `Zeitraffer: 1 s = ${flussMassstab(N)} · ${N.tage} Tage · jetzt gezeigt: ${dat(N.von + ((flussUhr % flussLaenge(N)) / flussLaenge(N)) * (N.bis - N.von))}` : `Netz-Verlauf: in ${N.tage} Tagen nichts gelaufen`) : "Netz-Verlauf: nicht gelesen · keine Punkte";
+    const t = !N && flussLiest(F) ? "Netz-Verlauf: wird gelesen …" : N ? (N.ereignisse.length ? `Zeitraffer: 1 s = ${flussMassstab(N)} · ${N.tage} Tage · jetzt gezeigt: ${dat(N.von + ((flussUhr % flussLaenge(N)) / flussLaenge(N)) * (N.bis - N.von))}` : `Netz-Verlauf: in ${N.tage} Tagen nichts gelaufen`) : "Netz-Verlauf: nicht gelesen · keine Punkte";
     if (st && st.textContent !== t) st.textContent = t;
   }
   function flussPastille(e) {
