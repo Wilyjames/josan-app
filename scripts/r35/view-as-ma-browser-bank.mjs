@@ -34,6 +34,7 @@
 //  Ausgang 0 = gleich ; 1 = Abweichung (mit Zeilen-Diff) ; 2 = Bank kaputt.
 //  DONNÉES INVENTÉES. Kein echtes Konto, kein Netz.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
@@ -94,10 +95,10 @@ async function weltBauen() {
   await db.exec(SUPABASE_STANDARDRECHTE);
   const MIG = path.join(ROOT, "supabase", "migrations");
   for (const f of await migrationsReihenfolge(MIG)) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f}: ${String(e.message || e).split("\n")[0]}`); }
   }
-  await db.exec(fs.readFileSync(path.join(ROOT, "supabase", "seed.sql"), "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(path.join(ROOT, "supabase", "seed.sql"), "utf8")));
   for (const k of [MA, MASTER]) {
     await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [k.id, k.email]);
     await db.query(`insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, true)

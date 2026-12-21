@@ -1,5 +1,11 @@
 # I163b · deux défauts d'écran (remontés par I158c et I150e) — patchs `git am`
 
+> **Mise à jour I130f (19.12, tête 7f29601cca)** :
+> - **01 = DÉJÀ DEDANS** (équivalent C1 **ea2ea6ad5d**, RACCORD I158c : `ansicht/ausfuehrung/anzeige1219.js`, clé
+>   `fix:ausfuehrung_anzeige_1219` — année TT.MM.JJJJ et « Ergebnis nicht gelesen »). `i158c-anzeige-1219` 10/10 UTC et Berlin.
+>   Le patch 01 entre en conflit avec ces lignes (stand.js, V2Ausfuehrung.jsx) : **ne pas le poser**.
+> - **02 = À POSER** après `../I150e/02c-maplan-std.patch` (02b rebasé, voir `../I150e/LISEZ-MOI-02c.md`) : stunden-std 4/4.
+
 > **Mise à jour I163c (19.12)** : les patchs 01 et 02 ont été refaits sur la tête **50d9ecb7db**, qui contient déjà I163 et
 > P-49, et ils suivent maintenant **I150e/02b**, qui remplace I150e/02 (voir `../I150e/LISEZ-MOI-02b.md`).
 > - 01 a été réconcilié avec HOTFIX7b, qui ajoute dans `V2Ausfuehrung.jsx` l'import `useLeser`/`ohneGeldTief` et `ohneBetrag`.

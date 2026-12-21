@@ -6,11 +6,16 @@
 //    deviennent verts → it.fails rougit → retirer le .fails (c'est voulu : la revue se referme d'elle-même).
 //  · it = « ok » qui tiennent toujours, mais dont la preuve fichier:ligne de l'audit était fausse ou décalée.
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import fsRoh from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { wasRueckgaengig, teilStand, verzichten } from "../../ausfuehrung/wiederaufnahme.js";
 import { strategieVergleich, OPTION_ARTEN } from "../../ziel/strategie.js";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const fs = { ...fsRoh, readdirSync: (d, o) => fsRoh.readdirSync(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`)) };
 
 const V2 = fileURLToPath(new URL("../../", import.meta.url));
 const ROOT = path.resolve(V2, "../../..");

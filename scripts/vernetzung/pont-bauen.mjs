@@ -12,7 +12,7 @@
 //  aucun dépôt sous src/modules/lohn ni src/lib/lohn* (les suites de paie partent du lanceur V7, plafonnées, avec Ja).
 //  Usage : node scripts/vernetzung/pont-bauen.mjs [--check]
 // ============================================================
-import fs from "node:fs";
+import { gardeFs, importOhnePaie, istPaie } from "../paie-garde.mjs"; import fsRoh from "node:fs"; const fsG = gardeFs(fsRoh); const fs = fsG;
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -31,10 +31,10 @@ export function retourListe(ENDE) {
   const K = new Map(JSON.parse(lies("docs/ablaeufe-1217/KATALOG.json")).ablaeufe.map((a) => [a.id, a]));
   return Object.keys(ENDE).filter((a) => { const st = ((K.get(a) || {}).schritte || []).map((x) => x.geste); return rueckName(ENDE[a]) && st.length >= 2 && st.some((g) => !rueckName(g)); }).sort();
 }
-const PAIE = /(^|\/)lohn|lohnsaetze|woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$|AbwesenheitenView\.jsx$/;
+const PAIE = { test: (f) => istPaie(f) || /(^|\/)lohn|lohnsaetze/.test(f) };   // GARDE DE PAIE (C 19.12) : la règle commune (PAIE_REGEL, /i : LohnAusgleichHinweis.jsx, maLohnSicht.js…) + l'ancienne
 
 export async function bauen() {
-  const { ENDE } = await import(pathToFileURL(path.join(RACINE, "src/lib/vernetzung/ereignisse.gen.js")).href);
+  const { ENDE } = await importOhnePaie(pathToFileURL(path.join(RACINE, "src/lib/vernetzung/ereignisse.gen.js")).href);
   const G = new Map();
   for (const D of ["D1", "D2", "D3", "D4", "D5"]) for (const g of JSON.parse(lies(`docs/ablaeufe-1216/dissection/${D}.json`)).gestes || []) G.set(g.id, g);
   const schreiber = (g) => {

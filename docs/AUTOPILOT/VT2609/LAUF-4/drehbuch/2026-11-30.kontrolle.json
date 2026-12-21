@@ -22277,7 +22277,7 @@
     "anker": [
      "fg-fahrt-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:364 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-anlegen"
@@ -22363,7 +22363,7 @@
     "anker": [
      "fg-aussteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:433 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
@@ -22453,7 +22453,7 @@
     "anker": [
      "fg-einsteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:395 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
@@ -22687,7 +22687,7 @@
     "anker": [
      "fg-fahrt-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:445 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
@@ -22766,7 +22766,7 @@
     "anker": [
      "fg-fahrt-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:545 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:547 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"

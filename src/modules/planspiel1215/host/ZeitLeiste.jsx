@@ -22,23 +22,23 @@ export const ZEIT_CSS = `
 .ps1215 .pl-zeit{display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:100%}
 .ps1215 .pl-zeitleiste{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;min-width:0;max-width:100%}
 .ps1215 .pl-zeitleiste .zqz{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:.25rem;padding:.25rem;border-radius:.875rem;background:var(--flaeche-hoch);border:1px solid var(--linie);max-width:100%;min-width:0}
-.ps1215 .pl-zeitleiste .zqz-pfeil{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.5rem;min-height:2.5rem;padding:0;border:0;border-radius:.625rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:1.125rem;font-weight:700;line-height:1;cursor:pointer}
+.ps1215 .pl-zeitleiste .zqz-pfeil{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.5rem;min-height:2.5rem;padding:0;border:0;border-radius:.625rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-xl);font-weight:700;line-height:1;cursor:pointer}
 .ps1215 .pl-zeitleiste .zqz-pfeil:hover:not(:disabled){background:var(--akzent-weich);color:var(--akzent)}
 .ps1215 .pl-zeitleiste .zqz-pfeil:disabled{opacity:.4;cursor:default}
 .ps1215 .pl-zeitleiste .zqz-pfeil:focus-visible,.ps1215 .pl-zeit-jetzt:focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}
 .ps1215 .pl-zeitleiste .zqz-woche{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0 .5rem;text-align:center}
-.ps1215 .pl-zeitleiste .zqz-woche b{font-size:.875rem;font-weight:750;color:var(--tinte);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ps1215 .pl-zeitleiste .zqz-woche small{font-size:.6875rem;line-height:1.3;color:var(--tx-muted);white-space:nowrap}
+.ps1215 .pl-zeitleiste .zqz-woche b{font-size:var(--fs-md);font-weight:750;color:var(--tinte);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ps1215 .pl-zeitleiste .zqz-woche small{font-size:var(--fs-xs);line-height:1.3;color:var(--tx-muted);white-space:nowrap}
 .ps1215 .pl-zeitleiste .zqz-heute{display:none}
 .ps1215 .pl-zeitband{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;flex:1 1 24rem;gap:.25rem .75rem;padding:.5rem .5rem .5rem .875rem;border-radius:.875rem;border:1px solid var(--st-warn);background:linear-gradient(var(--st-warn-fl),var(--st-warn-fl)),var(--flaeche-hoch);box-shadow:0 .5rem 1.5rem rgba(2,6,10,.45);color:var(--tx-body);min-width:0;max-width:44rem}
 .ps1215 .pl-zeitband[data-art="vorschau"]{border-color:var(--st-info);background:linear-gradient(var(--st-info-fl),var(--st-info-fl)),var(--flaeche-hoch)}
 .ps1215 .pl-zeitband-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:.125rem .625rem;min-width:0}
-.ps1215 .pl-zeitband-t{display:inline-flex;align-items:center;gap:.375rem;font-size:.8125rem;font-weight:800;color:var(--tinte);white-space:nowrap}
+.ps1215 .pl-zeitband-t{display:inline-flex;align-items:center;gap:.375rem;font-size:var(--fs-md);font-weight:800;color:var(--tinte);white-space:nowrap}
 .ps1215 .pl-zeitband-t i{font-style:normal;color:var(--st-warn)}
 .ps1215 .pl-zeitband[data-art="vorschau"] .pl-zeitband-t i{color:var(--st-info)}
-.ps1215 .pl-zeitband-s{font-size:.8125rem;line-height:1.35;min-width:0}
-.ps1215 .pl-zeitband-q{grid-column:1/-1;font-size:.6875rem;line-height:1.35;color:var(--tx-muted)}
-.ps1215 .pl-zeit-jetzt{display:inline-flex;align-items:center;justify-content:center;min-height:2.25rem;padding:0 .875rem;border-radius:999rem;border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font:inherit;font-size:.8125rem;font-weight:800;cursor:pointer}
+.ps1215 .pl-zeitband-s{font-size:var(--fs-md);line-height:1.35;min-width:0}
+.ps1215 .pl-zeitband-q{grid-column:1/-1;font-size:var(--fs-xs);line-height:1.35;color:var(--tx-muted)}
+.ps1215 .pl-zeit-jetzt{display:inline-flex;align-items:center;justify-content:center;min-height:2.25rem;padding:0 .875rem;border-radius:999rem;border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
 .ps1215 .pl-zeit-jetzt:hover{filter:brightness(1.08)}
 @media (pointer:coarse){.ps1215 .pl-zeitleiste .zqz-pfeil{width:2.75rem;min-height:2.75rem}.ps1215 .pl-zeit-jetzt{min-height:2.75rem}}
 @media (max-width:47.5rem){.ps1215 .pl-zeit{flex-basis:100%;order:5}.ps1215 .pl-zeitleiste,.ps1215 .pl-zeitleiste .zqz,.ps1215 .pl-zeitband{width:100%;max-width:none}.ps1215 .pl-zeitleiste .zqz-woche{flex:1}}

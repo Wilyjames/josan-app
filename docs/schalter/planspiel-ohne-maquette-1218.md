@@ -22,3 +22,14 @@ _Fiche écrite après coup à partir du code lecteur et de son en-tête (sources
 **À allumer avec** : rien ; à allumer tôt, avant les clés qui ajoutent du contenu à la ville. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
 **Rückweg** : `update public.app_config set value = value - 'planspiel:ohne_maquette_1218' where key = 'read_from';` (la maquette revient telle qu'hier).
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni paie ni projet.
+
+## Standardwerte und Stand (PLANSPIEL, 19.12.2026, ordre COORD2 12:28Z)
+
+**Standardwerte** : clé absente = AUS (maquette d'hier). Valeur d'allumage : « an » (toute autre valeur, « ein », « true », « AN », = AUS).
+Aucun autre réglage, aucun seuil, aucune valeur par défaut côté serveur : la clé est lue côté client seulement.
+**Profil** : les 15 profils du bureau qui ont le Planspiel (`PLANSPIEL_PROFILE`, host/schalter.js) ; le Mitarbeiter n'a pas de Planspiel,
+la clé ne change rien pour lui.
+**Empfehlung: an** (confirmée par le contrôle PLANSPIEL 12:26Z sur la prod 96a863913d : planspiel-kreuz strict 8/8, visuel-390
+chefin/verwaltung 1280/390 UTC+Berlin sans « erfunden » ni « A · B · C », 0 erreur, 0 hôte).
+**État prod** : « an » en staging et en prod depuis le 19.12. 12:28Z (COORD2, smoke 8/8).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:ohne_maquette_1218' where key = 'read_from';`

@@ -1,0 +1,73 @@
+diff --git a/src/modules/v2/anschluss/lesen.js b/src/modules/v2/anschluss/lesen.js
+index c445e5cc77..785593acd9 100644
+--- a/src/modules/v2/anschluss/lesen.js
++++ b/src/modules/v2/anschluss/lesen.js
+@@ -22,7 +22,7 @@ import { materialAusApp } from "../ressourcen/lesen/materialLesen.js";
+ import { werkzeugeNehmen } from "../ressourcen/lesen/werkzeuge.js";
+ import { berlinMinuten, istIsoTag, plusTage } from "../kern/index.js";
+ import { QUELLEN, pflichtQuellen } from "./quellen.js";
+-import { fingerabdruck } from "./fingerabdruck.js";
++import { fingerabdruck } from "./fingerabdruck.js"; import { repliC1An } from "../repli/c1Schalter.js";   /* BESOIN I164 (fix:v2_repli_c1_1219 ; AUS : à l'octet) */
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+ const liste = (x) => Array.isArray(x);
+@@ -53,7 +53,7 @@ function materialTeilen(app) {
+  * @param opt  { von, bis : « AAAA-MM-JJ » (l'horizon), richter, werkzeuge, abdeckungAn, domaenen?,
+  *             nurAppSperre (LOT 4g, défaut true : n'exclut que ce que l'app dit gesperrt), serverSperreAn (plan.sperre_serveur) }
+  */
+-export function anschlussLesen(app = {}, { von = "", bis = "", richter = {}, werkzeuge = null, abdeckungAn = false, domaenen = null, nurAppSperre = true, serverSperreAn = false } = {}) {
++export function anschlussLesen(app = {}, { von = "", bis = "", richter = {}, werkzeuge = null, abdeckungAn = false, domaenen = null, nurAppSperre = true, serverSperreAn = false, zusatzFunktionen = null } = {}) {
+   const a = objekt(app) ? app : {};
+   const w = werkzeugeNehmen(werkzeuge);
+   const r = objekt(richter) ? richter : {};
+@@ -67,7 +67,7 @@ export function anschlussLesen(app = {}, { von = "", bis = "", richter = {}, wer
+     antraege: liste(a.antraege) ? a.antraege : null, schulungen: liste(a.schulungen) ? a.schulungen : null,
+     maDokumente: liste(a.maDokumente) ? a.maDokumente : null, dokumentTypen: liste(a.dokumentTypen) ? a.dokumentTypen : null,
+     verf: objekt(a.verf) ? a.verf : null, von, bis, richter: r, abdeckungAn: abdeckungAn === true,
+-    nurAppSperre: nurAppSperre !== false, serverSperreAn: serverSperreAn === true,
++    nurAppSperre: nurAppSperre !== false, serverSperreAn: serverSperreAn === true, ...(repliC1An() && Array.isArray(zusatzFunktionen) ? { zusatzFunktionen } : {}),   // BESOIN I164 : fonctions d'un chantier hors plan (7.7)
+   });
+ 
+   // ② Fuhrpark (R-C) : contrôle TÜV à la fin de l'horizon (jamais l'horloge du navigateur)
+@@ -123,17 +123,17 @@ export function anschlussLesen(app = {}, { von = "", bis = "", richter = {}, wer
+   const personalPflicht = pflichtQuellen(["personal"]);
+   const pick = (namen) => Object.fromEntries(namen.map((n) => [n, quellen[n]]));
+ 
+-  const engagements = pe.bedarfe.map((b) => ({ engagementId: b.engagementId, baustelle: b.baustelle, segment: { ...b.segment }, posten: b.posten.map((p) => ({ ...p })), ...(b.teilbar === true ? { teilbar: true } : {}) }));
++  const engagements = pe.bedarfe.map((b) => ({ engagementId: b.engagementId, baustelle: b.baustelle, segment: { ...b.segment }, posten: b.posten.map((p) => ({ ...p })), ...(b.teilbar === true ? { teilbar: true } : {}), ...(b.geschuetzt === true && repliC1An() ? { geschuetzt: true } : {}) }));   const R = repliC1An() ? { repli: true } : {};   // BESOIN I164 : la protection suit l'engagement ; `repli` dit aux moteurs de nommer la source manquante
+   return {
+     eingabe: {
+       bedarfe: pe.bedarfe, zuteilungen: pe.zuteilungen, ressourcen: pe.ressourcen,
+       quellen: pick(personalPflicht.concat(["Mitarbeiter-Dokumente", "Schulungen", "Verfügbarkeit"])),
+-      pflichtQuellen: personalPflicht, regeln: { ruheMinuten: RUHE_MINUTEN }, hinweise: pe.hinweise,
++      pflichtQuellen: personalPflicht, regeln: { ruheMinuten: RUHE_MINUTEN }, hinweise: pe.hinweise, ...R,
+     },
+     welt: {
+       engagements,
+       // un domaine non lu reste PRÉSENT avec ses données à null : ses moteurs disent « nicht gelesen », jamais « rien à faire »
+-      personal: { ressourcen: pe.ressourcen, zuteilungen: pe.zuteilungen, quellen: pick(personalPflicht), regeln: { ruheMinuten: RUHE_MINUTEN } },
++      personal: { ressourcen: pe.ressourcen, zuteilungen: pe.zuteilungen, quellen: pick(personalPflicht), regeln: { ruheMinuten: RUHE_MINUTEN }, ...R },
+       fahrzeug: { fahrzeuge: fz ? fz.ressourcen : null, belegt: fz ? fz.belegt : [], quellen: pick(["Fahrzeuge", "Fahrzeug-Zuordnungen", "Führerscheine"]) },
+       betten: { unterkuenfte: quellen["Unterkünfte"] === "gelesen" ? a.unterkuenfte : null, werkzeuge: { suchLinks: w.suchLinks || null, suchFiche: w.suchFiche || null }, quellen: pick(["Unterkünfte"]) },
+       material: { artikel: mat ? mat.artikel : null, reservierungen: mat ? mat.reservierungen : [], quellen: pick(["Material", "Material-Bewegungen"]) },
+diff --git a/src/modules/v2/personal/lesen/quellen.js b/src/modules/v2/personal/lesen/quellen.js
+index 8e8ab512e8..6a1a3275b1 100644
+--- a/src/modules/v2/personal/lesen/quellen.js
++++ b/src/modules/v2/personal/lesen/quellen.js
+@@ -22,14 +22,14 @@ export const RUHE_MINUTEN = 660;
+  */
+ export function personalEingabeAusApp({
+   weeks = null, sd = null, qualis = null, antraege = null, schulungen = null, maDokumente = null, dokumentTypen = null,
+-  verf = null, von = "", bis = "", richter = {}, abdeckungAn = false, nurAppSperre = false, serverSperreAn = false,
++  verf = null, von = "", bis = "", richter = {}, abdeckungAn = false, nurAppSperre = false, serverSperreAn = false, zusatzFunktionen = null,   /* BESOIN I164 : passé par anschlussLesen sous fix:v2_repli_c1_1219 */
+ } = {}) {
+   const schichten = Array.isArray(weeks) ? schichtenAusWochen(weeks) : [];
+   const plan = planLesen(schichten);
+   const ids = new Set(schichten.filter((s) => (!von || s.datum >= von) && (!bis || s.datum <= bis)).map((s) => s.engagementId));
+   const tage = [];
+   if (von && bis) for (let d = plusTage(von, -2); d && d <= plusTage(bis, 2); d = plusTage(d, 1)) tage.push(d);
+-  const funktionen = [...new Set(plan.bedarfe.filter((b) => ids.has(b.engagementId)).flatMap((b) => b.posten.map((p) => p.funktion)))];
++  const funktionen = [...new Set(plan.bedarfe.filter((b) => ids.has(b.engagementId)).flatMap((b) => b.posten.map((p) => p.funktion)).concat(Array.isArray(zusatzFunktionen) ? zusatzFunktionen.map(String) : []))];
+   const pers = personenLesen({
+     mitarbeiter: sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null, sd,
+     qualis, antraege, schulungen, maDokumente, dokumentTypen, verf, tage, funktionen, richter, abdeckungAn, nurAppSperre, serverSperreAn,

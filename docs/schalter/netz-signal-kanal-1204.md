@@ -1,4 +1,4 @@
-# Schalter `netz:signal_kanal_1204` — Kanal und Ruhezeiten eines Signals (Los t6b)
+# `netz:signal_kanal_1204` — Schalter `netz:signal_kanal_1204` — Kanal und Ruhezeiten eines Signals (Los t6b)
 
 04.12.2026, M10-A14 (Grand chantier, Los t6b, Branche `m10/a-t6b-1204`, Basis Prod `ecb654f141`). Lücke **T6** des Konzepts
 (§8 « Steuerung », Zeile « Signal » : *Kanal (Glocke / Digest / still), Ruhezeiten*). Schwellen in Tagen und Priorität: Los t6a

@@ -6,6 +6,8 @@ Lue par `src/modules/v2/ansicht/zwilling/schalter.js` (`v2ZwillingSuiteAn`) ; ag
 
 **Profil** : celui des hôtes (Zwilling-Steuerung ; Digitaler Zwilling).
 
+**Empfehlung: aus (Entscheidung Chef).** La clé reste absente ; la fiche reste pour le jour où le Chef la rallume.
+
 **Rückweg** : clé absente ou ≠ "an" → les écrans D-2 rendent exactement la même chose (banc : rendu identique à l'octet).
 
 ## Ce que fait la clé
@@ -23,3 +25,8 @@ Lue par `src/modules/v2/ansicht/zwilling/schalter.js` (`v2ZwillingSuiteAn`) ; ag
 
 Tout sur copie (bandeau « Simulation · keine Änderungen am Einsatzplan ») : rien n'est écrit, réservé ni envoyé. Paie : rien lu.
 Aucune migration.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Liste ALLUMER Nr. 13 (nach 12); ohne die D-2-Bildschirme (Steuerung, Szenarien, Modi — AUS) wirkt sie nicht.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

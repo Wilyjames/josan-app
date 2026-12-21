@@ -6,7 +6,7 @@
 //  série plate : on ne mesure pas — la liste écrite reste, marquée « angenommen », jamais présentée comme une mesure.
 //  Pur. Aucun nom.
 // ============================================================
-export const MIN_WOCHEN = 4; import { wirkungDatumAn, wirkungDatiert } from "./wirkungDatum.js";
+export const MIN_WOCHEN = 4; import { wirkungDatumAn, wirkungDatiert } from "./wirkungDatum.js"; import { q6KorrelationAn, wirkungQ6v2 } from "./q6Korrelation.js";   // K-Q6 1219 (fix:v2_q6_korrelation_1219, AUS)
 export const SCHWELLE = 0.5;
 
 const R2 = (x) => Math.round(x * 100) / 100;
@@ -31,7 +31,7 @@ const reihe = (anteile, nr) => (Array.isArray(anteile && anteile[nr]) ? anteile[
  *   { gemessen: false, wirkt: [{ nr }], grund: "zu_wenig_verlauf" | "flach" }   (la liste écrite, à dire « angenommen »)
  */
 export function wirkungGemessen(anteile, nr, hebel = {}) {
-  if (wirkungDatumAn()) return wirkungDatiert(anteile, nr, hebel, { korrelation, MIN_WOCHEN, SCHWELLE }); const geschrieben = (Array.isArray(hebel.wirkt) ? hebel.wirkt : [nr]).map((n) => ({ nr: n }));
+  if (q6KorrelationAn()) return wirkungQ6v2(anteile, nr, hebel, { korrelation, MIN_WOCHEN, SCHWELLE }); if (wirkungDatumAn()) return wirkungDatiert(anteile, nr, hebel, { korrelation, MIN_WOCHEN, SCHWELLE }); const geschrieben = (Array.isArray(hebel.wirkt) ? hebel.wirkt : [nr]).map((n) => ({ nr: n }));
   const q = reihe(anteile, nr);
   if (q.length < MIN_WOCHEN) return { gemessen: false, wirkt: geschrieben, grund: "zu_wenig_verlauf" };
   if (korrelation(q, q) == null) return { gemessen: false, wirkt: geschrieben, grund: "flach" };

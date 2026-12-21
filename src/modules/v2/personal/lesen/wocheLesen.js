@@ -19,6 +19,14 @@ import { clean, splitUhrzeit } from "../../../../lib/format.js";
 import { normFunktion } from "../../../../lib/funktionen.js";
 import { sollNormalisieren } from "../../../../lib/sollBesetzung.js";
 import { plusTage } from "../../kern/zeit.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js";
+
+// C2 I154g (19.12.2026) · clé concept:v2_wochen_ordnung_1219, AUS par défaut (fiche docs/schalter/concept-v2-wochen-ordnung-1219.md).
+// Le moteur (motor.js, affectations fixes) garde la PREMIÈRE affectation d'une personne et rouvre la suivante en conflit de repos :
+// l'ordre des Schichten décide. AUS = l'ordre de `weeks` tel qu'il arrive (aujourd'hui, à l'octet). AN = semaines triées par leur
+// lundi (tri stable : à lundi égal, l'ordre d'arrivée) → même résultat quel que soit l'ordre de `weeks`.
+export const V2_WOCHEN_ORDNUNG_SCHALTER = "concept:v2_wochen_ordnung_1219";
+export const wochenOrdnungAn = () => { try { return schalterAn(V2_WOCHEN_ORDNUNG_SCHALTER) === true; } catch { return false; } };
 
 /** La personne effective d'une cellule (règle d'`effektiveZelle`). */
 export function zellePerson(pd) {
@@ -41,9 +49,14 @@ function montag(monday) {
 }
 
 /** Les Schichten des semaines lues, au format de `planLesen` : une par Kasten et par jour planifié. */
-export function schichtenAusWochen(weeks) {
+export function schichtenAusWochen(weeks, { chronologisch = wochenOrdnungAn() } = {}) {
   const out = [];
-  for (const w of Array.isArray(weeks) ? weeks : []) {
+  let liste = Array.isArray(weeks) ? weeks : [];
+  if (chronologisch === true) {
+    liste = liste.map((w, i) => ({ w, i, mo: w && w.monday ? montag(w.monday) : "" }))
+      .sort((a, b) => (a.mo < b.mo ? -1 : a.mo > b.mo ? 1 : a.i - b.i)).map((x) => x.w);
+  }
+  for (const w of liste) {
     if (!w || !w.monday || !Array.isArray(w.blocks)) continue;
     const mo = montag(w.monday);
     if (!mo) continue;

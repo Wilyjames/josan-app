@@ -68,7 +68,7 @@ describe("Profil « Info » : le statut choisi d'un profil Dispo", () => {
   });
 
   it("⑤ viewAs (décision B a6ww 7) : seul ProfilPanel → kommServer.statusLesen, gardé par « if (nurLesen) return », lit dispo_status_lesen", async () => {
-    const fs = await import("node:fs");
+    const fs = (await import("../../../scripts/paie-garde.mjs")).gardeFsStreng((await import("node:fs")).default);   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
     const path = await import("node:path");
     const dateien = {};
     const parcourir = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {

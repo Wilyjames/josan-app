@@ -17,7 +17,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { V2Modi } from "../V2Zwilling.jsx";
 import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
-import { alsProfil, rechteLeeren } from "../../../anschluss/__tests__/_rechte.js";
+import { alsProfil, rechteLeeren } from "./_rechteLokal1219.js";   // I166f : copie sans paie (I160h) — _rechte.js atteint lohnKontoProfile.js et lève sous paie-garde.wache
 import { _laufLeeren } from "../../../anschluss/echt.js";
 import { appStandMelden, _appStandLeeren } from "../../../anschluss/appStand.js";
 
@@ -31,6 +31,12 @@ const REEL = "concept:v2_zwilling_reel_1219";
 const karte = ({ echt, reel }) => { const k = {}; for (const s of KARTE) k[s] = "an"; k[ECHT] = echt ? "an" : "aus"; k[REEL] = reel ? "an" : "aus"; schalterLeserSetzen(() => k); };
 const SPUR = /erfunden|Kopie|Übung|Baustellen? [ABC](?![\p{L}\d])|v2·36cd|data-v2-erfunden/u;
 const PROFILE = ["chefin", "einsatzleiter", "teamleiter", "verwaltung", "disposition", "fuhrpark"];
+// I166f (C2, 19.12.2026) : F12/F17 (cibles 2.75rem, ed9d8ce895 + d5ad28b54b) étaient dans V2E_CSS SANS clé sur la base 7b38b5827d ;
+// 9f027c75d4 (C1) les a sortis de V2E_CSS (→ ZUGANG_C1_CSS, concept:v2_zugang_c1_1219, absente de karte.json donc AUS). La référence
+// figée les contient encore : ④ compare au rendu de la base MOINS ces deux règles (chacune présente une fois), comme
+// warum-dossier-aus-1218 dans 9f027c75d4. Rien d'autre ne peut différer ; la référence elle-même n'est pas régénérée.
+const F12_F17 = ["@media (max-width:37.5em),(pointer:coarse){.v2e :is(button,summary,[role=button]){min-height:2.75rem;min-width:2.75rem}}\n",
+  "@media (pointer:coarse){.v2e .v2e-knopf[data-klein],.v2e button.v2e-vd,.v2e .v2e-wahl button,.v2e .v2k-zeit button{min-height:2.75rem}}\n"];
 const knoepfe = (html) => [...html.matchAll(/data-modus-wahl="([a-z]+)"/g)].map((m) => m[1]);
 
 beforeEach(() => { _laufLeeren(); vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-15T09:00:00Z")); });
@@ -75,7 +81,9 @@ describe("④ echte AUS : == base 7b38b5827d à l'octet", () => {
     const html = r(h(V2Modi));
     expect(html.length).toBeGreaterThan(0);
     if (SCHREIBEN) { fs.writeFileSync(datei(n), html); return; }
-    const alt = fs.readFileSync(datei(n), "utf8");
+    const basis = fs.readFileSync(datei(n), "utf8");
+    for (const regel of F12_F17) expect(basis.split(regel).length - 1, "règle F12/F17 dans la référence 7b38b5827d").toBe(1);   // I166f
+    const alt = F12_F17.reduce((t, regel) => t.replace(regel, ""), basis);   // I166f : la base sans F12/F17 (sortis par 9f027c75d4)
     expect(Buffer.compare(Buffer.from(html, "utf8"), Buffer.from(alt, "utf8"))).toBe(0);
     const i = Math.floor(alt.length / 2);
     const faux = alt.slice(0, i) + String.fromCharCode(alt.charCodeAt(i) ^ 1) + alt.slice(i + 1);
@@ -90,7 +98,8 @@ describe("④ echte AUS : == base 7b38b5827d à l'octet", () => {
 describe("⑤ source : le mode « szenarien » est fermé sous echte AN", () => {
   it("garde sur la liste des boutons et sur le rendu du mode", () => {
     const q = fs.readFileSync(path.join(WURZEL, "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"), "utf8");
-    expect(q).toMatch(/const sichtbar = kopieGesperrt\(\) \? MODI\.filter\(\(x\) => x\.id === "unternehmen" \|\| x\.id === "karte"\) : MODI;/);
+    expect(q).toMatch(/const sichtbar = kopieGesperrt\(\) \? MODI\.filter\(\(x\) => x\.id === "unternehmen" \|\| x\.id === "karte" \|\| \(org && x\.id === "organisation"\)\) : MODI;/);   // c3 V2-PROFILE15 : « organisation » seulement sous org (clé concept:v2_profile15_ecran_1220 AN + echte AN + profil du bureau) ; « szenarien » reste fermé
+    expect(q).toMatch(/const org = kopieGesperrt\(\) && v2Profile15EcranAn\(\) && organisationErlaubt\(\);/);
     expect(q).toMatch(/\{sichtbar\.map\(\(x\) => <button/);
     expect(q).toMatch(/\{modus === "szenarien" && !kopieGesperrt\(\) \?/);
     expect(q).toMatch(/if \(kopieGesperrt\(\) && !v2ZwillingReelAn\(\)\) return null;/);

@@ -15,6 +15,7 @@ import { lauf } from "./echt.js";
 import { verweigertText } from "./sicht.js";
 import { gesamtPruefen } from "../szenario/gesamt.js";
 import { stundenText as std } from "../kern/index.js";
+import { besteVergleichbareWoche } from "./besteWoche.js";   // K-STEUERUNG-ECHT (c3) : seulement si l'hôte passe `kette`
 
 const tag = (iso) => { const [, m, d] = String(iso).split("-"); return `${d}.${m}.`; };
 const summe = (je, ids, k) => je.filter((x) => ids.has(x.engagementId)).reduce((n, x) => n + x.minuten[k], 0);
@@ -37,10 +38,12 @@ const NG_KUENFTIG = Object.freeze({ id: "kuenftig", titel: "Künftig berechnet",
   satz: "Keine künftigen Ressourcen erfasst (Einstellung, Schulung, Miete in „Strategie“): nicht gemessen." });
 
 /**
- * @param stand  l'état du relais (appStand)   @param o { heute, L (lecteur sicht.js) }
+ * @param stand  l'état du relais (appStand)   @param o { heute, L (lecteur sicht.js), kette? }
+ *   `kette` (K-STEUERUNG-ECHT, clé concept:v2_steuerung_echt_1219) : les lignes zwilling_kette_woche lues par l'hôte (null = non
+ *   lues) → « Beste vergleichbare Woche » calculée (besteWoche.js) ; ABSENT (undefined) → la colonne d'hier, le même objet.
  * @returns { verweigert, text } | { echt: true, uebung: false, kopie: true, gelesen, ziel, spalten[4] }
  */
-export function echtesZiel(stand, { heute = "", L = null } = {}) {
+export function echtesZiel(stand, { heute = "", L = null, kette = undefined } = {}) {
   if (!(L && L.darf && L.darf.plan)) return { verweigert: true, text: verweigertText(L) };
   const l = lauf(stand, { heute });
   if (!l.gelesen || !l.woche.size) {
@@ -64,7 +67,7 @@ export function echtesZiel(stand, { heute = "", L = null } = {}) {
     ziel: `Alle Schichten ${tag(l.von)}–${tag(l.bis)} mit vollständigen Teams · Plan wie gelesen`,
     spalten: [
       { id: "ziel", titel: "Angestrebt", wert: std(gefordert), gemessen: true, satz: `Heute bereit: ${std(bereit)}.` },
-      NG_WOCHE, NG_KUENFTIG,
+      kette === undefined ? NG_WOCHE : besteVergleichbareWoche(kette, { montag: l.von, angestrebtMinuten: gefordert }), NG_KUENFTIG,
       k ? { id: "stoerfall", titel: "Bei Störung · die Person mit den meisten Std. fällt aus", wert: std(stoer), gemessen: true,
         satz: `Statt ${std(bereit)} bereit; sie trägt ${std(k.minuten)} dieser Woche (angenommen, nichts geändert).` }
         : { id: "stoerfall", titel: "Bei Störung", wert: null, gemessen: false, satz: "Niemand ist in dieser Woche eingeteilt: nicht gemessen." },

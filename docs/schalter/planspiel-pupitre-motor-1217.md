@@ -26,3 +26,5 @@ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la 
 **À allumer avec** : `planspiel:pupitre_1217` (obligatoire) et `planspiel:pupitre_probe_1218` (la Probe avant chaque réglage).
 **Rückweg** : `update public.app_config set value = value - 'planspiel:pupitre_motor_1217' where key = 'read_from';` (les réglages déjà posés restent ; « Rückgängig » les défait).
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Les Ketten touchent les membres hors paie ; la Projekte-Stufe reste plafonnée à 2 par le serveur (migration 600000 de la pose n).
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Netz-Motor liest die letzten 28 Einträge des Verlaufs (`steuerungRepository.verlauf(28)`, siehe oben).

@@ -25,3 +25,8 @@ N'agit que là où le Planspiel est allumé (concept:planspiel_1215 « an » : o
 **Bancs** : `src/modules/planspiel1215/host/__tests__/innen-1218.test.js` (la table, les clés, les lecteurs, les sources), `host/__tests__/innen-motor-1218.test.jsx` (la clé du moteur, les Baustellen par adressSchluessel, ce qu'un clic ouvre, les Schichten, le pont, la couche, appDatenLaden AUS / AN), `host/__tests__/innen-browser-1218.test.js` (Chromium : AUS, une Baustelle, l'aperçu et la pile, « Einstellen », « kein » et domaine AUS, 390 → 1920 clair et sombre, la liste « Baustellen » et la fiche, le zoom, captures).
 
 **Captures** : `docs/plan-1217/planspiel-innen/` — une Baustelle et un profil, 390, 768, 1280, 1440, 1920, clair et sombre.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Paket Allumage COORD 19.12 (23 Fiches, « Empfehlung: an »).
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

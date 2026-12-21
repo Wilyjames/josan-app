@@ -1,3 +1,4 @@
+import "../c2-ohne-paie-1219/_ohnePaie.js"; import "../c2-ohne-paie-1219/_ohnePaieCss.js";   // I150r : EN PREMIER — paie du graphe d'import remplacée par des attrappes (jamais ouverte) ; banc prouvé sous paie-garde.wache.mjs
 // ============================================================
 //  C2-SANS-KOPIE (I159, compte 2, 19.12.2026) — RÈGLE C1 : clé concept:v2_echte_daten_1217 AN et données réelles VIDES →
 //  chaque écran V2 monté dit « nicht gelesen » / « nicht gemessen » (ou n'affiche rien), et AUCUN chiffre ni nom de la
@@ -22,7 +23,11 @@
 //  Ce banc n'ouvre ni n'importe aucun fichier de paie.
 // ============================================================
 import process from "node:process";
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+// I163h (C2-SANS-KOPIE-WACHE, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée côté vitest —
+// styles.js → qualitaet.js → styles/refonte/index.js:18 importe REFONTE_LOHN_CSS ; remplacé par une chaîne vide (nom relevé chez
+// l'importeur, le fichier de paie n'est pas ouvert).
+vi.mock("../../styles/refonte/lohn.js", () => ({ REFONTE_LOHN_CSS: "" }));   // styles/refonte/index.js:18
 import { css } from "../../styles.js";
 import { chromiumOeffnen, buendeln } from "../mod-gemeinsam-1111/_chromium.js";
 import { c2Schluessel, PROFILE } from "./schluessel.js";

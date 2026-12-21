@@ -1,4 +1,4 @@
-# Schalter `netz:draht_qe_1202` (Client + Edge) — die Verbindungen QE1, QE2, QE4, QE5, QE6
+# `netz:draht_qe_1202` — Schalter `netz:draht_qe_1202` (Client + Edge) — die Verbindungen QE1, QE2, QE4, QE5, QE6
 
 02.12.2026, M9, Los „netz-liens-qe“. **Keine Migration.** Standard **AUS** (Schlüssel fehlt in `read_from`).
 

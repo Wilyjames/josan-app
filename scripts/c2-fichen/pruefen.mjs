@@ -15,9 +15,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { istPaie } from "../lib/paie-pfad.mjs";
+import { istPaie as istPaieBreit } from "../paie-garde.mjs";   // C2 1219e : règle LARGE (chemin entier)   // I173 : liste complète, insensible à la casse, testée AVANT lecture
 
 export const KONTO2 = /-1219\.md$/;
 export const KONTO1 = /-121[3-8]\.md$/;
+// Clés OFF VOULUES (décision du Chef, 19.12.2026) : ces fiches seules disent « Empfehlung: aus (Entscheidung Chef) » au lieu de
+// « Empfehlung: an ». Liste fermée, par nom de fiche : toute autre fiche garde la règle « Empfehlung: an » ; une fiche listée qui
+// dit encore « an » (ou rien) est signalée. Ajouter une fiche ici = décision du Chef, pas un contournement.
+export const GEWOLLT_AUS = Object.freeze(["concept-v2-events-factures-1219.md", "concept-v2-zwilling-suite-1218.md", "concept-v2-audit-zwilling-1218.md"]);
+const AUS_CHEF = /Empfehlung\s*:\s*\**\s*aus\s*\(Entscheidung Chef\)/;
 
 // mots français courants : une ligne **Profil** qui en contient n'est pas en allemand (le texte entre ` ` est ignoré)
 const FRANZ = /\b(le|la|les|du|une|et|pour|qui|sont|aucun|aucune|seulement|écran|profils?\s+du)\b/i;
@@ -32,7 +39,7 @@ function absatz(t, re) {
   return out.join(" ");
 }
 
-export function ficheMaengel(text) {
+export function ficheMaengel(text, fiche = null) {
   const t = String(text);
   const m = [];
   const profil = (t.match(/^\*\*Profil\*\* : (.+)$/m) || [])[1];
@@ -41,7 +48,9 @@ export function ficheMaengel(text) {
     const ohneCode = profil.replace(/`[^`]*`/g, "").replace(/[«“„][^»”“]*[»”“]/g, "");
     if (FRANZ.test(ohneCode) || !DEUTSCH.test(ohneCode)) m.push("Profil nicht deutsch");
   }
-  if (!/Empfehlung\s*:\s*\**\s*an\b/.test(t)) m.push("Empfehlung: an");
+  if (fiche && GEWOLLT_AUS.includes(fiche)) {
+    if (!AUS_CHEF.test(t) || /Empfehlung\s*:\s*\**\s*an\b/.test(t)) m.push("Empfehlung: aus (Entscheidung Chef)");
+  } else if (!/Empfehlung\s*:\s*\**\s*an\b/.test(t)) m.push("Empfehlung: an");
   const rw = absatz(t, /^\*\*Rückweg\*\*\s*:\s*\S/);
   if (!rw) m.push("**Rückweg**");
   else {
@@ -73,12 +82,13 @@ export function pruefen(dir = "docs/schalter") {
   const autoren = autorenVon(dir);
   let datum = 0;
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md")).sort()) {
+    if (/lohn/i.test(path.join(dir, f)) || istPaie(path.join(dir, f)) || istPaieBreit(path.join(dir, f))) continue;   // I173 : une fiche lohn-* n'est jamais ouverte (avant tout test) — C2 1219e : « lohn » N'IMPORTE OÙ dans le nom (x-lohn-y.md…)
     if (!KONTO2.test(f) && !KONTO1.test(f)) continue;
     const wer = autoren ? autoren.get(f) : undefined;
     if (!wer) datum++;
     const ziel = wer ? (wer === "COMPTE2" ? k2 : k1) : (KONTO2.test(f) ? k2 : k1);
     if (!ziel) continue;
-    ziel.push({ fiche: f, maengel: ficheMaengel(fs.readFileSync(path.join(dir, f), "utf8")) });
+    ziel.push({ fiche: f, maengel: ficheMaengel(fs.readFileSync(path.join(dir, f), "utf8"), f) });
   }
   return { konto2: k2, konto1: k1, klassierung: datum ? `Klassierung: ${datum} Fichen nach Datum (kein git-Autor)` : "Klassierung: Autor des Erstellungs-Commits" };
 }

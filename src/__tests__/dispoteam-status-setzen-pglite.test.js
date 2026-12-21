@@ -5,6 +5,7 @@
 //  non ; désactivé non ; 80 caractères ; rien d'autre de l'entrée ne bouge.
 //  Rouge sans la migration 20261106150050. Noms et adresses INVENTÉS.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -65,7 +66,7 @@ beforeAll(async () => {
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   expect(dateien).toContain(DIESE);
   for (const f of dateien) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
   await db.exec(`

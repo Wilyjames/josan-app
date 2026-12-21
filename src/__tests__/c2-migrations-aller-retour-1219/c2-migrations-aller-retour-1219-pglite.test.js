@@ -124,6 +124,30 @@ const versuch = async (fn) => { try { await fn(); return "ok"; } catch (e) { ret
 
 const VERTRETUNG = fs.readFileSync(path.join(process.cwd(), "src", "modules", "tagesbericht", "__tests__", "vertretung-pglite.test.js"), "utf8");
 const ERG = {};
+const GEGEN = {};
+
+// CONTRE-ÉPREUVE (I151b, décision COORDINATION 2) : les patchs ABANDONNÉS sur n (sqln-01…05, sqln-07, sql-06), figés dans
+// gegenprobe/ (copie de leurs fichiers SQL, jamais dans supabase/migrations). Joués avec leur inverse sur la chaîne de la tête,
+// ils doivent faire rougir le contrôle ① : leur inverse défait le correctif déjà posé (595xxx, 570000). Après chaque essai, la
+// migration de la tête qui porte le correctif est rejouée : le schéma revient à celui de la tête (vérifié).
+const GEGENPROBE = path.join(process.cwd(), "src", "__tests__", "c2-migrations-aller-retour-1219", "gegenprobe");
+export const ABANDONNE = Object.freeze({
+  "20261219506200_v2_dossier_grund.sql": "20261218595000_v2_dossier_grund.sql",
+  "20261219506201_v2_r10_schicht_offen_schliessen.sql": "20261218595100_v2_r10_schicht_offen_schliessen.sql",
+  "20261219506202_v2_l2_konflikt_gedeckt.sql": "20261218595200_v2_l2_konflikt_gedeckt.sql",
+  "20261219506203_v2_ueberwachung_puls_gruppen.sql": "20261218595300_v2_ueberwachung_puls_gruppen.sql",
+  "20261219506204_v2_signal_marken_serverzeit.sql": "20261218595400_v2_signal_marken_serverzeit.sql",
+  "20261219506205_v2_dossier_zweiter_nicht_entscheider.sql": "20261218570000_v2_dossier_zweiter_entscheider.sql",
+  "20261219506206_zwilling_ereignis_frist_vorwaerts.sql": "20261218595600_zwilling_ereignis_frist_vorwaerts.sql",
+});
+const gegen = (f) => ohneSupabaseExtension(fs.readFileSync(path.join(GEGENPROBE, f), "utf8"));
+
+// LA GARDE 570000 : « zweite Person » ≠ celui qui a stocké ET ≠ celui qui a décidé (zwilling_entscheidung_zweiter_setzen).
+export const GARDE_570000 = /p_zweiter\s*=\s*e\.erstellt_von\s+or\s+p_zweiter\s+is\s+not\s+distinct\s+from\s+e\.entschieden_von/;
+async function garde570000(d) {
+  const r = await d.query("select pg_get_functiondef('public.zwilling_entscheidung_zweiter_setzen(text,uuid)'::regprocedure) d");
+  return GARDE_570000.test(r.rows[0].d);
+}
 let db;
 
 beforeAll(async () => {
@@ -144,12 +168,24 @@ beforeAll(async () => {
     e.nochmal = await versuch(() => spielen(db, f));
     e.nachNochmal = unterschiede(s1, await schnappschuss(db));
   }
+  GEGEN.gardeKette = await garde570000(db);
+  for (const [f, korrektur] of Object.entries(ABANDONNE)) {
+    const g = (GEGEN[f] = {});
+    const s = await schnappschuss(db);
+    g.aller = await versuch(() => db.exec(gegen(f)));
+    g.retour = await versuch(() => db.exec(gegen(inverseVon(f))));
+    g.nachInverse = unterschiede(s, await schnappschuss(db));
+    g.garde = await garde570000(db);
+    await spielen(db, korrektur);
+    g.wiederhergestellt = unterschiede(s, await schnappschuss(db));
+    g.gardeDanach = await garde570000(db);
+  }
   // l'inventaire, lisible dans la sortie du banc
   for (const [f, e] of Object.entries(ERG))
     console.log(`[c2-aller-retour] ${f} : ${e.wirkung.length} écarts posés ; inverse ${e.inverseLauf} ; reste après inverse ${e.nachInverse?.length} ; ` +
       `rejeu ${e.nochmal} ; fonctions existantes redéfinies : ${e.neuDefiniert.join(", ") || "aucune"}`);
   // C2_AR_JSON=<fichier> : l'inventaire complet écrit pour le rapport (rien sans la variable)
-  if (process.env.C2_AR_JSON) fs.writeFileSync(process.env.C2_AR_JSON, JSON.stringify(ERG, null, 1));
+  if (process.env.C2_AR_JSON) fs.writeFileSync(process.env.C2_AR_JSON, JSON.stringify({ ERG, GEGEN }, null, 1));
 }, 900000);
 
 afterAll(async () => { if (db) await db.close(); });
@@ -182,6 +218,30 @@ describe("C2 · migrations du compte 2 : aller-retour exact (I151b)", () => {
       });
       it("③ aucune porte de droits existante n'est modifiée : seulement des ajouts", () => {
         expect(ERG[f].tueren).toEqual([]);
+      });
+    });
+  }
+});
+
+describe("C2 · garde 570000 et contre-épreuve des patchs ABANDONNÉS sur n (I151b)", () => {
+  it("la garde 570000 est en place au bout de la chaîne de la tête (zweite Person ≠ erstellt_von ET ≠ entschieden_von)", () => {
+    expect(GEGEN.gardeKette).toBe(true);
+  });
+  for (const [f, korrektur] of Object.entries(ABANDONNE)) {
+    describe(`${f} (abandonné, remplacé par ${korrektur})`, () => {
+      it("aller puis inverse sur la tête : ils passent sans erreur, et le schéma n'est PLUS celui de la tête (① rougit)", () => {
+        expect(GEGEN[f].aller).toBe("ok");
+        expect(GEGEN[f].retour).toBe("ok");
+        expect(GEGEN[f].nachInverse.length).toBeGreaterThan(0);
+      });
+      it(f.includes("506205")
+        ? "l'inverse de 506205 RETIRE la garde 570000 ; la rejouer la rend"
+        : "la garde 570000 n'est pas touchée par cet essai", () => {
+        expect(GEGEN[f].garde).toBe(!f.includes("506205"));
+        expect(GEGEN[f].gardeDanach).toBe(true);
+      });
+      it(`rejouer ${korrektur} rend le schéma de la tête, à l'octet`, () => {
+        expect(GEGEN[f].wiederhergestellt).toEqual([]);
       });
     });
   }

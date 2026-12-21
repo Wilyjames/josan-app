@@ -16,6 +16,8 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { paieNamenVorab } from "../../../../__tests__/c2-vsk-1219/_paieHorsScene.js";   // I170c : les noms importés de la paie, relevés chez les appelants (la paie elle-même : bouchon de C, vite.config)
+import { szeneWoche, szeneWocheText } from "./browser/_szeneWoche.js";   // 19.12 : les semaines déballées par la scène à la place de woche.js
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
 const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
@@ -25,10 +27,11 @@ const RELEVES = process.env.RELEVES || "";
 const VERBOTEN = ["Musterweg", "12345", "Beispielplatz", "99.99", "Musterstadt"];
 let server, browser, basis;
 beforeAll(async () => {
-  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
+  paieNamenVorab(WURZEL);   // SCÈNE SANS PAIE (19.12) : les noms importés de la paie, relevés chez les appelants, aucun fichier de paie ouvert
+  server = await createServer({ plugins: [szeneWoche], root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
   await server.listen(); basis = "http://127.0.0.1:" + server.httpServer.address().port; browser = await chromium.launch();
 }, 120000);
-afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
+afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); process.stderr.write(`${szeneWocheText()}\n`); });
 
 const oeffnen = async ({ bau = true, breite = 1440, hoehe = 900, dark = false, p = "chefin" } = {}) => {
   const context = await browser.newContext({ viewport: { width: breite, height: hoehe }, deviceScaleFactor: RELEVES && (breite === 390 || breite === 1280) ? 2 : 1 });   // captures : échelle 2 à 390 et 1280 (demande de la coordination), 1 ailleurs

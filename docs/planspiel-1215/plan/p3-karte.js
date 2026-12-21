@@ -262,11 +262,27 @@
     // la Geschäftsführung donne le Ziel au Regler
     { const c = o("prof.chefin"), z = o("zw.tuerme"); ln("prof.chefin", "zw.tuerme", "ln-ziel", `<path d="${bogen({ x: c.x, y: c.y - c.hh }, { x: z.x - 30, y: z.y - 120 }, 90)}" fill="none" stroke="#F4F8FB" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="1 6" stroke-linecap="round"/>`); }
     // une Störung frappe de l'extérieur ; l'avertissement monte à la Vorausschau
-    { const ak = appK(), s = o("rk.stoerung"), e = o(`g${ak ? ak.engpass || 1 : A.kette().engpass || 3}`), v = o("org.voraus"); ln("rk.stoerung", e.id, "ln-stoer", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: e.x, y: e.y - 14 }, 70)}" fill="none" stroke="${BLAU}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 6"/>`); ln("rk.stoerung", "org.voraus", "ln-stoer l-b", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: v.x, y: v.y - v.hh }, 240)}" fill="none" stroke="${BLAU}" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="1 7" stroke-linecap="round"/>`); }
+    { const ak = appK(), s = o("rk.stoerung"), e = PL.ohneFakezahlen && PL.ohneFakezahlen() && !(ak && ak.engpass) ? null : o(`g${ak ? ak.engpass || 1 : A.kette().engpass || 3}`), v = o("org.voraus"); if (e) ln("rk.stoerung", e.id, "ln-stoer", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: e.x, y: e.y - 14 }, 70)}" fill="none" stroke="${BLAU}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 6"/>`); ln("rk.stoerung", "org.voraus", "ln-stoer l-b", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: v.x, y: v.y - v.hh }, 240)}" fill="none" stroke="${BLAU}" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="1 7" stroke-linecap="round"/>`); }
     // les noms des lieux écrits sur le sol
     const boden = (s, g, grad, cls) => { const [x, y] = P(g); T.push(`<text class="t-boden ${cls || ""}" font-size="17" transform="translate(${f1(x)} ${f1(y)}) rotate(${grad})">${PL.esc(s)}</text>`); };
     boden("DER WEG DER STUNDE", [4.2, 43.75], 26.57); boden("8 BEDINGUNGEN", [21.95, 47.9], -26.57); boden("8 BEDINGUNGEN", [43.3, 21.95], 26.57); boden("DRAUSSEN: MITARBEITER UND BAUSTELLEN", [23.95, 41.6], -26.57, "l-b"); T.push(`<text class="t-boden" font-size="17" text-anchor="middle" x="${W / 2}" y="${H - 26}">DAS FUNDAMENT · WORAUF ALLES LÄUFT</text>`);
     gLinie.innerHTML = T.join(""); LINIEN = [...gLinie.querySelectorAll("g.ln")];
+    bodenSetzen();
+  }
+  // BODEN 1219 (clé fix:planspiel_boden_1219, PL.bodenFix) : les textes du sol (couche gLinie) sont peints PAR-DESSUS les maisons
+  // du canvas ; relevé PLANSPIEL 19.12. (sonde boden-sonde-1219, carte de prod, 4 largeurs) : DER WEG DER STUNDE 77,6 %, 8 BEDINGUNGEN
+  // ouest 69,7 %, DRAUSSEN 53,6 %, DAS FUNDAMENT 75,4 % de leur surface sur des maisons. Option A (COORD 09:29Z) : chacun glisse sur
+  // la rue libre la plus proche, même angle, sans masque (19,6 / 0 / 19,5 / 8,1 %). 8 BEDINGUNGEN est (0 %), étiquettes et puces :
+  // inchangés. Clé AUS : retour immédiat, le sol d'hier à l'octet. Appelée par linienMalen et par neuZeichnen (après les lectures).
+  const BODEN_AN = [["DER WEG DER STUNDE", 26.57, [4.2, 42.45]], ["8 BEDINGUNGEN", -26.57, [21.15, 47.9]], ["DRAUSSEN: MITARBEITER UND BAUSTELLEN", -26.57, [24.45, 41.6]]];
+  function bodenSetzen() {
+    if (!(PL.bodenFix && PL.bodenFix()) || !gLinie) return;
+    gLinie.querySelectorAll("text.t-boden").forEach((t) => {
+      const s = t.textContent, tr = t.getAttribute("transform") || "";
+      if (!tr) { if (s.startsWith("DAS FUNDAMENT")) t.setAttribute("y", String(H - 6)); return; }
+      const r = BODEN_AN.find(([n, grad]) => n === s && tr.endsWith(`rotate(${grad})`)); if (!r) return;
+      const [x, y] = P(r[2]); t.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) rotate(${r[1]})`);
+    });
   }
 
   // ---------- le petit réseau ferré : par où un train (un dossier) va d'un bâtiment à un autre ----------
@@ -378,7 +394,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const o = ORT[id], i = PL.info(id) || { name: id }, fern = LOD === "0", weit = LOD !== "a" && !fern, zwN = ZWANG.has(id), zw = gewaehlt === id || PZEILE.has(id), Z = []; let marke = { b: "person" }, name = i.name, farbe = o.farbe;
     if (o.art === "bahnhof") { const n = o.n, k = PROBE || (PL.kette ? PL.kette() : null), G = k ? k.glieder[n - 1] : null, g = A.glied(n); marke = { t: String(n) }; name = g.label; farbe = o.zf;
       Z.push([g.gemessen ? `${PL.std(g.stunden)}${o.eng ? " · hier hakt es" : ""}` : "nicht gemessen", o.eng ? "z-rot" : g.gemessen ? "z-wert" : "z-leer"]);
-      if (o.eng) { const gw = A.goldwert ? A.goldwert("Z-MON-04") : null; Z.push([`fehlt noch: ${gw ? gw.ziel : `${PL.zahl(A.kette().luecke)} Std.`}`, "z-rot"]); }
+      if (o.eng) { const gw = A.goldwert ? A.goldwert("Z-MON-04") : null; Z.push([`fehlt noch: ${gw ? gw.ziel : A.kette().luecke == null ? "nicht gelesen" : `${PL.zahl(A.kette().luecke)} Std.`}`, "z-rot"]); }
       if ((weit || PROBE || zw) && G && G.zielAnteil != null) Z.push([`Ziel ${PL.zahl(Math.round(G.zielAnteil * 1000) / 10)} %${G.zielStd != null ? ` · ${PL.std(G.zielStd)}` : ""}${PROBE && G.gemessen && G.unterZiel != null ? (G.unterZiel > 0 ? ` · ${PL.zahl(G.unterZiel)} Std. darunter` : " · im Ziel") : ""}`, PROBE ? "z-probe" : "z-leise"]);
       if (n === 6 && weit) Z.push(["Lohn bleibt außen", "z-leer"]); }
     else if (o.art === "profil") { if (o.lohn) { marke = { b: "schloss" }; Z.push(["bleibt außen · ohne Link", "z-leer"]); } else if ((weit || zw) && i.kurz) Z.push([i.kurz, "z-leise"]); }
@@ -462,7 +478,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     chipsMalen(); kreisBauen();
   }
   // après un réglage : les gares, la voie et les étiquettes disent le nouvel état
-  function neuZeichnen() { bauPruefen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}${trefferOrt(o)}`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
+  function neuZeichnen() { bauPruefen(); bodenSetzen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}${trefferOrt(o)}`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
     // HOTFIX 16.12 : les chantiers suivent les projets lus (un chantier par vrai projet, aucun sinon)
     for (const id of ["bs.A", "bs.B", "bs.C"]) { const b = bereitOrt.get(id), o = ORT[id]; if (!b || !o) continue; const an = appBau(o); b[0].style.display = an === false ? "none" : ""; { const P = PL.appProjekte ? PL.appProjekte() : null, pr = P ? P["ABC".indexOf(id.slice(3))] : null; if (pr) b[0].setAttribute("aria-label", `Projekt der Woche: ${pr.name}`); } if (an !== false) b[0].innerHTML = `${bauStr(o)}${trefferOrt(o)}`; }
     if (BAU_AN) bauMalen();   // BAUSTELLEN 1218
@@ -551,19 +567,61 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     // INTÉRIEURS 1218 : au zoom maximal, zoomer encore sur un élément « entre » dedans (p6 : son univers, clé AN ; AUS : personne n'agit)
     if (anschlag) { const t = document.elementFromPoint(cx, cy), o = t && t.closest ? t.closest(".o") : null; if (o && o.dataset.o) ruf("hinein", o.dataset.o); } }
   // la ville peinte : une image de toute la ville (faite une fois) suit la caméra ; dès qu'on s'arrête de près, la partie visible est repeinte nette
-  function cacheBauen() { S0 = host.clientWidth < 700 ? 0.85 : 1.25; cache = document.createElement("canvas"); cache.width = Math.round(W * S0); cache.height = Math.round(H * S0); const g = cache.getContext("2d"); g.setTransform(S0, 0, 0, S0, 0, 0); stadtMalen(g, null); }
+  function cacheBauen() { S0 = host.clientWidth < 700 ? 0.85 : 1.25; cache = document.createElement("canvas"); cache.width = Math.round(W * S0); cache.height = Math.round(H * S0); const g = cache.getContext("2d"); g.setTransform(S0, 0, 0, S0, 0, 0); stadtMalen(g, null); }   /* perf:planspiel_ouverture_1219 (AUS : rien ne change ; AN : l'image de toute la ville est peinte juste APRÈS le premier affichage, puis la même suite de repeintures que AUS) */ const SCHNELL_1219 = () => { try { return typeof window.PL_OUVERTURE_1219 === "function" && window.PL_OUVERTURE_1219() === true; } catch (e) { return false; } }; function cacheSpaeter() { const los = () => { if (cache || !host) return; cacheBauen(); schmutz = true; try { performance.mark("pl-stadt-gemalt-1219"); } catch (e) { /* sans performance */ } wecken(); }; requestAnimationFrame(() => setTimeout(() => { if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(los, { timeout: 1500 }); else los(); }, 0)); }
   function leinwand(scharf) {
     const r = host.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), bw = Math.max(1, Math.round(r.width * dpr)), bh = Math.max(1, Math.round(r.height * dpr)); if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
     const g = cv.getContext("2d"), f = frei(), txx = einsatz.l + f.w / 2 - cam.x * cam.k, tyy = einsatz.o + f.h / 2 - cam.y * cam.k;
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#050D14"; g.fillRect(0, 0, bw, bh); g.setTransform(dpr * cam.k, 0, 0, dpr * cam.k, dpr * txx, dpr * tyy);
     if (scharf) { g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); stadtMalen(g, { x0: -txx / cam.k, y0: -tyy / cam.k, x1: (r.width - txx) / cam.k, y1: (r.height - tyy) / cam.k }); g.restore(); }
-    else { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(cache, 0, 0, W, H); }
-    scharfNoetig = !scharf && cam.k * dpr > S0 * 1.1; ruhe = 0;
+    else if (cache) { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(cache, 0, 0, W, H); }   // perf:planspiel_ouverture_1219 : AN, avant l'image, le fond seul (AUS : l'image est toujours là)
+    scharfNoetig = !!cache && !scharf && cam.k * dpr > S0 * 1.1; ruhe = 0;
   }
 
   // ---------- les maisons : laquelle est sous le doigt ----------
   function zelleBei(cx, cy) { const w = zuWelt(cx, cy), [gi, gj] = gitter(w.x, w.y); let best = null; for (let di = -1; di <= 6; di += 1) for (let dj = -1; dj <= 6; dj += 1) { const z = ZMAP.get(zkey(Math.floor(gi) + di, Math.floor(gj) + dj)); if (!z) continue; const fa = a * 0.8, dx = Math.abs(w.x - z.x); if (dx <= fa && w.y <= z.y + fa / 2 - dx / 2 && w.y >= z.y - z.h - fa / 2 && (!best || z.i + z.j > best.i + best.j)) best = z; } return best; }
   function hausUmriss(z, cls) { const fa = a * (0.7 + hash(z.i, z.j, 2) * 0.12), fb = fa / 2, { x, y, h } = z; return el("path", { d: `M${f1(x - fa)} ${y}L${x} ${f1(y + fb)}L${f1(x + fa)} ${y}V${y - h}L${x} ${f1(y - fb - h)}L${f1(x - fa)} ${y - h}ZM${f1(x - fa)} ${y - h}L${x} ${f1(y + fb - h)}L${f1(x + fa)} ${y - h}M${x} ${f1(y + fb - h)}V${f1(y + fb)}`, class: `haus-umriss ${cls}` }, gHaus); }
+  // KLICKZONEN 1219 (PLANSPIEL-2, ordre COORD : « chaque élément ouvre son intérieur ») — seulement quand la couche des intérieurs est
+  // posée (PL_APP.innen, clé des intérieurs AN) ; sinon la résolution d'hier, à l'octet. 87 maisons n'étaient jamais atteignables : la
+  // zone de clic d'une place (son rectangle .treffer, plus large que son dessin) ou la boîte approchée d'une maison voisine les couvrait.
+  // Règle, sans rien changer au dessin : un point sur le DESSIN d'une place → la place ; sinon un point dans la FORME EXACTE d'une
+  // maison (l'hexagone dessiné, hausUmriss) → la maison de devant ; sinon la marge de la place → la place ; sinon zelleBei d'hier.
+  // Avant tout cela, le CŒUR d'une maison (un disque autour du milieu de son corps, 0,35 × sa demi-largeur ; deux cœurs : le plus
+  // proche) est à elle : une maison cachée par une place ou par la maison de devant s'ouvre quand même, et le contour de survol
+  // (hausUmriss, au-dessus de tout) montre laquelle avant le clic. Deux places l'une sur l'autre : la plus petite (aire de son
+  // rectangle de clic) gagne — la grande garde tout le reste de sa surface.
+  const klickNeu = () => !!(window.PL_APP && window.PL_APP.innen);
+  function zelleExakt(cx, cy) { const w = zuWelt(cx, cy), [gi, gj] = gitter(w.x, w.y); let best = null; for (let di = -1; di <= 6; di += 1) for (let dj = -1; dj <= 6; dj += 1) { const z = ZMAP.get(zkey(Math.floor(gi) + di, Math.floor(gj) + dj)); if (!z) continue; const fa = a * (0.7 + hash(z.i, z.j, 2) * 0.12), dx = Math.abs(w.x - z.x); if (dx <= fa && w.y <= z.y + fa / 2 - dx / 2 && w.y >= z.y - z.h - fa / 2 + dx / 2 && (!best || z.i + z.j > best.i + best.j)) best = z; } return best; }
+  function hausKern(cx, cy) { const w = zuWelt(cx, cy), [gi, gj] = gitter(w.x, w.y); let best = null, bd = Infinity; for (let di = -2; di <= 7; di += 1) for (let dj = -2; dj <= 7; dj += 1) { const z = ZMAP.get(zkey(Math.floor(gi) + di, Math.floor(gj) + dj)); if (!z) continue; const fa = a * (0.7 + hash(z.i, z.j, 2) * 0.12), d = Math.hypot(w.x - z.x, w.y - (z.y - z.h / 2)); if (d <= fa * 0.35 && d < bd) { best = z; bd = d; } } return best; }
+  // le dessin exact de la place (le navigateur teste la forme réelle de chaque tracé ; le rectangle .treffer n'en fait pas partie)
+  function aufDemBild(o, cx, cy) { const L = document.elementsFromPoint ? document.elementsFromPoint(cx, cy) : []; for (const k of L) { if (k === o || !o.contains(k)) continue; if (k.classList && k.classList.contains("treffer")) continue; return true; } return false; }
+  // A62 (VISUEL 1219) : dans l'app, le corps PEINT prend le clic (plan-app.css). Un clic où rien n'est peint et où aucune maison
+  // n'est dessinée : repli sur la zone .treffer qui contient le point — la plus petite gagne (le pont posé sur le canal). Hors app : inchangé.
+  const genauer = (cx, cy, o) => { if (o || !svg.closest(".pl-in-app")) return o; let best = null, fl = Infinity;
+    for (const t of svg.querySelectorAll("g.o:not(.chip) > .treffer")) { const g = t.parentNode; if (!g.dataset.o || g.style.display === "none") continue;
+      let drin = false, f = Infinity; try { const m = t.getScreenCTM(); if (!m) continue; const p = svg.createSVGPoint(); p.x = cx; p.y = cy; drin = t.isPointInFill(p.matrixTransform(m.inverse())); if (drin) { const bb = t.getBBox(); f = bb.width * bb.height; } } catch (er) { drin = false; }
+      if (drin && f < fl) { fl = f; best = g; } }
+    return best; };
+  // → { o } (une place) | { z } (une maison) | {} ; `ziel` = l'élément sous le pointeur
+  function aufloesen(ziel, cx, cy) {
+    const o = ziel && ziel.closest ? ziel.closest(".o") : null;
+    if (!klickNeu()) {   // AUS : l'ordre A62 de PLANSPIEL-3, à l'octet — le lieu PEINT, sinon la maison (zelleBei), sinon le repli .treffer (seulement dans le vide)
+      if (o) return { o };
+      const zb = zelleBei(cx, cy); if (zb) return { z: zb };
+      const g = genauer(cx, cy, null); return g ? { o: g } : {};
+    }
+    const k = hausKern(cx, cy);
+    if (k) return { z: k };
+    const P = []; for (const e of document.elementsFromPoint ? document.elementsFromPoint(cx, cy) : []) { const q = e.closest && e.closest(".o"); if (q && svg.contains(q) && !P.includes(q)) P.push(q); }
+    if (P.length > 1) { const flaeche = (q) => { const t = q.querySelector(".treffer"), b = (t || q).getBoundingClientRect(); return b.width * b.height; }; return { o: P.reduce((m, q) => (flaeche(q) < flaeche(m) ? q : m)) }; }
+    if (o && aufDemBild(o, cx, cy)) return { o };
+    const z = zelleExakt(cx, cy);
+    if (z) return { z };
+    if (o) return { o };
+    // AN : les maisons sont déjà traitées par leur forme EXACTE (cœur, hexagone) ; zelleBei n'ajoute que sa boîte approchée, qui
+    // déborde de la maison — le repli .treffer (A62) passe donc avant elle (sinon une place posée sur sa maison, bau.*, est volée).
+    const g = genauer(cx, cy, null); if (g) return { o: g };
+    const zb = zelleBei(cx, cy); return zb ? { z: zb } : {};
+  }
   let ueberHaus = null;
   function hausUeber(z) { if (z === ueberHaus) return; ueberHaus = z; gHaus.querySelectorAll(".ueber").forEach((n) => n.remove()); if (z) hausUmriss(z, "ueber"); }
 
@@ -579,11 +637,11 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       return best; };
     svg.addEventListener("wheel", (e) => { e.preventDefault(); zoomAn(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0016))); }, { passive: false });
     svg.addEventListener("pointerdown", (e) => { Z.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { svg.setPointerCapture(e.pointerId); } catch (er) { /* */ } if (Z.size === 1) { start = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, ziel: e.target }; weit = false; } else if (Z.size === 2) { const [p, q] = [...Z.values()]; pinch = { d: Math.hypot(p.x - q.x, p.y - q.y), k: cam.k }; weit = true; } ziel = null; });
-    svg.addEventListener("pointermove", (e) => { if (!Z.has(e.pointerId)) { const o = e.target.closest && e.target.closest(".o"), z = o || e.pointerType !== "mouse" ? null : zelleBei(e.clientX, e.clientY); hausUeber(z); svg.classList.toggle("auf-haus", !!z); ruf("ueber", o ? o.dataset.o : null, e, z); return; } Z.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    svg.addEventListener("pointermove", (e) => { if (!Z.has(e.pointerId)) { let o, z; if (klickNeu()) { const r = e.pointerType !== "mouse" ? { o: e.target.closest && e.target.closest(".o") } : aufloesen(e.target, e.clientX, e.clientY); o = r.o || null; z = r.z || null; } else { o = e.target.closest && e.target.closest(".o"); z = o || e.pointerType !== "mouse" ? null : zelleBei(e.clientX, e.clientY); } hausUeber(z); svg.classList.toggle("auf-haus", !!z); ruf("ueber", o ? o.dataset.o : null, e, z); return; } Z.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (Z.size === 2 && pinch) { const [p, q] = [...Z.values()], d = Math.hypot(p.x - q.x, p.y - q.y); zoomAn((p.x + q.x) / 2, (p.y + q.y) / 2, (pinch.k * (d / pinch.d)) / cam.k); return; }
       if (start && Z.size === 1) { const dx = e.clientX - start.x, dy = e.clientY - start.y; if (!weit && Math.hypot(dx, dy) > 6) { weit = true; rahmenArt = null; svg.classList.add("zieht"); hausUeber(null); } if (weit) { cam = grenzen({ x: start.cx - dx / cam.k, y: start.cy - dy / cam.k, k: cam.k }); setzen(); } } });
     const ende = (e) => { const war = Z.has(e.pointerId); Z.delete(e.pointerId); if (Z.size < 2) pinch = null; svg.classList.remove("zieht");
-      if (war && start && !weit && Z.size === 0) { const o = start.ziel.closest && start.ziel.closest(".o"); if (o) ruf("klick", o.dataset.o, e); else { const z = zelleBei(e.clientX, e.clientY), r = z ? null : genauer(e.clientX, e.clientY, null); if (z) ruf("haus", z, e); else if (r) ruf("klick", r.dataset.o, e); else ruf("leer", e); } }   // A62 : la maison d'abord, le repli .treffer seulement dans le vide
+      if (war && start && !weit && Z.size === 0) { const { o, z } = aufloesen(start.ziel, e.clientX, e.clientY); if (o) ruf("klick", o.dataset.o, e); else if (z) ruf("haus", z, e); else ruf("leer", e); }   // A62 (PLANSPIEL-3) × KLICKZONEN (PLANSPIEL-2) : aufloesen
       if (Z.size === 0) start = null; else { const r = [...Z.values()][0]; start = { x: r.x, y: r.y, cx: cam.x, cy: cam.y, ziel: svg }; weit = true; } };
     svg.addEventListener("pointerup", ende); svg.addEventListener("pointercancel", ende); svg.addEventListener("pointerleave", () => { hausUeber(null); ruf("ueber", null); });
     svg.addEventListener("dblclick", (e) => { if (!(e.target.closest && e.target.closest(".o"))) zoomAn(e.clientX, e.clientY, 1.7); });
@@ -628,6 +686,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function bezuegeStellen() {
     if (!BEZUG.length) return; const belegt = [], trifft = (r) => belegt.some((o) => r[0] < o[0] + o[2] && r[0] + r[2] > o[0] && r[1] < o[1] + o[3] && r[1] + r[3] > o[1]);
     CHIP.forEach((c, id) => { if (c.w && (!fokusSet || fokusSet.has(id))) belegt.push([c.ax + c.x0 * SKAL, c.ay + c.y0 * SKAL, c.w * SKAL, c.h * SKAL]); });
+    // HOTFIX 1219 (PLANSPIEL-3, COORD 09:19 ; clé fix:planspiel_texte_1219, AUS = comme avant) : l'écriteau d'un lien évite aussi les
+    // TEXTES des lieux (titres et lignes sous le titre, ex. « nicht gemessen » / « Projekte der Woche » de bs.B), pas seulement les pastilles
+    if (PL.textFix && PL.textFix() && gBezug.ownerSVGElement && gBezug.getScreenCTM) { const m = gBezug.getScreenCTM(); if (m) { const inv = m.inverse();
+      gBezug.ownerSVGElement.querySelectorAll(".o text").forEach((t) => { const r = t.getBoundingClientRect(); if (!r.width || !r.height) return; const a1 = new DOMPoint(r.left, r.top).matrixTransform(inv), a2 = new DOMPoint(r.right, r.bottom).matrixTransform(inv); belegt.push([Math.min(a1.x, a2.x), Math.min(a1.y, a2.y), Math.abs(a2.x - a1.x), Math.abs(a2.y - a1.y)]); }); } }
     BEZUG.slice().sort((p, q) => q.d - p.d).forEach((z) => { const w = z.w * SKAL, h = 22 * SKAL; let ok = null;
       for (const t of [0.5, 0.38, 0.62, 0.27, 0.73, 0.18, 0.82]) { const u = 1 - t, x = u * u * z.P0.x + 2 * u * t * z.C.x + t * t * z.Q0.x, y = u * u * z.P0.y + 2 * u * t * z.C.y + t * t * z.Q0.y, r = [x - w / 2 - 3, y - h / 2 - 3, w + 6, h + 6]; if (!trifft(r)) { ok = [x, y, r]; break; } }
       if (!ok) { z.g.style.display = "none"; return; } belegt.push(ok[2]); z.g.style.display = ""; z.g.setAttribute("transform", `translate(${f1(ok[0])} ${f1(ok[1])}) scale(${SKAL.toFixed(3)})`); });
@@ -697,7 +759,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (schmutz) { leinwand(false); schmutz = false; } else if (scharfNoetig) { ruhe += dt; if (ruhe > 0.18) leinwand(true); }
     FX = FX.filter((f) => { try { return f(dt) !== false; } catch (er) { return false; } });
     ruf("takt", dt);
-    const dekor = !PL.ruhig() && !pausiert && wach < stillNach(); still(!dekor);
+    const dekor = !PL.ruhig() && !pausiert && wach < stillNach() && !!cache; still(!dekor);   // perf:planspiel_ouverture_1219 : AN, le décor (longueurs des voies) attend l'image ; AUS : l'image est déjà là
     if (dekor) { wach += dt; zeit += dt; dekorDt += dt; }
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
       for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
@@ -711,7 +773,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     svg = el("svg", { class: "pl-svg", role: "group", "aria-label": "Der Zwilling als Stadt bei Nacht: oben der Zwilling, am Fluss das Büro, auf der Insel der Mitarbeiter und die Baustellen, in V-Form der Weg der Stunde mit 7 Bahnhöfen", tabindex: -1 }, null); host.appendChild(svg);
     const defs = el("defs", null, svg); defs.innerHTML = '<filter id="k-glut" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="k-strahl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#BFF1FF" stop-opacity=".34"/><stop offset="1" stop-color="#BFF1FF" stop-opacity="0"/></linearGradient><linearGradient id="k-glasL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF1FF"/><stop offset="1" stop-color="#2E7C9E"/></linearGradient><linearGradient id="k-glasR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FC6E6"/><stop offset="1" stop-color="#1B526E"/></linearGradient>';
     welt = el("g", { class: "welt" }, svg); gLinie = el("g", { class: "linien" }, welt); gWeg = el("g", { class: "weg" }, welt); gLicht = el("g", { class: "lichter" }, welt); gKreis = el("g", { class: "kreis-ebene" }, welt); gHaus = el("g", { class: "haeuser" }, welt); gOrt = el("g", { class: "orte" }, welt); gZuege = el("g", { class: "zuege" }, welt); gBezug = el("g", { class: "bezuege" }, welt); gChip = el("g", { class: "chips" }, welt); gFx = el("g", { class: "fx" }, welt);
-    planen(); wegeAnlegen(); viertelBauen(); cacheBauen(); malen(); gesten(); anfang();
+    planen(); wegeAnlegen(); viertelBauen(); if (SCHNELL_1219()) cacheSpaeter(); else cacheBauen(); malen(); gesten(); anfang();
     new ResizeObserver(() => { if (rahmenArt) rahmen(0); else { cam = grenzen(cam); setzen(); } wecken(); }).observe(host);
     ["pointerdown", "pointermove", "wheel", "keydown", "focusin"].forEach((n) => host.addEventListener(n, wecken, { passive: true }));
     document.addEventListener("visibilitychange", () => { if (!document.hidden) wecken(); });

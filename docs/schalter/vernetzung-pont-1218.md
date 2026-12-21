@@ -65,3 +65,5 @@
 **À allumer avec** : `concept:vernetzung_1217` et `vernetzung:ereignis_1217` (les deux déjà « an » en prod).
 **Rückweg** : `update public.app_config set value = value - 'vernetzung:pont_1218' where key = 'read_from';` (l'oreille se vide à la carte suivante ; les enveloppes restent muettes).
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Les suites projekte restent un Entwurf (≤ 2) ; paie ≤ 3, jamais d'écriture sans Ja, et rien tant que `vernetzung:wirkung_lohn_1217` est AUS.
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

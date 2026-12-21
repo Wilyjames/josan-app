@@ -1,0 +1,140 @@
+// ============================================================
+//  C3 · K-DOSSIER-AUDIT-5 (fix:dossier_audit_3_1219, réserve R1 d'A9, ordre COORD3 19.12.2026) — LISTES FERMÉES [aujourd'hui, avant] des
+//  5 fichiers hôtes. Le double rendu de dossier-audit-3-aus fabrique le « avant » par vi.doMock (identité de la lib) : un écart AUTOUR d'un
+//  appel dans un hôte ne s'y voit pas. Ces listes, contrôlées contre `git diff` depuis le point de départ commun avec la RÉF (désignée par
+//  son NOM, jamais un sha), le voient : chaque ligne + doit être un complément connu. Format et logique : outil K-R8 (_komplemente.js).
+//  Aucune paie ouverte. KommTeam.jsx est lu comme TEXTE : l'import de sa ligne voisine n'est ni cité ni suivi.
+//  RÉFS (calculées) : l'essai = origin/reprise/pose-1218-n-essai ; la prod = 1re ligne de docs/plan-1217/PROD-SHA lue sur
+//  origin/reprise/plan-1217 (origin/main est un vieux commit du 02.11, 19 424 commits derrière : inutilisable comme base).
+//  Le même fichier sert les deux branches : la base retenue est celle dont le point de départ commun est le plus proche de HEAD.
+//  Réf absente ou illisible → null → le banc dit « NON PROUVÉ » (jamais un vert).
+// ============================================================
+import { execFileSync } from "node:child_process";
+
+export const ESSAI_REF = "origin/reprise/pose-1218-n-essai";
+export const PROD_QUELLE = "origin/reprise/plan-1217";
+const ohneNl = (s) => (s.endsWith("\n") ? s.slice(0, -1) : s);
+const FIX = "   // fix:dossier_audit_3_1219";
+const LIB = ' import { auditQuellen, leerText, dossierAudit3An, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js";';
+const LESEFEHLER = ' import { useLeseFehler } from "../../../lib/leseFehlerHook.js";';
+
+export const HOTE = Object.freeze({
+  DispoPosteingang: Object.freeze({
+    datei: "src/modules/chat/components/DispoPosteingang.jsx",
+    liste: Object.freeze([
+      [LIB, ""],
+      [LESEFEHLER, ""],
+      [` import { useQueryClient } from "@tanstack/react-query";${FIX}`, ""],   // le hook ajouté : l'import …
+      [" const qcAudit = useQueryClient();", ""],                                  // … et son appel
+      [` const postGefallen = useLeseFehler(auditQuellen(["state:chatindex", "chat:konv:a_*"])) || (dossierAudit3An() && ((qcAudit.getQueryState(["chat-abt-buero", drole || "?", michId || "?", marke]) || {}).status === "error"));${FIX} : une lecture tombée n'est pas « keine Nachricht »`, ""],
+      ['tt(leerText(postGefallen, NICHT_GELESEN.nachrichten, "Von diesem Mitarbeiter liegt hier nichts Offenes."))', 'tt("Von diesem Mitarbeiter liegt hier nichts Offenes.")'],
+      ['tt(leerText(postGefallen, NICHT_GELESEN.nachrichten, "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung."))', 'tt("Noch keine Nachricht von einem Mitarbeiter an deine Abteilung.")'],
+    ].map((p) => Object.freeze(p))),
+  }),
+  DatencenterDossiers: Object.freeze({
+    datei: "src/modules/datencenter/components/DatencenterDossiers.jsx",
+    liste: Object.freeze([
+      [` import { leerText, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js";${FIX}`, ""],
+      ["{ dossiers, onFiche, nichtGelesen = false }", "{ dossiers, onFiche }"],
+      ['tt(leerText(nichtGelesen, NICHT_GELESEN.dokumente, "Noch keine Dokumente einem Objekt zugeordnet."))', 'tt("Noch keine Dokumente einem Objekt zugeordnet.")'],
+    ].map((p) => Object.freeze(p))),
+  }),
+  DatencenterView: Object.freeze({
+    datei: "src/modules/datencenter/components/DatencenterView.jsx",
+    liste: Object.freeze([
+      [" nichtGelesen={!dz.laedt && !!dz.quellenFehler}", ""],
+    ].map((p) => Object.freeze(p))),
+  }),
+  KommTeam: Object.freeze({
+    datei: "src/modules/dispoteam/komm/KommTeam.jsx",
+    liste: Object.freeze([
+      [`${LIB} import { useLeseFehler } from "../../../lib/leseFehlerHook.js";${FIX}`, ""],
+      [` const [kontenGefallen, setKontenGefallen] = useState(false); const profileGefallen = useLeseFehler(auditQuellen(["state:dispoprofiles"]));${FIX}`, ""],
+      [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
+      ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
+      ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
+    ].map((p) => Object.freeze(p))),
+  }),
+  LnDossier: Object.freeze({
+    datei: "src/modules/ln/components/LnDossier.jsx",
+    liste: Object.freeze([
+      [`${LIB} import { useLeseFehler } from "../../../lib/leseFehlerHook.js";${FIX}`, ""],
+      [` const lnGefallen = useLeseFehler(auditQuellen([LN_DOSSIER_KEY]));${FIX} : Nachweise nicht gelesen ≠ « keine »`, ""],
+      ['className={leerText(lnGefallen, "lnd-offen", "lnd-ok")}', 'className="lnd-ok"'],
+      ['tt(leerText(lnGefallen, NICHT_GELESEN.checkliste, "Nichts hält dieses Dossier auf."))', 'tt("Nichts hält dieses Dossier auf.")'],
+      ['tt(leerText(lnGefallen, NICHT_GELESEN.fassungen, "Keine Fassung eingetragen."))', 'tt("Keine Fassung eingetragen.")'],
+    ].map((p) => Object.freeze(p))),
+  }),
+});
+
+/** Le code d'avant = aujourd'hui moins la liste (chaque complément EXACTEMENT une fois). */
+export function vorher(text, liste, name = "?") {
+  let t = text;
+  for (const [neu, alt] of liste) {
+    const n = t.split(neu).length - 1;
+    if (n !== 1) throw new Error(`${name} : complément trouvé ${n} fois (attendu 1) : ${neu.slice(0, 60)}`);
+    t = t.replace(neu, () => alt);
+  }
+  return t;
+}
+function zeileVorher(zeile, liste) {
+  let z = zeile;
+  for (const [neu, alt] of liste) { const n = ohneNl(neu); if (z.includes(n)) z = z.replace(n, () => ohneNl(alt)); }
+  return z;
+}
+/** Chaque ligne + ou − du diff doit être un complément connu ; rend les lignes « fremd » (hors liste). */
+export function diffFremd(diff, liste) {
+  const plus = [], minus = [];
+  for (const l of String(diff).split("\n")) {
+    if (l.startsWith("+++") || l.startsWith("---")) continue;
+    if (l.startsWith("+")) plus.push(l.slice(1));
+    else if (l.startsWith("-")) minus.push(l.slice(1));
+  }
+  const fremd = [], erwartet = [];
+  for (const L of plus) {
+    if (!liste.some(([neu]) => ohneNl(neu) && L.includes(ohneNl(neu)))) { fremd.push(`+ ${L}`); continue; }
+    const v = zeileVorher(L, liste);
+    if (v !== "") erwartet.push(v);
+  }
+  for (const M of minus) { const i = erwartet.indexOf(M); if (i < 0) fremd.push(`- ${M}`); else erwartet.splice(i, 1); }
+  for (const r of erwartet) fremd.push(`(ligne d'avant absente) ${r}`);
+  return fremd;
+}
+
+const opt = (wurzel) => ({ cwd: wurzel, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 });
+const git = (wurzel, args) => execFileSync("git", args, opt(wurzel)).trim();
+/** La base de la prod : 1re ligne de PROD-SHA lue sur la branche du bus (pas un sha du banc). null si illisible. */
+export function prodSha(wurzel, quelle = PROD_QUELLE) {
+  try {
+    const e = git(wurzel, ["show", `${quelle}:docs/plan-1217/PROD-SHA`]).split("\n")[0].trim();
+    if (!/^[0-9a-f]{40}$/.test(e)) return null;
+    git(wurzel, ["cat-file", "-e", `${e}^{commit}`]);
+    return e;
+  } catch { return null; }
+}
+/** Le point de départ commun retenu : { mb, art:"essai"|"prod" } ; null si UNE des deux réfs est absente (NON PROUVÉ). */
+export function basis(wurzel, essaiRef = ESSAI_REF, quelle = PROD_QUELLE) {
+  try {
+    git(wurzel, ["rev-parse", "--verify", "-q", `${essaiRef}^{commit}`]);
+    const p = prodSha(wurzel, quelle);
+    if (!p) return null;
+    const kand = [["essai", git(wurzel, ["merge-base", "HEAD", essaiRef])], ["prod", git(wurzel, ["merge-base", "HEAD", p])]]
+      .map(([art, mb]) => ({ art, mb, n: Number(git(wurzel, ["rev-list", "--count", `${mb}..HEAD`])) }));
+    kand.sort((a, b) => a.n - b.n);
+    const lot = lotCommit(wurzel);   // K-PREEX-5 (20.12) : la prod contient le lot (30f6256a3f, PROD-SHA 81f759f832 du 20.12) → base = le parent du lot
+    if (lot && kand[0].mb !== lot && git(wurzel, ["merge-base", kand[0].mb, lot]) === lot) return { mb: git(wurzel, ["rev-parse", `${lot}^`]), art: "lot" };
+    return { mb: kand[0].mb, art: kand[0].art };
+  } catch { return null; }
+}
+/** Le commit qui pose le lot (le plus ancien, depuis HEAD, qui ajoute « fix:dossier_audit_3_1219 » à un hôte) — calculé, jamais un sha du banc. */
+export function lotCommit(wurzel) {
+  try {
+    const c = git(wurzel, ["log", "--reverse", "--format=%H", "-S", FIX.trim().replace(/^\/\/\s*/, ""), "HEAD", "--", ...Object.values(HOTE).map((h) => h.datei)]).split("\n")[0];
+    return /^[0-9a-f]{40}$/.test(c) ? c : null;
+  } catch { return null; }
+}
+/** Le diff -U0 du fichier depuis cette base (arbre de travail compris) ; null si la base est introuvable. */
+export function hoteDiff(wurzel, datei, b = basis(wurzel)) {
+  if (!b) return null;
+  return execFileSync("git", ["diff", "--no-color", "-U0", b.mb, "--", datei], opt(wurzel));
+}

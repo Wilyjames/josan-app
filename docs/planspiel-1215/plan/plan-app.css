@@ -209,6 +209,15 @@
 .pl.pl-in-app .pl-svg g.chip .treffer,.pl.pl-in-app .pl-svg g.zug-o ellipse{pointer-events:auto}
 /* PLANSPIEL-3 1219 · §B jumeau_live : l'icône d'état du bandeau live (▲ ● ■ ○) lisible (≥ .75rem) et sans débordement — forme seule, sans clé ; AUS : le bandeau n'existe pas */
 .pl.pl-in-app .pl-titel .pl-live i{display:inline-block;min-width:1em;font-size:max(var(--fs-xs,.75rem),.75rem);line-height:1;text-align:center}
+/* PLANSPIEL-3 1219 · §B baustellen_1218 (forme seule ; ces règles n'agissent que si l'onglet « Baustellen » existe, donc clé AN) :
+   au téléphone, six questions : libellé ≥ .75rem sur une ligne, la barre et les boutons rendent leur marge au texte (mesuré : 11,5 px et « Überblick » / « Einstellen » coupés à 360) */
+@media (max-width:43.75rem){.pl.pl-in-app .pl-fragen:has(>button[data-frage="baustellen"]){gap:0;padding-inline:.25rem}.pl.pl-in-app .pl-fragen:has(>button[data-frage="baustellen"])>button{flex:1 1 0;letter-spacing:-.02em;padding:0}.pl.pl-in-app .pl-fragen:has(>button[data-frage="baustellen"])>button :is(.kurz,.lang){font-size:max(var(--fs-xxs,.625rem),.75rem)}}
+/* HOTFIX 1219 (PLANSPIEL-3, COORD 09:19 ; clé fix:planspiel_texte_1219 → data-pl-fix, AUS : jamais posé) : le « × » de la fiche fait 44×44
+   à toutes les largeurs (mesuré en prod : 44×44 au téléphone, 36×44 à 1280) */
+.pl.pl-in-app[data-pl-fix] .pl-blatt-k .pl-zu{width:2.75rem;height:2.75rem;flex:none}
+/* PLANSPIEL-3 1219 · §B quartiere_echt_1218 (forme seule ; n'agit que si le bouton « Quartiere » existe, donc clé AN) : au téléphone,
+   les outils passent sous le titre au lieu de l'écraser (mesuré : titre serré à 63 px, « MEIN ZWILLING · PLANSPIEL » débordait de 21 px à 360) */
+@media (max-width:30rem){.pl.pl-in-app .pl-kopf:has(.pl-wk.quartiere){flex-wrap:wrap;row-gap:.5rem}.pl.pl-in-app .pl-kopf:has(.pl-wk.quartiere)>.pl-titel{flex:1 1 100%;min-width:0}}
 /* ---------- DESIGN PREMIUM 1218 (clé planspiel:design_premium_1218 ; AUS : data-pl-design n'est jamais posé, rien ne change) ----------
    Demande du Chef (18.12.) : la ville prend toute la carte de la porte, de bord à bord ; l'en-tête, les onglets et les outils
    flottent sur elle en verre fin ; plus de voile. FORME SEULEMENT. La hauteur : la même page qu'avant, la place des onglets

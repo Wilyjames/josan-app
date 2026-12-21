@@ -146,11 +146,21 @@ describe("concept 5.5 · Trois états de travail — « Real festgestellt » sur
     expect(wp).toContain("nicht gelesen");
     expect(KOPIE(wp)).toBe(0);
   });
-  it("CONSTAT I159 (non caché) : cartes terrain sans source → marque « real » et « kein Einsatz », pas « nicht gelesen » (V2TerrainLeitung.jsx:87 kopie={!echt} ; :51)", () => {
-    karte(K);
+  it("CONSTAT I159 — CORRIGÉ I164 (fix:v2_constats_repli_1219 AN) : cartes terrain sans source → « Wochenplan: nicht gelesen », jamais « Real festgestellt » ni « kein Einsatz »", () => {
+    karte({ ...K, "fix:v2_constats_repli_1219": "an" });
     const t = r(h(V2TerrainLeitung));
     expect(KOPIE(t)).toBe(0);                                   // pas de repli Kopie…
-    expect(t).toContain('data-v2-arbeitsstand="real"');         // …mais « Real festgestellt » sans rien lu
+    expect(t).not.toContain('data-v2-arbeitsstand="real"');     // …ni de faux réel
+    expect(t).not.toContain("Real festgestellt");
+    expect(t).not.toContain("Heute ist kein Einsatz mit Pflichtteam geplant.");
+    expect(t).toContain('data-v2-arbeitsstand="nicht_gelesen"');
+    expect(t).toContain("Wochenplan: nicht gelesen");
+  });
+  it("CONSTAT I159 — contre-épreuve I164 : clé fix:v2_constats_repli_1219 AUS → le constat d'origine revient (la clé seule fait la différence)", () => {
+    karte(K);
+    const t = r(h(V2TerrainLeitung));
+    expect(KOPIE(t)).toBe(0);
+    expect(t).toContain('data-v2-arbeitsstand="real"');
     expect(t).toContain("Heute ist kein Einsatz mit Pflichtteam geplant.");
     expect(t).not.toContain("nicht gelesen");
   });

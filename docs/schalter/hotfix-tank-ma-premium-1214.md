@@ -23,3 +23,5 @@ abgelehnt, offen, solde > 0, avec et sans Fahrt dans la semaine).
 Feuille : `src/modules/maB3/tank-premium-1214.css`, bornée sous `[data-tank-premium="1214"]`.
 
 **Banc** : `src/__tests__/hotfix-tank-ma-1214/tank-ma-premium.test.jsx`.
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).

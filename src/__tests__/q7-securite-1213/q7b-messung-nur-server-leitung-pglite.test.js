@@ -13,6 +13,7 @@
 //   ⑤ l'inverse rejoué : les trois écritures redeviennent ouvertes au bureau, la trace reste.
 //  ERFUNDENE DATEN.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { q7Welt, versuch, als, ALLE, U } from "./_q7.js";
@@ -222,7 +223,7 @@ describe("Q7b 650100 ②–⑤ — fermé : le serveur ou la Leitung", () => {
       expect((await versuch(db, "chefin", `select public.zwilling_kette_woche_korrigieren($1::date, '{"1": 3}'::jsonb, 'Nachtrag')`, [W.a])).code).toBe("42501");
       expect((await db.query("select count(*)::int n from public.zwilling_kette_woche_verlauf")).rows[0].n).toBe(vorher);
     } finally {
-      await db.exec(fs.readFileSync(`supabase/migrations/${NEU}`, "utf8"));
+      await db.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${NEU}`, "utf8")));
     }
     expect((await versuch(db, "teamleiter", ...MESSUNGEN(W.a, 991).zwilling_autonomie_melden)).code).toBe("42501");
   });

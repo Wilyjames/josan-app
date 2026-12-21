@@ -11,6 +11,7 @@
 //      après le « Ja » ; rejouer = 0 ligne neuve
 //   ⑥ la fonction ne peut rien écrire (STABLE) et n'écrit rien · ⑦ droits · ⑧ volume · ⑨ inverse (55000 sous clé AN)
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -198,7 +199,7 @@ describe("T15 permis D2 · ⑧ volume", () => {
 });
 
 describe("T15 permis D2 · ⑨ inverse", () => {
-  const inverse = () => db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback", INVERSE), "utf8"));
+  const inverse = () => db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/rollback", INVERSE), "utf8")));
   it("clé AN : l'inverse REFUSE (55000), la fonction reste ; clé retirée : la fonction tombe, rien d'autre ne bouge", async () => {
     await schalter(SCHLUESSEL, "an");
     expect(await code(inverse())).toBe("55000");

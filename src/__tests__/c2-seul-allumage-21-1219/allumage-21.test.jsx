@@ -16,6 +16,11 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { describe, it, expect, afterEach, vi } from "vitest";
+// I164g (COORD 09:37Z, méthode repli-22) : trois modules de paie remplacés PAR NOM (jamais ouverts, jamais lus) — la chaîne
+// rechteKatalog/backendFlag les tirait au chargement et le surveillant refusait le banc (lohnKontoProfile.js).
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: () => [], istLohnRecht: () => false }));
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ LOHN_ENTSCHEIDE_SCHALTER: "banc:lohn_entscheide_bouchon", lohnEntscheidAn: () => false, lohnEntscheidSetzen: () => {}, lohnEntscheideQuelle: () => {} }));
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -141,6 +146,21 @@ const zeigen = (szene, welt) => {
   try { return renderToStaticMarkup(h(QueryClientProvider, { client: qc }, SZENEN[szene](welt))); } catch (e) { return `FEHLER ${(e && e.message) || e}`; }
 };
 const sha = (t) => crypto.createHash("sha256").update(t).digest("hex").slice(0, 12);
+// c3 K-SZENARIEN-ECHT (commit déclaré, ordre COORD3 12:36Z) : concept:v2_szenarien_echt_1219 est une clé concept:v2_* lue par src → AN
+// dans ALLE_V2. Sous echte AN, Szenarien n'est plus « nicht gelesen » : c'est l'entrée RÉELLE. Le constat d'hier reste affirmé
+// clé ignorée (« aus »), en contre-épreuve. `echtSzenarien` : le bloc réel, le bandeau, 0 trace d'exercice, 0 id, 0 montant.
+const SZ_ECHT = "concept:v2_szenarien_echt_1219";
+const echtSzenarien = (t) => {
+  expect(t).toMatch(/data-v2-szenarien-echt=/);
+  expect(t).toContain("Was willst du wissen?");
+  expect(t).toContain("Simulation · keine Änderungen am Einsatzplan");
+  expect(spur(t)).toBe(false);
+  expect(t).not.toMatch(/data-v2-ohne-kopie=|data-v2-simulation=|data-v2-erfunden=|Übung|data-frage="(buero|strategie|krise|vergleich|plaene|belastung)"/);
+  expect(t).not.toMatch(/v2·|KW\d+-\d{4}\||€|\bEUR\b|\be0[1-6]\b/);
+};
+/** Les clés lues pendant `fn` (lecteur de schalterKarte espionné) : l'entrée réelle ne lit ni ecran_szenarien_1218 ni modi. */
+const gelesenBei = (k, fn) => { const lese = new Set(); const p = new Proxy(k, { get: (o, x) => { if (typeof x === "string") lese.add(x); return o[x]; } });
+  schalterLeserSetzen(() => p); try { fn(); } finally { schalterLeserSetzen(() => k); } return lese; };
 afterEach(() => { _appTorLeeren(); _readFromFuerBank(null); schalterLeserSetzen(null); akteurLeserSetzen(null); setRechteZeilen(null); _appStandLeeren(); });
 
 describe("⓪ les 21 clés existent dans src (hors paie) et les clés interdites restent AUS", () => {
@@ -238,7 +258,8 @@ describe("③ Krise1640 (krise_voll / krise_finition) et TrancheVergleich (vergl
   it("dynamique : echte AN → kopieGesperrt, Szenarien = « nicht gelesen » ; clés krise_voll + vergleich_tranche AN, 4 mondes : aucune trace", () => {
     karte(); expect(kopieGesperrt()).toBe(true);
     for (const w of Object.keys(WELTEN)) { const t = ["szenarien", "krise", "vergleich"].map((s) => zeigen(s, w)).join("\n"); expect(spur(t)).toBe(false); }
-    expect(zeigen("szenarien", "echt")).toMatch(/data-v2-ohne-kopie=/);
+    echtSzenarien(zeigen("szenarien", "echt"));   // c3 K-SZENARIEN-ECHT : était « toMatch(/data-v2-ohne-kopie=/) »
+    karte({ cle: SZ_ECHT, an: false }); expect(zeigen("szenarien", "echt")).toMatch(/data-v2-ohne-kopie=/);   // clé ignorée : le constat d'hier
   });
   it("contre-épreuve : rendu SEUL (hors hôte), Krise1640 et TrancheVergleich portent la Kopie → le détecteur rougit", () => {
     karte();
@@ -251,7 +272,25 @@ describe("③ Krise1640 (krise_voll / krise_finition) et TrancheVergleich (vergl
 describe("④ concept:v2_zwilling_echt_1218 : Büro et Strategie réels — inatteignables dès que echte_daten est AN (constat)", () => {
   const z = () => QUELLE.get("src/modules/v2/ansicht/zwilling/V2Zwilling.jsx") || "";
   it("BueroEcht / StrategieEcht ne sont rendus que par Antwort, Antwort seulement par SzenarienInhalt, derrière kopieGesperrt()", () => {
-    expect([...QUELLE].filter(([, t]) => /<BueroEcht\b|<StrategieEcht\b/.test(t)).map(([f]) => f)).toEqual(["src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);
+    // I167b · C2-ZWILLING-ECHT-ZUGANG, relais echtZugang.jsx (clé fix:v2_zwilling_echt_zugang_1219, AUS ici). Depuis I170e le relais
+    // ne rend plus BueroEcht lui-même : il rend ce que l'HÔTE lui passe (<Buero />, <Strategie />). Exigé (I170f) : V2Zwilling.jsx
+    // reste le SEUL fichier qui rend BueroEcht/StrategieEcht ; le relais n'importe aucun des deux et reste fermé par echtZugangOffen() ;
+    // l'hôte réel (V2Zwilling.jsx s'il appelle le relais, sinon son patch besoins/I167b/01) lui passe EXACTEMENT les deux vrais écrans.
+    const ZUGANG = "src/modules/v2/ansicht/zwilling/echtZugang.jsx", HOTE = "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx";
+    const HOTE_PATCH = "docs/plan-1217/compte2/besoins/I167b/zwilling-echt-zugang/01-V2Zwilling-echt-zugang.patch";
+    expect([...QUELLE].filter(([, t]) => /<BueroEcht\b|<StrategieEcht\b/.test(t)).map(([f]) => f).sort()).toEqual([HOTE]);
+    if (QUELLE.has(ZUGANG)) {
+      const zg = QUELLE.get(ZUGANG);
+      expect(zg).toMatch(/if \(!echtZugangOffen\(\)\) return el;/);
+      const IMPORT_ECHT = /^\s*import\s[^;\n]*\b(BueroEcht|StrategieEcht)\b/m;   // une vraie ligne d'import (pas un commentaire)
+      expect('import { BueroEcht } from "./BueroEcht.jsx";').toMatch(IMPORT_ECHT);   // contre-épreuve : la ligne d'avant I170e serait vue
+      expect(zg).not.toMatch(IMPORT_ECHT);
+      expect(zg).toMatch(/typeof Buero === "function" \? <Buero \/>/);
+      expect(zg).toMatch(/typeof Strategie === "function" \? <Strategie \/>/);
+      const hote = QUELLE.get(HOTE) || "";
+      const ruft = /echtZugangDazu\(/.test(hote) ? hote : fs.readFileSync(path.join(process.cwd(), HOTE_PATCH), "utf8");
+      expect(ruft).toMatch(/echtZugangDazu\([^\n]*\{ Strategie: StrategieEcht, Buero: BueroEcht \}\)/);
+    }
     const antwort = z().slice(z().indexOf("function Antwort("), z().indexOf("function SzenarienInhalt"));
     expect(antwort).toMatch(/f\.id === "buero" && v2ZwillingEchtAn\(\)\) return <BueroEcht \/>/);
     expect(antwort).toMatch(/f\.id === "strategie" && v2ZwillingEchtAn\(\)\) return <StrategieEcht \/>/);
@@ -259,7 +298,9 @@ describe("④ concept:v2_zwilling_echt_1218 : Büro et Strategie réels — inat
   it.each(Object.keys(WELTEN))("monde %s, echte AN + zwilling_echt AN : Szenarien = « nicht gelesen », aucune question Büro/Strategie", (w) => {
     karte({ cle: "concept:v2_zwilling_echt_1218", an: true });
     const t = zeigen("szenarien", w);
-    expect(t).toMatch(/data-v2-ohne-kopie=/); expect(t).not.toMatch(/data-frage=/);
+    echtSzenarien(t); expect(t).not.toMatch(/data-frage="(buero|strategie)"/);   // c3 K-SZENARIEN-ECHT : était « toMatch(/data-v2-ohne-kopie=/) ; not data-frage= »
+    const k = karte({ cle: "concept:v2_zwilling_echt_1218", an: true }); k[SZ_ECHT] = "aus";
+    const alt = zeigen("szenarien", w); expect(alt).toMatch(/data-v2-ohne-kopie=/); expect(alt).not.toMatch(/data-frage=/);   // clé ignorée : le constat d'hier
   });
 });
 
@@ -283,7 +324,15 @@ describe("⑥ concept:v2_ecran_szenarien_1218 AN sur données réelles : l'écra
   it.each(Object.keys(WELTEN))("monde %s", (w) => {
     karte({ cle: "concept:v2_ecran_szenarien_1218", an: true });
     const t = zeigen("szenarien", w).replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-    expect(t).toBe("Szenarien · nicht gelesen · mit echten Daten noch nicht verfügbar");
+    // c3 K-SZENARIEN-ECHT : était « toBe("Szenarien · nicht gelesen · mit echten Daten noch nicht verfügbar") » — c'est la contre-épreuve ci-dessous
+    const k = karte({ cle: "concept:v2_ecran_szenarien_1218", an: true });
+    let html = ""; const lese = gelesenBei(k, () => { html = zeigen("szenarien", w); });
+    echtSzenarien(html);
+    expect(lese.has(SZ_ECHT)).toBe(true);
+    expect(lese.has("concept:v2_ecran_szenarien_1218")).toBe(false); expect(lese.has("concept:v2_ecran_modi_1218")).toBe(false);
+    k[SZ_ECHT] = "aus";
+    const alt = zeigen("szenarien", w).replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    expect(alt).toBe("Szenarien · nicht gelesen · mit echten Daten noch nicht verfügbar");   // clé ignorée : le constat d'hier, au mot près
   });
 });
 

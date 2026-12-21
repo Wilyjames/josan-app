@@ -8,6 +8,7 @@
 //  PROPS : innen, onKw(kw), onAblauf(id), + celles d'InnenAnsicht (pfad, onZiel, onZurueck, thema, nacht, aktionen, anker, filter).
 // ============================================================
 import InnenAnsicht, { kwText } from "./InnenAnsicht.jsx";
+import { form1220 } from "./innenForm1220.js";   import { knopfGrund } from "../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */
 
 export { ABLAUF_INNEN_SCHALTER } from "../ablauf.js";
 
@@ -16,11 +17,11 @@ function Woche({ woche, onKw }) {
   const geh = (kw) => (typeof onKw === "function" && kw ? () => onKw(kw) : undefined);
   return (
     <nav className="pi-leiste" aria-label="Woche">
-      <button type="button" className="pi-knopf" disabled={!geh(woche.vor)} onClick={geh(woche.vor)}>
+      <button type="button" className="pi-knopf" disabled={!geh(woche.vor)} title={knopfGrund(!geh(woche.vor), "Keine frühere Woche verfügbar")} onClick={geh(woche.vor)}>
         <span aria-hidden="true">←</span> {kwText(woche.vor)}
       </button>
       <span className="pi-kw" aria-current="date">{kwText(woche.kw)}</span>
-      <button type="button" className="pi-knopf" disabled={!geh(woche.nach)} onClick={geh(woche.nach)}>
+      <button type="button" className="pi-knopf" disabled={!geh(woche.nach)} title={knopfGrund(!geh(woche.nach), "Keine spätere Woche verfügbar")} onClick={geh(woche.nach)}>
         {kwText(woche.nach)} <span aria-hidden="true">→</span>
       </button>
       {woche.heute && woche.heute !== woche.kw && (
@@ -40,8 +41,8 @@ function Weiter({ innen, onAblauf }) {
         {ziele.map((w) => (
           <li key={w.id} className="pi-zeile">
             {typeof onAblauf === "function"
-              ? <button type="button" className="pi-knopf" onClick={() => onAblauf(w.id)}>{w.titel || w.id} <span aria-hidden="true">→</span></button>
-              : <span className="pi-t">{w.titel || w.id}</span>}
+              ? <button type="button" className="pi-knopf" onClick={() => onAblauf(w.id)}>{form1220(w.titel || w.id)} <span aria-hidden="true">→</span></button>
+              : <span className="pi-t">{form1220(w.titel || w.id)}</span>}
           </li>
         ))}
       </ul>

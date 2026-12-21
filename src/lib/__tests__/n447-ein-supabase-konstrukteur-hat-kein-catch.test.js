@@ -35,7 +35,7 @@
 //  thenable NU, exactement ce que la bibliothèque rend.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MEM, setDemo, setGlobalDemo } from "../storage.js";

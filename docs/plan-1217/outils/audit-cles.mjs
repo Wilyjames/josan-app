@@ -16,7 +16,8 @@ const W = process.cwd();
 const ZIEL = path.join(W, "docs/plan-1217/AUDIT-CLES-C.md");
 const KEY = /^[a-z][a-z0-9_]*[:.][a-z0-9_.:]+$/;
 const TOKEN = /[a-z][a-z0-9_]*[:.][a-z0-9_.:]*[a-z0-9_]/g;
-const PAIE = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$/;
+// I154m (compte 2) : `/i` (LohnAusgleichHinweis.jsx, LohnkostenAblage.jsx passaient) et maLohnSicht.js ajoutés ; rien n'est retiré.
+const PAIE = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
 const paie = (rel) => PAIE.test("/" + rel.split(path.sep).join("/"));
 const lies = (rel) => { if (paie(rel)) throw new Error(`paie : ${rel}`); return fs.readFileSync(path.join(W, rel), "utf8"); };
 

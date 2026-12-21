@@ -92,7 +92,7 @@ export function paletteWelt(basis, fragmente) {
 // dans dist/. Ici, en production, la condition vaut `false` dès la compilation : aucun import, aucun morceau.
 // L'attente de haut de module (DEV seulement) garde seedPalette() synchrone pour demoData().
 const FRAGMENTE = import.meta.env && import.meta.env.DEV && paletteAktiv()
-  ? await (async () => { const lader = import.meta.glob("../**/seedPalette.*.js"); const aus = {};
+  ? await (async () => { const lader = import.meta.glob(["../**/seedPalette.*.js", "!../**/*[lL][oO][hH][nN]*/**", "!../**/*[lL][oO][hH][nN]*"]); const aus = {};
     for (const [pfad, laden] of Object.entries(lader)) { try { aus[pfad] = await laden(); } catch { aus[pfad] = null; } }
     return aus; })()
   : null;

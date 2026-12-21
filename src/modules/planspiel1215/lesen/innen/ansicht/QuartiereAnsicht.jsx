@@ -8,8 +8,8 @@
 //  (planspiel:quartiere_echt_1218 ET concept:v2_echte_daten_1217) avant de monter cette vue.
 //  PROPS : quartiere (sortie de lesenQuartiere), auswahl, onAuswahl(id), onZiel(ziel), onZurueck(), pfad, thema, nacht, aktionen.
 // ============================================================
-import InnenAnsicht, { kwText, datumText } from "./InnenAnsicht.jsx";
-import { innenCss } from "./stil.js";
+import InnenAnsicht, { kwText, datumText } from "./InnenAnsicht.jsx";   import { knopfGrund } from "../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */
+import { innenCss } from "./stil.js";   import { objekteNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // HOTFIX 1219 (PLANSPIEL-3, COORD 09:19) : fix:planspiel_null_1218
 
 export { QUARTIERE_ECHT_SCHALTER } from "../../quartiere.js";
 
@@ -21,14 +21,14 @@ const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
 function Kachel({ q, onAuswahl }) {
   const z = q.zaehler;
   const schlimmst = !z ? "neutral" : z.nicht_moeglich ? "gefahr" : z.zu_bestaetigen ? "warn" : z.bereit ? "ok" : "neutral";
-  const anzahl = q.innen && Array.isArray(q.innen.objekte) ? q.innen.objekte.length : null;
+  const anzahl = q.innen && Array.isArray(q.innen.objekte) ? q.innen.objekte.length : null, ngObjekte = q.innen ? objekteNichtGelesen(q.innen, q.innen.objekte) : null;   // clé AN : source non lue → « nicht gelesen », jamais « 0 Objekte » ; AUS : null
   const inhalt = (
     <>
       <span className="pi-art">Quartier</span>
       <h3>{q.titel}</h3>
       {!q.darf ? <span className="pi-zustand" data-ton="neutral"><span aria-hidden="true">· </span>nicht freigegeben</span> : (
         <>
-          {istZahl(anzahl) && <span className="pi-k">{anzahl} {anzahl === 1 ? "Objekt" : "Objekte"}</span>}
+          {ngObjekte ? <span className="pi-k">{ngObjekte}</span> : istZahl(anzahl) && <span className="pi-k">{anzahl} {anzahl === 1 ? "Objekt" : "Objekte"}</span>}
           {z ? (
             <ul className="pi-schritte" aria-label="Verdikte">
               {ZEILEN.filter(([k]) => istZahl(z[k]) && z[k] > 0).map(([k, wort, icon, ton]) => (
@@ -71,7 +71,7 @@ export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl,
       <style>{".pi-innen .pi-kachel{font:inherit;text-align:left;cursor:pointer;color:inherit;min-height:2.75rem}.pi-innen .pi-kachel:hover{border-color:var(--pi-akzent)}.pi-innen .pi-kachel:focus-visible{outline:.1875rem solid var(--pi-akzent);outline-offset:.125rem}"}</style>
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
-          <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
+          <button type="button" className="pi-knopf" disabled={!zurueck} title={knopfGrund(!zurueck, "Schon auf der obersten Ebene")} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
           <ol className="pi-pfad">
             {basisPfad.map((p, i) => (
               <li key={`${i}${p.titel}`} style={{ display: "contents" }}>

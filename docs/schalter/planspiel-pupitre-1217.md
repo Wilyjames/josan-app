@@ -26,3 +26,5 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 **À allumer avec** : rien d'obligatoire ; elle porte `planspiel:pupitre_regeln_1217`, `_motor_1217`, `_stopp_1217`, `planspiel:pupitre_probe_1218`. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
 **Rückweg** : `update public.app_config set value = value - 'planspiel:pupitre_1217' where key = 'read_from';`
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Paie jamais réglée ; le Bereich projekte est montré, pas réglé par cette clé.
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

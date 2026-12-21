@@ -1,4 +1,4 @@
-# Schalter `netz:signal_einmal_1204` — Ein Fakt läutet einmal je Person (Los T3)
+# `netz:signal_einmal_1204` — Schalter `netz:signal_einmal_1204` — Ein Fakt läutet einmal je Person (Los T3)
 
 - **Schlüssel** : `app_config.read_from["netz:signal_einmal_1204"]`, Server UND Client. Nur `"an"` schaltet ein ; fehlend, `""`, `"aus"`, `"AN"`, `"true"`, `true` : AUS.
 - **Konzept** : Josan-Netz §4, Regeln 2 und 3 (`docs/KONZEPT-JOSAN-NETZ-2026-11-28.md`) : « Glocke, file / Kompass, Tagesbericht, TodoEcke, Postfach et Radar affichent le même signal, avec le même état. Un fait ne sonne qu'une fois par personne. » und die Tabelle der neun Doppel-Fakten. Anforderung (39) « pas de doublons ni de bruit » ; Anforderung (160) : eine Warnung wird NIE stummgeschaltet.

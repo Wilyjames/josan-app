@@ -9,6 +9,7 @@
 //   ④ rejouée : rien ; valeur réglée autrement gardée ; l'inverse rend l'état d'avant ; re-aller = après ;
 //   ⑤ le client : aucun Mitarbeiter, ni GF ; Lohn relancé (décision du 17.12) ; la page du bureau seulement.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
@@ -66,7 +67,7 @@ describe("201600 : la relance du Tagesbericht va aux profils du bureau, chacun p
     expect(nach.plan.filter((r, i) => typ(vorher)[i] !== JSON.stringify(r)).map((r) => r.typ)).toEqual(["tagesbericht_erinnerung"]);
     expect(nach.katalog.filter((r, i) => JSON.stringify(vorher.katalog[i]) !== JSON.stringify(r)).map((r) => `${r.ablauf_id}#${r.nr}`))
       .toEqual([1, 2, 3, 4, 5, 6].map((n) => `${AB}#${n}`));
-    for (const d of DELTAS_1218) await W.exec(fs.readFileSync(`supabase/migrations/${d.migration}.sql`, "utf8"));   // ROUGES 1218 : puis les deltas, comme la prod
+    for (const d of DELTAS_1218) await W.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${d.migration}.sql`, "utf8")));   // ROUGES 1218 : puis les deltas, comme la prod
     const nachDeltas = await bild();
     const neu = await weltAufbauen();
     try {
@@ -78,7 +79,7 @@ describe("201600 : la relance du Tagesbericht va aux profils du bureau, chacun p
         .sort((a, c) => (a.ablauf_id < c.ablauf_id ? -1 : a.ablauf_id > c.ablauf_id ? 1 : a.nr - c.nr));
       expect(b.katalog).toEqual(code);
     } finally { await neu.close(); }
-    for (const d of [...DELTAS_1218].reverse()) await W.exec(fs.readFileSync(`supabase/rollback/${d.migration}_inverse.sql`, "utf8"));   // ROUGES 1218 : W revient à l'après-201600 (④)
+    for (const d of [...DELTAS_1218].reverse()) await W.exec(__anwenden(() => fs.readFileSync(`supabase/rollback/${d.migration}_inverse.sql`, "utf8")));   // ROUGES 1218 : W revient à l'après-201600 (④)
     expect(await bild()).toEqual(nach);
   }, 900000);
 

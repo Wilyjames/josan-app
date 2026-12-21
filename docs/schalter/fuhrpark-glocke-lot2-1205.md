@@ -22,3 +22,5 @@
 Éteindre la clé (AUS = hier à l'octet). Les inverses refusent (55000) tant que la clé est AN ; ordre : 100920, 100910, 100900, 100500, 100400, 100300, 100200, 100100.
 
 Bancs : `src/__tests__/m12-audit-glocke-1205/` (adac-miete-sortie, fs-datum, bestand-empfaenger, bestand-prio-rouvre, bestand-nachtruhe, lot2-d7-d8-d10, lot2-d8-navigateur).
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).

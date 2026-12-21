@@ -26,6 +26,7 @@ import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
+import { istPaie } from "../lib/paie-pfad.mjs";   // I173 : liste complète, insensible à la casse
 
 // ---------- ① le front ----------
 /** Fichiers de paie : jamais ouverts (PROMPT-COMPTE-2 §2). Testé sur le CHEMIN seulement. */
@@ -33,7 +34,8 @@ export function istLohnPfad(p) {
   const s = p.split(path.sep).join("/");
   const b = s.split("/").pop();
   return /^lohn/i.test(b) || /(^|\/)src\/lib\/lohn/.test(s) || /(^|\/)src\/modules\/lohn\//.test(s)
-    || b === "AbwesenheitenView.jsx" || /(^|\/)src\/lib\/woche\.js$/.test(s) || b === "vertretungQuelle.js" || b === "lohnPruefung.js";
+    || b === "AbwesenheitenView.jsx" || /(^|\/)src\/lib\/woche\.js$/.test(s) || b === "vertretungQuelle.js" || b === "lohnPruefung.js" || b === "maLohnSicht.js"   // I154j : maLohnSicht.js manquait
+    || istPaie(s) || /(^|\/)lohn/i.test(s);   // I173 : src/modules/Lohn/… (casse) aussi ; liste complète de scripts/lib/paie-pfad.mjs
 }
 const istBank = (s) => /(^|\/)(__tests__|__mocks__|test|tests)\//.test(s) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(s);
 
@@ -367,6 +369,11 @@ export function istClientGarde(ziel, garden) {
     && (!g.ort || (ziel.orte || []).every((o) => o.startsWith(g.ort + ":"))));
 }
 
+/** Vrai si un compte a reçu 54001 (« stack depth limit exceeded ») : le monde PGlite est épuisé (C2-403-RELANCE-N2). */
+export function erschoepft(r) {
+  try { return Object.values((r && r.proKonto) || {}).some((v) => v && v.code === "54001"); } catch { return false; }
+}
+
 export async function scannen({ root = process.cwd(), db, welt = null, konten, schalter = "an", nur = null, branche = null, gegen = null, log = () => {} } = {}) {
   const fnNamen = new Set((await db.query("select distinct p.proname from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public'")).rows.map((r) => r.proname));
   if (schalter === "an") log(`clés read_from mises « an » : ${await schalterAn(db, root)}`);
@@ -397,6 +404,14 @@ export async function scannen({ root = process.cwd(), db, welt = null, konten, s
       // PGlite reste parfois bloqué dans une transaction avortée après une longue série d'appels : on rebâtit le monde, on rejoue la cible.
       if (!welt) throw e;
       log(`monde rebâti (${z.art} ${z.name} : ${e.code || e.message})`);
+      db = await welt();
+      if (schalter === "an") await schalterAn(db, root);
+      r = await pruefe();
+    }
+    // C2-403-RELANCE-N2 (I73) : un 54001 rendu pour UN compte (sans que la cible lève) = monde PGlite épuisé, pas un verdict :
+    // on rebâtit et on rejoue la cible une fois (banc c2-403-erschoepft). Un 54001 qui reste sur un monde neuf est gardé.
+    if (welt && erschoepft(r)) {
+      log(`monde rebâti (${z.art} ${z.name} : 54001 pour ${Object.entries(r.proKonto).filter(([, v]) => v?.code === "54001").map(([k]) => k).join(", ")})`);
       db = await welt();
       if (schalter === "an") await schalterAn(db, root);
       r = await pruefe();

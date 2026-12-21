@@ -46,3 +46,8 @@ export const v2ZwillingGrapheAn = () => an(V2_ZWILLING_GRAPHE);
 // (deux maisons de même nom = deux nœuds), plus par son nom (défaut D-2 de RELECTURE-DELTA-N). AUS : le graphe d'hier, à l'octet.
 export const V2_GRAPH_UK_ID_SCHALTER = "fix:v2_graph_uk_id_1219";   // nom en …_SCHALTER : compté par messung-schalter-manifest
 export const v2GraphUkIdAn = () => an(V2_GRAPH_UK_ID_SCHALTER);
+// V2-PROFILE15 (compte 3, 20.12) — clé livrée AUS : le mode « Organisation » du Digitaler Zwilling devient le tableau des quinze
+// profils du bureau (concept §11, l. 831 / 859 / 868), rapproché des droits réellement configurés. Agit seulement sous
+// concept:v2_echte_daten_1217 AN ; l'hôte (V2Modi) exige concept:v2_zwilling_reel_1219. AUS : le mode d'hier, à l'octet.
+export const V2_PROFILE15_ECRAN_SCHALTER = "concept:v2_profile15_ecran_1220";
+export const v2Profile15EcranAn = () => an(V2_PROFILE15_ECRAN_SCHALTER);

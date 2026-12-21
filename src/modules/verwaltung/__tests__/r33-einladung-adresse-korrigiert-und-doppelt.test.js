@@ -75,6 +75,7 @@ describe("② dieselbe E-Mail auf zwei Akten", () => {
 describe("③ die Spalte « Konto » hat ihre Überschrift für jeden, der sie sieht", () => {
   it("Kopf und Zelle hängen an derselben Bedingung", () => {
     expect(APP).toContain('{(isAdmin||darfEinladen)&&<th>{tt("Konto")}</th>}');
-    expect(APP).toContain('{(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>');
+    // registre exact : 164d54c901 (18.12, ladewache ⑦) a ajouté l'écouteur local de la cellule ; la condition est inchangée
+    expect(APP).toContain('{(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")} onClickCapture={maAnlage?maEinladenKlick(m):undefined}>');
   });
 });

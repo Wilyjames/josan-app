@@ -1,4 +1,4 @@
-# Schalter `netz:urlaub_storno_ende_1204` (Edge) — B05: storniert beendet den Urlaubsantrag
+# `netz:urlaub_storno_ende_1204` — Schalter `netz:urlaub_storno_ende_1204` (Edge) — B05: storniert beendet den Urlaubsantrag
 
 04.12.2026, M10, Los T2. **Keine Migration.** Standard **AUS**.
 

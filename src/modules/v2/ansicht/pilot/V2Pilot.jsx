@@ -17,7 +17,7 @@ import { ProfilPilotTor } from "../pilotprofil/ProfilPilot.jsx"; import { schalt
 // composant, mêmes props), la semaine RÉELLE déjà chargée (appStand, lecture seule) passe par `vergleichEcht` : le
 // registre des différences (par motif), le critère « Kritische Fälle erklärt », la carte V1/V2 et `ProfilPilotTor`
 // reçoivent la comparaison. Les compteurs de suspension n'ont AUCUNE source : « nicht gemessen », dit, jamais 0.
-import { kopieWort } from "./kopieWort.js";   /* I148i : fix:pilot_kopie_wort_1219 (AUS = la chaîne d'hier) */
+import { kopieWort } from "./kopieWort.js";   /* I148i : fix:pilot_kopie_wort_1219 (AUS = la chaîne d'hier) */ import { datumAnzeigeAn } from "../datumAnzeige.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   /* I163e : fix:datum_anzeige_1219 */
 import { v2VergleichAn } from "../../vergleich/schalter.js";
 import { pilotDaten, PILOT_RECHT } from "./pilotDaten.js";
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
@@ -40,7 +40,7 @@ export function pilotModell({ karte = null, heute = null, befunde = undefined, u
     motive: abweichungenZaehlen(abweichungen),
     profile: schluesselJeProfil(),
     luecken: pilotLuecken(),
-    tage: tagesplan(heute),
+    tage: tagesplan(heute, datumAnzeigeAn() === true ? anzeigeDatum : null),   // I163e : AUS → null, les jours « Mo 21.12. » comme avant
     karte,
   };
 }

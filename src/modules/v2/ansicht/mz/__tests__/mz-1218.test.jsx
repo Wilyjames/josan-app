@@ -15,7 +15,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+// I163j (C2-WACHE-TRANSITIF, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
+// de paie atteints (rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.
+vi.mock("../../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // rechte.js:15, roles.js:1
+vi.mock("../../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));   // backendFlag.js:413, lnAbgleich.js:28, lnOptimierung.js:38, zeitbefund/*
+vi.mock("../../../../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -279,7 +284,7 @@ describe("⑥ gardes", () => {
     const zurueck = (z) => ohneHz(z).replace(' import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js";', "")
       .replace("{ mitGemeinsamerListe, gemeinsamOffen }", "{ mitGemeinsamerListe }")
       .replace("mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen(), { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null), abonnieren: zustandAbonnieren, version: zustandVersion })", "MeinZwillingSchirm")
-      .replace("   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)", "");
+      .replace("   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)", "").replace(' import { codeVorladenPlanen } from "../planspiel1215/host/codeVorladen1219.js"; codeVorladenPlanen();', "").replace(" · VITESSE 4 : perf:planspiel_vorladen_1219 (AUS : rien de planifié)", "");   // P (19.12) : perf:planspiel_vorladen_1219, la ligne d'imports de tagesbericht/index.js complétée (1 ligne, aucune ajoutée)
     neu.forEach((z, k) => expect(zurueck(z), `ligne ${k + 1}`).toBe(vor[k]));
   });
   // RACCORD (19.12, ordre COORD) : App.jsx a reçu, après la base, R7-FIX (reprise/wochenplan-gleichzeitig-1218, clé

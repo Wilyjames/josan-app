@@ -25,6 +25,7 @@ import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT, LESETUER_STAGING } from "../r33/boot-bank/welt.mjs";
 import { PgRest } from "../r33/boot-bank/pgrest.mjs";
 import { PAKETE } from "../visuel-v2-1219/pakete.mjs";
+import { zonenLesen } from "./zonen.mjs";
 import { demoData } from "../../src/lib/demoData.js";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
@@ -46,7 +47,11 @@ const NAMEN_KEYS = ["fix:v2_namen_verdikt_1219", "fix:namen_ohne_id_1219"];
 // ouvre ou non les écrans) ; --ohne-namen : contre-épreuve. Ergebniskontrolle : HORS de R2 (R3 éteinte, décision COORD 05:44Z).
 const PAKET_IDS = String(arg("pakete", "R0,R1,R2")).split(",").filter(Boolean);
 for (const i of PAKET_IDS) if (!PAKETE[i]) throw new Error(`paquet inconnu : ${i}`);
-export const SCHLUESSEL = Object.freeze([...new Set([...PAKET_IDS.flatMap((i) => PAKETE[i].schluessel), ...(flag("ohne-ecrans") ? [] : ECRANS), ...NAMEN_KEYS])]);
+// --cles <liste,…|fichier> (R2 de V2, ordre COORD 07:44Z) : la liste EXACTE des clés AN annoncée par V2 remplace les paquets.
+const CLES = (() => { const a = arg("cles", ""); if (!a) return null; const roh = fs.existsSync(a) ? fs.readFileSync(a, "utf8") : a; return roh.split(/[\s,]+/).map((x) => x.trim()).filter((x) => /^[a-z0-9_]+:[a-z0-9_]+$/i.test(x)); })();
+export const SCHLUESSEL = Object.freeze([...new Set([...(CLES || PAKET_IDS.flatMap((i) => PAKETE[i].schluessel)), ...(flag("ohne-ecrans") ? [] : ECRANS), ...NAMEN_KEYS])]);
+// R3 : toujours AUS (retirée de la carte), sauf si elle est nommée dans la liste.
+export const R3_AUS = Object.freeze((PAKETE.R3 ? PAKETE.R3.schluessel : []).filter((x) => !SCHLUESSEL.includes(x)));
 
 // ---- les trois Mitarbeiter ---------------------------------------------------------------------------------------------------
 export const U = Object.freeze(["7e1a0c2d-4b6f-4a1e-9c3d-000000000001", "7e1a0c2d-4b6f-4a1e-9c3d-000000000002", "7e1a0c2d-4b6f-4a1e-9c3d-000000000003"]);
@@ -58,18 +63,18 @@ const zaehl = (t, re) => (String(t).match(re) || []).length;
 const stelle = (t, re) => { const m = new RegExp(re.source, re.flags.replace("g", "")).exec(String(t)); return m ? String(t).slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).replace(/\s+/g, " ") : ""; };
 
 /** Les remplacements de la démo (5 Mitarbeiter) vers les trois : U1, U2 (homonyme), U3 ; noms complets, puis prénoms et noms. */
-function plan(homonym) {
+function plan(homonym, dritter = DRITTER) {
   const ma = demoData().stammdaten.mitarbeiter.map((m) => ({ id: String(m.id), name: String(m.name) }));
-  const ziel = [[U[0], SELBST], [U[1], homonym], [U[2], DRITTER], [U[1], homonym], [U[2], DRITTER]];
+  const ziel = [[U[0], SELBST], [U[1], homonym], [U[2], dritter], [U[1], homonym], [U[2], dritter]];
   const paare = [];
   ma.forEach((m, i) => paare.push([m.name, ziel[i % 5][1]]));
   ma.forEach((m, i) => paare.push([m.id, ziel[i % 5][0]]));
-  ma.forEach((m, i) => { const [v, n] = m.name.split(" "); const [zv, zn] = ziel[i % 5][1].split(" "); paare.push([v, zv], [n, zn]); });
+  ma.forEach((m, i) => { if (!ziel[i % 5][1]) return; const [v, n] = m.name.split(" "); const [zv, zn] = ziel[i % 5][1].split(" "); paare.push([v, zv], [n, zn]); });   // anonym : pas de prénom/nom pour la ressource sans anzeige
   return { alt: ma, paare };
 }
 
-async function umschreiben(db, homonym) {
-  const { alt, paare } = plan(homonym);
+async function umschreiben(db, homonym, dritter = DRITTER) {
+  const { alt, paare } = plan(homonym, dritter);
   const spalten = (await db.query(`select table_name t, column_name c, data_type d from information_schema.columns
     where table_schema = 'public' and is_generated = 'NEVER' and data_type in ('text', 'jsonb', 'json', 'character varying')
       and table_name in (select table_name from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE')`)).rows;
@@ -151,10 +156,7 @@ async function sitzung(db, nutzer, drole) {
     if (s.reiter) griff = await page.evaluate((t) => { const el = [...document.querySelectorAll("[role=tab]"), ...document.querySelectorAll("button, a")].find((x) => (x.innerText || "").trim().split("\n")[0].trim() === t); if (el) { el.click(); return "ok"; } return "Reiter fehlt"; }, s.reiter).catch(() => "Reiter fehlt");
     if (s.reiter) { await page.waitForTimeout(300); await ruhig(); }
     if (s.geste && (!griff || griff === "ok")) { griff = await page.evaluate((g) => { const el = document.querySelector(g.startsWith("[") ? g : `[data-geste="${g}"]`); if (el) { el.click(); return "ok"; } return "Geste fehlt"; }, s.geste).catch(() => "Geste fehlt"); await page.waitForTimeout(300); await ruhig(); }
-    const t = await page.evaluate(() => {
-      const zonen = [...document.querySelectorAll("[data-anker^='v2'], [class^='v2'], [class*=' v2']")].filter((z) => !z.parentElement || !z.parentElement.closest("[data-anker^='v2'], [class^='v2'], [class*=' v2']"));
-      return { v2: zonen.map((z) => z.innerText || "").join("\n"), seite: (document.querySelector("main") || document.body).innerText || "", zonen: zonen.length };
-    }).catch(() => ({ v2: "", seite: "", zonen: 0 }));
+    const t = await page.evaluate(zonenLesen).catch(() => ({ v2: "", seite: "", zonen: 0, verborgen: 0 }));   // zones NON rendues ignorées (zonen.mjs)
     schirme.push({ id: s.id, griff: griff || "ok", ohne: s.ohne || null, ...t });
   }
   await browser.close();
@@ -162,7 +164,7 @@ async function sitzung(db, nutzer, drole) {
 }
 
 /** Le jugement d'un écran. → [{ art, detail }] */
-export function urteil({ drole, v2, seite, alt, homonymMarke = false }) {
+export function urteil({ drole, v2, seite, alt, homonymMarke = false, staedte = [], eigene = null, anonym = false }) {
   const aus = []; const istMa = drole === "mitarbeiter"; const t = istMa ? `${v2}\n${seite}` : v2;
   const n = zaehl(t, UUID); if (n) aus.push({ art: "uuid", detail: `${n}× « ${stelle(t, UUID)} »` });
   for (const re of KENNUNG) { const k = zaehl(t, re); if (k) aus.push({ art: "Kennung", detail: `${k}× « ${stelle(t, re)} »` }); }
@@ -171,8 +173,10 @@ export function urteil({ drole, v2, seite, alt, homonymMarke = false }) {
     const d = zaehl(t, wort(DRITTER)); if (d) aus.push({ art: "fremder Name", detail: `${DRITTER} ${d}× « ${stelle(t, wort(DRITTER))} »` });
     if (homonymMarke) { const h = zaehl(t, wort(MARKE)); if (h) aus.push({ art: "fremder Name", detail: `homonyme (U2) ${h}× « ${stelle(t, wort(MARKE))} »` }); }
     const e = zaehl(v2, wort(SELBST)); if (e) aus.push({ art: "eigener Name", detail: `V2 : « ${SELBST} » ${e}× au lieu de « Du »` });
+    // règle COORD 07:44Z : aucune ville pour un MA, sauf celle(s) de SES Schichten (relevées sur son onglet Plan)
+    for (const st of staedte) { if (eigene && eigene.has(st)) continue; const z = zaehl(t, wort(st)); if (z) aus.push({ art: "Stadt", detail: `${st} ${z}× hors de ses Schichten${eigene ? "" : " (Plan non lu)"} « ${stelle(t, wort(st))} »` }); }
   } else {
-    const p = zaehl(t, /\beine Person\b/g); if (p) aus.push({ art: "eine Person", detail: `${p}× (les trois sont connus) « ${stelle(t, /\beine Person\b/g)} »` });
+    const p = zaehl(t, /\beine Person\b/g); if (p && !anonym) aus.push({ art: "eine Person", detail: `${p}× (les trois sont connus) « ${stelle(t, /\beine Person\b/g)} »` });
   }
   return aus;
 }
@@ -181,32 +185,54 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
   const lauf = { beginn: new Date().toISOString(), schluessel: SCHLUESSEL, profile: PROFILE, breite: BREITE, zeilen: [], befunde: [] };
   const IST = JSON.parse(fs.readFileSync(new URL("../visuel-v2-1219/ist-prod-1219-0050.json", import.meta.url), "utf8")).cles;
   const OHNE = /^(kvs:|lies_zeile\.|schreib_zeile\.|eigen_zeile\.|eigen_lesen|eigen_eintrag)/;
-  for (const [variante, homonym] of [["homonyme", HOMONYM], ["marque", MARKE]]) {
-    const profile = variante === "marque" ? PROFILE.filter((p) => p === "mitarbeiter") : PROFILE;
+  // --anonym (ordre COORD 09:18Z, revue SELBST) : variante « ressource sans anzeige » — U3 garde son id, sa fiche Stammdaten perd son
+  // nom ; profils du bureau seulement : 0 uuid, 0 Kennung, et « eine Person » DOIT apparaître (sinon relevé).
+  // ATTENTION (19.12, V2-MZ) : ce banc Chromium bâtit son monde avec scripts/r33/boot-bank/welt.mjs, qui importe src/lib/woche.js ;
+  // le surveillant de paie refuse ce chargement → la variante n'est PAS prouvable sous wache. La preuve sous wache est le banc
+  // module src/__tests__/mz-namen-anonym-1219/anonym.test.js (même forme, vraie chaîne echterPlan → leserMitNamen).
+  const VARIANTEN = flag("anonym") ? [["anonym", HOMONYM]] : [["homonyme", HOMONYM], ["marque", MARKE]];
+  for (const [variante, homonym] of VARIANTEN) {
+    const profile = variante === "marque" ? PROFILE.filter((p) => p === "mitarbeiter") : variante === "anonym" ? PROFILE.filter((p) => p !== "mitarbeiter") : PROFILE;
     if (!profile.length) continue;
     const { db } = await weltBauen({ log: (s) => log("[welt] " + s), lesetuer: LESETUER_STAGING });
-    const um = await umschreiben(db, homonym); log(`[${variante}] ${um.zeilen} lignes réécrites (laissées : ${um.uebersprungen.join(", ") || "aucune"}) ; Mitarbeiter : ${um.mitarbeiter.join(" · ")}`);
+    const um = await umschreiben(db, homonym, DRITTER);   // anonym : le Wochenplan GARDE le nom saisi (sinon la case est « offen ») ; seule la fiche Stammdaten le perd (forme du banc src/__tests__/mz-namen-anonym-1219) log(`[${variante}] ${um.zeilen} lignes réécrites (laissées : ${um.uebersprungen.join(", ") || "aucune"}) ; Mitarbeiter : ${um.mitarbeiter.join(" · ")}`);
+    if (variante === "anonym") {   // la ressource sans anzeige : U3 (« Hans Muster ») n'a plus de nom dans les Stammdaten
+      const r = (await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0]; const sd = JSON.parse(r.value);
+      sd.mitarbeiter = sd.mitarbeiter.map((m) => (m.id === U[2] ? Object.fromEntries(Object.entries(m).filter(([f]) => !/^(name|anzeige|anzeigename|vorname|nachname|kurz|kuerzel)$/i.test(f))) : m));
+      await db.query("update public.app_state set value = $1, version = version + 1 where key = 'app:stammdaten'", [JSON.stringify(sd)]);
+      um.mitarbeiter = sd.mitarbeiter.map((m) => `${m.id}=${m.name ?? "(sans nom)"}`);
+    }
     lauf[variante] = um.mitarbeiter;
     const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
     const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
     const k = { ...welt0, ...Object.fromEntries(Object.entries(IST).filter(([x, v]) => (v === "an" || v === "ein") && !OHNE.test(x))) };
     delete k["vernetzung:wirkung_lohn_1217"];
     for (const s of SCHLUESSEL) k[s] = "an";
+    for (const s of R3_AUS) delete k[s];   // R3 AUS
+    const sd0 = JSON.parse((await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value);
+    const STAEDTE = [...new Set(Object.values(sd0.baustellenAdr || {}).map((a) => String(a).split(/\d{5}\s+/)[1]).filter(Boolean).map((x) => x.trim()))];
+    lauf.staedte = STAEDTE; lauf.r3Aus = R3_AUS;
     if (flag("ohne-namen")) for (const s of NAMEN_KEYS) delete k[s];   // CONTRE-ÉPREUVE : sans les clés des noms, le banc doit rougir (uuid)
     await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]);
     for (const drole of profile) {
       const schirme = await sitzung(db, nutzer, drole);
       const namen = { [SELBST]: 0, [DRITTER]: 0 }; let du = 0;
+      if (arg("dump", "")) fs.appendFileSync(arg("dump", ""), schirme.map((x) => `### ${variante} ${drole} ${x.id}\n${x.v2}\n`).join(""));   // --dump <f> : texte V2 lu, pour le diagnostic
+      const planMa = schirme.find((x) => x.id === "ma/plan");
+      const eigene = drole === "mitarbeiter" && planMa ? new Set(STAEDTE.filter((st) => zaehl(planMa.seite, wort(st)))) : null;
+      if (eigene) lauf.eigeneStaedte = [...eigene];
       for (const s of schirme) {
         if (s.griff !== "ok" && s.ohne) (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : ${s.ohne}` });
         else if (s.griff !== "ok" && s.id === "lage>Simulation" && schirme.some((x) => x.id === "lage" && x.zonen > 0)) (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : voulu : hotfix7 D1, Simulation retirée sous echte AN` });   // COORD 06:11Z
         else if (s.griff !== "ok") (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : écran non offert à ce profil (droits)` });
-        for (const b of urteil({ drole, v2: s.v2, seite: s.seite, alt: um.alt, homonymMarke: variante === "marque" })) lauf.befunde.push({ profil: drole, variante, schirm: s.id, ...b });
+        for (const b of urteil({ drole, v2: s.v2, seite: s.seite, alt: um.alt, homonymMarke: variante === "marque", staedte: STAEDTE, eigene, anonym: variante === "anonym" })) lauf.befunde.push({ profil: drole, variante, schirm: s.id, ...b });
         namen[SELBST] += zaehl(s.v2, wort(SELBST)); namen[DRITTER] += zaehl(s.v2, wort(DRITTER)); du += zaehl(drole === "mitarbeiter" ? s.seite : s.v2, /\bDu\b/g);
       }
       // Un profil du bureau doit lire au moins un écran qui nomme une personne : sinon le banc n'a rien prouvé pour lui.
+      if (variante === "anonym") { const ep = schirme.reduce((a, s) => a + zaehl(s.v2, /\beine Person\b/g), 0); namen["eine Person"] = ep;
+        if (!ep && namen[SELBST]) lauf.befunde.push({ profil: drole, variante, schirm: "—", art: "eine Person absente", detail: `la ressource sans anzeige (U3) n'est jamais dite « eine Person » (noms lus : ${JSON.stringify(namen)})` }); }
       if (drole !== "mitarbeiter" && !(namen[SELBST] + namen[DRITTER])) lauf.befunde.push({ profil: drole, variante, schirm: "—", art: "aucun nom lu", detail: "aucun écran atteint ne nomme une personne" });
-      lauf.zeilen.push({ profil: drole, variante, schirme: schirme.map((s) => ({ id: s.id, griff: s.griff, zonen: s.zonen })), namen, du });
+      lauf.zeilen.push({ profil: drole, variante, schirme: schirme.map((s) => ({ id: s.id, griff: s.griff, zonen: s.zonen, verborgen: s.verborgen })), namen, du });
       log(`[${variante}] ${drole} : ${lauf.befunde.filter((b) => b.profil === drole && b.variante === variante).length} relevé(s) · noms V2 ${JSON.stringify(namen)} · « Du » ${du}`);
     }
   }

@@ -35,6 +35,15 @@ export const MA_V2_SCHIRME = Object.freeze({
   "src/modules/v2/quellen/montage.jsx": "tampon « Stand … » de la carte terrain — banc Chromium ①",
   "src/modules/v2/quellen/QuellStempel.jsx": "idem",
   "src/modules/v2/anschluss/QuellenBand.jsx": "importé par Teile.jsx, non rendu par la carte terrain (aucune ancre) — banc Chromium ①",
+  "src/modules/v2/anschluss/QuellenZeitVoll.jsx": "K-R3 : importé par QuellenBand.jsx, rendu seulement avec le droit plan (Mitarbeiter : refus avant) et la clé concept:v2_quellen_zeit_voll_1219 — non rendu",
+  // K-R5 (19.12, décision COORD3 (A)) : les lignes par domaine du Büro. Ne peut PAS s'afficher pour un MA : importé par QuellenBand.jsx
+  // seulement, que la carte terrain MA ne rend pas (aucune ancre — banc Chromium ①) ; clé concept:v2_domaenen_alle_1219 AUS → jamais monté ;
+  // AN, chaque ligne passe le filtre des droits du Verlauf : sans droit, « nicht freigegeben » (ni chiffre ni V1). Couper l'import demandait
+  // un fichier épinglé (f5bAppHosts.js, banc ecrans-echt-1218 ⑤) : refusé.
+  "src/modules/v2/anschluss/DomaenenZeilen1219.jsx": "importé par QuellenBand.jsx, non rendu par la carte terrain ; clé AUS ; sans droit « nicht freigegeben » — banc Chromium ①",
+  // 257dcc3c461 (train 6, V2-MESSWERT, clé fix:v2_messwert_luecken_1220 AUS) : importé par QuellenBand.jsx seulement, monté
+  // seulement avec L.darf.plan (Mitarbeiter : non) + la clé + v2QuellenZeitAn ; la carte terrain MA ne rend pas QuellenBand.
+  "src/modules/v2/anschluss/MesswertBand1220.jsx": "importé par QuellenBand.jsx, non rendu par la carte terrain ; clé AUS ; sans droit plan rien n'est monté — banc Chromium ①",
   "src/modules/v2/ansicht/warum/Warum.jsx": "importé par Teile.jsx, non rendu par la carte terrain (aucune ancre v2.warum) — banc Chromium ①",
   "src/modules/v2/ansicht/libellen/LibellZeile.jsx": "importé par KraftstoffZwilling.jsx ; l'app MA (KraftstoffAnfrage) n'en rend que KraftstoffPlanHinweis — non rendu",
 });

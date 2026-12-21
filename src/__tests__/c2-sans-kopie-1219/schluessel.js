@@ -17,7 +17,7 @@ const ZUGANG_ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", 
   "ecran_selbst_1217", "ecran_stadt_1217", "ecran_tafel_1219", "ecran_terrain_1217", "ecran_vergleich_1217", "ecran_wochenplan_1217", "ergebnis_1218",
   "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
 
-export const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn/;
+export const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn/i;   // I154j : /i (LohnAusgleichHinweis.jsx, LohnkostenAblage.jsx…)
 
 /** Toutes les clés V2 lues par src/ (hors tests, hors paie), triées. */
 export function c2Schluessel() {
@@ -27,7 +27,8 @@ export function c2Schluessel() {
       const p = path.join(d, e.name);
       const rel = path.relative(WURZEL, p).split(path.sep).join("/");
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehen(p); continue; }
-      if (!/\.(m?js|jsx)$/.test(e.name) || /\.test\./.test(e.name) || LOHN.test(rel)) continue;
+      // I158i : LOHN tient compte de la casse ; « LohnAusgleichHinweis.jsx » était lu. Test insensible à la casse AVANT la lecture (COORD 08:41Z).
+      if (!/\.(m?js|jsx)$/.test(e.name) || /\.test\./.test(e.name) || LOHN.test(rel) || /(^|\/)lohn/i.test(rel)) continue;
       for (const m of fs.readFileSync(p, "utf8").matchAll(/concept:v2_[a-z0-9_]*[a-z0-9]/g)) s.add(m[0]);
     }
   };

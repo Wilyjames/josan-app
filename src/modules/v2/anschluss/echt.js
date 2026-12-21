@@ -8,13 +8,17 @@
 //  PUR : aucune horloge (le jour « heute » est passé par l'écran).
 // ============================================================
 import { anschlussLesen } from "./lesen.js"; import "./namenSicht.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js";   /* HOTFIX7b : clé echte_daten AN → aucun mot « Kopie » */   // HOTFIX N1 (AUDIT-NOMS) : pose la porte des noms de sicht.js (fix:v2_namen_verdikt_1219 ; AUS : rien)
-import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } from "./juges/index.js";
+import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } from "./juges/richter.js";
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
-import { koennenTeilen } from "../personal/fragen.js";
+import { koennenTeilen } from "../personal/fragen.js"; import { funktionsLabel, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";   /* R2 (19.12) : écriture officielle des fonctions */
 import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/zeit.js";
+import { grundOhneId } from "./dossierOhneId1220.js";   // fix:v2_dossier_ohne_id_1220 (AUS : le texte du moteur, même chaîne)
 import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
-import { gesamtPruefen } from "../szenario/gesamt.js";
+import { gesamtPruefen } from "../szenario/gesamt.js"; import { neuBewertungMerken, neuberechnenEinrichten, V2_NEUBERECHNEN } from "../zeit/neuBewertung168.js"; import * as NEUBERECHNEN_MOTOR from "./neuberechnen.js"; import { schalterAn as schalterAn168 } from "../../../lib/schalterKarte.js"; neuberechnenEinrichten({ an: () => schalterAn168(V2_NEUBERECHNEN) === true, motor: NEUBERECHNEN_MOTOR });   // RACCORD C1 n° 19 (concept:v2_neuberechnen_1219 ; AUS : rien gardé, sortie de `lauf` identique)
+import { teilOption, _teilLeeren } from "./teilRechnen1220.js"; import { rueckkehrEcranAn } from "./rueckkehrEcht1220.js";   // C3 n°70 lot 3 (concept:v2_rueckkehr_ecran_1220 ; AUS : rien)   // C3 n°70 lot 2 (concept:v2_teil_neuberechnung_1220, AUS : gesamtPruefen comme avant)
+import { fehlDomaenen, domaenenAlleAn, mittelGruende } from "./domaenenAlle1219.js";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : ["personal"] comme hier)
+import { textOhneIds } from "./personalKeineId1220.js";   // fix:v2_personal_ohne_id_1220 (AUS : le texte du moteur, même chaîne)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -64,18 +68,18 @@ const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "materi
  *  LOT 4f : lu et calculé sur J−1 … J+1 (les Schichten au bord de la semaine comptent pour le repos, les doublons, le stock) ;
  *  `woche` = les Schichten de la semaine montrée (les seules affichées). `g` = gesamtPruefen (tous domaines), `r` = g.personal. */
 export function lauf(stand, { heute = "" } = {}) {
-  const v = laufVorbereiten(stand, { heute });
-  return v.hit ? v.hit.wert : laufAbschliessen(v, gesamtPruefen(v.welt));
+  let v; try { v = laufVorbereiten(stand, { heute }); return v.hit ? v.hit.wert : laufAbschliessen(v, gesamtPruefen(v.welt, teilOption())); } catch { v = laufVorbereiten(null, { heute }); }   // R2 R-7 (19.12) : un état qui lève (semaine illisible) = « nicht gelesen », jamais une page cassée
+  return v.hit ? v.hit.wert : laufAbschliessen(v, gesamtPruefen(v.welt, teilOption()));   // C3 n°70 lot 2 : concept:v2_teil_neuberechnung_1220 (AUS : {} → l'appel d'avant)
 }
 // PERF-LAUF (18.12, clé perf:lauf_worker_1218) : `lauf` en trois temps, SANS changer ce qu'il rend. ① laufVorbereiten (lecture,
 // monde des domaines — les outils injectés sont appelés ICI, dans la page) ; ② gesamtPruefen(welt) : données seules, sans
 // fonction — c'est le gros du calcul, il peut tourner dans un Worker (anschluss/laufHintergrund.js) ; ③ laufAbschliessen
 // (assemblage + cache, la même clé). Clé AUS : `lauf` enchaîne les trois ici, dans le même ordre qu'avant.
-const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn()];
+const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn(), domaenenAlleAn(), rueckkehrEcranAn()];   // C3 n°70 lot 3 : la clé du retour change le calcul
 /** Le résultat déjà calculé pour cet état et ce jour, sinon null (ne calcule RIEN). */
 export function laufBereit(stand, { heute = "" } = {}) {
   const s = stand || {};
-  const k = laufSchluessel(s, heute, stand, wocheWaehlen(stand, heute).von);
+  let von; try { von = wocheWaehlen(stand, heute).von; } catch { return null; }   const k = laufSchluessel(s, heute, stand, von);   // R2 R-7 : état illisible → rien en cache, `lauf` dira « nicht gelesen »
   const hit = CACHE.find((e) => e.k.every((x, i) => x === k[i]));
   return hit ? hit.wert : null;
 }
@@ -95,7 +99,7 @@ export function laufVorbereiten(stand, { heute = "", merken = false } = {}) {
     fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null,
     maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null, fuehrerscheine: fahrerEchtAn() ? s.fuehrerscheine ?? null : null },
   { von: von ? plusTage(von, -1) : "", bis: bis ? plusTage(bis, 1) : "", richter: RICHTER_OHNE_LOHN, abdeckungAn, serverSperreAn: serverSperreAn(), werkzeuge: W });   // LOT 4b juges sans paie ; 4d couverture ; 4f J−1/J+1 + outils
-  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W, fahrerEcht: fahrerEchtAn() });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
+  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W, fahrerEcht: fahrerEchtAn(), ...(rueckkehrEcranAn() ? { stichtag: String(heute || "") } : {}) });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
   const welt = v2ModellAn() ? { ...w0, modell: modellLesung({ von, bis }) } : w0;   // F : clé concept:v2_modell_1218
   const v = { k, hit: null, s, stand, a, von, bis, week, W, welt, pruef };
   if (merken) VOR = v;
@@ -103,7 +107,7 @@ export function laufVorbereiten(stand, { heute = "", merken = false } = {}) {
 }
 /** PERF-LAUF AN : ce que `echtLesen` rend, SANS le gros calcul (le bandeau des sources n'en lit rien) — même forme, mêmes textes. */
 export function echtLesenVorab(stand, { heute = "" } = {}) {
-  const v = laufVorbereiten(stand, { heute, merken: true });
+  let v; try { v = laufVorbereiten(stand, { heute, merken: true }); } catch { v = laufVorbereiten(null, { heute }); stand = null; }   // R2 R-7 : état illisible → « nicht gelesen »
   if (v.hit) return echtLesen(stand, { heute });
   const { a, von, bis, s, week, W, pruef } = v;
   const woche = new Set(a.eingabe.bedarfe.filter((b) => { const t = berlinTeile(b.segment.von).tag; return !von || (t >= von && t <= bis); }).map((b) => b.engagementId));
@@ -116,7 +120,7 @@ const naechsterTakt = () => new Promise((ok) => setTimeout(ok, 0));
 /** PERF-LAUF AN : `echtLesenVorab` en deux tranches (lecture, puis V1), la main rendue entre les deux. → Promise. */
 export async function echtLesenVorabSchritte(stand, { heute = "", pause = naechsterTakt } = {}) {
   await pause();
-  const v = laufVorbereiten(stand, { heute, merken: true });
+  let v; try { v = laufVorbereiten(stand, { heute, merken: true }); } catch { v = laufVorbereiten(null, { heute }); stand = null; }   // R2 R-7 : état illisible → « nicht gelesen »
   if (v.hit) return echtLesen(stand, { heute });
   await pause();
   return echtLesenVorab(stand, { heute });
@@ -132,7 +136,7 @@ export function laufAbschliessen(v, g) {
   zaehler += 1;
   const wert = Object.freeze({ a, von, bis, gelesen: !!stand, r, g, pruef, woche, welt, buero: v.buero || bueroVerdikte(s, von, bis), v1: v.v1 || v1Machbarkeit(s, week, W) });   // PERF-LAUF AN : déjà faits par le bandeau
   CACHE.unshift({ k, wert });
-  CACHE.length = Math.min(CACHE.length, 4);
+  CACHE.length = Math.min(CACHE.length, 4); neuBewertungMerken(wert);   // n° 19 : chaque calcul NEUF est comparé au précédent (16.8) ; AUS → null, rien gardé
   return wert;
 }
 // LOT 7 (16.4) : les calculs dérivés (Doppelbelegungen, Vergleich P1) sont faits UNE fois par résultat de `lauf`
@@ -146,7 +150,7 @@ function einmal(l, k, fn) {
 }
 /** Pour les bancs : combien de calculs réels ont eu lieu (et remise à zéro). */
 export const _laufZaehler = () => zaehler;
-export function _laufLeeren() { CACHE.length = 0; zaehler = 0; }
+export function _laufLeeren() { CACHE.length = 0; zaehler = 0; _teilLeeren(); }
 
 const DOMAENEN = ["personal"];
 /** Avant LOT 4f, le texte fixe de ce qui n'était pas jugé ; gardé pour les lecteurs anciens. Les écrans lisent `nichtGeprueftText(l)`. */
@@ -161,7 +165,7 @@ export function nichtGeprueftText(l) {
     const ja = ids.filter((id) => l.pruef[id] && l.pruef[id][d] && l.pruef[id][d].geprueft).length;
     if (ja === ids.length) continue;
     const gruende = [...new Set(ids.map((id) => l.pruef[id] && l.pruef[id][d] && !l.pruef[id][d].geprueft ? l.pruef[id][d].grund : null).filter(Boolean))];
-    teile.push(`${DOMAENE_NAME[d]}: ${ja} von ${ids.length} Schichten geprüft (${gruende.join("; ")})`);
+    teile.push(ja === 0 && gruende.length && gruende.every((g) => / nicht gelesen$/.test(g)) ? `${DOMAENE_NAME[d]}: nicht geprüft (${gruende.join("; ")})` : `${DOMAENE_NAME[d]}: ${ja} von ${ids.length} Schichten geprüft (${gruende.join("; ")})`);   // R2 R-2 (19.12, COORD) : rien de lu → « nicht geprüft (… nicht gelesen) », jamais « 0 von n » (le vrai 0, jugé, reste)
   }
   if (!l.buero || !l.buero.gelesen) teile.push(`${DOMAENE_NAME.buero}: nicht geprüft (${l.buero ? l.buero.grund : "Vertretungsplan nicht gelesen"})`);
   teile.push("Katalog: in den Verdikten nicht geprüft");
@@ -175,18 +179,23 @@ export function anzeigeEcht(v, a, bedarf = null, l = null) {
   const p = l && l.pruef ? l.pruef[v.engagementId] || null : null;
   const je = p && l.g ? l.g.jeEngagement.find((x) => x.engagementId === v.engagementId) || null : null;
   const artikel = l && l.welt && l.welt.material && Array.isArray(l.welt.material.artikel) ? l.welt.material.artikel : [];
-  const vg = p ? verdiktGesamt(v, je, p, { artikelName: (id) => { const x = artikel.find((y) => y.id === id); return x ? x.name : null; } }) : v;
+  const vg = p ? verdiktGesamt(v, je, p, { artikelName: (id) => { const x = artikel.find((y) => y.id === id); return x ? x.name : null; }, mittel: mittelGruende(l, v.engagementId) }) : v;   // K-R5b : AUS → []
   const m = mitDatenstand(vg, a, p ? pflichtDomaenen(p) : DOMAENEN);
   const b = bedarf || (a.eingabe.bedarfe || []).find((x) => x.engagementId === v.engagementId) || null;
   return {
     id: m.id, kurz: kurzId(m.id), zustand: m.zustand, baustelle: txt(v.baustelle) || txt(b && b.baustelle) || "—",
     engagementId: v.engagementId, segment: v.segment ? { ...v.segment } : null,
     // « Quelle nicht gelesen: … » : les pastilles de sources le disent déjà, une fois
-    gruende: m.gruende.filter((g) => g.code !== "QUELLE_NICHT_GELESEN").map((g) => g.text), fehlend: m.fehlend.map((f) => `${f.anzahl} × ${f.funktion}`), quellen: { ...m.quellen },
-    tag: segmentText(v.segment), team: b ? `Team ${b.posten.map((p0) => p0.funktion).join(" + ")}` : "", zeile: zustandZeile(m),
-    ...(p ? { domaenen: { ...vg.domaenen }, v1: v1Zeile(l.v1, v.engagementId) } : {}),
+    gruende: m.gruende.filter((g) => g.code !== "QUELLE_NICHT_GELESEN").map((g) => grundOhneId(g, a.eingabe.bedarfe, segmentText)), fehlend: m.fehlend.map((f) => `${f.anzahl} × ${f.funktion}`), quellen: { ...m.quellen },
+    tag: segmentText(v.segment), team: b ? `Team ${b.posten.map((p0) => funktionR2(p0.funktion)).join(" + ")}` : "",   /* R2 (COORD) : « Team 300 RV + 100 SI », l'écriture officielle */ zeile: zustandZeile(m),
+    ...(p ? { domaenen: { ...vg.domaenen }, v1: v1Zeile(l.v1, v.engagementId) } : {}), ...(v.detail && Array.isArray(v.detail.teams) ? { planTeams: v.detail.teams.map((t) => ({ posten: (Array.isArray(t && t.posten) ? t.posten : []).map((x) => ({ fest: !!(x && x.fest === true) })) })) } : {}),   // R2 R-6 : le plan de la Schicht pour la Lage (drapeaux « tenu par le plan » seulement, aucun nom)
   };
 }
+// SELBST (19.12, revue du delta R2) : aucun id ni code brut en texte. Tout ce fichier ne tourne que sous concept:v2_echte_daten_1217
+// (AUS : rien n'est calculé) ; le funktionsLabel commun n'est PAS changé (il sert hors V2).
+export const EINE_PERSON = "eine Person";
+/** La fonction dans l'écriture officielle « 100 SI » ; un code hors catalogue → « eine Funktion » (jamais le code brut). */
+export const funktionR2 = (code) => (FUNKTIONS_KATALOG.some((f) => f.code === String(code)) ? funktionsLabel(code) : "eine Funktion");
 const inWoche = (l) => (v) => l.woche.has(v.engagementId);
 const zeitOrdnung = (x, y) => (x.segment ? x.segment.von : 0) - (y.segment ? y.segment.von : 0) || (x.baustelle < y.baustelle ? -1 : 1);
 
@@ -200,7 +209,7 @@ export function echteVerdikte(stand, opt = {}) {
 export function echterPlan(stand, opt = {}) {
   const l = lauf(stand, opt);
   const { a, von, bis, r } = l;
-  const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || x.id]));
+  const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || EINE_PERSON]));   // SELBST (19.12) : jamais l'id en texte
   const zeilen = a.eingabe.bedarfe.filter(inWoche(l)).sort((x, y) => x.segment.von - y.segment.von || (x.baustelle < y.baustelle ? -1 : 1)).map((b) => {
     const v = r.verdikte.find((x) => x.engagementId === b.engagementId);
     // la case montre le PLAN (qui y est inscrit), jamais la proposition du moteur : le verdict dit si elle tient
@@ -208,11 +217,11 @@ export function echterPlan(stand, opt = {}) {
     const posten = [];
     for (const p of b.posten) for (let k = 0; k < p.anzahl; k += 1) {
       const z = im.filter((x) => x.rolle === p.funktion)[k];
-      posten.push({ key: `${p.funktion}-${k}`, funktion: p.funktion, wer: z ? anzeige.get(z.ressourceId) || z.ressourceId : null });
+      posten.push({ key: `${p.funktion}-${k}`, funktion: p.funktion, wer: z ? anzeige.get(z.ressourceId) || EINE_PERSON : null });
     }
     return { id: b.engagementId, baustelle: txt(b.baustelle) || "—", zeit: segmentText(b.segment), posten, verdikt: v ? anzeigeEcht(v, a, b, l) : null };
   });
-  return { von, bis, zeilen, quellen: { ...a.quellen }, stand: a.stand, fehlend: fehlendeQuellen(a, DOMAENEN), nichtGeprueft: nichtGeprueftText(l),
+  return { von, bis, zeilen, quellen: { ...a.quellen }, stand: a.stand, fehlend: fehlendeQuellen(a, fehlDomaenen()), nichtGeprueft: nichtGeprueftText(l),
     v1: l.v1.text, buero: bueroAnzeige(l) };
 }
 
@@ -233,19 +242,19 @@ export function echteDoppelbelegungen(stand, opt = {}) {
 }
 function doppelbelegungenRechnen(l) {
   const { a } = l;
-  return { faelle: doppeltKonflikte(l).map((k) => doppeltFall(l, k)), quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, DOMAENEN) };
+  return { faelle: doppeltKonflikte(l).map((k) => doppeltFall(l, k)), quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, fehlDomaenen()) };
 }
 /** LOT 7 : les cas, un par un (pour le calcul par étapes de rechnen.js). LOT 4f : au moins une des Schichten dans la semaine. */
 export const doppeltKonflikte = ({ r, woche }) => r.konflikte.filter((k) => k.code === "DOPPELT_EINGEPLANT" && k.engagementIds.length >= 2
   && (!woche || k.engagementIds.some((id) => woche.has(id))));
 export function doppeltFall({ a }, k) {
-  const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || x.id]));
+  const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || EINE_PERSON]));   // SELBST (19.12) : jamais l'id en texte
   const ids = k.engagementIds.slice(0, 2);
   const t = koennenTeilen(a.eingabe, { ressourceId: k.ressourceId, engagementIds: ids });
   const bed = ids.map((id) => a.eingabe.bedarfe.find((b) => b.engagementId === id));
   return {
-    person: anzeige.get(k.ressourceId) || k.ressourceId, ressourceId: k.ressourceId, zeit: segmentText(k.segment),
-    baustellen: bed.map((b) => (b ? txt(b.baustelle) : "—")), antwort: t.antwort, satz: t.text,
+    person: anzeige.get(k.ressourceId) || EINE_PERSON, ressourceId: k.ressourceId, zeit: segmentText(k.segment),
+    baustellen: bed.map((b) => (b ? txt(b.baustelle) : "—")), antwort: t.antwort, satz: textOhneIds(t.text, a.eingabe.bedarfe),
     verdikte: t.gemeinsam.verdikte.map((v) => anzeigeEcht(v, a)),   // la question « et si » est une question de personnel
   };
 }
@@ -277,9 +286,9 @@ const varianteZeile = (id, name, lx, zusatz) => {
   const posten = teams.flatMap((t) => t.posten || []);
   return {
     id, name, zustand, verdikte: v,
-    grund: offen ? `${offen} von ${v.length} Schichten nicht bereit.` : "Alle Schichten bereit.",
-    stunden: std(Math.max(0, gefordert - betroffen)), gefordert: std(gefordert),
-    teams: `${teams.filter((t) => t.vollstaendig).length} von ${teams.length}`, posten: `${posten.filter((p) => p.ressourceId).length} von ${posten.length}`,
+    grund: offen ? `${offen} von ${v.length} Schichten nicht bereit.` : v.length ? "Alle Schichten bereit." : "Keine Schicht gelesen.",   // R2 (COORD) : liste vide → jamais « Alle Schichten bereit »
+    stunden: v.length ? std(Math.max(0, gefordert - betroffen)) : "nicht gelesen", gefordert: v.length ? std(gefordert) : "nicht gelesen",   // R2 (COORD) : liste vide → « nicht gelesen »
+    teams: v.length ? `${teams.filter((t) => t.vollstaendig).length} von ${teams.length}` : "nicht gelesen", posten: v.length ? `${posten.filter((p) => p.ressourceId).length} von ${posten.length}` : "nicht gelesen",
     zusatz,
   };
 };
@@ -305,7 +314,7 @@ function vergleichRechnen(l, g1fertig = null) {
   const g1 = n ? (g1fertig || gesamtPruefen({ ...welt, personal: { ...welt.personal, ressourcen: [...(welt.personal.ressourcen || []), ...plus] } })) : l.g;
   const l1 = { ...l, g: g1, r: g1.personal };
   return {
-    von, bis, quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, DOMAENEN), nichtGeprueft: nichtGeprueftText(l), v1: l.v1.text,
+    von, bis, quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, fehlDomaenen()), nichtGeprueft: nichtGeprueftText(l), v1: l.v1.text,
     varianten: [
       varianteZeile("P0", "P0 · Plan wie gelesen", l, "keine Änderung"),
       varianteZeile("P1", "P1 · mit Verstärkung je offenem Posten", l1, n ? `${n} Verstärkung${n === 1 ? "" : "en"} angenommen, nichts gespeichert · Kosten: nicht gemessen` : "kein offener Posten: nichts hinzugefügt"),

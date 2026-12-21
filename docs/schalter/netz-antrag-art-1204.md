@@ -1,4 +1,4 @@
-# Schalter `netz:antrag_art_1204` (Server + Edge) — die ART eines Antrags erreicht die Glocke `antrag_neu`
+# `netz:antrag_art_1204` — Schalter `netz:antrag_art_1204` (Server + Edge) — die ART eines Antrags erreicht die Glocke `antrag_neu`
 
 04.12.2026, M10, Los T2 „Starter am Server sichtbar“ (Familie b). Migration `20261204200200_netz_antrag_art.sql`.
 Standard **AUS** (Schlüssel fehlt in `read_from`). Inverse: `supabase/rollback/20261204200200_netz_antrag_art_inverse.sql`.

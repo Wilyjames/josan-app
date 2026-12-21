@@ -31,9 +31,9 @@ const PAIE = [/(^|\/)lohn[^/]*$/i, /(^|\/)lohnsaetze/i, /^src\/lib\/lohn/i, /^sr
 // I130e, tête 3d0981f0ad : fp-03, ap-05s, i151-01, fr-01c, ap-05oc, fr-05 SANS OBJET (pruefen 8/8 tête nue) ; eg-02 déjà dedans.
 // i154f et i154h EN PREMIER : sans eux, la régénération de fichenIndex / schalterManifest en fin de chaîne LIT la paie.
 export const CHAINE = ["ls-p1", "ls-p1g", "ls-p5nc", "ls-p4n", "ls-p7", "lg2-01d", "gc-01", "rpp-03",   /* a75a845981 : n2-02 SANS OBJET (T4 C1 dfb92faa45/c5af0e6114 : la Lage reçoit le résultat de lageWoche.js), n2-02bc déjà dedans */
-  "fp-00e", "fp-01", "fp-02", "fp-02p", "ap-01", "ap-03", "rn-02e", "sm-01", "sm-02",
+  "fp-00e", "fp-01", "fp-02", "fp-02p", "ap-01b", "ap-03", "rn-02e", "sm-01", "sm-02",
   "af-03", "a104-01", "fr-04d",
-  "i161-01", "i162", "i150e-02", "i163b-02"];   // I164 00-05 : posables sur a75a845981, DÉJÀ DEDANS sur 643d9432fd (C1)   // a75a845981 : n2-02 / n2-02bc sortis (T4). bb612c980c : i154f/i154h/i150e-01, eg-03, sk-06/07 posés par C1 ; i154c sans objet ; fp-00 → fp-00e
+  "i161-01"];   // I130f (7f29601cca) : ap-01 → ap-01b ; i162 DÉJÀ DEDANS (C1 42096e8a0b) ; i150e-02 → 02c (sans i161b) / 02d (après i161b), puis i163b-02 : en arbre 2 ;   // I164 00-05 : posables sur a75a845981, DÉJÀ DEDANS sur 643d9432fd (C1)   // a75a845981 : n2-02 / n2-02bc sortis (T4). bb612c980c : i154f/i154h/i150e-01, eg-03, sk-06/07 posés par C1 ; i154c sans objet ; fp-00 → fp-00e
 // fp-02 : --exclude des 5 fiches que C1 a déjà complétées (I130 §2).
 const FR01_1219 = ["concept-v2-buero-listen-1219.md", "fix-planspiel-namen-recht-1219.md", "fix-quellen-widerspruch-1219.md", "fix-schluss-veraltet-1219.md",
   "fix-v2-dossier-garde-1219.md", "fix-v2-eskalation-katalog-1219.md", "fix-v2-leitung-kennung-1219.md", "fix-v2-signal-domaenen-1219.md",
@@ -45,7 +45,7 @@ const EXCLUDE = { "fr-01c": FR01_1219, "fp-02": [...["concept-v2-audit-10-4-1219
 // Arbre 2 : [branche à fusionner (ou null), patchs qui en dépendent].
 // I130d : montages, zyklus-traeger, appelants-a et fristen-fragil sont dans 39748265ab (rpn-01m, ae-01b, aa-01, ff-01, ff-rt2 : sans objet).
 export const BRANCHES = [["reprise/c2-seul-a54-appelants-1219", ["a54-01", "a54-02"]],   // a54-03 : sans objet sur bb612c980c (audit54 18/18 tête nue)
-  ["reprise/c2-seul-regles-ecran-1219", ["n1s-02", "i163b-01"]], ["reprise/c2-seul-i161b-1219", ["i161b-01"]]];   // I130e : branches hors tête exigées
+  ["reprise/c2-seul-regles-ecran-1219b", []], ["reprise/c2-seul-i161b-1219d", ["i161b-01", "i150e-02d", "i163b-02"]]];   // I130f : branches rebasées sur 7f29601cca ; n1s-02 et i163b-01 DÉJÀ DEDANS (SELBST ; C1 ea2ea6ad5d)
 
 const GENERES = { "src/modules/zwillingRegler/leitstand/fichenIndex.json": "scripts/zwilling-fichen-index.mjs",
   "src/modules/zwillingRegler/messung/schalterManifest.json": "scripts/messung-schalter-manifest.mjs",

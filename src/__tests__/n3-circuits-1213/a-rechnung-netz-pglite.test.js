@@ -7,6 +7,7 @@
 //   ③ business:rechnung_ueberfaellig_1213 : plus de borne de 60 jours
 //   ④ parité avec le client (rechnungUeberfaelligListe) ; droits ; inverse = corps d'hier
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -79,7 +80,7 @@ describe("N3 · Rechnung réseau · ③ relance tant que ni payée ni stornée",
 describe("N3 · Rechnung réseau · ④ droits, inverse", () => {
   it("service_role seul ; l'inverse remet le corps d'hier (la clé N3 n'a plus d'effet)", async () => {
     for (const k of ["chefin", "statistiker", "ma"]) expect(await als(db, k, () => code(db.query("select public.tagesbericht_netz_ereignisse_rechnung()")))).toBe("42501");
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261213200100_netz_n3_rechnung_eine_quelle_inverse.sql"), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261213200100_netz_n3_rechnung_eine_quelle_inverse.sql"), "utf8")));
     const r = await fakten();
     expect(von(r, "rechnung:ausgang_ueberfaellig")).toEqual(["U-12", "U-BEZ-Z", "U-NB"]);
     const src = (await q("select prosrc from pg_proc where oid = 'public.tagesbericht_netz_ereignisse_rechnung()'::regprocedure"))[0].prosrc;

@@ -23,7 +23,7 @@
 // ════════════════════════════════════════════════════════════════════
 
 import { describe, it, expect, beforeAll } from "vitest";
-import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, existsSync, statSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {

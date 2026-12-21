@@ -8,6 +8,7 @@
 //   ③ le Netz : D2 → netzLauf → « Ablauf starten: materialbestellung » (S112, niveau 1), écrit par la porte existante
 //   ④ droits (service_role seul, SECURITY DEFINER, search_path '') · ⑤ inverse (refus sous la clé, puis la fonction tombe)
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -141,7 +142,7 @@ describe("RES PSA · ④ droits", () => {
 
 describe("RES PSA · ⑤ inverse", () => {
   it("refuse (55000) sous la clé ; clé AUS : la fonction tombe, aucune ligne touchée", async () => {
-    const rb = () => db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261214170100_res_psa_netz_inverse.sql"), "utf8"));
+    const rb = () => db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261214170100_res_psa_netz_inverse.sql"), "utf8")));
     await allesAn();
     expect(await code(rb())).toBe("55000");
     expect((await q("select to_regprocedure('public.tagesbericht_netz_ereignisse_psa()') f"))[0].f).not.toBeNull();

@@ -5,7 +5,7 @@
 //  ② clé AN : deux options, mot + icône, chacune appelle le geste réel ; geste absent → désactivée avec la raison.
 //  ③ vue empruntée (nurLesen) : rien.
 //  ④ gardes : aucun motif d'absence affiché, pas de <select>, pas de px hors 1px, cibles ≥ 2.75rem, aucune écriture ;
-//    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx à l'octet.
+//    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -21,9 +21,6 @@ import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
-const BASIS = "21031e1076";   // origin/reprise/pose-1217-l au départ de la fenêtre
-const POSE_N = "5b7489ad20";   // I107 ③ : épingles rebasées sur la tête de la pose n essai
-const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
@@ -117,15 +114,77 @@ describe("concept 10.5 · ④ gardes", () => {
     expect(a).not.toMatch(/maOptionen|MaOptionen|v2_ma_optionen/);
     const al = a.split("\n"), bl = b.split("\n");
     expect(bl.length).toBe(al.length);
-    // I107 ③ épingle rebasée sur la pose n 5b7489ad20 : 130 lignes (wc -l) = 129 de 21031e1076 + 1 ligne QUELLEN (standOder,
-    // 940dd78014) ; le lot n'en ajoute aucune. MaHeute.jsx et App.jsx : à l'octet de la pose n (A59, RECETTE-AN les ont changés après 21031e1076).
-    expect(bl.length).toBe(131);
+    // R3 (C3-BANCS-R1) : plus de nombre de lignes écrit (131) — il rougissait dès qu'un autre lot ajoutait une ligne à l'hôte. Le lot
+    // n'ajoute aucune ligne : bl.length === al.length ci-dessus, l'hôte sans les deux blocs ayant le même nombre de lignes que l'hôte testé.
     const diff = bl.map((l, i) => (l === al[i] ? null : i)).filter((i) => i !== null);
     expect(diff).toHaveLength(2);
     expect(al[diff[0]]).toBe('import { V2T_CSS } from "./stil.js";');
-    for (const i of diff) expect(basis(p).split("\n"), al[i]).toContain(al[i]);   // les 2 lignes complétées existaient déjà à 21031e1076
+    // Plus de sha figé (C3-BANCS-R1) : l'ancienne assertion « les 2 lignes complétées existaient à 21031e1076 » faisait double emploi
+    // avec la preuve ci-dessus (l'hôte SANS les deux blocs du lot, chacun trouvé exactement 1 fois sinon échec, a 0 trace et autant
+    // de lignes). Ici : les deux lignes complétées, une fois les blocs retirés, sont EXACTEMENT les lignes d'avant le lot — la
+    // première (import du CSS) est testée plus haut, la seconde est le retour d'origine ; toute autre modification est rouge.
+    expect(al[diff[1]]).toBe("  return <>{el}<V2TerrainMa {...p} /></>;");
     expect(al[diff[1]]).toMatch(/^ {2}return <>\{el\}<V2TerrainMa \{\.\.\.p\} \/><\/>;/);
-    for (const q of ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"]) expect(lies(q), q).not.toMatch(/maOptionen|MaOptionen|v2_ma_optionen/);
-    for (const q of ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"]) expect(lies(q), q).toBe(execFileSync("git", ["show", `${POSE_N}:${q}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));
+    const EPINGLES = ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"];
+    for (const q of EPINGLES) expect(lies(q), q).not.toMatch(/maOptionen|MaOptionen|v2_ma_optionen/);
+    // BASE CALCULÉE (C3-BANCS-R1, D2 de K-REVUE-4) — aucun sha figé : MaHeute.jsx a changé après la pose n par d'autres lots
+    // (dossier_audit, R-MA1, fusions de train) et l'ancienne égalité « à l'octet de 5b7489ad20 » était rouge pour une mauvaise raison.
+    // Ce que le banc prouve (et ce qu'il ne prouve pas) :
+    //  ① histoire complète exigée : clone superficiel → NON PROUVÉ ;
+    //  ② aucune modification non commitée de ces fichiers : une ligne non commitée ne s'attribue pas → NON PROUVÉ ;
+    //  ③ LOT = commits non-fusion qui touchent maoptionen/ : pour chacun, MaHeute.jsx et App.jsx sont inchangés (parent → commit) et l'hôte
+    //    V2TerrainMa.jsx garde autant de lignes (ajoutées = retirées) ;
+    //  ④ FENÊTRE M..HEAD, M = merge-base avec la référence NOMMÉE origin/reprise/pose-1218-n-essai (absente → NON PROUVÉ). Tout commit
+    //    de la fenêtre qui touche ces fichiers est examiné, FUSIONS COMPRISES (git log -m, diff contre chaque parent) : un commit
+    //    non-fusion y est inattribuable (NON PROUVÉ), sur la ligne principale ou apporté par le côté latéral d'une fusion ; une fusion qui
+    //    touche aussi maoptionen/ dans le MÊME diff contre un parent PORTEUR du lot l'est aussi ; les autres fusions (celles de train,
+    //    sans commit non-fusion sur ces fichiers) ne passent que par le contrôle ④bis ;
+    //  ⑤ aucune trace du lot par son nom (plus haut).
+    //  ④bis D4 : toute fusion de la fenêtre qui touche ces fichiers est comparée à la fusion AUTOMATIQUE de ses 2 parents
+    //    (git merge-tree --write-tree) : conflit sur ces fichiers, écart, ou plus de 2 parents → NON PROUVÉ.
+    // LIMITE écrite : le lot est déjà posé dans l'essai : ce qui s'y est passé AVANT M n'est couvert que par ③ et ⑤.
+    const git = (...a) => execFileSync("git", a, { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+    const LOT_DIR = "src/modules/v2/ansicht/maoptionen";
+    if (git("rev-parse", "--is-shallow-repository").trim() !== "false") throw new Error("NON PROUVÉ : clone superficiel (histoire incomplète)");
+    expect(git("diff", "--name-only", "HEAD", "--", ...EPINGLES, p).trim(), "MaHeute.jsx / App.jsx / hôte non commités : lignes inattribuables (NON PROUVÉ)").toBe("");
+    const lot = git("log", "--no-merges", "--format=%H", "--", LOT_DIR).split("\n").filter(Boolean);
+    if (lot.length === 0) throw new Error("NON PROUVÉ : aucun commit du lot trouvé dans l'histoire");
+    for (const c of lot) {
+      let eltern;
+      try { eltern = git("rev-parse", `${c}^`).trim(); } catch { throw new Error(`NON PROUVÉ : le commit ${c} du lot n'a pas de parent lisible`); }
+      expect(git("diff", "--name-only", eltern, c, "--", ...EPINGLES).trim(), `commit ${c} du lot : MaHeute.jsx / App.jsx inchangés`).toBe("");
+      // R3 : le lot n'ajoute aucune LIGNE à l'hôte (il en complète 2 : autant d'ajoutées que de retirées), calculé commit par commit
+      for (const z of git("diff", "--numstat", eltern, c, "--", p).split("\n").filter(Boolean)) { const [plus, minus] = z.split("\t"); expect(plus, `commit ${c} du lot : lignes ajoutées à l'hôte = lignes retirées`).toBe(minus); }
+    }
+    const REF = "origin/reprise/pose-1218-n-essai";
+    let M;
+    try { git("rev-parse", "--verify", "--quiet", `${REF}^{commit}`); M = git("merge-base", "HEAD", REF).trim(); } catch { throw new Error(`NON PROUVÉ : référence ${REF} (ou merge-base) introuvable`); }
+    const fenster = [...new Set(git("log", "-m", "--format=%H", `${M}..HEAD`, "--", ...EPINGLES).split("\n").filter(Boolean))];
+    for (const c of fenster) {
+      const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
+      // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté
+      // latéral d'une fusion, est inattribuable (autre lot ? lot ? ligne sans nom ?) → NON PROUVÉ. Voulu : une fusion honnête qui apporte
+      // MaHeute.jsx / App.jsx par un commit latéral est donc NON PROUVÉ aussi.
+      if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
+      if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
+      for (const par of eltern) {
+        const dateien = git("diff", "--name-only", par, c, "--", ...EPINGLES).trim();
+        if (dateien === "") continue;
+        // un parent SANS le lot (ex. la prod fusionnée au train) donne un diff qui contient tout le lot : il ne dit rien
+        try { git("cat-file", "-e", `${par}:${LOT_DIR}/MaOptionen.jsx`); } catch { continue; }
+        expect(git("diff", "--name-only", par, c, "--", LOT_DIR).trim(), `NON PROUVÉ : la fusion ${c} (parent ${par}) touche ${dateien.replace(/\n/g, ", ")} ET le lot dans le même diff`).toBe("");
+      }
+      // D4 (K-REVUE-4) : une fusion qui touche ces fichiers doit être la fusion AUTOMATIQUE de ses deux parents, sans une ligne écrite
+      // dedans : git merge-tree --write-tree p1 p2 ; un conflit sur ces fichiers (résolution à la main) ou un écart → NON PROUVÉ.
+      if (eltern.length === 2) {
+        let ausgabe = "", konflikt = false;
+        try { ausgabe = git("merge-tree", "--write-tree", "--name-only", eltern[0], eltern[1]); } catch (e) { if (e.status !== 1 || !e.stdout) throw new Error(`NON PROUVÉ : merge-tree de la fusion ${c} n'a pas répondu (${e.status})`); ausgabe = e.stdout.toString("utf8"); konflikt = true; }
+        const zeilen = ausgabe.split("\n"), baum = zeilen[0].trim();
+        const konfl = zeilen.slice(1).filter((z) => EPINGLES.includes(z.trim()));
+        if (konfl.length) throw new Error(`NON PROUVÉ : la fusion ${c} est en CONFLIT sur ${konfl.join(", ")} : résolution à la main, inattribuable`);
+        expect(/^[0-9a-f]{40,64}$/.test(baum), `arbre de fusion automatique de ${c} (${konflikt ? "conflit ailleurs" : "sans conflit"})`).toBe(true);
+        expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim(), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");
+      }
+    }
   });
 });

@@ -22,7 +22,7 @@
 //  chiffres ne doit exister deux fois.
 // ------------------------------------------------------------
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import {
   SCHIRM_ECLUSE_WARTEN_MIN, SCHIRM_SONDE_MAX_MIN, SCHIRM_RESERVE_MIN,
   schirmPlafondMin, MESSUNGEN_JE_TAG_MAX, SCHIRM_GARDE_MIN,

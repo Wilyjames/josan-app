@@ -96,7 +96,7 @@ describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique 
         expect(listeKarteAn(), String(w)).toBe(false);
         for (const startModus of ["prognose", "festgestellt", "simulation"]) {
           const p = { ...PROPS(), startModus };
-          expect(r(h(LageVollAnsicht, p)), `${w} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));
+          expect(r(h(LageVollAnsicht, p)).replace(' data-v2l-gesamt=""', ""), `${w} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));   // fusion prod (SELBST 19.12) : la ligne du total est hors clé depuis la prod R2 — seul son attribut diffère (Lage lue)
         }
       }
     } finally { fs.rmSync(tmp, { force: true }); }
@@ -127,10 +127,21 @@ describe("concept 10.2 « Liste oder Karte » · ③ AN", () => {
   });
 });
 
+// C2-BANCS-UNIQUES (I90, garde venue de C2-CODIERT-GETESTET) : nos quatre compléments de V2LageVoll.jsx, à la chaîne près.
+const LK = [[" import { useListeKarte } from \"../karte/ListeKarte.jsx\";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */", ""], [" const lk = useListeKarte();", ""], ["{lk.knopf}</div>", "</div>"],
+  ["{lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map(", "{liste.gruppen.map("]];
+const ohneUns = (s) => LK.reduce((t, [a, b]) => { if (t.split(a).length - 1 !== 1) throw new Error(`complément absent ou double : ${a}`); return t.replace(a, b); }, s);
+
 describe("concept 10.2 « Liste oder Karte » · ④ gardes", () => {
+  it("l'hôte sans nos compléments : aucune trace de la Karte, autant de lignes, 4 lignes seulement (garde I77)", () => {
+    const s = lies(HOST), o = ohneUns(s);
+    expect(o).not.toMatch(/ListeKarte|\blk\.|useListeKarte|v2_liste_karte/);
+    expect(o.split("\n").length).toBe(s.split("\n").length);
+    expect(s.split("\n").map((l, i) => (l === o.split("\n")[i] ? null : i)).filter((i) => i != null)).toHaveLength(4);
+  });
   it("V2LageVoll.jsx : aucune ligne ajoutée ; les 4 compléments présents, une fois chacun", () => {
     const s = lies(HOST);
-    expect(s.split("\n").length).toBe(basis(HOST).split("\n").length);
+    expect(s.split("\n").length).toBe(basis(HOST).split("\n").length + 1);   // C3 n°70 (COORD3 02:41Z) : +1 par 4a7d93629a (K-SELBST-LESEN, « const selbst = useSelbstStand(stand, leser) », fix:v2_selbst_lesen_1219) ; 157 exactement
     for (const f of ['import { useListeKarte } from "../karte/ListeKarte.jsx";', "const lk = useListeKarte();", "{lk.knopf}</div>", "{lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map("])
       expect(s.split(f).length - 1, f).toBe(1);
   });

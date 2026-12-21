@@ -1,4 +1,4 @@
-# Interrupteur `fix:abwesenheit_fremd_maid_1218` — l'Änderung d'un Urlaub accordé se garde par la fiche (18.12.2026, ROUGES 1218)
+# `fix:abwesenheit_fremd_maid_1218` — Interrupteur `fix:abwesenheit_fremd_maid_1218` — l'Änderung d'un Urlaub accordé se garde par la fiche (18.12.2026, ROUGES 1218)
 
 Lieu : `public.app_config`, ligne `key = 'read_from'`, entrée `"fix:abwesenheit_fremd_maid_1218"`. Seule la valeur `"an"` allume ; absente ou autre = AUS.
 Lu côté CLIENT par `aenderungMaIdAn()` (`src/modules/abwesenheit/aenderungMaId.js`, `schalterAn(...) === true`, repli false) et côté SERVEUR par la greffe de `app_state_ma_eintrag_eigen` (migration `20261218470000_abwesenheit_fremd_maid.sql`, inverse dans `supabase/rollback/`).

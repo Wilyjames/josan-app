@@ -26,7 +26,7 @@ import { prognoseHostLesen, NOCH_NICHT } from "../hostLesen.js";
 import { PrognoseEcht } from "../PrognoseEcht.jsx";
 import { V2_PROGNOSE_ECHT, KEIN_RECHT } from "../prognoseEcht.js";
 
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 const ECHT = "concept:v2_echte_daten_1217";
 const ZEIT = { [V2_ECRAN_ZEIT]: "an", [ZEIT_GENAU_SCHLUESSEL]: "an" };
 const JETZT = new Date("2026-12-19T10:00:00Z");

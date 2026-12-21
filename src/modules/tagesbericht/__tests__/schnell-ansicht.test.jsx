@@ -285,7 +285,7 @@ describe("① rendu réel (react-dom/server)", async () => {
   });
 
   it("cas 13 · pas d'envoi sans écran ouvert : aucune API serviceWorker, BackgroundSync, sendBeacon, Worker ni minuterie répétée dans le module", async () => {
-    const { readdirSync, readFileSync, statSync } = await import("node:fs");
+    const { readdirSync, readFileSync, statSync } = (await import("../../../../scripts/paie-garde.mjs")).gardeFsStreng((await import("node:fs")).default);   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
     const { fileURLToPath } = await import("node:url");
     const wurzel = fileURLToPath(new URL("../", import.meta.url));
     const dateien = [];

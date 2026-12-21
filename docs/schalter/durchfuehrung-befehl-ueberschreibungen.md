@@ -20,3 +20,5 @@ Seulement là où une surcharge des Stammdaten RETIRE le domaine `durchfuehrung`
 ## Basculer
 `… value || '{"durchfuehrung.befehl_ueberschreibungen":"an"}'::jsonb …` ; retour : `value - 'durchfuehrung.befehl_ueberschreibungen'`.
 Aucun texte neuf.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fahrgemeinschaft“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Fuhrpark, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6042` (`view==="fahrgemeinschaft"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

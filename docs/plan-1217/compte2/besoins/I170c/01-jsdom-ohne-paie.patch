@@ -1,0 +1,122 @@
+diff --git a/src/__tests__/c2-vsk-1219/_ohnePaie.js b/src/__tests__/c2-vsk-1219/_ohnePaie.js
+new file mode 100644
+index 00000000000..0ad6fedb14a
+--- /dev/null
++++ b/src/__tests__/c2-vsk-1219/_ohnePaie.js
+@@ -0,0 +1,51 @@
++// ============================================================
++//  C2-VSK (I150k, compte 2) · RÈGLE C1 07:44Z — LA PAIE NI LUE NI CHARGÉE. Importé EN PREMIER par chaque banc du lot.
++//  Les écrans V2 montés (Lage, Vergleich, Krise, Dossier, Wochenplan, Tafel) et la table des droits atteignent, par leur graphe
++//  d'import (souvent des import() paresseux de l'app), des modules de paie. Chacun est remplacé ici par une ATTRAPPE
++//  (./_paieAttrappe.js) : le fichier de paie n'est jamais ouvert, et toute fonction de paie APPELÉE lève. Les bancs restant
++//  verts, aucun chemin testé ne calcule avec la paie. Liste tirée du graphe d'import (noms testés par istPaie AVANT lecture,
++//  outil hors dépôt) ; elle est vérifiée par le banc ohne-paie-1219.test.js (tout module de paie du graphe est ici).
++//  Preuve : node --import paie-garde.wache.mjs vitest run <banc> → « [wache] N lectures, 0 paie ».
++// ============================================================
++import { vi } from "vitest";
++
++vi.mock("../../lib/lohn.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohn.js"));
++vi.mock("../../lib/lohnEinstellungenWirkung.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohnEinstellungenWirkung.js"));
++vi.mock("../../lib/lohnEntscheide1111.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohnEntscheide1111.js"));
++// lohnKontoProfile : appelé par les droits (rechte.js, roles.js) — remplacé comme I160h b1497a8b1a : le profil seul, aucun droit de paie.
++vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));
++vi.mock("../../lib/lohnMineurs.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohnMineurs.js"));
++vi.mock("../../lib/lohnSchalter1117b1e.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohnSchalter1117b1e.js"));
++vi.mock("../../lib/lohnarten.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohnarten.js"));
++vi.mock("../../lib/lohnsaetze.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/lohnsaetze.js"));
++vi.mock("../../lib/woche.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/lib/woche.js"));
++vi.mock("../../modules/antraege/lohnAuditFix1208.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/antraege/lohnAuditFix1208.js"));
++vi.mock("../../modules/dateien/lohnexport.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/dateien/lohnexport.js"));
++vi.mock("../../modules/dokumentation/buecher/lohn.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/dokumentation/buecher/lohn.js"));
++vi.mock("../../modules/fuhrpark/lohnEntscheidung.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/fuhrpark/lohnEntscheidung.js"));
++vi.mock("../../modules/lohn/auditFix1208.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/auditFix1208.js"));
++vi.mock("../../modules/lohn/azk.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/azk.js"));
++vi.mock("../../modules/lohn/azkAuszahlungMonat.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/azkAuszahlungMonat.js"));
++vi.mock("../../modules/lohn/azkEinstellungenRegel.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/azkEinstellungenRegel.js"));
++vi.mock("../../modules/lohn/buero.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/buero.js"));
++vi.mock("../../modules/lohn/fuhrparkAbzug.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/fuhrparkAbzug.js"));
++vi.mock("../../modules/lohn/istGilt.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/istGilt.js"));
++vi.mock("../../modules/lohn/klaerung.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/klaerung.js"));
++vi.mock("../../modules/lohn/logic.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/logic.js"));
++vi.mock("../../modules/lohn/lohnGruppeKategorien.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/lohnGruppeKategorien.js"));
++vi.mock("../../modules/lohn/lohnGruppeMaId.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/lohnGruppeMaId.js"));
++vi.mock("../../modules/lohn/lohnGruppeQuelle.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/lohnGruppeQuelle.js"));
++vi.mock("../../modules/lohn/lohnMonatQuelle.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/lohnMonatQuelle.js"));
++vi.mock("../../modules/lohn/lohnMonatRezept.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/lohnMonatRezept.js"));
++vi.mock("../../modules/lohn/mindestGrund.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/mindestGrund.js"));
++vi.mock("../../modules/lohn/nachweis.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/nachweis.js"));
++vi.mock("../../modules/lohn/rechte.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/rechte.js"));
++vi.mock("../../modules/lohn/repository.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/repository.js"));
++vi.mock("../../modules/lohn/sonderfall.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/sonderfall.js"));
++vi.mock("../../modules/lohn/vertragsWochen.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/lohn/vertragsWochen.js"));
++vi.mock("../../modules/statistik/lohnPforte.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/statistik/lohnPforte.js"));
++vi.mock("../../modules/statistik/lohnSichtbarkeit.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/statistik/lohnSichtbarkeit.js"));
++vi.mock("../../modules/statistik/lohnkosten.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/statistik/lohnkosten.js"));
++vi.mock("../../modules/zeitbefund/maLohnSicht.js", async () => (await import("./_paieAttrappe.js")).attrappe("src/modules/zeitbefund/maLohnSicht.js"));
++
++export const PAIE_ATTRAPPEN = ["src/lib/lohn.js", "src/lib/lohnEinstellungenWirkung.js", "src/lib/lohnEntscheide1111.js", "src/lib/lohnKontoProfile.js", "src/lib/lohnMineurs.js", "src/lib/lohnSchalter1117b1e.js", "src/lib/lohnarten.js", "src/lib/lohnsaetze.js", "src/lib/woche.js", "src/modules/antraege/lohnAuditFix1208.js", "src/modules/dateien/lohnexport.js", "src/modules/dokumentation/buecher/lohn.js", "src/modules/fuhrpark/lohnEntscheidung.js", "src/modules/lohn/auditFix1208.js", "src/modules/lohn/azk.js", "src/modules/lohn/azkAuszahlungMonat.js", "src/modules/lohn/azkEinstellungenRegel.js", "src/modules/lohn/buero.js", "src/modules/lohn/fuhrparkAbzug.js", "src/modules/lohn/istGilt.js", "src/modules/lohn/klaerung.js", "src/modules/lohn/logic.js", "src/modules/lohn/lohnGruppeKategorien.js", "src/modules/lohn/lohnGruppeMaId.js", "src/modules/lohn/lohnGruppeQuelle.js", "src/modules/lohn/lohnMonatQuelle.js", "src/modules/lohn/lohnMonatRezept.js", "src/modules/lohn/mindestGrund.js", "src/modules/lohn/nachweis.js", "src/modules/lohn/rechte.js", "src/modules/lohn/repository.js", "src/modules/lohn/sonderfall.js", "src/modules/lohn/vertragsWochen.js", "src/modules/statistik/lohnPforte.js", "src/modules/statistik/lohnSichtbarkeit.js", "src/modules/statistik/lohnkosten.js", "src/modules/zeitbefund/maLohnSicht.js"];
+diff --git a/src/__tests__/c2-vsk-1219/_paieAttrappe.js b/src/__tests__/c2-vsk-1219/_paieAttrappe.js
+new file mode 100644
+index 00000000000..223a5687bb9
+--- /dev/null
++++ b/src/__tests__/c2-vsk-1219/_paieAttrappe.js
+@@ -0,0 +1,23 @@
++// C2-VSK (I150k) · l'attrappe d'un module de paie (voir ./_ohnePaie.js) : un espace de noms dont CHAQUE export est une
++// fonction qui lève à l'appel (« banc : appel de paie »). Le fichier de paie n'est jamais ouvert ; rien n'est calculé.
++//  Seule exception : la POSE d'un lecteur au chargement de l'app (`lohnEntscheideQuelle(schalterAn)`, `…QuelleSetzen(fn)` dans
++//  data/backendFlag.js) — un nom de pose (…Quelle, …Setzen, …Leser) appelé avec des fonctions seulement : ne fait rien, rend
++//  undefined (la paie reçoit un lecteur qu'elle n'utilisera jamais ; aucun calcul). Tout autre appel lève.
++export const POSE = /(Quelle|Setzen|setzen|Leser|LeserSetzen)$/;
++export const POSEN = [];   // relevé des poses acceptées (le banc ohne-paie les liste)
++export function attrappe(pfad) {
++  const ruf = (name) => Object.freeze(function paieAttrappe(...a) {
++    if (POSE.test(String(name)) && a.length > 0 && a.every((x) => typeof x === "function" || x == null)) { POSEN.push(`${pfad} · ${String(name)}`); return undefined; }
++    throw new Error(`banc : appel de paie refusé (${pfad} · ${String(name)})`);
++  });
++  const cache = new Map();
++  return new Proxy({ __esModule: true }, {
++    get: (t, k) => {
++      if (k === "__esModule") return true;
++      if (typeof k === "symbol" || k === "then") return undefined;
++      if (!cache.has(k)) cache.set(k, ruf(k));
++      return cache.get(k);
++    },
++    has: (t, k) => typeof k === "string" && k !== "then",
++  });
++}
+diff --git a/src/lib/__tests__/fix-planspiel-laufend-null-1219.test.jsx b/src/lib/__tests__/fix-planspiel-laufend-null-1219.test.jsx
+index 769d198dc3a..9cf781584ec 100644
+--- a/src/lib/__tests__/fix-planspiel-laufend-null-1219.test.jsx
++++ b/src/lib/__tests__/fix-planspiel-laufend-null-1219.test.jsx
+@@ -4,6 +4,7 @@
+ // ② AN (+ fix:planspiel_null_1218 AN), intérieurs sans source (tous les domaines, chefin) : plus aucun « 0 laufend ».
+ // ③ AN, sources toutes lues : un vrai « 0 laufend » reste 0 ; une ligne avec des objets garde son nombre.
+ // ④ gardes : ni paie, ni supabase, ni écriture. DONNÉES INVENTÉES.
++import "../../__tests__/c2-vsk-1219/_ohnePaie.js";   // I170c (C2) : EN PREMIER — la paie remplacée par des attrappes, jamais lue (banc prouvable sous paie-garde.wache)
+ import { describe, it, expect, afterEach } from "vitest";
+ import fs from "node:fs";
+ import path from "node:path";
+diff --git a/src/lib/__tests__/fix-planspiel-null-1218.test.jsx b/src/lib/__tests__/fix-planspiel-null-1218.test.jsx
+index 29c50144384..36f2b9d1ad3 100644
+--- a/src/lib/__tests__/fix-planspiel-null-1218.test.jsx
++++ b/src/lib/__tests__/fix-planspiel-null-1218.test.jsx
+@@ -2,6 +2,7 @@
+ // ① AUS : chaque fonction rend null et chaque appel dans les vues est « f(…) || ancien » / « f(…) ? nouveau : ancien » → l'ancien
+ //    rendu, à l'octet ; ② AN, intérieur SANS source (18 domaines, chefin) : plus aucun 0 affiché, « nicht gelesen » à la place ;
+ // ③ AN, listes LUES et vides : 0 et « niemand » restent ; ④ le Wochenplan. DONNÉES INVENTÉES.
++import "../../__tests__/c2-vsk-1219/_ohnePaie.js";   // I170c (C2) : EN PREMIER — la paie remplacée par des attrappes, jamais lue (banc prouvable sous paie-garde.wache)
+ import { describe, it, expect, afterEach } from "vitest";
+ import fs from "node:fs";
+ import path from "node:path";
+diff --git a/src/modules/planspiel1215/host/einstellen/__tests__/probe-fest-1219.test.jsx b/src/modules/planspiel1215/host/einstellen/__tests__/probe-fest-1219.test.jsx
+index 22ca9f34b78..fb9701321d0 100644
+--- a/src/modules/planspiel1215/host/einstellen/__tests__/probe-fest-1219.test.jsx
++++ b/src/modules/planspiel1215/host/einstellen/__tests__/probe-fest-1219.test.jsx
+@@ -8,6 +8,7 @@
+ //    (avant : stand « geste » ; après : « grau ») ; une ligne netz.signal.* réglable (tausch_offen) garde son stand.
+ // ④ source : steuerung.js — même nombre de lignes que la prod, 2 lignes complétées (import + le retour « geste »), l'expression d'avant dedans.
+ // ⑤ gardes : ni paie lue, ni réseau, ni écriture ; fiche.
++import "../../../../../__tests__/c2-vsk-1219/_ohnePaie.js";   // I170c (C2) : EN PREMIER — la paie remplacée par des attrappes, jamais lue (banc prouvable sous paie-garde.wache)
+ import { describe, it, expect, afterEach, vi } from "vitest";
+ import fs from "node:fs";
+ import path from "node:path";

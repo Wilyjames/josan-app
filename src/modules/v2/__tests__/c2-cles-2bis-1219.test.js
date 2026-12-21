@@ -12,11 +12,11 @@
 //  et reelSchalter.js, derrière concept:v2_inverse_reel_1219) → ① prouvé par « personne ne la lit ».
 //  Paie : jamais ouverte (aucun fichier lohn*, aucune fiche lohn-*).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync, existsSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { execFileSync } from "node:child_process";
 import { resolve, join } from "node:path";
 import { SIGNALE } from "../../signale1216/signalPlan.js";
-import { ficheMaengel } from "../../../../scripts/c2-fichen/pruefen.mjs";
+import { ficheMaengel, GEWOLLT_AUS } from "../../../../scripts/c2-fichen/pruefen.mjs";
 import { V2_SIGNAL_EINTRAEGE } from "../propagation/signalEintraege.js";
 import { SIGNAL_ANHALTEN } from "../pilot/plan.js";
 
@@ -96,9 +96,28 @@ const LECTEUR = {
   "fix:assistent_ma_abwesend_1219": "../../lib/assistent/wissen/gruppe-betrieb.js",   // I150e/01 (besoin compte 2, d95023367a) : clé c2, fiche c2 ; lecteur HORS v2 (assistant)
   "concept:v2_fristen_echt_1219": "ansicht/fristen/fristenEcht.js",   // I150i (C2-FRISTEN-STADT) : Fristen réelles (zwilling_fakten.frist), fiche c2
   "fix:v2_ueberwachung_datum_1219": "ansicht/ueberwachung/schalter.js",   // I163d : dates TT.MM.JJJJ de la surveillance ; lecteur strict schalterAn(…) === true
+  "fix:v2_daumen_ziel_1219": "ansicht/daumen/schalter.js",   // I154p : cibles ≥ 2.75rem au téléphone (V2Stil, patch C1 besoins/I154p) ; lecteur strict === true
   "fix:v2_fahrer_echt_1219": "anschluss/fahrerEchtSchalter1219.js",   // I160e R09 (RACCORD) : le conducteur quitte le groupe ; lecteur strict schalterAn(…) === true
   "concept:v2_prognose_echt_1219": "ansicht/prognose134/prognoseEcht.js",   // I166b (§13.4) : lecteur réel n3_prognose_ist, clé c2, fiche c2
   "fix:v2_graph_uk_id_1219": "ansicht/zwilling/schalter.js",   // I175 (C2-GRAPH-UK-ID, D-2) : une Unterkunft = son id dans le graphe ; lecteur strict schalterAn(…) === true
+  "fix:v2_constats_repli_1219": "repli/schalter.js",   // I164 (C2-CONSTATS-REPLI) : clé c2, fiche fix-v2-constats-repli-1219.md
+  "concept:v2_tausch_echt_1219": "ansicht/tausch/tauschEcht.js",   // I161d (R57) : lecteur réel des échanges acceptés (via I161e e810b64385)
+  "concept:v2_rechnungen_bezahlt_echt_1219": "ansicht/rechnungen/rechnungenEcht.js",   // I158g (R25) : 2e source, bezahltAm des factures
+  "concept:v2_exposition_echt_1219": "ansicht/exposition/expositionEcht.js",   // I158g (R44) : exposition unique sur la semaine réelle
+  "concept:v2_fahrzeug_weg_echt_1219": "gedaechtnis/lesen/repli22/fahrzeugWegEcht.js",   // I166 (C2-REPLI-22) : R15, clé c2, fiche c2
+  "concept:v2_einheit_doppelt_echt_1219": "gedaechtnis/lesen/repli22/einheitDoppeltEcht.js",   // I166 : R16
+  "concept:v2_teil_dossier_echt_1219": "gedaechtnis/lesen/repli22/teilDossierEcht.js",   // I166 : R17
+  "concept:v2_server_uhr_echt_1219": "gedaechtnis/lesen/repli22/serverUhrEcht.js",   // I166 : R35
+  "fix:v2_inverse_sicht_1219": "ansicht/inverse/reelSchalter.js",   // I150k (C2-VSK) : « Ziel suchen » seulement avec le droit plan, clé c2, fiche c2
+  "fix:v2_tafel_quellen_frische_1219": "ansicht/tafel/schalter.js",   // I148l (constat VSK 2) : puces « Quellen » à l'âge de leur source ; lecteur strict schalterAn(…) === true, fiche c2
+  "fix:v2_mz_rechte_ungelesen_1219": "ansicht/mzRechte/rechteUngelesen.js",   // I161f + I161g réunis (sans l'historique d'I161f) : MZ et « Heute zuerst » droits non lus, en-tête MZ (patchs C1 besoins/I161g)
+  "fix:v2_aufenthalt_grenze_1219": "ressourcen/aufenthalt1219/schalter.js",   // I166e H2/R07 : limite du séjour hors semaine lue ; lecteur strict schalterAn(…) === true ; chemin réel par patch C1 besoins/I166e/aufenthalt/01
+  "fix:v2_bestaetigt_ungelesen_1219": "ansicht/quote/quoteEcht.js",   // I161b : la Lage ne dit plus 100 % bestätigt sans porte de confirmation lue
+  "fix:v2_vergleich_nicht_gelesen_1219": "vergleichng/schalter.js",   // I164c : clé c2 neuve, fiche fix-v2-vergleich-nicht-gelesen-1219.md
+  "fix:v2_zwilling_echt_zugang_1219": "ansicht/zwilling/echtZugang.jsx",   // I167b (C2-ZWILLING-ECHT-ZUGANG) : Büro/Strategie réels avec echte_daten AN, fiche c2
+  "concept:v2_wochen_ordnung_1219": "personal/lesen/wocheLesen.js",   // I154g : semaines lues par leur lundi (besoin I161)
+  "concept:v2_fg_echt_1219": "ansicht/fahrgemeinschaft/fgEcht.js",   // I167c (R58) : lecteur réel state:fahrgemeinschaft_vorschlaege, clé c2, fiche c2
+  "concept:v2_lektion_revision_1219": "gedaechtnis/lektionSchalter.js",   // I155c A13-CLE : clé neuve (libellé lektion_revision)
 };
 const CLES = Object.keys(LECTEUR);
 // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
@@ -137,7 +156,7 @@ const ATTEND = {
 };
 const OHNE_LECTEUR = { "concept:v2_ziel_rahmen_1219": "ziel/rahmen.js lu seulement par inverse/reelWelt.js et reelSchalter.js, sous concept:v2_inverse_reel_1219",
   "concept:v2_banc_croise_1219": "aucun fichier de l'app n'importe ziel/weltBruecke.js ni szenario/kreuzRichter.js ; regeln.fahrerRegel n'est posé nulle part (fiche, ch. AUS)",
-  "concept:v2_neuberechnen_1219": "zeit/neuBewertung168.js : lecteur posé par neuberechnenEinrichten, que personne n'appelle (raccord anschluss/echt.js n° 19 non posé) ; neuberechnenAn = anLeser() === true, sinon false" };
+  "concept:v2_neuberechnen_1219": "zeit/neuBewertung168.js : lecteur posé par neuberechnenEinrichten, posé par anschluss/echt.js à son chargement (raccord C1 n° 19, c3/raccords-c1-1219) ; neuberechnenAn = anLeser() === true, sinon false" };
 
 // Les signaux des clés c2 : type → clé qui le garde dans signalPlan.js, clé c2 qui le porte, et ses lignes BESOIN (PRETS.md, bus
 // reprise/plan-1217 @ lu le 19.12 ; patchs de reprise/c2-besoins-1219 @ 6416bc0060, docs/plan-1217/compte2/besoins/BESOINS.md).
@@ -166,7 +185,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     expect(ohne).toEqual([]);
   });
   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(73);   // I175 : + fix:v2_graph_uk_id_1219 ; I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
+    expect(CLES.length).toBe(92);   // I175 : + fix:v2_graph_uk_id_1219 ; I155c : + concept:v2_lektion_revision_1219 ;   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
@@ -217,8 +236,10 @@ describe("§2bis ② ③ ④ · fiche complète, mention Lohn/Projekte, index", 
     it(k, () => {
       expect(existsSync(resolve(W, fiche(k)))).toBe(true);
       const t = lies(fiche(k));
-      expect(ficheMaengel(t)).toEqual([]);
-      expect(t).toMatch(/Empfehlung: an/);
+      const name = fiche(k).split("/").pop();
+      expect(ficheMaengel(t, name)).toEqual([]);
+      // clé OFF voulue (décision du Chef, liste fermée GEWOLLT_AUS) : « aus (Entscheidung Chef) » ; toute autre : « an »
+      expect(t).toMatch(GEWOLLT_AUS.includes(name) ? /Empfehlung: aus \(Entscheidung Chef\)/ : /Empfehlung: an/);
       expect(t).toMatch(/Lohn\/Projekte\s*:?\s*manuell,?\s*auf Wunsch des Chefs/);
       expect(index[k]).toBe(true);
     });

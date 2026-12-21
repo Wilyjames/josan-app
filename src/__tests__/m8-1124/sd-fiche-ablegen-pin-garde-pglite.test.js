@@ -8,6 +8,7 @@
 //  Plus : ④ le chemin stammdaten_buero_zeilen_nachziehen (relevé par CTRL 2zyv) est couvert ; ⑤ l'inverse.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -33,14 +34,14 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe().filter((x) => x < "20261124170000")) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   for (const [id, d] of [[LOHN, "lohn"], [MASTER, "master"]]) {
     await q("insert into auth.users (id, email) values ($1, $2)", [id, d + "@garde.test"]);
     await q("insert into public.profiles (id, email, role, drole) values ($1, $2, 'dispo', $3)", [id, d + "@garde.test", d]);
   }
   for (const id of ["g-1", "g-2", "g-3", "g-4", "g-5"]) await ablegen(null, F(id, { pin: "1234" }));
-  await db.exec(fs.readFileSync(MIG, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -75,13 +76,13 @@ describe("20261124170000 · garde unique de la PIN dans sd_fiche_ablegen", () =>
     expect((await zeile("g-4")).pin).toBe("1234");
   });
   it("⑤ l'inverse remet le corps d'avant (sans config.write, la fiche sans PIN la retire de nouveau)", async () => {
-    await db.exec(fs.readFileSync(INV, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(INV, "utf8")));
     await ablegen(LOHN, F("g-5"));
     expect((await zeile("g-5")).pin).toBeNull();
-    await db.exec(fs.readFileSync(MIG, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
   });
   it("⑥ nit M3 (20261124180000) : sans config.write, un scalaire rend null au lieu de lever", async () => {
-    await db.exec(fs.readFileSync("supabase/migrations/20261124180000_sd_fiche_ablegen_pin_garde_nit.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/20261124180000_sd_fiche_ablegen_pin_garde_nit.sql", "utf8")));
     const r = await unter(LOHN, () => q("select public.sd_fiche_ablegen('42'::jsonb, 'app') id"));
     expect(r[0].id).toBeNull();
     await ablegen(LOHN, F("g-1", { pin: "9999" }));

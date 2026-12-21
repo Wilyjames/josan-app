@@ -26,8 +26,9 @@ import { NICHT_GEMESSEN, NICHT_GELESEN } from "../../l0/messung.js";
 import { zeitGenauAn, bezugsLeiste, planStaende, vierDaten, prognoseGerecht } from "../../zeit/genau.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { zeitAudit13An, zeitSchnitt, fehlerJeHorizont } from "../../zeit/audit13.js";
-import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
+import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";   import { varianteDazu } from "../zeitluecken1220/dazu.js";   // varianteDazu : lot 5 n°105 (concept:v2_variante_neu_1220, AUS : null)
 import { kopieFakten, kopiePrognose, kopieSchnitt, kopieFehlerFaelle, ZEIT_KOPIE_JETZT } from "./kopie.js"; import { prognoseEchtDazu } from "../prognose134/dazu.js";   // V2-RACCORD I166b : §13.4 réel (concept:v2_prognose_echt_1219 AUS : null)
+import { wissenAmDazu, folgewocheDazu, gesamtFrischDazu, naechste24Dazu, planStaendeDazu, horizont90Dazu, vierDatenDazu } from "../zeitluecken1220/dazu.js";   import { zeilenText } from "../texte1220.js";   // fix:v2_texte_1220 (AUS : la phrase d'hier)
 
 export const V2_ECRAN_ZEIT = "concept:v2_ecran_zeit_1219";
 /** Les deux clés « an » (lecture de la carte ; toute erreur → AUS). */
@@ -53,7 +54,7 @@ const CSS = `
 .v2z-band p{margin:0}
 .v2z-bezug{font-weight:600;color:var(--tinte)}
 .v2z-seg{display:flex;flex-wrap:wrap;gap:.35rem}
-.v2z-seg button{font:inherit;font-size:.85rem;min-height:2.75rem;padding:.3rem .7rem;border-radius:.5rem;border:1px solid var(--linie);
+.v2z-seg button{font:inherit;font-size:var(--fs-md);min-height:2.75rem;padding:.3rem .7rem;border-radius:.5rem;border:1px solid var(--linie);
  background:var(--grund);color:var(--tinte);cursor:pointer}
 .v2z-seg button[aria-pressed="true"]{border-color:var(--akzent);font-weight:600;outline:1px solid var(--akzent)}
 .v2z-seg button:focus-visible{outline:1px solid var(--akzent);outline-offset:.15rem}
@@ -151,7 +152,7 @@ export function ZeitAnsicht({ jetzt, kopie = true, startSicht = "jetzt", schnitt
               <p className="v2e-ueber">{tt("Liste zur Bezugszeit · Plan, Entwurf und Annahme getrennt")}</p>
               {sm.liste ? (
                 <>
-                  <p className="v2e-leise">{tt(sm.liste.text)}</p>
+                  <p className="v2e-leise">{tt(zeilenText(sm.liste.text))}</p>
                   {sm.liste.zeilen.length ? (
                     <ul className="v2z-liste">
                       {sm.liste.zeilen.map((z) => <li key={z.id} data-zeile={z.id} data-stand={z.stand}><b>{tt(z.titel)}</b> <span className="v2e-leise">· {tt(z.standText)} · {tt("Ergebnis")}: {tt(z.ergebnis)}</span></li>)}
@@ -184,5 +185,5 @@ export function v2ZeitDazu(el) {
   if (!v2ZeitAn()) return el;
   const echt = v2EchteDatenAn();
   const jetzt = echt ? Math.floor(Date.now() / MS_JE_MINUTE) : ZEIT_KOPIE_JETZT;
-  return <><ZeitAnsicht jetzt={jetzt} kopie={!echt} {...(v2ZeitSchnittAn() ? { schnitt: true } : {})} />{echt ? prognoseEchtDazu() : null}{el}</>;
+  return <><ZeitAnsicht jetzt={jetzt} kopie={!echt} {...(v2ZeitSchnittAn() ? { schnitt: true } : {})} />{echt ? prognoseEchtDazu() : null}{echt ? wissenAmDazu() : null}{echt ? folgewocheDazu() : null}{echt ? varianteDazu() : null}{echt ? gesamtFrischDazu() : null}{echt ? naechste24Dazu() : null}{echt ? planStaendeDazu() : null}{echt ? horizont90Dazu() : null}{echt ? vierDatenDazu() : null}{el}</>;
 }

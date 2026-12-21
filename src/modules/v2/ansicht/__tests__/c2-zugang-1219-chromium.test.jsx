@@ -10,10 +10,14 @@
 //   - clavier seul : chaque élément focalisable est atteint par Tab, chacun avec un anneau de focus visible ;
 //   - aucune requête réseau, aucune erreur de page.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+// I177 : sous wache, la feuille de paie ne se charge pas côté vitest (remède I163h/I163i) — la scène Chromium passe par le greffon paieHorsScene.
+vi.mock("../../../../styles/refonte/lohn.js", () => ({ REFONTE_LOHN_CSS: "" }));
 import { BREITEN, vorbereiten, seite, pruefen, tastatur } from "./_c2-maquette-gemeinsam.js";
 import { zugangPruefen } from "./_c2-zugang-gemeinsam.js";
 
+// I170d (C2) : la scène est un gabarit `…` — un accent grave dans un de ses commentaires le refermait (PARSE_ERROR l. 27:240,
+// fusion a010c3965f) : « lage » à la place. ZugangC1Stil n'est PAS monté ici : sans lui 21/22 (+1 it.fails), comme avec.
 const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
@@ -24,7 +28,7 @@ import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as _
 window.__tor = () => ({ faul: typeof appTorTeil("faul"), hatRecht: typeof appTorTeil("hatRecht"), meineProfile: typeof appTorTeil("meineProfile") });
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
-import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
+import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx"; import { lageErgebnis } from "src/modules/zwillingRegler/leitstandPremium/lageErgebnis.js";   // I163f : QUELLEN-T4 (ad570cf45f) — la Lage reçoit le RÉSULTAT par la prop « lage » (l'hôte Leitstand.jsx le calcule) ; la scène le calcule comme l'hôte
 import { LageVollAnsicht } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/lage/kopie.js";
 import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";
@@ -41,7 +45,7 @@ import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";
 const ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", "ecran_lage_1217", "ecran_lage_voll_1218", "ecran_mz_1217", "ecran_nutzen_1219",
   "ecran_selbst_1217", "ecran_stadt_1217", "ecran_tafel_1219", "ecran_terrain_1217", "ecran_vergleich_1217", "ecran_wochenplan_1217", "ergebnis_1218",
   "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
-const KARTE = Object.fromEntries(ALLE.map((k) => ["concept:v2_" + k, "an"]));
+const KARTE = { ...Object.fromEntries(ALLE.map((k) => ["concept:v2_" + k, "an"])), "concept:v2_zugang_c1_1219": "an", "fix:v2_daumen_ziel_1219": "an" };   // I163f : TERRAIN aus-octet voie 1 (9f027c75d4) — les cibles 2.75rem au doigt (F12/F17) vivent sous cette clé (ZUGANG_C1_CSS) ; AUS = V2E_CSS de la prod à l'octet   ; I154p : + fix:v2_daumen_ziel_1219 (cibles au doigt de V2Stil, besoin I154p)
 const KETTE = { glieder: [{ nr: 1, gemessen: true, wirksam: 280.5 }, { nr: 2, gemessen: true, wirksam: 280.5 }, { nr: 3, gemessen: true, wirksam: 211.5 },
   { nr: 4, gemessen: true, geschaetzt: true, wirksam: 96 }, { nr: 5, gemessen: false }, { nr: 6, gemessen: false }, { nr: 7, gemessen: false }] };
 const EINS = [["a", "2026-12-14", 8, "A", false], ["b", "2026-12-14", 8, "B", true], ["c", "2026-12-15", 8, "A", false], ["d", "2026-12-16", 6, "B", false], ["e", "2026-12-17", 8, "A", true]]
@@ -56,8 +60,8 @@ const selbstBank = () => { const d = JSON.parse(JSON.stringify(SEITE));
 const UEB = { stand: "2026-12-18T18:00:00Z", quellen: [{ quelle: "kompass", herkunft: "kraftstoff_offen", zuletzt: "2026-12-18T17:30:00Z", offen: 2, nicht_mehr_gemeldet: 3, geschlossen: 0, ohne_grund: 0 }],
   jobs: [{ name: "vernetzung-tick", zeitplan: "* * * * *", aktiv: true, zuletzt: "2026-12-18T17:59:00Z", status: "succeeded" }] };
 const SZENEN = {
-  lage: () => h(V2LageKopf, { daten: RW.leitstand(KW.HEUTE), faelle: [], heute: KW.HEUTE, onGehZu: () => {} }),
-  terrainLeitung: () => h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-18", onGehZu: () => {} }),
+  lage: () => h(V2LageKopf, { lage: lageErgebnis(RW.leitstand(KW.HEUTE), [], KW.HEUTE), onGehZu: () => {} }),
+  terrainLeitung: () => h(V2LageKopf, { lage: lageErgebnis(null, [], "2026-12-18"), onGehZu: () => {} }),
   lageVoll: () => h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: KOPIE_JETZT + 6 * 1440, stand: KOPIE_STAND, kopf: null, quellen: {} },
     kette: KETTE, einsaetze: EINS, heute: "2026-12-16", onGehZu: () => {}, dossierAn: true }),
   wochenplan: () => h(V2WochenplanBand),
@@ -72,7 +76,7 @@ const SZENEN = {
   mz: () => h(V2MeinZwilling, { profile: ["einsatzleiter", "fuhrpark", "unterkunft", "material"] }),
   pilot: () => h(V2PilotTor, { ich: { drole: "chefin" } }),
   // I155b C2-ZUGANG-ECHT : Lage voll sur les VRAIES données (concept:v2_echte_daten_1217 AN), rien de fourni, aucune Kopie passée en prop
-  lageEcht: () => h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-18", onGehZu: () => {} }),
+  lageEcht: () => h(V2LageKopf, { lage: lageErgebnis(null, [], "2026-12-18"), onGehZu: () => {} }),
 };
 const KARTE_ECHT = { ...KARTE, "concept:v2_echte_daten_1217": "an" };
 window.__zeigen = (szene, echt = false) => { const karte = echt ? KARTE_ECHT : KARTE;

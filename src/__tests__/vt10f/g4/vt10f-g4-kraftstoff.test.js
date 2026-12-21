@@ -12,6 +12,8 @@
 //  VT-LNS, fixtures propres (pas de dépendance au semis/kalender pour ce
 //  module). À corriger à l'étape 2 si l'API définitive diverge.
 // ============================================================
+import "../../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
+import { itMitPaie } from "../../_kasten-ohne-paie/kasten.js";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
@@ -172,7 +174,7 @@ describe("② Kraftstoff · Annahme/Ablehnung — la décision ouvre ou ferme le
       expect(verlauf.some((e) => e.aktion === "tankbeleg_geprueft" && e.ref === belegId)).toBe(true);
     });
 
-    it("lohnabzugVorschlagen porte la dette de T02 vers la paie du mois", async () => {
+    itMitPaie("lohnabzugVorschlagen porte la dette de T02 vers la paie du mois", async () => {
       const v = await alsAkteur(AKT_KRAFTSTOFF, () => kraftstoffRepository.lohnabzugVorschlagen({
         maId: t02().id, maName: t02().name, monat: "2026-09",
         bearbeiter: AKT_KRAFTSTOFF.name, grund: "VT10F-G4 Tankbeleg-Differenz",

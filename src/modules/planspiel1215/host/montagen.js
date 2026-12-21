@@ -15,7 +15,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE } from "./schalter.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */
 import { QUARTIER_AUTOPILOT_SCHALTER } from "../lesen/zentrale.js";
-import { QUARTIERE_ECHT_SCHALTER, V2_ECHTE_DATEN_SCHALTER_NAME } from "../lesen/quartiere.js";
+import { QUARTIERE_ECHT_SCHALTER, V2_ECHTE_DATEN_SCHALTER_NAME, quartiereTextAn } from "../lesen/quartiere.js";
 
 export { QUARTIER_AUTOPILOT_SCHALTER, QUARTIERE_ECHT_SCHALTER };
 export const V2_QUELLEN_SCHALTER = "concept:v2_quellen_1218";
@@ -74,7 +74,9 @@ export async function quartiereLesen(ref, { profil = null, heute = null, rechte 
     if (s && woche) { const w = Array.isArray(s.weeks) && typeof montag === "function" ? s.weeks.find((x) => montag(x) === woche) : null; s = w ? { ...s, week: w } : null; }
     l = s ? laufen(s, { heute: heute || "" }) : null;   // `heute` ne choisit la semaine que si le relais n'en a pas (echt.js#wocheWaehlen)
   } catch { l = null; }
-  const q = { lauf: l, mitarbeiter: quellen && Array.isArray(quellen.mitarbeiter) ? quellen.mitarbeiter : null, baustellen: quellen && Array.isArray(quellen.baustellen) ? quellen.baustellen : null };
+  const q = { lauf: l, mitarbeiter: quellen && Array.isArray(quellen.mitarbeiter) ? quellen.mitarbeiter : null, baustellen: quellen && Array.isArray(quellen.baustellen) ? quellen.baustellen : null,
+    // fix:planspiel_quartiere_text_1220 : la carte n'est transmise que si la clé est « an » (AUS : la même entrée qu'avant)
+    ...(quellen && quartiereTextAn(quellen) ? { karte: quellen.karte } : {}) };
   let modell = null; try { modell = lesen(q, { profil, heute, rechte, selbst: null }); } catch { modell = null; }
   if (!modell || typeof modell !== "object") return { art: "fehler", domaene: "quartiere" };
   return { art: "innen", domaene: "quartiere", modell, auswahl: (ref && ref.auswahl) || null };

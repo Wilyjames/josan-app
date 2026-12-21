@@ -1,0 +1,29 @@
+diff --git a/src/modules/v2/anschluss/echt.js b/src/modules/v2/anschluss/echt.js
+index 910c5d43bf..0f1508d073 100644
+--- a/src/modules/v2/anschluss/echt.js
++++ b/src/modules/v2/anschluss/echt.js
+@@ -15,6 +15,7 @@ import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/in
+ import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
+ import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
+ import { gesamtPruefen } from "../szenario/gesamt.js";
++import { vergleichNgAn } from "../vergleichng/schalter.js"; import { vergleichOhneSchicht } from "../vergleichng/texte.js";   // I164c (besoin compte 2) : fix:v2_vergleich_nicht_gelesen_1219 ; AUS : le Vergleich d'hier, même objet
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+ const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+@@ -304,7 +305,7 @@ function vergleichRechnen(l, g1fertig = null) {
+   // aucun poste ouvert : P1 = P0, même entrée, pas de second calcul
+   const g1 = n ? (g1fertig || gesamtPruefen({ ...welt, personal: { ...welt.personal, ressourcen: [...(welt.personal.ressourcen || []), ...plus] } })) : l.g;
+   const l1 = { ...l, g: g1, r: g1.personal };
+-  return {
++  const vg = {
+     von, bis, quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, DOMAENEN), nichtGeprueft: nichtGeprueftText(l), v1: l.v1.text,
+     varianten: [
+       varianteZeile("P0", "P0 · Plan wie gelesen", l, "keine Änderung"),
+@@ -312,6 +313,7 @@ function vergleichRechnen(l, g1fertig = null) {
+     ],
+     kopie: true, schreibt: false,
+   };
++  return vergleichNgAn() ? vergleichOhneSchicht(vg) : vg;   // I164c : aucune Schicht lue → « nicht gelesen », jamais « Alle Schichten bereit. »
+ }
+ 
+ /** La Krise réelle : ce qui manque cette semaine, ce que cela pèse, les deux plans du Vergleich et le repli. */

@@ -70,3 +70,38 @@ Prouvé sur la tête plus les 4 fichiers SQL de rn02 (2 migrations, 2 inverses) 
   en Berlin.
 
 Les autres registres de rn02 (g6 SANS_AUCH, zwei-tabs) ne sont pas couverts ici. Ils restent à recaler avec le patch rn02.
+
+## 4. ABANDONNÉS sur n (décision COORDINATION 2) : où ils vivent, marquage, contre-épreuve
+
+Aucun de ces fichiers n'est sur la tête f6dfbfac68. Ils vivent ici :
+
+| patchs | branche @ sha | chemin |
+|---|---|---|
+| sqln-01…05, sqln-07 (506200–506204, 506206) | `reprise/c2-patchs-en-chaine-1219` @ d22dca66a7 | `docs/plan-1217/compte2/besoins/sql-correctifs-n/0{1..5,7}-*.patch` |
+| sql-06 (506205) | `reprise/c2-f44-variante-l-1219` @ cb26896356 | `docs/plan-1217/compte2/besoins/sql-correctifs/06-F49-BK1-zweiter-nicht-entscheider.patch` |
+| sql-06 (506205) | `reprise/c2-patchs-sql-1219` @ 9e19230f4c | même chemin |
+
+**Marquage.** Le push direct sur ces trois branches a été refusé de mon côté : le mode automatique bloque l'écriture sur la
+branche d'un autre lot. La ligne « ABANDONNÉ (I151b) … NE PAS POSER » est donc livrée en patchs, en tête de chaque LISEZ-MOI.
+Chaque patch ajoute 3 lignes et ne supprime rien. `git apply --check` = 0 sur la branche nommée :
+- `02-abandonne-c2-patchs-en-chaine-1219.patch` → `sql-correctifs-n/LISEZ-MOI.md` ;
+- `03-abandonne-c2-f44-variante-l-1219.patch` → `sql-correctifs/LISEZ-MOI.md`, pour sql-06 seul : 01–05, 07 et pose-l/ ne sont pas visés ;
+- `04-abandonne-c2-patchs-sql-1219.patch` → `sql-correctifs/LISEZ-MOI.md`, pour sql-06 seul.
+
+**Contre-épreuve dans le banc.** Les 14 fichiers SQL abandonnés (7 migrations, 7 inverses) sont figés dans
+`src/__tests__/c2-migrations-aller-retour-1219/gegenprobe/`, jamais dans `supabase/migrations`. Au bout de la chaîne de la tête,
+pour chacun :
+- aller puis inverse : les deux passent, et le schéma n'est plus celui de la tête ;
+- puis la migration de la tête qui porte le correctif (595xxx ou 570000) est rejouée : le schéma revient à l'octet.
+
+**Garde 570000, vérifiée explicitement.** Le corps de `zwilling_entscheidung_zweiter_setzen` doit contenir
+`p_zweiter = e.erstellt_von or p_zweiter is not distinct from e.entschieden_von` :
+- au bout de la chaîne de la tête : présent ;
+- après l'aller-retour de 506205 : ABSENT ;
+- après le rejeu de 570000 : présent.
+
+Banc sur la branche, UTC et Berlin : 65/65, code 0, grep vide.
+
+**Épreuve réelle.** Les 14 fichiers ont été copiés dans `supabase/migrations` et `supabase/rollback` d'une copie locale de la
+tête. Résultat : **27 tests rouges sur 107**. On y trouve ① pour les 7, ⑤ (absentes de NACH), « la garde 570000 est en place au
+bout de la chaîne », et la contre-épreuve. Le banc refuse donc ces patchs.

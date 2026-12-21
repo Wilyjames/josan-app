@@ -1,4 +1,4 @@
-# Schalter `netz:audit_fix_1208` — Audit Dispo/Verwaltung 08.12: neue Gesten (Bestätigung vor « Übernehmen »)
+# `netz:audit_fix_1208` — Schalter `netz:audit_fix_1208` — Audit Dispo/Verwaltung 08.12: neue Gesten (Bestätigung vor « Übernehmen »)
 
 08.12.2026, M3 (Los `m3/dispo-verw-fix-1208`). **Nur Client-Schlüssel**, keine Migration, daher keine Zeile in
 `ETAT-CIBLE.json`. Standard AUS (Schlüssel fehlt). Nur « an » schaltet ein; fehlend, « aus », unlesbare Karte: AUS.

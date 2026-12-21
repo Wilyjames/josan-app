@@ -22,10 +22,23 @@
 import fs from "node:fs";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { vorbereiten, seite } from "../../src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js";
+import { seite } from "../../src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js";
 import { reglages, verstoesse, WELT_QUELLE, SELBST } from "./welt.mjs";
 
 const R = reglages();
+// I164e (C1 08:00Z, voie a) : aucun module de paie lu, ni par node ni par le bundler. `seite` (_c2-maquette-gemeinsam.js) importe
+// src/styles.js → styles/refonte/lohn.js : la feuille vient de cssOhnePaie (assemblée avec bouchon) ; la scène est assemblée par
+// buendelnBouchon (greffon paieBouchon avant toute lecture + shimMissingExports), au lieu de _chromium.js#buendeln.
+import { vi } from "vitest";
+import { chromiumOeffnen } from "../../src/__tests__/mod-gemeinsam-1111/_chromium.js";
+import { buendelnBouchon } from "../../src/__tests__/c2-rouges-tete-1219/_buendelnBouchon.js";
+vi.mock("../../src/styles.js", async () => ({ css: await (await import("../../src/__tests__/c2-rouges-tete-1219/_buendelnBouchon.js")).cssOhnePaie() }));
+async function vorbereitenOhnePaie(buehne) {
+  const c = await chromiumOeffnen();
+  if (!c.browser) return { grund: c.grund };
+  const { skript, bouchons } = await buendelnBouchon(buehne);
+  return { browser: c.browser, skript, bouchons };
+}
 const UHR = "2026-12-16T08:00:00Z";            // mercredi KW51
 const BREITEN = [390, 1280];
 const BUERO = "einsatzleiter";
@@ -129,7 +142,7 @@ export function leerBefund(r, { nurKopie = false, echte = false } = {}) {
 
 let b;
 const ERG = { tz: process.env.TZ || "", uhr: UHR, reglages: { prod: R.prod.length, c2: R.c2.length }, anfragen: 0, pageerror: [], ma: {}, bueroNichtLeer: {}, bueroAlsMa: {}, gegenprobe: {} };
-beforeAll(async () => { b = await vorbereiten(BUEHNE); }, 240000);
+beforeAll(async () => { b = await vorbereitenOhnePaie(BUEHNE); }, 240000);
 afterAll(async () => {
   if (b && b.browser) await b.browser.close();
   if (process.env.SICHT_MA_TETE_AUS) fs.writeFileSync(process.env.SICHT_MA_TETE_AUS, JSON.stringify(ERG, null, 1) + "\n");

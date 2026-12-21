@@ -8,6 +8,7 @@
 //  ③ l'inverse (supabase/rollback) remet l'ancien corps et retire l'index — même sortie, aucune donnée touchée.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
@@ -109,7 +110,7 @@ describe("N1 · les plus lentes du balayage : même sortie, moins de travail", (
     const zahl = async () => (await q("select (select count(*) from public.zwilling_autonomie_messung) + (select count(*) from public.zwilling_katalog) n"))[0].n;
     const n0 = await zahl();
     await db.exec("begin");
-    await db.exec(fs.readFileSync("supabase/rollback/20261213600300_n1_zwilling_lesen_schneller_inverse.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261213600300_n1_zwilling_lesen_schneller_inverse.sql", "utf8")));
     const idx = (await q("select to_regclass('public.zwilling_autonomie_messung_katalog_am_idx') is null r"))[0].r;
     const koerper = (await q("select prosrc from pg_proc where proname = 'zwilling_regler_lesen'"))[0].prosrc;
     await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.chefin.sub, role: "authenticated" })]);

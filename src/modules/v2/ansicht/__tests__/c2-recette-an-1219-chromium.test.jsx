@@ -30,7 +30,7 @@ export const C2_SCHLUESSEL = C2_FICHEN.map((f) => {
   // I107 c) : la pose n porte aussi des fiches « fix- », « perf- » (et « hotfix- ») en -1219 : leur clé est allumée comme les
   // autres (fix-v2-dossier-garde-1219 → fix:v2_dossier_garde_1219). Un préfixe inconnu fait tomber le banc, nommément.
   // I157c (C1 05:34Z) : la fiche ma-sicht-nur-ich-1219.md (clé client ma:sicht_nur_ich_1219) — préfixe « ma » ajouté, rien d'assoupli.
-  const m = n.match(/^(concept|zwilling|fix|perf|hotfix|ma)-(.+)$/);
+  const m = n.match(/^(concept|zwilling|fix|perf|hotfix|ma|css|josan)-(.+)$/);   // K-CORR-PREEX-B (20.12) : « css » (css-v2-feinschliff-1219.md 3e14e977b9, css-v2-ohne-marke-1219.md 0ed50144bc) et « josan » (josan-auftraege-katalog-1219.md), rien d'assoupli
   if (!m) throw new Error(`C2-RECETTE-AN : fiche ${f} — préfixe de clé inconnu`);
   return `${m[1]}:${m[2].replace(/-/g, "_")}`;
 }).sort();
@@ -48,7 +48,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
-import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js"; appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile }); window.__porteLeer = () => ["faul", "hatRecht", "meineProfile"].filter((k) => typeof appTorTeil(k) !== "function");   // I149 : la porte A61 (kern/appTor.js) remplie avec les VRAIES fonctions de l'app, comme leurs fichiers le font ; buendeln ne réécrit que « from "src/ » : un import nu (« import "src/…" ») reste non résolu sans erreur, la porte reste vide (tafel, nachweis, pilot absents) — d'où les imports nommés (remède I146) ; assertion « écran monté » ci-dessous
+import * as __faulModul from "src/components/FaulerBildschirm.jsx"; import * as __rechteModul from "src/lib/rechte.js"; import * as __sichtModul from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js"; appTorSetzen({ faul: __faulModul.faul, hatRecht: __rechteModul.hatRecht, meineProfile: __sichtModul.meineProfile }); window.__faulTyp = typeof appTorTeil("faul"); window.__porteLeer = () => ["faul", "hatRecht", "meineProfile"].filter((k) => typeof appTorTeil(k) !== "function");   // I149 : la porte A61 (kern/appTor.js) remplie avec les VRAIES fonctions de l'app, comme leurs fichiers le font ; buendeln ne réécrit que « from "src/ » : un import nu (« import "src/…" ») reste non résolu sans erreur, la porte reste vide (tafel, nachweis, pilot absents) — d'où « import * as » (I157e, au lieu des imports nommés du remède I146) ; assertion « écran monté » ci-dessous
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -162,7 +162,7 @@ describe("C2-RECETTE-AN · toutes les clés c2 AN ensemble · 7 hôtes V2 × 390
   it("la carte porte toutes les clés c2 (une par fiche docs/schalter/*-1219.md) à « an »", () => {
     expect(C2_SCHLUESSEL.length).toBeGreaterThanOrEqual(30);
     for (const k of C2_SCHLUESSEL) expect(KARTE[k], k).toBe("an");
-    for (const k of Object.keys(KARTE)) expect(/^(concept|zwilling|fix|perf|hotfix|ma):[a-z0-9_]+_12\d\d$/.test(k), k).toBe(true);   // I107 c) : mêmes préfixes que les fiches (I157c : « ma »)
+    for (const k of Object.keys(KARTE)) expect(/^(concept|zwilling|fix|perf|hotfix|ma|css|josan):[a-z0-9_]+_12\d\d$/.test(k), k).toBe(true);   // I107 c) : mêmes préfixes que les fiches (I157c : « ma » ; K-CORR-PREEX-B : « css », « josan »)
   });
   it("l'outil de texte attrape ce qu'il doit attraper", () => {
     const t = (s, o) => textPruefen(s, o).length;
@@ -180,6 +180,9 @@ describe("C2-RECETTE-AN · toutes les clés c2 AN ensemble · 7 hôtes V2 × 390
     if (!c.browser) return ctx.skip(c.grund);
     const { page } = await oeffnen({ breite: 1440, dunkel: false });
     expect(await page.evaluate(() => window.__porteLeer())).toEqual([]);
+    expect(await page.evaluate(() => typeof window.__faulTyp === "undefined" ? null : window.__faulTyp)).toBe("function");   // I157e : faul est une fonction
+    await page.evaluate(([s, d]) => window.__zeigen(s, d), [HOSTS[0][1], PROFILE[0]]); await page.waitForTimeout(300);
+    expect((await page.evaluate(() => document.getElementById("wurzel").innerText)).trim().length, "I157e : écran monté, non vide").toBeGreaterThan(0);
     await page.context().close();
   });
   for (const [titel, szene, zonen] of HOSTS) for (const drole of PROFILE) {

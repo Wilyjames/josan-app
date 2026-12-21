@@ -4,7 +4,7 @@
 // chargeait plus. Les bancs de texte (E1) et de rendu SSR (E2) ne le voyaient pas : l'import() dort dans un useEffect.
 // Lecture statique seulement (aucun build, aucun navigateur).
 import { describe, it, expect } from "vitest";
-import { readFileSync, existsSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, existsSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { parse } from "@babel/parser";
@@ -13,7 +13,7 @@ const WURZEL = path.resolve(new URL("../../..", import.meta.url).pathname);
 const DATEIEN = execFileSync("git", ["ls-files", "src"], { cwd: WURZEL, encoding: "utf8" }).split("\n")
   .filter((f) => /\.(m?js|jsx|tsx?)$/.test(f) && !/__tests__|\.test\.|\.spec\./.test(f));
 const ENDUNGEN = ["", ".js", ".jsx", ".mjs", ".ts", ".tsx", "/index.js", "/index.jsx", "/index.ts"];
-const gibt = (abs) => ENDUNGEN.some((e) => existsSync(abs + e) && statSync(abs + e).isFile());
+const gibt = (abs) => ENDUNGEN.some((e) => __fsRoh.existsSync(abs + e) && __fsRoh.statSync(abs + e).isFile());   // C 1219d : résoudre un import = vérifier un NOM (jamais lu), hors gardeFsStreng
 
 // Le greffon « typescript » seulement pour .ts/.tsx : sous lui, Babel applique la règle TS « export { X } avant
 // l'import de X = non défini » — or en JavaScript (ESM) les imports sont hissés et `export { X }; import { X } …`

@@ -18,6 +18,8 @@
 import { vorAnwendung } from "../ausfuehrung/vorpruefung.js";
 import { ueberlappt, tagVon } from "../kern/zeit.js"; import { fnv64 } from "../kern/verdikt.js";
 import { fingerabdruck, stabilesJson } from "./fingerabdruck.js";
+import { varianteNeuBerechnen } from "../zeit/zeitachse.js";   // lot 5 (concept:v2_variante_neu_1220) : le moteur 13.6, appelé par varianteNachReprise
+import { schalterAn } from "../../../lib/schalterKarte.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -31,6 +33,28 @@ export const ZEILEN_168 = Object.freeze({
   recht: { aenderung: "Recht, Mandat oder Vertretung geändert", invalidierung: "Noch nicht gestartete Gesten und das Lesen des Dossiers", entscheidung: "Rechte neu prüfen, betroffene Gesten aussetzen, bei Bedarf neu zuweisen." },
   bezeichnung: { aenderung: "Nur die Bezeichnung geändert", invalidierung: "Anzeige und Suche des Dossiers", entscheidung: "Belege und Freigaben bleiben, Identität, Entscheidung und Wirkung sind unverändert." },
 });
+// fix:v2_neubewerten_einheit_1220 (compte 3, 20.12, concept 16.8) — LA règle de décision, UNE fois : jusqu'ici le `switch` de
+// zeit/vertraege.js#neuBewerten la portait seul, et ce tableau-ci n'en avait que les textes. Clé AUS (absente, ≠ « an ») :
+// personne ne lit ce tableau, rien ne change. AN : les deux entrées 16.8 du module zeit (un changement, deux lectures) en tirent
+// la même `entscheidung` (« neu_rechnen » | « neue_zustimmung » | « beibehalten »), la plus forte des lignes touchées.
+export const V2_NEUBEWERTEN_EINHEIT_SCHALTER = "fix:v2_neubewerten_einheit_1220";
+export const neubewertenEinheitAn = () => { try { return schalterAn(V2_NEUBEWERTEN_EINHEIT_SCHALTER) === true; } catch { return false; } };
+export const ENTSCHEIDUNG_168 = Object.freeze({
+  zeit_quali: Object.freeze({ standard: "neu_rechnen", folgen: "neue_zustimmung" }), bestand: Object.freeze({ standard: "neu_rechnen" }),
+  befund: Object.freeze({ standard: "neu_rechnen" }), recht: Object.freeze({ standard: "neue_zustimmung" }), bezeichnung: Object.freeze({ standard: "beibehalten" }),
+});
+const RANG_168 = ["beibehalten", "neu_rechnen", "neue_zustimmung"];
+/** Les lignes 16.8 touchées → une décision (la plus forte) ; `folgenGeaendert` : les conséquences de l'accord ont changé. */
+export function entscheidung168(zeilen = [], { folgenGeaendert = false } = {}) {
+  let e = "beibehalten";
+  for (const z of Array.isArray(zeilen) ? zeilen : []) {
+    const r = ENTSCHEIDUNG_168[z];
+    if (!r) continue;
+    const d = folgenGeaendert && r.folgen ? r.folgen : r.standard;
+    if (RANG_168.indexOf(d) > RANG_168.indexOf(e)) e = d;
+  }
+  return e;
+}
 const ZEILE_VON_ART = { datum: "zeit_quali", person: "zeit_quali", menge: "zeit_quali", verfuegbarkeit: "bestand", recht: "recht", bezeichnung: "bezeichnung", befund: "befund", preis: "recht", rueckfall: "zeit_quali" };
 
 /** ① Faut-il recalculer ? Même horizon et mêmes versions → non (le calcul de la même version est réutilisé). */
@@ -221,4 +245,45 @@ export function freigabePruefen(dossier, alt, neu, { belegt = {}, neuerBetrag = 
   const p = vorAnwendung(dossier, { quellen, versionen, aenderungen: fuerT_A, belegt, neuerBetrag });
   const revisionen = aenderungen.filter((x) => x.zeile === "befund").map((x) => ({ objekt: x.objekt, text: ZEILEN_168.befund.entscheidung }));
   return { ...p, aenderungen, revisionen, invalidierung: invalidierung(alt, neu, aenderungen) };
+}
+
+// ------------------------------------------------------------
+//  Lot 5 (n°105, compte 3, concept 13.6 « après reprise : variante d'origine gardée + variante recalculée avec postes touchés »)
+//  — clé concept:v2_variante_neu_1220 (AUS : rien de ce qui suit n'est appelé ; l'écran Zeit monte la carte seulement AN,
+//  ansicht/zeitluecken1220/variante.js). PUR : les postes d'une semaine du Wochenplan, puis zeit/zeitachse.js#varianteNeuBerechnen.
+//  Un POSTE = un Kasten × un jour actif : { id: "bi-d", wer: [personnes, triées], uhr, storniert }. `wer` ne sert qu'à COMPARER :
+//  il ne sort jamais (la sortie ne donne que des comptes). Aucune paie (abgerechnet, funktion jamais lus), aucun texte libre.
+// ------------------------------------------------------------
+const STORNO = /storn|abgesagt|entf/i;
+/** Les postes de la semaine montrée (forme de l'app : blocks[].titles[7], days[7], pers[].perDay[7]). null : pas de semaine. */
+export function postenAusWoche(week) {
+  if (!week || typeof week !== "object" || !Array.isArray(week.blocks)) return null;
+  const out = [];
+  week.blocks.forEach((b, bi) => {
+    if (!b || typeof b !== "object") return;
+    for (let d = 0; d < 7; d++) {
+      if (!txt(liste(b.titles)[d])) continue;
+      const day = liste(b.days)[d] && typeof b.days[d] === "object" ? b.days[d] : {};
+      const wer = [...new Set(liste(b.pers).map((r) => (r && liste(r.perDay)[d]) || null).filter(Boolean)
+        .map((p) => txt(p.maId) || (txt(p.abgerechnet || p.gemeldet) ? `n:${txt(p.abgerechnet || p.gemeldet)}` : "")).filter(Boolean))].sort();   // k436 : la personne effective (abgerechnet d'abord, la règle de effektiveZelle)
+      out.push({ id: `${bi}-${d}`, titel: txt(liste(b.titles)[d]), wer, uhr: txt(day.uhrzeit) || null, storniert: STORNO.test(txt(day.status)) });
+    }
+  });
+  return out;
+}
+
+/**
+ * @param alt { version, zeitpunkt, posten } — la variante vue d'abord (l'originale, gardée)
+ * @param neu { version, zeitpunkt, posten } — la lecture d'après la reprise
+ * @returns null | { neuBerechnet: false } (même version) | { neuBerechnet: true, original: { zeitpunkt, posten: n }, neu: { zeitpunkt, posten: n },
+ *          betroffen: n, geaendert: n, entfallen: n, hinzu: n }  — des COMPTES seulement.
+ */
+export function varianteNachReprise(alt, neu) {
+  if (!alt || !neu || !Array.isArray(alt.posten) || !Array.isArray(neu.posten)) return null;
+  const r = varianteNeuBerechnen({ id: "variante", basisVersion: alt.version, posten: alt.posten }, { version: neu.version }, () => ({ posten: neu.posten }));
+  if (!r.neu) return { neuBerechnet: false };
+  const altIds = new Set(alt.posten.map((p) => p.id)), neuIds = new Set(neu.posten.map((p) => p.id));
+  const entfallen = r.betroffen.filter((id) => !neuIds.has(id)).length, hinzu = r.betroffen.filter((id) => !altIds.has(id)).length;
+  return { neuBerechnet: true, original: { zeitpunkt: alt.zeitpunkt ?? null, posten: alt.posten.length }, neu: { zeitpunkt: neu.zeitpunkt ?? null, posten: neu.posten.length },
+    betroffen: r.betroffen.length, geaendert: r.betroffen.length - entfallen - hinzu, entfallen, hinzu };
 }

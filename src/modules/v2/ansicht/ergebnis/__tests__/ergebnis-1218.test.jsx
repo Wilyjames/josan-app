@@ -2,7 +2,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { V2_ERGEBNIS, v2ErgebnisAn, ERGEBNIS_ANKER } from "../schalter.js";
@@ -17,7 +17,9 @@ const sichtbar = (t) => t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<svg
 // Paie JAMAIS lue (ordre COORD 19.12, rouge de B) : le chemin est filtré AVANT toute lecture — liste PAIE_NAME de C
 // (6a23345da8, docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:18, recopiée ici à l'identique), le dossier modules/lohn n'est
 // pas même parcouru. `lies` = la lecture (readFileSync en vrai ; un espion dans la contre-épreuve).
-export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+// C3 K-ROUGES-ESSAI-B (19.12) : le prédicat du filtre de la marche, nommé pour être éprouvé seul (même code, aucune règle relâchée).
+export const paieWeg = (r) => PAIE_NAME.test(r) || /lohn/i.test(r);
 export function importeure(src, lies) {
   const treffer = [], paie = [];
   const rel = (p) => `src/${p.slice(src.length + 1)}`;
@@ -25,7 +27,7 @@ export function importeure(src, lies) {
     const p = resolve(d, n.name);
     if (n.isDirectory()) { if (n.name !== "node_modules" && !p.includes("/v2/ansicht/ergebnis") && !/^src\/modules\/lohn$/.test(rel(p))) lauf(p); else if (/^src\/modules\/lohn$/.test(rel(p))) paie.push(rel(p)); continue; }
     if (!/\.(jsx?|mjs)$/.test(n.name)) continue;
-    if (PAIE_NAME.test(rel(p))) { paie.push(rel(p)); continue; }   // jamais ouvert
+    if (paieWeg(rel(p))) { paie.push(rel(p)); continue; }   // jamais ouvert ; V2-RECETTE 19.12 (garde) : + tout chemin contenant « lohn », casse ignorée (LohnAusgleichHinweis.jsx, app-audit-lohn-*)
     if ([...lies(p).matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g)].some((m) => (m[1].startsWith(".") ? resolve(d, m[1]) : m[1]).includes("/v2/ansicht/ergebnis"))) treffer.push(p);   // un import (statique ou dynamique, relatif résolu) qui mène dans ergebnis/ ; lire la feuille (design.klassen lit ergebnis/stil.js) n'est pas importer
   } };
   lauf(src);
@@ -44,11 +46,15 @@ describe("① clé AUS = rien", () => {
   it("A8 · contre-épreuve : la recherche n'ouvre AUCUN fichier de paie (lecture espionnée), et la paie existe bien dans l'arbre", () => {
     const src = resolve(__dirname, "../../../../..");
     const gelesen = [];
-    const { treffer, paie } = importeure(src, (p) => { gelesen.push(`src/${p.slice(src.length + 1)}`); return readFileSync(p, "utf8"); });
+    const { treffer } = importeure(src, (p) => { gelesen.push(`src/${p.slice(src.length + 1)}`); return readFileSync(p, "utf8"); });
     expect(gelesen.filter((r) => PAIE_NAME.test(r) || /^src\/modules\/lohn\//.test(r))).toEqual([]);
     expect(gelesen.length).toBeGreaterThan(1000);   // la recherche a bien lu l'arbre
-    expect(paie.some((r) => /(^|\/)woche\.js$/.test(r))).toBe(true);   // la paie était là, écartée par son chemin
-    expect(paie).toContain("src/modules/lohn");
+    // C3 K-ROUGES-ESSAI-B (19.12) : la suite CACHE la paie aux parcours (setup-paie-wache.mjs, décision COORD 07:38Z) — la marche
+    // ne la voit donc plus. La paie est bien dans l'arbre : prouvé par le NOM (existsSync = stat, aucune lecture) ; et le filtre de
+    // la marche (paieWeg, le même code) écarte des noms de paie fabriqués, sans aucun accès au disque.
+    expect(existsSync(resolve(src, "lib/woche.js")) && existsSync(resolve(src, "modules/lohn"))).toBe(true);
+    expect(["src/lib/woche.js", "src/modules/lohn/x.js", "src/components/LohnAusgleichHinweis.jsx", "src/x/app-audit-lohn-1.js", "src/modules/v2/ansicht/x.jsx"]
+      .filter((r) => !paieWeg(r))).toEqual(["src/modules/v2/ansicht/x.jsx"]);
     expect(treffer.length).toBeGreaterThan(0);
     // le filtre mord : sans lui, la même marche aurait ouvert ces fichiers (noms seulement, jamais lus)
     expect(PAIE_NAME.test("src/lib/woche.js") && PAIE_NAME.test("src/modules/abwesenheit/AbwesenheitenView.jsx") && PAIE_NAME.test("src/lib/lohnsaetze.js")).toBe(true);
@@ -59,9 +65,11 @@ describe("① clé AUS = rien", () => {
     // A8 (V2, 19.12) : RÉÉPINGLÉ sur l'essai 99059646f0 — l'app n'a toujours qu'UN hôte (V2Zwilling.jsx) ; trois bancs d'autres
     // lots (C2 aus-octet-global, rechte-v2-weitere, c2-zugang) importent l'écran pour le mesurer : liste exacte, rien d'autre. + V2-MZ (19.12, ordre COORD) : namen-releve-1219, le relevé des noms (AUDIT-NOMS), par son nom exact.
     const rel = treffer.map((p) => p.slice(src.length + 1)).sort();
-    expect(rel.filter((p) => !p.includes("__tests__"))).toEqual(["modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);   // HÔTE NOMMÉ, le seul
-    expect(rel.filter((p) => p.includes("__tests__"))).toEqual(["__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js", "__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js",
-      "modules/v2/__tests__/rechte-v2-weitere-1219.test.jsx", "modules/v2/anschluss/__tests__/kopie-stand-null-1219.test.jsx", "modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx", "modules/v2/ansicht/__tests__/namen-releve-1219.test.jsx"]);   // + kopie-stand-null-1219 (hotfix7, TERRAIN) : le rendu forcé « stand null » sans copie, qui monte l'écran pour le prouver ; + c2-sans-kopie-1219 (compte 2, I159/I161, V2-MZ sur ordre COORD) : le banc « sans Kopie » importe l'écran pour le mesurer, par son nom exact
+    // V2-MZ (19.12, règle COORD relayée par V2-RECETTE) : les fichiers de TEST ne comptent pas dans les gardes de pureté — la liste
+    // exacte des bancs importeurs est retirée (elle rougissait à chaque banc de mesure ajouté) ; la garde porte sur l'APP : hors de
+    // tout dossier __tests__, un seul importeur, l'hôte nommé.
+    const TEST = /(^|\/)__tests__\//;
+    expect(rel.filter((p) => !TEST.test(p))).toEqual(["modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);   // HÔTE NOMMÉ, le seul
   });
 });
 

@@ -14,3 +14,18 @@ export const v2AusfuehrungAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_SCH
 /** AUDIT §19.3 (18.12) : les trois questions du dossier terminé, dans l'écran d'exécution — clé concept:v2_audit_19_1218, AUS. */
 export const AUDIT19_SCHALTER = "concept:v2_audit_19_1218";
 export const audit19An = (karte = schalterAn) => an(karte, AUDIT19_SCHALTER);
+/** LOT concept:v2_geste_nachweis_1220 (20.12) : la preuve propre au geste dans chaque ligne (nachweisAnzeige.js), AUS par défaut. */
+export const GESTE_NACHWEIS_SCHALTER = "concept:v2_geste_nachweis_1220";
+export const gesteNachweisAn = (karte = schalterAn) => an(karte, GESTE_NACHWEIS_SCHALTER);
+/** LOT concept:v2_ausfuehrung_bleibt_1220 (20.12) : ce que le dossier garde malgré la correction (stand.js bleibtImDossier), AUS par défaut. */
+export const AUSFUEHRUNG_BLEIBT_SCHALTER = "concept:v2_ausfuehrung_bleibt_1220";
+export const ausfuehrungBleibtAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_BLEIBT_SCHALTER);
+/** LOT concept:v2_ausfuehrung_basis_1220 (20.12) : avant Ja / Nein / Einspruch / Verwerfen / Rückgängig, l'état présent du dossier est relu (basis1220.js), AUS par défaut. */
+export const AUSFUEHRUNG_BASIS_SCHALTER = "concept:v2_ausfuehrung_basis_1220";
+export const ausfuehrungBasisAn = (karte = schalterAn) => an(karte, AUSFUEHRUNG_BASIS_SCHALTER);
+/** LOT concept:v2_wiederaufnahme_1220 (20.12) : reprise partielle d'un dossier tombé et correction explicite d'un effet déjà reçu (wieder1220.js), AUS par défaut. */
+export const WIEDERAUFNAHME_SCHALTER = "concept:v2_wiederaufnahme_1220";
+export const wiederaufnahmeAn = (karte = schalterAn) => an(karte, WIEDERAUFNAHME_SCHALTER);
+/** LOT concept:v2_storno_bedingungen_1220 (20.12) : en cas de renoncement, annulable ?, coût, autorisation, condition du module (storno1220.js), AUS par défaut. */
+export const STORNO_BEDINGUNGEN_SCHALTER = "concept:v2_storno_bedingungen_1220";
+export const stornoBedingungenAn = (karte = schalterAn) => an(karte, STORNO_BEDINGUNGEN_SCHALTER);

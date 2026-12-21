@@ -21,6 +21,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
+import { istPaieName, geaendertSeit, skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
 
 vi.setConfig({ testTimeout: 180000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -306,7 +307,7 @@ describe("⑥ règles", () => {
     expect(zeilen("src/legacy/App.jsx")).toBe(22520);
     expect(zeilen(`${MAT}/components/LagerAbgleich.jsx`)).toBe(236);
     expect(ohneWochenplan1215("src/legacy/App.jsx", lies("src/legacy/App.jsx"))).toBe(execFileSync("git", ["show", `${BASIS_SHA}:src/legacy/App.jsx`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
-    const diff = execFileSync("git", ["diff", "--numstat", BASIS_SHA, "--", "src/modules/assistent/components/AssistentFrage.jsx", "src/styles.js", "src/modules/lohn", "src/lib/lohn.js", "src/lib/lohnsaetze.js"], { cwd: WURZEL }).toString();
+    const diff = [...geaendertSeit(BASIS_SHA, WURZEL)].filter((f) => ["src/modules/assistent/components/AssistentFrage.jsx", "src/styles.js", "src/lib/lohn.js", "src/lib/lohnsaetze.js"].includes(f) || f.startsWith("src/modules/lohn/")).join("\n");   // C3 K-BANCS-ATTRAPE : par le NOM (git diff --name-only), aucun chemin de paie passé à git
     expect(diff.trim()).toBe("");
   });
   it("interface : pas de <select>, pas de date/time, pas de px sauf 1px, pas de #000 ; « du »", () => {
@@ -324,7 +325,7 @@ describe("⑥ règles", () => {
     expect(fiche.split("\n").slice(0, 8).join("\n")).toContain(`read_from["${LZ}"]`);
     expect(fiche).toMatch(/Rückweg/);
     for (const [s, a] of [["scripts/zwilling-fichen-index.mjs", "--pruefen"], ["scripts/messung-schalter-manifest.mjs", "--pruefen"], ["scripts/echtzeit-karte.mjs", "--check"]]) {
-      execFileSync("node", [s, a], { cwd: WURZEL, stdio: "pipe" });
+      skriptLauf(s, [a], WURZEL, { stdio: "pipe" });
     }
     expect(JSON.parse(lies("src/modules/zwillingRegler/leitstand/fichenIndex.json")).keys[LZ]).toBe(true);
   });

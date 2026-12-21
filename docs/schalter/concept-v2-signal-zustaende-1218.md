@@ -38,3 +38,8 @@ suppression. Une marque ne recule jamais (déclencheur). Aucune donnée de perso
 Migration : l'inverse retire table, déclencheur et fonctions (les marques sont perdues ; les signaux redeviennent « neu »).
 
 **Banc** : `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx`, `signal-marken-1218-pglite.test.js`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Am 18.12 21:59Z schon « an »; wirkt erst mit concept:v2_signale_1218 und concept:v2_echte_daten_1217 (Liste Nr. 26, 27).
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

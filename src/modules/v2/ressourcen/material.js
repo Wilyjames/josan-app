@@ -17,7 +17,7 @@
 //  pas lisibles dans l'app → « zu_bestaetigen » si elle seule comblerait le manque (R49).
 //  PUR.
 // ============================================================
-import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, ueberlappt, istSegment as segGueltig } from "./kernBruecke.js";
+import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, ueberlappt, istSegment as segGueltig } from "./kernBruecke.js"; import { lagerZahl, BESTAND_NICHT_GELESEN } from "./bestand1219/ungelesen.js";   /* HOTFIX K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */
 
 export const DOMAENE_MATERIAL = "material";
 export const LAGER = "Lager";
@@ -87,7 +87,7 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
   if (gelesen) {
     for (const art of artikel) {
       const meine = anfragen.filter((x) => x.p.artikelId === art.id);
-      if (!meine.length) continue;
+      if (!meine.length) continue; if (lagerZahl(art.imLager) == null) { for (const x of meine) x.ungelesen = true; continue; }   /* HOTFIX AN : stock inconnu */
       const fremd = (reservierungen || []).filter((r) => r && r.artikelId === art.id && segGueltig(r.segment)
         && !meine.some((x) => x.b.engagementId === r.engagementId));
       const grenzen = [...new Set([...meine.flatMap((x) => [x.b.segment.von, x.b.segment.bis]), ...fremd.flatMap((r) => [r.segment.von, r.segment.bis])])].sort((a, b) => a - b);
@@ -141,7 +141,7 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
         positionen.push({ ...p, status: "unbekannt" }); continue;
       }
       const x = anfragen.find((y) => y.b === b && y.p === p);
-      const fehlt = x ? x.fehltMax : 0;
+      if (x && x.ungelesen) { zustand = zustand === ZUSTAND.NICHT_MOEGLICH ? zustand : ZUSTAND.ZU_BESTAETIGEN; gruende.push({ code: "MAT_BESTAND_NICHT_GELESEN", text: `${p.name}: ${BESTAND_NICHT_GELESEN}`, quelle: "artikel" }); positionen.push({ ...p, status: "nicht_gelesen" }); continue; } const fehlt = x ? x.fehltMax : 0;   /* HOTFIX AN : jamais « bereit » sur un stock inconnu */
       const doppelt = p.zeilen > 1;
       if (doppelt) gruende.push({ code: "MAT_DOPPELT", text: `${p.name}: ${MAT_TEXT.DOPPELT} (${p.einzeln.join(" + ")} = ${p.menge})`, quelle: "bedarf" });
       if (fehlt > 0) {

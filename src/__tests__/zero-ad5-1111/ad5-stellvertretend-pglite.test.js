@@ -15,6 +15,7 @@
 //         lecture et delete inchangés.
 //  Rejouable : la migration rejouée ne change rien. DONNÉES FICTIVES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
@@ -72,7 +73,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   for (const [i, r] of ROLLEN.entries()) {
     await q("insert into auth.users (id, email) values ($1, $2)", [uid(i), `${r}@ad5.test`]);
@@ -189,8 +190,8 @@ describe("AD-5 · retour et rejeu", () => {
     expect(await geste("teamleiter", wbFremdEinfuegen())).toBe("ok");
   });
   it("la migration rejouée ne change rien (idempotente)", async () => {
-    await db.exec(fs.readFileSync(MIG, "utf8"));
-    await db.exec(fs.readFileSync(MIG, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
+    await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
     const c = await q(`select count(*)::int c from pg_policies where policyname like '%_ad5_%'`);
     expect(c[0].c).toBe(4);
     await schalter(true);

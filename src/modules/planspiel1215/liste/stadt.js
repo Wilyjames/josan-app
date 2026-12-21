@@ -4,6 +4,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 
+export const ABLAUF_OHNE_PFAD_SCHALTER = "fix:planspiel_ablauf_ohne_pfad_1220";   // = lesen/innen/_innen.js ; le banc vérifie l'égalité
 export const ABLAUF_INNEN_SCHALTER = "planspiel:ablauf_innen_1218";   // = lesen/innen/ablauf.js (PLANSPIEL-2) ; le banc vérifie l'égalité
 const versuch = (f, sonst) => { try { return f(); } catch { return sonst; } };
 
@@ -24,6 +25,7 @@ export function ausDerStadt(w = typeof window !== "undefined" ? window : {}, an 
   return {
     quellen: { baustellen: app.baustellen || null, kw, ablaeufe: lesen.ablaeufe || null, signale: lesen.signale || null, elemente,
       ablaufInnenAn: versuch(() => an(ABLAUF_INNEN_SCHALTER) === true, false),
+      ...(versuch(() => an(ABLAUF_OHNE_PFAD_SCHALTER) === true, false) ? { ablaufOhnePfadAn: true } : {}),   // fix:planspiel_ablauf_ohne_pfad_1220 (AUS : la même entrée)
       dossiers: q.dossiers || null, ereignisStarts: q.ereignisStarts || null,
       namen: (id) => { try { const i = typeof PL.info === "function" ? PL.info(id) : null; return i && i.name ? i.name : null; } catch { return null; } },
       ...(typeof app.ablaufInnen === "function" ? { ablaufInnen: app.ablaufInnen } : {}), ...(app.selbst ? { selbst: app.selbst } : {}) },

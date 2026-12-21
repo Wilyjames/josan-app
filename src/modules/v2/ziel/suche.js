@@ -21,7 +21,7 @@
 //    resilienz/ersatz.js) ; ce fichier garde ses slots, son juge, ses symétries et sa borne `limit`.
 //  PUR : importe seulement ../kern et ./loeser.js.
 // ============================================================
-import { nacht, enthaelt, ueberlappt, dauer, istSegment } from "../kern/index.js";
+import { nacht, enthaelt, ueberlappt, dauer, istSegment } from "../kern/zeit.js";
 import { durchsuchen } from "./loeser.js";
 
 export const LIMIT = 20000;

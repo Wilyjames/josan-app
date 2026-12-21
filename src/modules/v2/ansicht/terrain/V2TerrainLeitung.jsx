@@ -11,13 +11,13 @@ import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-RESTE : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { referenzVerdikte } from "../tranche172.js";
 import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx";
-import { heuteIso } from "../../anschluss/QuellenBand.jsx";
+import { heuteIso, useAppStand } from "../../anschluss/QuellenBand.jsx"; import { repliAn } from "../../repli/schalter.js";   /* I164 §5.5 : fix:v2_constats_repli_1219 + echte_daten AN, rien lu → « nicht gelesen » (AUS : à l'octet) */
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { terrainAn } from "./schalter.js";
 import { v2LageAn, v2WochenplanAn } from "../schalter.js";
 import { heuteKarten, zaehlungText } from "./leitungModell.js"; import { useKennungNamen } from "./kennungNamen.js";   /* A25 (fix:v2_leitung_kennung_1219 ; AUS : null, rien chargé) */
 import { useOnline } from "./netz.js";
-import { V2T_CSS } from "./stil.js"; import { stempelDazu } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+import { kennungText, kennungTitel } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { V2T_CSS } from "./stil.js"; import { stempelDazu } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const ORTE = {
   lage: { wort: "In der Lage", sel: (id) => `[data-anker="v2.lage.kopf"] [data-verdikt="${id}"]`, an: v2LageAn },
@@ -37,7 +37,7 @@ export function zumVerdikt(id, ort = "lage", doc = typeof document !== "undefine
 }
 
 /** La vue (pure, testable). */
-export function TerrainLeitungKarten({ karten, kopie = false, online = true, onGehZu = null, ort = null }) {
+export function TerrainLeitungKarten({ karten, kopie = false, online = true, onGehZu = null, ort = null, nichtGelesen = false }) {
   if (!karten) return null;
   const sprung = ort && ORTE[ort] ? ORTE[ort] : null;
   const n = zaehlungText(karten.zaehlung);
@@ -48,12 +48,12 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
         <NeuMarke />
         <div className="v2t-kopf"><h3>{tt("Heute auf den Baustellen")}</h3>{n ? <span className="v2t-stand">{tt(n)}</span> : null}</div>
         {!online ? <p className="v2t-netz" role="status" data-v2t-offline="">{tt("Offline · letzter Stand, Verdikte nicht neu berechnet")}</p> : null}
-        {kopie ? <KopieBand /> : null}<ArbeitsstandMarke stand={kopie ? "kopie" : "real"} />
-        {karten.leer ? <p className="v2e-leise" data-v2t-leer="">{tt("Heute ist kein Einsatz mit Pflichtteam geplant.")}</p> : (
+        {kopie ? <KopieBand /> : null}{nichtGelesen ? <p className="v2e-chip" role="status" data-v2-arbeitsstand="nicht_gelesen" data-gelesen="nein">{tt("Wochenplan")}: {tt("nicht gelesen")}</p> : <ArbeitsstandMarke stand={kopie ? "kopie" : "real"} />}
+        {nichtGelesen ? <p className="v2e-leise" data-v2t-nicht-gelesen="">{tt("Wochenplan nicht gelesen: keine Aussage über die Einsätze von heute.")}</p> : karten.leer ? <p className="v2e-leise" data-v2t-leer="">{tt("Heute ist kein Einsatz mit Pflichtteam geplant.")}</p> : (
           <div className="v2t-karten">
             {karten.karten.map((k) => (
               <article key={k.id} className="v2t-vk" data-zustand={k.zustand} data-verdikt-karte={k.id}>
-                <div className="v2t-vk-kopf"><VerdiktChip v={k} /><span className="v2e-id" title={k.id}>{k.kurz}</span></div>
+                <div className="v2t-vk-kopf"><VerdiktChip v={k} /><span className="v2e-id" title={kennungTitel(k.id)}>{kennungText(k.kurz)}</span></div>
                 <h4>{tt("Baustelle")} {k.baustelle}</h4>
                 {k.zeit || k.team ? <p className="v2e-leise">{[k.zeit, k.team && tt(k.team)].filter(Boolean).join(" · ")}</p> : null}
                 <p className="v2t-satz">{tt(k.satz)}{k.weitere ? <span className="v2e-leise"> · {k.weitere} {tt(k.weitere === 1 ? "weiterer Grund" : "weitere Gründe")}</span> : null}</p>
@@ -84,7 +84,8 @@ export function V2TerrainLeitung({ onGehZu = null, ort = null }) {
   const online = useOnline(); const kn = useKennungNamen();   // A25 : la Kennung d'une raison → le nom selon namenRegel (AUS : null)
   const karten = useMemo(() => heuteKarten(kn ? kn(verdikte) : verdikte, { heute: echt ? heuteIso() : null }), [verdikte, echt, kn]);
   const da = ort && ORTE[ort] && ORTE[ort].an() ? ort : null;
-  return <TerrainLeitungKarten karten={karten} kopie={!echt} online={online} onGehZu={onGehZu} ort={da} />;
+  const stand = useAppStand(); const ng = echt && !stand && repliAn();   // I164 §5.5 : rien déposé par le relais = rien lu, jamais « Real festgestellt »
+  return <TerrainLeitungKarten karten={karten} kopie={!echt} online={online} onGehZu={onGehZu} ort={da} {...(ng ? { nichtGelesen: true } : {})} />;
 }
 
 /** Le relais des hôtes (Lage, Wochenplan : ligne existante complétée). Clé AUS : `el` lui-même. */

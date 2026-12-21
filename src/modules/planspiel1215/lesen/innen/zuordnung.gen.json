@@ -11260,5 +11260,6 @@
    "anker": "objekte",
    "ziel": "zw.tuerme"
   }
- }
+ },
+ "tueren": {"g3": {"schalter": "fix:planspiel_antraege_tuer_1219", "domaene": "antraege", "datei": "lesen/innen/antraege.js", "leser": "lesenInnenAntraege", "anker": "objekte", "hinweis": "nur der Zustand « abwesend », nie der Grund"}}
 }

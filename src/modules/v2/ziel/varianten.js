@@ -14,7 +14,7 @@
 //  Le mot « optimal » n'est jamais employé : `vollstaendig` dit seulement si toutes les affectations ont été énumérées.
 //  PUR : importe ../kern et les fichiers du lot.
 // ============================================================
-import { verdikt, datenFehlen, schlechtester, GRUND, stundenText } from "../kern/index.js";
+import { verdikt, datenFehlen, schlechtester, GRUND } from "../kern/verdikt.js"; import { stundenText } from "../kern/zeit.js";
 import { alleLoesungen, blockade, serviceMinuten, slotsVon, engpass, slotText, kandidatenVon, typIndex, komponenten, istRbPerson, belegtMap, LIMIT } from "./suche.js";
 import { kostenVon, mehrkosten, mandatPruefen } from "./kosten.js";
 import { mandatLesen } from "./mandat.js";

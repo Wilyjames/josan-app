@@ -1,3 +1,4 @@
+import "../c2-ohne-paie-1219/_ohnePaie.js";   // I150r : EN PREMIER — paie du graphe d'import remplacée par des attrappes (jamais ouverte) ; banc prouvé sous paie-garde.wache.mjs
 // ============================================================
 //  C2-ECHT-R-SERIE (I161) — R25 §18.2 « Facture multi-vacations puis avoir », sur les VRAIES tables (lecteur neuf
 //  ansicht/rechnungen/rechnungenEcht.js, clé concept:v2_rechnungen_echt_1219 AUS, fiche docs/schalter/…-rechnungen-echt-1219.md).
@@ -13,10 +14,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
+// I158i (C2-BANCS-C2-SANS-PAIE, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
+// de paie atteints (_rechte.js / _buehne.jsx → rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // rechte.js:15, roles.js:1
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));   // backendFlag.js:413, lnAbgleich.js:28, lnOptimierung.js:38, zeitbefund/*
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
 import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 // PAIE (COORD 19.12) : git grep n'ouvre JAMAIS un fichier de paie (pathspec d'exclusion complet, insensible à la casse)
-const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*"];
+const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];   // n°66 (C3 NP-1220) : + pathspec 12:06Z (dossiers *lohn* au milieu du chemin, src/lib/woche.js)
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
@@ -86,13 +92,13 @@ async function szene(daten, { k = AN, profil = "chefin" } = {}) {
   return { r, c, html, text: text(html) };
 }
 const MUSS = [/Rechnung RE-1001: berechnet 1\.000,00 € · Gutschrift 0,00 € · netto 1\.000,00 €/, /Rechnung RE-1002: berechnet 600,00 € · Gutschrift 600,00 € · netto 0,00 €/,
-  /Baustelle b-0001 · Rechnung RE-1001: netto 600,00 €/, /Baustelle b-0002 · Rechnung RE-1001: netto 400,00 €/, /Gutschrift GS-1003 ohne bekannte Rechnung: nicht verrechnet\./,
+  /eine Baustelle · Rechnung RE-1001: netto 600,00 €/, /eine Baustelle · Rechnung RE-1001: netto 400,00 €/,   // I172f : jamais l'id brut (avant : Baustelle b-0001 / b-0002) /Gutschrift GS-1003 ohne bekannte Rechnung: nicht verrechnet\./,
   /Zahlungen: nicht gelesen \(Rechnungsausgang nicht gelesen\) · Erlös eingegangen: nicht gemessen/];
 const ZAHLUNG_MUSS = [/Zahlungen \(Rechnungsausgang, Stand 2026-12-18\): eingegangen 2\.450,00 € brutto · offen 200,00 € · 5 Rechnungen · 1 ohne Zahlungsbetrag \(nicht gemessen\) · 3 Hinweise zum doppelten Zahlungseingang/,
   /Rechnung RE-1004: 2-mal als eingegangen geführt \(500,00 € \+ 500,00 €\): doppelter Zahlungseingang, zu prüfen; einmal gezählt\./,
   /Rechnung RE-1005: 350,00 € eingegangen, 300,00 € berechnet: 50,00 € zu viel, zu erstatten oder zu klären\./,
   /Rechnung RE-1002: storniert, aber 600,00 € eingegangen: doppelte Einnahme möglich, zu prüfen\./,
-  /state:rechnreg: gelesen/];
+  /Rechnungsausgang: gelesen/];   // I172e : sources en allemand (avant : state:rechnreg)
 const zfehlt = (t) => ZAHLUNG_MUSS.filter((m) => !m.test(t)).map(String);
 const nieRegisterTabelle = (c) => expect(c.aufrufe.filter((a) => /rechnung_register_zeilen/.test(a))).toEqual([]);
 const fehlt = (t) => MUSS.filter((m) => !m.test(t)).map(String);
@@ -124,7 +130,8 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
     for (const app_state of [undefined, "fehler", { "state:rechnreg": "fehler" }, { "state:rechnreg": { stand: "x", rows: [] } }, { "state:rechnreg": "{kaputt" }, { "state:rechnreg": null }]) {
       const s = await szene({ ...TABELLEN, app_state });
       expect(s.text).toMatch(/Zahlungen: nicht gelesen \(Rechnungsausgang nicht gelesen\)/);
-      expect(s.text).toMatch(/state:rechnreg: nicht gelesen/);
+      expect(s.text).toMatch(/Rechnungsausgang: nicht gelesen/);   // I172e (avant : state:rechnreg)
+      expect(s.text).not.toMatch(/state:rechnreg/);
       expect(s.text).not.toMatch(/eingegangen \d/);
       expect(s.html.includes("data-v2-kopie")).toBe(false);
       expect(zfehlt(s.text).length).toBe(ZAHLUNG_MUSS.length);
@@ -149,7 +156,8 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
       expect(fehlt(s.text).length).toBe(MUSS.length);
     }
     const z = await szene({ ...TABELLEN, rechnung_zuordnungen: "fehler" });   // factures lues, imputations non
-    expect(z.text).toMatch(/rechnung_zuordnungen: nicht gelesen/);
+    expect(z.text).toMatch(/Zuordnungen der Rechnungen: nicht gelesen/);   // I172e (avant : rechnung_zuordnungen)
+    expect(z.text).not.toMatch(/rechnung_zuordnungen/);
     expect(z.text).not.toMatch(/Baustelle b-000/);
   });
   it("KOPIE forcée (echte_daten absente) → rien lu, rien rendu : le contrôle R25 est ROUGE", async () => {

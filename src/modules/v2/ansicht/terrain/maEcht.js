@@ -7,7 +7,7 @@
 // ============================================================
 import { dayDate, isoDay } from "../../../../lib/dates.js";
 import { beginnText } from "./zeitText.js";
-import { abwesendAm } from "../../anschluss/juges/index.js";
+import { abwesendAm } from "../../anschluss/juges/richter.js";
 
 const FELD = { Datum: "Datum", Uhrzeit: "Uhrzeit", Baustelle: "Baustelle", Treffpunkt: "Treffpunkt", Funktion: "Funktion", "wichtige Bedingung": "wichtige Bedingung" };
 

@@ -19,3 +19,5 @@ Un Mitarbeiter ne voit plus, dans sa liste, les PSA d'un homonyme ni les PSA san
 ## Basculer
 `… value || '{"ma.psa_unterschrift_streng":"an"}'::jsonb …` ; retour : `value - 'ma.psa_unterschrift_streng'`.
 Aucun texte neuf.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`MeineUnterschriften`).

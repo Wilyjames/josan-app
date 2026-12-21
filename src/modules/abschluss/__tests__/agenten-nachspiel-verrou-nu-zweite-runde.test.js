@@ -25,6 +25,7 @@
 //  VERDICT DES DEUX FAMILLES : SAIN, mesure a chaque bord. Les tests restent
 //  comme garde-fous — ils disent quelles portes ont ete essayees.
 // ============================================================
+import "../../../__tests__/_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { abschlussRepository } from "../repository.js";

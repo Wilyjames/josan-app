@@ -1,0 +1,16 @@
+diff --git a/src/modules/v2/modell/verstehen.js b/src/modules/v2/modell/verstehen.js
+index e7cf4142c8..4c77794547 100644
+--- a/src/modules/v2/modell/verstehen.js
++++ b/src/modules/v2/modell/verstehen.js
+@@ -55,9 +55,10 @@ function pfadGruende(g, pfad, belege) {
+  * @param o.fenster    fenêtre de validité des relations (comme dossier/graph.js) ; absente → toutes
+  * @returns { art, text, pfad, gemeinsam, gruende, belegt, basis } — `basis` = la sortie inchangée de zusammenhang
+  */
+-export function ursacheVerstehen(beziehungen = [], ereignis, wirkung, { zeitEreignis = null, zeitWirkung = null, belege = {}, fenster = null } = {}) {
++export function ursacheVerstehen(beziehungen = [], ereignis, wirkung, { zeitEreignis = null, zeitWirkung = null, belege = {}, fenster = null, nichtGelesenSagen = false } = {}) {   // BESOIN I164 : l'écran passe repliAn()
+   const basis = zusammenhang(beziehungen, ereignis, wirkung, { zeitA: zeitEreignis, zeitB: zeitWirkung });
+   const aus = (art, extra = {}) => Object.freeze({ art, text: VERSTEHEN[art], pfad: null, gemeinsam: basis.gemeinsam || [], gruende: [], belegt: false, basis, ...extra });
++  if (beziehungen === null && nichtGelesenSagen === true) return Object.freeze({ art: "nicht_gelesen", text: "Beziehungen nicht gelesen", pfad: null, gemeinsam: [], gruende: [], belegt: false, basis });   // réserve (a) : relations non lues ≠ « kein Zusammenhang »
+   if (basis.art !== "ursache") return aus(basis.art);
+   const g = graphBauen(Array.isArray(beziehungen) ? beziehungen : []);
+   const b = belege && typeof belege === "object" ? belege : {};

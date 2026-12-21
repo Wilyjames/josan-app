@@ -1,0 +1,100 @@
+From cb2735146ff98a996741fe7b7467da98a4a6d92a Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 08:57:47 +0100
+Subject: [PATCH] =?UTF-8?q?I148j=20warum-dossier=20:=20ansicht/warum/dossi?=
+ =?UTF-8?q?er.js=20=E2=80=94=20date=20avec=20ann=C3=A9e=20(TT.MM.JJJJ)=20s?=
+ =?UTF-8?q?ous=20fix:v2=5Fdatum=5Fjahr=5Frest=5F1219=20;=20AUS=20=3D=20l'e?=
+ =?UTF-8?q?xpression=20d'hier=20;=20banc=20src/=5F=5Ftests=5F=5F/c2-datum-?=
+ =?UTF-8?q?jahr-rest-1219/warum-dossier=20(AUS=20=3D=20r=C3=A9f=C3=A9rence?=
+ =?UTF-8?q?=20du=20code=20d'avant,=20AN=20=3D=20ann=C3=A9e,=20UTC+Berlin)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../warum-dossier.ref.json                    |  4 ++
+ .../warum-dossier.test.js                     | 38 +++++++++++++++++++
+ src/modules/v2/ansicht/warum/dossier.js       |  4 +-
+ 3 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/warum-dossier.ref.json
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/warum-dossier.test.js
+
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/warum-dossier.ref.json b/src/__tests__/c2-datum-jahr-rest-1219/warum-dossier.ref.json
+new file mode 100644
+index 0000000000..c1357ae6c8
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/warum-dossier.ref.json
+@@ -0,0 +1,4 @@
++{
++ "berlinZeit(Math.floor(Date.parse(\"2026-12-18T20:05:00Z\") / 60000))": "Fr 18.12. 21:05",
++ "berlinZeit(Math.floor(Date.parse(\"2026-12-31T23:30:00Z\") / 60000))": "Fr 01.01. 00:30"
++}
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/warum-dossier.test.js b/src/__tests__/c2-datum-jahr-rest-1219/warum-dossier.test.js
+new file mode 100644
+index 0000000000..03e63a034d
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/warum-dossier.test.js
+@@ -0,0 +1,38 @@
++// I148j (COMPTE 2, 19.12.2026) — fix:v2_datum_jahr_rest_1219 · warum-dossier (src/modules/v2/ansicht/warum/dossier.js).
++//  ① AUS (absente, "aus", "AN", true) : chaque valeur === la référence relevée sur le code d'AVANT le patch (I148J_REF=1).
++//  ② AN : l'année est là (TT.MM.JJJJ, zeit/anzeigeDatum.js). Contre-épreuve : ② est rouge sur le code d'avant.
++//  Les fonctions non exportées sont lues dans la source (ligne exacte « const NOM = … ; ») et exécutées telles quelles.
++//  Ce banc n'ouvre ni n'importe aucun fichier de paie.
++import fs from "node:fs";
++import path from "node:path";
++import { it, expect, afterEach } from "vitest";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import * as JAHR from "../../modules/v2/datumjahr/schalter.js";
++import { berlinZeit } from "../../modules/v2/ansicht/warum/dossier.js";
++
++const QUELLE = fs.readFileSync(path.join(process.cwd(), "src/modules/v2/ansicht/warum/dossier.js"), "utf8");
++const zeile = (n) => { const m = QUELLE.match(new RegExp(`^\\s*const ${n} = (.*);\\s*(//.*)?$`, "m")); if (!m) throw new Error(`${n} introuvable`); return m[1]; };
++const DEPS = [];
++const helfer = (n) => new Function(...DEPS, "datumJahrRestAn", "tagMitJahr", `return (${zeile(n)});`)(...DEPS.map((d) => new Function(`return (${zeile(d)});`)()), JAHR.datumJahrRestAn || (() => false), JAHR.tagMitJahr || ((x) => x));
++const FAELLE = [
++  ['berlinZeit(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000))', () => berlinZeit(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000))],
++  ['berlinZeit(Math.floor(Date.parse("2026-12-31T23:30:00Z") / 60000))', () => berlinZeit(Math.floor(Date.parse("2026-12-31T23:30:00Z") / 60000))],
++];
++const REF = new URL("./warum-dossier.ref.json", import.meta.url);
++const karte = (v) => { const k = {}; if (v !== undefined) k["fix:v2_datum_jahr_rest_1219"] = v; schalterLeserSetzen(() => k); };
++afterEach(() => schalterLeserSetzen(null));
++const wert = (f) => { try { return String(f()); } catch (e) { return `FEHLER ${(e && e.message) || e}`; } };
++
++if (process.env.I148J_REF === "1") {
++  it("référence (code d'avant)", () => { karte(undefined); fs.writeFileSync(REF, JSON.stringify(Object.fromEntries(FAELLE.map(([n, f]) => [n, wert(f)])), null, 1) + "\n"); });
++} else {
++  const ref = JSON.parse(fs.readFileSync(REF, "utf8"));
++  it.each([["absente", undefined], ["aus", "aus"], ["AN", "AN"], ["true", true]])("① AUS (%s) = le code d'avant, à l'octet", (_, v) => {
++    karte(v); for (const [n, f] of FAELLE) expect(wert(f), n).toBe(ref[n]);
++  });
++  it("② AN : l'année est là", () => {
++    karte("an"); let mitDatum = 0;
++    for (const [n, f] of FAELLE) { const a = wert(f); expect(a, n).not.toMatch(/^FEHLER/); if (/\d{2}\.\d{2}\./.test(ref[n])) { mitDatum++; expect(a, n).toMatch(/\d{2}\.\d{2}\.20\d{2}/); expect(a, n).not.toMatch(/\d{2}\.\d{2}\.(?!\d)/); } else expect(a, n).toBe(ref[n]); }
++    expect(mitDatum).toBeGreaterThan(0);
++  });
++}
+diff --git a/src/modules/v2/ansicht/warum/dossier.js b/src/modules/v2/ansicht/warum/dossier.js
+index 3188f58942..e55aabb0b1 100644
+--- a/src/modules/v2/ansicht/warum/dossier.js
++++ b/src/modules/v2/ansicht/warum/dossier.js
+@@ -13,6 +13,7 @@ import { beziehung, knoten } from "../../dossier/beziehung.js";
+ import { graphBauen, wasHaengtAb } from "../../dossier/graph.js";
+ import { gesamtPruefen } from "../../szenario/gesamt.js";
+ import { machbarkeitsNachweis } from "../../szenario/nachweis.js";
++import { datumJahrRestAn, tagMitJahr } from "../../datumjahr/schalter.js";   // I148j : fix:v2_datum_jahr_rest_1219 (AUS = l'expression d'hier)
+ 
+ export const NICHT_FREIGEGEBEN = "nicht freigegeben";
+ const TAG_ISO = { normal: "2026-12-14", tausch: "2026-12-14", sonntag: "2026-12-13", quelle: "2026-12-14" };
+@@ -131,7 +132,8 @@ export function ressourcen172({ mitY = false } = {}) {
+ 
+ // minute epoch → « Mo 14.12., 22:00 » à Berlin (même texte en UTC et à Berlin)
+ const BERLIN = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+-export const berlinZeit = (minute) => BERLIN.format(new Date(minute * 60000)).replace(/\.,? /, " ").replace(", ", " ");
++export const berlinZeit = (minute) => (datumJahrRestAn() ? BERLIN_JAHR : BERLIN).format(new Date(minute * 60000)).replace(/\.,? /, " ").replace(", ", " ");
++const BERLIN_JAHR = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });   // I148j : AN → « Mo 14.12.2026 22:00 »
+ 
+ /** Le Machbarkeitsnachweis de la copie (pour la Disposition) : une ligne par Einsatz, sans nom pour un profil sans droit. */
+ export function nachweis172({ szenario = "normal", mitY = false, darf = true } = {}) {
+-- 
+2.43.0
+

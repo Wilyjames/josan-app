@@ -12,6 +12,7 @@
 //  (lib/akte.js), in der Reihenfolge von aktenRegisterSchreiben (erst der
 //  Zähler, dann die Einträge).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs"; import process from "node:process";
 import { baseAufbauen, setzen, lesen, aendern, U } from "../../../__tests__/w4/_ma-schreiben.js";
@@ -140,7 +141,7 @@ describe("r35 · Akte anlegen auf dem Server (schreiben.akte)", () => {
     const zahl = async () => (await db.query(`select (select count(*) from public.app_state_teilrecht)::int t,
       (select count(*) from public.app_state_schreibmatrix)::int m, (select count(*) from public.app_state_bereich_standard)::int s`)).rows[0];
     const vorher = await zahl();
-    await db.exec(fs.readFileSync(`supabase/migrations/${MIG}`, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${MIG}`, "utf8")));
     expect(await zahl()).toEqual(vorher);
   });
 

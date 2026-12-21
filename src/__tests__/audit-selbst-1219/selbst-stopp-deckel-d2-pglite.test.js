@@ -9,6 +9,7 @@
 //  ⑤ l'inverse : corps d'avant à l'octet (660000, 450000), la fonction de clé retirée.
 //  Comptes et données inventés ; aucune paie.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { serverBauen } from "../zwei-tabs-c1/_zwei-tabs.js";
@@ -89,7 +90,7 @@ describe("④ le Stopp Pupitre reste prioritaire", () => {
 
 describe("⑤ l'inverse", () => {
   it("corps d'avant à l'octet ; zwilling_selbst_stopp_deckel_an retirée ; le trou d'hier revient", async () => {
-    await S.db.exec(fs.readFileSync("supabase/rollback/20261219670000_selbst_stopp_deckel_1219_inverse.sql", "utf8"));
+    await S.db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261219670000_selbst_stopp_deckel_1219_inverse.sql", "utf8")));
     const src = ["20261219660000_selbst_eigene_1219.sql", "20261218450000_bereich_stopp.sql"].map((f) => fs.readFileSync(`supabase/migrations/${f}`, "utf8")).join("\n");
     for (const n of ["zwilling_selbst_stufe_mit", "zwilling_autonomie_stufen", "zwilling_selbst_vorschau", "vernetzung_stufe"]) {
       const d = (await S.q("select pg_get_functiondef(p.oid) d from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname = $1", [n]))[0].d;

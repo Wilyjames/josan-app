@@ -26,3 +26,5 @@ Konzept TB.2 v7 §4 D (D1 Rang: „ungedeckt“); Audit TB.2 (26.11) Nr. 1: „u
 ## Rückweg
 
 `read_from["tagesbericht:ungedeckt"] = "aus"`: sofort das Cockpit von gestern; nichts wird gespeichert.
+
+**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.

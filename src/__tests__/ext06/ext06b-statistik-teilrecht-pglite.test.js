@@ -26,7 +26,7 @@
 //      verwaltung réécrivent les réglages.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { setzen, lesen, aendern } from "../w4/_ma-schreiben.js";
 import { r32Base, PROFILE } from "../w4/_r32.js";
 

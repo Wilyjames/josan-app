@@ -23,6 +23,7 @@
 //       la nomme.
 //  Décor : celui de la maison (sim5-abw-notif-fz-tuev-doppelt-pglite).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -117,7 +118,7 @@ beforeAll(async () => {
   try {
     await db.exec(DECOR);
     for (const f of dateien) {
-      try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+      try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
       catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
     }
     await db.exec("set timezone to 'UTC'");

@@ -30,7 +30,7 @@ const SCHICHT_TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtDatumText = (weekTag, tag) => { const d = dayDate(montagVonWeekTag(weekTag), tag);
   return d ? `${SCHICHT_TAGE[Number(tag)] || ""} ${dateLabel(d)}`.trim() : ""; };
 import { clean, gleicherName, schluesselKarteNormalisieren } from "../../lib/format.js";
-import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
+import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js"; import { appTorSetzen } from "../../modules/v2/kern/appTor.js";   /* C2 I161b (besoin C1) : la porte chargée, déposée comme RÉSULTAT pour la V2 */
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErledigen } from "../notifications/repository.js";
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js"; import { mitInstant } from "./glockeInstant.js";
@@ -161,7 +161,7 @@ const kv = {
     // La porte de confirmation (lib/woche.js) lit ces deux cartes : chaque
     // list() — donc chaque invalidation après une réponse, un retour WhatsApp
     // ou un événement temps réel — la rafraîchit. Un seul point de passage.
-    try { setBestaetigungsTor({ conf: schluesselKarteNormalisieren(conf), conf2: schluesselKarteNormalisieren(conf2) }); } catch { /* hors app */ }   // P002-1 (revue 11.11) : la MÊME normalisation que le chargement de l'App — une clé à l'ancienne graphie ne sort plus la Schicht de Stunden et de la paie
+    try { setBestaetigungsTor({ conf: schluesselKarteNormalisieren(conf), conf2: schluesselKarteNormalisieren(conf2) }); appTorSetzen({ bestaetigungsTorGeladen: true }); } catch { /* hors app */ }   // P002-1 (revue 11.11) : la MÊME normalisation que le chargement de l'App — une clé à l'ancienne graphie ne sort plus la Schicht de Stunden et de la paie
     return { conf: nurWoche(conf, tag), conf2: nurWoche(conf2, tag) };
   },
 

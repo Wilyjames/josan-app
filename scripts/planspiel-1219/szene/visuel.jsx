@@ -21,6 +21,7 @@ const SEIT_0140 = { "concept:v2_quellen_1218": "an", "concept:v2_bedingungen_lib
   "concept:v2_audit_19_1218": "an", "v2audit:g6_wohnort_1218": "an", "v2audit:g3_messung_1218": "an" };
 const karte = { ...IST.cles, ...SEIT_0140 };
 if (q.get("fix") === "1") karte["fix:planspiel_texte_1219"] = "an";
+for (const k of (q.get("an") || "").split(",").map((x) => x.trim()).filter(Boolean)) karte[k] = "an";   // LIVRAISON §B (PLANSPIEL-3) : ?an=clé1,clé2 — ces clés AN en plus de la carte prod
 if (q.get("innen") === "1") { karte["planspiel:innen_ansicht_1218"] = "an"; for (const k of Object.values(INNEN_SCHALTER)) karte[k] = "an"; }   // PLANSPIEL-2 (KLICKZONEN 1219) : la couche des intérieurs AN — clic Klickzonen ; absent = AUS (A62 seul)   // VISUEL 1219 : la clé des correctifs de TEXTE (AUS par défaut = prod)
 for (const k of (q.get("an") || "").split(",").map((x) => x.trim()).filter(Boolean)) karte[k] = "an";   // LIVRAISON §B (PLANSPIEL-3) : ?an=clé1,clé2 — ces clés AN en plus de la carte prod
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);

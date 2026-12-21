@@ -12,7 +12,7 @@ import { execFileSync } from "node:child_process";
 
 const AUSSCHLUSS = ["**/__tests__/**", "**/*.test.*", "**/lohn*", "**/lohn*/**", "src/modules/lohn/**", "src/lib/lohn*",
   "**/AbwesenheitenView.jsx", "**/woche.js", "**/vertretungQuelle.js", "**/lohnPruefung.js", "**/maLohnSicht.js"]
-  .map((g) => `:(exclude,glob)${g}`);
+  .map((g) => `:(exclude,glob,icase)${g}`);   // I164e : icase — un fichier « Lohn… » (majuscule) n'entre plus dans la sortie
 
 export function schluesselAutoren(rev = "HEAD") {
   const out = execFileSync("git", ["log", "--reverse", "--no-merges", "--format=@@COMMIT %H %an", "-G", "concept:v2_", "-p", "--unified=0",

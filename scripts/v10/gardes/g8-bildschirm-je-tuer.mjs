@@ -48,7 +48,7 @@
 //  il se lit, il ne se raconte pas (leçon K-1750 — un garde qui écrit
 //  écrase).
 // ============================================================
-import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import fsRoh from "node:fs"; import { gardeFs } from "../../paie-garde.mjs"; const fsG = gardeFs(fsRoh); const { readFileSync, readdirSync, existsSync, statSync } = fsG;   // GARDE DE PAIE (C 19.12) : aucun chemin de paie listé ni lu
 import { join, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 

@@ -91,7 +91,7 @@ export function DurchfuehrungAbgleichPanel({ zeilen = [], machbar = [], ist = nu
         ) : null}
       </div>
       <ul className="zvh-zahlen" aria-label={tt("Kennzahlen")}>
-        <li className="zvh-zahl" data-ton={w ? "orange" : quelleFehlt ? undefined : "ok"}><b>{w || !quelleFehlt ? w : "—"}</b><span>{tt("Widersprüche")}</span></li>
+        <li className="zvh-zahl" data-ton={w ? "orange" : "ok"}><b>{w}</b><span>{tt("Widersprüche")}</span></li>
         <li className="zvh-zahl" data-ton="ok"><b>{a.stimmt.length}</b><span>{tt("stimmen überein")}</span></li>
         <li className="zvh-zahl" data-ton="info"><b>{a.ohneBeleg.length}</b><span>{tt("ohne Präsenz oder Ist-Zeit")}</span></li>
       </ul>

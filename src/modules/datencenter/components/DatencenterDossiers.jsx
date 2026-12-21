@@ -22,7 +22,7 @@
 import { tt } from "../../../i18n.js";
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
-import { katMeta } from "../logic.js";
+import { katMeta } from "../logic.js"; import { leerText, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js";   // fix:dossier_audit_3_1219
 
 function DokZeile({ e, rolle, bestaetigt, onFiche }) {
   return (
@@ -37,7 +37,7 @@ function DokZeile({ e, rolle, bestaetigt, onFiche }) {
   );
 }
 
-export default function DatencenterDossiers({ dossiers, onFiche }) {
+export default function DatencenterDossiers({ dossiers, onFiche, nichtGelesen = false }) {
   const d = dossiers || { gruppen: [], ohneZeiger: [], systemErzeugt: [], deckungGemessen: false, fehlendeQuellen: null };
   return (
     <div className="dc-blick" data-anker="datencenter.dossiers">
@@ -49,7 +49,7 @@ export default function DatencenterDossiers({ dossiers, onFiche }) {
         </div>}
 
       {!d.gruppen.length
-        ? <div className="empty vw-leer"><span className="empty-ic">🗂</span>{tt("Noch keine Dokumente einem Objekt zugeordnet.")}</div>
+        ? <div className="empty vw-leer"><span className="empty-ic">🗂</span>{tt(leerText(nichtGelesen, NICHT_GELESEN.dokumente, "Noch keine Dokumente einem Objekt zugeordnet."))}</div>
         : <div className="dc-liste dc-dossiers">
           {d.gruppen.map((g) => {
             const luecken = g.deckung;

@@ -62,11 +62,13 @@ describe("① clé AUS : le calcul d'avant", () => {
     const alt = prod("src/modules/v2/ansicht/lage/modell.js").split("\n"), neu = lies("src/modules/v2/ansicht/lage/modell.js").split("\n");
     const dazu = neu.filter((l) => !alt.includes(l));
     // Borné aux seules lignes du lot lageNull (d'autres lots de l'essai changent aussi modell.js) : 1 import, 2 usages, 1 signature.
-    const lot = dazu.filter((l) => /lageNull|bereitschaftUnbestimmt|horizontGelesen/.test(l));
+    // Fusion prod (SELBST 19.12) : les lignes R2 de la prod (derrière planPostenAn(), p. ex. Dokumentdeckung) sont comptées par leur propre banc (plan-posten-r6) ; ici, le lot lageNull seul.
+    const lot = dazu.filter((l) => /lageNull|bereitschaftUnbestimmt|horizontGelesen/.test(l) && !/key: "dokument"/.test(l));   // la ligne Einsatzbereitschaft porte aussi la « basis » R2 (planPostenAn) : elle reste du lot
     expect(lot).toHaveLength(3);
     expect(lot.filter((l) => /lageNull1219\.js/.test(l))).toHaveLength(1);
     expect(lot.filter((l) => /lageNullAn\(\)/.test(l))).toHaveLength(2);
-    expect(neu.filter((l) => /lageNull|bereitschaftUnbestimmt|horizontGelesen/.test(l))).toHaveLength(3);   // aucun autre usage ailleurs dans modell.js
+    expect(neu.filter((l) => /lageNull|bereitschaftUnbestimmt|horizontGelesen/.test(l) && !/key: "dokument"/.test(l))).toHaveLength(3);   // aucun autre usage ailleurs dans modell.js (hors la ligne R2 Dokumentdeckung)
+    expect(neu.filter((l) => /lageNullAn\(\)/.test(l) && /planPostenAn\(\)/.test(l)).map((l) => l.match(/key: "(\w+)"/)[1])).toEqual(["bereitschaft", "dokument"]);   // R2 : les lignes croisées, nommées
     // les 2 lignes d'avant remplacées par le lot ne sont plus là telles quelles, leur expression vit derrière lageNullAn()
     expect(neu).not.toContain('    const gelesen = h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher;');
     expect(neu.join("\n")).toContain("export function zeitleiste(verdikte = [], { jetzt = null, bis = null, historie = false } = {}) {");

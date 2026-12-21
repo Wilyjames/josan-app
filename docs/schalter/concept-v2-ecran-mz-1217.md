@@ -24,3 +24,8 @@ n'est calculé, l'écran est identique à l'octet.
 - Passation et retour (11.3) : `passationAnlegen` / `rueckkehr` du moteur szenario ; la paie n'est jamais transférée.
 
 Rien n'est écrit, envoyé, réservé ni affecté. Paie : rien lu, rien écrit. Aucune migration.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Allumage-Reihenfolge der V2-Bildschirme (… Selbst, MZ, Terrain); nur mit concept:v2_echte_daten_1217 AN.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

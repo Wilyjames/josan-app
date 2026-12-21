@@ -34,17 +34,20 @@ const git = (...a) => execFileSync("git", a, { cwd: RACINE, encoding: "utf8", ma
 
 // ── Liste de paie (par CHEMIN seulement) ─────────────────────────────────────────────────────────────────────────
 // Expression identique au banc keine-paie (testée sur "/" + chemin relatif), plus la liste du PROMPT-COMPTE-2 §2.
-export const PAIE_BANC = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$/;
+export const PAIE_BANC = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$|maLohnSicht\.js$/i;   // I160k : /i (LohnAusgleichHinweis.jsx…) + maLohnSicht.js
 const PAIE_PROMPT = [
-  /(^|\/)lohn[^/]*$/,            // lohn* (tout fichier dont le nom commence par lohn, y compris lohnsaetze*, lohnPruefung.js)
-  /^src\/lib\/lohn/,             // src/lib/lohn*
-  /^src\/modules\/lohn\//,       // src/modules/lohn/**
-  /(^|\/)AbwesenheitenView\.jsx$/,
-  /^src\/lib\/woche\.js$/,
-  /(^|\/)vertretungQuelle\.js$/,
-  /(^|\/)lohnPruefung\.js$/,
+  /(^|\/)lohn[^/]*$/i,            // lohn* (tout fichier dont le nom commence par lohn, y compris lohnsaetze*, lohnPruefung.js)
+  /^src\/lib\/lohn/i,             // src/lib/lohn*
+  /^src\/modules\/lohn\//i,       // src/modules/lohn/**
+  /(^|\/)AbwesenheitenView\.jsx$/i,
+  /^src\/lib\/woche\.js$/i,
+  /(^|\/)vertretungQuelle\.js$/i,
+  /(^|\/)lohnPruefung\.js$/i,
+  /(^|\/)maLohnSicht\.js$/i,      // I160k : manquait (liste PAIE_NAME de C)
 ];
-export const estPaie = (rel) => PAIE_BANC.test(`/${rel}`) || PAIE_PROMPT.some((r) => r.test(rel));
+// C2 1219e : + la règle LARGE de C (« lohn » n'importe où dans le chemin ; scripts/paie-garde.mjs#istPaie) : un tel fichier n'est jamais ouvert.
+import { istPaie as istPaieBreit } from "../paie-garde.mjs";
+export const estPaie = (rel) => PAIE_BANC.test(`/${rel}`) || PAIE_PROMPT.some((r) => r.test(rel)) || istPaieBreit(rel);
 
 // ── Lecture des imports (seulement les lignes d'import/export) ───────────────────────────────────────────────────
 const LIGNE = /\bfrom\s*["'][^"']+["']|\bimport\s*\(\s*["'][^"']+["']|^\s*import\s*["'][^"']+["']/;
@@ -72,7 +75,7 @@ export function source(ref) {
     const m = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(l);
     if (m) blobs.set(m[2], m[1]);
   }
-  return { nom: ref, existe: (rel) => blobs.has(rel), lire: (rel) => lireBlob(blobs.get(rel)) };
+  const paieDa = new Map(), paieExiste = (rel) => { if (!paieDa.has(rel)) { let ok = false; try { git("rev-parse", "-q", "--verify", `${ref}:${rel}`); ok = true; } catch { /* absent */ } paieDa.set(rel, ok); } return paieDa.get(rel); };   /* garde de suite : ls-tree tait les noms de paie → existence par le NOM (rev-parse), contenu jamais lu */  return { nom: ref, existe: (rel) => blobs.has(rel) || (estPaie(rel) && paieExiste(rel)), lire: (rel) => lireBlob(blobs.get(rel)) };
 }
 const CACHE = new Map();
 function lireBlob(sha) {

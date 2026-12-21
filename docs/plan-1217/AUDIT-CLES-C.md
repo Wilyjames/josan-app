@@ -18,26 +18,26 @@
 
 ## Compte
 
-1443 clés (1181 lues par le code, dont 386 serveur ; 1339 nommées par une fiche). 1401 fiches lues, 65 sans clé identifiable dans le titre.
+1461 clés (1196 lues par le code, dont 389 serveur ; 1357 nommées par une fiche). 1419 fiches lues, 65 sans clé identifiable dans le titre.
 
 | Classe principale | Clés | Défaut présent (toutes classes) |
 |---|---:|---:|
-| OK | 1302 | — |
+| OK | 1326 | — |
 | paie (non audité) | 34 | 34 |
 | paie (non audité, fiche introuvable par le nom) | 3 | 3 |
 | clé morte | 8 | 8 |
-| fiche manquante | 8 | 8 |
+| fiche manquante | 7 | 7 |
 | sans ETAT-CIBLE | 0 | 0 |
 | ETAT-CIBLE incohérent (fiche absente) | 0 | 0 |
 | ETAT-CIBLE incohérent (valeur) | 0 | 0 |
 | sans Rückweg | 2 | 2 |
-| sans banc AUS | 86 | 95 |
+| sans banc AUS | 81 | 90 |
 
-Parmi les 95 clés « sans banc AUS » (toutes classes) : défaut AUS prouvé 13 · rien 82.
+Parmi les 90 clés « sans banc AUS » (toutes classes) : défaut AUS prouvé 13 · rien 77.
 
-## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (70)
+## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (66)
 
-Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'audit) ; 533 clés du relevé prod ne sont ni lues par le code ni nommées par une fiche.
+Prod : an 1178 · valeur 6 · aus 50 · absente 227 (sur les 1461 clés de l'audit) ; 534 clés du relevé prod ne sont ni lues par le code ni nommées par une fiche.
 
 | Clé | Prod | Fiche | Serveur | Défauts | Défaut AUS prouvé |
 |---|---|---|---|---|---|
@@ -53,7 +53,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `entscheidungen:bestand_niedrig` | an | `entscheidungen-bestand_niedrig.md` | non | sans banc AUS | non |
 | `entscheidungen:fahrzeug_bedarf` | an | `entscheidungen-fahrzeug_bedarf.md` | non | sans banc AUS | non |
 | `fahrgemeinschaft:vorschlag_glocke_weg_1121` | an | `fahrgemeinschaft-vorschlag-glocke-weg-1121.md` | non | sans banc AUS | non |
-| `flotte:fuelwk_treffpunkt` | an | `flotte-fuelwk-treffpunkt.md` | non | sans banc AUS | non |
 | `josan:buero_auftraege_1121` | an | `josan-buero-auftraege-1121.md` | non | sans banc AUS | non |
 | `josan:frage_lesbar_1121` | an | `josan-frage-lesbar-1121.md` | non | sans banc AUS | non |
 | `josan:ort_teilname_1121` | an | `josan-ort-teilname-1121.md` | non | sans banc AUS | non |
@@ -96,7 +95,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `pwa:neuladen_nur_fremder_build` | an | `pwa-neuladen-nur-fremder-build.md` | non | sans banc AUS | non |
 | `tagesbericht:stand_letzte_7_tage_1201` | an | `tagesbericht-stand-letzte-7-tage-1201.md` | non | sans Rückweg | — |
 | `tagesbericht:stand_monat_erster_1201` | an | `tagesbericht-stand-monat-erster-1201.md` | non | sans Rückweg | — |
-| `team:entwurf_je_person` | an | `team-entwurf-je-person.md` | non | sans banc AUS | non |
 | `team:machat_glocke_gelesen_1121` | an | `team-machat-glocke-gelesen-1121.md` | non | sans banc AUS | non |
 | `ui:plan_leer_neu_laden` | an | `ui-plan-leer-neu-laden.md` | non | sans banc AUS | non |
 | `unterkunft:austritt_monat_zu` | an | `unterkunft-austritt-monat-zu.md` | non | sans banc AUS | non |
@@ -108,9 +106,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `vernetzung:entwurf_objekt_1217` | an | `vernetzung-entwurf-objekt-1217.md` | non | sans banc AUS | non |
 | `versions_tout:gezielt` | an | `versions-tout-gezielt.md` | non | sans banc AUS | non |
 | `zeit:lohn_pause_deklariert_1122` | an | `zeit-lohn-pause-deklariert-1122.md` | non | sans banc AUS | non |
-| `zeitbefund:ma_lohn_glocke_1130` | an | — | non | fiche manquante | — |
 | `zeitbefund:zf06_restrisiken` | an | `zeitbefund-zf06-restrisiken.md` | non | sans banc AUS | non |
-| `zwilling:material_warum_1213` | an | `zwilling-material-warum-1213.md` | non | sans banc AUS | non |
 
 ## Défauts et clés de paie, par classe principale
 
@@ -174,7 +170,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `statistik.quartal_sprung` | absente | `statistik-quartal-sprung.md` | non | sans banc AUS | non |
 | `verwaltung:loehne_nicht_purgen` | an | `verwaltung-loehne-nicht-purgen.md` | non | — | — |
 
-### fiche manquante (8)
+### fiche manquante (7)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts | Défaut AUS prouvé |
 |---|---|---|---|---|---|
@@ -185,7 +181,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `unterkunft:fristen_server` | absente | — | oui | sans banc AUS | non |
 | `unterweisung:fristen_server` | absente | — | oui | sans banc AUS | non |
 | `v2:outbox_idb` | absente | — | non | — | — |
-| `zeitbefund:ma_lohn_glocke_1130` | an | — | non | — | — |
 
 ### sans Rückweg (2)
 
@@ -194,7 +189,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `tagesbericht:stand_letzte_7_tage_1201` | an | `tagesbericht-stand-letzte-7-tage-1201.md` | non | — | — |
 | `tagesbericht:stand_monat_erster_1201` | an | `tagesbericht-stand-monat-erster-1201.md` | non | — | — |
 
-### sans banc AUS (86)
+### sans banc AUS (81)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts | Défaut AUS prouvé |
 |---|---|---|---|---|---|
@@ -202,7 +197,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `anschlaege:anforderung_aus_aushang_1130` | an | `anschlaege-anforderung-aus-aushang-1130.md` | non | — | non |
 | `bestaetigung:erinnerung_server` | an | `bestaetigung-erinnerung-server.md` | oui | — | non |
 | `chantier:doku_linie_einmal` | an | `chantier-doku-linie-einmal.md` | non | — | non |
-| `concept:v2_ecran_modi_1218` | absente | `concept-v2-ecran-modi-1218.md` | non | — | non |
 | `datencenter:fakt_ohne_ids` | an | `datencenter-fakt-ohne-ids.md` | non | — | non |
 | `datencenter:nur_sichtbare_quellen` | an | `datencenter-nur-sichtbare-quellen.md` | non | — | non |
 | `datencenter:plan_erledigt_bleibt` | an | `datencenter-plan-erledigt-bleibt.md` | non | — | non |
@@ -215,8 +209,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `fix:v2_leitung_kennung_1219` | absente | `fix-v2-leitung-kennung-1219.md` | non | — | non |
 | `fix:v2_signal_domaenen_1219` | absente | `fix-v2-signal-domaenen-1219.md` | non | — | non |
 | `fix:v2_signal_was_text_1219` | absente | `fix-v2-signal-was-text-1219.md` | non | — | non |
-| `fix:vertretung_ende_1219` | absente | `fix-vertretung-ende-1219.md` | non | — | non |
-| `flotte:fuelwk_treffpunkt` | an | `flotte-fuelwk-treffpunkt.md` | non | — | non |
 | `josan:buero_auftraege_1121` | an | `josan-buero-auftraege-1121.md` | non | — | non |
 | `josan:frage_lesbar_1121` | an | `josan-frage-lesbar-1121.md` | non | — | non |
 | `josan:ort_teilname_1121` | an | `josan-ort-teilname-1121.md` | non | — | non |
@@ -269,7 +261,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `projektierung:unterschriften` | an | `projektierung-unterschriften.md` | non | — | oui |
 | `pwa:neuladen_nur_fremder_build` | an | `pwa-neuladen-nur-fremder-build.md` | non | — | non |
 | `state:fuelreq.chats` | absente | `eigen-eintrag-chats-autor.md` | non | — | non |
-| `team:entwurf_je_person` | an | `team-entwurf-je-person.md` | non | — | non |
 | `team:machat_glocke_gelesen_1121` | an | `team-machat-glocke-gelesen-1121.md` | non | — | non |
 | `ui:plan_leer_neu_laden` | an | `ui-plan-leer-neu-laden.md` | non | — | non |
 | `unterkunft:austritt_monat_zu` | an | `unterkunft-austritt-monat-zu.md` | non | — | non |
@@ -283,9 +274,8 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `versions_tout:gezielt` | an | `versions-tout-gezielt.md` | non | — | non |
 | `zeit:lohn_pause_deklariert_1122` | an | `zeit-lohn-pause-deklariert-1122.md` | non | — | non |
 | `zeitbefund:zf06_restrisiken` | an | `zeitbefund-zf06-restrisiken.md` | non | — | non |
-| `zwilling:material_warum_1213` | an | `zwilling-material-warum-1213.md` | non | — | non |
 
-## RELIQUES PROD — clés du relevé prod ni lues par le code ni nommées par une fiche (533)
+## RELIQUES PROD — clés du relevé prod ni lues par le code ni nommées par une fiche (534)
 
 Relevé seulement : rien n'est retiré (décision COORD). « Lue » = méthode du manifeste (voir Méthode) ; une clé lue sous un autre nom, par un motif construit, ou seulement dans un fichier de paie (non ouvert) peut figurer ici.
 
@@ -823,6 +813,7 @@ Relevé seulement : rien n'est retiré (décision COORD). « Lue » = méthode d
 | `verlauf` | valeur "tables" |
 | `verlauf_richtigstellung_recht` | an |
 | `verwaltung` | valeur "tables" |
+| `zeitbefund:ma_lohn_glocke_1130` | an |
 | `zwilling:lohn_pruefung_1213` | an |
 
 ## Fiches sans clé identifiable dans le titre (65)

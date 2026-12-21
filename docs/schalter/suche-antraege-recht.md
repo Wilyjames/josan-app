@@ -20,3 +20,5 @@ Retirer la valeur (ou toute valeur autre que `"an"`). La carte se relit toutes l
 
 ## Banc
 src/lib/__tests__/t43/suche-antraege-recht.test.js : 6/6 avec la correction ; 3 rouges sans.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).

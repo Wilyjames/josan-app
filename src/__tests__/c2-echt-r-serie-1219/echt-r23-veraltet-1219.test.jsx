@@ -10,7 +10,12 @@
 // ============================================================
 import process from "node:process";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { zeigen, aufraeumen, kopieMarken, A61, faulImTor } from "./_buehne.jsx";
+// I158i (C2-BANCS-C2-SANS-PAIE, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
+// de paie atteints (_rechte.js / _buehne.jsx → rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // rechte.js:15, roles.js:1
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));   // backendFlag.js:413, lnAbgleich.js:28, lnOptimierung.js:38, zeitbefund/*
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
+import { zeigen, aufraeumen, kopieMarken, A61, faulImTor, karte } from "./_buehne.jsx";
 import { quellenZeit } from "../../modules/v2/anschluss/quellenZeit.js";
 import { anschlussLesen } from "../../modules/v2/anschluss/lesen.js";
 import { MAX_ALTER } from "../../modules/v2/anschluss/maxAlter.js";
@@ -45,7 +50,9 @@ describe("R23 · source périmée sur les vraies données (banc vert d'origine :
     const frisch = zeigen("wochenplan", echtStand(), { gemeldet: VOR_1 });
     expect(kopieMarken(alt.html)).toEqual([]);
     expect(veraltet(frisch.html)).toEqual([]);
-    if (STRENG) expect(veraltet(alt.html).some((t) => /^Wochenplan/.test(t))).toBe(true);
+    // K-R3 (compte 3) : le correctif I161/01 est livré sous concept:v2_quellen_zeit_voll_1219 (AUS ; karte() l'allume avec les autres) ;
+    // clé AN → « veraltet » à l'écran ; clé absente → le constat d'avant (aucun « veraltet »).
+    if (STRENG || karte()["concept:v2_quellen_zeit_voll_1219"] === "an") expect(veraltet(alt.html).some((t) => /^Wochenplan/.test(t))).toBe(true);
     else expect(veraltet(alt.html), "le constat a changé : retirer le BESOIN C1 I161/01 du rapport").toEqual([]);
   });
   it("FEHLT : Wochenplan non lu → « nicht gelesen », 0 [data-v2-kopie], aucun « veraltet » inventé", () => {

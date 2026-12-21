@@ -5,6 +5,7 @@
 //  L'écriture du refus dans state:fuelreq est celle du client (belegAblehnen.js `ablehnungAnwenden`) ;
 //  le Mitarbeiter lit et écrit par SA part (app_state_eigen_lesen / _schreiben). Données fictives.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN, als } from "../../../__tests__/m2-s-droits/_welt.js";
 import { migrationsListe } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
@@ -294,7 +295,7 @@ describe("Inverse exact", () => {
   it("l'inverse retire tout ce que la migration pose (et rien de 20261127140000), puis la migration se rejoue", async () => {
     const fs = await import("node:fs");
     const { spielen } = await import("../../../__tests__/bugs947/l15/_pglite-dekor.js");
-    await db.exec(fs.readFileSync("supabase/rollback/" + MIG.replace(".sql", "_inverse.sql"), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/" + MIG.replace(".sql", "_inverse.sql"), "utf8")));
     const reste = await q(`select proname from pg_proc where pronamespace = 'public'::regnamespace and (proname like 'kraftstoff_beleg_abl%')
       union all select tgname from pg_trigger where tgname like '%beleg_ablehnung%' or tgname like 'trg_kba_%'
       union all select relname from pg_class where relname = 'kraftstoff_beleg_ablehnung'`);

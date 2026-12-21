@@ -92,7 +92,7 @@ Ce qui est sain dans ces 9 lecteurs (banc vert, 9 cas « sain ») : aucun nom d'
 5. **`innen/fuhrpark.js` qui rend « krank »** dans `werte.typ` / `werte.art` : c'est un artefact du monde piégé (le type d'un véhicule ou d'un document recopié). Il n'y a pas de motif de personne. Écarté.
 6. **`innen/unterkunft.js` `titel = u.name`** : c'est le nom de la maison, pas d'une personne. Déjà écarté par RELECTURE-PLANSPIEL n° 7.
 7. **`durchfuehrung/logic.js:175` `sakraGrund`** : il porte le motif consigné par l'Einsatzleitung, mais il est lu par l'écran Sakra/Präsenz (Teamleiter), pas par l'app MA. Préexistant. Écarté.
-8. **`v2/anschluss/juges/index.js:87` `abwesendAm` par nom** quand un Antrag n'a pas d'id : un homonyme absent ferait disparaître la Schicht de m1 de la carte terrain. Les Anträge réels portent `mitarbeiterId` : non prouvé, à surveiller.
+8. **`v2/anschluss/juges/richter.js:87` `abwesendAm` par nom** quand un Antrag n'a pas d'id : un homonyme absent ferait disparaître la Schicht de m1 de la carte terrain. Les Anträge réels portent `mitarbeiterId` : non prouvé, à surveiller.
 9. **`maEcht.js` / `alleSchichtenVon` sans `maId` quand la clé mae est AUS** : un homonyme pourrait voir les Schichten de l'autre. C'est le comportement de toute l'app MA quand mae est AUS (Heute a `ohneHomonymSchichten`), préexistant et hors pose m. Non retenu.
 10. **Écrans V2 Büro de c2** (inverse, pilot, tafel, karte, choix, fristen…) : ils sont classés « hors MA » ou « gardé », et un compte MA n'a aucune vue (`ansichtenVon("mitarbeiter") = []`). Écarté.
 

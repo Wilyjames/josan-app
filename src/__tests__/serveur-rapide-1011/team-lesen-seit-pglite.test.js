@@ -15,7 +15,8 @@
 //   ⑧ sans 20261110111000 (numéro supérieur, peut-être posée après) : `bild` reste, rien ne casse.
 //  Tout est INVENTÉ.
 // ============================================================
-import fs from "node:fs";
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { Buffer } from "node:buffer";
@@ -224,7 +225,7 @@ describe("⑦ la migration", () => {
     expect([...sql.matchAll(/create or replace function public\.([a-z_]+)/g)].map((m) => m[1]).sort()).toEqual(["dispo_gruppe_seit_lesen", "team_gruppe_schlank_lesen"]);
     expect([...sql.matchAll(/create index if not exists ([a-z_]+)/g)].map((m) => m[1]).sort()).toEqual(["dispo_gruppe_vermerke_gelesen_idx", "dispo_gruppe_vermerke_zugestellt_idx"]);
     expect(sql).not.toMatch(/create index (?!if not exists)/i);
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8"));   // une seconde fois
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8")));   // une seconde fois
     const f = await db.query(`select p.proname, p.prosecdef sd, p.provolatile v, p.proconfig::text cfg,
         has_function_privilege('anon', p.oid, 'execute') anon, has_function_privilege('authenticated', p.oid, 'execute') auth
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('dispo_gruppe_seit_lesen', 'team_gruppe_schlank_lesen') order by 1`);

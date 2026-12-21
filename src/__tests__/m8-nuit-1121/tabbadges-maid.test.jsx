@@ -8,6 +8,8 @@
 //      qui attend sa réponse, ne faisait aucune pastille. Clé neuve AUS
 //      ma:plan_pastille_n1_1121 (lue === true).
 // ============================================================
+import "../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
+import { itMitPaie, describeMitPaie } from "../_kasten-ohne-paie/kasten.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import React from "react";
@@ -45,13 +47,13 @@ beforeEach(() => { AUFRUFE.length = 0; vi.useFakeTimers({ toFake: ["Date"] }); v
 afterEach(() => vi.useRealTimers());
 
 describe("n°150 (A) · la pastille demande par le maId sous mae:client, comme MaPlan", () => {
-  it("mae:client an : useBestaetigung reçoit le maId de la session", () => {
+  itMitPaie("mae:client an : useBestaetigung reçoit le maId de la session", () => {
     karte({ "mae:client": "an" });
     zahl({ me: { id: "m2", name: "Hans Müller" }, freigegeben: alle });
     expect(AUFRUFE.length).toBeGreaterThan(0);
     expect(AUFRUFE[0].opts.maId).toBe("m2");
   });
-  it("mae:client absente : pas de maId (comme MaPlan : le nom seul)", () => {
+  itMitPaie("mae:client absente : pas de maId (comme MaPlan : le nom seul)", () => {
     zahl({ me: { id: "m2", name: "Hans Müller" }, freigegeben: alle });
     expect(AUFRUFE[0].opts.maId ?? null).toBe(null);
   });
@@ -61,17 +63,17 @@ describe("n°150 (A) · la pastille demande par le maId sous mae:client, comme M
   });
 });
 
-describe("n°150 (B) · la semaine N+1 publiée compte (clé AN)", () => {
-  it("clé an, N et N+1 publiées : 2 (une Schicht à confirmer dans chacune)", () => {
+describeMitPaie("n°150 (B) · la semaine N+1 publiée compte (clé AN)", () => {
+  itMitPaie("clé an, N et N+1 publiées : 2 (une Schicht à confirmer dans chacune)", () => {
     karte({ [K]: "an" });
     expect(zahl({ freigegeben: alle })).toBe(2);
   });
-  it("clé an, N+1 pas encore publiée : 1", () => {
+  itMitPaie("clé an, N+1 pas encore publiée : 1", () => {
     karte({ [K]: "an" });
     expect(zahl({ freigegeben: (w) => w.tag === "16.11-22.11.26" })).toBe(1);
   });
   for (const v of [undefined, "", "aus", "ein", true, "AN"]) {
-    it(`témoin : clé = ${JSON.stringify(v)} → 1 (la semaine en cours seule, comme hier)`, () => {
+    itMitPaie(`témoin : clé = ${JSON.stringify(v)} → 1 (la semaine en cours seule, comme hier)`, () => {
       karte(v === undefined ? {} : { [K]: v });
       expect(zahl({ freigegeben: alle })).toBe(1);
     });

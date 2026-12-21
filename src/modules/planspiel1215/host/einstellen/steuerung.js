@@ -7,7 +7,7 @@
 // ============================================================
 import { zuordnen, geste as gesteNach, NUR_LESEN } from "../../gesten/index.js";
 import { ARTEN as FRIST_ARTEN } from "../../gesten/fristen.js";
-import { LEITUNG } from "../../gesten/rechte.js";   import { festZeile } from "./festZeilen1219.js";
+import { LEITUNG } from "../../gesten/rechte.js";   import { festZeile } from "./festZeilen1219.js"; import { lesbarProbe } from "./lesbar1219.js"; import { ehrlichProbe } from "./netzEhrlich1219.js";
 import { a3Eingabe } from "../gestenBruecke.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
 
 export const GRUND_MIN = 3;
@@ -173,7 +173,7 @@ export async function probeMachen(zeile, wert, { grund = "", porten = {} } = {})
   if (!zeile.darf && !zeile.probeDarf) return { ok: false, geschrieben: false, satz: zeile.warum || TEXT.nurLesen };   // lecture seule : bouton gris
   if (wert == null && zeile.gesteId !== "netz") return { ok: false, geschrieben: false, satz: TEXT.ohneWert };
   if (zeile.gesteId === "netz" && !grundOk(grund)) return { ok: false, geschrieben: false, satz: TEXT.grund };
-  const e = eingabeFuer(zeile, wert, grund, porten);
+  const l = lesbarProbe(zeile, wert, porten && porten.einstellenStamm); if (l) return l; const eh = ehrlichProbe(zeile, quellenFuer(porten, "netz"), wert); if (eh) return eh; const e = eingabeFuer(zeile, wert, grund, porten);   // ROUGES 19.12 : Zuordnung d'un signal → la vraie différence (AUS : null)
   if (!e) return { ok: false, geschrieben: false, satz: TEXT.nichtHier };
   const g = gesteNach(e.id);
   let r;

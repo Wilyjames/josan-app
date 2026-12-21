@@ -33,3 +33,8 @@ complétée par `v2DomaeneDazu`). `AssistentFrage.jsx` : aucune ligne touchée.
 ## Restes notés (ordre COORD 18:36 : pas maintenant)
 - `WirktAuf.jsx` (V1) : montrer aussi une association négative et « n von m gemeinsame Wochen · kleine Stichprobe » (E2-242).
 - Garde serveur du niveau 5 : aucun ajustement de seuil fondé sur moins de N paires (E2-243).
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Lesen ohne Schreiben; in der Allumage-Liste (allumage-pose-l-reste.md).
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

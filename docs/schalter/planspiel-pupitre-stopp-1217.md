@@ -28,3 +28,5 @@ Côté écran, n'agit que là où `planspiel:pupitre_1217` est « an ».
 **À allumer avec** : `planspiel:pupitre_1217` (écran) et `planspiel:pupitre_probe_1218`.
 **Rückweg** : `update public.app_config set value = value - 'planspiel:pupitre_stopp_1217' where key = 'read_from';` → `vernetzung_stufe` rend ce qu'elle rendait, même si une ligne de Stopp existe.
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Le Stopp abaisse seulement, il n'écrit aucune paie.
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

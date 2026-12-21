@@ -28,3 +28,8 @@ L'affichage ne change AUCUN verdict (la règle « une source non lue empêche be
 L'heure de réception est tenue par le relais quelle que soit cette clé (état interne, rien d'affiché).
 
 **Banc** : `src/modules/v2/anschluss/__tests__/quellen-zeit-1218.test.jsx`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Liste ALLUMER Nr. 17 (0 Befund); Code schon in Prod.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

@@ -23,7 +23,8 @@ const IMMER = [{ id: "uebungswelt", muster: "Übungswelt" }, { id: "erfunden", m
   { id: "baustelle-abc", muster: "Baustellen? [ABC]\\b|Baustellen A · B · C" }];
 let server, browser, basis;
 beforeAll(async () => {
-  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
+  const { paieAttrappe } = await import(path.join(WURZEL, "scripts/paie-attrappe/vite-plugin.mjs"));   // C3 K-BANCS-ATTRAPE 19.12 : la paie servie par son NOM, jamais lue (comme c3/rebase-planspiel-relais-boden)
+  server = await createServer({ root: WURZEL, plugins: [paieAttrappe()], configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
   await server.listen(); basis = "http://127.0.0.1:" + server.httpServer.address().port; browser = await chromium.launch();
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
@@ -36,6 +37,7 @@ async function alleTexte(p, zusatz = "") {
   await page.route("**/*", (r) => (new URL(r.request().url()).hostname === "127.0.0.1" ? r.continue() : r.abort()));
   await page.goto(`${basis}${SEITE}?p=${p}&an=1${zusatz}`, { timeout: 120000 });
   await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 90000 });
+  const porte = await page.evaluate(() => (window.__porteA61 ? window.__porteA61() : null));   // I157e (A61)
   await page.click('[data-geste="planspiel-reiter-planspiel"]');
   await page.waitForFunction(() => window.PL_BEREIT === true && window.PL_APP && window.PL_APP.lesen, null, { timeout: 90000 });
   await page.waitForTimeout(800);
@@ -59,13 +61,15 @@ async function alleTexte(p, zusatz = "") {
     return T;
   }, !!zusatz);
   await page.close();
-  return { texte, fehler };
+  return { texte, fehler, porte };
 }
 
 describe("Planspiel 1215 · Sicherheit : kein Wert der Maquette im Rendu der App", () => {
   for (const p of ["chefin", "einsatzleiter", "lohn", "master", "projektmanager", "kraftstoff", "teamleiter"]) {
     it(`${p} : aucun motif interdit, aucune erreur`, async () => {
-      const { texte, fehler } = await alleTexte(p);
+      const { texte, fehler, porte } = await alleTexte(p);
+      expect(porte, "I157e · porte A61 : faul est une fonction (et hatRecht, meineProfile)").toEqual(["function", "function", "function"]);
+      expect(texte[0][1].trim().length, "I157e · écran monté, non vide").toBeGreaterThan(0);
       expect(texte.length).toBeGreaterThan(400);   // le parcours a bien couvert toute la ville
       const treffer = [];
       for (const v of [...VERBOTEN, ...IMMER]) {
@@ -80,7 +84,9 @@ describe("Planspiel 1215 · Sicherheit : kein Wert der Maquette im Rendu der App
   }
   // PUPITRE 1217 (clé planspiel:pupitre_1217 AN) : la ville sans les anciens Modelle v1 (app.ohneAlt) — même parcours entier
   it("chefin · pupitre AN : aucun motif interdit, aucune erreur (console comprise), aucun ancien Ablauf dans la ville", async () => {
-    const { texte, fehler } = await alleTexte("chefin", "&pult=1");
+    const { texte, fehler, porte } = await alleTexte("chefin", "&pult=1");
+    expect(porte, "I157e · porte A61 : faul est une fonction (et hatRecht, meineProfile)").toEqual(["function", "function", "function"]);
+    expect(texte[0][1].trim().length, "I157e · écran monté, non vide").toBeGreaterThan(0);
     expect(texte.length).toBeGreaterThan(400);
     const treffer = [];
     for (const v of [...VERBOTEN, ...IMMER]) {
@@ -100,6 +106,8 @@ describe("Planspiel 1215 · Sicherheit : kein Wert der Maquette im Rendu der App
     await page.route("**/*", (r) => (new URL(r.request().url()).hostname === "127.0.0.1" ? r.continue() : r.abort()));
     await page.goto(`${basis}${SEITE}?p=mitarbeiter&an=1`, { timeout: 120000 });
     await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 90000 });
+    expect(await page.evaluate(() => (window.__porteA61 ? window.__porteA61() : null)), "I157e · porte A61").toEqual(["function", "function", "function"]);
+    expect((await page.locator('[data-anker="mein-zwilling"]').innerText()).trim().length, "I157e · écran monté, non vide").toBeGreaterThan(0);
     expect(await page.locator('[data-geste="planspiel-reiter-planspiel"]').count()).toBe(0);
     expect(await page.evaluate(() => !!document.querySelector(".ps1215") || !!window.PL_APP)).toBe(false);
     await page.close();

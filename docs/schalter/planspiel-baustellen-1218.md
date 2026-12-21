@@ -35,3 +35,5 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 **À allumer avec** : `fix:planspiel_namen_recht_1219` (noms du bureau par droit) ; `planspiel:jumeau_live_1218` (le quartier suit les sonnettes, facultatif). N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
 **Rückweg** : `update public.app_config set value = value - 'planspiel:baustellen_1218' where key = 'read_from';`
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun calcul de paie, aucun réglage de projet.
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

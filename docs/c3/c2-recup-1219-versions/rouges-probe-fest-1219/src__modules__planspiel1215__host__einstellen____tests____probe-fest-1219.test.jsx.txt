@@ -1,0 +1,109 @@
+// ROUGES · 19.12.2026 — banc de fix:planspiel_probe_fest_1219 : app-pruefung ④ « chaque ligne réglable : Probe → phrase ».
+// Les 4 lignes de org.sinne sans Probe possible (relevé PLANSPIEL-3, 1440) sont fermées au catalogue (planspiel.gen.js) :
+// zu: true (signaux de la paie) ou art « sperre » (règle fixe). Les entrées du banc sont LUES dans le catalogue généré (rien d'inventé).
+// ① AUS (clé absente, « aus », « AN », « true », « », « ein ») : festGeste → null ; zeilenFuer identique à sans clé.
+// ② AN : les 4 lignes deviennent grises (Schloss, bouton désactivé) — paie : phrase de la paie ; sperre : « Feste Regel ».
+// ③ AN : aucune autre ligne du catalogue ne change (toutes les clés ; seules les netz.signal.* fermées sont touchées) ;
+//    une ligne netz.signal.* réglable (tausch_offen) garde son stand.
+// ④ source : steuerung.js — même nombre de lignes que l'essai, 2 lignes complétées (import + la ligne du geste), l'expression d'avant dedans.
+// ⑤ gardes : ni paie lue, ni réseau, ni écriture ; fiche.
+import { describe, it, expect, afterEach, vi } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+import { festGeste, FIX_PLANSPIEL_PROBE_FEST_SCHALTER as K, FEST_GRAU, LOHN_SIGNAL_GRAU } from "../festZeilen1219.js";
+import { zeilenFuer } from "../steuerung.js";
+import Einstellen from "../Einstellen.jsx";
+
+vi.mock("../../../../../lib/verlauf.js", () => ({ logEreignis: async () => {}, verlaufAkteur: () => null }));
+
+const WURZEL = path.resolve(__dirname, "../../../../../..");
+const BASIS = "4fc617b767";   // tête de l'essai reprise/pose-1218-n-essai
+const STEUERUNG = "src/modules/planspiel1215/host/einstellen/steuerung.js";
+const GEN = fs.readFileSync(path.join(WURZEL, "src/modules/planspiel1215/host/planspiel.gen.js"), "utf8");
+const karte = (k) => schalterLeserSetzen(() => k);
+afterEach(() => schalterLeserSetzen(null));
+const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
+const ALLE = { sollRegeln: true, reglerRegeln: true, selbstDarf: true, netzLeitung: true };
+const ZIEL = ["netz.signal.abwesenheit_offen.zuordnung", "netz.signal.monat_nicht_abschliessbar.zuordnung", "netz.signal.kanal.eskalation_laeutet_immer", "netz.signal.einmal"];
+
+/** Toutes les entrées { "k": … } du catalogue généré (objets JSON équilibrés, chaînes respectées). */
+function katalog() {
+  const aus = [];
+  let i = GEN.indexOf('{"k":"');
+  while (i >= 0) {
+    let tiefe = 0, j = i, str = false;
+    for (; j < GEN.length; j += 1) {
+      const c = GEN[j];
+      if (str) { if (c === "\\") j += 1; else if (c === '"') str = false; continue; }
+      if (c === '"') str = true; else if (c === "{") tiefe += 1; else if (c === "}") { tiefe -= 1; if (tiefe === 0) break; }
+    }
+    try { const o = JSON.parse(GEN.slice(i, j + 1)); if (o && typeof o.k === "string" && "art" in o) aus.push(o); } catch { /* pas une entrée */ }
+    i = GEN.indexOf('{"k":"', j + 1);
+  }
+  return aus;
+}
+const KAT = katalog();
+const eintrag = (k) => KAT.find((e) => e.k === k);
+
+describe("fix:planspiel_probe_fest_1219", () => {
+  it("le catalogue lu contient les 4 lignes, fermées (zu ou sperre), sans option", () => {
+    expect(KAT.length).toBeGreaterThan(1000);
+    for (const k of ZIEL) { const e = eintrag(k); expect(e, k).toBeTruthy(); expect(e.zu === true || e.art === "sperre", k).toBe(true); expect(e.opt, k).toEqual([]); }
+  });
+
+  it("① AUS : null et zeilenFuer identique pour toute valeur ≠ « an »", () => {
+    karte({}); const ohne = zeilenFuer({ einstellungen: ZIEL.map(eintrag) }, "chefin", ALLE);
+    for (const w of AUS_WERTE) {
+      karte(w === undefined ? {} : { [K]: w });
+      for (const k of ZIEL) expect(festGeste(ZIEL.map(eintrag), k), `${w} ${k}`).toBeNull();
+      expect(zeilenFuer({ einstellungen: ZIEL.map(eintrag) }, "chefin", ALLE), String(w)).toEqual(ohne);
+    }
+    expect(ohne.filter((z) => z.stand === "geste").map((z) => z.key).sort()).toEqual([...ZIEL].sort());   // le défaut d'avant : réglables sans valeur
+  });
+
+  it("② AN : les 4 lignes grises (Schloss, bouton désactivé), phrase de la paie ou « Feste Regel »", () => {
+    karte({ [K]: "an" });
+    const z = zeilenFuer({ einstellungen: ZIEL.map(eintrag) }, "chefin", ALLE);
+    expect(z.map((x) => x.stand)).toEqual(["grau", "grau", "grau", "grau"]);
+    expect(z.map((x) => x.darf)).toEqual([false, false, false, false]);
+    expect(z[0].warum).toBe(LOHN_SIGNAL_GRAU.satz); expect(z[1].warum).toBe(LOHN_SIGNAL_GRAU.satz);
+    expect(z[2].warum).toBe(FEST_GRAU.satz); expect(z[3].warum).toBe(FEST_GRAU.satz);
+    const html = renderToStaticMarkup(h(Einstellen, { element: { id: "org.sinne", name: "Sinne", einstellungen: ZIEL.map(eintrag) }, profil: "chefin", rechte: ALLE }));
+    for (const k of ZIEL) expect(html, k).toMatch(new RegExp(`data-key="${k.replace(/\./g, "\\.")}" data-stand="grau" disabled=""`));
+    expect(html).not.toMatch(/data-stand="geste"/);
+  });
+
+  it("③ AN : aucune autre ligne du catalogue ne change ; une netz.signal.* réglable garde son stand", () => {
+    const geaendert = [];
+    for (const e of KAT) {
+      karte({}); const vor = zeilenFuer({ einstellungen: [e] }, "chefin", ALLE);
+      karte({ [K]: "an" }); const nach = zeilenFuer({ einstellungen: [e] }, "chefin", ALLE);
+      if (JSON.stringify(vor) !== JSON.stringify(nach)) geaendert.push(e.k);
+    }
+    expect([...new Set(geaendert)].sort()).toEqual([...ZIEL].sort());
+    const t = eintrag("netz.signal.tausch_offen.zuordnung"); expect(t).toBeTruthy();
+    karte({ [K]: "an" }); expect(festGeste([t], t.k)).toBeNull();
+  }, 60000);
+
+  it("④ source : steuerung.js — même nombre de lignes, 2 lignes complétées, l'expression d'avant gardée", () => {
+    const alt = execFileSync("git", ["show", `${BASIS}:${STEUERUNG}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
+    const neu = fs.readFileSync(path.join(WURZEL, STEUERUNG), "utf8").split("\n");
+    expect(neu.length).toBe(alt.length);
+    const g = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b);
+    expect(g).toHaveLength(2);
+    expect(g[0][0]).toBe(`${g[0][1]}   import { festGeste } from "./festZeilen1219.js";`);
+    expect(g[1][1]).toBe("    const z = gesteFuer(e.key);");
+    expect(g[1][0]).toContain("const z = festGeste(roh, e.key) || gesteFuer(e.key);");
+  });
+
+  it("⑤ gardes", () => {
+    const s = fs.readFileSync(path.join(WURZEL, "src/modules/planspiel1215/host/einstellen/festZeilen1219.js"), "utf8");
+    expect(s).not.toMatch(/supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle|lohnPruefung|fetch\(|localStorage|\.rpc\(|\.insert\(|\.update\(/i);
+    const f = fs.readFileSync(path.join(WURZEL, "docs/schalter/fix-planspiel-probe-fest-1219.md"), "utf8");
+    expect(f).toContain("fix:planspiel_probe_fest_1219"); expect(f).toMatch(/Empfehlung: an/); expect(f).toMatch(/\*\*Rückweg\*\* :/); expect(f).toMatch(/\*\*Profil\*\* :/);
+  });
+});

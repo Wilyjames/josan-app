@@ -17,9 +17,9 @@
 //  seulement. Jamais le motif privé d'une absence (filtré pour tous). La paie n'est pas lue ici (Lohn : rien).
 // ============================================================
 import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js"; import { verbUndErgebnis, nullStatt0 } from "./audit104.js"; import { v2A53An } from "../../a53/schalter.js"; import { rueckgabeProtokoll, rueckgabeText, rueckgabeWann } from "../../a53/rueckgabe.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
-import { meinZwillingStand } from "../../propagation/benachrichtigung.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : VOLLER_BLICK.includes)
-import { passationAnlegen, rueckkehr } from "../../szenario/profile.js";
-import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
+import { meinZwillingStand } from "../../propagation/benachrichtigung.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js"; import { planPostenAn } from "../lage/planPosten1219.js";   // fix:rollen_recht_1219 (AUS : VOLLER_BLICK.includes) · SELBST R2 (19.12) : planPostenAn (echte AN : profil inconnu → « ein Profil »)
+import { passationAnlegen, rueckkehr } from "../../szenario/profile.js"; import { mitKopf } from "../mzRechte/rechteUngelesen.js";   // c3 mz01 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : l'en-tête quand la lecture est incomplète (§10.2)
+import { ohneIdNullAn, eigeneOhneProfil, kennungText } from "../ohneIdNull.js"; import { v2Audit104An } from "../../audit104/schalter.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -34,7 +34,7 @@ export const VOLLER_BLICK = Object.freeze(["chefin", "master", "einsatzleiter", 
 export const PFLICHT = Object.freeze(["Wochenplan", "Qualifikationen", "Abwesenheiten"]);
 /** Une action est « dringend » quand sa limite utile est à moins de 6 Std. (ou passée). */
 export const DRINGEND_MIN = 6 * 60;
-export const PRIO_MAX = 3;
+export const PRIO_MAX = 3; const profilName = (p) => PROFIL_NAME[p] || (planPostenAn() ? "ein Profil" : p);   // SELBST R2 (19.12) : profil inconnu → « ein Profil » sous echte AN, jamais son code
 
 const nichtGelesen = (v, q) => ((v && v.quellen) || {})[q] !== "gelesen";   // absente = non vérifiée (« Nur Personal geprüft »)
 const offen = (v) => v && v.zustand !== "bereit";
@@ -144,7 +144,7 @@ function aufgabeBauen(v, r, profil, jetzt, fuer = null) {
   const { gruende, verborgen } = gruendeFuer(v, profil, r.schluessel || []);
   const rest = Number.isInteger(frist) && Number.isInteger(jetzt) ? frist - jetzt : null; const ve = verbUndErgebnis(r);   // audit 10.4 E-5 (concept:v2_audit_10_4_1219 ; AUS : le verbe de la règle)
   return {
-    key: `${v.id}|${r.profil}|${r.verb}`, verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", team: v.team || "",
+    key: `${v.id}|${r.profil}|${r.verb}`, verdiktId: v.id, kurz: kennungText(v.kurz), zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", team: v.team || "",
     profil: r.profil, verb: ve.verb, was: r.was(v), ergebnis: ve.ergebnis,
     frist, fristText: frist != null ? `bis ${zeitpunktText(frist)}` : "Frist: nicht gemessen", restText: restText(frist, jetzt),
     ueberschritten: rest != null && rest < 0, dringend: rest != null && (rest < 0 || (rest <= DRINGEND_MIN && nm(v))),
@@ -174,7 +174,7 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
     for (const r of REGELN) {
       if (!meine.includes(r.profil) || !r.wenn(v)) continue;
       if (r.art === "handeln") { const a = aufgabeBauen(v, r, r.profil, jetzt); if (!gesehen.has(a.key)) { gesehen.add(a.key); aufgaben.push(a); } }
-      else blick.push({ key: `${v.id}|${r.profil}|blick|${r.wer}`, verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", was: r.was(v), wer: PROFIL_NAME[r.wer] || r.wer, profil: r.profil });
+      else blick.push({ key: `${v.id}|${r.profil}|blick|${r.wer}`, verdiktId: v.id, kurz: kennungText(v.kurz), zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", was: r.was(v), wer: profilName(r.wer), profil: r.profil });
     }
   }
   // un verdict où j'agis n'est pas aussi « im Blick » pour moi
@@ -186,7 +186,7 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   const tagStart = /^\d{4}-\d{2}-\d{2}$/.test(heute) ? schichtSegment(heute, "00:00", "23:59").von : null;
   const nurTerrain = v2A53An() && !meine.some((p) => PROFIL_NAME[p]); const vertretungen = liste(v0.ich_vertrete).filter((x) => !nurTerrain && (!heute || x.datum === heute)).map((x) => {   /* A53-6 : un compte sans profil du bureau (Mitarbeiter) ne voit ni suppléance ni « Rückgabe an … » (AUS : comme hier) */
     const p = profilVonFunktion(x);
-    const fuerTxt = txt(x.funktion) || (p ? PROFIL_NAME[p] : "Funktion");
+    const fuerTxt = txt(x.funktion) || (p ? PROFIL_NAME[p] || (planPostenAn() ? "ein Profil" : undefined) : "Funktion");
     const auf = p && !meine.includes(p) ? vs.flatMap((v) => REGELN.filter((r) => r.profil === p && r.art === "handeln" && r.wenn(v)).map((r) => aufgabeBauen(v, r, p, jetzt, fuerTxt))) : [];
     let rueck = null; const pk = v2A53An() && tagStart != null ? rueckgabeProtokoll(v0.entscheidungen, { beginn: tagStart, ende: tagStart + 24 * 60 }) : null; const wann = pk ? rueckgabeWann(v0.bisListe, p) : null;   /* A56 (b) : la fin réelle (null : « heute um 24 Uhr » d'hier) */   // A53-3 §11 n° 28 (AUS : null, le protocole vide d'hier)
     if (tagStart != null) {
@@ -214,13 +214,13 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   const signale = [...alleAufgaben.map((a) => ({ an: { profil: "ich" }, zustand: "neu", handeln: "du" })), ...imBlick.map(() => ({ an: { profil: "ich" }, zustand: "neu", handeln: "andere" }))];
   const stand = meinZwillingStand(signale, "ich", { vollstaendigGelesen: !unvollstaendig || alleAufgaben.length > 0 });
   const nurLohn = meine.length > 0 && meine.every((p) => p === "lohn");
-  const n0 = nullStatt0({ gelesen, meine, geteilt: imBlick.length }); const leer = alleAufgaben.length ? null : n0.leer || {   // QUELLEN null-statt-0 (concept:v2_audit_10_4_1219 ; AUS : {})
-    text: "Keine eigene Aufgabe offen",
-    umfang: nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || (v2A53An() ? "dich" : p)).join(" · ") || n0.profilText || "kein Profil"}.`,
+  const n0 = eigeneOhneProfil(nullStatt0({ gelesen, meine, geteilt: imBlick.length }, () => v2Audit104An() || ohneIdNullAn()), { meine, aufgaben: alleAufgaben.length }); const leer = alleAufgaben.length ? null : n0.leer || {   // QUELLEN null-statt-0 (concept:v2_audit_10_4_1219 ; AUS : {})
+    text: !gelesen ? "Eigene Aufgaben: nicht gelesen" : "Keine eigene Aufgabe offen",   // R2 (QUELLEN ③, 19.12) : lecture en échec → jamais « keine »
+    umfang: !gelesen ? "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen." : nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || (v2A53An() ? "dich" : planPostenAn() ? "ein Profil" : p)).join(" · ") || n0.profilText || "kein Profil"}.`,
     geteilt: imBlick.length,
   };
-  return {
-    profile: meine.map((p) => ({ id: p, name: PROFIL_NAME[p] || (v2A53An() ? "Du" : p) })),   /* A53-5 : un profil hors bureau (Mitarbeiter) n'affiche jamais son identifiant (AUS : l'identifiant d'hier) */ echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
-    prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false, ...(n0.eigeneText ? { eigeneText: n0.eigeneText } : {}),
-  };
+  return mitKopf({
+    profile: meine.map((p) => ({ id: p, name: PROFIL_NAME[p] || (v2A53An() ? "Du" : planPostenAn() ? "ein Profil" : p) })),   /* A53-5 : un profil hors bureau (Mitarbeiter) n'affiche jamais son identifiant (AUS : l'identifiant d'hier) ; R2 SELBST : echte AN → « ein Profil » */ echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
+    prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false, ...(n0.eigeneText ? { eigeneText: n0.eigeneText } : {}), ...(gelesen ? {} : { gelesen: false }),
+  });
 }

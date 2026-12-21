@@ -11,7 +11,7 @@
 //  Vert sur 6fbf1afa6a ET après la correction.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, relative } from "node:path";
 import process from "node:process";
 

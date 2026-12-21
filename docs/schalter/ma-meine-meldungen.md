@@ -64,3 +64,5 @@ En relisant ma propre livraison : le bloc « MES signalements **Fahrzeug** » (p
 
 ## Banc
 `src/__tests__/t44-p64fz08/p64fz08-zwei-schalter.test.js` (12 clauses) et les clauses T44.9 de `ab11-ab2-0-meine-meldungen-app.test.js`.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20057` (`MaFahrgemeinschaftPanel`).

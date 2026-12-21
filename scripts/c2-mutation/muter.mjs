@@ -13,6 +13,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, rmSync, symlinkSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { istPaie } from "../lib/paie-pfad.mjs";   // I173 : liste complète, insensible à la casse, testée AVANT lecture
 
 const PAIE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?|json)$|(^|\/)src\/lib\/lohn|(^|\/)src\/modules\/lohn\/|AbwesenheitenView\.jsx$|(^|\/)woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$/;
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
@@ -39,7 +40,7 @@ export function appliquer(arbre, m) {
     crees.push(p);
   }
   for (const e of etapes) {
-    if (PAIE.test(e.fichier)) throw new Error(`refus : ${e.fichier} est un chemin de paie`);
+    if (PAIE.test(e.fichier) || istPaie(e.fichier) || /(^|\/)lohn/i.test(e.fichier)) throw new Error(`refus : ${e.fichier} est un chemin de paie`);
     const p = join(arbre, e.fichier);
     if (!existsSync(p)) { if (e.avant) throw new Error(`absent : ${e.fichier}`); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, e.apres); crees.push(p); continue; }
     const t = readFileSync(p, "utf8");

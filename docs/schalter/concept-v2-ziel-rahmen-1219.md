@@ -25,3 +25,11 @@ quelle que soit `concept:v2_ziel_rahmen_1219`. La clé de cette fiche n'a donc p
 
 **Signale** : aucun signal créé (calcul à la demande, pas d'événement).
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** — ce lot ne touche ni la paie ni les projets ; aucun montant de paie, aucun nom, aucune ville.
+
+## Sichtbar (Simulation C2-ALLUMAGE-REJEU, I133, 19.12.2026)
+
+- **Bildschirm** : Zwilling-Steuerung › Vergleich › „Ziel suchen auf dem echten Plan“ — **über `concept:v2_inverse_reel_1219`**, nicht über diese Clé.
+  Die Funktionen dieser Fiche (`betraegeFuer`, Reserve, Belastung) wirken dort, sobald `concept:v2_inverse_reel_1219` an ist; diese Clé allein ändert
+  nichts (Simulation: Vergleich unverändert, an = AUS = Oktett, alle 7 Profile).
+- **Beträge** : nur Geschäftsführung (`chefin`) und Administrator (`master`); die Simulation prüft, dass kein anderes Profil einen Betrag in € neu sieht.
+- Korrektur des Bancs (Importeure) : `reprise/c2-seul-rahmen-audit08-1219` (même commit que la fiche).

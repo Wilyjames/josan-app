@@ -31,3 +31,8 @@ le catalogue §12.1 ne reconnaît aucune art R10 (`ereignisDefFuerArt` / `ereign
 
 **Hors lot** : « facture » et « Auftrag geändert » (compte 2, FILE-LOTS F8). Bancs : `src/modules/v2/propagation/__tests__/ereignisse-r10-pglite.test.js`,
 `ereignisse-r10.test.js`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — Server-Takt mit Migration; allumage-pose-m l. 24 und Liste B-21 / M6: wartet auf die Entscheidung der Koordination.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

@@ -46,7 +46,7 @@ const ZYKLEN_BEKANNT = {
   "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": "compte 1 (abwesenheit / antraege / verwaltung)",
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": "compte 1 (dispoteam)",
   "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js|src/modules/kraftstoff/verbrauchSchaetzung.js": "compte 1 (kraftstoff) — cas init_logic$17",
-  "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/index.js": "compte 1 (v2/anschluss)",
+  "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/richter.js": "compte 1 (v2/anschluss)",
 };
 const VERNETZUNG = "src/lib/vernetzung/";   // zone compte 1 : un cycle entièrement dans lib/vernetzung est nommé par son dossier
 const TAGESBERICHT = "src/modules/tagesbericht/";
@@ -99,7 +99,7 @@ describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au cha
   });
   it("la paie n'est jamais ouverte : ses nœuds sont nommés par leur chemin et n'ont aucune arête sortante", () => {
     expect(b.paie.length).toBeGreaterThan(0);
-    for (const p of b.paie) expect(/lohn|woche\.js$|AbwesenheitenView|vertretungQuelle|lohnPruefung/.test(p), p).toBe(true);
+    for (const p of b.paie) expect(/lohn|woche\.js$|AbwesenheitenView|vertretungQuelle|lohnPruefung/i.test(p), p).toBe(true);
   });
 });
 
@@ -113,6 +113,6 @@ const PORTES = {
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": 2,
   "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js|src/modules/kraftstoff/verbrauchSchaetzung.js": 3,
   "src/modules/tagesbericht/*": 2,
-  "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/index.js": 1,
+  "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/richter.js": 1,
   "src/modules/zwillingZustand/*": 3,
 };

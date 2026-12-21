@@ -22,7 +22,7 @@ import { frage } from "../../../lib/frage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { ausgangNummern } from "../rechnung.js";
-import { ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtenDerWoche, geldeingangJeBaustelle } from "../erloesSchicht.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
+import { sgetGefallen } from "../../../lib/sgetEhrlich1219.js"; import { ERLOES_SCHICHT_KEY, ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtenDerWoche, geldeingangJeBaustelle } from "../erloesSchicht.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 import { erloesSchichtRepository } from "../erloesSchichtRepository.js"; import { registerV5An } from "../registerV5.js"; import ErloesMehrfach from "./ErloesMehrfach.jsx";   // HOTFIX 13.11 (propriétaire) : plusieurs factures par Schicht / Baustelle, numéro tapé + fiche (interrupteur rechnung.register_v5)
 
 const eur = euroOderStrich;
@@ -46,7 +46,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
   const zuordnungQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });
   const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null), enabled: finProp === undefined });
   const fin = finProp === undefined ? finQ.data : finProp;
-  const zuordnung = useMemo(() => zuordnungQ.data || {}, [zuordnungQ.data]);   const kfg = keinFalschesGruenAn(), zuordnungUngelesen = kfg && !zuordnungQ.isSuccess, ausgangUngelesen = kfg && (rechnreg == null || !!leseFehlerFuer("state:rechnreg")), geldUngelesen = zuordnungUngelesen || ausgangUngelesen || (kfg && finProp === undefined && (!finQ.isSuccess || !!leseFehlerFuer("state:finanzen")));   // fix:kein_falsches_gruen_1219 : non lu ≠ « kein Rechnungsausgang » / « nicht zugeordnet » / 0 €
+  const zuordnung = useMemo(() => zuordnungQ.data || {}, [zuordnungQ.data]);   const kfg = keinFalschesGruenAn(), zuordnungUngelesen = (kfg && !zuordnungQ.isSuccess) || (!!zuordnungQ.isSuccess && sgetGefallen(ERLOES_SCHICHT_KEY)), ausgangUngelesen = kfg && (rechnreg == null || !!leseFehlerFuer("state:rechnreg")), geldUngelesen = zuordnungUngelesen || ausgangUngelesen || (kfg && finProp === undefined && (!finQ.isSuccess || !!leseFehlerFuer("state:finanzen")));   // fix:kein_falsches_gruen_1219 : non lu ≠ « kein Rechnungsausgang » / « nicht zugeordnet » / 0 €
   const darf = !!drole && darfSchreiben(ERLOES_BEREICH, drole, schreibRechte);
   const ausgang = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
   const schichten = useMemo(() => schichtenDerWoche(week), [week]);
@@ -89,7 +89,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
           </JosanWahl>}
         {!darf && <div className="hint">{tt("Nur lesen: das Recht „Erlös-Zuordnung (Rechnung → Schicht)“ fehlt.")}</div>}
         {ausgangUngelesen ? <div className="hint" role="status" data-anker="erloes-ausgang-nicht-gelesen">{tt("Rechnungsausgang nicht gelesen.")}</div> : darf && !ausgang.length && <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
-        {zuordnungUngelesen ? <div className="hint" role="status" data-anker="erloes-zuordnung-nicht-gelesen">{tt(zuordnungQ.isError ? "Erlös-Zuordnung nicht gelesen — keine Schicht wird als nicht zugeordnet gezeigt." : "Erlös-Zuordnung wird gelesen …")}</div> : !schichten.length
+        {zuordnungUngelesen ? <div className="hint" role="status" data-anker="erloes-zuordnung-nicht-gelesen">{tt(zuordnungQ.isError || zuordnungQ.isSuccess ? "Erlös-Zuordnung nicht gelesen — keine Schicht wird als nicht zugeordnet gezeigt." : "Erlös-Zuordnung wird gelesen …")}</div> : !schichten.length
           ? <div className="hint">{tt("Keine Schicht in dieser Woche.")}</div>
           : mehrfach ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang} darf={darf} busy={busy} onZuordnen={(keys, nr, baustelle) => setzen({ key: keys[0], keys, baustelle }, nr)} onEntfernen={(s, nr) => setzen(s, "", nr)} /> : <div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten">
               <thead><tr>

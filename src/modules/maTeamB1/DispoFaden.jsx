@@ -9,7 +9,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from "./dispoFaden.js";
-import { frage } from "../../lib/frage.js";
+import { frage } from "../../lib/frage.js"; import { dossierAuditGefallen } from "../../lib/dossierAudit1219.js";
 import { absageZurueckAn, istAbsageNachricht, absageGlockeZurueck } from "../notifications/absageZurueck1124.js";   // n°1065e (clé AUS)
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
@@ -47,7 +47,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     if (!glockeVersucht.current) glockeVersucht.current = new Set();
     glockenLesen(fadenGlockenOffen({ quittiert, nurLesen, maId, msgs, liste: glockeListe }), glockeLesen, glockeVersucht.current);
   }, [msgs, maId, quittiert, nurLesen, glockeListe, glockeLesen]);
-  const faden = (msgs || []).filter((m) => m && m.maId === maId).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+  const faden = (msgs || []).filter((m) => m && m.maId === maId).sort((a, b) => String(a.ts).localeCompare(String(b.ts))); const msgsGefallen = dossierAuditGefallen(["state:msgs"]);   // fix:dossier_audit_1219 : state:msgs tombé (sGet, repli []) ≠ « Noch keine Nachrichten » ; AUS : aucune clé suivie
   const abt = themaAbteilung(topic);
   const sendet = useRef(false);   // t-mateam PR-ma-c-02 : verrou pendant l'attente du verdict
   const senden = async () => {
@@ -120,9 +120,9 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
             </div>
           </div>
           </Fragment>
-        )) : <div className="mx-sysm">{tt("Noch keine Nachrichten mit der Disposition.")}</div>),
+        )) : <div className="mx-sysm">{msgsGefallen ? tt("Nachrichten nicht gelesen.") : tt("Noch keine Nachrichten mit der Disposition.")}</div>),
         // eslint-disable-next-line react-hooks/exhaustive-deps -- faden vient de msgs et maId ; antworten, speichern et weg ne lisent que ces dépendances
-        [msgs, maId, ed, gewaehlt, jetzt, nurLesen, setMsgs, name, tt, toast, spr])}
+        [msgs, msgsGefallen, maId, ed, gewaehlt, jetzt, nurLesen, setMsgs, name, tt, toast, spr])}
       </div>
       {!nurLesen && faden.some((m) => m.from === "ma") && <div className="mx-sysm" data-anker="ma-team-b1.dispo-frist">{"✎ "}{tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>}
       {!nurLesen && abt && onAbteilung && insAbteilungsFach({ abt, zitat, zitatThema: zitat && zitat.thema, topic }) && <div className="mx-sysm" data-anker="ma-team-b1.dispo-abteilung">{tt("Geht an die Abteilung")} {tt(TOPICS[topic])}</div>}

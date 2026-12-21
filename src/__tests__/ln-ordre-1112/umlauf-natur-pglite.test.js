@@ -8,6 +8,7 @@
 //  ⑤ retour exact (rollback → mêmes règles, mêmes fonctions md5) ; anon → 42501 ; aucune fonction neuve.
 //  Noms neutres, aucune donnée de personne.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, vi } from "vitest";
 import fs from "node:fs";
 import { aendern, setzen, lesen } from "../w4/_ma-schreiben.js";
@@ -180,7 +181,7 @@ describe("⑤ retour exact, anon, fonctions", () => {
   });
   it("rejouable : un second passage ne change rien", async () => {
     const vor = await regeln(db);
-    for (const f of MIGFS) await db.exec(fs.readFileSync(`supabase/migrations/${f}`, "utf8"));
+    for (const f of MIGFS) await db.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${f}`, "utf8")));
     expect(await regeln(db)).toEqual(vor);
   });
   it("anon → 42501", async () => {

@@ -7,7 +7,7 @@
 //  it.fails = défaut PROUVÉ et listé (le jour où il est corrigé, le banc rougit : le passer en it).
 //  DONNÉES INVENTÉES (comptes de banc _welt.js).
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";

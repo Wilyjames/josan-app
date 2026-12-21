@@ -46,7 +46,7 @@ function Zeile({ z, onWahl }) {
   return (
     <button type="button" data-key={z.key} data-stand={z.stand} disabled={zu} aria-disabled={zu} title={zu ? z.warum : undefined}
       style={zu ? { ...S.zeile, ...S.zeileGrau } : S.zeile} onClick={zu ? undefined : () => onWahl(z.key)}>
-      <span style={{ display: "flex", alignItems: "center", minWidth: 0, overflowWrap: "anywhere" }}><Punkt z={z} />{z.name}</span>
+      <span style={{ display: "flex", alignItems: "center", minWidth: "0%", overflowWrap: "anywhere" }}><Punkt z={z} />{z.name}</span>
       <small style={{ ...S.klein, flex: "none" }}>{zu ? "Schloss" : z.stand === "nicht" ? "in der App" : wertText(z, z.heute)}</small>
     </button>
   );

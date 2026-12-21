@@ -1,4 +1,4 @@
-# Schalter `netz:vorgang_eindeutig_1208` — ein Vorgang pro Identität (Doppel Fuhrpark)
+# `netz:vorgang_eindeutig_1208` — Schalter `netz:vorgang_eindeutig_1208` — ein Vorgang pro Identität (Doppel Fuhrpark)
 
 08.12.2026, M3-DF (Branche `m3/fuhrpark-dedup-frist-1208`, Basis `b27562e58a` = Prod). `read_from`, nur **Server**. Standard
 **AUS** (Schlüssel fehlt). Migration `20261208020500_netz_vorgang_eindeutig.sql`, Inverse

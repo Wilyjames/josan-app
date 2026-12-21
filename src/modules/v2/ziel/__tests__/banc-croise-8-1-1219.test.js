@@ -27,6 +27,11 @@ import { zufallsZustand } from "./_kreuzWelt.js";
 import { zufallsWelt, SAETZE, SATZ_NAMEN, realWoche, realWinterzeit, realSommerzeit } from "./_kreuzTirage.js";
 import { schichtSegment } from "../../kern/index.js";
 import { zustand09, mandat09 } from "./_kapitel09.js";
+// PAIE (V2-RECETTE 19.12, ordre COORD) : git grep n'ouvre JAMAIS un fichier de paie — tout chemin contenant « lohn » (casse ignorée :
+// LohnAusgleichHinweis.jsx, app-audit-lohn-*) et les noms de PAIE_NAME sont exclus par pathspec, AVANT toute lecture.
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+import { execFileSync as __execFile } from "node:child_process";
+const __OHNE_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/lohn*", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];   // n°66 (C3 NP-1220) : + **/lohn*, src/modules/lohn, src/lib/woche.js (pathspec 12:06Z complète)
 
 const N = 600;                                   // 200 tirages par calendrier
 const TIRAGES = Array.from({ length: N }, (_, i) => ({ seed: i + 1, satz: SATZ_NAMEN[i % 3] }));
@@ -249,11 +254,24 @@ describe("concept 8.1 · clé concept:v2_banc_croise_1219 AUS = sortie identique
   });
   it("aucun écran ni moteur n'importe weltBruecke.js ; kreuzRichter.js seulement par l'aiguillage hausSchalter.js ; seul kreuzRichter.js allume fahrerRegel", () => {
     const wurzel = path.resolve(__dirname, "../../../../..");
-    const grep = (re) => { try { return execFileSync("git", ["grep", "--untracked", "-lE", re, "--", "src"], { cwd: wurzel, encoding: "utf8" }).trim().split("\n").filter((f) => f && !f.includes("/__tests__/")); } catch { return []; } };
+    const grep = (re) => { try { return execFileSync("git", ["grep", "--untracked", "-lE", re, "--", "src", ...__OHNE_PAIE], { cwd: wurzel, encoding: "utf8" }).trim().split("\n").filter((f) => f && !f.includes("/__tests__/")); } catch { return []; } };
     expect(grep("from \"[./a-z0-9]*weltBruecke(\\.js)?\"")).toEqual([]);
     // I37b : le seul importeur est l'aiguillage de clé (concept:v2_banc_croise_1219, AUS = zielSuche lui-même)
     expect(grep("from \"[./a-zA-Z0-9]*kreuzRichter(\\.js)?\"")).toEqual(["src/modules/v2/ansicht/haus/hausSchalter.js"]);
     expect(grep("fahrerRegel").sort()).toEqual(["src/modules/v2/szenario/kreuzRichter.js", "src/modules/v2/ziel/suche.js", "src/modules/v2/ziel/varianten.js"]);
     expect(fs.readFileSync(path.join(wurzel, "src/modules/v2/ziel/index.js"), "utf8")).not.toMatch(/weltBruecke|kreuzRichter/);
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les git grep de ce banc ne parcourent aucun fichier de paie", () => {
+  it("git ls-files (suivis + non suivis) avec les mêmes pathspecs : des NOMS seulement, rien n'est ouvert", () => {
+    const ls = (...spec) => __execFile("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...spec], { encoding: "utf8" }).split("\n").filter(Boolean);
+    const istPaie = (f) => /lohn/i.test(f) || __PAIE_NAME.test(f);
+    const gesucht = ls("src", ...__OHNE_PAIE);
+    expect(gesucht.length).toBeGreaterThan(100);
+    expect(gesucht.filter(istPaie)).toEqual([]);
+    expect(ls("src").filter(istPaie).length).toBeGreaterThan(0);   // l'exclusion porte sur de VRAIS fichiers
+    const alle = ls("src");   // la liste complète (des noms) ; aucun chemin de paie n'est nommé à git
+    for (const f of ["src/lib/woche.js", "src/components/LohnAusgleichHinweis.jsx", "src/modules/zeitbefund/maLohnSicht.js"]) if (alle.includes(f)) expect(gesucht, f).not.toContain(f);
   });
 });

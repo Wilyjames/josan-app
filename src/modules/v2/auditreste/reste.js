@@ -29,19 +29,19 @@ import { berlinTeile } from "../kern/index.js";
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (l) => (Array.isArray(l) ? l : []);
 const NG = "nicht gelesen";
-const datumText = (m) => { const t = berlinTeile(m); return `${t.tag.slice(8, 10)}.${t.tag.slice(5, 7)}. ${t.uhr}`; };
+export const datumText = (m, datumFmt = null) => { const t = berlinTeile(m); return typeof datumFmt === "function" ? `${datumFmt(t.tag)} ${t.uhr}` : `${t.tag.slice(8, 10)}.${t.tag.slice(5, 7)}. ${t.uhr}`; };   // I163e : `datumFmt` = anzeigeDatum sous fix:datum_anzeige_1219, passé par l'appelant (reste.js garde ses seuls imports zeit/dossier/kern) ; AN → « 18.12.2026 21:05 »
 
 // ------------------------------------------------------------
 //  R-1 · 6.5 : rouge seulement avec une date ET un responsable — la date est écrite
 // ------------------------------------------------------------
 /** Même entrée que zeit/zahlen.js fristStand ; seul le texte de « überfällig » gagne la date (Europe/Berlin). */
-export function fristStandDatiert(o = {}, jetzt) {
+export function fristStandDatiert(o = {}, jetzt, datumFmt = null) {   // I163e : aucun écran ne l'appelle aujourd'hui ; l'appelant passe `datumAnzeigeAn() === true ? anzeigeDatum : null`
   const r = fristStand(o, jetzt);
   if (r.stand !== "ueberfaellig") return r;
-  const seit = `seit ${datumText(o.faelligAm)}`;
+  const seit = `seit ${datumText(o.faelligAm, datumFmt)}`;
   return r.ton === "gefahr"
-    ? { ...r, faellig: datumText(o.faelligAm), text: `überfällig ${seit} · zuständig: ${txt(o.verantwortlich)}` }
-    : { ...r, faellig: datumText(o.faelligAm), text: `überfällig ${seit} · zuständig unbekannt` };
+    ? { ...r, faellig: datumText(o.faelligAm, datumFmt), text: `überfällig ${seit} · zuständig: ${txt(o.verantwortlich)}` }
+    : { ...r, faellig: datumText(o.faelligAm, datumFmt), text: `überfällig ${seit} · zuständig unbekannt` };
 }
 
 // ------------------------------------------------------------

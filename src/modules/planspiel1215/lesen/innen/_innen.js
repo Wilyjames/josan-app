@@ -27,11 +27,45 @@ export const NICHT_GELESEN = "nicht gelesen";
  *  rend ce qu'il lit, sinon « nicht gelesen ». Lue dans quellen.karte (readFromKarte, passée par l'hôte à chaque lecteur). */
 export const GESTEN_NULL_SCHALTER = "fix:planspiel_gesten_null_1219";
 export const gestenNullAn = (q) => !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[GESTEN_NULL_SCHALTER] === "an");
+// HOTFIX 20.12. (ordre n°68/71, relecture K-REVUE-7) : l'intérieur Ablauf montrait « Bildschirm : src/…jsx:231 » (chemin de code du
+// catalogue). Clé fix:planspiel_ablauf_ohne_pfad_1220 : AN = ni chemin, ni nom de fichier, ni numéro de ligne à l'écran ; la ligne
+// « Bildschirm » disparaît (aucun nom allemand d'écran n'existe dans le code : rien n'est inventé). Absente / illisible / ≠ "an" = AUS = d'avant.
+export const ABLAUF_OHNE_PFAD_SCHALTER = "fix:planspiel_ablauf_ohne_pfad_1220";
+export const ablaufOhnePfadAn = (q) => !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[ABLAUF_OHNE_PFAD_SCHALTER] === "an");
+/** Un texte qui porte un chemin de code, un nom de fichier ou « fichier:ligne » (une heure comme « 16:00 » n'en est pas un). */
+export const PFAD_IM_TEXT = /src\/|\.m?jsx?\b|[A-Za-z_)]:\d+/;
+/** Le titre d'un Ablauf (`x.name`, `x.schritte[].titel`) : clé fix:planspiel_ablauf_ohne_pfad_1220 AN (`ohnePfad`), un titre qui porte un nom
+ *  de fichier prend le titre de son premier pas sans chemin (texte du catalogue), sinon « Ablauf » ; sinon le titre tel quel. */
+export const ablaufTitelVon = (x, ohnePfad) => {
+  const n = txt(x && x.name);
+  if (!ohnePfad || !PFAD_IM_TEXT.test(n)) return n;
+  const s = liste(x.schritte).map((y) => txt(y && y.titel)).find((t) => t && !PFAD_IM_TEXT.test(t));
+  return s || "Ablauf";
+};
 /** La Leitung (chefin, master). */
 export const LEITUNG = Object.freeze(["chefin", "master"]);
 export { BUERO };
 
 export const txt = (v) => (v == null ? "" : String(v).trim());
+
+// AUSLÖSER 1219 (PLANSPIEL, vérif CSS de planspiel:ablauf_innen_1218) : dans le catalogue 1216 enrichi, le déclencheur d'un PAS est un
+// objet { art, von? } — l'écran montrait « [object Object] ». L'art s'écrit en allemand ; « von » est l'id d'une geste : il s'écrit par
+// le TITRE de ce pas dans le catalogue, jamais par l'id (une geste sans titre connu n'est pas nommée). Une chaîne (niveau Ablauf) reste
+// telle quelle. Vide, ou art inconnu → « nicht gelesen ».
+export const AUSLOESER_ART = Object.freeze({ klick: "Klick", ereignis: "Ereignis", laden: "Laden", folge: "Folge", zeitplan: "Zeitplan" });
+let GESTE_TITEL = null;
+const gesteTitel = (id) => {
+  if (!GESTE_TITEL) { GESTE_TITEL = new Map(); for (const a of liste(KATALOG.ablaeufe)) for (const s of liste(a && a.schritte)) { const g = txt(s && s.gesteId), t = txt(s && s.titel); if (g && t && !GESTE_TITEL.has(g)) GESTE_TITEL.set(g, t); } }
+  return GESTE_TITEL.get(id) || "";
+};
+export function ausloeserText(x) {
+  if (x == null) return NICHT_GELESEN;
+  if (typeof x !== "object") return txt(x) || NICHT_GELESEN;
+  const art = Object.prototype.hasOwnProperty.call(AUSLOESER_ART, txt(x.art)) ? AUSLOESER_ART[txt(x.art)] : "";
+  if (!art) return NICHT_GELESEN;
+  const t = gesteTitel(txt(x.von));
+  return t ? `${art} von „${t}“` : art;
+}
 export const liste = (v) => (Array.isArray(v) ? v : []);
 export const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 export const istFehler = (v) => istObj(v) && typeof v.fehler === "string";
@@ -182,7 +216,15 @@ export function gestenBauen(ablaeufe, tabelle, objekteVon) {
       gesehen.set(id, g);
     }
   }
-  return [...gesehen.values()].map((g) => ({ ...g, link: g.link || NICHT_GELESEN, fuer: [...g.fuer].sort() }))
+  // HOTFIX 1219 (PLANSPIEL-3, COORD 09:19) : deux gestes du code au même titre ET au même écran (ex. « Fahrgemeinschafts-Vorschlag
+  // ablehnen » : befehle.fahrgemeinschaftAblehnen et fahrgemeinschaft.ablehnen, FgVorschlaege.jsx) ne font qu'UNE ligne pour la
+  // personne — la première garde son gesteId, les autres sont dans `auch`. Les intérieurs seulement (clés planspiel:innen_*, AUS).
+  const eins = new Map();
+  for (const g of [...gesehen.values()].sort((x, y) => x.gesteId.localeCompare(y.gesteId))) {
+    const k = `${g.titel}|${g.link || NICHT_GELESEN}`, v = g.titel ? eins.get(k) : null;
+    if (v) { v.auch.push(g.gesteId); for (const o of g.fuer) v.fuer.add(o); } else eins.set(g.titel ? k : `#${g.gesteId}`, { ...g, fuer: new Set(g.fuer), auch: [] });
+  }
+  return [...eins.values()].map(({ auch, ...g }) => ({ ...g, link: g.link || NICHT_GELESEN, fuer: [...g.fuer].sort(), ...(auch.length ? { auch } : {}) }))
     .sort((x, y) => x.gesteId.localeCompare(y.gesteId));
 }
 

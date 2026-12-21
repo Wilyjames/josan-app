@@ -18,6 +18,12 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { darfInnen } from "../lesen/innen/_innen.js";
+import { finanzenLesenAn, JE_FINANZEN_1220 } from "./innenFinanzenLesen1220.js";
+import { antraegeLesenAn, JE_ANTRAEGE_1220 } from "./innenAntraegeLesen1220.js";
+import { kommunikationLesenAn } from "./schalter.js";   // PS-C3 1220 (fix:planspiel_innen_kommunikation_lesen_1220, AUS)
+import { verwaltungLesenAn, JE_NEU_1220 } from "./verwaltungLesen1220.js";   // PS-C4 (fix:planspiel_innen_verwaltung_lesen_1220, AUS : rien de plus n'est lu)
+import { qmLesenAn, JE_QM_1220 } from "./qmLesen1220.js";   // PS-C5 (fix:planspiel_innen_qm_lesen_1220, AUS : rien de plus n'est lu)
+import { quellen1220An, JE_QUELLEN_1220, jeQuellen1220 } from "./innenQuellen1220.js";   import { jeBau1220 } from "./innenBauLesen1220.js";   import { jeMaLn1220 } from "./innenMaLn1220.js";   // P-INNEN-QUELLEN 1220 (fix:planspiel_innen_quellen_1220, AUS : ni lu ni consulté)   // P-INNEN-BAU-LESEN 1220 (fix:planspiel_innen_bau_tagesberichte_1220 / _bau_ln_1220, AUS : le même objet)
 
 export const INNEN_QUELLEN_SCHALTER = "planspiel:innen_quellen_1218";
 
@@ -47,6 +53,13 @@ export const JE_DOMAENE = Object.freeze({
   qm: {
     nichtkonformitaeten: () => import("../../../lib/audit/nichtkonformitaeten.js").then((m) => m.nichtkonformitaetenRepository.liste()),
   },
+});
+
+/** PS-C3 1220 : la lecture de Kommunikation (en-têtes seulement, fils de la personne connectée — host/kommunikationQuelle.js). N'existe
+ *  pour innenQuellenJe que sous fix:planspiel_innen_kommunikation_lesen_1220 AN ; JE_DOMAENE (ci-dessus) reste inchangé. */
+export const JE_KOMMUNIKATION = Object.freeze({
+  nachrichten: () => import("./kommunikationQuelle.js").then((m) => m.quelleLesen("nachrichten")),
+  faeden: () => import("./kommunikationQuelle.js").then((m) => m.quelleLesen("faeden")),
 });
 
 /** Les sources du relevé qui ne sont PAS lues ici (elles restent « nicht gelesen ») et pourquoi — la fiche les reprend. */
@@ -80,13 +93,28 @@ const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || istFeh
  * @param {object} basis
  * @param {{ mod?: object, rechte?: string[], an?: Function, jetzt?: () => string, je?: object }} o
  */
-export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE } = {}) {
+export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, profil = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE, kommunikation = JE_KOMMUNIKATION, jeNeu = JE_NEU_1220, jeQm = JE_QM_1220, je1220 = JE_QUELLEN_1220 } = {}) {
   let ein = false; try { ein = an(INNEN_QUELLEN_SCHALTER) === true; } catch { ein = false; }
   if (!ein) return basis;
-  const plan = je[domaene];
-  if (!istObj(plan)) return basis;
+  // PS-C4 / PS-C5 : les lectures ajoutées (clés fix:planspiel_innen_verwaltung_lesen_1220 et fix:planspiel_innen_qm_lesen_1220) ; AUS, `zusatz` est null et le plan est celui d'avant
+  const zusatz = {};
+  if (verwaltungLesenAn(an) && istObj(jeNeu) && istObj(jeNeu[domaene])) Object.assign(zusatz, jeNeu[domaene]);
+  if (qmLesenAn(an) && istObj(jeQm) && istObj(jeQm[domaene])) Object.assign(zusatz, jeQm[domaene]);
+  const j1220roh = je1220 === JE_QUELLEN_1220 && je !== JE_DOMAENE ? null : je1220;
+  const j1220 = j1220roh === JE_QUELLEN_1220 ? jeMaLn1220(jeBau1220(jeQuellen1220(an), an), an) : j1220roh;   // P-INNEN-MA-LN 1220 (fix:planspiel_innen_ma_ln_1220, AUS : le même objet)   // P-INNEN-LIEN-MA : clé fix:planspiel_innen_lien_ma_1220 AUS → le même objet JE_QUELLEN_1220   // P-INNEN-QUELLEN 1220 : une table injectée (banc) sans je1220 → pas le point d'accroche réel
+  if (quellen1220An(an) && istObj(j1220) && istObj(j1220[domaene])) Object.assign(zusatz, j1220[domaene]);   // P-INNEN-QUELLEN 1220 : remplace l'entrée du même nom
+  const hatZusatz = Object.keys(zusatz).length > 0;
+  let plan0 = je[domaene];
+  if (!istObj(plan0) && domaene === "finanzen" && je === JE_DOMAENE && finanzenLesenAn(an)) plan0 = JE_FINANZEN_1220;   // PS-C2 (fix:planspiel_innen_finanzen_lesen_1220, AUS : plan absent, comme hier)
+  if (!istObj(plan0) && domaene === "antraege" && je === JE_DOMAENE && antraegeLesenAn(an)) plan0 = JE_ANTRAEGE_1220;   // PS-C1 (fix:planspiel_innen_antraege_lesen_1220, AUS : plan absent, comme hier)
+  if (!istObj(plan0) && domaene === "kommunikation" && kommunikationLesenAn(an)) plan0 = kommunikation;   // PS-C3 1220 : clé AUS = rien d'ajouté
+  if (!istObj(plan0) && !hatZusatz) return basis;
+  const plan = hatZusatz ? { ...(istObj(plan0) ? plan0 : {}), ...Object.fromEntries(Object.entries(zusatz).map(([n, f]) => [n, () => f({ rechte, basis, profil })])) } : plan0;
   const ansichten = mod && Array.isArray(mod.ANSICHTEN) ? mod.ANSICHTEN : null;
-  if (!ansichten || !darfInnen(rechte, ansichten)) return basis;
+  // P-INNEN-QUELLEN 1220 : un lecteur SANS ANSICHTEN (Mitarbeiter, Baustelle) ne recevait jamais rien ici ; le point d'accroche seul y passe,
+  // chaque entrée vérifiant elle-même son écran (rechte). Clé AUS : nur1220 est faux, la ligne d'avant décide.
+  const nur1220 = !ansichten && !istObj(plan0) && hatZusatz && istObj(j1220) && istObj(j1220[domaene]) && Object.keys(zusatz).every((n) => zusatz[n] === j1220[domaene][n]);
+  if (!nur1220 && (!ansichten || !darfInnen(rechte, ansichten))) return basis;
   const namen = Object.keys(plan);
   const werte = await Promise.all(namen.map((n) => sicher(plan[n])));
   const out = { ...(istObj(basis) ? basis : {}) };

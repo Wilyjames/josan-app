@@ -106,7 +106,7 @@ export function fichenAusVergleich(vergleich) {
  * Le modèle de la carte. vergleich : résultat de `vergleichEcht` (null = non lu) ; befunde : compteurs P3 (absent =
  * « nicht gemessen ») ; recetteGruen / stoppGetestet : null = « nicht gemessen ».
  */
-export function brancheModell({ karte = null, heute = null, ich = null, vergleich = null, befunde = undefined, recetteGruen = null, stoppGetestet = null, p3Quellen = undefined } = {}) {
+export function brancheModell({ karte = null, heute = null, ich = null, vergleich = null, befunde = undefined, recetteGruen = null, stoppGetestet = null, p3Quellen = undefined, rollen = undefined } = {}) {   // lot 26 : `rollen` seulement sous concept:v2_pilot_passage_1220 AN (passage1220.js) ; absent = comme avant
   const zeilen = zeilenAusVergleich(vergleich);
   const fichen = fichenAusVergleich(vergleich);
   const geprueft = fichen ? fichen.map((f) => ({ ...abweichungPruefen(f), wichtig: f.wichtig })) : null;
@@ -118,7 +118,7 @@ export function brancheModell({ karte = null, heute = null, ich = null, vergleic
     p1: geprueft ? Object.freeze({ gesamt: geprueft.length, vollstaendig: geprueft.filter((g) => g.vollstaendig).length,
       wichtigOffen: geprueft.filter((g) => g.wichtig && !g.vollstaendig).length }) : null,
     p3: aussetzenPruefen(befunde),
-    p4: passageOhneLuecke(passageEntscheiden({ abweichungen: fichen || [], recetteGruen, stoppGetestet }), !!fichen),
+    p4: passageOhneLuecke(passageEntscheiden({ abweichungen: fichen || [], recetteGruen, stoppGetestet, ...(rollen ? { rollen } : {}) }), !!fichen),
     ...(Array.isArray(p3Quellen) ? { p3Quellen } : {}),   // C2-PILOT-P3 : seulement clé concept:v2_pilot_p3_1219 AN (p3Messung.js)
   });
 }

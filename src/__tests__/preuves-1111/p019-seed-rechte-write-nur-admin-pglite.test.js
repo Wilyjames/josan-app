@@ -13,6 +13,7 @@
 //  antérieur à la décision ; la correction : n'y garder que ('administrator',
 //  'rechte.write').
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -28,7 +29,7 @@ beforeAll(async () => {
   await db.exec(SUPABASE_DEKOR);
   await db.exec(SUPABASE_STANDARDRECHTE);
   const mig = path.join(ROOT, "supabase", "migrations");
-  for (const f of await migrationsReihenfolge(mig)) await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(mig, f), "utf8")));
+  for (const f of await migrationsReihenfolge(mig)) await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(mig, f), "utf8"))));
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -39,7 +40,7 @@ describe("parcours 019 · `rechte.write` reste à l'Administrator, seed compris"
     expect(await halter()).toEqual(["administrator"]);
   });
   it("après seed.sql : toujours Administrator seul", async () => {
-    await db.exec(fs.readFileSync(path.join(ROOT, "supabase", "seed.sql"), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(ROOT, "supabase", "seed.sql"), "utf8")));
     expect(await halter()).toEqual(["administrator"]);
   });
 });

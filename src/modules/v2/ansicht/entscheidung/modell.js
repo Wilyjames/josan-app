@@ -9,7 +9,7 @@
 // ============================================================
 import { dossierOeffnen, varianteHinzufuegen } from "../../dossier/entscheidung.js";
 import { istLohn } from "../../dossier/speicher.js";
-import { ausgangAus } from "../../anschluss/neuberechnen.js";
+import { ausgangAus } from "../../anschluss/neuberechnen.js"; import { wirkungErgebnis } from "./wirkungFelder1220.js";   // C3 20.12 : concept:v2_dossier_wirkung_felder_1220 (AUS : l'appel d'avant)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 export const MAX_OPTIONEN = 6;
@@ -33,11 +33,11 @@ export function versionenAus(anschluss) {
  * @param o { stichtag (minute entière), verantwortlich (profil), anschluss (lecture réelle ou null), erlaubt (ids de gestes) }
  * @returns { ok, dossier?, gesten?, fehler? }
  */
-export function dossierBauen(f = {}, { stichtag, verantwortlich, anschluss = null, erlaubt = [] } = {}) {
+export function dossierBauen(f = {}, { stichtag, verantwortlich, anschluss = null, erlaubt = [], wirkung = false } = {}) {
   const objekt = txt(f.objekt);
   if (!objekt) return { ok: false, fehler: "Objekt fehlt" };
   if (objekt.length > 300) return { ok: false, fehler: "Objekt zu lang" };
-  const opt = (Array.isArray(f.optionen) ? f.optionen : []).map((x) => ({ name: txt(x && x.name), geste: txt(x && x.geste) || null })).filter((x) => x.name);
+  const opt = (Array.isArray(f.optionen) ? f.optionen : []).map((x) => ({ name: txt(x && x.name), geste: txt(x && x.geste) || null, ...(wirkung ? { ergebnis: wirkungErgebnis(x) } : {}) })).filter((x) => x.name);
   if (!opt.length) return { ok: false, fehler: "Keine Option" };
   if (opt.length > MAX_OPTIONEN) return { ok: false, fehler: "Höchstens 6 Optionen" };
   if (new Set(opt.map((x) => x.name.toLowerCase())).size !== opt.length) return { ok: false, fehler: "Zwei Optionen mit demselben Namen" };
@@ -46,7 +46,7 @@ export function dossierBauen(f = {}, { stichtag, verantwortlich, anschluss = nul
   let d = dossierOeffnen({ mandat: { objekt, verantwortlich: txt(verantwortlich) }, ausgang: ausgangAus(anschluss, stichtag) });
   const gesten = {};
   for (const x of opt) {
-    d = varianteHinzufuegen(d, { name: x.name });
+    d = varianteHinzufuegen(d, wirkung ? { name: x.name, ergebnis: x.ergebnis } : { name: x.name });
     const v = d.varianten[d.varianten.length - 1];
     if (x.geste) gesten[v.id] = { geste: x.geste };
   }

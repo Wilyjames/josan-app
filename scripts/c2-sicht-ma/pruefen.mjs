@@ -25,8 +25,10 @@ import { posix } from "node:path";
 // ── Paie : par CHEMIN seulement (identique à scripts/c2-paie/graphe.mjs) ─────────────────────────────────────────
 export const PAIE_BANC = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$/;
 const PAIE_PROMPT = [/(^|\/)lohn[^/]*$/, /^src\/lib\/lohn/, /^src\/modules\/lohn\//, /(^|\/)AbwesenheitenView\.jsx$/,
-  /^src\/lib\/woche\.js$/, /(^|\/)vertretungQuelle\.js$/, /(^|\/)lohnPruefung\.js$/];
-export const estPaie = (rel) => PAIE_BANC.test(`/${rel}`) || PAIE_PROMPT.some((r) => r.test(rel));
+  /^src\/lib\/woche\.js$/, /(^|\/)vertretungQuelle\.js$/, /(^|\/)lohnPruefung\.js$/, /(^|\/)maLohnSicht\.js$/ /* I154j */];
+// I173 (même règle que graphe.mjs @ 32300e1ecc, I160k) : insensible à la casse (LohnAusgleichHinweis.jsx…) + maLohnSicht.js
+const PAIE_I = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$|maLohnSicht\.js$|\/docs\/schalter\/lohn-/i;
+export const estPaie = (rel) => PAIE_BANC.test(`/${rel}`) || PAIE_PROMPT.some((r) => r.test(rel)) || PAIE_I.test(`/${rel}`) || /(^|\/)lohn/i.test(rel);
 
 // ── Les écrans de l'app Mitarbeiter (points d'entrée du profil « mitarbeiter ») ──────────────────────────────────
 export const MA_WURZELN = Object.freeze([
@@ -67,6 +69,10 @@ export const GEPRUEFT = Object.freeze({
   "src/modules/unterkunft/repository.js": "grund d'une Belegung / erreur d'écriture, écran Unterkunft (Büro) ; aucune ligne lue par l'app MA",
   "src/modules/v2/anschluss/echt.js": "grund = « nicht geprüft » d'une source (Vertretungsplan nicht gelesen), aucun motif",
   "src/modules/v2/anschluss/sicht.js": "grund d'une variante (textFuer, ohneGeld), Büro ; aucun motif d'absence",
+  // pose n (contrôlés le 19.12 par C2-SICHT-MA-N, diff pose m → n lu ligne à ligne) : aucune ligne ajoutée ne lit un motif
+  "src/lib/backup.js": "grund = raison d'une remise à zéro Admin (Protokolle, Leitung) ; n n'ajoute que la garde fix403 (wiederherstellungPruefen)",
+  "src/lib/vernetzung/ausfuehren.js": "grund = code d'un ordre du Zwilling (vergeben, fehler, server) ; n ajoute la réservation rueckgaengig (garde bureau au serveur)",
+  "src/modules/fuhrpark/repository.js": "grund = « Grund ist Pflicht » d'un geste Fuhrpark (Büro) ; n ajoute gleichzeitig + garde fix403, aucun motif d'absence",
 });
 
 // ── Lecture (git show, jamais un fichier de paie) ────────────────────────────────────────────────────────────────

@@ -16,7 +16,7 @@ import { reinheit } from "../../modules/v2/kern/__tests__/reinheit.js";
 
 const ROOT = process.cwd();
 // PAIE_NAME de C (copie exacte, concordance vérifiée par le banc ⑤) : un fichier de paie est écarté par son NOM, avant toute lecture.
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 const GELESEN = [];
 const lies = (p) => { if (PAIE_NAME.test(p)) throw new Error(`banc : fichier de paie refusé (${p})`); GELESEN.push(p); return fs.readFileSync(path.join(ROOT, p), "utf8"); };
 const da = (p) => { try { return fs.statSync(path.join(ROOT, p)).isFile(); } catch { return false; } };

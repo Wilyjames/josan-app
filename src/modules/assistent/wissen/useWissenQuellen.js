@@ -11,6 +11,7 @@ import { QUELLEN as BETRIEB } from "./quellen-betrieb.js";
 import { QUELLEN as RESSOURCEN } from "./quellen-ressourcen.js";
 import { QUELLEN as KAUFMAENNISCH } from "./quellen-kaufmaennisch.js";
 import { QUELLEN as ZWILLING } from "./quellen-zwilling.js";
+import { dossierQuelleDazu } from "../../v2/anschluss/nachDossierQuelle1220.js";   // LOT concept:v2_assistent_dossier_1220 : AUS = la même liste
 
 export const ALLE_QUELLEN = Object.freeze({ ...ZWILLING, ...BETRIEB, ...RESSOURCEN, ...KAUFMAENNISCH });
 
@@ -32,7 +33,7 @@ export function useWissenQuellen(kontext, { quellen = ALLE_QUELLEN, aktiv = true
     if (!aktiv || !wissenAn() || (!drole && !personName)) return undefined;
     const id = ++lauf.current;
     const ctx = { drole, kontoId: kontext && kontext.kontoId, person: kontext && (kontext.person || kontext.name) || null, kontext };
-    wissenLaden(ctx, quellen, (name, wert) => {
+    wissenLaden(ctx, dossierQuelleDazu(quellen), (name, wert) => {
       if (lauf.current === id) setWissen((w) => ({ ...w, [name]: wert }));
     });
     return () => { lauf.current += 1; };

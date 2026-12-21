@@ -1,0 +1,39 @@
+diff --git a/src/modules/v2/zeit/__tests__/zeit.test.js b/src/modules/v2/zeit/__tests__/zeit.test.js
+index b05b67b926..1196e48da9 100644
+--- a/src/modules/v2/zeit/__tests__/zeit.test.js
++++ b/src/modules/v2/zeit/__tests__/zeit.test.js
+@@ -4,7 +4,8 @@
+ // ============================================================
+ import { describe, it, expect } from "vitest";
+ import { fileURLToPath } from "node:url";
+-import { dirname, resolve, join } from "node:path";
++import { dirname, resolve, join, relative, sep } from "node:path";
++import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // RÈGLE C1 07:44Z : nom testé AVANT stat/lecture
+ import { readdirSync, readFileSync, statSync } from "node:fs";
+ import * as Z from "../index.js";
+ import * as kern from "../../kern/index.js";
+@@ -16,6 +17,7 @@ import { reinheit } from "../../kern/__tests__/reinheit.js"; import * as autonom
+ 
+ const HIER = dirname(fileURLToPath(import.meta.url));
+ const ZEIT = resolve(HIER, ".."), V2 = resolve(ZEIT, ".."), SRC = resolve(V2, "../.."), WURZEL = resolve(SRC, "..");
++const istPaie = (p) => { const r = relative(WURZEL, p).split(sep).join("/"); return PAIE_NAME.test(r) || /(^|\/)lohn/i.test(r); };   // jamais vue, jamais lue
+ const N = schichtSegment("2026-12-14", "22:00", "06:00");
+ const JETZT = berlinMinuten("2026-12-15", "01:40");
+ 
+@@ -341,6 +343,7 @@ describe("pureté, paie, AUS", () => {
+     const treffer = [];
+     const rel = (x) => x.slice(WURZEL.length + 1).split("\\").join("/");
+     const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
++      if (istPaie(p)) continue;
+       if (statSync(p).isDirectory()) { if (f !== "node_modules" && f !== "__tests__") lauf(p); continue; }
+       if (!/\.(jsx?|mjs)$/.test(f) || /\.test\./.test(f)) continue;
+       for (const m of readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)) {
+@@ -355,7 +358,7 @@ describe("pureté, paie, AUS", () => {
+   });
+   it("§20 / ADAPTATION : chaque référence fichier:ligne citée existe et a au moins cette ligne", () => {
+     const quelltexte = new Map();
+-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (f !== "node_modules") lauf(p); } else if (/\.(jsx?|sql|md)$/.test(f)) quelltexte.set(p, null); } };
++    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (istPaie(p)) continue; if (statSync(p).isDirectory()) { if (f !== "node_modules") lauf(p); } else if (/\.(jsx?|sql|md)$/.test(f)) quelltexte.set(p, null); } };
+     lauf(SRC);
+     const doc = readFileSync(join(WURZEL, "docs/v2-1216/ADAPTATION.md"), "utf8");
+     const refs = [...doc.matchAll(/`([A-Za-z0-9_./-]+\.(?:js|jsx)):(\d+)/g)].map((m) => [m[1], Number(m[2])]);

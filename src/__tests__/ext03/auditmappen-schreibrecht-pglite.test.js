@@ -11,6 +11,7 @@
 //  Ici : chaque profil, deux gestes (vider, réécrire une Mappe) ; seuls les
 //  porteurs de `schreiben.audit_mappe` passent. Puis le ROUGE sans la migration.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { setzen, lesen, aendern, upsert } from "../w4/_ma-schreiben.js";
@@ -54,7 +55,7 @@ describe("state:auditmappen — seul le domaine audit_mappe écrit", () => {
   it("rejouable", async () => {
     const q = "select * from public.app_state_schreibmatrix where grundschluessel = 'state:auditmappen' order by bereich";
     const vor = (await db.query(q)).rows;
-    await db.exec(fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8")));
     expect((await db.query(q)).rows).toEqual(vor);
     expect(vor.map((r) => r.bereich)).toEqual(["audit_mappe"]);
   });

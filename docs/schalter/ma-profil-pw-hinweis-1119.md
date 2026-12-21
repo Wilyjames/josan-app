@@ -15,3 +15,5 @@ L'aide d'aujourd'hui, au mot près : « Mindestens 6 Zeichen. Ändert dein Login
 ## Banc
 `src/__tests__/t44-mq-profil/pw-hinweis-10.test.js` (rouge sur e27d61b295, vert ici).
 Le code mort (`App.jsx:21863`) n'est pas touché : il part avec le lot de retrait des zones mortes.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).

@@ -20,3 +20,6 @@
 Bancs : `src/modules/v2/anschluss/__tests__/audit16-1218.test.js`.
 
 **Empfehlung: aus** — aucun appelant de l'app ne lit cette clé (le seul usage réel, vertragEcht.js, appelle le contrat complet sous sa propre clé concept:v2_vertraege_echt_1218) et B2 attend `nachlauf` des appelants (lot G4) : l'allumer ne change rien de visible.
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

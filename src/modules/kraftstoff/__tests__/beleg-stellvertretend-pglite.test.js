@@ -4,6 +4,7 @@
 //  Clé read_from["kraftstoff:beleg_stellvertretend"] = "an" ; AUS = l'app d'aujourd'hui.
 //  Données de banc fictives (aucune personne réelle).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
@@ -79,7 +80,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);   // pire cas : les droits de table par défaut de Supabase sont rendus — RLS et déclencheur doivent tenir seuls
   for (const [id, mail, role, drole, ma] of [[KM, "km@stv.test", "disposition", "kraftstoff", "ma-km"], [MA, "ma@stv.test", "mitarbeiter", null, "ma-a"],
     [VW, "vw@stv.test", "disposition", "verwaltung", null], [GF, "gf@stv.test", "disposition", "chefin", null]]) {
@@ -289,7 +290,7 @@ describe("20261127150000 — Betrag laut Beleg OBLIGATOIRE (sinon toute l'avance
   });
   it("inverse exact : rend le corps de 20261127140000 à l'identique ; la migration se rejoue ensuite", async () => {
     const mit = await def();
-    await db.exec(fs.readFileSync("supabase/rollback/" + MIG_BETRAG.replace(".sql", "_inverse.sql"), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/" + MIG_BETRAG.replace(".sql", "_inverse.sql"), "utf8")));
     const ohne = await def();
     expect(ohne).not.toContain("Betrag laut Beleg ist Pflicht");
     await spielen(db, MIG);   // le corps d'origine

@@ -17,6 +17,7 @@
 //  Rouge sur la base (120000 seule) : (1), (2) et (+) échouent.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { schreiben, U } from "../w4/_ma-schreiben.js";
 import { r32Base } from "../w4/_r32.js";
@@ -178,7 +179,7 @@ describe("C19 v3 · (+) trois trous fermés : nul ne contrôle un plan qu'il a m
   it("la migration est rejouable ; le secret ne se lit pas côté client", async () => {
     const fs = await import("node:fs");
     const avant = (await db.query("select geheim from public.projektierung_siegel_geheim")).rows[0].geheim;
-    await db.exec(fs.readFileSync("supabase/migrations/20261130122000_projektierung_vier_augen_kopie_text.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/20261130122000_projektierung_vier_augen_kopie_text.sql", "utf8")));
     expect((await db.query("select geheim from public.projektierung_siegel_geheim")).rows[0].geheim).toBe(avant);
     for (const rolle of ["authenticated", "anon"]) {
       await db.exec(`set role ${rolle}`);

@@ -7,6 +7,7 @@
 //   ③ le digest : une Sammelmeldung par compte et par jour
 //   ④ les tâches fondues : appliquées puis remises EXACTEMENT ; ⑤ les paliers en Std. ; ⑥ l'inverse retire tout
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
@@ -126,7 +127,7 @@ describe("SIGNALE v2 serveur", () => {
   });
 
   it("⑥ l'inverse retire tout, et la cloche redevient celle d'hier", async () => {
-    await W.exec(fs.readFileSync("supabase/rollback/20261216300000_signale_v2_inverse.sql", "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261216300000_signale_v2_inverse.sql", "utf8")));
     expect((await q("select count(*)::int n from pg_proc where proname like 'signale_v2%'"))[0].n).toBe(0);
     expect((await q("select count(*)::int n from cron.job where jobname like 'signale-v2%'"))[0].n).toBe(0);
     await glocke("verwaltung", "dispo:verwaltung", "kraftstoff_anfrage", "banc-inv");

@@ -12,7 +12,7 @@
 //  d'I158 (c2-regles-ecran-1219) : ce banc-ci ne la rejoue pas.
 //  Contre-épreuves : chaque règle est mutée → le contrôle rougit.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { execFileSync } from "node:child_process";

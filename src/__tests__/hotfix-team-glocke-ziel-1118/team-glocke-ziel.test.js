@@ -12,6 +12,7 @@
 //   ④ câblage : la cloche MA (App.jsx onOpen) pose la cible de Team ; TeamMaB1 l'applique aussi quand Team est déjà ouvert.
 //  Rouge sur fc695ab902 (HF-GLOCKE-AN), vert avec. Tout est INVENTÉ.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, afterAll } from "vitest";
 import fs from "node:fs";
 import { weltAufbauen, als, KONTEN } from "../team-t2k/_welt.js";
@@ -66,7 +67,7 @@ describe("② reprise des lignes déjà écrites", () => {
     await db.query("insert into public.notifications (empfaenger_id, typ, prioritaet, titel, quelle_id, ziel) values ($1, 'anderes', 'info', 'X', 'tgn:fremd', '{\"view\":\"plan\"}')", [id("eva")]);
     const lies = async () => (await db.query("select id, quelle_id, an, ziel, gelesen_am, created_at, absender_id, titel, text from public.notifications order by id")).rows;
     const vor = await lies();
-    await db.exec(fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8")));
     const nach = await lies();
     expect(nach.map((r) => r.id)).toEqual(vor.map((r) => r.id));
     let reprises = 0;
@@ -78,7 +79,7 @@ describe("② reprise des lignes déjà écrites", () => {
       expect(n.ziel, v.quelle_id).toEqual(team ? { ...v.ziel, tab: "chat" } : v.ziel);
     }
     expect(reprises).toBeGreaterThanOrEqual(4);
-    await db.exec(fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8")));
     expect(await lies()).toEqual(nach);
   }, 600_000);
 });

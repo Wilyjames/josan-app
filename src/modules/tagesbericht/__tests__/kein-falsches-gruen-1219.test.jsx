@@ -160,7 +160,7 @@ describe("⑥ lot B · écrans", () => {
   });
   it("Fuhrpark : Kraftstoff non lu ≠ 0,00 € ; Journal illisible ≠ (0)", () => {
     expect(lies("src/modules/fuhrpark/components/FahrzeugBedarf.jsx")).toContain('<b>{keinFalschesGruenAn() && lt && lt.gelesen === false ? (lt.laedt ? "…" : tt("nicht gelesen")) : geld(r.kosten.kraftstoff)}</b>');
-    expect(lies("src/modules/fuhrpark/components/FahrzeugAkte.jsx")).toContain('({q.isError && keinFalschesGruenAn() ? "—" : liste.length})');
+    expect(lies("src/modules/fuhrpark/components/FahrzeugAkte.jsx")).toContain('({q.isError && keinFalschesGruenAn() ? "—" : alle && alle.unvollstaendig && dossierAuditAn() ? (liste.length ? `${tt("mind.")} ${liste.length}` : "—") : liste.length})');   // dossier_audit_1219 : l'expression du lot B reste en tête
   });
 });
 
@@ -175,7 +175,7 @@ describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda5
     "src/modules/fuhrpark/components/FahrzeugBedarf.jsx", "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
   ];
   // une ligne changée porte la clé, ou la valeur que seule la clé allume (false / null / [] sous AUS).
-  const TRAEGER = /keinFalschesGruen|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler/;
+  const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler/;
   for (const d of DATEIEN) it(d, () => {
     const alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n");
     const neu = lies(d).split("\n");

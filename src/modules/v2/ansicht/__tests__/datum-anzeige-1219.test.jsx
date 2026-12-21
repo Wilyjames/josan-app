@@ -76,7 +76,10 @@ describe("④ sources", () => {
   it("pas de lookbehind ni de px ; une ligne d'import complétée par écran, aucune ligne ajoutée", () => {
     for (const p of ["src/modules/v2/zeit/anzeigeDatum.js", "src/modules/v2/ansicht/datumAnzeige.js"]) { expect(lies(p)).not.toMatch(/\(\?<[=!]/); expect(lies(p)).not.toMatch(/\d+px/); }
     for (const p of ["src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/pilotbranche/PilotBranche.jsx"]) {
-      let basis = null; try { basis = execFileSync("git", ["show", `bb612c980c:${p}`], { cwd: WURZEL, encoding: "utf8" }); } catch { /* clone superficiel */ }
+      // I170e : V2Tafel a reçu 2 lignes légitimes APRÈS ce lot (bbe301aa81, I148l, fix:v2_tafel_quellen_frische_1219 AUS) : sa base est
+      // prise là ; PilotBranche garde bb612c980c. La règle « aucune ligne ajoutée par CE lot » reste la même.
+      const ref = p.endsWith("V2Tafel.jsx") ? "bbe301aa81" : "bb612c980c";
+      let basis = null; try { basis = execFileSync("git", ["show", `${ref}:${p}`], { cwd: WURZEL, encoding: "utf8" }); } catch { /* clone superficiel */ }
       if (basis) expect(lies(p).split("\n").length, p).toBe(basis.split("\n").length);
       expect(lies(p)).toMatch(/import \{ datumAnzeige \} from "\.\.\/datumAnzeige\.js"/);
     }

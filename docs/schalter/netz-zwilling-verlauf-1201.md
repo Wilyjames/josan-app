@@ -1,4 +1,4 @@
-# Schalter `netz:zwilling_verlauf_1201` — der Zwilling testet eine Einstellung (Schritt 8, Konzept §8 / §10.2)
+# `netz:zwilling_verlauf_1201` — Schalter `netz:zwilling_verlauf_1201` — der Zwilling testet eine Einstellung (Schritt 8, Konzept §8 / §10.2)
 
 01.12.2026, M9 (Los F). Migration `20261201003000_netz_zwilling_verlauf.sql` (nach `20261201001200`), Inverse in
 `supabase/rollback/`. Standard AUS. Keine Funktion des Motors (Los B) wird umdefiniert.

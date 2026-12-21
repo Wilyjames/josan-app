@@ -1,3 +1,4 @@
+import "../c2-ohne-paie-1219/_ohnePaie.js";   // I150r : EN PREMIER — paie du graphe d'import remplacée par des attrappes (jamais ouverte) ; banc prouvé sous paie-garde.wache.mjs
 // ============================================================
 //  C2-PREVISION-GLOSSAIRE (I166b, compte 2, 19.12.2026) — concept §13.4 sur la VRAIE source (rapport
 //  docs/plan-1217/compte2/audit/PREVISION-GLOSSAIRE.md). Lecteur : src/modules/v2/ansicht/prognose134/prognoseEcht.js ;
@@ -11,15 +12,27 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
+// I163h (C2-SANS-KOPIE-WACHE, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
+// de paie atteints (_rechte.js / _buehne.jsx → rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // rechte.js:15, roles.js:1
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));   // backendFlag.js:413, lnAbgleich.js:28, lnOptimierung.js:38, zeitbefund/*
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
 import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 // PAIE : git grep n'ouvre JAMAIS un fichier de paie (pathspec d'exclusion complet, insensible à la casse)
-const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*"];
+const OHNE_PAIE_EXAKT = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js", ":!**/AbwesenheitenView.jsx", ":!**/vertretungQuelle.js", ":!**/maLohnSicht.js", ":!**/lohnPruefung.js"];   // COORD3 19.12 : liste fermée de la règle ; rien retiré de l'ancienne liste, ci-dessous
+const OHNE_PAIE = [...OHNE_PAIE_EXAKT, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*"];   // I173 : tout en icase (+ *lohn* partout)
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import { alsProfil } from "../../modules/v2/anschluss/__tests__/_rechte.js";
-import { text, kopieMarken } from "../c2-echt-r-serie-1219/_buehne.jsx";
+// I166b-bis (compte 2) : _rechte.js (alsProfil) et _buehne.jsx NE SONT PLUS IMPORTÉS — leurs graphes chargent la paie
+// (_rechte.js → rechteKatalog → roles.js → lohnKontoProfile.js ; _buehne.jsx → kraftstoff/material/verwaltung/statistik → woche.js,
+// lohn.js…). alsProfil est inutile ici (fix:rollen_recht_1219 AUS : la porte juge sur sa liste). Copies exactes de text et KOPIE_SPUR.
+const KOPIE_SPUR = ["data-v2-kopie", "alle Daten erfunden", "R-A", "R-B", "Mitarbeiter X", "Verstärkung Y", "14.12.2026, 18:00",
+  "Baustelle A", "Baustelle B", "Tor 5", "k-fakt", "k-prog", "k-s-", "Übung (fiktiv)", "(erfunden)", "Übungsannahme", "Gerechnet auf einer Kopie",
+  "data-v2-erfunden", "data-v2-simulation"];
+const text = (html) => html.replace(/<style[^]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/\s+/g, " ").trim();
+const kopieMarken = (html) => KOPIE_SPUR.filter((m) => html.includes(m));
 import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
 import { prognoseEchtLesen, prognosenBewerten, V2_PROGNOSE_ECHT, KEIN_RECHT, TABELLE } from "../../modules/v2/ansicht/prognose134/prognoseEcht.js";
 import { PrognoseEcht } from "../../modules/v2/ansicht/prognose134/PrognoseEcht.jsx";
@@ -39,10 +52,11 @@ const ZEILEN = [
 ];
 
 /** Le client de l'hôte, simulé. `daten` = tableau | "fehler" | "wurf" | autre. Compte les appels. */
-function client(daten = ZEILEN) {
+function client(daten = ZEILEN, { ohneIstSpalten = false } = {}) {
   const c = { aufrufe: [] };
   c.from = (t) => ({ select: (sp) => ({ gte: (col, v) => ({ order: () => ({ limit: async (n) => {
     c.aufrufe.push(`${t}(${sp}).${col}>=${v}#${n}`);
+    if (ohneIstSpalten && /ist_art/.test(sp)) return { data: null, error: { code: "42703", message: "column n3_prognose_ist.ist_art does not exist" } };
     if (daten === "wurf") throw new Error("Netz");
     if (daten === "fehler") return { data: null, error: { message: "nein" } };
     return { data: daten, error: null };
@@ -51,9 +65,9 @@ function client(daten = ZEILEN) {
   return c;
 }
 const AN = { [V2_PROGNOSE_ECHT]: "an", [ECHT]: "an" };
-async function szene(daten, { k = AN, profil = "chefin", jetzt = JETZT } = {}) {
-  alsProfil(profil); schalterLeserSetzen(() => k);
-  const c = client(daten);
+async function szene(daten, { k = AN, profil = "chefin", jetzt = JETZT, ohneIstSpalten = false } = {}) {
+  schalterLeserSetzen(() => k);
+  const c = client(daten, { ohneIstSpalten });
   const r = await prognoseEchtLesen(c, { profil, jetzt });
   const html = renderToStaticMarkup(h(PrognoseEcht, { r }));
   return { r, c, html, text: text(html) };
@@ -77,7 +91,8 @@ describe("I166b · §13.4 sur la vraie source n3_prognose_ist", () => {
     expect(fehlt(s.text), s.text).toEqual([]);
     expect(kopieMarken(s.html)).toEqual([]);
     expect(s.text).not.toMatch(VERBOTEN);
-    expect(s.c.aufrufe).toEqual([`${TABELLE}(iso_jahr,kw,art,genommen_am,montag,werte).montag>=2026-09-21#500`]);
+    expect(s.c.aufrufe).toEqual([`${TABELLE}(iso_jahr,kw,art,genommen_am,montag,werte,ist_art,regel_version,quellen).montag>=2026-09-21#500`]);
+    expect(s.text).toMatch(/Ergebnis unvollständig: Ist nicht gelesen · Ist-Definition: nicht gelesen/);   // I166c : colonnes nulles
   });
   it("AN + table lue mais vide : « keine Prognose gespeichert » (valeur réelle, pas « nicht gelesen »)", async () => {
     const s = await szene([]);
@@ -183,11 +198,48 @@ describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
 describe("PAIE (COORD 19.12) : le git grep ne parcourt aucun fichier de paie", () => {
   it("git ls-files (suivis + non suivis, mêmes pathspecs que git grep --untracked) : des NOMS seulement, rien n'est lu", () => {
     const ls = (...spec) => execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...spec], { encoding: "utf8" }).split("\n").filter(Boolean);
-    const istPaie = (f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f);
+    const istPaie = (f) => PAIE_NAME.test(f) || (/lohn/i.test(f) && !["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"].includes(f));   // plus strict : « lohn » n'importe où dans le chemin entier, 2 chemins exacts exceptés
     const gesucht = ls("src", ":!*__tests__*", ...OHNE_PAIE);
     expect(gesucht.length).toBeGreaterThan(100);
     expect(gesucht.filter(istPaie)).toEqual([]);
-    expect(ls("src").filter(istPaie).length).toBeGreaterThan(0);   // l'exclusion porte sur de VRAIS fichiers
+    // NON PROUVÉ (paie) : la non-vacuité ne peut pas se mesurer sous la garde (ls-files masque par nom toute ligne de paie ; la garde n'est pas affaiblie).
+    // À la place, 2 assertions qui ne LISTENT RIEN :
+    expect(OHNE_PAIE.slice(0, 8)).toEqual([":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js", ":!**/AbwesenheitenView.jsx", ":!**/vertretungQuelle.js", ":!**/maLohnSicht.js", ":!**/lohnPruefung.js"]);   // (a) la pathspec exacte, dans l'ordre, en tête de OHNE_PAIE
+    expect(OHNE_PAIE).toHaveLength(OHNE_PAIE_EXAKT.length + 8);   // fermée : l'ancienne liste (8 entrées) suit, inchangée
+    for (const n of ["src/a/bLohnC.js", "src/lib/woche.js", "src/x/AbwesenheitenView.jsx", "src/x/vertretungQuelle.js"]) expect(istPaie(n), n).toBe(true);   // (b) le juge, sur des NOMS fabriqués
+    for (const n of ["src/modules/ln/digitalOhneDokument.js", "src/modules/ln/digital.js"]) expect(istPaie(n), n).toBe(false);
     for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js"]) if (ls(f).length) expect(gesucht, f).not.toContain(f);
+  });
+});
+
+describe("I166b-bis · copies locales (au lieu de _buehne.jsx, dont le graphe charge la paie)", () => {
+  it("text et KOPIE_SPUR = les originaux de c2-echt-r-serie-1219/_buehne.jsx (lu comme texte, jamais importé)", () => {
+    const quelle = fs.readFileSync(path.join(process.cwd(), "src/__tests__/c2-echt-r-serie-1219/_buehne.jsx"), "utf8");
+    expect(quelle).toContain(`export const text = ${text.toString()};`);
+    for (const m of KOPIE_SPUR) expect(quelle).toContain(JSON.stringify(m));
+    expect((quelle.match(/export const KOPIE_SPUR = \[([^\]]*)\]/) || [null, ""])[1].match(/"[^"]*"/g).length).toBe(KOPIE_SPUR.length);
+  });
+});
+
+describe("I166c · colonnes de l'Ist proposées (ist_art, regel_version, quellen)", () => {
+  const MIT = ZEILEN.map((z) => (z.kw === 50 && z.art === "abdeckung" ? { ...z, ist_art: "plan", regel_version: "bedarfsprognose 2026-12", quellen: ["weekEinsaetze", "stammdaten", "Böse Quelle!"] } : z));
+  it("colonnes lues et remplies → « Ist festgelegt » (nom, règle, sources filtrées) ; l'erreur reste « nicht gelesen »", async () => {
+    const s = await szene(MIT);
+    expect(s.text).toMatch(/KW 50\/2026 \(07\.12\.2026–13\.12\.2026\) · Abdeckung: 2 Prognosen.* · Ergebnis unvollständig: Ist nicht gelesen · Ist festgelegt: Plan nach der Woche \(Regel bedarfsprognose 2026-12, Quellen: weekEinsaetze, stammdaten\)/);
+    expect(s.text).toMatch(/auswertbar: 0 von 3 \(Ist im Voraus festgelegt: 2 von 5; Ist-Wert: nicht gelesen\)/);
+    expect(s.text).toMatch(/KW 50\/2026 \(07\.12\.2026–13\.12\.2026\) · Abwesenheit: .* · Ist-Definition: nicht gelesen/);
+    expect(s.text).not.toMatch(/Böse/);
+  });
+  it("une seule photographie sans ist_art dans la KW → toute la KW « Ist-Definition: nicht gelesen »", async () => {
+    const s = await szene(MIT.map((z) => (z.genommen_am === "2026-12-06" ? { ...z, ist_art: null } : z)));
+    expect(s.text).toMatch(/KW 50\/2026 \(07\.12\.2026–13\.12\.2026\) · Abdeckung: 2 Prognosen.* · Ist-Definition: nicht gelesen/);
+    expect(s.text).toMatch(/Ist nicht im Voraus festgelegt: nicht gemessen/);
+  });
+  it("base sans les colonnes (42703) → la lecture d'origine, même valeur réelle, « nicht gelesen » pour les colonnes", async () => {
+    const s = await szene(ZEILEN, { ohneIstSpalten: true });
+    expect(fehlt(s.text), s.text).toEqual([]);
+    expect(s.text).toMatch(/ist_art, regel_version, quellen: nicht gelesen/);
+    expect(s.c.aufrufe.length).toBe(2);
+    expect(s.c.aufrufe[1]).toContain("(iso_jahr,kw,art,genommen_am,montag,werte).");
   });
 });

@@ -1,4 +1,4 @@
-# Schalter `netz:profil_empfang_1206` — Schritte an ein Cockpit-Profil (Los 1 « Empfänger je Profil »)
+# `netz:profil_empfang_1206` — Schalter `netz:profil_empfang_1206` — Schritte an ein Cockpit-Profil (Los 1 « Empfänger je Profil »)
 
 06.12.2026, PROFIL-DEV (Branche `profil/lot1-1206`, Basis Prod `8de12a0ec2`). `read_from`, Server **und** Client lesen ihn.
 Standard **AUS** (Schlüssel fehlt). Migration `20261206120500_netz_profil_empfang.sql`, Inverse

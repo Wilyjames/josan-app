@@ -15,3 +15,10 @@ Aucune couleur ni classe neuve (`kf-chip rot|orange|blau|gruen`, déjà au gabar
 **Allumer** : `update public.app_config set value = value || '{"pflichten:audit_fix_modA_1208":"an"}'::jsonb where key = 'read_from';`
 **Éteindre** : `update public.app_config set value = value - 'pflichten:audit_fix_modA_1208' where key = 'read_from';`
 **Banc** : `src/__tests__/audit-fix-modA-1208/lesungen-und-tage.test.jsx` (B5).
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Korrektur der Anzeige (ein bekanntes Rot wird nicht hinter « nicht bewertet » versteckt); nur Darstellung, Bank vorhanden.
+- **Profil** : Profile mit dem Modul Pflichten: die Plakette oben in der Pflichten-Deckung.
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

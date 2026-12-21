@@ -9,6 +9,10 @@
 //     de a131179421 (compteurs, Zeitleiste, texte vide, garde de plantage) restent hors clé (non demandés : « nicht gelesen »
 //     au lieu de 0, et pas de plantage) ;
 //  ④ aucune ligne ajoutée à l'hôte (156 lignes).
+//  FUSION prod → essai (SELBST 19.12, COORD2 11:01Z « aucun correctif ne régresse ») : la prod (R2, QUELLEN NULL-STATT-0) rend
+//  la ligne du total (l.89) SANS clé : data-v2l-gesamt et « nicht gelesen » quand la Lage n'est pas lue, partout. La clé ne
+//  porte plus que l.84 (« » → „ “). ① et ③ le NOMMENT : sous AUS, le total suit la prod ; ③ compare à d5ad28b54b après avoir
+//  ôté le seul attribut data-v2l-gesamt="" (Lage lue : même texte). ④ : la clé lue sur UNE ligne.
 //  Données INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -35,8 +39,8 @@ describe("① clé AUS : l'écran d'avant", () => {
     const html = bild(karte, echt());
     expect(html).toContain("Stornos stehen in « Schichten prüfen »");
     expect(html).not.toContain("„Schichten prüfen“");
-    expect(html).not.toContain("data-v2l-gesamt");
-    expect(total(html)).toBe("0 · Prognose");
+    expect(html).toContain('data-v2l-gesamt="">nicht gelesen · Prognose<');   // fusion prod : la ligne du total suit la prod (hors clé)
+    expect(total(html)).toBe("nicht gelesen · Prognose");
   });
 });
 
@@ -62,7 +66,7 @@ describe("③ clé AUS = le V2LageVoll.jsx d'avant (d5ad28b54b), à l'octet", ()
       for (const karte of AUS) for (const startModus of ["prognose", "festgestellt", "simulation"]) for (const q of QS) {
         schalterLeserSetzen(() => karte);
         const p = { quelle: q, kette: KETTE, heute: "2026-12-18", startModus };
-        expect(r(h(LageVollAnsicht, p)), `${JSON.stringify(karte)} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));
+        expect(r(h(LageVollAnsicht, p)).replace(' data-v2l-gesamt=""', ""), `${JSON.stringify(karte)} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));   // fusion prod : seul l'attribut de la ligne du total (hors clé) diffère
         n += 1;
       }
       expect(n).toBe(24);
@@ -75,9 +79,9 @@ describe("③ clé AUS = le V2LageVoll.jsx d'avant (d5ad28b54b), à l'octet", ()
 });
 
 describe("④ l'hôte", () => {
-  it("V2LageVoll.jsx : 156 lignes, la clé lue sur les deux lignes seulement", () => {
+  it("V2LageVoll.jsx : 157 lignes, la clé lue sur la seule ligne 84 (la ligne du total est passée hors clé avec la prod)", () => {
     const src = fs.readFileSync(path.join(WURZEL, HOST), "utf8");
-    expect(src.split("\n").length - 1).toBe(156);
-    expect(src.split("\n").filter((z) => z.includes(`schalterAn("${K}")`)).length).toBe(2);
+    expect(src.split("\n").length - 1).toBe(157);   // C3 n°70 (COORD3 02:41Z) : 156 → 157 par 4a7d93629a (K-SELBST-LESEN, « const selbst = useSelbstStand(stand, leser) », exprès, sous fix:v2_selbst_lesen_1219, fiche fix-v2-selbst-lesen-1219.md) ; compte exact
+    expect(src.split("\n").filter((z) => z.includes(`schalterAn("${K}")`)).length).toBe(1);
   });
 });

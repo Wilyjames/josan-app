@@ -7,6 +7,7 @@
 //   ④ personne d'autre que le serveur ne l'appelle ; l'inverse retire index, fonctions (et la tâche si pg_cron)
 //  DONNÉES INVENTÉES (comptes de banc _welt.js).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
@@ -86,7 +87,7 @@ describe("④ droits et inverse", () => {
     } finally { await W.exec("rollback"); }
   });
   it("l'inverse retire l'index et les fonctions", async () => {
-    await W.exec(fs.readFileSync("supabase/rollback/20261216100100_notifications_muster_index_purge_inverse.sql", "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261216100100_notifications_muster_index_purge_inverse.sql", "utf8")));
     expect((await q("select to_regclass('public.notifications_quelle_muster_idx') r"))[0].r).toBeNull();
     expect((await q("select count(*)::int n from pg_proc where proname in ('notifications_gelesen_purgen', 'notifications_purge_gelesen_an')"))[0].n).toBe(0);
   });

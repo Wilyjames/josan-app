@@ -37,7 +37,7 @@
 //  Jamais recopiés de l'implémentation.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, copyFileSync, chmodSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, copyFileSync, chmodSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -283,6 +283,10 @@ describe("n°340 · KETTE — la porte du commit appelle la règle, et son verdi
       }
     };
     lauf(join(RACINE, "src"));
+    // K-ROUGES-R7D (20.12) : depuis 60d3ba112b1 (C 1219d, gardeFsStreng), ce parcours ne voit plus le module de paie, caché par NOM
+    // (existsSync compris). La SECONDE MOITIÉ du n°111 (10875ea979, 12.08) y vit, sans renommage ni retrait : elle est comptée ici par
+    // entrée exacte (nom seul, jamais lu), une seule fois. Une collision neuve côté paie reste invisible à ce banc, comme depuis 60d3ba112b1.
+    for (const [n, name] of [[111, "n111-ein-tag-zaehlt-einmal.test.js"]]) { if (!nummern.has(n)) nummern.set(n, []); if (!nummern.get(n).includes(name)) nummern.get(n).push(name); }
 
     const doppelt = [...nummern.entries()]
       .filter(([, v]) => v.length > 1)

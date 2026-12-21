@@ -22,3 +22,10 @@ Le 16.12 en prod : 0 ligne concernée (la table date du 02.10) ; seules ≈ 14 %
 
 **Rollback** : clé AUS. Serveur : `supabase/rollback/20261216100100_notifications_muster_index_purge_inverse.sql`
 (retire la tâche, les fonctions, l'index). Des lignes effacées par une purge allumée ne reviennent pas.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — Löscht gelesene Benachrichtigungen nach 90 Tagen — kürzer als die 6-Monats-Regel der Eigentümerin: Entscheidung des Chefs.
+- **Profil** : kein Bildschirm — nächtlicher Server-Takt; kein Profil sieht etwas.
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

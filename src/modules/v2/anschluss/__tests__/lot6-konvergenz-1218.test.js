@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs, { readdirSync, statSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
 import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 const readFileSync = (f, enc) => fs.readFileSync(f, enc);
-import { join } from "node:path";
+import { join } from "node:path"; import { istPaie } from "../../../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12, COORD) : union avec PAIE_NAME ci-dessous
 import { echtStand } from "./_echtWelt.js";
 import { lauf, _laufZaehler, _laufLeeren, echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "../echt.js";
 import { v2Lage, fuerBaustelle, VERBRAUCHER } from "../lage.js";
@@ -93,8 +93,10 @@ describe("③ un filtre d'affichage ne libère rien (16.7)", () => {
 
 describe("④ registre des consommateurs et gardes", () => {
   const R = join(process.cwd(), "src");
-  const paie = (p) => { const r = `src${p.slice(R.length)}`; return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
-  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (paie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
+  // PAIE (consigne COORD2, 19.12) : parcours de src → le nom de paie écarté AVANT toute lecture (PAIE_NAME /i || /(^|\/)lohn/i)
+  const PAIE_NAME_I = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+  const paie = (p) => { const r = `src${p.slice(R.length)}`; return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`) || PAIE_NAME_I.test(p) || /(^|\/)lohn/i.test(p); };   // fusion prod (SELBST 19.12) : union des deux gardes, la plus stricte
+  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (paie(p) || istPaie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
   // Exceptions NOMMÉES : un lecteur pur qui importe une aide pure de v2 sans lire le modèle V2 (même liste que zeit.test V2_HOSTS).
   //  · planspiel1215/lesen/quartiere.js → v2/kern/zeit.js : berlinTeile seul (jour et heure de Berlin) ; aucun modèle V2 lu.
   //  · DOSSIER (19.12, grappe (d) RECETTE) : hooks/useC2Quellen.js → v2/kanal/ (F16 cc0e8ad3db, POSE-N fusion 25) : chatEreignis.js et
@@ -104,7 +106,7 @@ describe("④ registre des consommateurs et gardes", () => {
   //  · bestaetigung/hooks.js → v2/quellen/bestaetigungVersion.js (QUELLEN A15, #107) : module PUR, AUCUN import ; il lit le statut de
   //    semaine déjà calculé par l'hôte ; la clé est lue côté hôte (lib/schalterKarte, fix:bestaetigung_version_1219 AUS : rien déposé).
   const DEPOSANTS = Object.freeze(["/supabase.js", "/components/FaulerBildschirm.jsx", "/lib/rechte.js", "/lib/fixProfileSicht1216.js", "/lib/vernetzung/ausfuehren.js"]);   // A61 : déposants de kern/appTor.js
-  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen", "/supabase.js": "kern", "/components/FaulerBildschirm.jsx": "kern", "/lib/rechte.js": "kern", "/lib/fixProfileSicht1216.js": "kern" });   // + A61 #121 / A61 (2) (QUELLEN 19.12, patch compte 2 rouges-tete/01 + P) — comme zeit.test : l'app DÉPOSE dans la porte kern/appTor.js (aucun import dans la porte), elle ne lit rien de la V2 ; étroit : une seule ligne v2 par fichier, vérifiée plus bas
+  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/modules/schale/erstesBild.js": "zeit", "/modules/assistent/wissen/useWissenQuellen.js": "gedaechtnis", "/modules/zwillingRegler/ablaeufeNeu/dossier.js": "bildschirme", "/modules/zwillingRegler/q2rest/prognoseBasen.js": "bildschirme", "/modules/zwillingRegler/q6/q6Korrelation.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen", "/modules/bestaetigung/repository.js": "kern", "/supabase.js": "kern", "/components/FaulerBildschirm.jsx": "kern", "/lib/rechte.js": "kern", "/lib/fixProfileSicht1216.js": "kern" });   // + A61 #121 / A61 (2) (QUELLEN 19.12, patch compte 2 rouges-tete/01 + P) — comme zeit.test : l'app DÉPOSE dans la porte kern/appTor.js (aucun import dans la porte), elle ne lit rien de la V2 ; étroit : une seule ligne v2 par fichier, vérifiée plus bas ; CORRIGÉ-BANC inter-lots train 6 : /modules/schale/erstesBild.js → v2/zeit/ (F10 6441f08add, concept:v2_erstes_bild_1219, AUS : ARBITRAGE.erstesBild lu dans le glossaire, aucun modèle V2 lu) ; CORRIGÉ-BANC inter-lots train 6 (2) : /modules/assistent/wissen/useWissenQuellen.js → v2/gedaechtnis/ (b960372cd1, concept:v2_assistent_dossier_1220, AUS) ; /modules/zwillingRegler/ablaeufeNeu/dossier.js → v2/bildschirme/ (3a505e149c, concept:v2_ablaeufe_dossier_1220, AUS) ; /modules/zwillingRegler/q2rest/prognoseBasen.js → v2/bildschirme/ (c0370a7d03, concept:v2_prognose_ist_1220, AUS)
   it("hors de v2/, le modèle V2 n'est lu QUE par anschluss ou les écrans v2/ansicht", () => {
     const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours de src/ n'ouvre AUCUN fichier de paie
     let roh, gelesen;

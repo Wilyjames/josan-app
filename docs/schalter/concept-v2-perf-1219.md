@@ -33,3 +33,6 @@ de 200 000 nœuds sur une semaine réelle ; il y arrive 4 à 6 fois plus vite.
 aucune migration : éteindre la clé suffit.
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs — cette clé n'y touche pas (paie : rien lu). Aucun signal créé.
+
+## Valeurs par défaut
+Aucune valeur à régler : la sortie est identique à l'octet, seulement calculée plus vite (voir « Empfehlung » ci-dessus : « rien à régler, aucune valeur à poser »).

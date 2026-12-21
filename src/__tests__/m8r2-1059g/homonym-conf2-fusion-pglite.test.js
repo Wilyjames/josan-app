@@ -5,6 +5,7 @@
 //  homonymes : l'entrée maId de B ne prend rien de A ; ③ PARITÉ client/serveur : a22_wochen_eintrag_fusion rend ce que
 //  rend lib/wochenEintrag.js#wochenEintragFusion ; ④ l'aide est fermée. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -63,7 +64,7 @@ beforeAll(async () => {
   await schalter(false); ALT.aus = await alles();
   await schalter(true); ALT.an = await alles();
   await schalter(false);
-  if (fs.existsSync(PFAD)) { await db.exec(fs.readFileSync(PFAD, "utf8")); mig = true; }
+  if (fs.existsSync(PFAD)) { await db.exec(__anwenden(() => fs.readFileSync(PFAD, "utf8"))); mig = true; }
 }, 900000);
 afterAll(async () => { if (db) await db.close(); });
 

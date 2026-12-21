@@ -152,7 +152,7 @@ describe("§18.3 · expérience et droits", () => {
     const treffer = [];
     const lauf = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) {
       const p = join(d, e.name), relp = p.slice(WURZEL.length + 1).split("\\").join("/");
-      if (/^lohn/i.test(e.name) || PAIE_NAME.test(relp) || PAIE_NAME.test(`${relp}/`)) continue;   // PAIE : jamais ouvert (exclu AVANT toute lecture)
+      if (/^lohn/i.test(e.name) || PAIE_NAME.test(relp) || PAIE_NAME.test(`${relp}/`) || /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i.test(p) || /(^|\/)lohn/i.test(p)) continue;   // PAIE : jamais ouvert (exclu AVANT toute lecture) — fusion prod : union des deux gardes (COORD2, 19.12)
       if (e.isDirectory()) { if (!["node_modules", "v2", "__tests__"].includes(e.name)) lauf(p); }
       else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*\/v2\/(kern|ressourcen|propagation|recette)/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);
     } };
@@ -170,9 +170,10 @@ describe("§18.3 · expérience et droits", () => {
     const rel = (p) => p.slice(join(WURZEL, "src").length - "src".length);
     const torHost = (p) => APP_TOR.includes(rel(p)) && JSON.stringify(v2Von(p)) === JSON.stringify(['import { appTorSetzen } from "…/v2/kern/appTor.js"']);
     expect(readFileSync(join(WURZEL, "src/modules/v2/kern/appTor.js"), "utf8")).not.toMatch(/^\s*import\s|\bimport\s*\(|\brequire\(/m);   // la porte reste sans import
+    const repoTor = (p) => p.endsWith("/modules/bestaetigung/repository.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../modules/v2/kern/appTor.js"']);   // fusion prod : exception NOMMÉE I161b (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH)
     expect(treffer.filter(torHost).map(rel).sort()).toEqual(APP_TOR);   // chaque hôte est là, et seulement par la porte
-    expect(treffer.filter((p) => !torHost(p) && !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge
-    expect(treffer.filter((p) => !r33Deposant(p)).filter((p) => !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge
+    expect(treffer.filter((p) => !torHost(p) && !repoTor(p) && !(/\/modules\/(planspiel1215\/lesen\/quartiere|zwillingRegler\/q6\/q6Korrelation)\.js$/.test(p) && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) et q6Korrelation.js (K-Q6 f05f4bc6e68, isoWoche) n'importent de v2 que kern/zeit.js (pur) ; toute autre importation reste rouge
+    expect(treffer.filter((p) => !r33Deposant(p)).filter((p) => !repoTor(p) && !(/\/modules\/(planspiel1215\/lesen\/quartiere|zwillingRegler\/q6\/q6Korrelation)\.js$/.test(p) && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) et q6Korrelation.js (K-Q6 f05f4bc6e68, isoWoche) n'importent de v2 que kern/zeit.js (pur) ; toute autre importation reste rouge
   });
   it("R33 · témoin de l'exception DEPOSANTS (A61) : chemin exact ET seul import V2 = { appTorSetzen } de kern/appTor.js", () => {
     expect(R33_DEPOSANTS.map((d) => existsSync(join(WURZEL, d)))).toEqual(R33_DEPOSANTS.map(() => true));

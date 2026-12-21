@@ -12,6 +12,7 @@
 //   ⑤ clé du pont AUS : la même main ne lance rien ; clé du domaine AUS : rien.
 //  Données inventées. Rejoué en UTC et Europe/Berlin.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
@@ -73,7 +74,7 @@ const TUN = { 1: null, 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" };
 beforeAll(async () => {
   db = await weltAufbauen({ ohne: ["20261217202400_vernetzung_paie_setzen.sql"] });
   await karteSchreiben();
-  await db.exec(fs.readFileSync(path.join(W, "supabase/migrations/20261217202400_vernetzung_paie_setzen.sql"), "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(path.join(W, "supabase/migrations/20261217202400_vernetzung_paie_setzen.sql"), "utf8")));
   wirkungKarteSetzen(lies); vernetzungLeserKarteSetzen(lies); vernetzungRpcSetzen((n, a) => rpc(n, a));
   _bancGestenLeeren(); _bancLaufLeeren(); _bancPontLeeren();
   await wirkungLaden();

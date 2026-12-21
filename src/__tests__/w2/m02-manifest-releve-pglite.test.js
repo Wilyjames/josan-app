@@ -8,6 +8,7 @@
 //   ④ READ ONLY ; la requête de catalogue est EXACTEMENT celle de scripts/db-manifest.mjs ; aucun corps ne sort.
 //  Base : la procédure de scripts/db-manifest.mjs (décor Supabase + toutes les migrations). DONNÉES INVENTÉES : aucune.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -45,7 +46,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(SUPABASE_DEKOR);
   await db.exec(SUPABASE_STANDARDRECHTE);
-  for (const f of await migrationsReihenfolge(MIG)) await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8")));
+  for (const f of await migrationsReihenfolge(MIG)) await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8"))));
   for (const v of VERSIONEN) await db.query("insert into supabase_migrations.schema_migrations (version) values ($1)", [v]);
 }, 900_000);
 afterAll(async () => { await db?.close(); });

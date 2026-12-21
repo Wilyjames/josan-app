@@ -22,7 +22,7 @@
 //     § 1.4 lit la MÊME implémentation, dans l'autre sens.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, copyFileSync, chmodSync, existsSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, copyFileSync, chmodSync, existsSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, isAbsolute } from "node:path";

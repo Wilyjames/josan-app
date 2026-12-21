@@ -5,6 +5,7 @@
 //  PGlite, toutes les migrations ; un seul monde : SANS 198200 (le rouge, mesuré), puis AVEC.
 //  G4_OHNE=1 : la migration n'est pas posée. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import process from "node:process";
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -114,7 +115,7 @@ describe("G4 · 4a — l'escalade se réarme pour le porteur qui revient (clé k
   });
   it("⑤ droits et attributs identiques ; l'inverse rend le corps de production", async () => {
     expect(gruen.attr).toEqual(rot.attr);
-    await db.exec(fs.readFileSync("supabase/rollback/20261130198200_g4_eskalation_episode_inverse.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261130198200_g4_eskalation_episode_inverse.sql", "utf8")));
     expect(await md5()).toBe(PROD_MD5);
     expect(await attr()).toEqual(rot.attr);
   });

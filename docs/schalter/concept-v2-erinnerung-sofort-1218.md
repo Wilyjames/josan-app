@@ -21,3 +21,8 @@ pas la version de la confirmation (« Version der Bestätigung: nicht gelesen »
 fichier qui ne se lit pas ; aucune écriture dans conf2 n'est faite pour la contourner.
 
 Banc : `src/modules/v2/propagation/__tests__/erinnerung-sofort-l3-pglite.test.js`. Aucune paie.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — Server-Auslöser mit Migration; allumage-pose-m l. 24: wartet auf die Entscheidung der Koordination.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
