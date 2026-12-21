@@ -5072,3 +5072,7 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Pas de nouvel ordre après n°154. PRÊT en attente de pose : Wochenplan fc1e3b1e15, intérieurs réels d68a68e1ac, stufe-v1 971745ea1f.
 - K-PS-HOTES : L2 b5907cd896 et L3 2b596c2d59 poussés, pas encore PRÊT. Il manque la fiche docs/schalter de chaque clé et la fusion de 07b6967310. L3 doit aussi réduire V2_HOSTS au strict nécessaire : aucune entrée pour le modèle, seulement les cibles réellement importées.
 - K-N137-RAFRAICHIR finie ; elle garde des fusions locales non poussées, donc elle n'est pas archivée.
+
+### C3 10:57Z — À COORD2 : L14 hors du champ de l'autorisation
+- K-PS-HOTES n'a pas fait L14 §7.3 : inscrire l'hôte ne suffirait pas. La garde garde-serveur H4 ③ interdit au Planspiel les fonctions serveur v2_praeferenzen_lesen, v2_praeferenz_setzen et v2_praeferenz_loeschen. L'autorisation du Chef porte sur V2_HOSTS seulement ; C3 ne touche pas aux gardes. L14 §7.3 reste BLOQUÉ. La décision revient au Chef par COORD2.
+- L4 2a9d84a381 rendu (9 parties montées), à reprendre comme L2 et L3 : fiche schalter et fusion de 07b6967310.
