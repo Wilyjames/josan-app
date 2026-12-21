@@ -74,13 +74,24 @@ export function teilText(t) {
 export const NICHT_VERFUEGBAR = "nicht verfügbar";
 export const LADEN = () => import("./innenMotor.jsx").then((I) => I.MONTAGE_LESER.quartiere())
   .then((q) => ({ stand: q.stand, lauf: q.laufen, laufBereit: q.bereit }));
+/** K-PS-HOTES L13 (21.12, accord du Chef : ce fichier inscrit dans V2_HOSTS) : clé fix:l13_ecrans_v2_1221, livrée AUS.
+ *  AUS : LADEN ci-dessus (l'hôte inscrit innenMotor.jsx), lecture identique, aucun import() de la V2 exécuté.
+ *  AN : LADEN_ECHT, les quatre cibles de 0cc3592fad (relais, calcul, contrôle des contrats, Teil-Neuberechnung) → « Vertragsprüfung »
+ *  et « Neu gerechnet » lus par le moteur réel au lieu de « nicht verfügbar ». */
+export const ECRANS_V2_SCHALTER = "fix:l13_ecrans_v2_1221";
+export function ecransV2An(an = schalterAn) {
+  try { return an(ECRANS_V2_SCHALTER) === true; } catch { return false; }
+}
+export const LADEN_ECHT = () => Promise.all([import("../../v2/anschluss/appStand.js"), import("../../v2/anschluss/echt.js"), import("../../v2/anschluss/vertragEcht.js"), import("../../v2/anschluss/teilRechnen1220.js")])
+  .then(([A, E, V, T]) => ({ stand: A.appStand, lauf: E.lauf, laufBereit: E.laufBereit, lageVertragAlle: V.lageVertragAlle, teilStand: T.teilStand }));
 const jetztMs = () => (typeof performance !== "undefined" && performance.now ? performance.now() : Date.now());
 
 /**
  * La lecture (async, une fois par lecture de l'hôte) → { vertrag, prioritaet, zeit, teil } : des MOTS seulement.
  * `an` : lecteur de clés ; `laden` : les modules ; `uhr` : l'horloge de MESURE.
  */
-export async function ficheVertragLesen({ heute = "", an = schalterAn, laden = LADEN, uhr = jetztMs } = {}) {
+export async function ficheVertragLesen({ heute = "", an = schalterAn, laden: gegeben = null, uhr = jetztMs } = {}) {
+  const laden = gegeben || (ecransV2An(an) ? LADEN_ECHT : LADEN);
   const leer = (z = NG) => ({ vertrag: z, prioritaet: PRIORITAET_TEXT, zeit: "nicht gemessen", teil: sicher(an, TEIL) ? NG : AUS_TEXT });
   if (!sicher(an, ECHTE_DATEN)) return leer();
   const M = await Promise.resolve().then(laden).catch(() => null);
