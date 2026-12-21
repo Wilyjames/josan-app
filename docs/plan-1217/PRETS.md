@@ -1662,3 +1662,11 @@
   - Fonctions absentes du serveur : « Vorlieben: nicht gelesen ». AUS : « Hier nicht verfügbar. », identique à l'octet.
   - SQL : compte3/besoins/BESOIN-L14-PRAEFERENZEN-1221.md (COORD2).
   Contrôles : générés --pruefen 0, zeit 34/34, recette inchangé, R33 vert ; bancs praeferenzen, kanal-ort et garde-serveur 49/49 en UTC et Berlin. Voisins : 2672 tests, 16 rouges préexistants identiques ; un délai dépassé sous charge (vues-1215-aus-octet) passe 3/3 seul. Le select relevé est dans une assertion de test seulement. CONTROLE-OK.
+- 15:05Z PRÊT HOTFIX LENTEUR (n°130, Lage < 3 s) c3/v2-lage-schnell4-1221 e4e5a51585 (K-LAGE-4 ; fix:v2_lage_schnell4_1221 AUS, fiche).
+  - Gain mesuré sous Chromium sur une scène dense, environ 10 fois plus lourde que la prod, 3 essais : Lage calme 47,2-48,8 s → 3,2-3,3 s en UTC ; 48,6-54,1 s → 3,6-4,0 s à Berlin. Mesure dans l'app à faire après la pose.
+  - Écran identique AN et AUS, à l'octet ; mutations détectées ; banc lage-schnell4-1221 et chromium en UTC et Berlin.
+  - V2LageVoll.jsx non touché ; gardes des hôtes 85/85.
+  - Essai de fusion avec la page Lage e66c33f54c : seul conflit fichenIndex.json (généré).
+  - Voisins 1822 fichiers : 0 nouveau rouge. Recette et zeit inchangés ; générés --pruefen 0.
+  - La carte des clés de test est un instantané des clés seules (aucune donnée de personne).
+  CONTROLE-OK, base f25c95657b.
