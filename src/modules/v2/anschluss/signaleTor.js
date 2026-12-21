@@ -5,7 +5,7 @@
 //  d'hier, à l'octet) et un état réel déposé (concept:v2_echte_daten_1217, relais du Wochenplan) : sans lui, [].
 //  Canal « still » seulement : rien n'est poussé, aucun son, aucune écriture. Ne lève jamais.
 // ============================================================
-import { appStand } from "./appStand.js";
+import { appStand } from "./appStand.js"; import { unterkunftStornoAn, stornoZeilenFuer } from "../propagation/unterkunftStorno1220.js"; import { stornoRestLesen } from "./unterkunftStornoTor1220.js";   // 12.1 l. 893 (concept:v2_unterkunft_storno_1220) : AUS = rien lu, rien ajouté
 import { v2SignaleAn, v2SignalZustaendeAn, v2SignaleBuendelnAn } from "./schalter.js";
 import { markenStand } from "./marken.js";   // R4 : les quatre marques (clé AUS : aucune, signaux « neu » comme avant)
 import { v2Signale, meineV2Signale } from "./signale.js";
@@ -39,6 +39,6 @@ export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jet
     const m = zu ? marken() : null;
     const zusatz = mitL1 ? { fakten: fakten(), getan: zu ? getanAusMarken(m) : null } : {};
     const zeilen = meineV2Signale((sg = v2Signale(s, { jetzt: j, heute: tagVon(j), ...(zu ? { marken: m } : {}), ...zusatz })), profil, { zustaende: zu, glocke: zu ? glocke() : null, ...(mitL1 ? { l1: true } : {}), ...(buendeln() === true ? { buendeln: true } : {}) });   // 12.3 r. 2 (concept:v2_signale_buendeln_1220) : AUS = l'appel d'hier
-    return (zu && kreislauf() === true ? kreislaufZeilen(zeilen, { profil, details: kreislaufStand(), marken: m, selbstUid: kreislaufSelbst(), tafel: namenTafel(s), konten: kreislaufKonten(), glocke: glocke() }) : zeilen).map((z) => signalZeileSicht(akteZeileFuer(z, sg, L, { an: akte }), L)).filter(Boolean);   // K-R4 (concept:v2_signal_kreislauf_1219) : qui/quand par état, « nicht gelesen », un fait = une ligne ; AUS : l'appel d'hier
+    const r = (zu && kreislauf() === true ? kreislaufZeilen(zeilen, { profil, details: kreislaufStand(), marken: m, selbstUid: kreislaufSelbst(), tafel: namenTafel(s), konten: kreislaufKonten(), glocke: glocke() }) : zeilen).map((z) => signalZeileSicht(akteZeileFuer(z, sg, L, { an: akte }), L)).filter(Boolean); return unterkunftStornoAn() ? r.concat(stornoZeilenFuer(profil, { heute: tagVon(j), rest: stornoRestLesen })) : r;   // K-R4 (concept:v2_signal_kreislauf_1219) : qui/quand par état, « nicht gelesen », un fait = une ligne ; AUS : l'appel d'hier
   } catch { return []; }
 }
