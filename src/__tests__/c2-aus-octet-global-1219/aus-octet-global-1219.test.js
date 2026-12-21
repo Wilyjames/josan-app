@@ -55,7 +55,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { css } from "../../styles.js";
 import { chromiumOeffnen, buendeln } from "../mod-gemeinsam-1111/_chromium.js";
 import { execFileSync } from "node:child_process";
-import { essaiBasis, prodBasis, posieren, vorherBasis } from "./_basisWurzel.js";
+import { essaiBasis, prodBasis, posieren, vorherBasis, vorherOderProd } from "./_basisWurzel.js";
 import { ohneLots, LOTS, fermetureGarde, START } from "./_lotsBloecke.js";
 import { istPaie } from "../../../scripts/paie-garde.mjs";
 
@@ -326,12 +326,9 @@ const karteB = (wert, extra = {}) => ({ ...Object.fromEntries(BASIS.map((k) => [
 // (c) changement de contenu C1 ; (d) autre = vrai écart.
 // Relevé du 19.12 (essai contre la prod PROD-SHA, rendue au moment du banc) : aucune classe (d). K-EMPREINTES : contre la prod d'aujourd'hui
 // « P · stadt » et « P · terrainMa » ne sont plus des écarts (constat du banc) : ils sortent de la liste.
-export const PROD_ABWEICHUNGEN = {
-  "A · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
-  "P · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
-  "P · lage": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
-  "P · terrainLeitung": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
-};
+// C2-ROUGES-SUITE (21.12) : relevé contre la prod d'aujourd'hui (ea05d52206 et suivantes) : AUCUN écart — les lots nommés ici le 19.12
+// (A · lageVoll, P · lageVoll, P · lage, P · terrainLeitung) sont EN PROD ; le banc les voyait disparaître (« expected [] »). Un écart neuf rougit toujours.
+export const PROD_ABWEICHUNGEN = {};
 let PROD = null;
 let PROD_BASIS = [];
 const karteP = () => Object.fromEntries(PROD_BASIS.map((k) => [k, "an"]));
@@ -375,7 +372,7 @@ beforeAll(async () => {
   } else BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8")).basis;
   C2 = SCHLUESSEL.filter((k) => !BASIS.includes(k));
   // ── K-AUS-GLOBAL-FIX : l'« avant » NOMMÉ, puis la GARDE DE FERMETURE, AVANT tout rendu (NON PROUVÉ → le banc est rouge) ──
-  BASISSTAND.vorher = vorherBasis(WURZEL);
+  BASISSTAND.vorher = vorherOderProd(WURZEL);   // C2-ROUGES-SUITE (21.12) : l'essai posé → la prod du bus est l'« avant » (COORD2)
   BASISSTAND.garde = fermetureGarde({ wurzel: WURZEL, basis: BASISSTAND.vorher.sha, istPaie, git: gitMemo(WURZEL) });
   const c = await chromiumOeffnen();
   if (!c.browser) { B = { grund: c.grund }; return; }
