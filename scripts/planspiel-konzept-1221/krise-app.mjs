@@ -25,6 +25,12 @@ const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", 
 const AUS = arg("aus", "") ? path.resolve(arg("aus")) : null;
 const FAKE = "https://bank.supabase.co";
 const SCHALTER = "planspiel:konzept_krise_1221";
+const MIT_1640 = flag("mit-1640");   // P2 : + planspiel:konzept_krise_1640_1221 (choix d'un plan, 16:40, chronique, dossier réel)
+const S1640 = "planspiel:konzept_krise_1640_1221";
+const INVERSE = flag("inverse");   // P3 : planspiel:konzept_inverse_1221 — Karte › « Der Zwilling » › « Vom Ziel her rechnen »
+const SINV = "planspiel:konzept_inverse_1221";
+const NEU_AB = flag("neu-ab");   // P4 : planspiel:konzept_neu_ab_1221 — partie 8 de la crise (variantes A et B)
+const SNAB = "planspiel:konzept_neu_ab_1221";
 const BREITEN = String(arg("breiten", "390,1280")).split(",").map(Number);
 
 if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
@@ -53,9 +59,9 @@ const welt0 = (await db.query("select value from public.app_config where key = '
 const PROD = Object.fromEntries(fs.readFileSync(KARTE_TSV, "utf8").split("\n").filter((l) => l && !l.startsWith("#") && l.includes("\t")).map((l) => { const i = l.indexOf("\t"); const roh = l.slice(i + 1).trim(); let v; try { v = JSON.parse(roh); } catch { v = roh; } return [l.slice(0, i).trim(), v]; }));
 const OHNE_K = /^(kvs:|lies_zeile\.|schreib_zeile\.|eigen_zeile\.|eigen_lesen|eigen_eintrag)/;
 const BASIS = { ...welt0, ...Object.fromEntries(Object.entries(PROD).filter(([k, v]) => (v === "an" || v === "ein") && !OHNE_K.test(k))) };
-delete BASIS[SCHALTER];
+delete BASIS[SCHALTER]; delete BASIS[S1640]; delete BASIS[SINV]; delete BASIS[SNAB];
 log(`carte : ${Object.keys(BASIS).length} clés (prod AN : ${Object.values(PROD).filter((v) => v === "an" || v === "ein").length})`);
-async function karte(an) { const k = { ...BASIS, ...(an ? { [SCHALTER]: "an" } : {}) }; await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); }
+async function karte(an) { const k = { ...BASIS, ...(an ? { [SCHALTER]: "an", ...(MIT_1640 ? { [S1640]: "an" } : {}), ...(INVERSE ? { [SINV]: "an" } : {}), ...(NEU_AB ? { [SNAB]: "an" } : {}) } : {}) }; await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); }
 
 async function sitzung(drole, breite, an) {
   const konto = KONTEN.find((k) => k.drole === drole); if (!konto) throw new Error("aucun compte pour " + drole);
@@ -74,7 +80,7 @@ async function sitzung(drole, breite, an) {
   await ctx.route("**/*", async (route) => { const r = route.request(); const url = r.url();
     if (url.startsWith(APP)) return route.continue(); if (!url.startsWith(FAKE)) return route.abort();
     offen++; letzte = performance.now(); let a;
-    if (r.method() !== "GET" && r.method() !== "HEAD") schreiben.push(`${r.method()} ${new URL(url).pathname}`);
+    if (r.method() !== "GET" && r.method() !== "HEAD" && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$/.test(new URL(url).pathname)) schreiben.push(`${r.method()} ${new URL(url).pathname}`);   // un RPC « …_lesen » est une lecture ; le tampon de la Verteilung (zwillingRegler/laden.js, toutes les 30 s, toute l'app) aussi
     try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
     offen--; letzte = performance.now(); if (a.status >= 400) http4.push(`${a.status} ${r.method()} ${new URL(url).pathname}`);
     return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body }); });
@@ -96,6 +102,7 @@ async function sitzung(drole, breite, an) {
     await page.waitForTimeout(1200); await ruhig();
     const start = await page.$(".pl-start:not([hidden]) .pl-zu"); if (start) { await start.click().catch(() => {}); await page.waitForTimeout(200); }
     await page.waitForFunction(() => !!(window.PL_APP && window.PL_APP.innen), null, { timeout: 60000 }).catch(() => {});
+    if (INVERSE) return await inverseWeg(page, { an, drole, breite, ruhig, schreiben, konsole, http4 });
     const geklickt = await page.evaluate(() => { const g = document.querySelector('.ps1215 .o[data-o="rk.stoerung"]'); if (!g) return false;
       for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; });
     if (!geklickt) return { griff: "lieu « Störungen » introuvable", konsole, http4 };
@@ -119,6 +126,30 @@ async function sitzung(drole, breite, an) {
       await page.screenshot({ path: path.join(AUS, `${drole}-${breite}-2-ergebnis.png`) });
       await page.screenshot({ path: path.join(AUS, `${drole}-${breite}-2b-ergebnis-voll.png`), fullPage: true });
     }
+    if (MIT_1640 && erg.art === "gelesen") {   // P2 : choisir un plan, l'écran de 16:40, la chronique, le dossier réel
+      const knopf = await page.$('[data-geste="krise-1640-wahl"]');
+      erg.wahlKnopf = !!knopf;
+      if (knopf) { await knopf.click(); await page.waitForTimeout(800); }
+      erg.p2 = await page.evaluate(() => { const b = document.querySelector("[data-krise-1640]"); return b ? { text: b.textContent.replace(/\s+/g, " ").trim().slice(0, 1500), spalten: b.querySelectorAll("[data-spalte]").length, chronik: b.querySelectorAll("[data-chronik] li").length,
+        etikett: [...document.querySelectorAll('.ps1215 text[data-krise-1221]')].map((t) => t.textContent) } : null; });
+      if (AUS) { await page.evaluate(() => document.querySelector("[data-krise-1640]").scrollIntoView({ block: "start" })); await page.waitForTimeout(300); await page.screenshot({ path: path.join(AUS, `${drole}-${breite}-4-1640.png`) }); }
+      await page.click('[data-geste="krise-1640-echt"]');
+      await page.waitForTimeout(3000); await ruhig();
+      erg.echt = await page.evaluate(() => { const e = document.querySelector("[data-krise-echt-1221]"); return e ? e.innerText.replace(/\s+/g, " ").trim().slice(0, 600) : null; });
+      if (AUS) { await page.evaluate(() => document.querySelector("[data-krise-echt-1221]").scrollIntoView({ block: "start" })); await page.waitForTimeout(300); await page.screenshot({ path: path.join(AUS, `${drole}-${breite}-5-echt.png`) }); }
+    }
+    if (NEU_AB) {   // P4 : variantes A et B (§7.7) : charger, choisir deux personnes dans A, un jour fixe dans B
+      await page.click('[data-geste="neu-ab"]'); await page.waitForSelector("[data-varianten-ab]", { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(800);
+      const teamA = await page.$$('[data-variante="A"] [data-geste="neu-ab-team"]');
+      for (const b of teamA.slice(0, 2)) { await b.click(); await page.waitForTimeout(400); }
+      const teamB = await page.$$('[data-variante="B"] [data-geste="neu-ab-team"]');
+      for (const b of teamB.slice(0, 3)) { await b.click(); await page.waitForTimeout(400); }
+      const termB = await page.$$('[data-variante="B"] [data-geste="neu-ab-termin"]'); if (termB[1]) { await termB[1].click(); await page.waitForTimeout(400); }
+      erg.ab = await page.evaluate(() => { const v = (n) => { const e = document.querySelector(`[data-variante="${n}"]`); return e ? e.innerText.replace(/\s+/g, " ").trim().slice(0, 700) : null; };
+        return { A: v("A"), B: v("B"), euro: /€/.test((document.querySelector("[data-neu-ab-1221]") || {}).innerText || ""), stdA: !!document.querySelector('[data-variante="A"] [data-std-bereit]'), stdB: !!document.querySelector('[data-variante="B"] [data-std-bereit]') }; });
+      if (AUS) { await page.evaluate(() => document.querySelector("[data-neu-ab-1221]").scrollIntoView({ block: "start" })); await page.waitForTimeout(300); await page.screenshot({ path: path.join(AUS, `${drole}-${breite}-6-neu-ab.png`) }); }
+    }
     // la ville : fermer le tiroir et regarder la marque
     const karteKnopf = await page.$('[data-geste="krise-1221-karte"]');
     if (karteKnopf) await karteKnopf.click(); erg.karteKnopf = !!karteKnopf;
@@ -131,6 +162,32 @@ async function sitzung(drole, breite, an) {
   } finally { await browser.close(); }
 }
 
+/** P3 : Karte › « Der Zwilling » › les cinq gestes du ch. 8 ; la ville marquée par la fragilité. */
+async function inverseWeg(page, { an, drole, breite, ruhig, schreiben, konsole, http4 }) {
+  const geklickt = await page.evaluate(() => { const g = document.querySelector('.ps1215 .o[data-o="zw.tuerme"]'); if (!g) return false;
+    for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; });
+  if (!geklickt) return { griff: "lieu « Der Zwilling » introuvable", konsole, http4 };
+  await page.waitForTimeout(2500); await ruhig();
+  const sektion = await page.waitForSelector("[data-planspiel-inverse-1221]", { timeout: an ? 30000 : 4000 }).then(() => true, () => false);
+  if (!an) return { griff: "ok", sektion, marken: await page.evaluate(() => document.querySelectorAll("[data-krise-1221]").length), konsole, http4, schreiben };
+  if (!sektion) return { griff: "section absente", konsole, http4 };
+  const vor = schreiben.length;
+  const klick = async (g, warte) => { await page.click(`[data-geste="${g}"]`); await page.waitForTimeout(warte); await ruhig(); };
+  await klick("inverse-ziel", 4000); await klick("inverse-fragil", 8000); await klick("inverse-fristen", 1500); await klick("inverse-strategie-30", 4000);
+  await page.waitForFunction(() => !/rechnet …/.test(document.querySelector("[data-planspiel-inverse-1221]").textContent), null, { timeout: 60000 }).catch(() => {});
+  const erg = await page.evaluate(() => { const s = document.querySelector("[data-planspiel-inverse-1221]"); const t = (q) => { const e = s.querySelector(q); return e ? e.textContent.replace(/\s+/g, " ").trim().slice(0, 700) : null; };
+    return { art: "gelesen", teile: [...s.querySelectorAll("[data-teil]")].map((x) => x.getAttribute("data-teil")), text: s.textContent.replace(/\s+/g, " ").trim().slice(0, 3000),
+      ziel: t('[data-teil="8-1"]'), rang: t('[data-teil="8-2"]'), frag: t('[data-teil="8-3"]'), fristen: t('[data-teil="8-4"]'), strat: t('[data-teil="8-5"]'),
+      select: s.querySelectorAll("select").length, isoDaten: (s.textContent.match(/\b\d{4}-\d{2}-\d{2}\b/g) || []).length, nullEuro: /(^|[^\d,])0 € bekannt/.test(s.textContent),
+      marken: [...document.querySelectorAll("g[data-krise-1221]")].map((g) => `${g.getAttribute("data-o")}:${g.getAttribute("data-krise-1221")}`), plaene: [] }; });
+  if (AUS) for (const [i, teil] of ["8-1", "8-2", "8-3", "8-4", "8-5"].entries()) { await page.evaluate((q) => document.querySelector(`[data-teil="${q}"]`).scrollIntoView({ block: "start" }), teil); await page.waitForTimeout(300); await page.screenshot({ path: path.join(AUS, `inverse-${drole}-${breite}-${i + 1}-${teil}.png`) }); }
+  const karte = await page.$('[data-geste="inverse-karte"]'); erg.karteKnopf = !!karte;
+  if (karte) { await karte.click(); erg.innenNachKarte = await page.waitForFunction(() => !document.querySelector("[data-planspiel-inverse-1221]"), null, { timeout: 5000 }).then(() => false, () => true); await page.waitForTimeout(2000); }
+  erg.markenNachZu = await page.evaluate(() => document.querySelectorAll("g[data-krise-1221]").length);
+  if (AUS) await page.screenshot({ path: path.join(AUS, `inverse-${drole}-${breite}-6-stadt.png`) });
+  return { griff: "ok", sektion, ...erg, schreibenWaehrend: schreiben.slice(vor), konsole, http4 };
+}
+
 const ERG = [];
 for (const breite of BREITEN) for (const an of (breite === BREITEN[0] ? [false, true] : [true])) {
   await karte(an); const t0 = Date.now();
@@ -139,10 +196,15 @@ for (const breite of BREITEN) for (const an of (breite === BREITEN[0] ? [false, 
   log(`${breite} · ${an ? "AN " : "AUS"} : ${r.griff} · section ${r.sektion} · ergebnis ${r.art || "-"} · plans ${(r.plaene || []).length} · marques ${Array.isArray(r.marken) ? r.marken.length : r.marken} (après fermeture ${r.markenNachZu ?? "-"}) · écritures ${(r.schreibenWaehrend || []).length} · console ${(r.konsole || []).length} · ${Math.round((Date.now() - t0) / 1000)} s`);
   if (r.text) log("   ↳ " + r.text.slice(r.text.indexOf("Krise durchspielen ·"), r.text.indexOf("Krise durchspielen ·") + 1500));
   if (r.hausLabels) log("   maisons : " + r.hausLabels.join(" | "));
+  if (r.p2) log("   16:40 : " + JSON.stringify(r.p2).slice(0, 1200));
+  if (r.echt) log("   dossier réel : " + r.echt);
+  if (r.ab) log("   A/B : " + JSON.stringify(r.ab));
+  if (r.ziel) for (const k of ["ziel", "rang", "frag", "fristen", "strat"]) log(`   ${k} : ${r[k]}`);
   for (const k of (r.konsole || [])) log("   console : " + k);
 }
 const j = arg("json", ""); if (j) fs.writeFileSync(j, JSON.stringify({ karte: KARTE_TSV, schalter: SCHALTER, erg: ERG }, null, 1));
-const rot = [...ERG.filter((e) => e.schalter === "AUS" && (e.griff !== "ok" || e.sektion || e.marken)),
-  ...ERG.filter((e) => e.schalter === "AN" && (e.griff !== "ok" || !e.sektion || !e.art || e.select || e.isoDaten || (e.schreibenWaehrend || []).length || (e.art === "gelesen" && (e.plaene.length !== 3 || !e.marken.length || !e.karteKnopf || e.innenNachKarte || !e.markenNachZu))))];
+const rotInverse = INVERSE ? ERG.filter((e) => e.schalter === "AN" && (e.griff !== "ok" || !e.sektion || e.select || e.isoDaten || e.nullEuro || (e.schreibenWaehrend || []).length || (e.teile || []).length !== 5 || !e.ziel || !e.frag || !e.strat || !e.marken.length || !e.karteKnopf || e.innenNachKarte || !e.markenNachZu)) : null;
+const rot = rotInverse ? [...ERG.filter((e) => e.schalter === "AUS" && (e.griff !== "ok" || e.sektion || e.marken)), ...rotInverse] : [...ERG.filter((e) => e.schalter === "AUS" && (e.griff !== "ok" || e.sektion || e.marken)),
+  ...ERG.filter((e) => e.schalter === "AN" && (e.griff !== "ok" || !e.sektion || !e.art || e.select || e.isoDaten || (e.schreibenWaehrend || []).length || (e.art === "gelesen" && (e.plaene.length !== 3 || !e.marken.length || !e.karteKnopf || e.innenNachKarte || !e.markenNachZu || (NEU_AB && (!e.ab || !e.ab.A || !e.ab.B || e.ab.euro || !e.ab.stdA || !e.ab.stdB)) || (MIT_1640 && (!e.wahlKnopf || !e.p2 || e.p2.spalten !== 3 || e.p2.chronik < 2 || !e.echt || /wird geladen|nicht geladen/.test(e.echt)))))))];
 log(rot.length ? `ROUGE : ${rot.length} sessions` : "VERT : AUS sans section ni marque ; AN : geste → calcul → tiroir + ville, aucune écriture");
 server.close(); process.exit(rot.length ? 1 : 0);
