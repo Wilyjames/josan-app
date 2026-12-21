@@ -1456,3 +1456,12 @@
   - Dépend de planspiel:innen_ansicht_1218 AN.
   - Bancs zeit-ort-1221 + gedaechtnis-ort-1221 : 26/26 UTC et Berlin. Voisins : 15 rouges, la liste identique à la prod c4640bbdd1 dans chaque fuseau. Captures 390 dans captures-planspiel-v2-zeit-ort-1221/.
   - Repli : innenAnsichten.js est remis identique à la prod, car le banc L6 fige ce registre ; la vue est chargée par innenMotor.jsx.
+- 01:40Z PRÊT HOTFIX c3/planspiel-pilot-pult-1221 9c8c829983 (K-PS-RUNDGANG, Planspiel L11 P-V2-PILOT-PULT ; planspiel:v2_pilot_pult_1221 AUS) — base c4640bbdd1, CONTROLE-OK, 0 épinglé.
+  - Parties FAISABLE : §17.1, §17.3, §17.4. Chemin : Steuerpult, puis « Pilot der V2 » (GF et Admin). §17.1 n'affiche que le texte du concept ; l'état de chaque lot y est « nicht gelesen ».
+  - Bancs pilot-pult-1221 et pilot-173-174 verts en UTC et en Berlin. Voisins : 27 rouges, les mêmes que la prod ; moteurs-1216-tete est instable sous charge, vert 83/83 quand il est relancé seul. Captures 390 dans captures-planspiel-pilot-pult-1221/.
+- 01:40Z PRÊT HOTFIX c3/planspiel-rundgang-recette-1221 aeca9710ca (K-PS-RUNDGANG, Planspiel L12 P-RUNDGANG-RECETTE ; planspiel:rundgang_recette_1221 AUS) — base c4640bbdd1, CONTROLE-OK, 0 épinglé.
+  - 14 parties FAISABLE : §3.3, §3.4, §18.1 à §18.5, §20.1 à §20.7. Chemin : Steuerpult, puis « Rundgang der Prüfungen » (GF et Admin).
+  - Rejeu en direct : E1 à E6, H2 et leurs cas R. Les autres cas montrent le dernier lauf enregistré, avec sa date.
+  - Lieu changé : le bouton Rundgang est dans PlanspielTor (épinglé), donc le lot passe par le Steuerpult.
+  - Incident : des marqueurs de conflit, en local seulement, ont été retirés par un commit suivant ; git grep ne trouve aucun marqueur dans les sources.
+  - Au train, L11 + L12 : conflits attendus dans pilot-173-174 HORS_V2 (union) et fichenIndex.json (régénérer).

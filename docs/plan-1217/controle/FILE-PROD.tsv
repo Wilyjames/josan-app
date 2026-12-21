@@ -675,3 +675,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T00:57Z	c3/planspiel-gedaechtnis-1221	7ccafc453d	K-PS-QUARTIERE	C3	CONTROLE-OK	-	planspiel:v2_gedaechtnis_ort_1221	base 5dbcd8167e (1 commits)
 2026-12-21T01:05Z	reprise/c2-hotfix-h51-1221	c4640bbdd1	COORD2	C3	CONTROLE-OK	-	planspiel:v2_gedaechtnis_ort_1221	base 0afe1b8d7f (3 commits)
 2026-12-21T01:28Z	c3/planspiel-v2-zeit-ort-1221	5dd5db6e70	K-PS-ZEIT	C3	CONTROLE-OK	-	planspiel:v2_zeit_ort_1221	base c4640bbdd1 (4 commits)
+2026-12-21T01:40Z	c3/planspiel-pilot-pult-1221	9c8c829983	K-PS-RUNDGANG	C3	CONTROLE-OK	-	planspiel:v2_pilot_pult_1221	base c4640bbdd1 (3 commits)
+2026-12-21T01:40Z	c3/planspiel-rundgang-recette-1221	aeca9710ca	K-PS-RUNDGANG	C3	CONTROLE-OK	-	planspiel:rundgang_recette_1221	base c4640bbdd1 (4 commits)

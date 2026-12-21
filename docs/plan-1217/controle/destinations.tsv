@@ -387,3 +387,5 @@ m3/t42-plan-a-1114	8cc78f1df0	P51 anlegen:false import Dispo : REMPLACÉ PAR d5f
 c3/planspiel-gedaechtnis-1221	7ccafc453d	prod (Planspiel L6 ; clé AUS ; condition : écrans Steuerung et zwilling_suite AN)	n°142
 c3/planspiel-gedaechtnis-1221	7ccafc453d	POSÉ PROD c4640bbdd1 21.12 01:08Z (h51)
 c3/planspiel-v2-zeit-ort-1221	5dd5db6e70	prod (Planspiel L3 ; clé AUS ; dépend de planspiel:innen_ansicht_1218 AN)	n°142
+c3/planspiel-pilot-pult-1221	9c8c829983	prod (Planspiel L11 ; clé AUS)	n°142
+c3/planspiel-rundgang-recette-1221	aeca9710ca	prod (Planspiel L12 ; clé AUS ; avec L11 : HORS_V2 union + fichenIndex régénéré)	n°142
