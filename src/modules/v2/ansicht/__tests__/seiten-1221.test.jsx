@@ -61,7 +61,7 @@ describe("② AN", () => {
     it(`${p.schluessel} : avant + CSS du paquet à la fin, une fois`, async () => {
       const k = { [p.schluessel]: "an", [DOSSIER]: "an" };
       karte(k);
-      const css = regelnFuer(p.anker).join("");
+      const css = regelnFuer(p.anker, p.zusatz).join("");
       expect(seitenDazu()).toBe(css);
       const jetzt = r(h(V2Stil));
       const { alt, setzen } = await vorher();
@@ -71,7 +71,7 @@ describe("② AN", () => {
       expect(ohneStil(jetzt)).toBe(ohneStil(alt0) + css);   // contenu de <style> : non échappé
     });
     it(`${p.schluessel} : portée, jetons, unités`, () => {
-      const regeln = regelnFuer(p.anker);
+      const regeln = regelnFuer(p.anker, p.zusatz);
       expect(regeln.length).toBeGreaterThanOrEqual(10);
       for (const x of regeln) {
         expect(inPortee(x, p.anker), x).toBe(true);

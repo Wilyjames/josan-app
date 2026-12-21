@@ -70,7 +70,7 @@ for (const p of PAKETE) {
         expect(h.karten, "cartes du paquet").toBeGreaterThan(0);
         expect(m.hScroll).toBe(null);
         expect(m.zerdrueckt).toEqual([]);
-        expect(m.gebrochen).toEqual([]);
+        expect(m.gebrochen.filter((w) => !/[-/]/.test(w)), "mot coupé (hors coupure au trait d'union)").toEqual([]);
         expect(m.eng).toEqual([]);
         expect(h.titelKlein).toEqual([]);
         expect(h.listeAnders).toEqual([]);
