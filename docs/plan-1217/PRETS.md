@@ -1619,3 +1619,7 @@
   - Correction : vi.mock du module de semaine dans le banc (voie prévue par l'en-tête de la garde), avec une semaine modèle INVENTÉE. Aucun fichier de paie lu ni chargé. Seuil et assertions inchangés ; pas de .skip ni de .only. La garde n'est pas touchée.
   - Après : 7/7 vert, 3 passes en UTC et 3 en Berlin (15×7 : AUS 56 à 66 ms, AN 3 ms ; 25×7 : AUS 193 à 210 ms, AN 5 ms).
   - Bancs : assistent-oben-1220, wochenplan-v2-unten-1220 et R33 verts. Voisins : 0 nouveau rouge, textes identiques à la prod. wochenplan-v2-unten-1220-browser reste intermittent, comme en prod.
+- 12:22Z PRÊT HOTFIX c3/planspiel-hotes-l7-1221 f9922fe31c (K-PS-HOTES, Planspiel L7 vrais écrans ; fix:planspiel_l7_ecrans_v2_1221 AUS, fiche docs/schalter) — base f79f809725, CONTROLE-OK, 0 conflit, 0 épinglé, générés refaits (--pruefen 0).
+  - V2_HOSTS : +1 entrée, autorisation du Chef 21.12 : quartiereTeam1221.js → teamEcran1219/NeueBaustelleKarte.jsx, modell/auftrag.js. recette.test.js inchangé.
+  - Sous la clé AN : §3.2, §7.2 (carte NeueBaustelle) et §7.6 (postenNachPrioritaet) à l'écran réel. Clé AUS : rendu identique. Écart connu : la carte est montée sans V2Stil.
+  - Bancs UTC et Berlin : quartiere-team + praeferenzen 28/28, zeit.test.js 34/34, R33 vert ; voisins (2635 tests) : 0 nouveau rouge. Le seul « select » ajouté est dans une assertion qui en vérifie l'absence.
