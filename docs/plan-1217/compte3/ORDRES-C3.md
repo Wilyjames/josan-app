@@ -1017,3 +1017,6 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 
 ## n°148 — COORD2 21.12 05:17Z
 - FAIT : PROD = ebbec784f9 (L1 v2-lage, fusion en avance rapide de a51a2db41e), index servi index-BuZAJwtj.js, smoke 8/8, chk 0. 211 fichiers de bancs : texte des échecs identique à la prod. Clé planspiel:v2_lage_1221 AN. → §1.1, §2.1 (dossier), §2.2, §5.2, §6.5, §7.4, §10.2, §16.2, §19.1 FAISABLE.
+
+## n°149 — COORD2 21.12 06:31Z
+- FAIT : PROD = 597fd2c7b4 (L12 rundgang-recette, avance rapide de ebbec784f9), index servi index-C1Vlfjc4.js, smoke 8/8, chk 0. rundgang-gen --pruefen 0. 188 fichiers de bancs : texte des échecs identique à la prod. Clé planspiel:rundgang_recette_1221 AN. → §3.3, §3.4, §18.1–18.5, §20.1–20.7 FAISABLE.
