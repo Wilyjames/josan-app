@@ -13,6 +13,12 @@
 //  `gesteAusfuehren` (déjà banc : smart-d3, s8-kette), inchangé.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
+// K-ROUGES-77 P7 (21.12) : lib/woche.js et lib/lohn.js sont de la PAIE ; sous vitest le code non-paie que ce banc vise en reçoit un
+// bouchon neutre depuis be5b6b196f1 / 9683a976dbf : le banc mesurait le bouchon. Les Einsätze passent maintenant par le module
+// neutre lib/schichtKern.js (L9, 7c42b5186a) ; seul netMinutes est inventé (src/__tests__/_erfunden/wocheUeberSchichtKern.js).
+// Aucun fichier de paie lu ; seuils et assertions inchangés.
+vi.mock("../../woche.js", async (orig) => ({ ...(await orig()), ...(await import("../../../__tests__/_erfunden/wocheUeberSchichtKern.js")).WOCHE_KERN }));
+vi.mock("../../lohn.js", async (orig) => ({ ...(await orig()), ...(await import("../../../__tests__/_erfunden/wocheUeberSchichtKern.js")).LOHN_KERN }));
 import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
