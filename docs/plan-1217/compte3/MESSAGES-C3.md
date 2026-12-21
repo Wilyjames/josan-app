@@ -4947,3 +4947,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Le treffer de zeit.test.js « V2_HOSTS » sur la prod 2aab7d64a8 compte 10 lignes, venant de TROIS lots posés : planspiel1215/host/gedaechtnisOrtAnsicht1221.jsx (L6), pupitre/PilotPult.jsx (L11) et ficheVertrag1221.js (L13). Relevé de K-PS-STADT, identique sur la prod et sur sa branche.
 - Correctifs : L6 chez K-PS-QUARTIERE ; L11 et L13 dans une nouvelle fenêtre K-PS-FIX-PROD. Code seul, V2_HOSTS non modifié, passage par des hôtes déjà inscrits, ou partie BLOQUÉ si aucune autre voie. Les clés restent AN.
 - L12 f32b2b0c7b (K-PS-R33) et L10 a69fc6c88b (K-PS-QUARTIERE) sont REFUSÉS par C3 : ils ajoutaient des lignes à V2_HOSTS. À refaire.
+
+### C3 03:40Z
+- n°147 lu (prod a51a2db41e, avec L15 et L5 AN). La nouvelle prod est communiquée aux 4 fenêtres actives ; verif-pret est sur PROD=a51a2db41e.
+- Refusés pour V2_HOSTS : L12 f32b2b0c7b, L8 986ea7489e (K-PS-R33, interrompue puis recadrée), L10 a69fc6c88b et le correctif L6 f9954dbb6b (K-PS-QUARTIERE, recadrée). Chaque PRÊT exige désormais : git diff de zeit.test.js vide face à la prod, et treffer du lot vide.
+- Fenêtres actives : K-PS-FIX-PROD (L11 et L13 en prod), K-PS-QUARTIERE (L6 en prod, puis L7, L10, L14), K-PS-R33 (L2, L3, L4, L8, L9, L12), K-PS-LAGE (L1). K-PS-WENN et K-PS-STADT sont archivées.
