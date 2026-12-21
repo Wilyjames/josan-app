@@ -25,8 +25,7 @@ import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, berlinTag, heuteIso as heute } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
-import FgVorschlaege from "./FgVorschlaege.jsx";
-import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
+import FgVorschlaege from "./FgVorschlaege.jsx"; import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx";
 import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre, tagDe, FG_WER_FEHLT } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
@@ -311,8 +310,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           <DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
       </div>
 
-      {seg === "vorschlaege" && <FgEcht r={fgEchtLesen({ profil: drole })} />}
-      {seg === "vorschlaege" &&
+      {seg === "vorschlaege" && <FgEcht r={fgEchtLesen({ profil: drole })} />}{seg === "vorschlaege" &&
         <FgVorschlaege datum={datum} weeks={weeks} mitarbeiter={mitarbeiter}
           unterkuenfte={unterkuenfte} fuehrerscheine={fpk.fuehrerscheine || {}}
           zuordnungen={fpk.zuordnungen || []} fahrzeuge={fahrzeuge}
