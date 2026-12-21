@@ -8,8 +8,13 @@
 //  L'état déjà chargé (appStand) vient du lecteur des Quartiere de ./innenMotor.jsx (MONTAGE_LESER.quartiere, sa cible V2 inscrite).
 //  « So wurde gerechnet » : les lignes de cadre que la réponse porte déjà (mitRahmen, clé concept:v2_audit_14_15_1219).
 //  Rien n'est exécuté ni écrit. Rem et var(--fs-*), 1px seulement ; aucune liste déroulante.
+//  HÔTES (21.12, autorisation du Chef, LISTE-BLOQUE-HOTES-1221) : ce fichier est inscrit dans V2_HOSTS → gedaechtnis/rahmenZeilen.js.
+//  Clé fix:planspiel_l10_ecrans_v2_1221 (livrée AUS, pas de ligne dans plan.js) : AUS = le bloc ci-dessus à l'octet, aucun module
+//  V2 chargé (import() dynamique, jamais exécuté) ; AN = une réponse qui porte son cadre (`rahmen`) sans ses lignes : « So wurde
+//  gerechnet » montre les six lignes de rahmenZeilen (Stand, Umfang, Quelle, Rechnung, Fehlende Daten, Vorgeschlagene Aktion).
 // ============================================================
 import { useEffect, useState } from "react";
+import { schalterAn } from "../../../lib/schalterKarte.js";
 import { wissenStellenFuerDomain, aktiveDomaenen } from "../../../lib/assistent/wissen/stellen.js";
 import { MONTAGE_LESER } from "./innenMotor.jsx";
 
@@ -84,10 +89,47 @@ export function standLaden(leser = MONTAGE_LESER) {
 }
 const standApp = () => { try { return STAND ? STAND() : null; } catch { return null; } };
 
-function Antwort({ a }) {
+/** HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : la clé des écrans V2 du bloc. AUS = rien chargé. */
+export const ECRANS_V2_SCHALTER = "fix:planspiel_l10_ecrans_v2_1221";
+export function ecransV2An(an = schalterAn) {
+  try { return an(ECRANS_V2_SCHALTER) === true; } catch { return false; }
+}
+let ecransV2 = null, ecransV2P = null;
+/** Charge rahmenZeilen (import() dynamique : appelé seulement sous la clé AN). */
+export function ecransV2Laden() {
+  if (!ecransV2P) {
+    ecransV2P = import("../../v2/gedaechtnis/rahmenZeilen.js").then((r) => (ecransV2 = { rahmenZeilen: r.rahmenZeilen }));
+    ecransV2P.catch(() => { ecransV2P = null; });
+  }
+  return ecransV2P;
+}
+/** Les modules déjà chargés (null tant que rien n'est chargé — clé AUS : toujours null). */
+export const ecransV2Stand = () => ecransV2;
+function useEcransV2(ja) {
+  const [m, setM] = useState(null);
+  useEffect(() => {
+    if (!ja || ecransV2) return undefined;
+    let lebt = true;
+    ecransV2Laden().then((x) => { if (lebt) setM(x); }, () => {});
+    return () => { lebt = false; };
+  }, [ja]);
+  return ja ? (m || ecransV2) : null;
+}
+
+/** Règle d'écran TT.MM.JJJJ (rahmenZeilen écrit « Mo 21.12. 11:50 » tant que fix:datum_anzeige_1219 est AUS) : l'année de `datum`
+ *  (minute epoch, Europe/Berlin) est ajoutée à la ligne « Stand » ; toute autre ligne, ou une date déjà complète, reste telle quelle. */
+export function standMitJahr(text, datum) {
+  const m = /^(Stand: \S+ \d{2}\.\d{2}\.)( \d{2}:\d{2})$/.exec(String(text || ""));
+  if (!m || !Number.isInteger(datum)) return text;
+  let j = ""; try { j = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", year: "numeric" }).format(new Date(datum * 60000)); } catch { return text; }
+  return /^\d{4}$/.test(j) ? `${m[1]}${j}${m[2]}` : text;
+}
+
+function Antwort({ a, m = null }) {
   if (!a) return <p role="status">{TEXT.leer}</p>;
   const zeilen = Array.isArray(a.zeilen) ? a.zeilen.filter((z) => z && !z.rahmen) : [];
-  const rahmen = Array.isArray(a.zeilen) ? a.zeilen.filter((z) => z && z.rahmen) : [];
+  let rahmen = Array.isArray(a.zeilen) ? a.zeilen.filter((z) => z && z.rahmen) : [];
+  if (!rahmen.length && a.rahmen && m) { try { rahmen = m.rahmenZeilen(a.rahmen).map((z) => ({ ...z, text: standMitJahr(z.text, a.rahmen.datum) })); } catch { rahmen = []; } }   // HÔTES 1221 (clé fix AN)
   return (
     <div className="ps-as-antwort" role="status" data-ps-antwort="" data-gemessen={a.gemessen ? "ja" : "nein"}>
       <b>{a.kopf}</b>
@@ -106,6 +148,7 @@ export function AssistentBlock({ profil = null, leser = undefined, an = domaeneD
   const [text, setText] = useState(anfang);
   const [antwort, setAntwort] = useState(() => (k && anfang ? fragen(anfang) : null));
   const [typ, setTyp] = useState(null);
+  const m = useEcransV2(k && ecransV2An());
   useEffect(() => { if (k && stand === standApp) standLaden(); }, [k, stand]);
   const los = (t, ty = null) => { setText(t); setTyp(ty); setAntwort(fragen(t)); };
   return (
@@ -122,7 +165,7 @@ export function AssistentBlock({ profil = null, leser = undefined, an = domaeneD
             <input id="ps-as-frage" type="text" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" />
             <button type="submit" data-geste="planspiel-assistent-fragen">{TEXT.fragen}</button>
           </form>
-          <Antwort a={antwort} />
+          <Antwort a={antwort} m={m} />
         </>
       )}
     </section>
