@@ -1,16 +1,21 @@
 // ============================================================
 //  L10 P-V2-ASSISTENT-STIMME · 21.12.2026 — le BLOC « Josan-Assistent fragen » du lieu « Stimme » du Planspiel (monté par
-//  planspiel1215/host/assistentStimmeAnsicht1221.jsx, clé planspiel:v2_assistent_stimme_1221 AN seulement ; AUS : jamais chargé).
-//  Dans v2/ansicht pour que l'hôte du Planspiel ne lise la V2 que par un écran (bancs v2/zeit V2_HOSTS et lot6-konvergenz).
-//  Une question (tapée ou un exemple par type), la réponse du lecteur EXISTANT de l'Assistent
-//  (V2_DOMAENE.leser de v2/anschluss/assistent.js : v2Antworten + son cadre ; sa clé concept:v2_assistent_1218), sur l'état que
-//  l'app a déjà chargé (appStand). Rien n'est exécuté ni écrit. Rem et var(--fs-*), 1px seulement ; aucune liste déroulante.
+//  ./assistentStimmeAnsicht1221.jsx, clé planspiel:v2_assistent_stimme_1221 AN seulement ; AUS : jamais chargé).
+//  CORRECTIF K-PS-QUART2 (21.12, garde zeit V2_HOSTS, liste INCHANGÉE — COORD2 n°146) : ce fichier est HORS de src/modules/v2 et
+//  n'importe RIEN de la V2. La réponse passe par la PORTE DES DOMAINES de l'Assistent, lib/assistent/wissen/stellen.js
+//  (`wissenStellenFuerDomain`, hôte inscrit vers v2/anschluss/assistent.js) : son domaine « v2_verdikte » = V2_DOMAENE.leser
+//  (v2Antworten + son cadre ; sa clé concept:v2_assistent_1218), le même lecteur qu'avant, avec le droit du profil (vue « plan »).
+//  L'état déjà chargé (appStand) vient du lecteur des Quartiere de ./innenMotor.jsx (MONTAGE_LESER.quartiere, sa cible V2 inscrite).
+//  « So wurde gerechnet » : les lignes de cadre que la réponse porte déjà (mitRahmen, clé concept:v2_audit_14_15_1219).
+//  Rien n'est exécuté ni écrit. Rem et var(--fs-*), 1px seulement ; aucune liste déroulante.
 // ============================================================
-import { useState } from "react";
-import { V2_DOMAENE } from "../../anschluss/assistent.js";
-import { v2AssistentAn, V2_ASSISTENT } from "../../anschluss/schalter.js";
-import { appStand } from "../../anschluss/appStand.js";
-import { rahmenZeilen } from "../../gedaechtnis/rahmenZeilen.js";
+import { useEffect, useState } from "react";
+import { wissenStellenFuerDomain, aktiveDomaenen } from "../../../lib/assistent/wissen/stellen.js";
+import { MONTAGE_LESER } from "./innenMotor.jsx";
+
+/** Le domaine V2 de l'Assistent (id de V2_DOMAENE, v2/anschluss/assistent.js) et sa clé — littéraux : le banc tient l'égalité. */
+export const V2_DOMAENE_ID = "v2_verdikte";
+export const V2_ASSISTENT_SCHALTER = "concept:v2_assistent_1218";
 
 export const BLOCK_ID = "ps-assistent-1221";
 export const TEXT = Object.freeze({
@@ -22,6 +27,7 @@ export const TEXT = Object.freeze({
   leer: "Noch keine Frage gestellt.",
   rahmen: "So wurde gerechnet",
   aus: (k) => `Ausgeschaltet: der Schalter „${k}“ ist nicht an.`,
+  rahmenAus: "Rechenweg: wird angezeigt, wenn der Schalter „concept:v2_audit_14_15_1219“ an ist.",
 });
 /** Un exemple par type de question du concept 15.3 (gedaechtnis/assistent.js FRAGETYPEN), plus « einstellen » et une demande de geste. */
 export const BEISPIELE = Object.freeze([
@@ -58,34 +64,56 @@ export function weltAusStand(s, jetzt) {
   return { data: { weeks: s.weeks, stammdaten: s.sd || null }, verfuegbarkeit: s.verf || null, antraege: Array.isArray(s.antraege) ? s.antraege : null, qualis: Array.isArray(s.qualis) ? s.qualis : null, jetzt };
 }
 
+
+/** Le lecteur par la porte des domaines : la réponse du domaine V2 ; sans droit, le refus de la porte ; domaine absent → null. */
+export function stellenLeser(profil = null) {
+  return (p, welt) => {
+    const r = wissenStellenFuerDomain(V2_DOMAENE_ID, (p && p.text) || "", { drole: profil || null }, welt);
+    if (!r) return null;
+    if (r.refus) return { gemessen: false, kopf: r.refus.text, zeilen: [], verweigert: true };
+    return r.antwort || null;
+  };
+}
+const domaeneDa = () => aktiveDomaenen().some((d) => d && d.id === V2_DOMAENE_ID);   // clé concept:v2_assistent_1218 (lue par la porte)
+
+/** L'état déjà chargé : la fonction appStand du lecteur des Quartiere, chargée une fois (à l'ouverture du lieu). */
+let STAND = null, LADEN = null;
+export function standLaden(leser = MONTAGE_LESER) {
+  if (!LADEN) LADEN = Promise.resolve().then(() => leser.quartiere()).then((L) => { STAND = L && typeof L.stand === "function" ? L.stand : null; }, () => { LADEN = null; });
+  return LADEN;
+}
+const standApp = () => { try { return STAND ? STAND() : null; } catch { return null; } };
+
 function Antwort({ a }) {
   if (!a) return <p role="status">{TEXT.leer}</p>;
   const zeilen = Array.isArray(a.zeilen) ? a.zeilen.filter((z) => z && !z.rahmen) : [];
-  const rahmen = a.rahmen ? rahmenZeilen(a.rahmen) : [];
+  const rahmen = Array.isArray(a.zeilen) ? a.zeilen.filter((z) => z && z.rahmen) : [];
   return (
     <div className="ps-as-antwort" role="status" data-ps-antwort="" data-gemessen={a.gemessen ? "ja" : "nein"}>
       <b>{a.kopf}</b>
       {zeilen.length ? <ul>{zeilen.map((z, i) => <li key={i}>{z.text}</li>)}</ul> : null}
       {a.grenze ? <p>{a.grenze}</p> : null}
-      {rahmen.length ? <><h3>{TEXT.rahmen}</h3><ul data-ps-rahmen="">{rahmen.map((z, i) => <li key={i}>{z.text}</li>)}</ul></> : null}
+      {rahmen.length ? <><h3>{TEXT.rahmen}</h3><ul data-ps-rahmen="">{rahmen.map((z, i) => <li key={i}>{z.text}</li>)}</ul></> : a.rahmen ? <p className="ps-as-aus" data-ps-rahmen-aus="">{TEXT.rahmenAus}</p> : null}
     </div>
   );
 }
 
-/** Le bloc ; `leser`, `an`, `stand`, `jetzt` : portes des bancs (sinon l'app). `anfang` : la question déjà posée (bancs). */
-export function AssistentBlock({ leser = V2_DOMAENE.leser, an = v2AssistentAn, stand = appStand, jetzt = () => new Date(), anfang = "" } = {}) {
+/** Le bloc ; `leser`, `an`, `stand`, `jetzt` : portes des bancs (sinon l'app). `profil` : celui de la ville. `anfang` : la question déjà posée (bancs). */
+export function AssistentBlock({ profil = null, leser = undefined, an = domaeneDa, stand = standApp, jetzt = () => new Date(), anfang = "" } = {}) {
   let k = false; try { k = an() === true; } catch { k = false; }
-  const fragen = (t) => { try { return leser({ text: t }, weltAusStand(stand(), jetzt())); } catch { return { gemessen: false, kopf: "Antwort nicht gelesen: der Leser hat keine Antwort gegeben.", zeilen: [] }; } };
+  const L = typeof leser === "function" ? leser : stellenLeser(profil);
+  const fragen = (t) => { try { return L({ text: t }, weltAusStand(stand(), jetzt())) || { gemessen: false, kopf: TEXT.aus(V2_ASSISTENT_SCHALTER), zeilen: [] }; } catch { return { gemessen: false, kopf: "Antwort nicht gelesen: der Leser hat keine Antwort gegeben.", zeilen: [] }; } };
   const [text, setText] = useState(anfang);
   const [antwort, setAntwort] = useState(() => (k && anfang ? fragen(anfang) : null));
   const [typ, setTyp] = useState(null);
+  useEffect(() => { if (k && stand === standApp) standLaden(); }, [k, stand]);
   const los = (t, ty = null) => { setText(t); setTyp(ty); setAntwort(fragen(t)); };
   return (
     <section className="ps-as" id={BLOCK_ID} data-ps-assistent="" aria-label={TEXT.titel}>
       <style>{ASSISTENT_CSS}</style>
       <h2>{TEXT.titel}</h2>
       <p>{TEXT.satz}</p>
-      {!k ? <p className="ps-as-aus" role="note" data-aus={V2_ASSISTENT}>{TEXT.aus(V2_ASSISTENT)}</p> : (
+      {!k ? <p className="ps-as-aus" role="note" data-aus={V2_ASSISTENT_SCHALTER}>{TEXT.aus(V2_ASSISTENT_SCHALTER)}</p> : (
         <>
           <h3>{TEXT.beispiele}</h3>
           <div className="ps-as-reihe">{BEISPIELE.map((b) => <button key={b.typ} type="button" data-typ={b.typ} aria-pressed={typ === b.typ} onClick={() => los(b.frage, b.typ)}>{b.wort}</button>)}</div>

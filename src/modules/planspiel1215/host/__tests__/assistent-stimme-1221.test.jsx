@@ -2,7 +2,9 @@
 //  AUS (absente, « aus », autre valeur, illisible) : le pont des intérieurs rend pour CHAQUE élément de la table exactement ce qu'il
 //  rendait, rien n'est chargé. AN : « Stimme » ouvre l'intérieur d'hier (mêmes fils) + le bloc « Josan-Assistent fragen » ; la réponse
 //  est celle du lecteur EXISTANT de l'Assistent (V2_DOMAENE.leser), en amont d'AssistentFrage* (épinglé, non touché) ; sa clé aus → la
-//  ligne qui le dit. DONNÉES INVENTÉES. À rejouer en TZ=UTC et TZ=Europe/Berlin.
+//  ligne qui le dit. CORRECTIF K-PS-QUART2 (21.12, garde zeit V2_HOSTS, liste inchangée) : le bloc est hors V2 et passe par la porte
+//  des domaines (lib/assistent/wissen/stellen.js, hôte inscrit) ; le cadre « So wurde gerechnet » = les lignes de cadre de la réponse.
+//  DONNÉES INVENTÉES. À rejouer en TZ=UTC et TZ=Europe/Berlin.
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import fs from "node:fs";
@@ -12,7 +14,7 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import ZUORDNUNG from "../../lesen/innen/zuordnung.gen.json";
 import * as S from "../assistentStimme1221.js";
 import AssistentStimmeAnsicht, { SPRUNG, mitBasis } from "../assistentStimmeAnsicht1221.jsx";
-import { AssistentBlock, TEXT, BEISPIELE, BLOCK_ID, weltAusStand } from "../../../v2/ansicht/planspiel1221/AssistentStimme.jsx";
+import { AssistentBlock, TEXT, BEISPIELE, BLOCK_ID, weltAusStand, stellenLeser, V2_DOMAENE_ID, V2_ASSISTENT_SCHALTER } from "../assistentStimmeBlock1221.jsx";
 import { innenMotorBauen } from "../innenMotor.jsx";
 import { INNEN_MOTOR_SCHALTER, INNEN_SCHALTER } from "../innen.js";
 import { ansichtFuer, ANSICHTEN } from "../innenAnsichten.js";
@@ -120,7 +122,8 @@ describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
     expect(html).toContain("Kopf (erfunden)");
     expect(html).toContain("Zeile (erfunden)");
     expect(html).toContain("Grenze (erfunden)");
-    expect(html).toContain("Umfang: Woche");
+    expect(html).toContain(TEXT.rahmen);   // « So wurde gerechnet » : les lignes de cadre que porte la réponse
+    expect(html).toContain('data-ps-rahmen=""><li>R</li>');
     expect(html).toContain('data-gemessen="ja"');
   });
   it("rien de chargé : le vrai lecteur répond sans inventer (« nicht gemessen »), sans exécuter", () => {
@@ -131,6 +134,27 @@ describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
     const tot = renderToStaticMarkup(<AssistentBlock leser={() => { throw new Error("x"); }} stand={() => null} anfang="x" />);
     expect(tot).toContain("Antwort nicht gelesen");
   });
+  it("la voie : la porte des domaines (stellen.js) rend la réponse du MÊME lecteur V2_DOMAENE.leser, avec le droit du profil", () => {
+    expect(V2_DOMAENE_ID).toBe(V2_DOMAENE.id);
+    expect(V2_ASSISTENT_SCHALTER).toBe(V2_ASSISTENT);
+    schalterLeserSetzen(() => ({ [V2_ASSISTENT]: "an" }));
+    const welt = weltAusStand(null, new Date("2026-12-21T09:00:00Z"));
+    const frage = "Welche Schichten sind diese Woche nicht möglich?";
+    const a = stellenLeser("chefin")({ text: frage }, welt), b = V2_DOMAENE.leser({ text: frage }, welt);
+    expect(a.kopf).toBe(b.kopf);
+    expect(a.zeilen).toEqual(b.zeilen);
+    expect(a.domain).toBe("v2_verdikte");
+    expect(stellenLeser(null)({ text: frage }, welt).verweigert).toBe(true);   // sans profil, donc sans la vue « plan » : le refus de la porte
+    schalterLeserSetzen(() => ({}));
+    expect(stellenLeser("chefin")({ text: frage }, welt)).toBe(null);   // clé de l'Assistent aus : le domaine n'est pas là
+  });
+  it("garde zeit V2_HOSTS : la vue, le bloc et la logique du lieu n'importent RIEN de src/modules/v2", () => {
+    for (const f of ["../assistentStimmeAnsicht1221.jsx", "../assistentStimmeBlock1221.jsx", "../assistentStimme1221.js"]) {
+      const src = fs.readFileSync(path.join(__dirname, f), "utf8");
+      const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
+      expect(ziele.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`)), f).toEqual([]);
+    }
+  });
   it("clé de l'Assistent aus : la ligne le dit, aucun champ", () => {
     schalterLeserSetzen(() => ({}));
     const html = renderToStaticMarkup(<AssistentBlock />);
@@ -138,7 +162,7 @@ describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
     expect(html).not.toContain("<input");
   });
   it("épinglés intacts : rien n'importe AssistentFrage* ; règles d'écran (rem, var(--fs-*), 1px ; aucun <select>)", () => {
-    const src = ["../assistentStimmeAnsicht1221.jsx", "../assistentStimme1221.js", "../../../v2/ansicht/planspiel1221/AssistentStimme.jsx"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");
+    const src = ["../assistentStimmeAnsicht1221.jsx", "../assistentStimme1221.js", "../assistentStimmeBlock1221.jsx"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");
     expect(src).not.toMatch(/from\s*["'][^"']*AssistentFrage/);
     expect(src.replace(/1px/g, "")).not.toMatch(/\d+px/);
     expect(src).not.toMatch(/<select/);

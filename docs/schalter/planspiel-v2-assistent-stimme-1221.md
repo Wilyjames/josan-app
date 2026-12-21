@@ -14,13 +14,17 @@
 - Données : l'état que l'app a déjà chargé (`appStand`, clé `concept:v2_echte_daten_1217`) ; rien lu → la réponse dit « nicht gelesen ». Josan n'exécute rien.
 - Clé `concept:v2_assistent_1218` aus : une ligne « Ausgeschaltet: der Schalter „concept:v2_assistent_1218“ ist nicht an. » — rien d'autre.
 
+## Correctif K-PS-QUART2 (21.12.2026)
+
+Garde zeit V2_HOSTS (liste inchangée, COORD2 n°146) : le lot n'importe plus rien de `src/modules/v2`. Le bloc est `src/modules/planspiel1215/host/assistentStimmeBlock1221.jsx` ; la réponse passe par la porte des domaines `src/lib/assistent/wissen/stellen.js` (`wissenStellenFuerDomain("v2_verdikte", …)`, hôte inscrit vers `v2/anschluss/assistent.js`) : le même lecteur `V2_DOMAENE.leser`, avec le droit du profil de la ville (vue « plan », sinon le refus de la porte). L'état déjà chargé vient de `host/innenMotor.jsx` (`MONTAGE_LESER.quartiere` → `appStand`, sa cible inscrite). « So wurde gerechnet » : les lignes de cadre que la réponse porte (clé `concept:v2_audit_14_15_1219`) ; sans elles, une ligne le dit. §15.3 : **FAISABLE**.
+
 ## Empfehlung
 
 **Empfehlung: an** — avec `concept:v2_assistent_1218` (déjà AN). Il faut `planspiel:innen_ansicht_1218` (le moteur des intérieurs).
 
 ## Rückweg
 
-Clé à « aus » : effet immédiat. Retrait complet : supprimer `host/assistentStimme1221.js`, `host/assistentStimmeAnsicht1221.jsx`, `src/modules/v2/ansicht/planspiel1221/AssistentStimme.jsx`, leurs lignes dans `host/innenMotor.jsx` (3) et `host/innenAnsichten.js` (1), la ligne de `src/modules/v2/pilot/plan.js`, les entrées des bancs `v2/zeit` (V2_HOSTS) et `v2/pilot` (HORS_V2), cette fiche.
+Clé à « aus » : effet immédiat. Retrait complet : supprimer `host/assistentStimme1221.js`, `host/assistentStimmeAnsicht1221.jsx`, `host/assistentStimmeBlock1221.jsx`, leurs lignes dans `host/innenMotor.jsx` (3) et `host/innenAnsichten.js` (1), la ligne de `src/modules/v2/pilot/plan.js`, les entrées des bancs `v2/zeit` (V2_HOSTS) et `v2/pilot` (HORS_V2), cette fiche.
 
 ## Bancs
 

@@ -22,3 +22,17 @@ Captures 390 : `docs/plan-1217/compte3/captures-planspiel-assistent-stimme-1221/
 Banc : `src/modules/planspiel1215/host/__tests__/assistent-stimme-1221.test.jsx` 15/15 en UTC et en Europe/Berlin (avec zeit.test, lot6-konvergenz, pilot-173-174 : 76/76).
 Voisins larges (toute la V2 `src/modules/v2`, le Planspiel `src/modules/planspiel1215`, `src/lib/assistent`, les deux manifestes) : en UTC, 174 rouges de la prod 5dbcd8167e + 1 ; en Europe/Berlin, les mêmes + 3. Les rouges en plus sont des courses de la machine chargée, verts rejoués seuls sur cette branche : `v2/ansicht/__tests__/wochenplan-v2-unten-1220-browser.test.js` (mesure au navigateur) et `v2/__tests__/c2-cles-2bis-1219.test.js` (un autre banc crée un fichier temporaire pendant son parcours). 0 nouveau rouge dû au lot.
 Générés : `scripts/zwilling-fichen-index.mjs --pruefen` et `scripts/messung-schalter-manifest.mjs --pruefen` : 0.
+
+## Correctif K-PS-QUART2 (21.12.2026) — garde zeit V2_HOSTS, prod ebbec784f9 fusionnée en avant
+
+La liste V2_HOSTS ne change pas (COORD2 n°146) : `git diff ebbec784f9 -- src/modules/v2/zeit/__tests__/zeit.test.js` est vide. `v2/ansicht/planspiel1221/AssistentStimme.jsx` est retiré ; le bloc vit dans `planspiel1215/host/assistentStimmeBlock1221.jsx`, sans aucun import de la V2.
+
+| § | Partie | Résultat après correctif | Voie |
+|---|---|---|---|
+| 15.3 | Questions à l'Assistent (six types), « Personal einstellen? », demande d'action contrôlée | **FAISABLE** | `lib/assistent/wissen/stellen.js` (hôte inscrit → `anschluss/assistent.js`) : `wissenStellenFuerDomain("v2_verdikte")` = le même `V2_DOMAENE.leser` ; état : `MONTAGE_LESER.quartiere().stand` (innenMotor.jsx, cible `anschluss/appStand.js` inscrite) |
+
+Écarts du correctif :
+1. Droit : la porte des domaines applique en plus le menu du profil de la ville (vue « plan ») ; sans elle, son refus « … gehört nicht zu deinem Bereich. ».
+2. « So wurde gerechnet » : les six lignes de cadre viennent de la réponse elle-même (`mitRahmen`, clé `concept:v2_audit_14_15_1219`) au lieu de `rahmenZeilen` (v2/gedaechtnis, pas de voie) ; clé aus → la ligne « Rechenweg: wird angezeigt, wenn … ».
+3. Liste exacte `ANSICHTEN` du banc L6 (prod) : + `assistent_stimme` (union, comme HORS_V2).
+4. `host/innenMotor.jsx` : seul le câblage du lot (aucun import de la V2 ajouté ; ses cibles V2 d'hier inchangées).
