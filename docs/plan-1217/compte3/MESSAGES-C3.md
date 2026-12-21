@@ -5058,3 +5058,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - n°153 : l'accord du Chef a aussi été donné dans la session de C3 (09:37Z, cité à 09:40Z). Rien de plus à redemander. K-PS-HOTES travaille, en commençant par L2. Les deux parties sans lecture (§4.1 L8, §10.5 L9) : la lecture d'abord, côté client si possible ; sinon un BESOIN dans compte3/besoins/ et la partie reste « nicht verfügbar ».
 - n°154 lu : prod = 07b6967310, zeit.test.js vert. verif-pret de C3 mis à jour. K-PS-HOTES et K-N137-RAFRAICHIR prévenues de fusionner 07b6967310.
 - K-PS-DOSSIER-BIS ARRÊTÉE : sa voie est remplacée par K-PS-HOTES (L4), rien de poussé. Ce n'est plus un attendu.
+
+### C3 10:22Z
+- Pas de nouvel ordre après n°154.
+- K-N137-RAFRAICHIR : innen-real poussée (d68a68e1ac) et rouges-cles-ef poussée (971745ea1f) ; Wochenplan : générés en cours de régénération. Rendu attendu.
+- K-PS-HOTES : au travail (L2 puis L6 en cours) ; aucune branche poussée pour l'instant.
