@@ -102,8 +102,13 @@ describe("④ la section", () => {
     expect(h).toContain('data-v2terrain-echt="nicht"');
     expect(h).not.toMatch(/✓|✔/);
   });
-  it("aucun fichier du lot hors v2 n'importe la V2", () => {
-    for (const f of ["terrainOrt1221.js", "TerrainOrt1221.jsx", "pied1221/terrainOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+  // K-PS-HOTES L9 (21.12, accord du Chef : TerrainOrt1221.jsx inscrit dans V2_HOSTS) — entrée exacte remplacée, plus étroite :
+  //  les autres fichiers du lot n'importent toujours pas la V2 ; la section : import() seulement, exactement ses quatre cibles.
+  it("hors la section, aucun fichier du lot n'importe la V2 ; la section : import() seulement, exactement ses cibles", () => {
+    for (const f of ["terrainOrt1221.js", "pied1221/terrainOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    const h = readFileSync(resolve(__dirname, "..", "TerrainOrt1221.jsx"), "utf8");
+    expect(h).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect([...h.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((m) => m[1]).sort()).toEqual(["ansicht/terrain/V2TerrainLeitung.jsx", "ansicht/terrain/V2TerrainMa.jsx", "ansicht/terrain/fiktiv.js", "ansicht/terrain/maModell.js"]);
   });
   it("la clé de l'écran Terrain : exactement « an »", () => {
     expect(ECRAN_TERRAIN).toBe("concept:v2_ecran_terrain_1217");
@@ -119,5 +124,49 @@ describe("⑤ règles d'écran", () => {
     expect(TERRAIN_ORT_CSS.replace(/\b1px\b/g, "")).not.toMatch(/\d+px/);
     for (const m of TERRAIN_ORT_CSS.match(/font-size:[^;}]+/g) || []) expect(m).toMatch(/var\(--fs-/);
     expect(src).not.toMatch(/\(\?<[=!]/);
+  });
+});
+
+// ============================================================
+//  ⑥ K-PS-HOTES L9 (21.12, accord du Chef) — clé fix:l9_ecrans_v2_1221.
+//   AUS : la section d'avant à l'octet (« nicht verfügbar ») ; AN : V2TerrainLeitung et TerrainMaKarte (copie inventée) montés.
+//  DONNÉES INVENTÉES : la copie de l'écran (maFiktiv) ; aucun serveur, aucune écriture.
+// ============================================================
+describe("⑥ K-PS-HOTES L9 : fix:l9_ecrans_v2_1221", () => {
+  const ganz = async (el) => { const { prerender } = await import("react-dom/static"); const { prelude } = await prerender(el); return (await new Response(prelude).text()).split("<!-- -->").join(""); };
+  const V = () => import("../TerrainOrt1221.jsx");
+  const JETZT = new Date(2026, 11, 21, 9, 30);
+  it("la clé : littérale, exactement « an », illisible = AUS ; pas de ligne dans plan.js", async () => {
+    const { ECRANS_V2_SCHALTER, ecransV2An } = await V();
+    expect(ECRANS_V2_SCHALTER).toBe("fix:l9_ecrans_v2_1221");
+    expect(ecransV2An((k) => k === ECRANS_V2_SCHALTER)).toBe(true);
+    expect(ecransV2An(() => false)).toBe(false);
+    expect(ecransV2An(() => { throw new Error("x"); })).toBe(false);
+    expect(SCHLUESSEL.map((x) => x.key)).not.toContain(ECRANS_V2_SCHALTER);
+  });
+  it("AUS : même HTML qu'avec la clé ≠ « an » ; écran Terrain AUS + clé AN : « ausgeschaltet », rien monté", async () => {
+    SK.schalterLeserSetzen(() => ({}));
+    const a = renderToStaticMarkup(<TerrainOrt zustand={() => "an"} jetzt={JETZT} />);
+    SK.schalterLeserSetzen(() => ({ "fix:l9_ecrans_v2_1221": "on" }));
+    expect(renderToStaticMarkup(<TerrainOrt zustand={() => "an"} jetzt={JETZT} />)).toBe(a);
+    expect(a.split("nicht verfügbar").length - 1).toBe(2);
+    SK.schalterLeserSetzen(() => ({ "fix:l9_ecrans_v2_1221": "an" }));
+    const zu = await ganz(<TerrainOrt zustand={() => "aus"} jetzt={JETZT} />);
+    expect(zu).toContain(TEXT.aus); expect(zu).not.toContain("data-v2echt");
+  });
+  it("AN : les deux blocs §10.5 montés tels quels ; vue réelle d'un salarié « nicht gelesen » ; « nicht verfügbar » absent", async () => {
+    const { ecransV2Laden } = await V();
+    SK.schalterLeserSetzen(() => ({ "fix:l9_ecrans_v2_1221": "an" }));
+    const h = await ganz(<TerrainOrt zustand={() => "an"} jetzt={JETZT} />);
+    expect(h).not.toContain("nicht verfügbar");
+    expect(h).toContain('data-teil-block="10.5-heute" data-v2echt=""');
+    expect(h).toContain('data-teil-block="10.5-telefon" data-v2echt=""');
+    expect(h).toContain(TEXT.beispiel);
+    expect(h).toContain('data-v2terrain-echt="nicht"');
+    const m = await ecransV2Laden();
+    expect(h).toContain(await ganz(<m.V2TerrainLeitung />));
+    const sicht = m.maSicht({ schichten: m.maFiktiv("2026-12-21"), online: true, jetztMs: JETZT.getTime() });
+    expect(h).toContain(await ganz(<m.TerrainMaKarte sicht={sicht} kopie />));
+    expect(h).not.toMatch(/✓|✔/);
   });
 });
