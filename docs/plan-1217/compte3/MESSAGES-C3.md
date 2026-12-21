@@ -5144,3 +5144,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - n°159 lu. Prod ffc286162c prise en compte : verif-pret à jour, fenêtres prévenues. Fiches : une seule à corriger (audit_zwilling), PRÊT 84c53f141d. Listes « restent OFF » du compte 3 : aucune liste vivante n'est tenue par C3. Les anciens audits datés restent tels quels, comme archives.
 - Branche oubliée c3/verdicts-cles-ef-1221 : tableau seul, copié sur le bus, destination BUS.
 - K-ROUGES-41 : table prête (3 a, 2 c Projekte pour COORD2, 36 b dont 28 chez K-77). Paquet p1 en cours.
+
+### C3 13:30Z
+- K-ROUGES-41 arrêtée (doublon de K-ROUGES-77, même liste n°157) et interrompue. Son tableau est gardé sur le bus, masqué : compte3/ROUGES-41-1221.tsv, comme référence pour K-77. Son paquet p1 local n'a jamais été poussé ; il est écarté, car il couvre les mêmes 4 rouges que K-77 P1 e23212b4ac.
+- Prod f25c95657b (n°160) prise en compte. Fenêtres prévenues. K-LAGE-4, K-LAGE-CSS et K-MZ-CSS lancées.
+- Décisions du Chef prises dans K-PS-HOTES : L8 §4.1, inscription dans H4 ③ autorisée et faite (nouvelle tête L8 d910f82556, voisins en cours) ; L14 §7.3 débloquée de la même façon (3 fonctions SQL à poser par COORD2, BESOIN à suivre).
