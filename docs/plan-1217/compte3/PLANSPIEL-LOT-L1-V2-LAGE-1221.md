@@ -57,3 +57,13 @@ Texte visible et relevé de chaque vue : `captures-planspiel-v2-lage-1221/texte.
   Les autres rouges de la suite sont ceux de l'environnement (identiques d'un essai à l'autre).
 - Europe/Berlin, voisins (planspiel1215, v2, zwillingRegler, design) : branche 399 rouges, prod 173df27d63 401 rouges ;
   **0 nouveau rouge** (aucun rouge de la branche absent de la prod). UTC, gardes V2 + planspiel1215 + pilot : même jeu que la prod.
+
+## Après fusion en avant de la prod a51a2db41e
+- Conflits résolus par union : HORS_V2 (L6, L11, L1) et plan.js (L6 + L1) ; Pupitre.jsx garde la ligne L11 (PilotPultPlatz),
+  la porte Lage reste sur lignes complétées (193 lignes = la prod) ; carte-390.mjs = la prod. Générés régénérés par leurs
+  scripts (schalterManifest, fichenIndex ; --pruefen 0 ; liste PGlite à jour).
+- zeit.test.js et recette.test.js identiques à la prod. R33 vert. Treffer de zeit « V2_HOSTS » : **aucune ligne du lot**
+  (restent seulement les lignes de la prod : ficheVertrag1221.js, gedaechtnisOrtAnsicht1221.jsx, PilotPult.jsx), UTC et Berlin.
+- Banc du lot 10/10 UTC et Berlin. Voisins (planspiel1215, v2, zwillingRegler, design), branche contre prod a51a2db41e :
+  UTC 2 rouges en plus sous charge (bildschirme-1219 vert seul ; wochenplan-v2-unten-1220-browser rouge aussi sur la prod seul,
+  mesure de temps) ; Berlin 1 rouge en plus sous charge (audit06-1219, vert seul en UTC et Berlin). **0 nouveau rouge.**
