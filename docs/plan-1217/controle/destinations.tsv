@@ -390,3 +390,4 @@ c3/planspiel-v2-zeit-ort-1221	5dd5db6e70	prod (Planspiel L3 ; clé AUS ; dépend
 c3/planspiel-pilot-pult-1221	9c8c829983	prod (Planspiel L11 ; clé AUS)	n°142
 c3/planspiel-rundgang-recette-1221	aeca9710ca	prod (Planspiel L12 ; clé AUS ; avec L11 : HORS_V2 union + fichenIndex régénéré)	n°142
 c3/planspiel-fiche-vertrag-1221	0cc3592fad	prod (Planspiel L13 ; clé AUS)	n°142
+c3/planspiel-dossier-innen-1221	0a0ab727cb	prod (Planspiel L4 ; clé AUS ; contient 13+14 fbccae2351 avec ses besoins SQL)	n°142

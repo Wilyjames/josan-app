@@ -1470,3 +1470,9 @@
   - Chemin : n'importe quelle fiche du Planspiel, puis « Was ist das? », sous « Stand ». Montage par host/leser.js.
   - Bancs 37/37 UTC et Berlin ; voisins : 22 rouges, la liste identique à la prod c4640bbdd1. Captures 390 dans captures-planspiel-fiche-vertrag-1221/.
   - En prod, la partie est lue seulement si l'app a déposé l'état du Wochenplan dans la session ; sinon « nicht gelesen ».
+- 01:45Z PRÊT HOTFIX c3/planspiel-dossier-innen-1221 0a0ab727cb (K-PS-DOSSIER, Planspiel L4 P-V2-DOSSIER-INNEN ; planspiel:v2_dossier_innen_1221 AUS) — base c4640bbdd1, CONTROLE-OK, 0 épinglé.
+  - CONTIENT les lots 13+14 (c3/concept-dossier-mehrere2-1221 fbccae2351), car §14.2 a besoin du lot 13. Poser cette branche pose donc aussi 13+14 : mêmes besoins SQL et mêmes bancs PGlite à jouer par COORD2 que dans le PRÊT 13+14.
+  - 9 parties FAISABLE : §5.4, §9.5, §11.1, §12.2, §14.1, §14.2, §14.4, §14.7, §19.3. Chemin : Karte, « Netz der Abläufe » (ou un lieu du Zwilling, ou un Ablauf), puis le bouton « Dossier ».
+  - Le lot monte V2Dossier, entscheidungDazu, ausfuehrungDazu, V2Krise, EchtWochenplan et V2Selbst ; chacun garde ses clés et ses droits. Aucune écriture nouvelle.
+  - Banc 10/10 UTC et Berlin ; voisins : 52 rouges, les mêmes que la prod. Captures 390 dans captures-planspiel-dossier-innen-1221/ (20/20).
+  - Les ajouts_dangereux sont des noms de bancs PGlite listés et du SQL dans la documentation ; le select relevé est dans un commentaire.
