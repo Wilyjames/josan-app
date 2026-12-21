@@ -1503,3 +1503,9 @@
   - Chemin : onglet Planspiel, sous le Steuerpult, carte « Planspiel · echte Woche ». Jamais la copie A·B·C. Aucune clé « restent OFF » n'est lue ni allumée.
   - Le défaut de la carte (remarque 4) est corrigé : la couche se rend dans l'hôte réel. Les dates sont en TT.MM.JJJJ dans la couche, derrière la clé.
   - Banc et R33 : 47/47 UTC et Berlin ; navigateur : 14/14 vues ; AUS = empreinte de l'onglet identique à la prod ; voisins : 11 631 tests, 0 nouveau rouge. Captures 390 dans captures-planspiel-v2-stadt-1221/.
+- 03:18Z PRÊT HOTFIX c3/planspiel-wenn-r3-1221 d6c7454de5 (K-PS-WENN, Planspiel L5 P-V2-WENN-R3, reprise n°146 ; planspiel:v2_wenn_r3_1221 AUS) — base 2aab7d64a8, CONTROLE-OK, 0 épinglé. Remplace 2c2b874cf4 ; la condition V2_HOSTS est caduque.
+  - zeit.test.js et recette.test.js ne sont pas modifiés. Le treffer du lot est VIDE en UTC et en Berlin : la vue monte ReglerPanel (ReglerSeite.jsx, hôte déjà inscrit, non modifié) et n'importe rien de v2.
+  - 8 parties FAISABLE : §1.2, §1.4, §2.4, §2.5 (dépend aussi de concept:v2_ecran_selbst_1217, état affiché), §8.1, §8.2, §8.3, §8.5.
+  - 3 parties BLOQUÉ : §8.4 (concept:v2_fristen_fragil_1219, liste « restent OFF ») ; §10.3 et §10.7 (V2Modi n'a pour hôte inscrit que TagesberichteTeam ; le monter demanderait un nouvel import de v2).
+  - Chemin : Karte, lieu « Probe », intérieur (Leitung), puis 3 entrées de la Zwilling-Steuerung.
+  - Banc 14/14, R33 vert, keine-paie et garde serveur verts, voisins 0 nouveau rouge, en UTC et en Berlin. Captures 390 dans captures-planspiel-v2-wenn-r3-1221/.
