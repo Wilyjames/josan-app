@@ -153,7 +153,8 @@ describe("SIM5 · Doppelbelegung — une personne ne s'inscrit pas deux fois dan
       expect(SRC).toMatch(/zweitfunktion:zelle\.zweitfunktion/);
     });
     it("l'horaire est UNIQUE pour tout le Kasten-jour — pas de créneau plus fin", () => {
-      const woche = fs.readFileSync(path.resolve(process.cwd(), "src/lib/woche.js"), "utf8");
+      // 21.12.2026 (C2-ROUGES-SUITE) : weekEinsaetze vit dans lib/schichtKern.js depuis 7c42b5186aa (L9, woche.js le réexporte).
+      const woche = fs.readFileSync(path.resolve(process.cwd(), "src/lib/woche.js"), "utf8") + fs.readFileSync(path.resolve(process.cwd(), "src/lib/schichtKern.js"), "utf8");
       expect(woche).toMatch(/splitUhrzeit\(D\.uhrzeit\)/);
     });
   });

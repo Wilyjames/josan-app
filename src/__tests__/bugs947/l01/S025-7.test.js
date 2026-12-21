@@ -33,7 +33,8 @@ describe("S025-7 · le Soll du Stundenkonto comptait les semaines ou la personne
   });
 
   it("weekTag existe bien sur chaque Einsatz", () => {
-    const W=readFileSync(new URL("../../../lib/woche.js",import.meta.url),"utf8");
+    // 21.12.2026 (C2-ROUGES-SUITE) : weekEinsaetze vit dans lib/schichtKern.js depuis 7c42b5186aa (L9, woche.js le réexporte).
+    const W=readFileSync(new URL("../../../lib/woche.js",import.meta.url),"utf8")+readFileSync(new URL("../../../lib/schichtKern.js",import.meta.url),"utf8");
     expect(W).toContain("weekTag:week.tag");
   });
 

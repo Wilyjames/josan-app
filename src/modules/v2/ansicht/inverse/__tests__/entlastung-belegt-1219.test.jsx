@@ -221,7 +221,13 @@ describe("⑤ sources", () => {
     // la ligne d'import du barrel kern/index.js remplacée par ses fichiers directs — comparée à l'octet, rien d'autre.
     const NUR_IMPORT = {
       "src/modules/v2/versprechen/versprechen.js": ['-import { stundenText, berlinTeile } from "../kern/index.js";', '+import { stundenText, berlinTeile } from "../kern/zeit.js";'],
-      "src/modules/v2/ziel/varianten.js": ['-import { verdikt, datenFehlen, schlechtester, GRUND, stundenText } from "../kern/index.js";', '+import { verdikt, datenFehlen, schlechtester, GRUND } from "../kern/verdikt.js"; import { stundenText } from "../kern/zeit.js";'],
+      "src/modules/v2/ziel/varianten.js": ['-import { verdikt, datenFehlen, schlechtester, GRUND, stundenText } from "../kern/index.js";', '+import { verdikt, datenFehlen, schlechtester, GRUND } from "../kern/verdikt.js"; import { stundenText } from "../kern/zeit.js";',
+        // C2-ROUGES-SUITE (21.12) : + la seconde différence, posée ensuite par 57bb919850d (concept:v2_praeferenzen_1220, §7.3 :
+        // départage par la saisie, rien ne change sans saisie) — ses deux lignes, à l'octet.
+        "-import { praeferenzRang, PRAEFERENZ_REGEL } from \"./praeferenzRang.js\";   // C2-SOLVEUR : préférences F4, seulement si mandat.praeferenz (clé modell AN)",
+        "+import { praeferenzRang, PRAEFERENZ_REGEL } from \"./praeferenzRang.js\"; import { saisieRang } from \"./praeferenzenSaisie1220.js\";   /* concept:v2_praeferenzen_1220 : seulement si mandat.praeferenzenSaisie (clé AN, saisie non vide) */   // C2-SOLVEUR : préférences F4, seulement si mandat.praeferenz (clé modell AN)",
+        "-  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang);",
+        "+  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang); if (Array.isArray(mandatRoh.praeferenzenSaisie) && mandatRoh.praeferenzenSaisie.length) ctx.rang = saisieRang(mandatRoh.praeferenzenSaisie, zustand, ctx.rang || rang) || ctx.rang;   // 7.3 (concept:v2_praeferenzen_1220) : départage seulement ; absent → rien ne change",],
     };
     const zeilen = (d) => (d == null ? d : d.split("\n").filter((l) => /^[-+]/.test(l) && !/^(\+\+\+|---) /.test(l)));
     for (const p of ["src/modules/v2/versprechen/versprechen.js", "src/modules/v2/ziel/varianten.js"]) expect(zeilen(essaiDiff(p, NUR_IMPORT[p][1].slice(1))), p).toEqual(NUR_IMPORT[p]);

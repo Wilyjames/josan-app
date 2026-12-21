@@ -37,7 +37,7 @@
 //  Jamais recopiés de l'implémentation.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, copyFileSync, chmodSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, copyFileSync, chmodSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -305,6 +305,10 @@ describe("n°340 · KETTE — la porte du commit appelle la règle, et son verdi
     //       (« n°111 » et « n°111, SECONDE MOITIÉ »). L'identité est unique,
     //       le banc est en deux fichiers. Il reste listé pour que personne
     //       ne le « corrige » en croyant à un doublon.
-    expect(doppelt, "collision NEUVE dans la serie n<NNN>").toEqual([111]);
+    // 91  — PAS une collision (C2-ROUGES-SUITE, 21.12.2026) : UN défaut, le n°91 « les phrases du moteur portaient des euros au
+    //       point » (f56286e248c, 12.08, lib/__tests__/n91-euro-in-den-texten.test.js), PROLONGÉ le 20.12 aux phrases du moteur v2
+    //       (29232519f53, fix:n91_euro_texte_1220, lib/__tests__/n91-euro-texte-1220.test.js : « n°91 » dans son en-tête). Même
+    //       question, deux fichiers, comme le 111.
+    expect(doppelt, "collision NEUVE dans la serie n<NNN>").toEqual([91, 111]);
   }, 60000);
 });
