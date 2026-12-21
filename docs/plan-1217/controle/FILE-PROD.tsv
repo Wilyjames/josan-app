@@ -777,3 +777,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T19:13Z	c2/lage-desktop-1221	afe050631c	C2-DESKTOP	COORD2	CONTROLE-OK	-	css:v2_lage_desktop_1221,css:v2_lage_desktop_ordre_1221	base 7ddc0be2d0 (3 commits)
 2026-12-21T19:29Z	reprise/c2-hotfix-h74-1221	b7a91b9831	COORD2	C2	CONTROLE-OK	-	fix:v2_wochenplan_selbst_1221,planspiel:eingestellt_1221	base 67e843d105 (19 commits)
 2026-12-21T19:38Z	c2/planspiel-wenn-simulation-1221	dfc86192c1	C2-KONZEPT-ABDECKUNG	2	CONTROLE-OK	-	planspiel:wenn_simulation_1221	base 66a0cfc5a5 (1 commits)
+2026-12-21T19:41Z	c2/planspiel-flux2-1221	d2970db7c9	C2-FLUX2	COORD2	CONTROLE-OK	-	fix:planspiel_flux_lesen_1221	base 67e843d105 (1 commits)
