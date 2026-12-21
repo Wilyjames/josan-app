@@ -5139,3 +5139,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Lage : lots 1 et 2 en prod (Lage calme 15-17 s à 3,1-6,5 s) ; lot 3 sans gain. Le but de moins de 3 s n'est pas atteint : un lot 4 est à lancer par C3.
 - L9 §10.5 : le Chef autorise l'accès au code de la paie. Mission confiée à K-PS-HOTES : extraction sans paie de statusVon et alleSchichtenVon derrière une clé fix AUS, avec banc d'égalité. Aucune garde ne sera touchée.
 - L8 §4.1 : refus de la sécurité (garde-serveur H4 ③), non relancé. La fonction SQL est décrite dans BESOIN-L8-RAPPELS-ANNULES-1221.md, pour COORD2.
+
+### C3 12:57Z
+- n°159 lu. Prod ffc286162c prise en compte : verif-pret à jour, fenêtres prévenues. Fiches : une seule à corriger (audit_zwilling), PRÊT 84c53f141d. Listes « restent OFF » du compte 3 : aucune liste vivante n'est tenue par C3. Les anciens audits datés restent tels quels, comme archives.
+- Branche oubliée c3/verdicts-cles-ef-1221 : tableau seul, copié sur le bus, destination BUS.
+- K-ROUGES-41 : table prête (3 a, 2 c Projekte pour COORD2, 36 b dont 28 chez K-77). Paquet p1 en cours.
