@@ -40,3 +40,13 @@ Données « daten » = Drähte : trace réelle des 160 décisions du 28.11 ; Net
 | lot, mouvement réduit | 0 | non, rien de plus dessiné | 60 | 0 |
 
 Les images lentes tombent pendant les 4 captures d'écran prises DANS la fenêtre de mesure (Chromium sans GPU). Sélecteur prouvé : `auswahl` dans mesure.json + `*-auswahl-alle.png`, `*-auswahl-folgen.png`, `*-auswahl-folgen-vorgaenge.png` (Folgen seule : 0 Draht, 19 Folgen, 0 Signal ; « Alle » rétablit tout).
+
+## Paquet « dimensions » (demande COORD2 du 21.12, 17:44Z, d'après le Chef) — @993ae9c4c1
+- Les dimensions non choisies restent **en sourdine** (fils pâles et immobiles, points à 15 %) au lieu de disparaître.
+- Le choix est **gardé dans le navigateur** (localStorage `planspiel.fluss.dimensionen`, rien n'est envoyé ; stockage fermé → tout).
+- Chaque fil et chaque point dit ce qu'il est au survol / toucher (titre en allemand : dimension, phrase, de → vers, nombre ; point : Ablauf, Schritt, date).
+- Dimensions = les vraies familles de flux (Drähte, Folgen, Signale, Vorschläge, Vorgänge, Erledigt, Aktionen), pas des familles métier
+  (Personal, Material…) : les données lues ne portent pas ce classement de façon fiable ; les quartiers le montrent par leur bâtiment.
+- Pas de clé `planspiel:flux_dimensionen_1221` : le sélecteur fait partie du lot, sans clé comme lui.
+- Banc Chromium `node scripts/planspiel-flux-1221/captures.mjs <gen> docs/captures/planspiel-flux-1221 5 dim` → `dimensionen.json` :
+  390 et 1280, chacune des 7 dimensions seule = seule vive, les autres en sourdine ; « Alle » = tout vif : **ok partout**.

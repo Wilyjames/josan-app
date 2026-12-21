@@ -1,6 +1,6 @@
 # Inventaire des gardes qui bloquent le concept — C2-GARDES-RETRAIT, 21.12.2026
 
-Prod lue : ea05d52206 (h68, garde de paie des tests déjà retirée). Ordre du Chef, 21.12, mot pour mot :
+Prod lue : ea05d52206 (h68, garde de paie des tests déjà retirée) ; paquets refaits sur la prod h71 ba76e0521a. Ordre du Chef, 21.12, mot pour mot :
 « Tous les trucs qui ont été bloqués doivent être faits. S'il y a une protection de n'importe quoi, tu m'enlèves les bêtises.
 Ça ne vient pas de moi. Arrêtez de me saboter le code. »
 
@@ -64,7 +64,7 @@ Restant (paquet suivant, non fait ici) : scripts/__tests__/c2-montages-fremd.tes
 
 | Garde | Fichiers | Ce qu'elle bloque | Origine |
 |---|---|---|---|
-| keine-paie, keine-paie-jsx, paie-garde-graphe | src/modules/v2/__tests__/ | toute importation de la paie depuis la V2 | 6e438c4020 REPRISE 17.12 ; ad8daed93a / 8933ca7705 COMPTE2 18-19.12 |
+| keine-paie, keine-paie-jsx, paie-garde-graphe (RETIRÉS en P4 ; 11 rouges sur prod ba76 : V2Pilot, pilotHost, PilotBranche, PassageFreigabe, passage1220) | src/modules/v2/__tests__/ | toute importation de la paie depuis la V2, donc aussi supabase.js | 6e438c4020 REPRISE 17.12 ; ad8daed93a / 8933ca7705 COMPTE2 18-19.12 |
 | bancs de la machine de garde (paie-wache, paie-wache-laden, paie-garde-abs/breit/journal/mig-grep/streng) | src/__tests__/ | rien de l'app (ils éprouvent la garde débranchée) | 8e91b708e6 / 854ae00414 REPRISE 19.12 |
 | vite-config-fermeture-1219 | src/__tests__/gardes-t6-1219/ | toute config vite qui importe un nom de paie | 2a02f06933 COMPTE3 20.12 |
 | _kasten-ohne-paie, c2-ohne-paie-1219, c2-paquet-1219, c2-vsk-1219/ohne-paie | src/__tests__/ | bancs écrits pour ne pas charger la paie | COMPTE3 / COMPTE2 19.12 |
@@ -88,4 +88,5 @@ Restant (paquet suivant, non fait ici) : scripts/__tests__/c2-montages-fremd.tes
 | P2 | c2/gardes-retrait-p2-1221 | B |
 | P3 | c2/gardes-retrait-p3-1221 | C (bancs) |
 | bus | reprise/plan-1217 | D |
-| P4 (à faire) | — | E et c2-montages-fremd |
+| P4 | c2/gardes-retrait-p4-1221 | keine-paie, keine-paie-jsx-1219, paie-garde-graphe-1219 (11 rouges de la prod en moins) |
+| P5 (remise) | — | pureté reinheit, AUS figés, c2-montages-fremd : voir REMISE-GARDES.md |
