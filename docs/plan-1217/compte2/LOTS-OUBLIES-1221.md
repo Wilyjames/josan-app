@@ -17,7 +17,7 @@ Méthode (rejouable, scripts dans le message de commit) :
 | M — repris et retravaillé (50–90 %) | 95 |
 | B — bancs ou générés seuls (pas de code de l'app) | 105 |
 | S — source jugée à la main | 74 |
-| **dont VRAIMENT OUBLIÉS avec effet dans l'app** | **3** : D-3 de C2 (réintégré, p1) + 2 lots de C3 |
+| **dont VRAIMENT OUBLIÉS avec effet dans l'app** | **1** : D-3 de C2 (réintégré, p1). Les 2 lots C3 vus d'abord comme oubliés ont été écartés par mesure (destinations.tsv) |
 
 ## 1. Réglages du Planspiel, autopilot, niveaux (Stufe 1–5) — EN TÊTE (ordre du Chef)
 
@@ -43,11 +43,13 @@ Méthode (rejouable, scripts dans le message de commit) :
 | Branche | Date | Sujet | Fichiers | Verdict | Suite |
 |---|---|---|---|---|---|
 | reprise/c2-essai-n-plus-3-1219 @7db8f52805 (C2-CORRIGE-DELTA-N, I70) | 19.12.2026 | ① Alerte grave du terrain : la direction du circuit serveur remise parmi les destinataires (clé concept:v2_alarm_vorrang_1219, AUS) ② D-3 : clé React = id du fait dans « Büro-Unterschied » (titres du catalogue répétés) | propagation/audit12.js, ansicht/zwilling/kontinuitaet.js + Kontinuitaet.jsx, pilot/plan.js, fiche | ② D-3 OUBLIÉ → RÉINTÉGRÉ c2/oublies-p1-1221 @defc4560d8 (PRÊT). ① alarm_vorrang : REMPLACÉ en prod par gfSofort (audit12.js:66, décision COORD 1 lot I94 : la GF est toujours prévenue tout de suite) — vu au banc, non repris. D-2 : déjà dans c3/oubli-graph-uk-id-1221. | fait |
-| c3/app-stand-relais-1220 @304eb652fd | 20.12.2026 | fix:app_stand_relais_1220 (AUS) : le relais du Wochenplan ne réveille que si une valeur change | v2/anschluss/appStand.js, schalter.js | OUBLIÉ (ni PRÊT ni EXCLU dans PRETS.md ; s'applique sans conflit) | compte 3 → signalé à COORD2 |
-| c3/v2-lage-schnell3-1220 @1acfaf8454 | 20.12.2026 | fix:v2_lage_schnell3_1220 (AUS) : 15 lecteurs de weekEinsaetze par le cache de la semaine | lib/smart/*, lib/weekEinsaetzeLage.js | OUBLIÉ (ni PRÊT ni EXCLU ; pas dans c3/v2-lage-schnell4-1221) | compte 3 → signalé à COORD2 |
+| c3/app-stand-relais-1220 @304eb652fd | 20.12.2026 | fix:app_stand_relais_1220 (AUS) : le relais du Wochenplan ne réveille que si une valeur change | v2/anschluss/appStand.js, schalter.js | ÉCARTÉ PAR MESURE (controle/destinations.tsv:290 « RIEN À POSER », MESSAGES-C3.md:4644 : 2,5–3,1 s sans, 2,5–3,5 s avec, 1 seul réveil) | non repris |
+| c3/v2-lage-schnell3-1220 @1acfaf8454 | 20.12.2026 | fix:v2_lage_schnell3_1220 (AUS) : 15 lecteurs de weekEinsaetze par le cache de la semaine | lib/smart/*, lib/weekEinsaetzeLage.js | ÉCARTÉ PAR MESURE (destinations.tsv:338 « RIEN À POSER », pas de gain net : Lage 3,1–4,4 s contre 3,3–3,6 s ; MESSAGES-C3.md:5139). Pas de conflit avec schnell4 (autres calculs : noms, raisons, R-B) | non repris |
 
 Déjà repris aujourd'hui par C3 (K-OUBLIS-D, PRÊT) : zwilling_vorrang_1219, v2_graph_uk_id_1219, huelle_ohne_pont_1219, gehalten_sie, bestand_bewegung, ad4_urlaub_anteilig.
 Exclu par C3 (remplacé) : c3/experte-codes-1219.
+
+**Périmètre** : toutes les branches distantes (comptes 1, 2, 3 et fenêtres anciennes z1/*, m*/, a/*) ; 43 branches z1/m*/a/* ont une tête après le 10.12 et sont dans la table §4. Une branche dont la tête est antérieure au 10.12 ne porte aucun commit de la période.
 
 ## 3. Les 74 commits « source » jugés un par un
 
@@ -90,8 +92,8 @@ Exclu par C3 (remplacé) : c3/experte-codes-1219.
 | 520f9f33e6 | c3/rebase-c1-i161b-01 | 19.12 | EN PROD autrement | repository.js identique |
 | 978b4858d2 | c3/planspiel-saeubern-1219 | 19.12 | EN PROD | saeubernSpaet1219.js |
 | bb73ce09c2 | c3/dates-berlin-cache-p-1220 | 20.12 | EN PROD | clé fix:dates_berlin_cache_1220 présente |
-| **304eb652fd** | c3/app-stand-relais-1220 | 20.12 | **OUBLIÉ (C3)** | voir §2 |
-| **1acfaf8454** | c3/v2-lage-schnell3-1220 | 20.12 | **OUBLIÉ (C3)** | voir §2 |
+| 304eb652fd | c3/app-stand-relais-1220 | 20.12 | ÉCARTÉ par mesure | destinations.tsv:290 |
+| 1acfaf8454 | c3/v2-lage-schnell3-1220 | 20.12 | ÉCARTÉ par mesure | destinations.tsv:338 |
 
 Les branches `c3/*-1221` (ps-hotes-l*, planspiel-*, rouges*) sont le travail EN COURS d'aujourd'hui, pas des oublis.
 
