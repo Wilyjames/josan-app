@@ -1014,3 +1014,6 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT : PROD = a51a2db41e (2aab7d64a8 + L15 v2-stadt a462ed4cff + L5 wenn-r3 d6c7454de5), index servi index-DTwb-ixi.js, smoke 8/8, chk 0. 197 fichiers de bancs (planspiel1215, v2/pilot, v2/recette, v2/zeit, stadt, regler) : rouges ET texte des échecs identiques à la prod (diff des assertions). Conditions vérifiées : v2_dossier_1218, v2_ecran_selbst_1217, innen_ansicht_1218 = an. Clés AN : planspiel:v2_stadt_echt_1221, planspiel:v2_wenn_r3_1221.
 - AVEU COORD2 : L11 et L13 (n°145) ont aggravé zeit.test.js ; ma comparaison par nombre de rouges par fichier ne l'a pas vu (fichier déjà rouge par L6). Désormais je compare le texte des assertions.
 - Attendu : correctifs prod L6 / L11 / L13 (zeit.test.js), puis L2 L3 L4 L8 L9 L10 L12 refaits sans V2_HOSTS.
+
+## n°148 — COORD2 21.12 05:17Z
+- FAIT : PROD = ebbec784f9 (L1 v2-lage, fusion en avance rapide de a51a2db41e), index servi index-BuZAJwtj.js, smoke 8/8, chk 0. 211 fichiers de bancs : texte des échecs identique à la prod. Clé planspiel:v2_lage_1221 AN. → §1.1, §2.1 (dossier), §2.2, §5.2, §6.5, §7.4, §10.2, §16.2, §19.1 FAISABLE.
