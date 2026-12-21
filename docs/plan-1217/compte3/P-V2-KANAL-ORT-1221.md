@@ -1,7 +1,7 @@
 # L8 P-V2-KANAL-ORT — résultat par partie (C3, 21.12.2026, ordre n°138)
 
 Clé : `planspiel:v2_kanal_ort_1221`, livrée AUS (fiche `docs/schalter/planspiel-v2-kanal-ort-1221.md`, 1 ligne `src/modules/v2/pilot/plan.js`).
-Base : prod 173df27d63. Carte : `PLANSPIEL-CARTE-CONCEPT-1221.md` (branche c3/planspiel-carte-1221 @4db629b9e0).
+Base : prod 173df27d63, prod c4640bbdd1 fusionnée en avant (L6 gardé). Carte : `PLANSPIEL-CARTE-CONCEPT-1221.md` (branche c3/planspiel-carte-1221 @4db629b9e0).
 Montage : l'intérieur de « Kommunikation » (ort.kanal) reçoit, par le registre des pieds (`host/innenPied1221.js` + `host/pied1221/kanalOrt.js`, lignes identiques à L2 dans `innenMotor.jsx` / `innenSchicht.jsx`), la section « Tausch und Erinnerungen » (`host/KanalOrt1221.jsx`, chargée à la demande) qui MONTE `v2/ansicht/tausch/TauschVerlauf.jsx`. Aucun fichier épinglé touché.
 
 | § | Partie | Résultat | Chemin dans le Planspiel (clé AN) | Captures 390 (avant / après) |
