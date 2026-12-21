@@ -26,16 +26,13 @@
 //  couverte par au moins une invalidation de ce domaine. Il attrapera donc
 //  aussi les divergences futures, pas seulement celle-ci.
 // ============================================================
-import fs from "node:fs";   // garde de paie retirée (C2-GARDES-RETRAIT-2, 21.12)   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
 
 const SRC = path.resolve(process.cwd(), "src");
 
-// Ordre n°18 / règle 13:18Z : /lohn/i sur le chemin ENTIER (relatif au dépôt) écarte AVANT toute lecture ou stat — seules ces 2 exceptions exactes (« digita·lOhne », « signa·lOhne », pas de la paie) sont lues.
-const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
-const lohnEcarte = (p) => { const r = path.relative(process.cwd(), p).replace(/\\/g, "/"); return /lohn/i.test(r) && !LOHN_EXAKT.has(r); };
 function fichiers(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
@@ -89,7 +86,7 @@ describe("toute donnée lue par cache doit pouvoir être invalidée", () => {
   it("la liste des Anträge du Lohn partage la racine des Anträge (n°114)", () => {
     // Le cas nommé : le Vorschuss doit atteindre l'onglet Abzüge.
     const tab = TOUS.find(({ f }) => f.endsWith("LohnabzuegeTab.jsx"));
-    expect(tab, "NON PROUVÉ : la preuve du n°114 vit dans LohnabzuegeTab.jsx (paie), écarté par /lohn/i avant toute lecture — jamais lu").toBeTruthy();
+    expect(tab, "LohnabzuegeTab.jsx introuvable").toBeTruthy();
     const luesIci = racines(tab.s, "useQuery\\(");
     expect(luesIci).toContain("sonstige_antraege");
     // et le repository qui écrit doit invalider cette même racine
