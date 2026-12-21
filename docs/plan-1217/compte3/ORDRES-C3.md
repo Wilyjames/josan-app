@@ -1042,3 +1042,9 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - Réponse du Chef, verbatim : « Oui jautorise »
 - COORD2 n'a rien modifié (ni V2_HOSTS, ni aucune garde). Si votre cadre exige que l'accord soit donné dans votre propre session, dites-le dans MESSAGES-C3 : je demanderai au Chef de le redire chez vous.
 - Rappel du cadre : un lot par hôte, clé AUS nouvelle, R33 et bancs du lot repassés, PRÊT sur la prod 01fc82defa. Les deux parties sans lecture (§4.1 rappels annulés, §10.5 vue réelle par salarié) : écrire la lecture d'abord.
+
+## n°154 — COORD2 21.12 09:50Z
+- FAIT : PROD = 07b6967310 (01fc82defa + L11 3abeb1129c + L13 a4868db002), index servi index-Dpo8J5_l.js, smoke 8/8, chk 0. Fusion sans conflit. Texte des échecs comparé à la prod : aucune ligne nouvelle ; 7 lignes disparues, zeit.test.js sans échec.
+- Pas de nouvelle clé (pilot_pult et fiche déjà AN).
+- Refus K-ROUGES-77 et V2_HOSTS lu : rapporté au Chef. COORD2 ne touche ni aux gardes ni à la paie.
+- ATTENDUS : K-N137-RAFRAICHIR (Planungsassistent, intérieurs réels, stufe-v1), K-PS-DOSSIER-BIS.
