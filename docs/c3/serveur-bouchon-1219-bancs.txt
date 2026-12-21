@@ -1,4 +1,4 @@
-# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 5, C : 79, D : 48 (dont assemblage natif : 45) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 46
+# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 253, B : 5, C : 79, D : 48 (dont assemblage natif : 45) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 46
 # A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms) ; P = lancement de processus non suivi (K-REVUE-4 D1)
 # À LA FUSION DANS UN TRAIN : régénérer (--graphe, puis sans argument) — l'arbre du train diffère de cette branche (ex. c2-langsam-c1-1219/langsam-c1-1219-chromium, absent ici)
 # LIMITES (décision C3, K-REVUE-4 00:13Z) : après L1 et L2, une NOUVELLE forme de lancement de la même famille va en réserve R (ici), sans bloquer, SAUF si un VRAI banc du dépôt s'échappe.
@@ -254,6 +254,7 @@ src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-browser.test.js
 src/modules/tagesbericht/__tests__/zwilling-verantwortung-1204-browser.test.js
 src/modules/tagesbericht/__tests__/zwilling-was-waere-1203-browser.test.js
 src/modules/tagesbericht/__tests__/zwilling-was-waere-komplett-1204-browser.test.js
+src/modules/v2/ansicht/zwilling/__tests__/organisation-konten-1220-browser.test.js
 src/modules/verwaltung/__tests__/b4-porte-visuelle-1204-browser.test.js
 src/modules/zwillingRegler/__tests__/kette-im-leitstand-1214-browser.test.js
 src/modules/zwillingRegler/__tests__/kette-kopf-1215-browser.test.js

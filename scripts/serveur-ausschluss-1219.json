@@ -1,7 +1,7 @@
 {
  "regel": "n°52 + D4/D5 (COORD3 23:10Z) — NON PROUVÉ (serveur : bouchon, scan natif de vite) : TOUS les bancs à serveur hors suite par défaut, sauf exceptions prouvées (AUSNAHMEN)",
  "quelle": "docs/c3/serveur-bouchon-1219-bancs.txt",
- "anzahl": 431,
+ "anzahl": 432,
  "pfade": [
   "scripts/m3-css/sticky-peinture.test.js",
   "scripts/v10/kampagne/__tests__/j0-lauf3.test.mjs",
@@ -425,6 +425,7 @@
   "src/modules/v2/anschluss/__tests__/kr3-quellen-zeit-voll-1219.test.jsx",
   "src/modules/v2/ansicht/__tests__/n91-euro-1219.test.jsx",
   "src/modules/v2/ansicht/lagekomplett/__tests__/lage-komplett-aus-1219.test.jsx",
+  "src/modules/v2/ansicht/zwilling/__tests__/organisation-konten-1220-browser.test.js",
   "src/modules/verwaltung/__tests__/b4-porte-visuelle-1204-browser.test.js",
   "src/modules/zwillingRegler/__tests__/kette-im-leitstand-1214-browser.test.js",
   "src/modules/zwillingRegler/__tests__/kette-kopf-1215-browser.test.js",
