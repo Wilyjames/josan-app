@@ -784,3 +784,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T20:09Z	reprise/c2-hotfix-h76-1221	5f263f4690	COORD2	C2	CONTROLE-OK	-	fix:v2_lage_freigabe_1221	base 6edd50ba60 (4 commits)
 2026-12-21T20:38Z	c2/ps-konzept-krise-p1-1221	c1da26a970	C2-PSK	COORD2	CONTROLE-OK	-	planspiel:konzept_krise_1221	base 67e843d105 (2 commits)
 2026-12-21T20:39Z	c2/planspiel-machbarkeit-1221	888e0d7fa8	C2-KONZEPT-ABDECKUNG	2	CONTROLE-OK	-	planspiel:machbarkeit_1221,planspiel:wenn_simulation_1221	base dfc86192c1 (2 commits)
+2026-12-21T20:40Z	c2/ps-eingestellt-p1b-1221	adb65c391e	C2-PS-EING2	COORD2	CONTROLE-OK	-	-	base 66a0cfc5a5 (5 commits)
+2026-12-21T20:40Z	c2/ps-eingestellt-p2-1221	4457057db5	C2-PS-EING2	COORD2	CONTROLE-OK	-	planspiel:eingestellt_real_1221	base 66a0cfc5a5 (1 commits)
+2026-12-21T20:40Z	c2/ps-eingestellt-p3-1221	0b150a698b	C2-PS-EING2	COORD2	CONTROLE-OK	-	-	base 66a0cfc5a5 (5 commits)
+2026-12-21T20:46Z	c2/ps-eingestellt-p4-1221	8da3dd2eca	C2-PS-EING2	COORD2	CONTROLE-OK	-	planspiel:ablaeufe_takt_1221	base 66a0cfc5a5 (1 commits)
