@@ -16,7 +16,7 @@ import { resolve } from "node:path";
 import * as SK from "../../../../lib/schalterKarte.js";
 import { TERRAIN_ORT_SCHALTER, terrainOrtAn, TERRAIN_ORT, ECRAN_TERRAIN, ecranTerrainZustand } from "../terrainOrt1221.js";
 import { innenMotorBauen } from "../innenMotor.jsx";
-import { TerrainOrt, TERRAIN_ORT_CSS, TEXT } from "../TerrainOrt1221.jsx";
+import { TerrainOrt, TERRAIN_ORT_CSS, TEXT, ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand } from "../TerrainOrt1221.jsx";
 import { SCHLUESSEL } from "../../../v2/pilot/plan.js";
 import { PIEDS, piedFuer } from "../innenPied1221.js";
 import * as PIED from "../pied1221/terrainOrt.js";
@@ -103,7 +103,11 @@ describe("④ la section", () => {
     expect(h).not.toMatch(/✓|✔/);
   });
   it("aucun fichier du lot hors v2 n'importe la V2", () => {
-    for (const f of ["terrainOrt1221.js", "TerrainOrt1221.jsx", "pied1221/terrainOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    for (const f of ["terrainOrt1221.js", "pied1221/terrainOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la section est un hôte inscrit — aucun import statique, import() de SES cibles (⑥)
+    const src = readFileSync(resolve(__dirname, "../TerrainOrt1221.jsx"), "utf8");
+    expect(src).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect([...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort()).toEqual(["ansicht/terrain/V2TerrainLeitung.jsx", "ansicht/terrain/V2TerrainMa.jsx", "ansicht/terrain/fiktiv.js", "ansicht/terrain/maModell.js"]);
   });
   it("la clé de l'écran Terrain : exactement « an »", () => {
     expect(ECRAN_TERRAIN).toBe("concept:v2_ecran_terrain_1217");
@@ -119,5 +123,39 @@ describe("⑤ règles d'écran", () => {
     expect(TERRAIN_ORT_CSS.replace(/\b1px\b/g, "")).not.toMatch(/\d+px/);
     for (const m of TERRAIN_ORT_CSS.match(/font-size:[^;}]+/g) || []) expect(m).toMatch(/var\(--fs-/);
     expect(src).not.toMatch(/\(\?<[=!]/);
+  });
+});
+
+describe("⑥ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  const jetzt = new Date("2026-12-21T09:00:00Z");
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", () => {
+    expect(ECRANS_V2_SCHALTER).toBe("fix:planspiel_l9_ecrans_v2_1221");
+    expect(ecransV2An((k) => k === ECRANS_V2_SCHALTER)).toBe(true);
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(ecransV2An(f)).toBe(false);
+    expect(SCHLUESSEL.filter((x) => x.key === ECRANS_V2_SCHALTER)).toHaveLength(0);
+  });
+  it("AUS : aucun module V2 chargé, « nicht verfügbar » ; même HTML avant et après un chargement", async () => {
+    const vor = ["an", "aus"].map((z) => renderToStaticMarkup(<TerrainOrt zustand={() => z} jetzt={jetzt} />));
+    expect(ecransV2Stand()).toBeNull();
+    expect(vor[0]).toContain(": nicht verfügbar");
+    await ecransV2Laden();
+    expect(["an", "aus"].map((z) => renderToStaticMarkup(<TerrainOrt zustand={() => z} jetzt={jetzt} />))).toEqual(vor);
+  });
+  it("AN : le jour (bureau) et le téléphone sur la COPIE, annoncé comme exemple ; la vue réelle « nicht gelesen » ; aucun ✓", async () => {
+    await ecransV2Laden();
+    SK.schalterLeserSetzen(() => ({ [ECRANS_V2_SCHALTER]: "an" }));
+    const h = renderToStaticMarkup(<TerrainOrt zustand={() => "an"} jetzt={jetzt} />);
+    expect(h).toContain('data-v2terrain="an"');
+    expect(h).toContain('data-anker="v2.terrain.leitung"');
+    expect(h).toContain('data-anker="v2.terrain.ma"');
+    expect(h).toContain(TEXT.beispiel);
+    expect(h).toContain('data-v2terrain-echt="nicht"');
+    expect(h).toContain("Baustelle A");
+    expect(h).toMatch(/Kopie/);
+    expect(h).not.toContain("nicht verfügbar");
+    expect(h).not.toMatch(/✓|✔/);
+    const aus = renderToStaticMarkup(<TerrainOrt zustand={() => "aus"} jetzt={jetzt} />);   // écran Terrain AUS : rien monté, même sous la clé
+    expect(aus).toContain(TEXT.aus);
+    expect(aus).not.toContain("v2.terrain.");
   });
 });
