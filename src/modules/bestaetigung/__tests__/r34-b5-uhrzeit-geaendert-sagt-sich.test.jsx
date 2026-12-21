@@ -115,7 +115,10 @@ describe("R34 · B5 — l'heure changée se dit, elle ne se re-signe pas", () =>
   });
 
   it("⑤ l'ordre du 22.10 reste écrit où il vit", () => {
-    const woche = readFileSync(new URL("../../../lib/woche.js", import.meta.url), "utf8");
+    // L9b (21.12) : gleicherFingerprint vit MOT POUR MOT dans lib/schichtKern.js ; woche.js le réexporte (vérifié ici).
+    const woche = readFileSync(new URL("../../../lib/schichtKern.js", import.meta.url), "utf8");
+    const wocheAlt = readFileSync(new URL("../../../lib/woche.js", import.meta.url), "utf8");
+    expect(wocheAlt).toMatch(/import \{[^}]*\bgleicherFingerprint\b[^}]*\} from "\.\/schichtKern\.js"; export \{[^}]*\bgleicherFingerprint\b/);
     expect(woche).toContain("if(!(gleich(0,\"d\")&&gleich(2,\"b\")&&gleich(3,\"t\")))return false;");
     const vers = readFileSync(new URL("../versionierung.js", import.meta.url), "utf8");
     expect(vers).toContain('if (feld === "u" || normFeld(feld, a) === normFeld(feld, n)) { unwesentlich.push(FELD_WORT[feld]); continue; }');

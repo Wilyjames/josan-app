@@ -247,7 +247,11 @@ describe("R08 · dupliquer un Kasten decale les index — qui en est prevenu, et
   // elle ne fait glisser aucun vert sur un voisin, elle ne fait que rendre une
   // clef muette. On ne la tranche pas ici.)
   it("SAIN — la Bestaetigung n'est pas indexee par la position seule : elle l'est par la PERSONNE", () => {
-    const LOGIC = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "logic.js"), "utf8");
+    // L9b (21.12) : le corps de wochenStatus vit MOT POUR MOT dans lib/schichtKern.js#wochenStatusKern ; logic.js le délègue (vérifié ici).
+    const LOGIC = readFileSync(path.join(process.cwd(), "src", "lib", "schichtKern.js"), "utf8");
+    const LOGIC_ALT = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "logic.js"), "utf8");
+    expect(LOGIC_ALT).toMatch(/import \{[^}]*\bwochenStatusKern\b[^}]*\} from "\.\.\/\.\.\/lib\/schichtKern\.js";/);
+    expect(LOGIC_ALT).toMatch(/return wochenStatusKern\(/);
     // CONF2-2 n°138 (21.11) : la lecture passe par zellEintrag(conf2, tag, NOM de la cellule, maId) — AUS = conf2[wKey(tag, cellule)], octet pour octet.
     // HF 19.11 (homonym-lesen, recalé n°452) : sous A22 (ma:homonym_kein_namensrueckfall), wochenEintrag d'abord — toujours la PERSONNE, son nom ou sa maId.
     // n°1059-F (0ca311966d, 23.11) : sous A22, l'entrée par maId se FUSIONNE avec l'entrée par nom (wochenEintragFusion), puis
