@@ -746,3 +746,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T14:42Z	c3/planspiel-hotes-l14-1221	0719784884	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l14_ecrans_v2_1221	base f25c95657b (3 commits)
 2026-12-21T14:52Z	reprise/c2-hotfix-h65-1221	14168360b4	COORD2	C3	CONTROLE-OK	-	fix:planspiel_l11_ecrans_v2_1221,fix:planspiel_l13_ecrans_v2_1221	base 291206b855 (35 commits)
 2026-12-21T14:55Z	c3/v2-lage-schnell4-1221	e4e5a51585	K-LAGE-4	C3	CONTROLE-OK	-	fix:v2_lage_schnell4_1221	base f25c95657b (3 commits)
+2026-12-21T15:13Z	reprise/c2-hotfix-h66-1221	d38e6bccfa	COORD2	C3	CONTROLE-OK	-	fix:planspiel_l14_ecrans_v2_1221,fix:v2_lage_schnell4_1221	base 14168360b4 (7 commits)
