@@ -13,6 +13,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { berlinTeile } from "../../../lib/dates.js";
+import { planspielPraeferenzenAn, praeferenzenModell } from "./praeferenzen1221.js";   // L14 P-V2-PRAEFERENZEN 1221 (clé planspiel:v2_praeferenzen_1221 AUS : rien)
 
 export const QUARTIERE_TEAM_SCHALTER = "planspiel:v2_quartiere_team_1221";
 export function quartiereTeamAn(an = schalterAn) {
@@ -96,5 +97,6 @@ export function ressourcenModell(lauf, { rechte = null } = {}) {
 /** Ce que la couche passe à la vue : AUS → l'entrée elle-même (même objet). */
 export function quartiereTeamDazu(eintrag, { an = schalterAn, lauf = null, rechte = null } = {}) {
   if (!quartiereTeamAn(an) || !eintrag || eintrag.art !== "innen" || !istObj(eintrag.modell)) return eintrag;
-  return { ...eintrag, modell: { ...eintrag.modell, team1221: { ressourcen: ressourcenModell(lauf, { rechte }) } } };
+  let praef = false; try { praef = planspielPraeferenzenAn(an); } catch { praef = false; }   // L14 1221 : ④ Vorlieben (AUS : le modèle d'hier, mêmes clés)
+  return { ...eintrag, modell: { ...eintrag.modell, team1221: { ressourcen: ressourcenModell(lauf, { rechte }), ...(praef ? { praeferenzen: praeferenzenModell(lauf, { rechte }) } : {}) } } };
 }

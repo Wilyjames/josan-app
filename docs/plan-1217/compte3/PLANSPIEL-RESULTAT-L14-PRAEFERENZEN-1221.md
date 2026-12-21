@@ -23,3 +23,19 @@ Captures 390 : `docs/plan-1217/compte3/captures-planspiel-praeferenzen-1221/` (b
 Banc : `src/modules/planspiel1215/host/__tests__/praeferenzen-1221.test.jsx` 11/11 en UTC et en Europe/Berlin ; avec le banc du lot L7, zeit.test, lot6-konvergenz, pilot-173-174 et le banc du lot 22 (praeferenzen-1220) : 0 rouge.
 Voisins larges (toute la V2 `src/modules/v2`, le Planspiel `src/modules/planspiel1215`, `src/lib/assistent`, les deux manifestes) : la liste de rouges de la prod 5dbcd8167e, plus, selon le passage, des courses de la machine chargée, toutes vertes rejouées seules sur cette branche : trois bancs qui lisent le dossier pendant qu'un autre banc y pose un fichier temporaire (`audit06-1219`, `entwurf-1219`, `ablesung-diff-1219`), et `wochenplan-v2-unten-1220-browser` (mesure au navigateur : rouge aussi sur la PROD, une fois sur deux, même message). 0 nouveau rouge dû au lot.
 Générés : `--pruefen` 0.
+
+## Correctif K-PS-QUART2 (21.12.2026) — garde zeit V2_HOSTS, L7 corrigé fusionné en avant (contient la prod ebbec784f9)
+
+La liste V2_HOSTS ne change pas (COORD2 n°146) : `git diff ebbec784f9 -- src/modules/v2/zeit/__tests__/zeit.test.js` est vide. Les fichiers V2 du lot (`v2/ansicht/planspiel1221/praeferenzen.js`, `PraeferenzenTeil.jsx`) sont retirés ; la partie vit dans `planspiel1215/host/` (`praeferenzen1221.js`, `PraeferenzenTeil1221.jsx`), sans aucun import de la V2, sous le bloc L7 corrigé.
+
+| § | Partie | Résultat après correctif | Voie |
+|---|---|---|---|
+| 7.3 | Voir les préférences | **FAISABLE** | RPC `v2_praeferenzen_lesen` (lot 22) par le client de `src/supabase.js` (hôte inscrit, non modifié) |
+| 7.3 | Ajouter (Fahrzeug, Material, Büro) | **FAISABLE** | RPC `v2_praeferenz_setzen` (lot 22) ; candidats : la semaine calculée (`echt.lauf` par `MONTAGE_LESER`) ; noms : l'état déjà chargé (`appStand` par `MONTAGE_LESER`) |
+| 7.3 | Retirer | **FAISABLE** | RPC `v2_praeferenz_loeschen` (lot 22) |
+| 7.3 | Projekt | **BLOQUÉ** | domaine Projekte refusé (manuel) |
+
+Écarts du correctif :
+1. Mots et normalisation du lot 22 (`PRAEF_TEXT`, `PRAEF_REGEL`, `PROJEKT_OHNE_WIRKUNG`, `praeferenzenNormal`, la clé) recopiés : le banc compare mot pour mot et sortie pour sortie.
+2. Droit : la vue « plan » du profil de la ville (modèle `praeferenzenModell`) au lieu du lecteur de droits V2 (`useLeser`, pas de voie) ; le serveur revérifie `schreiben.plan`.
+3. Le bloc L7 n'a plus que ③ (§7.8) en plus de ④ ; ① et ② y disent « Hier nicht verfügbar. » (voir le résultat L7).

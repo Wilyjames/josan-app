@@ -5,12 +5,39 @@
 //  (v2_praeferenz_setzen / v2_praeferenz_loeschen ; le serveur vérifie la clé concept:v2_praeferenzen_1220 et le droit
 //  schreiben.plan). Une préférence ne départage que deux solutions équivalentes : jamais une contrainte. Projekt : refusé.
 //  Rem et var(--fs-*), 1px seulement ; aucune liste déroulante (boutons).
+//  CORRECTIF K-PS-QUART2 (21.12, garde zeit V2_HOSTS, liste INCHANGÉE) : HORS de src/modules/v2, n'importe RIEN de la V2. Le client de
+//  l'app vient de src/supabase.js (chargé à la demande, comme les autres lecteurs du Planspiel) ; la lecture est la même RPC
+//  v2_praeferenzen_lesen que la porte du lot 22 ; l'état déjà chargé (noms des personnes) vient du lecteur des Quartiere de
+//  ./innenMotor.jsx (MONTAGE_LESER.quartiere). Le droit : le modèle (vue « plan » du profil) ; le serveur revérifie schreiben.plan.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { appSupabase } from "../../kern/appTor.js";
-import { praeferenzenRpcLesen } from "../inverse/praeferenzenTor1220.js";
 import { PLANSPIEL_ARTEN, ART_WORT, PRAEF_REGEL, V2_PRAEFERENZEN, praeferenzenAn, kandidatenFiltern, mitNamen, praeferenzenZeilen,
-  fehlerText, setzenParameter, SETZEN_RPC, LOESCHEN_RPC } from "./praeferenzen.js";
+  fehlerText, setzenParameter, SETZEN_RPC, LOESCHEN_RPC, LESEN_RPC } from "./praeferenzen1221.js";
+import { MONTAGE_LESER } from "./innenMotor.jsx";
+
+/** Le client de l'app (src/supabase.js), chargé une fois ; avant : null (« keine Verbindung »). */
+let CLIENT = null, CLIENT_LADEN = null;
+export function clientLaden(laden = () => import("../../../supabase.js")) {
+  if (!CLIENT_LADEN) CLIENT_LADEN = Promise.resolve().then(laden).then((m) => { CLIENT = m && m.supabase ? m.supabase : null; return CLIENT; }, () => { CLIENT_LADEN = null; return null; });
+  return CLIENT_LADEN;
+}
+export const appClient = () => CLIENT;
+/** L'état déjà chargé de l'app (appStand), par le lecteur des Quartiere ; avant : null (identifiants, jamais de nom inventé). */
+let STAND = null, STAND_LADEN = null;
+export function standLaden(leser = MONTAGE_LESER) {
+  if (!STAND_LADEN) STAND_LADEN = Promise.resolve().then(() => leser.quartiere()).then((L) => { STAND = L && typeof L.stand === "function" ? L.stand : null; }, () => { STAND_LADEN = null; });
+  return STAND_LADEN;
+}
+const standApp = () => { try { return STAND ? STAND() : null; } catch { return null; } };
+/** La lecture de la saisie : la même RPC que v2/ansicht/inverse/praeferenzenTor1220.js ; null = non lue. Ne lève jamais. */
+export async function praeferenzenRpcLesen({ client = appClient } = {}) {
+  try {
+    const sb = typeof client === "function" ? (client() || (client === appClient ? await clientLaden() : null)) : null;
+    if (!sb || typeof sb.rpc !== "function") return null;
+    const { data, error } = (await sb.rpc(LESEN_RPC)) || {};
+    return !error && Array.isArray(data) ? data : null;
+  } catch { return null; }
+}
 
 export const TEXT = Object.freeze({
   titel: "Vorlieben (nur bei Gleichstand)",
@@ -36,18 +63,20 @@ export const TEXT = Object.freeze({
 
 export async function praefRpc(client, name, args) {
   try {
-    const sb = typeof client === "function" ? client() : null;
+    const sb = typeof client === "function" ? (client() || (client === appClient ? await clientLaden() : null)) : null;
     if (!sb || typeof sb.rpc !== "function") return { fehler: "ohne_client" };
     const { data, error } = (await sb.rpc(name, args)) || {};
     return error ? { fehler: String(error.code || "") } : { data };
   } catch (e) { return { fehler: String((e && e.code) || "") }; }
 }
 
-/** `m` : modell.team1221.praeferenzen (./praeferenzen.js praeferenzenModell) ; `L` : le lecteur des droits ; portes des bancs. */
-export function PraeferenzenTeil({ m = null, L = null, stand = null, an = praeferenzenAn, client = appSupabase, lesen = praeferenzenRpcLesen, anfang = undefined }) {
+/** `m` : modell.team1221.praeferenzen (./praeferenzen1221.js praeferenzenModell, droit Plan du profil) ; portes des bancs. */
+export function PraeferenzenTeil({ m = null, stand = undefined, an = praeferenzenAn, client = appClient, lesen = praeferenzenRpcLesen, anfang = undefined }) {
   let k = false; try { k = an() === true; } catch { k = false; }
-  const darf = !!(L && L.darf && L.darf.plan === true) && !(m && m.verweigert);
-  const kand = useMemo(() => mitNamen((m && m.kandidaten) || {}, stand), [m, stand]), baustellen = m && Array.isArray(m.baustellen) ? m.baustellen : null;
+  const darf = !!(m && !m.verweigert);
+  const [standJetzt, setStandJetzt] = useState(() => (stand === undefined ? standApp() : stand));
+  useEffect(() => { if (stand === undefined && k && darf) { standLaden().then(() => setStandJetzt(standApp())); if (client === appClient) clientLaden(); } }, [k, darf]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const kand = useMemo(() => mitNamen((m && m.kandidaten) || {}, standJetzt), [m, standJetzt]), baustellen = m && Array.isArray(m.baustellen) ? m.baustellen : null;
   const [roh, setRoh] = useState(anfang === undefined ? undefined : anfang);
   const [art, setArt] = useState(null);
   const [suche, setSuche] = useState("");

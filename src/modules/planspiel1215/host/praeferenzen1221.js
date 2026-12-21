@@ -5,17 +5,49 @@
 //  concept:v2_praeferenzen_1220 ; décision du Chef 20.12 21:22Z : jamais une contrainte, sans saisie aucun effet).
 //  PUR (ce fichier) : la liste lue (RPC v2_praeferenzen_lesen, lot 22) et l'état déjà chargé de l'app entrent, des lignes
 //  d'affichage sortent ; les écritures passent par les RPC EXISTANTES du lot 22 (v2_praeferenz_setzen, v2_praeferenz_loeschen),
-//  appelées par la vue (./PraeferenzenTeil.jsx), jamais ici.
+//  appelées par la vue (./PraeferenzenTeil1221.jsx), jamais ici.
 //  Projekt : refusé dans le Planspiel (Projekte reste manuel, décision du Chef) — ni proposé à la saisie, ni lu pour l'affichage
 //  au-delà de la phrase du moteur (« Projekt: ohne Wirkung … »).
 //  Clé planspiel:v2_praeferenzen_1221 (AUS par défaut) : AUS, le modèle des Quartiere est celui d'hier et la partie jamais rendue.
+//  CORRECTIF K-PS-QUART2 (21.12, garde zeit V2_HOSTS, liste INCHANGÉE — COORD2 n°146) : HORS de src/modules/v2, n'importe RIEN
+//  de la V2. Les mots et la normalisation du lot 22 (ziel/praeferenzenSaisie1220.js : PRAEF_TEXT, PRAEF_REGEL,
+//  PROJEKT_OHNE_WIRKUNG, praeferenzenNormal ; szenario/praeferenzen1220.js : la clé) sont RECOPIÉS ici ; le banc praeferenzen-1221
+//  tient l'égalité mot pour mot et sortie pour sortie.
 // ============================================================
-import { schalterAn } from "../../../../lib/schalterKarte.js";
-import { praeferenzenNormal, PRAEF_TEXT, PRAEF_REGEL, PROJEKT_OHNE_WIRKUNG } from "../../ziel/praeferenzenSaisie1220.js";
-import { praeferenzenAn, V2_PRAEFERENZEN } from "../../szenario/praeferenzen1220.js";
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+/** Copies du lot 22 (banc : égalité avec v2/ziel/praeferenzenSaisie1220.js et v2/szenario/praeferenzen1220.js). */
+export const V2_PRAEFERENZEN = "concept:v2_praeferenzen_1220";
+export const PRAEF_ARTEN = Object.freeze(["fahrzeug", "material", "projekt", "buero"]);
+export const PRAEF_TEXT = Object.freeze({ fahrzeug: "Fahrzeug", material: "Material", projekt: "Projekt", buero: "Büro" });
+export const PRAEF_REGEL = "Nur bei sonst gleichwertigen Varianten (gleiche Pflichten, gleicher Umfang, gleiche Reserve, gleiche Kosten, gleiche Änderungen): mehr erfasste Vorlieben zuerst. Eine Vorliebe ist nie eine Pflicht.";
+export const PROJEKT_OHNE_WIRKUNG = "Projekt: ohne Wirkung (keine Zuteilung trägt ein Los; Projekte manuell)";
+/** Vrai seulement si la clé du lot 22 dit « an » (carte passée, sinon la carte read_from déjà lue). Ne lève jamais. */
+export function praeferenzenAn(karte) {
+  try {
+    if (karte && typeof karte === "object") return karte[V2_PRAEFERENZEN] === "an";
+    return schalterAn(V2_PRAEFERENZEN) === true;
+  } catch { return false; }
+}
+/** Les préférences lisibles, figées ; une ligne invalide est ignorée (jamais devinée). */
+export function praeferenzenNormal(liste) {
+  const out = [];
+  const gesehen = new Set();
+  for (const p of Array.isArray(liste) ? liste : []) {
+    if (!p || typeof p !== "object") continue;
+    const art = txt(p.art), ressourceId = txt(p.ressourceId ?? p.ressource_id);
+    if (!PRAEF_ARTEN.includes(art) || !ressourceId) continue;
+    const engagementId = txt(p.engagementId ?? p.engagement_id) || null, baustelle = txt(p.baustelle) || null;
+    const k = `${art}|${ressourceId}|${engagementId || ""}|${klein(baustelle)}`;
+    if (gesehen.has(k)) continue;
+    gesehen.add(k);
+    out.push(Object.freeze({ art, ressourceId, engagementId, baustelle }));
+  }
+  return Object.freeze(out);
+}
 
 export const PRAEFERENZEN_SCHALTER = "planspiel:v2_praeferenzen_1221";
-export { V2_PRAEFERENZEN, PRAEF_REGEL, praeferenzenAn };
+export const LESEN_RPC = "v2_praeferenzen_lesen";
 export const SETZEN_RPC = "v2_praeferenz_setzen", LOESCHEN_RPC = "v2_praeferenz_loeschen";
 /** Les sortes proposées à la saisie dans le Planspiel : Projekt est REFUSÉ (domaine manuel). */
 export const PLANSPIEL_ARTEN = Object.freeze(["fahrzeug", "material", "buero"]);

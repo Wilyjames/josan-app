@@ -2,6 +2,8 @@
 //  AUS (absente, « aus », illisible) : le modèle des Quartiere (lot L7) est celui d'hier, mêmes clés ; la partie ④ jamais rendue.
 //  AN : ④ « Vorlieben (nur bei Gleichstand) » — préférences lues (fonction du lot 22), candidats AVEC l'identifiant du solveur,
 //  paramètres exacts des fonctions du lot 22, Projekt refusé, erreurs du serveur dites en allemand, jamais brutes.
+//  CORRECTIF K-PS-QUART2 (21.12, garde zeit V2_HOSTS, liste inchangée) : la partie est hors V2 (planspiel1215/host/) ; les mots et la
+//  normalisation du lot 22 y sont recopiés (égalité tenue ici) ; le droit vient du modèle (vue « plan » du profil).
 //  DONNÉES INVENTÉES (« (erfunden) »). À rejouer en TZ=UTC et TZ=Europe/Berlin.
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -9,11 +11,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
-import * as T from "../../../v2/ansicht/planspiel1221/quartiereTeam.js";
-import * as P from "../../../v2/ansicht/planspiel1221/praeferenzen.js";
-import { PraeferenzenTeil, TEXT, praefRpc } from "../../../v2/ansicht/planspiel1221/PraeferenzenTeil.jsx";
-import { QuartiereTeamBlock } from "../../../v2/ansicht/planspiel1221/QuartiereTeamBlock.jsx";
-import { saisieRang } from "../../../v2/ziel/praeferenzenSaisie1220.js";
+import * as T from "../quartiereTeam1221.js";
+import * as P from "../praeferenzen1221.js";
+import { PraeferenzenTeil, TEXT, praefRpc, praeferenzenRpcLesen } from "../PraeferenzenTeil1221.jsx";
+import { QuartiereTeamBlock } from "../QuartiereTeamBlock1221.jsx";
+import { saisieRang, PRAEF_ARTEN, PRAEF_TEXT, PRAEF_REGEL, PROJEKT_OHNE_WIRKUNG, praeferenzenNormal } from "../../../v2/ziel/praeferenzenSaisie1220.js";
+import { V2_PRAEFERENZEN, PRAEF_RPC, praeferenzenAn } from "../../../v2/szenario/praeferenzen1220.js";
 
 const K = P.PRAEFERENZEN_SCHALTER, L7 = T.QUARTIERE_TEAM_SCHALTER, WURZEL = path.resolve(__dirname, "../../../../..");
 afterEach(() => schalterLeserSetzen(null));
@@ -48,7 +51,7 @@ describe("AUS : les Quartiere du lot L7, tels quels", () => {
     const r = { art: "innen", domaene: "quartiere", modell: { quartiere: [] } };
     for (const an of [(k) => k === L7, (k) => k === L7 || (k === K ? "aus" : false) === true, (k) => { if (k === K) throw new Error("x"); return k === L7; }]) {
       const m = T.quartiereTeamDazu(r, { an, lauf: LAUF, rechte: RECHTE }).modell.team1221;
-      expect(Object.keys(m)).toEqual(["posten", "ressourcen"]);
+      expect(Object.keys(m)).toEqual(["ressourcen"]);   // le bloc L7 corrigé (K-PS-QUART2) : ③ seul
     }
     expect(T.quartiereTeamDazu(r, { an: (k) => k === K, lauf: LAUF, rechte: RECHTE })).toBe(r);   // sans le bloc L7 : rien
   });
@@ -112,7 +115,7 @@ describe("AN : ④ Vorlieben (nur bei Gleichstand)", () => {
     expect(html).toContain(P.PRAEF_REGEL);
     expect(renderToStaticMarkup(<PraeferenzenTeil m={m} L={L_PLAN} anfang={[]} />)).toContain(TEXT.keine);
     expect(renderToStaticMarkup(<PraeferenzenTeil m={m} L={L_PLAN} anfang={null} />)).toContain("Vorlieben: nicht gelesen");
-    expect(renderToStaticMarkup(<PraeferenzenTeil m={m} L={{ darf: { plan: false } }} anfang={[]} />)).toContain(TEXT.verweigert);
+    expect(renderToStaticMarkup(<PraeferenzenTeil m={P.praeferenzenModell(LAUF, { rechte: ["unterkunft"] })} anfang={[]} />)).toContain(TEXT.verweigert);   // droit : le modèle (vue « plan » du profil)
     expect(renderToStaticMarkup(<PraeferenzenTeil m={{ verweigert: true }} L={L_PLAN} anfang={[]} />)).toContain(TEXT.verweigert);
     schalterLeserSetzen(() => ({}));
     expect(renderToStaticMarkup(<PraeferenzenTeil m={m} L={L_PLAN} anfang={[]} />)).toContain(TEXT.aus("concept:v2_praeferenzen_1220"));
@@ -137,8 +140,35 @@ describe("AN : ④ Vorlieben (nur bei Gleichstand)", () => {
     expect(P.fehlerText("PGRST202")).toMatch(/Server-Funktion fehlt/);
     expect(P.fehlerText("XX")).not.toMatch(/geheim/);
   });
+  it("copies du lot 22, mot pour mot et sortie pour sortie (la partie n'importe pas la V2)", () => {
+    expect(P.V2_PRAEFERENZEN).toBe(V2_PRAEFERENZEN);
+    expect(P.LESEN_RPC).toBe(PRAEF_RPC);
+    expect(P.PRAEF_ARTEN).toEqual(PRAEF_ARTEN);
+    expect(P.PRAEF_TEXT).toEqual(PRAEF_TEXT);
+    expect(P.PRAEF_REGEL).toBe(PRAEF_REGEL);
+    expect(P.PROJEKT_OHNE_WIRKUNG).toBe(PROJEKT_OHNE_WIRKUNG);
+    const roh = [{ art: "fahrzeug", ressource_id: "fz-1" }, { art: "fahrzeug", ressourceId: " fz-1 " }, { art: "buero", ressource_id: "m1", baustelle: "Baustelle A (erfunden)" },
+      { art: "buero", ressource_id: "m1", baustelle: "baustelle a (erfunden)" }, { art: "x", ressource_id: "y" }, { art: "material", ressource_id: "" }, null, { art: "projekt", ressource_id: "p", engagement_id: "e1" }];
+    expect(P.praeferenzenNormal(roh)).toEqual(praeferenzenNormal(roh));
+    expect(P.praeferenzenNormal(null)).toEqual(praeferenzenNormal(null));
+    for (const k of [{ [V2_PRAEFERENZEN]: "an" }, { [V2_PRAEFERENZEN]: "aus" }, {}]) expect(P.praeferenzenAn(k)).toBe(praeferenzenAn(k));
+  });
+  it("la lecture : la même RPC que la porte du lot 22 ; non lue → null, jamais d'exception", async () => {
+    const appels = [];
+    expect(await praeferenzenRpcLesen({ client: () => ({ rpc: async (n) => { appels.push(n); return { data: [{ id: "p1" }], error: null }; } }) })).toEqual([{ id: "p1" }]);
+    expect(appels).toEqual(["v2_praeferenzen_lesen"]);
+    expect(await praeferenzenRpcLesen({ client: () => ({ rpc: async () => ({ data: null, error: { code: "PGRST202" } }) }) })).toBe(null);
+    expect(await praeferenzenRpcLesen({ client: () => null })).toBe(null);
+  });
+  it("garde zeit V2_HOSTS : la partie, son calcul et le bloc n'importent RIEN de src/modules/v2", () => {
+    for (const f of ["../praeferenzen1221.js", "../PraeferenzenTeil1221.jsx", "../QuartiereTeamBlock1221.jsx", "../quartiereTeam1221.js"]) {
+      const src = fs.readFileSync(path.join(__dirname, f), "utf8");
+      const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
+      expect(ziele.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`)), f).toEqual([]);
+    }
+  });
   it("règles d'écran : rem et var(--fs-*), 1px seulement ; aucun <select>", () => {
-    for (const f of ["../../../v2/ansicht/planspiel1221/PraeferenzenTeil.jsx", "../../../v2/ansicht/planspiel1221/praeferenzen.js"]) {
+    for (const f of ["../PraeferenzenTeil1221.jsx", "../praeferenzen1221.js"]) {
       const src = fs.readFileSync(path.join(__dirname, f), "utf8");
       expect(src.replace(/1px/g, ""), f).not.toMatch(/\d+px/);
       expect(src, f).not.toMatch(/<select/);
