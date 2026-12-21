@@ -94,6 +94,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_dossier_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungsdossier mit einem Ausführer" },
   { key: "concept:v2_experte_1219", phase: "vorbereitung", sieht: PLAN, was: "Wie gerechnet: Fassungen, Regeln, Lesezeiten" },
   { key: "concept:v2_erinnerung_sofort_1218", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter"]), was: "Erledigte Erinnerung verschwindet sofort (Glocke)" },
+  { key: "planspiel:v2_kanal_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: im Ort Kommunikation der Verlauf der Tausche und die Regel der Erinnerungen" },   // C3 21.12 (ordre n°138, L8 P-V2-KANAL-ORT)
   { key: "concept:v2_quellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Stand und Quelle an jedem Element" },
   { key: "concept:v2_ressource_rueckkehr_1219", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter", "teamleiter", "fuhrpark", "material"]), was: "Ressource wieder einsatzbereit" },
   { key: "concept:v2_ein_ausfuehrer_1219", phase: "vorbereitung", sieht: MOTOR, was: "Ein Ausführer: nur über die Vernetzung (Motor)" },   // compte 3 (pilot-173-174 ①)
@@ -103,6 +104,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_beleg_stand_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: Beleg erhalten, zugeordnet, geprüft, angenommen" },   // C3 20.12 (RESTE-CONCEPT l.270)
   { key: "concept:planspiel_innen_univers_1220", phase: "vorbereitung", sieht: PLAN, was: "Planspiel: das Innere als Bild (Kraftstoff zuerst), Liste als zweiter Reiter" },   // C3 20.12 (ordre n°92, P-INNEN-UNIVERS)
   { key: "planspiel:rundgang_recette_1221", phase: "referenz", sieht: LEITUNG, was: "Planspiel: Rundgang der Prüfungen unten im Steuerpult (sechs Versuche, 60 Fälle, Nachweise, Verweise; auf einer Kopie)" },   // C3 21.12 (ordre n°138, lot L12 P-RUNDGANG-RECETTE)
+  { key: "planspiel:v2_tafel_bahnhof_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: die Tafel V2 im Bahnhof (Art der Werte, Gewinn je Maßnahme, Zähler und Nenner, Abgleich, bedrohte Stunden, Belege)" },   // C3 21.12 (ordre n°138, L2 P-V2-TAFEL-BAHNHOF)
   { key: "planspiel:v2_gedaechtnis_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: im Ort „Gedächtnis“ Ergebnis, Beweisstufen, Lektion und Nutzen der V2" },   // C3 21.12 (ordre n°138, L6 P-V2-GEDAECHTNIS-ORT)
   { key: "planspiel:v2_lage_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: die Lage (fünf Fragen, drei Gesten, Warum?, Antwort, Regelkreis, Abläufe je Dossier) unter der Stadt" },   // C3 21.12 (ordre n°138, lot L1 P-V2-LAGE)
   { key: "concept:v2_antwort_ecran_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: Antworten offen, Wirkung von Zusage und Absage" },   // C3 20.12 (RESTE-CONCEPT l.506)
@@ -217,6 +219,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_mz_1217", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling" },
   { key: "concept:v2_ecran_stadt_1217", phase: "vorbereitung", sieht: PLAN, was: "Planspiel-Schicht" },
   { key: "concept:v2_ecran_terrain_1217", phase: "vorbereitung", sieht: LEITUNG, was: "Terrain (Mitarbeiter sehen nur sich selbst)" },
+  { key: "planspiel:v2_terrain_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: im Ort des Mitarbeiters das Terrain-Bild der V2 (heute auf den Baustellen, Telefon als Beispiel)" },   // C3 21.12 (ordre n°138, L9 P-V2-TERRAIN-ORT)
   { key: "concept:v2_ecran_wochenplan_1217", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan-Band" },
   { key: "concept:v2_team_ecran_1219", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan: Karte „Neue Baustelle“ (Team, Termine, Nächte; Simulation)" },
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
@@ -279,6 +282,9 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_naechste_24_std_1220", phase: "vorbereitung", sieht: PLAN, was: "Nächste 24 Std.: Schichten je Intervall, Bestätigung, Posten, Zeit für Ersatz (echte Daten)" },   // lot c3 20.12 (§13.1 l. 932)
   { key: "concept:v2_plan_staende_1220", phase: "vorbereitung", sieht: PLAN, was: "Plan in 30 Tagen: veröffentlicht, Entwurf und Annahme getrennt (echte Daten, Stand nicht gelesen)" },   // lot c3 20.12 (§13.1 l. 934)
   { key: "concept:v2_horizont_90_1220", phase: "vorbereitung", sieht: PLAN, was: "90 Tage: Spanne je Woche aus gelesenen Wochen, Methode und Annahme, keine Genauigkeit je Schicht (echte Daten)" },   // lot c3 20.12 (§13.1 l. 935)
+  { key: "concept:v2_dossier_phasen_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungen: Lebenszyklus je Dossier (14 Stationen) und was als Nächstes möglich ist" },   // lot 13 n°105 c3 20.12 (§14.2)
+  { key: "concept:v2_dossier_mehrere_auftraege_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungen: mehrere Aufträge je Dossier, ein Fehlschlag hält nur seine Folgen an" },   // lot 14 n°105 c3 20.12 (§14.1, §14.4, §14.6)
+  { key: "planspiel:v2_dossier_innen_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: Dossier im Netz der Abläufe und in jedem Ablauf (Entscheidung, Ausführung, Lebenszyklus, Verantwortliche, Vorfälle, Selbst-Fälle)" },   // lot L4 P-V2-DOSSIER-INNEN n°138 c3 21.12 (§5.4 §9.5 §11.1 §12.2 §14.1 §14.2 §14.4 §14.7 §19.3)
   { key: "concept:v2_vier_daten_basis_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Vier Daten je Fakt: Wirkung, Meldung, Eingang bei Josan, Letzte Prüfung (echte Daten)" },   // lot 16 n°105 c3 20.12 (§13.2 l. 941)
   { key: "concept:v2_sicht_audit_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Lesejournal: wer eine Akte gelesen hat, nur als Profilkennung (kein Name)" },   // lot 17 n°105 c3 20.12 (§16.5)
   { key: "concept:v2_fahrzeug_weg_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter", "fuhrpark"]), was: "Fahrzeug weg: abhängige Zuordnungen ungültig (echte Daten)" },   // I166 R15 (compte 2) : Profil de la fiche (fuhrpark.select)
