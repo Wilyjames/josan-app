@@ -793,3 +793,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T20:45Z	c2/gardes-retrait-p7b-1221	6987e3554a	C2-GARDES-RETRAIT-2	compte2	CONTROLE-OK	-	-	base ede3a267b3 (4 commits)
 2026-12-21T20:45Z	c2/gardes-retrait-p6-1221	fd89872813	C2-GARDES-RETRAIT-2	compte2	CONTROLE-OK	-	fix:autonomie_ohne_deckel_1221	base ede3a267b3 (2 commits)
 2026-12-21T20:47Z	c2/ps-konzept-entsch-p1-1221	e81fc6f3a4	C2-PSE	COORD2	CONTROLE-OK	-	planspiel:konzept_engagement_1221	base 67e843d105 (3 commits)
+2026-12-21T20:59Z	c2/ps-eingestellt-p1b-1221	e1fe8654bb	C2-PS-EING2	COORD2	CONTROLE-OK	-	-	base 66a0cfc5a5 (6 commits)
