@@ -6,3 +6,4 @@
 - « Tous les paramètres possibles qui sont dans le Planspiel doivent avoir un réglage automatique ou un réglage standard et doivent d'abord fonctionner avec ce réglage avant que vienne un réglage manuel. » → C2-PLANSPIEL-EINGESTELLT, en priorité.
 - « Tous les rouges doivent être verts. » → C2-ROUGES-SUITE.
 - « S'il y a une protection de n'importe quoi, tu m'enlèves les bêtises. Ça ne vient pas de moi. » → C2-GARDES-RETRAIT.
+- « Et ce réglage doit être fait pour que tout fonctionne de façon automatique jusqu'au niveau 4, jusqu'au dernier niveau même. » → C2-PLANSPIEL-EINGESTELLT, en priorité.
