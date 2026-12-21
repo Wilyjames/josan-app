@@ -47,3 +47,6 @@ Comparaison : base h73 contre la branche, sur les voisins, en Europe/Berlin et e
 8. Point 9, suite : filtres locaux de noms de paie dans environ 400 bancs (PAIE_NAME, istPaie, __ohnePaie) ; scripts morts
    bank-wache.mjs, paie-garde.vite/wache/hooks.mjs, setup-paie-wache.mjs, scripts/c2-paie ; pglite-ausschluss (bancs PGlite
    sortis de la suite à cause des migrations lohn) ; compte3/outils-c3/verif-pret.sh.
+9. Bancs de la garde signalés par C2-ROUGES-SUITE, pas encore traités : parcours-015-1111/garde-p015, pilot-1218 (cas « contre-épreuve paie »),
+   profils-1111/verw-c-sondes.rouge (SONDES_DIST), scripts/c3-oublis/__tests__/oublis.test.mjs (exige le surveillant), voreinstellung-1219 (PAIE_NAME).
+   À la pose : rouges-suite-p1/p5 touchent la même famille. bank-wache-revue-1219 est SUPPRIMÉ par P5 ; serveur-ausschluss-1219 est modifié par P5.
