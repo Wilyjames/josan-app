@@ -4821,3 +4821,16 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - 7 : cause hors de l'app (2 ENOBUFS, aus-octet-global en décision COORD2, wache1-jede-tabelle en BESOIN de migration, garde-p015 environnement, verw-c-sondes dist non construit, simulation-profile banc de 2 h) ;
   - 7 sans nom dans ETAT. Leurs noms ont été retrouvés à 23:00Z (PREEX-6), mais ils n'ont pas été lancés.
 - Aucun banc, garde ni setup modifié. La fenêtre est arrêtée.
+
+### C3 00:12Z — PLANSPIEL : carte faite, 13 lots lancés (n°138)
+- Carte : c3/planspiel-carte-1221 @4db629b9e0, docs/plan-1217/compte3/PLANSPIEL-CARTE-CONCEPT-1221.md avec 26 captures 390. Sur 106 parties : FAISABLE 24, CLÉ ÉTEINTE 9, MANQUE 72, REFUSÉ (Projekte) 1.
+- Les 9 CLÉ ÉTEINTE : la couche V2 sous la ville (ecran_stadt « restent OFF ») s'efface sous v2_echte_daten AN. Décision COORD2 ou Chef : la rendre visible dans le Planspiel ?
+- 6 fenêtres lancées sur 173df27d63, chaque lot derrière une clé planspiel:*_1221 AUS :
+  - K-PS-LAGE : L1.
+  - K-PS-TAFEL : L2, L8, L9.
+  - K-PS-ZEIT : L3, L13.
+  - K-PS-DOSSIER : L4.
+  - K-PS-QUARTIERE : L6, L7, L10, L14.
+  - K-PS-RUNDGANG : L11, L12.
+- L5 (« Wenn? » et R3 réels, 11 parties) attend la décision R3 du Chef. À relancer par COORD2.
+- Fenêtres archivées : K-PLANSPIEL-CARTE, K-NP-TOUT, K-CONCEPT-LOTS, P-INNEN-WOCHE-BAU, K-WOCHENPLAN-HAUT.
