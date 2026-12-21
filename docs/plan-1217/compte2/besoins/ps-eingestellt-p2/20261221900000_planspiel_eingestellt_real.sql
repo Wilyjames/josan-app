@@ -7,6 +7,9 @@
 --    zwilling_selbst_vorschau) prennent donc 4 avant le 2 littéral. Les plafonds (zwilling_autonomie_grenze, paie, Stopp)
 --    restent appliqués après (least(…)). Un Bereich ou un global réglé reste prioritaire (Manuell).
 -- Clé AUS : corps de 20261214120200 à l'octet (résultat identique).
+-- ④ GREFFE (C2-SQL-EING, 21.12) : « else 0 end » du délai d'étape → « else public.zwilling_schritt_frist_standard() end »,
+--    marque /* eing:1 */, dans netz_motor_vorgang_oeffnen ET dans zwilling_f2b_greffen_liste (motif et texte de f2b:1),
+--    pour que les gestes zwilling_f2b_anwenden / _zurueck restent justes que f2b:1 soit posée ou non. Rejouable (marque).
 -- NE TOUCHE PAS : aucune table, aucune donnée, aucun droit.
 -- INVERSE : 20261221900000_planspiel_eingestellt_real_inverse.sql (même dossier).
 -- =============================================================================
@@ -25,12 +28,29 @@ returns int language sql stable security definer set search_path = '' as $$
 $$;
 
 -- ③ Frist d'un Ablaufschritt sans frist_werktage : 2 Werktage (Standard) sous la clé ; AUS : 0 (comme aujourd'hui).
---    À greffer par COORD2 dans public.netz_motor_vorgang_oeffnen (marque f2b:1, 20261213700000:261) :
---    « … then (v_s ->> 'frist_werktage')::numeric::int else 0 end » → « … else public.zwilling_schritt_frist_standard() end ».
---    Non greffé ici : le corps de netz_motor_vorgang_oeffnen passe par la liste des greffes (zwilling_f2b_greffen_liste).
+--    Greffé plus bas (④) dans public.netz_motor_vorgang_oeffnen, au même endroit que f2b:1 (20261213700000:261).
 create or replace function public.zwilling_schritt_frist_standard()
 returns int language sql stable security definer set search_path = '' as $$
   select case when public.zwilling_eingestellt_real_an() then 2 else 0 end;
 $$;
 revoke all on function public.zwilling_schritt_frist_standard() from public, anon, authenticated;
 grant execute on function public.zwilling_schritt_frist_standard() to service_role;
+
+-- ④ la greffe, par l'aide de 20261213700000 (remplacement exact dans le texte EN VIGUEUR, compte vérifié, marque ; rejouable).
+--    netz_motor_vorgang_oeffnen : le motif est présent une fois, f2b:1 posée ou non. Clé AUS : la fonction rend 0 = hier.
+--    zwilling_f2b_greffen_liste : le même motif (guillemets doublés) figure deux fois (motif et texte de f2b:1).
+do $eing1$
+begin
+  if to_regprocedure('public.zwilling_f2b_greffen(text,text,text,text,integer)') is null then
+    raise exception '20261221900000 : 20261213700000 (zwilling_f2b_greffen) doit être posée avant';
+  end if;
+  perform public.zwilling_f2b_greffen('public.netz_motor_vorgang_oeffnen(text,integer,text,text,text,uuid)',
+    $m$(v_s ->> 'frist_werktage')::numeric::int else 0 end$m$,
+    $n$(v_s ->> 'frist_werktage')::numeric::int else public.zwilling_schritt_frist_standard() end$n$,
+    '/* eing:1 */', 1);
+  perform public.zwilling_f2b_greffen('public.zwilling_f2b_greffen_liste()',
+    $m$(v_s ->> ''frist_werktage'')::numeric::int else 0 end$m$,
+    $n$(v_s ->> ''frist_werktage'')::numeric::int else public.zwilling_schritt_frist_standard() end$n$,
+    '/* eing:1 */', 2);
+end;
+$eing1$;

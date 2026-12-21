@@ -10,3 +10,17 @@ Reste, décision serveur / données (COORD2) :
 - **Ereignisse** : `arbeitsunfall` ne démarre aucun Ablauf côté serveur (`n3_ereignis_start_ziel`) ; ajouter un bras si un Ablauf
   « Arbeitsunfall » doit partir. `chat_problem` (clé `zwilling:chat_ereignis_1219`) absent de `lesen/signale.js EREIGNISSE`.
 - 10 tableaux `_AUSLOESER` vides (terrain, geld, netz, komm…) : à remplir par les propriétaires des domaines.
+
+## SQL écrit (C2-SQL-EING P2, 21.12) — `ps-eingestellt-p4-draehte/`
+- `20261221_draehte_ja_23.sql` (+ `_inverse.sql`) ; dans le dépôt : `supabase/nur-produktion/` (fichier de DONNÉES, pas une
+  migration : il ne tourne pas dans les bancs), branche `c2/sql-eing-p2-1221`.
+- Même chemin que l'écran Verbindungen : chaque Draht passe par `tagesbericht_draht_entscheiden(id, 'ja', 1, version)` sous
+  l'identité d'un compte Leitung (variable de session `c2.draehte_gf` = son uuid, sinon le premier profil actif avec
+  `sonder.vollzugriff`) ; mêmes gardes (clés `tagesbericht:modul` et `tagesbericht:ablauf` AN, sinon 42501 et RIEN d'écrit),
+  même table, même trace (version + 1, geaendert_am, geaendert_von). Pas de table journal propre à cette RPC : la trace est la ligne.
+- Seuls les ouverts (aucune ligne, ou « offen ») ; un « nein » / « ja » existant reste. Trace pour l'inverse : ligne app_config
+  `pose:c2_draehte_ja_1221` (ids, état d'avant, version posée ; aucun nom). Inverse : « offen » par la même RPC, seulement si la
+  ligne est encore celle posée. Rejouables tous les deux.
+- Preuve PGlite : `src/__tests__/c2-sql-eing-1221/2-draehte-ja-pglite.test.js` 5/5 (gardes, égalité avec la Leitung à l'écran sur
+  un monde jumeau, nein/ja gardés, rejeu, inverse, repose).
+- Pose (COORD2) : psql / éditeur SQL en `postgres`, en une fois ; facultatif avant : `set c2.draehte_gf = '<uuid GF>';`.

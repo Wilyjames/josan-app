@@ -796,3 +796,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T20:51Z	reprise/c2-hotfix-h77-1221	6386c5ec17	COORD2	C2	CONTROLE-OK	-	fix:autonomie_ohne_deckel_1221,planspiel:ablaeufe_takt_1221,planspiel:eingestellt_real_1221,planspiel:konzept_krise_1221	base 5f263f4690 (24 commits)
 2026-12-21T21:17Z	reprise/c2-hotfix-h77-1221	9aa9461332	COORD2	C2	CONTROLE-OK	-	fix:autonomie_ohne_deckel_1221,planspiel:ablaeufe_takt_1221,planspiel:eingestellt_real_1221,planspiel:konzept_krise_1221	base 5f263f4690 (25 commits)
 2026-12-21T20:59Z	c2/ps-eingestellt-p1b-1221	e1fe8654bb	C2-PS-EING2	COORD2	CONTROLE-OK	-	-	base 66a0cfc5a5 (6 commits)
+2026-12-21T21:54Z	c2/sql-eing-p2-1221	921d8fb402	COORD2	C2	CONTROLE-OK	-	-	base 6386c5ec17 (1 commits)
+2026-12-21T21:55Z	c2/sql-eing-p1-1221	78cfa51944	COORD2	C2	CONTROLE-OK	20261221900000_planspiel_eingestellt_real.sql	-	base 6386c5ec17 (2 commits)
