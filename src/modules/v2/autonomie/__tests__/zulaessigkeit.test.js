@@ -124,14 +124,26 @@ describe("R59 · niveaux 1 à 5, ancienne annonce Lexoffice > 72 Std., réactiva
     const karte = { ...ALLES_AN, "autopilot:geld_1214": "aus" };
     expect(gesteZulaessig({ id: "geld:beleg_erinnern", domaene: "geld" }, lage({ karte })).blockaden.map((x) => x.code)).toEqual(["domaene_aus"]);
   });
-  it("paie : « Lohn: immer Stufe 1, menschlich », sans rien lire (la lage n'est même pas ouverte)", () => {
-    const falle = new Proxy({}, { get() { throw new Error("Lohn darf nichts lesen"); } });
+  it("paie : « Lohn: immer Stufe 1, menschlich » (clé fix:autonomie_ohne_deckel_1221 AUS : seule la carte est lue)", () => {
+    const falle = new Proxy({}, { get(_t, p) { if (p === "karte") return {}; throw new Error("Lohn darf nichts lesen"); } });
     for (const g of [{ id: "lohn:monat_abschliessen", domaene: "lohn" }, { id: "zentral:lohnsaetze_pruefen", domaene: "zentral" }, { id: "paie:x", domaene: "plan" }]) {
       const r = gesteZulaessig(g, falle);
       expect(r).toMatchObject({ koennte: false, ausgefuehrt: false, lohn: true, text: LOHN_SATZ });
       expect(r.stufe.wert).toBe(1);
     }
     expect(LOHN_SATZ).toBe("Lohn: immer Stufe 1, menschlich");
+  });
+  it("fix:autonomie_ohne_deckel_1221 AN : paie, Lexoffice, Tausch suivent leur Bereich (plus de plafond propre)", () => {
+    const karte = { ...ALLES_AN, "fix:autonomie_ohne_deckel_1221": "an" };
+    const p = gesteZulaessig({ id: "lohn:monat_abschliessen", domaene: "lohn" }, lage({ karte }));
+    expect(p.lohn).toBeUndefined();
+    expect(p.blockaden.map((x) => x.code)).not.toContain("lohn_menschlich");
+    for (const id of ["geld:lexoffice_senden", "plan:tausch_eintragen"]) {
+      const d = id.startsWith("geld") ? "geld" : "plan";
+      const codes = gesteZulaessig({ id, domaene: d }, lage({ karte })).blockaden.map((x) => x.code);
+      expect(codes).not.toContain("lexoffice_nie_automatisch");
+      expect(codes).not.toContain("tausch_nicht_automatisch");
+    }
   });
   it("niveau 5 indisponible ne peut être forcé", () => {
     const st = effektiveStufe("plan", { global: 5 }, { stufe5Verfuegbar: false });

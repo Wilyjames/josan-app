@@ -64,7 +64,10 @@ export const PROJEKTE_DECKEL_GRUND = "Projekte bleiben in Menschenhand (Wunsch d
 export const PROJEKTE_PAIE_DECKEL = 1;
 export const PROJEKTE_PAIE_GRUND = "Gehört zur Lohnabrechnung (Wunsch des Chefs): der Zwilling meldet nur";
 /** Le geste avec un plafond fixe ≤ PROJEKTE_DECKEL (≤ 1 pour un Ablauf de paie) ; un plafond déjà plus bas garde sa raison. */
-export function projekteDeckeln(g) {
+// fix:autonomie_ohne_deckel_1221 (C2-GARDES-RETRAIT-2, 21.12) AN → aucun plafond Projekte ni paie ; AUS : inchangé.
+export const OHNE_DECKEL_SCHLUESSEL = "fix:autonomie_ohne_deckel_1221";
+export function projekteDeckeln(g, ohneDeckel = wirkungKarteLesen(OHNE_DECKEL_SCHLUESSEL)) {
+  if (ohneDeckel === true) return g;
   if (!g) return g;
   const paie = ABLAUF_DOMAENE[g.ablauf] === "lohn";
   const max = paie ? PROJEKTE_PAIE_DECKEL : PROJEKTE_DECKEL;

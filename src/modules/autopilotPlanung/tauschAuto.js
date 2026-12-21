@@ -15,11 +15,15 @@
 import { useEffect } from "react";
 import { heuteIso } from "../../lib/dates.js";
 import { tt } from "../../i18n.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 import { autopilotPlanungAn, AUTOPILOT_REGEL } from "./schalter.js";
 import { queryClient } from "../../data/queryClient.js";   // K-ROUGES-C (n°39) : la carte « Heute automatisch erledigt » relit la trace qu'on vient d'écrire
 
 /** Décision de la propriétaire attendue : false = jamais automatique, même sous l'autopilote. */
 export const TAUSCH_AUTO_FREIGEGEBEN = false;
+/** fix:autonomie_ohne_deckel_1221 (C2-GARDES-RETRAIT-2, 21.12) : AN → le Tausch genehmigt s'inscrit seul au niveau ≥ 4 (garde-fous du bouton gardés). */
+export const OHNE_DECKEL_SCHLUESSEL = "fix:autonomie_ohne_deckel_1221";
+const ohneDeckelAn = () => { try { return schalterAn(OHNE_DECKEL_SCHLUESSEL) === true; } catch { return false; } };
 
 const VERSUCHT = new Set();
 const sb = async () => (await import("../../supabase.js")).supabase;
@@ -56,7 +60,7 @@ export async function tauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, toast =
 }
 
 export function useTauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, darf, fehler, toast, an = undefined, heute = undefined }) {
-  const ein = an === undefined ? TAUSCH_AUTO_FREIGEGEBEN && autopilotPlanungAn({ noetig: AUTOPILOT_REGEL.ALLEIN }) : !!an;
+  const ein = an === undefined ? (TAUSCH_AUTO_FREIGEGEBEN || ohneDeckelAn()) && autopilotPlanungAn({ noetig: AUTOPILOT_REGEL.ALLEIN }) : !!an;
   const bereit = ein && tauschAutoBereit({ a, darf, anwenden: tauschAnwenden, fehler, heute: heute === undefined ? heuteIso() : heute });
   const id = a && a.id;
   useEffect(() => {

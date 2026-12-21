@@ -54,6 +54,10 @@ export const WEITERE_GESTEN = Object.freeze({
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const PAIE = /(^|[:_\-\s])(lohn|paie|gehalt|lohnsaetze)([:_\-\s]|$)/i;
+// fix:autonomie_ohne_deckel_1221 (C2-GARDES-RETRAIT-2, ordre du Chef 21.12) : AN → plus de plafond par geste (paie, Lexoffice, Geld,
+// Tausch eintragen, geste nouveau) : chacun suit sa clé de domaine et son niveau. AUS : inchangé.
+export const OHNE_DECKEL_SCHLUESSEL = "fix:autonomie_ohne_deckel_1221";
+const OHNE_DECKEL_FREI = new Set(["tausch_umsetzen", "lexoffice_freigabe"]);
 
 /** La règle des clés et du niveau, PURE (même contrat que autopilot.js:25-29, 51-60) sur une carte et des niveaux injectés. */
 export function autopilotLage({ karte = {}, stufen = null } = {}) {
@@ -61,7 +65,8 @@ export function autopilotLage({ karte = {}, stufen = null } = {}) {
   const an = (s) => k[s] === "an";
   const meister = () => an(AUTOPILOT_SCHALTER);
   const vernetzungAn = (d) => an(VERNETZUNG_MEISTER) && an(VERNETZUNG_AUSFUEHRER) && an(vernetzungSchluessel(d));
-  const domaeneAn = (d) => AUTOPILOT_DOMAENEN.includes(d) && (VERNETZUNG_DOMAENEN.includes(d) ? vernetzungAn(d) : d === "netz" ? meister() : meister() && an(autopilotDomaeneSchalter(d)));
+  const ohne = an(OHNE_DECKEL_SCHLUESSEL);
+  const domaeneAn = (d) => (ohne && d === "lohn") ? meister() && an(autopilotDomaeneSchalter("lohn")) : AUTOPILOT_DOMAENEN.includes(d) && (VERNETZUNG_DOMAENEN.includes(d) ? vernetzungAn(d) : d === "netz" ? meister() : meister() && an(autopilotDomaeneSchalter(d)));
   const stufe = (d) => {
     if (!domaeneAn(d) || !stufen || typeof stufen !== "object") return null;
     const n = stufen[d];
@@ -94,13 +99,21 @@ export function gesteBeschreiben(op) {
  */
 export function torPruefen(op, lage = {}, { recht, version = null, ja = null, ankuendigung = null } = {}) {
   const L = autopilotLage(lage);
-  const g = gesteBeschreiben(op);
+  let g = gesteBeschreiben(op);
+  const ohne = !!(lage && lage.karte && lage.karte[OHNE_DECKEL_SCHLUESSEL] === "an");
+  if (ohne) {   // fix:autonomie_ohne_deckel_1221 AN : le geste suit son domaine et son niveau, sans plafond propre
+    const t = `${txt(op && op.geste)} ${txt(op && op.modul)}`;
+    if (g.regel === "paie" || PAIE.test(txt(op && op.geste)) || PAIE.test(txt(op && op.modul))) g = { ...g, domaene: "lohn", regel: "stufe" };
+    else if (/lexoffice/i.test(t)) g = { ...g, domaene: "geld", regel: "stufe" };
+    else if (OHNE_DECKEL_FREI.has(g.geste)) g = { ...g, regel: "stufe" };
+  }
   const r = (modus, grund, extra = {}) => ({ modus, grund, domaene: g.domaene, stufe: g.domaene ? L.stufe(g.domaene) : null, ...extra });
   // 1. Protections spécifiques — elles priment, clé ou pas.
-  if (g.regel === "paie" || PAIE.test(txt(op && op.geste)) || PAIE.test(txt(op && op.modul))) return r("verboten", "Lohn bleibt beim Menschen: keine Operation.");
-  if (/lexoffice/i.test(`${txt(op && op.geste)} ${txt(op && op.modul)}`)) return r("mensch", WEITERE_GESTEN.lexoffice_freigabe.grund);
-  if (g.domaene === "geld" || /(^|[:_\-\s])geld([:_\-\s]|$)/i.test(`${txt(op && op.geste)} ${txt(op && op.modul)}`)) return r("mensch", "Geld-Autopilot bleibt aus (autopilot:geld_1214): ein Mensch gibt frei.");
+  if (!ohne && (g.regel === "paie" || PAIE.test(txt(op && op.geste)) || PAIE.test(txt(op && op.modul)))) return r("verboten", "Lohn bleibt beim Menschen: keine Operation.");
+  if (!ohne && /lexoffice/i.test(`${txt(op && op.geste)} ${txt(op && op.modul)}`)) return r("mensch", WEITERE_GESTEN.lexoffice_freigabe.grund);
+  if (!ohne && (g.domaene === "geld" || /(^|[:_\-\s])geld([:_\-\s]|$)/i.test(`${txt(op && op.geste)} ${txt(op && op.modul)}`))) return r("mensch", "Geld-Autopilot bleibt aus (autopilot:geld_1214): ein Mensch gibt frei.");
   if (op && op.extern) return r("mensch", "Externer Anbieter: Anfrage durch einen Menschen, dann auf Bestätigung warten.");
+  if (ohne && g.regel === "unbekannt") return r("vorschlag", "Neuer Schritt: einzeln bewertet, ohne Bereich nur Vorschlag.");
   if (g.regel === "unbekannt") return r("verboten", (lage && lage.karte && lage.karte["fix:v2_sprache_1219"] === "an") ? `Kein bestehender Autopilot-Schritt „${g.geste || "leer"}“: die V2 erfindet keinen neuen.` : `Kein bestehender Autopilot-Geste „${g.geste || "leer"}“: die V2 erfindet keinen neuen.`);   // fix:v2_sprache_1219 (E-L2 ; AUS : à l'octet)
   if (g.regel === "mensch" || (op && op.nurMensch)) return r("mensch", g.grund || "Dieser Schritt bleibt beim Menschen.");
   if (g.regel === "netz") return r("netz", "Der Netz führt diesen Schritt (eine Hand): die V2 löst ihn nicht aus.");

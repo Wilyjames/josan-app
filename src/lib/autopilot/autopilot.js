@@ -23,7 +23,10 @@ function an(k) { try { return leser(k) === true; } catch { return false; } }
 export function autopilotMeisterAn() { return an(AUTOPILOT_SCHALTER); }
 
 /** Maîtresse AN et domaine AN. Domaine inconnu (ou « lohn », « paie ») → faux, toujours. */
+// fix:autonomie_ohne_deckel_1221 (C2-GARDES-RETRAIT-2, 21.12) : AN → la paie devient un domaine comme les autres (clé autopilot:lohn_1214). AUS : inchangé.
+export const OHNE_DECKEL_SCHLUESSEL = "fix:autonomie_ohne_deckel_1221";
 export function autopilotAn(domaene) {
+  if (domaene === "lohn" && an(OHNE_DECKEL_SCHLUESSEL)) return autopilotMeisterAn() && an(autopilotDomaeneSchalter("lohn"));
   if (!AUTOPILOT_DOMAENEN.includes(domaene)) return false;
   if (domaene === "netz") return autopilotMeisterAn();   // le Netz suit la maîtresse seule (AUTO)
   return autopilotMeisterAn() && an(autopilotDomaeneSchalter(domaene));

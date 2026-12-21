@@ -48,6 +48,9 @@ export const PROJEKTE_HOECHST = 2;   // recopié de lib/vernetzung/wirkung/proje
 export const PROJEKTE_DECKEL_TEXT = "Projekte: höchstens Stufe 2 auf Wunsch des Chefs, der Zwilling legt nur einen Entwurf vor";
 export const EINSPRUCH_STUNDEN = 24;
 export const LOHN_SATZ = "Lohn: immer Stufe 1, menschlich";
+// fix:autonomie_ohne_deckel_1221 (C2-GARDES-RETRAIT-2, ordre du Chef 21.12) : AN → plus aucun plafond par geste (Lohn, Lexoffice,
+// Tausch eintragen, Projekte, geste nouveau) : chaque geste suit son Bereich, sinon « für alle Bereiche ». AUS : inchangé à l'octet.
+const OHNE_DECKEL_SCHLUESSEL = "fix:autonomie_ohne_deckel_1221";
 
 const LOHN = /(^|[:_\s-])(lohn|paie|gehalt|lohnsatz|lohnsaetze|abrechnung_lohn)([:_\s-]|$)|^lohn/i;
 const LEXOFFICE = /lexoffice/i;
@@ -72,8 +75,8 @@ export function vertragsModus(stufe) {
  * stufe5Verfuegbar : true seulement si zwilling:stufe5_1213 est « an » ET la ligne a un seuil réglable (120200 ③).
  * → { wert|null, herkunft, skala, modus, gedeckelt?, text }
  */
-export function effektiveStufe(domaene, seite, { stufe5Verfuegbar = false, projekteDeckel = false } = {}) {
-  const bereich = BEREICH[domaene];
+export function effektiveStufe(domaene, seite, { stufe5Verfuegbar = false, projekteDeckel = false, ohneDeckel = false } = {}) {
+  const bereich = BEREICH[domaene] || (ohneDeckel === true && domaene ? String(domaene) : undefined);
   if (!bereich) return { wert: null, herkunft: "unbekannt", skala: null, modus: null, text: "Bereich unbekannt" };
   if (!seite || typeof seite !== "object") return { wert: null, herkunft: "nicht gelesen", skala: "Selbstständigkeit 1–5", modus: null, text: "Stufe nicht gelesen" };
   const ok = (n) => Number.isInteger(n) && n >= 1 && n <= 5;
@@ -111,8 +114,9 @@ export function gesteZulaessig(geste = {}, lage = {}) {
   const g = geste && typeof geste === "object" ? geste : {};
   const id = String(g.id || "").trim();
   const domaene = String(g.domaene || "").trim();
-  // PAIE — avant toute lecture : rien d'autre n'est regardé
-  if (domaene === "lohn" || LOHN.test(id)) {
+  const ohneDeckel = !!(lage && lage.karte && typeof lage.karte === "object" && lage.karte[OHNE_DECKEL_SCHLUESSEL] === "an");
+  // PAIE — avant toute lecture : rien d'autre n'est regardé (sauf clé fix:autonomie_ohne_deckel_1221 AN)
+  if (!ohneDeckel && (domaene === "lohn" || LOHN.test(id))) {
     return { geste: id || "lohn", koennte: false, ausgefuehrt: false, lohn: true, stufe: { wert: 1, herkunft: "fest", skala: null, modus: "vorschlag", text: LOHN_SATZ },
       blockaden: [b(1, "lohn_menschlich", LOHN_SATZ, "selbst/selbst.js:20 · autopilot.js:7")], hinweise: [], text: LOHN_SATZ };
   }
@@ -121,14 +125,14 @@ export function gesteZulaessig(geste = {}, lage = {}) {
   const blockaden = [], hinweise = [];
 
   // ① le geste exact et ses protections propres (elles priment sur la catégorie)
-  const bekannt = DOMAENEN.includes(domaene) || EIGENE_BEREICHE.includes(domaene);
+  const bekannt = DOMAENEN.includes(domaene) || EIGENE_BEREICHE.includes(domaene) || (ohneDeckel && !!domaene);
   if (!id || !bekannt) blockaden.push(b(1, "geste_unbekannt", "Diese Aktion ist keinem Bereich zugeordnet — sie läuft nicht von allein", "autopilot.js:24"));
-  if (LEXOFFICE.test(id)) {
+  if (!ohneDeckel && LEXOFFICE.test(id)) {
     blockaden.push(b(1, "lexoffice_nie_automatisch", "Lexoffice: immer erst prüfen und von Hand senden — auf jeder Stufe", "Migration 20261214160200"));
     if (L.alteAnkuendigung) hinweise.push("Eine alte Ankündigung (auch älter als 72 Std.) gilt nicht als Zustimmung");
     if (L.schluesselReaktiviert) hinweise.push("Ein wieder eingeschalteter Schalter gilt nicht als Zustimmung");
   }
-  if (TAUSCH_EINTRAGEN.test(id)) blockaden.push(b(1, "tausch_nicht_automatisch", "Tausch: angenommen · noch einzutragen — das Eintragen bleibt bei der Einsatzleitung", "autopilotPlanung/tauschAuto.js:21"));
+  if (!ohneDeckel && TAUSCH_EINTRAGEN.test(id)) blockaden.push(b(1, "tausch_nicht_automatisch", "Tausch: angenommen · noch einzutragen — das Eintragen bleibt bei der Einsatzleitung", "autopilotPlanung/tauschAuto.js:21"));
 
   // ② droit du responsable et de l'exécutant, délégation, version
   const r = L.recht || null;
@@ -162,7 +166,7 @@ export function gesteZulaessig(geste = {}, lage = {}) {
   }
 
   // ④ niveau effectif + origine, niveau 5, sources
-  const stufe = bekannt ? effektiveStufe(domaene, L.seite, { stufe5Verfuegbar: L.stufe5Verfuegbar === true, projekteDeckel: !!k && k[PROJEKTE_DECKEL_SCHLUESSEL] === "an" }) : { wert: null, herkunft: "unbekannt", modus: null, text: "Stufe unbekannt" };
+  const stufe = bekannt ? effektiveStufe(domaene, L.seite, { stufe5Verfuegbar: L.stufe5Verfuegbar === true, projekteDeckel: !ohneDeckel && !!k && k[PROJEKTE_DECKEL_SCHLUESSEL] === "an", ohneDeckel }) : { wert: null, herkunft: "unbekannt", modus: null, text: "Stufe unbekannt" };
   if (bekannt) {
     if (stufe.wert == null) blockaden.push(b(4, "stufe_nicht_gelesen", "Stufe nicht gelesen", "zwilling_selbststaendigkeit_lesen"));
     else {
