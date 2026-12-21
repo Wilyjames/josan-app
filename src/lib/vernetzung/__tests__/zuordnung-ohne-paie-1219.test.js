@@ -14,10 +14,13 @@ const lotsOhne = (o) => o.lots.filter((l) => l.id !== "V11" && !l.id.startsWith(
 const ohneSchutzZahl = (l) => { const { schutz, ...rest } = l; return rest; };
 
 describe("VERNETZUNG-ZUORDNUNG.json · contrôle sans source de paie", () => {
-  it("la génération sans paie a bien écarté la source de paie (sinon le banc ne prouve rien)", () => {
+  // C2-ROUGES-SUITE (21.12) : la garde de paie est retirée (ordre du Chef, a008fbceed9) ; vernetzung-bauen.mjs lit de nouveau
+  // la source de paie. Ce cas, qui prouvait l'écart, prouve maintenant le contraire, plus fort : le fichier ENTIER, lignes DL comprises.
+  it("la génération lit toutes les sources : le fichier committé est identique en entier, lignes de paie (DL) comprises", () => {
     expect(ohneDL(NEU.regler_ohne_wirkung).length).toBeGreaterThan(1000);
-    expect(NEU.regler_ohne_wirkung.filter((x) => x.quelle === "DL").length).toBe(0);
+    expect(NEU.regler_ohne_wirkung.filter((x) => x.quelle === "DL").length).toBeGreaterThan(0);
     expect(COMMIT.regler_ohne_wirkung.filter((x) => x.quelle === "DL").length).toBeGreaterThan(0);
+    expect(NEU).toEqual(COMMIT);
   });
   it("lignes regler_ohne_wirkung hors DL : identiques au fichier committé", () => {
     expect(ohneDL(NEU.regler_ohne_wirkung)).toEqual(ohneDL(COMMIT.regler_ohne_wirkung));
@@ -30,7 +33,8 @@ describe("VERNETZUNG-ZUORDNUNG.json · contrôle sans source de paie", () => {
   it("lots hors V11/V12 : identiques (id, titre, clé, dépendances, chiffres ; « schutz » sur les lignes hors DL)", () => {
     expect(lotsOhne(NEU).map(ohneSchutzZahl)).toEqual(lotsOhne(COMMIT).map(ohneSchutzZahl));
     expect(lotsOhne(NEU).length).toBeGreaterThan(40);
-    for (const l of lotsOhne(NEU)) expect(l.schutz).toBe(ohneDL(COMMIT.schutz).filter((x) => x.lot === l.id).length);
+    // C2-ROUGES-SUITE (21.12) : la source de paie est lue, le chiffre « schutz » d'un lot compte donc toutes ses lignes, DL comprises
+    for (const l of lotsOhne(NEU)) expect(l.schutz).toBe(COMMIT.schutz.filter((x) => x.lot === l.id).length);
   });
   it("le comparateur voit un écart (témoin) : une ligne changée est détectée", () => {
     const kopie = JSON.parse(JSON.stringify(ohneDL(COMMIT.regler_ohne_wirkung)));

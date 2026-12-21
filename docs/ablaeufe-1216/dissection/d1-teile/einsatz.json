@@ -325,7 +325,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:695",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:724",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -334,7 +334,7 @@
      "cible": "state:bareme (baremRepository.wechseln via App.jsx:7709 strategieWaehlen)"
     }
    ],
-   "ecran": "Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63)",
+   "ecran": "Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
    "bouton": "STRATEGIE_LABEL[k] (Ausgewogen, …)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -461,8 +461,8 @@
    "id": "einsatzsteuerung.vorschlagUebernehmen",
    "titre_de": "Planungsvorschlag übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:219",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:255"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:240",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:278"
    ],
    "ecrit": [
     {
@@ -470,7 +470,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Planungsassistent (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63, monté App.jsx:11322 ; onUebernehmen → App setP)",
+   "ecran": "Planungsassistent (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64, monté App.jsx:11322 ; onUebernehmen → App setP)",
    "bouton": "Übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -489,7 +489,7 @@
    "id": "einsatzsteuerung.vorschlagZuruecknehmen",
    "titre_de": "Übernommenen Vorschlag zurücknehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:225"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:246"
    ],
    "ecrit": [
     {
@@ -497,7 +497,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Planungsassistent (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63 ; onZuruecknehmen → App setP(…,\"\"))",
+   "ecran": "Planungsassistent (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64 ; onZuruecknehmen → App setP(…,\"\"))",
    "bouton": "Zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -516,7 +516,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:270"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:293"
    ],
    "ecrit": [
     {
@@ -524,7 +524,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Planungsassistent › Entwurf (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63 ; onKastenAnlegen → App mut)",
+   "ecran": "Planungsassistent › Entwurf (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64 ; onKastenAnlegen → App mut)",
    "bouton": "Baustelle anlegen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -534,7 +534,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:295",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -547,8 +547,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:295",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:296"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:319"
    ],
    "ecrit": [
     {
@@ -560,7 +560,7 @@
      "cible": "smart_relais_stellen (relaisStellen, interrupteur relais Lage)"
     }
    ],
-   "ecran": "Planungsassistent › Einstellungen › Prüfen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63)",
+   "ecran": "Planungsassistent › Einstellungen › Prüfen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
    "bouton": "Schick das an",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -2155,7 +2155,7 @@
   {
    "appels": [
     "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:222",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:229"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:250"
    ],
    "raison": "« Nicht vorschlagen » / « Nicht so » : état React local (App.jsx:7008 useState), rien de persistant"
   },
@@ -2201,7 +2201,7 @@
   },
   {
    "ecran": "Planungsassistent",
-   "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63",
+   "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
    "profils_vue": "vue plan ; gestes si droit plan"
   },
   {

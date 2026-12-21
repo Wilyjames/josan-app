@@ -6842,8 +6842,8 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.kastenAusSatzAnlegen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:270",
-     "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:293",
+     "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -6896,8 +6896,8 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.vorschlagUebernehmen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:219",
-     "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:240",
+     "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -6919,8 +6919,8 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.vorschlagZuruecknehmen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:225",
-     "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:246",
+     "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -7729,8 +7729,8 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.strategieWaehlen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:695",
-     "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:724",
+     "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/legacy/App.jsx:11346",
      "ausloeser": {
       "art": "klick"
@@ -7791,8 +7791,8 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.relaisSchicken",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:295",
-     "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318",
+     "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/legacy/App.jsx:11349",
      "ausloeser": {
       "art": "klick"
@@ -7802,7 +7802,7 @@
        "art": "cloche",
        "typ": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:295"
+       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
       }
      ],
      "quelle": "D1"
@@ -12600,7 +12600,7 @@
      "ausloeser": {
       "art": "klick"
      },
-     "frist_beleg": "bis Schichtende (selbstAntwortErlaubt, src/modules/bestaetigung/logic.js:105) ; Deadline 24 Std. nach Versand (src/modules/bestaetigung/rueck.js:27)",
+     "frist_beleg": "bis Schichtende (selbstAntwortErlaubt, src/modules/bestaetigung/logic.js:107) ; Deadline 24 Std. nach Versand (src/modules/bestaetigung/rueck.js:27)",
      "meldet": [
       {
        "art": "cloche",

@@ -59,121 +59,151 @@
    {
     "schichtKey": "b0:t0:p0",
     "snap": {
-     "datum": "2026-12-14+0",
-     "uhrzeit": "06:00-14:00",
-     "baustelle": "Baustelle Nord"
+     "d": "2026-12-14",
+     "u": "06:00-14:00",
+     "b": "Baustelle Nord",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b0:t1:p0",
     "snap": {
-     "datum": "2026-12-14+1",
-     "uhrzeit": "06:00-14:00",
-     "baustelle": "Baustelle Nord"
+     "d": "2026-12-15",
+     "u": "06:00-14:00",
+     "b": "Baustelle Nord",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b0:t2:p0",
     "snap": {
-     "datum": "2026-12-14+2",
-     "uhrzeit": "06:00-14:00",
-     "baustelle": "Baustelle Nord"
+     "d": "2026-12-16",
+     "u": "06:00-14:00",
+     "b": "Baustelle Nord",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b0:t3:p0",
     "snap": {
-     "datum": "2026-12-14+3",
-     "uhrzeit": "06:00-14:00",
-     "baustelle": "Baustelle Nord"
+     "d": "2026-12-17",
+     "u": "06:00-14:00",
+     "b": "Baustelle Nord",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b0:t4:p0",
     "snap": {
-     "datum": "2026-12-14+4",
-     "uhrzeit": "06:00-14:00",
-     "baustelle": "Baustelle Nord"
+     "d": "2026-12-18",
+     "u": "06:00-14:00",
+     "b": "Baustelle Nord",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b1:t0:p0",
     "snap": {
-     "datum": "2026-12-14+0",
-     "uhrzeit": "15:00-21:00",
-     "baustelle": "Gleis Zweitanna"
+     "d": "2026-12-14",
+     "u": "15:00-21:00",
+     "b": "Gleis Zweitanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b1:t1:p0",
     "snap": {
-     "datum": "2026-12-14+1",
-     "uhrzeit": "15:00-21:00",
-     "baustelle": "Gleis Zweitanna"
+     "d": "2026-12-15",
+     "u": "15:00-21:00",
+     "b": "Gleis Zweitanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b1:t2:p0",
     "snap": {
-     "datum": "2026-12-14+2",
-     "uhrzeit": "15:00-21:00",
-     "baustelle": "Gleis Zweitanna"
+     "d": "2026-12-16",
+     "u": "15:00-21:00",
+     "b": "Gleis Zweitanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b1:t3:p0",
     "snap": {
-     "datum": "2026-12-14+3",
-     "uhrzeit": "15:00-21:00",
-     "baustelle": "Gleis Zweitanna"
+     "d": "2026-12-17",
+     "u": "15:00-21:00",
+     "b": "Gleis Zweitanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b1:t4:p0",
     "snap": {
-     "datum": "2026-12-14+4",
-     "uhrzeit": "15:00-21:00",
-     "baustelle": "Gleis Zweitanna"
+     "d": "2026-12-18",
+     "u": "15:00-21:00",
+     "b": "Gleis Zweitanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b2:t0:p0",
     "snap": {
-     "datum": "2026-12-14+0",
-     "uhrzeit": "22:00-05:00",
-     "baustelle": "Bahnhof Drittanna"
+     "d": "2026-12-14",
+     "u": "22:00-05:00",
+     "b": "Bahnhof Drittanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b2:t1:p0",
     "snap": {
-     "datum": "2026-12-14+1",
-     "uhrzeit": "22:00-05:00",
-     "baustelle": "Bahnhof Drittanna"
+     "d": "2026-12-15",
+     "u": "22:00-05:00",
+     "b": "Bahnhof Drittanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b2:t2:p0",
     "snap": {
-     "datum": "2026-12-14+2",
-     "uhrzeit": "22:00-05:00",
-     "baustelle": "Bahnhof Drittanna"
+     "d": "2026-12-16",
+     "u": "22:00-05:00",
+     "b": "Bahnhof Drittanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b2:t3:p0",
     "snap": {
-     "datum": "2026-12-14+3",
-     "uhrzeit": "22:00-05:00",
-     "baustelle": "Bahnhof Drittanna"
+     "d": "2026-12-17",
+     "u": "22:00-05:00",
+     "b": "Bahnhof Drittanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b2:t4:p0",
     "snap": {
-     "datum": "2026-12-14+4",
-     "uhrzeit": "22:00-05:00",
-     "baustelle": "Bahnhof Drittanna"
+     "d": "2026-12-18",
+     "u": "22:00-05:00",
+     "b": "Bahnhof Drittanna",
+     "t": "",
+     "f": "150 SA"
     }
    }
   ],
@@ -181,81 +211,101 @@
    {
     "schichtKey": "b0:t0:p0",
     "snap": {
-     "datum": "2026-12-14+0",
-     "uhrzeit": "06:00-14:00",
-     "baustelle": "Baustelle Nord"
+     "d": "2026-12-14",
+     "u": "06:00-14:00",
+     "b": "Baustelle Nord",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b0:t1:p0",
     "snap": {
-     "datum": "2026-12-14+1",
-     "uhrzeit": "06:00-14:00",
-     "baustelle": "Baustelle Nord"
+     "d": "2026-12-15",
+     "u": "06:00-14:00",
+     "b": "Baustelle Nord",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b0:t2:p0",
     "snap": {
-     "datum": "2026-12-14+2",
-     "uhrzeit": "06:00-14:00",
-     "baustelle": "Baustelle Nord"
+     "d": "2026-12-16",
+     "u": "06:00-14:00",
+     "b": "Baustelle Nord",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b0:t3:p0",
     "snap": {
-     "datum": "2026-12-14+3",
-     "uhrzeit": "06:00-14:00",
-     "baustelle": "Baustelle Nord"
+     "d": "2026-12-17",
+     "u": "06:00-14:00",
+     "b": "Baustelle Nord",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b0:t4:p0",
     "snap": {
-     "datum": "2026-12-14+4",
-     "uhrzeit": "06:00-14:00",
-     "baustelle": "Baustelle Nord"
+     "d": "2026-12-18",
+     "u": "06:00-14:00",
+     "b": "Baustelle Nord",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b1:t0:p0",
     "snap": {
-     "datum": "2026-12-14+0",
-     "uhrzeit": "15:00-21:00",
-     "baustelle": "Gleis Zweitanna"
+     "d": "2026-12-14",
+     "u": "15:00-21:00",
+     "b": "Gleis Zweitanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b1:t1:p0",
     "snap": {
-     "datum": "2026-12-14+1",
-     "uhrzeit": "15:00-21:00",
-     "baustelle": "Gleis Zweitanna"
+     "d": "2026-12-15",
+     "u": "15:00-21:00",
+     "b": "Gleis Zweitanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b1:t2:p0",
     "snap": {
-     "datum": "2026-12-14+2",
-     "uhrzeit": "15:00-21:00",
-     "baustelle": "Gleis Zweitanna"
+     "d": "2026-12-16",
+     "u": "15:00-21:00",
+     "b": "Gleis Zweitanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b1:t3:p0",
     "snap": {
-     "datum": "2026-12-14+3",
-     "uhrzeit": "15:00-21:00",
-     "baustelle": "Gleis Zweitanna"
+     "d": "2026-12-17",
+     "u": "15:00-21:00",
+     "b": "Gleis Zweitanna",
+     "t": "",
+     "f": "150 SA"
     }
    },
    {
     "schichtKey": "b1:t4:p0",
     "snap": {
-     "datum": "2026-12-14+4",
-     "uhrzeit": "15:00-21:00",
-     "baustelle": "Gleis Zweitanna"
+     "d": "2026-12-18",
+     "u": "15:00-21:00",
+     "b": "Gleis Zweitanna",
+     "t": "",
+     "f": "150 SA"
     }
    }
   ],

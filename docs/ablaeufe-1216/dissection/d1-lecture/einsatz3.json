@@ -12,12 +12,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/meineSchicht.js": {
-   "lignes": 62,
+   "lignes": 64,
    "tranches": [
     [
      1,
-     62,
-     "D3/mi-6 : à qui est cette Schicht. ficheMehrdeutig (deux fiches au même nom sans maId qui tranche), istMeineSchicht (maId cellule vs id fiche d'abord, sinon gleicherName), meineFiche (maId de session d'abord ; si l'interrupteur mae:fiche_mehrdeutig_streng est allumé et le nom ambigu → null ; sinon maByName = premier homonyme). Lecture pure, aucune écriture, aucun signal, profil mitarbeiter (MaPlan). Remarque : à AUS (défaut) le second homonyme sans maId voit encore les Schichten du premier (fuite connue, assumée)."
+     64,
+     "D3/mi-6 : à qui est cette Schicht. ficheMehrdeutig (deux fiches au même nom sans maId qui tranche), istMeineSchicht (maId cellule vs id fiche d'abord, sinon gleicherName), meineFiche (maId de session d'abord ; si l'interrupteur mae:fiche_mehrdeutig_streng est allumé et le nom ambigu → null ; sinon maByName = premier homonyme). Lecture pure, aucune écriture, aucun signal, profil mitarbeiter (MaPlan). Remarque : à AUS (défaut) le second homonyme sans maId voit encore les Schichten du premier (fuite connue, assumée). · Nachgelesen 21.12 (Diff seit 68910c1afe): I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219) : import nurIchAn ; istMeineSchicht : quand la case et la fiche ne portent pas toutes deux un maId, AN rend false (plus de repli au nom), AUS le nom comme hier. Pur, aucune écriture."
     ]
    ]
   },
@@ -203,7 +203,7 @@
   "src/modules/einsatzsteuerung/logic.js:4249 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change.",
   "src/modules/einsatzsteuerung/logic.js:5444 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4.",
   "src/modules/einsatzsteuerung/logic.js:1517 — scoreBeitraege résout le candidat par maByName (premier homonyme) : Stundensatz, note, Scheine et proximité d un homonyme peuvent être prêtés à l autre dans l explication du score.",
-  "src/modules/einsatzsteuerung/meineSchicht.js:61 — interrupteur mae:fiche_mehrdeutig_streng AUS par défaut : sans maId de session, le second homonyme reçoit la fiche (et les Schichten) du premier.",
+  "src/modules/einsatzsteuerung/meineSchicht.js:63 — interrupteur mae:fiche_mehrdeutig_streng AUS par défaut : sans maId de session, le second homonyme reçoit la fiche (et les Schichten) du premier.",
   "src/modules/einsatzsteuerung/logic.js:3815 — benachrichtigungenBuendeln regroupe par nom (wer) et non par maId : deux homonymes touchés reçoivent un seul paquet de changements mêlés.",
   "src/modules/einsatzsteuerung/logic.js:4582 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date.",
   "src/modules/einsatzsteuerung/logic.js:3387 — fahrtKostenTeilen : la somme des parts arrondies peut manquer 1–2 centimes (10,00 € / 3 = 9,99 €), non attribués par choix, décision du propriétaire en attente.",

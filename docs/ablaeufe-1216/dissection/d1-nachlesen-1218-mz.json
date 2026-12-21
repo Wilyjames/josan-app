@@ -593,51 +593,51 @@
    ]
   },
   "src/modules/bestaetigung/repository.js": {
-   "lignes": 1166,
+   "lignes": 1171,
    "tranches": [
     [
      1,
-     100,
-     "Porte des confirmations (state:conf2, state:warueck, state:planungsfaelle, state:erinner) : imports (storage, torwache, d6 positions, dates, woche.js weekEinsaetze/setBestaetigungsTor — appels seulement, paie : B — notifications, logic, rueck, versionierung, zellnameFiche, verlauf, rôles), spure (journal sans attendre), melde, v1 (lecture legacy sous A22), clés, antwortRechtFehler (MA : seulement sa Schicht, nom ou maId ; sinon droit bestaetigung du rôle), REJEU_FENSTER_MS."
-    ],
-    [
      101,
-     281,
-     "bestaetigungBackend, uid, nurWoche, materialisiereLegacy (une confirmation v1 devient tri-état par Schicht) ; kv.list (pose le Bestätigungstor de woche.js) ; kv.antwort (motif obligatoire pour abgelehnt, clé fiche CONF2-2, rejeu hors ligne, refus si l'Einsatzleitung a écrit plus récemment, empreinte+snap, stellvertretend, gedeckt, trace schicht_<statut>) ; kv.wocheBestaetigen (lot, gedeckt de la semaine, trace woche_bestaetigt). Écriture : state:conf2."
+     "Porte des confirmations (state:conf2, state:warueck, state:planungsfaelle, state:erinner) : imports (storage, torwache, d6 positions, dates, woche.js weekEinsaetze/setBestaetigungsTor — appels seulement, paie : B — notifications, logic, rueck, versionierung, zellnameFiche, verlauf, rôles), spure (journal sans attendre), melde, v1 (lecture legacy sous A22), clés, antwortRechtFehler (MA : seulement sa Schicht, nom ou maId ; sinon droit bestaetigung du rôle), REJEU_FENSTER_MS. · Nachgelesen 21.12 (Diff seit 3529e6f760): C2 I161b (1a81538f91, 19.12) : kv.list, après setBestaetigungsTor, pose aussi appTorSetzen({ bestaetigungsTorGeladen: true }) (modules/v2/kern/appTor.js) dans le même try (hors app : rien). I157d (de9830d913, ma:sicht_nur_ich_1219, AUS = rien) : import eigeneSchichtenVon ; antwort (geste du MA lui-même : non stellvertretend, quelle « app ») et wocheBestaetigen (non stellvertretend) filtrent alleSchichten par eigeneSchichtenVon(…, maId) AVANT de déplier la confirmation v1 ; procuration et gestes Dispo inchangés. Mêmes écritures KV/RPC qu'avant, aucun nouvel appel d'écriture."
     ],
     [
-     282,
-     365,
+     102,
+     286,
+     "bestaetigungBackend, uid, nurWoche, materialisiereLegacy (une confirmation v1 devient tri-état par Schicht) ; kv.list (pose le Bestätigungstor de woche.js) ; kv.antwort (motif obligatoire pour abgelehnt, clé fiche CONF2-2, rejeu hors ligne, refus si l'Einsatzleitung a écrit plus récemment, empreinte+snap, stellvertretend, gedeckt, trace schicht_<statut>) ; kv.wocheBestaetigen (lot, gedeckt de la semaine, trace woche_bestaetigt). Écriture : state:conf2. · Nachgelesen 21.12 (Diff seit 3529e6f760): C2 I161b (1a81538f91, 19.12) : kv.list, après setBestaetigungsTor, pose aussi appTorSetzen({ bestaetigungsTorGeladen: true }) (modules/v2/kern/appTor.js) dans le même try (hors app : rien). I157d (de9830d913, ma:sicht_nur_ich_1219, AUS = rien) : import eigeneSchichtenVon ; antwort (geste du MA lui-même : non stellvertretend, quelle « app ») et wocheBestaetigen (non stellvertretend) filtrent alleSchichten par eigeneSchichtenVon(…, maId) AVANT de déplier la confirmation v1 ; procuration et gestes Dispo inchangés. Mêmes écritures KV/RPC qu'avant, aucun nouvel appel d'écriture."
+    ],
+    [
+     287,
+     370,
      "Accès tables : sb (supabase dynamique), isoJahrKw, zuweisungIdFinden (schichten.source_key → zuweisungen de eigene_mitarbeiter_id), rpcAntwort (schicht_bestaetigen/ablehnen/pendeln), rpcWoche (woche_bestaetigen), clé bestaetigung:woche_nur_gezeigt_1213 (lue par schalterAn sans === true — mineur) → une RPC par Schicht montrée ; wocheAblehnungNurKommend, positionenNachziehen."
     ],
     [
-     366,
-     470,
+     371,
+     475,
      "_bestaetigungRepositoryRoh.antwort (droit, motif, planTor, écriture KV puis RPC en double écriture, cloche de statut avec instant, cloches de la Schicht soldées) ; wocheBestaetigen (même porte planTorWoche, RPC semaine, cloche « Ganze Woche ») ; zuruecknehmen (motif obligatoire, refus gardés sous la clé n°181, trace, cloche « bitte bestätigen » reposée par zurueckGlocke)."
     ],
     [
-     471,
-     630,
+     476,
+     635,
      "bloeckeVerschieben (renumérotation b>=ab avec clientRequestId mémorisé, gedeckt suivi, positionsUmbau U6, retours et cas suivis, trace) ; zeileEntfernt (motif obligatoire, réindexation d'une ligne supprimée, trace) ; bestaetigungRepository = seriellesRepository(state:conf2, garde torWache(bestaetigung)) ; gesteTs posé au geste."
     ],
     [
-     631,
-     760,
+     636,
+     765,
      "File des retours WhatsApp : AUSSTEHEND (saisis mais pas encore rangés, garde beforeunload « Rückmeldung noch nicht gespeichert »), uebersicht/offeneFaelleAlle (lectures), erfassen (rétroactif réservé à l'Einsatzleiter avec motif et source, doublon par id et clientRequestId, mode nachConf2 sous clé, trace whatsapp_rueckmeldung_erfasst). Écriture : state:warueck."
     ],
     [
-     761,
-     976,
+     766,
+     981,
      "erinnern (une relance par minute au plus, REJEU_FENSTER_MS, trace) ; zuruecknehmen d'un retour validé (motif, nimmRueckZurueck, mois clos, statut zurueckgenommen, cloche reposée) ; validieren (rétroactif, Schichten couvertes, refus de semaine seulement à venir sous clé, last-write-wins, mois clos sur toutes les Schichten sous sperreAlleSchichten, cloches soldées) ; verwerfen ; fallErledigt. Écritures : state:conf2, state:warueck, state:planungsfaelle."
     ],
     [
-     977,
-     1105,
+     982,
+     1110,
      "abwesenheitAbgleichen (après la fenêtre de chargement : Schichten confirmées en conflit avec une absence → pendeln/abgelehnt selon P48, motif, planungs_fall, cloches Dispo et MA, double écriture planungs_faelle, invalidation des requêtes ; mois clos jamais touchés) ; rueckRepository sériel avec garde (lectures sans garde) ; annonce au pont Ausfall du Zwilling."
     ],
     [
-     1106,
-     1166,
+     1111,
+     1171,
      "seedeDemoBestaetigung : semaine de démonstration (noms inventés, retours WhatsApp et téléphone fictifs) écrite par sSet sans attendre — démo seulement."
     ]
    ]
@@ -963,27 +963,27 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": {
-   "lignes": 762,
+   "lignes": 795,
    "tranches": [
     [
      1,
-     62,
-     "En-tête (n'écrit rien, pose au clic par onUebernehmen), imports planung/assistent/zwillingRegler r36 et medizinUrteil, SATZ_FEHLT, tagText (T12:00 local), schluessel bi|pi|d, isoAus."
-    ],
-    [
      63,
-     147,
-     "Props (portes de l'hôte, telefon) et états : brouillon repris de zwillingBlaseLesen si la semaine concorde, satzAbholen retire UNE fois la phrase du Josan-Assistent au montage (useState initialiseur)."
+     "En-tête (n'écrit rien, pose au clic par onUebernehmen), imports planung/assistent/zwillingRegler r36 et medizinUrteil, SATZ_FEHLT, tagText (T12:00 local), schluessel bi|pi|d, isoAus. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture."
     ],
     [
+     64,
      148,
-     321,
-     "Logique : liste Zu tun + abgelehnteDerWoche, attente du serveur médical (medizinVerdeckt/medizinVorab), uebernehmen/zuruecknehmen/ersetzen par la porte ; alleUebernehmen enchaîne sans s'arrêter au premier refus ; useEffect sans dépendances réenregistre onZwillingBereit à chaque rendu ; relaisSchicken via auftragAusfuehren puis relaisStellen."
+     "Props (portes de l'hôte, telefon) et états : brouillon repris de zwillingBlaseLesen si la semaine concorde, satzAbholen retire UNE fois la phrase du Josan-Assistent au montage (useState initialiseur). · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture."
     ],
     [
-     322,
-     762,
-     "Rendu : tiroir téléphone, champ phrase (Lot H) et Kasten anlegen, onglets Zu tun / Vorschlag / Vergleich / Einstellungen, filtres et chips frei, r36 (LueckeStunden, VorschlagWirkung), adresses, matrice, Verantwortung ; pas de <select>, gestes absents ou désactivés en nurLesen."
+     149,
+     345,
+     "Logique : liste Zu tun + abgelehnteDerWoche, attente du serveur médical (medizinVerdeckt/medizinVorab), uebernehmen/zuruecknehmen/ersetzen par la porte ; alleUebernehmen enchaîne sans s'arrêter au premier refus ; useEffect sans dépendances réenregistre onZwillingBereit à chaque rendu ; relaisSchicken via auftragAusfuehren puis relaisStellen. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture."
+    ],
+    [
+     346,
+     795,
+     "Rendu : tiroir téléphone, champ phrase (Lot H) et Kasten anlegen, onglets Zu tun / Vorschlag / Vergleich / Einstellungen, filtres et chips frei, r36 (LueckeStunden, VorschlagWirkung), adresses, matrice, Verantwortung ; pas de <select>, gestes absents ou désactivés en nurLesen. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture."
     ]
    ]
   },
@@ -1128,12 +1128,12 @@
    ]
   },
   "src/modules/ma-suche/mq.js": {
-   "lignes": 3,
+   "lignes": 9,
    "tranches": [
     [
      1,
-     3,
-     "Constante MQ_SUCHE { blatt: true } : la recherche en feuille est câblée en dur, pas derrière une clé de schalter."
+     9,
+     "Constante MQ_SUCHE { blatt: true } : la recherche en feuille est câblée en dur, pas derrière une clé de schalter. · Nachgelesen 21.12 (Diff seit 563cd74026): fix:ma_suche_ersatz_1218 (f79f50541d, caa66962ea ; AUS) : MQ_SUCHE.blatt n'est plus câblé à true : getter suchBlattAn() qui lit readFromKarte()[« fix:ma_suche_ersatz_1218 »] (lib/schalterKarte.js) — « an » → false (repli MaSearch), clé absente, autre valeur ou carte illisible → true comme hier. Lecture de la carte des clés seulement."
     ]
    ]
   }

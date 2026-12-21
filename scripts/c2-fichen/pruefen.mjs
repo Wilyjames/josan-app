@@ -23,7 +23,8 @@ export const KONTO1 = /-121[3-8]\.md$/;
 // Clés OFF VOULUES (décision du Chef, 19.12.2026) : ces fiches seules disent « Empfehlung: aus (Entscheidung Chef) » au lieu de
 // « Empfehlung: an ». Liste fermée, par nom de fiche : toute autre fiche garde la règle « Empfehlung: an » ; une fiche listée qui
 // dit encore « an » (ou rien) est signalée. Ajouter une fiche ici = décision du Chef, pas un contournement.
-export const GEWOLLT_AUS = Object.freeze(["concept-v2-events-factures-1219.md", "concept-v2-zwilling-suite-1218.md", "concept-v2-audit-zwilling-1218.md"]);
+// C2-ROUGES-SUITE (21.12) : concept-v2-audit-zwilling-1218.md SORT de la liste — le Chef l'a passée « an » (n°159, 84c53f141db).
+export const GEWOLLT_AUS = Object.freeze(["concept-v2-events-factures-1219.md", "concept-v2-zwilling-suite-1218.md"]);
 const AUS_CHEF = /Empfehlung\s*:\s*\**\s*aus\s*\(Entscheidung Chef\)/;
 
 // mots français courants : une ligne **Profil** qui en contient n'est pas en allemand (le texte entre ` ` est ignoré)

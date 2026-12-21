@@ -2,6 +2,7 @@ src/legacy/App.jsx
 src/lib/befehle.js
 src/lib/befehle.metier.js
 src/modules/abwesenheit/aenderung.js
+src/modules/abwesenheit/aenderungMaId.js
 src/modules/abwesenheit/aenderungSpur.js
 src/modules/abwesenheit/antragMaId.js
 src/modules/abwesenheit/arbeitStattUrlaub.js
@@ -188,6 +189,7 @@ src/modules/durchfuehrung/repository.js
 src/modules/durchfuehrung/sucheQuellen.js
 src/modules/einsatzsteuerung/absenzZeilen.js
 src/modules/einsatzsteuerung/adressVorschlag.js
+src/modules/einsatzsteuerung/assistentOben1220.jsx
 src/modules/einsatzsteuerung/auditFix1208.js
 src/modules/einsatzsteuerung/avisEinePlanWoche.js
 src/modules/einsatzsteuerung/aviseNurOffen.js
@@ -239,6 +241,7 @@ src/modules/einsatzsteuerung/planStille.js
 src/modules/einsatzsteuerung/planUnterkunft1214.js
 src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx
 src/modules/einsatzsteuerung/planWirkung/wirkungRechnen.js
+src/modules/einsatzsteuerung/planungsPanel1218.js
 src/modules/einsatzsteuerung/praesenzSchlag.js
 src/modules/einsatzsteuerung/repository.js
 src/modules/einsatzsteuerung/saat.js
@@ -274,6 +277,7 @@ src/modules/koordination/components/entscheidungsfeldZielStil.js
 src/modules/koordination/eskalationServer.js
 src/modules/koordination/faktenVerlauf.js
 src/modules/koordination/gfAbteilungSteuerung.js
+src/modules/koordination/gfCockpitSchnell1220.js
 src/modules/koordination/gfKontrolle.js
 src/modules/koordination/gfLeitlinien.js
 src/modules/koordination/gfPeriode.js
@@ -437,6 +441,7 @@ src/modules/maHeute/homonymSchalter.js
 src/modules/maHeute/kopfNichtStoeren.js
 src/modules/maHeute/logic.js
 src/modules/maHeute/maKette.js
+src/modules/maHeute/nurIch1219.js
 src/modules/maHeute/planPastilleN1.js
 src/modules/maHeute/sakraAushangMaId.js
 src/modules/maHeute/stil.js
