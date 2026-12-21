@@ -4,7 +4,7 @@
 //  serveur vite local (127.0.0.1) + paie servie par son nom seulement (scripts/paie-attrappe), scène szene/carte.html
 //  (carte read_from de prod relevée + clés du Planspiel simulées AN, ?alle=1). DONNÉES INVENTÉES. Toute requête hors
 //  127.0.0.1 est coupée. Jamais le site prod. Rien n'est écrit hors du dossier de captures.
-//  Usage : node scripts/planspiel-carte-1221/carte-390.mjs [--probe] [--nur=id1,id2]
+//  Usage : node scripts/planspiel-carte-1221/carte-390.mjs [--probe] [--nur=id1,id2] [--vues=vues-lot.mjs --sortie=docs/…]
 //  Sortie : docs/plan-1217/compte3/captures-planspiel-carte-1221/<id>.jpg + texte.json (texte visible de chaque vue).
 // ============================================================
 import { createServer } from "vite";
@@ -15,9 +15,9 @@ import path from "node:path";
 const HIER = path.dirname(new URL(import.meta.url).pathname);
 const DEPOT = path.resolve(HIER, "../..");
 const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([a-z-]+)(?:=(.*))?$/.exec(a); return m ? [m[1], m[2] ?? true] : [a, true]; }));
-const AUS = path.join(DEPOT, "docs/plan-1217/compte3/captures-planspiel-carte-1221");
+const AUS = path.join(DEPOT, typeof ARG.sortie === "string" ? ARG.sortie : "docs/plan-1217/compte3/captures-planspiel-carte-1221");   // L3 1221 : --sortie=<dossier> (défaut : la carte)
 const SZENE = "scripts/planspiel-carte-1221/szene/carte.html";
-const { VUES } = await import(path.join(HIER, "vues.mjs"));
+const { VUES } = await import(path.join(HIER, typeof ARG.vues === "string" ? ARG.vues : "vues.mjs"));   // L3 1221 : --vues=<fichier> (défaut : la carte)
 
 async function oeffnen(browser, basis, query) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "light", timezoneId: "Europe/Berlin", locale: "de-DE", hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
