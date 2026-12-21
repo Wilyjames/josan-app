@@ -19,7 +19,7 @@
 //  AUS (clé absente ou ≠ « an ») : chaîne vide → V2Stil rend exactement le même texte qu'avant (octet).
 //  PUR : aucune I/O ; import : le lecteur de clés seulement.
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { neuUntenAn, neuUntenCss } from "../../../lib/neuUnten1221.jsx";
 
 const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
 
@@ -81,4 +81,4 @@ export function regelnFuer(anker, zusatz = null) {
 }
 
 /** Le CSS à ajouter à V2Stil : vide si aucune clé de paquet n'est « an ». */
-export const seitenDazu = () => PAKETE.filter((p) => an(p.schluessel)).map((p) => regelnFuer(p.anker, p.zusatz).join("")).join("");
+export const seitenDazu = () => PAKETE.filter((p) => an(p.schluessel)).map((p) => regelnFuer(p.anker, p.zusatz).join("")).join("") + (neuUntenAn() ? neuUntenCss() : "");   // C2-NEU-UNTEN : css:neu_unten_1221 aussi dans la feuille V2 (Mein Zwilling n'a pas de fil d'Ariane) ; AUS : ""
