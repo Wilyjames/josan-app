@@ -6,7 +6,8 @@
 //  Une partie dont une clé de lecture est AUS n'est pas montée (« Ausgeschaltet … nichts gelesen ») ; un écran qui ne rend rien
 //  pour ce profil le dit ; un écran qui tombe ne fait pas tomber le niveau. Pas de <select>, pas de px sauf 1px.
 // ============================================================
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { schalterAn } from "../../../lib/schalterKarte.js";
 
 /** L'écran de chaque partie (dossierInnen1221.js#TEILE). REPRISE (21.12, V2_HOSTS gelé n°146) : VIDE. Les écrans V2
  *  (V2Dossier.jsx, EntscheidungAnlegen.jsx, V2Ausfuehrung.jsx, V2Krise.jsx, anschluss/EchtAnsicht.jsx, V2Selbst.jsx) ne sont donnés
@@ -14,11 +15,51 @@ import React, { useLayoutEffect, useRef, useState } from "react";
  *  dans leurs propres écrans) → chaque partie prête dit « nicht verfügbar » (BLOQUÉ). Ce fichier n'importe pas la V2. */
 export const MONTAGE = Object.freeze({});
 
+/** HÔTES (21.12, autorisation du Chef, LISTE-BLOQUE-HOTES-1221) : ce fichier est inscrit dans V2_HOSTS avec ses cibles exactes.
+ *  Clé fix:planspiel_l4_ecrans_v2_1221 (livrée AUS, pas de ligne dans plan.js) : AUS = la vue de la reprise à l'octet, aucun module V2
+ *  chargé (import() dynamique, jamais exécuté) ; AN = chaque partie prête monte son écran V2, tel qu'ailleurs dans l'app. */
+export const ECRANS_V2_SCHALTER = "fix:planspiel_l4_ecrans_v2_1221";
+export function ecransV2An(an = schalterAn) {
+  try { return an(ECRANS_V2_SCHALTER) === true; } catch { return false; }
+}
+let ecransV2 = null, ecransV2P = null;
+/** Charge les écrans V2 (import() dynamique : appelé seulement sous la clé AN) ; rend la MONTAGE réelle. */
+export function ecransV2Laden() {
+  if (!ecransV2P) {
+    ecransV2P = Promise.all([
+      import("../../v2/ansicht/V2Dossier.jsx"), import("../../v2/ansicht/entscheidung/EntscheidungAnlegen.jsx"), import("../../v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx"),
+      import("../../v2/ansicht/V2Krise.jsx"), import("../../v2/anschluss/EchtAnsicht.jsx"), import("../../v2/ansicht/V2Selbst.jsx"),
+    ]).then(([d, e, a, k, w, s]) => (ecransV2 = Object.freeze({
+      dossier: () => <d.V2Dossier />,
+      entscheidung: () => e.entscheidungDazu(),
+      ausfuehrung: () => a.ausfuehrungDazu(),
+      krise: () => <k.V2Krise />,
+      signale: () => <w.EchtWochenplan />,
+      selbst: () => <s.V2Selbst />,
+    })));
+    ecransV2P.catch(() => { ecransV2P = null; });
+  }
+  return ecransV2P;
+}
+/** La MONTAGE réelle déjà chargée (null tant que rien n'est chargé — clé AUS : toujours null). */
+export const ecransV2Stand = () => ecransV2;
+function useEcransV2(an) {
+  const [m, setM] = useState(null);
+  useEffect(() => {
+    if (!an || ecransV2) return undefined;
+    let lebt = true;
+    ecransV2Laden().then((x) => { if (lebt) setM(x); }, () => {});
+    return () => { lebt = false; };
+  }, [an]);
+  return an ? (m || ecransV2) : null;
+}
+
 export const TEXT = Object.freeze({
   aus: "Ausgeschaltet: dieser Teil liest nichts, solange dieser Schalter aus ist.",
   leer: "Für dein Profil gibt es hier nichts zu sehen, oder es ist noch nichts gelesen.",
   fehler: "Ansicht nicht geladen.",
   gesperrt: "Ansicht nicht verfügbar.",
+  laedt: "Ansicht wird geladen …",
   einleitung: "Hier sind die Teile des Dossiers aus dem Konzept V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja.",
   bereit: "Eingeschaltet: alles, was dieser Teil zum Lesen braucht.",
   nichtBereit: "Nicht eingeschaltet.",
@@ -73,14 +114,16 @@ export function schalterSatz(t) {
   return `${t.bereit ? TEXT.bereit : TEXT.nichtBereit}${zus.length ? ` ${TEXT.zusatz(an, zus.length)}` : ""}`;
 }
 
-function Teil({ t, montage }) {
+function Teil({ t, montage, laedt = false }) {
   return (
     <section className="psdi-teil" id={`psdi-${t.id}`} aria-label={t.titel} data-psdi-teil={t.id} data-psdi-bereit={t.bereit ? "1" : "0"}>
       <h3>{t.titel} <span className="psdi-par">{`Konzept ${t.paragraphen.map((p) => `§${p}`).join(", ")}`}</span></h3>
       <p className="psdi-satz">{t.satz}</p>
       <p className="psdi-wo">{`Dieselbe Ansicht wie in: ${t.woSonst}`}</p>
       <p className="psdi-wo" data-psdi-schalter={t.schalter.map((s) => `${s.name}=${s.an ? "an" : "aus"}`).join(" ")}>{schalterSatz(t)}</p>
-      {t.bereit && typeof montage[t.id] !== "function"
+      {t.bereit && laedt
+        ? <p className="psdi-stand" role="status" data-psdi-zustand="laedt">{TEXT.laedt}</p>
+        : t.bereit && typeof montage[t.id] !== "function"
         ? <p className="psdi-stand" role="status" data-psdi-zustand="nicht-verfuegbar">{TEXT.gesperrt}</p>
         : t.bereit
         ? <Grenze><Montiert id={t.id} montage={montage} /></Grenze>
@@ -91,6 +134,10 @@ function Teil({ t, montage }) {
 
 /** La vue du niveau. Props de la couche (host/innenSchicht.jsx) : innen (dossierInnen1221.js#dossierModell), pfad, onZiel, onZurueck. */
 export default function DossierInnen1221({ innen, pfad = [], onZiel, onZurueck, montage = MONTAGE }) {
+  const v2an = montage === MONTAGE && ecransV2An();
+  const m = useEcransV2(v2an);
+  const mont = v2an && m ? m : montage;
+  const laedt = v2an && !m;
   const teile = innen && Array.isArray(innen.teile) ? innen.teile : [];
   const springen = (id) => { try { const z = document.getElementById(`psdi-${id}`); if (z && z.scrollIntoView) z.scrollIntoView({ block: "start" }); } catch { /* sans défilement */ } };
   return (
@@ -110,7 +157,7 @@ export default function DossierInnen1221({ innen, pfad = [], onZiel, onZurueck, 
       <ul className="psdi-inhalt" aria-label="Teile">
         {teile.map((t) => <li key={t.id}><button type="button" onClick={() => springen(t.id)}>{t.titel}</button></li>)}
       </ul>
-      {teile.map((t) => <Teil key={t.id} t={t} montage={montage} />)}
+      {teile.map((t) => <Teil key={t.id} t={t} montage={mont} laedt={laedt} />)}
     </div>
   );
 }
