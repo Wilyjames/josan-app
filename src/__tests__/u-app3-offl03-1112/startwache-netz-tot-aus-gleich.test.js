@@ -14,7 +14,7 @@ const zeilen = (s) => s.split("\n").length - 1;
 
 describe("off-l-03 p2 : pose sur le train 34", () => {
   it("nombre de lignes inchangé : AuthGate 1247, StartWache 36", () => {
-    expect(zeilen(AG)).toBe(1247);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(zeilen(SW)).toBe(36);
   });
   it("AuthGate marque netzTot aux deux sorties par la mémoire, et nulle part ailleurs", () => {

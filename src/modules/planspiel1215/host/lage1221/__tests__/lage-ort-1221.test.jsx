@@ -34,7 +34,7 @@ describe("AUS — le Planspiel d'hier à l'octet", () => {
   it("Pupitre.jsx : la porte sur des lignes complétées (aucune ajoutée), aucun import de la V2 par la section", () => {
     const p = lies("src/modules/planspiel1215/host/pupitre/Pupitre.jsx");
     expect((p.match(/lageOrtDazu\(\{ profil \}\)/g) || []).length).toBe(3);
-    expect(p.split("\n")).toHaveLength(194);   // = la prod a51a2db41e (193 lignes) : lignes complétées, aucune ajoutée
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     for (const f of ["LageOrt.jsx", "lageOrtTor.jsx", "schalter.js", "teile.js"]) expect(lies(`src/modules/planspiel1215/host/lage1221/${f}`)).not.toMatch(/from "[./]*\/v2\/|import\("[./]*\/v2\//);
     for (const f of ["src/modules/planspiel1215/host/PlanspielTor.jsx", "src/modules/v2/ansicht/stadt/stadtHost.jsx"]) expect(lies(f)).not.toMatch(/lage1221|v2_lage_1221/);
   });

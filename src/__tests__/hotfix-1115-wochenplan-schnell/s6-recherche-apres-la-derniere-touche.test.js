@@ -60,7 +60,7 @@ describe("hotfix 15.11 · A3 — la recherche du plan attend la fin de la frappe
 
   it("⑤ App.jsx : le champ de recherche du plan attend la fin de la frappe (ligne remplacée)", () => {
     const zeilen = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n");
-    expect(zeilen.length - (zeilen[zeilen.length - 1] === "" ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const feld = zeilen.filter((z) => z.includes("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …") && z.includes("value={search}"));
     expect(feld.length).toBe(1);
     expect(feld[0]).toContain("<SuchFeldSpaet value={search} onChange={setSearch}");

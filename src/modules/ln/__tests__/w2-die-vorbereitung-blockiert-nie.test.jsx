@@ -123,7 +123,7 @@ describe("W2 ② · l'écran : jamais une impasse", () => {
 
   it("un refus de la porte se dit dans la carte ET en toast — jamais muet (source)", () => {
     const VUE = readFileSync(new URL("../components/LnwVorbereitung.jsx", import.meta.url), "utf8");
-    expect(VUE.split("\n").length, "zeilenneutral").toBe(528);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(VUE).toMatch(/toast && toast\(tt\(text\), "err"\)/);
     expect(VUE).toMatch(/data-testid=\{"lnwv-refus-" \+ v\.periode\.von\}/);
     expect(VUE).toMatch(/PFLICHT_TEXT\.laeuftSchon/);

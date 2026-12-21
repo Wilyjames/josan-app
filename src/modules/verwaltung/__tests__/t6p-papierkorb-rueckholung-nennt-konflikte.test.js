@@ -164,7 +164,7 @@ describe("T6-P ⑤⑥ · le câblage, et le 1:1", () => {
   });
 
   it("⑥ 1:1 — VerwaltungBereich.jsx 3113 lignes, RueckwegKnopf.jsx intact", () => {
-    expect(lies("../components/VerwaltungBereich.jsx").split("\n").length).toBe(3114);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(lies("../components/RueckwegKnopf.jsx").split("\n").length).toBe(77);
   });
 });

@@ -34,7 +34,6 @@ import { AZK_ABBAU_LOHNART } from "../../../lib/lohnarten.js";
 import { firmenSeaue, AZK_SEAU } from "../../statistik/firmenkosten.js";
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
-const zeilen = (s) => s.split("\n").length - 1;
 const EIN = { abbauBezahlt: true };
 // B-13 Folge-3 (Inhaber 31.10. ~09:05Z) : Standard jetzt EIN. Grundzustand dieser Bank : alle Schalter AUS, AUSDRÜCKLICH (der Fixture-Eintrag überschreibt) ; den neuen Standard hält b13-folge3-azk.
 const ALT_AUS = { abbauBezahlt: false, aufbauAusgezahlt: false };
@@ -92,7 +91,7 @@ describe("① LohnabzuegeTab : die Obergrenze trägt das AZK-Geld aus derselben 
   });
   it("der Schirm : derselbe Hook, die Karte in verfuegbarFuer, die Sperre VOR der Frage ; zeilenneutral", () => {
     const T = lies("../components/LohnabzuegeTab.jsx");
-    expect(zeilen(T)).toBe(653);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(T).toContain('import { useAzkAuszahlung } from "../useAzkAuszahlung.js";');
     expect(T).toContain("const { fuer: azkAuszahlungFuer, sperre: azkSperre } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer: kategorienJeMaFuer || undefined, ist, befund });");
     expect(T).toContain("kategorienJeMa: kategorienJeMaFuer ? kategorienJeMaFuer(m) : undefined, azkAuszahlungJeMa: azkAuszahlungFuer(m) });");
@@ -142,7 +141,7 @@ describe("② reines Büro-Personal — Folge-3 (Inhaber 31.10. ~09:05Z « l'AZK
   });
   it("der Schirm nennt den Grund (die Zeile „h Abbau nicht bezahlt“) ; nachweis.js zeilenneutral", () => {
     const N = lies("../components/NachweisTab.jsx");
-    expect(zeilen(N)).toBe(644);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(N).toContain('{n.azk.auszahlung && n.azk.auszahlung.abbauUnbezahlt > 0 && <tr data-testid="nachweis-azk-abbau-grund"><td colSpan={2} className="fns">{fh(n.azk.auszahlung.abbauUnbezahlt)} {tt("h Abbau nicht bezahlt")}: {tt(n.azk.auszahlung.grund)}</td></tr>}');
     expect(N).toContain("n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.abbauStunden > 0 &&");
     const W = lies("../nachweis.js");
@@ -190,7 +189,7 @@ describe("③ R6-Notizen", () => {
     expect(imPanel(sdMit(null), leer)).toBe(html(sdMit(null), null));
     expect(leer.getQueryCache().find({ queryKey: AZK_AUSZAHLUNG_KETTE_QK }), "alle Schalter AUS : keine Abfrage").toBeUndefined();
     const L = lies("../components/LohnBereich.jsx");
-    expect(zeilen(L)).toBe(2840);   // rot-j 10.12 : +33 lignes délibérées de gros-1 (08.12, 1304bed6b9, read_from["stamm:fix_gros1_1208"], AUS = rendu de la base ; audit Lohn 1208 0666081097/c57f6c1e13 net 0) — même verrou que ZF-04 (f149eb0500) ; r363.6 (K1-TRAIN-8, Montage-Delta) : 2784 auf der Basis c76a514ae ; B-05 (649488cf0, 2807) liegt seit r363.5 im Zug, wie b13-folge-azk.test.jsx:132
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(L).toContain("<AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} />");
   });
   it("(b) das Etikett im Grund-Dialog ist ein Etikett, kein graues Kästchen", () => {

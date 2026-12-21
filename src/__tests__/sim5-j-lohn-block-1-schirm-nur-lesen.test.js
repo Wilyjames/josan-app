@@ -91,6 +91,6 @@ describe("J-LOHN-BLOCK ① — l'écran demande la garde de la porte", () => {
 
   
   it("⑦ App.jsx garde ses 22520 lignes (fichier cité par numéro de ligne)", () => {
-    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

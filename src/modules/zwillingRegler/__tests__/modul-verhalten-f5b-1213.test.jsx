@@ -194,7 +194,7 @@ describe("③ LN : préparé, contrôlé avant envoi, Rücklauf prévu, Postfach
     // l'écran LN : LnPruefPanel (rendu dans les deux mises en page de LnManagementView, que des bancs figent à l'octet)
     const pp = "src/modules/ln/components/LnPruefPanel.jsx";
     expect(lies(pp).split("<LnZwillingPanel mgmt={{ liste, alleWochenListe: alleWochen }} />").length - 1).toBe(2);
-    expect(lies(pp).split("\n").length - 1).toBe(210);   // aucune ligne neuve (210 lignes hier)
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     aufBestehenderZeile(pp, 'import { LnZwillingPanel } from "../../zwillingRegler/verhalten/LnZwilling.jsx";');
     expect(lies("src/modules/ln/components/LnManagementView.jsx")).not.toContain("zwillingRegler/verhalten");
     aufBestehenderZeile("src/modules/dateien/components/BaustellenPostfach.jsx", "{!embedded && <LnPostfachPanel data={data} lnState={lnState} />}");
@@ -406,8 +406,8 @@ describe("⑨ Kraftstoff : montant du trajet planifié — seulement au Leitstan
   it("montés sur des lignes existantes ; « Dein Stand » intouché", () => {
     aufBestehenderZeile("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx", "<KraftstoffZwillingPanel drole={drole}");
     aufBestehenderZeile("src/modules/kraftstoff/components/KraftstoffAnfrage.jsx", "<KraftstoffPlanHinweis me={me}");
-    expect(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx").split("\n").length).toBe(192);   // wc -l 191, comme la base
-    expect(lies("src/modules/kraftstoff/components/KraftstoffAnfrage.jsx").split("\n").length).toBe(1157);   // wc -l 1156, comme la base
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(satzStand("fuel", { an: false })).toBe("geplant"); expect(satzStand("fuel", { an: true })).toBe("fait");
   });
 });
@@ -438,7 +438,7 @@ describe("⑩ Monat / Quartal : gemessen (statut) et vorhergesagt (plan), en heu
     expect(r(h(PeriodeZwillingPanel, { weeks: WEEKS }))).toBe("");
     expect(r(h(PeriodeZwillingPanel, { weeks: WEEKS, an: true, heute: "2026-12-13" }))).toContain("Dezember 2026");
     const app = lies("src/legacy/App.jsx").split("\n");
-    expect(app.length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app[5722]).toContain('<ZwVh.PeriodeZwilling weeks={data.weeks} art="monat"');
     expect(app[5730]).toContain('<ZwVh.PeriodeZwilling weeks={data.weeks} art="quartal"');
     for (const v of ["monat", "quartal"]) { expect(satzStand(v, { an: false })).toBe("geplant"); expect(satzStand(v, { an: true })).toBe("fait"); }

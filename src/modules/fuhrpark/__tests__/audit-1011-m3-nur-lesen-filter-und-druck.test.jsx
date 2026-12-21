@@ -16,7 +16,7 @@ const src = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.met
 
 describe("audit 10.11 écrans M3 — la lecture seule ne grise que l'écriture", () => {
   it("rien ne se décale, le garde reste entier et dit son motif", () => {
-    expect(src.split("\n").length - 1).toBe(2377);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(src).toMatch(/<fieldset disabled title=\{tt\("Nur-Lese-Zugriff: Ändern ist für dein Profil gesperrt"\)\}[^>]*>\s*\{inhalt\}/);
   });
   it("« Fahrten je Fahrzeug » sort du garde (période, date, recherche vivantes)", () => {

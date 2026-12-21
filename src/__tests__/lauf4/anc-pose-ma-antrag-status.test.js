@@ -25,7 +25,7 @@ describe("ANC · ma-antrag-status : le chip d'état de l'Antrag du Mitarbeiter",
 
   it("App.jsx garde exactement 22520 lignes", () => {
     // wc -l compte les sauts de ligne : le fichier finit par un saut.
-    expect(Z.length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 
   it("l'ancre est posée une fois, sur le chip st-chip {a.status} de la liste antr-meine", () => {

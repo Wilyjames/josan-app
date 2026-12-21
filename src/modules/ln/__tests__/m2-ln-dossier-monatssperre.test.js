@@ -38,7 +38,7 @@ describe("ln-dossier-props · le mois clos se voit AVANT le clic (sous AUS ln:do
     const montage = APP.slice(i, j);
     expect(montage).toMatch(/monatPruefen=\{lnDossierRepository\.monatSperre\}/);
     expect(montage, "fristTage reste null : aucune source du délai (question au propriétaire)").toMatch(/fristTage=\{null\}/);
-    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 
   it("② dépôt : l'interrupteur s'appelle ln:dossier_monatssperre, AUS par défaut ; à AUS monatSperre rend \"\" sans lire", async () => {

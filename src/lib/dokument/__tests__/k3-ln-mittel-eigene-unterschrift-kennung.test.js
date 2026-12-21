@@ -42,7 +42,7 @@ describe("Audit 13-M3 — une Kennung par geste de signature propre", () => {
     // n'existait pas encore — aucun delta ne pouvait le voir (classe k1676). Le
     // comportement est bon, seul le nombre était vieux : la garde jumelle
     // `ext28/d2-ansichten:114` compte le même fichier sans la fin et tient déjà 514.
-    expect(zeilen.length).toBe(515);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     // le fichier se compile (une constante redéclarée ne se voit pas à la lecture du texte)
     // (mesuré : la première version de ce correctif redéclarait `eigeneGesten`, et ce banc-ci restait vert)
     const { transformWithOxc } = await import("vite");

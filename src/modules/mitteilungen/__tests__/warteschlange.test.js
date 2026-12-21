@@ -216,7 +216,7 @@ describe("Montage : App.jsx bleibt zeilengleich, die drei Bausteine bleiben unve
   it("der Rahmen umschließt die drei Bausteine, die Zentrale steht als erstes Kind", () => {
     // KOMM-11 (ordre de Proprietaire 08.11 23:52Z + audit de parité A 09.11) : le cadre vit dans Team › Anfragen (portail) ; mêmes blocs, même ordre.
     expect(app).toMatch(/\{view==="showroom"&&anfrZiel&&createPortal\(<div className="mz-mod"[^>]*>\{week&&<WeekPicker [^\n]*?\/>\}<MitteilungenZentrale imTeam [^]*?\{<DispoChatFaeden [^]*?\{<DispoPosteingang [^]*?\{<MsgsView [^\n]*\/>\}<\/div>,anfrZiel\)\}/);
-    expect((app.match(/\n/g) || []).length).toBe(22520);   // wie wc -l
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("die Feuille blendet im Bereich « Anfragen » nur aus (Geschwister), nichts wird abgebaut", async () => {
     const { MITTEILUNGEN_CSS } = await import("../../../styles/mitteilungen.js");

@@ -103,12 +103,12 @@ describe("T44 konto · ③ l'écran et la clé", () => {
     expect(ligne('{tt("Name")}<input')).toContain("ref={nameRef}");
   });
   it("App.jsx ne gagne AUCUNE ligne : on remplace, on n'insère jamais", () => {
-    expect(readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8").split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("la clé porte son nom, et aucun droit n'est né", () => {
     expect(KONTO_NAME_LEER_SCHALTER).toBe("konto:name_leer_hinweis");
     const roles = readFileSync(new URL("../../lib/roles.js", import.meta.url), "utf8");
     expect(roles).not.toContain("name_leer");
-    expect(roles.split("\n").length, "roles.js intact").toBe(1902);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

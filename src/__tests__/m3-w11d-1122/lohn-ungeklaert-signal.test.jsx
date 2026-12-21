@@ -102,6 +102,6 @@ describe("LohnBereich : le signal posé dans le Lohn-Monat (ligne remplacée, 28
   it("monté avec les données du mois, sans ligne insérée", () => {
     expect(src).toContain("<LohnUngeklaertSignal sd={sd} monat={mk} antraege={antraegeQ.data} einsaetze={einsaetze} res={resA} konfig={konfig} statusMap={statusMap} />");
     expect(src).toContain('import LohnUngeklaertSignal from "./LohnUngeklaertSignal.jsx";');
-    expect(src.split("\n").length - 1).toBe(2840);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

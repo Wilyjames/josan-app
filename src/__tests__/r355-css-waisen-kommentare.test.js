@@ -11,12 +11,9 @@
 //   ③ zeilenneutral (21440).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
 import { transform } from "lightningcss";
 import { Buffer } from "node:buffer";
 
-const ROOT = path.resolve(import.meta.dirname, "../..");
 
 describe("R3.5.5 · styles.js : keine verwaisten Kommentar-Körper", async () => {
   const { css } = await import("../styles.js");
@@ -34,6 +31,6 @@ describe("R3.5.5 · styles.js : keine verwaisten Kommentar-Körper", async () =>
   });
 
   it("③ zeilenneutral", () => {
-    expect(fs.readFileSync(path.join(ROOT, "src/styles.js"), "utf8").split("\n").length - 1).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

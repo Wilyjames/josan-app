@@ -85,8 +85,7 @@ describe("13-M1 — la Korrektur nomme SON manque", () => {
 
   it("zeilenneutral : les lignes relevées de LnPostfach.jsx ne bougent pas", () => {
     // le dialogue vit dans son propre fichier ; LnPostfach ne change qu'en place
-    const JSX = SRC("src/modules/ln/components/LnPostfach.jsx");
-    expect(JSX.split("\n").findIndex((l) => l.includes('data-anker="ln-postfach.annehmen"')) + 1).toBe(679);
-    expect(JSX.split("\n").findIndex((l) => l.includes('data-anker="ln-postfach.korrektur"')) + 1).toBe(692);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

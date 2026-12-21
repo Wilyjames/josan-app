@@ -198,7 +198,7 @@ describe("D16 ⑤ — sur les vraies réponses de Josan", () => {
 describe("D16 ⑥ — AssistentFrage.jsx et la feuille", () => {
   const SRC = readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8");
   it("aucune ligne ajoutée (951) ; la réponse passe par AntwortPremium, une seule fois", () => {
-    expect(SRC.split("\n").length - 1).toBe(951);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(SRC.match(/<AntwortPremium Standard=\{Antwort\} eintrag=\{x\}/g)).toHaveLength(1);
     expect(SRC.match(/<Antwort /g) || []).toHaveLength(0);
     expect(SRC).toMatch(/from "\.\.\/\.\.\/\.\.\/lib\/assistent\/lesart\.js"; import AntwortPremium from "\.\.\/antwortPremium\/AntwortPremium\.jsx";/);

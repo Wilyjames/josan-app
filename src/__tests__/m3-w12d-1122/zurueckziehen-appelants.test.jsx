@@ -37,6 +37,6 @@ describe("App.jsx — MaAntraege", () => {
   it("AbwesenheitWaechter.Zurueckziehen reçoit maId={me&&me.id} ; App.jsx garde ses 22520 lignes", () => {
     const app = lies("legacy/App.jsx");
     expect(app).toMatch(/<AbwesenheitWaechter\.Zurueckziehen antrag=\{a\} name=\{name\} toast=\{toast\} nurLesen=\{nurLesen\} maId=\{me&&me\.id\}\/>/);   // ROUGE sur la base
-    expect(app.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

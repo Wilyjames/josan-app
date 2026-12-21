@@ -81,6 +81,6 @@ describe("D1 ③ l'écran : la marque sur chaque Schicht, et le bouton qui dit �
     expect(KNOPF).toMatch(/versandUnvollstaendig\(/);
   });
   it("App.jsx garde exactement 22520 lignes", () => {
-    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

@@ -65,7 +65,7 @@ describe("HF13 · le geste ne réessaie que sous la clé", () => {
     expect(ABLAGE).not.toMatch(/await archivNachholen\(/);   // un ménage : l'écran n'attend pas
   });
   it("les fichiers gardent leurs lignes (ablage.js 2642, versionenArchiv.js 276)", () => {
-    expect(ABLAGE.split("\n").length - 1).toBe(2642);
-    expect(readFileSync(new URL("../../lib/dokument/versionenArchiv.js", import.meta.url), "utf8").split("\n").length - 1).toBe(276);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

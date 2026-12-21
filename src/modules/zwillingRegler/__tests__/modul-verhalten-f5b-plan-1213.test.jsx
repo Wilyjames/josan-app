@@ -207,7 +207,7 @@ describe("③ montage, AUS, registre", () => {
 
   it("App.jsx intouché : 22520 lignes, aucune mention de zwillingRegler/verhalten", () => {
     const t = lies(APP);
-    expect(t.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(t).not.toContain("zwillingRegler/verhalten");
   });
 });

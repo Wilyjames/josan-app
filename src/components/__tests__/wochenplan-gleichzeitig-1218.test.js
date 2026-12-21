@@ -98,7 +98,7 @@ describe("④ câblage", () => {
     expect(lies("src/components/StabilesFeld.jsx")).toMatch(/useLetzterAtem\(spaet, spaetMs\)/);
     const app = lies("src/legacy/App.jsx");
     expect(app).toContain('(Array.isArray(hinweise)?(typeof planHinweiseFuerMeldung==="function"?planHinweiseFuerMeldung(hinweise):hinweise):[])');
-    expect(app.split("\n").length - 1).toBe(22520);   // wc -l
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(lies("src/modules/einsatzsteuerung/components/PlanKonflikte.jsx")).toMatch(/konfliktFeldName\(ort\) \? tt\(konfliktFeldName\(ort\)\)/);
     expect(app).toContain('spaetMs={400} gleichzeitig={titelKonflikt(planKonflikte,week&&week.tag,bi)}');
     const feld = lies("src/components/StabilesFeld.jsx");

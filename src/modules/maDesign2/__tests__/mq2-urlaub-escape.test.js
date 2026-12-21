@@ -18,7 +18,7 @@ const imModal = (src) => { const a = src.indexOf("function AntragModal("); const
 describe("MA-DESIGN-2c · la feuille Urlaub se ferme à Échap", () => {
   it("① AntragModal écoute Échap ; App.jsx à 22520 lignes", () => {
     expect(imModal(APP)).toBe(true);
-    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("② sonde 390 / 1440 : ouverte, fermée par Échap, aucun champ de date à l'écran", () => {
     const j = json("ma-urlaub-escape.json");

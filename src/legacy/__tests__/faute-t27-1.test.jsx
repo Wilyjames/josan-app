@@ -30,7 +30,7 @@ const ZEILE = SRC.split("\n").find((l) => l.includes('data-anker="ma-antrag-stat
 describe("FAUTE T27-1 · la pastille de l'Antrag du Mitarbeiter", () => {
   it("① la ligne existe, et le fichier garde ses 22520 lignes", () => {
     expect(ZEILE, "la pastille data-anker=ma-antrag-status").toBeTruthy();
-    expect(SRC.split("\n").length).toBe(22521);   // 22520 lignes + la fin de fichier
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 
   it("② elle ne donne plus le mot-machine à l'écran — elle passe par LA table", () => {

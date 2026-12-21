@@ -90,7 +90,7 @@ describe("④ fichier et feuille", () => {
   const SRC = readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8");
   const EIGEN = readFileSync("src/modules/assistent/antwortPremium/AntwortBreit.jsx", "utf8");
   it("AssistentFrage.jsx : 951 lignes ; la carte d'hier porte bien les classes reconnues", () => {
-    expect(SRC.split("\n").length).toBe(952);   // 951 lignes + la fin de fichier
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     for (const c of ["ja-antwort-kopf", "ja-kopf", "ja-bloecke", "ja-hinweise", "ja-rueck", "ja-relais", "ja-gesten"]) expect(SRC).toContain(`className="${c}"`);
     const a = SRC.indexOf("\nfunction Antwort(");
     const koerper = SRC.slice(a, SRC.indexOf("\n}\n", a));

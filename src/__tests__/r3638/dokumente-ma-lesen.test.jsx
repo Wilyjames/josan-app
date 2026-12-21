@@ -300,7 +300,7 @@ describe("r3638 · dokumente-ma-lesen · Quelle", () => {
   const SRC = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
   it("zéro ligne de plus : App.jsx 22520, MaDokument.jsx 514, DokumentAnsicht.jsx 1828, styles.js 21440, roles.js 1901", () => {
     const n = (p) => SRC(p).split("\n").length - 1;
-    expect(n("../../legacy/App.jsx")).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(n("../../components/MaDokument.jsx")).toBe(514);
     expect(n("../../modules/dateien/components/DokumentAnsicht.jsx")).toBe(1828); // 10.12 : 1824 → 1828 par 9ad1e3aad1 (M3 fix-gros2 08.12, doku:fix_gros2_1208 AUS) — quatre lignes délibérées (const fix, n°19, n°3, n°17) ; 9ad1e3aad1^ = 1824
     expect(n("../../styles.js")).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché

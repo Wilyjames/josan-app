@@ -82,7 +82,7 @@ describe("concept:impakt_vor_speichern_1214 — la Wirkung avant le clic « + Mi
   it("⑤ App.jsx : deux lignes existantes complétées, aucune ligne ajoutée", async () => {
     const { readFileSync } = await import("node:fs");
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
-    expect(app.length).toBe(22521);   // 22520 lignes + le saut de ligne final : aucune ligne ajoutée
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app[264].endsWith('BilanzWoche.jsx" ; import WirkungVorab from "../modules/zwillingRegler/vorSpeichern/WirkungVorab.jsx";')).toBe(true);   // une ligne qu'aucune autre couche ne touche
     expect(app[10946]).toContain('<ImpaktVorschau geste="schicht_besetzung"');
     expect(app[10946]).toContain('+ {tt("Mitarbeiter")}</button><ImpaktVorschau geste="schicht_besetzung"');   // la ligne de Z1R7, intacte

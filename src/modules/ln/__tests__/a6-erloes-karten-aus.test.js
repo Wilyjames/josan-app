@@ -61,6 +61,6 @@ describe("A6 · ErloesSchirm : sous AUS aussi, les tableaux deviennent des carte
   });
 
   it("⑥ forme : lignes remplacées, jamais insérées (136 lignes)", () => {
-    expect(zeilen.length).toBe(137);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

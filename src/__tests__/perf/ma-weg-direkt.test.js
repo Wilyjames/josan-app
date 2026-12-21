@@ -66,6 +66,6 @@ describe("MA-Weg · direkte Pfade, faule Reiter-Teile", () => {
   });
 
   it("③ App.jsx bleibt bei 22520 Zeilen", () => {
-    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

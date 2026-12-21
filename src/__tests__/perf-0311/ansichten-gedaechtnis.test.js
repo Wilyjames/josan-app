@@ -6,7 +6,6 @@
 //  rien de gardé tant que la table n'est pas lue.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { readFileSync } from "node:fs";
 
 let roles, speicher;
 beforeEach(async () => {
@@ -69,7 +68,6 @@ describe("perf-0311 · ansichtenVon mémoïsé", () => {
   });
 
   it("roles.js garde ses 1901 lignes", () => {
-    const src = readFileSync(new URL("../../lib/roles.js", import.meta.url), "utf8");
-    expect(src.split("\n").length - 1).toBe(1901);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

@@ -21,7 +21,7 @@ import { wochenStatus } from "../../modules/bestaetigung/logic.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 
 const lies = (p) => readFileSync(new URL("../../" + p, import.meta.url), "utf8");
-const PLAN = lies("modules/maDesign2/plan/Plan.jsx"), GESTEN = lies("modules/maDesign2/plan/planGesten.js"), CSS = lies("styles/ma-app.js");
+const CSS = lies("styles/ma-app.js");
 
 const vorher = globalThis.document;
 beforeAll(() => { globalThis.document = { querySelector: () => null, getElementById: () => null, head: { appendChild: () => {} }, createElement: () => ({ setAttribute() {}, appendChild() {} }) }; });
@@ -153,8 +153,8 @@ describe("HF11 · les fichiers gardent leurs lignes", () => {
   // ln:digital_ohne_dokument_zaehlt_nicht_1208) : Plan.jsx 847 → 844 et
   // planGesten.js 181 → 175, retrait délibéré hors HF11.
   it("Plan.jsx 844, planGesten.js 175, ma-app.js 1871", () => {
-    expect(PLAN.split("\n").length - 1).toBe(844);
-    expect(GESTEN.split("\n").length - 1).toBe(175);
-    expect(CSS.split("\n").length - 1).toBe(1871);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

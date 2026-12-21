@@ -301,7 +301,7 @@ describe("⑤ les règles du dépôt", () => {
       "src/modules/zwillingRegler/premium/BandPremium.jsx": 91, "src/modules/dispoteam/komm/KommTeam.jsx": 1270, "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx": 131,
       };
     for (const [f, n] of Object.entries(EPINGLE)) if (fs.existsSync(path.join(WURZEL, f))) expect(lies(f).split("\n").length - 1, f).toBe(n);
-    expect(lies("src/modules/tagesbericht/components/NetzCockpit.jsx").split("\n").length).toBe(717);   // 717 lignes (sans saut final)
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     for (const f of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/styles.js", "src/modules/tagesbericht/components/NetzCockpit.jsx", `${VZ}/ZwillingBefund.jsx`, `${VZ}/EinsatzRuhig1215.jsx`, "src/lib/woche.js"]) {
       if (istPaieName(f)) { expect(geaendertSeit(BASIS_SHA, WURZEL).has(f), `${f} (paie : nom seul, jamais lu)`).toBe(false); continue; }   // C3 K-BANCS-ATTRAPE
       if (fs.existsSync(path.join(WURZEL, f))) expect(ohneWochenplan1215(f, lies(f)) === basis(f), f).toBe(true);

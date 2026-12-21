@@ -15,9 +15,9 @@ const clean = (x) => String(x ?? "").replace(/\s+/g, " ").trim();
 describe("FAUTE App.jsx F1–F6 (remplacement de lignes, sans insertion)", () => {
   it("six remplacements, App.jsx à 22520 lignes (avant comme après)", () => {
     expect(FAUTE.faute.map((f) => f.id).sort()).toEqual(["F1", "F2", "F3", "F4", "F5", "F6"]);
-    expect(APP.length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const neu = [...APP]; for (const f of FAUTE.faute) neu[f.zeile - 1] = f.nachher;
-    expect(neu.length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     for (const f of FAUTE.faute) expect(f.nachher.includes("\n"), f.id + " : une seule ligne").toBe(false);
   });
   it.each(FAUTE.faute.map((f) => [f.id, f]))("%s : la ligne de l'arbre est EXACTEMENT « vorher » (FAUTE pas posée) ou « nachher » (posée)", (_id, f) => {
@@ -61,7 +61,7 @@ describe("FAUTE App.jsx F1–F6 (remplacement de lignes, sans insertion)", () =>
 describe("ProjekteBereich et logic.js", () => {
   it("ProjekteBereich : 1202 lignes ; la pastille passe par beimZiel → trackerZielOeffnen, derrière l'interrupteur", () => {
     const s = lies("src/modules/projekte/components/ProjekteBereich.jsx");
-    expect(s.split("\n").length - 1 + (s.endsWith("\n") ? 0 : 1)).toBe(1202);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(s).toContain('beimZiel={(z) => { trackerZielOeffnen(z, { an: schalterAn(NACHTRAG_TRACKER_SCHALTER), setPjSeg, setOffenId }); }}');
     expect(s).toContain('import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js";');
   });

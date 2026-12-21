@@ -52,7 +52,7 @@ describe("① la ligne est là", () => {
   it("l.200, 4524, 4577 = les « après » du doc ; 22520 lignes ; aucune autre ligne ne nomme le hook", () => {
     expect(BL.map((b) => b.n)).toEqual([200, 4524, 4577]);
     for (const b of BL) expect(Z[b.n - 1], `ligne ${b.n}`).toBe(b.nach);
-    expect(Z.length - (Z[Z.length - 1] === "" ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const wo = Z.map((x, i) => (/useC2Quellen|c2Menue/.test(x) ? i + 1 : null)).filter(Boolean);
     expect(wo).toEqual([200, 4524, 4577]);
     expect(APP.split("useC2Quellen(").length - 1).toBe(1);

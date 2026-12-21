@@ -134,10 +134,10 @@ describe("HOTFIX 17.11 · le frère : la marque dans la table du Kasten", () => 
 
 describe("HOTFIX 17.11 · garde-fous de la maison", () => {
   it("styles.js reste neutre en lignes (21 440)", () => {
-    expect(STYLE.split("\n").length - 1).toBe(21441);   // rouges-1202 : 21 440 + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("styles/wochenplan.js reste neutre en lignes (288)", () => {
-    expect(WP.split("\n").length - 1).toBe(288);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

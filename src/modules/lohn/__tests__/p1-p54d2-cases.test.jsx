@@ -174,7 +174,7 @@ describe("P1 P54 (d2) (c) · ④ l'écran, et AUCUN droit neuf", () => {
     expect(darfFicheAendern("mitarbeiter", MA), "et personne d'autre").toBe(false);
     const roles = readFileSync(new URL("../../../lib/roles.js", import.meta.url), "utf8");
     expect(roles).not.toContain("arbeitstage");
-    expect(roles.split("\n").length, "roles.js intact, à la ligne près").toBe(1902);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

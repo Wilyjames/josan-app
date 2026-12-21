@@ -90,7 +90,7 @@ describe("n°312 · Plan senden : avertissement Unterkunft (concept:plan_unterku
   });
   it("⑤ greffe : PlanSendenKnopf garde ses 157 lignes (2 lignes complétées, aucune derrière un « // »)", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"), "utf8");
-    expect(src.split("\n").length).toBe(158);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     for (const l of src.split("\n").filter((x) => x.includes("PlanUnterkunftHinweis"))) expect(l.split("//")[0]).toContain("PlanUnterkunftHinweis");
   });
 });

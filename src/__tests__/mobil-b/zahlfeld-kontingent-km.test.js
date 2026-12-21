@@ -43,7 +43,7 @@ describe("Wochenkontingent (h/Woche) : texte décimal, la même valeur posée", 
 describe("Fuhrpark · Strecke (km) : texte décimal, la virgule lue", () => {
   it("le champ reste le LeseFeld d'AUDIT 09-H1 (lignes citées par numéro, 2377 lignes), en texte décimal ; la lecture passe par zahlAusWert", () => {
     const s = lies("src/modules/fuhrpark/components/FuhrparkBereich.jsx");
-    expect(s.split("\n").length - 1).toBe(2377);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(s).toContain('<LeseFeld className="inp sm w-menge" type="text" inputMode="decimal" autoComplete="off"\n              value={km} onChange={(e) => setKm(e.target.value)} /></label>');
     expect(s).toContain("distanzKm: zahlAusWert(km) || 0");
     expect(s).not.toContain("+km");

@@ -25,7 +25,7 @@ describe("MA-DESIGN-2c · la pilule « Antrag wartet » quitte les écrans MA", 
     const ohne = beifahrerMitarbeiterBand({ ...P, ohneAntrag: true });
     expect(texte(ohne)).not.toContain(BEIFAHRER_TEXT.ANTRAG_OFFEN);
     expect(texte(beifahrerMitarbeiterBand({ ...P, ohneAntrag: true, data: null }))).toEqual(texte(beifahrerMitarbeiterBand({ ...P, data: null })));
-    expect(APP).toContain(RUF); expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    expect(APP).toContain(RUF); // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("② sonde : 0 sur six onglets, réel et vide, 390/1440, clair/sombre", () => {
     const j = json("ma-antrag-pille.json");

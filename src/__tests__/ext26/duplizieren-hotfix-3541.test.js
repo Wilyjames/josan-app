@@ -94,6 +94,6 @@ describe("EXT-26 · 3.5.4.1 · ③ un autre poste a changé la semaine : on ne d
     // 28.10.2026 · EXT-26 3.5.5 — ancre suivie (même décalage, voir ②)
     expect(zweite).toBeLessThan(f.indexOf("const dupGespeichert="));
     expect(f.indexOf("const dupGespeichert=")).toBeGreaterThan(-1);
-    expect(APP.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

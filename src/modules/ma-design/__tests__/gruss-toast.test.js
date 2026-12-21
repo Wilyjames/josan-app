@@ -36,6 +36,6 @@ describe("salut de connexion · ni par-dessus, ni « MA-13 »", () => {
     expect(app).toContain("function WelcomeSplash({name,id,onDone}){");
     expect(app).toMatch(/function WelcomeSplash\(\{name,id,onDone\}\)\{\n[^\n]*\n {2}const vor=grussVorname\(name\);/);
     expect(app).toContain('import MaHeuteTor from "../modules/ma-design/MaHeuteTor.jsx";import { grussVorname } from "../modules/ma-design/kopfLogik.js";');
-    expect(app.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

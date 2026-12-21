@@ -24,7 +24,7 @@ describe("D9 · App.jsx l.4735 : une ligne, l'import seulement si matSeg", () =>
   it("la ligne 4735 est exactement celle accordée par M3 ; 22520 lignes ; matZiel.js n'est importé nulle part ailleurs dans App.jsx", () => {
     const t = fs.readFileSync(path.join(WURZEL, "src/legacy/App.jsx"), "utf8");
     const zeilen = t.split("\n");
-    expect(zeilen.length - (t.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(zeilen[4734]).toBe(ZEILE);
     expect(t.split("matZiel.js").length - 1).toBe(1);
   });

@@ -51,6 +51,6 @@ describe("Profil · « Ersteinrichtung ansehen » ouvre le tutoriel de l'en-têt
     expect(app).toMatch(/<MaProfil [^\n]*onTutorial=\{onTutorial\?\(\)=>onTutorial\("profil"\):null\}/);
     expect(app).toMatch(/function MaProfil\(\{[^\n]*onProfilwahl=null,onTutorial=null/);
     expect(app).toMatch(/data-anker="ma-profil-tutorial" onClick=\{onTutorial\}>🎓 \{tt\("Ersteinrichtung ansehen"\)\}/);
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

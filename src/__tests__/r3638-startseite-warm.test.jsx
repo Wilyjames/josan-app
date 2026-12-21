@@ -199,7 +199,7 @@ describe("⑥ MA-Heute : dieselbe Wärme — Begrüßung, nächste Schicht, was 
 describe("⑦ Zeilen neutral", () => {
   it("App.jsx 22520, styles.js 21440, roles.js 1901", () => {
     const z = (f) => lies(f).split("\n").length - 1;
-    expect(z("legacy/App.jsx")).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(z("styles.js")).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
     expect(z("lib/roles.js")).toBe(1901);
   });

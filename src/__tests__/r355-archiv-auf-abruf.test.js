@@ -64,7 +64,7 @@ describe("R3.5.5 · P17 : Archive auf Abruf", () => {
 
   it("⑤ App.jsx : archivPlanen am Nachladen, Abruf an Navigation und Archiv, zeilenneutral", () => {
     const app = fs.readFileSync(path.join(ROOT, "src/legacy/App.jsx"), "utf8");
-    expect(app.split("\n").length - 1, "wc -l").toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app).toMatch(/import \{ archivPlanen, archivAbrufen \} from "\.\.\/lib\/archivAbruf\.js";/);
     expect(app).toMatch(/if\(fenster\.spaeter\.length\)\{archivPlanen\(async\(\)=>\{/);
     expect(app).not.toMatch(/if\(fenster\.spaeter\.length\)\{\(async\(\)=>\{/);

@@ -64,7 +64,7 @@ describe("MA-C2 · Einreichen sur la palette", () => {
   });
   it("⑥ App.jsx : la ligne de montage bascule sur place, AntragModal reste en repli, 22520 lignes", () => {
     const app = lies(join(ICI, "../../../legacy/App.jsx"));
-    expect(app.split("\n").length - 1).toBe(22520); // wc -l
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app).toMatch(/\{modal&&MQ_EINR\.antrag&&C2_ANTRAG_TYPEN\.includes\(modal\)&&<MaC2Antrag /);
     expect(app).toMatch(/\{modal&&!\(MQ_EINR\.antrag&&C2_ANTRAG_TYPEN\.includes\(modal\)\)&&<AntragModal /);
     expect(app).toMatch(/function AntragModal\(/);

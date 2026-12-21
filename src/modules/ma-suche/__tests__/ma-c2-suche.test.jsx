@@ -61,7 +61,7 @@ describe("MA-C2 · Suche sur la palette", () => {
     const tor = lies(join(MODUL, "MaC2SucheTor.jsx"));
     expect(tor).toContain("return MQ_SUCHE.blatt ? <MaC2Suche {...props} /> : <Ersatz {...props} />;");
     const app = lies(join(ICI, "../../../legacy/App.jsx"));
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app).toMatch(/\{maSuche&&<MaC2SucheTor ersatz=\{MaSearch\} data=\{data\} name=\{name\} antraege=\{antraege\} onClose=/);
     expect(app).toContain('import MaSearch from "../components/MaSearch.jsx";');
     expect(lies(join(ICI, "../../../components/MaSearch.jsx"))).toMatch(/export default function MaSearch\(\{ data, name, antraege = \[\], onNavigate, onClose \}\)/);

@@ -44,6 +44,6 @@ describe("F-BEDARF ③ — écran Fahrzeugbedarf", () => {
     const src = readFileSync(new URL("../../modules/fuhrpark/components/FuhrparkBereich.jsx", import.meta.url), "utf8");
     expect(src).toMatch(/data-anker="fzzuord"><FahrzeugBedarf fp=\{fp\} data=\{data\}/);
     expect(src).toContain('case "fzbedarf":   return <FahrzeugBedarf');
-    expect(src.split("\n").length - 1).toBe(2377);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

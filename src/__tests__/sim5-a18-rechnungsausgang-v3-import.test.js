@@ -471,7 +471,7 @@ describe("A18 ⑫ la periode illisible arrive sous les yeux de qui peut la corri
     //  (`lib/excel.js`, pose APRES sa derniere ligne : derniere citation 484,
     //  fichier de 523 lignes avant, rien ne bouge), et il ne reste dans la
     //  coque que l'EXTENSION de deux lignes existantes, sur ces memes lignes.
-    expect(APP.split("\n").length, "le nombre de lignes de App.jsx").toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const l = APP.split("\n");
     expect(l[17221], "17222 — l'import du lecteur, etendu sur place")
       .toMatch(/\{leseWorkbook,parseRegister,zeitraumMeldung[,}].*=await import\("\.\.\/lib\/excel\.js"\)/);

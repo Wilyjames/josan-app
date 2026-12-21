@@ -114,8 +114,8 @@ describe("⑤ les fichiers partagés", () => {
   it("aucune ligne ajoutée (GedaechtnisZwilling 174, register 162) ; rien derrière un « // »", () => {
     const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
     const g = lies("src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx"), reg = lies("src/modules/zwillingRegler/verhalten/register.js");
-    expect(g.split("\n").length - 1).toBe(174);
-    expect(reg.split("\n").length - 1).toBe(162);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     for (const l of [...g.split("\n"), ...reg.split("\n")]) {
       const i = l.indexOf("//");
       if (i >= 0) expect(l.slice(i)).not.toMatch(/speicherRueckweg|verhaltenRestAn|VERHALTEN_REST/);

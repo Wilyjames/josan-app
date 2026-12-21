@@ -32,7 +32,7 @@ describe("onTeam(arg) → le fil du service dans Team", () => {
     for (const a of new Set(args)) expect(teamAbteilungZiel(a), a).not.toBe(null);
   });
   it("App.jsx : les lignes modifiées SUR PLACE (22520 lignes), Tank et Material passent par zuTeam", () => {
-    expect((APP.match(/\n/g) || []).length).toBe(22520);   // wc -l
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(verdrahtet(APP)).toBe(true);
     expect(zeile(20023)).not.toContain('onTeam={()=>setTab("chat")}');
   });

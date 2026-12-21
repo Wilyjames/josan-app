@@ -44,7 +44,7 @@ describe("Audit 13-K1 — la signature manquante se demande dans l'app", () => {
     const JSX = SRC("src/modules/ln/components/LnPostfach.jsx");
     expect(JSX).toContain('data-anker="ln-postfach.anfrage-senden" disabled={!rechte.korrektur.darf');
     expect(JSX).toContain("mitPorte(async () => { const r = await unterschriftAnfordern({ dossier: offenesDossier");   // Nachtrag ② : la phrase vient de anforderungMeldung
-    expect(JSX.split("\n").length).toBe(1308);   // 1307 lignes + fin : zeilenneutral
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 
@@ -54,7 +54,7 @@ describe("Audit 13-K2 — la Sakra-Mappe ne se recalcule plus à chaque rendu", 
     expect(APP).toContain("const maMappe=useMemo(()=>sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,");
     expect(APP).toContain(",maMinute]);");
     expect(APP).toContain("        mappe={maMappe}\n");
-    expect(APP.split("\n").length).toBe(22521);   // 22520 lignes + fin : zeilenneutral
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const { transformWithOxc } = await import("vite");
     await expect(transformWithOxc(APP, "App.jsx", { lang: "jsx" })).resolves.toBeTruthy();
   });

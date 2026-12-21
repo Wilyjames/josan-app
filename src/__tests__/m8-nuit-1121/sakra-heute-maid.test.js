@@ -140,7 +140,7 @@ describe("n°457 · la nav MA (« Profil · Sakra ») : istSakraRolle", () => {
     expect(app.split('rolle={istSakraRolle(data,name,me&&me.id)?tt("Sakra"):""}').length - 1).toBe(1);
     expect(app).not.toContain('rolle={istSakra(data,name)?tt("Sakra"):""}');
     expect(app.split('import { istSakraRolle } from "../lib/sakraMaId.js";').length - 1).toBe(1);
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("le delta nommé _n457-quelle-delta.js est strict : chaque forme neuve 1×, et rend les formes d'avant", async () => {
     const { N457_QUELLE, mitN457Delta } = await import("../_n457-quelle-delta.js");

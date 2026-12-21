@@ -95,7 +95,7 @@ describe("③ MaHeute : l'heure, le jour, « Ab morgen » à Berlin", () => {
     expect(s).toContain('const kurzTag = (d) => zeitBerlinMaAn() ? kurzTagBerlin(d) : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });');
     expect(s).toContain("(zeitBerlinMaAn() ? sonntagBerlin(zeit) : zeit.getDay() === 0)");
     expect(s).toContain("(zeitBerlinMaAn() && morgenBerlin(zeit)) || (() => { const m = new Date(zeit); m.setDate(m.getDate() + 1); return m; })()");
-    expect(s.split("\n").length).toBe(543);   // 542 lignes + la fin de fichier : aucune ligne ajoutée
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

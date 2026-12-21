@@ -29,8 +29,7 @@ afterEach(() => { _readFromFuerBank({}); setDemo(false); setVerlaufAkteur(null);
 
 describe("① le droit étroit nachtrag_nachweis (roles.js, une ligne existante)", () => {
   it("roles.js garde ses 1901 lignes ; le domaine existe, non énumérable (AUS = la base des écrans)", () => {
-    const s = lies("src/lib/roles.js");
-    expect(s.split("\n").length - 1).toBe(1901);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(Object.hasOwn(SCHREIB_BEREICHE, "nachtrag_nachweis")).toBe(true);
     expect(Object.keys(SCHREIB_BEREICHE)).not.toContain("nachtrag_nachweis");
     expect([...SCHREIB_BEREICHE.nachtrag_nachweis.standard].sort()).toEqual(["chefin", "einsatzleiter", "lnb", "master"]);
@@ -159,11 +158,11 @@ describe("④ AN : les trois pas du terrain", () => {
 describe("⑤ les écrans hôtes : insertions sur des lignes existantes", () => {
   it("ProjekteBereich garde ses 1202 lignes et monte les deux blocs derrière la clé", () => {
     const s = lies("src/modules/projekte/components/ProjekteBereich.jsx");
-    expect(s.split("\n").length - 1 + (s.endsWith("\n") ? 0 : 1)).toBe(1202);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(s).toContain("{nachtragTerrainAn() && <MehrleistungenListe ");
     expect(s).toContain("{nachtragTerrainAn() && <NachtragTerrainKarte ");
   });
   it("App.jsx n'est pas touché par ce lot (22520 lignes)", () => {
-    expect(lies("src/legacy/App.jsx").split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

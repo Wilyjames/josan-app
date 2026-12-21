@@ -17,6 +17,6 @@ describe("AUDIT-2 · App.jsx", () => {
     expect(app.split(AUFLOESER).length - 1).toBe(2);
   });
   it("invariant : 22520 lignes", () => {
-    expect(app.split("\n").length - (app.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

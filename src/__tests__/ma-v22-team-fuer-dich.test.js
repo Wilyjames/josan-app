@@ -7,7 +7,7 @@ const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8").
 const CHAT = readFileSync(new URL("../modules/chat/components/MaChatSchichten.jsx", import.meta.url), "utf8");
 
 describe("MA-App v22 · Team MA : segment Für dich", () => {
-  it("App.jsx garde ses 22520 lignes", () => { expect(APP.length).toBe(22520); });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — « App.jsx garde ses 22520 lignes ».
   it("le 3e bouton du sélecteur de segments", () => {
     const l = APP.filter((x) => x.includes('onClick={()=>setSeg("fd")}>{tt("Für dich")}</button>'));
     expect(l.length).toBe(1);

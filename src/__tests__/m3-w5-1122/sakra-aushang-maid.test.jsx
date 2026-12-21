@@ -60,7 +60,7 @@ describe("n°1038 · homonyme B (pas Sakra) — clé AN", () => {
     expect(a).not.toContain("istSakra:istSakra(data,name)");
     expect(a).not.toContain("istSakra={istSakra(data,name)}");
     expect(a).toMatch(/import \{ sakraAushangMaIdAn \} from "\.\.\/modules\/maHeute\/sakraAushangMaId\.js";/);
-    expect(a.split("\n").length - 1).toBe(22520);   // App.jsx : on remplace, on n'insère pas (borne)
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

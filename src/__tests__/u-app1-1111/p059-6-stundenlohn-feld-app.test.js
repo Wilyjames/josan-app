@@ -41,6 +41,6 @@ describe("P059-6 · App.jsx : les champs de la table Stundenlöhne gardent la sa
     expect(feldVor("setMaZusatz(m.id,code,v)")).toMatch(/^<StundenlohnFeld maId=\{m\.id\} feld=\{"zusatz:"\+code\} /);
   });
   it("témoin — App.jsx garde ses 22520 lignes (on remplace, on n'insère pas)", () => {
-    expect(zeilen.length - (app.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

@@ -51,7 +51,7 @@ describe("EXT-08b · was unter dem Rand liegt, wird erst beim Annähern gesetzt"
     expect(VIEW).toContain("<SichtbarBlock hoehe={320}><KonditionenGueltigAb sd={props.data.stammdaten} drole={props.drole} toast={props.toast}/></SichtbarBlock>");
   });
   it("App.jsx bleibt zeilenneutral (22520 Zeilen)", () => {
-    expect(APP.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

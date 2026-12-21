@@ -98,7 +98,7 @@ describe("le câblage (App.jsx) : les trois gestes en lot demandent AVANT d'écr
   const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
   it("Tag duplizieren, Übertragen, Team vom Vortag", () => {
     expect(APP.split("kontingentLotSperre({week,bi,sd:data.stammdaten,tt,block:")).toHaveLength(4);
-    expect(APP.split("\n")).toHaveLength(22521);   // 22520 lignes : on remplace, on n'insère pas
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

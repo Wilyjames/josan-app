@@ -44,7 +44,7 @@ const mit = async (a = antrag()) => { await sSet(ABWESENHEIT_KEY, [a]); };
 describe("① atteignable", () => {
   it("App.jsx monte le bouton en UNE ligne de MaAntraege, sans appeler la porte", () => {
     const app = readFileSync("src/legacy/App.jsx", "utf8");
-    expect(app.split("\n").length).toBe(22521);   // 22520 lignes + fin de fichier
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect((app.match(/<AbwesenheitWaechter\.Zurueckziehen /g) || [])).toHaveLength(1);
     expect(readFileSync("src/modules/abwesenheit/components/AbwesenheitWaechter.jsx", "utf8"))
       .toContain("AbwesenheitWaechter.Zurueckziehen = MaAntragZurueckziehen");

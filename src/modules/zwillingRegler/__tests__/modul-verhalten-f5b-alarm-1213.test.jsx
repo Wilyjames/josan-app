@@ -259,7 +259,7 @@ describe("③b Abwesenheit → Ersatz : l'impact mesuré (Schicht, LN, Fahrt, Be
     const reg = lies("src/modules/zwillingRegler/verhalten/register.js").split("\n").find((l) => l.includes("abwesenheit_ersatz:"));
     expect(reg).toMatch(/gemessener Wirkung \(freie Stunden, Nachweis ändert sich, Fahrt neu ordnen, Bett frei; nicht gelesen = nicht gemessen\)/);
     expect(/krank/i.test(reg)).toBe(false);
-    expect(lies(UB).split("\n").length - 1).toBe(917);   // wc -l
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

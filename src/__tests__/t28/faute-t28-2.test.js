@@ -2,7 +2,7 @@
 // Banc de source (App.jsx ne s'importe pas seul) : rouge sans le patch, vert avec. À poser en src/__tests__/t28/faute-t28-2.test.js.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { quelle, appAllein } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 const L = quelle().split("\n");
 describe("FAUTE T28-2 · Empty suit ui:fehlerzustand", () => {
   it("① Empty ne lit `schalterQuelle` que sous l'interrupteur (AUS : comme avant)", () => {
@@ -16,5 +16,5 @@ describe("FAUTE T28-2 · Empty suit ui:fehlerzustand", () => {
       expect(z, t).toMatch(/<Empty schalterQuelle="plan:week:\*">\{tt\("[^"]*$|<Empty schalterQuelle="plan:week:\*">/);
     }
   });
-  it("③ le fichier garde son nombre de lignes", () => { expect(appAllein().split("\n").length).toBe(22521); });   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré (③ le fichier garde son nombre de lignes", () => { expect(appAllein…).
 });

@@ -150,7 +150,7 @@ describe("T45 · ⑥⑦⑧ les trois promesses dures", () => {
 
 describe("T45 · ⑨ l'écran, la clé, les droits", () => {
   it("l'écran reste à 3114 lignes : on remplace, on n'insère jamais", () => {
-    expect(SCHIRM.split("\n").length).toBe(3114);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("le chip porte son ancre et son mot court ; la phrase est dans le `title`", () => {
     expect(SCHIRM).toContain('data-anker="urlaub-unter-minimum"');
@@ -161,7 +161,7 @@ describe("T45 · ⑨ l'écran, la clé, les droits", () => {
     expect(URLAUB_MINIMUM_SCHALTER).toBe("verwaltung:urlaub_unter_minimum");
     const roles = readFileSync(new URL("../../../lib/roles.js", import.meta.url), "utf8");
     expect(roles).not.toContain("urlaub_unter_minimum");
-    expect(roles.split("\n").length).toBe(1902);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

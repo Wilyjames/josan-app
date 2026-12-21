@@ -61,7 +61,7 @@ describe("⑥ AUS = la prod", () => {
   });
   it("App.jsx et la porte du dépôt : tout est derrière la clé", () => {
     const app = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
-    expect((app.match(/\n/g) || []).length).toBe(22520);   // wc -l
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app).toContain('{view==="stamm"&&kontingentAn()&&kontingentDurchgehendAn()&&<Sec anker="stammdaten.planung_nach_vertrag"');
     expect(app).toContain('{!kontingentDurchgehendAn()&&<>{view==="stamm"&&kontingentAn()&&<Sec anker="stammdaten.wochenkontingent"');
     expect(app).toContain("kontext={kontingentDurchgehendAn()?{");

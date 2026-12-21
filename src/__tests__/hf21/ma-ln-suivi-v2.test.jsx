@@ -82,7 +82,7 @@ describe("HF21 · l'écran", () => {
     for (const f of ["modules/ln/components/SakraLnSuivi.jsx", "modules/ln/sakraLnSuivi.js"]) expect(S(f)).not.toMatch(/sSet\(|\.rpc\(|useSakraLn|lnRepository|\.insert\(|\.update\(/);
     expect(LN_SUIVI_V2_SCHALTER).toBe("ui:ma_ln_suivi_v2");
     const B = S("modules/ln/components/SakraLnBereich.jsx");
-    expect(B).toContain("return lnSuiviV2An() ? <SakraLnSuivi"); expect(B.split("\n").length - 1).toBe(281);
+    expect(B).toContain("return lnSuiviV2An() ? <SakraLnSuivi"); // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(readFileSync(new URL("../../../docs/schalter/ui-ma-ln-suivi-v2.md", import.meta.url), "utf8")).toContain("ui:ma_ln_suivi_v2");
   });
 });

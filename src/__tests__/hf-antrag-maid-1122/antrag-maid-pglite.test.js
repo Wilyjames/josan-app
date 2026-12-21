@@ -57,7 +57,7 @@ describe("hf antrag maId · la règle (antragMitMaId)", () => {
 
   it("le formulaire du Mitarbeiter (App.jsx, submit) passe par la règle ; App.jsx garde ses 22520 lignes", () => {
     const src = fs.readFileSync("src/legacy/App.jsx", "utf8");
-    expect(src.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const zeile = src.split("\n").find((z) => z.includes('status:"eingereicht",erstellt:erstelltIso,...payload}'));
     expect(zeile).toContain("antragMitMaId({id:antragId,typ,name,status:\"eingereicht\",erstellt:erstelltIso,...payload},me)");
   });

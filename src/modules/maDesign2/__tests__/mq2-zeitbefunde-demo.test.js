@@ -40,7 +40,7 @@ describe("MA-DESIGN-2b · zeitbefunde du monde démo", () => {
     const zeile = APP.split("\n").find((l) => l.startsWith("    setLnStateS(S.ln||{});setIstS(S.ist||{});"));
     expect(zeile).toContain("setZeitbefundeS(S.zeitbefunde||null);");
     expect(zeile.indexOf("setZeitbefundeS(")).toBeLessThan(zeile.indexOf("//"));   // pas dans un commentaire
-    expect(APP.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("② monde palette + sidecar : Fr 06.11 abgerechnet, une seule Ist fehlt (Di 03.11.)", () => {
     const { welt, rows } = zeilen(null);

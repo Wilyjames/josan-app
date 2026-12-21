@@ -81,7 +81,7 @@ describe("① AUS", () => {
   it("LeitstandPremium.jsx : 3 lignes d'hier complétées, la partie neuve derrière ketteResteAn()", () => {
     const src = fs.readFileSync(path.resolve(process.cwd(), "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx"), "utf8");
     const L = src.split("\n");
-    expect(src.endsWith("\n") ? L.length - 1 : L.length).toBe(236);   // aucune ligne ajoutée
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(L[192]).toMatch(/^ {18}<\/div>\{ketteResteAn\(\) \? <WirkungZeilen /);
     expect(L[230]).toMatch(/^ {6}<\/div>\{ketteResteAn\(\) \? <KetteResteKarte /);
     expect(L[234].startsWith('import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx"; import { ketteResteAn }')).toBe(true);

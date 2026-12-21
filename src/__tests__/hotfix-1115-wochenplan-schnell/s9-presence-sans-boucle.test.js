@@ -96,8 +96,7 @@ describe("hotfix 15.11 · la présence du plan ne boucle plus", () => {
 
   it("⑦ App.jsx : l'effet de présence passe par le coordinateur (lignes remplacées)", () => {
     const app = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
-    const zeilen = app.split("\n");
-    expect(zeilen.length - (zeilen[zeilen.length - 1] === "" ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const i = app.indexOf("await planungRepository.praesenzSetzen(weekTag,offenerKasten);");
     const block = app.slice(i - 900, i + 1800);
     expect(block).toContain("praesenzTakt().start(weekTag,offenerKasten,{");

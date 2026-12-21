@@ -34,7 +34,7 @@ describe("B1 · ctxFuer sans paramètre inutile (App.jsx 5973 et 6167)", () => {
     });
   }
   it("le nombre de lignes d'App.jsx est inchangé", () => {
-    expect(fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

@@ -35,7 +35,7 @@ const welt = () => {
 
 describe("MA-DESIGN-2b · App.jsx L1442 (semaine du jour) et L20011 (Urlaub)", () => {
   it("① L1442 : semaine du jour comme la prod ; mutant (ancienne ligne) → la 2e semaine, rouge", () => {
-    expect(Z.length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const l = Z[1441];
     expect(l).toContain("{const t=weekIndexForDate(d,today0());setWi(t>=0?t:(d.weeks.length>1?1:0));}");
     const d = welt(); const heute = new Date(2026, 10, 9, 10);

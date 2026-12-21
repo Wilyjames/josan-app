@@ -8,7 +8,6 @@
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { readFileSync } from "node:fs";
 
 let KARTE = {};
 vi.mock("../../data/backendFlag.js", () => ({
@@ -113,6 +112,6 @@ describe("n°682/681 · ALLUMÉ — jamais le blob gelé", () => {
 
 describe("n°682/681 · la forme", () => {
   it("liesZeile.js garde ses 133 lignes (remplacements seulement)", () => {
-    expect(readFileSync("src/lib/liesZeile.js", "utf8").split("\n").length - 1).toBe(133);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

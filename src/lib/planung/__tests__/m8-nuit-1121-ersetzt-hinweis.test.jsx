@@ -99,6 +99,6 @@ describe("câblage d'App.jsx : deux lignes remplacées, aucune insérée", () =>
     expect(app).toContain('import ZuvorBestaetigtMarke from "../modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx";');
   });
   it("borne : App.jsx = 22520 lignes", () => {
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

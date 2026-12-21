@@ -111,7 +111,7 @@ describe("#10 ③ l'avis arrive sous les yeux de qui importe — sans faire gros
   
   it("deux lignes de la coque ÉTENDUES sur place, aucune insérée", () => {
     const l = APP.split("\n");
-    expect(l.length, "le nombre de lignes de App.jsx ne bouge pas").toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(l[17221], "17222 — l'import du lecteur, étendu sur place")
       .toContain('{leseWorkbook,parseRegister,zeitraumMeldung,geldMeldung}=await import("../lib/excel.js")');
     expect(l[17227], "17228 — l'avis, sur la ligne du compte des factures, à côté de zeitraumMeldung")

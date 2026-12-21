@@ -238,7 +238,7 @@ describe("⑤ l'aperçu d'impact des deux formulaires d'App.jsx", () => {
 describe("⑥ App.jsx et la couche", () => {
   it("quatre lignes existantes, aucune ajoutée ; « Einsatz freigeben » (AbwesenheitenView) non touché", () => {
     const app = lies("src/legacy/App.jsx");
-    expect(app.split("\n").length - (app.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app.split("\n").map((z, i) => (/ImpaktVorschau|MaZwilling/.test(z) ? i + 1 : null)).filter(Boolean)).toEqual([266, 10947, 13596, 19961]);
     expect(lies("src/modules/abwesenheit/components/AbwesenheitenView.jsx")).not.toMatch(/raccord7|ImpaktVorschau/);
     const doc = lies("docs/tagesbericht/Z1R7-APP-PATCH.md");

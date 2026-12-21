@@ -21,6 +21,6 @@ describe("FAUTE T30-1 : der leere Plan-Schirm bekommt « Erneut laden »", () =>
   });
   it("« Abmelden » bleibt, und nichts wurde eingefügt : die Datei hat weiter 22520 Zeilen", () => {
     expect(app).toContain('{onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}');
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

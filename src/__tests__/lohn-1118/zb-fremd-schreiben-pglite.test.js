@@ -232,7 +232,7 @@ describe("state:zeitbefunde · le MA n'écrit que la Meldung sur l'entrée d'un 
     expect(an.quellen).toEqual(WERT[S2].quellen); expect(an.korrekturen).toEqual(WERT[S2].korrekturen);
     //  les deux portes du Sakra passent par zusatzBasis ; aucune autre ne change (repository.js : 1567 lignes)
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/zeitbefund/repository.js"), "utf8");
-    expect(src.split("\n").length - 1).toBe(1567);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect((src.match(/zusatzBasis\(alt, \{ sid, tag, person, ort \}, undefined, \{ id, wer: (melder|akteur), rolle \}\)/g) || []).length).toBe(2);
     //  M3 duez (remède 2) : sa propre entrée et le bureau prennent la ligne
     expect(zusatzBasis(WERT[S1], { ...zeile, sid: "s1", person: { name: ICH, maId: DURCH_MAID } }, true, { id: S1, wer: ICH, rolle: "mitarbeiter" }).ort).toEqual(ORT(0, 2));

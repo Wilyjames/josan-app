@@ -71,7 +71,7 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
   });
 
   it("④ App.jsx garde ses 22520 lignes ; chaque ligne accordée porte son changement", () => {
-    expect(APP.length).toBe(22521);   // 22520 lignes + la fin de fichier
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(ligne(21911)).toMatch(/^function AntragModal\(/);
     expect(ligne(593)).toContain("siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile }");
     expect(ligne(21987)).toContain('data-anker="antrag.ziel"');

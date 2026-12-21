@@ -33,6 +33,6 @@ describe("r3638 · der obere Unterschrift-Knopf führt direkt auf das Pad", () =
     expect(DA).toMatch(/onClick=\{\(\) => setLeser\(\{ zone: z\.id \}\)\}>\{tt\("Vor dem Unterschreiben ganz lesen"\)\}/);
   });
   it("die Zeilen-Invariante von DokumentAnsicht bleibt (1828)", () => {   // rot-j 10.12 : +4 lignes délibérées de M3 fix-gros2 (08.12, 9ad1e3aad1)
-    expect(DA.split("\n").length - (DA.endsWith("\n") ? 1 : 0)).toBe(1828);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

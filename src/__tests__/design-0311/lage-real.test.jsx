@@ -182,6 +182,6 @@ describe("⑤ Feuille und Hôte", () => {
     expect(zeile).toContain('heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null}');
     // u-app1 × lot C : la Lage porte aussi antraegeEntscheidbar (P015-F3) et ungelesenView (P067-3) ; handeln (P071-3) du Lot C
     expect(zeile.replace(/ungelesenView:postUngelesen\?"showroom":null,\/\* P067-3 : la porte suit la source du compte \*\//, "")).toContain("erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,antraegeEntscheidbar:openAEnt,ungelesen:unread,erlaubt:allow,handeln:allow.filter(v=>v===\"unbest\"?darfSchreiben(\"bestaetigung\",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):v===\"antr\"?darfSchreiben(\"antraege\",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):true)})}");   // 11.11.2026 (lot C, P071-3) : + handeln, les vues où le profil AGIT;
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

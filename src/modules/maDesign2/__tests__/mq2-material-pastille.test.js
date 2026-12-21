@@ -17,7 +17,7 @@ const RUF = "const maMatOffen=useMemo(()=>meinMaterialNetto(maMat.inventar,maMat
 describe("MA-DESIGN-2c · pastille Material = matériel du MA", () => {
   it("① source", () => {
     expect(APP).toContain(RUF); expect(APP).toContain('import { meinMaterialNetto } from "../modules/maB3/meinNetto.js";');
-    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(KOPF).toContain("const zahl = { plan: 5, chat: 7, tank: 2 };"); expect(KOPF).toContain('id === "material" ? echt(id, klasse)');
   });
   it("② sonde : pastille = « Noch bei mir », aucune à 0", () => {

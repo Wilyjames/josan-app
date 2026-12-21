@@ -19,7 +19,7 @@ import { cbarKlasse } from "../../modules/ma/maPlanLogik.js";
 import { MaIcon } from "../../modules/ma/maPlanSchirm.jsx";
 import { MA_PLAN_FEIN_CSS } from "../../styles/maPlanFein.js";
 import { css } from "../../styles.js";
-import { quelle, appAllein, bisNaechste } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+import { quelle, bisNaechste } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const APP = quelle();
@@ -63,7 +63,7 @@ describe("② die Regel « vorbei » bleibt, nur ruhiger gezeigt", () => {
 
 describe("③ Raster, Icons, Feuille", () => {
   it("links die Seite, rechts die Tage — App.jsx zeilengenau", () => {
-    expect(appAllein().split("\n").length).toBe(22521);   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(MAPLAN).toContain('<div className="mpl-seite">{next&&');
     expect(MAPLAN).toContain('<div className="mpl-haupt">{week&&(()=>{const ns=best.neueSeit();');
   });

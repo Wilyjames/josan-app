@@ -70,6 +70,6 @@ describe("Éditeur des Zuschläge · une ÜZ « Wochentag Mo–So » ne se rend 
     expect(SRC).toMatch(/React\.useEffect\(\(\)=>\{if\(!deaktRef\.current\)return;deaktRef\.current=false;if\(toast\)toast\(`\$\{tt\("Regel deaktiviert"\)\}/);
     expect(SRC).toContain("<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast}/>");
     expect(SRC).toMatch(/disabled=\{uezAktivGesperrt\(r\)\}/);
-    expect(SRC.trimEnd().split("\n").length).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

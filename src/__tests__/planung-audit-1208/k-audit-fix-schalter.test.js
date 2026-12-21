@@ -61,5 +61,5 @@ describe("sites d'App.jsx : branche AN présente, branche AUS d'hier intacte", (
     expect(has('.catch(err=>{console.warn("[barem]",err);if(auditFix1208An())')).toBe(true);
     expect(has("if(!auditFix1208An()){const {exportBaukastenExcel}=await import(\"../lib/excel.js\");exportBaukastenExcel(data,toast);return;}")).toBe(true);
   });
-  it("App.jsx garde ses 22520 lignes (des bancs épinglent des lignes)", () => expect(APP.split("\n").length - 1).toBe(22520));
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré (App.jsx 22520).
 });

@@ -89,7 +89,7 @@ describe("① Hand-Vormonat als Geldquelle : Pflichtgrund, Akteur, Verlauf", () 
   });
   it("NachweisTab : fragt vor dem Schreiben, schreibt nie ohne Grund, trägt Grund + Akteur in den Verlauf ; zeilenneutral", () => {
     const S = lies("../components/NachweisTab.jsx");
-    expect(S.split("\n").length - 1).toBe(644);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(S, "die Tür in setVormonat selbst, vor jedem Lesen und Schreiben").toContain('if (!merkKey) return; const g = await azkVormonatGrundFragen({ sd, monat, eingabe: v, handWert, name: ma && ma.name }); if (!g.ok) { if (!g.unveraendert) toast && toast(tt(AZK_VORMONAT_GRUND_FEHLT), "err"); return; } const grundHand = g.grund;');
     expect(S, "der Blur bleibt der eine Geste (R02)").toContain("try { await setVormonat(v); } finally { setVormTipp(null); }");
     expect(S).toContain('...(String(grundHand || "").trim() ? { grund: String(grundHand).trim() } : {}) });');
@@ -130,7 +130,7 @@ describe("② DATEV : gesperrt, solange die AZK-Kette lädt UND wenn sie nicht g
   });
   it("LohnBereich : der Export fragt die Sperre zuerst ; Knopf-Titel und Chip nennen den Grund ; zeilenneutral", () => {
     const S = lies("../components/LohnBereich.jsx");
-    expect(S.split("\n").length - 1).toBe(2840);   // 10.12 (rot-d) : 2807 → 2840 par 1304bed6b9 (gros-1 08.12, stamm:fix_gros1_1208 AUS = md5 de la base ; n°10 flèches du mois, n°14 fieldset, n°5/6 filets d'export — aucun calcul de paie), 1304bed6b9^ = 2807 ; la B-13-Folge n'y ajoute toujours rien.   // r363.5 (K1-TRAIN-5) : 2784 auf der Basis bf5bb4292 ; B-05 (649488cf0, 2807) kam im Zug davor. Zeilenneutral heißt : B-13-Folge fügt keine Zeile hinzu
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(S).toMatch(/const datev = async \(\) => \{ if \(azkSperre\) \{ toast && toast\(tt\(azkSperre\.text\)/);
     expect(S).toContain('azkSperre.art === "fehler" ? "err" : undefined); return; }');
     expect(S).toContain("const { fuer: azkAuszahlungFuer, sperre: azkSperre } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund });");
@@ -206,7 +206,7 @@ describe("③ Lohn › Büro und Statistik : dieselbe Zahl wie Lohn-Monat und DA
   });
   it("die Leser hängen an derselben Quelle : Büro-Hook = Lohn-Monat-Hook ; Statistik liest die Kette mit denselben Schlüsseln", () => {
     const B = lies("../components/BueroTab.jsx");
-    expect(B.split("\n").length - 1).toBe(1044);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(B).toContain("const { fuer: azkAuszahlungFuer, kategorienJeMaFuer: bstKategorienFuer } = useAzkAuszahlungBuero({ sd, einsaetze, ist, befund });");   // paie A3 (10.11.2026) : le même hook rend aussi SA carte des catégories — le récapitulatif Büro la passe au calcul, comme le Lohn-Monat (pin aussi strict, texte mis à jour)
     expect(B).toContain("berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, kategorienJeMa: bstKategorienFuer(monat), azkAuszahlungJeMa: azkAuszahlungFuer(monat) })");
     expect(B).toContain("bst: { stunden: r.netMin / 60, betrag: r.brutto, azk: r.azkAuszahlung || 0 } });");
@@ -219,7 +219,7 @@ describe("③ Lohn › Büro und Statistik : dieselbe Zahl wie Lohn-Monat und DA
     expect(ST).toContain('azk: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)"');
     expect(ST).toContain("quellen: fkQ.data, lohnDatenFehlen: roh.lohnDatenFehlen, periode, anker, ist, befund });");
     const APP = lies("../../../legacy/App.jsx");
-    expect(APP.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(APP).toContain("schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} befund={props.befund}/>}");
   });
 });

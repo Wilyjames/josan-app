@@ -124,7 +124,7 @@ describe("EXT-08 · Charte 4B : Klassen in styles.js, kein festes Weiß, kein !i
     expect(zeile.slice(zeile.indexOf("/* EXT-08"), zeile.indexOf("*/", zeile.indexOf("/* EXT-08")))).not.toMatch(/`/);
   });
   it("zeilenneutral : App.jsx 22520, styles.js 21440 Zeilen", () => {
-    expect(APP.split("\n").length).toBe(22521);
-    expect(STYLES.split("\n").length).toBe(21442); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

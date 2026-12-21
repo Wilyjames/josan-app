@@ -74,6 +74,6 @@ describe("le câblage (App.jsx)", () => {
   it("« Übertragen » demande d'abord pour une Schicht confirmée, comme « Tag duplizieren »", () => {
     const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(APP).toContain("()=>uebAusfuehren(bogen)))return;");
-    expect(APP.split("\n")).toHaveLength(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

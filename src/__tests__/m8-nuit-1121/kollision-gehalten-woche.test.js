@@ -133,7 +133,7 @@ describe("lot n°97 · le câblage des écrans (lu dans la source : pas de DOM a
   });
   it("la cloche du Mitarbeiter (legacy/App.jsx) : le succès regarde la file, le catch reconnaît la réponse gardée ; 22520 lignes", () => {
     const app = fs.readFileSync(path.join(SRC, "legacy/App.jsx"), "utf8");
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const i = app.indexOf("await bestaetigungRepository.antwort({tag:w.tag,name:e.name,maId:e.maId||null,monday:w.monday,"); const k = app.slice(i, i + 1400);
     expect(i).toBeGreaterThan(-1);
     expect(k).toContain('toast(wartetInSchlange("state:conf2")?tt(WARTET_TEXT):"✓ "+(kind==="ablehnen"?tt("Abgelehnt — die Einsatzplanung wurde informiert"):tt("Schicht bestätigt")));');

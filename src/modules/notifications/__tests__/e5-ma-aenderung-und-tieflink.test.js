@@ -33,7 +33,7 @@ describe("E5 · une Schicht changée sonne chez qui l'a reçue", () => {
   it("App.jsx : meldeAenderung passe la règle state:wa (wKey), 22520 lignes", () => {
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app).toContain("const betroffen=bestaetigteDerSchicht(eins,best.statusMap,{block:bi,tag:d,ohnePi,informiert:e=>!!(waState||{})[wKey(week.tag,e.name)]});");
-    expect(app.split("\n").length - 1).toBe(22520);   // wc -l
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

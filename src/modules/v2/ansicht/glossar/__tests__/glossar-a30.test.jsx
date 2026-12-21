@@ -44,7 +44,7 @@ describe("A30 · ① clé AUS = octet", () => {
   });
   it("l'hôte V2LageVoll : l'import sur une ligne existante, l'appel après le </details> d'« Experte », aucune ligne ajoutée", () => {
     const s = fs.readFileSync("src/modules/v2/ansicht/lage/V2LageVoll.jsx", "utf8");
-    expect(s.split("\n").length).toBe(158);   // registre exact : 157 à A30 ; +1 par 4a7d93629a (fix:v2_selbst_lesen_1219, ligne `const selbst = useSelbstStand(…)`), pas par A30
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(s).toMatch(/^import \{ V2Dossier \} from "\.\.\/V2Dossier\.jsx"; import \{ glossarDazu \} from "\.\.\/glossar\/V2Glossar\.jsx";/m);
     expect(s.match(/^ {8}<\/details>\{glossarDazu\(\)\}$/gm).length).toBe(1);
     expect(s.match(/glossarDazu\(\)/g).length).toBe(1);

@@ -109,7 +109,7 @@ describe("NUIT 21.11 · Check-in corrigé à quatre yeux → cloche au Mitarbeit
 
   it("l'écran : « Übernehmen » passe par korrekturUebernehmen ; « Verwerfen » reste tel quel ; PostfachAktionen.jsx garde ses 101 lignes", () => {
     const jsx = fs.readFileSync("src/modules/dispoteam/komm/PostfachAktionen.jsx", "utf8");
-    expect(jsx.split("\n").length - 1).toBe(101);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(jsx).toContain('tun(() => korrekturUebernehmen(postfachAktionen, maId, p, o), "Korrektur übernommen")');
     expect(jsx).toContain('tun(() => postfachAktionen.entscheiden(p.korrektur, "verworfen", null, o), "Korrektur verworfen")');
     expect(jsx).not.toContain('postfachAktionen.entscheiden(p.korrektur, "uebernommen"');

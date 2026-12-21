@@ -18,7 +18,7 @@ describe("MA-DESIGN-2b · state:ln du monde palette / démo normale", () => {
   it("① App.jsx : semeurs LN génériques seulement hors monde palette", () => {
     const l = APP.split("\n").find((x) => x.startsWith("    setLnStateS(import.meta.env.DEV&&d.paletteWelt?"));
     expect(l).toContain("setLnStateS(import.meta.env.DEV&&d.paletteWelt?(S.ln||{}):seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));");
-    expect(APP.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("② contre-test : la démo normale n'est pas le monde palette, et ses semeurs LN tournent", () => {
     const d = demoData();

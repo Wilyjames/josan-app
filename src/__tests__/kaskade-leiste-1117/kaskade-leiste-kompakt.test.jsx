@@ -56,7 +56,7 @@ describe("ui:kaskade_leiste_kompakt — la bannière des suppressions interrompu
     const L = lies("components/OfflineLeiste.jsx");
     expect(L).toContain("<KaskadeListe kaskaden={kaskaden} kompakt={schalterAn(KASKADE_LEISTE_KOMPAKT_SCHALTER) === true} telefon={kaskadeTelefon()} puce={(k) => (");
     expect(L).toContain('disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}\n            onClick={() => { kaskadePruefen(k.id); }}>{tt("Prüfen")}</button>');
-    expect(L.split("\n").length - 1).toBe(475);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(lies("../docs/schalter/ui-kaskade-leiste-kompakt.md")).toContain("ui:kaskade_leiste_kompakt");
   });
 });

@@ -139,7 +139,7 @@ describe("④ le point de montage", () => {
     expect(lies("src/modules/smart/components/KiSchalter.jsx")).toContain("<AssistentPremiumStil />");
     expect(lies("src/modules/assistent/components/AssistentFrage.jsx")).not.toMatch(/assistent_premium_1213|premium\/Stil/);
     expect(lies("src/legacy/App.jsx")).not.toMatch(/assistent_premium_1213|data-ap/);
-    expect(lies("src/modules/assistent/components/AssistentFrage.jsx").split("\n")).toHaveLength(952);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("la fiche existe", () => {
     expect(lies("docs/schalter/josan-assistent-premium-1213.md")).toContain("josan:assistent_premium_1213");

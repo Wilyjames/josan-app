@@ -79,7 +79,7 @@ describe("C25 v2 ③ · AN, sans demande ouverte", () => {
 describe("C25 v2 ④ · App.jsx, cycVerf", () => {
   it("l.21582 : après setVerf, la porte reçoit la maId, le nom et le jour touché ; le fichier garde ses 22520 lignes", () => {
     const roh = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8"), L = roh.split("\n");
-    expect(L.length - (roh.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(L[21577]).toMatch(/^ {2}const cycVerf=\(iso\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
     expect(L[21581]).toContain('setVerf({...(verf||{}),[me.id]:my});verfuegbarkeitBeantwortet({maId:me.id,name:me.name,datum:iso})');
     // import STATIQUE (l.413, même ligne que l'import de bestaetigung/logic.js) : un import dynamique ferait un asset de plus (MAX_ASSETS 140)

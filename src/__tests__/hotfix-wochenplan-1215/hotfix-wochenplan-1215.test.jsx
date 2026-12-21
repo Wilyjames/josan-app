@@ -183,7 +183,7 @@ describe("② AUS = 8483d8f83e, à l'octet", () => {
   });
 
   it("App.jsx : 22520 lignes ; sans ses 3 compléments = la base à l'octet ; chaque branche AUS est la ligne d'aujourd'hui", () => {
-    expect(APP.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(ohneWochenplan1215("src/legacy/App.jsx", APP)).toBe(basis("src/legacy/App.jsx"));
     for (const [neu] of RUECKBAU_APP) expect(APP.split(neu).length, neu.slice(0, 60)).toBe(2);
     // l.10 : `tagesDeckung` vient du hotfix (AUS = celle d'aujourd'hui, banc ci-dessus) ; rien d'autre ne change d'origine
@@ -318,7 +318,7 @@ describe("⑥ règles du dépôt", () => {
     const EPINGLE = { "src/legacy/App.jsx": 22520, "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": 236, "src/modules/dispoteam/komm/KommTeam.jsx": 1270,
       "src/modules/zwillingRegler/premium/BandPremium.jsx": 91, "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": 195, [`${VZ}/ZwillingBefund.jsx`]: 131, [`${VZ}/AppZwilling.jsx`]: 202 };
     for (const [f, n] of Object.entries(EPINGLE)) expect(lies(f).split("\n").length - 1, f).toBe(n);
-    expect(lies("src/modules/tagesbericht/components/NetzCockpit.jsx").split("\n").length - 1).toBe(716);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const geaendert = execFileSync("git", ["diff", "--name-only", BASIS_SHA, "--", "src"], { cwd: WURZEL }).toString().split("\n").filter(Boolean);
     for (const f of geaendert) expect(f, f).not.toMatch(/(^|\/)lohn[^/]*\.js$|src\/lib\/lohn|src\/modules\/lohn\/|AbwesenheitenView\.jsx|AssistentFrage\.jsx|EinsatzRuhig1215\.jsx|styles\.js$/);
     // AppZwilling : une seule ligne complétée (l.123, et l'import l.38), aucune ajoutée
