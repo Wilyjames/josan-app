@@ -19,7 +19,7 @@ const { WENN_R3_SCHALTER, WENN_R3_OBJEKTE, wennR3Was, wennR3Lesen, wennR3An } = 
 const { innenMotorBauen } = await import("../innenMotor.jsx");
 const { INNEN_MOTOR_SCHALTER, INNEN_SCHALTER, innenWas } = await import("../innen.js");
 const { ZUSATZ_ANSICHTEN, ansichtFuer } = await import("../innenAnsichten.js");
-const { TEILE, LOS_TEILE, SCHALTER_WORT, AUS_TEXT, schalterStand } = await import("../../../v2/ansicht/wennR3Planspiel/wennR3Modell1221.js");
+const { TEILE, LOS_TEILE, SCHALTER_WORT, AUS_TEXT, schalterStand } = await import("../wennR3Modell1221.js");
 
 const ECHT = "concept:v2_echte_daten_1217";
 // les clés R3 allumées le 20.12 (ordre n°116) et celles que lisent les écrans montés ; fristen_fragil : liste « restent OFF »
@@ -71,6 +71,7 @@ describe("② clé AN", () => {
     expect(I.was("org.sim")).toEqual({ art: "innen", ref: { domaene: "wennr3" } });
     const r = await I.lesen({ domaene: "wennr3" });
     expect(r).toMatchObject({ art: "innen", domaene: "wennr3", modell: { titel: "Probe · Was wäre, wenn?", heute: "2026-12-21" } });
+    expect(typeof r.modell.rpc).toBe("function");   // la lecture serveur vient de l'hôte, jamais de la vue (garde keine-paie)
     expect(bauen("bauleiter").was("org.sim")).not.toEqual({ art: "innen", ref: { domaene: "wennr3" } });
     const v = await ZUSATZ_ANSICHTEN.wennr3();
     expect(typeof v.default).toBe("function");
@@ -145,7 +146,7 @@ describe("③ la vue : les 11 parties, les écrans existants, rien d'inventé", 
     const h = await malen(alle({ [ECHT]: "an" }));
     expect(h).not.toContain("<select");
     const fs = await import("node:fs");
-    for (const f of ["../../../v2/ansicht/wennR3Planspiel/WennR3Ansicht1221.jsx", "../wennR31221.js", "../../../v2/ansicht/wennR3Planspiel/wennR3Modell1221.js"]) {
+    for (const f of ["../WennR3Ansicht1221.jsx", "../wennR31221.js", "../wennR3Modell1221.js"]) {
       const src = fs.readFileSync(new URL(f, import.meta.url), "utf8");
       expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();
       expect(src).not.toMatch(/\(\?<[=!]/);

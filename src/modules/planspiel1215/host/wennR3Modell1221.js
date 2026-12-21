@@ -1,5 +1,5 @@
 // ============================================================
-//  PLANSPIEL · L5 P-V2-WENN-R3 (compte 3, 21.12.2026) — le modèle PUR de la vue du lieu « Probe » (v2/ansicht/wennR3Planspiel/WennR3Ansicht1221.jsx) :
+//  PLANSPIEL · L5 P-V2-WENN-R3 (compte 3, 21.12.2026) — le modèle PUR de la vue du lieu « Probe » (host/WennR3Ansicht1221.jsx) :
 //  quelles parties du concept chaque écran R3 monté porte, et sous quelles clés EXISTANTES il s'affiche. Aucune clé n'est
 //  allumée ici : on LIT leur état (`an(key)`), la vue dit « an » ou « aus ». Chargé seulement avec la vue
 //  (clé planspiel:v2_wenn_r3_1221 AN, à l'ouverture du lieu).

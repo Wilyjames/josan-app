@@ -1,6 +1,6 @@
 # planspiel:v2_wenn_r3_1221 — Planspiel : le lieu « Probe » ouvre les écrans R3 (C3, 21.12.2026, ordre n°138, lot L5 P-V2-WENN-R3)
 
-**Clé** : `read_from["planspiel:v2_wenn_r3_1221"] = "an"` — **livrée AUS** (absente). Lue par le client seulement : `src/modules/planspiel1215/host/wennR31221.js` (`wennR3An`, `wennR3Was`, `wennR3Lesen`), appelée par `host/innenMotor.jsx` (`was`, `lesen`) ; la vue `src/modules/v2/ansicht/wennR3Planspiel/WennR3Ansicht1221.jsx` est enregistrée dans `host/innenAnsichten.js#ZUSATZ_ANSICHTEN.wennr3`.
+**Clé** : `read_from["planspiel:v2_wenn_r3_1221"] = "an"` — **livrée AUS** (absente). Lue par le client seulement : `src/modules/planspiel1215/host/wennR31221.js` (`wennR3An`, `wennR3Was`, `wennR3Lesen`), appelée par `host/innenMotor.jsx` (`was`, `lesen`) ; la vue `host/WennR3Ansicht1221.jsx` est enregistrée dans `host/innenAnsichten.js#ZUSATZ_ANSICHTEN.wennr3`.
 **Retour** : « aus » ou absente → `wennR3Was` rend null : un clic sur « Probe » ouvre ce qu'il ouvrait hier ; la vue n'est jamais chargée ; rien n'est lu. Aucune donnée écrite.
 
 **Pourquoi** : ordre n°138 du Chef (« tout le concept dans le Planspiel ») et décision R3 (« Oui, allume tout R3 », 20.12, ordres n°116 et n°142). La carte `docs/plan-1217/compte3/PLANSPIEL-CARTE-CONCEPT-1221.md` classe §1.2, §1.4, §2.4, §2.5, §8.1, §8.2, §8.3, §8.4, §8.5, §10.3, §10.7 en MANQUE : les écrans R3 n'existaient que dans la Zwilling-Steuerung.
@@ -29,7 +29,7 @@ Chaque écran garde SA clé et SES lectures. Sous chaque écran, la vue dit l'é
 
 ## Rückweg
 
-Clé à « aus » : effet immédiat. Retrait complet : supprimer `host/wennR31221.js`, le dossier `v2/ansicht/wennR3Planspiel/`, leur banc, les lignes de `host/innenMotor.jsx` et les lignes de `host/innenAnsichten.js` marquées « L5 » (registre `ZUSATZ_ANSICHTEN`, la table `ANSICHTEN` d’hier inchangée), cette fiche. (Pas de ligne dans `src/modules/v2/pilot/plan.js` : son banc `pilot-173-174` n'y admet que les clés concept-v2-* et une liste d'exceptions écrite dans le banc ; règle repli : le banc n'est pas modifié.)
+Clé à « aus » : effet immédiat. Retrait complet : supprimer `host/wennR31221.js`, `host/wennR3Modell1221.js`, `host/WennR3Ansicht1221.jsx`, leur banc, les lignes de `host/innenMotor.jsx` et les lignes de `host/innenAnsichten.js` marquées « L5 » (registre `ZUSATZ_ANSICHTEN`, la table `ANSICHTEN` d’hier inchangée), cette fiche. (Pas de ligne dans `src/modules/v2/pilot/plan.js` : son banc `pilot-173-174` n'y admet que les clés concept-v2-* et une liste d'exceptions écrite dans le banc ; règle repli : le banc n'est pas modifié.)
 
 ## Bancs
 

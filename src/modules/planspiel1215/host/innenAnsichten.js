@@ -23,7 +23,7 @@ import { universFuer } from "../lesen/innen/ansicht/univers/universSchalter.js";
 export const ALLGEMEIN = () => import("../lesen/innen/ansicht/InnenAnsicht.jsx");
 // L5 P-V2-WENN-R3 1221 : les vues montées hors de la table d'hier (ANSICHTEN reste telle quelle) ; le lieu « Probe »
 // (clé planspiel:v2_wenn_r3_1221 AUS : jamais demandée, jamais chargée)
-export const ZUSATZ_ANSICHTEN = Object.freeze({ wennr3: () => import("../../v2/ansicht/wennR3Planspiel/WennR3Ansicht1221.jsx") });
+export const ZUSATZ_ANSICHTEN = Object.freeze({ wennr3: () => import("./WennR3Ansicht1221.jsx") });
 
 /** Le composant de la vue d'un domaine ; null = pas chargé (la couche le dit : « Ansicht nicht geladen »). */
 export async function ansichtFuer(domaene, { ansichten = ANSICHTEN, allgemein = ALLGEMEIN, univers = UNIVERS } = {}) {

@@ -4,7 +4,7 @@
 //  la Zwilling-Steuerung (zwillingRegler/etape7/ReglerSeite.jsx : Szenarien, Vergleich avec Inverse et Choix/Rang, Krise avec
 //  Krise réelle et Fristen, Digitaler Zwilling en 4 modes avec Organisation, KatalogVergleich), MONTÉS dans la couche des
 //  intérieurs (host/innenSchicht.jsx), sur le modèle de la Zentrale (E6, host/montagen.js#zentraleWas) et du lieu « Zeit » (L3).
-//  Aucun écran n'est réécrit, ReglerSeite.jsx n'est pas touché : la vue v2/ansicht/wennR3Planspiel/WennR3Ansicht1221.jsx ne fait que les poser.
+//  Aucun écran n'est réécrit, ReglerSeite.jsx n'est pas touché : la vue host/WennR3Ansicht1221.jsx ne fait que les poser.
 //  Parties du concept : §1.2, §1.4, §2.4, §2.5, §8.1, §8.2, §8.3, §8.4, §8.5, §10.3, §10.7.
 //  Clé planspiel:v2_wenn_r3_1221, livrée AUS (absente, ≠ « an ») : wennR3Was rend null → le clic sur « Probe » ouvre ce qu'il
 //  ouvrait hier (la fiche), rien n'est lu ni chargé : la ville identique à l'octet.
@@ -37,8 +37,18 @@ export function wennR3Was(id, { profil = null, an = schalterAn } = {}) {
   return { art: "innen", ref: { domaene: WENN_R3_DOMAENE } };
 }
 
+/** La lecture serveur des écrans montés qui la reçoivent injectée (KatalogVergleich : zwilling_katalog_lesen,
+ *  zwilling_autonomie_lesen, lecture seule) ; client chargé au premier appel, comme les autres lectures de l'hôte
+ *  (innenQuellen1220.js). La vue reçoit cette lecture par le modèle de l'intérieur. */
+export async function wennR3Rpc(name, args) {
+  const { supabase } = await import("../../../supabase.js");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+
 /** L'entrée de la couche : aucun calcul ici (les écrans montés lisent eux-mêmes). `objekte` : le lieu a un intérieur d'hier. */
 export function wennR3Lesen(ref, { profil = null, heute = null, an = schalterAn, objekte = false } = {}) {
   if (!wennR3An(profil, an)) return { art: "aus", domaene: WENN_R3_DOMAENE };
-  return { art: "innen", domaene: WENN_R3_DOMAENE, modell: { titel: "Probe · Was wäre, wenn?", heute: txt(heute) || null, objekte: objekte === true ? WENN_R3_OBJEKTE : null }, anker: (ref && ref.anker) || null };
+  return { art: "innen", domaene: WENN_R3_DOMAENE, modell: { titel: "Probe · Was wäre, wenn?", heute: txt(heute) || null, objekte: objekte === true ? WENN_R3_OBJEKTE : null, rpc: wennR3Rpc }, anker: (ref && ref.anker) || null };
 }
