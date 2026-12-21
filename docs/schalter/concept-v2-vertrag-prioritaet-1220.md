@@ -4,8 +4,8 @@
 (`src/modules/v2/modell/schalter.js`, `vertragPrioritaetAn`), branchée dans la porte de la preuve d'équipe
 `teamPruefen` (`src/modules/v2/personal/equipe.js`), elle-même derrière `concept:v2_equipe_1219`.
 
-**Profil** : kein Bildschirm (moteur). Aucun écran de l'app n'importe `personal/equipe.js` aujourd'hui : aucun changement
-visuel, aucune capture. Aucun nom de personne dans la liste des postes, aucun montant, aucun motif d'absence.
+**Profil** : kein Bildschirm (Rechenkern). Heute importiert keine Ansicht der App `personal/equipe.js`: keine Änderung
+im Bild, keine Aufnahme. Aucun nom de personne dans la liste des postes, aucun montant, aucun motif d'absence.
 
 **Retour (Rückweg)** : clé absente ou ≠ "an" → `teamPruefen` rend la sortie d'hier, le même objet (pas de champ
 `prioritaet`). `kern/vertrag.js` n'est pas touché ; les fonctions ajoutées (modell/auftrag.js) ne sont appelées que sous la clé.

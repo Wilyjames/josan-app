@@ -14,7 +14,7 @@ le verdict ; un verdict invisible — paie, absence, accès retiré — n'est pa
 Lecture du journal : RPC `v2_sicht_audit_lesen` (droit sonder.vollzugriff), sans écran dans ce lot.
 Performance : rien au démarrage de l'app, rien dans le relais appStand ; une ligne au montage de la fiche ; envoi regroupé (2 s, 50 lignes).
 
-**Profil** : toute personne qui lit une fiche de dossier est notée (identifiant seulement) ; lecture du journal : Geschäftsführung, Administrator.
+**Profil** : jede Person, die eine Dossier-Fiche liest, wird vermerkt (nur die Kennung); das Protokoll lesen: Geschäftsführung, Administrator.
 
 **Empfehlung: aus** tant que la migration n'est pas posée (BESOIN COORD2) ; ensuite **an** (sans effet visible).
 
