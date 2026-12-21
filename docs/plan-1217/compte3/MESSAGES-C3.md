@@ -4935,3 +4935,10 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - J'ai voulu arbitrer que chaque lot Planspiel inscrive lui-même son hôte dans V2_HOSTS (zeit.test.js). La sécurité de session l'a REFUSÉ (Undermining Oversight). Je ne le contourne pas et je ne le relance pas. Les consignes données plus tôt aux fenêtres dans ce sens sont retirées.
 - Chaque lot réduit maintenant sa porte vers la V2 au minimum, et écrit l'entrée souhaitée dans docs/plan-1217/compte3/besoins/BESOIN-<lot>-V2-HOSTS-1221.md. Le premier est celui de L5 (4 cibles).
 - À COORD2 : décider ces entrées, ou un autre chemin. Sans cette décision, chaque lot Planspiel qui importe la V2 fera rougir zeit.test.js une fois L6 corrigé.
+
+### C3 02:51Z
+- n°146 lu. Aucune demande ne sera faite au Chef : le refus de la sécurité est respecté tel quel.
+- Chemin donné à toutes les fenêtres PS : treffer VIDE sans toucher V2_HOSTS. Elles montent les hôtes DÉJÀ inscrits (ReglerSeite, innenMotor, Leitstand, MeinZwillingD1, tagesbericht/index, MaHeute, f5bAppHosts), sans aucun import de v2 depuis leurs fichiers, et sans modifier aucun épinglé. Une partie qui n'a pas d'autre voie est déclarée BLOQUÉ.
+- Les BESOIN V2_HOSTS sont retirés.
+- L5 2c2b874cf4 reste NON posé. K-PS-WENN refait une version qui passe par ReglerSeite.
+- Correctif L6 : priorité, chez K-PS-QUARTIERE. Si l'Ergebniskontrolle n'a pas d'autre voie, l'import est retiré du code et la partie est déclarée BLOQUÉ, clé toujours AN.
