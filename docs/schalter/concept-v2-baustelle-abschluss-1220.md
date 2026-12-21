@@ -50,7 +50,7 @@ Les clés ci-dessus (déjà AN en prod pour « Meine Signale »). AN avant les s
 `baustelleAbschluss`, `welt` du même calcul ; `meineV2Signale`) ; ligne dans `src/modules/v2/pilot/plan.js`. `propagation/ereignisse.js` : non touché.
 
 ## Bancs (UTC et Europe/Berlin)
-`src/modules/v2/gedaechtnis/__tests__/baustelle-abschluss-1220.test.js` : clé AUS = octet (abschlussStand, v2Signale, meineV2Signale) ; AN : liste sur le plan
+`src/modules/v2/anschluss/__tests__/baustelle-abschluss-1220.test.js` (rangé là le 21.12 : banc d'intégration anschluss + propagation ; la règle de pureté du lot gedaechtnis, reinheit « vague 2 », interdit à ses bancs d'importer hors v2) : clé AUS = octet (abschlussStand, v2Signale, meineV2Signale) ; AN : liste sur le plan
 réel du banc (Schichten restantes, logements actifs, maison terminée ignorée, loyer, « Preis nicht festgelegt »), sources absentes « nicht gelesen »,
 la marque seule ne ferme pas, aucun appel réseau, aucun nom de Baustelle, de maison ni ville à l'écran, un MA ne voit rien.
 

@@ -47,4 +47,4 @@ Engendré par `scripts/c2-gate-sweep/inventar-outils.mjs` (lecture de TEXTE seul
 | docs/audit-1216/lecture-2/fusion.mjs | 15 | 2,5 | — | 2,6 | 2,13 | — | — | — |
 | docs/plan-1217/outils/audit-cles.mjs | 207 | 27,57,58 | 43,89,135,142 | 22,78,87,200 | 204 | 39,52,54,142 | — | 20,110 |
 | tests/ablaeufe-1216/d2-appels.mjs | 55 | 23,52 | 13,17 | 10,31 | — | — | 9,23,52 | 17 |
-| vite.config.js | 230 | — | 26,27,28,29,30,31,32,33,… (11) | 16,41,42,49 | — | 53 | — | — |
+| vite.config.js | 234 | — | 26,27,28,29,30,31,32,33,… (11) | 16,41,42,49 | — | 53 | — | — |

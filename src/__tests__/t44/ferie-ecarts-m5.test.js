@@ -47,7 +47,8 @@ describe("① antragFeiertage : le secours sans sd = le chemin de la maison sans
 describe("② stundenzettelRegel : l'oracle papier, pas l'app", () => {
   it("aucun fichier de l'app n'importe stundenzettelRegel (seulement des bancs)", () => {
     const l = execSync("git grep -l 'stundenzettelRegel' -- src scripts", { encoding: "utf8" }).trim().split("\n");
-    expect(l.filter((f) => !/__tests__/.test(f) && f !== "src/modules/lohn/stundenzettelRegel.js")).toEqual([]);
+    // 21.12 (C2-ROUGES-SUITE) : seul un fichier de CODE importe ; v2/recette/cssverdict/paieNamen.json (6a6fd767b4b) n'est qu'une liste de noms.
+    expect(l.filter((f) => !/__tests__/.test(f) && f !== "src/modules/lohn/stundenzettelRegel.js" && /\.(m?[jt]sx?|cjs)$/.test(f))).toEqual([]);
   });
   it("sa liste 2026 = le calendrier de l'app 2026 + Fronleichnam (04.06), rien d'autre", () => {
     expect([...STUNDENZETTEL_REGELN.feiertage].sort()).toEqual([...deutscheFeiertage(2026), "2026-06-04"].sort());

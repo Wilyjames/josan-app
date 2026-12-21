@@ -149,7 +149,14 @@ describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
   it("un seul importeur hors de prognose134 : l'hôte I166b (écran Zeit, V2ZeitBand → prognose134/dazu.js), sous la clé AUS (accord COORD 08:09Z)", () => {
     const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "prognose134", "--", "src", ":!*__tests__*", ...OHNE_PAIE], { encoding: "utf8" }).trim().split("\n").sort();
     const HOTE = "src/modules/v2/ansicht/zeit/V2ZeitBand.jsx";   // V2-RACCORD I166b (69f71ea64d) ; AUS = octet prouvé par prognose-host-1219
-    const fremde = importeure.filter((f) => !/\/prognose134\//.test(f) && f !== HOTE);
+    // 21.12 (C2-ROUGES-SUITE) : l'hôte du Planspiel ZeitOrtAnsicht1221.jsx, inscrit dans la liste fermée V2_HOSTS (v2/zeit/__tests__/
+    // zeit.test.js, autorisation du Chef 21.12), charge la SEULE porte dazu.js ; zeitOrt1221.js ne fait que la citer en commentaire.
+    const PLANSPIEL = { "src/modules/planspiel1215/host/ZeitOrtAnsicht1221.jsx": ["../../v2/ansicht/prognose134/dazu.js"], "src/modules/planspiel1215/host/zeitOrt1221.js": [] };
+    for (const [f, nur] of Object.entries(PLANSPIEL)) {
+      const t = fs.readFileSync(path.join(process.cwd(), f), "utf8");
+      expect([...t.matchAll(/(?:from\s*|import\(\s*)"([^"]*prognose134[^"]*)"/g)].map((m) => m[1]), f).toEqual(nur);
+    }
+    const fremde = importeure.filter((f) => !/\/prognose134\//.test(f) && f !== HOTE && !Object.hasOwn(PLANSPIEL, f));
     expect(fremde, fremde.join()).toEqual([]);
     // l'hôte n'importe QUE la porte dazu.js, jamais le lecteur ni l'écran directement
     expect([...fs.readFileSync(path.join(process.cwd(), HOTE), "utf8").matchAll(/from\s*"([^"]*prognose134[^"]*)"/g)].map((m) => m[1])).toEqual(["../prognose134/dazu.js"]);

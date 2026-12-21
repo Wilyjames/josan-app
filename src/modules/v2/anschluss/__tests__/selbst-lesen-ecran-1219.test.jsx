@@ -63,7 +63,8 @@ export const BLOECKE = Object.freeze({
   "src/modules/v2/anschluss/QuellenBand.jsx": [
     { nachher: 'import { useSelbstStand } from "./selbstHook.js"; import { NICHT_SELBST } from "./selbstLesen.js";   /* fix:v2_selbst_lesen_1219 (AUS : null, rien lu) */ ', vorher: "" },
     { nachher: "const SELBST_SATZ = `Noch kein Wochenplan geöffnet: Wochenplan nicht gelesen (${NICHT_SELBST[0].grund}) Die übrigen Quellen liest die V2 selbst, nur lesend.`;   // fix:v2_selbst_lesen_1219\n", vorher: "" },
-    { nachher: "  const selbst = useSelbstStand(stand, L);   // fix:v2_selbst_lesen_1219 AN, sans plan : les sources lues par la V2 elle-même (le Wochenplan reste non lu)\n", vorher: "" },
+    // 848a4525a13 (K-HORS-LISTE, 20.12) : la ligne du lot est repliée sur celle du useEffect d'hier — le bloc est la fin de cette ligne
+    { nachher: " const selbst = useSelbstStand(stand, L);   // fix:v2_selbst_lesen_1219 AN, sans plan : les sources lues par la V2 elle-même (le Wochenplan reste non lu)", vorher: "" },
     { nachher: "useMemo(() => (selbst ? { ...echtLesen(selbst, { heute: heuteIso() }), gelesen: false, selbst: true } : L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L, selbst]);",
       vorher: "useMemo(() => (L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L]);" },
     { nachher: '{tt(q.selbst ? (wocheSelbstAn() ? SELBST_SATZ_1221 : SELBST_SATZ) : "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}', vorher: '{tt("Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}' },   // + fix:v2_wochenplan_selbst_1221 (C2-WOCHE, 21.12) : l'avant = sans les deux lots

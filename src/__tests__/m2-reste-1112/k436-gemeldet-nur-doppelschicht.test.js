@@ -61,6 +61,9 @@ const ERLAUBT = {
   "src/lib/planung/bestaetigteSchichtSchutz.js": [1, "zellPerson : le repli sur « gemeldet » APRÈS abgerechnet (ab ? … : …), la règle d'effektiveZelle — la personne effective d'une case pour la question de protection"],
   "src/lib/planung/wochenVorschlag.js": [2, AUTRE_SENS],
   //  src/lib/woche.js (effektiveZelle, le repli APRÈS abgerechnet) : paie, plus jamais lu ici (I146e 19.12, règle C1 07:44Z).
+  //  Entrée du 21.12 (C2-ROUGES-SUITE) : effektiveZelle a quitté woche.js pour lib/schichtKern.js (7c42b5186aa, L9 ; woche.js la
+  //  réexporte) — le même repli sur « gemeldet » APRÈS abgerechnet (l.62-64), la règle de la personne effective.
+  "src/lib/schichtKern.js": [1, "effektiveZelle : le repli sur « gemeldet » APRÈS abgerechnet, la personne effective d'une case (déplacée de woche.js, 7c42b5186aa)"],
   "src/modules/antraege/logic.js": [2, "Tausch (écriture de la colonne : vorher) ; checkinPlanName après abMaId/abgerechnet"],
   "src/modules/dateien/components/DokumentAnsicht.jsx": [2, AUTRE_SENS],
   //  Entrées du 15.11 (plan-b, commit 695dfa59b7 au 41) — L'ÉCRAN « ERSATZ ».

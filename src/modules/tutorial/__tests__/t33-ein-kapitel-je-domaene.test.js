@@ -18,7 +18,7 @@
 //  registre de la maison garde ses 82 chapitres, le Mitarbeiter les siens).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { alleKapitel, kapitelFuer, PROFILE } from "../../../lib/tutorial/kapitel/index.js";
@@ -31,13 +31,9 @@ import { modulKapitelFuer, kapitelFuerAlle, alleKapitelAlle, kapitelNachAlle, si
 const WURZEL = process.cwd();
 const SRC = path.join(WURZEL, "src");
 
-// Ordre n°18 / règle 13:18Z : /lohn/i sur le chemin ENTIER (relatif au dépôt) écarte AVANT toute lecture ; seules ces 2 exceptions exactes (« digita·lOhne », « signa·lOhne », pas de la paie) sont lues.
-const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
-const lohnEcarte = (p) => { const r = path.relative(process.cwd(), p).split(path.sep).join("/"); return /lohn/i.test(r) && !LOHN_EXAKT.has(r); };
 function quellen(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (lohnEcarte(p)) continue;
     if (e.isDirectory()) quellen(p, out);
     else if (/\.(jsx|js)$/.test(e.name)) out.push(p);
   }
@@ -164,8 +160,7 @@ describe("T33 · les chapitres ajoutés tiennent debout", () => {
       const tor = sichtAnker(k.profil, k.sicht);
       if (!ankerExistiert(tor)) fehlend.push(k.id + " → (vue) " + tor);
     }
-    // NON PROUVÉ (paie) : les ancres des chapitres « -d-lohn » (domaine Lohn) vivent dans des fichiers /lohn/i, écartés AVANT lecture — jamais lus ; ne pas les juger absentes sans preuve.
-    expect(fehlend, "NON PROUVÉ (paie) si la liste ne nomme que des chapitres *-d-lohn : leur ancre vit dans un fichier de paie jamais lu").toEqual([]);
+    expect(fehlend).toEqual([]);
   });
 
   it("aucun nom de personne, nulle part", async () => {
@@ -187,7 +182,7 @@ describe("T33 · les chapitres ajoutés tiennent debout", () => {
 
 describe("T33 · le registre de la maison n'a pas bougé", () => {
   it("lib/tutorial garde ses chapitres, et le Mitarbeiter ne reçoit rien de ce module", () => {
-    expect(alleKapitel().length, "NON PROUVÉ (paie) si < 82 : lib/tutorial/kapitel/lohn.js (paie) est bouchonné sous la wache, ses chapitres ne sont pas comptés").toBe(82);
+    expect(alleKapitel().length).toBe(82);
     expect(modulKapitelFuer(PROFIL_MITARBEITER)).toEqual([]);
     expect(modulKapitelFuer("es-gibt-mich-nicht")).toEqual([]);
     expect(kapitelFuerAlle(PROFIL_MITARBEITER)).toEqual([...kapitelFuer(PROFIL_MITARBEITER)]);
