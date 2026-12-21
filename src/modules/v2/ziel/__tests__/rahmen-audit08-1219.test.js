@@ -128,7 +128,7 @@ describe("clé AUS : rahmen.js n'est importé que par ses bancs et les deux lect
     const TAFEL = ["src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js"];   // 80cd546ff22 (train 6) : concept:v2_reserve_soll_1220 AUS — LISTE EXACTE
     expect(importeure.map(rel).sort()).toEqual([...INVERSE, ...TAFEL].sort());
     const vonInverse = alle(SRC).filter((f) => !f.includes("__tests__") && /inverse\/reel(Schalter|Welt)(\.js)?["']|\.\/reel(Schalter|Welt)(\.js)?["']/.test(readFileSync(f, "utf8"))).map(rel).sort();
-    expect(vonInverse).toEqual(["src/modules/v2/ansicht/inverse/InverseEcht.jsx", "src/modules/v2/ansicht/inverse/reelWelt.js"]);
+    expect(vonInverse).toEqual(["src/modules/planspiel1215/host/KonzeptKrise1221.jsx", "src/modules/planspiel1215/host/konzeptKriseModell1221.js", "src/modules/v2/ansicht/inverse/InverseEcht.jsx", "src/modules/v2/ansicht/inverse/reelWelt.js"]);   // + C2-PS-KONZEPT-KRISE P1 (21.12) : la crise du Planspiel lit zielEcht / betragRolle (clé planspiel:konzept_krise_1221 AUS)
     expect(readFileSync(join(SRC, "modules/v2/ansicht/inverse/InverseEcht.jsx"), "utf8")).toMatch(/v2InverseReelAn\(\)/);
   });
 });
