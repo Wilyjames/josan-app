@@ -48,3 +48,57 @@ L'état de chaque fenêtre sera ajouté plus bas, à mesure qu'elles répondent.
 - Berlin : arrêté, aucun résultat.
 - Sans garde (a008fbceed9) : essai sur 3 fichiers rouges, 3/3 verts (92/92 tests). Suite complète lancée puis arrêtée : aucun total.
 - Étape suivante : rejouer toute la suite sur a008fbceed9 en UTC et Berlin, classer, corriger. Aucune correction n'a été faite.
+
+## HISTORIQUE COMPLET DE COORD3 (session du compte 3), demandé par le Chef
+### Rôle
+- COORD3 : coordinateur adjoint du compte 3 (plan 1217, dépôt Wilyjames/josan-app). Il lançait des fenêtres (sessions K-…), contrôlait leurs rendus et écrivait les lignes PRÊT. Il ne déployait jamais : COORD2 posait en prod.
+- Entrée d'origine : PROMPT-COMPTE-3.md. Ordres de COORD2 : compte3/ORDRES-C3.md (dernier lu : n°165).
+- Bus : worktree /home/user/bus, branche reprise/plan-1217. Branche de session : claude/gifted-archimedes-phssuy.
+
+### Règles que COORD3 appliquait, et d'où elles venaient
+- Venues du Chef : tout le concept en prod avec un Planspiel complet (n°138) ; tous les rouges corrigés, même anciens (n°131/132) ; intérieurs avec de vraies données, pas de ✓ sans vrai contrôle (n°136/137) ; ne jamais éteindre une clé dont le Planspiel a besoin (n°130) ; aucune demande d'approbation ; rien au-dessus du concept, même pas la paie.
+- Venues des fenêtres et des coordinations, PAS du Chef (le Chef l'a dit le 21.12) : toutes les « règles de paie ». Ce sont : la garde de paie des tests, la porte de mots de paie sur le bus, le REFUS de lot_fini sur les fichiers de paie, l'interdiction de toucher le module de semaine ou la paie, les fichiers « épinglés » liés à la paie, et le bouchon de paie.
+- Autres conventions du projet (à garder ou non, au choix de l'autre compte) : toute modification visible derrière une clé AUS identique à l'octet, avec sa fiche docs/schalter ; générés produits seulement par leurs scripts (--pruefen 0) ; pas de select, pas de px hors 1px ; dates TT.MM.JJJJ ; tests jamais affaiblis.
+
+### Refus de la COUCHE DE SÉCURITÉ (outil, pas une règle du projet)
+- 20.12 22:22Z : modification des gardes de paie ; 23:01Z : « mode tout ».
+- 21.12 :
+  - 02:19Z : arbitrage V2_HOSTS par C3, remplacé ensuite par la décision du Chef ;
+  - 09:35Z à 12:10Z : création de K-ROUGES-77, passée au 2e accord explicite du Chef ;
+  - 11:19Z : commit des besoins sur le bus par K-PS-HOTES ;
+  - 11:57Z : message L8/L9, passé avec l'accord du Chef ;
+  - 12:12Z : inscription L8 dans garde-serveur, faite ensuite par le Chef lui-même dans K-PS-HOTES.
+
+### Chaîne de prod du 21.12
+- 597fd2c7b4 (L12) → e916dfb999 (L6, L3) → e451ac65b4 (L2, L8, L9 sans V2, L4, migrations dossier-phasen et mehrere-auftraege) → 01fc82defa (L7, L10, L14, speicher-r6) → 07b6967310 (correctifs L11 et L13) → f79f809725 (wochenplan-oben, innen-real, stufe-v1) → ffc286162c (HOTES L2-L6, impakt) → f25c95657b (L7, L8, gf-cockpit, fiche n°159) → 9a43e15281 (Lage haut, L10) → 291206b855 (Lage page, MZ Heute) → 14168360b4 (K77 P1-P4, P6, L11, L13, L8 suite, SQL L8) → d38e6bccfa (Lage lot 4, L14).
+
+### Livré par le compte 3 le 21.12 (tout est en prod, sauf mention)
+- Planspiel L1 à L15, puis leurs « vrais écrans » HOTES L2 à L14 (V2_HOSTS autorisé par le Chef). L9 §10.5 n'est PAS en prod (voir plus haut).
+- Lage : haut de page (f92003ad1c), page entière CSS avec scrollbars et doublon fahrzeuge corrigé (e66c33f54c), vitesse lot 4 (e4e5a51585 : scène dense 47 s → 3,2 s).
+- Mein Zwilling « Heute zuerst » (89913c8642).
+- Accueil de la direction gf-cockpit (0733a678a0) ; fiche audit_zwilling (84c53f141d).
+- Rouges : wochenplan-impakt cbea83d3eb ; speicher-r6 3cd518d1ef ; K-77 P1 dd4c411c26, P2 11b136504e, P3 c79f8d947a, P4 ffcd95d449, P6 dff1f6807d (34 bancs).
+- BESOINS SQL : L8 (posé par COORD2), L14 (fonctions déjà en prod).
+
+### En cours ou non posé au moment de l'arrêt
+- L9 7c42b5186a (refusé par lot_fini et par COORD2, n°164) ; refaire par copie (l9c) ou, sans règle de paie, reprendre 7c42b5186a.
+- statusVon (lecteur pur des lignes KV state:conf et state:conf2 ; table et RLS à vérifier côté serveur).
+- K-77 P7 f21ad8ec4b (3 rouges, bâti sur 7c42b5186a) ; 8 bancs « prouvés » à reprendre sans garde.
+- Garde de paie retirée : c3/sans-garde-paie-1221 a008fbceed (à poser) ; puis remesurer toute la suite.
+- Lage : mesure réelle dans l'app après le lot 4 (objectif < 3 s).
+
+### Erreurs de COORD3 (dites au Chef)
+- 21.12 : archivage de K-PS-DOSSIER-BIS alors qu'il avait du travail non poussé. Désarchivé tout de suite.
+- PRÊT L2-L6 écrits avant que les générés soient refaits. Suspendus, puis refaits.
+- K-ROUGES-41 lancée en doublon de K-ROUGES-77. Arrêtée ; son p1 local, jamais poussé, est écarté.
+- Hotfix Lage haut : une première version ajoutait une ligne dans un hôte gardé (7 bancs rouges). Corrigé avant le PRÊT.
+- Ronde automatique oubliée une fois (13:20 → 15:30).
+- Présentation des « règles de paie » comme des règles du Chef : c'était faux.
+
+### Outils de COORD3 (copiés dans compte3/outils-c3/, chemins de ce conteneur à adapter)
+- verif-pret.sh <branche> <sha10> : contrôles avant un PRÊT (contient la prod, conflits, fichiers épinglés, px, select, lookbehind, ajouts dangereux).
+- pousser.sh : pousse le bus et vérifie local = distant.
+- ronde-sans-site.sh : la ronde du bus, sans le site.
+- cmp.py : compare deux sorties JSON de vitest (nouveaux rouges, disparus).
+- lot_fini : docs/plan-1217/controle/lot_fini.py <branche> <sha10> <fenêtre> C3.
+- missions-a-lancer-par-le-chef.md et mission-coord2-tests-lisent-paie.md : textes de mission.
