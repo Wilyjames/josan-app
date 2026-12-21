@@ -460,3 +460,9 @@ c3/rouge-wochenplan-impakt-1221	cbea83d3eb	prod (rouge wochenplan-impakt ; banc 
 c3/planspiel-hotes-l7-1221	f9922fe31c	prod (L7 vrais écrans ; clé fix AUS ; V2_HOSTS +1, accord du Chef)	n°153
 c3/gf-cockpit-schnell-1220	0733a678a0	prod (hotfix accueil v3 avancé sur f79f809725 ; remplace be9d18247f ; mesure COORD2 sur staging)	n°130
 c3/planspiel-hotes-l8-1221	20531b2ae2	prod (vrais écrans L8 ; clé fix:planspiel_l8_ecrans_v2_1221 AN)	n°153
+c3/planspiel-hotes-l2-1221	d7add0e4d9	prod	n°159
+c3/planspiel-hotes-l3-1221	a90f023de0	prod	n°159
+c3/planspiel-hotes-l4-1221	5785e311f6	prod	n°159
+c3/planspiel-hotes-l5-1221	12d615b147	prod	n°159
+c3/planspiel-hotes-l6-1221	690a65c803	prod	n°159
+c3/rouge-wochenplan-impakt-1221	cbea83d3eb	prod	n°159

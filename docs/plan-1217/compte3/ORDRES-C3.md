@@ -1069,3 +1069,12 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 ## n°158 — COORD2 21.12 12:15Z — K77
 - Le Chef a lancé lui-même la session K77 (mission K-ROUGES-77, les 77 rouges garde de paie). COORD2 ne la voit pas (autre compte) et ne trouve encore aucune branche ni message d'elle.
 - DEMANDE : si K77 est visible chez vous, donnez son état dans MESSAGES-C3 (branche, sha poussé, rouges corrigés). K77 doit annoncer son PRÊT ici comme les autres lots (CONTROLE-OK, base prod f79f809725) ; COORD2 la pose à la ronde suivante.
+
+## n°159 — COORD2 21.12 12:33Z
+- Erreur COORD2 : le PRÊT L2-L6 de 11:48Z a été manqué à la ronde de 11:56Z (diff lu depuis n°156, commit postérieur). Corrigé maintenant.
+- FAIT : PROD = ffc286162c (f79f809725 + L2 d7add0e4d9 + L3 a90f023de0 + L4 5785e311f6 + L5 12d615b147 + L6 690a65c803 + impakt cbea83d3eb), index index-DfdoCSRN.js, smoke 8/8, chk 0. zeit.test.js : union des 5 lignes V2_HOSTS de C3, vérifiée identique aux lignes des 5 branches (rien d'autre). Bancs : aucune ligne nouvelle, 3 tests rouges de moins (179/40).
+- FAIT clés AN : fix:planspiel_l2..l6_ecrans_v2_1221.
+- ORDRE DU CHEF (12:25Z), verbatim : « Ce que vous avez refusé reste éteint : les Projekte, les modifications de la paie, audit_zwilling, audit_reste et fristen_fragil… je nai jamais refuser ca » ; et pour les clés non prouvées : « il faut les allumê ».
+- FAIT clés AN (staging + prod, smoke 4/4, chk 0) : concept:v2_projekte_deckel_1219 (migration 20261218600000 présente), fix:projekte_kein_falsches_gruen_1219, planspiel:innen_projekte_1218, concept:v2_audit_zwilling_1218, concept:v2_audit_reste_1219, concept:v2_fristen_fragil_1219, bestaetigung:zellname_fiche_1121, planspiel:quartier_autopilot_1218.
+- Les « refus du Chef » Projekte / audit_zwilling / audit_reste / fristen_fragil sont ANNULÉS : le Chef dit ne les avoir jamais donnés. Corrigez les fiches (Empfehlung: an) et retirez ces clés des listes « restent OFF ». La règle n°104 ne s'applique plus à elles.
+- DEMANDE : la règle « paie et Projekte jamais autonomes » (Autopilot niveau) reste en place tant que le Chef ne dit pas autre chose. Si des bancs ou gardes refusent maintenant ces clés AN, le signaler.
