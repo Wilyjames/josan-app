@@ -21,6 +21,10 @@ export const SCHUTZ_SCHALTER = "vernetzung:schutz_regler_1217";   // V3
 export const KETTE_SCHALTER = "vernetzung:kette_1217";   // V4
 export const AUSFUEHRER_SCHALTER = "vernetzung:ausfuehrer_1217";   // V5
 export const EREIGNIS_SCHALTER = "vernetzung:ereignis_1217";   // V7
+// C2-PS-EING paquet 2 (21.12, ordre du Chef « automatique jusqu'au niveau 4 ») : clé AN → tout Ablauf jamais réglé a le
+//  niveau standard 4 (au lieu de 1), plafonds V3 et protections compris. AUS : à l'octet.
+export const REAL_STANDARD_SCHALTER = "planspiel:eingestellt_real_1221";
+export const REAL_STANDARD_STUFE = 4;
 /** V8 (une clé par domaine) : les trous comblés par des données (suites ajoutées, fins de chaîne confirmées). */
 export const lueckenSchalter = (domaene) => `vernetzung:luecken_${domaene}_1217`;
 
@@ -104,7 +108,8 @@ export function ketteKarteGekommen(karte, laden = ablaufStufenLaden) {
 /** Les sources du lecteur unique telles que l'app les connaît maintenant (V3 plafonds, V4 niveaux propres et héritage). */
 export function vernetzungQuellen(extra = {}) {
   const st = ablaufStufen();
-  return { ...extra, schutzRegler: schutzRegler(), kette: ketteAn(), ...(st ? { ablauf: Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.stufe])) } : {}) };
+  const std = (() => { try { return karte(REAL_STANDARD_SCHALTER) === true; } catch { return false; } })() ? { standard: REAL_STANDARD_STUFE } : {};   // paquet 2 (AUS : rien)
+  return { ...std, ...extra, schutzRegler: schutzRegler(), kette: ketteAn(), ...(st ? { ablauf: Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.stufe])) } : {}) };
 }
 
 let karteSchutz = false;

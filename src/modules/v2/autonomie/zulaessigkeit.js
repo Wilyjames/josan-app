@@ -43,6 +43,10 @@ export const BEREICH = Object.freeze({ netz: "ablaeufe", plan: "planung", terrai
 // réglage (Bereich ou « für alle Bereiche ») — comme le client (lib/vernetzung/wirkung/projekte.js PROJEKTE_DECKEL), niveau4.js
 // (Projekte « bei dir ») et la migration 20261218600000_projekte_deckel. Les projets ne deviennent JAMAIS automatiques. AUS : inchangé.
 export const STANDARD_STUFE = Object.freeze({ _sonst: 2 });
+// C2-PS-EING paquet 2 (21.12, « automatique jusqu'au niveau 4 ») : clé AN → le niveau d'un Bereich jamais réglé est 4 (serveur :
+//  besoin SQL compte2/besoins/ps-eingestellt-p2, coalesce(…, 4)). AUS : STANDARD_STUFE à l'octet.
+export const REAL_STANDARD_SCHLUESSEL = "planspiel:eingestellt_real_1221";
+export const STANDARD_STUFE_REAL = Object.freeze({ _sonst: 4 });
 export const PROJEKTE_DECKEL_SCHLUESSEL = "concept:v2_projekte_deckel_1219";
 export const PROJEKTE_HOECHST = 2;   // recopié de lib/vernetzung/wirkung/projekte.js PROJEKTE_DECKEL (banc de concordance)
 export const PROJEKTE_DECKEL_TEXT = "Projekte: höchstens Stufe 2 auf Wunsch des Chefs, der Zwilling legt nur einen Entwurf vor";
@@ -72,7 +76,7 @@ export function vertragsModus(stufe) {
  * stufe5Verfuegbar : true seulement si zwilling:stufe5_1213 est « an » ET la ligne a un seuil réglable (120200 ③).
  * → { wert|null, herkunft, skala, modus, gedeckelt?, text }
  */
-export function effektiveStufe(domaene, seite, { stufe5Verfuegbar = false, projekteDeckel = false } = {}) {
+export function effektiveStufe(domaene, seite, { stufe5Verfuegbar = false, projekteDeckel = false, realStandard = false } = {}) {
   const bereich = BEREICH[domaene];
   if (!bereich) return { wert: null, herkunft: "unbekannt", skala: null, modus: null, text: "Bereich unbekannt" };
   if (!seite || typeof seite !== "object") return { wert: null, herkunft: "nicht gelesen", skala: "Selbstständigkeit 1–5", modus: null, text: "Stufe nicht gelesen" };
@@ -80,6 +84,7 @@ export function effektiveStufe(domaene, seite, { stufe5Verfuegbar = false, proje
   let wert, herkunft;
   if (ok(seite[bereich])) { wert = seite[bereich]; herkunft = `Selbstständigkeit · Bereich ${bereich}`; }
   else if (ok(seite.global)) { wert = seite.global; herkunft = "Selbstständigkeit · für alle Bereiche"; }
+  else if (realStandard === true) { wert = STANDARD_STUFE_REAL[bereich] || STANDARD_STUFE_REAL._sonst; herkunft = "Standard"; }   // paquet 2 (clé AN)
   else { wert = STANDARD_STUFE[bereich] || STANDARD_STUFE._sonst; herkunft = "Grundeinstellung (nicht eingestellt)"; }
   let gedeckelt = false;
   if (wert === 5 && stufe5Verfuegbar !== true) { wert = 4; gedeckelt = true; }   // le niveau 5 indisponible ne se force pas
@@ -162,7 +167,7 @@ export function gesteZulaessig(geste = {}, lage = {}) {
   }
 
   // ④ niveau effectif + origine, niveau 5, sources
-  const stufe = bekannt ? effektiveStufe(domaene, L.seite, { stufe5Verfuegbar: L.stufe5Verfuegbar === true, projekteDeckel: !!k && k[PROJEKTE_DECKEL_SCHLUESSEL] === "an" }) : { wert: null, herkunft: "unbekannt", modus: null, text: "Stufe unbekannt" };
+  const stufe = bekannt ? effektiveStufe(domaene, L.seite, { stufe5Verfuegbar: L.stufe5Verfuegbar === true, projekteDeckel: !!k && k[PROJEKTE_DECKEL_SCHLUESSEL] === "an", realStandard: !!k && k[REAL_STANDARD_SCHLUESSEL] === "an" }) : { wert: null, herkunft: "unbekannt", modus: null, text: "Stufe unbekannt" };
   if (bekannt) {
     if (stufe.wert == null) blockaden.push(b(4, "stufe_nicht_gelesen", "Stufe nicht gelesen", "zwilling_selbststaendigkeit_lesen"));
     else {
