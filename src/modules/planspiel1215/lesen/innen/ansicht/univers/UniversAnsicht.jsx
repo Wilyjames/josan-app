@@ -81,7 +81,7 @@ function Fiche({ wahl, innen, onZiel, ablaufZiel, zurListe, zu, ohneListe = fals
   let inhalt;
   if (art === "objekt") {
     const links = kastenLinks1220(innen, (Array.isArray(innen.links) ? innen.links : []).filter((l) => l && l.von === item.o.id));   // P-INNEN-LIENS-KASTEN (AUS : le même tableau)
-    inhalt = <><Karte innen={innen} o={item.o} onZiel={onZiel} links={links} treffer={false} /><Handeln innen={innen} objektId={item.o.id} onZiel={onZiel} ablaufZiel={ablaufZiel} /></>;   // C2-INNEN 1221 (fix:planspiel_innen_handeln_1221, AUS : null, la fiche d'hier à l'octet)
+    inhalt = <><Karte innen={innen} o={item.o} onZiel={onZiel} links={links} treffer={false} /><Handeln innen={innen} objektId={item.o.id} objekt={item.o} onZiel={onZiel} ablaufZiel={ablaufZiel} /></>;   // C2-INNEN 1221 (fix:planspiel_innen_handeln_1221, AUS : null, la fiche d'hier à l'octet)
   } else if (art === "ablauf") {
     let ziel = null;
     try { const z = typeof ablaufZiel === "function" && typeof onZiel === "function" ? ablaufZiel(item.id) : null; ziel = typeof z === "string" && z.startsWith("ablauf:") ? z : null; } catch { ziel = null; }

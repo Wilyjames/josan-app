@@ -1,7 +1,7 @@
 # fix:planspiel_innen_handeln_1221
 
 **Clé** : `read_from["fix:planspiel_innen_handeln_1221"]` = "an". Livrée AUS. Clé `fix:` : aucune ligne dans plan.js.
-**Profil** : tout profil qui ouvre un intérieur dessiné (concept:planspiel_innen_univers_1220 AN) de Kraftstoff, Fuhrpark, Material ou Unterkunft (paquet 1, quartier W2).
+**Profil** : tout profil qui ouvre un intérieur dessiné (concept:planspiel_innen_univers_1220 AN) de Kraftstoff, Fuhrpark, Material ou Unterkunft (paquet 1, W2) ; paquets 2 à 4 (21.12, C2-INNEN2) : Baustelle, Wochenplan, Berichte (W1), Anträge, Finanzen, Kommunikation, Verwaltung (W3), QM, Signale, Zwilling, Profile (W4), Fahrgemeinschaft, Mitarbeiter, Projekte. Baustelle : l'id de la maison est ramené à celui des Abläufe (`baustelleAblaufId`).
 **Rückweg** : clé absente, illisible ou ≠ "an" → `Handeln` rend null : la fiche d'hier à l'octet (banc `lesen/innen/ansicht/univers/__tests__/handeln-1221.test.jsx`, toEqual sur le HTML des 18 intérieurs). SQL : `update public.app_config set value = value - 'fix:planspiel_innen_handeln_1221' where key = 'read_from';`
 
 **Pourquoi** : plainte du Chef (21.12) « Pourquoi les intérieurs ne sont pas faits ? Pourquoi le concept est bâclé ? ». Relevé `docs/plan-1217/compte2/INTERIEURS-ETAT-1221.md` (bus) : en mode « nur Bild », la fiche d'une maison n'offrait AUCUN geste ; les gestes du concept n'étaient que dans l'ancienne Liste, plus affichée.

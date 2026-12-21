@@ -5,7 +5,7 @@
 //  (sa porte, ses droits, sa confirmation) ; un Ablauf = « Ablauf öffnen » (son intérieur). Aucune liste déroulante, aucune taille en pixels sauf 1px.
 // ============================================================
 import React from "react";
-import { handelnAn, handelnFuer, NG } from "../../../../../../lib/fixPlanspielInnenHandeln1221.js";
+import { handelnAn, handelnFuer, baustelleAblaufId, NG } from "../../../../../../lib/fixPlanspielInnenHandeln1221.js";
 import { umlautText } from "../InnenAnsicht.jsx";
 
 export const HANDELN_CSS = `
@@ -25,10 +25,18 @@ export const GESTEN_ERST = 6;
 const knopf = (g) => <li key={`${g.titel}|${g.link}`}><a className="pi-knopf" href={g.link}>{umlautText(g.titel)}<span aria-hidden="true"> →</span></a></li>;
 
 /** Le bloc d'action d'un objet ; null si la clé est AUS ou l'intérieur non servi. */
-export function Handeln({ innen, objektId, onZiel, ablaufZiel }) {
+export function Handeln({ innen: innen0, objektId: objektId0, objekt = null, onZiel, ablaufZiel }) {
+  // C2-INNEN2 1221 (fix:planspiel_innen_bild_quellen_1221) : un objet peut porter la source de SES gestes (handelnQuelle : une maison
+  // d'un domaine dans le profil), l'id que les Abläufe connaissent (handelnId) et son adresse dans l'app (link) ; sans ces champs
+  // (clé AUS), l'appel d'hier.
+  const O = objekt && typeof objekt === "object" ? objekt : {};
+  const innen = O.handelnQuelle && typeof O.handelnQuelle === "object" ? O.handelnQuelle : innen0;
+  const objektId = typeof O.handelnId === "string" && O.handelnId ? O.handelnId : objektId0;
   const domaene = innen && typeof innen.domaene === "string" ? innen.domaene : "";
   if (!handelnAn(domaene)) return null;
-  const H = handelnFuer(innen, objektId);
+  const H0 = handelnFuer(innen, domaene === "baustelle" && !O.handelnId ? baustelleAblaufId(innen, objektId) : objektId);
+  const selbst = typeof O.link === "string" && O.link.startsWith("/") ? { titel: typeof O.linkTitel === "string" && O.linkTitel ? O.linkTitel : "In der App öffnen", link: O.link } : null;
+  const H = selbst ? { ...H0, gesten: [selbst, ...(Array.isArray(H0.gesten) ? H0.gesten.filter((g) => g.link !== selbst.link) : [])] } : H0;
   const zielVon = (aid) => {
     try { const z = typeof ablaufZiel === "function" && typeof onZiel === "function" ? ablaufZiel(aid) : null; return typeof z === "string" && z.startsWith("ablauf:") ? z : null; } catch { return null; }
   };

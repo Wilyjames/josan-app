@@ -15,6 +15,7 @@
 //     Stammdaten ; jamais de paie, de motif d'absence, ni de ville pour un Mitarbeiter.
 //  Rien ici n'écrit, ne lit le serveur ni ne démarre de minuterie — sauf, clé planspiel:innen_quellen_1218 AN, les lectures d'écran de innenQuellenJe.js à l'ouverture d'un intérieur.
 // ============================================================
+import { bildQuellenAn, PROFIL_DOMAENEN, profilBild1221 } from "../../../lib/fixPlanspielInnenBild1221.js";   // C2-INNEN2 1221
 import ZUORDNUNG from "../lesen/innen/zuordnung.gen.json";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { ansichtenVon, DROLE_LABEL } from "../../../lib/roles.js";
@@ -242,5 +243,15 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
   let modell = null;
   try { const qq = innenSignaleQuellen(e.domaene, await innenSperren1220(e.domaene, innenBauMaterial1220(e.domaene, await innenListenBaustelle(e.domaene, await innenListenQuellen(e.domaene, await jeLaden(e.domaene, await innenMeldungenDazu(e.domaene, quellen || innenQuellen(q || {}), { an, wer: meldungenWer }), { mod, rechte, an, profil }), { rechte, an }), { rechte, an }), { an }), { rechte, an }), { an, codes: mod.SIGNALE }); modell = innenSignaleSektion(e.domaene, sperrenModell1220(e.domaene, innenStempel(f(qq, opt), qq), { an }), qq, { an, ma: opt.ma }); modell = await innenReal1220(e.domaene, e.ziel, modell, qq, { an, rechte, profil, heute, kw }); } catch { return { art: "fehler", domaene: e.domaene }; }   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : qq et le modèle eux-mêmes)   // + L4 P-INNEN-SPERREN (fix:planspiel_innen_sperren_1220) — fusion COORD2 + L5 P-INNEN-BAU-MATERIAL (fix:planspiel_innen_bau_material_1220)   // + P-INNEN-MELDUNGEN (fix:planspiel_innen_meldungen_1220), fusion prod e01dc77734
   if (!istObj(modell)) return { art: "fehler", domaene: e.domaene };
+  // C2-INNEN2 1221 (fix:planspiel_innen_bild_quellen_1221, AUS : le modèle d'hier) : un profil montre les OBJETS LUS de ses domaines
+  // (les mêmes intérieurs, par ce même chemin, avec les droits de celui qui regarde), plus le tableau du catalogue
+  if (e.domaene === "profil" && modell.verweigert !== true && bildQuellenAn(an) && Object.prototype.hasOwnProperty.call(PROFIL_DOMAENEN, e.ziel)) {
+    const teile = [];
+    for (const d of PROFIL_DOMAENEN[e.ziel]) {
+      let r = null; try { r = await innenLesen({ domaene: d }, { profil, heute, q, kw, quellen, an, module, tabelle, jeLaden, meldungenWer }); } catch { r = null; }
+      teile.push({ domaene: d, r });
+    }
+    modell = { ...modell, bild1221: profilBild1221(teile) };
+  }
   return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell };
 }
