@@ -121,12 +121,14 @@ describe("④ AN · §17.3 + §17.4 : BLOQUÉ, « nicht verfügbar »", () => {
       expect(text(html)).toBe("Pilot der V2 Nur lesen: in welcher Reihenfolge die V2 gebaut wird, in welchen Phasen sie zu den Teams kommt und wie der Pilot abläuft. Hier wird nichts eingeschaltet und niemand benachrichtigt. Reihenfolge L0–L7 Phasen und Ablauf nicht verfügbar");
     } finally { _appTorLeeren(); }
   });
-  it("la cause est écrite dans l'hôte, et l'hôte n'importe pas la V2 (lecture du fichier)", () => {
+  // K-PS-HOTES L11 (21.12, accord du Chef : PilotPult.jsx inscrit dans V2_HOSTS) — entrée exacte remplacée, plus étroite : aucun
+  //  import statique de la V2 ; un SEUL import() dynamique, exactement sa cible de V2_HOSTS (ansicht/pilot/V2Pilot.jsx), clé fix AN.
+  it("la cause est écrite dans l'hôte ; l'hôte n'importe la V2 que par un import() de V2Pilot.jsx (lecture du fichier)", () => {
     const src = fs.readFileSync(path.join(HIER, "../PilotPult.jsx"), "utf8");
     expect(src).toMatch(/BLOQUÉ, cause : pas d'hôte inscrit vers ansicht\/pilot\/V2Pilot\.jsx/);
-    const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => m[1]);
-    expect(ziele).toEqual(["react", "../../../../i18n.js", "./pilotReihenfolge.js"]);
-    expect(ziele.filter((z) => /(^|\/)v2\//.test(z))).toEqual([]);
+    const statisch = [...src.matchAll(/(?:\bfrom\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => m[1]);
+    expect(statisch).toEqual(["react", "../../../../i18n.js", "./pilotReihenfolge.js", "../../../../lib/schalterKarte.js"]);
+    expect([...src.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((m) => m[1])).toEqual(["../../../v2/ansicht/pilot/V2Pilot.jsx"]);
   });
   it("§17.1 toujours présent avec la clé AN : huit lots, « Stand: nicht gelesen »", () => {
     const t = text(r(h(PilotPult, { profil: "chefin" })));
@@ -143,5 +145,43 @@ describe("⑤ profil et place", () => {
   it("la place rend le morceau reçu ; vide tant qu'il n'est pas chargé", () => {
     expect(r(h(PilotPultPlatz, { profil: "chefin" }))).toBe("");
     expect(r(h(PilotPultPlatz, { profil: "chefin", Teil: PilotPult }))).toContain('data-anker="planspiel-pilot-pult"');
+  });
+});
+
+// ============================================================
+//  ⑥ K-PS-HOTES L11 (21.12, accord du Chef) — clé fix:l11_ecrans_v2_1221.
+//   AUS : mêmes empreintes, « nicht verfügbar » (④) ; AN : « Phasen und Ablauf » = V2Pilot.jsx tel quel (§17.3, §17.4).
+//  DONNÉES INVENTÉES : aucun serveur, aucune écriture.
+// ============================================================
+describe("⑥ K-PS-HOTES L11 : fix:l11_ecrans_v2_1221", () => {
+  const ganz = async (el) => { const { prerender } = await import("react-dom/static"); const { prelude } = await prerender(el); return (await new Response(prelude).text()).split("<!-- -->").join(""); };
+  it("la clé : littérale, exactement « an », illisible = AUS ; pas de ligne dans plan.js", async () => {
+    const M = await import("../PilotPult.jsx");
+    expect(M.ECRANS_V2_SCHALTER).toBe("fix:l11_ecrans_v2_1221");
+    expect(M.ecransV2An((k) => k === M.ECRANS_V2_SCHALTER)).toBe(true);
+    expect(M.ecransV2An(() => false)).toBe(false);
+    expect(M.ecransV2An(() => { throw new Error("x"); })).toBe(false);
+    expect(M.ecransV2An()).toBe(false);
+    expect(SCHLUESSEL.map((x) => x.key)).not.toContain(M.ECRANS_V2_SCHALTER);
+  });
+  it("AN : « Phasen und Ablauf » monte V2Pilot tel quel ; « nicht verfügbar » absent ; §17.1 entier", async () => {
+    const SK = await import("../../../../../lib/schalterKarte.js");
+    _appTorLeeren(); appTorSetzen({ meineProfile: () => ["chefin"], hatRecht: () => true });
+    SK.schalterLeserSetzen(() => ({ "fix:l11_ecrans_v2_1221": "an" }));
+    try {
+      const html = await ganz(h(PilotPult, { profil: "chefin", start: "phasen" }));
+      expect(html).toContain('data-anker="v2.pilot"');
+      expect(html).toContain(await ganz(h(V2Pilot, {})));
+      expect(html).not.toContain("data-pilot-nicht-verfuegbar");
+      const t = text(await ganz(h(PilotPult, { profil: "chefin" })));
+      expect((t.match(/Stand: nicht gelesen/g) || []).length).toBe(8);
+      expect(await ganz(h(PilotPult, { profil: "einsatzleiter", start: "phasen" }))).toBe("");
+    } finally { SK.schalterLeserSetzen(null); _appTorLeeren(); }
+  });
+  it("AUS (clé ≠ « an ») : « nicht verfügbar », comme ④", async () => {
+    const SK = await import("../../../../../lib/schalterKarte.js");
+    SK.schalterLeserSetzen(() => ({ "fix:l11_ecrans_v2_1221": "aus" }));
+    try { expect(r(h(PilotPult, { profil: "chefin", start: "phasen" }))).toContain('<div data-pilot-teil="phasen"><p class="pp-hinweis" data-pilot-nicht-verfuegbar="">nicht verfügbar</p></div>'); }
+    finally { SK.schalterLeserSetzen(null); }
   });
 });

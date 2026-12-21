@@ -349,6 +349,7 @@ describe("pureté, paie, AUS", () => {
     // { aus: true } sans rien lire, FgEcht rend null (DOM identique) ; cibles exactes épinglées aussi par r58-hote-architektur ⑤.
     "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx": ["ansicht/fahrgemeinschaft/FgEcht.jsx", "ansicht/fahrgemeinschaft/fgEcht.js"],
     "src/modules/zwillingRegler/q6/q6Korrelation.js": ["kern/zeit.js"],   // K-Q6 f05f4bc6e68 (fix:v2_q6_korrelation_1219, AUS) : isoWoche/istIsoTag du noyau, ajouté exprès
+    "src/modules/planspiel1215/host/pupitre/PilotPult.jsx": ["ansicht/pilot/V2Pilot.jsx"],   // accord du Chef 21.12 — K-PS-HOTES L11 Pilot-Pult (§17.3, §17.4 ; §17.1 FAISABLE), cible de 9c8c829983 ; fix:l11_ecrans_v2_1221 AUS : aucun import() exécuté
     "src/modules/schale/erstesBild.js": ["zeit/glossar.js"],   // CORRIGÉ-BANC inter-lots train 6 : F10 6441f08add (concept:v2_erstes_bild_1219, AUS) — ARBITRAGE.erstesBild lu dans le glossaire
     "src/modules/smart/components/Lage.jsx": ["ansicht/heuteBuero/HeuteBuero.jsx"],   // CORRIGÉ-BANC inter-lots train 6 : K-HEUTE-BUERO 7c673760e5 (concept:v2_heute_buero_1219, AUS) — heuteBueroDazu
     "src/modules/assistent/wissen/useWissenQuellen.js": ["anschluss/nachDossierQuelle1220.js"],   // K-ROUGES-R7D lot 2 (20.12) : chemin anschluss depuis le git mv de K-ROUGES-T6 3a33ce49ae · CORRIGÉ-BANC inter-lots train 6 (2) : C-ENTSCH assistent_dossier b960372cd1 (concept:v2_assistent_dossier_1220, AUS)
