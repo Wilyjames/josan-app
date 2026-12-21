@@ -20,6 +20,7 @@ import { universModell } from "./universModell.js";
 import UniversBild, { TON_FARBE, TON_ICON, TON_WORT } from "./UniversBild.jsx";
 import { knopfGrund } from "../../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */   import { nurBildAn } from "./universSchalter.js";   import { kastenLinks1220 } from "../../../../../../lib/fixPlanspielInnenLiensKasten1220.js";
 import { QuartierPanel, quartierVoll, nurBildSchritt } from "./nurBild.jsx";
+import { RealOben, RealUnten, REAL_CSS } from "./real1220.jsx";   // K-INNEN-REAL (fix:innen_real_1220 ; AUS : modell.real absent, rien n'est monté)
 
 export const UNIVERS_CSS = `
 .pu-huelle{display:block}
@@ -111,9 +112,9 @@ function Fiche({ wahl, innen, onZiel, ablaufZiel, zurListe, zu, ohneListe = fals
   );
 }
 
-const Legende = () => (
+const Legende = ({ toene = ["ok", "warn", "gefahr", "neutral"] }) => (
   <ul className="pu-legende" aria-label="Zustände">
-    {["ok", "warn", "gefahr", "neutral"].map((t) => <li key={t}><i aria-hidden="true" style={{ color: TON_FARBE[t] }}>{TON_ICON[t]}</i>{TON_WORT[t]}</li>)}
+    {toene.map((t) => <li key={t}><i aria-hidden="true" style={{ color: TON_FARBE[t] }}>{TON_ICON[t]}</i>{TON_WORT[t]}</li>)}
   </ul>
 );
 
@@ -129,10 +130,12 @@ export function UniversSeite({ modell, innen, pfad, onZiel, onZurueck, thema, na
       <div className="pi-rahmen">
         <Leiste pfad={pfad} titel={modell.titel} onZiel={onZiel} onZurueck={onZurueck} aktionen={aktionen} kw={stand.kw} />
         <Fiche wahl={wahl} innen={I} onZiel={onZiel} ablaufZiel={ablaufZiel} zurListe={zurListe} zu={ficheZu} ohneListe={nurBild} />
+        {modell.real && <><style>{REAL_CSS}</style><RealOben real={modell.real} /></>}
         {nurBild && quartier && quartierVoll(modell, quartier.schluessel)
           ? <QuartierPanel modell={modell} schluessel={quartier.schluessel} seite={quartier.seite} onWahl={onWahl} onSeite={onSeite} onZu={quartierZu} />
           : nurBild ? <UniversBild modell={modell} onWahl={onWahl} nurBild /> : <UniversBild modell={modell} onWahl={onWahl} />}
-        {modell.objekteZahl > 0 && <Legende />}
+        {modell.objekteZahl > 0 && (modell.real ? modell.real.toene.length > 0 && <Legende toene={modell.real.toene} /> : <Legende />)}
+        {modell.real && <RealUnten real={modell.real} />}
       </div>
     </section>
   );

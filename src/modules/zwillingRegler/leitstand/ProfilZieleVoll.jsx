@@ -183,7 +183,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
 
 /** L'écran monté. Clé éteinte : null (l'appelant garde « Mein Regelkreis » d'hier). */
 export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = null, heute = "", lesen = null, regelkreisLesen = null } = {}) {
-  const an = leitstandAn();
+  const an = leitstandAn();   kompass = useStabil(kompass); regelkreisLesen = useStabil(regelkreisLesen);   // fix:v2_lage_schnell2_1220 : AN = l'objet précédent à contenu égal (App.jsx reconstruit `lage` à chaque rendu) ; AUS : tels quels
   const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
   const P = useMemo(() => leitstandPorten(), []);
   const r = useMemo(() => {
@@ -214,3 +214,4 @@ export function profilBedingungen(aufgaben, daten, heute, kwEinsaetze) {
 }
 import { bedingungsEinsaetze } from "../stundenKette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { eineQuelleAn, wocheQuelle } from "../quelle/zahlenQuelle1216.js"; import { anteil as anteilQ } from "../premium/zahlen.js";
+import { useStabil } from "../../smart/lageStabil.js";   // fix:v2_lage_schnell2_1220
