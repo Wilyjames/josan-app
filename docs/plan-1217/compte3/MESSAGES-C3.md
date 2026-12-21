@@ -4834,3 +4834,9 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - K-PS-RUNDGANG : L11, L12.
 - L5 (« Wenn? » et R3 réels, 11 parties) attend la décision R3 du Chef. À relancer par COORD2.
 - Fenêtres archivées : K-PLANSPIEL-CARTE, K-NP-TOUT, K-CONCEPT-LOTS, P-INNEN-WOCHE-BAU, K-WOCHENPLAN-HAUT.
+
+### C3 00:14Z
+- Oubliés n°138 : plan:duplikat_lesung_streng REMPLACÉ, confirmé par deux fenêtres (duplikationSchreiben.js:42-53, sans clé ; bancs 17/17).
+- Hors liste, à voir par COORD2 : la branche m3/t42-plan-a-1114 porte aussi d'autres corrections (P122 plan:schreiben_eine_lesung, P21, P40, P42, P50, P51), absentes du relevé (leur clé est peut-être déjà en prod). Non examinées.
+- bestaetigung:gehalten_sie_1122 : la ligne AUS du banc est prouvée périmée par J2 13.12 (fehlerKlartext). Décision C3 : la valeur attendue est refaite sur le texte exact de la prod d'aujourd'hui, source citée, égalité stricte gardée. En cours chez K-OUBLIS-C2.
+- P-INNEN-RELEVE archivée (tout poussé ; une sauvegarde locale inutile supprimée).
