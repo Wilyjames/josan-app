@@ -12,7 +12,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import * as SK from "../../../../lib/schalterKarte.js";
-import { FICHE_VERTRAG_SCHALTER, ficheVertragAn, ficheVertragLesen, ficheVertragUm, ficheVertragSpaet, vertragText, ensembleWort, zeitText, teilText, ZEILE, AUS_TEXT, NG, PRIORITAET_TEXT, LADEN, NICHT_VERFUEGBAR } from "../ficheVertrag1221.js";
+import { FICHE_VERTRAG_SCHALTER, ficheVertragAn, ficheVertragLesen, ficheVertragUm, ficheVertragSpaet, vertragText, ensembleWort, zeitText, teilText, ZEILE, AUS_TEXT, NG, PRIORITAET_TEXT, LADEN, NICHT_VERFUEGBAR, LADEN_V2, ECRANS_V2_SCHALTER, ecransV2An } from "../ficheVertrag1221.js";
 
 afterEach(() => SK.schalterLeserSetzen(null));
 const ECHT = "concept:v2_echte_daten_1217", ALLE = "concept:v2_vertrag_alle_1220", TEIL = "concept:v2_teil_neuberechnung_1220";
@@ -146,17 +146,57 @@ describe("④ le moteur réel, sans lecture", () => {
     expect(z.zeit).toBe("gemessen: unter einer Sekunde");
     ohneZiffer(r);
   });
-  it("la cause est écrite dans l'hôte, et l'hôte n'importe pas la V2 (lecture du fichier)", () => {
+  it("la cause est écrite dans l'hôte ; aucun import statique de la V2 ; import() de SES cibles seulement (⑤, autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
     const src = fs.readFileSync(new URL("../ficheVertrag1221.js", import.meta.url), "utf8");
     expect(src).toMatch(/n'ont aucun hôte inscrit : « nicht verfügbar » \(BLOQUÉ\)/);
-    const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((x) => x[1]);
-    expect(ziele).toEqual(["../../../lib/schalterKarte.js", "./innenMotor.jsx"]);
-    expect(ziele.filter((x) => /(^|\/)v2\//.test(x))).toEqual([]);
+    const statisch = [...src.matchAll(/(?:\bfrom\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((x) => x[1]);
+    expect(statisch).toEqual(["../../../lib/schalterKarte.js"]);
+    const dyn = [...src.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((x) => x[1]);
+    expect(dyn).toEqual(["./innenMotor.jsx", "../../v2/anschluss/appStand.js", "../../v2/anschluss/echt.js", "../../v2/anschluss/vertragEcht.js", "../../v2/anschluss/teilRechnen1220.js"]);
   });
   it("règles d'écran : pas de px, pas de lookbehind, aucun ✓", () => {
     const src = fs.readFileSync(new URL("../ficheVertrag1221.js", import.meta.url), "utf8");
     expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();
     expect(src).not.toMatch(/\(\?<[=!]/);
     expect(src).not.toMatch(/✓|✔/);
+  });
+});
+
+describe("⑤ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", async () => {
+    const { SCHLUESSEL } = await import("../../../v2/pilot/plan.js");
+    expect(ECRANS_V2_SCHALTER).toBe("fix:planspiel_l13_ecrans_v2_1221");
+    expect(ecransV2An((k) => k === ECRANS_V2_SCHALTER)).toBe(true);
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(ecransV2An(f)).toBe(false);
+    expect(SCHLUESSEL.filter((x) => x.key === ECRANS_V2_SCHALTER)).toHaveLength(0);
+  });
+  it("AUS : la lecture passe par LADEN (hôte innenMotor.jsx) — contrats et Teil-Neuberechnung « nicht verfügbar », comme avant", async () => {
+    const r = await ficheVertragLesen({ an: anMit(ECHT, ALLE, TEIL), uhr: uhr(100, 450) });
+    expect([NG, NICHT_VERFUEGBAR]).toContain(r.vertrag);   // relais sans état dans le banc : « nicht gelesen » ; avec état : « nicht verfügbar »
+    expect(r.vertrag).not.toMatch(/Einsätze/);
+  });
+  it("AN : LADEN_V2 lit les quatre modules (relais, calcul, contrats, Teil-Neuberechnung) ; le moteur réel sans lecture → chaque ensemble « nicht gelesen »", async () => {
+    const m = await LADEN_V2();
+    expect(Object.keys(m).sort()).toEqual(["lageVertragAlle", "lauf", "laufBereit", "stand", "teilStand"]);
+    expect(vertragText(m.lageVertragAlle(null, {}))).toBe("Einsätze nicht gelesen · Quellen nicht gelesen · Zuordnungen nicht gelesen · Material-Slots nicht gelesen · Szenarien nicht gelesen · Entscheidungen nicht gelesen · Messungen nicht gelesen");
+    const r = await ficheVertragLesen({ an: anMit(ECHT, ALLE), laden: async () => ({ ...m, stand: () => null }) });
+    expect(r.vertrag).toBe(NG);
+  });
+  it("AN : la clé choisit LADEN_V2 → « Vertragsprüfung » et « Neu gerechnet » réels (plus de « nicht verfügbar »), en mots", async () => {
+    const vu = [];
+    const an = anMit(ECHT, ALLE, TEIL, ECRANS_V2_SCHALTER);
+    const m = await LADEN_V2();
+    const ersatz = { ...m, stand: () => ({ weeks: ["(erfunden)"] }), laufBereit: () => null, lauf: () => ({ l: "(erfunden)" }), lageVertragAlle: (l) => { vu.push(l); return ALLE_ERG; }, teilStand: () => ({ neu: ["personal"], uebernommen: ["betten"] }) };
+    const r = await ficheVertragLesen({ an, laden: async () => ersatz, uhr: uhr(100, 450) });
+    expect(r.vertrag).not.toBe(NICHT_VERFUEGBAR);
+    expect(r.teil).not.toBe(NICHT_VERFUEGBAR);
+    expect(vu).toHaveLength(1);
+    ohneZiffer(r);
+    // sans `laden` passé : la clé AN prend les modules V2 (fonctions réelles de vertragEcht.js et teilRechnen1220.js présentes)
+    const sansCle = await ficheVertragLesen({ an: anMit(ECHT, ALLE, TEIL), laden: null, uhr: uhr(0, 1) });
+    const avecCle = await ficheVertragLesen({ an, laden: null, uhr: uhr(0, 1) });
+    expect(sansCle.vertrag === NICHT_VERFUEGBAR || sansCle.vertrag === NG).toBe(true);
+    expect(avecCle.vertrag).not.toBe(NICHT_VERFUEGBAR);
+    expect(avecCle.teil).not.toBe(NICHT_VERFUEGBAR);
   });
 });
