@@ -13,8 +13,14 @@
 import { schalterAn } from "./schalterKarte.js";
 
 export const HANDELN_SCHALTER = "fix:planspiel_innen_handeln_1221";
-/** Les intérieurs servis (paquet 1 : quartier W2). */
-export const HANDELN_DOMAENEN = Object.freeze(["kraftstoff", "fuhrpark", "material", "unterkunft"]);
+/** Les intérieurs servis : paquet 1 (W2) ; paquets 2 à 4 (C2-INNEN2, 21.12) : W1, W3, W4, Fahrgemeinschaft, Mitarbeiter, Projekte.
+ *  Baustelle : les ids des maisons (universModell) ne sont pas ceux des Abläufe → la maison porte `handelnId` (clé
+ *  fix:planspiel_innen_bild_quellen_1221) ; Profil : chaque maison porte la source de SES gestes (`handelnQuelle`, son domaine). */
+export const HANDELN_DOMAENEN = Object.freeze(["kraftstoff", "fuhrpark", "material", "unterkunft",
+  "baustelle", "wochenplan", "berichte",
+  "antraege", "finanzen", "kommunikation", "verwaltung",
+  "qm", "signale", "zwilling", "profil",
+  "fahrgemeinschaft", "mitarbeiter", "projekte"]);
 export const NG = "nicht gelesen";
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -53,4 +59,16 @@ export function handelnFuer(innen, objektId) {
     }
   }
   return { ablaeufe, gesten };
+}
+
+/** Baustelle : l'id d'une maison (universModell#baustelleObjekte : « unterkunft:<von>:<i> », « tagesbericht:<i> », « ln:<i> ») → l'id
+ *  que le lecteur met dans ses Abläufe (« unterkunft:<von> », « tagesbericht:<datum> », « ln:<datum> ») ; une Schicht : la même. */
+export function baustelleAblaufId(innen, id) {
+  const s = txt(id), O = istObj(innen) && istObj(innen.objekte) ? innen.objekte : null;
+  if (!O) return s;
+  const u = /^unterkunft:(.*):(\d+)$/.exec(s);
+  if (u) return `unterkunft:${u[1]}`;
+  const d = /^(tagesbericht|ln):(\d+)$/.exec(s);
+  if (d) { const l = Array.isArray(O[d[1] === "ln" ? "ln" : "tagesberichte"]) ? O[d[1] === "ln" ? "ln" : "tagesberichte"].filter(istObj) : []; const z = l[Number(d[2])]; return z ? `${d[1]}:${txt(z.datum) || d[2]}` : s; }
+  return s;
 }

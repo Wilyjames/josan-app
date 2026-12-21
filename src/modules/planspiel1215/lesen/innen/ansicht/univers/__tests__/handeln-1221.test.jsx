@@ -6,7 +6,7 @@ import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../../../lib/schalterKarte.js";
-import { HANDELN_SCHALTER, HANDELN_DOMAENEN, handelnAn, handelnFuer, NG } from "../../../../../../../lib/fixPlanspielInnenHandeln1221.js";
+import { HANDELN_SCHALTER, HANDELN_DOMAENEN, handelnAn, handelnFuer, baustelleAblaufId, NG } from "../../../../../../../lib/fixPlanspielInnenHandeln1221.js";
 import { universModell } from "../universModell.js";
 import { UniversSeite } from "../UniversAnsicht.jsx";
 import { ALLE } from "./_nurBildFaelle.js";
@@ -23,9 +23,10 @@ describe("la clé", () => {
   it("AN seulement pour « an » et un intérieur servi ; toute erreur = AUS", () => {
     for (const m of [{}, { [HANDELN_SCHALTER]: "aus" }, { [HANDELN_SCHALTER]: true }, { [HANDELN_SCHALTER]: "ein" }]) expect(handelnAn("kraftstoff", { schalter: (k) => m[k] === "an" || (m[k] === true ? "x" : false) })).toBe(false);
     expect(handelnAn("kraftstoff", { schalter: (k) => k === HANDELN_SCHALTER })).toBe(true);
-    expect(handelnAn("zwilling", { schalter: () => true })).toBe(false);
+    expect(handelnAn("quartiere", { schalter: () => true })).toBe(false);
     expect(handelnAn("kraftstoff", { schalter: () => { throw new Error("x"); } })).toBe(false);
-    expect(W2.map((F) => F.domaene).sort()).toEqual([...HANDELN_DOMAENEN].sort());
+    expect(W2.map((F) => F.domaene).every((d) => HANDELN_DOMAENEN.includes(d))).toBe(true);
+    for (const d of ["kraftstoff", "fuhrpark", "material", "unterkunft", "baustelle", "wochenplan", "berichte", "antraege", "finanzen", "kommunikation", "verwaltung", "qm", "signale", "zwilling", "profil"]) expect(HANDELN_DOMAENEN).toContain(d);
   });
 });
 
@@ -52,12 +53,13 @@ describe("AN : les gestes de CET objet, vers le vrai écran", () => {
       for (const item of objekte(F, I)) {
         const s = fiche(F, I, item);
         expect(s).toContain("In der App erledigen");
-        const H = handelnFuer(I, item.o.id);
+        const oid = F.domaene === "baustelle" ? baustelleAblaufId(I, item.o.id) : item.o.id;
+        const H = handelnFuer(I, oid);
         if (Array.isArray(H.gesten) && H.gesten.length) {
           mitGeste++;
           for (const g of H.gesten) { expect(g.link.startsWith("/")).toBe(true); expect(s).toContain(`href="${g.link.replace(/&/g, "&amp;")}"`); }
           // un geste n'appartient qu'aux objets que le lecteur a mis dans l'Ablauf qui le porte
-          const inAblauf = I.ablaeufe.filter((a) => Array.isArray(a.objekte) && a.objekte.includes(item.o.id));
+          const inAblauf = I.ablaeufe.filter((a) => Array.isArray(a.objekte) && a.objekte.includes(oid));
           expect(inAblauf.length).toBeGreaterThan(0);
         } else {
           expect(s).toContain("gerade kein Schritt offen");

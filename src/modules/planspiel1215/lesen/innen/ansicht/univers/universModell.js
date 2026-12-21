@@ -11,7 +11,8 @@ import { istPaieView } from "../../../../../../lib/hotfixTexte1214.js";
 import { tonVon } from "./karte.jsx";
 import { zustandKlar } from "../../../../../../lib/fixPlanspielInnenTexte1219.js";
 import { keineEintraege1220, OBJEKT_QUELLEN, KEINE_EINTRAEGE } from "../../../../../../lib/fixPlanspielInnenQuellen1220.js";
-import { schirmeNeutral, kraftstoffZeilen, echterZustand, domaeneText, innenRealAn, TEXT as REAL_TEXT } from "../../../../../../lib/fixInnenReal1220.js";   // K-INNEN-REAL (fix:innen_real_1220, AUS : champ real1220 absent, rien ne change)
+import { schirmeNeutral, kraftstoffZeilen, echterZustand, domaeneText, innenRealAn, TEXT as REAL_TEXT } from "../../../../../../lib/fixInnenReal1220.js";
+import { bildQuellenAn, baustelleBild1221, mitarbeiterBild1221, profilObjekte1221, profilDomaenenText, ART_TITEL_1221 } from "../../../../../../lib/fixPlanspielInnenBild1221.js";   // C2-INNEN2 1221 (fix:planspiel_innen_bild_quellen_1221, AUS : rien ne change)   // K-INNEN-REAL (fix:innen_real_1220, AUS : champ real1220 absent, rien ne change)
 
 export const NG = "nicht gelesen";
 export const OBJEKTE_NG = "Objekte: nicht gelesen.";
@@ -181,8 +182,13 @@ export function universModell(innen, { domaene = null, adapter = ADAPTER, alle =
   if (!I || I.verweigert) return null;
   const d = txt(domaene) || txt(I.domaene);
   const lesen = (Object.prototype.hasOwnProperty.call(adapter, d) && adapter[d]) || standard;
+  const bild = adapter === ADAPTER && bildQuellenAn();   // C2-INNEN2 1221 : les sources lues que le dessin jetait (AUS : l'adaptateur d'hier)
+  const lesen1221 = !bild ? lesen : d === "baustelle" ? (x) => baustelleBild1221(x, baustelleObjekte(x)) : d === "mitarbeiter" ? (x) => mitarbeiterBild1221(x, mitarbeiter(x))
+    : d === "profil" && istObj(I.bild1221) ? (x) => { const O = istObj(x.objekte) ? x.objekte : {}; const R = istObj(x.real1220) ? x.real1220 : {};
+      const k = istObj(R.kraftstoff) && Array.isArray(R.kraftstoff.objekte) ? R.kraftstoff.objekte.filter(istObj) : [];
+      return [...k, ...(Array.isArray(R.vorgaenge) ? R.vorgaenge.filter(istObj) : []), ...profilObjekte1221(x, schirmeNeutral(O.schirme, (v) => label(WERT_TEXT, v)))]; } : lesen;
   let objekte = null;
-  try { objekte = lesen(I); } catch { objekte = null; }
+  try { objekte = lesen1221(I); } catch { objekte = null; }
   if (!Array.isArray(objekte)) return null;
   const real = d === "projekte" ? null : istObj(I.real1220) ? I.real1220 : innenRealAn() ? {} : null;   // Projekte : jamais (refusé au compte 3)
   // K-INNEN-REAL : marque de l'hôte, sinon la clé (AUS : null, le modèle d'hier champ pour champ)
@@ -192,12 +198,14 @@ export function universModell(innen, { domaene = null, adapter = ADAPTER, alle =
     const o = real ? echterZustand(o0) : o0;   // n°137 : aucun ✓ sans vérification (Mitarbeiter, Baustelle : maisons faites ici)
     const art = typeof o.art === "string" && o.art ? o.art : "objekt";
     let g = gruppen.find((x) => x.art === art);
-    if (!g) { g = { art, titel: real && REAL_ART_TEXT[art] ? REAL_ART_TEXT[art] : label(ART_TEXT, art), alle: [] }; gruppen.push(g); }
+    if (!g) { g = { art, titel: bild && (txt(o.bereichTitel) || ART_TITEL_1221[art]) ? txt(o.bereichTitel) || ART_TITEL_1221[art] : real && REAL_ART_TEXT[art] ? REAL_ART_TEXT[art] : label(ART_TEXT, art), alle: [] }; gruppen.push(g); }
     g.alle.push({ id: txt(o.id) || null, titel: form1220(umlautText(txt(o.titel) || txt(o.anzeige) || label(ART_TEXT, art))), ton: tonVon(o.zustand), zustandText: zustandWort(o), o });
   }
   // `alle` (P-INNEN-NUR-BILD) : garde aussi la liste ENTIÈRE de chaque quartier (g.alle, ablaeufeAlle, signaleAlle) pour le panneau
   // d'un quartier ; sans `alle`, le modèle est celui d'hier, champ pour champ.
   const realInfo = real ? realText(real, gruppen, d) : null;
+  const bereiche = bild && d === "profil" ? profilDomaenenText(I) : null;   // C2-INNEN2 1221 : un mot par domaine du profil ; le tableau du catalogue n'est plus montré
+  if (realInfo && bereiche) { realInfo.vorgaenge = [realInfo.vorgaenge, `Aus den Bereichen: ${bereiche.join(" · ")}.`].filter(Boolean).join(" "); realInfo.zusammenarbeit = null; }
   for (const g of gruppen) { g.anzahl = g.alle.length; g.objekte = g.alle.slice(0, HAEUSER_MAX); g.mehr = Math.max(0, g.anzahl - HAEUSER_MAX); if (!alle) delete g.alle; }
   const ablaeufe = (Array.isArray(I.ablaeufe) ? I.ablaeufe : []).filter((a) => istObj(a) && istZahl(a.laufend) && a.laufend > 0)
     .map((a) => ({ id: txt(a.ablaufId || a.id) || null, titel: umlautText(txt(a.name) || txt(a.ablaufId) || "Ablauf"), laufend: a.laufend, a }));
