@@ -31,3 +31,18 @@ Base des paquets : prod h71 ba76e0521a.
 GARDÉ (ne pas retirer) : setup-netzsperre, setup-banc-ohne-prod, banc-ohne-prod, c2-garde-hotes-1219, kein-rueckfall-auf-prod,
 hygiène des commits (pas de vrai nom ni montant), tagesbericht:aufbewahrung_loeschen et netz:testmodus_1201,
 garde-serveur réduite (aucune écriture directe en base depuis le Planspiel).
+
+## Ajouts de COORD2 reçus en fin de fenêtre (21.12, non commencés)
+8. Plafonds de niveau d'autonomie (source : compte2/PLANSPIEL-EINGESTELLT-1221.md §4, bus 30766066a3e, fichier:ligne client et SQL) :
+   Lohn bloqué à 1, Lexoffice « jamais », Tausch « jamais », Projekte 2, Geld (autopilot:geld_1214), « nouveaux gestes V2 interdits » /
+   niveau 1 par défaut. À retirer côté client ET SQL (migration écrite dans compte2/besoins/, COORD2 la pose). Les gestes à effet hors
+   de l'app (argent Lexoffice, push/messages aux salariés, écriture du vrai plan) derrière UNE clé fix AUS distincte, par ex.
+   fix:autonomie_ohne_deckel_1221 (COORD2 l'allume après avoir montré la liste exacte au Chef). Se coordonner avec
+   C2-PLANSPIEL-EINGESTELLT (session_013TyqLGaSjXndGZ1kvciDXn).
+9. Démontage COMPLET de la garde de paie (prioritaire) : gardeFs / PAIE_NAME / filtres de noms de paie dans les scripts (~80, dont
+   scripts/paie-garde*.mjs, scripts/bank-wache.mjs, compte3/outils-c3/verif-pret.sh) ; bancs qui testent la garde (paie-wache,
+   paie-wache-laden, paie-bouchon-formen, serveur-bouchon, serveur-ausschluss ④ partie paie, paie-garde-abs/breit/journal/mig-grep/streng,
+   garde-p015 si paie, pilot-1218 « contre-épreuve paie », listes/instantanés de paie) ; fichiers morts setup-paie-wache.mjs et
+   paie-garde.vite.mjs. Un banc qui teste une garde supprimée se supprime (liste dans le PRÊT). Attention : vite-config-fermeture-1219
+   est cité par scripts/natif-ausschluss-1219.json (relancer son générateur). Se coordonner avec C2-ROUGES-SUITE
+   (session_013TyqLHG8gS4WDiDkgEMNe3), qui écarte cette famille de son périmètre.
