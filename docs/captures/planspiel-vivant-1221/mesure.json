@@ -1,0 +1,61 @@
+{
+ "gen": "src/modules/planspiel1215/host/planspiel.gen.js",
+ "bericht": {
+  "390": {
+   "profile": 17,
+   "sek": 4.0013,
+   "dekorJeSek": 19.2,
+   "bilderJeSek": 60.2,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "lichter": 12,
+   "pastillen": 3,
+   "hand": 1,
+   "kreis": true,
+   "still": false,
+   "fehler": []
+  },
+  "1280": {
+   "profile": 17,
+   "sek": 4.009200000000001,
+   "dekorJeSek": 19,
+   "bilderJeSek": 59.1,
+   "saccaden": 0,
+   "maxBildMs": 50,
+   "lichter": 12,
+   "pastillen": 3,
+   "hand": 1,
+   "kreis": true,
+   "still": false,
+   "fehler": []
+  },
+  "390-reduced": {
+   "profile": 17,
+   "sek": 4.000999999999629,
+   "dekorJeSek": 0,
+   "bilderJeSek": 60.5,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "lichter": 12,
+   "pastillen": 0,
+   "hand": 0,
+   "kreis": true,
+   "still": true,
+   "fehler": []
+  },
+  "1280-reduced": {
+   "profile": 17,
+   "sek": 4.000900000000187,
+   "dekorJeSek": 0,
+   "bilderJeSek": 60.5,
+   "saccaden": 0,
+   "maxBildMs": 17,
+   "lichter": 12,
+   "pastillen": 0,
+   "hand": 0,
+   "kreis": true,
+   "still": true,
+   "fehler": []
+  }
+ }
+}
