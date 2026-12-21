@@ -641,7 +641,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       if (Z.size === 2 && pinch) { const [p, q] = [...Z.values()], d = Math.hypot(p.x - q.x, p.y - q.y); zoomAn((p.x + q.x) / 2, (p.y + q.y) / 2, (pinch.k * (d / pinch.d)) / cam.k); return; }
       if (start && Z.size === 1) { const dx = e.clientX - start.x, dy = e.clientY - start.y; if (!weit && Math.hypot(dx, dy) > 6) { weit = true; rahmenArt = null; svg.classList.add("zieht"); hausUeber(null); } if (weit) { cam = grenzen({ x: start.cx - dx / cam.k, y: start.cy - dy / cam.k, k: cam.k }); setzen(); } } });
     const ende = (e) => { const war = Z.has(e.pointerId); Z.delete(e.pointerId); if (Z.size < 2) pinch = null; svg.classList.remove("zieht");
-      if (war && start && !weit && Z.size === 0) { const { o, z } = aufloesen(start.ziel, e.clientX, e.clientY); if (o) ruf("klick", o.dataset.o, e); else if (z) ruf("haus", z, e); else ruf("leer", e); }   // A62 (PLANSPIEL-3) × KLICKZONEN (PLANSPIEL-2) : aufloesen
+      if (war && start && !weit && Z.size === 0) { const { o, z } = aufloesen(start.ziel, e.clientX, e.clientY); const fw = sinnTrefferBei(start.ziel, e.clientX, e.clientY); if (fw) sinnSatz(fw); else if (o) ruf("klick", o.dataset.o, e); else if (z) ruf("haus", z, e); else ruf("leer", e); }   // A62 (PLANSPIEL-3) × KLICKZONEN (PLANSPIEL-2) : aufloesen
       if (Z.size === 0) start = null; else { const r = [...Z.values()][0]; start = { x: r.x, y: r.y, cx: cam.x, cy: cam.y, ziel: svg }; weit = true; } };
     svg.addEventListener("pointerup", ende); svg.addEventListener("pointercancel", ende); svg.addEventListener("pointerleave", () => { hausUeber(null); ruf("ueber", null); });
     svg.addEventListener("dblclick", (e) => { if (!(e.target.closest && e.target.closest(".o"))) zoomAn(e.clientX, e.clientY, 1.7); });
@@ -780,9 +780,11 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   let gFluss = null, flussLeg = null, flussVon = undefined, flussPruefT = 9, flussUhr = 0, flussI = 0, flussRunde = -1, flussLegT = 9;
   const DAT = (() => { try { return new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }); } catch (e) { return null; } })();
   const dat = (t) => (DAT ? DAT.format(new Date(t)).replace(",", "") : new Date(t).toISOString().slice(0, 16));   // TT.MM.JJJJ hh:mm, heure de Berlin
+  const datTag = (t) => dat(t).slice(0, 10);   // SINN 21.12 : TT.MM.JJJJ
   function flussLaenge(N) { return Math.max(45, Math.min(600, N.ereignisse.length * 1.6)); }   // une pastille toutes les ≈ 1,6 s en moyenne, une boucle entre 45 s et 10 min
   function flussMassstab(N) { const s = (N.bis - N.von) / 1000 / flussLaenge(N), m = s / 60; return m >= 90 ? `${(m / 60).toFixed(1).replace(".", ",")} Std.` : `${Math.max(1, Math.round(m))} min`; }
   function flussZeigen() {   // la sélection appliquée : fils, points en vol, boutons
+    if (flussVon && flussVon.betrieb) return sinnZeigen();   // SINN 21.12 (fix:planspiel_flux_sinn_1221) : par métier ; AUS : jamais posé
     // COORD2 21.12 : les dimensions non choisies restent visibles EN SOURDINE (pâles, immobiles), elles ne disparaissent pas
     if (gFluss) gFluss.querySelectorAll(".fluss-weg").forEach((p) => p.classList.toggle("fluss-leise", !FL_AN.has(p.dataset.dim)));
     gFx.querySelectorAll(".fluss-ding").forEach((g) => g.classList.toggle("fluss-leise", !FL_AN.has(g.dataset.dim)));
@@ -805,7 +807,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     paare.forEach((n, k) => { const [art, a, b] = k.split("|"), p = wo(a), q = wo(b); if (!p || !q) return;
       const d = bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 4 }, art === "draht" ? null : 90);
       const pf = el("path", { d, class: `fluss-weg fluss-${art}`, fill: "none", "stroke-width": f1(Math.min(art === "draht" ? 8 : 6, 2.4 + Math.sqrt(n) * (art === "draht" ? 1.1 : 0.8))) }, gFluss); pf.dataset.n = n; pf.dataset.dim = art;
-      el("title", {}, pf).textContent = `${NAME(art).name} (${NAME(art).satz}): ${(PL.info(a) || { name: a }).name} → ${(PL.info(b) || { name: b }).name} · ${n}`; });
+      el("title", {}, pf).textContent = `${NAME(art).name} (${NAME(art).satz}): ${(PL.info(a) || { name: a }).name} → ${(PL.info(b) || { name: b }).name} · ${n}`; if (F.betrieb) { pf.classList.add("fluss-technik"); pf.firstChild.textContent = `Technik (Verdrahtung, keine Aktivität): ${pf.firstChild.textContent}`; } });
+    if (F.betrieb) sinnWege(F.betrieb);   // SINN 21.12 : les mouvements réels du Betrieb, chaque fil porte sa phrase métier
     flussZeigen();
   }
   // HOTFIX 21.12 (fix:planspiel_flux_lesen_1221, l'hôte pose F.stand ; AUS : jamais posé) : « nicht gelesen » seulement si la
@@ -821,6 +824,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   function flussLegende(F) {
     if (!host) return;
+    if (F && F.betrieb) return sinnLegende(F);   // SINN 21.12 (fix:planspiel_flux_sinn_1221) ; AUS : la légende d'hier
     if (!flussLeg) {
       // HOTFIX 21.12 (fix:planspiel_flux_lesen_1221 ; AUS : posée sur la carte, en haut à gauche, comme hier) : la légende va dans
       //  le tiroir du bas « Zeichen » (repliable) — elle ne recouvre plus le titre, la recherche, la semaine ni le journal
@@ -846,9 +850,133 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const t = !N && flussLiest(F) ? "Netz-Verlauf: wird gelesen …" : N ? (N.ereignisse.length ? `Zeitraffer: 1 s = ${flussMassstab(N)} · ${N.tage} Tage · jetzt gezeigt: ${dat(N.von + ((flussUhr % flussLaenge(N)) / flussLaenge(N)) * (N.bis - N.von))}` : `Netz-Verlauf: in ${N.tage} Tagen nichts gelaufen`) : "Netz-Verlauf: nicht gelesen · keine Punkte";
     if (st && st.textContent !== t) st.textContent = t;
   }
+  // ------------------------------------------------------------------------------------------------------------------------------
+  // SINN 21.12 (Chef : « Qu'est-ce que ça veut dire ? Drähte, Folgen ? … savoir d'un coup d'œil ce qui se passe dans toute l'app »)
+  //  clé fix:planspiel_flux_sinn_1221 — l'hôte (host/betrieb1221.js) pose F.betrieb seulement clé AN ; AUS : rien d'ici ne tourne.
+  //  En tête « Was gerade im Betrieb läuft » : les mouvements RÉELS (journal de l'app, 24 h et 7 jours) par métier ; chaque ligne
+  //  dit d'où vers où, combien, l'état, et ouvre l'écran de l'app. Les fils de la ville portent la même phrase (survol, toucher).
+  //  « Seit deinem letzten Blick » : depuis la dernière fois que CE tiroir a été ouvert sur ce poste (rien n'est envoyé).
+  //  Le catalogue (Drähte, Folgen, Signale) descend dans « Technik: wie die Module verbunden sind ». Rien n'est écrit.
+  const BE_FARBE = { personal: "#7FF0B4", material: "#F2C45A", fahrzeuge: "#FF9A5A", unterkunft: "#D6A0FF", fristen: "#FF7A8A", freigaben: "#5FA8FF", auftraege: "#9FEAFF", projekte: "#C9E27A", autopilot: "#F4F7FA" };
+  const ZUSTAND_WORT = { "läuft": "läuft", wartet: "wartet", erledigt: "erledigt", blockiert: "blockiert" };
+  const BE_SPEICHER = "planspiel.betrieb.bereiche", BLICK_SPEICHER = "planspiel.betrieb.letzterBlick";
+  let beWahl = (() => { try { const v = JSON.parse(localStorage.getItem(BE_SPEICHER) || "null"); if (Array.isArray(v) && v.length) return new Set(v.map(String)); } catch (e) { /* stockage fermé : tout */ } return null; })();   // null = tous les métiers
+  const beAn = (k) => !beWahl || beWahl.has(k);
+  let sinnSig = null, sinnNCache = null, sinnNVon = null, blickAlt = undefined, blickOffenSeit = null;
+  const escH = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ortName = (b) => { const o = PL.flussOrt(b); const i = o && PL.info ? PL.info(o) : null; return i && i.name ? i.name : b === "@netz" ? "Netz" : b === "@haende" ? "Hände" : String(b || ""); };
+  function blickLesen() { if (blickAlt !== undefined) return blickAlt; let t = null; try { const v = Number(localStorage.getItem(BLICK_SPEICHER)); t = Number.isFinite(v) && v > 0 ? v : null; } catch (e) { t = null; } blickAlt = t; return t; }
+  function blickMerken(t) { try { localStorage.setItem(BLICK_SPEICHER, String(t)); } catch (e) { /* stockage fermé : le prochain regard repart de 24 h */ } }
+  function appOeffnen(view) {   // l'écran de l'app par son adresse (la porte de navigation de l'app : /<écran> + Retour du navigateur) ; droits jugés par l'app
+    if (!view || typeof history === "undefined") return;
+    try { history.pushState(history.state, "", "/" + view); window.dispatchEvent(new PopStateEvent("popstate", { state: history.state })); } catch (e) { /* hors app */ }
+  }
+  function sinnN(B) {   // les événements du journal, rejoués en Zeitraffer (même horloge que le Netz-Verlauf d'hier)
+    if (sinnNVon === B && sinnNCache) return sinnNCache;
+    const Z = new Map(B.zeilen.map((z) => [z.k, z]));
+    sinnNVon = B; sinnNCache = { von: B.von, bis: B.bis, tage: B.tage, ereignisse: B.ereignisse.map((e) => ({ t: e.t, art: e.bereich, von: e.von, nach: e.nach, sinn: true, wort: e.wort, satz: (Z.get(e.zeile) || {}).satz || "", zeile: e.zeile })) };
+    return sinnNCache;
+  }
+  function sinnWege(B) {
+    const paare = new Map();
+    for (const z of B.zeilen) { if (!z.n) continue; const a = PL.flussOrt(z.von), b = PL.flussOrt(z.nach); if (!a || !b || a === b) continue; const k = `${a}|${b}`; if (!paare.has(k)) paare.set(k, []); paare.get(k).push(z); }
+    paare.forEach((liste, k) => { const [a, b] = k.split("|"), p = wo(a), q = wo(b); if (!p || !q) return;
+      liste.forEach((z, i) => {
+        const d = bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 4 }, 70 + i * 34);
+        const satz = `${z.satz} · ${ortName(z.von)} → ${ortName(z.nach)} · 7 Tage: ${z.n}${z.n24 ? ` · 24 Std.: ${z.n24}` : ""}${z.zustand ? ` · ${ZUSTAND_WORT[z.zustand] || z.zustand}` : ""}`;
+        const pf = el("path", { d, class: `fluss-weg fluss-sinn fluss-z-${z.zustand || "leer"}`, fill: "none", stroke: BE_FARBE[z.bereich] || "#7FF0B4", "stroke-width": f1(Math.min(9, 2.6 + Math.sqrt(z.n) * 0.7)) }, gFluss);
+        pf.dataset.dim = z.bereich; pf.dataset.zeile = z.k; el("title", {}, pf).textContent = satz;
+        const hit = el("path", { d, class: "fluss-treffer", fill: "none" }, gFluss); hit.dataset.dim = z.bereich; hit.dataset.satz = satz; hit.dataset.view = z.view || ""; el("title", {}, hit).textContent = satz;
+      }); });
+  }
+  // le doigt sur un fil métier (SINN 21.12) : la cible, ou — le téléphone « aimante » le toucher vers un bâtiment voisin — l'élément
+  //  réellement sous le doigt ; un doigt posé sur un bâtiment ouvre le bâtiment. AUS : aucun fil métier, null.
+  function sinnTrefferBei(ziel, cx, cy) {
+    if (!gFluss) return null;
+    let echt = null; try { echt = document.elementFromPoint(cx, cy); } catch (er) { echt = null; }   // ce qui est VRAIMENT sous le doigt
+    for (const t of [ziel, echt]) { const h = t && t.closest ? t.closest(".fluss-treffer") : null; if (h && !h.classList.contains("fluss-leise")) return h; }
+    return null;
+  }
+  function sinnSatz(hit) {   // toucher un fil : sa phrase métier, posée au milieu du fil quelques secondes
+    const s = PL.kurz ? PL.kurz(hit.dataset.satz || "", 110) : String(hit.dataset.satz || "").slice(0, 110); if (!s) return;
+    gFx.querySelectorAll(".fluss-satz").forEach((g) => g.remove());
+    let m = null; try { const L = hit.getTotalLength(); m = hit.getPointAtLength(L / 2); } catch (e) { m = null; } if (!m) return;
+    // lisible à l'écran quel que soit le zoom, sur deux lignes (la phrase ; d'où → où, combien, état), gardée dans l'écran
+    const teile = s.split(" · "), z1 = teile[0], z2 = teile.slice(1).join(" · ");
+    let lw = -Infinity, rw = Infinity; try { const r = svg.getBoundingClientRect(), inv = gFx.getScreenCTM().inverse(), a = svg.createSVGPoint(), b = svg.createSVGPoint(); a.x = r.left + 8; a.y = r.top; b.x = r.right - 8; b.y = r.top; lw = a.matrixTransform(inv).x; rw = b.matrixTransform(inv).x; } catch (er) { /* */ }
+    let k = Math.max(1, 1 / Math.max(0.05, cam.k)); const roh = Math.max(breite(z1, 13), breite(z2, 12)) + 20; if (Number.isFinite(rw - lw) && roh * k > rw - lw) k = (rw - lw) / roh;
+    const w = roh * k, h = (z2 ? 40 : 24) * k, g = el("g", { class: "fx-frist fakt fluss-satz" }, gFx);
+    const x0 = Number.isFinite(lw) ? Math.min(Math.max(m.x - w / 2, lw), rw - w) : m.x - w / 2, y0 = m.y - h - 8 * k;
+    el("rect", { x: x0, y: y0, width: w, height: h, rx: 11 * k }, g); tx(g, x0 + 10 * k, y0 + 16 * k, z1, "t-zst", 13 * k); if (z2) tx(g, x0 + 10 * k, y0 + 32 * k, z2, "t-zst", 12 * k);
+    setTimeout(() => { g.style.transition = "opacity .8s"; g.style.opacity = 0; setTimeout(() => g.remove(), 900); }, 7000);
+    wecken();
+  }
+  function sinnPastille(e, p, q) {
+    if (gFx.querySelectorAll(".fluss-ding").length > 14) return;
+    const f = BE_FARBE[e.art] || "#7FF0B4";
+    lauf(bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }), (g) => { g.classList.add("fluss-ding"); g.dataset.dim = e.art; if (!beAn(e.art)) g.classList.add("fluss-leise"); el("circle", { r: 22, fill: f, "fill-opacity": 0.22 }, g); el("circle", { r: 9.5, fill: f, stroke: "#06141D", "stroke-width": 2.5 }, g); el("title", {}, g).textContent = `${e.wort}${e.satz ? ` · ${e.satz}` : ""} · ${dat(e.t)}`; }, { cls: `sp-fluss sp-fluss-sinn`, dauer: 2.4 });
+  }
+  function sinnZeigen() {
+    if (gFluss) gFluss.querySelectorAll(".fluss-sinn,.fluss-treffer").forEach((p) => p.classList.toggle("fluss-leise", !beAn(p.dataset.dim)));
+    gFx.querySelectorAll(".fluss-ding").forEach((g) => g.classList.toggle("fluss-leise", !beAn(g.dataset.dim)));
+    if (flussLeg) { flussLeg.querySelectorAll("button[data-be]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.be === "alle" ? !beWahl : beAn(b.dataset.be))));
+      flussLeg.querySelectorAll("li[data-be]").forEach((li) => { li.hidden = !beAn(li.dataset.be); }); }
+  }
+  function sinnWahl(k, alle) {   // « Alle » : tout ; un clic quand tout est montré ne garde que ce métier ; ensuite chaque clic l'ajoute ou le retire
+    if (k === "alle") beWahl = null;
+    else if (!beWahl) beWahl = new Set([k]);
+    else { if (beWahl.has(k)) beWahl.delete(k); else beWahl.add(k); if (!beWahl.size || beWahl.size === alle.length) beWahl = null; }
+    try { if (beWahl) localStorage.setItem(BE_SPEICHER, JSON.stringify([...beWahl])); else localStorage.removeItem(BE_SPEICHER); } catch (e) { /* stockage fermé : le choix vaut pour cette ouverture */ }
+  }
+  function sinnLegende(F) {
+    const B = F.betrieb;
+    if (flussLeg && !flussLeg.classList.contains("pl-sinn")) { flussLeg.remove(); flussLeg = null; }
+    if (!flussLeg) {
+      const tiroir = host.parentElement ? host.parentElement.querySelector(".pl-zeichen") : null;
+      flussLeg = document.createElement("div"); flussLeg.className = tiroir ? "pl-fluss-leg fx1221 pl-sinn" : "pl-fluss-leg pl-sinn";
+      if (tiroir) { tiroir.setAttribute("data-fluss1221", ""); tiroir.setAttribute("data-sinn1221", ""); const sm = tiroir.querySelector("summary"); if (sm && !sm.querySelector(".fx1221-z")) { const z = document.createElement("span"); z.className = "fx1221-z"; z.textContent = "· Betrieb"; sm.appendChild(z); }
+        tiroir.insertBefore(flussLeg, sm ? sm.nextSibling : tiroir.firstChild);
+        tiroir.addEventListener("toggle", () => { const jetzt = Date.now(); if (tiroir.open) { blickOffenSeit = jetzt; } else if (blickOffenSeit) { blickMerken(jetzt); blickOffenSeit = null; } });
+        if (tiroir.open) blickOffenSeit = Date.now();
+      } else host.appendChild(flussLeg);
+      window.addEventListener("pagehide", () => { if (blickOffenSeit) blickMerken(Date.now()); });
+      ["pointerdown", "wheel", "keydown", "dblclick"].forEach((n) => flussLeg.addEventListener(n, (ev) => ev.stopPropagation()));
+      flussLeg.addEventListener("click", (ev) => { const b = ev.target.closest && ev.target.closest("button"); if (!b) return;
+        if (b.dataset.oeffnen) { appOeffnen(b.dataset.oeffnen); return; }
+        if (b.dataset.be) { sinnWahl(b.dataset.be, (flussVon && flussVon.betrieb ? flussVon.betrieb.bereiche : []).map((x) => x.k)); sinnZeigen(); wecken(); } });
+      sinnSig = null;
+    }
+    const t = Date.now(), alt = blickLesen(), seitT = alt != null ? alt : t - 86400000;
+    const neu = (B.ereignisse || []).filter((e) => e.t > seitT);
+    const sig = `${B.von}|${B.zeilen.map((z) => `${z.k}:${z.n}:${z.n24}:${z.zustand}:${z.satz}`).join(",")}|${neu.length}|${B.gelesen}|${B.liest}|${flussZahl(F, "draht")}|${F.netz ? F.netz.ereignisse.length : "x"}`;
+    if (sig === sinnSig) return; sinnSig = sig;
+    const zahl = (n) => (n == null ? "nicht gelesen" : String(n));
+    const kopfTxt = `Letzte 24 Stunden und 7 Tage (${datTag(B.von)} – ${datTag(B.bis)}) · aus dem Verlauf der App`;
+    // « Seit deinem letzten Blick » : la liste courte, groupée (même ligne, même geste), la plus récente d'abord, cliquable
+    const gruppen = new Map(); for (const e of neu) { const k = `${e.zeile}|${e.wort}`; const g = gruppen.get(k) || { n: 0, t: 0, e }; g.n += 1; if (e.t > g.t) g.t = e.t; gruppen.set(k, g); }
+    const zMap = new Map(B.zeilen.map((z) => [z.k, z]));
+    const gl = [...gruppen.values()].sort((a, b) => b.t - a.t);
+    const seitListe = gl.slice(0, 6).map((g) => { const z = zMap.get(g.e.zeile) || {}; return `<li><button type="button" class="pl-sinn-seit-z" ${z.view ? `data-oeffnen="${escH(z.view)}"` : "disabled"} title="${escH(z.satz || "")}"><b>${g.n}×</b> ${escH(g.e.wort)} <small>${escH(z.bereichName || "")} · zuletzt ${escH(dat(g.t))}</small></button></li>`; }).join("");
+    const seitKopf = !B.gelesen ? (B.liest ? "wird gelesen …" : "nicht gelesen") : `${neu.length} ${neu.length === 1 ? "Ereignis" : "Ereignisse"}`;
+    const seitWann = alt != null ? `seit ${dat(alt)}` : "noch kein letzter Blick auf diesem Gerät: die letzten 24 Stunden";
+    const reihen = B.bereiche.map((b) => `<button type="button" class="pl-fluss-dim" data-be="${b.k}" aria-pressed="false"><i class="pl-fluss-sw punkt" style="--fl:${BE_FARBE[b.k]}"></i><span><b>${escH(b.name)}</b> <em>${zahl(b.n)}</em></span></button>`).join("");
+    const zeilen = B.bereiche.map((b) => { const zs = b.zeilen.map((k) => zMap.get(k)).filter(Boolean); if (!zs.length) return "";
+      return `<li data-be="${b.k}"><div class="pl-sinn-b" style="--fl:${BE_FARBE[b.k]}">${escH(b.name)}</div><ul>${zs.map((z) => `<li class="pl-sinn-z" data-zustand="${z.zustand || (z.n == null ? "ungelesen" : "leer")}"><p class="pl-sinn-satz">${escH(z.satz)}</p><p class="pl-sinn-meta">${escH(ortName(z.von))} → ${escH(ortName(z.nach))} · 7 Tage: <b>${zahl(z.n)}</b>${z.n ? ` · 24 Std.: <b>${z.n24}</b>` : ""}${z.zustand ? ` <span class="pl-sinn-zst" data-zustand="${z.zustand}">${ZUSTAND_WORT[z.zustand] || z.zustand}</span>` : ""}${z.view ? ` <button type="button" class="pl-sinn-auf" data-oeffnen="${escH(z.view)}">Öffnen</button>` : ""}</p></li>`).join("")}</ul></li>`; }).join("");
+    const N = F.netz;
+    const technik = `<details class="pl-sinn-technik"><summary>Technik: wie die Module verbunden sind</summary><p>Diese Zahlen beschreiben die <b>Verdrahtung</b> der App, nicht was passiert ist: sie sind jeden Tag gleich, solange niemand etwas umstellt. Drähte = welches Signal welchen Ablauf startet; Folgen = welcher Ablauf in einem anderen Bereich weitergeht; Signale = welcher Bereich welches Profil benachrichtigt. Auf der Karte: blasse Linien.</p><ul><li>Drähte: ${escH(flussZahl(F, "draht"))}</li><li>Folgen: ${escH(flussZahl(F, "folge"))}</li><li>Signale: ${escH(flussZahl(F, "signal"))}</li><li>Netz-Motor (automatische Vorgänge): ${N ? `${N.ereignisse.length} in ${N.tage} Tagen` : "nicht gelesen"}</li></ul></details>`;
+    const techOffen = !!flussLeg.querySelector(".pl-sinn-technik[open]");   // le repli garde son état d'une relecture à l'autre
+    flussLeg.innerHTML = `<div class="pl-sinn-kopf"><b>Was gerade im Betrieb läuft</b><small>${escH(kopfTxt)}</small></div>`
+      + `<div class="pl-fluss-reihe pl-sinn-wahl"><button type="button" class="pl-fluss-dim" data-be="alle" aria-pressed="false"><b>Alle Bereiche</b></button>${reihen}</div>`
+      + `<ul class="pl-sinn-liste">${zeilen}</ul>`
+      + `<div class="pl-sinn-seit"><div class="pl-sinn-seit-k"><b>Seit deinem letzten Blick:</b> ${escH(seitKopf)} <small>${escH(seitWann)}</small></div>${seitListe ? `<ul>${seitListe}</ul>` : ""}${gl.length > 6 ? `<small>und ${gl.length - 6} weitere Arten</small>` : ""}</div>`
+      + technik;
+    if (techOffen) { const d = flussLeg.querySelector(".pl-sinn-technik"); if (d) d.open = true; }
+    sinnZeigen();
+  }
   function flussPastille(e) {
     const a = PL.flussOrt(e.von), b = PL.flussOrt(e.nach); if (!a || !b || a === b) return; const p = wo(a), q = wo(b); if (!p || !q) return;
     if (gFx.querySelectorAll(".fluss-ding").length > 14) return;   // au plus 14 en vol : un pic réel reste lisible
+    if (e.sinn) return sinnPastille(e, p, q);   // SINN 21.12 : la pastille porte la phrase métier
     const f = FL_FARBE[e.art] || "#7FF0B4";   // l'arc direct (pas de recherche de voie à chaque départ : aucune saccade)
     lauf(bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }), (g) => { g.classList.add("fluss-ding"); g.dataset.dim = e.art; if (!FL_AN.has(e.art)) g.classList.add("fluss-leise"); el("circle", { r: 22, fill: f, "fill-opacity": 0.22 }, g); el("circle", { r: 9.5, fill: f, stroke: "#06141D", "stroke-width": 2.5 }, g); const D = FL_DIM.find((x) => x.k === e.art); el("title", {}, g).textContent = `${D ? `${D.name}: ${D.satz}` : ""}${e.name ? ` · ${e.name}` : ""}${e.nr ? ` · Schritt ${e.nr}` : ""} · ${dat(e.t)}`; }, { cls: `sp-fluss sp-fluss-${e.art}`, dauer: 2.4 });
   }
@@ -856,7 +984,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     flussPruefT += dt; if (flussPruefT >= 2) { flussPruefT = 0; const F = PL.appFluss ? PL.appFluss() : null; if (F !== flussVon) { flussVon = F; flussI = 0; flussUhr = 0; flussRunde = -1; if (F) flussBauen(F); else if (gFluss) gFluss.textContent = ""; } }
     const F = flussVon; if (!F) { if (flussLeg) { flussLeg.remove(); flussLeg = null; } return; }
     flussLegT += dt; if (flussLegT >= 1) { flussLegT = 0; flussLegende(F); }
-    const N = F.netz; if (!N || !N.ereignisse.length) return;
+    const N = F.betrieb ? sinnN(F.betrieb) : F.netz; if (!N || !N.ereignisse.length) return;
     flussUhr += dt; const L = flussLaenge(N), runde = Math.floor(flussUhr / L); if (runde !== flussRunde) { flussRunde = runde; flussI = 0; }
     const tv = N.von + ((flussUhr % L) / L) * (N.bis - N.von); let n = 0;
     while (flussI < N.ereignisse.length && N.ereignisse[flussI].t <= tv) { const e = N.ereignisse[flussI++]; if (n++ < 3) flussPastille(e); }   // plus de 3 dans la même image : comptées, pas dessinées
