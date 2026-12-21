@@ -26,7 +26,7 @@ fonction serveur, aucune migration. Un écran qui ne rend rien pour le profil : 
 es ist noch nichts gelesen. » ; un écran qui tombe : « Ansicht nicht geladen. ».
 
 **Code** : `src/modules/planspiel1215/host/dossierInnen1221.js` (pur : clé, parties, modèle), `host/DossierInnen1221.jsx` (la vue,
-chargée à la demande), `host/innenMotor.jsx` (porte et niveau), `host/innenAnsichten.js` (`v2dossier`).
+chargée à la demande), `host/innenMotor.jsx` (porte et niveau), `DOSSIER_ANSICHT`, chargée à la demande hors du registre des vues.
 
 **AUS** : rien n'est chargé ni lu ; l'hôte rend exactement ce qu'il rendait (banc `planspiel-v2-dossier-innen-1221.test.jsx`).
 

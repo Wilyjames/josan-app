@@ -23,6 +23,9 @@ import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semain
 import { dossierInnenAn, dossierLesen, DOSSIER_ZIEL, DOSSIER_DOMAENE, DOSSIER_TUER_DOMAENEN, DOSSIER_TITEL } from "./dossierInnen1221.js";   // P-V2-DOSSIER-INNEN 1221 (planspiel:v2_dossier_innen_1221, AUS : rien)
 import { gedaechtnisOrtWas, gedaechtnisOrtLesen, GEDAECHTNIS_ORT_DOMAENE } from "./gedaechtnisOrt1221.js";   // L6 P-V2-GEDAECHTNIS-ORT 1221 (planspiel:v2_gedaechtnis_ort_1221, AUS : rien)
 
+/** P-V2-DOSSIER-INNEN 1221 : la vue du niveau « Dossier », chargée à sa première ouverture (clé AUS : jamais). */
+export const DOSSIER_ANSICHT = () => import("./DossierInnen1221.jsx");
+
 // les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
 export const MONTAGE_LESER = Object.freeze({
   zentrale: () => Promise.all([import("./pupitre/pupitreDaten.js"), import("../../../lib/vernetzung/leser.js"), import("../lesen/zentrale.js"), import("../lesen/pupitre.gen.json")])
@@ -197,7 +200,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   const TUER = new WeakMap();
   const ansichtMit = async (domaene) => {
     if (!dossierInnenAn(an)) return ansichtMitAblauf(domaene);
-    if (domaene === DOSSIER_DOMAENE) return ansichtLaden(domaene);
+    if (domaene === DOSSIER_DOMAENE) { try { return (await DOSSIER_ANSICHT()).default; } catch { return null; } }   // hors du registre des vues : chargée ici, à la demande
     const A = await ansichtMitAblauf(domaene);
     if (typeof A !== "function" || !DOSSIER_TUER_DOMAENEN.includes(domaene)) return A;
     if (TUER.has(A)) return TUER.get(A);

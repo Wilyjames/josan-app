@@ -15,8 +15,8 @@ bouton **« Dossier »** dans la barre (à côté de « Einstellen ») › nivea
 six boutons mènent à chaque partie ; « Zurück » rend « Netz der Abläufe ».
 
 Le niveau MONTE les écrans V2 existants, sans les réécrire et sans toucher un fichier épinglé : point d'accroche = le moteur des
-intérieurs (`host/innenMotor.jsx`, la barre `aktionen` de la vue et la pile de niveaux) et le registre des vues
-(`host/innenAnsichten.js`). Chaque écran garde sa clé, ses droits, ses lectures et ses portes de gestes ; une partie dont une clé de
+intérieurs (`host/innenMotor.jsx`, la barre `aktionen` de la vue et la pile de niveaux) et le chargement à la demande de la vue
+(`host/innenMotor.jsx#DOSSIER_ANSICHT`, hors du registre `host/innenAnsichten.js`, laissé tel qu'en prod). Chaque écran garde sa clé, ses droits, ses lectures et ses portes de gestes ; une partie dont une clé de
 lecture est AUS dit « Ausgeschaltet … nichts gelesen ».
 
 ## Résultat par partie
@@ -53,3 +53,19 @@ Planspiel (vaut pour les 9 parties, classées MANQUE par la carte). **Après** :
 Rien n'est inventé : les écrans montés lisent par leurs propres portes ; dans le banc (sans serveur), ils disent « nicht gelesen »
 (« Entscheidungen nicht gelesen », « Rechte nicht gelesen »…). L'état « eingeschaltet / nicht eingeschaltet » de chaque partie est lu
 sur la carte des clés à l'ouverture du niveau.
+
+## Fusion, voisins, écarts
+
+- **Prod fusionnée en avant** : c4640bbdd1 (merge b0d7c3a8da, pas de rebase). Conflits : imports et registre L6 + L4 (les deux
+  gardés), générés refaits par leurs scripts (fichenIndex, schalterManifest : `--pruefen` 0 ; garde-pglite `--pruefen` 0).
+- **Voisins** (planspiel1215, v2/pilot, v2/ansicht/entscheidung · ausfuehrung · selbst, v2/dossier, zwillingRegler/leitstand ·
+  messung), UTC et Europe/Berlin, branche contre prod c4640bbdd1 : **0 nouveau rouge**. Les 52 rouges de ce découpage sont les
+  mêmes sur la prod (dont garde-ecran sur `host/innenQuellen…` et speicher-r6, pas touchés par ce lot).
+- **Écart 1** : la vue du niveau est chargée par `innenMotor.jsx#DOSSIER_ANSICHT` et non par le registre `ANSICHTEN` : le banc L6
+  (`gedaechtnis-ort-1221`) fixe la liste exacte du registre (règle repli : le code s'adapte).
+- **Écart 2** : `pilot-173-174.test.js` : ma fiche ajoutée à la liste `HORS_V2` (comme le lot L6 pour la sienne), car l'ordre exige
+  1 ligne plan.js + 1 fiche pour une clé `planspiel:` ; aucune assertion affaiblie.
+- **Écart 3** : la branche part du lot 14 (`c3/concept-dossier-mehrere2-1221`, PRÊT, pas en prod) : §14.2 (ligne
+  « Lebenszyklus ») n'a d'effet qu'avec le lot 13 ; elle entraîne donc les lots 13 et 14 avec elle.
+- **Écart 4** : dans la scène de capture, sans serveur, les écrans disent « nicht gelesen » / « Rechte nicht gelesen » : c'est la
+  forme de l'écran, pas des données. Session et droit « ansicht.entscheidungen » SIMULÉS pour la Geschäftsführung (scène seulement).

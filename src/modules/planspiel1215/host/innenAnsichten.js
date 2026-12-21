@@ -16,8 +16,6 @@ export const ANSICHTEN = Object.freeze({
   // ABLÄUFE 1218 : la vue d'un Ablauf de PLANSPIEL-2 (curseur de la semaine, « Danach ») ; l'hôte lui passe onKw et onAblauf
   // (host/innenMotor.jsx#ansichtMit) — clé planspiel:ablauf_innen_1218 AUS : jamais chargée
   ablauf: () => import("../lesen/innen/ansicht/AblaufAnsicht.jsx"),
-  // P-V2-DOSSIER-INNEN 1221 : le niveau « Dossier » (les écrans V2 montés) — clé planspiel:v2_dossier_innen_1221 AUS : jamais chargé
-  v2dossier: () => import("./DossierInnen1221.jsx"),
   // L6 P-V2-GEDAECHTNIS-ORT 1221 : le lieu « Gedächtnis » avec les écrans V2 (clé planspiel:v2_gedaechtnis_ort_1221 AUS : jamais chargée)
   gedaechtnis_ort: () => Promise.all([import("./gedaechtnisOrtAnsicht1221.jsx"), ansichtFuer("zwilling")]).then(([m, Z]) => ({ default: m.mitBasis(Z) })),
 });

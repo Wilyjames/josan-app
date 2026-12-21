@@ -15,6 +15,7 @@ import * as SK from "../../../../lib/schalterKarte.js";
 const { INNEN_MOTOR_SCHALTER } = await import("../innen.js");
 const { innenMotorBauen } = await import("../innenMotor.jsx");
 const { ANSICHTEN } = await import("../innenAnsichten.js");
+const { DOSSIER_ANSICHT } = await import("../innenMotor.jsx");
 const D = await import("../dossierInnen1221.js");
 
 const SCHL = "planspiel:v2_dossier_innen_1221";
@@ -92,9 +93,12 @@ describe("② AN : la porte et le niveau", () => {
     expect(ent.bereit).toBe(false);
     expect(ent.schalter.find((s) => s.name === "concept:v2_dossier_1218")).toEqual({ name: "concept:v2_dossier_1218", an: false, pflicht: true });
   });
-  it("la vue du niveau est chargée à la demande (ANSICHTEN.v2dossier)", async () => {
-    const m = await ANSICHTEN.v2dossier();
+  it("la vue du niveau est chargée à la demande, hors du registre des vues (ANSICHTEN inchangé)", async () => {
+    expect(Object.keys(ANSICHTEN)).not.toContain(D.DOSSIER_DOMAENE);
+    const m = await DOSSIER_ANSICHT();
     expect(typeof m.default).toBe("function");
+    const { props } = bauen({ [SCHL]: "an" });
+    expect(await props.ansichtLaden(D.DOSSIER_DOMAENE)).toBe(m.default);
   });
 });
 
