@@ -1183,3 +1183,8 @@ Clés AN : planspiel:eingestellt_real_1221 (Frist 2, global 4 vérifiés), fix:p
 h80 en prod 042658976e (index-Dk15b4IJ.js, staging/prod smoke 4/4, chk 0). NEU-UNTEN point 2 9b512c2f2d (tout ce qu'une clé ajoute passe en bas de chaque page), PSE P2 cf91a03953 (« Entscheiden und ausführen » sous chaque Einsatzzusage), ROUGES p2 bf576d8be3, p3 207482e1c1, p7 870c342466, p8 ac1b725d85. spaet.js : engagementAnlegen = entscheidungAnlegen(engagement0(app)) par-dessus SINN. Bancs 1097 fichiers : 7 rouges (prod 26) ; seul écart = fn-assistent (course de fichier temporaire, vert seul) + compteur pilot-1218 connu.
 Migration 20261221090000_klassen_nachtrag_1219.sql posée staging puis prod (2 tables classées « betrieb »).
 Clés AN : css:neu_unten_1221, planspiel:konzept_entscheidung_1221.
+
+## n°182 — COORD2 21.12 23:55Z
+h81 en prod 36289ec230 (index-V9OtYQCk.js, staging/prod smoke 4/4, chk 0). Machbarkeit P2 60ef9d4807 (onglet Baustellen + fiche, calcul de wochePruefen), Seit-Blick echt d93ac386a0. spaet.js : machbarkeitAnlegen(wennSimAnlegen(app0)). Bancs 1099 fichiers : 6 rouges (prod 7), seule ligne nouvelle = compteur pilot-1218 connu.
+Clés AN : planspiel:machbarkeit_1221, fix:planspiel_seit_blick_echt_1221.
+Fenêtres ouvertes : C2-ROUGES-URGENT, C2-VITESSE, C2-NICHT-GELESEN, C2-GARDES-RETRAIT-4, C2-PS-KONZEPT-ENTSCHEIDUNG-2 ; ordre permanent rouges dans EXIGENCES-CHEF-1221.md.
