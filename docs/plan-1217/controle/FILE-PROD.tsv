@@ -687,3 +687,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T03:07Z	c3/planspiel-v2-stadt-1221	a462ed4cff	K-PS-STADT	C3	CONTROLE-OK	-	planspiel:v2_stadt_echt_1221	base 2aab7d64a8 (3 commits)
 2026-12-21T03:18Z	c3/planspiel-wenn-r3-1221	d6c7454de5	K-PS-WENN	C3	CONTROLE-OK	-	planspiel:v2_wenn_r3_1221	base 2aab7d64a8 (13 commits)
 2026-12-21T03:35Z	reprise/c2-hotfix-h53-1221	a51a2db41e	COORD2	C3	CONTROLE-OK	-	planspiel:v2_stadt_echt_1221,planspiel:v2_wenn_r3_1221	base 2aab7d64a8 (18 commits)
+2026-12-21T04:45Z	c3/planspiel-v2-lage-1221	ebbec784f9	K-PS-LAGE	C3	CONTROLE-OK	-	planspiel:v2_lage_1221	base a51a2db41e (5 commits)

@@ -1509,3 +1509,9 @@
   - 3 parties BLOQUÉ : §8.4 (concept:v2_fristen_fragil_1219, liste « restent OFF ») ; §10.3 et §10.7 (V2Modi n'a pour hôte inscrit que TagesberichteTeam ; le monter demanderait un nouvel import de v2).
   - Chemin : Karte, lieu « Probe », intérieur (Leitung), puis 3 entrées de la Zwilling-Steuerung.
   - Banc 14/14, R33 vert, keine-paie et garde serveur verts, voisins 0 nouveau rouge, en UTC et en Berlin. Captures 390 dans captures-planspiel-v2-wenn-r3-1221/.
+- 04:45Z PRÊT HOTFIX c3/planspiel-v2-lage-1221 ebbec784f9 (K-PS-LAGE, Planspiel L1 P-V2-LAGE ; planspiel:v2_lage_1221 AUS, 1 ligne plan.js) — base a51a2db41e, CONTROLE-OK, 0 épinglé.
+  - zeit.test.js et recette.test.js sont identiques à la prod. Le treffer du lot est VIDE en UTC et en Berlin ; R33 est vert.
+  - Le lot monte Leitstand, un hôte inscrit, sans aucun import de v2. La porte est dans Pupitre.jsx (lignes complétées seulement).
+  - Parties FAISABLE : §1.1, §2.1 (dossier des Abläufe), §2.2, §5.2, §6.5, §7.4 (écran Antwort à vérifier sur données réelles), §10.2, §16.2, §19.1. §2.1 « Mit Lage abgleichen » est BLOQUÉ : moteur sans écran.
+  - Chemin : Planspiel, sous la ville après le Steuerpult, « Lage öffnen », puis 3 onglets (Lage, Mein Regelkreis, Abläufe je Dossier). Profils chefin et master.
+  - Banc 10/10 UTC et Berlin ; voisins 0 nouveau rouge face à a51a2db41e. Captures 390 (18) dans captures-planspiel-v2-lage-1221/.
