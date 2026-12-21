@@ -1,0 +1,122 @@
+// ============================================================
+//  L9 P-V2-TERRAIN-ORT · 21.12.2026 (C3, ordre n°138) — banc de planspiel:v2_terrain_ort_1221.
+//   ① la clé : littérale, exactement « an » ; une ligne dans v2/pilot/plan.js ; une fiche avec son retour ; le pied au registre ;
+//   ② AUS : l'intérieur de « Der Mitarbeiter macht die Stunde » s'ouvre sans pied ;
+//   ③ AN : prof.mitarbeiter reçoit le pied ; un autre lieu : rien ;
+//   ④ la section : clé de l'écran Terrain AUS → « ausgeschaltet », rien monté ; AN → V2TerrainLeitung + le téléphone sur la COPIE
+//      (bandeau « Kopie », « Baustelle A / B »), la vue réelle « nicht gelesen » ; aucun nom, aucun ✓ ;
+//   ⑤ règles d'écran.
+//  DONNÉES INVENTÉES. Rien n'est lu au serveur, rien n'est écrit.
+// ============================================================
+import React from "react";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import * as SK from "../../../../lib/schalterKarte.js";
+import { TERRAIN_ORT_SCHALTER, terrainOrtAn, TERRAIN_ORT, ECRAN_TERRAIN, ecranTerrainZustand } from "../terrainOrt1221.js";
+import { innenMotorBauen } from "../innenMotor.jsx";
+import { TerrainOrt, TERRAIN_ORT_CSS, TEXT } from "../TerrainOrt1221.jsx";
+import { SCHLUESSEL } from "../../../v2/pilot/plan.js";
+import { PIEDS, piedFuer } from "../innenPied1221.js";
+import * as PIED from "../pied1221/terrainOrt.js";
+
+const RACINE = resolve(__dirname, "../../../../..");
+const MOTOR = "planspiel:innen_ansicht_1218";
+const DOM = { "planspiel:innen_profile_1218": "an", "planspiel:innen_signale_1218": "an" };
+afterEach(() => { SK.schalterLeserSetzen(null); });
+
+const bauen = (karte) => {
+  const wurzeln = [];
+  const wurzelBauen = (el) => { const w = { el, render: vi.fn(), unmount: vi.fn() }; wurzeln.push(w); return w; };
+  const app = { baustellen: null, _innenQ: {}, _profil: "chefin" };
+  SK.schalterLeserSetzen(() => karte);
+  const I = innenMotorBauen({ app, profil: "chefin", heute: "2026-12-21", ansichtLaden: async () => null, wurzelBauen });
+  return { app, I, wurzeln };
+};
+const warten = () => new Promise((r) => setTimeout(r, 50));
+const letzteProps = (w) => w.render.mock.calls[w.render.mock.calls.length - 1][0].props;
+const ohneFuss = (w) => w.render.mock.calls.every((c) => !Object.prototype.hasOwnProperty.call(c[0].props, "fuss"));
+
+describe("① la clé", () => {
+  it("littérale ; AN seulement si la carte dit vrai ; illisible = AUS", () => {
+    expect(TERRAIN_ORT_SCHALTER).toBe("planspiel:v2_terrain_ort_1221");
+    expect(terrainOrtAn((k) => k === TERRAIN_ORT_SCHALTER)).toBe(true);
+    for (const an of [() => false, () => "an", () => { throw new Error("x"); }]) expect(terrainOrtAn(an)).toBe(false);
+  });
+  it("une ligne dans v2/pilot/plan.js ; une fiche avec son retour", () => {
+    expect(SCHLUESSEL.filter((s) => s.key === TERRAIN_ORT_SCHALTER)).toHaveLength(1);
+    const f = readFileSync(resolve(RACINE, "docs/schalter/planspiel-v2-terrain-ort-1221.md"), "utf8");
+    expect(f.split("\n").slice(0, 8).join("\n")).toContain(`read_from["${TERRAIN_ORT_SCHALTER}"]`);
+    expect(f).toMatch(/## Rückweg/);
+  });
+  it("le pied est au registre ; il ne va qu'à prof.mitarbeiter", () => {
+    expect(PIEDS).toContain(PIED);
+    expect(PIED.passt(TERRAIN_ORT)).toEqual({ ort: "prof.mitarbeiter" });
+    for (const id of ["prof.chefin", "ort.kanal", "g4", null]) expect(PIED.passt(id)).toBeNull();
+    expect(piedFuer(TERRAIN_ORT, { an: () => false })).toBeNull();
+    expect(piedFuer(TERRAIN_ORT, { an: (k) => k === TERRAIN_ORT_SCHALTER })).toEqual({ pied: PIED, props: { ort: "prof.mitarbeiter" } });
+  });
+});
+
+describe("② AUS : le Planspiel d'hier", () => {
+  it("le lieu s'ouvre sans pied, même après le chargement", async () => {
+    const { I, wurzeln } = bauen({ [MOTOR]: "an", ...DOM });
+    expect(I.oeffnen({}, TERRAIN_ORT, {})).toBe(true);
+    await warten();
+    expect(ohneFuss(wurzeln[0])).toBe(true);
+  });
+});
+
+describe("③ AN : le pied du lieu", () => {
+  it("prof.mitarbeiter : la couche reçoit TerrainOrt", async () => {
+    const { I, wurzeln } = bauen({ [MOTOR]: "an", ...DOM, [TERRAIN_ORT_SCHALTER]: "an" });
+    expect(I.oeffnen({}, TERRAIN_ORT, {})).toBe(true);
+    await warten();
+    const f = letzteProps(wurzeln[0]).fuss;
+    expect(f && f.type).toBe(TerrainOrt);
+    expect(f.props).toMatchObject({ ort: "prof.mitarbeiter" });
+  });
+  it("un autre lieu (ort.kanal) : aucun pied", async () => {
+    const { I, wurzeln } = bauen({ [MOTOR]: "an", ...DOM, [TERRAIN_ORT_SCHALTER]: "an" });
+    expect(I.oeffnen({}, "ort.kanal", {})).toBe(true);
+    await warten();
+    expect(ohneFuss(wurzeln[0])).toBe(true);
+  });
+});
+
+describe("④ la section", () => {
+  const jetzt = new Date("2026-12-21T09:00:00Z");
+  it("écran Terrain AUS : « ausgeschaltet », rien monté", () => {
+    const h = renderToStaticMarkup(<TerrainOrt zustand={() => "aus"} jetzt={jetzt} />);
+    expect(h).toContain('data-v2terrain="aus"');
+    expect(h).toContain(TEXT.aus);
+    expect(h).not.toContain("v2.terrain.");
+  });
+  it("AN : le jour (bureau) et le téléphone sur la COPIE, annoncé comme exemple ; la vue réelle « nicht gelesen » ; aucun ✓", () => {
+    const h = renderToStaticMarkup(<TerrainOrt zustand={() => "an"} jetzt={jetzt} />);
+    expect(h).toContain('data-v2terrain="an"');
+    expect(h).toContain('data-anker="v2.terrain.leitung"');
+    expect(h).toContain('data-anker="v2.terrain.ma"');
+    expect(h).toContain(TEXT.beispiel);
+    expect(h).toContain('data-v2terrain-echt="nicht"');
+    expect(h).toContain("Baustelle A");
+    expect(h).toMatch(/Kopie/);
+    expect(h).not.toMatch(/✓|✔/);
+  });
+  it("la clé de l'écran Terrain : exactement « an »", () => {
+    expect(ECRAN_TERRAIN).toBe("concept:v2_ecran_terrain_1217");
+    expect(ecranTerrainZustand((k) => k === ECRAN_TERRAIN)).toBe("an");
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(ecranTerrainZustand(f)).toBe("aus");
+  });
+});
+
+describe("⑤ règles d'écran", () => {
+  it("pas de liste déroulante, px seulement 1px, polices var(--fs-*), pas de lookbehind", () => {
+    const src = ["terrainOrt1221.js", "TerrainOrt1221.jsx", "pied1221/terrainOrt.js"].map((f) => readFileSync(resolve(__dirname, "..", f), "utf8")).join("\n");
+    expect(src).not.toMatch(/<select/);
+    expect(TERRAIN_ORT_CSS.replace(/\b1px\b/g, "")).not.toMatch(/\d+px/);
+    for (const m of TERRAIN_ORT_CSS.match(/font-size:[^;}]+/g) || []) expect(m).toMatch(/var\(--fs-/);
+    expect(src).not.toMatch(/\(\?<[=!]/);
+  });
+});

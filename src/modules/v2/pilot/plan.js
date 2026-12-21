@@ -212,6 +212,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_mz_1217", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling" },
   { key: "concept:v2_ecran_stadt_1217", phase: "vorbereitung", sieht: PLAN, was: "Planspiel-Schicht" },
   { key: "concept:v2_ecran_terrain_1217", phase: "vorbereitung", sieht: LEITUNG, was: "Terrain (Mitarbeiter sehen nur sich selbst)" },
+  { key: "planspiel:v2_terrain_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: im Ort des Mitarbeiters das Terrain-Bild der V2 (heute auf den Baustellen, Telefon als Beispiel)" },   // C3 21.12 (ordre n°138, L9 P-V2-TERRAIN-ORT)
   { key: "concept:v2_ecran_wochenplan_1217", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan-Band" },
   { key: "concept:v2_team_ecran_1219", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan: Karte „Neue Baustelle“ (Team, Termine, Nächte; Simulation)" },
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },

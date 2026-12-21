@@ -19,6 +19,7 @@ import { zentraleWas, zentraleAn, zentraleLesen, quartiereAn, quartiereLesen, qu
 import { stempelAusInnen } from "../../v2/quellen/stempel.js";
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
 import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
+import { piedFuer } from "./innenPied1221.js";   // PLANSPIEL 1221 (ordre n°138) : un pied sous l'intérieur d'un lieu, un fichier par lot (host/pied1221/*.js) ; clés AUS : rien chargé, aucun pied
 import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
 
 // les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
@@ -203,7 +204,12 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
     s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtMit} standZusatz={standZusatz} kopfZeile={zeitZeile()}
-      fokusHalten={innenDomaeneAn("ablauf", an)} />);   // ABLÄUFE 1218 : clé AUS, la couche d'hier
+      fokusHalten={innenDomaeneAn("ablauf", an)} {...(s.Fuss ? { fuss: <s.Fuss {...s.fussProps} {...fussDazu(s)} /> } : {})} />);   // ABLÄUFE 1218 : clé AUS, la couche d'hier · PLANSPIEL 1221 : sans pied, la couche d'hier
+  };
+  // PLANSPIEL 1221 : le pied du lieu ouvert (host/innenPied1221.js), chargé à la demande ; ses props relues à chaque rendu (dazu)
+  const fussDazu = (s) => { try { return s.pied && typeof s.pied.dazu === "function" ? s.pied.dazu(app) || {} : {}; } catch { return {}; } };
+  const fussLaden = (s, f) => {
+    Promise.resolve().then(() => f.pied.laden()).then((F) => { if (app._innenSchicht === s && typeof F === "function") { s.Fuss = F; s.pied = f.pied; s.fussProps = f.props; malen(); } }, () => { /* pas chargé : la couche d'hier */ });
   };
   const schliessen = () => {
     const s = app._innenSchicht; app._innenSchicht = null;
@@ -223,6 +229,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0,
       zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen && !ablauf ? () => { schliessen(); einstellen(); } : null } };
     malen();
+    const f = piedFuer(id, an ? { an } : {}); if (f) fussLaden(app._innenSchicht, f);   // PLANSPIEL 1221 (clés AUS : rien)
     return true;
   };
   // MONTAGES · E5 : le bouton « Quartiere » de l'en-tête (clés ET profil du bureau ; sinon rien ne s'ouvre)
