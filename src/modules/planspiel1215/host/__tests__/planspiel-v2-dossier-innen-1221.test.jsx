@@ -132,9 +132,14 @@ describe("③ la vue du niveau", () => {
     expect(h).not.toContain("data-psdi-blatt");
     expect(h.split(TEXT.aus).length - 1).toBe(0);
   });
-  it("aucun fichier du lot hors v2 n'importe la V2", async () => {
+  // K-PS-HOTES L4 (21.12, accord du Chef : DossierInnen1221.jsx inscrit dans V2_HOSTS) — entrée exacte remplacée, plus étroite :
+  //  dossierInnen1221.js n'importe toujours pas la V2 ; la vue n'importe la V2 QUE par import() dynamique, exactement ses six cibles.
+  it("hors la vue, aucun fichier du lot n'importe la V2 ; la vue : import() seulement, exactement ses cibles", async () => {
     const fs = await import("node:fs");
-    for (const f of ["DossierInnen1221.jsx", "dossierInnen1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect(fs.readFileSync(new URL("../dossierInnen1221.js", import.meta.url), "utf8")).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    const v = fs.readFileSync(new URL("../DossierInnen1221.jsx", import.meta.url), "utf8");
+    expect(v).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect([...v.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((m) => m[1]).sort()).toEqual(["ansicht/V2Dossier.jsx", "ansicht/entscheidung/EntscheidungAnlegen.jsx", "ansicht/ausfuehrung/V2Ausfuehrung.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "anschluss/EchtAnsicht.jsx"].sort());
   });
   it("chaque partie dit ses clés « an » / « aus » lues sur la carte (jamais d'état inventé)", () => {
     const m = D.dossierModell({ an: (k) => k === "concept:v2_dossier_phasen_1220" });
@@ -146,5 +151,48 @@ describe("③ la vue du niveau", () => {
     expect(aus.schalter.filter((s) => s.an).length).toBe(1);
       expect(aus.bereit).toBe(false);
     });
+  });
+});
+
+// ============================================================
+//  ⑤ K-PS-HOTES L4 (21.12, accord du Chef) — clé fix:l4_ecrans_v2_1221.
+//   AUS : MONTAGE vide, la vue d'avant à l'octet (③ REPRISE) ; AN : MONTAGE_ECHT, les six écrans V2 réels montés.
+//  DONNÉES INVENTÉES : aucun serveur, aucune écriture.
+// ============================================================
+describe("⑤ K-PS-HOTES L4 : fix:l4_ecrans_v2_1221", () => {
+  const ganz = async (el) => { const { prerender } = await import("react-dom/static"); const { prelude } = await prerender(el); return (await new Response(prelude).text()).split("<!-- -->").join(""); };
+  it("la clé : littérale, exactement « an », illisible = AUS ; pas de ligne dans plan.js", async () => {
+    const V = await import("../DossierInnen1221.jsx");
+    expect(V.ECRANS_V2_SCHALTER).toBe("fix:l4_ecrans_v2_1221");
+    expect(V.ecransV2An((k) => k === V.ECRANS_V2_SCHALTER)).toBe(true);
+    expect(V.ecransV2An(() => false)).toBe(false);
+    expect(V.ecransV2An(() => { throw new Error("x"); })).toBe(false);
+    const { SCHLUESSEL } = await import("../../../v2/pilot/plan.js");
+    expect(SCHLUESSEL.map((x) => x.key)).not.toContain(V.ECRANS_V2_SCHALTER);
+    expect(Object.keys(V.MONTAGE_ECHT).sort()).toEqual(["ausfuehrung", "dossier", "entscheidung", "krise", "selbst", "signale"]);
+  });
+  it("AUS (clé absente ou autre que « an ») : même HTML, « nicht verfügbar » ×6, rien monté", async () => {
+    const { default: V, TEXT } = await import("../DossierInnen1221.jsx");
+    const innen = D.dossierModell({ an: () => true });
+    SK.schalterLeserSetzen(() => ({}));
+    const a = html(<V innen={innen} pfad={[]} onZiel={() => {}} onZurueck={() => {}} />);
+    SK.schalterLeserSetzen(() => ({ "fix:l4_ecrans_v2_1221": "ein" }));
+    expect(html(<V innen={innen} pfad={[]} onZiel={() => {}} onZurueck={() => {}} />)).toBe(a);
+    expect(a.split(TEXT.gesperrt).length - 1).toBe(6);
+    expect(a).not.toContain("data-psdi-blatt");
+  });
+  it("AN : chaque partie prête monte son écran V2 réel ; « nicht verfügbar » absent ; parties AUS : « Ausgeschaltet »", async () => {
+    const { default: V, TEXT, ecransV2Laden } = await import("../DossierInnen1221.jsx");
+    SK.schalterLeserSetzen(() => ({ "fix:l4_ecrans_v2_1221": "an" }));
+    const h = await ganz(<V innen={D.dossierModell({ an: () => true })} pfad={[]} onZiel={() => {}} onZurueck={() => {}} />);
+    expect(h).not.toContain(TEXT.gesperrt);
+    for (const id of ["dossier", "entscheidung", "ausfuehrung", "krise", "signale", "selbst"]) expect(h).toContain(`data-psdi-blatt="${id}"`);
+    expect(h).not.toMatch(/✓|<select/);
+    const m = await ecransV2Laden();
+    expect(Object.keys(m).sort()).toEqual(["EchtWochenplan", "V2Dossier", "V2Krise", "V2Selbst", "ausfuehrungDazu", "entscheidungDazu"]);
+    for (const k of Object.keys(m)) expect(typeof m[k], k).toBe("function");
+    const halb = await ganz(<V innen={D.dossierModell({ an: (k) => D.TEILE.find((t) => t.id === "dossier").pflicht.includes(k) })} pfad={[]} onZiel={() => {}} onZurueck={() => {}} />);
+    expect(halb).toContain('data-psdi-blatt="dossier"');
+    expect(halb.split(TEXT.aus).length - 1).toBeGreaterThan(0);
   });
 });

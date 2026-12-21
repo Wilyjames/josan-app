@@ -6,13 +6,49 @@
 //  Une partie dont une clé de lecture est AUS n'est pas montée (« Ausgeschaltet … nichts gelesen ») ; un écran qui ne rend rien
 //  pour ce profil le dit ; un écran qui tombe ne fait pas tomber le niveau. Pas de <select>, pas de px sauf 1px.
 // ============================================================
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { Suspense, useLayoutEffect, useRef, useState } from "react";
+import { schalterAn } from "../../../lib/schalterKarte.js";
 
 /** L'écran de chaque partie (dossierInnen1221.js#TEILE). REPRISE (21.12, V2_HOSTS gelé n°146) : VIDE. Les écrans V2
  *  (V2Dossier.jsx, EntscheidungAnlegen.jsx, V2Ausfuehrung.jsx, V2Krise.jsx, anschluss/EchtAnsicht.jsx, V2Selbst.jsx) ne sont donnés
  *  SEULS par aucun hôte inscrit au registre exact V2_HOSTS (ReglerSeite.jsx, MeinZwillingD1.jsx, tagesbericht/index.js les gardent
  *  dans leurs propres écrans) → chaque partie prête dit « nicht verfügbar » (BLOQUÉ). Ce fichier n'importe pas la V2. */
 export const MONTAGE = Object.freeze({});
+
+/** K-PS-HOTES L4 (21.12, accord du Chef : hôte inscrit dans V2_HOSTS) : clé fix:l4_ecrans_v2_1221, livrée AUS.
+ *  AUS : MONTAGE vide ci-dessus, rendu identique à l'octet, aucun import() exécuté. AN : MONTAGE_ECHT, les écrans V2 réels
+ *  (import() à la demande, version 0a0ab727cb), montés tels qu'ailleurs dans l'app. */
+export const ECRANS_V2_SCHALTER = "fix:l4_ecrans_v2_1221";
+export function ecransV2An(an = schalterAn) {
+  try { return an(ECRANS_V2_SCHALTER) === true; } catch { return false; }
+}
+let laden = null;
+export function ecransV2Laden() {
+  if (!laden) {
+    laden = Promise.all([
+      import("../../v2/ansicht/V2Dossier.jsx"),
+      import("../../v2/ansicht/entscheidung/EntscheidungAnlegen.jsx"),
+      import("../../v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx"),
+      import("../../v2/ansicht/V2Krise.jsx"),
+      import("../../v2/anschluss/EchtAnsicht.jsx"),
+      import("../../v2/ansicht/V2Selbst.jsx"),
+    ]).then(([d, e, a, k, w, s]) => ({ V2Dossier: d.V2Dossier, entscheidungDazu: e.entscheidungDazu, ausfuehrungDazu: a.ausfuehrungDazu, V2Krise: k.V2Krise, EchtWochenplan: w.EchtWochenplan, V2Selbst: s.V2Selbst }));
+    laden.catch(() => { laden = null; });
+  }
+  return laden;
+}
+const spaet = (rendern) => {
+  const L = React.lazy(() => ecransV2Laden().then((m) => ({ default: function Echt() { return rendern(m); } })));
+  return () => <Suspense fallback={null}><L /></Suspense>;
+};
+export const MONTAGE_ECHT = Object.freeze({
+  dossier: spaet((m) => <m.V2Dossier />),
+  entscheidung: spaet((m) => m.entscheidungDazu()),
+  ausfuehrung: spaet((m) => m.ausfuehrungDazu()),
+  krise: spaet((m) => <m.V2Krise />),
+  signale: spaet((m) => <m.EchtWochenplan />),
+  selbst: spaet((m) => <m.V2Selbst />),
+});
 
 export const TEXT = Object.freeze({
   aus: "Ausgeschaltet: dieser Teil liest nichts, solange dieser Schalter aus ist.",
@@ -90,7 +126,8 @@ function Teil({ t, montage }) {
 }
 
 /** La vue du niveau. Props de la couche (host/innenSchicht.jsx) : innen (dossierInnen1221.js#dossierModell), pfad, onZiel, onZurueck. */
-export default function DossierInnen1221({ innen, pfad = [], onZiel, onZurueck, montage = MONTAGE }) {
+export default function DossierInnen1221({ innen, pfad = [], onZiel, onZurueck, montage: gegeben }) {
+  const montage = gegeben || (ecransV2An() ? MONTAGE_ECHT : MONTAGE);
   const teile = innen && Array.isArray(innen.teile) ? innen.teile : [];
   const springen = (id) => { try { const z = document.getElementById(`psdi-${id}`); if (z && z.scrollIntoView) z.scrollIntoView({ block: "start" }); } catch { /* sans défilement */ } };
   return (
