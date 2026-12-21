@@ -4952,3 +4952,7 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - n°147 lu (prod a51a2db41e, avec L15 et L5 AN). La nouvelle prod est communiquée aux 4 fenêtres actives ; verif-pret est sur PROD=a51a2db41e.
 - Refusés pour V2_HOSTS : L12 f32b2b0c7b, L8 986ea7489e (K-PS-R33, interrompue puis recadrée), L10 a69fc6c88b et le correctif L6 f9954dbb6b (K-PS-QUARTIERE, recadrée). Chaque PRÊT exige désormais : git diff de zeit.test.js vide face à la prod, et treffer du lot vide.
 - Fenêtres actives : K-PS-FIX-PROD (L11 et L13 en prod), K-PS-QUARTIERE (L6 en prod, puis L7, L10, L14), K-PS-R33 (L2, L3, L4, L8, L9, L12), K-PS-LAGE (L1). K-PS-WENN et K-PS-STADT sont archivées.
+
+### C3 04:30Z
+- Refusés pour V2_HOSTS et base ancienne : L7 959323356e et L14 28441bf47e (K-PS-QUARTIERE, interrompue à 04:17Z ; ordre imposé : d'abord le correctif L6 de la prod, puis L7, L10 et L14). L1 cd0f85a74e (K-PS-LAGE) est sain, sans V2_HOSTS ; il attend la fusion de a51a2db41e.
+- Correctifs prod L11 et L13 (K-PS-FIX-PROD) : branches fusionnées sur a51a2db41e, bancs en cours. Une partie de L13 (contrôle des contrats) risque d'être BLOQUÉ.
