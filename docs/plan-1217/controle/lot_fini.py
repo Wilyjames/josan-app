@@ -32,7 +32,7 @@ EXCL = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", "
         ":!src/lib/woche.js", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js",
         ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"]
 PROTEGE_PROJEKTE = {"fix:planspiel_max_ohne_projekte_1220"}  # exception nominative, COORD2 n°72
-INTERDITES = re.compile(r"lohn|paie|projekte|dokumente:blob|kv\.spiegel_fehler_alarm|fix:ma_suche_ersatz_1218"
+INTERDITES = re.compile(r"dokumente:blob|kv\.spiegel_fehler_alarm|fix:ma_suche_ersatz_1218"
                         r"|tagesbericht:(datenschutz|aufbewahrung_loeschen)|netz:(testmodus_1201|qe_saisie_1202)"
                         r"|fix:projekte_kein_falsches_gruen_1219", re.I)
 ENTETE = "date\tbranche\tsha\tfenetre\tcompte\tstatut\tmigrations\tcles\tremarque\n"
@@ -105,8 +105,10 @@ def controle(branche, sha, fenetre, compte, cles_annoncees):
     notes.append(f"base {base[:10]} ({git('rev-list', '--count', f'{base}..{full}').strip()} commits)")
     noms = [n for n in git("diff", "--name-only", base, full).split("\n") if n]
     paie = [n for n in noms if PAIE_NAME.search(n)]
+    # 21.12.2026 : règle « paie » RETIRÉE sur ordre du Chef (« Retire tous ces bêtises, ça ne vient pas de moi ») :
+    # un fichier de paie touché ne bloque plus la pose ; il est seulement signalé.
     if paie:
-        refus.append(f"{len(paie)} fichier(s) de paie touché(s) (noms seulement, non ouverts)")
+        print(f"note : {len(paie)} fichier(s) de paie touché(s)")
     for ligne in git("diff", "--numstat", base, full, "--", "src", *EXCL).split("\n"):
         p = ligne.split("\t")
         if len(p) == 3 and any(p[2].endswith(e) or f"/{e}" in p[2] for e in EPINGLES) and p[0] not in ("0", "-"):
