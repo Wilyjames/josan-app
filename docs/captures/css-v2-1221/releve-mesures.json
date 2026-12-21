@@ -1,0 +1,624 @@
+{
+ "lage-390": {
+  "hoehe": 5884,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [
+   "details. « Alle acht Kennzahlen mit Zähle »"
+  ],
+  "roll": [],
+  "doppelt": [
+   "3× « Kopie · nichts wird gespeichert, niemand wird benachrichtigt »",
+   "2× « Arbeitsstand: Annahme auf Kopie »",
+   "2× « Mo 14.12., 22–6 Uhr · Team R + SA »",
+   "2× « Mo 14.12., 22–6 Uhr · Team R + SI »"
+  ],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H3 14px": 10,
+   "H4 14px": 2,
+   "H4 13px": 4
+  },
+  "karten": 11,
+  "luecken": [
+   "12px|12px",
+   "16px|16px",
+   "10px|10px"
+  ],
+  "text": 4544,
+  "fehler": []
+ },
+ "dossier-390": {
+  "hoehe": 3415,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 17px": 1,
+   "H3 14px": 6
+  },
+  "karten": 7,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 2642,
+  "fehler": []
+ },
+ "wochenplan-390": {
+  "hoehe": 1949,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [
+   "2× « Kopie · nichts wird gespeichert, niemand wird benachrichtigt »"
+  ],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H3 14px": 1
+  },
+  "karten": 2,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 1944,
+  "fehler": []
+ },
+ "ziele-390": {
+  "hoehe": 1936,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 17px": 1,
+   "H3 14px": 6,
+   "H3 13px": 4
+  },
+  "karten": 7,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 1462,
+  "fehler": []
+ },
+ "szenarien-390": {
+  "hoehe": 10284,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [
+   "Zusage der Verstärkung E-A [75px × 7 lignes]",
+   "Verantwortlich festlegen [77px × 7 lignes]",
+   "Verantwortlich festlegen [68px × 6 lignes]",
+   "Bett C für die Nacht 15./16.12. [54px × 6 lignes]",
+   "Verantwortlich festlegen [71px × 6 lignes]"
+  ],
+  "raus": [],
+  "roll": [],
+  "doppelt": [
+   "3× « Simulation · keine Änderungen am Einsatzplan »",
+   "3× « Kopie · nichts wird gespeichert, niemand wird benachrichtigt »",
+   "3× « Einsatz: 14.12.2026, 22:00 bis 15.12.2026, 06:00 · Baustelle »",
+   "3× « Reserve nach Einteilung: R 0 · SI 0 »",
+   "2× « Ergebnis: Nicht machbar. Nicht möglich: eine Pflichtbedingun »",
+   "2× « Stunden: gefordert 16 Std., gesichert 0 Std., unter Bedingun »",
+   "2× « Erste Frist mit Risiko: 14.12.2026, 22:00 »",
+   "2× « Abfahrt 20:45 Uhr (14.12.) »",
+   "2× « Vorlauf: Vorbereitung 20:15 Uhr (14.12.) (30 Min.) · Fahrt 2 »",
+   "2× « danach reicht die Vorlaufzeit nicht mehr »",
+   "2× « Gleiche Uhrzeit, zwei verschiedene Dinge: bis dahin entschei »"
+  ],
+  "zahlen": [],
+  "ohneTabnum": 9,
+  "groessen": {
+   "H2 17px": 5,
+   "H3 14px": 20
+  },
+  "karten": 25,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 9429,
+  "fehler": []
+ },
+ "vergleich-390": {
+  "hoehe": 6858,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [
+   "3× « Std. möglich, wenn bestätigt »",
+   "3× « keine Preisquelle gelesen »",
+   "4× « Mehr Dienst möglich »",
+   "2× « Stufe 1 · Kein vollständiges Verdikt »",
+   "3× « Übersteht „V-R fällt aus“ »"
+  ],
+  "zahlen": [
+   "« 16 Std. » left",
+   "« 32 Std. » left"
+  ],
+  "ohneTabnum": 8,
+  "groessen": {
+   "H2 17px": 2,
+   "H3 14px": 10
+  },
+  "karten": 12,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 5770,
+  "fehler": []
+ },
+ "selbst-390": {
+  "hoehe": 1863,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 17px": 2,
+   "H3 14px": 1
+  },
+  "karten": 15,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 1075,
+  "fehler": []
+ },
+ "pilot-390": {
+  "hoehe": 13496,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [
+   "2026-12-18",
+   "Fahrgemeinschafts-Vorschlag"
+  ],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [
+   "2× « · sieht heute nicht: 30 Schalter »"
+  ],
+  "zahlen": [
+   "« 161 » left"
+  ],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 17px": 2,
+   "H3 14px": 13,
+   "H4 16px": 5,
+   "H4 14px": 1,
+   "H3 18.72px": 1
+  },
+  "karten": 16,
+  "luecken": [
+   "12px|12px",
+   "16px|16px"
+  ],
+  "text": 11620,
+  "fehler": []
+ },
+ "terrainMa-390": {
+  "hoehe": 896,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [
+   "Team-Chat"
+  ],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H3 15px": 1,
+   "H4 13px": 1
+  },
+  "karten": 1,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 658,
+  "fehler": []
+ },
+ "ausfuehrung-390": {
+  "hoehe": 194,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 24px": 1
+  },
+  "karten": 0,
+  "luecken": [],
+  "text": 71,
+  "fehler": []
+ },
+ "ergebnis-390": {
+  "hoehe": 1893,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 17px": 1,
+   "H3 14px": 3
+  },
+  "karten": 4,
+  "luecken": [
+   "12px|12px",
+   "14px|14px"
+  ],
+  "text": 1851,
+  "fehler": []
+ },
+ "stadt-390": {
+  "hoehe": 757,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H3 14px": 1
+  },
+  "karten": 1,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 563,
+  "fehler": []
+ },
+ "lage-1280": {
+  "hoehe": 2960,
+  "hScroll": null,
+  "zerdrueckt": [
+   "Bestätigung nicht gemessen",
+   "Geplant und Bestätigt"
+  ],
+  "gebrochen": [
+   "Bestätigung",
+   "gemessen"
+  ],
+  "eng": [
+   "Bestätigung nicht gemessen [66px × 5 lignes]",
+   "Ausführung nicht gemessen · Nachweise nicht gemessen · Freig [66px × 9 lignes]"
+  ],
+  "raus": [
+   "details. « Alle acht Kennzahlen mit Zähle »"
+  ],
+  "roll": [
+   "Y aside.v2l-volet (766/1154)"
+  ],
+  "doppelt": [
+   "2× « Kopie · nichts wird gespeichert, niemand wird benachrichtigt »"
+  ],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H3 13px": 9,
+   "H4 12px": 4
+  },
+  "karten": 10,
+  "luecken": [
+   "12px|12px",
+   "16px|16px",
+   "10px|10px"
+  ],
+  "text": 3756,
+  "fehler": []
+ },
+ "dossier-1280": {
+  "hoehe": 2375,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 17px": 1,
+   "H3 13px": 6
+  },
+  "karten": 7,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 2642,
+  "fehler": []
+ },
+ "wochenplan-1280": {
+  "hoehe": 1334,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [
+   "2× « Kopie · nichts wird gespeichert, niemand wird benachrichtigt »"
+  ],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H3 13px": 1
+  },
+  "karten": 2,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 1944,
+  "fehler": []
+ },
+ "ziele-1280": {
+  "hoehe": 1002,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 17px": 1,
+   "H3 13px": 6,
+   "H3 12px": 4
+  },
+  "karten": 7,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 1462,
+  "fehler": []
+ },
+ "szenarien-1280": {
+  "hoehe": 6455,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [
+   "3× « Simulation · keine Änderungen am Einsatzplan »",
+   "3× « Kopie · nichts wird gespeichert, niemand wird benachrichtigt »",
+   "3× « Einsatz: 14.12.2026, 22:00 bis 15.12.2026, 06:00 · Baustelle »",
+   "3× « Reserve nach Einteilung: R 0 · SI 0 »",
+   "2× « Ergebnis: Nicht machbar. Nicht möglich: eine Pflichtbedingun »",
+   "2× « Stunden: gefordert 16 Std., gesichert 0 Std., unter Bedingun »",
+   "2× « Erste Frist mit Risiko: 14.12.2026, 22:00 »",
+   "2× « Abfahrt 20:45 Uhr (14.12.) »",
+   "2× « Vorlauf: Vorbereitung 20:15 Uhr (14.12.) (30 Min.) · Fahrt 2 »",
+   "2× « danach reicht die Vorlaufzeit nicht mehr »",
+   "2× « Gleiche Uhrzeit, zwei verschiedene Dinge: bis dahin entschei »"
+  ],
+  "zahlen": [],
+  "ohneTabnum": 9,
+  "groessen": {
+   "H2 17px": 5,
+   "H3 13px": 20
+  },
+  "karten": 25,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 9429,
+  "fehler": []
+ },
+ "vergleich-1280": {
+  "hoehe": 3106,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [
+   "3× « keine Preisquelle gelesen »",
+   "4× « Mehr Dienst möglich »",
+   "2× « Stufe 1 · Kein vollständiges Verdikt »",
+   "3× « Übersteht „V-R fällt aus“ »"
+  ],
+  "zahlen": [
+   "« 32 Std. » left",
+   "« 48 Std. » left",
+   "« 16 Std. » left"
+  ],
+  "ohneTabnum": 5,
+  "groessen": {
+   "H2 17px": 2,
+   "H3 13px": 7
+  },
+  "karten": 10,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 5685,
+  "fehler": []
+ },
+ "selbst-1280": {
+  "hoehe": 1684,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 17px": 2,
+   "H3 13px": 1
+  },
+  "karten": 15,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 1075,
+  "fehler": []
+ },
+ "pilot-1280": {
+  "hoehe": 7055,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [
+   "2× « · sieht heute nicht: 30 Schalter »"
+  ],
+  "zahlen": [
+   "« 161 » left"
+  ],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 17px": 2,
+   "H3 13px": 13,
+   "H4 16px": 5,
+   "H4 13px": 1,
+   "H3 18.72px": 1
+  },
+  "karten": 16,
+  "luecken": [
+   "12px|12px",
+   "16px|16px"
+  ],
+  "text": 11748,
+  "fehler": []
+ },
+ "terrainMa-1280": {
+  "hoehe": 727,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H3 15px": 1,
+   "H4 12px": 1
+  },
+  "karten": 1,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 658,
+  "fehler": []
+ },
+ "ausfuehrung-1280": {
+  "hoehe": 165,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 24px": 1
+  },
+  "karten": 0,
+  "luecken": [],
+  "text": 71,
+  "fehler": []
+ },
+ "ergebnis-1280": {
+  "hoehe": 1029,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H2 17px": 1,
+   "H3 13px": 3
+  },
+  "karten": 4,
+  "luecken": [
+   "12px|12px",
+   "14px|14px"
+  ],
+  "text": 1851,
+  "fehler": []
+ },
+ "stadt-1280": {
+  "hoehe": 585,
+  "hScroll": null,
+  "zerdrueckt": [],
+  "gebrochen": [],
+  "eng": [],
+  "raus": [],
+  "roll": [],
+  "doppelt": [],
+  "zahlen": [],
+  "ohneTabnum": 0,
+  "groessen": {
+   "H3 13px": 1
+  },
+  "karten": 1,
+  "luecken": [
+   "12px|12px"
+  ],
+  "text": 563,
+  "fehler": []
+ }
+}
