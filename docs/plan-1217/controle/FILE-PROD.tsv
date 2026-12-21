@@ -673,3 +673,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T00:40Z	c3/innen-real-1220	11d4044db9	K-INNEN-REAL	C3	CONTROLE-OK	-	-	base 5dbcd8167e (5 commits)
 2026-12-21T00:43Z	c3/rouges-cles-ef-1221	3d033c3f22	K-CLES-EF	C3	CONTROLE-OK	-	-	base 5dbcd8167e (1 commits)
 2026-12-21T00:57Z	c3/planspiel-gedaechtnis-1221	7ccafc453d	K-PS-QUARTIERE	C3	CONTROLE-OK	-	planspiel:v2_gedaechtnis_ort_1221	base 5dbcd8167e (1 commits)
+2026-12-21T01:05Z	reprise/c2-hotfix-h51-1221	c4640bbdd1	COORD2	C3	CONTROLE-OK	-	planspiel:v2_gedaechtnis_ort_1221	base 0afe1b8d7f (3 commits)
