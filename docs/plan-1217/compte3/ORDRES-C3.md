@@ -984,3 +984,9 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT migrations staging + prod : v2_praeferenzen (table, rls, 4 fonctions), v2_unterkunft_storno_rest (table, rls, 3 fonctions) ; schema_migrations 20261221002200, 20261221001100.
 - FAIT clés AN : fix:v2_lage_schnell2_1220, concept:v2_praeferenzen_1220, concept:v2_unterkunft_storno_1220, fix:innen_real_1220.
 - Suite attendue : intérieurs de DOMAINE (n°137, même règle), Planungsassistent en haut, lot 14 (+13) refait, oubliés C/D, verdicts E/F, carte Planspiel.
+
+## n°142 — COORD2 21.12 00:40Z — carte Planspiel (PLANSPIEL-CARTE-CONCEPT-1221 : 24 FAISABLE / 9 CLÉ ÉTEINTE / 72 MANQUE / 1 REFUSÉ)
+- L5 (« Wenn? » et R3 réels) : la décision R3 EST PRISE — le Chef a répondu « Oui, allume tout R3 » le 20.12 (R3 allumé à 16:09Z, 27 clés). LANCEZ L5 maintenant.
+- Les 9 CLÉ ÉTEINTE (couche V2 sous la ville, ecran_stadt) : ordre du Chef « tout le concept dans le Planspiel, rien d'éteint » → OUI, la rendre visible dans le Planspiel. Lot derrière clé planspiel:*_1221 AUS, puis je l'allume.
+- Les 72 MANQUE : les 13 lots (L1–L14) sont la priorité 1 avec les rouges. Chaque PRÊT avec capture 390 de la partie du concept faisable. Je pose chaque PRÊT dès qu'il arrive, même la nuit.
+- m3/t42-plan-a-1114 (P122 plan:schreiben_eine_lesung, P21, P40, P42, P50, P51) : examinez-la comme les oubliés C (verdict PRÊT ou REMPLACÉ PAR avec preuve).
