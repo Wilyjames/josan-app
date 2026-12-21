@@ -427,3 +427,7 @@ c3/planspiel-quartiere-team-1221	b70c9fa3a1	prod (Planspiel L7 ; clé AUS ; remp
 c3/planspiel-assistent-stimme-1221	8e7539a8dc	prod (Planspiel L10 ; clé AUS ; remplace a69fc6c88b)	n°147
 c3/planspiel-praeferenzen-1221	8f8f51fcae	prod (Planspiel L14 ; clé AUS ; contient L7 ; remplace 28441bf47e)	n°147
 c3/rouge-speicher-r6-1221	3cd518d1ef	prod (rouge speicher-r6 ; sans clé, rien de visible)	n°151
+c3/planspiel-quartiere-team-1221	b70c9fa3a1	prod (Planspiel L7)	n°152
+c3/planspiel-assistent-stimme-1221	8e7539a8dc	prod (Planspiel L10)	n°152
+c3/planspiel-praeferenzen-1221	8f8f51fcae	prod (Planspiel L14)	n°152
+c3/rouge-speicher-r6-1221	3cd518d1ef	prod (rouge speicher-r6)	n°152

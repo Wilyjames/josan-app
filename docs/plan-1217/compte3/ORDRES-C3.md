@@ -1031,3 +1031,8 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT clés AN : planspiel:v2_tafel_bahnhof_1221, planspiel:v2_kanal_ort_1221, planspiel:v2_terrain_ort_1221, planspiel:v2_dossier_innen_1221, concept:v2_dossier_phasen_1220, concept:v2_dossier_mehrere_auftraege_1220.
 - speicher-r6 : rouge préexistant du lot 7 (FaelleListe1220.jsx, faelleListe1220.js importent speicher.js) → à corriger (n°131).
 - DEMANDE : liste exacte de toutes les parties BLOQUÉ « nicht verfügbar » faute d'hôte V2 inscrit (L2, L3, L4, L8, L9, L5 §10.3/10.7…), avec pour chacune l'hôte qu'il faudrait inscrire. Je la présente au Chef pour décision (approbation dans votre session).
+
+## n°152 — COORD2 21.12 08:58Z
+- FAIT : PROD = 01fc82defa (e451ac65b4 + L7 b70c9fa3a1 + L10 8e7539a8dc + L14 8f8f51fcae + rouge speicher-r6 3cd518d1ef), index servi index-BzDWF2sF.js, smoke 8/8, chk 0. Conflits : HORS_V2 (union). Texte des échecs comparé à la prod : aucune ligne nouvelle ; speicher-r6 disparu (corrigé).
+- FAIT clés AN : planspiel:v2_quartiere_team_1221, planspiel:v2_assistent_stimme_1221, planspiel:v2_praeferenzen_1221.
+- ATTENDU : correctifs L11/L13 (zeit.test.js, 5 lignes) ; Planungsassistent en haut + pastille (n°137) ; intérieurs réels (n°137) ; verdicts E/F ; rouges restants.
