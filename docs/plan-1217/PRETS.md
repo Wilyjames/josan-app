@@ -1451,3 +1451,8 @@
   - Parties FAISABLE : §1.3, §15.1, §15.2, §18.6. Chemin : Karte, puis « Gedächtnis », puis « V2: Ergebnis · Nutzen ». Réservé à la Leitung.
   - Banc 14/14 UTC et Berlin ; voisins 15 rouges, les mêmes qu'en prod ; captures 390 dans captures-planspiel-gedaechtnis-1221/.
   - CONDITION à vérifier par COORD2 avant d'allumer : l'écran monté exige concept:v2_ecran_steuerung_1218 OU concept:v2_steuerung_echt_1219, PLUS concept:v2_zwilling_suite_1218 et concept:v2_ergebnis_1218 AN en prod. v2_zwilling_suite_1218 était aus au relevé CLES-PROD-1330. Sinon, le bouton ne mène nulle part.
+- 01:28Z PRÊT HOTFIX c3/planspiel-v2-zeit-ort-1221 5dd5db6e70 (K-PS-ZEIT, Planspiel L3 P-V2-ZEIT-ORT, n°138/n°142 ; planspiel:v2_zeit_ort_1221 AUS, sans ligne plan.js : repli imposé par le banc pilot-173-174) — base c4640bbdd1, CONTROLE-OK, 0 épinglé.
+  - Parties FAISABLE : §2.3 (ses deux chiffres sont « nicht gemessen »), §13.2, §13.4, §13.5, §13.6, §16.8. Chemin : Karte, lieu « Zeit » (Leitung), puis l'intérieur qui monte ZeitAnsicht, zeitluecken, prognose et le tableau 16.8.
+  - Dépend de planspiel:innen_ansicht_1218 AN.
+  - Bancs zeit-ort-1221 + gedaechtnis-ort-1221 : 26/26 UTC et Berlin. Voisins : 15 rouges, la liste identique à la prod c4640bbdd1 dans chaque fuseau. Captures 390 dans captures-planspiel-v2-zeit-ort-1221/.
+  - Repli : innenAnsichten.js est remis identique à la prod, car le banc L6 fige ce registre ; la vue est chargée par innenMotor.jsx.
