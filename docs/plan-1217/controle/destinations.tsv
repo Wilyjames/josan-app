@@ -475,3 +475,4 @@ c3/fiches-n159-1221	84c53f141d	prod	n°160
 c3/rouges41-table-1221	12dae3eb46	BUS (tableau seul, copié masqué sur le bus 21.12 ; rien à poser)	n°157
 c3/v2-lage-kopf-raster-1221	f92003ad1c	prod (hotfix Lage haut ; clé fix:v2_lage_kopf_raster_1221 AN)	Chef 21.12
 c3/planspiel-hotes-l10-1221	efc0ed20bb	prod (vrais écrans L10 ; clé fix:planspiel_l10_ecrans_v2_1221 AN)	n°153
+c3/v2-lage-seite-1221	e66c33f54c	prod (hotfix Lage page entière ; clés css:v2_lage_seite_1221, fix:v2_lage_quellen_doppelt_1221 et fix:v2_lage_kopf_raster_1221 AN ; contient f92003ad1c)	Chef 21.12
