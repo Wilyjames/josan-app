@@ -38,7 +38,7 @@ export function fuerBaustelle(ergebnis, name, { stand = {}, texte = {} } = {}) {
     text: x.status === stand.GEDECKT ? texte.GEDECKT : x.status === stand.ZU_BESTAETIGEN ? texte.ZU_BESTAETIGEN : x.status === stand.LUECKE ? texte.LUECKE : texte.NICHT_BEURTEILBAR || NG,
     mobilisierbar: x.mobilisierbar, zuBestaetigen: x.zuBestaetigen,
   })).sort((a, b) => (a.wann < b.wann ? -1 : a.wann > b.wann ? 1 : 0));
-  return { gelesen: true, zeilen: z, offen: z.reduce((s, x) => s + (Number(x.offen) || 0), 0), luecken: z.filter((x) => x.status === stand.LUECKE).length };
+  return { gelesen: true, zeilen: z, offen: z.every((x) => Number.isFinite(x.offen)) ? z.reduce((s, x) => s + x.offen, 0) : null, luecken: z.filter((x) => x.status === stand.LUECKE).length };   /* un nombre manque : offen = null (« nicht gelesen »), jamais 0 */
 }
 
 /** Le résumé de la KW (pur) : → { gelesen:false } | { gelesen:true, posten, luecken, baustellenMitLuecke } */

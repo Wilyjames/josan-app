@@ -78,6 +78,7 @@ describe("② ③ AN : le calcul de « Diese Woche prüfen », par Baustelle", (
     const app2 = { lesen: {} };
     machbarkeitAnlegen(app2, { an: () => true, laden: () => Promise.reject(new Error("x")) });
     await warte(); expect(app2.machbarkeit.fuer("2026-12-14")).toEqual({ stand: "fehler" });
+    expect(fuerBaustelle({ gelesen: true, zeilen: [{ baustelle: "B", tag: 0, iso: "2026-12-14", offen: undefined, status: "luecke" }] }, "B", { stand: ZEILEN_STAND, texte: MACHBARKEIT_TEXT }).offen).toBe(null);   // un nombre manque : null, jamais 0
     expect(fuerBaustelle(null, "x")).toEqual({ gelesen: false }); expect(kwKurz({ gelesen: false })).toEqual({ gelesen: false });
     expect(wocheVon(null, "2026-12-14")).toBe(null);
   });

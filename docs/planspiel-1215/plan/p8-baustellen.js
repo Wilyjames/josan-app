@@ -139,7 +139,7 @@
     const B = r.baustelle;
     if (!B || !B.gelesen) return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ng">Wochenplan: ${NG}.</p>${wo}`;
     if (!B.zeilen.length) return `${kopf}<p class="pl-satz" data-bau-machbarkeit="voll">Kein offener Posten auf dieser Baustelle in dieser KW.</p>${wo}`;
-    return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ok">${esc(`${B.offen} ${B.offen === 1 ? "offener Posten" : "offene Posten"}${B.luecken ? ` · ${B.luecken} nicht gedeckt` : " · alle deckbar"}`)}</p><div class="pl-liste">${B.zeilen.map((x) => `<div class="pl-z pl-wenn-z" data-status="${esc(x.status)}"><span>${esc(`${x.wann} · ${x.funktion}`)}</span><p class="pl-wenn-w">${esc(`${x.text}${x.mobilisierbar != null ? ` · verfügbar: ${x.mobilisierbar}` : ""}${x.zuBestaetigen ? ` · zu bestätigen: ${x.zuBestaetigen}` : ""}`)}</p></div>`).join("")}</div>${wo}`;
+    return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ok">${esc(`${B.offen == null ? `offene Posten: ${NG}` : `${B.offen} ${B.offen === 1 ? "offener Posten" : "offene Posten"}`}${B.luecken ? ` · ${B.luecken} nicht gedeckt` : " · alle deckbar"}`)}</p><div class="pl-liste">${B.zeilen.map((x) => `<div class="pl-z pl-wenn-z" data-status="${esc(x.status)}"><span>${esc(`${x.wann} · ${x.funktion}`)}</span><p class="pl-wenn-w">${esc(`${x.text}${x.mobilisierbar != null ? ` · verfügbar: ${x.mobilisierbar}` : ""}${x.zuBestaetigen ? ` · zu bestätigen: ${x.zuBestaetigen}` : ""}`)}</p></div>`).join("")}</div>${wo}`;
   }
   function machbarkeitKurz(w) {
     const m = MB(); if (!m) return "";
