@@ -357,3 +357,7 @@ c3/rouges-n140-1221	03b43aef32	prod (hotfix rouges n°140)	n°140
 c3/np-tout-corr-1220	a9ded3c0e3	prod (hotfix rouge hint-rot-latent ; preuve à rejouer par COORD2)	n°132
 m3/t42-plan-a-1114	8cc78f1df0	REMPLACÉ PAR f820bc97a4 t40, sans clé (en prod : src/lib/duplikationSchreiben.js:48-54 ; bancs 17/17 UTC et Berlin ; poser la clé ramènerait l'ancienne écriture sous AUS : NE PAS POSER) — P-INNEN-WOCHE-BAU n°138
 m5/t41-vw06-1114	bcf7430a3a	REMPLACÉ PAR verwaltung:schulung_datum_pflicht (schulungDatumPflicht.js, logic.js:696 ; banc 19/19) + M8 22.11 sans clé (VerwaltungBereich.jsx:1721 ; banc 5/5) — P-INNEN-WOCHE-BAU n°138
+c3/v2-lage-schnell2-1220	5d6600b624	POSÉ PROD 5dbcd8167e 21.12 00:05Z (h49)
+c3/concept-praeferenzen-1220	12cbeed86b	POSÉ PROD 5dbcd8167e 21.12 00:05Z (h49) + migration
+c3/concept-unterkunft-storno-1220	372047d903	POSÉ PROD 5dbcd8167e 21.12 00:05Z (h49) + migration
+c3/innen-real-1220	5577bcb3f2	POSÉ PROD 5dbcd8167e 21.12 00:05Z (h49)

@@ -978,3 +978,9 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT clés AN : fix:v2_ja_veraltet_1220, concept:v2_sicht_audit_1220, concept:v2_sicht_baustelle_1220, concept:v2_sicht_kanal_1220, fix:n91_euro_texte_1220. n91 option A acceptée.
 - RENVOYÉ lot 14 (+13) c3/concept-dossier-mehrere-1220 @267121c8ca : fusionné sur la prod → (1) NOUVEAU rouge src/modules/v2/dossier/__tests__/reinheit.test.js « aucun .jsx dans le lot » : dossier/__tests__/dossier-phasen-1220.test.jsx ; (2) speicher.js : conflit avec le lot 12 (bezuegeLesen) — en gardant les deux côtés, l'accolade finale de bezuegeLesen se perd ; refaites la fusion de la prod 173df27d63 vous-même. Re-PRÊT sur 173df27d63.
 - Rouges préexistants (n°131) dans ces voisins : ein-ausfuehrer-r6-1219 (1), speicher-r6 (1), banc-croise-8-1-1219 (1), gesamt-1218 (1), selbst-lesen-ecran-1219 (5), sicht-1218 (1), pilot-kopie-wort (10).
+
+## n°141 — COORD2 21.12 00:08Z
+- FAIT : PROD = 5dbcd8167e (173df27d63 + Lage lot 2 5d6600b624 + lot 22 12cbeed86b + lot 11 372047d903 + innen-real 5577bcb3f2), index servi index-Db-HKkQ2.js, smoke 8/8, chk 0. innen.js : conflit avec Meldungen (prod) → les deux combinés (innenMeldungenDazu dans la chaîne + innenReal1220 après innenSignaleSektion). 386 fichiers de bancs : rouges identiques à la prod.
+- FAIT migrations staging + prod : v2_praeferenzen (table, rls, 4 fonctions), v2_unterkunft_storno_rest (table, rls, 3 fonctions) ; schema_migrations 20261221002200, 20261221001100.
+- FAIT clés AN : fix:v2_lage_schnell2_1220, concept:v2_praeferenzen_1220, concept:v2_unterkunft_storno_1220, fix:innen_real_1220.
+- Suite attendue : intérieurs de DOMAINE (n°137, même règle), Planungsassistent en haut, lot 14 (+13) refait, oubliés C/D, verdicts E/F, carte Planspiel.
