@@ -2,6 +2,11 @@
 // Pour chaque domaine : reconnaissance (de, fr), réponse lue, « nicht gelesen » sans source, refus sans la vue, aperçu.
 // Noms inventés seulement (« Muster »). Aucune source réseau : welt.wissen est posé à la main.
 import { describe, it, expect, vi, beforeEach } from "vitest";
+// K-ROUGES-77 (21.12) : lib/woche.js est de la PAIE ; sous vitest le code non-paie que ce banc vise en reçoit un bouchon neutre
+// depuis be5b6b196f1 / 9683a976dbf (garde de paie, scripts/paie-garde.vite.mjs) : le banc mesurait le bouchon. Il est nourri de la
+// semaine modèle INVENTÉE (src/__tests__/_erfunden/wocheModellErfunden.js, même modèle que cbea83d3eb). Aucun fichier de paie lu ;
+// seuils et assertions inchangés.
+vi.mock("../../../woche.js", async (orig) => ({ ...(await orig()), ...(await import("../../../../__tests__/_erfunden/wocheModellErfunden.js")).WOCHE_ERFUNDEN }));
 
 let karte = {};
 vi.mock("../../../schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => karte[k] === "an" }));
