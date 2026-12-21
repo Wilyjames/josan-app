@@ -3,6 +3,8 @@
 //  exactement ce qu'il rendait (même objet, deep-equal), rien n'est chargé. AN + Leitung : « Gedächtnis » ouvre le lieu V2 = l'intérieur
 //  d'hier (mêmes maisons) + le bloc V2. CORRECTIF K-PS-QUART2 (21.12) : la vue n'importe plus la V2 (garde zeit V2_HOSTS, liste
 //  inchangée, COORD2 n°146) ; Ergebnis et Nutzen disent « nicht verfügbar » (BLOQUÉ : aucun hôte inscrit ne les expose).
+//  HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : clé fix:planspiel_l6_ecrans_v2_1221 AUS = la reprise à l'octet,
+//  aucun module V2 chargé ; AN = la Zwilling-Steuerung (Ergebnis) et nutzenDazu (Nutzen) montés, chacun avec ses clés.
 //  DONNÉES INVENTÉES. À rejouer en TZ=UTC et TZ=Europe/Berlin.
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -133,8 +135,12 @@ describe("AN + Leitung : le lieu « Gedächtnis » avec les écrans V2", () => {
     expect(html).not.toContain("data-nicht-verfuegbar");
     expect(renderToStaticMarkup(<GedaechtnisV2 profil="chefin" Ergebnis={E} ergebnisAn={() => false} />)).toContain('data-nicht-verfuegbar="ergebnis"');
   });
-  it("garde zeit V2_HOSTS : la vue et la logique du lieu n'importent RIEN de src/modules/v2 (ni statique ni import())", () => {
-    for (const f of ["../gedaechtnisOrtAnsicht1221.jsx", "../gedaechtnisOrt1221.js"]) {
+  it("garde zeit V2_HOSTS : la logique du lieu n'importe RIEN de src/modules/v2 ; la vue (hôte inscrit) : aucun import statique, import() de SES cibles", () => {
+    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la vue est un hôte inscrit
+    const vue = fs.readFileSync(path.join(__dirname, "../gedaechtnisOrtAnsicht1221.jsx"), "utf8");
+    expect(vue).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect([...vue.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort()).toEqual(["ansicht/nutzen/V2Nutzen.jsx", "ansicht/nutzen/schalter.js", "ansicht/zwilling/V2Zwilling.jsx", "ansicht/zwilling/schalter.js", "ansicht/zwilling/steuerungEcht.jsx"]);
+    for (const f of ["../gedaechtnisOrt1221.js"]) {
       const src = fs.readFileSync(path.join(__dirname, f), "utf8");
       const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
       expect(ziele.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`)), f).toEqual([]);
@@ -149,5 +155,46 @@ describe("AN + Leitung : le lieu « Gedächtnis » avec les écrans V2", () => {
     expect(src.replace(/1px/g, "")).not.toMatch(/\d+px/);
     expect(src).not.toMatch(/<select/);
     expect(src).toMatch(/var\(--fs-/);
+  });
+});
+
+describe("écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  const FIX = "fix:planspiel_l6_ecrans_v2_1221";
+  const an = (k) => k === K || k === ZW || k === INNEN_MOTOR_SCHALTER;
+  const ECRANS = { [V2_ECRAN_STEUERUNG]: "an", [V2_ZWILLING_SUITE]: "an", [V2_ERGEBNIS]: "an", [V2_ECRAN_NUTZEN]: "an" };
+  const malen = async (karte) => {
+    schalterLeserSetzen(() => karte);
+    const r = await bauen({ an }).lesen({ domaene: "gedaechtnis_ort", ziel: "org.gedaechtnis" });
+    return renderToStaticMarkup(<GedaechtnisOrtAnsicht innen={{ ...r.modell, v2Gedaechtnis: { profil: "chefin" } }} pfad={[{ titel: "Stadt" }, { titel: "Gedächtnis" }]} onZiel={() => {}} onZurueck={() => {}} />);
+  };
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", async () => {
+    const V = await import("../gedaechtnisOrtAnsicht1221.jsx");
+    expect(V.ECRANS_V2_SCHALTER).toBe(FIX);
+    expect(V.ecransV2An((k) => k === FIX)).toBe(true);
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(V.ecransV2An(f)).toBe(false);
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/v2/pilot/plan.js"), "utf8")).not.toContain(FIX);
+  });
+  it("AUS : aucun module V2 chargé ; même HTML avant et après un chargement (« nicht verfügbar »)", async () => {
+    const V = await import("../gedaechtnisOrtAnsicht1221.jsx");
+    const vor = [await malen(ECRANS), await malen({})];
+    expect(V.ecransV2Stand()).toBeNull();
+    for (const h of vor) expect(h.split(TEXT.nichtVerfuegbar).length - 1).toBe(2);
+    await V.ecransV2Laden();
+    expect([await malen(ECRANS), await malen({})]).toEqual(vor);
+  });
+  it("AN : Ergebnis = la Zwilling-Steuerung montée, Nutzen = nutzenDazu monté ; plus de « nicht verfügbar » ; une clé aus : le Schalter dit", async () => {
+    const V = await import("../gedaechtnisOrtAnsicht1221.jsx");
+    await V.ecransV2Laden();
+    const h = await malen({ ...ECRANS, [FIX]: "an" });
+    expect(h).toContain("data-pg-v2-echt");
+    expect(h).not.toContain(TEXT.nichtVerfuegbar);
+    expect(h).toContain('data-anker="v2.steuerung"');
+    expect(h).toContain('data-v2-nutzen=""');
+    expect(h.indexOf('data-pg-v2=""')).toBeGreaterThan(h.lastIndexOf(">Objekte<"));
+    const aus = await malen({ [FIX]: "an" });
+    expect(aus).toContain(TEXT.aus(V2_ECRAN_STEUERUNG));
+    expect(aus).toContain(TEXT.nutzenNicht(V2_ECRAN_NUTZEN));
+    expect(aus).not.toContain('data-anker="v2.steuerung"');
+    expect(h).not.toMatch(/✓|<select/);
   });
 });
