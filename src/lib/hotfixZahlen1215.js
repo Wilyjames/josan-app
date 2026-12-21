@@ -12,7 +12,7 @@
 //  Pur : aucun React, aucun DOM ; ne lève jamais.
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
-import { euro } from "./format.js";
+import { euro, euroSatz } from "./format.js";
 
 export const HF_ZAHLEN_SCHALTER = "hotfix:zahlen_1215";
 
@@ -50,10 +50,10 @@ export function teamStunden(g, alt) {
 /** Le montant « vorher » d'un champ d'argent. AN : `euro()` (ou « — ») ; AUS : le texte d'aujourd'hui. */
 export function euroVorher(x) {
   try {
-    if (!zahlenAn()) return `${x} €`;
+    if (!zahlenAn()) return euroSatz(betragZahl(x), x);
     const n = betragZahl(x);
     return n == null ? "—" : euro(n);
-  } catch { return `${x} €`; }
+  } catch { return euroSatz(NaN, x); }
 }
 
 /** R53 (Z-TEAM-03) — combien de jours ouverts sont ceux d'AUJOURD'HUI (`heute`, « AAAA-MM-JJ »), donc pas encore dus.

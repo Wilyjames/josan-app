@@ -19,6 +19,7 @@ import { vorAnwendung } from "../ausfuehrung/vorpruefung.js";
 import { ueberlappt, tagVon } from "../kern/zeit.js"; import { fnv64 } from "../kern/verdikt.js";
 import { fingerabdruck, stabilesJson } from "./fingerabdruck.js";
 import { varianteNeuBerechnen } from "../zeit/zeitachse.js";   // lot 5 (concept:v2_variante_neu_1220) : le moteur 13.6, appelé par varianteNachReprise
+import { schalterAn } from "../../../lib/schalterKarte.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -32,6 +33,28 @@ export const ZEILEN_168 = Object.freeze({
   recht: { aenderung: "Recht, Mandat oder Vertretung geändert", invalidierung: "Noch nicht gestartete Gesten und das Lesen des Dossiers", entscheidung: "Rechte neu prüfen, betroffene Gesten aussetzen, bei Bedarf neu zuweisen." },
   bezeichnung: { aenderung: "Nur die Bezeichnung geändert", invalidierung: "Anzeige und Suche des Dossiers", entscheidung: "Belege und Freigaben bleiben, Identität, Entscheidung und Wirkung sind unverändert." },
 });
+// fix:v2_neubewerten_einheit_1220 (compte 3, 20.12, concept 16.8) — LA règle de décision, UNE fois : jusqu'ici le `switch` de
+// zeit/vertraege.js#neuBewerten la portait seul, et ce tableau-ci n'en avait que les textes. Clé AUS (absente, ≠ « an ») :
+// personne ne lit ce tableau, rien ne change. AN : les deux entrées 16.8 du module zeit (un changement, deux lectures) en tirent
+// la même `entscheidung` (« neu_rechnen » | « neue_zustimmung » | « beibehalten »), la plus forte des lignes touchées.
+export const V2_NEUBEWERTEN_EINHEIT_SCHALTER = "fix:v2_neubewerten_einheit_1220";
+export const neubewertenEinheitAn = () => { try { return schalterAn(V2_NEUBEWERTEN_EINHEIT_SCHALTER) === true; } catch { return false; } };
+export const ENTSCHEIDUNG_168 = Object.freeze({
+  zeit_quali: Object.freeze({ standard: "neu_rechnen", folgen: "neue_zustimmung" }), bestand: Object.freeze({ standard: "neu_rechnen" }),
+  befund: Object.freeze({ standard: "neu_rechnen" }), recht: Object.freeze({ standard: "neue_zustimmung" }), bezeichnung: Object.freeze({ standard: "beibehalten" }),
+});
+const RANG_168 = ["beibehalten", "neu_rechnen", "neue_zustimmung"];
+/** Les lignes 16.8 touchées → une décision (la plus forte) ; `folgenGeaendert` : les conséquences de l'accord ont changé. */
+export function entscheidung168(zeilen = [], { folgenGeaendert = false } = {}) {
+  let e = "beibehalten";
+  for (const z of Array.isArray(zeilen) ? zeilen : []) {
+    const r = ENTSCHEIDUNG_168[z];
+    if (!r) continue;
+    const d = folgenGeaendert && r.folgen ? r.folgen : r.standard;
+    if (RANG_168.indexOf(d) > RANG_168.indexOf(e)) e = d;
+  }
+  return e;
+}
 const ZEILE_VON_ART = { datum: "zeit_quali", person: "zeit_quali", menge: "zeit_quali", verfuegbarkeit: "bestand", recht: "recht", bezeichnung: "bezeichnung", befund: "befund", preis: "recht", rueckfall: "zeit_quali" };
 
 /** ① Faut-il recalculer ? Même horizon et mêmes versions → non (le calcul de la même version est réutilisé). */

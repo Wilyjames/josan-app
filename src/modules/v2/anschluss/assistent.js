@@ -14,7 +14,7 @@ import { v2Lage } from "./lage.js";
 import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
 import { berlinTeile } from "../kern/index.js";
 import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js"; import { schalterAn as zielSchalterAn } from "../../../lib/schalterKarte.js";   /* HOTFIX7 : clé echte_daten AN → aucun mot « Kopie » */   // R9.1 « Personal einstellen? »
-import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
+import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js"; import { kanalSicht, v2SichtKanalAn } from "../propagation/kanal1220.js";   // LOT 4e : filtre de droits du profil courant
 import { folgewochenLesen, deckungMit, gewaehlteWoche } from "./assistentDeckung1220.js";   // 15-30 et 15-32 : la semaine dans le geste, les Folgewochen lues (clé concept:v2_assistent_deckung_1220, AUS : même objet, folgewochen: null)
 import { kontextMit } from "../gedaechtnis/kontext1220.js";   // 15-28 : le contexte ne garde que les objets encore autorisés (clé concept:v2_assistent_kontext_1220, AUS : même objet)
 import { deckungFunktionLesen, fehlendMit } from "./assistentDeckungFunktion1220.js";   // 15-29 : la Deckung par fonction de la semaine montrée, prise dans un calcul déjà fait (clé concept:v2_assistent_deckung_funktion_1220, AUS : null, welt.deckung comme avant)
@@ -39,7 +39,7 @@ export function standAusWelt(welt) {
 const jetztMin = (welt) => { const j = welt && welt.jetzt; const t = j instanceof Date ? j.getTime() : typeof j === "number" ? j : null; return t == null || Number.isNaN(t) ? null : Math.floor(t / 60000); };
 
 /** La réponse au contrat Antwort (+ `rahmen`, le cadre T-D). */
-export function v2Antworten(p = {}, welt = {}) {
+export function v2Antworten(p = {}, welt = {}) { const a = v2AntwortenRoh(p, welt); return v2SichtKanalAn() ? kanalSicht(a, (welt && welt.leser) || aktuellerLeser(), "assistent") : a; } function v2AntwortenRoh(p = {}, welt = {}) {   // concept:v2_sicht_kanal_1220 : la réponse passe la MÊME règle par chantier (AUS : le même objet) ; AssistentFrage* (épinglé) n'est pas touché : filtre en amont
   const stand = standAusWelt(welt);
   const jm = jetztMin(welt);
   const heute = jm != null ? berlinTeile(jm).tag : "";

@@ -9,7 +9,7 @@
 //  DÉJÀ existant et marqué « erfunden » (kriseWelt.js, ch. 09). Aucune source → « nicht gemessen », jamais 0.
 //  Aucune paie, aucune écriture, aucune lecture réseau.
 // ============================================================
-import { gesamtPruefen, variante } from "../../szenario/gesamt.js";
+import { gesamtPruefen, variante } from "../../szenario/gesamt.js"; import { euroSatz } from "../../../../lib/format.js";
 import { kriseVerstehen } from "../../szenario/krise.js";
 import { neueBaustellePruefen, termineAusFenster } from "../../szenario/neueBaustelle.js";
 import { stundenText as std } from "../../kern/index.js";
@@ -118,8 +118,8 @@ export function plaeneNebeneinander(vergleich) {
   return {
     spalten,
     lesung: ok ? [
-      `P1 kostet ${p2.kosten - p1.kosten} € weniger als P2.`,
-      `Die ${p0.kosten} € Verstärkung braucht es schon in P0, um A und B zu halten: sie werden C nicht ein zweites Mal angerechnet. Auf C entfallen ${p1.gegenP0} €.`,
+      `P1 kostet ${euroSatz(p2.kosten - p1.kosten)} weniger als P2.`,
+      `Die ${euroSatz(p0.kosten)} Verstärkung braucht es schon in P0, um A und B zu halten: sie werden C nicht ein zweites Mal angerechnet. Auf C entfallen ${euroSatz(p1.gegenP0)}.`,
       "Ohne Erlöse, volle Kosten und Verteilungsregel ist keine Aussage über die Marge von C möglich. P2 ist nicht von sich aus robuster: es hängt an Fristen, Zusagen und der anderen Verstärkung.",
     ] : ["Mindestens ein Plan ist mit den verfügbaren Optionen nicht anwendbar."],
     doppelt: doppelt.map((d) => `${d[0]} und ${d[1]} sind dieselbe Lösung, keine zwei Alternativen.`),

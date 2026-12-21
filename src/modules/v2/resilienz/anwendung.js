@@ -9,7 +9,7 @@
 //   · ablehnen : le nouveau chantier est refusé → seules ses dépendances provisoires tombent ; dépenses déjà engagées signalées.
 //  PUR : kern + modell.
 // ============================================================
-import { liste, unbrauchbar, verfuegbarFuer, preisVon } from "./modell.js";
+import { liste, unbrauchbar, verfuegbarFuer, preisVon } from "./modell.js"; import { euroSatz } from "../../../lib/format.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -70,7 +70,7 @@ export function ablehnen(plan = {}, engagementId, { gebucht = [], ressourcen = [
   const ausgaben = liste(gebucht).map((rid) => {
     const p = preisVon(byId.get(rid));
     return { ressourceId: rid, betrag: p.art === "betrag" ? p.betrag : null, quelle: p.art === "betrag" ? p.quelle : null,
-      text: p.art === "betrag" ? `${rid}: bereits gebucht (${p.betrag} €, Quelle ${p.quelle}) — Storno und Gebühren prüfen` : `${rid}: bereits gebucht — Betrag nicht gemessen, Storno prüfen` };
+      text: p.art === "betrag" ? `${rid}: bereits gebucht (${euroSatz(p.betrag)}, Quelle ${p.quelle}) — Storno und Gebühren prüfen` : `${rid}: bereits gebucht — Betrag nicht gemessen, Storno prüfen` };
   });
   return {
     zuteilungen: z.filter((x) => txt(x.engagementId) !== txt(engagementId)),

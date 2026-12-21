@@ -15,13 +15,13 @@
 //  Recherche par coût : énumération exacte des sous-ensembles d'options (≤ 12 options) — pas un solveur (concept 7.5).
 //  PUR. N'importe de T-C que ses modules SANS paie (kosten.js, anwendung.js) : resilienz/buero.js est exclu (voir rapport).
 // ============================================================
-import { gesamtPruefen, variante, ZUSTAND } from "./gesamt.js";
+import { gesamtPruefen, variante, ZUSTAND } from "./gesamt.js"; import { euroSatz } from "../../../lib/format.js";
 import { summe, kostenNachBuchung } from "../resilienz/kosten.js";
 import { teilErgebnis, ablehnen } from "../resilienz/anwendung.js";
 import { stundenText } from "../kern/index.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
-const eur = (n) => (n == null ? "nicht gemessen" : `${String(Math.round(n * 100) / 100).replace(".", ",")} €`);
+const eur = (n) => (n == null ? "nicht gemessen" : euroSatz(n, String(Math.round(n * 100) / 100).replace(".", ",")));
 const signiert = (n) => (n == null ? "nicht gemessen" : `${n >= 0 ? "+" : "−"}${eur(Math.abs(n))}`);
 
 /** Les engagements visés sont-ils tous couverts (aucun manque dans aucun domaine) ? */

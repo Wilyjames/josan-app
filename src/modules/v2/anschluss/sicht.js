@@ -49,7 +49,7 @@ export const V2_ZU_VERLAUF = Object.freeze({ personal: "plan", fahrzeug: "fuhrpa
 export const KEIN_RECHT = "Keine Berechtigung für den Wochenplan: hier wird nichts angezeigt.";
 export const RECHTE_NICHT_GELESEN = "Rechte nicht gelesen: hier wird nichts angezeigt.";
 
-const txt = (v) => (v == null ? "" : String(v)).trim(); let NAMEN = null; /** HOTFIX N1 (AUDIT-NOMS) : la porte des noms (namenSicht.js s'y pose, fix:v2_namen_verdikt_1219 ; sans elle ou AUS : rien) — sicht.js reste une feuille. */ export function namenPorteSetzen(p) { NAMEN = p && typeof p.mit === "function" && typeof p.version === "function" ? p : null; }
+const txt = (v) => (v == null ? "" : String(v)).trim(); let NAMEN = null; /** HOTFIX N1 (AUDIT-NOMS) : la porte des noms (namenSicht.js s'y pose, fix:v2_namen_verdikt_1219 ; sans elle ou AUS : rien) — sicht.js reste une feuille. */ export function namenPorteSetzen(p) { NAMEN = p && typeof p.mit === "function" && typeof p.version === "function" ? p : null; } let BAUST = null; /** concept:v2_sicht_baustelle_1220 (§16.5) : la porte des droits par chantier (baustelleSicht1220.js s'y pose et porte le filtre ; AUS : le lecteur n'a pas d'index → chaque crochet rend « rien à faire » sans calcul). */ export function baustellenPorteSetzen(p) { BAUST = p && typeof p.mit === "function" && typeof p.stand === "function" && typeof p.aktiv === "function" ? p : null; }
 
 /**
  * Le lecteur : → { profil, gelesen, darf: { plan, antraege, verwaltung, personalakte, fuhrpark, unterkunft, material } }.
@@ -72,9 +72,9 @@ export function leserAus({ profil, rollen = liveRollen } = {}) {
 let zuletzt = null;
 export function aktuellerLeser() {
   const p = txt((verlaufAkteur() || {}).drole);
-  const n = rechteStand() + (VERTR ? VERTR.stand() : 0);   // AUS : + 0
+  const n = rechteStand() + (VERTR ? VERTR.stand() : 0) + (BAUST ? BAUST.stand() : 0);   // AUS : + 0 (concept:v2_sicht_baustelle_1220 AUS : + 0)
   const nv = NAMEN ? NAMEN.version() : -1; if (zuletzt && zuletzt.p === p && zuletzt.n === n && zuletzt.nv === nv) return zuletzt.L;
-  const L = ((L0) => (nv >= 0 ? NAMEN.mit(L0, verlaufAkteur()) : L0))(VERTR ? VERTR.mit(leserAus({ profil: p }), leserAus) : leserAus({ profil: p }));   // AUS : le lecteur lui-même ; HOTFIX N1 (fix:v2_namen_verdikt_1219 AN) : + namenText
+  const L = ((L1) => (BAUST ? BAUST.mit(L1) : L1))(((L0) => (nv >= 0 ? NAMEN.mit(L0, verlaufAkteur()) : L0))(VERTR ? VERTR.mit(leserAus({ profil: p }), leserAus) : leserAus({ profil: p })));   // concept:v2_sicht_baustelle_1220 : AUS → L1 lui-même   // AUS : le lecteur lui-même ; HOTFIX N1 (fix:v2_namen_verdikt_1219 AN) : + namenText
   zuletzt = { p, n, L, nv };
   return L;
 }
@@ -99,7 +99,7 @@ const PRAEFIX_RECHT = Object.freeze({ Fahrzeug: "fuhrpark", Unterkunft: "unterku
 export function textFuer(s, L) {
   if (s == null) return s;
   const t = String(s);
-  if (NIE.test(t)) return null;
+  if (NIE.test(t)) return null; if (BAUST && BAUST.aktiv(L) && BAUST.verbirgt(t, L)) return BAUST.NICHT_VERFUEGBAR;   // concept:v2_sicht_baustelle_1220 (AUS : pas d'index, rien)
   const pr = DOMAENE_PRAEFIX.exec(t);
   if (pr && !(L && L.darf[PRAEFIX_RECHT[pr[2]]])) return `${pr[1] || ""}${pr[2]}: nicht freigegeben`;
   let out = t;
@@ -135,11 +135,11 @@ export const darfVerdikt = (v, L) => !!(L && L.darf[domaeneVon(v)]);
 
 /** Un verdict d'écran (forme anzeigeEcht) pour ce profil, ou null s'il ne doit même pas savoir qu'il existe. */
 export function verdiktFuerLeser(v, L) {
-  if (!v || !darfVerdikt(v, L)) return null;
+  if (!v || !darfVerdikt(v, L)) return null; if (BAUST && BAUST.aktiv(L) && BAUST.verborgen(v.baustelle, L)) return BAUST.nichtVerfuegbar(v);   // concept:v2_sicht_baustelle_1220 : SEULEMENT « nicht verfügbar »
   const zeile = textFuer(v.zeile, L);
   return Object.freeze(ohneGeld({ ...v, gruende: texte(v.gruende, L), fehlend: texte(v.fehlend, L), quellen: quellenFuer(v.quellen), zeile: zeile == null ? "" : zeile, gefiltert: true }));
 }
-const verdikteFuer = (l, L) => (Array.isArray(l) ? l.map((v) => verdiktFuerLeser(v, L)).filter(Boolean) : []);
+const verdikteFuer = (l, L) => (BAUST && BAUST.aktiv(L) ? BAUST.liste(l, L, verdiktFuerLeser) : Array.isArray(l) ? l.map((v) => verdiktFuerLeser(v, L)).filter(Boolean) : []);   // concept:v2_sicht_baustelle_1220 AN : un chantier caché ne figure pas dans une liste
 
 /** Le refus : la forme d'un écran vide, sans un chiffre ni un lieu. */
 const verweigert = (L, extra = {}) => Object.freeze({ verweigert: true, text: verweigertText(L), ...extra });
@@ -148,19 +148,19 @@ const verweigert = (L, extra = {}) => Object.freeze({ verweigert: true, text: ve
 export function verdikteSicht(verdikte, L) {
   return L && L.darf.plan ? verdikteFuer(verdikte, L) : [];
 }
-export function planSicht(d, L) {
+export function planSicht(d, L) { if (BAUST && BAUST.erster(L, d)) return BAUST.planSicht(d, L, planSicht);   // concept:v2_sicht_baustelle_1220 (AUS : false sans calcul)
   if (!(L && L.darf.plan)) return verweigert(L, { von: d ? d.von : "", bis: d ? d.bis : "", zeilen: [], quellen: {}, fehlend: [] });
   const rest = { ...d };
   delete rest.stand;   // `stand` : le registre interne des sources (non affiché) ne sort pas
   return { ...rest, quellen: quellenFuer(d.quellen), zeilen: d.zeilen.map((z) => ({ ...z, verdikt: z.verdikt ? verdiktFuerLeser(z.verdikt, L) : null, ...(typeof L.namenText === "function" && Array.isArray(z.posten) ? { posten: z.posten.map((x) => (x && x.wer ? { ...x, wer: L.namenText(x.wer) } : x)) } : {}) })),   /* HOTFIX N1 : la personne d'un Posten (AUS : rien) */
     ...(d.buero ? { buero: bueroSicht(d.buero, L) } : {}) };
 }
-export function doppeltSicht(d, L) {
+export function doppeltSicht(d, L) { if (BAUST && BAUST.erster(L, d)) return BAUST.doppeltSicht(d, L, doppeltSicht);   // concept:v2_sicht_baustelle_1220 (AUS : false sans calcul)
   if (!(L && L.darf.plan)) return verweigert(L, { faelle: [], quellen: {}, fehlend: [] });
   return { ...d, quellen: quellenFuer(d.quellen), faelle: d.faelle.map((f) => ({ ...f, satz: textFuer(f.satz, L) ?? "", verdikte: verdikteFuer(f.verdikte, L), ...(typeof L.namenText === "function" ? { person: L.namenText(f.person) } : {}) })) };   /* HOTFIX N1 : la personne doublement planifiée (AUS : rien) */
 }
 const varianteSicht = (v, L) => ohneGeld({ ...v, verdikte: verdikteFuer(v.verdikte, L), grund: textFuer(v.grund, L) ?? "", zusatz: textFuer(v.zusatz, L) ?? "" });
-export function vergleichSicht(r, L) {
+export function vergleichSicht(r, L) { if (BAUST && BAUST.erster(L, r)) return BAUST.vergleichSicht(r, L, vergleichSicht);   // concept:v2_sicht_baustelle_1220 (AUS : false sans calcul)
   if (!(L && L.darf.plan)) return verweigert(L, { varianten: [], quellen: {}, fehlend: [], kopie: true, schreibt: false });
   return ohneGeldTief({ ...r, quellen: quellenFuer(r.quellen), varianten: r.varianten.map((v) => varianteSicht(v, L)) }, L);
 }
@@ -170,14 +170,14 @@ export function bueroSicht(b, L) {
   if (!(L && L.darf.verwaltung)) return { gelesen: b.gelesen, text: b.gelesen ? null : b.text, verdikte: [] };
   return { ...b, verdikte: verdikteFuer(b.verdikte, L) };
 }
-export function kriseSicht(k, L) {
+export function kriseSicht(k, L) { if (BAUST && BAUST.erster(L, k)) return BAUST.kriseSicht(k, L, kriseSicht);   // concept:v2_sicht_baustelle_1220 (AUS : false sans calcul)
   if (!(L && L.darf.plan)) return verweigert(L, { titel: verweigertText(L), ereignisse: [], bedeutung: [], plaene: {}, rueckfall: "", quellen: {}, fehlend: [], kopie: true, schreibt: false });
   const plaene = Object.fromEntries(Object.entries(k.plaene).map(([id, p]) => [id, varianteSicht(p, L)]));
   const ereignisse = k.ereignisse.filter((e) => e.domaene !== "buero" || (L && L.darf.verwaltung))
     .map((e) => ({ ...e, text: textFuer(e.text, L) })).filter((e) => e.text != null);
   return ohneGeldTief({ ...k, quellen: quellenFuer(k.quellen), ereignisse, bedeutung: k.bedeutung.map(ohneGeld), plaene }, L);
 }
-export function lageSicht(lage, L) {
+export function lageSicht(lage, L) { if (BAUST && BAUST.erster(L, lage)) return BAUST.lageSicht(lage, L, lageSicht);   // concept:v2_sicht_baustelle_1220 (AUS : false sans calcul)
   if (!(L && L.darf.plan)) return verweigert(L, { kopf: lage ? lage.kopf : null, verdikte: [], summe: null, quellen: {}, kopie: true, schreibt: false });
   return { ...lage, verdikte: verdikteFuer(lage.verdikte, L), quellen: quellenFuer(lage.quellen), ...(lage.buero ? { buero: bueroSicht(lage.buero, L) } : {}) };
 }

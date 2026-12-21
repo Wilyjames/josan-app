@@ -10,6 +10,7 @@
 //   évitable reste « nicht gemessen ».
 //  PUR : aucun import.
 // ============================================================
+import { euroSatz } from "../../../lib/format.js";
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
 /** { betrag, quelle } validé, ou null (= nicht gemessen). */
@@ -32,7 +33,7 @@ export function summe(posten = []) {
     text: fehlend.length ? `${fmt(bekannt)} bekannt, ${fehlend.length} ${fehlend.length === 1 ? "Betrag" : "Beträge"} nicht gemessen (Summe unvollständig)` : fmt(bekannt) };
 }
 
-const fmt = (n) => `${String(Math.round(n * 100) / 100).replace(".", ",")} €`;
+const fmt = (n) => euroSatz(n, String(Math.round(n * 100) / 100).replace(".", ","));
 
 /**
  * @param o.plan        posten du plan révisé (ex. P1 avec lit à 70 €)

@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 567, via une aide : 1088, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 567, via une aide : 1092, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -1351,6 +1351,7 @@ src/lib/autopilot/__tests__/autopilot-1214-pglite.test.js
 src/lib/vernetzung/__tests__/ausfuehrer-v5-pglite.test.js
 src/lib/vernetzung/__tests__/bereich-stopp-pglite.test.js
 src/lib/vernetzung/__tests__/ereignis-v7-pglite.test.js
+src/lib/vernetzung/__tests__/ja-veraltet-1220-pglite.test.js
 src/lib/vernetzung/__tests__/kette-v4-pglite.test.js
 src/lib/vernetzung/__tests__/leser-v2-pglite.test.js
 src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js
@@ -1591,8 +1592,10 @@ src/modules/v2/ansicht/zwilling/__tests__/buero-offen-1218-pglite.test.js
 src/modules/v2/autonomie/__tests__/selbst-zahlen-a23-1219.test.js
 src/modules/v2/dossier/__tests__/audit-g3-messung-pglite.test.js
 src/modules/v2/dossier/__tests__/audit-g6-wohnort-pglite.test.js
+src/modules/v2/dossier/__tests__/dossier-phasen-1220-pglite.test.js
 src/modules/v2/dossier/__tests__/g7-vorpruefung-pglite.test.js
 src/modules/v2/dossier/__tests__/k1-zweiter-pglite.test.js
+src/modules/v2/dossier/__tests__/mehrere-auftraege-1220-pglite.test.js
 src/modules/v2/dossier/__tests__/rueckweg-16-6-dossier-pglite.test.js
 src/modules/v2/dossier/__tests__/speicher-r6-pglite.test.js
 src/modules/v2/kanal/__tests__/chat-ereignis-503600-pglite.test.js
@@ -1601,6 +1604,7 @@ src/modules/v2/kanal/__tests__/zwei-tabs-c2-server-1219-pglite.test.js
 src/modules/v2/propagation/__tests__/befund-l2-pglite.test.js
 src/modules/v2/propagation/__tests__/ereignisse-r10-pglite.test.js
 src/modules/v2/propagation/__tests__/erinnerung-sofort-l3-pglite.test.js
+src/modules/v2/propagation/__tests__/sicht-audit-1220-pglite.test.js
 src/modules/v2/recette/__tests__/einstellung-1218-pglite.test.js
 src/modules/v2/recette/__tests__/r33-domaenen-pglite.test.js
 src/modules/v2/recette/__tests__/r33-recette-pglite.test.js
