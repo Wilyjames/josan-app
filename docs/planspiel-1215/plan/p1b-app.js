@@ -216,11 +216,13 @@
     return ["Überblick", "Aus der App", T.join("")];
   }
   function frage(f) {
-    if (!APP()) return null;
+    const A0 = APP(); if (!A0) return null;
     if (f === "laeuft") return laeuft();
     if (f === "platz") return platz();
     if (f === "ueberblick") return ueberblick();
-    if (f === "wenn") return ["Was wäre, wenn?", "Aus der App", wennListe()];
+    // WENN-SIMULATION 21.12 (planspiel:wenn_simulation_1221, Chef : « où fait-on les simulations ? ») : l'hôte pose PL_APP.wennSim
+    //  (non énumérable) clé AN seulement ; la ville lui laisse un conteneur en tête, l'hôte y monte la Probe. AUS : la liste d'hier.
+    if (f === "wenn") return ["Was wäre, wenn?", "Aus der App", (A0 && A0.wennSim ? `<div class="pl-wenn-sim" data-wenn-sim="1"></div>` : "") + wennListe()];
     return null;   // « Einstellen » : les réglages (valeurs lues seulement, cf. p2-motor), via les gestes existants
   }
   // KORREKTUR 16.12 (INHALT) : la couleur des gares, la voie et l'anneau du goulot = la chaîne du Leitstand lue (O3), jamais

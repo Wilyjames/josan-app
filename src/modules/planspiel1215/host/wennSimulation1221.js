@@ -1,0 +1,72 @@
+// ============================================================
+//  PLANSPIEL · WENN-SIMULATION (compte 2, 21.12.2026, fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG, paquet P1).
+//  Chef : « Où est-ce qu'on fait les simulations ? » — l'onglet « Wenn? » ne lançait rien (lecture des réglages seulement).
+//  Clé planspiel:wenn_simulation_1221, livrée AUS. Fiche : docs/schalter/planspiel-wenn-simulation-1221.md.
+//  AN : en tête de l'onglet « Was wäre, wenn? », un bloc « Probe auf der echten Woche » : « Jemand fällt aus » / « Ein Fahrzeug
+//  fällt weg ». Le calcul est CELUI de Zwilling-Steuerung › Szenarien (v2/ansicht/szenarienEcht/modell.js : wocheLesen, ausfall,
+//  fahrzeugWeg), sur l'état DÉJÀ chargé par l'app (anschluss/appStand.js). Le résultat s'affiche dans le tiroir ET sur la ville
+//  (étiquettes sur Einsatzleiter, Teamleiter, Fuhrpark et les Projekte der Woche touchés). Rien n'est écrit, rien n'est envoyé.
+//  AUS : wennSimAnlegen rend l'objet tel quel (aucune propriété posée), la ville d'hier à l'octet ; aucun module chargé.
+//  Ce fichier n'importe RIEN de la V2 : le composant (WennSimulation1221.jsx, hôte inscrit) est chargé par import() à l'ouverture.
+// ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+export const WENN_SIM_SCHALTER = "planspiel:wenn_simulation_1221";
+/** `an` : la porte des bancs (sinon la carte des clés). Toute erreur : AUS. */
+export const wennSimAn = (an = schalterAn) => { try { return an(WENN_SIM_SCHALTER) === true; } catch { return false; } };
+
+export const PROBE_SATZ = "Nur durchgespielt: im Einsatzplan wird nichts geändert.";
+const liste = (x) => (Array.isArray(x) ? x : []);
+
+/** Les étiquettes de la ville pour un résultat (pur). `r` : sortie de ausfall / fahrzeugWeg ; `art` : "person" | "fahrzeug" ;
+ *  `projekte` : les Projekte der Woche lus (PL.appProjekte(), [{ name }] ou null). → { karte: { id: [texte, couleur] }, orte } ou null. */
+export function stadtMarken(r, art, projekte = null) {
+  if (!r || r.fehler) return null;
+  //  Dans l'app, une étiquette qui porte un chiffre n'est pas dessinée (p3-karte.js, règle « jamais une quantité non lue ») :
+  //  la ville dit l'état en mots ; les chiffres restent dans le tiroir.
+  const z = liste(r.zeilen);
+  const offenVon = (l) => l.some((x) => (art === "person" ? !x.ersatz : x.zustand === "nicht_moeglich"));
+  const wort = (l) => (!l.length ? ["Probe: nicht betroffen", "ok"] : offenVon(l) ? ["Probe: Schicht ohne Ersatz", "rot"] : ["Probe: Ersatz gefunden", "gold"]);
+  const alle = wort(z);
+  const karte = { "prof.einsatzleiter": alle };
+  if (art === "person") karte["prof.teamleiter"] = alle;
+  if (art === "fahrzeug") karte["prof.fuhrpark"] = alle;
+  const P = liste(projekte);
+  ["A", "B", "C"].forEach((b, i) => {
+    const p = P[i]; if (!p || !p.name) return;
+    const hier = z.filter((x) => x.wo === p.name);
+    if (hier.length) karte[`bs.${b}`] = wort(hier);
+  });
+  return { karte, orte: Object.keys(karte) };
+}
+
+let modulP = null;
+const modulLaden = () => (modulP || (modulP = import("./WennSimulation1221.jsx")));
+
+/** Pose sur PL_APP l'accesseur NON énumérable `wennSim` (Object.keys inchangé), clé AN seulement. AUS : rien. */
+export function wennSimAnlegen(app, { an = wennSimAn } = {}) {
+  if (!app || typeof app !== "object" || Object.getOwnPropertyDescriptor(app, "wennSim")) return app;
+  if (!an()) return app;
+  const merk = { art: null, wahl: null };   // le choix survit aux relectures de la ville (le tiroir est repeint)
+  let wurzel = null, ort = null;
+  const markieren = (m) => {
+    try {
+      const PL = typeof window !== "undefined" ? window.PL : null; if (!PL || !PL.karte) return;
+      PL.karte.zustand(m ? m.karte : {});
+      if (m && m.orte.length && typeof PL.karte.zeigen === "function") PL.karte.zeigen(m.orte, { nurWennNoetig: true, kMax: 1.1, rand: 120 });
+    } catch { /* ville pas prête */ }
+  };
+  const projekte = () => { try { const PL = window.PL; return PL && PL.appProjekte ? PL.appProjekte() || null : null; } catch { return null; } };
+  const wennSim = {
+    merk,
+    montieren(el) {
+      if (el && el === ort && wurzel) return;
+      if (wurzel) { try { wurzel.unmount(); } catch { /* déjà parti */ } wurzel = null; ort = null; }
+      if (!el) { markieren(null); return; }
+      ort = el;
+      modulLaden().then((M) => { if (ort !== el) return; wurzel = M.montieren(el, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte }); }, () => { /* module tombé : rien */ });
+    },
+  };
+  Object.defineProperty(app, "wennSim", { enumerable: false, configurable: true, value: wennSim });
+  return app;
+}
