@@ -415,3 +415,7 @@ c3/planspiel-rundgang-recette-1221	597fd2c7b4	POSÉ PROD 597fd2c7b4 21.12 06:29Z
 c3/planspiel-v2-zeit-ort-1221	0cd11f901e	prod (Planspiel L3 ; clé AUS ; remplace 5dd5db6e70)	n°147
 c3/planspiel-gedaechtnis-fix-1221	01cefbe22c	POSÉ PROD e916dfb999 21.12 07:02Z (h56)
 c3/planspiel-v2-zeit-ort-1221	0cd11f901e	POSÉ PROD e916dfb999 21.12 07:02Z (h56)
+c3/planspiel-tafel-bahnhof-1221	e08c7764ac	prod (Planspiel L2 ; clé AUS ; remplace b5ebcb8ee0)	n°147
+c3/planspiel-kanal-ort-1221	5741bcd3be	prod (Planspiel L8 ; clé AUS ; remplace 69d6b7136b)	n°147
+c3/planspiel-terrain-ort-1221	9c7a2722be	prod (Planspiel L9 ; clé AUS ; remplace 0deffd53fb)	n°147
+c3/planspiel-dossier-innen-1221	efe065c099	prod (Planspiel L4 + lots 13, 14 ; clés AUS ; remplace 0a0ab727cb)	n°147

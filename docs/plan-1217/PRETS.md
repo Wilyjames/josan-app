@@ -1530,3 +1530,21 @@
   - §2.3 et §16.8 FAISABLE : textes purs du moteur, lus dans host/zeitOrt1221.gen.json, produit par scripts/planspiel-zeit-ort-1221/zeit-ort-gen.mjs. Le banc exige l'égalité avec la V2 vivante.
   - §13.2, §13.4, §13.5 et §13.6 BLOQUÉ (« nicht verfügbar ») : V2ZeitBand, prognose134 et zeitluecken1220 n'ont aucun hôte inscrit.
   - Banc 12/12 UTC et Berlin ; voisins : 0 nouveau rouge. Captures 390 refaites.
+- 07:55Z PRÊT HOTFIX c3/planspiel-tafel-bahnhof-1221 e08c7764ac (K-PS-REPRISE, Planspiel L2 ; planspiel:v2_tafel_bahnhof_1221 AUS) — base e916dfb999, CONTROLE-OK, 0 épinglé. Remplace b5ebcb8ee0 (SUSPENDU n°145).
+  - zeit.test.js et recette.test.js identiques à la prod ; treffer du lot VIDE (seules les 5 lignes de la prod restent) ; R33 vert UTC et Berlin.
+  - §6.6 FAISABLE (q6/WirktAuf.jsx, hors v2). §6.2, §6.3, §6.4, §6.7 et §4.2 BLOQUÉ (« nicht verfügbar ») : V2Tafel, V2BelegStand et V2Nachweis n'ont aucun hôte inscrit.
+  - Banc du lot 16/16 UTC et Berlin ; voisins : 0 nouveau rouge. Captures 390 refaites.
+- 07:55Z PRÊT HOTFIX c3/planspiel-kanal-ort-1221 5741bcd3be (K-PS-REPRISE, Planspiel L8 ; planspiel:v2_kanal_ort_1221 AUS) — base e916dfb999, CONTROLE-OK, 0 épinglé. Remplace 69d6b7136b (SUSPENDU n°145) et 986ea7489e (refusé, ligne V2_HOSTS retirée).
+  - zeit.test.js et recette.test.js identiques à la prod ; treffer du lot VIDE ; R33 vert UTC et Berlin.
+  - §4.1 règle des rappels annulés FAISABLE (clé concept:v2_erinnerung_sofort_1218, lue hors v2). §4.1 historique des échanges et liste des rappels BLOQUÉ (« nicht verfügbar ») : TauschVerlauf n'est donné par aucun hôte inscrit.
+  - Banc du lot 10/10 UTC et Berlin ; voisins : 0 nouveau rouge (mesure 390 de wochenplan-v2-unten rouge aussi sur la prod : environnement). Captures 390 refaites.
+- 07:55Z PRÊT HOTFIX c3/planspiel-terrain-ort-1221 9c7a2722be (K-PS-REPRISE, Planspiel L9 ; planspiel:v2_terrain_ort_1221 AUS) — base e916dfb999, CONTROLE-OK, 0 épinglé. Remplace 0deffd53fb (SUSPENDU n°145).
+  - zeit.test.js et recette.test.js identiques à la prod ; treffer du lot VIDE ; R33 vert UTC et Berlin.
+  - §10.5 jour sur les Baustellen et téléphone BLOQUÉ (« nicht verfügbar ») : V2TerrainLeitung et V2TerrainMa n'ont aucun hôte inscrit qui les donne. La clé de l'écran Terrain reste lue.
+  - Banc du lot 11/11 UTC et Berlin ; voisins : 0 nouveau rouge. Captures 390 refaites.
+- 07:55Z PRÊT HOTFIX c3/planspiel-dossier-innen-1221 efe065c099 (K-PS-REPRISE, Planspiel L4 + lots 13 et 14 ; planspiel:v2_dossier_innen_1221 AUS ; concept:v2_dossier_mehrere_auftraege_1220 et concept:v2_dossier_phasen_1220 AUS, 1 ligne plan.js chacune) — base e916dfb999, CONTROLE-OK, 0 épinglé. Remplace 0a0ab727cb (SUSPENDU n°145).
+  - zeit.test.js et recette.test.js identiques à la prod ; treffer du lot VIDE ; R33 vert UTC et Berlin.
+  - §5.4, §9.5, §11.1, §12.2, §14.1, §14.2, §14.4, §14.7 et §19.3 BLOQUÉ (« Ansicht nicht verfügbar ») : les six écrans V2 ne sont donnés seuls par aucun hôte inscrit. Le niveau Dossier et ses clés lues restent.
+  - Fusion : vrai conflit dans innenMotor.jsx (ligne Zeit de L3 et porte Dossier de L4) ; ligne Zeit placée en tête de ansichtMitAblauf, même effet qu'en prod. zeit-ort-1221 + dossier-innen-1221 : 24/24 UTC et Berlin ; bancs planspiel1215/host : mêmes 5 rouges qu'en prod, 0 nouveau.
+  - Bancs PGlite des lots 13 et 14 : exclus par la config, garde PGlite --pruefen 0, aucun lancé. Rien dans supabase/.
+  - Banc du lot 12/12 UTC et Berlin. Captures 390 refaites.

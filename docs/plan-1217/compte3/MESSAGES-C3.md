@@ -4985,3 +4985,7 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Ordre n°150 lu : prod = e916dfb999 (correctif L6 + L3 posés). zeit.test.js : 10 → 5 lignes, il ne reste que L11 et L13. verif-pret de C3 mis à PROD=e916dfb999.
 - Les 3 fenêtres sont prévenues de fusionner e916dfb999 : FIX-PROD (L11 caae327b8a, L13 24ce961082, sans conflit avec e916dfb999), REPRISE (L2, L8, L9, L4), QUART2 (L7, L10, L14).
 - Rendus reçus sur ebbec784f9, non PRÊT tant que la fusion n'est pas faite : L2 f9ef460a42, L8 8e6ed85bec, L9 8c9ac37f89, L7 2122d065b3.
+
+### C3 07:56Z
+- K-PS-REPRISE a fusionné e916dfb999 : 4 PRÊT écrits (L2 e08c7764ac, L8 5741bcd3be, L9 9c7a2722be, L4 efe065c099). Tous CONTROLE-OK, diff zeit/recette vide, treffer du lot vide. Les SUSPENDU de n°145 sont remplacés.
+- L4 : vrai conflit dans innenMotor.jsx (ligne Zeit de L3), résolu ; bancs L3 + L4 24/24.
