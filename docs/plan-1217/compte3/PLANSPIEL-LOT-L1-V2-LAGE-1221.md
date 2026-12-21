@@ -1,0 +1,45 @@
+# Planspiel · lot L1 P-V2-LAGE — résultat par partie (C3, 21.12.2026, ordre n°138)
+
+Carte : `docs/plan-1217/compte3/PLANSPIEL-CARTE-CONCEPT-1221.md` (branche c3/planspiel-carte-1221 @4db629b9e0), lot L1.
+Branche : c3/planspiel-v2-lage-1221, partie de la prod 173df27d63. Clé neuve **planspiel:v2_lage_1221**, livrée **AUS**
+(fiche `docs/schalter/planspiel-v2-lage-1221.md`, 1 ligne dans `src/modules/v2/pilot/plan.js`).
+
+**Où** : Mein Zwilling › onglet « Planspiel » › sous la ville (après le Steuerpult) › section **Lage** › « Lage öffnen »,
+puis un des trois onglets « Lage », « Mein Regelkreis », « Abläufe je Dossier ». « Was finde ich hier? » liste les neuf parties.
+Profils : Geschäftsführung, Administrator (les droits de la Lage). Montage : par le relais V2 du Planspiel
+(`v2/ansicht/stadt/stadtHost.jsx#V2StadtTor`) — aucun fichier épinglé touché.
+
+Choix déclaré : la carte proposait un onglet « Lage » à côté de « Überblick ». Cette barre est dans la ville générée
+(`planspiel.gen.js`, depuis la maquette validée) et sa porte React est `PlanspielTor.jsx` (épinglé) : la section est posée
+SOUS la ville, par le relais V2 que `PlanspielTor` rend déjà, comme le Steuerpult et la couche V2.
+
+| § | Partie | Résultat | Chemin dans le Planspiel | Captures 390 (avant · après) |
+|---|---|---|---|---|
+| 1.1 | Ce que Josan doit décider | **FAISABLE** | Lage › onglet « Lage » › carte « Fünf Fragen » (sous « noch zu klären ») | [avant](captures-planspiel-v2-lage-1221/1-1-fuenf-fragen-vorher.jpg) · [après](captures-planspiel-v2-lage-1221/1-1-fuenf-fragen-nachher.jpg) |
+| 2.1 | Même jour, plusieurs questions | **FAISABLE** (dossier des Abläufe) · **BLOQUÉ** (« Mit Lage abgleichen ») | Lage › onglet « Abläufe je Dossier » (AblaeufeDossierKarte). « Mit Lage abgleichen » : `zieleLageAbgleich1220.js` est un moteur SANS écran (l'hôte Steuerung reste OFF par décision) ; le monter = écrire un écran neuf, hors du cadre « monter l'existant » | [avant](captures-planspiel-v2-lage-1221/2-1-ablaeufe-dossier-vorher.jpg) · [après](captures-planspiel-v2-lage-1221/2-1-ablaeufe-dossier-nachher.jpg) |
+| 2.2 | Les 69 h du lundi | **FAISABLE** | Lage › onglet « Lage » › « Offene Schichten » · « Überfällige filtern » · « Stornos finden ». Au banc : boutons gris « nicht gelesen » (aucune Schicht lue) ; avec la lecture réelle du Leitstand, ils s'ouvrent | [avant](captures-planspiel-v2-lage-1221/2-2-drei-gesten-vorher.jpg) · [après](captures-planspiel-v2-lage-1221/2-2-drei-gesten-nachher.jpg) |
+| 5.2 | Schéma « Pourquoi ? » | **FAISABLE** | Lage › onglet « Lage » › un Einsatz › « Ausgewählte Entscheidung » › « Warum? » | [avant](captures-planspiel-v2-lage-1221/5-2-warum-vorher.jpg) · [après](captures-planspiel-v2-lage-1221/5-2-warum-nachher.jpg) |
+| 6.5 | Échéance et couleur | **FAISABLE** | Lage › onglet « Mein Regelkreis » (Reihenfolge, Frist) ; onglet « Lage » › « Überfällig » daté | [avant](captures-planspiel-v2-lage-1221/6-5-regelkreis-vorher.jpg) · [après](captures-planspiel-v2-lage-1221/6-5-regelkreis-nachher.jpg) |
+| 7.4 | Éviter les faux favorables | **FAISABLE** (chemin monté) — écran Antwort non vu au banc | Lage › onglet « Lage » › un Einsatz › « Varianten öffnen » › Dossier (Antworten offen). L'écran Antwort se pose sous le Dossier RÉEL seulement : au banc (aucune lecture), le Dossier de la copie s'ouvre, sans Antwort. À vérifier sur données réelles | [avant](captures-planspiel-v2-lage-1221/7-4-antwort-vorher.jpg) · [après](captures-planspiel-v2-lage-1221/7-4-antwort-nachher.jpg) |
+| 10.2 | Poste de direction | **FAISABLE** | Lage › onglet « Lage » › tête : Stand, Quellen, Umfang (Unternehmen / Baustelle), Festgestellt · Prognose (Simulation seulement sur la copie, comme dans Mein Zwilling) | [avant](captures-planspiel-v2-lage-1221/10-2-leitstand-vorher.jpg) · [après](captures-planspiel-v2-lage-1221/10-2-leitstand-nachher.jpg) |
+| 16.2 | Où construire | **FAISABLE** | Lage › onglet « Lage » › « Kennzahlen » (Rückkehr) et « Experte » (Felder des Bedarfs) | [avant](captures-planspiel-v2-lage-1221/16-2-vertrag-felder-vorher.jpg) · [après](captures-planspiel-v2-lage-1221/16-2-vertrag-felder-nachher.jpg) |
+| 19.1 | Arbitrages à trancher | **FAISABLE** | Lage › onglet « Lage » › « Kennzahlen » › ligne « Basis » (abgeleitet) | [avant](captures-planspiel-v2-lage-1221/19-1-basis-vorher.jpg) · [après](captures-planspiel-v2-lage-1221/19-1-basis-nachher.jpg) |
+
+Ce que chaque écran montre dépend de SES clés (inchangées) : une partie dont la clé est AUS en prod ne s'y montre pas
+plus que dans Mein Zwilling (carte : v2_warum_1218, v2_rot_datum_1220, v2_vertrag_felder_1220, v2_rueckkehr_ecran_1220,
+v2_basis_auftrag_1220 « non lu »). Les lectures sont celles de la Lage ; absentes, l'écran dit « nicht gelesen ».
+
+## Captures
+`node scripts/planspiel-v2-lage-1221/lage-390.mjs` (banc de la carte, `scripts/planspiel-carte-1221/` repris tel quel ;
+scène + acteur de session). AVANT = clé AUS, mêmes autres clés : sous la ville, pas de section Lage. APRÈS = clé AN.
+Clés des écrans montés simulées AN des deux côtés. Données inventées ; 2.2, 5.2, 7.4 sur la COPIE (marquée « Kopie ·
+keine echte Quelle gelesen ») pour montrer un Einsatz ; les autres : « nicht gelesen » (aucune requête hors 127.0.0.1).
+Texte visible et relevé de chaque vue : `captures-planspiel-v2-lage-1221/texte.json` (`pruef.da` : la partie est là).
+
+## Écarts
+- Les Fälle du Kompass ne sont pas lus dans le Planspiel (`faelle` = null), comme le Leitstand avant leur lecture.
+- Pas de lien vers un module depuis le Planspiel (« Schichten prüfen » absent, onGehZu = null).
+- Ouvrir « Lage » ou « Mein Regelkreis » fait la même lecture que la Lage de Mein Zwilling, avec son entretien habituel
+  (Vorwoche / Prognose, idempotents, profils Leitung) par les portes existantes : aucune porte neuve.
+- `pilot-173-174.test.js` : la liste exacte HORS_V2 reçoit la fiche `planspiel-v2-lage-1221.md` (comme n°116 pour
+  concept-planspiel-innen-univers-1220.md) : sans elle, la ligne de plan.js demandée ne passe pas ce banc. Aucune assertion affaiblie.

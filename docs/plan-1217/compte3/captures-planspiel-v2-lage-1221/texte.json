@@ -1,0 +1,200 @@
+{
+ "1-1-fuenf-fragen-vorher": {
+  "titel": "§1.1 AVANT (clé AUS) : sous la ville du Planspiel",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": false,
+   "lage": false
+  },
+  "fehler": [],
+  "text": "Mein Zwilling Planspiel Dein Betrieb als Stadt ○ Live: nicht gemessen · Stand nicht gelesen ZEICHEN Überblick Läuft Mein Platz Wenn? Einstellen DER WEG DER STUNDE 8 BEDINGUNGEN 8 BEDINGUNGEN DAS FUNDAMENT · WORAUF ALLES LÄUFT 8 Gedächtnis Geschäftsführung Vorausschau Probe Z Der Zwilling Regler · vergleicht mit dem Ziel Sinne Hände Stimme Projektmanager Statistiker QM Materialwirtschaft Verwaltung 1 Beauftragt Ist nicht gelesen 7 Bilanz Ist nicht gelesen Fahrgemeinschaft Administrator Kommunikation 2 Geplant Ist nicht gelesen 6 Freigegeben Lohn · nur sichtbar Der Mitarbeiter macht die Stunde Teamleiter 3 Bestätigt Ist nicht gelesen 5 Nachgewiesen Ist nicht gelesen LN-Management Projekte der Woche nicht gemessen 4 Durchgeführt Ist nicht gelesen Störungen Netz der Abläufe Katalog Fenster der App Zeit Werkstatt"
+ },
+ "1-1-fuenf-fragen-nachher": {
+  "titel": "§1.1 APRÈS (clé AN) : Planspiel › sous la ville › Lage",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": true,
+   "lage": true
+  },
+  "fehler": [],
+  "text": "Lage Die Lage aus „Mein Zwilling“, hier im Planspiel: dieselben Bildschirme, dieselben Daten, dieselben Rechte. Was finde ich hier? (9) Lage Mein Regelkreis Abläufe je Dossier Schließen neu · V2 LAGE Stand: 2026-12-21 Umfang: Unternehmen Quellen: nicht gelesen Festgestellt Prognose Umfang: Unternehmen Bestätigung nicht gemessen Geplant und Bestätigt · nicht gemessen · davon fällig: nicht gelesen Offene Schichten Überfällige filtern Stornos finden Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen » Fünf Fragen 1 · Was müssen wir sicherstellen? nicht gelesen 2 · Was können wir zusammen halten? nicht gelesen 3 · Was kann den Plan noch scheitern lassen? nicht gelesen 4 · Was ändert jede Option? nicht gelesen 5 · Was ist wirklich passiert? nicht gelesen Einsätze nicht gelesen · Prognose Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen. BLOCKIERT NICHT GELESEN FRAGIL NICHT GELESEN BEREIT NICHT GELESEN AUSGEWÄHLTE ENTSCHEIDUNG Kein Einsatz ausgewählt. Kennzahlen Stand nicht gemessen · Wochenplan · nicht gelesen Bedarfsdeckung nicht gemessen Basis: Plan (abgeleitet) · Auftrag nicht gelesen Einsatzbereitschaft nicht gemessen Dokumentdeckung nicht gemessen Rückkehr und Kapazität Fahrzeuge nicht gelesen Material zurück nicht gelesen Material je Zeitraum nicht gelesen Kette der Stunde 1 · Beauftragt nicht gemessen 2 · Geplant nicht gemessen 3 · Bestätigt nicht gemessen 4 · Durchgeführt nicht gemessen 5 · Nachgewiesen nicht gemessen 6 · Freigegeben nicht"
+ },
+ "2-1-ablaeufe-dossier-vorher": {
+  "titel": "§2.1 AVANT (clé AUS) : sous la ville du Planspiel",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": false,
+   "lage": false
+  },
+  "fehler": [],
+  "text": "Mein Zwilling Planspiel Dein Betrieb als Stadt ○ Live: nicht gemessen · Stand nicht gelesen Seit deinem letzten Blick Verlauf nicht gelesen ZEICHEN Überblick Läuft Mein Platz Wenn? Einstellen DER WEG DER STUNDE 8 BEDINGUNGEN 8 BEDINGUNGEN DAS FUNDAMENT · WORAUF ALLES LÄUFT 8 Gedächtnis Geschäftsführung Vorausschau Probe Z Der Zwilling Regler · vergleicht mit dem Ziel Sinne Hände Stimme Projektmanager Statistiker QM Materialwirtschaft Verwaltung 1 Beauftragt Ist nicht gelesen 7 Bilanz Ist nicht gelesen Fahrgemeinschaft Administrator Kommunikation 2 Geplant Ist nicht gelesen 6 Freigegeben Lohn · nur sichtbar Der Mitarbeiter macht die Stunde Teamleiter 3 Bestätigt Ist nicht gelesen 5 Nachgewiesen Ist nicht gelesen Projekte der Woche nicht gemessen 4 Durchgeführt Ist nicht gelesen Störungen Netz der Abläufe Katalog Fenster der App Zeit Werkstatt Steuerpult des Zwillings Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Menschen. Vernetzung: an Ausführer: an Folgen: an Ketten-Regler: an nicht gemessen Abläufe am Maximum nicht gemessen warten auf Ja nicht gemessen Einspruchsfrist läuft nicht gemessen selbst ausgeführt nicht gemessen Rückgängig möglich Stopp je Bereich Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. Die Einstellungen bleiben gespeichert; „Wieder starten“ gibt genau den Stand von vorher zurück. Stopp je Bereich: nicht ge"
+ },
+ "2-1-ablaeufe-dossier-nachher": {
+  "titel": "§2.1 APRÈS (clé AN) : Planspiel › sous la ville › Lage",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": true,
+   "lage": true
+  },
+  "fehler": [],
+  "text": "Lage Die Lage aus „Mein Zwilling“, hier im Planspiel: dieselben Bildschirme, dieselben Daten, dieselben Rechte. Was finde ich hier? (9) Lage Mein Regelkreis Abläufe je Dossier Schließen Abläufe je Dossier Abläufe 0 Offene Schritte 0 · 0 verspätet Offene Entscheidungen nicht gelesen Keine offenen Schritte"
+ },
+ "2-2-drei-gesten-vorher": {
+  "titel": "§2.2 AVANT (clé AUS) : sous la ville du Planspiel",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": false,
+   "lage": false
+  },
+  "fehler": [],
+  "text": "Mein Zwilling Planspiel ● Echt Echte Daten · Stand: nicht gelesen Karte Liste Dein Betrieb als Stadt ▲ Live unterbrochen seit 01:30 · Stand 01:30 ‹ KW 51 · 14.12.–20.12. letzte abgeschlossene Woche › Seit deinem letzten Blick Verlauf nicht gelesen ZEICHEN Überblick Läuft Bau­stellen Mein Platz Wenn? Einstellen DER WEG DER STUNDE 8 BEDINGUNGEN 8 BEDINGUNGEN DAS FUNDAMENT · WORAUF ALLES LÄUFT 8 Gedächtnis Geschäftsführung Vorausschau Probe Z Der Zwilling Regler · vergleicht mit dem Ziel Sinne Hände Stimme Projektmanager Statistiker QM Materialwirtschaft Verwaltung 1 Beauftragt Ist nicht gelesen 7 Bilanz Ist nicht gelesen Fahrgemeinschaft Administrator Kommunikation 2 Geplant Ist nicht gelesen 6 Freigegeben Lohn · nur sichtbar Der Mitarbeiter macht die Stunde Teamleiter 3 Bestätigt Ist nicht gelesen 5 Nachgewiesen Ist nicht gelesen Baustellen Wochenplan nicht gelesen 4 Durchgeführt Ist nicht gelesen Störungen Netz der Abläufe Katalog Fenster der App Zeit Werkstatt Steuerpult des Zwillings Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Menschen. Vernetzung: an Ausführer: an Folgen: an Ketten-Regler: an nicht gemessen Abläufe am Maximum nicht gemessen warten auf Ja nicht gemessen Einspruchsfrist läuft nicht gemessen selbst ausgeführt nicht gemessen Rückgängig möglich Stopp je Bereich Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. "
+ },
+ "2-2-drei-gesten-nachher": {
+  "titel": "§2.2 APRÈS (clé AN) : Planspiel › sous la ville › Lage",
+  "ok": true,
+  "notiz": "Knopf [data-geste=\"v2l-ueberfaellig\"] gesperrt (nicht gelesen)",
+  "pruef": {
+   "da": true,
+   "lage": true
+  },
+  "fehler": [],
+  "text": "Lage Die Lage aus „Mein Zwilling“, hier im Planspiel: dieselben Bildschirme, dieselben Daten, dieselben Rechte. Was finde ich hier? (9) Lage Mein Regelkreis Abläufe je Dossier Schließen neu · V2 LAGE Stand: Mo 14.12.2026, 18:00 Umfang: Unternehmen Kopie · keine echte Quelle gelesen Festgestellt Prognose Simulation Kopie · nichts wird gespeichert, niemand wird benachrichtigt · alle Daten erfunden Umfang: Unternehmen Bestätigung nicht gemessen Geplant und Bestätigt · nicht gemessen · davon fällig: nicht gelesen Offene Schichten Überfällige filtern Stornos finden Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen » Fünf Fragen 1 · Was müssen wir sicherstellen? Geplant: nicht gemessen · 2 Einsätze · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen 2 · Was können wir zusammen halten? 1 blockiert · 1 fragil · 0 bereit 3 · Was kann den Plan noch scheitern lassen? Baustelle B · Mo 14.12., 22–6 Uhr · Offene Rolle: 1 × SA · noch 4 Std. bis Schichtbeginn 4 · Was ändert jede Option? nicht gelesen 5 · Was ist wirklich passiert? nicht gelesen Einsätze 2 · Prognose BLOCKIERT 1 nicht möglich Baustelle B Mo 14.12., 22–6 Uhr · Team R + SA v2·36cd FRAGIL 1 zu bestätigen Baustelle A Mo 14.12., 22–6 Uhr · Team R + SI v2·b9d2 BEREIT 0 AUSGEWÄHLTE ENTSCHEIDUNG nicht möglich Baustelle B v2·36cd Zeit Mo 14.12., 22–6 Uhr Offene Rolle 1 × SA Zeit bleibt noch 4 Std. bis Schichtbeginn Zuständig · Vertretung nicht gelesen Reihenfolge größte Abweichung zum Ziel Warum"
+ },
+ "5-2-warum-vorher": {
+  "titel": "§5.2 AVANT (clé AUS) : sous la ville du Planspiel",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": false,
+   "lage": false
+  },
+  "fehler": [],
+  "text": "Mein Zwilling Planspiel ● Echt Echte Daten · Stand: nicht gelesen Karte Liste Dein Betrieb als Stadt ▲ Live unterbrochen seit 01:30 · Stand 01:30 ‹ KW 51 · 14.12.–20.12. letzte abgeschlossene Woche › Seit deinem letzten Blick Verlauf nicht gelesen ZEICHEN Überblick Läuft Bau­stellen Mein Platz Wenn? Einstellen DER WEG DER STUNDE 8 BEDINGUNGEN 8 BEDINGUNGEN DAS FUNDAMENT · WORAUF ALLES LÄUFT 8 Geschäftsführung Vorausschau Probe Z Der Zwilling Regler · vergleicht mit dem Ziel Sinne Hände Projektmanager Statistiker QM Verwaltung Unterkunft 1 Beauftragt Ist nicht gelesen 7 Bilanz Ist nicht gelesen Fahrgemeinschaft Kraftstoff 2 Geplant Ist nicht gelesen 6 Freigegeben Lohn · nur sichtbar Der Mitarbeiter macht die Stunde 3 Bestätigt Ist nicht gelesen 5 Nachgewiesen Ist nicht gelesen 4 Durchgeführt Ist nicht gelesen Störungen Netz der Abläufe Fenster der App Zeit Werkstatt Steuerpult des Zwillings Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Menschen. Vernetzung: an Ausführer: an Folgen: an Ketten-Regler: an nicht gemessen Abläufe am Maximum nicht gemessen warten auf Ja nicht gemessen Einspruchsfrist läuft nicht gemessen selbst ausgeführt nicht gemessen Rückgängig möglich Stopp je Bereich Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. Die Einstellungen bleiben gespeichert; „Wieder starten“ gibt genau den Stand von vorher zurück. St"
+ },
+ "5-2-warum-nachher": {
+  "titel": "§5.2 APRÈS (clé AN) : Planspiel › sous la ville › Lage",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": true,
+   "lage": true
+  },
+  "fehler": [],
+  "text": "Lage Die Lage aus „Mein Zwilling“, hier im Planspiel: dieselben Bildschirme, dieselben Daten, dieselben Rechte. Was finde ich hier? (9) Lage Mein Regelkreis Abläufe je Dossier Schließen neu · V2 LAGE Stand: Mo 14.12.2026, 18:00 Umfang: Unternehmen Kopie · keine echte Quelle gelesen Festgestellt Prognose Simulation Kopie · nichts wird gespeichert, niemand wird benachrichtigt · alle Daten erfunden Umfang: Unternehmen Bestätigung nicht gemessen Geplant und Bestätigt · nicht gemessen · davon fällig: nicht gelesen Offene Schichten Überfällige filtern Stornos finden Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen » Fünf Fragen 1 · Was müssen wir sicherstellen? Geplant: nicht gemessen · 2 Einsätze · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen 2 · Was können wir zusammen halten? 1 blockiert · 1 fragil · 0 bereit 3 · Was kann den Plan noch scheitern lassen? Baustelle B · Mo 14.12., 22–6 Uhr · Offene Rolle: 1 × SA · noch 4 Std. bis Schichtbeginn 4 · Was ändert jede Option? nicht gelesen 5 · Was ist wirklich passiert? nicht gelesen Einsätze 2 · Prognose BLOCKIERT 1 nicht möglich Baustelle B Mo 14.12., 22–6 Uhr · Team R + SA v2·36cd FRAGIL 1 zu bestätigen Baustelle A Mo 14.12., 22–6 Uhr · Team R + SI v2·b9d2 BEREIT 0 AUSGEWÄHLTE ENTSCHEIDUNG nicht möglich Baustelle B v2·36cd Zeit Mo 14.12., 22–6 Uhr Offene Rolle 1 × SA Zeit bleibt noch 4 Std. bis Schichtbeginn Zuständig · Vertretung nicht gelesen Reihenfolge größte Abweichung zum Ziel Warum"
+ },
+ "6-5-regelkreis-vorher": {
+  "titel": "§6.5 AVANT (clé AUS) : sous la ville du Planspiel",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": false,
+   "lage": false
+  },
+  "fehler": [],
+  "text": "Mein Zwilling Planspiel ● Echt Echte Daten · Stand: nicht gelesen Karte Liste Dein Betrieb als Stadt ▲ Live unterbrochen seit 01:30 · Stand 01:30 ‹ KW 51 · 14.12.–20.12. letzte abgeschlossene Woche › Quartiere Seit deinem letzten Blick Verlauf nicht gelesen ZEICHEN Überblick Läuft Bau­stellen Mein Platz Wenn? Einstellen DER WEG DER STUNDE 8 BEDINGUNGEN 8 BEDINGUNGEN DAS FUNDAMENT · WORAUF ALLES LÄUFT 8 Geschäftsführung Vorausschau Probe Z Der Zwilling Regler · vergleicht mit dem Ziel Sinne Hände Projektmanager Statistiker Verwaltung Unterkunft 1 Beauftragt Ist nicht gelesen 7 Bilanz Ist nicht gelesen Fahrgemeinschaft Kraftstoff 2 Geplant Ist nicht gelesen 6 Freigegeben Lohn · nur sichtbar Der Mitarbeiter macht die Stunde 3 Bestätigt Ist nicht gelesen 5 Nachgewiesen Ist nicht gelesen 4 Durchgeführt Ist nicht gelesen Störungen Werkstatt Steuerpult des Zwillings Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Menschen. Vernetzung: an Ausführer: an Folgen: an Ketten-Regler: an nicht gemessen Abläufe am Maximum nicht gemessen warten auf Ja nicht gemessen Einspruchsfrist läuft nicht gemessen selbst ausgeführt nicht gemessen Rückgängig möglich Stopp je Bereich Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. Die Einstellungen bleiben gespeichert; „Wieder starten“ gibt genau den Stand von vorher zurück. Stopp je Bereich: nicht gemessen "
+ },
+ "6-5-regelkreis-nachher": {
+  "titel": "§6.5 APRÈS (clé AN) : Planspiel › sous la ville › Lage",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": true,
+   "lage": true
+  },
+  "fehler": [],
+  "text": "Lage Die Lage aus „Mein Zwilling“, hier im Planspiel: dieselben Bildschirme, dieselben Daten, dieselben Rechte. Was finde ich hier? (9) Lage Mein Regelkreis Abläufe je Dossier Schließen MEIN REGELKREIS · GESCHÄFTSFÜHRUNG Regelt das Gesamtziel und entscheidet, was das Unternehmen bindet. — nicht gemessen Regler des Gesamtziels Deine Liste wird gelesen … Meine Ziele Keine Entscheidung länger als 2 Werktage offen (Urlaub, Vorschuss, Sonderfälle) Frist: nach 2 Werktage · Die Liste ist noch nicht gelesen. · Hebel: Urlaubsantrag genehmigen / ablehnen · Vorschuss genehmigen / ablehnen nicht gemessen LV-Hüllen im Takt des Baufortschritts verbraucht Die Liste ist noch nicht gelesen. · Hebel: Wochenkontingent freigeben · Nachtrag erfassen nicht gemessen Alle Regelkreise grün oder mit laufender Aktion Die Liste ist noch nicht gelesen. · Hebel: Planungs-Strategie wählen · Aufgabe übernehmen nicht gemessen Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden Frist: nach 2 Werktage · Quelle: Kraftstoff-Anfragen ohne Tankbeleg (ab 7 Tagen) und offene Notenvorschläge der Notation · gerade nicht gelesen · Kein Hebel im Katalog — dieses Ziel wird nicht geregelt. nicht gemessen Danach nach Dringlichkeit, dann freigegebenen Stunden Reihenfolge: 1. Frist aus dem Plan erreicht (die Schicht steht bevor, nicht mehr nachholbar) · 2. Frist überschritten · 3. im Takt. Innerhalb einer Stufe nach freigegebenen Stunden. Ein Fall im Takt steht nie vor einem überfälligen. Nichts weiter offen. Deine He"
+ },
+ "7-4-antwort-vorher": {
+  "titel": "§7.4 AVANT (clé AUS) : sous la ville du Planspiel",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": false,
+   "lage": false
+  },
+  "fehler": [],
+  "text": "Mein Zwilling Planspiel ● Echt Echte Daten · Stand: nicht gelesen Karte Liste Dein Betrieb als Stadt ▲ Live unterbrochen seit 01:31 · Stand 01:31 ‹ KW 51 · 14.12.–20.12. letzte abgeschlossene Woche › Seit deinem letzten Blick Verlauf nicht gelesen ZEICHEN Überblick Läuft Bau­stellen Mein Platz Wenn? Einstellen DER WEG DER STUNDE 8 BEDINGUNGEN 8 BEDINGUNGEN DAS FUNDAMENT · WORAUF ALLES LÄUFT 8 Geschäftsführung Vorausschau Probe Z Der Zwilling Regler · vergleicht mit dem Ziel Sinne Hände Projektmanager Statistiker QM Verwaltung Unterkunft 1 Beauftragt Ist nicht gelesen 7 Bilanz Ist nicht gelesen Fahrgemeinschaft Kraftstoff 2 Geplant Ist nicht gelesen 6 Freigegeben Lohn · nur sichtbar Der Mitarbeiter macht die Stunde 3 Bestätigt Ist nicht gelesen 5 Nachgewiesen Ist nicht gelesen 4 Durchgeführt Ist nicht gelesen Störungen Netz der Abläufe Fenster der App Zeit Werkstatt Steuerpult des Zwillings Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Menschen. Vernetzung: an Ausführer: an Folgen: an Ketten-Regler: an nicht gemessen Abläufe am Maximum nicht gemessen warten auf Ja nicht gemessen Einspruchsfrist läuft nicht gemessen selbst ausgeführt nicht gemessen Rückgängig möglich Stopp je Bereich Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. Die Einstellungen bleiben gespeichert; „Wieder starten“ gibt genau den Stand von vorher zurück. St"
+ },
+ "7-4-antwort-nachher": {
+  "titel": "§7.4 APRÈS (clé AN) : Planspiel › sous la ville › Lage",
+  "ok": true,
+  "notiz": " Antwort nicht sichtbar: Dossier der Kopie (Antwort nur mit echten Einsätzen)",
+  "pruef": {
+   "da": true,
+   "lage": true
+  },
+  "fehler": [],
+  "text": "Lage Die Lage aus „Mein Zwilling“, hier im Planspiel: dieselben Bildschirme, dieselben Daten, dieselben Rechte. Was finde ich hier? (9) Lage Mein Regelkreis Abläufe je Dossier Schließen neu · V2 LAGE Stand: Mo 14.12.2026, 18:00 Umfang: Unternehmen Kopie · keine echte Quelle gelesen Festgestellt Prognose Simulation Kopie · nichts wird gespeichert, niemand wird benachrichtigt · alle Daten erfunden Umfang: Unternehmen Bestätigung nicht gemessen Geplant und Bestätigt · nicht gemessen · davon fällig: nicht gelesen Offene Schichten Überfällige filtern Stornos finden Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen » Fünf Fragen 1 · Was müssen wir sicherstellen? Geplant: nicht gemessen · 2 Einsätze · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen 2 · Was können wir zusammen halten? 1 blockiert · 1 fragil · 0 bereit 3 · Was kann den Plan noch scheitern lassen? Baustelle B · Mo 14.12., 22–6 Uhr · Offene Rolle: 1 × SA · noch 4 Std. bis Schichtbeginn 4 · Was ändert jede Option? nicht gelesen 5 · Was ist wirklich passiert? nicht gelesen Einsätze 2 · Prognose BLOCKIERT 1 nicht möglich Baustelle B Mo 14.12., 22–6 Uhr · Team R + SA v2·36cd FRAGIL 1 zu bestätigen Baustelle A Mo 14.12., 22–6 Uhr · Team R + SI v2·b9d2 BEREIT 0 AUSGEWÄHLTE ENTSCHEIDUNG nicht möglich Baustelle B v2·36cd Zeit Mo 14.12., 22–6 Uhr Offene Rolle 1 × SA Zeit bleibt noch 4 Std. bis Schichtbeginn Zuständig · Vertretung nicht gelesen Reihenfolge größte Abweichung zum Ziel Warum"
+ },
+ "10-2-leitstand-vorher": {
+  "titel": "§10.2 AVANT (clé AUS) : sous la ville du Planspiel",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": false,
+   "lage": false
+  },
+  "fehler": [],
+  "text": "Mein Zwilling Planspiel ● Echt Echte Daten · Stand: nicht gelesen Karte Liste Dein Betrieb als Stadt ▲ Live unterbrochen seit 01:31 · Stand 01:31 Quartiere Seit deinem letzten Blick Verlauf nicht gelesen ZEICHEN Überblick Läuft Bau­stellen Mein Platz Wenn? Einstellen DER WEG DER STUNDE 8 BEDINGUNGEN 8 BEDINGUNGEN DAS FUNDAMENT · WORAUF ALLES LÄUFT 8 Gedächtnis Geschäftsführung Vorausschau Probe Z Der Zwilling Regler · vergleicht mit dem Ziel Sinne Hände Stimme Projektmanager Statistiker QM Materialwirtschaft Verwaltung 1 Beauftragt Ist nicht gelesen 7 Bilanz Ist nicht gelesen Fahrgemeinschaft Administrator Kommunikation 2 Geplant Ist nicht gelesen 6 Freigegeben Lohn · nur sichtbar Der Mitarbeiter macht die Stunde Teamleiter 3 Bestätigt Ist nicht gelesen 5 Nachgewiesen Ist nicht gelesen Baustellen Wochenplan nicht gelesen 4 Durchgeführt Ist nicht gelesen Störungen Netz der Abläufe Katalog Fenster der App Zeit Werkstatt Steuerpult des Zwillings Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Menschen. Vernetzung: an Ausführer: an Folgen: an Ketten-Regler: an nicht gemessen Abläufe am Maximum nicht gemessen warten auf Ja nicht gemessen Einspruchsfrist läuft nicht gemessen selbst ausgeführt nicht gemessen Rückgängig möglich Stopp je Bereich Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. Die Einstellungen bleiben gespeichert; „Wied"
+ },
+ "10-2-leitstand-nachher": {
+  "titel": "§10.2 APRÈS (clé AN) : Planspiel › sous la ville › Lage",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": true,
+   "lage": true
+  },
+  "fehler": [],
+  "text": "Lage Die Lage aus „Mein Zwilling“, hier im Planspiel: dieselben Bildschirme, dieselben Daten, dieselben Rechte. Was finde ich hier? (9) Lage Mein Regelkreis Abläufe je Dossier Schließen neu · V2 LAGE Stand: 2026-12-21 Umfang: Unternehmen Quellen: nicht gelesen Festgestellt Prognose Umfang: Unternehmen Bestätigung nicht gemessen Geplant und Bestätigt · nicht gemessen · davon fällig: nicht gelesen Offene Schichten Überfällige filtern Stornos finden Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen » Fünf Fragen 1 · Was müssen wir sicherstellen? nicht gelesen 2 · Was können wir zusammen halten? nicht gelesen 3 · Was kann den Plan noch scheitern lassen? nicht gelesen 4 · Was ändert jede Option? nicht gelesen 5 · Was ist wirklich passiert? nicht gelesen Einsätze nicht gelesen · Prognose Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen. BLOCKIERT NICHT GELESEN FRAGIL NICHT GELESEN BEREIT NICHT GELESEN AUSGEWÄHLTE ENTSCHEIDUNG Kein Einsatz ausgewählt. Kennzahlen Stand nicht gemessen · Wochenplan · nicht gelesen Bedarfsdeckung nicht gemessen Basis: Plan (abgeleitet) · Auftrag nicht gelesen Einsatzbereitschaft nicht gemessen Dokumentdeckung nicht gemessen Rückkehr und Kapazität Fahrzeuge nicht gelesen Material zurück nicht gelesen Material je Zeitraum nicht gelesen Kette der Stunde 1 · Beauftragt nicht gemessen 2 · Geplant nicht gemessen 3 · Bestätigt nicht gemessen 4 · Durchgeführt nicht gemessen 5 · Nachgewiesen nicht gemessen 6 · Freigegeben nicht"
+ },
+ "16-2-vertrag-felder-vorher": {
+  "titel": "§16.2 AVANT (clé AUS) : sous la ville du Planspiel",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": false,
+   "lage": false
+  },
+  "fehler": [],
+  "text": "Mein Zwilling Planspiel ● Echt Echte Daten · Stand: nicht gelesen Karte Liste Dein Betrieb als Stadt ▲ Live unterbrochen seit 01:31 · Stand 01:31 ‹ KW 51 · 14.12.–20.12. letzte abgeschlossene Woche › Quartiere Seit deinem letzten Blick Verlauf nicht gelesen ZEICHEN Überblick Läuft Bau­stellen Mein Platz Wenn? Einstellen DER WEG DER STUNDE 8 BEDINGUNGEN 8 BEDINGUNGEN DAS FUNDAMENT · WORAUF ALLES LÄUFT 8 Geschäftsführung Vorausschau Probe Z Der Zwilling Regler · vergleicht mit dem Ziel Sinne Hände Projektmanager Statistiker Verwaltung Unterkunft 1 Beauftragt Ist nicht gelesen 7 Bilanz Ist nicht gelesen Fahrgemeinschaft Kraftstoff 2 Geplant Ist nicht gelesen 6 Freigegeben Lohn · nur sichtbar Der Mitarbeiter macht die Stunde 3 Bestätigt Ist nicht gelesen 5 Nachgewiesen Ist nicht gelesen 4 Durchgeführt Ist nicht gelesen Störungen Werkstatt Steuerpult des Zwillings Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Menschen. Vernetzung: an Ausführer: an Folgen: an Ketten-Regler: an nicht gemessen Abläufe am Maximum nicht gemessen warten auf Ja nicht gemessen Einspruchsfrist läuft nicht gemessen selbst ausgeführt nicht gemessen Rückgängig möglich Stopp je Bereich Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. Die Einstellungen bleiben gespeichert; „Wieder starten“ gibt genau den Stand von vorher zurück. Stopp je Bereich: nicht gemessen "
+ },
+ "16-2-vertrag-felder-nachher": {
+  "titel": "§16.2 APRÈS (clé AN) : Planspiel › sous la ville › Lage",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": true,
+   "lage": true
+  },
+  "fehler": [],
+  "text": "Lage Die Lage aus „Mein Zwilling“, hier im Planspiel: dieselben Bildschirme, dieselben Daten, dieselben Rechte. Was finde ich hier? (9) Lage Mein Regelkreis Abläufe je Dossier Schließen neu · V2 LAGE Stand: 2026-12-21 Umfang: Unternehmen Quellen: nicht gelesen Festgestellt Prognose Umfang: Unternehmen Bestätigung nicht gemessen Geplant und Bestätigt · nicht gemessen · davon fällig: nicht gelesen Offene Schichten Überfällige filtern Stornos finden Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen » Fünf Fragen 1 · Was müssen wir sicherstellen? nicht gelesen 2 · Was können wir zusammen halten? nicht gelesen 3 · Was kann den Plan noch scheitern lassen? nicht gelesen 4 · Was ändert jede Option? nicht gelesen 5 · Was ist wirklich passiert? nicht gelesen Einsätze nicht gelesen · Prognose Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen. BLOCKIERT NICHT GELESEN FRAGIL NICHT GELESEN BEREIT NICHT GELESEN AUSGEWÄHLTE ENTSCHEIDUNG Kein Einsatz ausgewählt. Kennzahlen Stand nicht gemessen · Wochenplan · nicht gelesen Bedarfsdeckung nicht gemessen Basis: Plan (abgeleitet) · Auftrag nicht gelesen Einsatzbereitschaft nicht gemessen Dokumentdeckung nicht gemessen Rückkehr und Kapazität Fahrzeuge nicht gelesen Material zurück nicht gelesen Material je Zeitraum nicht gelesen Kette der Stunde 1 · Beauftragt nicht gemessen 2 · Geplant nicht gemessen 3 · Bestätigt nicht gemessen 4 · Durchgeführt nicht gemessen 5 · Nachgewiesen nicht gemessen 6 · Freigegeben nicht"
+ },
+ "19-1-basis-vorher": {
+  "titel": "§19.1 AVANT (clé AUS) : sous la ville du Planspiel",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": false,
+   "lage": false
+  },
+  "fehler": [],
+  "text": "Mein Zwilling Planspiel Dein Betrieb als Stadt ▲ Live unterbrochen seit 01:32 · Stand 01:32 Seit deinem letzten Blick Verlauf nicht gelesen ZEICHEN Überblick Läuft Mein Platz Wenn? Einstellen DER WEG DER STUNDE 8 BEDINGUNGEN 8 BEDINGUNGEN DAS FUNDAMENT · WORAUF ALLES LÄUFT 8 Gedächtnis Geschäftsführung Vorausschau Probe Z Der Zwilling Regler · vergleicht mit dem Ziel Sinne Hände Stimme Projektmanager Statistiker QM Materialwirtschaft Verwaltung 1 Beauftragt Ist nicht gelesen 7 Bilanz Ist nicht gelesen Fahrgemeinschaft Administrator Kommunikation 2 Geplant Ist nicht gelesen 6 Freigegeben Lohn · nur sichtbar Der Mitarbeiter macht die Stunde Teamleiter 3 Bestätigt Ist nicht gelesen 5 Nachgewiesen Ist nicht gelesen Projekte der Woche nicht gemessen 4 Durchgeführt Ist nicht gelesen Störungen Netz der Abläufe Katalog Fenster der App Zeit Werkstatt Steuerpult des Zwillings Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Menschen. Vernetzung: an Ausführer: an Folgen: an Ketten-Regler: an nicht gemessen Abläufe am Maximum nicht gemessen warten auf Ja nicht gemessen Einspruchsfrist läuft nicht gemessen selbst ausgeführt nicht gemessen Rückgängig möglich Stopp je Bereich Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. Die Einstellungen bleiben gespeichert; „Wieder starten“ gibt genau den Stand von vorher zurück. Stopp je Bereich: nicht ge"
+ },
+ "19-1-basis-nachher": {
+  "titel": "§19.1 APRÈS (clé AN) : Planspiel › sous la ville › Lage",
+  "ok": true,
+  "notiz": "",
+  "pruef": {
+   "da": true,
+   "lage": true
+  },
+  "fehler": [],
+  "text": "Lage Die Lage aus „Mein Zwilling“, hier im Planspiel: dieselben Bildschirme, dieselben Daten, dieselben Rechte. Was finde ich hier? (9) Lage Mein Regelkreis Abläufe je Dossier Schließen neu · V2 LAGE Stand: 2026-12-21 Umfang: Unternehmen Quellen: nicht gelesen Festgestellt Prognose Umfang: Unternehmen Bestätigung nicht gemessen Geplant und Bestätigt · nicht gemessen · davon fällig: nicht gelesen Offene Schichten Überfällige filtern Stornos finden Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen » Fünf Fragen 1 · Was müssen wir sicherstellen? nicht gelesen 2 · Was können wir zusammen halten? nicht gelesen 3 · Was kann den Plan noch scheitern lassen? nicht gelesen 4 · Was ändert jede Option? nicht gelesen 5 · Was ist wirklich passiert? nicht gelesen Einsätze nicht gelesen · Prognose Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen. BLOCKIERT NICHT GELESEN FRAGIL NICHT GELESEN BEREIT NICHT GELESEN AUSGEWÄHLTE ENTSCHEIDUNG Kein Einsatz ausgewählt. Kennzahlen Stand nicht gemessen · Wochenplan · nicht gelesen Bedarfsdeckung nicht gemessen Basis: Plan (abgeleitet) · Auftrag nicht gelesen Einsatzbereitschaft nicht gemessen Dokumentdeckung nicht gemessen Rückkehr und Kapazität Fahrzeuge nicht gelesen Material zurück nicht gelesen Material je Zeitraum nicht gelesen Kette der Stunde 1 · Beauftragt nicht gemessen 2 · Geplant nicht gemessen 3 · Bestätigt nicht gemessen 4 · Durchgeführt nicht gemessen 5 · Nachgewiesen nicht gemessen 6 · Freigegeben nicht"
+ }
+}
