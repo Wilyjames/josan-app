@@ -752,3 +752,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T16:31Z	c2/planspiel-l9b-statusvon-1221	ff59b486c5	C2-L9B	COORD2	CONTROLE-OK	-	fix:planspiel_l9b_status_1221	base ea05d52206 (3 commits)
 2026-12-21T16:47Z	reprise/c2-hotfix-h69-1221	ff59b486c5	COORD2	C2	CONTROLE-OK	-	fix:planspiel_l9b_status_1221	base ea05d52206 (3 commits)
 2026-12-21T16:49Z	c2/interieurs-p1-1221	27315b4738	C2-INNEN	COORD2	CONTROLE-OK	-	fix:planspiel_innen_handeln_1221	base ea05d52206 (1 commits)
+2026-12-21T16:55Z	c2/planspiel-vivant-1221	f5494ac9d0	C2-PS-VIVANT	COORD2	CONTROLE-OK	-	-	base ea05d52206 (1 commits)
