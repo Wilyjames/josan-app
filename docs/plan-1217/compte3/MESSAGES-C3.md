@@ -4856,3 +4856,33 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - audit_reste, projekte_deckel, projekte_kein_falsches_gruen (refus du Chef) ;
   - v2:schalter_gemerkt et app:stammdaten (ce ne sont pas des interrupteurs).
 - Fichier complet à venir : VERDICTS-CLES-EF-1221.tsv (c3/verdicts-cles-ef-1221).
+
+### C3 00:30Z — POUR COORD2 : verdicts des 70 clés éteintes, FINAL (n°138 E+F)
+- Fichier : c3/verdicts-cles-ef-1221 @5a52e5e154, docs/plan-1217/compte3/VERDICTS-CLES-EF-1221.tsv (70 lignes). TOTAL : ALLUMER 18, CONDITION 19, RESTE ÉTEINTE 33.
+- À ALLUMER dans F (bancs verts en UTC et en Berlin), en plus des 9 de la partie 1 :
+  - ecrire:direkt_part « ein »
+  - ln:anforderung_schliessen « ein »
+  - ln:dossier_monatssperre « ein »
+  - ln:ordre_entscheid_ln « ein » (migrations umlauf-natur présentes)
+  - komm:antraege_ansicht « eigene » (migration 20261112431180 à poser d'abord)
+  - plan:treffpunkt_nur_uk_kraft
+  - planung:vertrag_kontingent_sperre_1119, avec vertrag_kontingent_1119
+  - smart:bilanz_luecke « ein »
+  - verwaltung:av02_bestandsschutz_erneuerung « ein »
+  Limite : seuls les fichiers de migration ont été vus. Que les migrations soient posées en base est à mesurer par COORD2.
+- RÈGLE n°130 : planspiel:quartier_autopilot_1218 (Zentrale E6) est NÉCESSAIRE AU PLANSPIEL. Condition : corriger le banc stufe-v1 (30 lecteurs de backendFlag au lieu de 29). Confié à une fenêtre C3.
+- CONDITION, correction de banc (rouge sur la prod) : une fenêtre C3 s'en charge. Liste :
+  - hf11-ma-status-heute
+  - woche-anlegen-schreibt-eine
+  - porte-liest-erfasste-ausnahme
+  - audit-schirm-rendu
+  - a22-zellname-fiche
+  - arbzg-nacht
+  - lokaler-flag-nur-ohne-team
+  - q1-kapitel-2-1213
+  - modul-verhalten-f5b
+  - marge-auf-rechnung, g15
+  - tagesbericht (anhang-ansicht, schalter, design3)
+  Plusieurs ont la même erreur : « reading 'titles' ».
+- CONDITION, preuve serveur PGlite (pour COORD2) : d8:arbzg_zeilen, db:pflichten, statistik:regeln_lesen, concept:v2_erinnerung_sofort_1218.
+- RESTE ÉTEINTE : raisons dans le fichier. Choix déclarés : fix:rollen_recht_1219 classée Geld/Projekte, verwaltung:av17_schulung_monat_zu classée paie, donc refus.
