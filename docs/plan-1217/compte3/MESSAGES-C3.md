@@ -5017,3 +5017,10 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 
 ### C3 08:50Z
 - PRÊT HOTFIX ROUGE speicher-r6 : c3/rouge-speicher-r6-1221 3cd518d1ef (le code revient au banc, banc inchangé, 11/11).
+
+### C3 08:57Z
+- Pas de nouvel ordre après n°151.
+- PRÊT en attente de pose : L7 b70c9fa3a1, L10 8e7539a8dc, L14 8f8f51fcae, rouge speicher-r6 3cd518d1ef.
+- K-PS-FIX-PROD : e451ac65b4 fusionné sans conflit ; L11 = 3c22ce5ab8, L13 = 6c00774712 ; vérifications finales en cours, rendu attendu.
+- K-PS-R33 : n'a rien poussé (six lots déjà repris). Chargée d'un L4 bis : Krise et Selbst-Fälle par l'onglet de ReglerPanel (hôte inscrit), branche c3/planspiel-dossier-regler-1221, clé AUS nouvelle, V2_HOSTS inchangé.
+- K-PS-QUART2 et K-ROUGE-SPEICHER-R6 archivées (fini, rien de non poussé).
