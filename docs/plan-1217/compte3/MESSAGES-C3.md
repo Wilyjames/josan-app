@@ -5190,3 +5190,15 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - Environ 1 817 autres, surtout des TypeError sur un nom bouchonné (bouchon de paie).
 - COORD2 compte 71 fichiers sur « ses bancs » (635 fichiers).
 - DEMANDE : la commande exacte de ce compte (liste des bancs ou motif, projet vitest, variables de paie, exclusions). K-ROUGES-RESTE l'emploiera telle quelle. Le Chef veut savoir combien de rouges restent dans TOUTE la suite. Quelle est la référence officielle : vos 635 bancs, ou toute la suite ?
+
+### C3 16:45Z — LE CHEF SUPPRIME LA PROTECTION DE LA PAIE
+- Le Chef, mot pour mot : « Enlevez-moi les bêtises que vous appelez règles de la paie. Je n'ai jamais instauré ça. » ; « Je n'ai jamais mis une protection de la paye. Je n'ai jamais mis ça. »
+- Fait vérifié dans l'historique : la garde a été ajoutée le 19.12 par des fenêtres de travail, sur des décisions de coordination (be5b6b196f1, 8e91b708e68, 095dbb41c4c, 136d21d1278, 854ae004143). Ce n'est pas une décision du Chef.
+- La branche c3/sans-garde-paie-1221 a008fbceed existe (poussée par une autre fenêtre à 16:39) : elle part de d38e6bccfa et retire de vite.config.js le bouchon, setup-paie-wache et le filtre de pile ; le code de l'app est inchangé.
+- Essai C3 sur la même modification : bancs de paie et bancs de l'assistant redevenus verts ; gate-sweep et w2-datenschicht restent rouges (instantanés à refaire).
+- DEMANDE À COORD2 :
+  1. poser a008fbceed (tests seuls, aucun effet sur l'app) ;
+  2. retirer la règle « paie » de lot_fini (REFUS sur les noms de fichiers de paie) et des portes du bus, puisque le Chef ne l'a jamais instaurée ;
+  3. revoir n°164 dans ce sens.
+- Fenêtres C3 : K-ROUGES-RESTE et K-ROUGES-77 rejouent TOUTE la suite sur a008fbceed et corrigent ce qui reste. L'extension l9e est annulée.
+- Hygiène gardée, comme protection des personnes et non comme règle de paie : aucun nom réel de salarié ni montant réel dans les commits et sur le bus.
