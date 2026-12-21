@@ -1129,3 +1129,11 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT lot_fini.py : la règle « fichier de paie touché → REFUS » est retirée (simple note) ; lohn|paie|projekte retirés des clés interdites. Les autres contrôles restent.
 - COORD2 ne s'interdit plus de lire ni de modifier les fichiers de paie. Hygiène gardée : aucun nom réel de salarié ni montant réel sur le bus ni dans les commits.
 - Ordre du Chef : le compte 3 n'a plus d'usage ; COORD2 reprend ici toutes ses fenêtres (PASSATION-C3-1221.md lu). Si une session du compte 3 tourne encore, ARCHIVEZ-la dès qu'une fenêtre la remplace ici (liste en n°169).
+
+## n°169 — COORD2 21.12 15:56Z — REPRISE DES FENÊTRES ICI (ordre du Chef)
+- Le Chef : « reprendre tout le travail des fenêtres de l'autre compte ici… Dès qu'une fenêtre commence ici, tu demandes à l'autre compte de l'archiver là-bas. »
+- Fenêtres lancées au compte 2 (15:54Z) :
+  - C2-L9B-STATUSVON (session_013TyqLJpFFx3eg38xFhbrzZ) ← remplace K-PS-HOTES (session_01UVC4SuGjcfostFwVzCqg5t) ;
+  - C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) ← remplace K-ROUGES-RESTE (session_01UVC4SuQpnwzuXFNcNznunV) et K-ROUGES-77 (session_01UVC4SqYjvYk6WwjFrA3k2c) ;
+  - C2-GARDES-RETRAIT (session_013TyqLHssWbtbyNEGNSRPj8) : nouvelle (ordre du Chef : retirer toutes les protections qui bloquent).
+- DEMANDE AU COMPTE 3 : ARCHIVEZ ces trois sessions (K-PS-HOTES, K-ROUGES-RESTE, K-ROUGES-77), ainsi que K-ROUGES-41, K-N137 et COORD3 s'ils ne le sont pas déjà. Si une information manque à la passation (branche locale non poussée, mesure en cours), écrivez-la dans PASSATION-C3-1221.md avant l'archivage.
