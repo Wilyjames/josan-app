@@ -359,6 +359,7 @@ describe("pureté, paie, AUS", () => {
     "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"], "src/lib/vernetzung/ausfuehren.js": ["kern/appTor.js"],   /* A61 (DOSSIER) : les gestes déposés ; aucune lecture */   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
     "src/modules/planspiel1215/host/TafelBahnhof1221.jsx": ["ansicht/tafel/V2Tafel.jsx", "ansicht/ressourcen/V2BelegStand.jsx", "ansicht/ressourcen/V2Nachweis.jsx", "anschluss/leserHook.js", "anschluss/schalter.js", "zeit/anzeigeDatum.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
     "src/modules/planspiel1215/host/ZeitOrtAnsicht1221.jsx": ["ansicht/zeit/V2ZeitBand.jsx", "ansicht/prognose134/dazu.js", "ansicht/zeitluecken1220/dazu.js", "ansicht/zeit/kopie.js", "anschluss/schalter.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
+    "src/modules/planspiel1215/host/DossierInnen1221.jsx": ["ansicht/V2Dossier.jsx", "ansicht/entscheidung/EntscheidungAnlegen.jsx", "ansicht/ausfuehrung/V2Ausfuehrung.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "anschluss/EchtAnsicht.jsx"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];

@@ -5,6 +5,8 @@
 //      le niveau lu = les 6 écrans montés, qui portent les 9 parties du lot L4 ;
 //   ③ la vue : un écran monté si ses clés exigées sont AN ; sinon « Ausgeschaltet … nichts gelesen » ; un écran vide le dit ;
 //      un écran qui tombe ne fait pas tomber le niveau ; les vrais écrans V2 se montent clés AUS sans rien lire.
+//   ④ HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : clé fix:planspiel_l4_ecrans_v2_1221 AUS = la reprise à
+//      l'octet, aucun module V2 chargé ; AN = chaque partie prête monte son écran V2 réel (plus de « nicht verfügbar »).
 //  DONNÉES : aucune (seulement l'état des clés) ; « (erfunden) » pour les écrans de remplacement.
 // ============================================================
 import React from "react";
@@ -134,7 +136,11 @@ describe("③ la vue du niveau", () => {
   });
   it("aucun fichier du lot hors v2 n'importe la V2", async () => {
     const fs = await import("node:fs");
-    for (const f of ["DossierInnen1221.jsx", "dossierInnen1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    for (const f of ["dossierInnen1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la vue est un hôte inscrit — AUCUN import statique, des import() de SES cibles seulement (④)
+    const src = fs.readFileSync(new URL("../DossierInnen1221.jsx", import.meta.url), "utf8");
+    expect(src).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect([...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort()).toEqual(["anschluss/EchtAnsicht.jsx", "ansicht/V2Dossier.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "ansicht/ausfuehrung/V2Ausfuehrung.jsx", "ansicht/entscheidung/EntscheidungAnlegen.jsx"]);
   });
   it("chaque partie dit ses clés « an » / « aus » lues sur la carte (jamais d'état inventé)", () => {
     const m = D.dossierModell({ an: (k) => k === "concept:v2_dossier_phasen_1220" });
@@ -146,5 +152,39 @@ describe("③ la vue du niveau", () => {
     expect(aus.schalter.filter((s) => s.an).length).toBe(1);
       expect(aus.bereit).toBe(false);
     });
+  });
+});
+
+describe("④ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  const FIX = "fix:planspiel_l4_ecrans_v2_1221";
+  const malen = async (karte) => { SK.schalterLeserSetzen(() => karte); const { default: V } = await import("../DossierInnen1221.jsx"); return html(<V innen={D.dossierModell({ an: () => true })} pfad={[]} onZiel={() => {}} onZurueck={() => {}} />); };
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", async () => {
+    const V = await import("../DossierInnen1221.jsx");
+    const { SCHLUESSEL } = await import("../../../v2/pilot/plan.js");
+    expect(V.ECRANS_V2_SCHALTER).toBe(FIX);
+    expect(V.ecransV2An((k) => k === FIX)).toBe(true);
+    for (const an of [() => false, () => "an", () => { throw new Error("x"); }]) expect(V.ecransV2An(an)).toBe(false);
+    expect(SCHLUESSEL.filter((x) => x.key === FIX)).toHaveLength(0);
+  });
+  it("AUS : aucun module V2 chargé ; même HTML avant et après un chargement (6 × « Ansicht nicht verfügbar »)", async () => {
+    const V = await import("../DossierInnen1221.jsx");
+    const vor = await malen({});
+    expect(V.ecransV2Stand()).toBeNull();
+    expect(vor.split(V.TEXT.gesperrt).length - 1).toBe(6);
+    await V.ecransV2Laden();
+    expect(await malen({})).toBe(vor);
+  });
+  it("AN : chaque partie prête monte son écran V2 (data-psdi-blatt), plus de « nicht verfügbar » ; un montage passé en prop reste prioritaire", async () => {
+    const V = await import("../DossierInnen1221.jsx");
+    const m = await V.ecransV2Laden();
+    expect(Object.keys(m).sort()).toEqual(["ausfuehrung", "dossier", "entscheidung", "krise", "selbst", "signale"]);
+    const h = await malen({ [FIX]: "an" });
+    expect(h.split("data-psdi-blatt=").length - 1).toBe(6);
+    expect(h).not.toContain(V.TEXT.gesperrt);
+    expect(h).not.toContain('data-psdi-zustand="laedt"');
+    expect(h).not.toMatch(/✓|<select/);
+    SK.schalterLeserSetzen(() => ({ [FIX]: "an" }));
+    const p = html(<V.default innen={D.dossierModell({ an: (k) => D.TEILE.find((t) => t.id === "dossier").pflicht.includes(k) })} pfad={[]} montage={{ dossier: () => <p>Fall (erfunden)</p> }} />);
+    expect(p).toContain("Fall (erfunden)");
   });
 });
