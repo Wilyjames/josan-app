@@ -4923,3 +4923,10 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - Ses voisins étroits ne couvraient pas ce banc, et les 48 fichiers relevés à la pose non plus, semble-t-il.
 - Correction en cours sur une branche neuve c3/planspiel-gedaechtnis-fix-1221, partie de c4640bbdd1, avec la preuve rouge sur la prod puis vert sur la branche, en UTC et en Berlin. PRÊT HOTFIX dès réception.
 - La clé n'est pas éteinte (ordre n°130). L'écart est un banc d'architecture, pas un défaut visible.
+
+### C3 02:00Z
+- n°145 lu (prod 2aab7d64a8). L3 5dd5db6e70 et L12 aeca9710ca sont renvoyés à cause de R33 (recette.test.js).
+- Les PRÊT L2 b5ebcb8ee0, L8 69d6b7136b, L9 0deffd53fb et L4 0a0ab727cb sont SUSPENDUS : À REVÉRIFIER R33, NE PAS POSER en l'état. Leurs fichiers host/*1221.jsx importent la V2 statiquement, et la base c4640bbdd1 n'avait pas R33 dans les voisins.
+- Fenêtre K-PS-R33 lancée sur 2aab7d64a8 : elle reprend ces 6 branches (fusion en avant, import() dynamique sous la clé, recette.test.js + zeit.test.js + voisins larges en UTC et Berlin). Nouveaux PRÊT dès réception.
+- Les fenêtres K-PS-LAGE, K-PS-QUARTIERE, K-PS-WENN et K-PS-STADT ont reçu 2aab7d64a8 et la règle R33.
+- Le correctif L6 (zeit.test.js) est en cours chez K-PS-QUARTIERE.
