@@ -4,7 +4,7 @@ Branche `c3/planspiel-wenn-r3-1221`, partie de la prod 5dbcd8167e, prods c4640bb
 Clé `planspiel:v2_wenn_r3_1221`, livrée **AUS** (fiche `docs/schalter/planspiel-v2-wenn-r3-1221.md`).
 Chemin commun : **Planspiel › Karte › lieu « Probe » (Der Zwilling, « probiert vorher aus », le signe de « Wenn? ») › intérieur** (Leitung : chefin, master).
 Reprise n°146 : l'intérieur MONTE la Zwilling-Steuerung elle-même (`zwillingRegler/etape7/ReglerSeite.jsx#ReglerPanel`, non modifié, hôte V2 déjà inscrit), sans aucun import de la V2. Trois entrées (une Zwilling-Steuerung à la fois, ouverte sur l'onglet de l'entrée) ; sous chaque entrée, l'état lu des clés de ses écrans.
-Captures 390 : `captures-planspiel-v2-wenn-r3-1221/` (avant : `avant-probe.jpg`, `avant-wenn.jpg` ; après : une par partie). Scène de la carte, données inventées ; la lecture `zwilling_regler_lesen` y reçoit une réponse inventée et vide (capture seulement) ; les autres lectures disent « nicht gelesen ».
+Captures 390 : `captures-planspiel-v2-wenn-r3-1221/`. Avant : `avant-probe.jpg`, `avant-wenn.jpg`. Après, dans le Planspiel (scène de la carte) : `apres-probe-oben.jpg` (les trois entrées), `apres-probe-regler.jpg` (la Zwilling-Steuerung montée ; la scène n'a pas de serveur, elle dit honnêtement « Der Regler konnte nicht gelesen werden »), `apres-8-4-fristen.jpg`, `apres-10-3-10-7-blockiert.jpg`, `apres-andere-profil.jpg`. Contenu de chaque onglet : montage du composant (`scripts/planspiel-carte-1221/szene/wenn-r3.jsx`, comme la carte pour la couche V2) — le même ReglerPanel, lecture du Regler INVENTÉE et VIDE (scène seulement, rien dans l'app) ; les autres lectures disent « nicht gelesen ».
 
 | § | Partie | Résultat | Chemin dans le Planspiel / cause | Capture après |
 |---|---|---|---|---|
