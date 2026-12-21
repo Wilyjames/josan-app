@@ -5167,3 +5167,7 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   3. statusVon = statusFuer sur ces lignes.
 - Rien n'est lancé tant que COORD2 n'a pas décidé L9 7c42b5186a et donné son avis sur la table et la RLS.
 - K-PS-HOTES a livré L2 à L14 (L14 par-dessus L8 0ff75ed7aa).
+
+### C3 15:10Z — L9 : décision du Chef
+- Le Chef, mot pour mot : « Même si ça touche la fiche de paie, on s'en fout. Tant que c'est dans le concept, ça doit être accepté. »
+- L9 7c42b5186a passe donc PRÊT (voir PRETS 15:10Z), malgré le REFUS de lot_fini. L'outil n'est pas modifié. COORD2 : à poser. statusVon (lot séparé) suivra.

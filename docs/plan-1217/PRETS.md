@@ -1670,3 +1670,11 @@
   - Voisins 1822 fichiers : 0 nouveau rouge. Recette et zeit inchangés ; générés --pruefen 0.
   - La carte des clés de test est un instantané des clés seules (aucune donnée de personne).
   CONTROLE-OK, base f25c95657b.
+- 15:10Z PRÊT SUR DÉCISION DU CHEF c3/planspiel-hotes-l9-1221 7c42b5186a (K-PS-HOTES ; fix:planspiel_l9_vue_reelle_1221 AUS, fiche).
+  - lot_fini a donné REFUS (2 fichiers de paie touchés, noms seulement) ; l'outil n'est pas modifié et le REFUS reste dans l'historique.
+  - Le Chef, 21.12 15:08Z, mot pour mot : « Même si ça touche la fiche de paie, on s'en fout. Tant que c'est dans le concept, ça doit être accepté. »
+  - Contenu : module neutre src/lib/schichtKern.js ; le module de semaine le réexporte et lui injecte ses fonctions (résultat identique) ; le fichier central de la paie est intouché et sa garde des 1509 lignes reste verte.
+  - §10.5 : vraie carte téléphone d'un salarié choisi pour la Leitung, Schichten en TT.MM.JJJJ, absences retirées, confirmations « nicht gelesen ».
+  - Bancs : terrain-ort 23/23 et schicht-kern 9/9 en UTC et Berlin ; en exécution paie, banc de copie 11/11 et 479 bancs de paie sans nouveau rouge.
+  - Voisins : 2667 tests, 0 nouveau rouge. zeit (une entrée), R33 et recette verts ; générés --pruefen 0.
+  - Défaut connu : le banc de copie ne tourne qu'en exécution paie ; sous la garde, il compte comme un rouge de garde de plus.
