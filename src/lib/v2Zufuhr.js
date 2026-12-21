@@ -26,3 +26,40 @@ export function v2ZusatzLaden({ an, sofort = false } = {}) {
       dossierSichtbar: () => !mz.medizinVerdeckt() }))   // LOT 4c : pièces médicales masquées → dossier non passé
     .catch(() => null);
 }
+
+// ============================================================
+//  fix:v2_wochenplan_selbst_1221 (21.12.2026, ordre du Chef : la règle keine-paie n'existe plus) — LE WOCHENPLAN LU POUR LA V2,
+//  SANS OUVRIR LA WOCHENPLANUNG. Même chemin que le démarrage de l'app (legacy/App.jsx) : l'index du plan
+//  (planungRepository.listWeeks), la fenêtre autour d'aujourd'hui (ladeplan.wochenFenster : la semaine passée, la courante,
+//  la suivante), les semaines par planung.wochenLesen en LECTURE PURE (`basis: false` : la base d'écriture de l'app n'est
+//  jamais touchée), la semaine du jour (woche.weekIndexForDate) ; Stammdaten, Verfügbarkeit, Anträge, Qualifikationen par la
+//  porte storage de l'app (sGet). Rien n'est écrit, rien n'est notifié. Les droits sont ceux du serveur pour la session.
+//  → { weeks, week, sd, verf, antraege, qualis } ; échec (réseau, droits, index illisible) → null (« nicht gelesen », jamais 0).
+//  Appelé seulement par anschluss/wocheSelbst1221.js (clé AN), par la porte appTor « v2Zufuhr ».
+// ============================================================
+export const WOCHE_VOR_TAGE = 7;
+export const WOCHE_NACH_TAGE = 14;
+export function v2WocheLaden() {
+  return Promise.all([import("../data/repositories/planung.js"), import("./ladeplan.js"), import("./woche.js"), import("./dates.js"), import("./storage.js")])
+    .then(async ([pl, lp, wo, da, st]) => {
+      const idx = await pl.planungRepository.listWeeks();
+      if (!Array.isArray(idx)) return null;   // index illisible ou refusé : rien
+      const heute = da.today0();
+      const tags = [];
+      const vu = new Set();
+      for (const t of idx) {   // même règle que wochenFenster (un tag = une semaine), sans toucher à l'état « ladeOffen » de l'app
+        if (!t || vu.has(t)) continue;
+        vu.add(t);
+        const e = lp.tagEnde(t);
+        if (e && e.getTime() >= heute.getTime() - WOCHE_VOR_TAGE * 86400000 && e.getTime() <= heute.getTime() + WOCHE_NACH_TAGE * 86400000) tags.push(t);
+      }
+      const gelesen = tags.length ? await pl.wochenLesen(tags, { basis: false, werfen: true }) : [];
+      const weeks = gelesen.filter(Boolean).sort((a, b) => String(a.monday).localeCompare(String(b.monday)));
+      const i = wo.weekIndexForDate({ weeks }, heute);
+      const lies = (k) => st.sGet(k, null).catch(() => null);
+      const [sd, verf, antraege, qualis] = await Promise.all([lies("app:stammdaten"), lies("state:verf"), lies("state:antraege"), lies("state:qualis")]);
+      return { weeks, week: i >= 0 ? weeks[i] : null, sd: sd && typeof sd === "object" ? sd : null, verf: verf && typeof verf === "object" ? verf : null,
+        antraege: Array.isArray(antraege) ? antraege : null, qualis: Array.isArray(qualis) ? qualis : null };
+    })
+    .catch(() => null);
+}
