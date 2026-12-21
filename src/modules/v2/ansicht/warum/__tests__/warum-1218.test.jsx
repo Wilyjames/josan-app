@@ -158,6 +158,9 @@ describe("⑥ gardes", () => {
     // css:v2_feinschliff_1219 (AUS → "")
     [' import { feinDazu } from "./feinschliff1219.js";   /* css:v2_feinschliff_1219 (AUS : "") */', ""],
     [" + feinDazu()}</style>;", "}</style>;"],
+    // css:v2_<pages>_1221 (C2-CSS-PAGES-V2, compte 2, 21.12 ; AUS → "") : 2 lignes complétées, aucune ajoutée
+    ['import { seitenDazu } from "./seiten1221.js";   /* C2-CSS-PAGES-V2 : css:v2_<pages>_1221 (AUS : "", à l\'octet) */ ', ""],
+    [" + seitenDazu()", ""],
     // fix:v2_r2_cibles_1219 (fusion prod → essai, AUS → "")
     [' import { ciblesDazu } from "./tippziele1219.js";   /* fix:v2_r2_cibles_1219 (AUS : "") */', ""],
     [" + ciblesDazu()}</style>;", "}</style>;"],

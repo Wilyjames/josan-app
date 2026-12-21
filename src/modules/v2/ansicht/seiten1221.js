@@ -1,0 +1,61 @@
+// ============================================================
+//  V2 · css:v2_<pages>_1221 (C2-CSS-PAGES-V2, compte 2, 21.12.2026) — les pages V2 autres que la Lage et « Heute zuerst »,
+//  jugées « horribles » par le Chef, corrigées EN CSS SEUL, par paquets de pages (une clé par paquet). Relevé :
+//  docs/plan-1217/compte2/CSS-PAGES-V2-1221.md. Modèle : css:v2_lage_seite_1221 et css:v2_mz_heute_1221.
+//  Défauts communs corrigés dans chaque page du paquet :
+//   · hiérarchie inversée : titres de carte en 13 px, contenu et listes en taille de base (16 px) → contenu en var(--fs-sm),
+//     titre de carte en var(--fs-lg), sous-titres (h4) et « Verdikte im Einzelnen » en var(--fs-md) / var(--fs-sm) ;
+//   · listes à puces sans marge ni écart réguliers → retrait et écart fixes ;
+//   · écarts irréguliers entre cartes (marge de la marque « neu » restée sans la marque) → un seul écart, celui de .v2e ;
+//   · lignes « étiquette / valeur » (.v2e-vgl-zeile) où l'étiquette se casse à côté d'une valeur courte → grille, la valeur
+//     prend au plus 55 % et l'étiquette le reste ;
+//     lignes à bouton (Verlauf des Dossiers) écrasées à 390 (une colonne de 54 à 77 px) → empilées au téléphone ;
+//   · chiffres : chiffres tabulaires, « 141 von 151 » ne passe plus à la ligne ;
+//   · tuiles « Entscheidung bis / Losgehen / Restzeit » (Fristen) : trois colonnes égales, une seule au téléphone ;
+//   · identifiant technique du dossier (« ent-… ») caché à l'écran (il reste dans l'attribut title).
+//  STYLE SEULEMENT : aucune lecture, aucun texte calculé, aucun nœud ajouté. Posé par V2Stil (Teile.jsx), après ohneDazu.
+//  Portée : la section V2 (.v2e) de chaque page du paquet, par son data-anker ; jamais la Lage ni Mein Zwilling.
+//  Jetons de l'app seulement (var(--fs-*), rem, %) ; aucune unité px hors 1px ; aucune liste déroulante.
+//  AUS (clé absente ou ≠ « an ») : chaîne vide → V2Stil rend exactement le même texte qu'avant (octet).
+//  PUR : aucune I/O ; import : le lecteur de clés seulement.
+// ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
+
+/** Les paquets : clé → débuts de data-anker des sections .v2e de ses pages. */
+export const PAKETE = Object.freeze([
+  Object.freeze({ schluessel: "css:v2_krise_szenarien_dossier_1221", seiten: Object.freeze(["Szenarien", "Krise", "Dossier", "Ziele"]),
+    anker: Object.freeze(["v2.szenarien", "v2.krise", "v2.nachweis", "v2.fristen", "v2.dossier", "v2.steuerung", "v2.modi"]) }),
+]);
+
+const bereich = (anker) => `.v2e:is(${anker.map((a) => `[data-anker^="${a}"]`).join(",")})`;
+
+/** Les règles communes d'un paquet, une règle complète par entrée. */
+export function regelnFuer(anker) {
+  const S = bereich(anker);
+  const K = `${S} .v2e-karte`;
+  return [
+    `${K}{font-size:var(--fs-sm);line-height:1.45}`,
+    `${K} h3{font-size:var(--fs-lg);line-height:1.3}`,
+    `${K} h4{margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.3}`,
+    `${K} :is(ul,ol):not([class]){margin:0;padding-left:1.125rem;display:flex;flex-direction:column;gap:.25rem}`,
+    `${K} summary{font-size:var(--fs-sm)}`,
+    `${S} .v2e-ergebnis>:first-child{font-size:var(--fs-lg);line-height:1.3}`,
+    `${S} .v2e-karte.v2e-neu:not(:has(>.v2e-marke)){margin-top:0}`,
+    `${S} :is(b,strong,td,.v2e-zahl){font-variant-numeric:tabular-nums}`,
+    `${S} td:last-child>b:only-child{white-space:nowrap}`,
+    `${S} .v2e-vgl-zeile{display:grid;grid-template-columns:minmax(0,1fr) fit-content(55%);align-items:start;column-gap:1rem}`,
+    `${S} .v2e-vgl-zeile:has(>button){grid-template-columns:minmax(0,13rem) minmax(0,1fr) auto;align-items:center}`,
+    `${S} .v2e-vgl-zeile:has(>button)>:last-child{text-align:left}`,
+    `${S} .v2e-vgl-zeile>:nth-child(n+4){grid-column:1/-1}`,
+    `@container v2e (max-width:40rem){${S} .v2e-vgl-zeile:has(>button){grid-template-columns:minmax(0,1fr);row-gap:.375rem}${S} .v2e-vgl-zeile:has(>button)>button{justify-self:start}${S} .v2e-vgl-zeile:has(>button)>span:first-child{font-weight:650}}`,
+    `${S} [data-anker="v2.krise.chronik"] .v2e-id{display:none}`,
+    `${S} .v2f-zeit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}`,
+    `${S} .v2f-zeit>div>b{font-size:var(--fs-lg);line-height:1.3}`,
+    `@container v2e (max-width:30rem){${S} .v2f-zeit{grid-template-columns:minmax(0,1fr)}}`,
+  ];
+}
+
+/** Le CSS à ajouter à V2Stil : vide si aucune clé de paquet n'est « an ». */
+export const seitenDazu = () => PAKETE.filter((p) => an(p.schluessel)).map((p) => regelnFuer(p.anker).join("")).join("");

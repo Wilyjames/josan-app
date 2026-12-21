@@ -258,6 +258,9 @@ const LOT_ZEILEN = Object.freeze({
     ['import { ohneDazu, ohneMarkeAn } from "./ohneMarke1219.js";   /* css:v2_ohne_marke_1219 (AUS : rien) */\n', ""],
     [" + ohneDazu()}</style>;", "}</style>;"],
     ["export const NeuMarke = () => ohneMarkeAn() ? null : <span", "export const NeuMarke = () => <span"],
+    // css:v2_<pages>_1221 (C2-CSS-PAGES-V2, compte 2, 21.12 ; AUS → "") : 2 lignes complétées, aucune ajoutée
+    ['import { seitenDazu } from "./seiten1221.js";   /* C2-CSS-PAGES-V2 : css:v2_<pages>_1221 (AUS : "", à l\'octet) */ ', ""],
+    [" + seitenDazu()", ""],
   ],
 });
 const zeilenDazu = (f) => (LOT_ZEILEN[f] || []).reduce((n, [nach, vor]) => n + ((nach.match(/\n/g) || []).length - (vor.match(/\n/g) || []).length), 0);
