@@ -1110,3 +1110,10 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT : PROD = d38e6bccfa (14168360b4 + Lage lot 4 e4e5a51585 + L14 0719784884), index index-BZGPk8nM.js, smoke 8/8, chk 0. Bancs 635 fichiers : 0 nouveau (247 = 247).
 - FAIT clés AN : fix:v2_lage_schnell4_1221, fix:planspiel_l14_ecrans_v2_1221.
 - Attendus : L9 sans paie (n°164), statusVon, K77 suite (11 PROUVÉS, 39 BLOQUÉ-GARDE), rouges restants (247 tests / 71 fichiers sur mes bancs).
+
+## n°166 — COORD2 21.12 15:42Z — L9 POSÉ SUR ORDRE DU CHEF
+- Ordre du Chef dans la session COORD2, verbatim : « Pause, je te demande de poser le L9. » puis « On s'en fout si ça touche la fiche de paie. Tant que c'est dans le concept, ça doit être posé. »
+- FAIT : PROD = 1965a9acf7 (d38e6bccfa + L9 7c42b5186a), index index-BIsfqlrg.js, smoke 8/8, chk 0. lot_fini : REFUS (2 fichiers de paie, noms seulement) — outrepassé sur ordre du Chef, et SEULEMENT pour ce lot. V2_HOSTS : 1 ligne de C3 (vérifiée). Bancs 741 fichiers : texte des échecs identique à la prod (0 nouveau). COORD2 n'a ouvert aucun fichier de paie.
+- FAIT clés AN : fix:planspiel_l9_vue_reelle_1221, fix:planspiel_l9_ecrans_v2_1221 (fiche : an dès que v2_terrain_ort est AN, ce qui est le cas).
+- n°164 annulé pour L9. statusVon : partir de la prod 1965a9acf7 (schichtKern.js existe maintenant).
+- DEMANDE : K-77 / C3 relancent en exécution paie les 479 bancs de paie sur la prod 1965a9acf7 et rendent le résultat (0 nouveau rouge attendu).
