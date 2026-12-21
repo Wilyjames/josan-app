@@ -11,6 +11,46 @@ import fs from "node:fs";
 
 const KARTE = { an: new Set() };
 vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => KARTE.an.has(k) }));
+// K-ROUGE-IMPAKT 1221 — UNE SEMAINE MODÈLE INVENTÉE à la place de lib/woche.js (fichier de PAIE, jamais lu ni chargé ici).
+// Preuve que le banc était périmé : depuis be5b6b196f1 / 9683a976dbf (19.12, garde de paie, scripts/paie-garde.vite.mjs),
+// sous vitest tout import de lib/woche.js par du code non-paie reçoit un bouchon NEUTRE (chaque fonction rend undefined) :
+// weekEinsaetze/weekAuslastung ne calculaient plus rien → ① « expected false to be true » (aucune minute), ② TypeError
+// (undefined non itérable dans wochenBasis), ④ le chrono d'un bouchon (AUS 3–6 ms, AN 4–9 ms, AN repris par le calcul d'hier).
+// Ce banc vise impaktSchnell1216.js et WirkungVorab.jsx, pas la paie : il les nourrit d'un modèle inventé qui garde la seule
+// propriété dont dépend le chemin court (les Einsätze d'une personne ne lisent que week.tag, week.monday et SON Kasten ; un
+// Kasten absent du tableau est sauté). vi.mock d'un module de paie : voie prévue par la garde (paie-garde.vite.mjs, en-tête).
+// Les autres noms restent ceux du bouchon. Aucun seuil ni assertion touchés.
+vi.mock("../../lib/woche.js", async (orig) => {
+  const { namensSchluessel } = await import("../../lib/format.js");
+  const minuten = (hm) => { const m = /^(\d{1,2}):(\d{2})$/.exec(hm || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+  const zeit = (u) => {   // « 06:00-14:30 », « 07:00-15:00 P45 » (Pause), sinon rien
+    const m = /^\s*(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})(?:\s+P(\d+))?\s*$/.exec(String(u || ""));
+    if (!m) return { von: "", bis: "", net: 0 };
+    let dauer = minuten(m[2]) - minuten(m[1]); if (dauer <= 0) dauer += 24 * 60;
+    return { von: m[1], bis: m[2], net: Math.max(0, dauer - Number(m[3] || 0)) };
+  };
+  const weekEinsaetze = (week) => {
+    const out = []; if (!week) return out;
+    (week.blocks || []).forEach((b, bi) => {
+      if (!b) return;
+      for (let d = 0; d < 7; d++) {
+        const D = (b.days && b.days[d]) || {};
+        if (!(String(D.uhrzeit || "").trim() || (b.titles && b.titles[d]))) continue;
+        const { von, bis, net } = zeit(D.uhrzeit);
+        (b.pers || []).forEach((p, pi) => {
+          const pd = (p && p.perDay && p.perDay[d]) || {}; const name = String(pd.gemeldet || "").trim();
+          if (!name) return;
+          out.push({ id: `${week.tag}_${bi}_${d}_${pi}`, weekTag: week.tag, tag: d, name, funktion: String(pd.funktion || ""), von, bis, net, block: bi, pi, uhrzeit: D.uhrzeit });
+        });
+      }
+    });
+    return out;
+  };
+  const geplanteSchicht = (e) => !!(e && e.von && e.bis);
+  const weekAuslastung = (week) => { const m = {}; for (const e of weekEinsaetze(week)) if (geplanteSchicht(e)) { const k = namensSchluessel(e.name); m[k] = (m[k] || 0) + e.net; } return m; };
+  const auslastungStufe = (min) => ((min || 0) >= 48 * 60 ? "over" : (min || 0) >= 40 * 60 ? "warn" : "ok");
+  return { ...(await orig()), weekEinsaetze, weekAuslastung, geplanteSchicht, auslastungStufe };
+});
 
 import { WOCHENPLAN_IMPAKT_1216, wochenBasis, fileGemerkt, FILE_MS, wochenplanImpakt1216An } from "../../modules/zwillingRegler/vorSpeichern/impaktSchnell1216.js";
 import WirkungVorab, { wirkungVorab, IMPAKT_VOR_SPEICHERN_SCHALTER, VORSCHAU_NAME } from "../../modules/zwillingRegler/vorSpeichern/WirkungVorab.jsx";
