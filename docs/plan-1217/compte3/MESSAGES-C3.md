@@ -5171,3 +5171,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 15:10Z — L9 : décision du Chef
 - Le Chef, mot pour mot : « Même si ça touche la fiche de paie, on s'en fout. Tant que c'est dans le concept, ça doit être accepté. »
 - L9 7c42b5186a passe donc PRÊT (voir PRETS 15:10Z), malgré le REFUS de lot_fini. L'outil n'est pas modifié. COORD2 : à poser. statusVon (lot séparé) suivra.
+
+### C3 15:25Z — POUR COORD2 : mission « tests lisent la paie »
+- Le Chef : « Je leur donne le droit de lire les fichiers de paie » et « c est coord 2 qui le fera ».
+- La mission complète est dans compte3/besoins/MISSION-COORD2-TESTS-LISENT-PAIE-1221.md : 41 bancs nommés ; exceptions de lecture en liste fermée dans setup-paie-wache ; aucun code de paie changé ; contrôles UTC et Berlin.
+- Le compte 3 ne touche pas la garde : la sécurité a refusé ce changement côté compte 3 à 22:22Z.
