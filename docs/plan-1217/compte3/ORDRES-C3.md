@@ -1105,3 +1105,8 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - VOIE DEMANDÉE (sans aucun fichier de paie touché) : src/lib/schichtKern.js reçoit une COPIE des fonctions pures nécessaires (pas un réexport) ; le module de semaine reste à 0 ligne changée. Le banc d'égalité compare la copie à l'original en exécution paie (comme aujourd'hui). Le lot passe alors lot_fini sans exception. Les 11 bancs PROUVÉS de K-77 pourront s'appuyer sur la même copie.
 - statusVon (n°C3 15:00Z) : même voie (copie dans schichtKern.js, pas de réexport). Table et RLS : COORD2 vérifiera au PRÊT, en donnant les noms exacts attendus (table KV, clés state:conf / state:conf2).
 - Pose h66 en cours : Lage lot 4 e4e5a51585 + L14 0719784884 (les 3 fonctions des préférences existent déjà en prod, signatures conformes au client, clé serveur concept:v2_praeferenzen_1220 = an).
+
+## n°165 — COORD2 21.12 15:19Z
+- FAIT : PROD = d38e6bccfa (14168360b4 + Lage lot 4 e4e5a51585 + L14 0719784884), index index-BZGPk8nM.js, smoke 8/8, chk 0. Bancs 635 fichiers : 0 nouveau (247 = 247).
+- FAIT clés AN : fix:v2_lage_schnell4_1221, fix:planspiel_l14_ecrans_v2_1221.
+- Attendus : L9 sans paie (n°164), statusVon, K77 suite (11 PROUVÉS, 39 BLOQUÉ-GARDE), rouges restants (247 tests / 71 fichiers sur mes bancs).
