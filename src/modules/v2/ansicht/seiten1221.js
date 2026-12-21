@@ -27,12 +27,25 @@ const an = (k) => { try { return schalterAn(k) === true; } catch { return false;
 export const PAKETE = Object.freeze([
   Object.freeze({ schluessel: "css:v2_krise_szenarien_dossier_1221", seiten: Object.freeze(["Szenarien", "Krise", "Dossier", "Ziele"]),
     anker: Object.freeze(["v2.szenarien", "v2.krise", "v2.nachweis", "v2.fristen", "v2.dossier", "v2.steuerung", "v2.modi"]) }),
+  Object.freeze({ schluessel: "css:v2_vergleich_selbst_pilot_1221", seiten: Object.freeze(["Vergleich", "Selbst", "Pilot"]),
+    anker: Object.freeze(["v2.vergleich", "v2.choix", "v2.strategie", "v2.selbst", "v2.ueberwachung", "v2.pilot", "v2.nutzen"]),
+    // Selbst : cartes repliées (<details class="v2e-karte">) sans vide sous le résumé, résumé en texte courant (les « · »
+    // ne deviennent plus des colonnes flex) ; Vergleich (seul : Nutzen garde l'étiquette large) au téléphone : deux colonnes fixes (40 % / 60 %), valeurs
+    // alignées à gauche : chaque valeur commence au même endroit.
+    zusatz: (S) => [
+      `${S} details.v2e-karte{padding-top:.25rem;padding-bottom:.25rem}`,
+      `${S} details.v2e-karte:not([open]){gap:0}`,
+      `${S} details.v2e-karte[open]{padding-bottom:1rem}`,
+      `${S} details.v2e-karte>summary{display:block;min-height:0;padding:.75rem 0;line-height:1.4}`,
+      `${S} details.v2e-karte>summary::before{display:inline-block;margin:0 .625rem .125rem .125rem;vertical-align:middle}`,
+      `@container v2e (max-width:30rem){${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile:not(:has(>button)){grid-template-columns:minmax(0,2fr) minmax(0,3fr)}${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile>:last-child{text-align:left}${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile .v2e-stapel{align-items:flex-start}${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile .v2e-stapel>.v2e-vd{align-self:flex-start}}`,
+    ] }),
 ]);
 
 const bereich = (anker) => `.v2e:is(${anker.map((a) => `[data-anker^="${a}"]`).join(",")})`;
 
 /** Les règles communes d'un paquet, une règle complète par entrée. */
-export function regelnFuer(anker) {
+export function regelnFuer(anker, zusatz = null) {
   const S = bereich(anker);
   const K = `${S} .v2e-karte`;
   return [
@@ -44,7 +57,7 @@ export function regelnFuer(anker) {
     `${S} .v2e-ergebnis>:first-child{font-size:var(--fs-lg);line-height:1.3}`,
     `${S} .v2e-karte.v2e-neu:not(:has(>.v2e-marke)){margin-top:0}`,
     `${S} :is(b,strong,td,.v2e-zahl){font-variant-numeric:tabular-nums}`,
-    `${S} td:last-child>b:only-child{white-space:nowrap}`,
+    `@container v2e (min-width:40rem){${S} td:last-child>b:only-child{white-space:nowrap}}`,   // au téléphone, l'interdit de coupure écrasait les autres colonnes
     `${S} .v2e-vgl-zeile{display:grid;grid-template-columns:minmax(0,1fr) fit-content(55%);align-items:start;column-gap:1rem}`,
     `${S} .v2e-vgl-zeile:has(>button){grid-template-columns:minmax(0,13rem) minmax(0,1fr) auto;align-items:center}`,
     `${S} .v2e-vgl-zeile:has(>button)>:last-child{text-align:left}`,
@@ -54,8 +67,9 @@ export function regelnFuer(anker) {
     `${S} .v2f-zeit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}`,
     `${S} .v2f-zeit>div>b{font-size:var(--fs-lg);line-height:1.3}`,
     `@container v2e (max-width:30rem){${S} .v2f-zeit{grid-template-columns:minmax(0,1fr)}}`,
+    ...(zusatz ? zusatz(S) : []),
   ];
 }
 
 /** Le CSS à ajouter à V2Stil : vide si aucune clé de paquet n'est « an ». */
-export const seitenDazu = () => PAKETE.filter((p) => an(p.schluessel)).map((p) => regelnFuer(p.anker).join("")).join("");
+export const seitenDazu = () => PAKETE.filter((p) => an(p.schluessel)).map((p) => regelnFuer(p.anker, p.zusatz).join("")).join("");
