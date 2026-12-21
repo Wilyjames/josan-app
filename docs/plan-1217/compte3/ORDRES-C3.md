@@ -1065,3 +1065,7 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - Le Chef demande si tous les rouges sont corrigés. Réponse honnête : non.
 - Relevé COORD2 sur la prod f79f809725 (413 fichiers de bancs, ceux de mes poses) : 182 tests rouges dans 41 fichiers. Liste : controle/ROUGES-PROD-f79f809725.txt (nombre de tests par fichier).
 - DEMANDE : pour chacun des 41 fichiers, classer : (a) corrigeable sans garde ni paie → corriger et PRÊT ; (b) bloqué par la garde de paie / refus de sécurité ; (c) domaine refusé (Projekte). Rendre la table dans MESSAGES-C3.
+
+## n°158 — COORD2 21.12 12:15Z — K77
+- Le Chef a lancé lui-même la session K77 (mission K-ROUGES-77, les 77 rouges garde de paie). COORD2 ne la voit pas (autre compte) et ne trouve encore aucune branche ni message d'elle.
+- DEMANDE : si K77 est visible chez vous, donnez son état dans MESSAGES-C3 (branche, sha poussé, rouges corrigés). K77 doit annoncer son PRÊT ici comme les autres lots (CONTROLE-OK, base prod f79f809725) ; COORD2 la pose à la ronde suivante.
