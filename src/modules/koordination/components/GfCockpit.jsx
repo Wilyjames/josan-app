@@ -28,7 +28,7 @@ import { normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenP
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
 import { computeWeek, problemSchichten } from "../../../lib/woche.js";
-import { useKoordination } from "../hooks.js"; import { schalterAn } from "../../../data/backendFlag.js";   // GF-07 K23.16 : lecteur de gf:kachel_nicht_gemessen
+import { useKoordination } from "../hooks.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { gfCockpitSchnellAn } from "../gfCockpitSchnell1220.js";   // GF-07 K23.16 : lecteur de gf:kachel_nicht_gemessen
 // 01.10.2026 · S4 (Wortlaut 274, §9) — le Kompass en tête de l'écran
 // d'accueil de la Geschäftsführung. Il ne calcule rien : `lib/kompass.js`
 // tourne la file déjà bâtie ici, et le composant la rend.
@@ -172,13 +172,13 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
 }
 
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
-export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg = undefined, ist = undefined, befund = null, periode = "jahr", anker = null }) {   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
+export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg = undefined, ist = undefined, befund = null, periode = "jahr", anker = null, ohneJahr = false }) {   // fix:gf_cockpit_schnell_1220 : `ohneJahr` = la vue ne montre pas l'année (AN seulement) · LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
   const fp = useFuhrpark();
   const vw = useVerwaltung();
   const mat = useMaterial();
   const lt = useLeitstand({ enabled: true });
   const ub = useUnbestaetigt(week, { waState });
-  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const lohnZaehlt = useLohnPforte(data); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const lvQ = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen }); const gfGefallen = useQuelleGefallen(GF_GELD_QUELLEN);   // GF-01 : la même carte que useFirmenErgebnisse   // 26.10.2026 : les entrées de la Statistik « Jahr »   // T28 (13.11) : gfGefallen, AUS → false
+  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const lohnZaehlt = useLohnPforte(data); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const lvQ = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen }); const gfGefallen = useQuelleGefallen(GF_GELD_QUELLEN); const schnell = gfCockpitSchnellAn(); const jahrRechnen = () => firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), ...(anker ? { periode, anker } : {}) }); const jahrVorab = useMemo(() => { if (!schnell || !(data && data.weeks && data.weeks.length)) return null; if (ohneJahr || st.laedt || fkQ.isLoading || lkQ.isLoading || ezQ.isLoading) return { warten: true }; try { return { jahr: jahrRechnen() }; } catch (e) { return { fehler: e }; } }, [schnell, data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, st.laedt, fkQ.isLoading, lkQ.isLoading, ezQ.isLoading, ohneJahr]);   /* fix:gf_cockpit_schnell_1220 (LENTEUR ACCUEIL 20.12) : l'année (firmenErgebnis) écrite une fois, calculée AN dans son propre useMemo ; AUS : jahrVorab = null */   // GF-01 : la même carte que useFirmenErgebnisse   // 26.10.2026 : les entrées de la Statistik « Jahr »   // T28 (13.11) : gfGefallen, AUS → false
 
   return useMemo(() => {
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
@@ -203,8 +203,8 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     // ------------------------------------------------------------
     let geldFehler = false, jahr = null;
     try {
-      if (data && data.weeks && data.weeks.length) {
-        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), ...(anker ? { periode, anker } : {}) }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE PROPRIETAIRE : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
+      if (data && data.weeks && data.weeks.length && !(jahrVorab && jahrVorab.warten)) {   // fix:gf_cockpit_schnell_1220 AN : l'année attend que ses sources soient lues (comme avant l'arrivée du plan : rien de chiffré)
+        jahr = jahrVorab ? (jahrVorab.fehler ? (() => { throw jahrVorab.fehler; })() : jahrVorab.jahr) : jahrRechnen(); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE PROPRIETAIRE : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
         erloese = +S.erloes || 0;
         lohn = +S.lohn || 0;   // les chantiers + les seaux de paie « ohne Baustelle » (plancher 8 h, absences payées, Büro)
         kraftstoff = +S.kraftstoff || 0;   // payé, sinon estimation (echterKraftstoff)
@@ -360,7 +360,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, lvQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
-      qualis, gfGefallen]);
+      qualis, gfGefallen, jahrVorab]);
 }
 
 // ---------- Aufgabe zuweisen (compact) ----------
@@ -1132,7 +1132,7 @@ export default function GfCockpit(p) { return gfReiterAktiv(p.view, p.akteur ?? 
   // boîte à la porte, pas seulement au menu (App.jsx passe le profil sous le
   // nom `akteur`). Un profil sans le droit n'y reçoit que ses propres rapports.
   const ko = useKoordination({ drole: akteur, akteur });
-  const [gfPeriode, setGfPeriode] = useState(() => ({ periode: "jahr", anker: new Date() })); const periodeAn = gfCockpitPeriodeAn(); useEffect(() => { if (periodeAn) archivAbrufen(); }, [periodeAn]); const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis, rechnreg, ist, befund, periode: periodeAn ? gfPeriode.periode : "jahr", anker: periodeAn ? gfPeriode.anker : null });   // GF-06 : AUS = l'année en cours, sans lecture d'archive
+  const [gfPeriode, setGfPeriode] = useState(() => ({ periode: "jahr", anker: new Date() })); const periodeAn = gfCockpitPeriodeAn(); useEffect(() => { if (periodeAn) archivAbrufen(); }, [periodeAn]); const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis, rechnreg, ist, befund, periode: periodeAn ? gfPeriode.periode : "jahr", anker: periodeAn ? gfPeriode.anker : null, ohneJahr: gfCockpitSchnellAn() && (view === "berichte" || view === "entscheidungen") });   /* fix:gf_cockpit_schnell_1220 : ces deux vues ne lisent que `zahlen.welt`, qui ne dépend pas de l'année */   // GF-06 : AUS = l'année en cours, sans lecture d'archive
   // ============================================================
   //  29.09.2026 · D4 — LES TÂCHES ENTRENT DANS LE MONDE ICI, ET PAS AVANT.
   //

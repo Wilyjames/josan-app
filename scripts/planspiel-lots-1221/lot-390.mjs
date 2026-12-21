@@ -15,7 +15,7 @@ const HIER = path.dirname(new URL(import.meta.url).pathname);
 const DEPOT = path.resolve(HIER, "../..");
 const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([a-z-]+)(?:=(.*))?$/.exec(a); return m ? [m[1], m[2] ?? true] : [a, true]; }));
 const LOT = String(ARG.lot || "");
-if (!/^[a-z-]+$/.test(LOT)) throw new Error("--lot=<nom> manque");
+if (!/^[a-z0-9-]+$/.test(LOT)) throw new Error("--lot=<nom> manque");
 const AUS = path.join(DEPOT, `docs/plan-1217/compte3/captures-planspiel-${LOT}-1221`);
 const SZENE = "scripts/planspiel-lots-1221/szene/lot.html";
 const TZ = typeof ARG.tz === "string" ? ARG.tz : "Europe/Berlin";
