@@ -48,3 +48,12 @@ Texte visible et relevé de chaque vue : `captures-planspiel-v2-lage-1221/texte.
   (Vorwoche / Prognose, idempotents, profils Leitung) par les portes existantes : aucune porte neuve.
 - `pilot-173-174.test.js` : la liste exacte HORS_V2 reçoit la fiche `planspiel-v2-lage-1221.md` (comme n°116 pour
   concept-planspiel-innen-univers-1220.md) : sans elle, la ligne de plan.js demandée ne passe pas ce banc. Aucune assertion affaiblie.
+
+## Banc et voisins
+- Banc `src/modules/planspiel1215/host/lage1221/__tests__/lage-ort-1221.test.jsx` : 10/10 en UTC et en Europe/Berlin
+  (AUS : porte null, Pupitre.jsx 191 lignes, aucun import de la V2 ; AN : section, neuf parties, trois onglets montés).
+- Suite complète en UTC (10 123 fichiers) : aucun rouge ne cite un fichier du lot ; par rapport au premier essai, les 6 rouges
+  des gardes V2 sont partis ; 1 rouge Chromium sous charge (telPremium t4-fachbereiche) vert seul, sur la branche et sur la prod.
+  Les autres rouges de la suite sont ceux de l'environnement (identiques d'un essai à l'autre).
+- Europe/Berlin, voisins (planspiel1215, v2, zwillingRegler, design) : branche 399 rouges, prod 173df27d63 401 rouges ;
+  **0 nouveau rouge** (aucun rouge de la branche absent de la prod). UTC, gardes V2 + planspiel1215 + pilot : même jeu que la prod.
