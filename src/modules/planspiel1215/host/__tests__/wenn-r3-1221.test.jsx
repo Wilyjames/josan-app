@@ -7,6 +7,8 @@
 //   ③ la vue : les 11 parties (§1.2, §1.4, §2.4, §2.5, §8.1–§8.5, §10.3, §10.7) portées par les écrans montés, en mots du Chef ;
 //      clés R3 AN → les écrans existants s'affichent ; une clé AUS → « ausgeschaltet » (jamais l'écran, jamais un chiffre) ;
 //      données réelles AN → aucune copie montrée comme réelle ; aucun ✓ ; aucune clé changée par la vue.
+//   ④ HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : clé fix:planspiel_l5_ecrans_v2_1221 AUS = ③ à l'octet, aucun
+//      module V2 chargé ; AN = « Digitaler Zwilling » (§10.3, §10.7) monte V2Modi (concept:v2_ecran_modi_1218 AUS → « ausgeschaltet »).
 //  Lancé en UTC et en Europe/Berlin (TZ=… npx vitest run …). DONNÉES : aucune (rien n'est lu dans ce banc).
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -108,12 +110,16 @@ describe("③ la vue : la Zwilling-Steuerung montée, les 11 parties, rien d'inv
     expect(TEILE.filter((t) => !t.tab).flatMap((t) => t.teile)).toEqual(["10.3", "10.7"]);
     expect(TEILE.flatMap((t) => t.schalter)).not.toContain(WENN_R3_SCHALTER);
   });
-  it("la vue n'importe RIEN de la V2 : seulement ReglerPanel (hôte déjà inscrit), la carte des clés et son modèle", async () => {
+  it("la vue n'importe RIEN de la V2 en statique : ReglerPanel (hôte déjà inscrit), la carte des clés et son modèle ; seul import() = V2Zwilling.jsx (④)", async () => {
     const fs = await import("node:fs");
-    for (const f of ["../WennR3Ansicht1221.jsx", "../wennR31221.js", "../wennR3Modell1221.js"]) {
+    for (const f of ["../wennR31221.js", "../wennR3Modell1221.js"]) {
       const src = fs.readFileSync(new URL(f, import.meta.url), "utf8");
       expect(src.match(/(?:from\s*|import\s*\(\s*)["'][^"']*\/v2\/[^"']*["']/g)).toBeNull();
     }
+    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la vue est un hôte inscrit → V2Zwilling.jsx, par import() seulement
+    const vue = fs.readFileSync(new URL("../WennR3Ansicht1221.jsx", import.meta.url), "utf8");
+    expect(vue.match(/from\s*["'][^"']*\/v2\/[^"']*["']/g)).toBeNull();
+    expect(vue.match(/import\s*\(\s*["'][^"']*\/v2\/[^"']*["']/g)).toEqual(['import("../../v2/ansicht/zwilling/V2Zwilling.jsx"']);
     expect(fs.readFileSync(new URL("../WennR3Ansicht1221.jsx", import.meta.url), "utf8")).toContain('from "../../zwillingRegler/etape7/ReglerSeite.jsx"');
   });
   it("clés AN : l'entrée « Szenarien und Krise » monte la Zwilling-Steuerung sur l'onglet Szenarien ; un seul panneau", async () => {
@@ -159,5 +165,41 @@ describe("③ la vue : la Zwilling-Steuerung montée, les 11 parties, rien d'inv
       expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();
       expect(src).not.toMatch(/\(\?<[=!]/);
     }
+  });
+});
+
+describe("④ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  const FIX = "fix:planspiel_l5_ecrans_v2_1221";
+  const malen = async (karte) => { setzen(karte); const { default: V } = await ZUSATZ_ANSICHTEN.wennr3(); return renderToStaticMarkup(createElement(V, { innen: { titel: "Probe · Was wäre, wenn?" }, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Probe" }], onZiel() {}, onZurueck() {} })); };
+  const modi = (h) => h.slice(h.indexOf('data-teil="modi"'));
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", async () => {
+    const V = await import("../WennR3Ansicht1221.jsx");
+    const { SCHLUESSEL } = await import("../../../v2/pilot/plan.js");
+    expect(V.ECRANS_V2_SCHALTER).toBe(FIX);
+    expect(V.ecransV2An((k) => k === FIX)).toBe(true);
+    for (const an of [() => false, () => "an", () => { throw new Error("x"); }]) expect(V.ecransV2An(an)).toBe(false);
+    expect(SCHLUESSEL.filter((x) => x.key === FIX)).toHaveLength(0);
+  });
+  it("AUS : aucun module V2 chargé ; même HTML avant et après un chargement (la cause dite, data-blockiert)", async () => {
+    const V = await import("../WennR3Ansicht1221.jsx");
+    const karten = [alle({ [ECHT]: "an" }), alle(), { [WENN_R3_SCHALTER]: "an" }];
+    const vor = []; for (const k of karten) vor.push(await malen(k));
+    expect(V.ecransV2Stand()).toBeNull();
+    for (const h of vor) { expect(modi(h)).toContain(TEILE.find((t) => t.id === "modi").blockiert); expect(h).not.toContain("data-modi-montiert"); }
+    await V.ecransV2Laden();
+    const nach = []; for (const k of karten) nach.push(await malen(k));
+    expect(nach).toEqual(vor);
+  });
+  it("AN : §10.3 / §10.7 → V2Modi monté (plus la cause « noch nicht zu sehen ») ; clé de V2Modi AUS → « ausgeschaltet », jamais l'écran", async () => {
+    const V = await import("../WennR3Ansicht1221.jsx");
+    await V.ecransV2Laden();
+    const h = await malen(alle({ [ECHT]: "an", [FIX]: "an" }));
+    expect(modi(h)).toContain("data-modi-montiert");
+    expect(modi(h)).not.toContain(TEILE.find((t) => t.id === "modi").blockiert);
+    expect(modi(h).length).toBeGreaterThan(modi(await malen(alle({ [ECHT]: "an" }))).length);
+    expect(h).not.toMatch(/✓|✔|<select/);
+    const ohne = await malen(alle({ [ECHT]: "an", [FIX]: "an", "concept:v2_ecran_modi_1218": "aus" }));
+    expect(modi(ohne)).toContain(`: ${AUS_TEXT}`);
+    expect(modi(ohne)).not.toContain("data-modi-montiert");
   });
 });
