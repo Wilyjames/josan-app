@@ -16,7 +16,6 @@
 //  Écran : jamais le nom de la maison, ni une ville, ni le motif de l'annulation (« eine Unterkunft »). Aucune écriture.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { geldText } from "../ziel/geldText.js";
 
 export const V2_UNTERKUNFT_STORNO = "concept:v2_unterkunft_storno_1220";
 /** Vrai seulement si la clé dit « an » (carte passée, sinon la carte read_from déjà lue). Ne lève jamais. */
@@ -39,7 +38,7 @@ const istTag = (s) => /^\d{4}-\d{2}-\d{2}$/.test(txt(s));
 const datum = (s) => (istTag(s) ? txt(s).split("-").reverse().join(".") : "");
 const EURO = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /** Cents entiers → « 1.234,50 € ». */
-export const euroText = (cent) => geldText(EURO.format(cent / 100));   // n°91 (21.12, C2-ROUGES-SUITE) : le seul composeur « montant + € » de v2, texte identique à l'octet
+export const euroText = (cent) => `${EURO.format(cent / 100)} €`;
 
 /** Les frais saisis, indexés par contrat. Une ligne invalide est ignorée (jamais devinée). → Map vertragId → { cent, am } */
 export function restIndex(zeilen) {

@@ -10,7 +10,6 @@
 // ============================================================
 import { useCallback, useEffect, useState } from "react";
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { appSupabase } from "../kern/appTor.js";   // C2-ROUGES-SUITE (21.12) : la porte commune (A61), jamais src/supabase.js (qui tire la paie : keine-paie)
 import { UEBERGANG, PROFIL_NAME } from "./plan.js";
 
 export const V2_PILOT_PASSAGE = "concept:v2_pilot_passage_1220";
@@ -65,12 +64,11 @@ function punktZeile(key, l) {
 export const meinPunkt = (profil) => PUNKTE.find((k) => PUNKT_PROFIL[k] === profil) || null;
 
 /** Les portes réseau (injectables pour les bancs). Le client est chargé au premier appel seulement. */
-async function client() { return appSupabase(); }   // déposé par src/supabase.js (toujours chargé dans l'app) ; porte vide → null
+async function client() { const { supabase } = await import("../../../supabase.js"); return supabase; }
 export function passagePorten(laden = client) {
   return {
     async lesen() {
       const s = await laden();
-      if (!s) return { fehler: true };
       const { data, error } = await s.from(TABELLE).select("punkt, wert, profil, am").order("am", { ascending: true }).limit(200);
       if (error) return tabelleFehlt(error) ? { fehlt: true } : { fehler: true };
       return { zeilen: Array.isArray(data) ? data : [] };
@@ -78,7 +76,6 @@ export function passagePorten(laden = client) {
     async setzen(punkt, wert) {
       if (!PUNKT_PROFIL[punkt] || typeof wert !== "boolean") return { fehler: true };
       const s = await laden();
-      if (!s) return { fehler: true };
       const { error } = await s.from(TABELLE).insert({ punkt, wert, profil: PUNKT_PROFIL[punkt] });
       if (error) return { fehler: true, code: error.code || null, fehlt: tabelleFehlt(error) };
       return { ok: true };
