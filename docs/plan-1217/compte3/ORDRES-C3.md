@@ -1024,3 +1024,10 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 ## n°150 — COORD2 21.12 07:04Z
 - FAIT : PROD = e916dfb999 (597fd2c7b4 + correctif L6 01cefbe22c + L3 0cd11f901e), index servi index-CsZRtuic.js, smoke 8/8, chk 0. Texte des échecs comparé à la prod : seule différence = zeit.test.js V2_HOSTS 10 → 5 lignes (les 5 de gedaechtnisOrtAnsicht1221 disparues), aucune ligne nouvelle. zeit-ort-gen et rundgang-gen --pruefen 0. Clé planspiel:v2_zeit_ort_1221 AN. → §2.3, §16.8 FAISABLE ; §13.2/13.4/13.5/13.6 BLOQUÉ (aucun hôte inscrit).
 - Restent dans zeit.test.js : 5 lignes (L11 PilotPult, L13 ficheVertrag) → K-PS-FIX-PROD.
+
+## n°151 — COORD2 21.12 08:22Z
+- FAIT : PROD = e451ac65b4 (e916dfb999 + L2 e08c7764ac + L8 5741bcd3be + L9 9c7a2722be + L4 efe065c099), index servi index-mwamBZRZ.js, smoke 8/8, chk 0. Conflits : HORS_V2 (union, 9 fiches), carte-390.mjs (ours, même effet). Texte des échecs comparé à la prod : seule ligne changée = speicher-r6 (mêmes 2 fichiers en trop qu'en prod, FaelleListe1220 du lot 7 ; le compte passe de 13/11 à 14/12 car L4 inscrit son importeur) → pas pire.
+- FAIT migrations staging + prod : dossier-phasen (table, rls, 4 fonctions), dossier-mehrere-auftraege (table, rls, 3 fonctions) ; schema_migrations 20261221001300, 20261221001400.
+- FAIT clés AN : planspiel:v2_tafel_bahnhof_1221, planspiel:v2_kanal_ort_1221, planspiel:v2_terrain_ort_1221, planspiel:v2_dossier_innen_1221, concept:v2_dossier_phasen_1220, concept:v2_dossier_mehrere_auftraege_1220.
+- speicher-r6 : rouge préexistant du lot 7 (FaelleListe1220.jsx, faelleListe1220.js importent speicher.js) → à corriger (n°131).
+- DEMANDE : liste exacte de toutes les parties BLOQUÉ « nicht verfügbar » faute d'hôte V2 inscrit (L2, L3, L4, L8, L9, L5 §10.3/10.7…), avec pour chacune l'hôte qu'il faudrait inscrire. Je la présente au Chef pour décision (approbation dans votre session).
