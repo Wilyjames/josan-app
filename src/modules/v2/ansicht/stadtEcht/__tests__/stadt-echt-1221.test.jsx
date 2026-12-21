@@ -123,3 +123,14 @@ describe("L15 · droits non lus / refusés : rien de la semaine n'est montré", 
     expect(s).toContain("data-v2-verweigert"); expect(s).not.toMatch(/data-verdikt-id=/); expect(s).not.toContain('data-gelesen="ja"');
   });
 });
+
+describe("L15 · point 4 : DatumDe réécrit les dates ISO en TT.MM.JJJJ (règle pure, même texte qu'anzeigeDatum)", () => {
+  it("datenUmschreiben sans document : 0, rien touché", async () => {
+    const { datenUmschreiben } = await import("../DatumDe.jsx");
+    expect(datenUmschreiben(null)).toBe(0);
+  });
+  it("la couche réelle enveloppe chaque partie reprise", () => {
+    karte({ [KEY]: "an", ...LESEN }); appStandMelden(echtStand(), { an: () => true });
+    for (const offen of ["dossier", "krise", "1640"]) expect(r(h(V2StadtEcht, { dienste: DIENSTE, offen }))).toContain("data-v2-datum-de");
+  });
+});

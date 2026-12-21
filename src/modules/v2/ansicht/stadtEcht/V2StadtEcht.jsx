@@ -23,6 +23,7 @@ import { useAppStand, Verweigert } from "../../anschluss/QuellenBand.jsx";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { V2Nachweis } from "../ressourcen/V2Nachweis.jsx";
 import { KriseEcht1640, ECHTE_DIENSTE } from "../kriseEcht/KriseEcht1640.jsx";
+import { DatumDe } from "./DatumDe.jsx";   /* point 4 (COORD3) : dates ISO des écrans repris → TT.MM.JJJJ, dans cette couche seulement */
 
 export const NICHT_GELESEN = "nicht gelesen";
 /** La « copie » donnée à useV2Verdikte : RIEN. Lecture AUS → null → « nicht gelesen », jamais A · B · C. */
@@ -71,7 +72,7 @@ export function V2StadtEcht({ dienste = ECHTE_DIENSTE, offen = null } = {}) {
           </button>
         </div>
         {an ? (
-          <div className="v2e-stapel" data-teil="7.5">
+          <DatumDe><div className="v2e-stapel" data-teil="7.5">
             {grund ? <NichtGelesen text={grund} teil="7.5" /> : !L.darf.plan ? <div data-gelesen="nein"><Verweigert L={L} /></div> : (
               <>
                 <p className="v2e-leise" data-v2-stadt-echt="" data-gelesen="ja">{tt("Einsätze dieser Woche")}: {tt(!verdikte ? NICHT_GELESEN : verdikte.length ? verdikteZaehlen(verdikte) : "keine")}</p>
@@ -84,7 +85,7 @@ export function V2StadtEcht({ dienste = ECHTE_DIENSTE, offen = null } = {}) {
                   : verdikte && verdikte.length ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund und Quellen.")}</p> : null}
               </>
             )}
-          </div>
+          </div></DatumDe>
         ) : null}
         <div className="v2e-stapel" data-v2-wenn="">
           <p className="v2e-ueber">{tt("Was wäre, wenn?")}</p>
@@ -97,15 +98,15 @@ export function V2StadtEcht({ dienste = ECHTE_DIENSTE, offen = null } = {}) {
           ))}
         </div>
       </div>
-      {frage === "dossier" ? (grund ? <div className="v2e-karte" data-anker="v2.stadt.echt.dossier"><NichtGelesen text={grund} teil="7.7 17.2" /></div> : <div data-anker="v2.stadt.echt.dossier" data-teil="7.7 17.2"><EchtDossier zu={() => setFrage(null)} /></div>) : null}
+      {frage === "dossier" ? (grund ? <div className="v2e-karte" data-anker="v2.stadt.echt.dossier"><NichtGelesen text={grund} teil="7.7 17.2" /></div> : <div data-anker="v2.stadt.echt.dossier" data-teil="7.7 17.2"><DatumDe><EchtDossier zu={() => setFrage(null)} /></DatumDe></div>) : null}
       {frage === "krise" ? (grund ? <div className="v2e-karte" data-anker="v2.stadt.echt.krise"><NichtGelesen text={grund} teil="9.1 9.2 9.3 7.9" /></div> : (
         <div data-anker="v2.stadt.echt.krise">
-          <div data-teil="9.1 9.2 9.3"><EchtKrise /></div>
-          <div data-teil="7.9"><V2Nachweis /></div>
+          <div data-teil="9.1 9.2 9.3"><DatumDe><EchtKrise /></DatumDe></div>
+          <div data-teil="7.9"><DatumDe><V2Nachweis /></DatumDe></div>
         </div>
       )) : null}
       {frage === "1640" ? (!echt ? <div className="v2e-karte" data-anker="v2.stadt.echt.1640"><NichtGelesen text={warumNichtGelesen({ echt, stand: true })} teil="9.4 9.6" /></div>
-        : <div data-anker="v2.stadt.echt.1640" data-teil="9.4 9.6"><KriseEcht1640 dienste={dienste} /></div>) : null}
+        : <div data-anker="v2.stadt.echt.1640" data-teil="9.4 9.6"><DatumDe><KriseEcht1640 dienste={dienste} /></DatumDe></div>) : null}
     </section>
   );
 }

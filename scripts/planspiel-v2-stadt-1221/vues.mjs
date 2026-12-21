@@ -8,6 +8,8 @@ export const NICHT_GELESEN = `p=chefin&alle=1&an=${KEY}&aus=concept:v2_ecran_sta
 
 const hin = async (p, sel) => { await p.waitForSelector(sel, { timeout: 60000 }); await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "start" }), sel); await p.waitForTimeout(800); };
 const muss = async (p, sel) => { const n = await p.$$eval(sel, (e) => e.length); if (!n) throw new Error(`absent : ${sel}`); return n; };
+/** Point 4 (COORD3) : aucune date ISO dans la couche réelle (TT.MM.JJJJ). */
+const ohneIso = async (p) => { const t = await p.$eval('[data-anker="v2.stadt.echt"]', (e) => e.innerText); const m = /\b\d{4}-\d{2}-\d{2}\b/.exec(t); if (m) throw new Error(`date ISO visible : ${m[0]}`); return "aucune date ISO"; };
 const geste = (g) => async (p) => { await hin(p, '[data-anker="v2.stadt.echt"]'); await p.click(`[data-geste="${g}"]`); await p.waitForTimeout(2500); };
 
 const avant = async (p) => {
@@ -17,7 +19,8 @@ const avant = async (p) => {
   return "aucune couche V2 sous la ville (clé AUS)";
 };
 
-export const VUES = [
+const mitIso = (v) => (v.id.startsWith("apres") ? { ...v, tun: async (p) => { const n = (await v.tun(p)) || ""; return `${n} ${await ohneIso(p)}`.trim(); } } : v);
+const ROH = [
   { id: "avant-unter-der-stadt", query: AVANT, titel: "AVANT (toutes les parties) : Planspiel, sous la ville, clé AUS : pas de couche V2", tun: avant },
   { id: "apres-7.5-verdikte", query: APRES, titel: "APRÈS §7.5 : sous la ville › « Verdikte dieser Woche » › un verdict touché : Grund und Quellen", text: '[data-anker="v2.stadt.echt"]',
     tun: async (p) => { await hin(p, '[data-anker="v2.stadt.echt"]'); await muss(p, '[data-teil="7.5"] [data-gelesen="ja"]'); await p.click('[data-anker="v2.stadt.echt"] button.v2e-vd'); await p.waitForTimeout(800); await muss(p, '[data-anker="v2.stadt.echt"] [data-verdikt]'); return "verdict ouvert"; } },
@@ -32,3 +35,4 @@ export const VUES = [
   { id: "apres-nicht-gelesen", query: NICHT_GELESEN, titel: "APRÈS, lecture des données réelles AUS : chaque partie dit « nicht gelesen » (jamais A · B · C)", text: '[data-anker="v2.stadt.echt"]',
     tun: async (p) => { await geste("v2-stadt-echt-krise")(p); await hin(p, '[data-anker="v2.stadt.echt"]'); await muss(p, '[data-gelesen="nein"]'); const t = await p.$eval('[data-anker="v2.stadt.echt"]', (e) => e.innerText); if (/erfunden|A · B · C/.test(t)) throw new Error("copie visible"); } },
 ];
+export const VUES = ROH.map(mitIso);

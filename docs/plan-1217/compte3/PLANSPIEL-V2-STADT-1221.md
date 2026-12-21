@@ -2,7 +2,7 @@
 
 Ordres n°138 (Chef : « tout le concept en production avec le Planspiel fonctionnel ») et n°142 (COORD2 : « rien d'éteint »).
 Carte : `docs/plan-1217/compte3/PLANSPIEL-CARTE-CONCEPT-1221.md` (branche c3/planspiel-carte-1221 @4db629b9e0), remarques 3 et 4, captures 06, 07, 08.
-Branche : `c3/planspiel-v2-stadt-1221`, partie de la prod 5dbcd8167e.
+Branche : `c3/planspiel-v2-stadt-1221`, partie de la prod 5dbcd8167e ; prod 2aab7d64a8 fusionnée EN AVANT (ordre COORD3 ; seul conflit : l'index des fiches, régénéré par son script).
 
 ## Ce qui est fait
 
@@ -43,14 +43,17 @@ Captures en UTC : mêmes noms suffixés `-utc`. Textes visibles : `texte-Europe-
 ## Écarts (déclarés)
 
 1. **§7.9** : le Machbarkeitsnachweis n'a pas de lecteur réel (`ressourcen/V2Nachweis.jsx` : « Données réelles : non branchées ici → nicht gelesen ») ; l'écran est dans le Planspiel, il dit « Nachweis aus echten Daten: nicht gelesen ». Un lecteur réel est un autre lot (rien d'inventé ici).
-2. **§9.4, §9.6** : l'écran lit les dossiers RÉELS stockés (`zwilling_entscheidungen_lesen`, lecture seule) ; il ne montre un dossier que si le stockage des dossiers (`concept:v2_dossier_1218`, état prod non lu par moi) est AN et qu'un dossier existe ; sinon « Entscheidungsdossiers sind aus: nicht gelesen » / « Kein Entscheidungsdossier gespeichert. ». Je n'allume rien.
+2. **§9.4, §9.6** : l'écran lit les dossiers RÉELS stockés (`zwilling_entscheidungen_lesen`, lecture seule). Le stockage des dossiers `concept:v2_dossier_1218` est **AN en prod** (`docs/plan-1217/CLES-AN-PROD.txt`, relevé 19.12 09:10Z ; `src/__tests__/c2-prod-r0-1219/karte-prod-r0-1219.json`, rallumée « an_0632_R1 » après l'incident). Sans dossier enregistré : « Kein Entscheidungsdossier gespeichert. ». Je n'allume rien.
 3. **Semaine lue** : les parties §7.5, §7.7, §9.1–9.3, §17.2 lisent la semaine que le relais du Wochenplan dépose (`anschluss/appStand.js`). Si le Chef n'a pas encore ouvert le Wochenplan dans la session, elles disent « nicht gelesen » avec la marche à suivre.
 4. **§9.3 « trois plans »** : l'écran réel existant montre deux plans (P0, P1) et le repli (« Rückfall ») ; je ne recode pas un troisième plan.
 5. **Titre** : « Krise A · B · C » devient « Krise auf der echten Woche » (A · B · C n'existe que sur la copie inventée).
 6. **Pas de ligne plan.js** : voir « Ce qui est fait » (clé `planspiel:`, banc `pilot-173-174` à liste exacte des clés `concept:` ; règle REPLI).
-7. **Écrans réels repris tels quels** (non modifiés ici, hors de ce lot) : le bandeau des sources d'`EchtKrise` écrit la semaine en ISO (« 2026-12-14 – 2026-12-20 ») ; la raison d'un verdict « deux fois eingeteilt » cite les repères de semaine du moteur (« KW51-2026|0|0 »). Je le note, je ne touche pas ces écrans.
+7. **Dates (point 4 de COORD3)** : dans MA couche, les dates ISO des écrans réels repris (bandeau des sources d'`EchtKrise`…) s'affichent en TT.MM.JJJJ : `stadtEcht/DatumDe.jsx` réécrit, après chaque rendu, les nœuds de texte du sous-arbre par `v2/zeit/anzeigeDatum.js` (comme L2) ; `EchtKrise` n'est pas modifié ; hors de ma couche, rien ne change. Banc navigateur : chaque vue « apres-* » LÈVE si une date ISO est visible (14/14 ok, UTC et Berlin).
+8. **Repères du moteur** : la raison d'un verdict « zweimal eingeteilt » cite les repères de semaine du moteur (« KW51-2026|0|0 ») ; écran existant, non touché ici.
 
 ## Banc
+
+- **R33** (`src/modules/v2/recette/__tests__/recette.test.js`, n°145) : vert en UTC et en Europe/Berlin. **V2_HOSTS** (`src/modules/v2/zeit/__tests__/zeit.test.js`) : tous les fichiers de ce lot sont DANS `src/modules/v2` (stadtHost.jsx, stadtEcht/*) ; aucun fichier hors de v2 n'importe la V2 de plus (l'hôte `PlanspielTor.jsx` → `ansicht/stadt/stadtHost.jsx` est déjà inscrit, cible inchangée). Les 10 lignes de « treffer » après la fusion viennent toutes de la prod 2aab7d64a8 (`planspiel1215/host/ficheVertrag1221.js`, `gedaechtnisOrtAnsicht1221.jsx`, `pupitre/PilotPult.jsx`) : **0 ligne de ce lot**, mêmes 10 lignes sur la prod.
 
 - `src/modules/v2/ansicht/stadtEcht/__tests__/stadt-echt-1221.test.jsx` : clé (nom, plan.js, valeurs AUS), AUS = même élément qu'hier dans l'hôte, AN sans lecture → « nicht gelesen » et 0 copie, AN + semaine → chaque partie présente, droits refusés → refus. Aucun module de paie chargé.
 - Navigateur (hôte réel) : vues `scripts/planspiel-v2-stadt-1221/vues.mjs` ; chaque vue LÈVE si sa partie manque.
@@ -58,8 +61,10 @@ Captures en UTC : mêmes noms suffixés `-utc`. Textes visibles : `texte-Europe-
 
 ## Résultats
 
-- Banc du lot : 21/21 vert en UTC et en Europe/Berlin.
-- Navigateur, hôte réel : 7/7 vues ok en UTC et en Europe/Berlin (`texte-UTC.json`, `texte-Europe-Berlin.json`).
-- Voisins (src/modules/v2, src/modules/planspiel1215, zwillingRegler/leitstand, c2-prod-r0, c2-aus-octet-global, c2-sans-kopie, c2-seul-allumage-21, c2-seul-moteurs-1216-tete ; 11 559 tests) : rouges de la branche rejoués sur la prod 5dbcd8167e → **0 nouveau rouge** en UTC et en Europe/Berlin. Seule différence vue en UTC : `wochenplan-v2-unten-1220-browser.test.js` (« mesure et capture ») ; il échoue aussi sur la prod, seul, en UTC et en Europe/Berlin (banc qui dépend de l'heure) — pas de ce lot.
+- Après fusion de la prod 2aab7d64a8 : banc du lot + recette.test.js (R33) : 47/47 vert en UTC et en Europe/Berlin.
+- Navigateur, hôte réel : 7/7 vues ok en UTC et en Europe/Berlin, chacune sans date ISO visible (`texte-UTC.json`, `texte-Europe-Berlin.json`).
+- Voisins après fusion (même liste + recette.test.js et zeit.test.js, 11 631 tests) : rouges de la branche rejoués sur la prod 2aab7d64a8 → **0 nouveau rouge**. Trois écarts de la passe complète, vérifiés un par un : `bildschirme-1219` et `ablesung-diff-1219` (UTC) et `verstehen-1219` (Berlin) sont VERTS lancés seuls sur la branche (charge de la passe) ; `wochenplan-v2-unten-1220-browser` échoue de la même façon sur la prod lancé seul. `zeit.test.js` « V2_HOSTS » : même rouge sur la prod (les 10 lignes de la prod, 0 de ce lot).
+- AUS = octet après fusion : empreintes prod 2aab7d64a8 = branche, UTC et Berlin (3ac5b35d29408107 / 3ac5b35d29408107 / a5ffff4fbd49aadc).
+- (Avant fusion, base 5dbcd8167e) Voisins (src/modules/v2, src/modules/planspiel1215, zwillingRegler/leitstand, c2-prod-r0, c2-aus-octet-global, c2-sans-kopie, c2-seul-allumage-21, c2-seul-moteurs-1216-tete ; 11 559 tests) : rouges de la branche rejoués sur la prod 5dbcd8167e → **0 nouveau rouge** en UTC et en Europe/Berlin. Seule différence vue en UTC : `wochenplan-v2-unten-1220-browser.test.js` (« mesure et capture ») ; il échoue aussi sur la prod, seul, en UTC et en Europe/Berlin (banc qui dépend de l'heure) — pas de ce lot.
 - Générés : `node scripts/zwilling-fichen-index.mjs --pruefen` 0 (index régénéré par son script : + la clé neuve). `node scripts/v2-registre/registre.mjs --check` vaut 1 sur la prod 5dbcd8167e comme sur la branche (registre déjà en retard en prod, différence sans lien avec ce lot) : non régénéré ici, je le signale.
 - Fichiers épinglés : 0 ligne (PlanspielTor*, MeinZwilling.jsx, V2MeinZwilling.jsx, App.jsx, styles.js… non touchés). Aucune garde ni banc de garde modifié. Ni paie, ni Projekte, ni supabase/.
