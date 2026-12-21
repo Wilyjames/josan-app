@@ -9,9 +9,9 @@
 - **Regelkreis** (`lesen/regelkreis.js`) : un Ziel que la Leitung n'a pas réglé n'est plus « kein eigenes Ziel / nicht gemessen ». Ordre : Manuell (ligne de `zwilling_soll_lesen`) → Automatisch (déduit du Gesamt-Ziel réglé, sinon médiane des 4 meilleures semaines sur 12 si l'hôte passe `anteile`) → Standard (Startwerte du concept ch. 11 ; Gesamt-Ziel 95 %, proposition à valider). Chaque entrée porte `einstellung` = « Standard » | « Automatisch » | « Manuell ».
 - **Steuerpult** (`lesen/pupitre.js`) : un Ablauf que personne n'a réglé prend le Standard 4 (au lieu de 1), toujours borné par son plafond ; `einstellung` dit l'origine.
 - **Zentrale** (`lesen/zentrale.js`) : la Selbstständigkeit d'un Bereich n'est plus « nicht eingestellt » : réglée → « Manuell », sinon « Stufe 4 · … · Standard ».
-- **Ville › Einstellen** (`host/werte.js#werteEingestellt`, monté par `host/appDaten.jsx`) : les Ziele de la ville (Gesamt-Ziel, Bahnhöfe 2, 3, 4, 5, 7 ; jamais 6) ont toujours une valeur quand la lecture a réussi ; leur origine est dans `PL_APP.werteHerkunft` (l'affichage du mot dans le rendu généré de la ville revient à la fenêtre de la ville).
+- **Ville › Einstellen** (`host/werte.js#werteAus` → `werteEingestellt`, la clé lue sur la carte de l'app ; `host/appDaten.jsx` intouché) : les Ziele de la ville (Gesamt-Ziel, Bahnhöfe 2, 3, 4, 5, 7 ; jamais 6) ont toujours une valeur quand la lecture a réussi ; leur origine est rendue par `werteEingestellt(...).herkunft` (l'affichage du mot dans le rendu généré de la ville revient à la fenêtre de la ville).
 - Lecture ratée : « nicht gemessen » / « nicht gelesen », jamais un chiffre.
 
-**Ce que la clé ne fait PAS** : elle ne change aucun niveau d'exécution réelle (lib/vernetzung, serveur) ; elle n'écrit rien ; aucune paie ; aucun montant.
+**Ce que la clé ne fait PAS** : elle ne change aucun niveau d'exécution réelle (Vernetzung, serveur) ; elle n'écrit rien ; aucune paie ; aucun montant.
 
 **Bancs** : `src/modules/planspiel1215/lesen/__tests__/eingestellt-1221.test.js` (Planspiel neuf sans réglage, relevé `lesenEinstellung1221`, Manuell, Automatisch, lecture ratée, clé AUS, concordance des copies pures).

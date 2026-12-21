@@ -80,7 +80,7 @@ export function autopilotStufe(gesetzt, bereichStufe = null) {
   return { stufe: STUFE_STANDARD, herkunft: HERKUNFT.standard };
 }
 
-/** La classe d'une source du lecteur unique stufeFuer (lib/vernetzung/stufe.js). */
+/** La classe d'une source du lecteur unique stufeFuer (stufe.js de la Vernetzung). */
 export function stufeHerkunft(quelle) {
   if (quelle === "standard") return HERKUNFT.standard;
   if (quelle === "kette" || quelle === "domaene") return HERKUNFT.auto;

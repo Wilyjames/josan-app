@@ -23,5 +23,7 @@ describe("werteEingestellt", () => {
     expect(werteEingestellt({ soll: null, karte: AN })).toEqual({ werte: {}, herkunft: {} });
     const soll = { soll: [{ ziel: "glied:3", wert: 0.9, einheit: "anteil" }] };
     expect(werteEingestellt({ soll, karte: {} })).toEqual({ werte: werteAus({ soll }), herkunft: {} });
+    expect(werteAus({ soll: { soll: [] } })).toEqual({});   // carte de l'app absente : AUS
+    expect(werteAus({ soll: { soll: [] }, karte: AN })["soll.glied.3"]).toBe(97);   // AN : la ville a ses valeurs
   });
 });

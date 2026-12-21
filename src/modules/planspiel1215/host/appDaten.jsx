@@ -6,7 +6,7 @@
 // ============================================================
 import { neuMalen } from "./neuMalen.js";
 export { quellenLesen } from "./quellen.js";
-import { werteEingestellt } from "./werte.js";
+import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus, LESER } from "./quellen.js";
 import { alleLesen, ficheLeser } from "./leser.js";
 import { projekteDerWoche, ketteAus } from "./quellenLeser.js";
@@ -59,9 +59,8 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   if (seitBlickAn() && rechtOderListe1219("verlauf.alle_lesen", profil, PLANSPIEL_PROFILE) && (!teil || teil.has("fil"))) { if (laden && laden.filPorten) app._filPorten = laden.filPorten;   /* les portes de la scène de banc ; l'app : celles de seitHost */ try { const { seitLesen } = await import("./seitHost.jsx"); q.fil = await seitLesen(app, profil); } catch { q.fil = { verlauf: null }; } }
   const lesen = alleLesen(q, { profil, heute });
   const rechte = rechteAus(q, profil);
-  const { werte: w, herkunft: wh } = werteEingestellt({ soll: q.soll, regler: q.regler, selbst: q.selbst, karte: q.karte });   // C2-PS-EING (planspiel:eingestellt_1221 ; AUS : werteAus, à l'octet)
+  const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
   app.werte = Object.keys(w).length ? w : null;
-  if (Object.keys(wh).length) app.werteHerkunft = wh;
   app.meineSchritte = schritteAusLesen(lesen.ablaeufe, q.meinZwilling);
   // HOTFIX 16.12 : les vrais projets de la semaine (au plus 3) à la place des chantiers inventés ; null = pas lu
   try { app.projekte = projekteDerWoche(q.leitstand || null, heute); } catch { app.projekte = null; }
