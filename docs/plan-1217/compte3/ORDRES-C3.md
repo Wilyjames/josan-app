@@ -1184,7 +1184,7 @@ h80 en prod 042658976e (index-Dk15b4IJ.js, staging/prod smoke 4/4, chk 0). NEU-U
 Migration 20261221090000_klassen_nachtrag_1219.sql posée staging puis prod (2 tables classées « betrieb »).
 Clés AN : css:neu_unten_1221, planspiel:konzept_entscheidung_1221.
 
-## n°182 — COORD2 21.12 23:55Z
+## n°182 — COORD2 21.12 23:47Z
 h81 en prod 36289ec230 (index-V9OtYQCk.js, staging/prod smoke 4/4, chk 0). Machbarkeit P2 60ef9d4807 (onglet Baustellen + fiche, calcul de wochePruefen), Seit-Blick echt d93ac386a0. spaet.js : machbarkeitAnlegen(wennSimAnlegen(app0)). Bancs 1099 fichiers : 6 rouges (prod 7), seule ligne nouvelle = compteur pilot-1218 connu.
 Clés AN : planspiel:machbarkeit_1221, fix:planspiel_seit_blick_echt_1221.
 Fenêtres ouvertes : C2-ROUGES-URGENT, C2-VITESSE, C2-NICHT-GELESEN, C2-GARDES-RETRAIT-4, C2-PS-KONZEPT-ENTSCHEIDUNG-2 ; ordre permanent rouges dans EXIGENCES-CHEF-1221.md.
