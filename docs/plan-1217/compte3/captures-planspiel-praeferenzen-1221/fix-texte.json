@@ -1,0 +1,110 @@
+{
+ "vorher-quartiere-block": {
+  "titel": "AVANT (clé AUS) : « Quartiere » › le bloc du lot L7 — trois parties, pas de Vorlieben",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "teil": false,
+   "arten": [],
+   "kandidaten": 0,
+   "zeilen": 0,
+   "meldung": "",
+   "gespeichert": [],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Hier nicht verfügbar. Die Karte „Neue Baustelle“ bleibt in Mein Zwilling erreichbar. Posten nach vertraglicher Priorität Hier nicht verfügbar."
+ },
+ "nachher-7.3-leer": {
+  "titel": "APRÈS : « Quartiere » › ④ Vorlieben (nur bei Gleichstand) — rien d'enregistré, la règle du départage",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220,planspiel:v2_praeferenzen_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "teil": true,
+   "arten": [],
+   "kandidaten": 0,
+   "zeilen": 0,
+   "meldung": "",
+   "gespeichert": [],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Hier nicht verfügbar. Die Karte „Neue Baustelle“ bleibt in Mein Zwilling erreichbar. Posten nach vertraglicher Priorität Hier nicht verfügbar. Vorlieben (nur bei Gleichstand) Was das Büro bevorzugt: ein Fahrzeug, ein Material oder eine Person für einen Posten. Der Zwilling nimmt die Vorliebe nur, wenn zwei Lösungen sonst gleich gut sind. Ohne Vorliebe ändert sich nichts. Hier nicht verfügbar."
+ },
+ "nachher-7.3-fahrzeug-wahl": {
+  "titel": "APRÈS : ④ › Fahrzeug › FZ-01 choisi, « überall » (avant « Als Vorliebe merken »)",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220,planspiel:v2_praeferenzen_1221",
+  "tz": "Europe/Berlin",
+  "ok": false,
+  "notiz": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-pq-team] [data-teil=\"praeferenzen\"] [data-art=\"fahrzeug\"]').first()\u001b[22m\n",
+  "fehler": [],
+  "pruef": {
+   "teil": true,
+   "arten": [],
+   "kandidaten": 0,
+   "zeilen": 0,
+   "meldung": "",
+   "gespeichert": [],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Hier nicht verfügbar. Die Karte „Neue Baustelle“ bleibt in Mein Zwilling erreichbar. Posten nach vertraglicher Priorität Hier nicht verfügbar. Vorlieben (nur bei Gleichstand) Was das Büro bevorzugt: ein Fahrzeug, ein Material oder eine Person für einen Posten. Der Zwilling nimmt die Vorliebe nur, wenn zwei Lösungen sonst gleich gut sind. Ohne Vorliebe ändert sich nichts. Hier nicht verfügbar."
+ },
+ "nachher-7.3-gemerkt": {
+  "titel": "APRÈS : ④ › « Als Vorliebe merken » : Fahrzeug FZ-01 überall, puis Büro (une personne) pour la première Baustelle de la semaine — enregistrés et relus",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220,planspiel:v2_praeferenzen_1221",
+  "tz": "Europe/Berlin",
+  "ok": false,
+  "notiz": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-pq-team] [data-teil=\"praeferenzen\"] [data-art=\"fahrzeug\"]').first()\u001b[22m\n",
+  "fehler": [],
+  "pruef": {
+   "teil": true,
+   "arten": [],
+   "kandidaten": 0,
+   "zeilen": 0,
+   "meldung": "",
+   "gespeichert": [],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Hier nicht verfügbar. Die Karte „Neue Baustelle“ bleibt in Mein Zwilling erreichbar. Posten nach vertraglicher Priorität Hier nicht verfügbar. Vorlieben (nur bei Gleichstand) Was das Büro bevorzugt: ein Fahrzeug, ein Material oder eine Person für einen Posten. Der Zwilling nimmt die Vorliebe nur, wenn zwei Lösungen sonst gleich gut sind. Ohne Vorliebe ändert sich nichts. Hier nicht verfügbar."
+ },
+ "nachher-7.3-entfernt": {
+  "titel": "APRÈS : ④ › « Entfernen » sur la première Vorliebe : retirée et relue",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220,planspiel:v2_praeferenzen_1221",
+  "tz": "Europe/Berlin",
+  "ok": false,
+  "notiz": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-pq-team] [data-teil=\"praeferenzen\"] [data-art=\"fahrzeug\"]').first()\u001b[22m\n",
+  "fehler": [],
+  "pruef": {
+   "teil": true,
+   "arten": [],
+   "kandidaten": 0,
+   "zeilen": 0,
+   "meldung": "",
+   "gespeichert": [],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Hier nicht verfügbar. Die Karte „Neue Baustelle“ bleibt in Mein Zwilling erreichbar. Posten nach vertraglicher Priorität Hier nicht verfügbar. Vorlieben (nur bei Gleichstand) Was das Büro bevorzugt: ein Fahrzeug, ein Material oder eine Person für einen Posten. Der Zwilling nimmt die Vorliebe nur, wenn zwei Lösungen sonst gleich gut sind. Ohne Vorliebe ändert sich nichts. Hier nicht verfügbar."
+ },
+ "nachher-7.3-material": {
+  "titel": "APRÈS : ④ › Material : les articles de la semaine (Projekt n'est pas proposé)",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220,planspiel:v2_praeferenzen_1221",
+  "tz": "Europe/Berlin",
+  "ok": false,
+  "notiz": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-pq-team] [data-teil=\"praeferenzen\"] [data-art=\"material\"]').first()\u001b[22m\n",
+  "fehler": [],
+  "pruef": {
+   "teil": true,
+   "arten": [],
+   "kandidaten": 0,
+   "zeilen": 0,
+   "meldung": "",
+   "gespeichert": [],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Materialplan nicht gelesen) Fahrzeug: nicht geprüft (kein Fahrzeug für dieses Team zugeordnet) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Hier nicht verfügbar. Die Karte „Neue Baustelle“ bleibt in Mein Zwilling erreichbar. Posten nach vertraglicher Priorität Hier nicht verfügbar. Vorlieben (nur bei Gleichstand) Was das Büro bevorzugt: ein Fahrzeug, ein Material oder eine Person für einen Posten. Der Zwilling nimmt die Vorliebe nur, wenn zwei Lösungen sonst gleich gut sind. Ohne Vorliebe ändert sich nichts. Hier nicht verfügbar."
+ }
+}

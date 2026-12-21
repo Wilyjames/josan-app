@@ -16,7 +16,7 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { ABLAUF_DOMAENE } from "../../../../lib/vernetzung/domaenen.gen.js";
 import { BEREICH } from "../../autonomie/zulaessigkeit.js";
 import { fnv64 } from "../../kern/verdikt.js";
-import { ausfuehrungText, istLohn } from "../../dossier/speicher.js";
+import { ausfuehrungText, istLohn } from "../ausfuehrung/phasen1220.js";
 import { zeitBerlin } from "../ausfuehrung/stand.js";
 import { NAME } from "../selbst.js";
 import { REIHE } from "./faelle.js";
