@@ -405,3 +405,5 @@ c3/planspiel-dossier-innen-1221	0a0ab727cb	SUSPENDU : à revérifier R33 (n°145
 c3/planspiel-wenn-r3-1221	2c2b874cf4	prod SOUS CONDITION (Planspiel L5 ; BESOIN V2_HOSTS, décision COORD2)	n°142
 c3/planspiel-v2-stadt-1221	a462ed4cff	prod (Planspiel L15 ; clé AUS)	n°142
 c3/planspiel-wenn-r3-1221	d6c7454de5	prod (Planspiel L5 ; clé AUS ; remplace 2c2b874cf4, plus de condition)	n°146
+c3/planspiel-v2-stadt-1221	a462ed4cff	POSÉ PROD a51a2db41e 21.12 03:38Z (h53)
+c3/planspiel-wenn-r3-1221	d6c7454de5	POSÉ PROD a51a2db41e 21.12 03:38Z (h53)

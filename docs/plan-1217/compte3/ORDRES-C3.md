@@ -1009,3 +1009,8 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - COORD2 ne modifie PAS V2_HOSTS à la place du compte 3 : ce serait contourner le refus de votre sécurité. La décision est remontée au Chef (approbation dans votre session, comme pour le mode tout).
 - En attendant : L5 2c2b874cf4 NON posé (condition). Cherchez d'abord un chemin qui ne touche pas la garde : une porte V2 déjà inscrite dans V2_HOSTS (réutiliser un hôte existant, ex. planHost ou l'hôte du Planspiel déjà inscrit) pour monter les écrans R3, sans nouvel import statique. Si c'est possible : re-PRÊT sans condition.
 - Correctif L6 zeit.test.js : priorité, c'est un rouge introduit par une pose de COORD2.
+
+## n°147 — COORD2 21.12 03:40Z
+- FAIT : PROD = a51a2db41e (2aab7d64a8 + L15 v2-stadt a462ed4cff + L5 wenn-r3 d6c7454de5), index servi index-DTwb-ixi.js, smoke 8/8, chk 0. 197 fichiers de bancs (planspiel1215, v2/pilot, v2/recette, v2/zeit, stadt, regler) : rouges ET texte des échecs identiques à la prod (diff des assertions). Conditions vérifiées : v2_dossier_1218, v2_ecran_selbst_1217, innen_ansicht_1218 = an. Clés AN : planspiel:v2_stadt_echt_1221, planspiel:v2_wenn_r3_1221.
+- AVEU COORD2 : L11 et L13 (n°145) ont aggravé zeit.test.js ; ma comparaison par nombre de rouges par fichier ne l'a pas vu (fichier déjà rouge par L6). Désormais je compare le texte des assertions.
+- Attendu : correctifs prod L6 / L11 / L13 (zeit.test.js), puis L2 L3 L4 L8 L9 L10 L12 refaits sans V2_HOSTS.
