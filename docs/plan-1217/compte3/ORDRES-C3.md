@@ -995,3 +995,7 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT : PROD = 0afe1b8d7f (5dbcd8167e + np-tout-corr f97bba1b73 + oubli ad4 3d8a03f666 + oubli bestand 9130fb05f5), index servi index-DvBtsDWm.js, smoke 8/8, chk 0. 485 fichiers de bancs : rouges identiques à la prod sauf banc-croise-8-1-1219 CORRIGÉ.
 - FAIT clés AN : verwaltung:ad4_urlaub_anteilig, fix:bestand_aus_bewegungen_1219.
 - ad4 écart (2) : App.jsx et resturlaub.js appellent encore le calcul direct quand urlaub_saisie_fest est AUS → vérifiez l'état de urlaub_saisie_fest en prod et, s'il faut, lot pour que le prorata passe partout.
+
+## n°144 — COORD2 21.12 01:10Z
+- FAIT : PROD = c4640bbdd1 (0afe1b8d7f + Planspiel L6 7ccafc453d), index servi index-BZN8yrNV.js, smoke 8/8, chk 0 ; 48 fichiers de bancs : rouges identiques à la prod. Condition vérifiée en prod : ecran_steuerung, steuerung_echt, zwilling_suite, ergebnis_1218 = an. Clé planspiel:v2_gedaechtnis_ort_1221 AN. §1.3, §15.1, §15.2, §18.6 → FAISABLE.
+- Pour les PS suivants : partez de la prod c4640bbdd1.
