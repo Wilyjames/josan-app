@@ -1,0 +1,38 @@
+{
+ "avant-nachher-15.3-annehmen": {
+  "titel": "AVANT (fix:l10_ecrans_v2_1221 AUS) · APRÈS : « Stimme » › « Baustelle annehmen? » — la réponse du Zwilling et « So wurde gerechnet » (§15.3)",
+  "query": "p=chefin&alle=1&stand=echt&an=concept:v2_assistent_1218,concept:v2_echte_daten_1217,planspiel:v2_assistent_stimme_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "block": true,
+   "beispiele": 8,
+   "antwort": true,
+   "gemessen": "ja",
+   "kopf": "Diese Woche: 5 Schichten · 0 nicht möglich · 5 zu bestätigen · 1 Doppelbelegung.",
+   "rahmen": 0,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Kommunikation Einstellen Josan-Assistent ↓ KW 52 · 2026 Kommunikation Stand 21.12.2026 · KW 52 · 2026 Objekte: nicht gelesen. Josan-Assistent fragen Stell eine Frage zur Woche. Josan antwortet mit den Zahlen des Zwillings und sagt, woher sie kommen. Josan führt nichts aus: eine Bitte um eine Aktion wird nur geprüft. Beispiele, eines je Fragetyp Baustelle annehmen? Bestätigungen sinken Entscheidungen bis … Fahrer fällt aus Anschaffung Nach der Entscheidung Personal einstellen? Aktion (nur geprüft) Deine Frage Fragen Diese Woche: 5 Schichten · 0 nicht möglich · 5 zu bestätigen · 1 Doppelbelegung. Zweimal eingeplant: MA-01 · Mo 14.12., 22–6 Uhr (Nord und Süd) V1 (Machbarkeit): nicht gelesen Nur lesen: Josan führt nichts aus. Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) · Unterkunft: nicht geprüft (Unterkünfte nicht gelesen) · Material: nicht geprüft (Material nicht gelesen) · Büro: nicht geprüft (Vertretungsplan nicht gelesen) · Katalog: in den Verdikten nicht geprüft. Nicht gelesen: Mitarbeiter-Dokumente, Schulungen — solange ist kein Verdikt „bereit“. So wurde gerechnet: hier nicht verfügbar."
+ },
+ "apres-nachher-15.3-annehmen": {
+  "titel": "APRÈS (fix:l10_ecrans_v2_1221 AN) · APRÈS : « Stimme » › « Baustelle annehmen? » — la réponse du Zwilling et « So wurde gerechnet » (§15.3)",
+  "query": "p=chefin&alle=1&stand=echt&an=concept:v2_assistent_1218,concept:v2_echte_daten_1217,planspiel:v2_assistent_stimme_1221,fix:l10_ecrans_v2_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "block": true,
+   "beispiele": 8,
+   "antwort": true,
+   "gemessen": "ja",
+   "kopf": "Diese Woche: 5 Schichten · 0 nicht möglich · 5 zu bestätigen · 1 Doppelbelegung.",
+   "rahmen": 6,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Kommunikation Einstellen Josan-Assistent ↓ KW 52 · 2026 Kommunikation Stand 21.12.2026 · KW 52 · 2026 Objekte: nicht gelesen. Josan-Assistent fragen Stell eine Frage zur Woche. Josan antwortet mit den Zahlen des Zwillings und sagt, woher sie kommen. Josan führt nichts aus: eine Bitte um eine Aktion wird nur geprüft. Beispiele, eines je Fragetyp Baustelle annehmen? Bestätigungen sinken Entscheidungen bis … Fahrer fällt aus Anschaffung Nach der Entscheidung Personal einstellen? Aktion (nur geprüft) Deine Frage Fragen Diese Woche: 5 Schichten · 0 nicht möglich · 5 zu bestätigen · 1 Doppelbelegung. Zweimal eingeplant: MA-01 · Mo 14.12., 22–6 Uhr (Nord und Süd) V1 (Machbarkeit): nicht gelesen Nur lesen: Josan führt nichts aus. Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) · Unterkunft: nicht geprüft (Unterkünfte nicht gelesen) · Material: nicht geprüft (Material nicht gelesen) · Büro: nicht geprüft (Vertretungsplan nicht gelesen) · Katalog: in den Verdikten nicht geprüft. Nicht gelesen: Mitarbeiter-Dokumente, Schulungen — solange ist kein Verdikt „bereit“. So wurde gerechnet Stand: Mo 21.12. 12:22 Umfang: Wochenplan dieser Woche Herkunft: Wochenplan, Stammdaten, Verfügbarkeit (gelesen) Rechnung: V2 personal: gemeinsame Besetzung aller Schichten Fehlende Daten: Mitarbeiter-Dokumente nicht gelesen · Schulungen nicht gelesen Vorgeschlagene Aktion: Im Wochenplan ansehen"
+ }
+}
