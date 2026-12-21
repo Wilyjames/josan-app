@@ -18,12 +18,15 @@ const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--
 // L2/L8/L9 1221 (C3) : --lot=<nom> → vues-<nom>.mjs, sortie captures-planspiel-<nom>-1221/ ; --tz=UTC (défaut Europe/Berlin) · L3 1221 : --sortie=<dossier>, --vues=<fichier> (fusion : les deux)
 const LOT = typeof ARG.lot === "string" && /^[a-z-]+$/.test(ARG.lot) ? ARG.lot : null;
 const TZ = typeof ARG.tz === "string" ? ARG.tz : "Europe/Berlin";
+const BREITE = typeof ARG.breite === "string" && /^\d{3,4}$/.test(ARG.breite) ? Number(ARG.breite) : 390;
 const AUS = path.join(DEPOT, typeof ARG.sortie === "string" ? ARG.sortie : LOT ? `docs/plan-1217/compte3/captures-planspiel-${LOT}-1221` : "docs/plan-1217/compte3/captures-planspiel-carte-1221");
 const SZENE = "scripts/planspiel-carte-1221/szene/carte.html";
 const { VUES } = await import(path.join(HIER, typeof ARG.vues === "string" ? ARG.vues : LOT ? `vues-${LOT}.mjs` : "vues.mjs"));
 
 async function oeffnen(browser, basis, query) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "light", timezoneId: TZ, locale: "de-DE", hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext(BREITE > 900   // C2-PS-EING 21.12 : --breite=1280 (bureau) ; défaut 390, à l'octet
+    ? { viewport: { width: BREITE, height: 900 }, colorScheme: "light", timezoneId: TZ, locale: "de-DE", deviceScaleFactor: 1 }
+    : { viewport: { width: 390, height: 844 }, colorScheme: "light", timezoneId: TZ, locale: "de-DE", hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
   const page = await ctx.newPage(); const fehler = [];
   page.on("pageerror", (e) => fehler.push(e.message.slice(0, 200)));
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); return r.abort(); });

@@ -43,6 +43,7 @@ import { drahtKatalogLnOffenbach, lnOffenbachSchalter } from "../../../lib/zwill
 import { drahtKatalogNkVerw, nkVerwSchalter } from "../../../lib/zwilling/drahtNkVerw1214.js";
 import { drahtKatalogResPsa, resPsaSchalter } from "../../../lib/zwilling/drahtResPsa1214.js";
 import D1 from "../../../lib/zwilling/draht-entscheidungen-20261128.json";
+import { eingestelltAn, zielOhneEinstellung, HERKUNFT, prozentText } from "./einstellung1221.js";   // C2-PS-EING (planspiel:eingestellt_1221)
 
 export const NICHT_GEMESSEN = "nicht gemessen";
 /** Les profils qui RÈGLENT (en plus du droit du geste). */
@@ -154,6 +155,21 @@ function regelkreisTeil(q, ctx, out) {
       : row ? `Ziel „${titel}“: ${wert} (${e.herkunft}).` : `Ziel „${titel}“: kein eigenes Ziel eingestellt — die App leitet es ab.`;
     if (garde.frei === false) e.text += ` Ein neues Ziel lehnt der Server ab: „${garde.grund}“. Erlaubt ist nur „Zurück zum Startwert“.`;
     if (garde.frei === null) e.text += ` Ob ein neues Ziel geht, ist ${NICHT_GEMESSEN} (Messung der Kette fehlt).`;
+    // C2-PS-EING (planspiel:eingestellt_1221 AN) : sans réglage de la Leitung, le Ziel n'est jamais vide — Automatisch (Gesamt-Ziel,
+    // meilleures semaines) sinon Standard ; réglé = « Manuell ». Lecture ratée : « nicht gemessen », comme hier. AUS : à l'octet.
+    if (eingestelltAn(q.schalter) && sollGelesen) {
+      if (row && wert) e.einstellung = HERKUNFT.manuell;
+      else {
+        const z = zielOhneEinstellung(ziel, { gesamtRow: rows.get("gesamt") || null, anteile: istObj(q.anteile) ? q.anteile : null });
+        if (z) {
+          Object.assign(e, { wert: prozentText(z.wert), gemessen: true, einstellung: z.herkunft, herkunft: `${z.herkunft} (${z.grund})` });
+          e.text = `Ziel „${titel}“: ${e.wert} — ${z.herkunft} (${z.grund}). Die Leitung kann es von Hand einstellen.`;
+          if (garde.frei === false) e.text += ` Ein neues Ziel lehnt der Server ab: „${garde.grund}“.`;
+          out.eintraege.push(e);
+          return;
+        }
+      }
+    }
     if (!wert) out.nichtGemessen.push({ id, text: `${titel}: Ziel ${NICHT_GEMESSEN}`, grund: !sollGelesen ? "zwilling_soll_lesen nicht geliefert" : "kein eingestelltes Ziel" });
     out.eintraege.push(e);
   };
