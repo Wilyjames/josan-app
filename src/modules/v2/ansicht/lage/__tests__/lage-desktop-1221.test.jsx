@@ -22,7 +22,8 @@ import { V2_LAGE_DESKTOP, lageDesktopAn, lageDesktopStilDazu, DESKTOP_CSS } from
 import { heuteBueroDazu } from "../../heuteBuero/HeuteBuero.jsx";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../../../../..");
-const PROD_PFAD = join(WURZEL, "src/modules/v2/ansicht/heuteBuero/HeuteBuero__prod_1221.jsx");
+// la copie de la prod va dans un dossier __tests__ (les gardes qui parcourent src/modules/v2 sautent __tests__ : pas de course)
+const PROD_PFAD = join(WURZEL, "src/modules/v2/ansicht/heuteBuero/__tests__/HeuteBuero__prod_1221.jsx");
 const BASIS = { "concept:v2_heute_buero_1219": "an", "concept:v2_echte_daten_1217": "an" };
 let karte = { ...BASIS };
 const setzen = (eigen) => { karte = { ...BASIS }; if (eigen !== undefined) karte[V2_LAGE_DESKTOP] = eigen; };
@@ -30,7 +31,7 @@ let prodDazu;
 
 beforeAll(async () => {
   const quelle = execFileSync("git", ["show", "7ddc0be2d0:src/modules/v2/ansicht/heuteBuero/HeuteBuero.jsx"], { cwd: WURZEL, encoding: "utf8" });
-  writeFileSync(PROD_PFAD, quelle);
+  writeFileSync(PROD_PFAD, quelle.replace(/from "(\.{1,2}\/)/g, (_, a) => `from "${a === "./" ? "../" : "../" + a}`));
   prodDazu = (await import(/* @vite-ignore */ PROD_PFAD)).heuteBueroDazu;
   schalterLeserSetzen(() => karte);
 });
