@@ -67,9 +67,13 @@ export function teilText(t) {
   return [t.neu.length ? `neu: ${w(t.neu)}` : "", t.uebernommen.length ? `übernommen: ${w(t.uebernommen)}` : ""].filter(Boolean).join(" · ");
 }
 
-/** Les modules lus à la demande (portes des bancs). */
-export const LADEN = () => Promise.all([import("../../v2/anschluss/appStand.js"), import("../../v2/anschluss/echt.js"), import("../../v2/anschluss/vertragEcht.js"), import("../../v2/anschluss/teilRechnen1220.js")])
-  .then(([A, E, V, T]) => ({ stand: A.appStand, lauf: E.lauf, laufBereit: E.laufBereit, lageVertragAlle: V.lageVertragAlle, teilStand: T.teilStand }));
+/** Les modules lus à la demande (portes des bancs).
+ *  FIX 1221 (K-PS-FIX-PROD) : ce fichier n'est pas un hôte V2_HOSTS → il n'importe plus la V2. Le relais (appStand) et le calcul
+ *  (echt.js#lauf, laufBereit) passent par l'hôte INSCRIT innenMotor.jsx (MONTAGE_LESER.quartiere, mêmes cibles). Le contrôle des
+ *  contrats (vertragEcht.js) et la Teil-Neuberechnung (teilRechnen1220.js) n'ont aucun hôte inscrit : « nicht verfügbar » (BLOQUÉ). */
+export const NICHT_VERFUEGBAR = "nicht verfügbar";
+export const LADEN = () => import("./innenMotor.jsx").then((I) => I.MONTAGE_LESER.quartiere())
+  .then((q) => ({ stand: q.stand, lauf: q.laufen, laufBereit: q.bereit }));
 const jetztMs = () => (typeof performance !== "undefined" && performance.now ? performance.now() : Date.now());
 
 /**
@@ -87,9 +91,9 @@ export async function ficheVertragLesen({ heute = "", an = schalterAn, laden = L
   if (!r) return leer();
   const { l, ms, zw } = r;
   let vertrag = AUS_TEXT;
-  if (sicher(an, VERTRAG_ALLE)) { try { vertrag = vertragText(M.lageVertragAlle(l, {})); } catch { vertrag = NG; } }
+  if (sicher(an, VERTRAG_ALLE)) { if (typeof M.lageVertragAlle !== "function") vertrag = NICHT_VERFUEGBAR; else { try { vertrag = vertragText(M.lageVertragAlle(l, {})); } catch { vertrag = NG; } } }
   let teil = AUS_TEXT;
-  if (sicher(an, TEIL)) { if (zw) teil = "nichts, Ergebnis aus dem Zwischenspeicher"; else { try { teil = teilText(M.teilStand()) || NG; } catch { teil = NG; } } }
+  if (sicher(an, TEIL)) { if (typeof M.teilStand !== "function") teil = NICHT_VERFUEGBAR; else if (zw) teil = "nichts, Ergebnis aus dem Zwischenspeicher"; else { try { teil = teilText(M.teilStand()) || NG; } catch { teil = NG; } } }
   return { vertrag, prioritaet: PRIORITAET_TEXT, zeit: zeitText(ms, { zwischenspeicher: zw }), teil };
 }
 
