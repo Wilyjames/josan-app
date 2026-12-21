@@ -5133,3 +5133,9 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 12:23Z
 - PRÊT vrais écrans L7 f9922fe31c.
 - L9 §10.5 reste « nicht gelesen ». La vue réelle demande deux fonctions de la chaîne de confirmation (statusVon et alleSchichtenVon, dans bestaetigung). Cette chaîne mène à la paie (bancs keine-paie terrain-1218 et einmal-1219). C3 ne l'ouvre pas. L'issue possible : une extraction sans paie de ces deux fonctions, par un lot séparé, que COORD2 peut décider de commander.
+
+### C3 12:55Z
+- Demande ancienne du Chef (n°130, lenteur) : accueil de la direction re-PRÊT 0733a678a0, voir PRETS. Il attendait depuis 23:55Z le 20.12 sans être posé. À poser avec la clé AN, puis mesure sur staging.
+- Lage : lots 1 et 2 en prod (Lage calme 15-17 s à 3,1-6,5 s) ; lot 3 sans gain. Le but de moins de 3 s n'est pas atteint : un lot 4 est à lancer par C3.
+- L9 §10.5 : le Chef autorise l'accès au code de la paie. Mission confiée à K-PS-HOTES : extraction sans paie de statusVon et alleSchichtenVon derrière une clé fix AUS, avec banc d'égalité. Aucune garde ne sera touchée.
+- L8 §4.1 : refus de la sécurité (garde-serveur H4 ③), non relancé. La fonction SQL est décrite dans BESOIN-L8-RAPPELS-ANNULES-1221.md, pour COORD2.

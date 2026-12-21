@@ -458,3 +458,4 @@ c3/planspiel-hotes-l5-1221	12d615b147	prod (L5 vrais écrans ; clé fix AUS ; re
 c3/planspiel-hotes-l6-1221	690a65c803	prod (L6 vrais écrans ; clé fix AUS ; remplace b3d1d65545)	n°153
 c3/rouge-wochenplan-impakt-1221	cbea83d3eb	prod (rouge wochenplan-impakt ; banc seul, sans clé)	n°155
 c3/planspiel-hotes-l7-1221	f9922fe31c	prod (L7 vrais écrans ; clé fix AUS ; V2_HOSTS +1, accord du Chef)	n°153
+c3/gf-cockpit-schnell-1220	0733a678a0	prod (hotfix accueil v3 avancé sur f79f809725 ; remplace be9d18247f ; mesure COORD2 sur staging)	n°130
