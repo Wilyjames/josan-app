@@ -15,3 +15,6 @@
 **Ce que la clé ne fait PAS** : elle ne change aucun niveau d'exécution réelle (Vernetzung, serveur) ; elle n'écrit rien ; aucune paie ; aucun montant.
 
 **Bancs** : `src/modules/planspiel1215/lesen/__tests__/eingestellt-1221.test.js` (Planspiel neuf sans réglage, relevé `lesenEinstellung1221`, Manuell, Automatisch, lecture ratée, clé AUS, concordance des copies pures).
+
+**Paquet 3 (signaux reliés, même clé)** : `src/modules/planspiel1215/lesen/signalAblauf1221.js` (`lesenSignalAblauf1221`) relie chaque signal V2 (`signale1216/signalPlan.js`) à son Ablauf, déduit du `Ablauf#Schritt` déjà au catalogue : Schritt 1 = « startet », Schritt > 1 = « meldet », « * » = jeder Schritt, sinon la raison `ohneAblauf` (jamais un lien inventé). Ereignisse : seuls les départs du serveur (`START_ZIEL` = `n3_ereignis_start_ziel`). Branché dans `host/leser.js#alleLesen` → `lesen.signalAblauf` (AUS : champ absent). Banc : `lesen/__tests__/signalAblauf1221.test.js`.
+Reste (décision serveur, COORD2) : `arbeitsunfall` ne démarre aucun Ablauf côté serveur (la ville `daten.json` dit le contraire) ; `chat_problem` (clé `zwilling:chat_ereignis_1219`) n'est pas dans `EREIGNISSE`.
