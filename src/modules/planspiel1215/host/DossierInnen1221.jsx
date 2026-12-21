@@ -7,27 +7,18 @@
 //  pour ce profil le dit ; un écran qui tombe ne fait pas tomber le niveau. Pas de <select>, pas de px sauf 1px.
 // ============================================================
 import React, { useLayoutEffect, useRef, useState } from "react";
-import { V2Dossier } from "../../v2/ansicht/V2Dossier.jsx";
-import { entscheidungDazu } from "../../v2/ansicht/entscheidung/EntscheidungAnlegen.jsx";
-import { ausfuehrungDazu } from "../../v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx";
-import { V2Krise } from "../../v2/ansicht/V2Krise.jsx";
-import { EchtWochenplan } from "../../v2/anschluss/EchtAnsicht.jsx";
-import { V2Selbst } from "../../v2/ansicht/V2Selbst.jsx";
 
-/** L'écran de chaque partie (dossierInnen1221.js#TEILE), monté tel qu'ailleurs dans l'app. */
-export const MONTAGE = Object.freeze({
-  dossier: () => <V2Dossier />,
-  entscheidung: () => entscheidungDazu(),
-  ausfuehrung: () => ausfuehrungDazu(),
-  krise: () => <V2Krise />,
-  signale: () => <EchtWochenplan />,
-  selbst: () => <V2Selbst />,
-});
+/** L'écran de chaque partie (dossierInnen1221.js#TEILE). REPRISE (21.12, V2_HOSTS gelé n°146) : VIDE. Les écrans V2
+ *  (V2Dossier.jsx, EntscheidungAnlegen.jsx, V2Ausfuehrung.jsx, V2Krise.jsx, anschluss/EchtAnsicht.jsx, V2Selbst.jsx) ne sont donnés
+ *  SEULS par aucun hôte inscrit au registre exact V2_HOSTS (ReglerSeite.jsx, MeinZwillingD1.jsx, tagesbericht/index.js les gardent
+ *  dans leurs propres écrans) → chaque partie prête dit « nicht verfügbar » (BLOQUÉ). Ce fichier n'importe pas la V2. */
+export const MONTAGE = Object.freeze({});
 
 export const TEXT = Object.freeze({
   aus: "Ausgeschaltet: dieser Teil liest nichts, solange dieser Schalter aus ist.",
   leer: "Für dein Profil gibt es hier nichts zu sehen, oder es ist noch nichts gelesen.",
   fehler: "Ansicht nicht geladen.",
+  gesperrt: "Ansicht nicht verfügbar.",
   einleitung: "Hier sind die Teile des Dossiers aus dem Konzept V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja.",
   bereit: "Eingeschaltet: alles, was dieser Teil zum Lesen braucht.",
   nichtBereit: "Nicht eingeschaltet.",
@@ -89,7 +80,9 @@ function Teil({ t, montage }) {
       <p className="psdi-satz">{t.satz}</p>
       <p className="psdi-wo">{`Dieselbe Ansicht wie in: ${t.woSonst}`}</p>
       <p className="psdi-wo" data-psdi-schalter={t.schalter.map((s) => `${s.name}=${s.an ? "an" : "aus"}`).join(" ")}>{schalterSatz(t)}</p>
-      {t.bereit
+      {t.bereit && typeof montage[t.id] !== "function"
+        ? <p className="psdi-stand" role="status" data-psdi-zustand="nicht-verfuegbar">{TEXT.gesperrt}</p>
+        : t.bereit
         ? <Grenze><Montiert id={t.id} montage={montage} /></Grenze>
         : <p className="psdi-stand" role="status" data-psdi-zustand="aus">{TEXT.aus}</p>}
     </section>

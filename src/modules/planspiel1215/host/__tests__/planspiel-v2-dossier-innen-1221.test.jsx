@@ -123,6 +123,19 @@ describe("③ la vue du niveau", () => {
     expect(h.split(TEXT.aus).length - 1).toBe(6);
     expect(h).not.toContain("data-psdi-blatt");
   });
+  it("REPRISE (V2_HOSTS gelé, n°146) : toutes clés AN, montage par défaut → chaque partie « Ansicht nicht verfügbar » (BLOQUÉ), rien monté", async () => {
+    const { default: V, TEXT, MONTAGE } = await import("../DossierInnen1221.jsx");
+    expect(Object.keys(MONTAGE)).toEqual([]);
+    const h = html(<V innen={D.dossierModell({ an: () => true })} pfad={[]} onZiel={() => {}} onZurueck={() => {}} />);
+    expect(h.split('data-psdi-zustand="nicht-verfuegbar"').length - 1).toBe(6);
+    expect(h.split(TEXT.gesperrt).length - 1).toBe(6);
+    expect(h).not.toContain("data-psdi-blatt");
+    expect(h.split(TEXT.aus).length - 1).toBe(0);
+  });
+  it("aucun fichier du lot hors v2 n'importe la V2", async () => {
+    const fs = await import("node:fs");
+    for (const f of ["DossierInnen1221.jsx", "dossierInnen1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+  });
   it("chaque partie dit ses clés « an » / « aus » lues sur la carte (jamais d'état inventé)", () => {
     const m = D.dossierModell({ an: (k) => k === "concept:v2_dossier_phasen_1220" });
     const aus = m.teile.find((t) => t.id === "ausfuehrung");
