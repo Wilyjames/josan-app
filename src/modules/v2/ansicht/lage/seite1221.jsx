@@ -24,6 +24,7 @@ const W = '[data-anker="v2.lage.voll"]';
 const ROLL = "scrollbar-width:thin;scrollbar-color:var(--linie) var(--flaeche);overscroll-behavior:contain";
 export const SEITE_CSS = `
 ${W} .v2e-top>.v2e-reihe{align-items:stretch}
+@container v2e (min-width:40rem){${W} .v2e-top{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}${W} .v2e-top>.v2e-reihe{justify-content:flex-end;min-width:0}${W} .v2e-top>.v2e-reihe>*{min-width:0;max-width:100%}}
 @container v2e (max-width:30rem){${W} .v2e-top>.v2e-reihe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}${W} .v2e-top>.v2e-reihe>.v2e-knopf{width:100%;padding:.375rem .75rem;white-space:normal;text-align:center;line-height:1.25}}
 ${W} [data-v2l-einsaetze]>.v2l-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.5rem .75rem}
 ${W} [data-v2l-einsaetze]>.v2l-kopf>h3{order:0;margin:0}
