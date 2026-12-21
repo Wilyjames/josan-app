@@ -66,7 +66,7 @@ describe("AUS : le pont des intérieurs d'hier, pour chaque élément", () => {
     }
   });
   it("les vues d'hier : chaque domaine garde son chargeur ; le morceau V2 n'est chargé que par son domaine", async () => {
-    expect(Object.keys(ANSICHTEN)).toEqual(["baustelle", "mitarbeiter", "wochenplan", "profil", "zentrale", "quartiere", "ablauf", "gedaechtnis_ort"]);
+    expect(Object.keys(ANSICHTEN)).toEqual(["baustelle", "mitarbeiter", "wochenplan", "profil", "zentrale", "quartiere", "assistent_stimme", "ablauf", "gedaechtnis_ort"]);   // + L10 assistent_stimme (fusion prod ebbec784f9 : liste exacte = union)
     const A = await ansichtFuer("gedaechtnis_ort");
     expect(A).toBe(mitBasis(await ansichtFuer("zwilling")));   // la vue d'hier du lieu (le même composant), enveloppée
     expect(mitBasis(null)).toBe(GedaechtnisOrtAnsicht);
