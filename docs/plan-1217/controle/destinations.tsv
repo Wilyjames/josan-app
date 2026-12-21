@@ -479,3 +479,7 @@ c3/v2-lage-seite-1221	e66c33f54c	prod (hotfix Lage page entière ; clés css:v2_
 c3/v2-mz-heute-1221	89913c8642	prod (hotfix Mein Zwilling Heute zuerst ; clé css:v2_mz_heute_1221 AN)	Chef 21.12
 c3/v2-lage-kopf-raster-1221	f92003ad1c	prod	n°161
 c3/planspiel-hotes-l10-1221	efc0ed20bb	prod	n°161
+c3/rouges77-p1-1221	dd4c411c26	prod (rouges, bancs et outils seuls)	n°157
+c3/rouges77-p2-1221	11b136504e	prod (rouges, bancs seuls)	n°157
+c3/rouges77-p3-1221	c79f8d947a	prod (rouges, bancs seuls)	n°157
+c3/rouges77-p4-1221	ffcd95d449	prod (rouges, bancs seuls + GARDE-K77.txt)	n°157

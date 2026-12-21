@@ -734,3 +734,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T14:04Z	c3/v2-lage-seite-1221	e66c33f54c	K-LAGE-CSS	C3	CONTROLE-OK	-	fix:v2_lage_kopf_raster_1221,fix:v2_lage_quellen_doppelt_1221	base f25c95657b (7 commits)
 2026-12-21T14:07Z	c3/v2-mz-heute-1221	89913c8642	K-MZ-CSS	C3	CONTROLE-OK	-	-	base f25c95657b (2 commits)
 2026-12-21T14:13Z	reprise/c2-hotfix-h63-1221	9a43e15281	COORD2	C3	CONTROLE-OK	-	fix:planspiel_l10_ecrans_v2_1221,fix:v2_lage_kopf_raster_1221	base f25c95657b (11 commits)
+2026-12-21T14:21Z	c3/rouges77-p1-1221	dd4c411c26	K-ROUGES-77	C3	CONTROLE-OK	-	-	base f25c95657b (2 commits)
+2026-12-21T14:21Z	c3/rouges77-p2-1221	11b136504e	K-ROUGES-77	C3	CONTROLE-OK	-	-	base f25c95657b (2 commits)
+2026-12-21T14:21Z	c3/rouges77-p3-1221	c79f8d947a	K-ROUGES-77	C3	CONTROLE-OK	-	-	base f25c95657b (2 commits)
+2026-12-21T14:21Z	c3/rouges77-p4-1221	ffcd95d449	K-ROUGES-77	C3	CONTROLE-OK	-	-	base f25c95657b (3 commits)

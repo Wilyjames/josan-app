@@ -1643,3 +1643,9 @@
   - Tagesziel et Pflicht-Alarme sur une ligne discrète ;
   - zone défilable à 1280, sans double défilement à 390.
   Contrôles : aucun fichier épinglé (bloc SUITE seul ; le bloc d'hier reste intact, garde audit-10-4-suite). Banc et gardes mz01, audit104 et i161g : 118/118 en UTC et Berlin ; AUS = octet pour 7 valeurs, 3 contre-épreuves vues. Voisins 329 fichiers : 491 rouges = 491 sur la base, 0 nouveau. Recette et zeit inchangés, fichenIndex régénéré (--pruefen 0). Les motifs px, select et lookbehind relevés par verif-pret sont dans les contre-épreuves des tests seulement. CONTROLE-OK. Captures : docs/captures/mz-heute-1221/ (16).
+- 14:28Z PRÊT ROUGES (K-ROUGES-77), quatre paquets mis sur la prod f25c95657b (merge), sans code de paie ni garde touchés, sans .skip/.only, sans assertion retirée ; recette et zeit inchangés ; R33 vert en UTC et Berlin ; CONTROLE-OK chacun.
+  - c3/rouges77-p1-1221 dd4c411c26 : pont (maxBuffer), zuordnung-ohne-paie (une entrée, cause citée 76df20093c2), garde-ecran (compteur sans « || 0 »), registre-recette-1218 (3 lignes Profil en allemand). Banc 50/50.
+  - c3/rouges77-p2-1221 11b136504e : 12 bancs par vi.mock et semaine modèle inventée (modèle cbea83d3eb). 314/314.
+  - c3/rouges77-p3-1221 c79f8d947a : sim5-sap-share et gruppe-ressourcen-1213, même modèle. 159/159.
+  - c3/rouges77-p4-1221 ffcd95d449 : 9 bancs du Leitstand (PREEX-PROD n°131), même modèle, et la liste GARDE-K77.txt (104 chemins). 86/86.
+  Voisins mesurés par K-77 : 0 nouveau rouge ; 4, 48 et 36 rouges disparus. P2, P3 et P4 ajoutent le même fichier inventé src/__tests__/_erfunden/wocheModellErfunden.js, au contenu identique : fusion sans conflit.
