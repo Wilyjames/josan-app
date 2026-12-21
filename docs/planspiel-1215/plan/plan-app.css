@@ -233,6 +233,12 @@
 .pl-in-app .pl-fluss-dim[aria-pressed="false"] .pl-fluss-sw{opacity:.35}
 .pl-in-app .pl-fluss-stand{margin-top:.375rem;font-size:var(--fs-xxs);color:#A9C6D4}
 @media (max-width:40rem){.pl-in-app .pl-fluss-leg{max-width:calc(100% - 4rem)}.pl-in-app .pl-fluss-dim small{display:none}}
+/* HOTFIX 21.12 (fix:planspiel_flux_lesen_1221 ; AUS : classe fx1221 et attribut data-fluss1221 jamais posés, rien ne s'applique) : la légende des
+   flux dans le tiroir du bas « Zeichen », plus aucun panneau flottant en haut de la carte ; le tiroir ouvert défile en lui-même */
+.pl.pl-in-app .pl-zeichen[data-fluss1221]{bottom:5rem;max-width:min(26rem,calc(100% - 1.5rem))}
+.pl.pl-in-app .pl-zeichen[data-fluss1221][open]{max-height:min(45%,30rem);overflow:auto;overscroll-behavior:contain;border-radius:1rem}
+.pl.pl-in-app .pl-zeichen[data-fluss1221]>summary{position:sticky;top:0;z-index:1;background:inherit;border-radius:inherit}
+.pl-in-app .pl-fluss-leg.fx1221{position:static;z-index:auto;max-width:none;max-height:none;overflow:visible;margin:0 .875rem .75rem;padding:0 0 .625rem;border:0;border-bottom:1px solid rgba(111,227,255,.2);border-radius:0;background:none}
 /* ---------- DESIGN PREMIUM 1218 (clé planspiel:design_premium_1218 ; AUS : data-pl-design n'est jamais posé, rien ne change) ----------
    Demande du Chef (18.12.) : la ville prend toute la carte de la porte, de bord à bord ; l'en-tête, les onglets et les outils
    flottent sur elle en verre fin ; plus de voile. FORME SEULEMENT. La hauteur : la même page qu'avant, la place des onglets

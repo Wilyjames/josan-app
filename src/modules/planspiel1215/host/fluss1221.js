@@ -127,11 +127,12 @@ export function flussAus(q, { jetzt = null, tage = FLUSS_TAGE } = {}) {
 }
 
 /** Pose sur `app` (PL_APP) l'accesseur `fluss`, NON énumérable (Object.keys(app) inchangé), calculé une fois par lecture. */
-export function flussAnlegen(app, uhr = () => Date.now()) {
+export function flussAnlegen(app, uhr = () => Date.now(), { fix = false } = {}) {
   if (!app || typeof app !== "object" || Object.getOwnPropertyDescriptor(app, "fluss")) return app;
   let zuvor = null, wert = null;
   Object.defineProperty(app, "fluss", { enumerable: false, configurable: true, get() {
-    const q = app._q || null; if (q !== zuvor || !wert) { zuvor = q; try { wert = flussAus(q, { jetzt: uhr() }); } catch { wert = null; } }
+    // HOTFIX fix:planspiel_flux_lesen_1221 (host/flussLesen1221.js ; AUS : fix = false, la ligne d'hier) : les sources déposées dès leur lecture
+    const q = app._q || (fix ? app._flussQ || null : null); if (q !== zuvor || !wert) { zuvor = q; try { wert = flussAus(q, { jetzt: uhr() }); if (fix && wert) wert.stand = { fix: true, gelesen: !!q }; } catch { wert = null; } }
     return wert;
   } });
   return app;

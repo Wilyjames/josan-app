@@ -1,0 +1,633 @@
+{
+ "r-aus": {
+  "titel": "AUS (état de la prod)",
+  "je_breite": {
+   "390": {
+    "knoepfe": [
+     "Alle zeigen",
+     "Drähte 0 lebendSignal → Ablauf, den es startet",
+     "Folgen 44Ablauf → nächster Ablauf in einem anderen Bereich",
+     "Signale 26Bereich → Profil, das das Signal bekommt",
+     "Vorschläge 0ein Draht hat ausgelöst",
+     "Vorgänge 0das Netz öffnet einen Schritt",
+     "Erledigt 0Schritt fertig → nächster Schritt",
+     "Aktionen 0die Hände haben ausgeführt"
+    ],
+    "stand": "Netz-Verlauf: in 7 Tagen nichts gelaufen",
+    "legende_im_tiroir": false,
+    "ueberlappungen": [
+     "pl-titel «Mein Zwilling · PlanspielDei» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (174×4)"
+    ],
+    "ueberlappungen_tiroir_offen": [
+     "pl-titel «Mein Zwilling · PlanspielDei» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (174×4)"
+    ],
+    "panels": [
+     {
+      "name": "pl-titel «Mein Zwilling · PlanspielDei»",
+      "x": 19,
+      "y": 142,
+      "w": 352,
+      "h": 63
+     },
+     {
+      "name": "pl-zeit «‹KW 51 · 14.12.–20.12.letzte»",
+      "x": 19,
+      "y": 204,
+      "w": 352,
+      "h": 54
+     },
+     {
+      "name": "pl-werk «Alles finden −+Ganze StadtVo»",
+      "x": 271,
+      "y": 84,
+      "w": 100,
+      "h": 52
+     },
+     {
+      "name": "pl-seit-platz «Seit deinem letzten BlickVer»",
+      "x": 19,
+      "y": 266,
+      "w": 352,
+      "h": 62
+     },
+     {
+      "name": "pl-zeichen «ZeichenGoldenes Licht · eine»",
+      "x": 23,
+      "y": 762,
+      "w": 116,
+      "h": 46
+     },
+     {
+      "name": "pl-fragen «ÜberblickÜberblickWas läuft?»",
+      "x": 11,
+      "y": 820,
+      "w": 368,
+      "h": 60
+     },
+     {
+      "name": "pl-fluss-leg «Flüsse: was fließt wohinAlle»",
+      "x": 19,
+      "y": 84,
+      "w": 174,
+      "h": 62
+     }
+    ],
+    "fehler": []
+   },
+   "1280": {
+    "knoepfe": [
+     "Alle zeigen",
+     "Drähte 0 lebendSignal → Ablauf, den es startet",
+     "Folgen 44Ablauf → nächster Ablauf in einem anderen Bereich",
+     "Signale 26Bereich → Profil, das das Signal bekommt",
+     "Vorschläge 0ein Draht hat ausgelöst",
+     "Vorgänge 0das Netz öffnet einen Schritt",
+     "Erledigt 0Schritt fertig → nächster Schritt",
+     "Aktionen 0die Hände haben ausgeführt"
+    ],
+    "stand": "Netz-Verlauf: in 7 Tagen nichts gelaufen",
+    "legende_im_tiroir": false,
+    "ueberlappungen": [
+     "pl-titel «Mein Zwilling · PlanspielDei» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (185×83)",
+     "pl-werk «Alles finden −+Ganze StadtVo» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (185×54)",
+     "pl-seit-platz «Seit deinem letzten BlickVer» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (185×62)",
+     "pl-zeichen «ZeichenGoldenes Licht · eine» ⟂ pl-fragen «ÜberblickÜberblickWas läuft?» (100×38)"
+    ],
+    "ueberlappungen_tiroir_offen": [
+     "pl-zeichen «ZeichenGoldenes Licht · eine» ⟂ pl-fragen «ÜberblickÜberblickWas läuft?» (100×38)"
+    ],
+    "panels": [
+     {
+      "name": "pl-titel «Mein Zwilling · PlanspielDei»",
+      "x": 546,
+      "y": 92,
+      "w": 306,
+      "h": 83
+     },
+     {
+      "name": "pl-zeit «‹KW 51 · 14.12.–20.12.letzte»",
+      "x": 970,
+      "y": 92,
+      "w": 271,
+      "h": 50
+     },
+     {
+      "name": "pl-werk «Alles finden −+Ganze StadtVo»",
+      "x": 546,
+      "y": 183,
+      "w": 535,
+      "h": 54
+     },
+     {
+      "name": "pl-seit-platz «Seit deinem letzten BlickVer»",
+      "x": 546,
+      "y": 245,
+      "w": 416,
+      "h": 62
+     },
+     {
+      "name": "pl-zeichen «ZeichenGoldenes Licht · eine»",
+      "x": 319,
+      "y": 856,
+      "w": 112,
+      "h": 38
+     },
+     {
+      "name": "pl-fragen «ÜberblickÜberblickWas läuft?»",
+      "x": 331,
+      "y": 834,
+      "w": 898,
+      "h": 60
+     },
+     {
+      "name": "pl-fluss-leg «Flüsse: was fließt wohinAlle»",
+      "x": 315,
+      "y": 88,
+      "w": 416,
+      "h": 391
+     }
+    ],
+    "fehler": []
+   }
+  }
+ },
+ "r-an": {
+  "titel": "AN, Berlin",
+  "je_breite": {
+   "390": {
+    "knoepfe": [
+     "Alle zeigen",
+     "Drähte 0 lebendSignal → Ablauf, den es startet",
+     "Folgen 44Ablauf → nächster Ablauf in einem anderen Bereich",
+     "Signale 26Bereich → Profil, das das Signal bekommt",
+     "Vorschläge 0ein Draht hat ausgelöst",
+     "Vorgänge 0das Netz öffnet einen Schritt",
+     "Erledigt 0Schritt fertig → nächster Schritt",
+     "Aktionen 0die Hände haben ausgeführt"
+    ],
+    "stand": "Netz-Verlauf: in 7 Tagen nichts gelaufen",
+    "legende_im_tiroir": true,
+    "ueberlappungen": [],
+    "ueberlappungen_tiroir_offen": [],
+    "panels": [
+     {
+      "name": "pl-titel «Mein Zwilling · PlanspielDei»",
+      "x": 19,
+      "y": 142,
+      "w": 352,
+      "h": 63
+     },
+     {
+      "name": "pl-zeit «‹KW 51 · 14.12.–20.12.letzte»",
+      "x": 19,
+      "y": 204,
+      "w": 352,
+      "h": 54
+     },
+     {
+      "name": "pl-werk «Alles finden −+Ganze StadtVo»",
+      "x": 271,
+      "y": 84,
+      "w": 100,
+      "h": 52
+     },
+     {
+      "name": "pl-seit-platz «Seit deinem letzten BlickVer»",
+      "x": 19,
+      "y": 266,
+      "w": 352,
+      "h": 62
+     },
+     {
+      "name": "pl-zeichen «Zeichen· FlüsseFlüsseAlle ze»",
+      "x": 23,
+      "y": 754,
+      "w": 192,
+      "h": 46
+     },
+     {
+      "name": "pl-fragen «ÜberblickÜberblickWas läuft?»",
+      "x": 11,
+      "y": 820,
+      "w": 368,
+      "h": 60
+     }
+    ],
+    "fehler": []
+   },
+   "1280": {
+    "knoepfe": [
+     "Alle zeigen",
+     "Drähte 0 lebendSignal → Ablauf, den es startet",
+     "Folgen 44Ablauf → nächster Ablauf in einem anderen Bereich",
+     "Signale 26Bereich → Profil, das das Signal bekommt",
+     "Vorschläge 0ein Draht hat ausgelöst",
+     "Vorgänge 0das Netz öffnet einen Schritt",
+     "Erledigt 0Schritt fertig → nächster Schritt",
+     "Aktionen 0die Hände haben ausgeführt"
+    ],
+    "stand": "Netz-Verlauf: in 7 Tagen nichts gelaufen",
+    "legende_im_tiroir": true,
+    "ueberlappungen": [],
+    "ueberlappungen_tiroir_offen": [],
+    "panels": [
+     {
+      "name": "pl-titel «Mein Zwilling · PlanspielDei»",
+      "x": 546,
+      "y": 92,
+      "w": 306,
+      "h": 83
+     },
+     {
+      "name": "pl-zeit «‹KW 51 · 14.12.–20.12.letzte»",
+      "x": 970,
+      "y": 92,
+      "w": 271,
+      "h": 50
+     },
+     {
+      "name": "pl-werk «Alles finden −+Ganze StadtVo»",
+      "x": 546,
+      "y": 183,
+      "w": 535,
+      "h": 54
+     },
+     {
+      "name": "pl-seit-platz «Seit deinem letzten BlickVer»",
+      "x": 546,
+      "y": 245,
+      "w": 416,
+      "h": 62
+     },
+     {
+      "name": "pl-zeichen «Zeichen· FlüsseFlüsseAlle ze»",
+      "x": 319,
+      "y": 788,
+      "w": 185,
+      "h": 38
+     },
+     {
+      "name": "pl-fragen «ÜberblickÜberblickWas läuft?»",
+      "x": 331,
+      "y": 834,
+      "w": 898,
+      "h": 60
+     }
+    ],
+    "fehler": []
+   }
+  }
+ },
+ "r-an-utc": {
+  "titel": "AN, UTC",
+  "je_breite": {
+   "390": {
+    "knoepfe": [
+     "Alle zeigen",
+     "Drähte 0 lebendSignal → Ablauf, den es startet",
+     "Folgen 44Ablauf → nächster Ablauf in einem anderen Bereich",
+     "Signale 26Bereich → Profil, das das Signal bekommt",
+     "Vorschläge 0ein Draht hat ausgelöst",
+     "Vorgänge 0das Netz öffnet einen Schritt",
+     "Erledigt 0Schritt fertig → nächster Schritt",
+     "Aktionen 0die Hände haben ausgeführt"
+    ],
+    "stand": "Netz-Verlauf: in 7 Tagen nichts gelaufen",
+    "legende_im_tiroir": true,
+    "ueberlappungen": [],
+    "ueberlappungen_tiroir_offen": [],
+    "panels": [
+     {
+      "name": "pl-titel «Mein Zwilling · PlanspielDei»",
+      "x": 19,
+      "y": 142,
+      "w": 352,
+      "h": 63
+     },
+     {
+      "name": "pl-zeit «‹KW 51 · 14.12.–20.12.letzte»",
+      "x": 19,
+      "y": 204,
+      "w": 352,
+      "h": 54
+     },
+     {
+      "name": "pl-werk «Alles finden −+Ganze StadtVo»",
+      "x": 271,
+      "y": 84,
+      "w": 100,
+      "h": 52
+     },
+     {
+      "name": "pl-seit-platz «Seit deinem letzten BlickVer»",
+      "x": 19,
+      "y": 266,
+      "w": 352,
+      "h": 62
+     },
+     {
+      "name": "pl-zeichen «Zeichen· FlüsseFlüsseAlle ze»",
+      "x": 23,
+      "y": 754,
+      "w": 192,
+      "h": 46
+     },
+     {
+      "name": "pl-fragen «ÜberblickÜberblickWas läuft?»",
+      "x": 11,
+      "y": 820,
+      "w": 368,
+      "h": 60
+     }
+    ],
+    "fehler": []
+   },
+   "1280": {
+    "knoepfe": [
+     "Alle zeigen",
+     "Drähte 0 lebendSignal → Ablauf, den es startet",
+     "Folgen 44Ablauf → nächster Ablauf in einem anderen Bereich",
+     "Signale 26Bereich → Profil, das das Signal bekommt",
+     "Vorschläge 0ein Draht hat ausgelöst",
+     "Vorgänge 0das Netz öffnet einen Schritt",
+     "Erledigt 0Schritt fertig → nächster Schritt",
+     "Aktionen 0die Hände haben ausgeführt"
+    ],
+    "stand": "Netz-Verlauf: in 7 Tagen nichts gelaufen",
+    "legende_im_tiroir": true,
+    "ueberlappungen": [],
+    "ueberlappungen_tiroir_offen": [],
+    "panels": [
+     {
+      "name": "pl-titel «Mein Zwilling · PlanspielDei»",
+      "x": 546,
+      "y": 92,
+      "w": 306,
+      "h": 83
+     },
+     {
+      "name": "pl-zeit «‹KW 51 · 14.12.–20.12.letzte»",
+      "x": 970,
+      "y": 92,
+      "w": 271,
+      "h": 50
+     },
+     {
+      "name": "pl-werk «Alles finden −+Ganze StadtVo»",
+      "x": 546,
+      "y": 183,
+      "w": 535,
+      "h": 54
+     },
+     {
+      "name": "pl-seit-platz «Seit deinem letzten BlickVer»",
+      "x": 546,
+      "y": 245,
+      "w": 416,
+      "h": 62
+     },
+     {
+      "name": "pl-zeichen «Zeichen· FlüsseFlüsseAlle ze»",
+      "x": 319,
+      "y": 788,
+      "w": 185,
+      "h": 38
+     },
+     {
+      "name": "pl-fragen «ÜberblickÜberblickWas läuft?»",
+      "x": 331,
+      "y": 834,
+      "w": 898,
+      "h": 60
+     }
+    ],
+    "fehler": []
+   }
+  }
+ },
+ "r-aus-l": {
+  "titel": "AUS, lecture tardive lente (tagesbericht_stamm_lesen +60 s) : le symptôme du Chef",
+  "je_breite": {
+   "390": {
+    "knoepfe": [
+     "Alle zeigen",
+     "Drähte nicht gelesenSignal → Ablauf, den es startet",
+     "Folgen 44Ablauf → nächster Ablauf in einem anderen Bereich",
+     "Signale 26Bereich → Profil, das das Signal bekommt",
+     "Vorschläge nicht gelesenein Draht hat ausgelöst",
+     "Vorgänge nicht gelesendas Netz öffnet einen Schritt",
+     "Erledigt nicht gelesenSchritt fertig → nächster Schritt",
+     "Aktionen nicht gelesendie Hände haben ausgeführt"
+    ],
+    "stand": "Netz-Verlauf: nicht gelesen · keine Punkte",
+    "legende_im_tiroir": false,
+    "ueberlappungen": [
+     "pl-titel «Mein Zwilling · PlanspielDei» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (174×4)"
+    ],
+    "ueberlappungen_tiroir_offen": [
+     "pl-titel «Mein Zwilling · PlanspielDei» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (174×4)"
+    ],
+    "panels": [
+     {
+      "name": "pl-titel «Mein Zwilling · PlanspielDei»",
+      "x": 19,
+      "y": 138,
+      "w": 352,
+      "h": 63
+     },
+     {
+      "name": "pl-werk «Alles finden −+Ganze StadtVo»",
+      "x": 271,
+      "y": 80,
+      "w": 100,
+      "h": 52
+     },
+     {
+      "name": "pl-zeichen «ZeichenGoldenes Licht · eine»",
+      "x": 23,
+      "y": 758,
+      "w": 116,
+      "h": 46
+     },
+     {
+      "name": "pl-fragen «ÜberblickÜberblickWas läuft?»",
+      "x": 11,
+      "y": 816,
+      "w": 368,
+      "h": 60
+     },
+     {
+      "name": "pl-fluss-leg «Flüsse: was fließt wohinAlle»",
+      "x": 19,
+      "y": 80,
+      "w": 174,
+      "h": 62
+     }
+    ],
+    "fehler": []
+   },
+   "1280": {
+    "knoepfe": [
+     "Alle zeigen",
+     "Drähte nicht gelesenSignal → Ablauf, den es startet",
+     "Folgen 44Ablauf → nächster Ablauf in einem anderen Bereich",
+     "Signale 26Bereich → Profil, das das Signal bekommt",
+     "Vorschläge nicht gelesenein Draht hat ausgelöst",
+     "Vorgänge nicht gelesendas Netz öffnet einen Schritt",
+     "Erledigt nicht gelesenSchritt fertig → nächster Schritt",
+     "Aktionen nicht gelesendie Hände haben ausgeführt"
+    ],
+    "stand": "Netz-Verlauf: nicht gelesen · keine Punkte",
+    "legende_im_tiroir": false,
+    "ueberlappungen": [
+     "pl-titel «Mein Zwilling · PlanspielDei» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (185×83)",
+     "pl-werk «Alles finden −+Ganze StadtVo» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (185×54)",
+     "pl-zeichen «ZeichenGoldenes Licht · eine» ⟂ pl-fragen «ÜberblickÜberblickWas läuft?» (29×38)"
+    ],
+    "ueberlappungen_tiroir_offen": [
+     "pl-titel «Mein Zwilling · PlanspielDei» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (185×83)",
+     "pl-werk «Alles finden −+Ganze StadtVo» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (185×54)",
+     "pl-zeichen «ZeichenGoldenes Licht · eine» ⟂ pl-fragen «ÜberblickÜberblickWas läuft?» (253×60)",
+     "pl-zeichen «ZeichenGoldenes Licht · eine» ⟂ pl-fluss-leg «Flüsse: was fließt wohinAlle» (336×15)"
+    ],
+    "panels": [
+     {
+      "name": "pl-titel «Mein Zwilling · PlanspielDei»",
+      "x": 546,
+      "y": 92,
+      "w": 306,
+      "h": 83
+     },
+     {
+      "name": "pl-werk «Alles finden −+Ganze StadtVo»",
+      "x": 546,
+      "y": 183,
+      "w": 535,
+      "h": 54
+     },
+     {
+      "name": "pl-zeichen «ZeichenGoldenes Licht · eine»",
+      "x": 319,
+      "y": 856,
+      "w": 112,
+      "h": 38
+     },
+     {
+      "name": "pl-fragen «ÜberblickÜberblickWas läuft?»",
+      "x": 402,
+      "y": 834,
+      "w": 757,
+      "h": 60
+     },
+     {
+      "name": "pl-fluss-leg «Flüsse: was fließt wohinAlle»",
+      "x": 315,
+      "y": 88,
+      "w": 416,
+      "h": 391
+     }
+    ],
+    "fehler": []
+   }
+  }
+ },
+ "r-an-l": {
+  "titel": "AN, même lecture tardive lente",
+  "je_breite": {
+   "390": {
+    "knoepfe": [
+     "Alle zeigen",
+     "Drähte 0 lebendSignal → Ablauf, den es startet",
+     "Folgen 44Ablauf → nächster Ablauf in einem anderen Bereich",
+     "Signale 26Bereich → Profil, das das Signal bekommt",
+     "Vorschläge 0ein Draht hat ausgelöst",
+     "Vorgänge 0das Netz öffnet einen Schritt",
+     "Erledigt 0Schritt fertig → nächster Schritt",
+     "Aktionen 0die Hände haben ausgeführt"
+    ],
+    "stand": "Netz-Verlauf: in 7 Tagen nichts gelaufen",
+    "legende_im_tiroir": true,
+    "ueberlappungen": [],
+    "ueberlappungen_tiroir_offen": [],
+    "panels": [
+     {
+      "name": "pl-titel «Mein Zwilling · PlanspielDei»",
+      "x": 19,
+      "y": 138,
+      "w": 352,
+      "h": 63
+     },
+     {
+      "name": "pl-werk «Alles finden −+Ganze StadtVo»",
+      "x": 271,
+      "y": 80,
+      "w": 100,
+      "h": 52
+     },
+     {
+      "name": "pl-zeichen «Zeichen· FlüsseFlüsseAlle ze»",
+      "x": 23,
+      "y": 750,
+      "w": 192,
+      "h": 46
+     },
+     {
+      "name": "pl-fragen «ÜberblickÜberblickWas läuft?»",
+      "x": 11,
+      "y": 816,
+      "w": 368,
+      "h": 60
+     }
+    ],
+    "fehler": []
+   },
+   "1280": {
+    "knoepfe": [
+     "Alle zeigen",
+     "Drähte 0 lebendSignal → Ablauf, den es startet",
+     "Folgen 44Ablauf → nächster Ablauf in einem anderen Bereich",
+     "Signale 26Bereich → Profil, das das Signal bekommt",
+     "Vorschläge 0ein Draht hat ausgelöst",
+     "Vorgänge 0das Netz öffnet einen Schritt",
+     "Erledigt 0Schritt fertig → nächster Schritt",
+     "Aktionen 0die Hände haben ausgeführt"
+    ],
+    "stand": "Netz-Verlauf: in 7 Tagen nichts gelaufen",
+    "legende_im_tiroir": true,
+    "ueberlappungen": [],
+    "ueberlappungen_tiroir_offen": [],
+    "panels": [
+     {
+      "name": "pl-titel «Mein Zwilling · PlanspielDei»",
+      "x": 546,
+      "y": 92,
+      "w": 306,
+      "h": 83
+     },
+     {
+      "name": "pl-werk «Alles finden −+Ganze StadtVo»",
+      "x": 546,
+      "y": 183,
+      "w": 535,
+      "h": 54
+     },
+     {
+      "name": "pl-zeichen «Zeichen· FlüsseFlüsseAlle ze»",
+      "x": 319,
+      "y": 788,
+      "w": 185,
+      "h": 38
+     },
+     {
+      "name": "pl-fragen «ÜberblickÜberblickWas läuft?»",
+      "x": 402,
+      "y": 834,
+      "w": 757,
+      "h": 60
+     }
+    ],
+    "fehler": []
+   }
+  }
+ }
+}
