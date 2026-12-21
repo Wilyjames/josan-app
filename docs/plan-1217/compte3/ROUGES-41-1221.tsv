@@ -1,0 +1,42 @@
+fichier	tests_rouges	classe	cause
+src/lib/assistent/__tests__/s10-antwort-lesbar-und-hoerbar.test.js	26	b	bouchon de paie (woche.js / lohn*.js → undefined) sur la chaîne de l'Assistent ; streng : « paie non chargée » ; prod : TypeError: Cannot read properties of undefined (reading 'filter')
+src/lib/assistent/wissen/__tests__/j2-domaenen-abdeckung.test.js	16	b	bouchon de paie (woche.js / lohn*.js → undefined) sur la chaîne de l'Assistent ; streng : « paie non chargée » ; prod : TypeError: (0 , __vite_ssr_import_1__.weekEinsaetze) is not a function or its return value is not iterable
+src/modules/einsatzsteuerung/__tests__/agenten-phase2-wochenplan-s33-der-austritt-und-der-plan.test.js	13	b	liste K-ROUGES-77 (PREEX-3) ; prod : TypeError: Cannot read properties of undefined (reading '0')
+src/lib/assistent/__tests__/fn-assistent-ein-kontext-zwei-wege.test.js	10	b	liste K-ROUGES-77 (PREEX-1) ; prod : TypeError: Cannot read properties of undefined (reading 'malik beispiel')
+src/lib/assistent/wissen/__tests__/j2-kette.test.js	9	b	bouchon de paie (woche.js / lohn*.js → undefined) sur la chaîne de l'Assistent ; streng : « paie non chargée » ; prod : AssertionError: expected false to be true // Object.is equality
+src/lib/assistent/wissen/__tests__/gruppe-betrieb-1213.test.js	8	b	liste K-ROUGES-77 (PREEX-1) ; prod : AssertionError: expected false to be true // Object.is equality
+src/modules/planspiel1215/__tests__/korrektur-1216/gleich-leitstand-1216.test.js	7	b	liste K-ROUGES-77 (PREEX-6) ; prod : TypeError: alle is not iterable
+src/lib/planung/__tests__/wochenplan-assistent-optimierung.test.js	6	b	liste K-ROUGES-77 (PREEX-2) ; prod : TypeError: Cannot read properties of undefined (reading 'filter')
+src/lib/assistent/wissen/__tests__/j3-josan-voll.test.js	6	b	bouchon de paie (woche.js / lohn*.js → undefined) sur la chaîne de l'Assistent ; streng : « paie non chargée » ; prod : TypeError: (0 , __vite_ssr_import_1__.weekEinsaetze) is not a function or its return value is not iterable
+src/lib/assistent/__tests__/fn-assistent-verfuegbar-gelesen.test.js	6	b	liste K-ROUGES-77 (PREEX-3) ; prod : TypeError: Cannot read properties of undefined (reading 'filter')
+src/lib/__tests__/agenten-phase2-wochenplan-s02-s03-die-zeile-ohne-tage.test.js	6	b	liste K-ROUGES-77 (PREEX-4) ; prod : TypeError: Cannot read properties of undefined (reading 'blocks')
+src/__tests__/agenten-phase2-wochenplan-s63-ausfall-ist-nicht-storniert.test.js	6	b	liste K-ROUGES-77 (PREEX-6) ; prod : TypeError: Cannot read properties of undefined (reading 'label')
+src/modules/planspiel1215/host/__tests__/baustellen-1218.test.js	5	b	liste K-ROUGES-77 (PREEX-2) ; prod : TypeError: Cannot read properties of null (reading 'length')
+src/lib/__tests__/sim5-sap-share-aus-dem-wochenplan.test.js	5	b	liste K-ROUGES-77 (PREEX-2) ; prod : TypeError: Cannot read properties of undefined (reading 'maId')
+src/modules/zwillingRegler/messung/__tests__/messung-ln-stufen-30.test.jsx	4	b	liste K-ROUGES-77 (PREEX-1) ; prod : TypeError: (0 , __vite_ssr_import_1__.weekEinsaetze) is not a function or its return value is not iterable
+src/modules/bestaetigung/__tests__/ba10-wochenplan-bestaetigen-optimistisch.test.js	4	b	liste K-ROUGES-77 (PREEX-3) ; prod : TypeError: (0 , __vite_ssr_import_3__.weekEinsaetze) is not a function or its return value is not iterable
+src/lib/assistent/wissen/__tests__/voll-handeln-1213.test.js	4	b	bouchon de paie (woche.js / lohn*.js → undefined) sur la chaîne de l'Assistent ; streng : « paie non chargée » ; prod : AssertionError: expected 'Was wäre wenn: konnte nicht gerechnet…' to match /^Ausfall Einsatzleitung: [\d,]+ Std\.…/
+src/lib/assistent/wissen/__tests__/gruppe-zwilling-1213.test.js	4	b	liste K-ROUGES-77 (PREEX-4) ; prod : AssertionError: expected false to be true // Object.is equality
+src/lib/assistent/__tests__/k-simulieren-un-champ-non-calcule-nest-pas-zero.test.js	4	b	bouchon de paie (woche.js / lohn*.js → undefined) sur la chaîne de l'Assistent ; streng : « paie non chargée » ; prod : TypeError: Cannot read properties of undefined (reading 'filter')
+src/lib/assistent/__tests__/fn-assistent-die-vier-module-am-schirm.test.js	4	b	liste K-ROUGES-77 (PREEX-6) ; prod : TypeError: Cannot read properties of undefined (reading 'filter')
+src/lib/assistent/wissen/__tests__/j3-kette-kommend.test.js	3	b	liste K-ROUGES-77 (PREEX-5) ; prod : AssertionError: expected undefined to be 'Rot · Fahrt: 15 Std. blockiert (1 Fal…' // Object.is equality
+src/lib/assistent/__tests__/fn-assistent-puces-und-fakten.test.js	3	b	liste K-ROUGES-77 (PREEX-2) ; prod : TypeError: Cannot read properties of undefined (reading 'filter')
+src/lib/__tests__/a5-der-wochenplan-ruft-die-neuen-tueren.test.js	3	b	importe lib/woche.js (paie) : bouchon neutre undefined (setMat, wocheMitNeuenSids) ; streng : « paie non chargée »
+src/__tests__/hotfix-1115-wochenplan-schnell/s12-ln-jour-de-berlin-une-fois.test.js	3	b	liste K-ROUGES-77 (PREEX-2) ; prod : TypeError: Cannot read properties of undefined (reading 'von')
+src/__tests__/fix-vitesse-1216/wochenplan-impakt.test.jsx	3	b	déjà corrigé (c3/rouge-wochenplan-impakt-1221, cbea83d3eb) ; liste K-ROUGES-77 (PREEX-5) ; prod : AssertionError: expected false to be true // Object.is equality
+src/modules/planspiel1215/lesen/__tests__/ablaeufe-v2-1216.test.js	2	b	gen.json pas à jour (D6 de f3e45ea9fdf « EN ATTENTE COORD2 ») ; relancé par rassembler.mjs : 2→4 rouges + motor-id-1217 rouge (migration delta supabase/ requise, interdite ici)
+src/lib/assistent/wissen/__tests__/gruppe-ressourcen-1213.test.js	2	b	liste K-ROUGES-77 (PREEX-3) ; prod : AssertionError: expected false to be true // Object.is equality
+src/lib/assistent/wissen/__tests__/gruppe-kaufmaennisch-1213.test.js	2	b	liste K-ROUGES-77 (PREEX-2) ; prod : AssertionError: expected false to be true // Object.is equality
+src/__tests__/hotfix-1115-wochenplan-schnell/s15-ln-trous-du-plan-apres-affichage.test.js	2	b	liste K-ROUGES-77 (PREEX-3) ; prod : TypeError: Cannot set properties of undefined (setting 'addr')
+src/modules/v2/recette/__tests__/registre-recette-1218.test.js	1	a	docs/schalter/concept-v2-assistent-typen-1220.md (b8ed3df2176) : la ligne **Profil** contient du français (« aucun », « droits ») ; le banc E1-156 exige l'allemand
+src/modules/projektierung/__tests__/wochenplanBindung.test.js	1	c	domaine Projekte (refusé au compte 3) ; aussi dans PREEX-5 ; prod : Cannot set properties of undefined (setting 'titles')
+src/modules/projektierung/__tests__/wochenplan.test.js	1	c	domaine Projekte (refusé au compte 3) ; aussi dans PREEX-4 ; prod : Cannot set properties of undefined (setting 'addr')
+src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-lecteurs.test.js	1	b	liste K-ROUGES-77 (PREEX-1) ; prod : [paie-wache] ce banc a tenté de lire la paie (refusé) : lohnKontoProfile.js · lohnkosten.js · azkEinstellungenRegel.js · azkAuszahlungMonat.
+src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-ecran.test.js	1	a	host/innenQuellen1220.js:132 (7cb0a3ed7df) compteur « (zahl.get(m) || 0) + 1 » non marqué ; ce n'est pas un affichage : marque « // garde:null-ok compteur » (commentaire seul)
+src/lib/vernetzung/__tests__/zuordnung-ohne-paie-1219.test.js	1	b	VERNETZUNG-ZUORDNUNG.json périmé (1 ligne : beleg tauschAuto.js:57→:59, D5 réancré 067d50dfc67) ; vernetzung-bauen.mjs REFUSE l'écriture tant que la source de paie DL est écartée par la garde
+src/lib/vernetzung/__tests__/pont.test.js	1	a	pont-bauen.mjs --check : spawnSync git ENOBUFS — « git ls-files src » rend 1,07 Mo > maxBuffer par défaut (1 Mo) d'execFileSync ; environnement, sortie inchangée
+src/lib/assistent/__tests__/s8-unite-faktenraum.test.js	1	b	liste K-ROUGES-77 (PREEX-5) ; prod : Cannot read properties of undefined (reading 'filter')
+src/lib/assistent/__tests__/s8-kette-assistent.test.js	1	b	liste K-ROUGES-77 (PREEX-4) ; prod : Cannot read properties of undefined (reading 'filter')
+src/lib/assistent/__tests__/k-vergleichen-eine-haelfte-ungelesen.test.js	1	b	netMinutes de lib/lohn.js bouchonné (undefined → 0 au lieu de 900) ; streng : « paie non chargée »
+src/lib/__tests__/r34-p5-wochenplan-puffer.test.js	1	b	liste K-ROUGES-77 (PREEX-6) ; prod : TypeError: (0 , __vite_ssr_import_1__.weekEinsaetze) is not a function or its return value is not iterable
+src/__tests__/nuit-1121-ma/wochenplan-knopf-nur-unsicher.test.jsx	1	b	liste K-ROUGES-77 (PREEX-6) ; prod : Cannot set properties of undefined (setting 'addr')
