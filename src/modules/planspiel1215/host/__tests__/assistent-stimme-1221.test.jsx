@@ -148,8 +148,14 @@ describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
     schalterLeserSetzen(() => ({}));
     expect(stellenLeser("chefin")({ text: frage }, welt)).toBe(null);   // clé de l'Assistent aus : le domaine n'est pas là
   });
-  it("garde zeit V2_HOSTS : la vue, le bloc et la logique du lieu n'importent RIEN de src/modules/v2", () => {
-    for (const f of ["../assistentStimmeAnsicht1221.jsx", "../assistentStimmeBlock1221.jsx", "../assistentStimme1221.js"]) {
+  // K-PS-HOTES L10 (21.12, accord du Chef : assistentStimmeBlock1221.jsx inscrit dans V2_HOSTS) — entrée exacte remplacée, plus
+  //  étroite : la vue et la logique du lieu n'importent toujours RIEN de la V2 ; le bloc : aucun import statique de la V2, un seul
+  //  import() dynamique, exactement sa cible (gedaechtnis/rahmenZeilen.js, clé fix AN).
+  it("garde zeit V2_HOSTS : la vue et la logique du lieu n'importent rien de la V2 ; le bloc : un import() de rahmenZeilen.js", () => {
+    const blk = fs.readFileSync(path.join(__dirname, "../assistentStimmeBlock1221.jsx"), "utf8");
+    expect([...blk.matchAll(/(?:\bfrom\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => m[1]).filter((z) => /(^|\/)v2\//.test(z))).toEqual([]);
+    expect([...blk.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((m) => m[1])).toEqual(["../../v2/gedaechtnis/rahmenZeilen.js"]);
+    for (const f of ["../assistentStimmeAnsicht1221.jsx", "../assistentStimme1221.js"]) {
       const src = fs.readFileSync(path.join(__dirname, f), "utf8");
       const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
       expect(ziele.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`)), f).toEqual([]);
@@ -167,5 +173,43 @@ describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
     expect(src.replace(/1px/g, "")).not.toMatch(/\d+px/);
     expect(src).not.toMatch(/<select/);
     expect(src).toMatch(/var\(--fs-/);
+  });
+});
+
+// ============================================================
+//  K-PS-HOTES L10 (21.12, accord du Chef) — clé fix:l10_ecrans_v2_1221.
+//   AUS : « So wurde gerechnet: hier nicht verfügbar. » (à l'octet) ; AN : les six lignes de rahmenZeilen (moteur V2), jamais inventées.
+//  DONNÉES INVENTÉES : un cadre fictif ; aucun serveur, aucune écriture.
+// ============================================================
+describe("K-PS-HOTES L10 : fix:l10_ecrans_v2_1221", () => {
+  const ganz = async (el) => { const { prerender } = await import("react-dom/static"); const { prelude } = await prerender(el); return (await new Response(prelude).text()).split("<!-- -->").join(""); };
+  const ANTWORT = { gemessen: true, kopf: "(erfunden)", zeilen: [{ text: "Zeile (erfunden)" }], rahmen: { umfang: "Woche (erfunden)", quelle: "Kopie", rechnung: "a + b", fehlendeDaten: [], aktion: null } };
+  it("la clé : littérale, exactement « an », illisible = AUS ; pas de ligne dans plan.js", async () => {
+    const B = await import("../assistentStimmeBlock1221.jsx");
+    expect(B.ECRANS_V2_SCHALTER).toBe("fix:l10_ecrans_v2_1221");
+    expect(B.ecransV2An((k) => k === B.ECRANS_V2_SCHALTER)).toBe(true);
+    expect(B.ecransV2An(() => false)).toBe(false);
+    expect(B.ecransV2An(() => { throw new Error("x"); })).toBe(false);
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/v2/pilot/plan.js"), "utf8")).not.toContain(B.ECRANS_V2_SCHALTER);
+  });
+  it("AUS : cadre sans lignes → « hier nicht verfügbar » (même HTML qu'avec la clé ≠ « an »)", async () => {
+    const { Antwort, TEXT } = await import("../assistentStimmeBlock1221.jsx");
+    schalterLeserSetzen(() => ({}));
+    const a = renderToStaticMarkup(<Antwort a={ANTWORT} />);
+    schalterLeserSetzen(() => ({ "fix:l10_ecrans_v2_1221": "ja" }));
+    expect(renderToStaticMarkup(<Antwort a={ANTWORT} />)).toBe(a);
+    expect(a).toContain(TEXT.rahmenAus);
+  });
+  it("AN : « So wurde gerechnet » = les lignes de rahmenZeilen, mot pour mot ; lignes déjà portées : inchangées", async () => {
+    const { Antwort, TEXT, ecransV2Laden } = await import("../assistentStimmeBlock1221.jsx");
+    schalterLeserSetzen(() => ({ "fix:l10_ecrans_v2_1221": "an" }));
+    const h = await ganz(<Antwort a={ANTWORT} />);
+    expect(h).not.toContain(TEXT.rahmenAus);
+    const { rahmenZeilen } = await ecransV2Laden();
+    const z = rahmenZeilen(ANTWORT.rahmen);
+    expect(z.length).toBe(6);
+    for (const x of z) expect(h).toContain(`<li>${x.text}</li>`);
+    const mit = { ...ANTWORT, zeilen: [...ANTWORT.zeilen, { text: "Stand: (erfunden)", rahmen: true }] };
+    expect(await ganz(<Antwort a={mit} />)).toBe(renderToStaticMarkup(<Antwort a={mit} />).split("<!-- -->").join(""));
   });
 });

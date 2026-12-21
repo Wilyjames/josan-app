@@ -8,8 +8,13 @@
 //  L'état déjà chargé (appStand) vient du lecteur des Quartiere de ./innenMotor.jsx (MONTAGE_LESER.quartiere, sa cible V2 inscrite).
 //  « So wurde gerechnet » : les lignes de cadre que la réponse porte déjà (mitRahmen, clé concept:v2_audit_14_15_1219).
 //  Rien n'est exécuté ni écrit. Rem et var(--fs-*), 1px seulement ; aucune liste déroulante.
+//  K-PS-HOTES L10 (21.12, accord du Chef : ce fichier inscrit dans V2_HOSTS) : clé fix:l10_ecrans_v2_1221, livrée AUS.
+//   AUS : le rendu ci-dessous, identique à l'octet ; aucun import() exécuté, rien de la V2 chargé.
+//   AN : une réponse qui porte son cadre (a.rahmen) sans lignes de cadre → « So wurde gerechnet » par rahmenZeilen
+//   (v2/gedaechtnis/rahmenZeilen.js, import() à la demande) : les six lignes du moteur, jamais inventées. §15.3 inchangé.
 // ============================================================
-import { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
+import { schalterAn } from "../../../lib/schalterKarte.js";
 import { wissenStellenFuerDomain, aktiveDomaenen } from "../../../lib/assistent/wissen/stellen.js";
 import { MONTAGE_LESER } from "./innenMotor.jsx";
 
@@ -84,7 +89,25 @@ export function standLaden(leser = MONTAGE_LESER) {
 }
 const standApp = () => { try { return STAND ? STAND() : null; } catch { return null; } };
 
-function Antwort({ a }) {
+/** K-PS-HOTES L10 : la clé de l'écran V2 réel (exactement « an » ; illisible = AUS). */
+export const ECRANS_V2_SCHALTER = "fix:l10_ecrans_v2_1221";
+export function ecransV2An(lies = schalterAn) {
+  try { return lies(ECRANS_V2_SCHALTER) === true; } catch { return false; }
+}
+let laden = null;
+export function ecransV2Laden() {
+  if (!laden) {
+    laden = import("../../v2/gedaechtnis/rahmenZeilen.js").then((m) => ({ rahmenZeilen: m.rahmenZeilen }));
+    laden.catch(() => { laden = null; });
+  }
+  return laden;
+}
+const RahmenEcht = React.lazy(() => ecransV2Laden().then((m) => ({ default: function Rahmen({ r }) {
+  let z = []; try { z = m.rahmenZeilen(r); } catch { z = []; }
+  return z.length ? <><h3>{TEXT.rahmen}</h3><ul data-ps-rahmen="" data-v2echt="">{z.map((x, i) => <li key={i}>{x.text}</li>)}</ul></> : <p className="ps-as-aus" data-ps-rahmen-aus="">{TEXT.rahmenAus}</p>;
+} })));
+
+export function Antwort({ a }) {   // exportée pour le banc K-PS-HOTES L10 (rendu inchangé)
   if (!a) return <p role="status">{TEXT.leer}</p>;
   const zeilen = Array.isArray(a.zeilen) ? a.zeilen.filter((z) => z && !z.rahmen) : [];
   const rahmen = Array.isArray(a.zeilen) ? a.zeilen.filter((z) => z && z.rahmen) : [];
@@ -93,7 +116,7 @@ function Antwort({ a }) {
       <b>{a.kopf}</b>
       {zeilen.length ? <ul>{zeilen.map((z, i) => <li key={i}>{z.text}</li>)}</ul> : null}
       {a.grenze ? <p>{a.grenze}</p> : null}
-      {rahmen.length ? <><h3>{TEXT.rahmen}</h3><ul data-ps-rahmen="">{rahmen.map((z, i) => <li key={i}>{z.text}</li>)}</ul></> : a.rahmen ? <p className="ps-as-aus" data-ps-rahmen-aus="">{TEXT.rahmenAus}</p> : null}
+      {rahmen.length ? <><h3>{TEXT.rahmen}</h3><ul data-ps-rahmen="">{rahmen.map((z, i) => <li key={i}>{z.text}</li>)}</ul></> : a.rahmen ? (ecransV2An() ? <Suspense fallback={null}><RahmenEcht r={a.rahmen} /></Suspense> : <p className="ps-as-aus" data-ps-rahmen-aus="">{TEXT.rahmenAus}</p>) : null}
     </div>
   );
 }

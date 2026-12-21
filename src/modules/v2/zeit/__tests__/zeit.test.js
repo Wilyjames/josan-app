@@ -341,6 +341,7 @@ describe("pureté, paie, AUS", () => {
     // QUELLEN (19.12) — contrôle ÉTROIT : la cible est un module PUR SANS AUCUN import (banc keine-paie vert pour elle) ; l'hôte ne
     // fait que lui DÉPOSER ce qu'il a déjà, et rend la même valeur (rien de rendu, rien de lu en plus).
     "src/modules/bestaetigung/hooks.js": ["quellen/bestaetigungVersion.js"],   // A15 #107 : fix:bestaetigung_version_1219 AUS = rien déposé, même Map (banc bestaetigung-version-marken-a15-1219 ④)
+    "src/modules/planspiel1215/host/assistentStimmeBlock1221.jsx": ["gedaechtnis/rahmenZeilen.js"],   // accord du Chef 21.12 — K-PS-HOTES L10 Assistent-Stimme (« So wurde gerechnet » sans lignes de cadre ; §15.3 FAISABLE), cible de c4dca6a7ed ; fix:l10_ecrans_v2_1221 AUS : aucun import() exécuté
     "src/supabase.js": ["kern/appTor.js", "anschluss/vertretungSicht1219.js"],   // QUELLEN 19.12 (COORD) : + import() DYNAMIQUE de la porte de la suppléance (A56 n°29 ; sicht.js reste une feuille ; banc vertretung-porte-1219) — A61 #121 : la porte commune se remplit du client (getter) ; aucune lecture, aucun rendu (banc app-tor-a61-1219 ③)
     "src/components/FaulerBildschirm.jsx": ["kern/appTor.js"],   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
     // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67) : zwilling:chat_ereignis_1219 — AUS : useChatEreignisse ne calcule ni n'émet
