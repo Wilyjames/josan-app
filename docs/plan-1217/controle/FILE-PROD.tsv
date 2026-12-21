@@ -667,3 +667,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T00:14Z	c3/oubli-bestand-bewegung-1221	9130fb05f5	K-OUBLIS-D	C3	CONTROLE-OK	-	fix:bestand_aus_bewegungen_1219	base 46d67593ac (3 commits)
 2026-12-21T00:24Z	c3/oubli-graph-uk-id-1221	7328821524	K-OUBLIS-D	C3	CONTROLE-OK	-	fix:v2_graph_uk_id_1219	base 46d67593ac (5 commits)
 2026-12-21T00:24Z	c3/oubli-zwilling-vorrang-1221	6a0d269643	K-OUBLIS-D	C3	CONTROLE-OK	-	perf:zwilling_vorrang_1219	base 46d67593ac (3 commits)
+2026-12-21T00:27Z	c3/oubli-gehalten-sie-1221	63cf939c68	K-OUBLIS-C2	C3	CONTROLE-OK	-	-	base 46d67593ac (5 commits)
