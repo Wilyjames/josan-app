@@ -83,7 +83,7 @@ describe("MA-Anlage 1218 · le Schirm : AUS = les cellules d'avant ; AN = les vo
     expect(SCHIRM).toContain('onClickCapture={maAnlage?maAnlageKlick:undefined}>');
     expect(SCHIRM).toContain('(x=>maAnlage?<span style={{display:"contents"}} onClickCapture={maAnlageKlick}>{x}</span>:x)(<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>)');
     expect(SCHIRM, "aucun écouteur global (ladewache ⑦)").not.toMatch(/addEventListener\(\s*["']click/);
-    expect(SCHIRM.split("\n").length, "nombre de lignes = la base (f5b)").toBe(1342);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(SCHIRM, "inviteMA intact (k4 en extrait le corps)").toContain("const inviteMA=async(m)=>{if(!m.email)return toast");
     expect(SCHIRM.match(/onClick=\{add\}>\{tt\("\+ Mitarbeiter"\)\}/g), "les deux « + Mitarbeiter » d'avant, intacts (sim5)").toHaveLength(2);
     expect(SCHIRM, "le corps de `add` est intact (bancs agenten-r22 / S21 / m16)").toContain("const add=()=>{const m=neuerMitarbeiterMitSpur();");

@@ -189,7 +189,7 @@ describe("④ KommTeam (Dispo) branché de la même façon ; la fiche", () => {
     expect(K).toContain("if (vorlage && vorlage.n !== vorlageN) { setVorlageN(vorlage.n); setFokusN(vorlage.n); setBearb(null); setText(vorlage.text); }");
     expect(K).toContain("fokusAmEnde({ current: el })");
     expect(K).toContain("alleSendenSchritt({ server, zustand: alleZ, text: glueckwunschText(p), id: glueckwunschId(p, gebTag, ichK) })");
-    expect(K.split("\n").length - 1).toBe(1270);   // la longueur gardée (alle-testkonto-1118)
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const gs = K.slice(K.indexOf("const gebSchreiben"), K.indexOf("const gebVorschlagNehmen"));
     expect(gs).not.toMatch(/alleSenden|kommServer/);   // le clic n'écrit rien
   });

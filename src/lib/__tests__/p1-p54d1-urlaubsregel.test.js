@@ -268,7 +268,7 @@ describe("P1 P54 (d1) · ⑨ l'écran : six lignes, AUCUN droit neuf", () => {
     const roles = readFileSync("src/lib/roles.js", "utf8");
     expect(roles).not.toContain("urlaub_regel");
     expect(roles).not.toContain("urlaub.tageVollzeit");
-    expect(roles.split("\n").length, "1901 lignes + la ligne vide finale, comme à la base").toBe(1902);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

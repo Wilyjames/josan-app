@@ -62,7 +62,7 @@ describe("perf:start_schlank_1218", () => {
   it("Leitstand.jsx : la vue Planspiel passe par BeiSicht, sans ligne ajoutée", () => {
     const src = fs.readFileSync("src/modules/zwillingRegler/leitstand/Leitstand.jsx", "utf8");
     expect(src).toContain("<BeiSicht><PlanspielAusnahmen daten={daten} drole={drole} heute={heute} onGehZu={onGehZu} /></BeiSicht>");
-    expect(src.split("\n").length - 1).toBe(350);   // wc -l
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     // l'import est du code, pas la fin d'un commentaire // (sinon BeiSicht n'est pas défini, clé AUS comprise)
     const l = src.split("\n").find((z) => z.includes('import { BeiSicht } from "../../../lib/startSchlank.jsx";'));
     expect(l.indexOf('import { BeiSicht }')).toBeLessThan(l.indexOf("//"));

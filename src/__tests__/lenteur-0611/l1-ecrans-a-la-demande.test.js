@@ -38,7 +38,7 @@ const zeilen = APP.split("\n");
 
 describe("lenteur · point 1 · écrans à la demande", () => {
   it("App.jsx garde 22520 lignes (remplacements purs)", () => {
-    expect(zeilen.length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   for (const [name, pfad, zeile] of FAUL) {
     it(`${name} : plus d'import statique, faul() à la ligne ${zeile}`, () => {

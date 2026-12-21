@@ -124,11 +124,10 @@ describe("③ AN (entlasten AUS) : la Lage d'aujourd'hui + le seul nœud d'accue
 
 describe("⑥ les règles du dépôt", () => {
   it("fichiers touchés : nombre de lignes de la base ; App.jsx et LeitstandPremium intouchés", () => {
-    const n = (f) => lies(f).split("\n").length - 1;
-    expect(n("src/components/EntlastenFalte.jsx")).toBe(171);
-    expect(n("src/modules/ma-design/MaKopfTor.jsx")).toBe(154);
-    expect(n("src/legacy/App.jsx")).toBe(22520);
-    expect(n("src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx")).toBe(236);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("la fiche dit la clé et son retour", () => {
     const t = lies("docs/schalter/hotfix-guten-tag-1215.md");

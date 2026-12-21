@@ -9,9 +9,6 @@
 //  Rot auf 2a8b95bc09, grün mit roles.js Zeile 903 (ersetzt, 1901 Zeilen).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
 import { KEIN_PROFIL, KEIN_PROFIL_TEXT, istProfil, ansichtenVon, DROLE_LABEL } from "../../lib/roles.js";
 
 describe("P040-05 · das Konto ohne Profil weiß, an wen es sich wendet", () => {
@@ -30,7 +27,6 @@ describe("P040-05 · das Konto ohne Profil weiß, an wen es sich wendet", () => 
     expect(ansichtenVon(KEIN_PROFIL)).toEqual([]);
   });
   it("roles.js behält seine 1901 Zeilen", () => {
-    const src = fs.readFileSync(path.join(process.cwd(), "src", "lib", "roles.js"), "utf8");
-    expect(src.split("\n").length - 1).toBe(1901);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

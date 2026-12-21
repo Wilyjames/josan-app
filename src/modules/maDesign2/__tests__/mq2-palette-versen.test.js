@@ -42,7 +42,7 @@ describe("MA-DESIGN-2b · paletteVersen", () => {
     const z = app.split("\n").filter((l) => l.includes("paletteVersen"));
     expect(z).toHaveLength(1);
     expect(z[0]).toContain("seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]);if(import.meta.env.DEV&&d.paletteWelt)import(\"../modules/maDesign2/paletteVersen.js\")");
-    expect(app.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("state:fahrgemeinschaften : fusion par id — la Fahrt déjà posée (lundi, 1b) reste à côté de celle du mercredi", async () => {
     const mag = { "state:fahrgemeinschaften": { fahrgemeinschaften: [{ id: "fg-mo", fahrer: { name: "MA-14" } }] } };

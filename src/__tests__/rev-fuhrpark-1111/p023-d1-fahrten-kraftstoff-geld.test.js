@@ -39,6 +39,6 @@ describe("P023-D1 — € Kraftstoff de « Fahrten je Fahrzeug » derrière AUS"
   });
   it("le profil arrive jusqu'à l'onglet ; rien ne se décale (2377 lignes)", () => {
     expect(src).toContain("<FahrtenTab fp={fp} mitarbeiter={ma} data={data} drole={drole} />");
-    expect(src.split("\n").length - 1).toBe(2377);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

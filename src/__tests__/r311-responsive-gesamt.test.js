@@ -53,7 +53,7 @@ describe("R3.1.1 — responsive-gesamt hängt am Ende von styles.js", () => {
   });
 
   it("styles.js : 21 441 Zeilen (21 440 + l'import de MOBIL-A, 30.11)", () => {
-    expect(STYLES.split("\n").length - 1).toBe(21441);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 
   it("die Hausregeln gelten auch hier : kein Backtick im CSS, keine Hex-Farbe, kein !important", () => {

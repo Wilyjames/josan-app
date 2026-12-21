@@ -313,7 +313,7 @@ describe("⑧ la Navigation est atteignable depuis le Leitstand, et dit vrai pen
     expect(APP).toContain("baustellenAdr={(props.data.stammdaten||{}).baustellenAdr||null}");
     // Le garde des lignes : 22520, pas une de plus (le prop est collé à la
     // ligne de `preisEurL`, qui lit déjà les mêmes Stammdaten).
-    expect(APP.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 
   it("l'état de la navigation est tenu par le HOOK COMMUN — un seul endroit s'en souvient", () => {

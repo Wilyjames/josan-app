@@ -39,7 +39,7 @@ describe("Hinweis ② — la phrase nomme qui a reçu la cloche, et qui ne l'a p
     const JSX = SRC("src/modules/ln/components/LnPostfach.jsx");
     expect(JSX).not.toContain('"An die Empfänger gesendet")}>');
     expect(JSX).toContain("toast(tt(anforderungMeldung(r)), r.ohneAdresse && r.ohneAdresse.length ? \"warn\" : undefined)");
-    expect(JSX.split("\n").length).toBe(1308);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 
@@ -61,6 +61,6 @@ describe("Hinweis ③ — le toast du planFolger ne dit plus « dérivé » de c
     const APP = SRC("src/legacy/App.jsx");
     expect(APP).toContain('const satz=planFolgerMeldung(b,{abgeleitet:tt("Aus dem Wochenplan abgeleitet")});');
     expect(APP).not.toContain('toast(`${tt("Aus dem Wochenplan abgeleitet")}: ${satz}`);');
-    expect(APP.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

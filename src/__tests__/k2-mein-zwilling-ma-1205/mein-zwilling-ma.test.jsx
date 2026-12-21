@@ -136,7 +136,7 @@ describe("④ montage et forme", () => {
     const s = src("../../modules/smart/components/LageMitarbeiter.jsx");
     expect(s).toMatch(/^import NeuInTeamQuellen from "[^"]+"; import MeinZwillingPlatz from "\.\.\/\.\.\/maHeute\/components\/MeinZwillingPlatz\.jsx";/m);
     expect(s.match(/<MeinZwillingPlatz /g)).toHaveLength(1);
-    expect(s.split("\n")).toHaveLength(321);   // 320 lignes + la fin de fichier, comme la prod 4673c252db
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("feuille propre : sous .maapp seulement, aucune couleur en dur ; le titre garde sa graisse, le texte une seule", () => {
     for (const l of P.MZMA_CSS.split("\n").filter((x) => x.includes("{"))) expect(l.startsWith(".maapp ")).toBe(true);

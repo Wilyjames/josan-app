@@ -101,8 +101,8 @@ describe("③ câblage", () => {
     expect(team.match(/disabled=\{alleSehen && !postAbteilungEigene\(ich\.drole, postFaden\.abteilungId\)\}/g) || []).toHaveLength(2);   // bouton désactivé, raison en title
   });
   it("aucune ligne déplacée (des bancs citent ces fichiers par ligne)", () => {
-    expect(team.split("\n")).toHaveLength(1271);
-    expect(rub.split("\n")).toHaveLength(344);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

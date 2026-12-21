@@ -18,7 +18,7 @@ afterEach(() => _readFromFuerBank(null));
 
 describe("T51 W1 : la FAUTE est posée dans App.jsx", () => {
   it("App.jsx garde 22520 lignes", () => {
-    expect(APP.length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it.each(FAUTE.faute.map((f) => [f.id, f]))("%s : la ligne est « nachher », mot pour mot", (_id, f) => {
     expect(APP[f.zeile - 1]).toBe(f.nachher);

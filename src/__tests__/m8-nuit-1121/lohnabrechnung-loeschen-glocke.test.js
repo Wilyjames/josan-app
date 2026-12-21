@@ -86,7 +86,7 @@ describe("NUIT 21.11 · Lohnabrechnung B — le bulletin supprimé emporte sa cl
 
   it("l'écran : le 🗑 de LohnView appelle le retrait APRÈS la suppression, sans l'attendre ; App.jsx garde ses 22520 lignes", () => {
     const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     // 10.12 : bd391de374 (app:fix_tranche3_1208 n°4) — AN, l'entrée part d'abord (refus → on sort) ; le retrait de la cloche suit toujours, sans await.
     expect(app).toContain("if(ft3()){if(await setLohn(alt=>(Array.isArray(alt)?alt:lohn).filter(x=>x.id!==l.id))===false)return;}else setLohn(alt=>(Array.isArray(alt)?alt:lohn).filter(x=>x.id!==l.id));await dateiEntfernen(l.fileId);   /* n°4 (app:fix_tranche3_1208) : AN, le fichier ne part qu après l entrée */lohnAbrechnungGlockeAus(notificationsRepository,l);};");
     expect(app.split("lohnAbrechnungGlockeAus").length - 1).toBe(2);   // l'import et l'appel

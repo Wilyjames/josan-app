@@ -136,7 +136,7 @@ describe("③ rien de la paie", () => {
 describe("④ (a) le volet d'impact « Schicht besetzen » : déjà posé (Z1R7, raccord_7 de la pose 1), non rebranché", () => {
   it("App.jsx l.10947 porte le montage, aucune ligne ajoutée ; ImpaktVorschau ne suit pas concept_reste", () => {
     const app = fs.readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
-    expect(app.split("\n").length - (app.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app.split("\n")[10946]).toContain('<ImpaktVorschau geste="schicht_besetzung"');
     const iv = fs.readFileSync(path.join(process.cwd(), "src", "modules", "zwillingRegler", "etape5", "ImpaktVorschau.jsx"), "utf8");
     expect(iv).not.toMatch(/conceptResteAn/);

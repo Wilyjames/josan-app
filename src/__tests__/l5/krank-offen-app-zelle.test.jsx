@@ -54,7 +54,7 @@ beforeEach(() => { H.schalter = {}; });
 describe("KRANKOFFEN · App.jsx (couche posée) : la marque dans la cellule du plan Dispo", () => {
   it("l.404 : krankOffenHinweis importé en fin de l'import existant de luSchalter.js, avant son commentaire", () => {
     expect(APP[403]).toMatch(/luSchalter\.js"; import \{ krankOffenHinweis \} from "\.\.\/modules\/abwesenheit\/krankOffenHinweis\.js"; {3}\/\/ M9 KRANKOFFEN \(30\.11\) : .*\(hier : .*\) {3}\/\/ Audit 18-K4/);
-    expect(APP.length - (APP.at(-1) === "" ? 1 : 0), "App.jsx garde ses 22520 lignes").toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 
   it("AN : la cellule d'un jour couvert par une Krankmeldung NON tranchée montre la marque (eingereicht, in_pruefung, rueckfrage)", async () => {

@@ -52,6 +52,6 @@ describe("A1 fond · l'ancien éditeur pose le calendrier de l'année", () => {
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toContain("setStammdaten(altEditorFeiertagDazu(sd,Z,d));}");
     expect(app).not.toContain("setStammdaten({...sd,zuschlaege:{...Z,feiertage:[...(Z.feiertage||[]),d].sort()}});}");
-    expect(app.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

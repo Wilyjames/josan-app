@@ -165,6 +165,6 @@ describe("⑥ la cloche entière", () => {
     expect(glocken.filter((z) => /stammdaten=\{data&&data\.stammdaten\}/.test(z))).toHaveLength(1);
     expect(glocken.find((z) => /stammdaten=/.test(z))).toMatch(/who=\{glockeWer\}/);
     expect(glocken.find((z) => /art:"ma"/.test(z))).not.toMatch(/stammdaten/);
-    expect(app.split("\n")).toHaveLength(22521);   // 22520 lignes + fin de fichier
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

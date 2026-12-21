@@ -206,7 +206,7 @@ describe("SIM5 · NULL-OHNE-IST : le montant dit désormais sur quoi il a compt�
     // Ce cas garde l'invariant par son ACTE, pas seulement par un compte : il
     // relit les deux ancres que les documents citent le plus, là où ils les
     // citent.
-    expect(VUE.split("\n").length, "le nombre de lignes de NachweisTab.jsx").toBe(645);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const l = VUE.split("\n");
     expect(l[308], "ligne 309 — l'ancre que 159 citations visent")
       .toContain('data-anker="lohn-nachweis-azk"');

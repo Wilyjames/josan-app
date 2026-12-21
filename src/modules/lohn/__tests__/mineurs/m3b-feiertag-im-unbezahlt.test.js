@@ -43,7 +43,7 @@ describe("C.aud-lohn n°4 · BueroTab détaille les jours retirés du Fixgehalt"
   });
   it("l'écran porte la puce sous les mêmes gardes que l'euro (rôle, betragZeigen), 1044 lignes", () => {
     const B = readFileSync(new URL("../../components/BueroTab.jsx", import.meta.url), "utf8");
-    expect(B.split("\n").length - 1).toBe(1044);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(B).toContain("k.fixAbzug = bueroFixAbzugHinweis(b.fixAbzug);");
     expect(B).toMatch(/\{euroJePerson && bueroOk && z\.fixAbzug && <span className="wchip" data-testid="lohn-buero-fixabzug"/);
   });

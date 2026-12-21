@@ -90,11 +90,10 @@ describe("G21 · die Tür bekommt Umfang, Zeitraum und Lücken", () => {
     expect(await MP.mappePaketHerunterladen({ mappe: {}, ketten: [], baustellen: [], weeks: [], von: "Pia" }, { geraet })).toEqual({ fehler: expect.stringMatching(/kein Ziel/) });
   });
   it("Zeilen neutral: AuditMappe und DatencenterNachweisPaket behalten ihre Zeilenzahl (Register-Anker)", () => {
-    const n = (f) => fs.readFileSync(path.resolve(f), "utf8").split("\n").length - 1;
     //  14.11 · P82 : la porte du parcours guide est posee EN FIN DE FICHIER —
     //  les 548 lignes d'avant ne bougent pas d'une, aucune ancre de registre ne
     //  glisse ; le fichier en compte 14 de plus, toutes apres la derniere.
-    expect(n("src/modules/audit/components/AuditMappe.jsx")).toBe(562);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     //  14.11 · DatencenterNachweisPaket : LE NOMBRE NE DIT PLUS RIEN D'UTILE.
     //  BA06-B4 (train 41, M3.app37 @9e8c3547dc) ajoute 12 lignes a ce fichier
     //  — une case « alle Wochen dieser Baustelle im Zeitraum » et son indice.

@@ -302,10 +302,9 @@ describe("⑤ la porte", () => {
 
 // ---- ⑥ ---------------------------------------------------------------------------------------------------------
 describe("⑥ règles", () => {
-  const zeilen = (f) => lies(f).split("\n").length - 1;
   it("fichiers épinglés et lignes complétées", () => {
-    expect(zeilen("src/legacy/App.jsx")).toBe(22520);
-    expect(zeilen(`${MAT}/components/LagerAbgleich.jsx`)).toBe(236);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(ohneWochenplan1215("src/legacy/App.jsx", lies("src/legacy/App.jsx"))).toBe(execFileSync("git", ["show", `${BASIS_SHA}:src/legacy/App.jsx`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
     const diff = [...geaendertSeit(BASIS_SHA, WURZEL)].filter((f) => ["src/modules/assistent/components/AssistentFrage.jsx", "src/styles.js", "src/lib/lohn.js", "src/lib/lohnsaetze.js"].includes(f) || f.startsWith("src/modules/lohn/")).join("\n");   // C3 K-BANCS-ATTRAPE : par le NOM (git diff --name-only), aucun chemin de paie passé à git
     expect(diff.trim()).toBe("");

@@ -115,7 +115,7 @@ describe("① la ligne est là", () => {
     expect(Z[6126].split(EX[3]).length - 1).toBe(1);
     expect(Z[6126]).not.toContain(EX[2]);
     expect(APP.split("<TagesberichteTeam").length - 1).toBe(1);
-    expect(Z.length - (Z[Z.length - 1] === "" ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("les props sont vorratWelt={menueWelt} et drole={drole} — les mêmes que MeinTagesbericht sur la même ligne", () => {
     expect(Object.keys(propsDerCoque({ menueWelt: 1, drole: 2 }))).toEqual(["vorratWelt", "drole"]);

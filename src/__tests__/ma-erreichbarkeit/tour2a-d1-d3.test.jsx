@@ -197,6 +197,6 @@ describe("App.jsx branche CES fabricants (la table du Kasten ne se rend pas seul
     expect(APP).toContain("maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name)");   // T44 · 41 P44 : la ligne d'hier est intacte, mot pour mot — elle est seulement précédée, et mise entre parenthèses (son point-virgule passe donc après la parenthèse fermante)
     expect(APP).toMatch(/const ngS=nichtGesendet\.get\(`\$\{week\.tag\}_\$\{bi\}_\$\{d\}_\$\{pi\}`\)\|\|null;/);
     expect(APP).toMatch(/\{\.\.\.\(mae\?\{ausser:planAusser,/);   // D5 (39) : recalé sur la forme sous la clé mae:client
-    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

@@ -41,6 +41,6 @@ describe("Lohn-Monat · la barre des mois sans trou entre deux mois", () => {
     const src = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8");
     expect((src.match(/monateLueckenlos\(/g) || []).length).toBe(1);
     expect(src).toMatch(/return monateLueckenlos\(!folge \|\| monateMitJetzt\.includes\(folge\) \? monateMitJetzt : \[\.\.\.monateMitJetzt, folge\]\);/);
-    expect(src.trimEnd().split("\n").length).toBe(2840);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

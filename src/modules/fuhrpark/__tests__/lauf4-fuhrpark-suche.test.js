@@ -154,7 +154,7 @@ describe("④ la navigation passe par l'adresse ; la cible sert une fois", () =>
 describe("⑤ le câblage dans FuhrparkBereich", () => {
   const src = fs.readFileSync(path.resolve(process.cwd(), "src/modules/fuhrpark/components/FuhrparkBereich.jsx"), "utf8");
   it("rien ne se décale : 2377 lignes, comme avant", () => {
-    expect(src.split("\n").length - 1).toBe(2377);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("la recherche est au-dessus des onze écrans, hors du fieldset de la lecture seule", () => {
     // audit 10.11 (écrans M3) : « Fahrten je Fahrzeug » (aucune écriture) sort aussi du garde — la ligne reste la même ligne

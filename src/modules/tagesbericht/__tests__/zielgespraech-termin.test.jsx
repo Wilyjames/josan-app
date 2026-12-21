@@ -141,7 +141,7 @@ describe("⑤ k97p R5 — le Termin se voit dans le fil à deux", () => {
   });
   it("KommTeam : lit les Termine du fil DM (clé seule), les montre comme ceux du groupe, recharge après une Zusage ; lignes inchangées", () => {
     const src = fs.readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
-    expect(src.split("\n").length - 1).toBe(1270);   // wc -l : le nombre de lignes d'hier
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(src).toContain('import { dmTerminFaden } from "../../tagesbericht/zielgespraechTermin.js";');
     expect(src).toContain("const tFaden = dmTerminFaden(uFaden);");
     expect(src).toContain("useEffect(() => { if (!tFaden) return undefined; let lebt = true; kommServer.termineLesen(tFaden).then(");

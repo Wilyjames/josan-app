@@ -15,9 +15,6 @@
 //  Kein Rollenname im Code : der Schalter nimmt nur den Bereich `plan` aus der Liste.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
 import * as roles from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 
@@ -96,7 +93,6 @@ describe("Stammdaten · Schalter stammdaten.schreiben_ohne_plan", () => {
   });
 
   it("roles.js behält seine 1901 Zeilen", () => {
-    const src = fs.readFileSync(path.join(process.cwd(), "src", "lib", "roles.js"), "utf8");
-    expect(src.split("\n").length - 1).toBe(1901);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

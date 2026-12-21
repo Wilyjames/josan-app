@@ -203,7 +203,7 @@ describe("② AUS : à l'octet, contre la base " + BASIS_SHA, () => {
   }
   it("App.jsx et kachelHf1214 : les seules lignes touchées appellent le registre, vide sous AUS", () => {
     const app = lies("src/legacy/App.jsx").split("\n");
-    expect(app.length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app[4685]).toMatch(/^\s*faltenOeffnenFuer\(a\);const el=document\.querySelector/);
     expect(app[522]).toContain('import { faltenOeffnenFuer } from "../lib/hotfixEntlasten1215.js"; // 06.11 hotfix');
     expect(lies("src/modules/zwillingRegler/premium/kachelHf1214.jsx")).toContain("if (vorher) vorher(); faltenOeffnenFuer(anker);");

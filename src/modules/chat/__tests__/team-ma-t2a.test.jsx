@@ -42,7 +42,7 @@ const DATA = { weeks: [], stammdaten: { mitarbeiter: [{ id: "ma-x", name: "Testa
 describe("T2-a · écran Team MA", () => {
   it("① v20 : la barre est Heute · Plan · Stunden · Team · Tank · Material (J1, App.jsx L19917 : MaNav, et son repli)", async () => {
     const zeilen = lies("../../../legacy/App.jsx").split("\n");
-    expect(zeilen).toHaveLength(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const SOLL = ["heute:Heute", "plan:Plan", "stunden:Stunden", "chat:Team", "tank:Tank", "material:Material"];
     // 08.11 (A 08:33Z, point 5) : la barre est MaNav (MA-DESIGN, B2) ; l'ancienne <nav className="tabbar"> reste le repli.
     const z = zeilen[19916];

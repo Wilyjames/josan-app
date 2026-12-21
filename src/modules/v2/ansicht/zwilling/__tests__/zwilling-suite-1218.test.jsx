@@ -94,7 +94,7 @@ describe("règles maison", () => {
     const src = ["V2Zwilling.jsx", "modell.js", "zielUebung.js", "schalter.js"].map((f) => lies(`src/modules/v2/ansicht/zwilling/${f}`)).join("\n");
     expect(src).not.toMatch(/<select/);
     expect(src.match(/\b\d*\.?\d+px\b/g)?.filter((x) => x !== "1px") || []).toEqual([]);
-    expect(lies("src/modules/zwillingRegler/etape7/ReglerSeite.jsx").split("\n").length - 1).toBe(524);
-    expect(lies("src/modules/tagesbericht/components/TagesberichteTeam.jsx").split("\n").length - 1).toBe(573);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

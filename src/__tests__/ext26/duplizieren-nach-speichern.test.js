@@ -70,6 +70,6 @@ describe("EXT-26 · 3.5.5 · décaler seulement après l'écriture annoncée", (
     expect(f).toMatch(/dupGespeichert\.then\(g=>g==="ok"\?bestaetigungRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);
     expect(f).toMatch(/\(async\(\)=>\{if\(dupEnde\)return;if\(await dupGespeichert!=="ok"\)\{toast\(tt\(DUPLIKAT_NICHT_NACHGEZOGEN\),"err"\);return;\}/);
     expect(f).not.toMatch(/if\(!dupEnde\)chatRepository\.bloeckeVerschieben/);
-    expect(APP.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

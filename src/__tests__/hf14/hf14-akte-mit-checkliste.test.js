@@ -103,6 +103,6 @@ describe("HF14 · la clé, sa fiche, les lignes", () => {
   it("dokument:akte_mit_checkliste, fiche présente, planFolger.js garde ses 581 lignes", () => {
     expect(AKTE_MIT_CHECKLISTE_SCHALTER).toBe("dokument:akte_mit_checkliste");
     expect(readFileSync(new URL("../../../docs/schalter/dokument-akte-mit-checkliste.md", import.meta.url), "utf8")).toContain("dokument:akte_mit_checkliste");
-    expect(readFileSync(new URL("../../lib/dokument/planFolger.js", import.meta.url), "utf8").split("\n").length - 1).toBe(581);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

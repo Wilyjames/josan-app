@@ -47,7 +47,7 @@ describe("MA-DESIGN-2c · n°7, « Urlaub beantragen » en feuille de la palette
     expect(Z[21985]).toContain(ZEILEN.kopf); expect(Z[21986]).toContain(ZEILEN.x);
     expect(Z[22017]).toContain(ZEILEN.doc); expect(Z[22029]).toContain(ZEILEN.weg);
     expect(APP.split(U + '?" mx-q-ub').length - 1).toBe(4);   // fond, feuille, en-tête, croix : jamais pour un autre type
-    expect(Z.length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("② urlaubBlatt.css, chargée par Stunden.jsx, jetons seulement", () => {
     expect(STUNDEN).toContain('import "../urlaubBlatt.css";');

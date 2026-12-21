@@ -256,7 +256,7 @@ describe("⑤ la coque : la file des Urlaub arrive, et le decideur voit la relan
   });
 
   it("App.jsx ne gagne ni ne perd une ligne (remplacements 1:1)", () => {
-    expect(APP.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

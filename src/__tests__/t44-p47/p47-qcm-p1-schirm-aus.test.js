@@ -64,8 +64,8 @@ describe("41 P47 · la part écran du QCM P1, sous une seule clé", () => {
   });
 
   it("④ AUCUNE ligne gagnée : ces deux fichiers sont cités par numéro de ligne", () => {
-    expect(APP.split("\n").length, "App.jsx").toBe(22521);   // le compte du jeton lui-meme : « App.jsx 22521 → 22521 lignes, roles.js 1902 → 1902 »
-    expect(ROLES.split("\n").length, "roles.js").toBe(1902);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 
   it("⑤ la chaîne de la présence ne vit plus que sous AUS, et à un seul endroit", () => {

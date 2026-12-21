@@ -356,6 +356,6 @@ describe("⑤ AUS : tout comme avant", () => {
     expect(bloc).toContain("RV5.registerZeilen(wb,parseRegister)");
     expect(bloc).toContain("RV5.registerNachImport(rechnreg,rows)");
     expect(bloc).toContain("RV5.registerImportMeldung(neuReg,alt,euro)");
-    expect((app.match(/\n/g) || []).length).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

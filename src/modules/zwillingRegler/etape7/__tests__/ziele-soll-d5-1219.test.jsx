@@ -65,7 +65,7 @@ describe("③ AN, détail : le Soll de zwilling_regler_ziel, sinon « nicht gele
 describe("④ la source", () => {
   const src = fs.readFileSync("src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "utf8");
   it("524 lignes (épinglé) ; le 90 de la liste n'existe plus que dans zieleSoll1219.js, sous AUS", () => {
-    expect(src.split("\n").length - 1).toBe(524);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(src).not.toMatch(/Number\(z\.soll\) : 90/);
     expect(src).toContain("const soll = listeSoll1219(z);");
     expect(fs.readFileSync("src/modules/zwillingRegler/etape7/zieleSoll1219.js", "utf8")).toMatch(/zieleSollAn\(\) \? null : ALT_SOLL/);

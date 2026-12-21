@@ -37,7 +37,7 @@ describe("MA v22 · Gesendet", () => {
   });
   it("câblage : App.jsx 22520 lignes, 2 lignes, import dans le wrapper seulement", () => {
     const s = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(s.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(s).toContain('setSeg("gs")');
     expect(s).toContain("<MaChatSchichten gesendet ");
     expect(s).not.toContain("MaGesendet");

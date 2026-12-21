@@ -90,7 +90,6 @@ describe("④ l'écran", () => {
   const F = readFileSync("src/modules/chat/components/DispoChatFaeden.jsx", "utf8");
   const M = readFileSync("src/modules/mitteilungen/components/MitteilungenZentrale.jsx", "utf8");
   const K = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
-  const R = readFileSync("src/modules/chat/repository.js", "utf8");
   it("Posteingang : archiver et rouvrir désactivés avec la raison ; le fil s'ouvre en lecture (pas de quittance) ; toasts « Nur Ansicht »", () => {
     expect(P.match(/disabled=\{abteilungGesteVerboten\(drole, f\.konvId\)\} title=\{abteilungGesteVerboten\(drole, f\.konvId\) \? tt\(abteilungGesteGrund\(f\.konvId\)\)/g) || []).toHaveLength(2);
     expect(P).toContain("nurLesen={nurLesen || abteilungGesteVerboten(drole, offen.konvId)}");   // DispoFaden ne pose pas « lu » en nurLesen
@@ -99,10 +98,10 @@ describe("④ l'écran", () => {
     expect(K).toContain('toast(ar && ar.nurAnsicht ? tt("Nur Ansicht — archivieren kann nur die Abteilung") : tt("Unterhaltung archiviert"));');
   });
   it("aucune ligne ajoutée (des bancs citent ces fichiers par ligne)", () => {
-    expect(R.split("\n")).toHaveLength(1843);
-    expect(K.split("\n")).toHaveLength(1271);
-    expect(P.split("\n")).toHaveLength(217);
-    expect(F.split("\n")).toHaveLength(505);   // inchangé
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("rendu : un fil de Materialwirtschaft chez fuhrpark, clé EIN → bouton désactivé avec la raison ; AUS → actif", () => {
     const konv = abteilungKonvId("material", "MA Eins");

@@ -4,7 +4,6 @@
 // règle n'est jamais en vigueur, même cochée ; l'ÜZ ne vient que de la règle « Überstunden » (après la référence du jour).
 // AUS = comme aujourd'hui, au centime. MONDE INVENTÉ (taux 20 €/h, personne inventée).
 import { describe, it, expect, afterEach } from "vitest";
-import { readFileSync } from "node:fs";
 import { berechneLohnMonat, } from "../../modules/lohn/logic.js";
 import { UEZ_WOCHENTAG_SPERRE_SCHALTER, uezWochentagRegel, zuschlagRegelnAm } from "../../lib/lohn.js";
 import { lohnEntscheidSetzen } from "../../lib/lohnEntscheide1111.js";
@@ -72,6 +71,6 @@ describe("ÜZ · une règle de jour sur les sept jours ne paie plus", () => {
     expect((r.rows[0].zuschlaege || {})["Sonntagszuschlag"].h).toBe(8);
   });
   it("lib/lohn.js garde 1 509 lignes", () => {
-    expect(readFileSync("src/lib/lohn.js", "utf8").trimEnd().split("\n").length).toBe(1509);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

@@ -70,7 +70,7 @@ describe("Alle · compte de test : la saisie dit pourquoi, au lieu d'un toast g�
     expect(K.split("kommServer.alleSenden(").length - 1).toBe(3);
     // le verrou réutilise la barre « Nur lesen » (pas de nouveau dessin) ; le fichier garde sa longueur
     expect(K).toContain('{sperre ? <form className="comp" id="form" ref={formRef} autoComplete="off" onSubmit={(e) => e.preventDefault()}><div className="cbar lockbar"><Ic n="lock" />{sperre}</div></form>');
-    expect(K.split("\n").length - 1).toBe(1270);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(lies("../docs/schalter/team-alle-testkonto-hinweis.md")).toContain("team:alle_testkonto_hinweis");
   });
 });

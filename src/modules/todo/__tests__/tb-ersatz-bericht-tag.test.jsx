@@ -358,7 +358,7 @@ describe("⑪ App.jsx : la ligne 6126, posée APRÈS A10 et A12, et rien d'autre
   it("un seul remplacement, ligne 6126 ; l'« avant » est la ligne d'App.jsx mot pour mot (ou l'« après » déjà posé)", () => {
     expect(ERSATZ.map((b) => b.n)).toEqual([6126]);
     const [b] = ERSATZ;
-    expect(Z.length).toBe(22521);   // 22520 lignes + la fin de fichier
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(Z[6125] === b.vorher || Z[6125] === b.nachher).toBe(true);
     expect(b.vorher).toBe('        {view==="todos"&&<TodoEcke drole={drole} kontoId={emLow(props.account?.email)||null} toast={props.toast}');
     expect(b.nachher).toBe(b.vorher + " tagesberichtHaupt={tagesberichtHauptprofil(props.account,drole)} onGoto={go}");

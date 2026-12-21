@@ -89,7 +89,7 @@ describe("④ die Ansicht : neuer Reiter, nichts entfernt, fremde Dateien unber�
     for (const r of ["Woche (bearbeiten)", "Verlauf", "Bestand & Radar", "Material-Lage mit Verbrauch", "QR-Verfolgung", "Lage & Analyse", "Lager-Abgleich"]) expect(app, r).toContain(`tt("${r}")`);
   });
   it("App.jsx bleibt bei 22520 Zeilen", () => {
-    expect(app.split("\n").length - (app.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("die neue Lesung importiert nichts aus rueckgabeTuer, schreibt nichts", () => {
     const q = fs.readFileSync(path.resolve(process.cwd(), "src/modules/material/ausgabeRueckgabe.js"), "utf8");

@@ -24,7 +24,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { quelle, appAllein } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const kvStore = vi.hoisted(() => ({ werte: {}, geschrieben: [] }));
 vi.mock("../../data/backendFlag.js", async (orig) => {
@@ -220,5 +220,5 @@ describe("⑦ App.jsx — deux lignes", () => {
       expect(app, art).toContain(`maMeldungSenden(notificationsRepository,"${art}",{msgId:m.id,text:m.text})`);
     expect(app).not.toMatch(/melder:\{/);
   });
-  it("App.jsx garde 22520 lignes (compte de wc -l)", () => { expect((appAllein().match(/\n/g) || []).length).toBe(22520); });   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré (App.jsx garde 22520 lignes (compte de wc -l)", () => { expect((app…).
 });

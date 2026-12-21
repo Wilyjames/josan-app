@@ -6,7 +6,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { kartenStatus, kuerzel, avFarbe, zeit, spanne, mitFunktionsName, MQ2_MANQUE_PLAN } from "../plan/Plan.jsx";
 import { MQ2 } from "../index.js";
-import { quelle, appAllein } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const mx = (src) => new Set([...src.matchAll(/\bmx-[a-z0-9-]+/g)].map((m) => m[0]));
@@ -79,7 +79,7 @@ describe("MA-DESIGN-2b · Plan", () => {
     expect(app).not.toContain("maDesign2/index.js");
     expect(app).toMatch(/\n {2}return\(MQ2\.plan\?<Plan k=\{\{[^\n]*antworte,wocheOk,[^\n]*saveIst,[^\n]*\}\}\/>:\(<>/);
     expect(app).toContain("\n  </>));\n}");
-    expect(appAllein().split("\n").length).toBe(22521);   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("kein Konto, kein auth.uid() (geliehene Ansicht)", () => {
     for (const f of ["../plan/Plan.jsx", "../plan/planGesten.js"]) expect(lies(f)).not.toMatch(/auth\.uid|supabase\.auth|getSession\(|getUser\(|useAuth\(|useAccount\(/);

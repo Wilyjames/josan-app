@@ -269,7 +269,7 @@ describe("LN garder ③ · LA PHRASE QUI MANQUE, exigée ici avant d'être écri
     // `../components/IstNachAblageHinweis.jsx`, et ici seules DEUX fins de
     // ligne existantes se sont allongées.
     const VUE = readFileSync(new URL("../components/LnwVorbereitung.jsx", import.meta.url), "utf8");
-    expect(VUE.split("\n").length, "le nombre de lignes de LnwVorbereitung.jsx").toBe(528);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const l = VUE.split("\n");
     expect(l[43], "l.44 — l'import, en fin de ligne existante").toContain("IstNachAblageHinweis");
     expect(l[43], "et la ligne d'origine est intacte devant lui").toContain("import { lnwVorbereiten, lnwEmpfaenger,");

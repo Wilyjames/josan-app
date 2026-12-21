@@ -367,7 +367,7 @@ describe("⑧ l'action réelle « Unterschrift anfordern »", () => {
   });
   it("LnPostfach inscrit les entrées de SON bouton (même dossier, document, données, texte), droit « korrektur » exigé", () => {
     const src = lies("src/modules/ln/components/LnPostfach.jsx");
-    expect(src.split("\n")).toHaveLength(1308);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(src).toContain('bandKontextSetzen("ln", "ln_unterschrift_fehlt", (fakt) =>');
     expect(src).toContain("!rechte.korrektur.darf) return null;");
     expect(src).toContain("x.aktion.code === AKTION.UNTERSCHRIFT_ANFORDERN");

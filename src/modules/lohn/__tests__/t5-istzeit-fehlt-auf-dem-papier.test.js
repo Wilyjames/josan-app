@@ -108,8 +108,8 @@ describe("T5 #13 · le Stundenzettel imprimé dit « Istzeit fehlt »", () => {
   });
 
   it("⑥ 1:1 — aucune ligne décalée dans les deux fichiers cités par numéro", () => {
-    expect(lies("../nachweisVorlage.js").split("\n").length, "nachweisVorlage.js").toBe(267);
-    expect(lies("../nachweisPdf.js").split("\n").length, "nachweisPdf.js").toBe(426);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 
   });

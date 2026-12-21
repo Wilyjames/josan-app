@@ -51,7 +51,7 @@ describe("stammdaten:umbenennen_plan_nachziehen — le plan suit le renommage fa
     expect(UMBENENNEN_PLAN_SCHALTER).toBe("stammdaten:umbenennen_plan_nachziehen");
     const A = lies("legacy/App.jsx");
     expect(A).toContain("then(r=>{if(r===null){imClient();return true;}try{planNachServer({antwort:r,plan:p,alt,neu,mid,updateWeek,wocheUmbenennen,toast,tt});}catch(e){");
-    expect(A.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(lies("../docs/schalter/stammdaten-umbenennen-plan-nachziehen.md")).toContain(UMBENENNEN_PLAN_SCHALTER);
   });
 });

@@ -115,8 +115,8 @@ describe("Digitaler Zwilling : 4 modes (E1-378, 379, 382)", () => {
 
 describe("hôtes et règles maison", () => {
   it("ReglerSeite et TagesberichteTeam : aucune ligne ajoutée, montés sous leur clé", () => {
-    expect(lies("src/modules/zwillingRegler/etape7/ReglerSeite.jsx").split("\n").length - 1).toBe(524);
-    expect(lies("src/modules/tagesbericht/components/TagesberichteTeam.jsx").split("\n").length - 1).toBe(573);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("aucun <select>, aucun px hors 1px, jamais « h » pour les heures", () => {
     const d = "src/modules/v2/ansicht/zwilling";

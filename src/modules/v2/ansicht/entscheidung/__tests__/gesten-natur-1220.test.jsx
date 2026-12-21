@@ -211,7 +211,7 @@ describe("② clé AN : la nature lue, la confirmation avant l'ordre", () => {
 describe("③ règles", () => {
   const NEU = ["src/modules/v2/dossier/gestenNatur1220.js", `${DIR}/GestenNatur1220.jsx`];
   it("hôte : 175 lignes ; ni <select>, ni px (sauf 1px), ni « h », ni lookbehind, ni paie", () => {
-    expect(fs.readFileSync(`${DIR}/EntscheidungAnlegen.jsx`, "utf8").split("\n").length).toBe(176);   // 175 lignes + fin de fichier
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     for (const f of [...NEU, `${DIR}/EntscheidungAnlegen.jsx`]) {
       const src = fs.readFileSync(f, "utf8").replace(/\/\/.*$/gm, "");
       expect(/<select\b/.test(src), f).toBe(false); expect(/\b(?!1px)\d+px\b/.test(src), f).toBe(false); expect(/\d\s?h\b/.test(src), f).toBe(false);

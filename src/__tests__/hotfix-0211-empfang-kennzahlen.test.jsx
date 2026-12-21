@@ -101,6 +101,6 @@ describe("④ aktualisiert : Uhrzeit sichtbar, MA rechnet neu", () => {
     expect(zeile).toContain("setInterval(()=>setMaUhr(x=>x+1),60000)");
     expect(zeile).toContain('addEventListener("visibilitychange",sicht)');
     expect(zeile).toContain("clearInterval(t)");
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

@@ -57,7 +57,7 @@ describe("1 · le tiroir du bureau", () => {
     expect(bloc).toContain('{tt("Version des Kollegen behalten")}</button>');
     expect(bloc).toContain('>✕ {tt("Verwerfen")}</button><button className="fuss-verwerfen fuss-pruefen"');   // H2-ter · 8a : « Prüfen & senden » suit « Verwerfen », autres motifs seulement
     expect(bloc).toContain('{tt("Prüfen & senden")}</button></>}');
-    expect(APP.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

@@ -57,7 +57,7 @@ describe("③ GF-Cockpit (rendu à HF3)", () => {
     expect(VERHALTEN_JE_VIEW.gfcockpit).toEqual(["gf_kette"]);   // Z1 fusion (13.12) : la seule chaîne de gfcockpit est la GfKette de HF3 (aucune entrée F5b cockpit_stundenkette)
     const t = fs.readFileSync("src/legacy/App.jsx", "utf8");
     const L = t.split("\n");
-    expect(L.length - (t.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(L[6100]).toMatch(/^\s*\{\["gfcockpit","berichte","entscheidungen"\]\.includes\(view\)&&/);
     expect(t).not.toContain('view==="gfcockpit"&&<ZwVh.CockpitKette');
     expect(fs.readFileSync("docs/tagesbericht/Z1L202-APP-PATCH.md", "utf8")).not.toContain("## Ligne 6101");
@@ -73,7 +73,7 @@ describe("④ Abwesenheiten", () => {
     expect(satzStand("abwesenheiten", { an: false })).toBe("geplant");
     const t = fs.readFileSync("src/legacy/App.jsx", "utf8");
     const L = t.split("\n");
-    expect(L.length - (t.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(L[5838]).toMatch(/^\s*\{view==="abwesenheiten"&&<ZwVh\.PersonalZwilling view="urlaubverw" vw=\{vwSchale\}/);
     expect(L[5838]).toMatch(/\{view==="abwesenheiten"&&<>$/);
     expect(t.match(/<ZwVh\.PersonalZwilling /g)).toHaveLength(1);

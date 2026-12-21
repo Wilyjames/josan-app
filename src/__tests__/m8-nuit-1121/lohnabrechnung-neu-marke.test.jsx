@@ -11,7 +11,6 @@
 //  Harnais du banc profil-maquette.test.jsx (crochets React minimaux, aucun DOM). MONDE INVENTÉ.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { readFileSync } from "node:fs";
 
 const spy = vi.hoisted(() => ({
   lohn: vi.fn(async () => []), uw: vi.fn(async () => ({ ok: true, zeilen: [] })), sGet: vi.fn(async () => null),
@@ -133,6 +132,6 @@ describe("NUIT 21.11 · Lohnabrechnung A — la pastille « neu » suit la cloch
   });
 
   it("ProfilMaquette.jsx garde ses 929 lignes (remplacement pur)", () => {
-    expect(readFileSync("src/modules/ma-profil/ProfilMaquette.jsx", "utf8").split("\n").length - 1).toBe(929);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

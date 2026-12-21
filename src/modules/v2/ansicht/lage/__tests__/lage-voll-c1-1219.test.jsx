@@ -81,7 +81,7 @@ describe("③ clé AUS = le V2LageVoll.jsx d'avant (d5ad28b54b), à l'octet", ()
 describe("④ l'hôte", () => {
   it("V2LageVoll.jsx : 157 lignes, la clé lue sur la seule ligne 84 (la ligne du total est passée hors clé avec la prod)", () => {
     const src = fs.readFileSync(path.join(WURZEL, HOST), "utf8");
-    expect(src.split("\n").length - 1).toBe(157);   // C3 n°70 (COORD3 02:41Z) : 156 → 157 par 4a7d93629a (K-SELBST-LESEN, « const selbst = useSelbstStand(stand, leser) », exprès, sous fix:v2_selbst_lesen_1219, fiche fix-v2-selbst-lesen-1219.md) ; compte exact
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(src.split("\n").filter((z) => z.includes(`schalterAn("${K}")`)).length).toBe(1);
   });
 });

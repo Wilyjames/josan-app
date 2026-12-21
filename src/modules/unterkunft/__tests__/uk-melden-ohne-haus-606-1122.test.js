@@ -87,7 +87,7 @@ describe("n°606 · l'écran Profil › Meine Unterkunft", () => {
   it("ProfilMaquette : le champ et le bouton passent par la règle ; le fichier garde ses 929 lignes", () => {
     const src = readFileSync("src/modules/ma-profil/ProfilMaquette.jsx", "utf8");
     const zeilen = src.split("\n");
-    expect(zeilen.length - 1).toBe(929);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const feld = zeilen.find((z) => z.includes('<label className="mx-fld">') && zeilen[zeilen.indexOf(z) + 1].includes("Problem in der Unterkunft melden"));
     expect(feld).toContain("meldenZeigen(uh)");
     const knopf = zeilen.find((z) => z.includes('data-anker="ma-unterkunft-problem"'));

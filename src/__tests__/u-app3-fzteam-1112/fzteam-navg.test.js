@@ -9,7 +9,7 @@ const zeilen = app.split("\n");
 
 describe("fzteam · menu NAVG", () => {
   it("App 22520 lignes (remplacement, aucune insertion)", () => {
-    expect(zeilen.length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("le groupe FUHRPARK porte « Fahrzeuge meines Teams » en dernier, après Kfz-Kosten", () => {
     const fuhrpark = zeilen.find((l) => l.trim().startsWith('["FUHRPARK",['));

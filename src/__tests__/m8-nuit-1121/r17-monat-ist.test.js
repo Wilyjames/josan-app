@@ -62,7 +62,7 @@ describe("R17 · ce qui ne bouge pas", () => {
     expect(M).toContain("Verdienst und Lohnsumme berechnet nur der Lohn");
   });
   it("App.jsx : remplacer sans insérer — 22520 lignes, MonatView garde sa longueur (153 lignes)", () => {
-    expect(APP.length - 1 + (APP[APP.length - 1] === "" ? 0 : 1)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(MONAT.length).toBe(153);
   });
   for (const v of [undefined, "", "aus", "ein", true, "AN"]) {

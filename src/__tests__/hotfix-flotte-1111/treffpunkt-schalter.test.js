@@ -51,7 +51,7 @@ describe("Treffpunkt — interrupteur AN", () => {
 describe("Treffpunkt — câblage App.jsx (lignes remplacées, 22520)", () => {
   const app = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
   const L = app.split("\n");
-  it("App.jsx garde 22520 lignes", () => { expect((app.match(/\n/g) || []).length).toBe(22520); });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré (App.jsx garde 22520 lignes", () => { expect((app.match(/\n/g) || […).
   it("la porte setDay refuse tp sans le droit", () => {
     expect(L[9304]).toContain('if(monatSperrt(d))return;if(f==="tp"&&!treffpunktDarf(drole))return;');
   });

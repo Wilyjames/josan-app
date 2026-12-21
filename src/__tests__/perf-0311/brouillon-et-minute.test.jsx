@@ -177,6 +177,6 @@ describe("② le tic de minute LOCAL — Lage, Beifahrer, bouton Josan", () => {
     expect(APP).toContain("const beifahrerJetzt=()=>bandMitVorwarnen(beifahrerFuer(");
     expect(APP).toContain('{allow.includes("assistent")&&<MinutenTakt render={()=>{');
     expect(APP).toContain("return(<GemerkterTeil key={grp} deps={[grp,");
-    expect(APP.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

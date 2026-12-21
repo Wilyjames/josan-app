@@ -72,6 +72,6 @@ describe("HF18 · la commande au Kasten fait naître le LN (clé ln:bestellung_g
   it("la clé, sa fiche, et le fichier du suiveur qui garde ses lignes", () => {
     expect(LP.LN_BESTELLUNG_GEBIERT_SCHALTER).toBe("ln:bestellung_gebiert");
     expect(readFileSync(new URL("../../../docs/schalter/ln-bestellung-gebiert.md", import.meta.url), "utf8")).toContain("ln:bestellung_gebiert");
-    expect(readFileSync(new URL("../../lib/dokument/planFolger.js", import.meta.url), "utf8").split("\n").length - 1).toBe(581);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

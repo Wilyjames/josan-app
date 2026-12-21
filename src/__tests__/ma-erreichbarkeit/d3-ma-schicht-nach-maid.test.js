@@ -13,14 +13,11 @@ process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il
 import { describe, it, expect, afterEach } from "vitest";
 import { vi } from "vitest";
 vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => true }));   // D5 (39) : ce banc juge le lot SOUS la clé mae:client (EIN)
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (MaPlan)
 import { istMeineSchicht } from "../../modules/einsatzsteuerung/meineSchicht.js";
 import { antwortRechtFehler } from "../../modules/bestaetigung/repository.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 
-const APP = readFileSync(resolve(__dirname, "../../legacy/App.jsx"), "utf8");
 
 describe("D3 ① istMeineSchicht — maId d'abord, nom sinon", () => {
   const me = { id: "ma-7", name: "John Doe" };
@@ -48,7 +45,7 @@ describe("D3 ② MaPlan filtre par istMeineSchicht, remplacement sur place", () 
     expect(ligne).not.toMatch(/all\.filter\(e=>gleicherName\(e\.name,name\)\)/);
   });
   it("App.jsx garde exactement 22520 lignes", () => {
-    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

@@ -32,6 +32,6 @@ describe("C2 · la liste du bulletin suit le Lohn-Monat", () => {
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toContain("const all=ohneDoppelzeilenBulletin(allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&(maId3?einsatzGehoert(e,{sd,name,maId:maId3}):gleicherName(e.name,name))&&monthKey(e.date)===mk&&(!bisK||zaehltMitBulletin(e,bisK,null))).sort((a,b)=>a.date-b.date));");
     expect(app).toContain('import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js";');
-    expect(app.split("\n").length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

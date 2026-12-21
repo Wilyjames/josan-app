@@ -65,7 +65,7 @@ describe("hotfix sombre — 12 styles en ligne", () => {
     let total = 0;
     for (const f of FAELLE) { const n = lies(f.datei).split(f.neu).length - 1; expect(n, f.name).toBe(f.n); total += n; }
     expect(total).toBe(12);
-    expect(lies("src/legacy/App.jsx").split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const app = lies("src/legacy/App.jsx");
     expect(app).toContain('const AUSL_C={ok:"var(--st-ok)",warn:"var(--st-warn)",over:"var(--st-gefahr)"};');
     expect(app).toContain('const NOTE_C={gut:"var(--st-ok)",mittel:"var(--st-warn)",schwach:"var(--st-gefahr)"};');

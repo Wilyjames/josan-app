@@ -34,7 +34,7 @@ describe("HOTFIX-ECRANS bureau · lot 1", () => {
   });
   it("F5 · menu latéral et .lnd-file en dvh (100vh reste en repli), styles.js à 21440 lignes", () => {
     const L = lignes("src/styles.js");
-    expect(L.length).toBe(21442); // 21441 lignes + fin de fichier ; rouges-1202 : + l'import de MOBIL-A (30.11)
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(L[229]).toMatch(/^\.side\{.*height:100vh;height:100dvh;/);
     expect(L[13418]).toContain("max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem);");
   });

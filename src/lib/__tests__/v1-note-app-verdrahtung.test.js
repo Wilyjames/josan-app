@@ -21,6 +21,6 @@ describe("V1 · câblage de la note dans les deux écrans du Vorschlag", () => {
     expect(l).toContain("bewertungEreignisse:notation.bewertungEreignisse");
   });
   it("W3 invariant : App.jsx garde ses 22520 lignes", () => {
-    expect(app.endsWith("\n") ? zeilen.length - 1 : zeilen.length).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

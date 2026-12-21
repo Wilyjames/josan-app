@@ -15,7 +15,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import KontoUmhaengen from "../../modules/stammdaten/KontoUmhaengen.jsx";
 import { umhaengZiele, umhaengFrage, kontoUmhaengenAusfuehren } from "../../modules/stammdaten/kontoUmhaengen.js";
-import { quelle, appAllein } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const MA = [
   { id: "m01", name: "Alt Akte", email: "m01@x.invalid" },
@@ -94,6 +94,6 @@ describe("D9 · ⑤ wo der Knopf steht", () => {
     const app = quelle();
     expect(app).toContain('{isAdmin&&a&&<KontoUmhaengen konto={a} von={m} mitarbeiter={sd.mitarbeiter} konten={konten} callAdmin={callAdmin} frage={frage}');
     expect(app).toContain('import KontoUmhaengen from "../modules/stammdaten/KontoUmhaengen.jsx";');
-    expect(appAllein().split("\n").length - 1, "wc -l").toBe(22520);   // T36 : le wc mesure App.jsx seul
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

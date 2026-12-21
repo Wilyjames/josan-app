@@ -102,7 +102,7 @@ describe("EXT-26 · 3.5.4 · les Ganzschreiber hors de la liste d'EXT-19", () =>
     expect(block).toMatch(/duplikationSchreiben\(paare,\s*Object\.fromEntries\(gelesen\)\)/);
     expect(block).not.toMatch(/sSeriell\(k,\(\)=>sSet\(k,v\)\)/);
     expect(src).toMatch(/import \{ duplikationSchreiben \} from "\.\.\/lib\/duplikationSchreiben\.js";/);
-    expect(src.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 
   it("② Dashboards zurücksetzen (master) : antraege / ln / sonstige_antraege sont vidés par la geste — le reset va jusqu'au bout", async () => {

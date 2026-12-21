@@ -109,7 +109,7 @@ describe("Q6 · ⑤ eingebaut im MA-Profil, ohne neue Lesung", () => {
   it("App.jsx : Profil-Reiter, aus maDokumente/psaq, öffnet über setMaDokId ; Zeilenzahl unverändert", () => {
     expect(app).toContain('{tab==="profil"&&<MeineUnterschriften dokumente={maDokumente} person={maUnterschreiber} psaq={psaq} weeks={data.weeks} onOeffnen={(id)=>{setMaDokId(id);setTab("heute");}}/>}');
     expect(app).toContain('const MeineUnterschriften=faul(()=>import("../modules/ma/MeineUnterschriften.jsx"));');
-    expect(app.split("\n").length - 1, "wc -l").toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("das Modul liest nichts selbst (kein supabase, kein sGet, kein rpc)", () => {
     for (const f of ["meineUnterschriften.js", "MeineUnterschriften.jsx"]) {

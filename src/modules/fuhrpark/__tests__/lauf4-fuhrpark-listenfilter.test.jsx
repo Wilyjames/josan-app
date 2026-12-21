@@ -70,7 +70,7 @@ describe("② <ListenFilter> : nommé, compté, vidable, et silencieux à vide",
 
 describe("③ le câblage : un filtre par écran de liste, sous l'échappement de la lecture seule", () => {
   const src = fs.readFileSync(path.resolve(process.cwd(), "src/modules/fuhrpark/components/FuhrparkBereich.jsx"), "utf8");
-  it("FuhrparkBereich garde ses 2377 lignes", () => { expect(src.split("\n").length - 1).toBe(2377); });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré (FuhrparkBereich garde ses 2377 lignes", () => { expect(src.split("…).
   // 09.11 hotfix Proprietaire : « Dans TÜV & Wartung il y a 2 barres de recherche, efface 1 » — l'écran garde la recherche
   // du module (en tête) et perd son filtre de liste : dix <ListenFilter> au lieu de onze, et plus aucun sur TÜV & Wartung.
   it("dix <ListenFilter> (neuf écrans + les Führerscheine alignés), tous avec LeseFeld et LeseKnopf ; aucun sur TÜV & Wartung", () => {

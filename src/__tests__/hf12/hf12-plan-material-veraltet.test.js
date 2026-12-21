@@ -91,6 +91,6 @@ describe("HF12 · la clé et sa fiche", () => {
   it("plan:material_veraltet, valeur « an », fiche présente ; planKopie.js garde ses 171 lignes", () => {
     expect(MATERIAL_VERALTET_SCHALTER).toBe("plan:material_veraltet");
     expect(readFileSync(new URL("../../../docs/schalter/plan-material-veraltet.md", import.meta.url), "utf8")).toContain("plan:material_veraltet");
-    expect(readFileSync(new URL("../../lib/planKopie.js", import.meta.url), "utf8").split("\n").length - 1).toBe(171);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

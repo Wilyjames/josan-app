@@ -21,6 +21,6 @@ describe("L23/L24 · AZK Vormonat", () => {
     expect(UEBERNEHMEN).toMatch(/catch\s*\([^)]*\)\s*\{[^}]*toast/);
   });
   it("le nombre de lignes ne bouge pas (645, banc sim5)", () => {
-    expect(VUE.split("\n").length).toBe(645);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

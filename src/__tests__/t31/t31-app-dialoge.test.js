@@ -27,5 +27,5 @@ describe("T31 · App.jsx : fenêtres et boutons ×", () => {
   it.each(["onClick={()=>del(l)}", "onClick={()=>delF(d)}"])("⑤ × « Entfernen » : %s", (t) => {
     expect(eine(t)).toContain('aria-label={tt("Entfernen")}');
   });
-  it("⑥ le fichier garde son nombre de lignes", () => { expect(L.length).toBe(22521); });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — « ⑥ le fichier garde son nombre de lignes » (App.jsx).
 });

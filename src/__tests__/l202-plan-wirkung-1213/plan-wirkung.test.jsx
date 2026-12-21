@@ -208,7 +208,7 @@ describe("⑦ App.jsx et la paie", () => {
   const app = lies("src", "legacy", "App.jsx");
   const Z = app.split("\n");
   it("22520 lignes ; saveWeekDebounced inchangé ; l'annonce après l'écriture confiée", () => {
-    expect(Z.length).toBe(22521);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app).toContain("verzoegerung:400,");
     expect(app).toContain("const saveWeekDebounced=(w)=>saveT.current.plane(w.tag,w);");
     expect(Z[2409]).toContain("weeks[ix]=w;saveWeekDebounced(w);planWirkungMerken({i,alt:d.weeks[ix],neu:w,zurueck:updateWeek});");

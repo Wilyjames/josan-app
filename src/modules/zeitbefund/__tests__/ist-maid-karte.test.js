@@ -95,7 +95,7 @@ describe("ist-maid — istKarteMitMaId", () => {
   it("App.jsx : setIst passe par istSetzerWert, zbWochen lu à la demande (jamais en boucle), 22520 lignes", () => {
     const src = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     const zeilen = src.split("\n");
-    expect(zeilen.length - (src.endsWith("\n") ? 1 : 0), "comme wc -l").toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(zeilen[489]).toMatch(/import \{ istSetzerWert \} from "\.\.\/modules\/zeitbefund\/istMaId\.js";$/);
     const z = zeilen[2049];
     expect(z.startsWith("  const setIst=(v,opt)=>{")).toBe(true);

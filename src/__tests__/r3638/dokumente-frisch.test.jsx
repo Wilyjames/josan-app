@@ -237,7 +237,7 @@ describe("R3638 · source", () => {
   });
   it("zéro ligne de plus : App.jsx 22520, MaDokument.jsx 514, DokumentAnsicht.jsx 1828, styles.js 21440, roles.js 1901", () => {
     const n = (p) => SRC(p).split("\n").length - 1;
-    expect(n("../../legacy/App.jsx")).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(n("../../components/MaDokument.jsx")).toBe(514);
     expect(n("../../modules/dateien/components/DokumentAnsicht.jsx")).toBe(1828); // rot-j 10.12 : +4 lignes délibérées de M3 fix-gros2 (08.12, 9ad1e3aad1, sous doku:fix_gros2_1208) ; R3638 n'y touche pas
     expect(n("../../styles.js")).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché

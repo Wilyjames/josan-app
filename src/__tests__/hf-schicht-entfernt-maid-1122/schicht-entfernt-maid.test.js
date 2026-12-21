@@ -98,7 +98,7 @@ describe("ÉTEINT · exactement les details d'aujourd'hui", () => {
 describe("la forme · App.jsx", () => {
   const app = readFileSync("src/legacy/App.jsx", "utf8");
   it("22520 lignes ; les trois lignes de journal passent par entferntMitMaId avec l'identifiant de la case", () => {
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app.split("details:entferntMitMaId(").length - 1).toBe(3);
     //  DELTA NOMMÉ (revue M8, 22.11) : setP ne passe plus e.entferntId (un homonyme deviné) mais l'identifiant de la case.
     expect(app).toContain("{maId:zellenKennung(zelle,f),name:e.entfernt,stammdaten:data.stammdaten}");

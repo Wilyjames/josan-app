@@ -23,7 +23,7 @@ import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { DISPO_PLAN_SCHREIBT } from "../../lib/roles.js";
 import * as M from "../../modules/notifications/maMeldung.js";
 import * as S from "../../modules/notifications/notfallSakra.js";
-import { quelle, appAllein } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 afterEach(() => { setRechteZeilen([]); setRechteKatalog(null); setVerlaufAkteur(null); });
 
@@ -246,7 +246,7 @@ describe("⑤ Hausregeln", () => {
   it("App.jsx bleibt unberührt: der Notfall-Knopf ruft `maMeldungSenden` wie zuvor", () => {
     const app = quelle();
     // Zeilenneutral, wie `wc -l` zählt: der Schirm bleibt in diesem Los ungeöffnet.
-    expect(appAllein().split("\n").length - (appAllein().endsWith("\n") ? 1 : 0)).toBe(22520);   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app).toMatch(/maMeldungSenden\(notificationsRepository,"notfall",\{msgId:m\.id,text:m\.text\}\)/);
   });
 });

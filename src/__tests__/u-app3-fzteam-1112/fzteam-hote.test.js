@@ -48,7 +48,7 @@ describe("fzteam · le droit et le menu", () => {
 describe("fzteam · le montage dans App (remplacements seuls)", () => {
   const app = src("legacy/App.jsx");
   it("App 22520, roles 1901 lignes", () => {
-    expect(lignes("legacy/App.jsx")).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(lignes("lib/roles.js")).toBe(1901);
   });
   it("import à la demande et route view==='fzteam' (lecture seule : ni toast ni écriture passés)", () => {

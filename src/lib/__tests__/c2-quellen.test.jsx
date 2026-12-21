@@ -71,7 +71,7 @@ describe("③ le patch de la coque", () => {
   it("trois blocs, lignes 200, 4524, 4577 ; posé (jeton M8), App.jsx garde ses 22520 lignes", () => {
     expect(bl.map((b) => b.n)).toEqual([200, 4524, 4577]);
     expect((doc.match(/^#### avant$/gm) || []).length).toBe(3);
-    expect(app.length - (app[app.length - 1] === "" ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app.map((z, i) => (/useC2Quellen|c2Menue/.test(z) ? i + 1 : null)).filter(Boolean)).toEqual([200, 4524, 4577]);
   });
   for (const n of [200, 4524, 4577]) {

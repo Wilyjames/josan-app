@@ -107,7 +107,7 @@ describe("VW-06 · ④ la clé et les droits", () => {
   it("la clé porte son nom, et logic.js ne gagne AUCUNE ligne", () => {
     expect(SCHULUNG_DATUM_PFLICHT_SCHALTER).toBe("verwaltung:schulung_datum_pflicht");
     const logic = readFileSync(new URL("../logic.js", import.meta.url), "utf8");
-    expect(logic.split("\n").length, "ce fichier est cité par numéro de ligne (bancs SIM5 « le 1:1 »)").toBe(1473);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(logic, "la règle vit dans son module").toContain("if (datumFehlt(x, alt)) return SCHULUNG_DATUM_TEXT;");
   });
   it("le texte du refus est celui d'hier, mot pour mot", () => {
@@ -116,6 +116,6 @@ describe("VW-06 · ④ la clé et les droits", () => {
   it("droits : aucun — aucune clé de droit neuve", () => {
     const roles = readFileSync(new URL("../../../lib/roles.js", import.meta.url), "utf8");
     expect(roles).not.toContain("schulung_datum_pflicht");
-    expect(roles.split("\n").length).toBe(1902);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

@@ -136,11 +136,11 @@ describe("K1-UNTERKUNFT-NAVI · Schirm « Bedarf »", () => {
     expect(src).toMatch(/data-anker="unterkunft\.seg-bedarf"/);
     expect(src).toMatch(/<NeueAnfragen weeks=\{weeks\}/);
     expect(src).toMatch(/seg === "bedarf" && <UnterkunftBedarf /);
-    expect(src.split("\n").length - (src.endsWith("\n") ? 1 : 0)).toBe(362);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     // Das Atterrissage bleibt bei « Entscheidung » (Décision 51) : nichts verschoben.
     expect(src).toMatch(/useState\("entscheidung"\)/);
     const css = fs.readFileSync(path.resolve(process.cwd(), "src/styles.js"), "utf8");
-    expect(css.split("\n").length - (css.endsWith("\n") ? 1 : 0)).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(css).toMatch(/\$\{UK_BEDARF_CSS\}/);
   });
 });

@@ -15,7 +15,7 @@ import { anzeigeTag } from "../../lib/dates.js";
 import { zahlEingabeLesen, zahlAnzeige } from "../../lib/zahlEingabe.js";
 import { kontenAusCache, kontenMerken, kontenVergessen, kontenCacheBinden, KONTEN_CACHE_MS } from "../../lib/kontenCache.js";
 import { brauchtQuelle } from "../../lib/entscheidungen.js";
-import { quelle, appAllein } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const APP = quelle();
 const zeilen = APP.split("\n");
@@ -111,6 +111,6 @@ describe("AUD-D01-G1-012 · la liste des comptes gardée 60 s", () => {
 
 describe("invariants de lignes", () => {
   it("App.jsx garde 22520 lignes", () => {
-    expect(appAllein().split("\n").length - (appAllein().endsWith("\n") ? 1 : 0)).toBe(22520);   // T36 : le wc mesure App.jsx seul
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

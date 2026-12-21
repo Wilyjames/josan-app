@@ -118,7 +118,7 @@ describe("A2 · ① clé AUS, droit, hôte, pureté, UI", () => {
   });
   it("l'hôte MeinZwillingD1 : l'import sur une ligne existante, l'appel sur les deux lignes existantes, aucune ligne ajoutée", () => {
     const s = fs.readFileSync("src/modules/zwillingRegler/premium/MeinZwillingD1.jsx", "utf8");
-    expect(s.split("\n").length).toBe(148);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(s.match(/\{extra\}\{entscheidungDazu\(\)\}\{ausfuehrerAn\(\) \? <ZwillingAuftraege \/> : null\}\{ausfuehrungDazu\(\)\}<\/ZusatzRahmen>/g).length).toBe(2);
     expect(s).toMatch(/V2Ausfuehrung\.jsx"; import \{ entscheidungDazu \} from "\.\.\/\.\.\/v2\/ansicht\/entscheidung\/EntscheidungAnlegen\.jsx";/);
   });

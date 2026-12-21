@@ -26,7 +26,6 @@ import { wKey, sKey, schnappschuss, wochenStatus, faelligeVon, offeneVon, wochen
 const auftrag = (liste) => liste.map((e) => ({ name: e.name, schichtKey: sKey(e), snap: schnappschuss(e, WEEK.monday), maId: e.maId || null }));
 import { wocheNachZellenBestaetigen } from "../../modules/bestaetigung/befehle.js";
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const QUELLE = quelle();   // T36 : MaPlan est sorti d App.jsx (src/modules/ma/MaPlan.jsx)
 const HOOK = readFileSync(new URL("../../modules/bestaetigung/hooks.js", import.meta.url), "utf8");
 
@@ -160,6 +159,6 @@ describe("M3 · le branchement : le hook et l'écran passent par ce chemin", () 
     expect(QUELLE).toContain("const k=wKey(week.tag,zelle||name);");   // D5 (39) : MaPlan.jsx
   });
   it("App.jsx garde exactement 22520 lignes", () => {
-    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

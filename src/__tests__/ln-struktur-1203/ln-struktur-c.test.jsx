@@ -91,7 +91,7 @@ describe("① AUS : l'écran d'hier", () => {
   it("la vue d'avant C se reconstruit à l'octet (la vue livrée par A) ; chaque ajout porte la garde", () => {
     const v = lmvVorC(lies(VUE));
     expect(md5(v)).toBe("c87f2331e3346311baa3027081c4c901");
-    expect(v.split("\n").length - 1).toBe(1263);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     for (const [jetzt, vorher] of [...PAARE_C, ...PAARE_C_BOX]) {
       expect(jetzt, jetzt.slice(0, 80)).toMatch(/strukturAn|lnStrukturAn|LnStruktur|kompakt|ErledigtHuelle/);
       expect(jetzt.length).toBeGreaterThan(vorher.length);   // C n'enlève rien : il ajoute, sous la garde

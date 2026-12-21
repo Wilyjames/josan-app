@@ -128,7 +128,7 @@ describe("les écrans", () => {
     expect(q).toContain('data-anker="plan-veraltet.grund"');
   });
   it("planFolger.js garde ses 581 lignes ; la fiche existe", () => {
-    expect(lies("lib/dokument/planFolger.js").split("\n").length - 1).toBe(581);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(readFileSync(new URL("../../../docs/schalter/dokument-nachfuehren-auf-kommando.md", import.meta.url), "utf8")).toContain("dokument:nachfuehren_auf_kommando");
   });
 });

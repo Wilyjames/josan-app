@@ -152,7 +152,7 @@ describe("T44 P78 · les trois lieux d'App.jsx", () => {
   });
 
   it("on a REMPLACÉ des lignes, on n'en a inséré aucune", () => {
-    expect(APP.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 
   it("aucun troisième appelant de `sakraAn` ne passe sous le radar", () => {

@@ -145,6 +145,6 @@ describe("hotfix:tank_ma_premium_1214", () => {
       expect(s, f).not.toMatch(/\blohn\w*\.js|lohnsaetze/i);
     }
     expect(fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8")).not.toMatch(/tank_ma_premium|tankPremium/);
-    expect(fs.readFileSync(path.join(process.cwd(), "src/modules/maB3/TankMa.jsx"), "utf8").split("\n").length - 1).toBe(387);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

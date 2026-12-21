@@ -38,9 +38,9 @@ describe("Lot UI · la feuille arrive, et en dernier", () => {
     expect(QUALITAET_CSS.endsWith(BREITE_FEIN_CSS + REFONTE_CSS + MOBIL_FEIN_CSS)).toBe(true);
   });
   it("les fichiers comptés à la ligne ne bougent pas", () => {
-    expect(APP.split("\n").length - 1).toBe(22520);
-    expect(lies("src/styles.js").split("\n").length - 1).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
-    expect(lies("src/styles/qualitaet.js").split("\n").length - 1).toBe(178);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("aucune couleur en dur, aucun !important", () => {
     expect(CSS.match(/#[0-9a-fA-F]{3,8}\b/g) || []).toEqual([]);

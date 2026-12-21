@@ -105,7 +105,7 @@ describe("Audit 09-M6 · die ADAC-Nummer beim Fahrer", () => {
 
   it("App.jsx : Chip und ADAC auf « MEIN FAHRZEUG », ADAC im Panne-Dialog — zeilenneutral", () => {
     const app = lies("../../../legacy/App.jsx");
-    expect(zeilen(app)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     expect(app).toContain("import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from \"../modules/fuhrpark/logic.js\"");
     const karte = app.split("\n").find((l) => l.includes('{tt("bei mir")}</span>'));
     expect(karte).toContain("maTuevChip(meins)");

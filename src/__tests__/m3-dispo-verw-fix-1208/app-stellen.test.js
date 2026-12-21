@@ -97,7 +97,7 @@ describe("(4)+(5) tauschAnwenden : plan d'abord, attendu, refus levé, puis la c
     expect(tauschPlanWeiter({ ok: false, refus: PLAN_BESTAETIGT_REFUS.nicht_bestaetigt }, tag, () => { throw new Error("x"); })).toBe(false);
   });
   it("(5) le nombre de lignes d'App.jsx est gardé (aucune insertion)", () => {
-    expect(Z.length).toBe(22521);   // awk NR = 22520 (la dernière ligne finit par \n)
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

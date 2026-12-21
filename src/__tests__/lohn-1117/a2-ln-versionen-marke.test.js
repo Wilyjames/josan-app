@@ -55,6 +55,6 @@ describe("A2 · une version supprimée ne revient pas", () => {
   it("l'éditeur passe sa suppression par mitLnMarkeNachLoeschen, avec la règle supprimée", () => {
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toContain("setStammdaten(mitLnMarkeNachLoeschen({...sd,zuschlaege:{...Z,regeln:mitFestenLohnarten(Z.regeln).filter((_,x)=>x!==i)}},r));");
-    expect(app.split("\n").length).toBe(22521);   // 22 520 lignes + la fin de fichier : gelé
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

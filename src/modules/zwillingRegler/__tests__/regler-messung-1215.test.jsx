@@ -90,7 +90,7 @@ describe("③ dans leitstandLesen : seule la lecture de la messung change", () =
 describe("④ fichiers partagés", () => {
   it("laden.js : 314 lignes, rien derrière « // » ; App.jsx sans la clé", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/zwillingRegler/leitstand/laden.js"), "utf8");
-    expect(src.split("\n").length - 1).toBe(314);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     for (const l of src.split("\n")) { const i = l.indexOf("//"); if (i >= 0) expect(l.slice(i)).not.toMatch(/messungProfil|reglerMessung/); }
     expect(fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8")).not.toMatch(/regler_messung/);
   });

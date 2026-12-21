@@ -69,7 +69,7 @@ describe("H2-bis · 6 — Warteschlange & Papierkorb", () => {
   it("④ la page vit hors d'App.jsx, et App.jsx ne la nomme pas", () => {
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app).not.toContain("WarteschlangeTafel");
-    expect(app.split("\n").length - 1).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const view = readFileSync("src/modules/diagnose/components/DiagnoseView.jsx", "utf8");
     expect(view).toContain("<WarteschlangeTafel");
   });

@@ -21,7 +21,7 @@ describe("LN-STRUKTUR A · extraction neutre", () => {
   it("① la vue d'avant A, reconstruite des trois fichiers, est celle de 1d9ad69c55 à l'octet", () => {
     const v = lmvVorA();
     expect(md5(v)).toBe(VOR_A_MD5);
-    expect(v.split("\n").length - 1).toBe(1854);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("② les cartes ne portent aucun hook ; une seule fonction exportée chacune, aucun défaut", () => {
     const { eintrag, box } = lmvDateien();

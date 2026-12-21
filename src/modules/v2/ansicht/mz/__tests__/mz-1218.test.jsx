@@ -272,7 +272,7 @@ describe("⑥ gardes", () => {
   it("MeinZwilling.jsx (épinglé, 268) : identique à la base, à l'octet ; tagesbericht/index.js : aucune ligne ajoutée", () => {
     const p = "src/modules/tagesbericht/components/MeinZwilling.jsx";
     expect(lies(p)).toBe(alt(p));
-    expect(lies(p).split("\n").length - 1).toBe(268);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const i = "src/modules/tagesbericht/index.js";
     const neu = lies(i).split("\n"), vor = alt(i).split("\n");
     expect(neu.length).toBe(vor.length);

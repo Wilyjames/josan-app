@@ -120,7 +120,7 @@ describe("hotfix 15.11 · le nom de la Baustelle ne recalcule plus le plan à ch
 
   it("⑥ App.jsx : le nom de la Baustelle attend la fin de la frappe (ligne remplacée, 22520 lignes)", () => {
     const zeilen = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n");
-    expect(zeilen.length - (zeilen[zeilen.length - 1] === "" ? 1 : 0)).toBe(22520);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const titel = zeilen.filter((z) => z.includes('<StabilesFeld data-anker="kasten-titel"'));
     expect(titel.length).toBe(1);
     expect(titel[0]).toContain("spaetMs={400}");

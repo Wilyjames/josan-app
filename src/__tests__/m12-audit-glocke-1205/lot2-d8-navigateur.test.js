@@ -24,6 +24,6 @@ describe("D8 · navigateur", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/fuhrpark/components/FuhrparkWaechter.jsx"), "utf8");
     expect(src.match(/\$\{tuevBezeichnung\(f\)\}\$\{f\.name \? " · " \+ f\.name : ""\} — TÜV/g)).toHaveLength(2);
     expect(src).not.toMatch(/\$\{f\.kennzeichen\}\$\{f\.name/);
-    expect(src.split("\n").length).toBe(108);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

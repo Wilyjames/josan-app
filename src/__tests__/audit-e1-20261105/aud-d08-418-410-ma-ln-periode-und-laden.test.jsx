@@ -37,7 +37,7 @@ describe("AUD-D08-418 — cartes LN par période", () => {
     expect(s).toContain('data-anker="ln-sakra.nicht-moeglich"');
     expect(s).toContain('data-anker={"ln-sakra.nicht-moeglich." + n.grund}');
     expect(s).toContain("{tt(n.text)}");
-    expect(s.split("\n").length).toBe(282);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
 

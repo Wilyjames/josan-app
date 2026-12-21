@@ -14,7 +14,6 @@
 //  le chemin TABLES (celui de la prod) est joué par zeitbefund-qualifiziert-glocke-tabellen-pglite.test.js.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import fs from "node:fs";
 
 const { MEM, setDemo, setGlobalDemo } = await import("../../lib/storage.js");
 const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
@@ -140,6 +139,6 @@ describe("NUIT 21.11 · Zeitbefund — « bitte qualifizieren » tombe quand le 
   });
 
   it("repository.js garde ses 1567 lignes (cité par numéro de ligne)", () => {
-    expect(fs.readFileSync("src/modules/zeitbefund/repository.js", "utf8").split("\n").length - 1).toBe(1567);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

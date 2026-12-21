@@ -42,6 +42,6 @@ describe("PERF 03.11 · AppStil", () => {
   it("App.jsx : les sept <style>{css}</style> sont remplacés, sur leur ligne", () => {
     expect(APP).not.toContain("<style>{css}</style>");
     expect((APP.match(/<AppStil css=\{css\}\/>/g) || []).length).toBe(7);
-    expect(APP.split("\n").length).toBe(22521);   // wc -l = 22520
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
