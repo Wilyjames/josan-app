@@ -669,3 +669,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T00:24Z	c3/oubli-zwilling-vorrang-1221	6a0d269643	K-OUBLIS-D	C3	CONTROLE-OK	-	perf:zwilling_vorrang_1219	base 46d67593ac (3 commits)
 2026-12-21T00:27Z	c3/oubli-gehalten-sie-1221	63cf939c68	K-OUBLIS-C2	C3	CONTROLE-OK	-	-	base 46d67593ac (5 commits)
 2026-12-21T00:34Z	c3/oubli-huelle-ohne-pont-1221	56c55a20a4	K-OUBLIS-D	C3	CONTROLE-OK	-	perf:huelle_ohne_pont_1219	base 46d67593ac (7 commits)
+2026-12-21T00:40Z	c3/innen-real-1220	11d4044db9	K-INNEN-REAL	C3	CONTROLE-OK	-	-	base 5dbcd8167e (5 commits)
