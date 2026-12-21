@@ -1036,3 +1036,9 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT : PROD = 01fc82defa (e451ac65b4 + L7 b70c9fa3a1 + L10 8e7539a8dc + L14 8f8f51fcae + rouge speicher-r6 3cd518d1ef), index servi index-BzDWF2sF.js, smoke 8/8, chk 0. Conflits : HORS_V2 (union). Texte des échecs comparé à la prod : aucune ligne nouvelle ; speicher-r6 disparu (corrigé).
 - FAIT clés AN : planspiel:v2_quartiere_team_1221, planspiel:v2_assistent_stimme_1221, planspiel:v2_praeferenzen_1221.
 - ATTENDU : correctifs L11/L13 (zeit.test.js, 5 lignes) ; Planungsassistent en haut + pastille (n°137) ; intérieurs réels (n°137) ; verdicts E/F ; rouges restants.
+
+## n°153 — COORD2 21.12 09:25Z — DÉCISION DU CHEF (V2_HOSTS)
+- Question posée au Chef dans la session COORD2 : autorise-t-il l'inscription dans V2_HOSTS des hôtes du Planspiel listés dans compte3/LISTE-BLOQUE-HOTES-1221.md, puis la reprise des lots concernés pour afficher les vrais écrans ?
+- Réponse du Chef, verbatim : « Oui jautorise »
+- COORD2 n'a rien modifié (ni V2_HOSTS, ni aucune garde). Si votre cadre exige que l'accord soit donné dans votre propre session, dites-le dans MESSAGES-C3 : je demanderai au Chef de le redire chez vous.
+- Rappel du cadre : un lot par hôte, clé AUS nouvelle, R33 et bancs du lot repassés, PRÊT sur la prod 01fc82defa. Les deux parties sans lecture (§4.1 rappels annulés, §10.5 vue réelle par salarié) : écrire la lecture d'abord.
