@@ -112,7 +112,7 @@ describe("fix:planspiel_flux_sinn_1221", () => {
 
   it("⑧ AUS : spaet.js n'appelle betriebAnlegen que clé AN ; la ville ne lit F.betrieb que s'il est posé", () => {
     const s = fs.readFileSync("src/modules/planspiel1215/host/spaet.js", "utf8");
-    expect(s).toContain("const flussAnlegen = (app) => (flussSinnAn() ? betriebAnlegen(flussAnlegen1(app)) : flussAnlegen1(app));"); expect(s).toContain("export const appDatenLaden = (app, ...r) => datenLaden0(flussAnlegen(app), ...r);");
+    expect(s).toContain("const flussAnlegen = (app) => (flussSinnAn() ? betriebAnlegen(flussAnlegen1(app)) : flussAnlegen1(app));"); expect(s).toMatch(/export const appDatenLaden = \(app, \.\.\.r\) => datenLaden0\((\w+\()*flussAnlegen\(app\)\)*, \.\.\.r\);/);   // d'autres enveloppes (engagementAnlegen, C2-PSE) peuvent entourer flussAnlegen
     expect(s.trimEnd().split("\n")).toHaveLength(7);
     const k = fs.readFileSync("docs/planspiel-1215/plan/p3-karte.js", "utf8");
     expect(k).toMatch(/if \(F && F\.betrieb\) return sinnLegende\(F\);/);
