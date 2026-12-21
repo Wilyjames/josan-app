@@ -103,6 +103,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_bestand_gemeinsam_1219", phase: "vorbereitung", sieht: PLAN, was: "Material · gemeinsamer Bestand aller Baustellen" },   // compte 3 (pilot-173-174 ①)
   { key: "concept:v2_beleg_stand_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: Beleg erhalten, zugeordnet, geprüft, angenommen" },   // C3 20.12 (RESTE-CONCEPT l.270)
   { key: "concept:planspiel_innen_univers_1220", phase: "vorbereitung", sieht: PLAN, was: "Planspiel: das Innere als Bild (Kraftstoff zuerst), Liste als zweiter Reiter" },   // C3 20.12 (ordre n°92, P-INNEN-UNIVERS)
+  { key: "planspiel:rundgang_recette_1221", phase: "referenz", sieht: LEITUNG, was: "Planspiel: Rundgang der Prüfungen unten im Steuerpult (sechs Versuche, 60 Fälle, Nachweise, Verweise; auf einer Kopie)" },   // C3 21.12 (ordre n°138, lot L12 P-RUNDGANG-RECETTE)
   { key: "planspiel:v2_gedaechtnis_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: im Ort „Gedächtnis“ Ergebnis, Beweisstufen, Lektion und Nutzen der V2" },   // C3 21.12 (ordre n°138, L6 P-V2-GEDAECHTNIS-ORT)
   { key: "planspiel:v2_lage_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: die Lage (fünf Fragen, drei Gesten, Warum?, Antwort, Regelkreis, Abläufe je Dossier) unter der Stadt" },   // C3 21.12 (ordre n°138, lot L1 P-V2-LAGE)
   { key: "concept:v2_antwort_ecran_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: Antworten offen, Wirkung von Zusage und Absage" },   // C3 20.12 (RESTE-CONCEPT l.506)

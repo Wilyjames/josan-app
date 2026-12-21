@@ -21,3 +21,16 @@ Captures 390 : `docs/plan-1217/compte3/captures-planspiel-gedaechtnis-1221/` (ba
 
 Banc : `src/modules/planspiel1215/host/__tests__/gedaechtnis-ort-1221.test.jsx` 14/14 en UTC et en Europe/Berlin.
 Voisins (src/modules/planspiel1215, v2/pilot, v2/ansicht/{ergebnis,nutzen,zwilling}, manifestes) : 15 rouges en UTC et 15 en Europe/Berlin, les MÊMES que sur la prod 5dbcd8167e (0 nouveau rouge).
+
+## Correctif K-PS-QUART2 (21.12.2026) — garde zeit V2_HOSTS, branche c3/planspiel-gedaechtnis-fix-1221 (partie de la prod ebbec784f9)
+
+Le banc `src/modules/v2/zeit/__tests__/zeit.test.js` (« V2_HOSTS ») relevait 5 lignes de `host/gedaechtnisOrtAnsicht1221.jsx` (V2Zwilling.jsx, zwilling/schalter.js, zwilling/steuerungEcht.jsx, nutzen/V2Nutzen.jsx, nutzen/schalter.js). V2_HOSTS ne change pas (COORD2 n°146). Aucun hôte inscrit n'expose `V2Steuerung` ni `nutzenDazu` (ReglerSeite.jsx ne les exporte pas ; `ReglerAnsicht` ne monte la Steuerung qu'après sa lecture asynchrone, et c'est toute la page Regler) : les 5 imports sont retirés. La clé reste AN.
+
+| § | Partie | Résultat après correctif | Cause |
+|---|---|---|---|
+| 1.3 | Usage quotidien (bilan du soir) | **BLOQUÉ** — « Hier nicht verfügbar. » sous la clé | la Zwilling-Steuerung n'a pas de voie hors V2 sans nouvel hôte V2_HOSTS |
+| 15.1 | Mémoire de résultat | **BLOQUÉ** | idem (passe par la Steuerung › Ergebniskontrolle) |
+| 15.2 | Fiche d'une leçon | **BLOQUÉ** | idem |
+| 18.6 | Nutzen | **BLOQUÉ** — « Hier nicht verfügbar. » | `nutzenDazu` (v2/ansicht/nutzen) n'est exposé par aucun hôte inscrit |
+
+Le bloc « Was die V2 sich merkt », le bouton « V2: Ergebnis · Nutzen ↓ » et l'intérieur d'hier restent ; chaque partie dit où l'écran reste joignable (Zwilling-Steuerung, Pilot-Bildschirm). Un hôte peut toujours fournir `Ergebnis` / `nutzen` par les props. Banc `gedaechtnis-ort-1221` : les deux tests « écrans montés » remplacés par le contrat BLOQUÉ (assertions strictes) + un test « aucun import de src/modules/v2 ». Captures après correctif : `captures-planspiel-gedaechtnis-1221/fix-*.jpg`.

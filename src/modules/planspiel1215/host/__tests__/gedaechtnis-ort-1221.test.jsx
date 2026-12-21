@@ -1,7 +1,8 @@
 // L6 P-V2-GEDAECHTNIS-ORT · 21.12.2026 (ordre n°138) — banc de la clé planspiel:v2_gedaechtnis_ort_1221.
 //  AUS (absente, « aus », autre valeur, illisible) et AN hors Leitung : le pont des intérieurs rend pour CHAQUE élément de la table
 //  exactement ce qu'il rendait (même objet, deep-equal), rien n'est chargé. AN + Leitung : « Gedächtnis » ouvre le lieu V2 = l'intérieur
-//  d'hier (mêmes maisons) + les écrans V2 montés (Ergebniskontrolle, Nutzen) ; clé d'un écran aus → la ligne qui le dit.
+//  d'hier (mêmes maisons) + le bloc V2. CORRECTIF K-PS-QUART2 (21.12) : la vue n'importe plus la V2 (garde zeit V2_HOSTS, liste
+//  inchangée, COORD2 n°146) ; Ergebnis et Nutzen disent « nicht verfügbar » (BLOQUÉ : aucun hôte inscrit ne les expose).
 //  DONNÉES INVENTÉES. À rejouer en TZ=UTC et TZ=Europe/Berlin.
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -101,7 +102,7 @@ describe("AN + Leitung : le lieu « Gedächtnis » avec les écrans V2", () => {
     const t = await G.gedaechtnisOrtLesen({}, { zwillingLesen: async () => { throw new Error("x"); } });
     expect(t.modell.nichtGelesen).toEqual(["Inneres des Zwillings: nicht gelesen"]);
   });
-  it("la vue : la vue d'hier du lieu, puis le bloc V2 ; la Zwilling-Steuerung (hôte de l'Ergebniskontrolle) montée telle quelle ; Nutzen monté pour la Geschäftsführung", async () => {
+  it("la vue : la vue d'hier du lieu, puis le bloc V2 ; Ergebnis et Nutzen « nicht verfügbar » (BLOQUÉ : aucun hôte V2 inscrit ne les expose, V2_HOSTS inchangée), même clés des écrans AN", async () => {
     schalterLeserSetzen(() => ({ [V2_ECRAN_STEUERUNG]: "an", [V2_ZWILLING_SUITE]: "an", [V2_ERGEBNIS]: "an", [V2_ECRAN_NUTZEN]: "an" }));
     const r = await bauen({ an }).lesen({ domaene: "gedaechtnis_ort", ziel: "org.gedaechtnis" });
     const html = renderToStaticMarkup(<GedaechtnisOrtAnsicht innen={r.modell} pfad={[{ titel: "Stadt" }, { titel: "Gedächtnis" }]} onZiel={() => {}} onZurueck={() => {}} nacht thema="dunkel" />);
@@ -110,19 +111,34 @@ describe("AN + Leitung : le lieu « Gedächtnis » avec les écrans V2", () => {
     expect(html.indexOf('data-pg-v2=""')).toBeGreaterThan(html.lastIndexOf(">Objekte<"));   // les maisons d'hier d'abord, intactes
     expect(html).toContain(SPRUNG);   // le bouton de la barre du haut qui mène au bloc
     expect(html).toContain('id="pg-v2-gedaechtnis"');
-    expect(html).toContain("data-v2-nutzen");   // l'écran Nutzen de l'écran Pilot, monté
-    expect(html).not.toContain("Ausgeschaltet");
-    expect(html).toContain('data-anker="v2.steuerung"');   // la Zwilling-Steuerung, telle quelle
-    expect(html).toContain('data-geste="v2-steuerung-ergebnis"');   // son bouton « Ergebniskontrolle » (ouvre l'écran : capture nachher-1.3)
+    expect(html).toContain('data-nicht-verfuegbar="ergebnis"');
+    expect(html).toContain('data-nicht-verfuegbar="nutzen"');
+    expect(html.split(TEXT.nichtVerfuegbar).length - 1).toBe(2);
+    expect(html).toContain(TEXT.ergebnisWo);
+    expect(html).toContain(TEXT.nutzenWo);
+    expect(html).not.toContain("data-v2-nutzen");   // rien d'inventé à la place de l'écran
+    expect(html).not.toContain('data-anker="v2.steuerung"');
   });
-  it("clés des écrans aus, ou profil hors Geschäftsführung : la ligne le dit, aucun écran", () => {
+  it("sans hôte : chaque partie le dit, pour tout profil ; un hôte qui fournit Ergebnis / nutzen les monte tels quels", () => {
     schalterLeserSetzen(() => ({}));
-    const html = renderToStaticMarkup(<GedaechtnisV2 profil="chefin" />);
-    expect(html).toContain(TEXT.aus(V2_ECRAN_STEUERUNG));
-    expect(html).toContain(TEXT.nutzenNicht(V2_ECRAN_NUTZEN));
-    expect(html).not.toContain("data-v2-nutzen");
-    schalterLeserSetzen(() => ({ [V2_ECRAN_NUTZEN]: "an" }));
-    expect(renderToStaticMarkup(<GedaechtnisV2 profil="einsatzleiter" />)).toContain(TEXT.nutzenNicht(V2_ECRAN_NUTZEN));
+    for (const profil of ["chefin", "master", "einsatzleiter", null]) {
+      const html = renderToStaticMarkup(<GedaechtnisV2 profil={profil} />);
+      expect(html).toContain('data-nicht-verfuegbar="ergebnis"');
+      expect(html).toContain('data-nicht-verfuegbar="nutzen"');
+    }
+    const E = () => <i data-e="" />;
+    const html = renderToStaticMarkup(<GedaechtnisV2 profil="chefin" Ergebnis={E} ergebnisAn={() => true} nutzen={(el, ich) => (ich && ich.drole === "chefin" ? <b data-n="" /> : el)} />);
+    expect(html).toContain('data-e=""');
+    expect(html).toContain('data-n=""');
+    expect(html).not.toContain("data-nicht-verfuegbar");
+    expect(renderToStaticMarkup(<GedaechtnisV2 profil="chefin" Ergebnis={E} ergebnisAn={() => false} />)).toContain('data-nicht-verfuegbar="ergebnis"');
+  });
+  it("garde zeit V2_HOSTS : la vue et la logique du lieu n'importent RIEN de src/modules/v2 (ni statique ni import())", () => {
+    for (const f of ["../gedaechtnisOrtAnsicht1221.jsx", "../gedaechtnisOrt1221.js"]) {
+      const src = fs.readFileSync(path.join(__dirname, f), "utf8");
+      const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
+      expect(ziele.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`)), f).toEqual([]);
+    }
   });
   it("pureté : la vue n'importe rien de v2/ansicht/ergebnis (l'hôte unique reste V2Zwilling.jsx)", () => {
     const src = fs.readFileSync(path.join(__dirname, "../gedaechtnisOrtAnsicht1221.jsx"), "utf8") + fs.readFileSync(path.join(__dirname, "../gedaechtnisOrt1221.js"), "utf8");

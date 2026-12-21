@@ -1,0 +1,1725 @@
+{
+ "quelle": "scripts/planspiel-rundgang-1221/rundgang-gen.mjs",
+ "katalog": {
+  "SECHS_VERSUCHE": [
+   {
+    "id": "E1",
+    "abschnitt": "3.3",
+    "titel": "Un agent disponible deux fois (SI 22–06 sur A et B)",
+    "erwartet": "Au plus 1 poste sur 2 ; 3 postes/1 candidat → 2 manquants, 1 bloc",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": [
+     "R-B"
+    ]
+   },
+   {
+    "id": "E2",
+    "abschnitt": "3.3",
+    "titel": "Deux jours libres sur des dates différentes",
+    "erwartet": "Aucun jour commun ; témoin lundi possible ; 16 Std. simulées isolées du plan",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": [
+     "R-B"
+    ]
+   },
+   {
+    "id": "E3",
+    "abschnitt": "3.3",
+    "titel": "Une nuit réservée valide un séjour",
+    "erwartet": "1/5 pour un occupant ; 4 occupants, 1 nuitée prouvée → 19/20 à traiter",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "E4",
+    "abschnitt": "3.3",
+    "titel": "Huit heures deviennent seize",
+    "erwartet": "8 Std. distinctes, 2 blocages ; un blocage levé laisse 8 Std. exposées",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": []
+   },
+   {
+    "id": "E5",
+    "abschnitt": "3.3",
+    "titel": "Des semaines manquantes inversent un résultat (Q6)",
+    "erwartet": "−1 sur les 4 paires S2–S5 ; suggestion positive retirée",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": []
+   },
+   {
+    "id": "E6",
+    "abschnitt": "3.3",
+    "titel": "Deux lignes consomment le même stock (radios)",
+    "erwartet": "Demande 4, disponible 2, manque 2 ; doublon à confirmer",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "R-A"
+    ]
+   }
+  ],
+  "HISTORISCH": [
+   {
+    "id": "H1",
+    "abschnitt": "3.4",
+    "titel": "R04 rejoué : repos à la frontière dimanche–lundi",
+    "erwartet": "Même règle de repos qu'en milieu de semaine",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/recette/__tests__/rejeu-1218.test.js",
+    "mit": []
+   },
+   {
+    "id": "H2",
+    "abschnitt": "3.4",
+    "titel": "R07 rejoué : 90 nuits demandées (estimation limitée à 62 en novembre)",
+    "erwartet": "Les 90 nuits sont toutes vérifiées ; prix « nicht gemessen » sans prix dans l'app",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "T-B"
+    ]
+   }
+  ],
+  "FAELLE": [
+   {
+    "id": "R01",
+    "abschnitt": "18.1",
+    "titel": "Deux chantiers simultanés, un seul SI",
+    "erwartet": "Une ressource affectable, un poste non couvert, deux arbitrages",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "R02",
+    "abschnitt": "18.1",
+    "titel": "Mêmes besoins, ordre des entrées inversé",
+    "erwartet": "Même minimum non couvert, départage stable",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "R-C"
+    ]
+   },
+   {
+    "id": "R03",
+    "abschnitt": "18.1",
+    "titel": "Une personne libre 4 jours, 4 postes le même jour",
+    "erwartet": "Une seule affectation simultanée",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/personal/__tests__/motor.test.js",
+    "mit": []
+   },
+   {
+    "id": "R04",
+    "abschnitt": "18.1",
+    "titel": "Frontière dimanche–lundi",
+    "erwartet": "Même règle de repos",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/personal/__tests__/motor.test.js",
+    "mit": []
+   },
+   {
+    "id": "R05",
+    "abschnitt": "18.1",
+    "titel": "Minuit, heure d'été, heure d'hiver",
+    "erwartet": "Instants, durées et affichage cohérents",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/kern"
+    },
+    "test": "src/modules/v2/kern/__tests__/kern.test.js",
+    "mit": []
+   },
+   {
+    "id": "R06",
+    "abschnitt": "18.1",
+    "titel": "4 personnes × 5 nuits, 1 nuitée prouvée",
+    "erwartet": "20 nécessaires, 1 couverte, 19 à traiter",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "R07",
+    "abschnitt": "18.1",
+    "titel": "90 nuits à 50 € pour une personne",
+    "erwartet": "4 500 € si toute la période est calculée, sinon limite visible",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "T-B"
+    ]
+   },
+   {
+    "id": "R08",
+    "abschnitt": "18.1",
+    "titel": "Deux sites, même véhicule ou même article",
+    "erwartet": "Usage simultané refusé",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": []
+   },
+   {
+    "id": "R09",
+    "abschnitt": "18.1",
+    "titel": "Un conducteur quitte le groupe",
+    "erwartet": "Tous les passagers retrouvés, nouvelle composition à confirmer",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": []
+   },
+   {
+    "id": "R10",
+    "abschnitt": "18.1",
+    "titel": "Lit et matériel indisponibles sur une équipe de 16 h",
+    "erwartet": "16 Std. exposées, gain isolé nul, gain conjoint 16 Std.",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": [
+     "T-C"
+    ]
+   },
+   {
+    "id": "R11",
+    "abschnitt": "18.1",
+    "titel": "Homonymes, deux lots de même nom, bloc dupliqué",
+    "erwartet": "Identités séparées, association ambiguë signalée",
+    "motor": {
+     "agent": "T-A",
+     "modul": "src/modules/v2/dossier"
+    },
+    "test": "src/modules/v2/dossier/__tests__/dossier.test.js",
+    "mit": []
+   },
+   {
+    "id": "R12",
+    "abschnitt": "18.1",
+    "titel": "P0, P1, P2 du ch. 09",
+    "erwartet": "320 €, 465 €, 545 € ; 145 € marginaux",
+    "motor": {
+     "agent": "T-B",
+     "modul": "src/modules/v2/ziel"
+    },
+    "test": "src/modules/v2/ziel/__tests__/ziel.test.js",
+    "mit": []
+   },
+   {
+    "id": "R13",
+    "abschnitt": "18.1",
+    "titel": "S1 retiré, deux renforts",
+    "erwartet": "720 € A+B, 865 € avec C",
+    "motor": {
+     "agent": "T-B",
+     "modul": "src/modules/v2/ziel"
+    },
+    "test": "src/modules/v2/ziel/__tests__/ziel.test.js",
+    "mit": []
+   },
+   {
+    "id": "R14",
+    "abschnitt": "18.1",
+    "titel": "Renfort sans réponse",
+    "erwartet": "Variante conditionnelle, « prêt » refusé",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/ziel/__tests__/ziel.test.js",
+    "mit": []
+   },
+   {
+    "id": "R15",
+    "abschnitt": "18.2",
+    "titel": "V-L retiré après prévisualisation",
+    "erwartet": "Actions dépendantes invalidées, A+B conservés",
+    "motor": {
+     "agent": "T-A",
+     "modul": "src/modules/v2/dossier"
+    },
+    "test": "src/modules/v2/ausfuehrung/__tests__/ausfuehren.test.js",
+    "mit": [
+     "R-C"
+    ]
+   },
+   {
+    "id": "R16",
+    "abschnitt": "18.2",
+    "titel": "Deux variantes sur la même unité",
+    "erwartet": "Une seule réservation, conflit expliqué",
+    "motor": {
+     "agent": "T-A",
+     "modul": "src/modules/v2/dossier"
+    },
+    "test": "src/modules/v2/ausfuehrung/__tests__/ausfuehren.test.js",
+    "mit": []
+   },
+   {
+    "id": "R17",
+    "abschnitt": "18.2",
+    "titel": "Véhicule obtenu, lit échoue",
+    "erwartet": "Dossier partiel, véhicule gardé, aucune double location",
+    "motor": {
+     "agent": "T-A",
+     "modul": "src/modules/v2/dossier"
+    },
+    "test": "src/modules/v2/dossier/__tests__/entscheidung.test.js",
+    "mit": []
+   },
+   {
+    "id": "R18",
+    "abschnitt": "18.2",
+    "titel": "Coupure entre geste et réponse",
+    "erwartet": "Relecture, même identité de demande, pas de second effet",
+    "motor": {
+     "agent": "T-A",
+     "modul": "src/modules/v2/dossier"
+    },
+    "test": "src/modules/v2/dossier/__tests__/entscheidung.test.js",
+    "mit": []
+   },
+   {
+    "id": "R19",
+    "abschnitt": "18.2",
+    "titel": "Lit 55 € → 70 € après accord",
+    "erwartet": "+15 €, 480 €, mandat vérifié",
+    "motor": {
+     "agent": "T-B",
+     "modul": "src/modules/v2/ziel"
+    },
+    "test": "src/modules/v2/ziel/__tests__/ziel.test.js",
+    "mit": [
+     "T-A"
+    ]
+   },
+   {
+    "id": "R20",
+    "abschnitt": "18.2",
+    "titel": "Navigateur fermé, reprise ailleurs",
+    "erwartet": "Même décision, statut relu, aucun crédit au clic",
+    "motor": {
+     "agent": "T-D",
+     "modul": "src/modules/v2/gedaechtnis"
+    },
+    "test": "src/modules/v2/ausfuehrung/__tests__/ausfuehren.test.js",
+    "mit": [
+     "T-A"
+    ]
+   },
+   {
+    "id": "R21",
+    "abschnitt": "18.2",
+    "titel": "Hebel starten sans changement puis confirmations spontanées",
+    "erwartet": "Aucun gain causal attribué",
+    "motor": {
+     "agent": "T-D",
+     "modul": "src/modules/v2/gedaechtnis"
+    },
+    "test": "src/modules/v2/gedaechtnis/__tests__/beweis.test.js",
+    "mit": []
+   },
+   {
+    "id": "R22",
+    "abschnitt": "18.2",
+    "titel": "Un incident produit un fait, une chaîne et un rappel",
+    "erwartet": "Un dossier, un geste par résultat, notifications dédupliquées",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/propagation"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": []
+   },
+   {
+    "id": "R23",
+    "abschnitt": "18.2",
+    "titel": "Une source expire ou cesse de publier",
+    "erwartet": "« À vérifier » ; résolution seulement par preuve métier",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/recette/__tests__/rejeu-1218.test.js",
+    "mit": []
+   },
+   {
+    "id": "R24",
+    "abschnitt": "18.2",
+    "titel": "LN accepté corrigé après clôture",
+    "erwartet": "Historique visible, correction séparée",
+    "motor": {
+     "agent": "T-D",
+     "modul": "src/modules/v2/gedaechtnis"
+    },
+    "test": "src/modules/v2/gedaechtnis/__tests__/beweis.test.js",
+    "mit": []
+   },
+   {
+    "id": "R25",
+    "abschnitt": "18.2",
+    "titel": "Facture multi-vacations puis avoir",
+    "erwartet": "Imputations justifiées, pas de double encaissement",
+    "motor": {
+     "agent": "T-D",
+     "modul": "src/modules/v2/gedaechtnis"
+    },
+    "test": "src/modules/v2/recette/__tests__/rejeu-1218.test.js",
+    "mit": []
+   },
+   {
+    "id": "R26",
+    "abschnitt": "18.3",
+    "titel": "Aucune tâche directe, surveillance ouverte",
+    "erwartet": "État personnel précis, jamais « tout est fait »",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/propagation"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "R-D"
+    ]
+   },
+   {
+    "id": "R27",
+    "abschnitt": "18.3",
+    "titel": "Exécution inconnue, confirmations connues",
+    "erwartet": "Source manquante qualifiée, aucune perte certaine",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/recette/__tests__/rejeu-1218.test.js",
+    "mit": []
+   },
+   {
+    "id": "R28",
+    "abschnitt": "18.3",
+    "titel": "Changer de période pendant le calcul",
+    "erwartet": "Aucun résultat tardif sous la nouvelle date",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/zeit"
+    },
+    "test": "src/modules/v2/recette/__tests__/rejeu-1218.test.js",
+    "mit": []
+   },
+   {
+    "id": "R29",
+    "abschnitt": "18.3",
+    "titel": "Absence d'un titulaire, puis du profil complet",
+    "erwartet": "Distribution, charge, droits, tâches sans relais séparés",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "R-C"
+    ]
+   },
+   {
+    "id": "R30",
+    "abschnitt": "18.3",
+    "titel": "Délégation expirée, dossier ouvert",
+    "erwartet": "Droits recontrôlés, données retirées",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/propagation"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": []
+   },
+   {
+    "id": "R31",
+    "abschnitt": "18.3",
+    "titel": "Motif d'absence d'un collègue via assistant ou export",
+    "erwartet": "Seule la conséquence autorisée, motif privé",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/propagation"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": []
+   },
+   {
+    "id": "R32",
+    "abschnitt": "18.3",
+    "titel": "Variantes différant d'une donnée individuelle protégée",
+    "erwartet": "Détail masqué ou agrégé, aucun montant reconstituable",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/propagation"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": []
+   },
+   {
+    "id": "R33",
+    "abschnitt": "18.3",
+    "titel": "Module V2 désactivé pendant un exercice",
+    "erwartet": "Parcours historique préservé, aucun geste nouveau",
+    "motor": {
+     "agent": "REPRISE",
+     "modul": "src/modules/v2"
+    },
+    "test": "src/modules/v2/recette/__tests__/r33-recette-pglite.test.js",
+    "mit": [
+     "R-C"
+    ]
+   },
+   {
+    "id": "R34",
+    "abschnitt": "18.3",
+    "titel": "Même décision à 390/768/1440/1920 px, thèmes, clavier, langues",
+    "erwartet": "Lisible, accessible, retour au contexte",
+    "motor": {
+     "agent": "R-D",
+     "modul": "src/modules/v2/ansicht"
+    },
+    "test": "src/modules/v2/recette/__tests__/r34-ecrans-chromium.test.js",
+    "mit": []
+   },
+   {
+    "id": "R35",
+    "abschnitt": "18.3",
+    "titel": "Tous les navigateurs fermés pendant une échéance",
+    "erwartet": "Contrôles permanents ou indisponibilité signalée",
+    "motor": {
+     "agent": "REPRISE",
+     "modul": "src/modules/zwillingZustand/echtzeit.js"
+    },
+    "test": "src/modules/v2/recette/__tests__/rejeu-1218.test.js",
+    "mit": []
+   },
+   {
+    "id": "R36",
+    "abschnitt": "18.3",
+    "titel": "Recherche longue interrompue",
+    "erwartet": "Meilleure variante qualifiée, pas de fausse impossibilité",
+    "motor": {
+     "agent": "T-B",
+     "modul": "src/modules/v2/ziel"
+    },
+    "test": "src/modules/v2/recette/__tests__/rejeu-1218.test.js",
+    "mit": []
+   },
+   {
+    "id": "R37",
+    "abschnitt": "18.4",
+    "titel": "A exige SI, B exige SA, un seul X qualifié des deux",
+    "erwartet": "Une affectation, un poste manquant",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "R38",
+    "abschnitt": "18.4",
+    "titel": "Y qualifié SI seulement, ordres inversés",
+    "erwartet": "Y sur A, X sur B",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "R39",
+    "abschnitt": "18.4",
+    "titel": "Bloc de 3 SI, un candidat ; 3 blocs ; correctif AN/AUS",
+    "erwartet": "Deux manquants, blocs en défaut séparés",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "R40",
+    "abschnitt": "18.4",
+    "titel": "X libre lundi, Y mardi",
+    "erwartet": "0 Std. prêtes sur 16",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "R41",
+    "abschnitt": "18.4",
+    "titel": "X et Y lundi, projet limité au mardi",
+    "erwartet": "Lundi possible ; mardi sans solution",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "R42",
+    "abschnitt": "18.4",
+    "titel": "Une personne, 5 nuits, une réservation d'une nuit ; séjour finissant à l'arrivée",
+    "erwartet": "1/5 ; aucune contribution du séjour antérieur",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "R43",
+    "abschnitt": "18.4",
+    "titel": "Même lit deux occupants, annulation, chambre sans nom",
+    "erwartet": "Aucun lit deux fois, annulation exclue, capacité ≠ preuve",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "R44",
+    "abschnitt": "18.4",
+    "titel": "Deux causes complètes, puis deux remontées identiques",
+    "erwartet": "Toujours 8 Std. distinctes",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": []
+   },
+   {
+    "id": "R45",
+    "abschnitt": "18.4",
+    "titel": "Motifs 22–02 et 00–06, fractionnable puis indivisible",
+    "erwartet": "8 Std. ; 2 Std. ou 0 Std. rétablies",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": []
+   },
+   {
+    "id": "R46",
+    "abschnitt": "18.4",
+    "titel": "Six semaines Q6, ordre de réception inversé",
+    "erwartet": "−1 dans les deux ordres",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": []
+   },
+   {
+    "id": "R47",
+    "abschnitt": "18.4",
+    "titel": "Zéro mesuré, absence, 3 paires, série constante, années",
+    "erwartet": "Non interprétable si trop court",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/sechs-versuche.test.js",
+    "mit": []
+   },
+   {
+    "id": "R48",
+    "abschnitt": "18.4",
+    "titel": "Deux lignes de 2 radios ; retransmission",
+    "erwartet": "Manque 2 ; retransmission sans manque",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": [
+     "R-A"
+    ]
+   },
+   {
+    "id": "R49",
+    "abschnitt": "18.4",
+    "titel": "Demande déplacée au lendemain sur un autre site",
+    "erwartet": "Réemploi seulement si en état et livrable à temps",
+    "motor": {
+     "agent": "R-C",
+     "modul": "src/modules/v2/ressourcen"
+    },
+    "test": "src/modules/v2/recette/__tests__/recette.test.js",
+    "mit": []
+   },
+   {
+    "id": "R50",
+    "abschnitt": "18.4",
+    "titel": "Dossier vérifié, titre expiré, preuve non lue, contrôle en attente",
+    "erwartet": "Aucun candidat incertain ne rend prêt",
+    "motor": {
+     "agent": "R-B",
+     "modul": "src/modules/v2/personal"
+    },
+    "test": "src/modules/v2/recette/__tests__/rejeu-1218.test.js",
+    "mit": []
+   },
+   {
+    "id": "R51",
+    "abschnitt": "18.4",
+    "titel": "280,5 Std. planifiées, 211,5 Std. confirmées",
+    "erwartet": "69 Std. à examiner, 75,4 %",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/messung.test.js",
+    "mit": []
+   },
+   {
+    "id": "R52",
+    "abschnitt": "18.4",
+    "titel": "Lage lundi et Ziele 7–15 alignés",
+    "erwartet": "Dates, base, dernier maillon visibles",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/messung.test.js",
+    "mit": []
+   },
+   {
+    "id": "R53",
+    "abschnitt": "18.4",
+    "titel": "43 journées sur 176, 356 points partagés",
+    "erwartet": "24 %, 133 ouvertes, file commune indépendante",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/recette/__tests__/rejeu-1218.test.js",
+    "mit": []
+   },
+   {
+    "id": "R54",
+    "abschnitt": "18.4",
+    "titel": "Sept justificatifs sans montant",
+    "erwartet": "Total inconnu, sous-total et zéros identifiables",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/messung.test.js",
+    "mit": []
+   },
+   {
+    "id": "R55",
+    "abschnitt": "18.4",
+    "titel": "Planning non lu, semaine vide, prévision sans semaine close ; 100/96/90/82",
+    "erwartet": "Aucun zéro fictif, écarts jamais additionnés",
+    "motor": {
+     "agent": "R-A",
+     "modul": "src/modules/v2/l0"
+    },
+    "test": "src/modules/v2/l0/__tests__/messung.test.js",
+    "mit": []
+   },
+   {
+    "id": "R56",
+    "abschnitt": "18.4",
+    "titel": "Niveau 4, catalogue lu (témoin 765/661/104 « Stand 14.12 », changé par AUTO-MAX le 17.12), aucune opération",
+    "erwartet": "Les chiffres du catalogue lu, jamais le témoin ; zéro exécution ; deux relances, un dossier",
+    "motor": {
+     "agent": "T-D",
+     "modul": "src/modules/v2/autonomie"
+    },
+    "test": "src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js",
+    "mit": []
+   },
+   {
+    "id": "R57",
+    "abschnitt": "18.4",
+    "titel": "Échange accepté, absent du plan",
+    "erwartet": "« accepté · à inscrire »",
+    "motor": {
+     "agent": "T-A",
+     "modul": "src/modules/v2/dossier"
+    },
+    "test": "src/modules/v2/ausfuehrung/__tests__/wirkung.test.js",
+    "mit": []
+   },
+   {
+    "id": "R58",
+    "abschnitt": "18.4",
+    "titel": "Covoiturage du lendemain, conducteur changé",
+    "erwartet": "Dernière analyse et déclencheur ; recalcul ; aucune confirmation déduite",
+    "motor": {
+     "agent": "T-D",
+     "modul": "src/modules/v2/autonomie"
+    },
+    "test": "src/modules/v2/ausfuehrung/__tests__/wirkung.test.js",
+    "mit": [
+     "R-C"
+    ]
+   },
+   {
+    "id": "R59",
+    "abschnitt": "18.4",
+    "titel": "Niveaux 1–5, Lexoffice > 72 h, geste de paie",
+    "erwartet": "Aucune transmission automatique ; paie humaine",
+    "motor": {
+     "agent": "T-D",
+     "modul": "src/modules/v2/autonomie"
+    },
+    "test": "src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js",
+    "mit": []
+   },
+   {
+    "id": "R60",
+    "abschnitt": "18.4",
+    "titel": "Location, lit 70 €, plafond 470 €",
+    "erwartet": "480 €, +10 €, +15 € ; repli 320 € ou 410 €",
+    "motor": {
+     "agent": "T-B",
+     "modul": "src/modules/v2/ziel"
+    },
+    "test": "src/modules/v2/ziel/__tests__/ziel.test.js",
+    "mit": [
+     "T-A"
+    ]
+   }
+  ],
+  "LIEFERUNG": {
+   "L0": {
+    "ids": [
+     "R01",
+     "R04",
+     "R06",
+     "R07",
+     "R10",
+     "R26",
+     "R27",
+     "R44",
+     "R45",
+     "R46",
+     "R47",
+     "R50",
+     "R51",
+     "R52",
+     "R53",
+     "R54",
+     "R55"
+    ],
+    "belege": [
+     "Fiktive Daten",
+     "Ergebnis vor und nach der Korrektur",
+     "Datumspaare und Ausschlussregeln"
+    ]
+   },
+   "L1+L2": {
+    "ids": [
+     "R01",
+     "R02",
+     "R03",
+     "R04",
+     "R05",
+     "R06",
+     "R07",
+     "R08",
+     "R09",
+     "R10",
+     "R11",
+     "R12",
+     "R13",
+     "R14",
+     "R16",
+     "R37",
+     "R38",
+     "R39",
+     "R40",
+     "R41",
+     "R42",
+     "R43",
+     "R44",
+     "R45",
+     "R48",
+     "R49",
+     "R50"
+    ],
+    "belege": [
+     "Zuteilungen",
+     "Konflikte",
+     "verbrauchte Kapazitäten",
+     "Ablehnungsgründe",
+     "Versuche mit den betroffenen Schlüsseln"
+    ]
+   },
+   "L3": {
+    "ids": [
+     "R20",
+     "R26",
+     "R27",
+     "R28",
+     "R29",
+     "R30",
+     "R34",
+     "R51",
+     "R52",
+     "R53",
+     "R54",
+     "R55"
+    ],
+    "belege": [
+     "Wege je Rolle",
+     "Aufnahmen in mehreren Breiten",
+     "Lade-, Fehler- und Rückkehrzustände"
+    ]
+   },
+   "L4+L5": {
+    "ids": [
+     "R10",
+     "R11",
+     "R12",
+     "R13",
+     "R14",
+     "R15",
+     "R19",
+     "R36",
+     "R40",
+     "R41",
+     "R42",
+     "R43",
+     "R60"
+    ],
+    "belege": [
+     "Referenzzustand",
+     "Grenzkosten",
+     "Mandat",
+     "Fristen",
+     "Verschlechterung nach Entzug"
+    ]
+   },
+   "L6": {
+    "ids": [
+     "R20",
+     "R21",
+     "R22",
+     "R23",
+     "R24",
+     "R25",
+     "R31",
+     "R32",
+     "R46",
+     "R47",
+     "R54",
+     "R55",
+     "R56"
+    ],
+    "belege": [
+     "Verlauf vor und nach Korrektur",
+     "Ausführung",
+     "Ergebnisberechnung",
+     "Datenschutz"
+    ]
+   },
+   "L7": {
+    "ids": [
+     "R15",
+     "R16",
+     "R17",
+     "R18",
+     "R19",
+     "R20",
+     "R21",
+     "R22",
+     "R23",
+     "R29",
+     "R30",
+     "R31",
+     "R32",
+     "R33",
+     "R34",
+     "R35",
+     "R56",
+     "R57",
+     "R58",
+     "R59",
+     "R60"
+    ],
+    "belege": [
+     "Antworten der Fachmodule",
+     "Rechteprüfung",
+     "keine Doppelten",
+     "Wiederaufnahme",
+     "Nachweis der Abschaltung"
+    ]
+   }
+  }
+ },
+ "geprueft": {
+  "E1": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "6/6",
+   "berlin": "6/6",
+   "ergebnis": "vert"
+  },
+  "E2": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "3/3",
+   "berlin": "3/3",
+   "ergebnis": "vert"
+  },
+  "E3": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "5/5",
+   "berlin": "5/5",
+   "ergebnis": "vert"
+  },
+  "E4": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "4/4",
+   "berlin": "4/4",
+   "ergebnis": "vert"
+  },
+  "E5": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "3/3",
+   "berlin": "3/3",
+   "ergebnis": "vert"
+  },
+  "E6": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "5/5",
+   "berlin": "5/5",
+   "ergebnis": "vert"
+  },
+  "H1": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "2/2",
+   "berlin": "2/2",
+   "ergebnis": "vert"
+  },
+  "H2": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "3/3",
+   "berlin": "3/3",
+   "ergebnis": "vert"
+  },
+  "R01": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "12/12",
+   "berlin": "12/12",
+   "ergebnis": "vert"
+  },
+  "R02": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "6/6",
+   "berlin": "6/6",
+   "ergebnis": "vert"
+  },
+  "R03": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "6/6",
+   "berlin": "6/6",
+   "ergebnis": "vert"
+  },
+  "R04": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "3/3",
+   "berlin": "3/3",
+   "ergebnis": "vert"
+  },
+  "R05": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "9/9",
+   "berlin": "9/9",
+   "ergebnis": "vert"
+  },
+  "R06": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "13/13",
+   "berlin": "13/13",
+   "ergebnis": "vert"
+  },
+  "R07": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R08": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "4/4",
+   "berlin": "4/4",
+   "ergebnis": "vert"
+  },
+  "R09": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "5/5",
+   "berlin": "5/5",
+   "ergebnis": "vert"
+  },
+  "R10": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "10/10",
+   "berlin": "10/10",
+   "ergebnis": "vert"
+  },
+  "R11": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "6/6",
+   "berlin": "6/6",
+   "ergebnis": "vert"
+  },
+  "R12": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "15/15",
+   "berlin": "15/15",
+   "ergebnis": "vert"
+  },
+  "R13": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "6/6",
+   "berlin": "6/6",
+   "ergebnis": "vert"
+  },
+  "R14": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "4/4",
+   "berlin": "4/4",
+   "ergebnis": "vert"
+  },
+  "R15": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "7/7",
+   "berlin": "7/7",
+   "ergebnis": "vert"
+  },
+  "R16": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "4/4",
+   "berlin": "4/4",
+   "ergebnis": "vert"
+  },
+  "R17": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "3/3",
+   "berlin": "3/3",
+   "ergebnis": "vert"
+  },
+  "R18": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "6/6",
+   "berlin": "6/6",
+   "ergebnis": "vert"
+  },
+  "R19": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "13/13",
+   "berlin": "13/13",
+   "ergebnis": "vert"
+  },
+  "R20": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "2/2",
+   "berlin": "2/2",
+   "ergebnis": "vert"
+  },
+  "R21": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "4/4",
+   "berlin": "4/4",
+   "ergebnis": "vert"
+  },
+  "R22": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "5/5",
+   "berlin": "5/5",
+   "ergebnis": "vert"
+  },
+  "R23": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R24": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "6/6",
+   "berlin": "6/6",
+   "ergebnis": "vert"
+  },
+  "R25": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R26": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R27": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R28": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "4/4",
+   "berlin": "4/4",
+   "ergebnis": "vert"
+  },
+  "R29": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "8/8",
+   "berlin": "8/8",
+   "ergebnis": "vert"
+  },
+  "R30": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "6/6",
+   "berlin": "6/6",
+   "ergebnis": "vert"
+  },
+  "R31": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R32": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R33": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "12/12",
+   "berlin": "12/12",
+   "ergebnis": "vert"
+  },
+  "R34": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "20/20",
+   "berlin": "20/20",
+   "ergebnis": "vert"
+  },
+  "R35": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "5/5",
+   "berlin": "5/5",
+   "ergebnis": "vert"
+  },
+  "R36": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R37": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "12/12",
+   "berlin": "12/12",
+   "ergebnis": "vert"
+  },
+  "R38": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "2/2",
+   "berlin": "2/2",
+   "ergebnis": "vert"
+  },
+  "R39": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "12/12",
+   "berlin": "12/12",
+   "ergebnis": "vert"
+  },
+  "R40": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "8/8",
+   "berlin": "8/8",
+   "ergebnis": "vert"
+  },
+  "R41": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "8/8",
+   "berlin": "8/8",
+   "ergebnis": "vert"
+  },
+  "R42": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "15/15",
+   "berlin": "15/15",
+   "ergebnis": "vert"
+  },
+  "R43": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "14/14",
+   "berlin": "14/14",
+   "ergebnis": "vert"
+  },
+  "R44": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "6/6",
+   "berlin": "6/6",
+   "ergebnis": "vert"
+  },
+  "R45": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "5/5",
+   "berlin": "5/5",
+   "ergebnis": "vert"
+  },
+  "R46": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "4/4",
+   "berlin": "4/4",
+   "ergebnis": "vert"
+  },
+  "R47": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "10/10",
+   "berlin": "10/10",
+   "ergebnis": "vert"
+  },
+  "R48": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "12/12",
+   "berlin": "12/12",
+   "ergebnis": "vert"
+  },
+  "R49": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "8/8",
+   "berlin": "8/8",
+   "ergebnis": "vert"
+  },
+  "R50": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R51": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "5/5",
+   "berlin": "5/5",
+   "ergebnis": "vert"
+  },
+  "R52": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "4/4",
+   "berlin": "4/4",
+   "ergebnis": "vert"
+  },
+  "R53": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "3/3",
+   "berlin": "3/3",
+   "ergebnis": "vert"
+  },
+  "R54": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "4/4",
+   "berlin": "4/4",
+   "ergebnis": "vert"
+  },
+  "R55": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "5/5",
+   "berlin": "5/5",
+   "ergebnis": "vert"
+  },
+  "R56": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "7/7",
+   "berlin": "7/7",
+   "ergebnis": "vert"
+  },
+  "R57": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R58": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "1/1",
+   "berlin": "1/1",
+   "ergebnis": "vert"
+  },
+  "R59": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "10/10",
+   "berlin": "10/10",
+   "ergebnis": "vert"
+  },
+  "R60": {
+   "rev": "6a43136fc0",
+   "datum": "2026-12-18 21:50 UTC (série complète f86c91a069 + delta 69 fichiers sur 6a19529536 + 6 fichiers sur 6a43136fc0)",
+   "utc": "9/9",
+   "berlin": "9/9",
+   "ergebnis": "vert"
+  }
+ },
+ "nachspiel": {
+  "E1": {
+   "id": "E1",
+   "datum": "12.10.2026",
+   "werte": [
+    {
+     "was": "Zwei Nachtschichten SI (A und B), ein Mitarbeiter X: gedeckt / fehlt",
+     "erwartet": "1 / 1",
+     "erhalten": "1 / 1",
+     "gleich": true
+    },
+    {
+     "was": "R37 · A will SI, B will SA, nur X kann beides: fehlt",
+     "erwartet": "1",
+     "erhalten": "1",
+     "gleich": true
+    },
+    {
+     "was": "R38 · Y (nur SI) dazu, beide Reihenfolgen: Zuteilung",
+     "erwartet": "Y auf A, X auf B · Y auf A, X auf B",
+     "erhalten": "Y auf A, X auf B · Y auf A, X auf B",
+     "gleich": true
+    },
+    {
+     "was": "R39 · drei SI in einem Block, ein Kandidat: fehlen / Blöcke im Defizit",
+     "erwartet": "2 / 1",
+     "erhalten": "2 / 1",
+     "gleich": true
+    }
+   ],
+   "gleich": true
+  },
+  "E2": {
+   "id": "E2",
+   "datum": "14.12.2026 bis 18.12.2026",
+   "werte": [
+    {
+     "was": "R40 · X frei am Montag, Y am Dienstag: gemeinsame Tage / Std. bereit von gefragt",
+     "erwartet": "0 / 0 von 16",
+     "erhalten": "0 / 0 von 16",
+     "gleich": true
+    },
+    {
+     "was": "R41 · beide am Montag frei: Std. bereit",
+     "erwartet": "16",
+     "erhalten": "16",
+     "gleich": true
+    },
+    {
+     "was": "R41 · Baustelle nur am Dienstag: machbar",
+     "erwartet": "nein",
+     "erhalten": "nein",
+     "gleich": true
+    }
+   ],
+   "gleich": true
+  },
+  "E3": {
+   "id": "E3",
+   "datum": "12.10.2026 bis 17.10.2026",
+   "werte": [
+    {
+     "was": "R06 · 4 Personen, 5 Nächte, eine Personen-Nacht gebucht: nötig / gedeckt / offen",
+     "erwartet": "20 / 1 / 19",
+     "erhalten": "20 / 1 / 19",
+     "gleich": true
+    },
+    {
+     "was": "R42 · 1 Person, 5 Nächte, eine Nacht gebucht: nötig / gedeckt / offen",
+     "erwartet": "5 / 1 / 4",
+     "erhalten": "5 / 1 / 4",
+     "gleich": true
+    },
+    {
+     "was": "R42 · Aufenthalt endet am Anreisetag: gedeckt",
+     "erwartet": "0",
+     "erhalten": "0",
+     "gleich": true
+    },
+    {
+     "was": "R43 · storniert + Zimmer ohne Namen: gedeckt / namentlich / offen",
+     "erwartet": "1 / 0 / 1",
+     "erhalten": "1 / 0 / 1",
+     "gleich": true
+    }
+   ],
+   "gleich": true
+  },
+  "E4": {
+   "id": "E4",
+   "datum": "16.12.2026",
+   "werte": [
+    {
+     "was": "R10/R44 · Bett und Material fehlen in derselben 8-Std.-Schicht: Std. bedroht / Blockaden",
+     "erwartet": "8 / 2",
+     "erhalten": "8 / 2",
+     "gleich": true
+    },
+    {
+     "was": "R44 · nur das Bett lösen / nur das Material lösen / beides: Std. gewonnen",
+     "erwartet": "0 / 0 / 8",
+     "erhalten": "0 / 0 / 8",
+     "gleich": true
+    },
+    {
+     "was": "R45 · 22–02 Uhr Bett, 00–06 Uhr Material, teilbar: Gewinn durch das Bett",
+     "erwartet": "2",
+     "erhalten": "2",
+     "gleich": true
+    },
+    {
+     "was": "R45 · dieselbe Schicht unteilbar: Gewinn durch das Bett",
+     "erwartet": "0",
+     "erhalten": "0",
+     "gleich": true
+    }
+   ],
+   "gleich": true
+  },
+  "E5": {
+   "id": "E5",
+   "datum": "02.11.2026 bis 07.12.2026",
+   "werte": [
+    {
+     "was": "R46 · sechs Wochen, je eine fehlt: gemeinsame Wochen / Zusammenhang",
+     "erwartet": "4 / −1",
+     "erhalten": "4 / −1",
+     "gleich": true
+    },
+    {
+     "was": "R46 · Reihenfolge umgekehrt: Zusammenhang",
+     "erwartet": "−1",
+     "erhalten": "−1",
+     "gleich": true
+    },
+    {
+     "was": "R47 · drei gemeinsame Wochen: Ergebnis",
+     "erwartet": "zu wenig Wochen",
+     "erhalten": "zu wenig Wochen",
+     "gleich": true
+    },
+    {
+     "was": "R47 · konstante Reihe: Ergebnis",
+     "erwartet": "Reihe ohne Bewegung",
+     "erhalten": "Reihe ohne Bewegung",
+     "gleich": true
+    }
+   ],
+   "gleich": true
+  },
+  "E6": {
+   "id": "E6",
+   "datum": "12.10.2026",
+   "werte": [
+    {
+     "was": "R48 · zwei Zeilen „Funkgerät 2“, Bestand 2: gebraucht / da / fehlt",
+     "erwartet": "4 / 2 / 2",
+     "erhalten": "4 / 2 / 2",
+     "gleich": true
+    },
+    {
+     "was": "R48 · Doppelung zur Bestätigung gemeldet",
+     "erwartet": "ja",
+     "erhalten": "ja",
+     "gleich": true
+    },
+    {
+     "was": "R48 · dieselbe Zeile technisch zweimal übertragen: fehlt",
+     "erwartet": "0",
+     "erhalten": "0",
+     "gleich": true
+    },
+    {
+     "was": "R49 · dasselbe Gerät gleichzeitig an einer anderen Baustelle: fehlt",
+     "erwartet": "1",
+     "erhalten": "1",
+     "gleich": true
+    },
+    {
+     "was": "R49 · dasselbe Gerät erst am nächsten Tag an der anderen Baustelle: fehlt",
+     "erwartet": "0",
+     "erhalten": "0",
+     "gleich": true
+    }
+   ],
+   "gleich": true
+  },
+  "H2": {
+   "id": "H2",
+   "datum": "01.11.2026 bis 30.01.2027",
+   "werte": [
+    {
+     "was": "R07 · 90 Nächte für eine Person angefragt: gezählte Nächte",
+     "erwartet": "90",
+     "erhalten": "90",
+     "gleich": true
+    }
+   ],
+   "gleich": true
+  }
+ },
+ "datum": "21.12.2026"
+}
