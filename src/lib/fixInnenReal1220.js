@@ -205,3 +205,47 @@ export function real1220Bauen(modell, kraftstoff = null) {
     texte: TEXT,   // les mots, pour la Liste (profil.jsx n'importe que ses modules permis)
   };
 }
+
+// ============================================================
+//  n°137 (ordre du Chef 22:47Z : « pareil pour tous les autres intérieurs ») — LA RÈGLE COMMUNE, pour chaque intérieur de DOMAINE.
+//  Inventaire (bancs, données inventées) : un ✓ « In Ordnung » sortait aussi pour un état NON vérifié —
+//   · « eingereicht » (Tankanfrage, Tankbeleg, Tagesbericht, Leistungsnachweis, Dokument, Nachtrag) : remis, pas encore contrôlé ;
+//   · « aktiv » / « laufend » / « läuft » / « eingestellt » (Unterkunft, Projekt …) : un statut, pas une vérification.
+//  Sous la clé AN : « eingereicht » → Offen (« …, noch nicht geprüft ») ; statut seul → Ohne Zustand. Un ✓ reste pour un état lu
+//  qui dit une vérification (verfügbar, bezahlt, erledigt, unterschrieben, vorrätig, besetzt, gültig, geprüft, genehmigt …).
+//  Signale : les types de signaux du CATALOGUE (art « signaltyp ») ne sont plus des maisons, sauf ceux qui ont des Meldungen réelles
+//  ouvertes (werte.offen > 0) ; le reste est compté en texte.
+// ============================================================
+const ZUSTAND_OK = /gültig|gueltig|bezahlt|erledigt|akzeptiert|vorhanden|vorrätig|laufend|eingereicht|verfuegbar|verfügbar|geliefert|abgelegt|unterschrieben|bereit|frei|\baktiv|läuft|ausgeführt|eingestellt/i;
+const NICHT_OK = /nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler|gestoppt|bald|offen|niedrig|pruefung|prüfung|leitung|erwartet|wartet|gemeldet|befristet|künftig|unterwegs|werkstatt|bestellt|zu bestätigen|knapp|zugeordnet|nicht geprüft|nicht belegt|einspruch|fällig|vorschlag/i;
+const STATUS_SEUL = /laufend|läuft|\baktiv|eingestellt/i;
+const GEPRUEFT = /gültig|gueltig|bezahlt|erledigt|akzeptiert|vorhanden|vorrätig|verfuegbar|verfügbar|geliefert|abgelegt|unterschrieben|ausgeführt|geprüft|genehmigt|besetzt|bereit|frei/i;
+
+/** L'objet avec un état honnête (nouvel objet si changé, sinon le même). Seul un objet que la Liste marquerait ✓ est regardé. */
+export function echterZustand(o) {
+  if (!istObj(o)) return o;
+  const z = txt(o.zustand);
+  if (!ZUSTAND_OK.test(z) || NICHT_OK.test(z)) return o;   // pas « ok » pour la Liste : inchangé
+  const wort = txt(o.zustandText) || z;
+  if (/eingereicht/i.test(z) || /eingereicht/i.test(wort)) return { ...o, zustand: "offen", zustandText: `${wort}, noch nicht geprüft` };
+  if (STATUS_SEUL.test(z) && !GEPRUEFT.test(z) && !GEPRUEFT.test(wort)) return { ...o, zustand: "", zustandText: wort };
+  return o;
+}
+
+/** Les objets d'un intérieur de domaine sous la clé AN : états honnêtes ; Signale sans les types du catalogue sans Meldung. */
+export function echteObjekte(domaene, objekte) {
+  if (!Array.isArray(objekte)) return { objekte, katalogOhneMeldung: 0 };
+  let katalogOhneMeldung = 0;
+  const aus = [];
+  for (const o of objekte) {
+    if (domaene === "signale" && istObj(o) && o.art === "signaltyp" && !(istZahl(o.werte && o.werte.offen) && o.werte.offen > 0)) { katalogOhneMeldung += 1; continue; }
+    aus.push(echterZustand(o));
+  }
+  return { objekte: aus, katalogOhneMeldung };
+}
+
+/** Le texte d'un intérieur de domaine (sans ✓). */
+export function domaeneText(R) {
+  const n = istObj(R) && istZahl(R.katalogOhneMeldung) ? R.katalogOhneMeldung : 0;
+  return n > 0 ? `${n.toLocaleString("de-DE")} Signalarten aus dem Katalog ohne offene Meldung: nicht als Haus gezeigt.` : null;
+}
