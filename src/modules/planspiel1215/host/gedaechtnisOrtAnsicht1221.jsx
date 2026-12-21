@@ -6,8 +6,14 @@
 //  change pas (COORD2 n°146). Aucun hôte inscrit n'expose la Zwilling-Steuerung (V2Steuerung) ni le relais nutzenDazu : les cinq
 //  imports de src/modules/v2 sont retirés. Les deux parties disent « nicht verfügbar » (BLOQUÉ, cause : pas de voie sans nouvel
 //  hôte V2). Un hôte peut toujours les fournir par les props (Ergebnis, nutzen) ; sans elles, rien n'est inventé.
+//  K-PS-HOTES L6 (21.12, accord du Chef : ce fichier inscrit dans V2_HOSTS) : clé fix:l6_ecrans_v2_1221, livrée AUS.
+//   AUS : le rendu ci-dessous, identique à l'octet ; aucun import() exécuté, rien de la V2 chargé.
+//   AN : le bloc reçoit les écrans V2 réels (import() à la demande, version 7ccafc453d) : la Zwilling-Steuerung (V2Steuerung,
+//   l'hôte unique de l'Ergebniskontrolle) et le relais nutzenDazu ; clé d'un écran AUS → une ligne dit quel Schalter.
 // ============================================================
+import React, { Suspense } from "react";
 import InnenAnsicht from "../lesen/innen/ansicht/InnenAnsicht.jsx";
+import { schalterAn } from "../../../lib/schalterKarte.js";
 
 export const TEXT = Object.freeze({
   titel: "Was die V2 sich merkt",
@@ -19,6 +25,9 @@ export const TEXT = Object.freeze({
   nichtVerfuegbar: "Hier nicht verfügbar.",
   ergebnisWo: "Die Ergebniskontrolle bleibt in der Zwilling-Steuerung erreichbar (Schaltfläche „Ergebniskontrolle“).",
   nutzenWo: "Der Nutzen bleibt im Pilot-Bildschirm erreichbar.",
+  ergebnisTippen: "Tippe unten in der Zwilling-Steuerung auf „Ergebniskontrolle“.",
+  aus: (k) => `Ausgeschaltet: der Schalter „${k}“ ist nicht an.`,
+  nutzenNicht: (k) => `Nicht sichtbar: der Schalter „${k}“ ist nicht an, oder dein Profil ist nicht Geschäftsführung.`,
 });
 
 export const GEDAECHTNIS_ORT_CSS = `
@@ -33,7 +42,7 @@ export const GEDAECHTNIS_ORT_CSS = `
 /** Le bloc V2 (rendu seul : banc) ; `profil` = le profil de la ville (drole). `Ergebnis` / `nutzen` : fournis par un hôte
  *  seulement (aucun par défaut : ce fichier n'importe pas la V2) ; absents → la partie dit « nicht verfügbar ». */
 const nie = () => false;
-export function GedaechtnisV2({ profil = null, ergebnisAn = nie, nutzen = null, Ergebnis = null } = {}) {
+export function GedaechtnisV2({ profil = null, ergebnisAn = nie, nutzen = null, Ergebnis = null, aus = null } = {}) {
   const LEER = <span data-pg-v2-leer="" hidden />;
   let n = LEER; try { n = typeof nutzen === "function" ? nutzen(LEER, profil ? { drole: profil } : null) : LEER; } catch { n = LEER; }
   let eAn = false; try { eAn = typeof Ergebnis === "function" && ergebnisAn() === true; } catch { eAn = false; }
@@ -45,16 +54,41 @@ export function GedaechtnisV2({ profil = null, ergebnisAn = nie, nutzen = null, 
       <div className="pg-v2-teil" data-teil="ergebnis">
         <h3>{TEXT.ergebnis}</h3>
         <p>{TEXT.ergebnisWas}</p>
-        {eAn ? <Ergebnis /> : <p className="pg-v2-aus" role="note" data-nicht-verfuegbar="ergebnis">{TEXT.nichtVerfuegbar} {TEXT.ergebnisWo}</p>}
+        {aus ? <p data-pg-v2-tippen="">{TEXT.ergebnisTippen}</p> : null}
+        {eAn ? <Ergebnis /> : aus ? <p className="pg-v2-aus" role="note" data-aus={aus.ergebnis}>{TEXT.aus(aus.ergebnis)}</p> : <p className="pg-v2-aus" role="note" data-nicht-verfuegbar="ergebnis">{TEXT.nichtVerfuegbar} {TEXT.ergebnisWo}</p>}
       </div>
       <div className="pg-v2-teil" data-teil="nutzen">
         <h3>{TEXT.nutzen}</h3>
         <p>{TEXT.nutzenWas}</p>
-        {n === LEER ? <p className="pg-v2-aus" role="note" data-nicht-verfuegbar="nutzen">{TEXT.nichtVerfuegbar} {TEXT.nutzenWo}</p> : n}
+        {n === LEER ? (aus ? <p className="pg-v2-aus" role="note" data-aus={aus.nutzen}>{TEXT.nutzenNicht(aus.nutzen)}</p> : <p className="pg-v2-aus" role="note" data-nicht-verfuegbar="nutzen">{TEXT.nichtVerfuegbar} {TEXT.nutzenWo}</p>) : n}
       </div>
     </section>
   );
 }
+
+/** K-PS-HOTES L6 : la clé des écrans V2 réels (exactement « an » ; illisible = AUS). */
+export const ECRANS_V2_SCHALTER = "fix:l6_ecrans_v2_1221";
+export function ecransV2An(lies = schalterAn) {
+  try { return lies(ECRANS_V2_SCHALTER) === true; } catch { return false; }
+}
+let laden = null;
+export function ecransV2Laden() {
+  if (!laden) {
+    laden = Promise.all([
+      import("../../v2/ansicht/zwilling/V2Zwilling.jsx"),
+      import("../../v2/ansicht/zwilling/schalter.js"),
+      import("../../v2/ansicht/zwilling/steuerungEcht.jsx"),
+      import("../../v2/ansicht/nutzen/V2Nutzen.jsx"),
+      import("../../v2/ansicht/nutzen/schalter.js"),
+    ]).then(([z, zs, ze, n, ns]) => ({ V2Steuerung: z.V2Steuerung, v2SteuerungAn: zs.v2SteuerungAn, V2_ECRAN_STEUERUNG: zs.V2_ECRAN_STEUERUNG, steuerungEchtAn: ze.steuerungEchtAn, nutzenDazu: n.nutzenDazu, V2_ECRAN_NUTZEN: ns.V2_ECRAN_NUTZEN }));
+    laden.catch(() => { laden = null; });
+  }
+  return laden;
+}
+/** Le bloc avec les écrans réels (AN) : l'Ergebnis par la Zwilling-Steuerung (sa clé ou celle des données réelles), le Nutzen par son relais. */
+export const GedaechtnisEcht = React.lazy(() => ecransV2Laden().then((m) => ({ default: function GedaechtnisEchtBlock({ profil = null }) {
+  return <GedaechtnisV2 profil={profil} Ergebnis={m.V2Steuerung} ergebnisAn={() => m.v2SteuerungAn() || m.steuerungEchtAn()} nutzen={m.nutzenDazu} aus={{ ergebnis: m.V2_ECRAN_STEUERUNG, nutzen: m.V2_ECRAN_NUTZEN }} />;
+} })));
 
 export const SPRUNG = "V2: Ergebnis · Nutzen ↓";
 export const BLOCK_ID = "pg-v2-gedaechtnis";
@@ -70,7 +104,7 @@ export function mitBasis(Basis) {
     const v = p && p.innen && p.innen.v2Gedaechtnis && typeof p.innen.v2Gedaechtnis === "object" ? p.innen.v2Gedaechtnis : {};
     const springen = () => { try { const el = typeof document !== "undefined" ? document.getElementById(BLOCK_ID) : null; if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "start" }); } catch { /* rien */ } };
     const aktionen = <>{p && p.aktionen}<button type="button" className="pli-kn" data-geste="planspiel-gedaechtnis-v2" onClick={springen}>{SPRUNG}</button></>;
-    return <><B {...p} aktionen={aktionen} /><div id={BLOCK_ID}><GedaechtnisV2 profil={v.profil || null} /></div></>;
+    return <><B {...p} aktionen={aktionen} /><div id={BLOCK_ID}>{ecransV2An() ? <Suspense fallback={null}><GedaechtnisEcht profil={v.profil || null} /></Suspense> : <GedaechtnisV2 profil={v.profil || null} />}</div></>;
   }
   HUELLEN.set(B, GedaechtnisOrtAnsicht);
   return GedaechtnisOrtAnsicht;

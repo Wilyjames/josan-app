@@ -133,12 +133,15 @@ describe("AN + Leitung : le lieu « Gedächtnis » avec les écrans V2", () => {
     expect(html).not.toContain("data-nicht-verfuegbar");
     expect(renderToStaticMarkup(<GedaechtnisV2 profil="chefin" Ergebnis={E} ergebnisAn={() => false} />)).toContain('data-nicht-verfuegbar="ergebnis"');
   });
-  it("garde zeit V2_HOSTS : la vue et la logique du lieu n'importent RIEN de src/modules/v2 (ni statique ni import())", () => {
-    for (const f of ["../gedaechtnisOrtAnsicht1221.jsx", "../gedaechtnisOrt1221.js"]) {
-      const src = fs.readFileSync(path.join(__dirname, f), "utf8");
-      const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
-      expect(ziele.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`)), f).toEqual([]);
-    }
+  // K-PS-HOTES L6 (21.12, accord du Chef : gedaechtnisOrtAnsicht1221.jsx inscrit dans V2_HOSTS) — entrée exacte remplacée, plus étroite :
+  //  la logique du lieu n'importe toujours RIEN de la V2 ; la vue : aucun import statique de la V2, des import() dynamiques
+  //  seulement, exactement ses cinq cibles de V2_HOSTS (source 7ccafc453d).
+  it("garde zeit V2_HOSTS : la logique du lieu n'importe rien de la V2 ; la vue : import() seulement, exactement ses cibles", () => {
+    const ziele = (f, re) => [...fs.readFileSync(path.join(__dirname, f), "utf8").matchAll(re)].map((m) => path.resolve(path.join(__dirname, ".."), m[1])).filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`));
+    expect(ziele("../gedaechtnisOrt1221.js", /(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)).toEqual([]);
+    expect(ziele("../gedaechtnisOrtAnsicht1221.jsx", /(?:\bfrom\s*|^\s*import\s+)["']([^"']+)["']/gm)).toEqual([]);
+    const v2 = path.resolve(__dirname, "../../../v2");
+    expect(ziele("../gedaechtnisOrtAnsicht1221.jsx", /\bimport\s*\(\s*["']([^"']+)["']/gm).map((z) => path.relative(v2, z).split(path.sep).join("/")).sort()).toEqual(["ansicht/nutzen/V2Nutzen.jsx", "ansicht/nutzen/schalter.js", "ansicht/zwilling/V2Zwilling.jsx", "ansicht/zwilling/schalter.js", "ansicht/zwilling/steuerungEcht.jsx"]);
   });
   it("pureté : la vue n'importe rien de v2/ansicht/ergebnis (l'hôte unique reste V2Zwilling.jsx)", () => {
     const src = fs.readFileSync(path.join(__dirname, "../gedaechtnisOrtAnsicht1221.jsx"), "utf8") + fs.readFileSync(path.join(__dirname, "../gedaechtnisOrt1221.js"), "utf8");
@@ -149,5 +152,50 @@ describe("AN + Leitung : le lieu « Gedächtnis » avec les écrans V2", () => {
     expect(src.replace(/1px/g, "")).not.toMatch(/\d+px/);
     expect(src).not.toMatch(/<select/);
     expect(src).toMatch(/var\(--fs-/);
+  });
+});
+
+// ============================================================
+//  K-PS-HOTES L6 (21.12, accord du Chef) — clé fix:l6_ecrans_v2_1221.
+//   AUS : la vue d'avant à l'octet (« nicht verfügbar ») ; AN : la Zwilling-Steuerung et le relais nutzenDazu montés.
+//  DONNÉES INVENTÉES : aucun serveur, aucune écriture.
+// ============================================================
+describe("K-PS-HOTES L6 : fix:l6_ecrans_v2_1221", () => {
+  const ganz = async (el) => { const { prerender } = await import("react-dom/static"); const { prelude } = await prerender(el); return (await new Response(prelude).text()).split("<!-- -->").join(""); };
+  const ECRANS = { [V2_ECRAN_STEUERUNG]: "an", [V2_ZWILLING_SUITE]: "an", [V2_ERGEBNIS]: "an", [V2_ECRAN_NUTZEN]: "an" };
+  const vue = () => <GedaechtnisOrtAnsicht innen={{ titel: "Gedächtnis", v2Gedaechtnis: { profil: "chefin" } }} pfad={[{ titel: "Stadt" }, { titel: "Gedächtnis" }]} onZiel={() => {}} onZurueck={() => {}} />;
+  it("la clé : littérale, exactement « an », illisible = AUS ; pas de ligne dans plan.js", async () => {
+    const V = await import("../gedaechtnisOrtAnsicht1221.jsx");
+    expect(V.ECRANS_V2_SCHALTER).toBe("fix:l6_ecrans_v2_1221");
+    expect(V.ecransV2An((k) => k === V.ECRANS_V2_SCHALTER)).toBe(true);
+    expect(V.ecransV2An(() => false)).toBe(false);
+    expect(V.ecransV2An(() => { throw new Error("x"); })).toBe(false);
+    expect(fs.readFileSync(path.resolve(__dirname, "../../../v2/pilot/plan.js"), "utf8")).not.toContain(V.ECRANS_V2_SCHALTER);
+  });
+  it("AUS : même HTML qu'avec la clé ≠ « an » ; les deux parties « nicht verfügbar »", () => {
+    schalterLeserSetzen(() => ECRANS);
+    const a = renderToStaticMarkup(vue());
+    schalterLeserSetzen(() => ({ ...ECRANS, "fix:l6_ecrans_v2_1221": "AN" }));
+    expect(renderToStaticMarkup(vue())).toBe(a);
+    expect(a.split(TEXT.nichtVerfuegbar).length - 1).toBe(2);
+  });
+  it("AN : la Zwilling-Steuerung (Ergebnis) et le Nutzen montés tels quels ; « nicht verfügbar » absent", async () => {
+    schalterLeserSetzen(() => ({ ...ECRANS, "fix:l6_ecrans_v2_1221": "an" }));
+    const h = await ganz(vue());
+    expect(h).not.toContain(TEXT.nichtVerfuegbar);
+    expect(h).toContain('data-anker="v2.steuerung"');
+    expect(h).toContain(TEXT.ergebnisTippen);
+    const m = await (await import("../gedaechtnisOrtAnsicht1221.jsx")).ecransV2Laden();
+    expect(h).toContain(await ganz(<m.V2Steuerung />));
+    expect(h).not.toMatch(/✓|✔/);
+  });
+  it("AN, clés des écrans AUS : une ligne dit quel Schalter (jamais un écran inventé)", async () => {
+    schalterLeserSetzen(() => ({ "fix:l6_ecrans_v2_1221": "an" }));
+    const h = await ganz(vue());
+    expect(h).toContain(`data-aus="${V2_ECRAN_STEUERUNG}"`);
+    expect(h).toContain(TEXT.aus(V2_ECRAN_STEUERUNG));
+    expect(h).toContain(`data-aus="${V2_ECRAN_NUTZEN}"`);
+    expect(h).not.toContain('data-anker="v2.steuerung"');
+    expect(h).not.toContain(TEXT.nichtVerfuegbar);
   });
 });
