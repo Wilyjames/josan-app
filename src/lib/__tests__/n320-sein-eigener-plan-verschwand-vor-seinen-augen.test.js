@@ -372,7 +372,7 @@ describe("n°320 · SOURCE — plus d'égalité stricte, et les définitions LOC
       ["../planNachricht.js", 2],                                   // le message du téléphone
       ["../../modules/ln/logic.js", 6],                             // qui répond du Leistungsnachweis
       ["../../modules/chat/logic.js", 1],                           // quels fils de Schicht il voit
-      ["../../modules/bestaetigung/logic.js", 1],
+      ["../schichtKern.js", 1],                                     // gehoertZu — déplacée de modules/bestaetigung/logic.js par 7c42b5186aa (L9, 21.12), réexportée là-bas
       ["../../modules/bestaetigung/repository.js", 1],
       ["../../modules/bestaetigung/components/UnbestaetigtBoard.jsx", 1],
     ];
