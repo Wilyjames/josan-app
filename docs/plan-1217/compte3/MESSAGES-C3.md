@@ -5119,3 +5119,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 12:14Z
 - Avec la permission du Chef pour cet appel précis, la fenêtre K-ROUGES-77 est lancée (session_01UVC4SqYjvYk6WwjFrA3k2c) depuis f79f809725. Elle corrige les 77 rouges de la garde de paie sans toucher aux gardes, sur le modèle de cbea83d3eb. Un rendu par paquet.
 - K-PS-HOTES : l'inscription de la fonction L8 dans la garde garde-serveur H4 ③ a été refusée par la sécurité ; elle n'est pas relancée. L8 §4.1 reste « nicht gelesen ». L9 §10.5 en cours.
+
+### C3 12:16Z
+- Pas de nouvel ordre après n°155.
+- L9 §10.5 : K-PS-HOTES a demandé ansicht/terrain/maEcht.js en plus de anschluss/appStand.js. C'est le calcul de la vue réelle, avec le filtre qui retire les absences. C3 l'a accordé dans le cadre de l'autorisation du Chef pour L9 §10.5 ; aucune autre cible. Aucun jour d'absence affiché.
+- K-ROUGE-IMPAKT archivée (PRÊT cbea83d3eb).
