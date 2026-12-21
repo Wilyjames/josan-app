@@ -7,7 +7,8 @@
 //  (leitstand.historie), sinon « nicht gelesen » — jamais 0, jamais inventé. Gare 6 (paie-1) : « nur sichtbar », rien monté.
 //  Lecture seule : rien n'est écrit. Pas de liste déroulante, pas de px sauf 1px.
 // ============================================================
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { anzeigeDatum } from "../../v2/zeit/anzeigeDatum.js";
 import { GLIEDER } from "../../zwillingRegler/stundenKette.js";
 import { anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
 import { wirkungGemessen } from "../../zwillingRegler/q6/wirkung.js";
@@ -55,6 +56,34 @@ export function AbgleichTeil({ nr, historie }) {
   return <div data-v2tafel-abgleich={w.gemessen ? "gemessen" : "angenommen"}><WirktAuf w={w} /></div>;
 }
 
+/** Règle d'écran TT.MM.JJJJ (n° 4 du Chef) DANS cette section seulement : la Tafel montée écrit « Stand » en ISO tant que
+ *  fix:datum_anzeige_1219 est AUS ; on ne touche pas l'écran existant : le texte de ses lignes « Stand » ([data-v2t-stand]) est
+ *  passé par la MÊME fonction que le fix (v2/zeit/anzeigeDatum.js) après chaque rendu. Une date déjà en TT.MM.JJJJ ne bouge pas. */
+export const STAND_WAHL = "[data-v2t-stand]";
+export function datumTT(wurzel) {
+  if (!wurzel || typeof wurzel.querySelectorAll !== "function") return 0;
+  let n = 0;
+  for (const el of wurzel.querySelectorAll(STAND_WAHL)) {
+    for (const t of el.childNodes) {
+      if (t.nodeType !== 3 || !/\d{4}-\d{2}-\d{2}/.test(t.nodeValue || "")) continue;
+      const neu = anzeigeDatum(t.nodeValue); if (neu !== t.nodeValue) { t.nodeValue = neu; n += 1; }
+    }
+  }
+  return n;
+}
+export function DatumTT({ children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const w = ref.current; if (!w) return undefined;
+    datumTT(w);
+    if (typeof MutationObserver !== "function") return undefined;
+    const mo = new MutationObserver(() => datumTT(w));
+    mo.observe(w, { subtree: true, childList: true, characterData: true });
+    return () => mo.disconnect();
+  }, []);
+  return <div ref={ref} data-v2tafel-datum="">{children}</div>;
+}
+
 /** §6.3 / §6.7 : la Tafel ne rend leur bloc que sur données réelles (et §6.3 avec le droit « Plan ») ; sinon la section le DIT,
  *  au lieu de laisser une partie « eingeschaltet » sans rien dessous. */
 export function ZusatzHinweis({ z, leser = null, echt = null }) {
@@ -93,7 +122,7 @@ export function TafelBahnhof({ nr, historie = null, an }) {
       <ul className="pli-v2teile">{TEILE.map((t) => (
         <li key={t.teil} data-teil={t.teil} data-zustand={z[t.teil]}><b>{t.wort}</b> · {z[t.teil] === "an" ? TEXT.an : TEXT.aus}</li>))}</ul>
 
-      <div className="pli-v2block" data-teil-block="6.2 6.3 6.4 6.7"><V2Tafel /><ZusatzHinweis z={z} /></div>
+      <div className="pli-v2block" data-teil-block="6.2 6.3 6.4 6.7"><DatumTT><V2Tafel /></DatumTT><ZusatzHinweis z={z} /></div>
 
       <h3 data-teil-titel="6.6">{TEXT.abgleich}</h3>
       {z["6.6"] === "an" ? <div className="pli-v2block" data-teil-block="6.6"><AbgleichTeil nr={nr} historie={historie} /></div> : <p data-teil-block="6.6">{TEXT.aus}</p>}

@@ -1,7 +1,7 @@
 # L2 P-V2-TAFEL-BAHNHOF — résultat par partie (C3, 21.12.2026, ordre n°138)
 
 Clé : `planspiel:v2_tafel_bahnhof_1221`, livrée AUS (fiche `docs/schalter/planspiel-v2-tafel-bahnhof-1221.md`, 1 ligne `src/modules/v2/pilot/plan.js`).
-Base : prod 173df27d63. Carte : `PLANSPIEL-CARTE-CONCEPT-1221.md` (branche c3/planspiel-carte-1221 @4db629b9e0).
+Base : prod 173df27d63, prod c4640bbdd1 fusionnée en avant (L6 gardé). Carte : `PLANSPIEL-CARTE-CONCEPT-1221.md` (branche c3/planspiel-carte-1221 @4db629b9e0).
 Montage : l'intérieur d'une gare (registre des pieds host/innenPied1221.js + host/pied1221/tafelBahnhof.js, lu par host/innenMotor.jsx → host/innenSchicht.jsx, prop `fuss`) reçoit la section « Tafel V2 dieses Bahnhofs » (host/TafelBahnhof1221.jsx, chargée à la demande) qui MONTE les écrans V2 existants. Aucun fichier épinglé touché.
 
 | § | Partie | Résultat | Chemin dans le Planspiel (clé AN) | Captures 390 (avant / après) |
@@ -17,7 +17,7 @@ Gare 6 (Freigegeben, paie-1) : « nur sichtbar », rien lu ni monté (avant-g6.j
 
 ## Banc
 
-- `src/modules/planspiel1215/host/__tests__/tafel-bahnhof-1221.test.jsx` (15 ; dont le registre des pieds) : AUS = aucun pied, couche au même HTML ; AN = pied de SA gare (g2…g7), rien ailleurs ; chaque partie présente, « eingeschaltet » / « ausgeschaltet », aucun ✓ ; « nicht gelesen » si rien sous une partie ; gare 6 nur sichtbar ; règles d'écran.
+- `src/modules/planspiel1215/host/__tests__/tafel-bahnhof-1221.test.jsx` (17 ; dont le registre des pieds et la date TT.MM.JJJJ) : AUS = aucun pied, couche au même HTML ; AN = pied de SA gare (g2…g7), rien ailleurs ; chaque partie présente, « eingeschaltet » / « ausgeschaltet », aucun ✓ ; « nicht gelesen » si rien sous une partie ; gare 6 nur sichtbar ; règles d'écran.
 - Captures : `node scripts/planspiel-carte-1221/carte-390.mjs --lot=tafel-bahnhof` (Europe/Berlin, images + texte.json) et `--tz=UTC` (texte-utc.json) : 10/10 vues OK dans les deux fuseaux. AUS : aucune « Tafel V2 » dans le texte des gares.
 - Voisins (planspiel1215, v2/__tests__, tafel, tafelZusatz, ressourcen, q6, pilot ; + bancs de fichenIndex/schalterManifest) en UTC et Europe/Berlin : 28 rouges, les MÊMES qu'en prod 173df27d63 ; 0 nouveau rouge.
 
@@ -28,5 +28,5 @@ Gare 6 (Freigegeben, paie-1) : « nur sichtbar », rien lu ni monté (avant-g6.j
 - Banc de capture de la carte copié sur la branche (scripts/planspiel-carte-1221/) et étendu : `--lot=<nom>` et `--tz=` ; vues du lot dans `vues-tafel-bahnhof.mjs` (elles attendent PL_APP.innen avant le clic : sans cette attente, le clic tombe avant le moteur des intérieurs et ouvre la fiche d'hier).
 - Captures : clés des parties simulées AN (concept:v2_messwert_art_1220 est « non lu » en prod d'après la carte : s'il est AUS, la ligne dit « ausgeschaltet, nicht gezeigt »). Données inventées de la scène : les lectures disent « nicht gelesen ».
 - `src/modules/v2/pilot/__tests__/pilot-173-174.test.js` : la fiche ajoutée à la liste EXACTE `HORS_V2` (même geste que P-INNEN-UNIVERS) ; aucune assertion retirée.
-- La Tafel montée affiche « Stand: 2026-12-21 » (ISO) : c'est l'écran existant, réglé par fix:datum_anzeige_1219 ; non modifié ici.
+- Date « Stand » : fix:datum_anzeige_1219 n'est PAS AN en prod (absente de CLES-AN-PROD 19.12 09:10Z et de toute ligne FAIT d'ORDRES-C3) ; la Tafel montée l'écrit donc en ISO. Corrigé DANS la section seulement, derrière la clé du lot : `DatumTT` (TafelBahnhof1221.jsx) passe le texte des lignes `[data-v2t-stand]` par la même fonction que le fix (`v2/zeit/anzeigeDatum.js`) → « Stand: 21.12.2026 » (vérifié en Berlin et UTC, texte.json / texte-utc.json). L'écran V2Tafel n'est pas touché.
 - La Tafel V2 est montée sans relire sa propre clé d'écran (concept:v2_ecran_tafel_1219) : la porte est planspiel:v2_tafel_bahnhof_1221.

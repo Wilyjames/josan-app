@@ -18,7 +18,7 @@ import * as SK from "../../../../lib/schalterKarte.js";
 import { TAFEL_BAHNHOF_SCHALTER, tafelBahnhofAn, bahnhofNr, TEILE, NUR_SICHTBAR, teilZustand } from "../tafelBahnhof1221.js";
 import { innenMotorBauen } from "../innenMotor.jsx";
 import { InnenSchicht } from "../innenSchicht.jsx";
-import { TafelBahnhof, TAFEL_BAHNHOF_CSS, ZusatzHinweis } from "../TafelBahnhof1221.jsx";
+import { TafelBahnhof, TAFEL_BAHNHOF_CSS, ZusatzHinweis, datumTT, STAND_WAHL } from "../TafelBahnhof1221.jsx";
 import { SCHLUESSEL } from "../../../v2/pilot/plan.js";
 import { PIEDS, piedFuer } from "../innenPied1221.js";
 import * as PIED from "../pied1221/tafelBahnhof.js";
@@ -151,6 +151,24 @@ describe("④ la section", () => {
     expect(h).toContain("nur sichtbar");
     expect(h).not.toContain("Kennzahlen · Zähler und Nenner");
     expect(h).not.toContain("data-teil=");
+  });
+});
+
+describe("④b la date « Stand » en TT.MM.JJJJ dans la section (fix:datum_anzeige_1219 AUS en prod)", () => {
+  const knoten = (texte) => { const el = { childNodes: texte.map((v) => ({ nodeType: 3, nodeValue: v })) }; return { querySelectorAll: (sel) => (sel === STAND_WAHL ? [el] : []) }; };
+  it("ISO → TT.MM.JJJJ ; déjà TT.MM.JJJJ ou sans date : inchangé ; sans racine : rien", () => {
+    const w = knoten(["Stand", ": ", "2026-12-21", " · ", "Umfang"]);
+    expect(datumTT(w)).toBe(1);
+    expect(w.querySelectorAll(STAND_WAHL)[0].childNodes.map((t) => t.nodeValue).join("")).toBe("Stand: 21.12.2026 · Umfang");
+    const ok = knoten(["Stand: 21.12.2026"]);
+    expect(datumTT(ok)).toBe(0);
+    expect(datumTT(null)).toBe(0);
+  });
+  it("la section enveloppe la Tafel montée (data-v2tafel-datum) ; la Tafel n'est pas modifiée", () => {
+    const h = renderToStaticMarkup(<TafelBahnhof nr={4} historie={[]} an={() => true} />);
+    expect(h).toMatch(/data-v2tafel-datum=""[^>]*>.*Kennzahlen · Zähler und Nenner/s);
+    const src = readFileSync(resolve(RACINE, "src/modules/v2/ansicht/tafel/V2Tafel.jsx"), "utf8");
+    expect(src).toContain("datumAnzeige(b.stand)");
   });
 });
 
