@@ -5,10 +5,11 @@
 //  clés concept:v2_tausch_verlauf_1220, concept:v2_tausch_echt_1219, concept:v2_echte_daten_1217), son droit celui de l'écran
 //  (profil de la ville). Une étape non lue : « nicht gelesen ». Les relances retirées : règle du serveur, son état seulement ; la liste
 //  des relances retirées n'a aucune lecture dans l'app → « nicht gelesen ». Aucun nom, aucun motif. Lecture seule.
+//  REPRISE (21.12, V2_HOSTS gelé n°146) : ce fichier n'importe plus la V2. TauschVerlauf.jsx / tauschVerlaufEcht.js n'ont aucun
+//  hôte inscrit qui les donne (PlanungsPanel.jsx garde tauschVerlaufDazu pour lui) → §4.1 Tausch BLOQUÉ : « nicht verfügbar ».
+//  Les Erinnerungen (règle du serveur, clé lue par lib/schalterKarte.js) restent.
 // ============================================================
 import React from "react";
-import { TauschVerlauf } from "../../v2/ansicht/tausch/TauschVerlauf.jsx";
-import { tauschVerlaufLesen, profilAusAkteur } from "../../v2/ansicht/tausch/tauschVerlaufEcht.js";
 import { erinnerungSofortZustand } from "./kanalOrt1221.js";
 
 export const KANAL_ORT_CSS = `
@@ -22,18 +23,15 @@ export const TEXT = Object.freeze({
   titel: "Tausch und Erinnerungen",
   intro: "Wie ein Tausch läuft und was mit den Erinnerungen geschieht, wenn jemand antwortet. Nur lesen: hier wird nichts geändert.",
   tausch: "Tausch · vier Stände",
-  tauschAus: "Verlauf der Tausche: ausgeschaltet, nicht gezeigt.",
-  tauschRecht: "Verlauf der Tausche: dein Profil darf ihn nicht sehen.",
+  tauschGesperrt: "Verlauf der Tausche: nicht verfügbar.",
   erinnerung: "Erinnerungen nach einer Antwort",
   sofortAn: "Regel des Servers: eine Antwort zieht die offenen Erinnerungen sofort zurück. Eingeschaltet.",
   sofortAus: "Regel des Servers: ausgeschaltet. Offene Erinnerungen werden erst beim täglichen Lauf zurückgezogen.",
   liste: "Welche Erinnerungen zurückgezogen wurden: nicht gelesen (die App hat dafür keine Lesung).",
 });
 
-/** La section. `profil` : le profil de la ville ; `lesen` / `zustand` : portes des bancs. */
-export function KanalOrt({ profil = null, lesen = tauschVerlaufLesen, zustand = erinnerungSofortZustand }) {
-  let r = null;
-  try { r = lesen({ profil: profilAusAkteur(profil ? { drole: profil } : null) }); } catch { r = { aus: true }; }
+/** La section. `profil` : le profil de la ville ; `zustand` : porte des bancs. */
+export function KanalOrt({ profil = null, zustand = erinnerungSofortZustand }) {   // eslint-disable-line no-unused-vars -- profil : la place reçoit toujours le profil de la ville (pied)
   const sofort = (() => { try { return zustand(); } catch { return "aus"; } })();
   return (
     <section className="pli-v2kanal" aria-label={TEXT.titel} data-v2kanal="an">
@@ -41,9 +39,7 @@ export function KanalOrt({ profil = null, lesen = tauschVerlaufLesen, zustand = 
       <h2>{TEXT.titel}</h2>
       <p>{TEXT.intro}</p>
       <h3 data-teil-titel="4.1">{TEXT.tausch}</h3>
-      <div data-teil-block="4.1" data-v2kanal-tausch={!r || r.aus ? "aus" : !r.recht ? "recht" : r.gelesen ? "gelesen" : "nicht"}>
-        {!r || r.aus ? <p>{TEXT.tauschAus}</p> : !r.recht ? <p>{TEXT.tauschRecht}</p> : <TauschVerlauf r={r} />}
-      </div>
+      <div data-teil-block="4.1" data-v2kanal-tausch="nicht-verfuegbar"><p data-nicht-verfuegbar="">{TEXT.tauschGesperrt}</p></div>
       <h3 data-teil-titel="4.1-erinnerung">{TEXT.erinnerung}</h3>
       <p data-v2kanal-sofort={sofort}>{sofort === "an" ? TEXT.sofortAn : TEXT.sofortAus}</p>
       <p data-v2kanal-liste="nicht">{TEXT.liste}</p>

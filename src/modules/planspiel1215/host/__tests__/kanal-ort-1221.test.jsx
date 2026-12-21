@@ -3,7 +3,7 @@
 //   ① la clé : littérale, exactement « an » ; une ligne dans v2/pilot/plan.js ; une fiche avec son retour ; le pied au registre ;
 //   ② AUS : l'intérieur de « Kommunikation » s'ouvre sans pied (aucun prop `fuss`) ;
 //   ③ AN : « Kommunikation » (ort.kanal) reçoit le pied, avec le profil de la ville ; un autre lieu : rien ;
-//   ④ la section : TauschVerlauf monté tel quel (lu / non lu), clé de l'écran AUS → « ausgeschaltet », sans droit → refus dit ;
+//   ④ la section : REPRISE (V2_HOSTS gelé) — Tausch « nicht verfügbar » ; les Erinnerungen (clé du serveur) ;
 //      la règle du serveur dite « eingeschaltet » / « ausgeschaltet » ; la liste des relances retirées : « nicht gelesen » ; aucun ✓ ;
 //   ⑤ règles d'écran : pas de liste déroulante, pas de px sauf 1px, polices var(--fs-*), pas de lookbehind.
 //  DONNÉES INVENTÉES. Rien n'est lu au serveur, rien n'est écrit.
@@ -89,31 +89,23 @@ describe("③ AN : le pied de « Kommunikation »", () => {
 
 describe("④ la section", () => {
   const an = () => "an", aus = () => "aus";
-  it("TauschVerlauf lu : monté tel quel, les quatre états ; aucun ✓", () => {
-    const r = { aus: false, recht: true, gelesen: true, text: "1 Tausch gelesen", zeilen: [{ tag: "15.12.2026", stand: "imPlan", abschluss: true,
-      schritte: [{ name: "Zustimmung", stand: "erreicht" }, { name: "Im Plan", stand: "erreicht" }, { name: "Bestätigung an die Mitarbeiter", stand: "nicht gelesen" }, { name: "Ergebnis", stand: "nicht gelesen" }] }] };
-    const h = renderToStaticMarkup(<KanalOrt profil="chefin" lesen={() => r} zustand={an} />);
-    expect(h).toContain('data-v2kanal-tausch="gelesen"');
-    expect(h).toContain("data-v2-tausch-verlauf");
-    expect(h).toContain("Bestätigung an die Mitarbeiter · nicht gelesen");
+  it("REPRISE (V2_HOSTS gelé, n°146) : §4.1 Tausch « nicht verfügbar » (BLOQUÉ) ; les Erinnerungen restent ; aucun ✓", () => {
+    const h = renderToStaticMarkup(<KanalOrt profil="chefin" zustand={an} />);
+    expect(h).toContain('data-v2kanal-tausch="nicht-verfuegbar"');
+    expect(h).toContain(TEXT.tauschGesperrt);
+    expect(TEXT.tauschGesperrt).toMatch(/nicht verfügbar/);
+    expect(h).not.toContain("data-v2-tausch-verlauf");
     expect(h).toContain('data-v2kanal-sofort="an"');
     expect(h).toContain(TEXT.sofortAn);
     expect(h).toContain('data-v2kanal-liste="nicht"');
     expect(h).not.toMatch(/✓|✔/);
-  });
-  it("non lu : « nicht gelesen » de l'écran ; clé de l'écran AUS ; sans droit", () => {
-    expect(renderToStaticMarkup(<KanalOrt lesen={() => ({ aus: false, recht: true, gelesen: false, text: "Tausch: nicht gelesen" })} zustand={aus} />)).toContain("data-v2-nicht-gelesen");
-    const a = renderToStaticMarkup(<KanalOrt lesen={() => ({ aus: true })} zustand={aus} />);
-    expect(a).toContain(TEXT.tauschAus);
+    const a = renderToStaticMarkup(<KanalOrt zustand={aus} />);
     expect(a).toContain('data-v2kanal-sofort="aus"');
     expect(a).toContain(TEXT.sofortAus);
-    expect(renderToStaticMarkup(<KanalOrt lesen={() => ({ aus: false, recht: false })} zustand={aus} />)).toContain(TEXT.tauschRecht);
-    expect(renderToStaticMarkup(<KanalOrt lesen={() => { throw new Error("x"); }} zustand={() => { throw new Error("y"); }} />)).toContain(TEXT.tauschAus);
+    expect(renderToStaticMarkup(<KanalOrt zustand={() => { throw new Error("y"); }} />)).toContain(TEXT.sofortAus);
   });
-  it("le profil de la ville est passé au droit de l'écran", () => {
-    const vu = [];
-    renderToStaticMarkup(<KanalOrt profil="chefin" lesen={(o) => { vu.push(o); return { aus: true }; }} zustand={aus} />);
-    expect(vu[0]).toHaveProperty("profil");
+  it("aucun fichier du lot hors v2 n'importe la V2", () => {
+    for (const f of ["kanalOrt1221.js", "KanalOrt1221.jsx", "pied1221/kanalOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
   });
   it("la règle du serveur : sa clé, exactement « an »", () => {
     expect(ERINNERUNG_SOFORT).toBe("concept:v2_erinnerung_sofort_1218");
