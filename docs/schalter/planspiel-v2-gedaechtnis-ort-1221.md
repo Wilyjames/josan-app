@@ -14,6 +14,10 @@
 - ② « Nutzen für Josan » : le relais `nutzenDazu` de l'écran Pilot monté tel quel, sous SA clé `concept:v2_ecran_nutzen_1219`, Geschäftsführung / Administrator.
 - Un écran dont la clé est aus : une ligne « Ausgeschaltet: der Schalter „…“ ist nicht an. » — rien d'autre, jamais inventé.
 
+## Correctif K-PS-QUART2 (21.12.2026)
+
+La vue n'importe plus rien de `src/modules/v2` (garde zeit V2_HOSTS, liste inchangée). ① et ② affichent « Hier nicht verfügbar. » (BLOQUÉ : aucun hôte inscrit n'expose la Zwilling-Steuerung ni `nutzenDazu`). La clé AN ouvre toujours le lieu et son bloc ; AUS inchangé (octet).
+
 ## Empfehlung
 
 **Empfehlung: an** — avec `concept:v2_ergebnis_1218` (déjà AN) et, pour la partie Nutzen, `concept:v2_ecran_nutzen_1219`. Il faut `planspiel:innen_ansicht_1218` (le moteur des intérieurs).
