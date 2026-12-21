@@ -1,0 +1,123 @@
+scripts/c2-allumage-post-pose/post-pose.chromium.test.mjs :: C2-ALLUMAGE-POST-POSE · fix:ma_nur_id_1219 et fix:assistent_ma_abwesend_1219 sur la carte PROD exacte (Chromium) AUS = l'octet de la tête nue (referenz-basis.json, relevée sans les deux branches)
+scripts/c2-allumage-post-pose/post-pose.chromium.test.mjs :: C2-ALLUMAGE-POST-POSE · fix:ma_nur_id_1219 et fix:assistent_ma_abwesend_1219 sur la carte PROD exacte (Chromium) Disposition et GF : chaque clé AN = la page AUS, à l'octet (nur_id ne touche que le compte Mitarbeiter ; abwesend : l'assistant de tous les profils, motif ôté)
+scripts/c2-allumage-post-pose/post-pose.chromium.test.mjs :: C2-ALLUMAGE-POST-POSE · fix:ma_nur_id_1219 et fix:assistent_ma_abwesend_1219 sur la carte PROD exacte (Chromium) MA · l'homonyme ne voit jamais l'autre fiche sous nur_id (ni Anna la case de l'homonyme), et chacun voit encore sa page
+scripts/c2-allumage-post-pose/post-pose.chromium.test.mjs :: C2-ALLUMAGE-POST-POSE · fix:ma_nur_id_1219 et fix:assistent_ma_abwesend_1219 sur la carte PROD exacte (Chromium) aucune requête réseau, aucune erreur de page, aucun rendu en échec
+scripts/c2-allumage-post-pose/post-pose.chromium.test.mjs :: C2-ALLUMAGE-POST-POSE · fix:ma_nur_id_1219 et fix:assistent_ma_abwesend_1219 sur la carte PROD exacte (Chromium) écran monté et NON vide, pour chaque profil et chaque réglage (session de l'homonyme comprise)
+src/__tests__/_kasten-ohne-paie/garde-statique.test.js :: Kasten ohne Paie · garde statique aucun fichier du Kasten ni aucun banc qui l'utilise ne charge le vrai module
+src/__tests__/_kasten-ohne-paie/garde-statique.test.js :: Kasten ohne Paie · garde statique contre-épreuve : le détecteur voit importActual / importOriginal / requireActual
+src/__tests__/audit-g3-20261104/aud-d10-301-die-virgule-tombe-plus.test.js :: ④ plus aucun champ décimal en <input type="number"> règle stricte : hors paie nommée, seul austrittLohnGlocke.js est écarté par /lohn/i (les 2 exceptions exactes sont lues) — un nouveau venu doit être nommé ici
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) PGlite : lecture et ouverture d'un chemin sous node_modules/@electric-sql/pglite (dans un FILS gardé par bank-wache, env hérité ET env {})
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) abw
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) ausnahmeAusserhalb
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) ausnahmeFalsch
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) ausnahmePunkte
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) bLohnC
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) gross
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) kodiert
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) lohnsaetze
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) lp
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) migration
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) mls
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) modul
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) vq
+src/__tests__/bank-wache-revue-1219.test.js :: 1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {}) woche
+src/__tests__/bank-wache-revue-1219.test.js :: 2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre opendir
+src/__tests__/bank-wache-revue-1219.test.js :: 2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre opendirSync
+src/__tests__/bank-wache-revue-1219.test.js :: 2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre promisesOpendir
+src/__tests__/bank-wache-revue-1219.test.js :: 2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre promisesReaddir
+src/__tests__/bank-wache-revue-1219.test.js :: 2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre readdir
+src/__tests__/bank-wache-revue-1219.test.js :: 2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre readdirSync
+src/__tests__/bank-wache-revue-1219.test.js :: 2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre rmSyncRekursiv
+src/__tests__/bank-wache-revue-1219.test.js :: 4. parité avec la garde PGlite de garde-pglite-1219 (cc7d56f9be) : mêmes cas, dans un fils sous cette wache chemins : réel, URL, file:// encodé %40, lien symbolique, relatif sous node_modules/@electric-sql, absent → refusés avant ouverture (pas ENOENT)
+src/__tests__/bank-wache-revue-1219.test.js :: 4. parité avec la garde PGlite de garde-pglite-1219 (cc7d56f9be) : mêmes cas, dans un fils sous cette wache prédicat istPglitePfad : les formes de garde-pglite-1219 prises, « pglitex » non prise
+src/__tests__/bank-wache-revue-1219.test.js :: 4. parité avec la garde PGlite de garde-pglite-1219 (cc7d56f9be) : mêmes cas, dans un fils sous cette wache résolution SEULE : import.meta.resolve et require (cwd = dépôt) → refusés ; témoin vitest résolu
+src/__tests__/bank-wache-revue-1219.test.js :: 4. parité avec la garde PGlite de garde-pglite-1219 (cc7d56f9be) : mêmes cas, dans un fils sous cette wache spécifieurs : paquet, sous-chemins, MAJUSCULES → refusés à l'import ; voisins non pris
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié cpCb : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié cpSync : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié globCb : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié globSync : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié opendirCbRek : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié opendirSyncRek : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié promisesCp : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié promisesGlob : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié promisesOpendirRek : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié promisesReaddirRek : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié promisesRmRek : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié readdirCbRek : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié readdirSyncRek : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié readdirSyncRekTypen : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié rmCbRek : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié rmSyncRek : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé
+src/__tests__/bank-wache-revue-1219.test.js :: 6. liens symboliques à nom NEUTRE vers un nom « lohn » SYNTHÉTIQUE (K-REVUE-3 R4) → REFUS par le chemin réel cpDereference → REFUS (worker ET fils), rien de copié
+src/__tests__/bank-wache-revue-1219.test.js :: 6. liens symboliques à nom NEUTRE vers un nom « lohn » SYNTHÉTIQUE (K-REVUE-3 R4) → REFUS par le chemin réel lienDossier → REFUS (worker ET fils), rien de copié
+src/__tests__/bank-wache-revue-1219.test.js :: 6. liens symboliques à nom NEUTRE vers un nom « lohn » SYNTHÉTIQUE (K-REVUE-3 R4) → REFUS par le chemin réel lienFichier → REFUS (worker ET fils), rien de copié
+src/__tests__/bank-wache-revue-1219.test.js :: 6. liens symboliques à nom NEUTRE vers un nom « lohn » SYNTHÉTIQUE (K-REVUE-3 R4) → REFUS par le chemin réel rekursivUeberLien → REFUS (worker ET fils), rien de copié
+src/__tests__/c2-echt-r-serie-1219/echt-r-serie-1219.test.jsx :: H1 · vraies données (banc vert d'origine : src/modules/v2/recette/__tests__/rejeu-1218.test.js) ECHT : écran monté non vide, la vraie valeur à l'écran, 0 marque de Kopie
+src/__tests__/c2-echt-r-serie-1219/echt-r-serie-1219.test.jsx :: Mitarbeiter : un MA ne voit que lui-même — aucun montant, aucun motif d'absence, aucun autre nom Büro : aucun montant en € et aucun motif d'absence dans les scènes réelles
+src/__tests__/c2-echt-r-serie-1219/echt-r-serie-1219.test.jsx :: R37 · vraies données (banc vert d'origine : src/modules/v2/personal/__tests__/motor.test.js) ECHT : écran monté non vide, la vraie valeur à l'écran, 0 marque de Kopie
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx :: ① clé AUS = octet, tous les profils absent · chefin
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx :: ① clé AUS = octet, tous les profils absent · master
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx :: ① clé AUS = octet, tous les profils aus · chefin
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx :: ① clé AUS = octet, tous les profils aus · master
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx :: ① clé AUS = octet, tous les profils echtAus · chefin
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx :: ① clé AUS = octet, tous les profils echtAus · master
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx :: ① clé AUS = octet, tous les profils gross · chefin
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx :: ① clé AUS = octet, tous les profils gross · master
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx :: ① clé AUS = octet, tous les profils wahr · chefin
+src/__tests__/c2-pilot-kopie-wort-1219/pilot-kopie-wort-1219.test.jsx :: ① clé AUS = octet, tous les profils wahr · master
+src/__tests__/c2-prevision-glossaire-1219/prognose-echt-1219.test.jsx :: I166b · personne n'importe ; graphe d'import sans paie un seul importeur hors de prognose134 : l'hôte I166b (écran Zeit, V2ZeitBand → prognose134/dazu.js), sous la clé AUS (accord COORD 08:09Z)
+src/__tests__/design.schrift-einheitlich.test.js :: la police est uniforme dans toute l'app aucun module ne redéclare une pile de polices à la main
+src/__tests__/droits-fuites/b2-tour2-appelants.test.js :: B2 tour 2 ① — chaque appel du juge médical porte maId l'énumération trouve les appelants connus (le banc lit vraiment le code)
+src/__tests__/garde-pglite-1219.test.js :: n°46 : PGlite refusé par la garde commune (1) import dynamique dans le banc → rejeté par la garde (paquet et sous-chemin)
+src/__tests__/interaktion.invalidation-clefs.test.js :: toute donnée lue par cache doit pouvoir être invalidée la liste des Anträge du Lohn partage la racine des Anträge (n°114)
+src/__tests__/interaktion.repository-methodes.test.js :: aucune méthode de repository n'est appelée dans le vide le cas nommé : le Lohn lit bien les Anträge (n°114)
+src/__tests__/k4/k4-plus-inventar.test.js :: K4-PLUS · Inventar der « + … »-Gesten jeder Eintrag des Inventars hat noch seine Geste (das Inventar bleibt wahr)
+src/__tests__/lauf4/kontrollen.test.js :: LAUF 4 · les essais du Gate Sweep (Wortlaut 541) ① les fichiers de jour sont exactement ce que le générateur rend
+src/__tests__/lauf4/liens.test.js :: LAUF 4 · liens entre modules (Wortlaut 543) ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui
+src/__tests__/lauf4/liens.test.js :: LAUF 4 · liens entre modules (Wortlaut 543) ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+src/__tests__/lauf4/woche3.test.js :: LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 542) ⑩ ce que chaque geste couvre et lit existe : registres, écrans, ancres du code
+src/__tests__/m12-audit-glocke-1205/lot5-aus-prod.test.jsx :: lot 5 · ② l'inventaire des écrans est complet SucheKopf : la liste des écrans qui le montent
+src/__tests__/m12-audit-glocke-1205/lot5-aus-prod.test.jsx :: lot 5 · ② l'inventaire des écrans est complet VerbundenKnopf : la liste des écrans qui le montent
+src/__tests__/m2-reste-1112/k436-gemeldet-nur-doppelschicht.test.js :: 436 · « gemeldet » ne fonde aucune indication hors Doppelschicht ② src/ ne porte que les lectures nommées ici, au même nombre
+src/__tests__/n2-ecrans-1213/keine-nativen-felder.test.js :: N2 · aucun champ natif hors des champs de la maison chaque exception nommée est encore là (sinon : la retirer et baisser le plafond)
+src/__tests__/n301-das-kreuz-lag-unter-der-kopfzeile.test.js :: n°301 · KETTE — la feuille et les écrans, aux deux bouts ④ un seul portail, celui de l'aperçu, et il vise document.body
+src/__tests__/n340-zwei-fragen-eine-nummer.test.js :: n°340 · KETTE — la porte du commit appelle la règle, et son verdict arrête git ⑮ BALAYAGE · la série `n<NNN>` ne gagne AUCUNE collision nouvelle
+src/__tests__/paie-garde-abs-1219.test.js :: K-GARDE-ABS 1219 : exception au chemin exact relatif à la racine REFUSÉ : readdir / opendir (sync, callback, promises) d'un dossier fabriqué contenant « lohn » ; un dossier neutre est listé SANS filtre
+src/__tests__/paie-garde-abs-1219.test.js :: K-GARDE-ABS 1219 : exception au chemin exact relatif à la racine REFUSÉ : x-préfixe, .bak, hors racine qui finit pareil, bLohnC.js relatif ET absolu, « . » / « .. », %6C décodé
+src/__tests__/paie-garde-breit-1219e.test.js :: paie-attrappe/noms.mjs : paieNamen ne lit aucun « …lohn… » les noms viennent des importeurs non-paie, aucun fichier *lohn* dans `gelesen`
+src/__tests__/paie-garde-mig-grep-1219d.test.js :: ① migrations de paie contre-épreuve : la lire hors application est REFUSÉ
+src/__tests__/paie-wache.test.js :: garde de paie de la suite bouchon vite : un module de paie importé hors paie devient un bouchon, jamais lu ("" pour une feuille de style, une fonction qui lève sinon)
+src/__tests__/paie-wache.test.js :: garde de paie de la suite git show / cat-file / grep visant la paie : refusés avant de partir
+src/__tests__/paie-wache.test.js :: garde de paie de la suite lire hors paie passe ; un motif « lohn… » n'est pas un chemin
+src/__tests__/paie-wache.test.js :: garde de paie de la suite lire un fichier de paie par fs est refusé (sync et promesse)
+src/__tests__/paie-wache.test.js :: garde de paie de la suite magie d'exclusion acceptée sous toutes ses formes ; un vrai chemin de paie toujours refusé (non-régression COORD 07:27Z)
+src/__tests__/paie-wache.test.js :: garde de paie de la suite parcours : la paie est CACHÉE au listage, existsSync dit vrai sur le nom, la lecture lève (COORD 07:38Z)
+src/__tests__/r355-css-kommentare-build.test.js :: R3.5.5 · P18 : CSS-Kommentare beim Build entfernt ③ src/styles.js und src/styles/**/*.js : derselbe CSS ohne Kommentare, > 500 KB kürzer
+src/__tests__/seiten-abdeckung.test.js :: SEITEN-ABDECKUNG · le registre le registre est écrit dans src/diagnose/seiten-abdeckung.json, pour l'écran du Master
+src/__tests__/serveur-ausschluss-1219.test.js :: NON PROUVÉ (serveur sans bouchon, n°52) : 431 bancs hors suite (tous les bancs à serveur, moins les exceptions prouvées) ④ vitest ne les sélectionne pas par défaut (vite.config.js lit la liste) ; les bancs (A) et les témoins, si
+src/__tests__/serveur-ausschluss-1219.test.js :: n°52 — bancs qui créent un serveur : classement recalculé, aucun banc-serveur non prouvé caché ① pas de dérive : la liste versionnée = le classement recalculé ; la liste d'exclusion = A+B+C+D+N moins les exceptions prouvées
+src/__tests__/serveur-ausschluss-1219.test.js :: n°52 — bancs qui créent un serveur : classement recalculé, aucun banc-serveur non prouvé caché ② chaque banc-serveur est dans la liste d'exclusion, sauf une exception PROUVÉE ; aucun banc dans deux classes
+src/__tests__/serveur-ausschluss-1219.test.js :: n°52 — bancs qui créent un serveur : classement recalculé, aucun banc-serveur non prouvé caché ③ (A) prouvé : vite.config.js monte paieBouchonVite, actif sous vitest ; la contre-épreuve existe (bouchon + mutant)
+src/__tests__/serveur-bouchon-1219.test.js :: n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (config du dépôt) ① module de paie INEXISTANT (nom « …lohn… », jamais créé) : BOUCHON par le nom (a), sans stat ni lecture ; journal inchangé
+src/__tests__/serveur-bouchon-1219.test.js :: n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (config du dépôt) ② module de paie SYNTHÉTIQUE : la requête renvoie le BOUCHON, pas le fichier ; journal de la wache : 0 refus
+src/__tests__/serveur-bouchon-1219.test.js :: n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (config du dépôt) ④ requête DIRECTE de l'URL du module de paie (sans importeur dans la page) : MESURÉ, le BOUCHON aussi, 0 refus
+src/__tests__/serveur-bouchon-1219.test.js :: n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (config du dépôt) ⑤ FILET : la même requête directe SANS le bouchon (configFile:false) → la WACHE refuse la lecture (refus voulu, au journal, ce fichier seul)
+src/__tests__/serveur-bouchon-1219.test.js :: n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (config du dépôt) ⑨ R8 (K-REVUE-4) : requête DIRECTE d'un .css et d'un .txt SYNTHÉTIQUES au nom de paie → bouchon, 0 refus ; MUTANTS (bloc B, BLOC-R8) → ROUGES
+src/__tests__/wortlaut-249-keine-eingabe-schreit-buchstabenweise.test.js :: LE RELEVÉ — toute l'app, lue à la source (Wortlaut 249) le champ « Ziel-Wochenstunden » du Lohn n'écrit plus au serveur à chaque touche
+src/__tests__/wortlaut-477-migrationen.test.js :: W477 ② le registre ne ment plus inscrit exactement les versions du dépôt d'avant le 08.10, chacune avec son nom
+src/__tests__/wortlaut-477-migrationen.test.js :: W477 ③ les cinq reprises sont la copie exacte du dépôt bloc 2 identique aux lignes citées du fichier d'origine
+src/__tests__/wortlaut-477-migrationen.test.js :: W477 ③ les cinq reprises sont la copie exacte du dépôt bloc 3 identique aux lignes citées du fichier d'origine
+src/data/__tests__/s01-quellen-register.test.js :: S01 · le registre des sources par domaine et opération ① les domaines de read_from, tels que les migrations les posent, sont tous au registre
+src/data/__tests__/s01-quellen-register.test.js :: S01 · le registre des sources par domaine et opération ② chaque opération cite son code, et le code dit ce que le registre lui prête
+src/data/__tests__/s01-quellen-register.test.js :: S01 · le registre des sources par domaine et opération ⑦ Plan KV : chaque copie serveur est au registre, et chaque migration l'enregistre
+src/lib/__tests__/n91-euro-in-den-texten.test.js :: n°91 · aucun euro ne se compose à la main ① la règle, sur tout le moteur : aucune monnaie composée à la main, et aucune EN DOUBLE
+src/lib/__tests__/qm1-das-fuenfzehnte-profil.test.js :: QM1 ④ il lit la paie et il ne l'écrit pas le serveur lui donne les deux permissions de LECTURE, et pas une d'écriture
+src/lib/__tests__/w4-kv-eigen-adapter.test.js :: W4 — la part du Mitarbeiter par la porte du magasin ⑥ la liste du client = les clés de app_state_eigen_spec ; demo: suit son nom réel
+src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js :: Le contrôle des clés suit le code, pas une photo chaque clé que l'app écrit elle-même tombe sous un préfixe admis
+src/modules/telPremium/__tests__/t4-regeln.test.js :: T4 · règles de la couche ④ chaque classe ciblée n'est employée que par les écrans métier
+src/modules/tutorial/__tests__/t33-ein-kapitel-je-domaene.test.js :: T33 · les chapitres ajoutés tiennent debout zéro ancre citée et absente de la source
+src/modules/v2/gedaechtnis/__tests__/reinheit.test.js :: gedaechtnis · pureté aucun fichier hors de src/modules/v2 n'importe le lot ; le lot ne lit pas la paie
+src/modules/v2/gedaechtnis/__tests__/reinheit.test.js :: gedaechtnis · pureté vague 2 : les tests du lot n'importent AUCUN module de l'app (seulement v2 et node:) — la concordance passe par le texte source
+src/modules/v2/gedaechtnis/__tests__/voreinstellung-1219.test.js :: PAIE (V2-RECETTE 19.12, ordre COORD) : les git grep de ce banc ne parcourent aucun fichier de paie git ls-files (suivis + non suivis) avec les mêmes pathspecs : des NOMS seulement, rien n'est ouvert
+src/modules/v2/pilot/__tests__/pilot-1218.test.js :: V2 · PILOT · clé AUS contre-épreuve paie : le parcours de `git grep` exclut tous les fichiers de paie (noms seulement, aucun contenu lu)
+src/modules/zeitbefund/__tests__/z5-le-jour-vient-de-l-hote.test.js :: ② chaque montage <Zeiterfassung> du dépôt passe `heute=`

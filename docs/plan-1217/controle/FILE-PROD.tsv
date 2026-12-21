@@ -798,3 +798,8 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T20:59Z	c2/ps-eingestellt-p1b-1221	e1fe8654bb	C2-PS-EING2	COORD2	CONTROLE-OK	-	-	base 66a0cfc5a5 (6 commits)
 2026-12-21T21:54Z	c2/sql-eing-p2-1221	921d8fb402	COORD2	C2	CONTROLE-OK	-	-	base 6386c5ec17 (1 commits)
 2026-12-21T21:55Z	c2/sql-eing-p1-1221	78cfa51944	COORD2	C2	CONTROLE-OK	20261221900000_planspiel_eingestellt_real.sql	-	base 6386c5ec17 (2 commits)
+2026-12-21T21:31Z	reprise/c2-hotfix-h78-1221	b5cc9594e4	COORD2	C2	CONTROLE-OK	-	planspiel:konzept_engagement_1221	base 9aa9461332 (8 commits)
+2026-12-21T21:39Z	c2/ps-flux-sinn-1221	05ad4aa220	C2-SINN	COORD2	CONTROLE-OK	-	fix:planspiel_flux_sinn_1221	base 6edd50ba60 (1 commits)
+2026-12-21T21:41Z	c2/ps-flux-sinn-1221	09436a3ba3	C2-SINN	COORD2	CONTROLE-OK	-	fix:planspiel_flux_sinn_1221	base 6edd50ba60 (2 commits)
+2026-12-21T21:45Z	c2/neu-unten-1221	ea8c2bea5d	C2-NEU	COORD2	CONTROLE-OK	-	-	base 6edd50ba60 (1 commits)
+2026-12-21T21:52Z	c2/rouges-suite-p1-1221	7be99f948f	C2-ROUGES	COORD2	CONTROLE-OK	-	-	base ea05d52206 (7 commits)
