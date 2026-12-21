@@ -4,6 +4,8 @@
 //  est celle du lecteur EXISTANT de l'Assistent (V2_DOMAENE.leser), en amont d'AssistentFrage* (épinglé, non touché) ; sa clé aus → la
 //  ligne qui le dit. CORRECTIF K-PS-QUART2 (21.12, garde zeit V2_HOSTS, liste inchangée) : le bloc est hors V2 et passe par la porte
 //  des domaines (lib/assistent/wissen/stellen.js, hôte inscrit) ; le cadre « So wurde gerechnet » = les lignes de cadre de la réponse.
+//  HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : clé fix:planspiel_l10_ecrans_v2_1221 AUS = le bloc à l'octet, aucun
+//  module V2 chargé ; AN = une réponse qui porte son cadre sans ses lignes → les six lignes de gedaechtnis/rahmenZeilen.js.
 //  DONNÉES INVENTÉES. À rejouer en TZ=UTC et TZ=Europe/Berlin.
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -14,7 +16,7 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import ZUORDNUNG from "../../lesen/innen/zuordnung.gen.json";
 import * as S from "../assistentStimme1221.js";
 import AssistentStimmeAnsicht, { SPRUNG, mitBasis } from "../assistentStimmeAnsicht1221.jsx";
-import { AssistentBlock, TEXT, BEISPIELE, BLOCK_ID, weltAusStand, stellenLeser, V2_DOMAENE_ID, V2_ASSISTENT_SCHALTER } from "../assistentStimmeBlock1221.jsx";
+import { AssistentBlock, TEXT, BEISPIELE, BLOCK_ID, weltAusStand, stellenLeser, V2_DOMAENE_ID, V2_ASSISTENT_SCHALTER, ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand } from "../assistentStimmeBlock1221.jsx";
 import { innenMotorBauen } from "../innenMotor.jsx";
 import { INNEN_MOTOR_SCHALTER, INNEN_SCHALTER } from "../innen.js";
 import { ansichtFuer, ANSICHTEN } from "../innenAnsichten.js";
@@ -149,11 +151,15 @@ describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
     expect(stellenLeser("chefin")({ text: frage }, welt)).toBe(null);   // clé de l'Assistent aus : le domaine n'est pas là
   });
   it("garde zeit V2_HOSTS : la vue, le bloc et la logique du lieu n'importent RIEN de src/modules/v2", () => {
-    for (const f of ["../assistentStimmeAnsicht1221.jsx", "../assistentStimmeBlock1221.jsx", "../assistentStimme1221.js"]) {
+    for (const f of ["../assistentStimmeAnsicht1221.jsx", "../assistentStimme1221.js"]) {
       const src = fs.readFileSync(path.join(__dirname, f), "utf8");
       const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
       expect(ziele.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`)), f).toEqual([]);
     }
+    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : le bloc est un hôte inscrit — aucun import statique, import() de SA cible seulement
+    const b = fs.readFileSync(path.join(__dirname, "../assistentStimmeBlock1221.jsx"), "utf8");
+    expect(b).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect([...b.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((m) => m[1])).toEqual(["../../v2/gedaechtnis/rahmenZeilen.js"]);
   });
   it("clé de l'Assistent aus : la ligne le dit, aucun champ", () => {
     schalterLeserSetzen(() => ({}));
@@ -167,5 +173,49 @@ describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
     expect(src.replace(/1px/g, "")).not.toMatch(/\d+px/);
     expect(src).not.toMatch(/<select/);
     expect(src).toMatch(/var\(--fs-/);
+  });
+});
+
+describe("HÔTES : « So wurde gerechnet » (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  const FIX = "fix:planspiel_l10_ecrans_v2_1221";
+  const jetzt = new Date("2026-12-21T09:00:00Z");
+  const leser = () => ({ gemessen: true, kopf: "Kopf (erfunden)", zeilen: [{ text: "Zeile (erfunden)" }], grenze: "Grenze (erfunden)", rahmen: { umfang: "Woche (erfunden)", quelle: "Wochenplan (erfunden)", rechnung: "Deckung (erfunden)", fehlendeDaten: [], aktion: null } });
+  const malen = () => renderToStaticMarkup(<AssistentBlock leser={leser} stand={() => null} jetzt={() => jetzt} anfang="Warum sinken die Bestätigungen?" />);
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", () => {
+    expect(ECRANS_V2_SCHALTER).toBe(FIX);
+    expect(ecransV2An((k) => k === FIX)).toBe(true);
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(ecransV2An(f)).toBe(false);
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/v2/pilot/plan.js"), "utf8")).not.toContain(FIX);
+  });
+  it("AUS : aucun module chargé ; cadre sans lignes → « hier nicht verfügbar » ; même HTML avant et après un chargement", async () => {
+    schalterLeserSetzen(() => ({ [V2_ASSISTENT]: "an" }));
+    const vor = malen();
+    expect(ecransV2Stand()).toBeNull();
+    expect(vor).toContain('data-ps-rahmen-aus=""');
+    expect(vor).toContain(TEXT.rahmenAus);
+    await ecransV2Laden();
+    expect(malen()).toBe(vor);
+  });
+  it("AN : les six lignes du cadre (rahmenZeilen) sous « So wurde gerechnet » ; rien d'inventé (« nicht gelesen », « keine »)", async () => {
+    await ecransV2Laden();
+    schalterLeserSetzen(() => ({ [V2_ASSISTENT]: "an", [FIX]: "an" }));
+    const html = malen();
+    expect(html).not.toContain(TEXT.rahmenAus);
+    expect(html).toContain(TEXT.rahmen);
+    for (const z of ["Stand: nicht gelesen", "Umfang: Woche (erfunden)", "Quelle: Wochenplan (erfunden)", "Rechnung: Deckung (erfunden)", "Fehlende Daten: keine", "Vorgeschlagene Aktion: keine"]) expect(html).toContain(`<li>${z}</li>`);
+    const mitZeilen = renderToStaticMarkup(<AssistentBlock leser={() => ({ ...leser(), zeilen: [{ text: "R", rahmen: true }] })} stand={() => null} jetzt={() => jetzt} anfang="x" />);
+    expect(mitZeilen).toContain('data-ps-rahmen=""><li>R</li></ul>');   // les lignes que la réponse porte déjà : telles quelles
+  });
+  it("AN : « Stand » en TT.MM.JJJJ (Europe/Berlin), même en UTC ; une autre ligne ou une date complète : inchangée", async () => {
+    const { standMitJahr } = await import("../assistentStimmeBlock1221.jsx");
+    const datum = Math.floor(Date.parse("2026-12-31T23:30:00Z") / 60000);   // à Berlin : 01.01.2027 00:30
+    expect(standMitJahr("Stand: Fr 01.01. 00:30", datum)).toBe("Stand: Fr 01.01.2027 00:30");
+    expect(standMitJahr("Stand: Fr 01.01.2027 00:30", datum)).toBe("Stand: Fr 01.01.2027 00:30");
+    expect(standMitJahr("Umfang: Woche", datum)).toBe("Umfang: Woche");
+    expect(standMitJahr("Stand: nicht gelesen", null)).toBe("Stand: nicht gelesen");
+    await ecransV2Laden();
+    schalterLeserSetzen(() => ({ [V2_ASSISTENT]: "an", [FIX]: "an" }));
+    const html = renderToStaticMarkup(<AssistentBlock leser={() => ({ ...leser(), rahmen: { ...leser().rahmen, datum } })} stand={() => null} jetzt={() => jetzt} anfang="x" />);
+    expect(html).toMatch(/<li>Stand: \S+ 01\.01\.2027 00:30<\/li>/);
   });
 });
