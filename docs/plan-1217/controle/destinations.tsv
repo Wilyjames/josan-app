@@ -423,3 +423,6 @@ c3/planspiel-tafel-bahnhof-1221	e08c7764ac	POSÉ PROD e451ac65b4 21.12 08:19Z (h
 c3/planspiel-kanal-ort-1221	5741bcd3be	POSÉ PROD e451ac65b4 21.12 08:19Z (h57)
 c3/planspiel-terrain-ort-1221	9c7a2722be	POSÉ PROD e451ac65b4 21.12 08:19Z (h57)
 c3/planspiel-dossier-innen-1221	efe065c099	POSÉ PROD e451ac65b4 21.12 08:19Z (h57, contient lots 13/14) + migrations
+c3/planspiel-quartiere-team-1221	b70c9fa3a1	prod (Planspiel L7 ; clé AUS ; remplace 959323356e)	n°147
+c3/planspiel-assistent-stimme-1221	8e7539a8dc	prod (Planspiel L10 ; clé AUS ; remplace a69fc6c88b)	n°147
+c3/planspiel-praeferenzen-1221	8f8f51fcae	prod (Planspiel L14 ; clé AUS ; contient L7 ; remplace 28441bf47e)	n°147

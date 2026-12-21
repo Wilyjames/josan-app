@@ -24,6 +24,6 @@ Sans hôte possible : §4.1 liste des rappels annulés (L8) et §10.5 vue réell
 | L13 Fiche Vertrag (correctif) | parties de la fiche, détail au rendu de K-PS-FIX-PROD | planspiel1215/host/ficheVertrag1221.js | anschluss/appStand.js ; anschluss/echt.js ; anschluss/teilRechnen1220.js ; anschluss/vertragEcht.js | 0cc3592fad |
 | L7 Quartiere Team | §3.2, §7.2, §7.6 | planspiel1215/host/quartiereTeam1221.js | ansicht/teamEcran1219/NeueBaustelleKarte.jsx ; modell/auftrag.js (postenNachPrioritaet) | 959323356e, rendu 2122d065b3 |
 | L10 Assistent-Stimme | « So wurde gerechnet » sans lignes de cadre (§15.3 reste FAISABLE) | planspiel1215/host/assistentStimmeBlock1221.jsx | gedaechtnis/rahmenZeilen.js | rendu c4dca6a7ed |
-| L14 | à compléter au rendu de K-PS-QUART2 | — | — | 28441bf47e |
+| L14 Präferenzen | §7.3 voir, ajouter, retirer | planspiel1215/host/PraeferenzenTeil1221.jsx | porte appTor du lot 22 (praeferenzen 1220). En plus de l'hôte, la garde garde-serveur H4 ③ interdit au Planspiel les fonctions serveur v2_praeferenzen_lesen, v2_praeferenz_setzen et v2_praeferenz_loeschen (absentes du relevé 6346443653). Projekt : domaine refusé. | rendu 8f8f51fcae |
 
 Remarque : inscrire un hôte ne suffit pas. Il faut aussi refaire le lot pour qu'il importe ces cibles (avec la clé AUS, rien n'est chargé), puis repasser R33 et les bancs du lot.

@@ -1548,3 +1548,18 @@
   - Fusion : vrai conflit dans innenMotor.jsx (ligne Zeit de L3 et porte Dossier de L4) ; ligne Zeit placée en tête de ansichtMitAblauf, même effet qu'en prod. zeit-ort-1221 + dossier-innen-1221 : 24/24 UTC et Berlin ; bancs planspiel1215/host : mêmes 5 rouges qu'en prod, 0 nouveau.
   - Bancs PGlite des lots 13 et 14 : exclus par la config, garde PGlite --pruefen 0, aucun lancé. Rien dans supabase/.
   - Banc du lot 12/12 UTC et Berlin. Captures 390 refaites.
+- 08:45Z PRÊT HOTFIX c3/planspiel-quartiere-team-1221 b70c9fa3a1 (K-PS-QUART2, Planspiel L7 ; planspiel:v2_quartiere_team_1221 AUS) — base e451ac65b4, CONTROLE-OK, 0 épinglé. Remplace 959323356e (refusé, lignes V2_HOSTS).
+  - zeit.test.js et recette.test.js identiques à la prod ; treffer du lot VIDE (seules les 5 lignes de la prod restent) ; R33 vert UTC et Berlin.
+  - §7.8 FAISABLE. §3.2 et §7.2 BLOQUÉ (NeueBaustelleKarte montée seulement par v2/anschluss/EchtAnsicht.jsx) ; §7.6 BLOQUÉ (postenNachPrioritaet dans v2/modell/auftrag.js). Affichage « Hier nicht verfügbar. ».
+  - Calcul et vue dans planspiel1215/host (quartiereTeam1221.js, QuartiereTeamBlock1221.jsx), sans import v2 ; données par MONTAGE_LESER.quartiere (innenMotor.jsx, cibles V2 identiques à la prod).
+  - Banc du lot 11/11 UTC et Berlin ; voisins larges : 0 nouveau rouge. Captures 390 refaites (fix-*.jpg).
+- 08:45Z PRÊT HOTFIX c3/planspiel-assistent-stimme-1221 8e7539a8dc (K-PS-QUART2, Planspiel L10 ; planspiel:v2_assistent_stimme_1221 AUS) — base e451ac65b4, CONTROLE-OK, 0 épinglé. Remplace a69fc6c88b (refusé).
+  - zeit.test.js et recette.test.js identiques à la prod ; treffer du lot VIDE ; R33 vert UTC et Berlin.
+  - §15.3 FAISABLE (six types, « Personal einstellen? ») par lib/assistent/wissen/stellen.js (hôte inscrit), même lecteur que la V2 (le banc le vérifie). « So wurde gerechnet » sans lignes de cadre : « hier nicht verfügbar » (gedaechtnis/rahmenZeilen.js sans hôte).
+  - Fusion : conflit innenMotor.jsx résolu en gardant L3, L4, L5, L6 et L10 ; cibles V2 identiques à la prod ; dossier-innen, zeit-ort et gedaechtnis-ort verts. ANSICHTEN du banc L6 : union.
+  - Banc du lot 17/17 UTC et Berlin ; voisins larges : 0 nouveau rouge. Captures 390 refaites.
+- 08:45Z PRÊT HOTFIX c3/planspiel-praeferenzen-1221 8f8f51fcae (K-PS-QUART2, Planspiel L14 ; planspiel:v2_praeferenzen_1221 AUS) — base e451ac65b4, CONTROLE-OK, 0 épinglé. Remplace 28441bf47e (refusé). CONTIENT L7 2122d065b3 (même contenu que b70c9fa3a1 avant fusion de la prod).
+  - zeit.test.js et recette.test.js identiques à la prod ; treffer du lot VIDE ; R33 vert UTC et Berlin.
+  - §7.3 voir, ajouter, retirer BLOQUÉ : côté V2, pas d'hôte pour la porte appTor ; côté Planspiel, la garde garde-serveur H4 ③ interdit les fonctions serveur absentes du relevé 6346443653 (v2_praeferenzen_lesen, v2_praeferenz_setzen, v2_praeferenz_loeschen). Pas de contournement. Projekt BLOQUÉ (domaine refusé). Affichage « Hier nicht verfügbar. ».
+  - Banc du lot 13/13 ; garde-serveur 12/12 ; praeferenzen-1220 419/419 ; UTC et Berlin. Voisins larges : 0 nouveau rouge. Captures 390 refaites.
+  - Entre L7, L10 et L14 : conflits seulement dans pilot-173-174 (HORS_V2, union) et dans les 2 générés (fichenIndex, schalterManifest : à régénérer par leurs scripts).

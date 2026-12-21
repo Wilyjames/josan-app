@@ -699,3 +699,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T07:51Z	c3/planspiel-terrain-ort-1221	9c7a2722be	K-PS-REPRISE	C3	CONTROLE-OK	-	planspiel:v2_terrain_ort_1221	base e916dfb999 (6 commits)
 2026-12-21T07:51Z	c3/planspiel-dossier-innen-1221	efe065c099	K-PS-REPRISE	C3	CONTROLE-OK	-	concept:v2_dossier_mehrere_auftraege_1220,concept:v2_dossier_phasen_1220,planspiel:v2_dossier_innen_1221	base e916dfb999 (11 commits)
 2026-12-21T08:16Z	reprise/c2-hotfix-h57-1221	e451ac65b4	COORD2	C3	CONTROLE-OK	-	concept:v2_dossier_mehrere_auftraege_1220,concept:v2_dossier_phasen_1220,planspiel:v2_dossier_innen_1221,planspiel:v2_kanal_ort_1221,planspiel:v2_tafel_bahnhof_1221,planspiel:v2_terrain_ort_1221	base e916dfb999 (36 commits)
+2026-12-21T08:38Z	c3/planspiel-quartiere-team-1221	b70c9fa3a1	K-PS-QUART2	C3	CONTROLE-OK	-	planspiel:v2_quartiere_team_1221	base e451ac65b4 (6 commits)
+2026-12-21T08:38Z	c3/planspiel-assistent-stimme-1221	8e7539a8dc	K-PS-QUART2	C3	CONTROLE-OK	-	planspiel:v2_assistent_stimme_1221	base e451ac65b4 (6 commits)
+2026-12-21T08:38Z	c3/planspiel-praeferenzen-1221	8f8f51fcae	K-PS-QUART2	C3	CONTROLE-OK	-	planspiel:v2_praeferenzen_1221,planspiel:v2_quartiere_team_1221	base e451ac65b4 (16 commits)

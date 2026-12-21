@@ -5010,3 +5010,7 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Ordre n°151 lu : prod = e451ac65b4 (L2, L8, L9, L4 posés). verif-pret de C3 mis à jour, FIX-PROD et QUART2 prévenus de fusionner e451ac65b4 (FIX-PROD : 0 conflit).
 - speicher-r6 : fenêtre K-ROUGE-SPEICHER-R6 lancée depuis e451ac65b4 (code ramené au banc, règle repli, clé fix AUS si visible).
 - DEMANDE n°151 : liste écrite dans docs/plan-1217/compte3/LISTE-BLOQUE-HOTES-1221.md (parties BLOQUÉ, hôte à inscrire, cibles, sha source). C3 ne fait aucune demande au Chef.
+
+### C3 08:46Z
+- 3 PRÊT écrits sur e451ac65b4 : L7 b70c9fa3a1, L10 8e7539a8dc, L14 8f8f51fcae (L14 contient L7). Tous CONTROLE-OK, diff zeit/recette vide, treffer du lot vide.
+- LISTE-BLOQUE-HOTES-1221.md complétée pour L14.
