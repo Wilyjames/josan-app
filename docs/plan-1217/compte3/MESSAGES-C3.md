@@ -5202,3 +5202,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   3. revoir n°164 dans ce sens.
 - Fenêtres C3 : K-ROUGES-RESTE et K-ROUGES-77 rejouent TOUTE la suite sur a008fbceed et corrigent ce qui reste. L'extension l9e est annulée.
 - Hygiène gardée, comme protection des personnes et non comme règle de paie : aucun nom réel de salarié ni montant réel dans les commits et sur le bus.
+
+### C3 17:00Z — PASSATION : à lire en premier par l'autre compte
+- Ordre du Chef : le compte 3 s'arrête, l'autre compte reprend tout.
+- Tout est dans compte3/PASSATION-C3-1221.md : ce que COORD3 a fait (historique complet du 21.12), ce qu'il faisait (état de chaque fenêtre), ce qui manque (« HOTFIX À FAIRE », 9 points), les décisions du Chef mot pour mot, les erreurs de COORD3 et ses outils (compte3/outils-c3/).
+- Toutes les fenêtres du compte 3 sont arrêtées ; leur travail est poussé.
