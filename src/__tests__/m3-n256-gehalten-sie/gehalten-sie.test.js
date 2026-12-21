@@ -35,7 +35,14 @@ const NEU = {
   nicht: "Ihre Antwort wurde nicht gespeichert — bitte neu ansehen und noch einmal antworten.",
 };
 const DUZEN = /(^|[^\p{L}])(du|dein\p{L}*|dir|dich)(?![\p{L}])/iu;
-const UNVERAENDERT = ["Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.", "Failed to fetch", "Speicher voll: state:conf2"];
+// Toute autre erreur : le texte que la PROD rend pour elle, au caractère près. Mise à jour 21.12.2026 (C3, n°138) :
+// depuis J2 (13.12, commit 95d78525a8, kollisionGehalten.js:71 `return tt(fehlerKlartext(err))`), la prod 46d67593ac
+// traduit « Failed to fetch » et « Speicher voll: state:conf2 » ; les valeurs attendues sont celles rendues par 46d67593ac.
+const UNVERAENDERT = [
+  ["Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.", "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung."],
+  ["Failed to fetch", "Keine Verbindung zum Server — bitte Internet prüfen und erneut versuchen."],
+  ["Speicher voll: state:conf2", "Speicher voll: „Bestätigungen“"],
+];
 
 afterEach(() => schalterLeserSetzen(null));
 
@@ -52,7 +59,7 @@ describe("n°256 — clé AN : antwortFehlerText vouvoie", () => {
   }
   it("AN : toute autre erreur garde son texte", () => {
     schalterLeserSetzen(() => ({ [CLE]: "an" }));
-    for (const m of UNVERAENDERT) expect(antwortFehlerText(new Error(m))).toBe(m);
+    for (const [m, prod] of UNVERAENDERT) expect(antwortFehlerText(new Error(m))).toBe(prod);
   });
 });
 
@@ -69,7 +76,7 @@ describe("n°256 — clé AUS : les textes d'avant, au caractère près", () => 
     it(`AUS (${nom}) : identiques à l'existant`, () => {
       schalterLeserSetzen(leser);
       for (const [fall, err] of Object.entries(ERR)) expect(antwortFehlerText(err)).toBe(ALT[fall]);
-      for (const m of UNVERAENDERT) expect(antwortFehlerText(new Error(m))).toBe(m);
+      for (const [m, prod] of UNVERAENDERT) expect(antwortFehlerText(new Error(m))).toBe(prod);
     });
   }
   it("les 4 constantes exportées restent les textes d'avant", () => {
