@@ -781,3 +781,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T19:44Z	reprise/c2-hotfix-h75-1221	6edd50ba60	COORD2	C2	CONTROLE-OK	-	fix:planspiel_flux_lesen_1221,planspiel:wenn_simulation_1221	base b7a91b9831 (6 commits)
 2026-12-21T19:18Z	c2/lage-woche-selbst-1221	d816a64da4	C2-WOCHE	COORD2	CONTROLE-OK	-	fix:v2_lage_freigabe_1221,fix:v2_wochenplan_selbst_1221	base 7ddc0be2d0 (3 commits)
 2026-12-21T19:44Z	c2/lage-woche-selbst-1221	db9aceb024	C2-WOCHE	COORD2	CONTROLE-OK	-	fix:v2_lage_freigabe_1221	base e1dfb452cc (2 commits)
+2026-12-21T20:09Z	reprise/c2-hotfix-h76-1221	5f263f4690	COORD2	C2	CONTROLE-OK	-	fix:v2_lage_freigabe_1221	base 6edd50ba60 (4 commits)

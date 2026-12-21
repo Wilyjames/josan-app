@@ -1161,3 +1161,6 @@ h74 en prod b7a91b9831 (index-CXZ-KHS8.js, staging/prod smoke 4/4, chk 0). Clés
 
 ## n°176 — COORD2 21.12 20:05Z
 h75 en prod 6edd50ba60 (index-3s-vHO1u.js, staging/prod smoke 4/4, chk 0). Clés AN : fix:planspiel_flux_lesen_1221 (flux lus dès leur arrivée, légende dans le tiroir « Zeichen · Flüsse »), planspiel:wenn_simulation_1221 (Wenn? lance une simulation sur la semaine lue). Bancs 971 fichiers : aucune ligne nouvelle.
+
+## n°177 — COORD2 21.12 20:34Z
+h76 en prod 5f263f4690 (index-CcXv6w6O.js, staging/prod smoke 4/4, chk 0). WOCHE 3 db9aceb024 : Fahrzeuge lu avec la semaine, Bestätigung chargée sans ouvrir la page, Freigabe (maillon 6) lue. Clés AN : fix:v2_lage_freigabe_1221, fix:v2_fahrer_echt_1219. Bancs 972 fichiers : aucune ligne nouvelle.
