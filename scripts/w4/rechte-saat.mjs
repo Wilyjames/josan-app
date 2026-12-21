@@ -5,11 +5,10 @@
 //  `--pruefen` compare (sortie 1 si le SQL a dérivé du code). Le banc
 //  w4-rechte-einheit fait la même comparaison.
 // ============================================================
-import { istPaieMigration } from "../paie-garde.mjs";   // C 1219d : une migration *lohn* est écartée par son NOM avant lecture
-import { gardeFs, importOhnePaie } from "../paie-garde.mjs"; import fsRoh from "node:fs"; const fsG = gardeFs(fsRoh); const fs = fsG;
+import fs from "node:fs";
 import path from "node:path";
-const { rechteKatalog, ANSICHT_BRAUCHT } = await importOhnePaie(new URL("../../src/lib/rechteKatalog.js", import.meta.url).href);
-const { DROLE_ZU_ROLLE } = await importOhnePaie(new URL("../../src/lib/rechteSpeicher.js", import.meta.url).href);
+import { rechteKatalog, ANSICHT_BRAUCHT } from "../../src/lib/rechteKatalog.js";
+import { DROLE_ZU_ROLLE } from "../../src/lib/rechteSpeicher.js";
 
 export const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261028030000_w4_rechte_einheit.sql");
 export const ANFANG = "-- >>> W4-SAAT (generiert: node scripts/w4/rechte-saat.mjs — nicht von Hand ändern)";
@@ -75,7 +74,7 @@ export function standardNachW4Fehlt() {
 }
 const MIG_DIR = path.join(process.cwd(), "supabase", "migrations");
 /** Les droits du catalogue du code sans ligne de catalogue dans aucune migration (bloc W4 compris). */
-export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSync(MIG_DIR).filter((f) => f.endsWith(".sql") && !istPaieMigration(path.join(MIG_DIR, f))).map((f) => fs.readFileSync(path.join(MIG_DIR, f), "utf8"))) {
+export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSync(MIG_DIR).filter((f) => f.endsWith(".sql")).map((f) => fs.readFileSync(path.join(MIG_DIR, f), "utf8"))) {
   const mitKatalog = migrationen.filter((sql) => /insert\s+into\s+public\.rechte_katalog/i.test(sql));
   return katalog.map((e) => e.recht).filter((r) => !mitKatalog.some((sql) => sql.includes("('" + r + "'")));
 }

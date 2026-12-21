@@ -13,7 +13,7 @@
 //  Le nombre d'exceptions ne peut que BAISSER.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
