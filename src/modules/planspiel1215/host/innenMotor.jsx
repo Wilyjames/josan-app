@@ -36,7 +36,7 @@ export const MONTAGE_LESER = Object.freeze({
   zentrale: () => Promise.all([import("./pupitre/pupitreDaten.js"), import("../../../lib/vernetzung/leser.js"), import("../lesen/zentrale.js"), import("../lesen/pupitre.gen.json")])
     .then(([P, V, Z, G]) => ({ roh: P.pultRohLesen, schutz: V.schutzRegler, lesen: Z.lesenZentrale, gen: G.default || G })),
   quartiere: () => Promise.all([import("../../v2/anschluss/appStand.js"), import("../../v2/anschluss/echt.js"), import("../lesen/quartiere.js")])
-    .then(([A, E, Q]) => ({ stand: A.appStand, laufen: E.lauf, montag: E.montagVon, lesen: Q.lesenQuartiere })),
+    .then(([A, E, Q]) => ({ stand: A.appStand, laufen: E.lauf, montag: E.montagVon, lesen: Q.lesenQuartiere, bereit: E.laufBereit })),   // + bereit : L13 fiche_vertrag_1221 (FIX 1221, mêmes cibles)
   // ABLÄUFE 1218 : l'intérieur d'un Ablauf lit les MÊMES lectures brutes que le Steuerpult (aucune porte neuve)
   pult: () => import("./pupitre/pupitreDaten.js").then((P) => ({ roh: P.pultRohLesen })),
 });
