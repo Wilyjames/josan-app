@@ -1,6 +1,17 @@
 // JOSAN VOLL (Z1, 13.12.2026) — groupe « ressourcen » : chaque domaine se reconnaît (de, fr), lit,
 // dit « nicht gelesen » sans source, refuse sans la vue, et rend un aperçu court.
 import { describe, it, expect, vi, beforeEach } from "vitest";
+// K-ROUGES-77 (21.12) : lib/woche.js est de la PAIE ; sous vitest le code non-paie que ce banc vise en reçoit un bouchon neutre
+// depuis be5b6b196f1 / 9683a976dbf (garde de paie, scripts/paie-garde.vite.mjs) : le banc mesurait le bouchon. Il est nourri de la
+// semaine modèle INVENTÉE (src/__tests__/_erfunden/wocheModellErfunden.js, même modèle que cbea83d3eb). Aucun fichier de paie lu ;
+// seuils et assertions inchangés.
+vi.mock("../../../woche.js", async (orig) => {
+  const M = (await import("../../../../__tests__/_erfunden/wocheModellErfunden.js")).WOCHE_ERFUNDEN;
+  // aktiveBaustellenNamen (même bouchon) — modèle INVENTÉ : le premier titre de chaque Kasten actif (blockHatEinsatz), sans doublon.
+  const aktiveBaustellenNamen = (weeks) => [...new Set((weeks || []).flatMap((w) => ((w && w.blocks) || [])
+    .filter((b) => M.blockHatEinsatz(b)).map((b) => String(((b.titles || []).find(Boolean)) || "").trim()).filter(Boolean)))];
+  return { ...(await orig()), ...M, aktiveBaustellenNamen };
+});
 
 let karte = {};
 const VIEWS = ["fzliste", "fzzuord", "fzwartung", "fzpostfach", "fzfuehrerschein", "fuel", "unterkunft", "fahrgemeinschaft",

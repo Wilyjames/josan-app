@@ -19,7 +19,21 @@
 //
 //  DONNEES INVENTEES : « Sam Sakra », « Hugo Helfer », « SAP-4711 », « SH-99 ».
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+// K-ROUGES-77 (21.12) : lib/woche.js est de la PAIE ; sous vitest le code non-paie que ce banc vise en reçoit un bouchon neutre
+// depuis be5b6b196f1 / 9683a976dbf (garde de paie, scripts/paie-garde.vite.mjs) : le banc mesurait le bouchon. Il est nourri de la
+// semaine modèle INVENTÉE (src/__tests__/_erfunden/wocheModellErfunden.js, même modèle que cbea83d3eb). Aucun fichier de paie lu ;
+// seuils et assertions inchangés.
+// lib/woche.js#emptyBlock et #effektiveZelle (même bouchon) — modèle INVENTÉ, d'après la forme que les bancs et demoData.js écrivent :
+// un Kasten vide (adresse, n° de facture, 7 titres, 7 jours vides, ni personnes ni matériel) ; la cellule effective d'une personne
+// = la cellule, son nom étant « abgerechnet » s'il est posé, sinon « gemeldet » avec son identifiant « abMaId » (la règle que ce banc énonce lui-même, ③).
+vi.mock("../woche.js", async (orig) => {
+  const tag = () => ({ uhrzeit: "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "" });
+  return { ...(await orig()), ...(await import("../../__tests__/_erfunden/wocheModellErfunden.js")).WOCHE_ERFUNDEN,
+    emptyBlock: () => ({ addr: "", rechnr: "", titles: Array(7).fill(""), days: Array.from({ length: 7 }, tag), pers: [], mat: [] }),
+    effektiveZelle: (pd) => { const z = pd || {}, ab = String(z.abgerechnet || "").trim();
+      return ab ? { ...z, name: ab, maId: String(z.abMaId || "") } : { ...z, name: String(z.gemeldet || "").trim() }; } };
+});
 import { readFileSync } from "node:fs";
 import { MA_KENNUNGEN, maKennungen, kennungenAusPlan, kennungWert } from "../maKennungen.js";
 
