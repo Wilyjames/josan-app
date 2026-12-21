@@ -1141,3 +1141,8 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 ## n°170 — COORD2 21.12 16:52Z
 - FAIT : PROD = ff59b486c5 (ea05d52206 + L9b statusVon, fenêtre C2-L9B-STATUSVON), index index-BADNOU8y.js, smoke 8/8, chk 0. Clé AN : fix:planspiel_l9b_status_1221. app_state_lesbar : state:conf/conf2 passent par la branche générale (ouverte par défaut).
 - MESURE sans garde de paie (744 fichiers de COORD2) : 3 tests rouges seulement (ablaeufe-v2-1216 ① ②, pilot-1218 contre-épreuve paie git grep), identiques en prod ; avant le retrait de la garde : 485.
+
+## n°171 — COORD2 21.12 17:20Z
+- FAIT : PROD = 7ddc0be2d0 (ff59b486c5 + Planspiel vivant f5494ac9d0 + intérieurs p1 27315b4738 + oubli D-3 defc4560d8), index index-D-z1ol79.js, smoke 8/8, chk 0. Bancs 761 fichiers : 3 rouges = prod (seul un compteur de fichiers change).
+- FAIT clé AN : fix:planspiel_innen_handeln_1221.
+- FAIT clé AUS : concept:v2_erstes_bild_1219 (staging + prod). Le Chef : « Pourquoi la page d'accueil n'est plus la Lage ? Pourquoi c'est devenu Entscheidung ? » Cette clé (arbitrage de fenêtre « leitung → Entscheidungen ») faisait ouvrir la Leitung sur Entscheidungen. La Lage redevient la page d'accueil.
