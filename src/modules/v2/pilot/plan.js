@@ -305,6 +305,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_rueckkehr_ecran_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Lage: Rückkehr von Fahrzeug und Material mit Datum, Material je Zeitraum" },   // C3 n°70 lot 3 : fiche concept-v2-rueckkehr-ecran-1220.md
   { key: "concept:v2_praeferenzen_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Szenarien: vom Büro erfasste Vorlieben (Fahrzeug, Material, Projekt, Büro) nur bei Gleichstand, nie als Pflicht" },   // K-CONCEPT-FIN-C lot 22 (§7.3, décision du Chef 20.12 21:22Z)
   { key: "planspiel:v2_quartiere_team_1221", phase: "vorbereitung", sieht: PLAN, was: "Planspiel: in „Quartiere“ Team und Nächte einer neuen Baustelle, Posten nach Vertragspriorität, Bett, Material, Fahrzeug und doppelte Entnahme" },   // C3 21.12 (ordre n°138, L7 P-V2-QUARTIERE-TEAM)
+  { key: "planspiel:v2_praeferenzen_1221", phase: "vorbereitung", sieht: PLAN, was: "Planspiel: unter „Quartiere“ die Vorlieben des Büros (Fahrzeug, Material, Büro) ansehen, merken, entfernen — nur bei Gleichstand" },   // C3 21.12 (ordre n°138, L14 P-V2-PRAEFERENZEN, §7.3)
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },

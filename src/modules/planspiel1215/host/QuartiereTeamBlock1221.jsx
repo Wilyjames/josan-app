@@ -6,8 +6,11 @@
 //      aucun hôte inscrit ne l'expose seule → « Hier nicht verfügbar. » (elle reste dans Mein Zwilling).
 //   ② « Posten nach vertraglicher Priorität » (§7.6) : BLOQUÉ — le moteur postenNachPrioritaet (v2/modell) n'a pas de voie.
 //   ③ Bett, Material, Fahrzeug je Schicht et le double retrait (§7.8) : le modèle de ./quartiereTeam1221.js.
-//  Rem et var(--fs-*), 1px seulement ; aucune liste déroulante ; aucun nom de personne.
+//   ④ « Vorlieben (nur bei Gleichstand) » (L14, §7.3) : ./PraeferenzenTeil1221.jsx, rendue seulement si team.praeferenzen
+//      (clé planspiel:v2_praeferenzen_1221 AN) ; Projekt : refusé (BLOQUÉ, domaine manuel).
+//  Rem et var(--fs-*), 1px seulement ; aucune liste déroulante ; aucun nom de personne en ③.
 // ============================================================
+import { PraeferenzenTeil, TEXT as PRAEF_TEXT } from "./PraeferenzenTeil1221.jsx";   // L14 1221 (AUS : team.praeferenzen absent, rien rendu)
 
 export const TEXT = Object.freeze({
   titel: "Team, Posten, Ressourcen",
@@ -78,6 +81,7 @@ export function QuartiereTeamBlock({ team }) {
       <div className="pq-teil" data-teil="ressourcen"><h3>{TEXT.res}</h3><p>{TEXT.resWas}</p><RessourcenTeil m={t.ressourcen} /></div>
       <div className="pq-teil" data-teil="team"><h3>{TEXT.team}</h3><p className="pq-aus" role="note" data-nicht-verfuegbar="team">{TEXT.teamWo}</p></div>
       <div className="pq-teil" data-teil="posten"><h3>{TEXT.posten}</h3><p className="pq-aus" role="note" data-nicht-verfuegbar="posten">{TEXT.postenWo}</p></div>
+      {t.praeferenzen ? <div className="pq-teil" data-teil="praeferenzen"><h3>{PRAEF_TEXT.titel}</h3><PraeferenzenTeil m={t.praeferenzen} /></div> : null}
     </section>
   );
 }
