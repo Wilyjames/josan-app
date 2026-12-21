@@ -11,6 +11,7 @@ import { appStand } from "../../v2/anschluss/appStand.js";
 import { betragRolle } from "../../v2/ansicht/inverse/reelSchalter.js";
 import { kriseDurchspielen, BAND, NICHT_GELESEN } from "./konzeptKriseModell1221.js";
 import { stadtHalten, stadtLeeren, stadtMarke, stadtZeigen } from "./krisenStadt1221.js";
+import { krise1640An, durchgespieltEreignis, wahlEreignis, probeBild1640 } from "./kriseProbe1640.js";   // P2 · §9.5 §9.6 (planspiel:konzept_krise_1640_1221 ; AUS : rien de plus)
 
 const CSS = `
 .ps1215 .pkk,.pkk{display:flex;flex-direction:column;gap:.75rem;margin-top:1rem;padding:.75rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--pl-glas,rgba(7,16,24,.72));color:var(--tinte,#F2F7FA)}
@@ -33,8 +34,11 @@ const CSS = `
 `;
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
-export function KonzeptKrise({ stand: standVon = undefined, heute: heuteVon = undefined, rolle: rolleVon = undefined, rechnen = kriseDurchspielen, start = null, zurStadt = null }) {
+export function KonzeptKrise({ stand: standVon = undefined, heute: heuteVon = undefined, rolle: rolleVon = undefined, rechnen = kriseDurchspielen, start = null, zurStadt = null, uhr = () => Date.now() }) {
   const [r, setR] = useState(start);
+  const an1640 = krise1640An();
+  const [chronik, setChronik] = useState([]);
+  const [wahl, setWahl] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [markiert, setMarkiert] = useState(() => (stadtMarke() ? -1 : 0));
   const los = () => {
@@ -47,6 +51,7 @@ export function KonzeptKrise({ stand: standVon = undefined, heute: heuteVon = un
       } catch { x = { gelesen: false, grund: `${NICHT_GELESEN}: die Simulation konnte nicht rechnen.` }; }
       setR(x); setLaeuft(false);
       setMarkiert(x && x.gelesen ? stadtHalten(x.stadt.baustellen) : 0);
+      if (an1640) { setWahl(null); setChronik((c) => [...c, durchgespieltEreignis(x, uhr())]); }
     }, 0);
   };
   const leeren = () => { stadtLeeren(); setMarkiert(0); };
@@ -63,13 +68,19 @@ export function KonzeptKrise({ stand: standVon = undefined, heute: heuteVon = un
       </div>
       <div aria-live="polite">
         {r && !r.gelesen ? <p data-nicht-gelesen="" data-ergebnis="nicht-gelesen">{r.grund}</p> : null}
-        {r && r.gelesen ? <Ergebnis r={r} markiert={markiert} /> : null}
+        {r && r.gelesen ? (an1640 ? <Ergebnis r={r} markiert={markiert} wahl={wahl} onWahl={(p) => {
+          const vorher = (r.plaene.find((x) => x.key === wahl) || {}).titel || null;
+          setWahl(p.key); setChronik((c) => [...c, wahlEreignis(p, vorher, uhr())]);
+          if (stadtMarke()) setMarkiert(stadtHalten(r.stadt.baustellen, { etikett: `Plan „${p.titel}“ · Probe` }));
+        }} /> : <Ergebnis r={r} markiert={markiert} />) : null}
+        {an1640 && r && r.gelesen ? <Probe1640 bild={probeBild1640(r, wahl, chronik)} chronik={chronik} /> : null}
+        {an1640 ? <EchtesDossier /> : null}
       </div>
     </section>
   );
 }
 
-export function Ergebnis({ r, markiert }) {
+export function Ergebnis({ r, markiert, wahl = null, onWahl = null }) {
   return (
     <div className="pkk" data-ergebnis="gelesen" style={{ marginTop: 0 }}>
       <h3>1 · Ausgangslage</h3>
@@ -89,6 +100,7 @@ export function Ergebnis({ r, markiert }) {
                 <span>{p.stunden} möglich, wenn bestätigt</span>
                 <span>Kosten: <span data-kosten="">{p.kosten}</span>{p.mehr && p.mehr !== "Referenz" ? ` · ${p.mehr}` : ""}</span>
                 {p.haelt != null ? <span>{p.haelt ? "Hält die Absage aus" : "Hält die Absage nicht aus"}</span> : null}
+                {typeof onWahl === "function" ? <button type="button" data-geste="krise-1640-wahl" data-wahl={p.key} aria-pressed={wahl === p.key} onClick={() => onWahl(p)}>{wahl === p.key ? "Gewählt (nur Probe)" : "Diesen Plan wählen (Probe)"}</button> : null}
               </>}
             </div>
           ))}
@@ -100,6 +112,44 @@ export function Ergebnis({ r, markiert }) {
       {r.hinweise.map((h) => <p key={h}>{h}</p>)}
       <p data-nicht-gelesen="">{NICHT_GELESEN}: {r.nichtGelesen.length ? r.nichtGelesen.join(", ") : "—"}</p>
       <p data-stadt-marke={markiert}>{markiert > 0 ? `Auf der Karte markiert: „Störungen“${r.stadt.baustellen.length ? ` und die Baustellen der Nacht (${r.stadt.baustellen.join(", ")})` : ""}.` : "Auf der Karte: keine Markierung gesetzt."}</p>
+    </div>
+  );
+}
+
+// ---- P2 · §9.5 §9.6 (planspiel:konzept_krise_1640_1221) ----
+export function Probe1640({ bild, chronik = [] }) {
+  return (
+    <div className="pkk" data-krise-1640="" style={{ marginTop: 0 }}>
+      <h3>5 · Entscheidung um 16:40 (Probe)</h3>
+      {!bild ? <p data-nicht-gewaehlt="">Wähle oben einen Plan: dann steht hier, was schon erreicht ist, was offen ist und was ein Rückzug jetzt kostet.</p> : <>
+        <p><b>{bild.kopf}</b></p>
+        <p>{bild.unter}</p>
+        <div className="pkk-plaene">
+          <div className="pkk-plan" data-spalte="erreicht"><b>Schon erreicht</b>{bild.erreicht.map((t) => <span key={t}>{t}</span>)}</div>
+          <div className="pkk-plan" data-spalte="offen"><b>Offen</b>{bild.offen.map((t) => <span key={t}>{t}</span>)}</div>
+          <div className="pkk-plan" data-spalte="rueckzug"><b>Rückzug jetzt</b><span>{bild.rueckzug}</span></div>
+        </div>
+        <p data-kosten-1640="">Seit der ersten Entscheidung: {bild.kosten.seitErster} · jetzt noch vermeidbar: {bild.kosten.vermeidbar}.</p>
+        <p>{bild.kosten.satz}</p>
+      </>}
+      <h3>6 · Chronik dieser Probe</h3>
+      {chronik.length ? <ul data-chronik="">{chronik.map((e, i) => <li key={i} data-art={e.art}><b>{e.zeit}</b> · {e.text}</li>)}</ul> : <p>Noch nichts geschehen.</p>}
+    </div>
+  );
+}
+
+let ECHT = null;
+/** Le vrai écran de 16:40 (v2/ansicht/kriseEcht/KriseEcht1640.jsx) : chargé seulement au geste, monté tel quel (lecture seule). */
+export function EchtesDossier({ laden = () => import("../../v2/ansicht/kriseEcht/KriseEcht1640.jsx") }) {
+  const [K, setK] = useState(() => ECHT);
+  const [fehler, setFehler] = useState(false);
+  const holen = () => { laden().then((m) => { ECHT = m.KriseEcht1640; setK(() => ECHT); }, () => setFehler(true)); };
+  return (
+    <div className="pkk" data-krise-echt-1221="" style={{ marginTop: 0 }}>
+      <h3>7 · Ein echtes Entscheidungsdossier</h3>
+      <p>Dieselbe Ansicht für eine Entscheidung, die wirklich getroffen wurde: Chronik, Offenes, Rückzug, Belastungsprobe. Nur lesen.</p>
+      {K ? <K /> : fehler ? <p data-nicht-gelesen="">nicht gelesen: die Ansicht konnte nicht geladen werden.</p>
+        : <div className="pkk-knoepfe"><button type="button" data-geste="krise-1640-echt" onClick={holen}>Echte Dossiers lesen</button></div>}
     </div>
   );
 }
