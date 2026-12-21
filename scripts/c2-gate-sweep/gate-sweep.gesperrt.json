@@ -2,7 +2,7 @@
  "quelle": "scripts/c2-gate-sweep/gate-sweep-gesperrt.mjs",
  "moteur": "scripts/v10/gardes/gate-sweep.mjs (balayen, refusAmZustand: false)",
  "regel": "paie exclue par le chemin avant lecture (scripts/lib/paie-pfad.mjs), puis par PAIE_EINTRAG",
- "paieRefusee": 280,
+ "paieRefusee": 337,
  "porten": 716,
  "ausgefiltert": 5,
  "tore": [
