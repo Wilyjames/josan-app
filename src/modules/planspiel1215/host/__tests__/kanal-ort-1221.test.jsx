@@ -104,8 +104,13 @@ describe("④ la section", () => {
     expect(a).toContain(TEXT.sofortAus);
     expect(renderToStaticMarkup(<KanalOrt zustand={() => { throw new Error("y"); }} />)).toContain(TEXT.sofortAus);
   });
-  it("aucun fichier du lot hors v2 n'importe la V2", () => {
-    for (const f of ["kanalOrt1221.js", "KanalOrt1221.jsx", "pied1221/kanalOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+  // K-PS-HOTES L8 (21.12, accord du Chef : KanalOrt1221.jsx inscrit dans V2_HOSTS) — entrée exacte remplacée, plus étroite :
+  //  les trois autres fichiers du lot n'importent toujours pas la V2 ; la section : import() seulement, exactement ses deux cibles.
+  it("hors la section, aucun fichier du lot n'importe la V2 ; la section : import() seulement, exactement ses cibles", () => {
+    for (const f of ["kanalOrt1221.js", "pied1221/kanalOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    const h = readFileSync(resolve(__dirname, "..", "KanalOrt1221.jsx"), "utf8");
+    expect(h).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect([...h.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((m) => m[1]).sort()).toEqual(["ansicht/tausch/TauschVerlauf.jsx", "ansicht/tausch/tauschVerlaufEcht.js"]);
   });
   it("la règle du serveur : sa clé, exactement « an »", () => {
     expect(ERINNERUNG_SOFORT).toBe("concept:v2_erinnerung_sofort_1218");
@@ -121,5 +126,47 @@ describe("⑤ règles d'écran", () => {
     expect(KANAL_ORT_CSS.replace(/\b1px\b/g, "")).not.toMatch(/\d+px/);
     for (const m of KANAL_ORT_CSS.match(/font-size:[^;}]+/g) || []) expect(m).toMatch(/var\(--fs-/);
     expect(src).not.toMatch(/\(\?<[=!]/);
+  });
+});
+
+// ============================================================
+//  ⑥ K-PS-HOTES L8 (21.12, accord du Chef) — clé fix:l8_ecrans_v2_1221.
+//   AUS : la section d'avant à l'octet (§4.1 « nicht verfügbar ») ; AN : TauschVerlauf monté avec sa lecture et son droit.
+//  DONNÉES INVENTÉES : aucun serveur, aucune écriture.
+// ============================================================
+describe("⑥ K-PS-HOTES L8 : fix:l8_ecrans_v2_1221", () => {
+  const ganz = async (el) => { const { prerender } = await import("react-dom/static"); const { prelude } = await prerender(el); return (await new Response(prelude).text()).split("<!-- -->").join(""); };
+  const V = () => import("../KanalOrt1221.jsx");
+  it("la clé : littérale, exactement « an », illisible = AUS ; pas de ligne dans plan.js", async () => {
+    const { ECRANS_V2_SCHALTER, ecransV2An } = await V();
+    expect(ECRANS_V2_SCHALTER).toBe("fix:l8_ecrans_v2_1221");
+    expect(ecransV2An((k) => k === ECRANS_V2_SCHALTER)).toBe(true);
+    expect(ecransV2An(() => false)).toBe(false);
+    expect(ecransV2An(() => { throw new Error("x"); })).toBe(false);
+    expect(SCHLUESSEL.map((x) => x.key)).not.toContain(ECRANS_V2_SCHALTER);
+  });
+  it("AUS : même HTML qu'avec la clé ≠ « an » ; §4.1 « nicht verfügbar »", () => {
+    SK.schalterLeserSetzen(() => ({}));
+    const a = renderToStaticMarkup(<KanalOrt profil="chefin" zustand={() => "an"} />);
+    SK.schalterLeserSetzen(() => ({ "fix:l8_ecrans_v2_1221": "aus" }));
+    expect(renderToStaticMarkup(<KanalOrt profil="chefin" zustand={() => "an"} />)).toBe(a);
+    expect(a).toContain('data-v2kanal-tausch="nicht-verfuegbar"');
+  });
+  it("AN : la lecture de l'écran décide (aus / recht / gelesen / nicht) ; TauschVerlauf tel quel ; « nicht verfügbar » absent", async () => {
+    const { tauschZustand, ecransV2Laden } = await V();
+    expect([tauschZustand(null), tauschZustand({ aus: true }), tauschZustand({ recht: false }), tauschZustand({ recht: true, gelesen: true }), tauschZustand({ recht: true, gelesen: false })]).toEqual(["aus", "aus", "recht", "gelesen", "nicht"]);
+    SK.schalterLeserSetzen(() => ({ "fix:l8_ecrans_v2_1221": "an" }));
+    const ohne = await ganz(<KanalOrt profil="chefin" zustand={() => "an"} />);
+    expect(ohne).not.toContain(TEXT.tauschGesperrt);
+    expect(ohne).toContain('data-v2kanal-tausch="aus"');   // concept:v2_tausch_verlauf_1220 AUS : dit, rien lu
+    expect(ohne).toContain(TEXT.tauschAus);
+    expect(ohne).toContain('data-v2kanal-liste="nicht"');   // relances retirées : aucune lecture (sans hôte possible)
+    const m = await ecransV2Laden();
+    SK.schalterLeserSetzen(() => ({ "fix:l8_ecrans_v2_1221": "an", "concept:v2_tausch_verlauf_1220": "an" }));
+    const r = m.tauschVerlaufLesen({ profil: m.profilAusAkteur({ drole: "chefin" }) });
+    const h = await ganz(<KanalOrt profil="chefin" zustand={() => "an"} />);
+    expect(h).toContain(`data-v2kanal-tausch="${tauschZustand(r)}"`);
+    if (tauschZustand(r) === "gelesen" || tauschZustand(r) === "nicht") expect(h).toContain(await ganz(<m.TauschVerlauf r={r} />));
+    expect(h).not.toMatch(/✓|✔/);
   });
 });
