@@ -19,7 +19,7 @@
 
 ## Correctif K-PS-QUART2 (21.12.2026)
 
-Garde zeit V2_HOSTS (liste inchangée, COORD2 n°146) : la partie n'importe plus rien de `src/modules/v2`. Elle vit dans `src/modules/planspiel1215/host/` (`praeferenzen1221.js`, `PraeferenzenTeil1221.jsx`), sous le bloc L7 corrigé (`QuartiereTeamBlock1221.jsx`). Les mots et la normalisation du lot 22 sont recopiés (le banc tient l'égalité) ; le client de l'app vient de `src/supabase.js` (chargé à la demande, comme les autres lecteurs du Planspiel) ; la lecture et les écritures restent les fonctions du lot 22 (`v2_praeferenzen_lesen`, `v2_praeferenz_setzen`, `v2_praeferenz_loeschen`). Droit : la vue « plan » du profil (modèle) ; le serveur revérifie. §7.3 voir / ajouter / retirer : **FAISABLE** ; Projekt : **BLOQUÉ** (domaine refusé).
+Garde zeit V2_HOSTS (liste inchangée, COORD2 n°146) : la partie n'importe plus rien de `src/modules/v2` ; elle vit dans `src/modules/planspiel1215/host/` (`praeferenzen1221.js`, `PraeferenzenTeil1221.jsx`), sous le bloc L7 corrigé. Hors V2, ses trois fonctions serveur (lot 22 : `v2_praeferenzen_lesen`, `v2_praeferenz_setzen`, `v2_praeferenz_loeschen`) tombent sous la garde `planspiel-1215-garde/garde-serveur` H4 ③ (le Planspiel n'appelle aucune fonction absente du relevé 6346443653, n'écrit rien) — garde non modifiée, non contournée. §7.3 voir / ajouter / retirer : **BLOQUÉ** — la partie ④ dit « Hier nicht verfügbar. », aucun appel serveur. Projekt : **BLOQUÉ** (domaine refusé). Les fonctions pures (candidats, lignes, paramètres, textes d'erreur, copies du lot 22) restent, tenues par le banc.
 
 ## Empfehlung
 

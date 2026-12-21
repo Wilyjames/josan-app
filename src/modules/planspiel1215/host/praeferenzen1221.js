@@ -5,7 +5,9 @@
 //  concept:v2_praeferenzen_1220 ; décision du Chef 20.12 21:22Z : jamais une contrainte, sans saisie aucun effet).
 //  PUR (ce fichier) : la liste lue (RPC v2_praeferenzen_lesen, lot 22) et l'état déjà chargé de l'app entrent, des lignes
 //  d'affichage sortent ; les écritures passent par les RPC EXISTANTES du lot 22 (v2_praeferenz_setzen, v2_praeferenz_loeschen),
-//  appelées par la vue (./PraeferenzenTeil1221.jsx), jamais ici.
+//  appelées par la vue, jamais ici. CORRECTIF K-PS-QUART2 : ces appels sont BLOQUÉS (garde V2_HOSTS : aucune porte ; garde
+//  planspiel-1215 H4 ③ : aucune fonction serveur hors relevé 6346443653 depuis le Planspiel) — la vue dit « Hier nicht verfügbar. » ;
+//  les fonctions PURES ci-dessous restent (bancs), prêtes si une voie est ouverte.
 //  Projekt : refusé dans le Planspiel (Projekte reste manuel, décision du Chef) — ni proposé à la saisie, ni lu pour l'affichage
 //  au-delà de la phrase du moteur (« Projekt: ohne Wirkung … »).
 //  Clé planspiel:v2_praeferenzen_1221 (AUS par défaut) : AUS, le modèle des Quartiere est celui d'hier et la partie jamais rendue.

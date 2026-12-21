@@ -28,14 +28,14 @@ Générés : `--pruefen` 0.
 
 La liste V2_HOSTS ne change pas (COORD2 n°146) : `git diff ebbec784f9 -- src/modules/v2/zeit/__tests__/zeit.test.js` est vide. Les fichiers V2 du lot (`v2/ansicht/planspiel1221/praeferenzen.js`, `PraeferenzenTeil.jsx`) sont retirés ; la partie vit dans `planspiel1215/host/` (`praeferenzen1221.js`, `PraeferenzenTeil1221.jsx`), sans aucun import de la V2, sous le bloc L7 corrigé.
 
-| § | Partie | Résultat après correctif | Voie |
+| § | Partie | Résultat après correctif | Cause |
 |---|---|---|---|
-| 7.3 | Voir les préférences | **FAISABLE** | RPC `v2_praeferenzen_lesen` (lot 22) par le client de `src/supabase.js` (hôte inscrit, non modifié) |
-| 7.3 | Ajouter (Fahrzeug, Material, Büro) | **FAISABLE** | RPC `v2_praeferenz_setzen` (lot 22) ; candidats : la semaine calculée (`echt.lauf` par `MONTAGE_LESER`) ; noms : l'état déjà chargé (`appStand` par `MONTAGE_LESER`) |
-| 7.3 | Retirer | **FAISABLE** | RPC `v2_praeferenz_loeschen` (lot 22) |
+| 7.3 | Voir les préférences | **BLOQUÉ** — « Hier nicht verfügbar. » | V2 : la porte des appels (kern/appTor, ansicht/inverse) n'a pas d'hôte inscrit ; Planspiel : garde H4 ③ `garde-serveur` (aucune fonction serveur absente du relevé 6346443653 ; `v2_praeferenzen_lesen` n'y est pas) |
+| 7.3 | Ajouter | **BLOQUÉ** | idem, et H4 ③ : aucune écriture depuis le Planspiel (`v2_praeferenz_setzen`) |
+| 7.3 | Retirer | **BLOQUÉ** | idem (`v2_praeferenz_loeschen`) |
 | 7.3 | Projekt | **BLOQUÉ** | domaine Projekte refusé (manuel) |
 
 Écarts du correctif :
-1. Mots et normalisation du lot 22 (`PRAEF_TEXT`, `PRAEF_REGEL`, `PROJEKT_OHNE_WIRKUNG`, `praeferenzenNormal`, la clé) recopiés : le banc compare mot pour mot et sortie pour sortie.
-2. Droit : la vue « plan » du profil de la ville (modèle `praeferenzenModell`) au lieu du lecteur de droits V2 (`useLeser`, pas de voie) ; le serveur revérifie `schreiben.plan`.
+1. Premier essai (déclaré) : la partie appelait les fonctions par le client de `src/supabase.js` ; les voisins larges ont rougi la garde `planspiel-1215-garde/garde-serveur.test.js` (H4 ③). Le code est revenu à la garde : plus aucun `.rpc` dans la partie (le banc le vérifie). Déplacer l'appel hors du Planspiel pour échapper à la garde serait un contournement : non fait.
+2. Banc `praeferenzen-1221` : les tests « liste / Entfernen / sortes » et « appel exact des fonctions du serveur » sont remplacés par le contrat BLOQUÉ (aucune liste, aucun geste, aucun appel ; assertions strictes) ; les tests des fonctions pures (candidats, Baustellen, lignes lues, paramètres, textes d'erreur, départage du lot 22) restent ; + copies du lot 22 (égalité) et « aucun import de src/modules/v2 ».
 3. Le bloc L7 n'a plus que ③ (§7.8) en plus de ④ ; ① et ② y disent « Hier nicht verfügbar. » (voir le résultat L7).

@@ -3,7 +3,9 @@
 //  AN : ④ « Vorlieben (nur bei Gleichstand) » — préférences lues (fonction du lot 22), candidats AVEC l'identifiant du solveur,
 //  paramètres exacts des fonctions du lot 22, Projekt refusé, erreurs du serveur dites en allemand, jamais brutes.
 //  CORRECTIF K-PS-QUART2 (21.12, garde zeit V2_HOSTS, liste inchangée) : la partie est hors V2 (planspiel1215/host/) ; les mots et la
-//  normalisation du lot 22 y sont recopiés (égalité tenue ici) ; le droit vient du modèle (vue « plan » du profil).
+//  normalisation du lot 22 y sont recopiés (égalité tenue ici) ; le droit vient du modèle (vue « plan » du profil). Lire / ajouter /
+//  retirer : BLOQUÉ — la garde planspiel-1215 H4 ③ (garde-serveur, non modifiée) interdit au Planspiel les fonctions serveur du lot 22
+//  (absentes du relevé 6346443653) ; la partie dit « Hier nicht verfügbar. », aucun appel. Les fonctions pures restent tenues ici.
 //  DONNÉES INVENTÉES (« (erfunden) »). À rejouer en TZ=UTC et TZ=Europe/Berlin.
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -13,7 +15,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import * as T from "../quartiereTeam1221.js";
 import * as P from "../praeferenzen1221.js";
-import { PraeferenzenTeil, TEXT, praefRpc, praeferenzenRpcLesen } from "../PraeferenzenTeil1221.jsx";
+import { PraeferenzenTeil, TEXT } from "../PraeferenzenTeil1221.jsx";
 import { QuartiereTeamBlock } from "../QuartiereTeamBlock1221.jsx";
 import { saisieRang, PRAEF_ARTEN, PRAEF_TEXT, PRAEF_REGEL, PROJEKT_OHNE_WIRKUNG, praeferenzenNormal } from "../../../v2/ziel/praeferenzenSaisie1220.js";
 import { V2_PRAEFERENZEN, PRAEF_RPC, praeferenzenAn } from "../../../v2/szenario/praeferenzen1220.js";
@@ -31,7 +33,6 @@ const LAUF = {
   },
 };
 const RECHTE = ["plan"];
-const L_PLAN = { profil: "einsatzleiter", darf: { plan: true } };
 
 describe("la clé, le plan, la fiche", () => {
   it("littéral ; seul « an » allume ; une ligne plan.js ; une fiche livrée AUS ; dépend du bloc L7", () => {
@@ -103,38 +104,32 @@ describe("AN : ④ Vorlieben (nur bei Gleichstand)", () => {
     expect(z.projektOhneWirkung).toMatch(/ohne Wirkung/);
     expect(P.praeferenzenZeilen(null, k)).toEqual({ gelesen: false, text: "Vorlieben: nicht gelesen" });
   });
-  it("la partie : liste, « Entfernen », sortes sans Projekt ; clé du lot 22 aus → la ligne ; sans droit → la ligne", () => {
+  it("la partie : BLOQUÉ — « Hier nicht verfügbar. », aucune liste, aucun geste, aucune sorte proposée ; sans droit → la ligne", () => {
     schalterLeserSetzen(() => ({ "concept:v2_praeferenzen_1220": "an" }));
     const m = P.praeferenzenModell(LAUF, { rechte: RECHTE });
-    const html = renderToStaticMarkup(<PraeferenzenTeil m={m} L={L_PLAN} anfang={[{ id: "p1", art: "material", ressource_id: "art-1" }]} />);
-    expect(html).toContain("Material: Artikel A (erfunden)");
-    expect(html).toContain('data-geste="planspiel-praeferenz-loeschen"');
-    expect(html).toContain('data-geste="planspiel-praeferenz-merken"');
-    for (const a of P.PLANSPIEL_ARTEN) expect(html).toContain(`data-art="${a}"`);
-    expect(html).not.toContain('data-art="projekt"');
-    expect(html).toContain(P.PRAEF_REGEL);
-    expect(renderToStaticMarkup(<PraeferenzenTeil m={m} L={L_PLAN} anfang={[]} />)).toContain(TEXT.keine);
-    expect(renderToStaticMarkup(<PraeferenzenTeil m={m} L={L_PLAN} anfang={null} />)).toContain("Vorlieben: nicht gelesen");
-    expect(renderToStaticMarkup(<PraeferenzenTeil m={P.praeferenzenModell(LAUF, { rechte: ["unterkunft"] })} anfang={[]} />)).toContain(TEXT.verweigert);   // droit : le modèle (vue « plan » du profil)
-    expect(renderToStaticMarkup(<PraeferenzenTeil m={{ verweigert: true }} L={L_PLAN} anfang={[]} />)).toContain(TEXT.verweigert);
-    schalterLeserSetzen(() => ({}));
-    expect(renderToStaticMarkup(<PraeferenzenTeil m={m} L={L_PLAN} anfang={[]} />)).toContain(TEXT.aus("concept:v2_praeferenzen_1220"));
+    const html = renderToStaticMarkup(<PraeferenzenTeil m={m} />);
+    expect(html).toContain('data-nicht-verfuegbar="praeferenzen"');
+    expect(html).toContain(TEXT.nichtVerfuegbar);
+    expect(html).not.toContain('data-geste="planspiel-praeferenz-loeschen"');
+    expect(html).not.toContain('data-geste="planspiel-praeferenz-merken"');
+    for (const a of [...P.PLANSPIEL_ARTEN, "projekt"]) expect(html).not.toContain(`data-art="${a}"`);
+    expect(html).not.toContain("<input");
+    expect(renderToStaticMarkup(<PraeferenzenTeil m={P.praeferenzenModell(LAUF, { rechte: ["unterkunft"] })} />)).toContain(TEXT.verweigert);
+    expect(renderToStaticMarkup(<PraeferenzenTeil m={{ verweigert: true }} />)).toContain(TEXT.verweigert);
   });
   it("le bloc L7 avec team.praeferenzen : ④ après les trois parties", () => {
     schalterLeserSetzen(() => ({ "concept:v2_praeferenzen_1220": "an" }));
     const team = T.quartiereTeamDazu({ art: "innen", modell: {} }, { an, lauf: LAUF, rechte: RECHTE }).modell.team1221;
-    const html = renderToStaticMarkup(<QuartiereTeamBlock team={team} teamAn={false} stand={{}} L={L_PLAN} />);
+    const html = renderToStaticMarkup(<QuartiereTeamBlock team={team} />);
     expect(html).toContain('data-teil="praeferenzen"');
+    expect(html).toContain('data-nicht-verfuegbar="praeferenzen"');
     expect(html.indexOf('data-teil="praeferenzen"')).toBeGreaterThan(html.indexOf('data-teil="ressourcen"'));
   });
-  it("les fonctions du serveur : appel exact ; erreurs dites en allemand (clé serveur, droit, migration), jamais le message brut", async () => {
-    const appels = [];
-    const ok = await praefRpc(() => ({ rpc: async (n, a) => { appels.push([n, a]); return { data: "p9", error: null }; } }), P.SETZEN_RPC, P.setzenParameter({ art: "fahrzeug", ressourceId: "fz-1" }));
-    expect(ok).toEqual({ data: "p9" });
-    expect(appels).toEqual([["v2_praeferenz_setzen", { p_art: "fahrzeug", p_ressource_id: "fz-1", p_engagement_id: null, p_baustelle: null }]]);
-    expect(await praefRpc(() => ({ rpc: async () => ({ data: null, error: { code: "42501", message: "geheim" } }) }), P.LOESCHEN_RPC, { p_id: "p1" })).toEqual({ fehler: "42501" });
-    expect(await praefRpc(() => null, P.LOESCHEN_RPC, {})).toEqual({ fehler: "ohne_client" });
-    expect(await praefRpc(() => ({ rpc: async () => { throw Object.assign(new Error("x"), { code: "PGRST202" }); } }), P.SETZEN_RPC, {})).toEqual({ fehler: "PGRST202" });
+  it("garde planspiel-1215 H4 ③ : la partie n'appelle AUCUNE fonction serveur et n'écrit rien ; erreurs du serveur dites en allemand (prêtes), jamais brutes", () => {
+    for (const f of ["../praeferenzen1221.js", "../PraeferenzenTeil1221.jsx", "../QuartiereTeamBlock1221.jsx", "../quartiereTeam1221.js"]) {
+      const src = fs.readFileSync(path.join(__dirname, f), "utf8");
+      expect(src, f).not.toMatch(/\.rpc\s*\(|\.from\s*\(|supabase\.js/);
+    }
     expect(P.fehlerText("55000")).toMatch(/concept:v2_praeferenzen_1220/);
     expect(P.fehlerText("42501")).toMatch(/darf den Wochenplan nicht ändern/);
     expect(P.fehlerText("PGRST202")).toMatch(/Server-Funktion fehlt/);
@@ -152,13 +147,6 @@ describe("AN : ④ Vorlieben (nur bei Gleichstand)", () => {
     expect(P.praeferenzenNormal(roh)).toEqual(praeferenzenNormal(roh));
     expect(P.praeferenzenNormal(null)).toEqual(praeferenzenNormal(null));
     for (const k of [{ [V2_PRAEFERENZEN]: "an" }, { [V2_PRAEFERENZEN]: "aus" }, {}]) expect(P.praeferenzenAn(k)).toBe(praeferenzenAn(k));
-  });
-  it("la lecture : la même RPC que la porte du lot 22 ; non lue → null, jamais d'exception", async () => {
-    const appels = [];
-    expect(await praeferenzenRpcLesen({ client: () => ({ rpc: async (n) => { appels.push(n); return { data: [{ id: "p1" }], error: null }; } }) })).toEqual([{ id: "p1" }]);
-    expect(appels).toEqual(["v2_praeferenzen_lesen"]);
-    expect(await praeferenzenRpcLesen({ client: () => ({ rpc: async () => ({ data: null, error: { code: "PGRST202" } }) }) })).toBe(null);
-    expect(await praeferenzenRpcLesen({ client: () => null })).toBe(null);
   });
   it("garde zeit V2_HOSTS : la partie, son calcul et le bloc n'importent RIEN de src/modules/v2", () => {
     for (const f of ["../praeferenzen1221.js", "../PraeferenzenTeil1221.jsx", "../QuartiereTeamBlock1221.jsx", "../quartiereTeam1221.js"]) {
