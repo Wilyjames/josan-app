@@ -157,32 +157,3 @@ describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voie
     for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });
-
-describe("K-REVUE-2 : le parcours ⑥ se garde lui-même (nom, chemin entier, avant toute lecture)", () => {
-  it("contre-épreuve sur des noms fabriqués (aucun fichier touché) : bLohnC.js refusé, les 2 exceptions exactes passent, leurs variantes non", () => {
-    const spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
-    try {
-      expect(["src/a/bLohnC.js", "src\\a\\bLohnC.js", "src/lohn/x.js", "src/lib/woche.js", "src/modules/ln/xdigitalOhneDokument.js", "src/modules/ln/DigitalOhneDokument.js", join(__paieWurzel, "src/a/bLohnC.js")].map(__wegPaie))
-        .toEqual([true, true, true, true, true, true, true]);
-      expect(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js", "src/modules/v2/ansicht/inverse/EntlastungBelegt.jsx"].map(__wegPaie)).toEqual([false, false, false]);
-      expect(spione.map((x) => x.mock.calls.length)).toEqual([0, 0, 0, 0]);
-    } finally { spione.forEach((x) => x.mockRestore()); }
-  });
-  it("PARCOURS RÉEL : les 2 exceptions exactes y sont, aucun autre chemin /lohn/i", () => {
-    const rel = __alleQuellen().map((p) => __relativ(__paieWurzel, p).split("\\").join("/"));
-    expect(rel.length).toBeGreaterThan(1000);
-    for (const a of __AUSNAHMEN) expect(rel, a).toContain(a);
-    expect(rel.filter((r) => /lohn/i.test(r) && !__AUSNAHMEN.has(r))).toEqual([]);
-  });
-  it("le parcours ⑥ applique la garde AVANT statSync et AVANT readFileSync (texte du banc)", () => {
-    const z = readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n");
-    const lauf = z.filter((l) => l.trimStart().startsWith("const lauf = (d) => {"));
-    expect(lauf).toHaveLength(1);   // la ligne du parcours ⑥ elle-même (pas une citation)
-    expect(lauf[0].indexOf("__wegPaie(p)")).toBeGreaterThan(-1);
-    expect(lauf[0].indexOf("__wegPaie(p)")).toBeLessThan(lauf[0].indexOf("statSync(p)"));
-    const lies = z.filter((l) => l.includes("readFileSync(p, ") && l.trimStart().startsWith("&&"));
-    expect(lies).toHaveLength(1);
-    expect(lies[0].indexOf("!__wegPaie(p)")).toBeGreaterThan(-1);
-    expect(lies[0].indexOf("!__wegPaie(p)")).toBeLessThan(lies[0].indexOf("readFileSync(p, "));
-  });
-});

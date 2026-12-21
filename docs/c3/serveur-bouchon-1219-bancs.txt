@@ -1,4 +1,4 @@
-# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 5, C : 79, D : 48 (dont assemblage natif : 45) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 46
+# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 3, C : 79, D : 48 (dont assemblage natif : 45) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 44
 # A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms) ; P = lancement de processus non suivi (K-REVUE-4 D1)
 # À LA FUSION DANS UN TRAIN : régénérer (--graphe, puis sans argument) — l'arbre du train diffère de cette branche (ex. c2-langsam-c1-1219/langsam-c1-1219-chromium, absent ici)
 # LIMITES (décision C3, K-REVUE-4 00:13Z) : après L1 et L2, une NOUVELLE forme de lancement de la même famille va en réserve R (ici), sans bloquer, SAUF si un VRAI banc du dépôt s'échappe.
@@ -151,7 +151,6 @@ src/__tests__/rev-dispoteam-1111/parcours/p097-team-chat-geste.test.js
 src/__tests__/rev-mateam-1111/p007-team-ma-browser.test.js
 src/__tests__/rev-papierkorb-1111/papierkorb-revue-browser.test.js
 src/__tests__/rev-papierkorb-1111/papierkorb-revue-css-breiten.test.js
-src/__tests__/serveur-bouchon-1219.test.js
 src/__tests__/smart-ziele44/ziele-44-browser.test.js
 src/__tests__/tb2-fix10/abbrechen-kontrast-hover.test.js
 src/__tests__/team-chev-meta-1118/team-chev-meta-chromium.test.js
@@ -254,6 +253,7 @@ src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-browser.test.js
 src/modules/tagesbericht/__tests__/zwilling-verantwortung-1204-browser.test.js
 src/modules/tagesbericht/__tests__/zwilling-was-waere-1203-browser.test.js
 src/modules/tagesbericht/__tests__/zwilling-was-waere-komplett-1204-browser.test.js
+src/modules/v2/ansicht/zwilling/__tests__/organisation-konten-1220-browser.test.js
 src/modules/verwaltung/__tests__/b4-porte-visuelle-1204-browser.test.js
 src/modules/zwillingRegler/__tests__/kette-im-leitstand-1214-browser.test.js
 src/modules/zwillingRegler/__tests__/kette-kopf-1215-browser.test.js
@@ -263,8 +263,6 @@ src/modules/zwillingRegler/premium/__tests__/browser/band-premium-reste-1214-bro
 src/modules/zwillingRegler/selbst/__tests__/selbst-wahl-browser.test.js
 ## B
 src/__tests__/natif-ausschluss-1219.test.js
-src/__tests__/natif-bouchon-1219.test.js
-src/__tests__/natif-garde-1219.test.js
 src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js
 src/modules/planspiel1215/__tests__/pruefung/probe-streng-1219.test.js
 ## C
@@ -434,8 +432,6 @@ src/__tests__/sondes-garde/sonde-lauf.test.js
 src/__tests__/uhrzeit-lesen-1215/uhrzeit-lesen-1215.test.jsx
 src/__tests__/v10.be-semoire.test.js
 src/__tests__/v10.ein-bericht-von-gestern-ist-kein-bericht.test.js
-src/__tests__/wache-fils-1219.test.js
-src/__tests__/wache-rueckruf-1219.test.js
 src/lib/zwilling/__tests__/netz-1c-deno.test.js
 src/modules/planspiel1215/lesen/__tests__/fiche.test.js
 src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js

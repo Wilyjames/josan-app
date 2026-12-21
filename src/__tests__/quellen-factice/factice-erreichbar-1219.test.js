@@ -12,7 +12,7 @@
 // ① un module factice NOUVEAU atteignable et non classé → ROUGE (le classer avec sa garde, ou ne pas le brancher) ;
 // ② une entrée qui n'est plus atteignable → ROUGE (le registre ne fait que rétrécir) ;
 // ③ chaque garde nommée est encore là, à l'octet de son motif.
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // garde de paie retirée (C2-GARDES-RETRAIT-2, 21.12)
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
@@ -63,7 +63,7 @@ const APP_SAAT = W("src/legacy/App.jsx", "if(!(demoOn||(account&&account.__devDe
 const DEV = (d) => W(d, "import.meta.env.DEV");
 // V2Krise : prod 0cfa530676 « v2KriseAn() » ; essai 636e18005b « v2SichtbarFuerIch(V2_ECRAN_KRISE) » (même clé concept:v2_ecran_krise_1217, + profil)
 const KRISE_TOR = W("src/modules/v2/ansicht/V2Krise.jsx", ["if (!v2KriseAn()) return null;", "if (!v2SichtbarFuerIch(V2_ECRAN_KRISE)) return null;"]);
-const COPIE_V2 = W("src/modules/v2/anschluss/schalter.js", "if (!an() || typeof echt !== \"function\") return { daten: kopie(), echt: false, grund: null };");
+const COPIE_V2 = W("src/modules/v2/anschluss/schalter.js", "if (!an() || typeof echt !== \"function\") return an() ? { daten: null, echt: false, grund: \"Echte Daten nicht gelesen\" } : { daten: kopie(), echt: false, grund: null };");   // I160b : clé AN sans lecteur → null, jamais la copie
 
 /** Le registre : datei → { klasse, wachen:[{ datei, muster }], warum }. */
 export const REGISTRE = Object.freeze({
@@ -275,6 +275,6 @@ describe("AUDIT-FACTICE · G1 : datenWahl ne rend JAMAIS la copie inventée quan
     const t = lies("src/modules/v2/anschluss/schalter.js");
     const aufrufe = t.split("\n").filter((z) => /kopie\(\)/.test(z) && !/const kopie = /.test(z));
     expect(aufrufe).toHaveLength(1);
-    expect(aufrufe[0]).toMatch(/if \(!an\(\) \|\| typeof echt !== "function"\) return \{ daten: kopie\(\)/);
+    expect(aufrufe[0]).toMatch(/if \(!an\(\) \|\| typeof echt !== "function"\) return an\(\) \? \{ daten: null, [^}]*\} : \{ daten: kopie\(\)/);   // I160b : kopie() seulement si !an()
   });
 });
