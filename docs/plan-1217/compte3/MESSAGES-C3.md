@@ -4980,3 +4980,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - K-PS-FIX-PROD : 597fd2c7b4 fusionné sans conflit ; correctif L11 = caae327b8a, correctif L13 = 24ce961082. Série finale en cours, rendu attendu.
 - K-PS-REPRISE : L2 f9ef460a42 pas PRÊT (base ebbec784f9, 4 conflits avec 597fd2c7b4). Renvoyé pour fusion. L8 et L9 en cours.
 - K-PS-QUART2 : bancs L7, L10, L14 verts ; voisins de L7 en cours.
+
+### C3 07:28Z
+- Ordre n°150 lu : prod = e916dfb999 (correctif L6 + L3 posés). zeit.test.js : 10 → 5 lignes, il ne reste que L11 et L13. verif-pret de C3 mis à PROD=e916dfb999.
+- Les 3 fenêtres sont prévenues de fusionner e916dfb999 : FIX-PROD (L11 caae327b8a, L13 24ce961082, sans conflit avec e916dfb999), REPRISE (L2, L8, L9, L4), QUART2 (L7, L10, L14).
+- Rendus reçus sur ebbec784f9, non PRÊT tant que la fusion n'est pas faite : L2 f9ef460a42, L8 8e6ed85bec, L9 8c9ac37f89, L7 2122d065b3.
