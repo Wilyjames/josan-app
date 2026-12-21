@@ -74,13 +74,22 @@ export function teilText(t) {
 export const NICHT_VERFUEGBAR = "nicht verfügbar";
 export const LADEN = () => import("./innenMotor.jsx").then((I) => I.MONTAGE_LESER.quartiere())
   .then((q) => ({ stand: q.stand, lauf: q.laufen, laufBereit: q.bereit }));
+/** HÔTES (21.12, autorisation du Chef, LISTE-BLOQUE-HOTES-1221) : ce fichier est inscrit dans V2_HOSTS → anschluss/appStand.js,
+ *  echt.js, teilRechnen1220.js, vertragEcht.js. Clé fix:planspiel_l13_ecrans_v2_1221 (livrée AUS, pas de ligne dans plan.js) :
+ *  AUS = LADEN ci-dessus (rien de la V2 importé par ce fichier, mêmes mots) ; AN = LADEN_V2 : les quatre modules lus directement
+ *  (import() dynamique, seulement sous la clé) → « Vertragsprüfung der Woche » et « Neu gerechnet » réels (leurs clés de lecture). */
+export const ECRANS_V2_SCHALTER = "fix:planspiel_l13_ecrans_v2_1221";
+export const ecransV2An = (an = schalterAn) => sicher(an, ECRANS_V2_SCHALTER);
+export const LADEN_V2 = () => Promise.all([import("../../v2/anschluss/appStand.js"), import("../../v2/anschluss/echt.js"), import("../../v2/anschluss/vertragEcht.js"), import("../../v2/anschluss/teilRechnen1220.js")])
+  .then(([A, E, V, T]) => ({ stand: A.appStand, lauf: E.lauf, laufBereit: E.laufBereit, lageVertragAlle: V.lageVertragAlle, teilStand: T.teilStand }));
 const jetztMs = () => (typeof performance !== "undefined" && performance.now ? performance.now() : Date.now());
 
 /**
  * La lecture (async, une fois par lecture de l'hôte) → { vertrag, prioritaet, zeit, teil } : des MOTS seulement.
  * `an` : lecteur de clés ; `laden` : les modules ; `uhr` : l'horloge de MESURE.
  */
-export async function ficheVertragLesen({ heute = "", an = schalterAn, laden = LADEN, uhr = jetztMs } = {}) {
+export async function ficheVertragLesen({ heute = "", an = schalterAn, laden: laden0 = null, uhr = jetztMs } = {}) {
+  const laden = laden0 || (ecransV2An(an) ? LADEN_V2 : LADEN);
   const leer = (z = NG) => ({ vertrag: z, prioritaet: PRIORITAET_TEXT, zeit: "nicht gemessen", teil: sicher(an, TEIL) ? NG : AUS_TEXT });
   if (!sicher(an, ECHTE_DATEN)) return leer();
   const M = await Promise.resolve().then(laden).catch(() => null);

@@ -366,6 +366,7 @@ describe("pureté, paie, AUS", () => {
     "src/modules/planspiel1215/host/KanalOrt1221.jsx": ["ansicht/tausch/TauschVerlauf.jsx", "ansicht/tausch/tauschVerlaufEcht.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
     "src/modules/planspiel1215/host/assistentStimmeBlock1221.jsx": ["gedaechtnis/rahmenZeilen.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : « So wurde gerechnet »
     "src/modules/planspiel1215/host/pupitre/PilotPult.jsx": ["ansicht/pilot/V2Pilot.jsx"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : §17.3, §17.4
+    "src/modules/planspiel1215/host/ficheVertrag1221.js": ["anschluss/appStand.js", "anschluss/echt.js", "anschluss/teilRechnen1220.js", "anschluss/vertragEcht.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
