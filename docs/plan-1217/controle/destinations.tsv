@@ -483,3 +483,6 @@ c3/rouges77-p1-1221	dd4c411c26	prod (rouges, bancs et outils seuls)	n°157
 c3/rouges77-p2-1221	11b136504e	prod (rouges, bancs seuls)	n°157
 c3/rouges77-p3-1221	c79f8d947a	prod (rouges, bancs seuls)	n°157
 c3/rouges77-p4-1221	ffcd95d449	prod (rouges, bancs seuls + GARDE-K77.txt)	n°157
+c3/planspiel-hotes-l11-1221	17d420d291	prod (vrais écrans L11 ; clé fix:planspiel_l11_ecrans_v2_1221 AN)	n°153
+c3/planspiel-hotes-l13-1221	614b3f0cd5	prod (vrais écrans L13 ; clé fix:planspiel_l13_ecrans_v2_1221 AN)	n°153
+c3/planspiel-hotes-l8-1221	0ff75ed7aa	prod (L8 suite §4.1, nachtrag H4 ③ autorisé par le Chef ; SQL COORD2)	Chef 21.12
