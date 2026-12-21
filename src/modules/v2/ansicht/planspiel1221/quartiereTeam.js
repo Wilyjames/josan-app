@@ -14,6 +14,7 @@
 //  JAMAIS de nom de personne ici : les postes sont des fonctions, les Schichten des jours et des Baustellen.
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
+import { planspielPraeferenzenAn, praeferenzenModell } from "./praeferenzen.js";   // L14 P-V2-PRAEFERENZEN 1221 (clé planspiel:v2_praeferenzen_1221 AUS : rien)
 import { postenNachPrioritaet, PRIORITAET_NICHT_HINTERLEGT } from "../../modell/auftrag.js";
 import { vertragPrioritaetAn, V2_VERTRAG_PRIORITAET } from "../../modell/schalter.js";
 import { BETT_TEXT } from "../../ressourcen/betten.js";
@@ -113,5 +114,6 @@ export function ressourcenModell(lauf, { rechte = null } = {}) {
 /** Ce que la couche passe à la vue : AUS → l'entrée elle-même (même objet). */
 export function quartiereTeamDazu(eintrag, { an = schalterAn, lauf = null, rechte = null } = {}) {
   if (!quartiereTeamAn(an) || !eintrag || eintrag.art !== "innen" || !istObj(eintrag.modell)) return eintrag;
-  return { ...eintrag, modell: { ...eintrag.modell, team1221: { posten: postenModell(lauf, { rechte }), ressourcen: ressourcenModell(lauf, { rechte }) } } };
+  let praef = false; try { praef = planspielPraeferenzenAn(an); } catch { praef = false; }   // L14 1221 : ④ Vorlieben (AUS : le modèle d'hier, mêmes clés)
+  return { ...eintrag, modell: { ...eintrag.modell, team1221: { posten: postenModell(lauf, { rechte }), ressourcen: ressourcenModell(lauf, { rechte }), ...(praef ? { praeferenzen: praeferenzenModell(lauf, { rechte }) } : {}) } } };
 }

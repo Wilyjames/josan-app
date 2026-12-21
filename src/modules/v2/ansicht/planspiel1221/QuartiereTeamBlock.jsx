@@ -13,6 +13,7 @@ import { teamUnterkunftAn, TEAM_UNTERKUNFT } from "../../teamUnterkunft1219/scha
 import { V2Stil } from "../Teile.jsx";
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
 import { useLeser } from "../../anschluss/leserHook.js";
+import { PraeferenzenTeil, TEXT as PRAEF_TEXT } from "./PraeferenzenTeil.jsx";   // L14 1221 : ④ (rendu seulement si team.praeferenzen, clé planspiel:v2_praeferenzen_1221 AN)
 
 export const TEXT = Object.freeze({
   titel: "Team, Posten, Ressourcen",
@@ -113,6 +114,7 @@ export function QuartiereTeamBlock({ team, stand = undefined, L = undefined, tea
       <div className="pq-teil" data-teil="team"><h3>{TEXT.team}</h3><p>{TEXT.teamWas}</p><TeamTeil teamAn={tAn} stand={stand === undefined ? s0 : stand} L={L === undefined ? L0 : L} /></div>
       <div className="pq-teil" data-teil="posten"><h3>{TEXT.posten}</h3><p>{TEXT.postenWas}</p><PostenTeil m={t.posten} /></div>
       <div className="pq-teil" data-teil="ressourcen"><h3>{TEXT.res}</h3><p>{TEXT.resWas}</p><RessourcenTeil m={t.ressourcen} /></div>
+      {t.praeferenzen ? <div className="pq-teil" data-teil="praeferenzen"><h3>{PRAEF_TEXT.titel}</h3><PraeferenzenTeil m={t.praeferenzen} L={L === undefined ? L0 : L} stand={stand === undefined ? s0 : stand} /></div> : null}
     </section>
   );
 }
