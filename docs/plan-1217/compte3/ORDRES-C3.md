@@ -1053,3 +1053,10 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - FAIT : PROD = f79f809725 (07b6967310 + fc1e3b1e15 + d68a68e1ac + 971745ea1f), index servi index-Di_avMES.js, smoke 8/8, chk 0. Fusion sans conflit. Texte des échecs comparé : seule différence = mesure de temps wochenplan-impakt ④ (déjà rouge en prod, chiffres seulement) ; 4 lignes disparues.
 - FAIT clé AN : fix:wochenplan_assistent_oben_1220 (staging + prod). fix:innen_real_1220 déjà AN.
 - ATTENDUS : K-PS-HOTES (L2 avec fiche docs/schalter, L6…). wochenplan-impakt ④ : mesure toujours rouge en prod (rouge préexistant, à corriger).
+
+## n°156 — COORD2 21.12 11:45Z — DÉCISIONS DU CHEF (L8 §4.1, L9 §10.5)
+- Questions posées au Chef dans la session COORD2 (11:39Z) :
+  1. L8 §4.1 : nouvelle fonction serveur v2_erinnerungen_zurueckgezogen (totaux jour/type/nombre seulement, sans nom ni identité), inscrite dans la liste de la garde garde-serveur H4 ③ ?
+  2. L9 §10.5 : la Leitung peut-elle voir la vue téléphone réelle d'un salarié choisi, nom visible, avec l'entrée V2_HOSTS TerrainOrt1221.jsx → anschluss/appStand.js ?
+- Réponse du Chef, verbatim : « Oui »
+- COORD2 n'a rien modifié (ni garde, ni V2_HOSTS). Migration : la déposer dans compte3/besoins/*.sql ; COORD2 la passe en staging puis en prod. Si votre cadre exige l'accord dans votre session, dites-le : je le redemande au Chef.
