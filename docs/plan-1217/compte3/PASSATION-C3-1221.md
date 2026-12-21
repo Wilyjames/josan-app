@@ -102,3 +102,36 @@ L'état de chaque fenêtre sera ajouté plus bas, à mesure qu'elles répondent.
 - cmp.py : compare deux sorties JSON de vitest (nouveaux rouges, disparus).
 - lot_fini : docs/plan-1217/controle/lot_fini.py <branche> <sha10> <fenêtre> C3.
 - missions-a-lancer-par-le-chef.md et mission-coord2-tests-lisent-paie.md : textes de mission.
+
+### K-PS-HOTES (arrêtée 16:43)
+- c3/planspiel-hotes-l9b-1221 c4ca161580, poussée, rien de non commité :
+  - statusVon §10.5 sous fix:planspiel_l9b_status_1221 (AUS), avec sa fiche ;
+  - lecteur pur app_state state:conf et state:conf2 par appSupabase() (kern/appTor.js en V2_HOSTS) ;
+  - bancs verts en UTC et Berlin : égalité 13/13, paie 3/3, Terrain + zeit 59/59, R33 48/48.
+- ATTENTION : l9b RÉEXPORTE depuis woche.js, bestaetigung/logic.js et versionierung.js. C'est refusé par n°164, mais redevient possible si la règle de paie tombe. Le lecteur, l'écran, le banc ⑧ et la fiche se réutilisent tels quels.
+- L9 7c42b5186a (réexport, refusé par n°164).
+- Étape exacte, en suivant n°164 :
+  1. l9c depuis d38e6bccfa : copie dans schichtKern.js, 0 ligne dans woche, logic et lohn, banc d'égalité en exécution paie ;
+  2. l9d depuis l9c : copie de statusFuer, normFeld, normZeit, normOrt et leseLegacyConf, puis report du lecteur et de l'écran de c4ca161580 ;
+  3. bancs de paie, voisins, lot_fini, RENDU.
+  l9e est annulé.
+- Points d'attention :
+  - supabase.js mène à la paie : passer par appSupabase() ;
+  - garde-ecran déjà rouge en prod (innenQuellen1220.js:132) ;
+  - COORD2 doit confirmer la table KV (app_state, ou bestaetigung_kv_eintraege par compte), les clés, la RLS pour la Leitung, et que la colonne value est bien du JSON.
+
+### K-ROUGES-77 (arrêtée 16:43)
+- Aucun travail non commité. Fiche d'état : c3/rouges77-sg-1221 9aefceb0ec, docs/plan-1217/controle/rouges77/ETAT-K77.md (+ GARDE-K77.txt, 104 fichiers).
+- Paquets :
+  - P1 dd4c411c26, P2 11b136504e, P3 c79f8d947a, P4 ffcd95d449, P6 dff1f6807d : en prod ;
+  - P5 529bc9ddc1 : classement seul ;
+  - P7 f21ad8ec4b : 3 bancs, bâti sur la base abandonnée 7c42b5186a.
+- FINI : 33 bancs corrigés, plus wochenplan-impakt (cbea83d3eb).
+- RESTE, mesuré sous la garde :
+  - 8 PROUVÉS : 1 LN/Zuschläge, 1 packWeek, 1 Bestätigung, 2 absences, 2 weekIndexForDate/problemSchichten, 1 Durchführung ;
+  - 11 PROUVÉS de P5 ;
+  - 42 BLOQUÉ-GARDE : 13 lectures refusées, 14 listages ou git cachés, 5 bancs NON PROUVÉ d'eux-mêmes, 2 instantanés du compte 1, 7 autres.
+- Étape exacte : rejouer les 104 de GARDE-K77 sur a008fbceed (sans garde), en UTC puis Berlin. La commande est dans ETAT-K77.md.
+
+### Fin
+- Toutes les fenêtres du compte 3 sont arrêtées. La ronde automatique de COORD3 (trig_01N2xic4Wbk1s65uQoFJyZ8t) est désactivée. COORD3 s'arrête.
