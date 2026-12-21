@@ -12,7 +12,7 @@ import { V2Stil, NeuMarke } from "../ansicht/Teile.jsx";
 import { lauf, abgeleitetDa, laufBereit } from "./echt.js";
 import { laufWorkerAn } from "./laufHintergrund.js";   // PERF-LAUF (clé perf:lauf_worker_1218, AUS)
 import { rechnenSchrittweise, neueAnfrage, fortschrittText } from "./rechnen.js";
-import { QuellenBand, useAppStand, heuteIso } from "./QuellenBand.jsx";
+import { QuellenBand, useAppStand, heuteIso } from "./QuellenBand.jsx"; import { quellenUnten } from "../ansicht/quellenUnten1221Punkt.js";   /* C2-QUELLEN-UNTEN : css:v2_quellen_unten_1221 (AUS : l'élément tel quel) */
 
 export const SYNC_SCHWELLE = 40;
 
@@ -67,7 +67,7 @@ export function MitFortschritt({ titel, anker, children }) {
       <div className="v2e-karte v2e-neu" data-held="">
         <NeuMarke />
         <p className="v2e-ueber">{tt(`${titel} · echte Woche`)}</p>
-        <QuellenBand />
+        {quellenUnten(<QuellenBand />)}
         <RechnenBand s={s} />
       </div>
     </section>

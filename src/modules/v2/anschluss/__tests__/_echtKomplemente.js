@@ -15,6 +15,12 @@ export const ECHT_KOMPLEMENTE = Object.freeze([
   // K-TEAM-ECRAN (c3/team-ecran-1219, concept:v2_team_ecran_1219 ; AUS : null) — croisement c3/croisement-r48-team-v2-1219
   [' import NeueBaustelleKarte from "../ansicht/teamEcran1219/NeueBaustelleKarte.jsx";   // K-TEAM-ECRAN (C3 19.12) : concept:v2_team_ecran_1219 AUS → null, rien calculé ni rendu', ""],
   ["<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}", ""],
+  // C2-QUELLEN-UNTEN (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) — 5 lignes complétées, 0 ajoutée.
+  [' import { quellenUnten } from "../ansicht/quellenUnten1221Punkt.js";   /* C2-QUELLEN-UNTEN : css:v2_quellen_unten_1221 (AUS : l\'élément tel quel) */', ""],
+  ["{quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 1/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}", "<QuellenBand />"],
+  ["{quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 2/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}", "<QuellenBand />"],
+  ["{quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 3/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}", "<QuellenBand />"],
+  ["{quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 4/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}", "<QuellenBand />"],
 ].map((p) => Object.freeze(p)));
 
 // ============================================================

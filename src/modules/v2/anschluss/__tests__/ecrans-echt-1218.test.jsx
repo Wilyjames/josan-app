@@ -258,6 +258,9 @@ const LOT_ZEILEN = Object.freeze({
     ['import { ohneDazu, ohneMarkeAn } from "./ohneMarke1219.js";   /* css:v2_ohne_marke_1219 (AUS : rien) */\n', ""],
     [" + ohneDazu()}</style>;", "}</style>;"],
     ["export const NeuMarke = () => ohneMarkeAn() ? null : <span", "export const NeuMarke = () => <span"],
+    // C2-QUELLEN-UNTEN (css:v2_quellen_unten_1221, AUS → l'élément tel quel) : 2 lignes existantes complétées, aucune ajoutée
+    [' import { quellenUnten } from "./quellenUnten1221Punkt.js";   /* C2-QUELLEN-UNTEN : css:v2_quellen_unten_1221 (AUS : l\'élément tel quel) */', ""],
+    ["return quellenUnten(<QuellenBand />);", "return <QuellenBand />;"],
   ],
 });
 const zeilenDazu = (f) => (LOT_ZEILEN[f] || []).reduce((n, [nach, vor]) => n + ((nach.match(/\n/g) || []).length - (vor.match(/\n/g) || []).length), 0);

@@ -5,7 +5,7 @@
 import { tt } from "../../../i18n.js";
 import { V2E_CSS, V2E_ECHT_CSS } from "./stil.js"; import { daumenCss } from "./daumen/stil.js";   /* I154p : fix:v2_daumen_ziel_1219 (AUS : "", la feuille d'hier à l'octet) */ import { ciblesDazu } from "./tippziele1219.js"; import { feinDazu } from "./feinschliff1219.js";   /* css:v2_feinschliff_1219 (AUS : "") */   /* fix:v2_r2_cibles_1219 (AUS : "") */ import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */ import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 import { ohneDazu, ohneMarkeAn } from "./ohneMarke1219.js";   /* css:v2_ohne_marke_1219 (AUS : rien) */
-import { kennungText, kennungTitel } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { KOPIE_SATZ } from "./tranche172.js"; import { QuellenBand } from "../anschluss/QuellenBand.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : rien) */
+import { kennungText, kennungTitel } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { KOPIE_SATZ } from "./tranche172.js"; import { QuellenBand } from "../anschluss/QuellenBand.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : rien) */ import { quellenUnten } from "./quellenUnten1221Punkt.js";   /* C2-QUELLEN-UNTEN : css:v2_quellen_unten_1221 (AUS : l'élément tel quel) */
 
 export const V2Stil = () => <style>{(v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS) + daumenCss() + ciblesDazu() + feinDazu() + ohneDazu()}</style>;   /* RECETTE VISUELLE 19.12 : données réelles AN → V2E_ECHT_CSS (cartes à 390) ; AUS : V2E_CSS seul, à l'octet */
 export const NeuMarke = () => ohneMarkeAn() ? null : <span className="v2e-marke" data-v2-neu="">{tt("neu · V2")}</span>;
@@ -17,7 +17,7 @@ const IKON = {
   nicht_moeglich: <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />,
 };
 
-export function KopieBand() { if (v2EchteDatenAn()) return <QuellenBand />;
+export function KopieBand() { if (v2EchteDatenAn()) return quellenUnten(<QuellenBand />);
   return (
     <p className="v2e-kopie" role="note" data-v2-kopie="">
       <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="8" height="9" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M5.5 4.5V3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-.5.5h-2" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>

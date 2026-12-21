@@ -1,0 +1,22 @@
+{
+ "kopie:kopie:absent": "b6c703a6a5fc4c62aaefccd5863d9765f7dd9107691a5b1be6e68138c7933d4f",
+ "qzv:kopie:absent": "04bed669ef083f323da8a9f3480692e00839e7e1e78d0a17e19aaad8fb1718ce",
+ "kopie:kopie:aus": "b6c703a6a5fc4c62aaefccd5863d9765f7dd9107691a5b1be6e68138c7933d4f",
+ "qzv:kopie:aus": "04bed669ef083f323da8a9f3480692e00839e7e1e78d0a17e19aaad8fb1718ce",
+ "kopie:kopie:AN": "b6c703a6a5fc4c62aaefccd5863d9765f7dd9107691a5b1be6e68138c7933d4f",
+ "qzv:kopie:AN": "04bed669ef083f323da8a9f3480692e00839e7e1e78d0a17e19aaad8fb1718ce",
+ "kopie:kopie:wahr": "b6c703a6a5fc4c62aaefccd5863d9765f7dd9107691a5b1be6e68138c7933d4f",
+ "qzv:kopie:wahr": "04bed669ef083f323da8a9f3480692e00839e7e1e78d0a17e19aaad8fb1718ce",
+ "kopie:kopie:leer": "b6c703a6a5fc4c62aaefccd5863d9765f7dd9107691a5b1be6e68138c7933d4f",
+ "qzv:kopie:leer": "04bed669ef083f323da8a9f3480692e00839e7e1e78d0a17e19aaad8fb1718ce",
+ "kopie:echt:absent": "5781c631e451a5390530a5f30fbf1ed49df2439e06cd3a2fa8fe265e1d18aab2",
+ "qzv:echt:absent": "04bed669ef083f323da8a9f3480692e00839e7e1e78d0a17e19aaad8fb1718ce",
+ "kopie:echt:aus": "5781c631e451a5390530a5f30fbf1ed49df2439e06cd3a2fa8fe265e1d18aab2",
+ "qzv:echt:aus": "04bed669ef083f323da8a9f3480692e00839e7e1e78d0a17e19aaad8fb1718ce",
+ "kopie:echt:AN": "5781c631e451a5390530a5f30fbf1ed49df2439e06cd3a2fa8fe265e1d18aab2",
+ "qzv:echt:AN": "04bed669ef083f323da8a9f3480692e00839e7e1e78d0a17e19aaad8fb1718ce",
+ "kopie:echt:wahr": "5781c631e451a5390530a5f30fbf1ed49df2439e06cd3a2fa8fe265e1d18aab2",
+ "qzv:echt:wahr": "04bed669ef083f323da8a9f3480692e00839e7e1e78d0a17e19aaad8fb1718ce",
+ "kopie:echt:leer": "5781c631e451a5390530a5f30fbf1ed49df2439e06cd3a2fa8fe265e1d18aab2",
+ "qzv:echt:leer": "04bed669ef083f323da8a9f3480692e00839e7e1e78d0a17e19aaad8fb1718ce"
+}

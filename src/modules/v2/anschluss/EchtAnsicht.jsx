@@ -15,7 +15,7 @@ import { tt } from "../../../i18n.js";   /* R2 (19.12, COORD) : la fonction dans
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx"; import { datumDe } from "../ansicht/datum1219.js";   /* fix:v2_r2_datum_1219 (AUS : la valeur inchangée) */
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
 import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise, funktionR2 } from "./echt.js"; import { heuteVerdikte } from "./heuteDatiert.js"; import { appStandZeiten } from "./appStand.js";
-import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx";
+import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx"; import { quellenUnten } from "../ansicht/quellenUnten1221Punkt.js";   /* C2-QUELLEN-UNTEN : css:v2_quellen_unten_1221 (AUS : l'élément tel quel) */
 import { useLeser } from "./leserHook.js"; import { mitRechten } from "../ansicht/mzRechte/rechteUngelesen.js";   // c3 mz01 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : droits non lus → « nicht gelesen », hors V2MeinZwilling (épinglé)
 import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
 import { MitFortschritt } from "./Fortschritt.jsx"; import NeueBaustelleKarte from "../ansicht/teamEcran1219/NeueBaustelleKarte.jsx";   // K-TEAM-ECRAN (C3 19.12) : concept:v2_team_ecran_1219 AUS → null, rien calculé ni rendu
@@ -46,7 +46,7 @@ export function EchtWochenplan() {
           <p className="v2e-ueber">{tt("Wochenplan · Verdikt je Schicht")}</p>
           <h3>{d.von ? datumDe(`${d.von} – ${d.bis}`) : tt("Keine Woche gelesen")}</h3>
         </div>
-        <QuellenBand />
+        {quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 1/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}
         {d.verweigert ? <Verweigert L={L} /> : d.zeilen.length ? (
           <div className="v2e-scroll">
             <table className="v2e-plan" data-tabelle="wochenplan-v2-echt">
@@ -92,7 +92,7 @@ function DossierInhalt({ zu = null }) {
         <NeuMarke />
         <p className="v2e-ueber">{tt("Zwei Baustellen, ein Mitarbeiter · echte Woche")}</p>
         <h2>{tt(d.faelle.length ? "Wer ist zur selben Zeit zweimal eingeplant?" : (d.quellen || {}).Wochenplan === "gelesen" ? "Niemand ist zur selben Zeit zweimal eingeplant." : "Doppelbelegungen: nicht gelesen")}</h2>{/* R2 R-7 (19.12) : « niemand » seulement sur une semaine LUE */}
-        <QuellenBand />
+        {quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 2/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}
         {zu ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" onClick={zu}>{tt("Dossier schließen")}</button></div> : null}
       </div>
       {d.faelle.map((f) => (
@@ -129,7 +129,7 @@ function VergleichInhalt() {
         <NeuMarke />
         <p className="v2e-ueber">{tt("Vergleich · echte Woche")}</p>
         <h2>{tt("Welche Variante trägt?")}</h2>
-        <QuellenBand />
+        {quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 3/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}
       </div>
       <div className="v2e-karte v2e-vgl-tabelle" data-ansicht="tabelle">
         <div className="v2e-scroll"><table data-tabelle="vergleich">
@@ -164,7 +164,7 @@ function KriseInhalt() {
         <p className="v2e-ueber">{tt("Szenarien · echte Woche")}</p>
         <h2>{tt(k.titel)}</h2>
         <p className="v2e-kopie" role="note">{tt("Simulation · keine Änderungen am Einsatzplan")}</p>
-        <QuellenBand />
+        {quellenUnten(<QuellenBand />)}{/* C2-QUELLEN-UNTEN 4/4 (css:v2_quellen_unten_1221 ; AUS : l'élément tel quel) */}
       </div>
       <div className="v2e-raster" data-zwei="">
         <div className="v2e-karte"><h3>{tt("Was fehlt")}</h3>

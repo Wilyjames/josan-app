@@ -17,7 +17,7 @@
 // ============================================================
 import { berlinTeile, isoWoche } from "../kern/zeit.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { quellenZeit } from "./quellenZeit.js";
+import { quellenZeit } from "./quellenZeit.js"; import { quellenUntenAn } from "../ansicht/quellenUnten1221Schalter.js";   // C2-QUELLEN-UNTEN (AUS : rien)
 import { quelleBewerten, antwortGilt } from "../zeit/zeitachse.js";
 
 export const V2_QUELLEN_ZEIT_VOLL = "concept:v2_quellen_zeit_voll_1219";
@@ -76,7 +76,7 @@ export function quellenZeitVoll(a, { zeiten = {}, weeks = null, von = "", L = nu
     const lese = Number.isInteger(r.um) ? `gelesen am ${datumUhr(r.um)}` : "Lesezeit nicht gemessen";
     const abgelaufen = w ? jetzt > gueltigBis : r.zustand === "veraltet";   // sans constat : la règle d'avant, inchangée
     const gilt = gueltigBis == null ? "" : abgelaufen ? ` · abgelaufen seit ${datumUhr(gueltigBis)}` : ` · gültig bis ${datumUhr(gueltigBis)}`;
-    return { ...r, gueltigBis, text: `${r.quelle}: ${r.zustand} · ${lese}${gilt}` };
+    return { ...r, gueltigBis, text: quellenUntenAn() && r.zustand === "nicht gelesen" ? `${r.quelle}: ${r.zustand}` : `${r.quelle}: ${r.zustand} · ${lese}${gilt}` };   // C2-QUELLEN-UNTEN (css:v2_quellen_unten_1221 AN) : « nicht gelesen » sans « gelesen am / gültig bis » ; AUS : la ligne d'hier
   });
   const w = z.wochen;
   const wtext = (x, wort) => `${wort} ${datumText(x.von)}–${datumText(x.bis)}: ${x.gelesen ? "gelesen" : "nicht gelesen"}`;
