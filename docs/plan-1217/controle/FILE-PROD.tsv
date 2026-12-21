@@ -744,3 +744,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T14:29Z	c3/rouges77-p6-1221	dff1f6807d	K-ROUGES-77	C3	CONTROLE-OK	-	-	base f25c95657b (1 commits)
 2026-12-21T14:33Z	reprise/c2-hotfix-h64-1221	291206b855	COORD2	C3	CONTROLE-OK	-	fix:v2_lage_quellen_doppelt_1221	base 9a43e15281 (10 commits)
 2026-12-21T14:42Z	c3/planspiel-hotes-l14-1221	0719784884	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l14_ecrans_v2_1221	base f25c95657b (3 commits)
+2026-12-21T14:55Z	c3/v2-lage-schnell4-1221	e4e5a51585	K-LAGE-4	C3	CONTROLE-OK	-	fix:v2_lage_schnell4_1221	base f25c95657b (3 commits)
