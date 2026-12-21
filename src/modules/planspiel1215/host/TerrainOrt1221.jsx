@@ -8,13 +8,11 @@
 //     La vue réelle d'un salarié n'est lue que sur SON téléphone (ses propres Schichten) : ici « nicht gelesen », jamais un nom.
 //     (V2TerrainLeitung garde SA règle des noms : fix:v2_leitung_kennung_1219, namenRegel du bureau ; rien n'y est changé.)
 //  Clé de l'écran concept:v2_ecran_terrain_1217 AUS : la section le dit, rien d'autre n'est monté. Lecture seule.
+//  REPRISE (21.12, V2_HOSTS gelé n°146) : ce fichier n'importe plus la V2. V2TerrainLeitung.jsx, V2TerrainMa.jsx (TerrainMaKarte),
+//  maModell.js et fiktiv.js n'ont aucun hôte inscrit qui les donne (ma-design/MaHeute.jsx garde V2TerrainMa pour lui) → les deux
+//  blocs §10.5 BLOQUÉ : « nicht verfügbar ».
 // ============================================================
-import React, { useMemo } from "react";
-import { V2TerrainLeitung } from "../../v2/ansicht/terrain/V2TerrainLeitung.jsx";
-import { TerrainMaKarte } from "../../v2/ansicht/terrain/V2TerrainMa.jsx";
-import { maSicht } from "../../v2/ansicht/terrain/maModell.js";
-import { maFiktiv } from "../../v2/ansicht/terrain/fiktiv.js";
-import { isoDay } from "../../../lib/dates.js";
+import React from "react";
 import { ecranTerrainZustand } from "./terrainOrt1221.js";
 
 export const TERRAIN_ORT_CSS = `
@@ -30,20 +28,12 @@ export const TEXT = Object.freeze({
   aus: "Das Terrain-Bild der V2 ist ausgeschaltet, nicht gezeigt.",
   heute: "Heute auf den Baustellen (Büro)",
   telefon: "So sieht es der Mitarbeiter auf dem Telefon",
-  beispiel: "Beispiel auf der Kopie mit erfundenen Schichten, damit du die Form siehst.",
+  gesperrt: "nicht verfügbar",
   echt: "Die echte Ansicht eines Mitarbeiters: nur auf seinem eigenen Telefon. Hier: nicht gelesen.",
 });
 
-/** La forme du téléphone sur la copie (même calcul que la copie de l'écran : maSicht(maFiktiv(heute))). */
-export function TelefonBeispiel({ jetzt = null }) {
-  const z = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
-  const heute = isoDay(z);
-  const sicht = useMemo(() => maSicht({ schichten: maFiktiv(heute), online: true, jetztMs: z.getTime() }), [heute]);   // eslint-disable-line react-hooks/exhaustive-deps
-  return <TerrainMaKarte sicht={sicht} kopie />;
-}
-
-/** La section. `zustand` / `jetzt` : portes des bancs. */
-export function TerrainOrt({ zustand = ecranTerrainZustand, jetzt = null }) {
+/** La section. `zustand` : porte des bancs. */
+export function TerrainOrt({ zustand = ecranTerrainZustand }) {
   const an = (() => { try { return zustand() === "an"; } catch { return false; } })();
   return (
     <section className="pli-v2terrain" aria-label={TEXT.titel} data-v2terrain={an ? "an" : "aus"}>
@@ -53,10 +43,9 @@ export function TerrainOrt({ zustand = ecranTerrainZustand, jetzt = null }) {
       {!an ? <p data-teil-block="10.5">{TEXT.aus}</p> : (
         <>
           <h3 data-teil-titel="10.5-heute">{TEXT.heute}</h3>
-          <div data-teil-block="10.5-heute"><V2TerrainLeitung /></div>
+          <p data-teil-block="10.5-heute" data-nicht-verfuegbar="">{TEXT.heute}: {TEXT.gesperrt}</p>
           <h3 data-teil-titel="10.5-telefon">{TEXT.telefon}</h3>
-          <p data-v2terrain-beispiel="">{TEXT.beispiel}</p>
-          <div data-teil-block="10.5-telefon"><TelefonBeispiel jetzt={jetzt} /></div>
+          <p data-teil-block="10.5-telefon" data-nicht-verfuegbar="">{TEXT.telefon}: {TEXT.gesperrt}</p>
           <p data-v2terrain-echt="nicht">{TEXT.echt}</p>
         </>
       )}

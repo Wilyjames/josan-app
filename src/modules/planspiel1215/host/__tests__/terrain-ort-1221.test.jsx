@@ -3,7 +3,7 @@
 //   ① la clé : littérale, exactement « an » ; une ligne dans v2/pilot/plan.js ; une fiche avec son retour ; le pied au registre ;
 //   ② AUS : l'intérieur de « Der Mitarbeiter macht die Stunde » s'ouvre sans pied ;
 //   ③ AN : prof.mitarbeiter reçoit le pied ; un autre lieu : rien ;
-//   ④ la section : clé de l'écran Terrain AUS → « ausgeschaltet », rien monté ; AN → V2TerrainLeitung + le téléphone sur la COPIE
+//   ④ la section : clé de l'écran Terrain AUS → « ausgeschaltet », rien monté ; AN → REPRISE (V2_HOSTS gelé) : les deux blocs « nicht verfügbar »
 //      (bandeau « Kopie », « Baustelle A / B »), la vue réelle « nicht gelesen » ; aucun nom, aucun ✓ ;
 //   ⑤ règles d'écran.
 //  DONNÉES INVENTÉES. Rien n'est lu au serveur, rien n'est écrit.
@@ -93,16 +93,17 @@ describe("④ la section", () => {
     expect(h).toContain(TEXT.aus);
     expect(h).not.toContain("v2.terrain.");
   });
-  it("AN : le jour (bureau) et le téléphone sur la COPIE, annoncé comme exemple ; la vue réelle « nicht gelesen » ; aucun ✓", () => {
+  it("REPRISE (V2_HOSTS gelé, n°146) — AN : les deux blocs « nicht verfügbar » (BLOQUÉ) ; la vue réelle « nicht gelesen » ; aucun ✓", () => {
     const h = renderToStaticMarkup(<TerrainOrt zustand={() => "an"} jetzt={jetzt} />);
     expect(h).toContain('data-v2terrain="an"');
-    expect(h).toContain('data-anker="v2.terrain.leitung"');
-    expect(h).toContain('data-anker="v2.terrain.ma"');
-    expect(h).toContain(TEXT.beispiel);
+    expect(h).toMatch(/data-teil-block="10\.5-heute" data-nicht-verfuegbar="">[^<]*: nicht verfügbar</);
+    expect(h).toMatch(/data-teil-block="10\.5-telefon" data-nicht-verfuegbar="">[^<]*: nicht verfügbar</);
+    expect(h).not.toContain("v2.terrain.");
     expect(h).toContain('data-v2terrain-echt="nicht"');
-    expect(h).toContain("Baustelle A");
-    expect(h).toMatch(/Kopie/);
     expect(h).not.toMatch(/✓|✔/);
+  });
+  it("aucun fichier du lot hors v2 n'importe la V2", () => {
+    for (const f of ["terrainOrt1221.js", "TerrainOrt1221.jsx", "pied1221/terrainOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
   });
   it("la clé de l'écran Terrain : exactement « an »", () => {
     expect(ECRAN_TERRAIN).toBe("concept:v2_ecran_terrain_1217");
