@@ -8,12 +8,17 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { V2Pilot, PILOT_SICHT } from "../../../v2/ansicht/pilot/V2Pilot.jsx";
 import { REIHENFOLGE, REIHENFOLGE_SATZ } from "./pilotReihenfolge.js";
+//  FIX 1221 (K-PS-FIX-PROD, compte 3) : V2_HOSTS ne nomme pas ce fichier, et aucun hôte inscrit ne rend V2Pilot de façon
+//  synchrone (pilotHost.jsx le charge à la demande) → l'import de v2 est retiré. « Phasen und Ablauf » : « nicht verfügbar »
+//  (BLOQUÉ, cause : pas d'hôte inscrit vers ansicht/pilot/V2Pilot.jsx). PILOT_SICHT : la constante pure de V2Pilot.jsx:27, recopiée.
+const PILOT_SICHT = Object.freeze(["chefin", "master"]);
+const NICHT_VERFUEGBAR = "nicht verfügbar";
+function PilotNichtVerfuegbar() { return <p className="pp-hinweis" data-pilot-nicht-verfuegbar="">{tt(NICHT_VERFUEGBAR)}</p>; }
 
 const REITER = [["reihenfolge", "Reihenfolge L0–L7"], ["phasen", "Phasen und Ablauf"]];
 
-export default function PilotPult({ profil = null, Pilot = V2Pilot, start = "reihenfolge" }) {
+export default function PilotPult({ profil = null, Pilot = PilotNichtVerfuegbar, start = "reihenfolge" }) {
   const [reiter, setReiter] = useState(start);
   if (!PILOT_SICHT.includes(profil)) return null;
   return (
