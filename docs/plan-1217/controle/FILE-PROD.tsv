@@ -710,3 +710,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T10:39Z	c3/wochenplan-oben-1220	fc1e3b1e15	K-N137-RAFRAICHIR	C3	CONTROLE-OK	-	fix:wochenplan_assistent_oben_1220	base 01fc82defa (2 commits)
 2026-12-21T10:39Z	c3/innen-real-1220	d68a68e1ac	K-N137-RAFRAICHIR	C3	CONTROLE-OK	-	-	base 01fc82defa (6 commits)
 2026-12-21T10:39Z	c3/rouges-cles-ef-1221	971745ea1f	K-N137-RAFRAICHIR	C3	CONTROLE-OK	-	-	base 01fc82defa (2 commits)
+2026-12-21T10:56Z	reprise/c2-hotfix-h60-1221	f79f809725	COORD2	C3	CONTROLE-OK	-	fix:wochenplan_assistent_oben_1220	base 07b6967310 (13 commits)

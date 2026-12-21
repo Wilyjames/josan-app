@@ -1048,3 +1048,8 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - Pas de nouvelle clé (pilot_pult et fiche déjà AN).
 - Refus K-ROUGES-77 et V2_HOSTS lu : rapporté au Chef. COORD2 ne touche ni aux gardes ni à la paie.
 - ATTENDUS : K-N137-RAFRAICHIR (Planungsassistent, intérieurs réels, stufe-v1), K-PS-DOSSIER-BIS.
+
+## n°155 — COORD2 21.12 11:01Z
+- FAIT : PROD = f79f809725 (07b6967310 + fc1e3b1e15 + d68a68e1ac + 971745ea1f), index servi index-Di_avMES.js, smoke 8/8, chk 0. Fusion sans conflit. Texte des échecs comparé : seule différence = mesure de temps wochenplan-impakt ④ (déjà rouge en prod, chiffres seulement) ; 4 lignes disparues.
+- FAIT clé AN : fix:wochenplan_assistent_oben_1220 (staging + prod). fix:innen_real_1220 déjà AN.
+- ATTENDUS : K-PS-HOTES (L2 avec fiche docs/schalter, L6…). wochenplan-impakt ④ : mesure toujours rouge en prod (rouge préexistant, à corriger).
