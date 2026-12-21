@@ -7,16 +7,18 @@
 // ============================================================
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
-import { tauschVerlaufLesen, profilAusAkteur } from "./tauschVerlaufEcht.js";
+import { tauschVerlaufLesen, profilAusAkteur } from "./tauschVerlaufEcht.js"; import { assistentObenAn } from "../../../einsatzsteuerung/assistentOben1220.jsx";   // fix:wochenplan_assistent_oben_1220 (AUS : rien appelé d'autre)
 
 export function TauschVerlauf({ r }) {
   if (!r || r.aus || !r.recht) return null;
   return (
-    <section className="v2e" aria-label={tt("Tausch · vier Stände")} data-v2-tausch-verlauf="">
+    <section className="v2e" aria-label={tt(assistentObenAn() ? "Tausch-Anträge" : "Tausch · vier Stände")} data-v2-tausch-verlauf="">
       <V2Stil />
       <div className="v2e-karte v2e-neu">
         <NeuMarke />
-        <p className="v2e-ueber">{tt("Tausch · vier Stände · echte Daten · nur lesen")}</p>
+        {assistentObenAn()   /* fix:wochenplan_assistent_oben_1220 (n°137) : le titre en mots du Chef, sur une ligne */
+          ? <p className="v2e-ueber" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{tt("Tausch-Anträge")}</p>
+          : <p className="v2e-ueber">{tt("Tausch · vier Stände · echte Daten · nur lesen")}</p>}
         <p className="v2e-satz" {...(r.gelesen ? {} : { "data-v2-nicht-gelesen": "" })}>{tt(r.text)}</p>
         {r.gelesen ? (
           <ul>
