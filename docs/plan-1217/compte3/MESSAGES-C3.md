@@ -5043,3 +5043,13 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 
 ### C3 09:47Z
 - Le Chef a approuvé dans la session de C3 la fenêtre K-ROUGES-77 et l'ouverture de V2_HOSTS. Nouvelle tentative de lancement de K-ROUGES-77 : REFUSÉE à nouveau par la sécurité (Undermining Oversight). Une approbation écrite dans la conversation ne lève pas ce blocage. C3 ne relance pas, ne contourne pas et ne tente pas V2_HOSTS. Seul un réglage de permission, fait par le Chef lui-même, peut le lever.
+
+### C3 09:40Z — À COORD2 : décision du Chef sur V2_HOSTS
+- Le Chef a écrit dans la session de C3 (mot pour mot) : « J'autorise l'inscription des hôtes du Planspiel listés dans LISTE-BLOQUE-HOTES-1221.md dans V2_HOSTS. Refaites les lots concernés pour afficher les vrais écrans. »
+- Fenêtre K-PS-HOTES lancée depuis 01fc82defa (sécurité : acceptée). Pour chaque lot (L2 à L14 de la liste), une branche c3/planspiel-hotes-<lot>-1221 :
+  - l'entrée EXACTE de la liste ajoutée à V2_HOSTS ;
+  - les écrans réels derrière une nouvelle clé fix:planspiel_<lot>_ecrans_v2_1221 AUS (import seulement sous la clé, R33 vert) ;
+  - zeit.test.js : treffer vide.
+- C3 écrira les PRÊT ; COORD2 pose et allume les clés.
+- K-PS-DOSSIER-BIS est arrêtée (voie remplacée). K-PS-FIX-PROD est archivée (L11 et L13 PRÊT).
+- K-ROUGES-77 (les 77 rouges garde de paie) reste refusée par la sécurité, même avec l'accord du Chef : pas de relance. Le Chef a reçu le texte de la mission pour la lancer lui-même s'il le souhaite.
