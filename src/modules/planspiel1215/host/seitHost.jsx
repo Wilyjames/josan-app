@@ -19,7 +19,17 @@
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import SeitBlick from "../seit/SeitBlick.jsx";
-import { GEBAEUDE, vonFuer, MARGE_MINUTEN } from "../lesen/fil.js";   // la marge et l'heure « von » : celles du lecteur (C1)
+import { GEBAEUDE, vonFuer, MARGE_MINUTEN, lesenFil } from "../lesen/fil.js";   // la marge et l'heure « von » : celles du lecteur (C1)
+import { readFromKarte } from "../../../lib/schalterKarte.js";
+// HOTFIX 21.12 (COORD2, après C2-SINN : « Seit deinem letzten Blick » du haut montrait presque toujours 0) — clé
+//  fix:planspiel_seit_blick_echt_1221, AUS. Cause : « zuletzt gesehen » était réécrit à CHAQUE relecture du pouls tant que la ville
+//  était à l'écran (filLesen → merken) : le « dernier regard » datait de quelques secondes. AN : il n'est écrit qu'au VRAI regard —
+//  quand on referme le journal après l'avoir ouvert (ou qu'on quitte la page journal ouvert) ; tout ce qui était lu est alors « vu »
+//  et le compte repart de là. Fermé, le compte monte avec ce qui arrive depuis le dernier vrai regard. Rien n'est envoyé (ce poste).
+export const FIX_SEIT_BLICK_ECHT_SCHALTER = "fix:planspiel_seit_blick_echt_1221";
+export function seitBlickEchtAn(karte = readFromKarte) {
+  try { const k = karte(); const v = k && typeof k === "object" ? k[FIX_SEIT_BLICK_ECHT_SCHALTER] : null; return v === "an" || v === "ein"; } catch { return false; }
+}
 
 export const MARGE_MS = MARGE_MINUTEN * 60 * 1000;   // É:774 « marge 2 min » (lesen/fil.js#MARGE_MINUTEN)
 export const FIL_MAX = 200;              // É:774 tabelleLesen({ von, max: 200 })
@@ -81,7 +91,7 @@ export function filStand(profil, { porten = FIL_PORTEN } = {}) {
 }
 
 /** Une lecture : depuis la dernière heure lue (ou « zuletzt gesehen ») moins la marge ; fusion sans doublon (id). true = lue. */
-export async function filLesen(S, { porten = FIL_PORTEN, merkbar = true } = {}) {
+export async function filLesen(S, { porten = FIL_PORTEN, merkbar = true, echt = seitBlickEchtAn() } = {}) {
   let lesbar = false; try { lesbar = (await porten.lesbar()) === true; } catch { lesbar = false; }
   S.lesbar = lesbar;
   if (!lesbar) { S.gelesen = false; return false; }
@@ -100,10 +110,22 @@ export async function filLesen(S, { porten = FIL_PORTEN, merkbar = true } = {}) 
   }
   S.bis = start; S.gelesen = true;
   let sichtbar = false; try { sichtbar = porten.sichtbar() === true; } catch { sichtbar = false; }
-  if (sichtbar && merkbar) merken(porten.speicher(), S.profil, S);   // hors « Jetzt » (ZEIT) le journal n'est pas montré : rien n'est « vu »
+  if (sichtbar && merkbar && !echt) merken(porten.speicher(), S.profil, S);   // hors « Jetzt » (ZEIT) le journal n'est pas montré : rien n'est « vu » ; fix:planspiel_seit_blick_echt_1221 AN : jamais au pouls (blickGesehen)
   return true;
 }
 
+/**
+ * fix:planspiel_seit_blick_echt_1221 AN — le VRAI regard : tout ce qui a été lu jusqu'ici est « vu ». « zuletzt gesehen » = l'heure
+ * de la dernière lecture réussie, les ids lus deviennent « gesehen » (la marge de relecture ne les ramène pas), le fil repart vide.
+ * Rien sans lecture réussie (S.bis absent) ni hors « Jetzt ». Gardé sur CE poste seulement. → true si un regard a été retenu.
+ */
+export function blickGesehen(S, { porten = FIL_PORTEN, merkbar = true } = {}) {
+  if (!S || !S.bis || !merkbar) return false;
+  const ids = [...S.roh.keys()].concat(S.gesehen || []);
+  S.zuletzt = S.bis; S.gesehen = [...new Set(ids)].slice(0, FIL_MAX); S.roh = new Map(); S.abgeschnitten = false;
+  const sp = porten.speicher(); if (sp) { try { sp.setItem(merkSchluessel(S.profil), JSON.stringify({ zuletzt: S.zuletzt, gesehen: S.gesehen })); } catch { /* sans stockage : le regard vaut pour cette ouverture */ } }
+  return true;
+}
 /** Ce que le lecteur pur reçoit (host/leser.js → lesenFil) : null = pas lu → « Verlauf nicht gelesen ». */
 export function filQuellen(S) {
   if (!S || !S.gelesen) return { verlauf: null };
@@ -154,7 +176,12 @@ export function seitZeigen(app, { pl = typeof window !== "undefined" ? window.PL
   if (S.fokus) platz.setAttribute("data-seit-fokus", S.fokus); else platz.removeAttribute("data-seit-fokus");
   const fil = app.lesen && app.lesen.fil ? app.lesen.fil : null;
   S.wurzel.render(h(SeitBlick, { fil, offen: S.offen,
-    onUmschalten: () => { S.offen = !S.offen; if (!S.offen) S.fokus = null; seitZeigen(app, { pl, wurzelBauen }); },
+    onUmschalten: () => { const war = S.offen; S.offen = !S.offen; if (!S.offen) S.fokus = null;
+      // fix:planspiel_seit_blick_echt_1221 AN : refermer le journal = le vrai regard ; le fil recalculé repart de là (AUS : rien de plus)
+      if (war && !S.offen && seitBlickEchtAn() && blickGesehen(S, { porten: app._filPorten || FIL_PORTEN, merkbar: !(app.zeit && app.zeit.jetzt === false) }) && app.lesen) {
+        try { const q = filQuellen(S); if (app._q) app._q = { ...app._q, fil: q }; app.lesen.fil = lesenFil(q, { profil: S.profil, selbst: null }); } catch { /* la prochaine lecture le refait */ } }
+      if (!war && S.offen && seitBlickEchtAn() && typeof window !== "undefined" && !S.weg) { S.weg = () => { if (S.offen) blickGesehen(S, { porten: app._filPorten || FIL_PORTEN }); }; window.addEventListener("pagehide", S.weg); }
+      seitZeigen(app, { pl, wurzelBauen }); },
     onGebaeude: (g) => { gebaeudeWahl(app, g, { pl }); } }));
   return true;
 }
