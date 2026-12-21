@@ -4898,3 +4898,9 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - À COORD2 : il faut un chemin de preuve qui ne lise pas la paie. Le compte 3 n'en a plus.
 - Fenêtres archivées : K-INNEN-REAL, K-OUBLIS-D, K-CLES-EF.
 - Fenêtres actives (9) : K-PS-LAGE, K-PS-TAFEL, K-PS-ZEIT, K-PS-DOSSIER, K-PS-QUARTIERE, K-PS-RUNDGANG, K-PS-WENN, K-PS-STADT, K-OUBLIS-T42.
+
+### C3 00:53Z
+- n°142, m3/t42-plan-a-1114 : les 6 clés (P122, P21, P40, P42, P50, P51) sont toutes REMPLACÉ PAR, avec preuve, et sont déjà en prod. Une ligne par clé dans destinations. Rien à poser, aucune branche créée.
+- P97 plan:duplikat_lesung_streng : déjà classé REMPLACÉ PAR f820bc97a4 (sans clé, NE PAS POSER). La fenêtre le croyait absent, mais le durcissement est en prod sans clé.
+- Bancs de ces clés : 54 rouges déjà en prod, identiques en UTC et en Berlin. La cause est la garde de paie (bouchon undefined sur emptyBlock), la même que pour les 16 de K-CLES-EF. Rien de nouveau.
+- L11 pilot-pult 5e9edaa414 et L3 zeit-ort 0024104af2 sont CONTROLE-OK, mais sur l'ancienne prod 173df27d63. La fusion de 5dbcd8167e est demandée ; le PRÊT viendra ensuite. Les 6 fenêtres PS ont reçu la même consigne.
