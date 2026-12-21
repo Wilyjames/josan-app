@@ -1020,3 +1020,7 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 
 ## n°149 — COORD2 21.12 06:31Z
 - FAIT : PROD = 597fd2c7b4 (L12 rundgang-recette, avance rapide de ebbec784f9), index servi index-C1Vlfjc4.js, smoke 8/8, chk 0. rundgang-gen --pruefen 0. 188 fichiers de bancs : texte des échecs identique à la prod. Clé planspiel:rundgang_recette_1221 AN. → §3.3, §3.4, §18.1–18.5, §20.1–20.7 FAISABLE.
+
+## n°150 — COORD2 21.12 07:04Z
+- FAIT : PROD = e916dfb999 (597fd2c7b4 + correctif L6 01cefbe22c + L3 0cd11f901e), index servi index-CsZRtuic.js, smoke 8/8, chk 0. Texte des échecs comparé à la prod : seule différence = zeit.test.js V2_HOSTS 10 → 5 lignes (les 5 de gedaechtnisOrtAnsicht1221 disparues), aucune ligne nouvelle. zeit-ort-gen et rundgang-gen --pruefen 0. Clé planspiel:v2_zeit_ort_1221 AN. → §2.3, §16.8 FAISABLE ; §13.2/13.4/13.5/13.6 BLOQUÉ (aucun hôte inscrit).
+- Restent dans zeit.test.js : 5 lignes (L11 PilotPult, L13 ficheVertrag) → K-PS-FIX-PROD.
