@@ -1515,3 +1515,8 @@
   - Parties FAISABLE : §1.1, §2.1 (dossier des Abläufe), §2.2, §5.2, §6.5, §7.4 (écran Antwort à vérifier sur données réelles), §10.2, §16.2, §19.1. §2.1 « Mit Lage abgleichen » est BLOQUÉ : moteur sans écran.
   - Chemin : Planspiel, sous la ville après le Steuerpult, « Lage öffnen », puis 3 onglets (Lage, Mein Regelkreis, Abläufe je Dossier). Profils chefin et master.
   - Banc 10/10 UTC et Berlin ; voisins 0 nouveau rouge face à a51a2db41e. Captures 390 (18) dans captures-planspiel-v2-lage-1221/.
+- 06:14Z PRÊT HOTFIX c3/planspiel-rundgang-recette-1221 597fd2c7b4 (K-PS-REPRISE, Planspiel L12 P-RUNDGANG-RECETTE ; planspiel:rundgang_recette_1221 AUS) — base ebbec784f9, CONTROLE-OK, 0 épinglé. Remplace aeca9710ca (renvoyé n°145) et f32b2b0c7b (refusé : V2_HOSTS).
+  - zeit.test.js et recette.test.js sont identiques à la prod. Le treffer du lot est VIDE ; R33 est vert, en UTC et en Berlin.
+  - Changement : le Rundgang lit rundgang.gen.json, produit par scripts/planspiel-rundgang-1221/rundgang-gen.mjs à partir de la V2 vivante. Le banc exige l'égalité (--pruefen 0). Le navigateur ne recalcule plus : il montre le résultat de la règle V2, daté.
+  - 14 parties FAISABLE : §3.3, §3.4, §18.1 à §18.5, §20.1 à §20.7. Chemin : Steuerpult, puis « Rundgang der Prüfungen ».
+  - Banc 20/20 UTC et Berlin ; voisins : 0 nouveau rouge (comparaison sur le texte des échecs). Captures 390 refaites.
