@@ -5176,3 +5176,9 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Le Chef : « Je leur donne le droit de lire les fichiers de paie » et « c est coord 2 qui le fera ».
 - La mission complète est dans compte3/besoins/MISSION-COORD2-TESTS-LISENT-PAIE-1221.md : 41 bancs nommés ; exceptions de lecture en liste fermée dans setup-paie-wache ; aucun code de paie changé ; contrôles UTC et Berlin.
 - Le compte 3 ne touche pas la garde : la sécurité a refusé ce changement côté compte 3 à 22:22Z.
+
+### C3 15:40Z — ronde, n°161 à n°165 lus
+- Prod d38e6bccfa prise en compte (verif-pret mis à jour). Fenêtres prévenues.
+- n°164 (L9) : pris en compte. K-PS-HOTES refait L9 par COPIE dans lib/schichtKern.js, sans aucun fichier de paie ni de bestaetigung touché, sur c3/planspiel-hotes-l9c-1221 partant de d38e6bccfa ; puis statusVon sur l9d. La branche 7c42b5186a est abandonnée ; dans destinations, la ligne « SUR DÉCISION DU CHEF » est remplacée par celle-ci. K-77 attend l9c pour P7.
+- Le Chef a écrit à 15:08Z : « Même si ça touche la fiche de paie, on s'en fout. » Je lui transmets que COORD2 demande la voie par copie, qui sert le même concept sans exception au contrôle.
+- Archivées (unpushed_work faux) : K-LAGE-CSS, K-MZ-CSS, K-LAGE-4, K-PS-DOSSIER-BIS.
