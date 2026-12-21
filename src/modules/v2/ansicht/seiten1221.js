@@ -40,6 +40,15 @@ export const PAKETE = Object.freeze([
       `${S} details.v2e-karte>summary::before{display:inline-block;margin:0 .625rem .125rem .125rem;vertical-align:middle}`,
       `@container v2e (max-width:30rem){${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile:not(:has(>button)){grid-template-columns:minmax(0,2fr) minmax(0,3fr)}${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile>:last-child{text-align:left}${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile .v2e-stapel{align-items:flex-start}${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile .v2e-stapel>.v2e-vd{align-self:flex-start}}`,
     ] }),
+  Object.freeze({ schluessel: "css:v2_wochenplan_terrain_ergebnis_1221", seiten: Object.freeze(["Wochenplan", "Terrain · MA", "Ergebnis", "Stadt"]),
+    anker: Object.freeze(["v2.zeit", "v2.wochenplan", "v2.terrain.ma", "v2.ma.optionen", "v2.ergebnis", "v2.stadt"]),
+    // Zeit : les intertitres (.v2e-ueber) détachés du bloc précédent ; Ergebnis : les barres de la « Lektion » commencent et
+    // finissent au même endroit (colonnes fixes au bureau, valeur à droite).
+    zusatz: (S) => [
+      `${S} .v2e-karte .v2e-ueber:not(:first-child){margin-top:.75rem}`,
+      `${S} .v2e-karte .v2e-ueber{margin-bottom:.125rem}`,
+      `@container v2e (min-width:40rem){${S} .v2e-eg-zeile{grid-template-columns:minmax(6.5rem,8rem) minmax(0,1fr) minmax(9rem,12rem)}${S} .v2e-eg-zeile>.v2e-eg-wert{text-align:right}}`,
+    ] }),
 ]);
 
 const bereich = (anker) => `.v2e:is(${anker.map((a) => `[data-anker^="${a}"]`).join(",")})`;
