@@ -1,0 +1,86 @@
+// ============================================================
+//  PLANSPIEL · MACHBARKEIT JE BAUSTELLE (compte 2, 21.12.2026, fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG, paquet P2).
+//  Chef : « Où est-ce qu'on fait la Machbarkeit ? » — elle était nulle part dans le Planspiel (grisée exprès, lesen/wasWaere.js).
+//  Clé planspiel:machbarkeit_1221, livrée AUS. Fiche : docs/schalter/planspiel-machbarkeit-1221.md.
+//  AN : la fiche d'une Baustelle (onglet Baustellen) et la liste de la KW disent la Machbarkeit des postes OUVERTS, calculée par
+//  la MÊME fonction que Wochenplan › « Diese Woche prüfen » (einsatzsteuerung/wochePruefen.js → lib/zwilling/machbarkeit.js),
+//  sur l'état DÉJÀ chargé par l'app (v2/anschluss/appStand.js : weeks, sd, verf, antraege, qualis). Rien n'est écrit.
+//  Les deux modules sont chargés par import() quand la clé est AN, jamais dans lesen/ ni gesten/ (garde regelMachbarkeit) ;
+//  clé AUS : machbarkeitAnlegen ne pose rien, aucun module chargé, la ville d'hier à l'octet.
+// ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+export const MACHBARKEIT_SCHALTER = "planspiel:machbarkeit_1221";
+/** `an` : la porte des bancs (sinon la carte des clés). Toute erreur : AUS. */
+export const machbarkeitAn = (an = schalterAn) => { try { return an(MACHBARKEIT_SCHALTER) === true; } catch { return false; } };
+
+export const NG = "nicht gelesen";
+export const WO = "Wochenplan › Diese Woche prüfen";
+const TAG = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const txt = (v) => (v == null ? "" : String(v)).trim();
+const ttmmjjjj = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
+const isoVon = (d) => { if (!d) return ""; if (typeof d === "string") return d.slice(0, 10); try { const x = new Date(d); return Number.isNaN(x.getTime()) ? "" : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; } catch { return ""; } };
+
+/** La semaine de l'app dont le lundi est `montag` (ISO), ou null. */
+export function wocheVon(weeks, montag) {
+  if (!Array.isArray(weeks) || !montag) return null;
+  return weeks.find((w) => w && isoVon(w.monday) === montag) || null;
+}
+
+/** Le résultat de wochePruefen réduit à UNE Baustelle (pur). `texte` : MACHBARKEIT_TEXT / ZEILEN_STAND de l'app.
+ *  → { gelesen:false } | { gelesen:true, zeilen:[{ wann, funktion, benoetigt, offen, status, text, mobilisierbar, zuBestaetigen }], luecken, offen } */
+export function fuerBaustelle(ergebnis, name, { stand = {}, texte = {} } = {}) {
+  if (!ergebnis || !ergebnis.gelesen || !Array.isArray(ergebnis.zeilen)) return { gelesen: false };
+  const n = txt(name);
+  const z = ergebnis.zeilen.filter((x) => txt(x.baustelle) === n).map((x) => ({
+    wann: `${TAG[x.tag] || ""} ${ttmmjjjj(x.iso)}`.trim(), funktion: txt(x.label) || txt(x.code) || "Funktion ohne Namen",
+    benoetigt: x.benoetigt, offen: x.offen, status: x.status,
+    text: x.status === stand.GEDECKT ? texte.GEDECKT : x.status === stand.ZU_BESTAETIGEN ? texte.ZU_BESTAETIGEN : x.status === stand.LUECKE ? texte.LUECKE : texte.NICHT_BEURTEILBAR || NG,
+    mobilisierbar: x.mobilisierbar, zuBestaetigen: x.zuBestaetigen,
+  })).sort((a, b) => (a.wann < b.wann ? -1 : a.wann > b.wann ? 1 : 0));
+  return { gelesen: true, zeilen: z, offen: z.reduce((s, x) => s + (Number(x.offen) || 0), 0), luecken: z.filter((x) => x.status === stand.LUECKE).length };
+}
+
+/** Le résumé de la KW (pur) : → { gelesen:false } | { gelesen:true, posten, luecken, baustellenMitLuecke } */
+export function kwKurz(ergebnis, stand = {}) {
+  if (!ergebnis || !ergebnis.gelesen || !Array.isArray(ergebnis.zeilen)) return { gelesen: false };
+  const mit = new Set(ergebnis.zeilen.filter((x) => x.status === stand.LUECKE).map((x) => txt(x.baustelle)));
+  return { gelesen: true, posten: ergebnis.posten, luecken: ergebnis.luecken, baustellenMitLuecke: mit.size };
+}
+
+const MODULE = () => Promise.all([import("../../einsatzsteuerung/wochePruefen.js"), import("../../../lib/zwilling/machbarkeit.js"), import("../../v2/anschluss/appStand.js")])
+  .then(([W, M, A]) => ({ pruefen: W.wochePruefen, stand: M.ZEILEN_STAND, texte: M.MACHBARKEIT_TEXT, appStand: A.appStand }));
+
+/** Pose sur PL_APP l'accesseur NON énumérable `machbarkeit` (clé AN seulement ; AUS : rien). `laden` : bancs. */
+export function machbarkeitAnlegen(app, { an = machbarkeitAn, laden = MODULE, jetzt = () => new Date() } = {}) {
+  if (!app || typeof app !== "object" || Object.getOwnPropertyDescriptor(app, "machbarkeit")) return app;
+  if (!an()) return app;
+  let K = null, fehler = false;
+  laden().then((k) => { K = k; }, () => { fehler = true; });
+  const cache = new Map();   // montag → { weeks (référence), ergebnis } : recalculé quand l'app dépose une autre semaine
+  const rechnen = (montag) => {
+    if (fehler) return { stand: "fehler" };
+    if (!K) return { stand: "laedt" };
+    let st = null; try { st = K.appStand(); } catch { st = null; }
+    if (!st || !Array.isArray(st.weeks)) return { stand: "ng" };
+    const week = wocheVon(st.weeks, montag);
+    if (!week) return { stand: "keineWoche" };
+    const c = cache.get(montag);
+    if (c && c.week === week && c.sd === st.sd) return { stand: "ok", ergebnis: c.ergebnis };
+    let ergebnis;
+    try { ergebnis = K.pruefen({ week, weeks: st.weeks, sd: st.sd, verf: st.verf, antraege: st.antraege, dokumente: st.qualis ? { qualis: st.qualis } : null, jetzt: jetzt() }); } catch { return { stand: "fehler" }; }
+    cache.set(montag, { week, sd: st.sd, ergebnis });
+    return { stand: "ok", ergebnis };
+  };
+  const machbarkeit = {
+    /** → { stand: "ok"|"laedt"|"ng"|"keineWoche"|"fehler", kurz?, baustelle? } */
+    fuer(montag, name = null) {
+      const r = rechnen(montag);
+      if (r.stand !== "ok") return { stand: r.stand };
+      return { stand: "ok", kurz: kwKurz(r.ergebnis, K.stand), baustelle: name == null ? null : fuerBaustelle(r.ergebnis, name, { stand: K.stand, texte: K.texte }) };
+    },
+    wo: WO,
+  };
+  Object.defineProperty(app, "machbarkeit", { enumerable: false, configurable: true, value: machbarkeit });
+  return app;
+}

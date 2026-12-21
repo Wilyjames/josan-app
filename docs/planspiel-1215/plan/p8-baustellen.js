@@ -104,6 +104,7 @@
     if (!w.gelesen) return `<div class="pl-echt">${T.join("")}<p class="pl-satz">Wochenplan dieser KW: ${NG}.</p>${quelleText(d)}</div>`;
     const M = mitListe(w), offen = M.reduce((s, b) => s + b.offen.schichten, 0), st = M.reduce((s, b) => s + b.stunden, 0);
     T.push(`<p class="pl-satz">${esc(`${M.length} ${M.length === 1 ? "Baustelle" : "Baustellen"} mit Schichten · ${schichten(M.reduce((s, b) => s + b.schichten, 0))} · ${std(st)} geplant${offen ? ` · ${schichten(offen)} nicht bestätigt` : ""}${w.leute != null ? ` · ${leute(w.leute)} eingeplant` : ""}. ${w.ohne.length} weitere ${w.ohne.length === 1 ? "Baustelle" : "Baustellen"} ohne Schicht in dieser KW.`)}</p>`);
+    { const mk = machbarkeitKurz(w); if (mk) T.push(mk); }   // MACHBARKEIT 21.12 (clé AN seulement)
     T.push(`<h4 class="pl-h4">Mit Schichten · ${M.length}</h4>`);
     T.push(M.length ? `<div class="pl-liste">${M.map((b) => knopf(b.id, b.name, `${schichten(b.schichten)} · ${std(b.stunden)}${tageText(b.tage) ? ` · ${tageText(b.tage)}` : ""}${Array.isArray(b.leute) ? ` · ${leute(b.leute.length)}` : ""} · ${b.projekt.text}`, b.zustand)).join("")}</div>` : `<p class="pl-hinweis">In dieser KW ist keine Schicht geplant.</p>`);
     T.push(`<h4 class="pl-h4">Ohne Schicht in dieser KW · ${w.ohne.length}</h4>`);
@@ -125,7 +126,27 @@
         ...(tageText(b.tage) ? [["Tage", tageText(b.tage)]] : []), ["Im Baustellen-Adressbuch", b.imAdressbuch == null ? NG : b.imAdressbuch ? "ja (nur der Name wird gelesen)" : "nein"]]
       : [["Kalenderwoche", kwZeile(w)], ["Schichten", "keine in dieser KW"], ["Zuletzt", b.zuletzt || "in den gelesenen Wochen nicht"], ["Wieder", b.naechste || "in den gelesenen Wochen nicht"], ["Projekt", projektKurz(b.projekt)],
         ["Genannt von", b.quellen.map((q) => (q === "plan" ? "Wochenplan (andere KW)" : q === "projekt" ? "Projekt" : "Baustellen-Adressbuch")).join(", ")]];
-    return `<div class="pl-echt">${kwLeiste(w)}${dl(z)}${mit ? (innenDa(b.id) ? innenKnopf(b.id) : werArbeitet(w, b)) : ""}${quelleText(d)}</div>`;
+    return `<div class="pl-echt">${kwLeiste(w)}${dl(z)}${mit ? machbarkeitBlock(w, b.name) : ""}${mit ? (innenDa(b.id) ? innenKnopf(b.id) : werArbeitet(w, b)) : ""}${quelleText(d)}</div>`;
+  }
+  // MACHBARKEIT 21.12 (planspiel:machbarkeit_1221, Chef : « où fait-on la Machbarkeit ? ») : l'hôte pose PL_APP.machbarkeit (non
+  //  énumérable) clé AN seulement — le calcul de Wochenplan › « Diese Woche prüfen » sur les postes OUVERTS. AUS : "" (la fiche d'hier).
+  const MB = () => { try { return (window.PL_APP && window.PL_APP.machbarkeit) || null; } catch (e) { return null; } };
+  const MB_STAND = { laedt: "wird gerechnet … (Fiche gleich neu öffnen)", ng: `Wochenplan: ${NG}`, keineWoche: "diese KW ist in der App nicht geladen", fehler: "konnte nicht gerechnet werden; nichts wird angenommen" };
+  function machbarkeitBlock(w, name) {
+    const m = MB(); if (!m) return "";
+    const r = m.fuer(w.montag, name), kopf = `<h4 class="pl-h4">Machbarkeit · offene Posten</h4>`, wo = `<p class="pl-hinweis">Gerechnet wie in ${esc(m.wo)}. Nur gerechnet: nichts wird eingetragen.</p>`;
+    if (r.stand !== "ok") return `${kopf}<p class="pl-satz" data-bau-machbarkeit="${esc(r.stand)}">${esc(MB_STAND[r.stand] || NG)}</p>${wo}`;
+    const B = r.baustelle;
+    if (!B || !B.gelesen) return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ng">Wochenplan: ${NG}.</p>${wo}`;
+    if (!B.zeilen.length) return `${kopf}<p class="pl-satz" data-bau-machbarkeit="voll">Kein offener Posten auf dieser Baustelle in dieser KW.</p>${wo}`;
+    return `${kopf}<p class="pl-satz" data-bau-machbarkeit="ok">${esc(`${B.offen} ${B.offen === 1 ? "offener Posten" : "offene Posten"}${B.luecken ? ` · ${B.luecken} nicht gedeckt` : " · alle deckbar"}`)}</p><div class="pl-liste">${B.zeilen.map((x) => `<div class="pl-z pl-wenn-z" data-status="${esc(x.status)}"><span>${esc(`${x.wann} · ${x.funktion}`)}</span><p class="pl-wenn-w">${esc(`${x.text}${x.mobilisierbar != null ? ` · verfügbar: ${x.mobilisierbar}` : ""}${x.zuBestaetigen ? ` · zu bestätigen: ${x.zuBestaetigen}` : ""}`)}</p></div>`).join("")}</div>${wo}`;
+  }
+  function machbarkeitKurz(w) {
+    const m = MB(); if (!m) return "";
+    const r = m.fuer(w.montag);
+    if (r.stand !== "ok" || !r.kurz || !r.kurz.gelesen) return `<p class="pl-hinweis" data-bau-machbarkeit-kw="${esc(r.stand)}">Machbarkeit dieser KW: ${esc(MB_STAND[r.stand] || NG)}.</p>`;
+    const k = r.kurz;
+    return `<p class="pl-satz" data-bau-machbarkeit-kw="ok">${esc(`Machbarkeit dieser KW: ${k.posten} ${k.posten === 1 ? "offener Posten" : "offene Posten"}, ${k.luecken ? `${k.luecken} nicht gedeckt auf ${k.baustellenMitLuecke} ${k.baustellenMitLuecke === 1 ? "Baustelle" : "Baustellen"}` : "alle deckbar"} (wie in ${m.wo}).`)}</p>`;
   }
   // INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : la Baustelle a son univers (lesenInnenBaustelle, la règle des noms
   // namenRegel) — la fiche n'en recopie pas les personnes, elle y mène. AUS : PL_APP.innen n'existe pas, « Wer arbeitet hier » reste.
