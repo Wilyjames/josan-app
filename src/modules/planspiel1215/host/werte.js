@@ -10,6 +10,7 @@
 import { sollLesen } from "../../zwillingRegler/stundenKetteLaden.js";
 import { reglerPorten } from "../../zwillingRegler/etape7/stand.js";
 import { selbstPorten } from "../../zwillingRegler/selbst/selbst.js";
+import { eingestelltAn, zielOhneEinstellung, HERKUNFT } from "../lesen/einstellung1221.js";   // C2-PS-EING (planspiel:eingestellt_1221)
 
 const zahl = (x) => (x == null || x === "" || !Number.isFinite(Number(x)) ? null : Number(x));
 const prozent = (x) => { const n = zahl(x); return n == null ? null : Math.round(n * 1000) / 10; };
@@ -34,6 +35,25 @@ export function werteAus({ soll = null, regler = null, selbst = null } = {}) {
     if (Array.isArray(selbst.bereiche)) for (const b of selbst.bereiche) { const s = b && zahl(b.stufe); if (b && b.bereich && s != null) w[`selbst.bereich.${b.bereich}`] = s; }
   }
   return w;
+}
+
+/**
+ * C2-PS-EING (planspiel:eingestellt_1221 AN) : les valeurs de la ville ne sont jamais vides quand la lecture a réussi —
+ * Ziel réglé par la Leitung = « Manuell », sinon déduit (Gesamt-Ziel → Bahnhöfe) = « Automatisch », sinon le Startwert du
+ * concept = « Standard ». Lecture ratée : rien (la ville dit « nicht gelesen »). Clé AUS : werteAus seul, à l'octet.
+ * → { werte, herkunft: { [clé du Planspiel]: "Standard"|"Automatisch"|"Manuell" } }
+ */
+export function werteEingestellt({ soll = null, regler = null, selbst = null, karte = null, anteile = null } = {}) {
+  const werte = werteAus({ soll, regler, selbst });
+  const herkunft = {};
+  if (!eingestelltAn(karte) || !soll || !Array.isArray(soll.soll)) return { werte, herkunft };
+  const gesamtRow = soll.soll.find((z) => z && z.ziel === "gesamt") || null;
+  for (const [k, ziel] of [["soll.gesamt", "gesamt"], ...[2, 3, 4, 5, 7].map((n) => [`soll.glied.${n}`, `glied:${n}`])]) {
+    if (werte[k] != null) { herkunft[k] = HERKUNFT.manuell; continue; }
+    const z = zielOhneEinstellung(ziel, { gesamtRow, anteile });
+    if (z) { werte[k] = Math.round(z.wert * 1000) / 10; herkunft[k] = z.herkunft; }
+  }
+  return { werte, herkunft };
 }
 
 /** Les trois lectures (en parallèle, chacune peut échouer seule). */

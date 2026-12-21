@@ -14,6 +14,7 @@
 // ============================================================
 import { pupitreLesen, DOMAENEN, DOMAENE_NAME, STUFE_NAME, reglerDeckel } from "./pupitre.js";
 import { netzDeckel } from "../../../lib/vernetzung/stufe.js";
+import { eingestelltAn, autopilotStufe } from "./einstellung1221.js";   // C2-PS-EING (planspiel:eingestellt_1221)
 import { NICHT_GELESEN, LEITUNG, txt, liste, istObj, isoTag } from "./innen/_innen.js";
 import { kwVon } from "./innen/kw.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : LEITUNG.includes) */
 
@@ -58,11 +59,13 @@ function leerInnen(id, titel, tag, kw, grund) {
     nichtGelesen: [{ id, text: grund }] };
 }
 
-function eingestellt(p, schutzRegler, gelesen) {
+function eingestellt(p, schutzRegler, gelesen, eing = false) {
   const objekte = [];
   for (const d of p.domaenen) {
     const st = stoppZustand(d.ablaeufe);
-    const ap = gelesen.autopilot ? (d.autopilot == null ? "nicht eingestellt" : stufeText(d.autopilot)) : NICHT_GELESEN;
+    // C2-PS-EING (planspiel:eingestellt_1221 AN) : jamais « nicht eingestellt » — réglé = Manuell, sinon Standard (Stufe 4). AUS : à l'octet.
+    const apE = eing && gelesen.autopilot ? autopilotStufe(d.autopilot) : null;
+    const ap = apE ? `${stufeText(apE.stufe)} · ${apE.herkunft}` : gelesen.autopilot ? (d.autopilot == null ? "nicht eingestellt" : stufeText(d.autopilot)) : NICHT_GELESEN;
     objekte.push({
       id: `bereich:${d.id}`, art: "bereich", titel: d.name,
       zustand: gelesen.stufen ? st.zustand : NICHT_GELESEN, zustandText: gelesen.stufen ? `Stopp: ${STOPP_TEXT[st.zustand]}` : NICHT_GELESEN,
@@ -160,7 +163,7 @@ export function lesenZentrale(quellen = {}, { profil = null, heute = null } = {}
   const stand = (quellen2) => ({ heute: tag || NICHT_GELESEN, kw, quellen: quellen2 });
   const quellenE = { ablaufStufen: gelesen.stufen ? "gelesen" : NICHT_GELESEN, selbststaendigkeit: gelesen.autopilot ? "gelesen" : NICHT_GELESEN,
     schutzRegler: istObj(q.schutzRegler) ? "gelesen" : "Standard" };
-  const E = eingestellt(p, q.schutzRegler, gelesen);
+  const E = eingestellt(p, q.schutzRegler, gelesen, eingestelltAn(q.karte));
   const ng = [];
   if (!karteDa) ng.push({ id: "karte", text: "Schlüsselkarte nicht gelesen" });
   if (!gelesen.stufen) ng.push({ id: "ablaufStufen", text: "Stufen der Abläufe nicht gelesen" });
