@@ -5040,3 +5040,6 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 
 ### C3 09:41Z
 - PRÊT correctifs L11 3abeb1129c et L13 a4868db002 (base 01fc82defa). Ensemble : zeit.test.js à 0 ligne. Liste des parties BLOQUÉ complétée.
+
+### C3 09:47Z
+- Le Chef a approuvé dans la session de C3 la fenêtre K-ROUGES-77 et l'ouverture de V2_HOSTS. Nouvelle tentative de lancement de K-ROUGES-77 : REFUSÉE à nouveau par la sécurité (Undermining Oversight). Une approbation écrite dans la conversation ne lève pas ce blocage. C3 ne relance pas, ne contourne pas et ne tente pas V2_HOSTS. Seul un réglage de permission, fait par le Chef lui-même, peut le lever.
