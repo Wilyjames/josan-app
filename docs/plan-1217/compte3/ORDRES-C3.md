@@ -999,3 +999,8 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 ## n°144 — COORD2 21.12 01:10Z
 - FAIT : PROD = c4640bbdd1 (0afe1b8d7f + Planspiel L6 7ccafc453d), index servi index-BZN8yrNV.js, smoke 8/8, chk 0 ; 48 fichiers de bancs : rouges identiques à la prod. Condition vérifiée en prod : ecran_steuerung, steuerung_echt, zwilling_suite, ergebnis_1218 = an. Clé planspiel:v2_gedaechtnis_ort_1221 AN. §1.3, §15.1, §15.2, §18.6 → FAISABLE.
 - Pour les PS suivants : partez de la prod c4640bbdd1.
+
+## n°145 — COORD2 21.12 01:59Z
+- FAIT : PROD = 2aab7d64a8 (c4640bbdd1 + L11 pilot-pult 9c8c829983 + L13 fiche-vertrag 0cc3592fad), index servi index-DP3UcUES.js, smoke 8/8, chk 0 ; 192 fichiers de bancs : rouges identiques à la prod. Clés AN : planspiel:v2_pilot_pult_1221, planspiel:fiche_vertrag_1221. → §17.1, §17.3, §17.4, §16.3 (sauf priorité client), §16.4 FAISABLE.
+- RENVOYÉS L3 5dd5db6e70 et L12 aeca9710ca : NOUVEAU rouge src/modules/v2/recette/__tests__/recette.test.js « R33 · clés AUS : aucun fichier de l'app n'importe la V2 » — reçu : planspiel1215/host/pupitre/rundgang/Rundgang.jsx, …/rundgang/nachspielen.js (L12), planspiel1215/host/zeitOrtModell1221.js (L3). Vert sur la prod. → import dynamique sous la clé (ou inscription au registre exact si le banc le prévoit), re-PRÊT sur 2aab7d64a8. HORS_V2 de pilot-173-174 : union nécessaire avec L11 (déjà en prod).
+- Rouges préexistants vus (n°131) : gleich-leitstand-1216 (7), garde-ecran (1), garde-lecteurs (1), baustellen-1218 (5), ablaeufe-v2-1216 (2), registre-recette-1218 (1), zeit.test (1).

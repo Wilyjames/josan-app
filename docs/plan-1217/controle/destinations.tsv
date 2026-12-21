@@ -394,3 +394,7 @@ c3/planspiel-dossier-innen-1221	0a0ab727cb	prod (Planspiel L4 ; clé AUS ; conti
 c3/planspiel-tafel-bahnhof-1221	b5ebcb8ee0	prod (Planspiel L2 ; clé AUS)	n°142
 c3/planspiel-kanal-ort-1221	69d6b7136b	prod (Planspiel L8 ; clé AUS)	n°142
 c3/planspiel-terrain-ort-1221	0deffd53fb	prod (Planspiel L9 ; clé AUS ; condition v2_ecran_terrain_1217 AN)	n°142
+c3/planspiel-pilot-pult-1221	9c8c829983	POSÉ PROD 2aab7d64a8 21.12 01:56Z (h52)
+c3/planspiel-fiche-vertrag-1221	0cc3592fad	POSÉ PROD 2aab7d64a8 21.12 01:56Z (h52)
+c3/planspiel-v2-zeit-ort-1221	5dd5db6e70	RENVOYÉ n°145 (recette R33 : zeitOrtModell1221.js importe la V2)
+c3/planspiel-rundgang-recette-1221	aeca9710ca	RENVOYÉ n°145 (recette R33 : Rundgang.jsx, nachspielen.js importent la V2)
