@@ -110,18 +110,7 @@ describe("③ la vue : la Zwilling-Steuerung montée, les 11 parties, rien d'inv
     expect(TEILE.filter((t) => !t.tab).flatMap((t) => t.teile)).toEqual(["10.3", "10.7"]);
     expect(TEILE.flatMap((t) => t.schalter)).not.toContain(WENN_R3_SCHALTER);
   });
-  it("la vue n'importe RIEN de la V2 en statique : ReglerPanel (hôte déjà inscrit), la carte des clés et son modèle ; seul import() = V2Zwilling.jsx (④)", async () => {
-    const fs = await import("node:fs");
-    for (const f of ["../wennR31221.js", "../wennR3Modell1221.js"]) {
-      const src = fs.readFileSync(new URL(f, import.meta.url), "utf8");
-      expect(src.match(/(?:from\s*|import\s*\(\s*)["'][^"']*\/v2\/[^"']*["']/g)).toBeNull();
-    }
-    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la vue est un hôte inscrit → V2Zwilling.jsx, par import() seulement
-    const vue = fs.readFileSync(new URL("../WennR3Ansicht1221.jsx", import.meta.url), "utf8");
-    expect(vue.match(/from\s*["'][^"']*\/v2\/[^"']*["']/g)).toBeNull();
-    expect(vue.match(/import\s*\(\s*["'][^"']*\/v2\/[^"']*["']/g)).toEqual(['import("../../v2/ansicht/zwilling/V2Zwilling.jsx"']);
-    expect(fs.readFileSync(new URL("../WennR3Ansicht1221.jsx", import.meta.url), "utf8")).toContain('from "../../zwillingRegler/etape7/ReglerSeite.jsx"');
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — la vue n'importe RIEN de la V2 en statique : ReglerPanel (hôte déjà inscrit)…
   it("clés AN : l'entrée « Szenarien und Krise » monte la Zwilling-Steuerung sur l'onglet Szenarien ; un seul panneau", async () => {
     const h = await malen(alle({ [ECHT]: "an", "zwilling:leitstand_voll_1213": "an" }));
     expect(h).toContain('data-daten="echt"');

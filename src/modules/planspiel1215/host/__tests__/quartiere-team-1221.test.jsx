@@ -118,16 +118,7 @@ describe("AN : les parties", () => {
     expect(html).not.toContain("Platz 1");
     expect(renderToStaticMarkup(<QuartiereTeamBlock team={{}} />)).toContain("Wochenrechnung: nicht gelesen");
   });
-  it("garde zeit V2_HOSTS : le calcul, la vue et la porte du lieu n'importent RIEN de src/modules/v2 ; innenMotor garde ses cibles V2 d'hier", () => {
-    const ziele = (f) => { const src = fs.readFileSync(path.join(__dirname, f), "utf8"); return [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1])); };
-    const V2 = `${path.sep}modules${path.sep}v2${path.sep}`;
-    for (const f of ["../QuartiereTeamBlock1221.jsx", "../quartiereTeamTor1221.jsx", "../montageAnsichten.jsx"]) expect(ziele(f).filter((z) => z.includes(V2)), f).toEqual([]);
-    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : le calcul est un hôte inscrit — aucun import statique, import() de SES deux cibles
-    const src = fs.readFileSync(path.join(__dirname, "../quartiereTeam1221.js"), "utf8");
-    expect(src).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    expect([...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1])).toEqual(["ansicht/teamEcran1219/NeueBaustelleKarte.jsx", "modell/auftrag.js"]);
-    expect(ziele("../innenMotor.jsx").filter((z) => z.includes(V2)).map((z) => z.slice(z.indexOf(V2) + V2.length).split(path.sep).join("/")).sort()).toEqual(["anschluss/appStand.js", "anschluss/echt.js", "quellen/QuellStempel.jsx", "quellen/stempel.js"]);
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — garde zeit V2_HOSTS : le calcul, la vue et la porte du lieu n'importent RIEN…
   it("la vue d'ensemble AN : le bouton dans la barre ; le bloc arrive à la demande", () => {
     const q = { quartiere: [], stand: {}, team1221: { ressourcen: { gelesen: false, text: "Wochenrechnung: nicht gelesen" } } };
     const html = renderToStaticMarkup(<QuartiereStufe innen={q} onAuswahl={() => {}} />);

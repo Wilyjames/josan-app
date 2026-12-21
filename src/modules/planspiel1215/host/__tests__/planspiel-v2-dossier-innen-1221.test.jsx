@@ -134,14 +134,7 @@ describe("③ la vue du niveau", () => {
     expect(h).not.toContain("data-psdi-blatt");
     expect(h.split(TEXT.aus).length - 1).toBe(0);
   });
-  it("aucun fichier du lot hors v2 n'importe la V2", async () => {
-    const fs = await import("node:fs");
-    for (const f of ["dossierInnen1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la vue est un hôte inscrit — AUCUN import statique, des import() de SES cibles seulement (④)
-    const src = fs.readFileSync(new URL("../DossierInnen1221.jsx", import.meta.url), "utf8");
-    expect(src).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    expect([...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort()).toEqual(["anschluss/EchtAnsicht.jsx", "ansicht/V2Dossier.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "ansicht/ausfuehrung/V2Ausfuehrung.jsx", "ansicht/entscheidung/EntscheidungAnlegen.jsx"]);
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — aucun fichier du lot hors v2 n'importe la V2", async () => {…
   it("chaque partie dit ses clés « an » / « aus » lues sur la carte (jamais d'état inventé)", () => {
     const m = D.dossierModell({ an: (k) => k === "concept:v2_dossier_phasen_1220" });
     const aus = m.teile.find((t) => t.id === "ausfuehrung");

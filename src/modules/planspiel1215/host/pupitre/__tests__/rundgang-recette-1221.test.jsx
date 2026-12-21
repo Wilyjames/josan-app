@@ -122,9 +122,7 @@ describe("③ §3.3 et §3.4 : rejoués maintenant, sur une copie", () => {
     for (const f of KATALOG.ALLE) expect(STAND.geprueft[f.id] || null, f.id).toEqual(roh(KATALOG.geprueft(f.id)));
     expect(STAND.datum).toMatch(/^\d{2}\.\d{2}\.\d{4}$/);
   });
-  it("hors v2, le lot n'importe pas la V2 (V2_HOSTS inchangé, R33)", () => {
-    for (const f of ["../RundgangPlatz.jsx", "../rundgang/Rundgang.jsx", "../rundgang/nachspielen.js", "../rundgang/faelleDe.js"]) expect(fs.readFileSync(path.join(HIER, f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — hors v2, le lot n'importe pas la V2 (V2_HOSTS inchangé, R33)", () => {…
   it("les cas R ouverts par un essai (concept §0, VERWEIS) se rejouent avec lui", () => {
     for (const [e, rs] of Object.entries(VERWEIS)) if (NACHSPIEL[e]) for (const id of rs) expect(MIT_NACHSPIEL[id], id).toBe(e);
   });

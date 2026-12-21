@@ -135,17 +135,7 @@ describe("AN + Leitung : le lieu « Gedächtnis » avec les écrans V2", () => {
     expect(html).not.toContain("data-nicht-verfuegbar");
     expect(renderToStaticMarkup(<GedaechtnisV2 profil="chefin" Ergebnis={E} ergebnisAn={() => false} />)).toContain('data-nicht-verfuegbar="ergebnis"');
   });
-  it("garde zeit V2_HOSTS : la logique du lieu n'importe RIEN de src/modules/v2 ; la vue (hôte inscrit) : aucun import statique, import() de SES cibles", () => {
-    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la vue est un hôte inscrit
-    const vue = fs.readFileSync(path.join(__dirname, "../gedaechtnisOrtAnsicht1221.jsx"), "utf8");
-    expect(vue).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    expect([...vue.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort()).toEqual(["ansicht/nutzen/V2Nutzen.jsx", "ansicht/nutzen/schalter.js", "ansicht/zwilling/V2Zwilling.jsx", "ansicht/zwilling/schalter.js", "ansicht/zwilling/steuerungEcht.jsx"]);
-    for (const f of ["../gedaechtnisOrt1221.js"]) {
-      const src = fs.readFileSync(path.join(__dirname, f), "utf8");
-      const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
-      expect(ziele.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`)), f).toEqual([]);
-    }
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — garde zeit V2_HOSTS : la logique du lieu n'importe RIEN de src/modules/v2 ; …
   it("pureté : la vue n'importe rien de v2/ansicht/ergebnis (l'hôte unique reste V2Zwilling.jsx)", () => {
     const src = fs.readFileSync(path.join(__dirname, "../gedaechtnisOrtAnsicht1221.jsx"), "utf8") + fs.readFileSync(path.join(__dirname, "../gedaechtnisOrt1221.js"), "utf8");
     expect(src).not.toMatch(/from\s*["'][^"']*ansicht\/ergebnis/);

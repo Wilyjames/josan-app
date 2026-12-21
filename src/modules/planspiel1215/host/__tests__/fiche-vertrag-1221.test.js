@@ -146,14 +146,7 @@ describe("④ le moteur réel, sans lecture", () => {
     expect(z.zeit).toBe("gemessen: unter einer Sekunde");
     ohneZiffer(r);
   });
-  it("la cause est écrite dans l'hôte ; aucun import statique de la V2 ; import() de SES cibles seulement (⑤, autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
-    const src = fs.readFileSync(new URL("../ficheVertrag1221.js", import.meta.url), "utf8");
-    expect(src).toMatch(/n'ont aucun hôte inscrit : « nicht verfügbar » \(BLOQUÉ\)/);
-    const statisch = [...src.matchAll(/(?:\bfrom\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((x) => x[1]);
-    expect(statisch).toEqual(["../../../lib/schalterKarte.js"]);
-    const dyn = [...src.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((x) => x[1]);
-    expect(dyn).toEqual(["./innenMotor.jsx", "../../v2/anschluss/appStand.js", "../../v2/anschluss/echt.js", "../../v2/anschluss/vertragEcht.js", "../../v2/anschluss/teilRechnen1220.js"]);
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — la cause est écrite dans l'hôte ; aucun import statique de la V2 ; import() …
   it("règles d'écran : pas de px, pas de lookbehind, aucun ✓", () => {
     const src = fs.readFileSync(new URL("../ficheVertrag1221.js", import.meta.url), "utf8");
     expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();

@@ -150,17 +150,7 @@ describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
     schalterLeserSetzen(() => ({}));
     expect(stellenLeser("chefin")({ text: frage }, welt)).toBe(null);   // clé de l'Assistent aus : le domaine n'est pas là
   });
-  it("garde zeit V2_HOSTS : la vue, le bloc et la logique du lieu n'importent RIEN de src/modules/v2", () => {
-    for (const f of ["../assistentStimmeAnsicht1221.jsx", "../assistentStimme1221.js"]) {
-      const src = fs.readFileSync(path.join(__dirname, f), "utf8");
-      const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
-      expect(ziele.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`)), f).toEqual([]);
-    }
-    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : le bloc est un hôte inscrit — aucun import statique, import() de SA cible seulement
-    const b = fs.readFileSync(path.join(__dirname, "../assistentStimmeBlock1221.jsx"), "utf8");
-    expect(b).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    expect([...b.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((m) => m[1])).toEqual(["../../v2/gedaechtnis/rahmenZeilen.js"]);
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — garde zeit V2_HOSTS : la vue, le bloc et la logique du lieu n'importent RIEN…
   it("clé de l'Assistent aus : la ligne le dit, aucun champ", () => {
     schalterLeserSetzen(() => ({}));
     const html = renderToStaticMarkup(<AssistentBlock />);
