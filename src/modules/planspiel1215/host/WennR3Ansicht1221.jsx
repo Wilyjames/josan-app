@@ -12,8 +12,11 @@
 //  Une seule Zwilling-Steuerung montée à la fois (une lecture). Chaque écran garde SES clés, SES lectures, SES gestes et SES
 //  droits, comme dans la Zwilling-Steuerung. La vue montre l'état LU des clés (« an » / « aus ») ; aucune clé n'est allumée ici,
 //  aucun ✓, aucune donnée inventée montrée comme réelle.
+//  HÔTES (21.12, autorisation du Chef, LISTE-BLOQUE-HOTES-1221) : ce fichier est inscrit dans V2_HOSTS → ansicht/zwilling/V2Zwilling.jsx.
+//  Clé fix:planspiel_l5_ecrans_v2_1221 (livrée AUS, pas de ligne dans plan.js) : AUS = la vue ci-dessus à l'octet, aucun module V2
+//  chargé (import() dynamique, jamais exécuté) ; AN = « Digitaler Zwilling » (§10.3, §10.7) monte V2Modi (ses clés, ses lectures).
 // ============================================================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { ReglerPanel } from "../../zwillingRegler/etape7/ReglerSeite.jsx";
 import { TEILE, AUS_TEXT, schalterStand } from "./wennR3Modell1221.js";
@@ -38,6 +41,35 @@ const ECHT = "concept:v2_echte_daten_1217";
 /** L'onglet monté s'affiche-t-il ? (l'onglet Vergleich n'existe que sous zwilling:leitstand_voll_1213, comme dans ReglerPanel) */
 const ONGLET_DA = Object.freeze({ szenarien: () => true, vergleich: () => an("zwilling:leitstand_voll_1213"), autonomie: () => true });
 
+/** HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : la clé des écrans V2 de la vue. AUS = rien chargé. */
+export const ECRANS_V2_SCHALTER = "fix:planspiel_l5_ecrans_v2_1221";
+export function ecransV2An(lesen = schalterAn) {
+  try { return lesen(ECRANS_V2_SCHALTER) === true; } catch { return false; }
+}
+let ecransV2 = null, ecransV2P = null;
+/** Charge V2Modi (import() dynamique : appelé seulement sous la clé AN). */
+export function ecransV2Laden() {
+  if (!ecransV2P) {
+    ecransV2P = import("../../v2/ansicht/zwilling/V2Zwilling.jsx").then((z) => (ecransV2 = { V2Modi: z.V2Modi }));
+    ecransV2P.catch(() => { ecransV2P = null; });
+  }
+  return ecransV2P;
+}
+/** Les écrans déjà chargés (null tant que rien n'est chargé — clé AUS : toujours null). */
+export const ecransV2Stand = () => ecransV2;
+function useEcransV2(ja) {
+  const [m, setM] = useState(null);
+  useEffect(() => {
+    if (!ja || ecransV2) return undefined;
+    let lebt = true;
+    ecransV2Laden().then((x) => { if (lebt) setM(x); }, () => {});
+    return () => { lebt = false; };
+  }, [ja]);
+  return ja ? (m || ecransV2) : null;
+}
+/** §10.3 / §10.7 : la clé de l'écran V2Modi (la même que V2Zwilling.jsx#v2ModiAn). */
+const MODI = "concept:v2_ecran_modi_1218";
+
 function Schalter({ teil }) {
   return (
     <ul className="pwr-schalter" aria-label="Schalter">
@@ -48,6 +80,8 @@ function Schalter({ teil }) {
 
 export default function WennR3Ansicht({ innen = null, pfad = [], onZiel, onZurueck, aktionen = null }) {
   const echt = an(ECHT);
+  const v2an = ecransV2An();
+  const m = useEcransV2(v2an);
   const titel = (innen && innen.titel) || "Probe · Was wäre, wenn?";
   const montiert = TEILE.filter((t) => t.tab);
   const [wahl, setWahl] = useState(montiert[0].id);
@@ -86,7 +120,10 @@ export default function WennR3Ansicht({ innen = null, pfad = [], onZiel, onZurue
         <section key={x.id} className="pwr-teil" data-teil={x.id} data-teile={x.teile.join(" ")} data-blockiert="" aria-label={x.titel}>
           <h2>{x.titel}</h2>
           <p>{x.satz}</p>
-          <p data-nicht-gelesen="">{x.blockiert}</p>
+          {!v2an ? <p data-nicht-gelesen="">{x.blockiert}</p>
+            : !an(MODI) ? <p className="v2e-leise" data-nicht-gelesen="" data-karte={x.id}>{x.titel}: {AUS_TEXT}</p>
+            : !m ? <p data-v2-laedt="" data-karte={x.id}>wird geladen …</p>
+            : <div className="pwr-regler" data-modi-montiert=""><m.V2Modi /></div>}
           <Schalter teil={x} />
         </section>
       ))}
