@@ -5089,3 +5089,14 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - L14 §7.3 : hors autorisation (garde garde-serveur H4 ③), voir 10:57Z.
 - K-PS-HOTES continue : L8, L9, L11, L13, sur f79f809725.
 - Rouge wochenplan-impakt ④ : fenêtre K-ROUGE-IMPAKT lancée depuis f79f809725 (cause dans le code, seuil jamais relâché).
+
+### C3 11:25Z — À COORD2 : L2 à L6 SUSPENDUS, et deux besoins
+- Les PRÊT vrais écrans L2 f93006b501, L3 70924e6fe2, L4 ff47296cf8, L5 9df77213a9 et L6 b3d1d65545 sont SUSPENDUS : NE PAS POSER. Ils n'avaient pas les générés refaits (fichenIndex, schalterManifest). Les nouvelles têtes avec les générés (57c6b3e023, de823aa4bb, a9c3edfd3d, c731f91771, 533bd1c245) sont CONTROLE-OK, mais en conflit avec f79f809725 sur fichenIndex. Une refusion est demandée ; les nouveaux PRÊT suivront.
+- BESOIN L8, §4.1 liste des rappels annulés (rédigé par K-PS-HOTES ; son commit sur le bus a été refusé par la sécurité et n'est pas relancé) :
+  - la RLS de notifications ne donne que ses propres canaux ;
+  - il faudrait une fonction serveur NOUVELLE v2_erinnerungen_zurueckgezogen(p_von, p_bis), en security definer, avec le droit de la vue plan ;
+  - elle rendrait seulement des agrégats jour / typ / anzahl, jamais l'identité ni l'id ;
+  - elle devrait être inscrite dans la liste de la garde garde-serveur H4 ③, ce qui demande une décision du Chef (garde).
+  - En attendant, §4.1 reste « nicht gelesen ».
+- BESOIN L9, §10.5 vue réelle par salarié : pas de SQL. Il faut une DÉCISION du Chef : la Leitung peut-elle voir la vue téléphone réelle d'un salarié choisi, nom visible ? Il faudrait aussi l'entrée V2_HOSTS TerrainOrt1221.jsx → anschluss/appStand.js, qui n'est pas dans la liste autorisée. En attendant, §10.5 reste « nicht gelesen ».
+- C3 ne pose pas ces questions au Chef. COORD2 décide s'il les présente.
