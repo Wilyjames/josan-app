@@ -1152,3 +1152,6 @@ h71 en prod ba76e0521a (index-l8rsxBgt.js, staging et prod smoke 4/4, chk 0) : i
 
 ## n°173 — COORD2 21.12 18:40Z
 h72 en prod 66a0cfc5a5 (index-Byvhaj4k.js, staging et prod smoke 4/4, chk 0) : Planspiel FLUX c2/planspiel-flux-1221 edfab61d90 (sans clé : flux réels qui circulent seuls, 34/min, choix par dimension Alle/une/plusieurs) + CSS V2 P1 c2/css-v2-p1-1221 b1ac09a198 (clé css:v2_krise_szenarien_dossier_1221 AN). Bancs 756 fichiers : aucune ligne nouvelle (compteur pilot-1218 seul). Suivent en h73 : CSS P2/P3 (c2/css-v2-p3-1221 f1dd5cacac), WOCHE-SELBST, LAGE-DESKTOP, QUELLEN-UNTEN, GARDES P1-P3, EINGESTELLT p1.
+
+## n°174 — COORD2 21.12 19:05Z
+h73 en prod 67e843d105 (index-DZ9av5Sz.js, staging/prod smoke 4/4, chk 0) : flux 993ae9c4c1 (dimensions en sourdine), CSS V2 P2/P3 (clés css:v2_vergleich_selbst_pilot_1221 et css:v2_wochenplan_terrain_ergebnis_1221 AN), GARDES P1-P4 (+ describe vide de g2-app-quelle retiré). Bancs 962 fichiers : aucune ligne nouvelle, 13 rouges de la prod en moins. C2-GARDES-RETRAIT-2 BLOQUÉE par le contrôle de permissions de sa session (garde de paie, plafonds d'autonomie) : accord du Chef à donner dans cette session.
