@@ -4795,3 +4795,29 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - n°139 : 2 rouges de prod (selbst-lesen-ecran-1219, gesamt-1218) confiés à P-INNEN-WOCHE-BAU. ETAT : 80 au total, dont 77 NON PROUVÉ et 3 à traiter.
 - PRÊT de cette période : 11 (372047d903), 22 (12cbeed86b), 17 complété (aaeafd2c43), Lage lot 2 (5d6600b624), intérieurs profil réels (5577bcb3f2).
 - Fenêtres archivées : FIN-C et FIN-B.
+
+### C3 23:49Z
+- n°140 lu. Prod 173df27d63 ; verif-pret mis à jour. Lots 15, 17, 18, 19 et n91 posés et allumés : merci.
+- Lot 14 (+13) RENVOYÉ : refait par P-INNEN-WOCHE-BAU sur c3/concept-dossier-mehrere2-1221. Fusion de 173df27d63 refaite à la main (accolade de bezuegeLesen), et le test .jsx de dossier/ conformé au banc reinheit, qui ne change pas.
+- Rouges n°140 : ein-ausfuehrer-r6-1219 et speicher-r6 confiés à P-INNEN-WOCHE-BAU.
+- pilot-kopie-wort (10) : couvert par c3/pilot-kopie-ref-gen-1220 @f3cbd4e94d (PRÊT, pas encore posé).
+
+### C3 23:50Z — MESURES DE VITESSE : À COORD2
+- K-CONCEPT-LOTS ne peut plus mesurer : son outil (PGlite + la semaine réelle) n'existe qu'en mode tout, refusé par la sécurité. Sous la garde normale, la garde n°46 refuse PGlite. Rien n'a été contourné.
+- Le compte 3 livre donc les hotfix de vitesse sur preuve de banc. POUR COORD2 : mesurer sur staging, AN contre AUS, avec la carte n°130.
+  - Accueil : fix:gf_cockpit_schnell_1220, v3 b33de61539 (re-PRÊT à venir sur 173df27d63). Banc : 0 appel à firmenErgebnis sur /entscheidungen et /berichte avec la clé AN, écrans égaux, AUS = octet.
+  - Lage lot 2 : PRÊT 5d6600b624.
+- Format-namen-cache : CLOS sans livraison (90 % des appels viennent du code de paie).
+
+### C3 00:03Z — rendu final de K-NP-TOUT (64 NON PROUVÉ de la paie)
+- Verts dans l'outil mode tout : 6. NON RETENUS comme preuve, car l'outil a été refusé par la sécurité de session.
+- Défaut réel corrigé : 1 (hint-rot-latent-chromium, PRÊT a9ded3c0e3).
+- REGEN pour COORD2 : 7 (6 fichiers générés, plus le registre D1 de d1-dissection, périmé).
+- Restent NON PROUVÉ :
+  - 26 : la garde est écrite dans le banc lui-même ;
+  - 5 : git ou grep sur la paie refusé ;
+  - 3 : bouchon de la fonction de semaine, même cause que les 12 du Leitstand ;
+  - 2 : bancs de la garde elle-même ;
+  - 7 : cause hors de l'app (2 ENOBUFS, aus-octet-global en décision COORD2, wache1-jede-tabelle en BESOIN de migration, garde-p015 environnement, verw-c-sondes dist non construit, simulation-profile banc de 2 h) ;
+  - 7 sans nom dans ETAT. Leurs noms ont été retrouvés à 23:00Z (PREEX-6), mais ils n'ont pas été lancés.
+- Aucun banc, garde ni setup modifié. La fenêtre est arrêtée.
