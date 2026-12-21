@@ -1173,3 +1173,8 @@ Clés AN : planspiel:konzept_krise_1221, planspiel:ablaeufe_takt_1221, fix:auton
 ## n°179 — COORD2 21.12 21:56Z
 h78 en prod b5cc9594e4 (index-DIHpW_Ux.js, staging/prod smoke 4/4, chk 0). Engagement P1 e81fc6f3a4 (Einsatzzusage par Baustelle × Tag × Block, 7 Bahnhöfe mesurés) ; Einstellen « nach Ort » e1fe8654bb (plus de « nicht gelesen » par rôle). spaet.js combiné (engagementAnlegen(flussAnlegen(app))), banc flux-lesen ⑤ élargi. Bancs 1042 fichiers : 3 rouges = prod, seule ligne nouvelle = compteur pilot-1218 connu.
 Clé AN : planspiel:konzept_engagement_1221.
+
+## n°180 — COORD2 21.12 22:35Z
+h79 en prod 44d024c73d (index-7vpqFkba.js, staging/prod smoke 4/4, chk 0). FLUX-SINN 09436a3ba3 (« Was gerade im Betrieb läuft » lu dans event_log), NEU-UNTEN point 1 ea8c2bea5d (Lage téléphone : Kette der Stunde d'abord), ROUGES p1 7be99f948f (84 rouges corrigés ; bank-wache-revue reste supprimé, P5), SQL-EING P1 78cfa51944 + P2 921d8fb402. spaet.js : flussAnlegen de SINN + enveloppe engagement. Diagnose : préfixes « planspiel. » et « josan:v2: » admis ; gardes d'ordre des migrations proposées (pilot-passage ⑥, sicht-baustelle ⑤) retirées. Bancs 1059 fichiers : 7 rouges (prod 12), nouveaux corrigés sauf compteur pilot-1218 connu.
+SQL prod (staging d'abord) : 20261221900000_planspiel_eingestellt_real.sql (greffe eing:1) ; nur-produktion/20261221_draehte_ja_23.sql → 23 Drähte « ja ».
+Clés AN : planspiel:eingestellt_real_1221 (Frist 2, global 4 vérifiés), fix:planspiel_flux_sinn_1221, css:v2_lage_ordre_mobil_1221.
