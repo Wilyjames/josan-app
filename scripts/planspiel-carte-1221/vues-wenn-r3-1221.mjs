@@ -11,7 +11,11 @@ const ort = (id) => async (p) => {
   if (!ok) throw new Error(`lieu ${id} introuvable`);
   await p.waitForTimeout(2500);
 };
+// la personne connectée, comme l'hôte de l'app la pose à la connexion (lib/akteurKarte.js) : profil Geschäftsführung (chefin),
+// celui de la carte ; sans elle, les portes de profil des écrans (Organisation, v2SichtbarFuerIch) restent fermées
+const ich = async (p, drole = "chefin") => { await p.evaluate(async (d) => { const m = await import("/src/lib/akteurKarte.js"); m.akteurLeserSetzen(() => ({ name: "Person A", drole: d })); }, drole); };
 const zu = (sel, vor = null) => async (p) => {
+  await ich(p);
   await ort("org.sim")(p);
   await p.waitForSelector("[data-planspiel-wenn-r3]", { timeout: 60000 });
   if (vor) { await p.click(vor); await p.waitForTimeout(1200); }
@@ -33,7 +37,7 @@ const T = (id) => `[data-teil="${id}"]`;
 export const VUES = [
   { id: "avant-probe", query: AVANT, titel: "AVANT · Planspiel › Karte › « Probe » (clé AUS : la fiche d'hier ; §1.2 §1.4 §2.4 §2.5 §8.1–§8.5 §10.3 §10.7 absents)", tun: ort("org.sim"), text: TXT },
   { id: "avant-wenn", query: AVANT, titel: "AVANT · Planspiel › Wenn? (les leviers, gris ; aucun écran R3)", tun: frage("wenn"), text: ".pl-seite:not([hidden]), .pl-panel, body" },
-  { id: "apres-probe-oben", query: APRES, titel: "APRÈS · Planspiel › Karte › « Probe » › intérieur (haut)", tun: ort("org.sim"), text: TXT },
+  { id: "apres-probe-oben", query: APRES, titel: "APRÈS · Planspiel › Karte › « Probe » › intérieur (haut)", tun: async (p) => { await ich(p); await ort("org.sim")(p); }, text: TXT },
   { id: "apres-1-2-2-4-8-3-szenarien", query: APRES, titel: "APRÈS · §1.2 §2.4 §8.3 · Szenarien (semaine réelle, fragilité)", tun: zu(T("szenarien")), text: T("szenarien") },
   { id: "apres-1-2-2-4-vergleich", query: APRES, titel: "APRÈS · §1.2 §2.4 · Vergleich der Varianten", tun: zu(T("vergleich")), text: T("vergleich") },
   { id: "apres-8-1-8-5-strategie", query: APRES, titel: "APRÈS · §8.1 §8.5 §1.4 · Strategie 30 / 90 Tage (Jumeau inversé, niveau stratégique, heures gagnées)", tun: zu(`${T("vergleich")} [data-anker="v2.strategie"], ${T("vergleich")} [data-anker="v2.inverse.echt"]`), text: T("vergleich") },
