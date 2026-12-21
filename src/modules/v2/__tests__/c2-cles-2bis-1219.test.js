@@ -87,6 +87,7 @@ const LECTEUR = {
   "fix:ereignis_frist_vorwaerts_1219": "sql:supabase/migrations/20261218595600_zwilling_ereignis_frist_vorwaerts.sql",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "fix:v2_nutzen_bilanz_1219": "ansicht/nutzen/schalter.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "fix:v2_zyklus_traeger_1219": "propagation/zyklus.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "perf:huelle_ohne_pont_1219": "",   // K-OUBLIS-D n°138 (I104b C2-LANGSAM-GETEILT) : fiche c2 arrivée avec sa branche ; interrupteur de BUILD, lecteur hors v2
   "fix:datum_anzeige_1219": "ansicht/datumAnzeige.js",   // I146c : V2Tafel « Stand », PilotBranche « Gemessen an » en TT.MM.JJJJ
   "fix:sicht_reel_leser_1219": "ansicht/zwilling/reel.js",   // I160b : clé c2 neuve (cfd55347d0, renvoi C1 P-61), fiche fix-sicht-reel-leser-1219.md
   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
@@ -155,6 +156,7 @@ const ATTEND = {
 };
 const OHNE_LECTEUR = { "concept:v2_ziel_rahmen_1219": "ziel/rahmen.js lu seulement par inverse/reelWelt.js et reelSchalter.js, sous concept:v2_inverse_reel_1219",
   "concept:v2_banc_croise_1219": "aucun fichier de l'app n'importe ziel/weltBruecke.js ni szenario/kreuzRichter.js ; regeln.fahrerRegel n'est posé nulle part (fiche, ch. AUS)",
+  "perf:huelle_ohne_pont_1219": "interrupteur de BUILD : lu seulement par scripts/lib/chunk-plan.mjs (VITE_PERF_HUELLE_OHNE_PONT_1219 === \"an\"), aucun fichier de src/modules/v2 ne le lit",
   "concept:v2_neuberechnen_1219": "zeit/neuBewertung168.js : lecteur posé par neuberechnenEinrichten, posé par anschluss/echt.js à son chargement (raccord C1 n° 19, c3/raccords-c1-1219) ; neuberechnenAn = anLeser() === true, sinon false" };
 
 // Les signaux des clés c2 : type → clé qui le garde dans signalPlan.js, clé c2 qui le porte, et ses lignes BESOIN (PRETS.md, bus
@@ -184,7 +186,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     expect(ohne).toEqual([]);
   });
   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(91);   // I155c : + concept:v2_lektion_revision_1219 ;   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
+    expect(CLES.length).toBe(92);   // K-OUBLIS-D n°138 : + perf:huelle_ohne_pont_1219 ; I155c : + concept:v2_lektion_revision_1219 ;   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
