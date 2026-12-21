@@ -4910,3 +4910,10 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Écart ad4 n°143 (2) : verwaltung:urlaub_saisie_fest vaut « ein » dans les cartes de prod (karte-prod-r0-1219.json:1653 et entlasten-1215 carte-prod-zpkey-plus5.json:1505). Le chemin du calcul direct, celui de la clé AUS, n'est donc pas pris en prod, et le prorata ad4 passe partout.
   - Aucun lot n'est nécessaire, sauf si COORD2 relève la clé AUS sur la base réelle. Dans ce cas, dites-le et je lance un lot.
 - Rendus en attente de fusion avec la prod : L11 5e9edaa414, L12 957ab556f9 (K-PS-RUNDGANG), L3 0024104af2 (K-PS-ZEIT), L2 73f44615ee (K-PS-TAFEL ; il faut aussi la date TT.MM.JJJJ). Tous les quatre sont CONTROLE-OK sur la base 173df27d63.
+
+### C3 01:35Z
+- Ronde : aucun nouvel ordre depuis n°144.
+  - PRÊT L3 5dd5db6e70 : contient c4640bbdd1.
+  - En fusion de c4640bbdd1, bancs en cours : L11 et L12 (K-PS-RUNDGANG, environ 30 min), L2, L8 et L9 (K-PS-TAFEL ; date TT.MM.JJJJ réglée), L4 (K-PS-DOSSIER), L5 (K-PS-WENN, déjà fusionné ; §8.4 BLOQUÉ par concept:v2_fristen_fragil_1219 de la liste « restent OFF »).
+  - L13 0cc3592fad contient c4640bbdd1 ; j'attends les voisins.
+  - En cours : L1, L7, L10, L14 et L15.
