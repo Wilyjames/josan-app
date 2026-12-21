@@ -13,10 +13,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import * as SK from "../../../../lib/schalterKarte.js";
 import ZUORDNUNG from "../../lesen/innen/zuordnung.gen.json";
 
-const { ZEIT_ORT_SCHALTER, ZEIT_ORT_OBJEKTE, zeitOrtWas, zeitOrtLesen, zeitOrtAn } = await import("../zeitOrt1221.js");
+const { ZEIT_ORT_SCHALTER, ZEIT_ORT_OBJEKTE, ZEIT_ORT_ANSICHT, zeitOrtWas, zeitOrtLesen, zeitOrtAn } = await import("../zeitOrt1221.js");
 const { innenMotorBauen } = await import("../innenMotor.jsx");
 const { INNEN_MOTOR_SCHALTER, INNEN_SCHALTER, innenWas } = await import("../innen.js");
 const { ANSICHTEN } = await import("../innenAnsichten.js");
+const Z = { zeitort: ZEIT_ORT_ANSICHT };
 const { teil168Modell, teil23Modell, AUS_TEXT } = await import("../zeitOrtModell1221.js");
 
 const ECHT = "concept:v2_echte_daten_1217", EINHEIT = "fix:v2_neubewerten_einheit_1220";
@@ -58,8 +59,15 @@ describe("② clé AN", () => {
     expect(I.was("ort.zeit")).toEqual({ art: "innen", ref: { domaene: "zeitort" } });
     const r = await I.lesen({ domaene: "zeitort" });
     expect(r).toMatchObject({ art: "innen", domaene: "zeitort", modell: { titel: "Zeit", heute: "2026-12-21" } });
-    const v = await ANSICHTEN.zeitort();
+    const v = await Z.zeitort();
     expect(typeof v.default).toBe("function");
+    expect(Object.keys(ANSICHTEN)).not.toContain("zeitort");   // hors du registre (liste figée par gedaechtnis-ort-1221)
+    let geladen = null;
+    setzen({ [INNEN_MOTOR_SCHALTER]: "an", [ZEIT_ORT_SCHALTER]: "an" });
+    const wurzel = { render: (el) => { geladen = el; }, unmount() {} };
+    const J = innenMotorBauen({ app: { baustellen: null, _innenQ: {} }, profil: "chefin", heute: "2026-12-21", ansichtLaden: async () => null, wurzelBauen: () => wurzel });
+    expect(J.oeffnen({}, "ort.zeit", {})).toBe(true);
+    expect(await geladen.props.ansichtLaden("zeitort")).toBe(v.default);   // le moteur charge la vue du lieu lui-même
   });
   it("« Alle Objekte des Orts » : l'intérieur d'hier du lieu, jamais le montage (pas de boucle)", async () => {
     setzen({ [INNEN_MOTOR_SCHALTER]: "an", [ZEIT_ORT_SCHALTER]: "an", [INNEN_SCHALTER.zwilling]: "an" });
@@ -80,7 +88,7 @@ describe("② clé AN", () => {
 });
 
 describe("③ la vue : six parties, rien d'inventé", () => {
-  const malen = async (karte) => { setzen(karte); const { default: V } = await ANSICHTEN.zeitort(); return renderToStaticMarkup(createElement(V, { innen: { titel: "Zeit" }, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Zeit" }], onZiel() {}, onZurueck() {} })); };
+  const malen = async (karte) => { setzen(karte); const { default: V } = await Z.zeitort(); return renderToStaticMarkup(createElement(V, { innen: { titel: "Zeit" }, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Zeit" }], onZiel() {}, onZurueck() {} })); };
   it("copie (données réelles AUS) : les six parties, copie marquée", async () => {
     const h = await malen({ [ZEIT_ORT_SCHALTER]: "an" });
     for (const t of ["2.3", "13.2-13.4-13.5", "13.6", "16.8"]) expect(h).toContain(`data-teil="${t}"`);

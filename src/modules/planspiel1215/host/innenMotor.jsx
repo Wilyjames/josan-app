@@ -17,7 +17,7 @@ import { ansichtenVon } from "../../../lib/roles.js";
 // MONTAGES 1218 (host/montagen.js) : la Zentrale E6, les Quartiere E5, le tampon QUELLEN — chacun sous sa clé (AUS : rien)
 import { zentraleWas, zentraleAn, zentraleLesen, quartiereAn, quartiereLesen, quellenStempelAn, quellenZeiten } from "./montagen.js";
 import { stempelAusInnen } from "../../v2/quellen/stempel.js";
-import { zeitOrtWas, zeitOrtLesen, ZEIT_ORT_DOMAENE, ZEIT_ORT_ELEMENT, ZEIT_ORT_OBJEKTE } from "./zeitOrt1221.js";   // L3 P-V2-ZEIT-ORT 1221 (planspiel:v2_zeit_ort_1221 ; AUS : null, le clic d'hier)
+import { zeitOrtWas, zeitOrtLesen, ZEIT_ORT_DOMAENE, ZEIT_ORT_ELEMENT, ZEIT_ORT_OBJEKTE, ZEIT_ORT_ANSICHT } from "./zeitOrt1221.js";   // L3 P-V2-ZEIT-ORT 1221 (planspiel:v2_zeit_ort_1221 ; AUS : null, le clic d'hier)
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
 import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
 import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
@@ -199,6 +199,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   // la ligne d'un Ablauf qui a un intérieur porte « Ablauf öffnen » → onZiel("ablauf:<id>")) — pas la vue de l'Ablauf ouvert (« Danach »)
   const MIT = { ablauf: new WeakMap(), andere: new WeakMap() };   // une enveloppe par vue et par sorte (React ne remonte pas la vue)
   const ansichtMit = async (domaene) => {
+    if (domaene === ZEIT_ORT_DOMAENE) { try { const m = await ZEIT_ORT_ANSICHT(); return (m && m.default) || null; } catch { return null; } }   // L3 1221 : la vue du lieu « Zeit » (seulement si le montage a rendu « zeitort »)
     const A = await ansichtLaden(domaene);
     if (typeof A !== "function" || !innenDomaeneAn("ablauf", an)) return A;
     const je = domaene === "ablauf" ? MIT.ablauf : MIT.andere;

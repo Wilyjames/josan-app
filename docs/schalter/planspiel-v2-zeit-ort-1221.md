@@ -1,6 +1,6 @@
 # planspiel:v2_zeit_ort_1221 — Planspiel : le lieu « Zeit » ouvre l'écran Zeit V2 (C3, 21.12.2026, ordre n°138, lot L3 P-V2-ZEIT-ORT)
 
-**Clé** : `read_from["planspiel:v2_zeit_ort_1221"] = "an"` — **livrée AUS** (absente). Lue par le client seulement : `src/modules/planspiel1215/host/zeitOrt1221.js` (`zeitOrtAn`, `zeitOrtWas`, `zeitOrtLesen`), appelée par `host/innenMotor.jsx` (`was`, `lesen`) ; la vue `host/ZeitOrtAnsicht1221.jsx` est enregistrée dans `host/innenAnsichten.js#ANSICHTEN.zeitort`.
+**Clé** : `read_from["planspiel:v2_zeit_ort_1221"] = "an"` — **livrée AUS** (absente). Lue par le client seulement : `src/modules/planspiel1215/host/zeitOrt1221.js` (`zeitOrtAn`, `zeitOrtWas`, `zeitOrtLesen`), appelée par `host/innenMotor.jsx` (`was`, `lesen`) ; la vue `host/ZeitOrtAnsicht1221.jsx` est chargée par le moteur (`host/innenMotor.jsx#ansichtMit`, `ZEIT_ORT_ANSICHT`), hors du registre `ANSICHTEN` (liste figée par le banc gedaechtnis-ort-1221).
 **Retour** : « aus » ou absente → `zeitOrtWas` rend null : un clic sur « Zeit » ouvre ce qu'il ouvrait hier ; la vue n'est jamais chargée ; rien n'est lu. Aucune donnée écrite.
 
 **Pourquoi** : ordre n°138 du Chef (« tout le concept dans le Planspiel ») ; la carte `docs/plan-1217/compte3/PLANSPIEL-CARTE-CONCEPT-1221.md` classe §2.3, §13.2, §13.4, §13.5, §13.6, §16.8 en MANQUE : l'écran Zeit V2 n'existait que hors du Planspiel.
@@ -25,7 +25,7 @@ Planspiel › Karte › lieu « Zeit » → un intérieur (Zurück, fil « Stadt
 
 ## Rückweg
 
-Clé à « aus » : effet immédiat. Retrait complet : supprimer `host/zeitOrt1221.js`, `host/zeitOrtModell1221.js`, `host/ZeitOrtAnsicht1221.jsx`, leur banc, les 3 lignes de `host/innenMotor.jsx` et la ligne de `host/innenAnsichten.js` marquées « L3 », cette fiche. (Pas de ligne dans `src/modules/v2/pilot/plan.js` : son banc `pilot-173-174` n’y admet que les clés concept-v2-* et une liste d’exceptions écrite dans le banc ; règle repli : le banc n’est pas modifié.)
+Clé à « aus » : effet immédiat. Retrait complet : supprimer `host/zeitOrt1221.js`, `host/zeitOrtModell1221.js`, `host/ZeitOrtAnsicht1221.jsx`, leur banc, les lignes de `host/innenMotor.jsx` marquées « L3 », cette fiche. (Pas de ligne dans `src/modules/v2/pilot/plan.js` : son banc `pilot-173-174` n’y admet que les clés concept-v2-* et une liste d’exceptions écrite dans le banc ; règle repli : le banc n’est pas modifié.)
 
 ## Bancs
 

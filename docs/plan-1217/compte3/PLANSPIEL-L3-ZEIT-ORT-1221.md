@@ -25,6 +25,8 @@ Texte visible de chaque capture : `captures-planspiel-v2-zeit-ort-1221/texte.jso
 
 ## Écarts déclarés
 
+0. Fusion en avant de la prod c4640bbdd1 (L6 Gedächtnis) : le banc gedaechtnis-ort-1221 fige la liste exacte du registre `ANSICHTEN` ; règle repli : `zeitort` n'y est plus, la vue est chargée par le moteur (`innenMotor.jsx#ansichtMit`).
+
 1. **Pas de ligne dans `src/modules/v2/pilot/plan.js`** : son banc `pilot-173-174` (« liste exacte ») n'y admet que les fiches concept-v2-* et une liste d'exceptions écrite dans le banc ; ajouter la ligne le rendait rouge. Règle repli : le banc n'est pas modifié, la ligne est retirée.
 2. §2.3 : les deux chiffres ne sont pas lus dans le Planspiel (« nicht gemessen ») ; la forme, l'explication et ce qui manque sont là.
 3. La vue remplace, pour la Leitung et clé AN, l'intérieur générique du lieu « Zeit » ; celui-ci reste à un clic (« Alle Objekte des Orts „Zeit“ »).

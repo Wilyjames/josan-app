@@ -20,6 +20,9 @@ export const ZEIT_ORT_ELEMENT = "ort.zeit";
 export const ZEIT_ORT_DOMAENE = "zeitort";
 /** Le lien de la vue vers l'intérieur d'hier du lieu (l'univers générique de « ort.zeit ») : le moteur le résout sans le montage. */
 export const ZEIT_ORT_OBJEKTE = "zeitort:objekte";
+/** La vue du lieu, chargée par le moteur (host/innenMotor.jsx#ansichtMit) à la première ouverture — hors du registre ANSICHTEN
+ *  (sa liste exacte est figée par le banc gedaechtnis-ort-1221). */
+export const ZEIT_ORT_ANSICHT = () => import("./ZeitOrtAnsicht1221.jsx");
 
 const sicher = (an, k) => { try { return an(k) === true; } catch { return false; } };
 const txt = (v) => (v == null ? "" : String(v).trim());
