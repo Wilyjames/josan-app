@@ -15,7 +15,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import * as T from "../quartiereTeam1221.js";
 import * as P from "../praeferenzen1221.js";
-import { PraeferenzenTeil, TEXT } from "../PraeferenzenTeil1221.jsx";
+import { PraeferenzenTeil, TEXT, TEXT_ECHT, ECRANS_V2_SCHALTER, ecransV2An, RPC_LESEN, RPC_SETZEN, RPC_LOESCHEN, praefRpc, praeferenzenRpcLesen } from "../PraeferenzenTeil1221.jsx";
+import { SCHLUESSEL } from "../../../v2/pilot/plan.js";
 import { QuartiereTeamBlock } from "../QuartiereTeamBlock1221.jsx";
 import { saisieRang, PRAEF_ARTEN, PRAEF_TEXT, PRAEF_REGEL, PROJEKT_OHNE_WIRKUNG, praeferenzenNormal } from "../../../v2/ziel/praeferenzenSaisie1220.js";
 import { V2_PRAEFERENZEN, PRAEF_RPC, praeferenzenAn } from "../../../v2/szenario/praeferenzen1220.js";
@@ -104,7 +105,7 @@ describe("AN : ④ Vorlieben (nur bei Gleichstand)", () => {
     expect(z.projektOhneWirkung).toMatch(/ohne Wirkung/);
     expect(P.praeferenzenZeilen(null, k)).toEqual({ gelesen: false, text: "Vorlieben: nicht gelesen" });
   });
-  it("la partie : BLOQUÉ — « Hier nicht verfügbar. », aucune liste, aucun geste, aucune sorte proposée ; sans droit → la ligne", () => {
+  it("la partie, clé fix:planspiel_l14_ecrans_v2_1221 AUS : « Hier nicht verfügbar. », aucune liste, aucun geste, aucune sorte proposée ; sans droit → la ligne", () => {
     schalterLeserSetzen(() => ({ "concept:v2_praeferenzen_1220": "an" }));
     const m = P.praeferenzenModell(LAUF, { rechte: RECHTE });
     const html = renderToStaticMarkup(<PraeferenzenTeil m={m} />);
@@ -125,11 +126,14 @@ describe("AN : ④ Vorlieben (nur bei Gleichstand)", () => {
     expect(html).toContain('data-nicht-verfuegbar="praeferenzen"');
     expect(html.indexOf('data-teil="praeferenzen"')).toBeGreaterThan(html.indexOf('data-teil="ressourcen"'));
   });
-  it("garde planspiel-1215 H4 ③ : la partie n'appelle AUCUNE fonction serveur et n'écrit rien ; erreurs du serveur dites en allemand (prêtes), jamais brutes", () => {
-    for (const f of ["../praeferenzen1221.js", "../PraeferenzenTeil1221.jsx", "../QuartiereTeamBlock1221.jsx", "../quartiereTeam1221.js"]) {
+  it("garde planspiel-1215 H4 ③ : le calcul et le bloc n'appellent rien ; la partie (autorisation du Chef 21.12, L14 §7.3) n'appelle QUE les trois fonctions du lot 22, par leur nom littéral, jamais .from ; erreurs dites en allemand, jamais brutes", () => {
+    for (const f of ["../praeferenzen1221.js", "../QuartiereTeamBlock1221.jsx", "../quartiereTeam1221.js"]) {
       const src = fs.readFileSync(path.join(__dirname, f), "utf8");
       expect(src, f).not.toMatch(/\.rpc\s*\(|\.from\s*\(|supabase\.js/);
     }
+    const teil = fs.readFileSync(path.join(__dirname, "../PraeferenzenTeil1221.jsx"), "utf8");
+    expect(teil).not.toMatch(/\.from\s*\(/);
+    expect([...teil.matchAll(/\.rpc\(\s*([A-Za-z_"]+)/g)].map((m) => m[1]).sort()).toEqual(["RPC_LESEN", "RPC_LOESCHEN", "RPC_SETZEN"]);
     expect(P.fehlerText("55000")).toMatch(/concept:v2_praeferenzen_1220/);
     expect(P.fehlerText("42501")).toMatch(/darf den Wochenplan nicht ändern/);
     expect(P.fehlerText("PGRST202")).toMatch(/Server-Funktion fehlt/);
@@ -166,5 +170,63 @@ describe("AN : ④ Vorlieben (nur bei Gleichstand)", () => {
       expect(src.replace(/1px/g, ""), f).not.toMatch(/\d+px/);
       expect(src, f).not.toMatch(/<select/);
     }
+  });
+});
+
+describe("⑤ la partie réelle (autorisation du Chef 21.12, L14 §7.3) — clé fix:planspiel_l14_ecrans_v2_1221", () => {
+  const AN = { [ECRANS_V2_SCHALTER]: "an", "concept:v2_praeferenzen_1220": "an" };
+  const fake = (antwort) => { const vu = []; const sb = { rpc: async (n, a) => { vu.push([n, a]); return typeof antwort === "function" ? antwort(n) : antwort; } }; return { vu, client: () => sb }; };
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js ; les noms = ceux du lot 22", () => {
+    expect(ECRANS_V2_SCHALTER).toBe("fix:planspiel_l14_ecrans_v2_1221");
+    expect(ecransV2An((k) => k === ECRANS_V2_SCHALTER)).toBe(true);
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(ecransV2An(f)).toBe(false);
+    expect(SCHLUESSEL.filter((x) => x.key === ECRANS_V2_SCHALTER)).toHaveLength(0);
+    expect([RPC_LESEN, RPC_SETZEN, RPC_LOESCHEN]).toEqual([P.LESEN_RPC, P.SETZEN_RPC, P.LOESCHEN_RPC]);
+  });
+  it("AUS : le HTML d'hier, à l'octet, aucune lecture appelée", () => {
+    schalterLeserSetzen(() => ({ "concept:v2_praeferenzen_1220": "an" }));
+    const m = P.praeferenzenModell(LAUF, { rechte: RECHTE });
+    const vu = [];
+    const html = renderToStaticMarkup(<PraeferenzenTeil m={m} lesen={() => { vu.push(1); return []; }} />);
+    expect(html).toBe(`<p>${TEXT.was}</p><p class="pq-aus" role="note" data-nicht-verfuegbar="praeferenzen">${TEXT.nichtVerfuegbar}</p>`);
+    expect(vu).toEqual([]);
+  });
+  it("AN : les préférences lues, chacune avec « Entfernen » ; les sortes sans Projekt ; le geste « merken » ; aucun ✓", () => {
+    schalterLeserSetzen(() => AN);
+    const m = P.praeferenzenModell(LAUF, { rechte: RECHTE });
+    const html = renderToStaticMarkup(<PraeferenzenTeil m={m} stand={null} anfang={[{ id: "p1", art: "fahrzeug", ressource_id: "fz-1" }]} />);
+    expect(html).toContain("FZ-01 (erfunden)");
+    expect(html).toContain('data-geste="planspiel-praeferenz-loeschen"');
+    expect(html).toContain('data-geste="planspiel-praeferenz-merken"');
+    for (const a of P.PLANSPIEL_ARTEN) expect(html).toContain(`data-art="${a}"`);
+    expect(html).not.toContain('data-art="projekt"');
+    expect(html).not.toContain(TEXT.nichtVerfuegbar);
+    expect(html).not.toMatch(/✓|✔|<select/);
+    expect(renderToStaticMarkup(<PraeferenzenTeil m={m} stand={null} anfang={[]} />)).toContain(TEXT_ECHT.keine);
+  });
+  it("AN : fonction absente au serveur → « nicht gelesen » ; clé du lot 22 AUS → dite ; sans droit → la ligne", () => {
+    schalterLeserSetzen(() => AN);
+    const m = P.praeferenzenModell(LAUF, { rechte: RECHTE });
+    expect(renderToStaticMarkup(<PraeferenzenTeil m={m} stand={null} anfang={null} />)).toContain("Vorlieben: nicht gelesen");
+    expect(renderToStaticMarkup(<PraeferenzenTeil m={m} stand={null} anfang={null} an={() => false} />)).toContain(TEXT_ECHT.aus("concept:v2_praeferenzen_1220"));
+    expect(renderToStaticMarkup(<PraeferenzenTeil m={{ verweigert: true }} />)).toContain(TEXT_ECHT.verweigert);
+  });
+  it("la lecture : v2_praeferenzen_lesen ; erreur (fonction absente) ou panne → null", async () => {
+    const ok = fake({ data: [{ id: "p1", art: "fahrzeug", ressource_id: "fz-1" }], error: null });
+    expect(await praeferenzenRpcLesen({ client: ok.client })).toEqual([{ id: "p1", art: "fahrzeug", ressource_id: "fz-1" }]);
+    expect(ok.vu).toEqual([["v2_praeferenzen_lesen", undefined]]);
+    expect(await praeferenzenRpcLesen({ client: fake({ data: null, error: { code: "PGRST202" } }).client })).toBeNull();
+    expect(await praeferenzenRpcLesen({ client: () => ({ rpc: async () => { throw new Error("netz"); } }) })).toBeNull();
+  });
+  it("les écritures : setzen / loeschen avec leurs paramètres exacts ; un autre nom n'appelle rien ; erreur du serveur → code, dit en allemand", async () => {
+    const f = fake({ data: null, error: null });
+    const par = P.setzenParameter({ art: "fahrzeug", ressourceId: "fz-1" });
+    expect(await praefRpc(f.client, P.SETZEN_RPC, par)).toEqual({ data: null });
+    expect(await praefRpc(f.client, P.LOESCHEN_RPC, { p_id: "p1" })).toEqual({ data: null });
+    expect(await praefRpc(f.client, "v2_irgendwas", {})).toEqual({ fehler: "ohne_client" });
+    expect(f.vu).toEqual([["v2_praeferenz_setzen", par], ["v2_praeferenz_loeschen", { p_id: "p1" }]]);
+    const fehlt = await praefRpc(fake({ data: null, error: { code: "PGRST202" } }).client, P.SETZEN_RPC, par);
+    expect(fehlt).toEqual({ fehler: "PGRST202" });
+    expect(P.fehlerText(fehlt.fehler)).toMatch(/Server-Funktion fehlt/);
   });
 });

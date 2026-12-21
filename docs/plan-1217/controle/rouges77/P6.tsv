@@ -1,0 +1,6 @@
+banc	voie	verdict	sous la garde normale (UTC | Berlin)	source
+# K-ROUGES-77 paquet 6 — base prod f25c95657b ; les 4 rev-projekte (domaine Projekte permis au compte 3, n°159-160). Voie A : vi.mock dans le banc, semaine modèle INVENTÉE (src/__tests__/_erfunden/wocheModellErfunden.js, identique à P2) + emptyBlock/effektiveZelle inventés dans le banc ; l6b : maByName (lib/lohn.js) inventé dans le banc. Aucun fichier de paie lu ; seuils et assertions inchangés. Exécution paie avant correction : 12/12 UTC et Berlin.
+src/modules/projekte/__tests__/rev-projekte-1111-h1-akte-ketten-kennen-die-rolle.test.jsx	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/projekte/__tests__/rev-projekte-1111-l6b-probe-team-traegt-die-kennung.test.jsx	A	CORRIGÉ	vert | vert	bouchon de woche.js et lohn.js (be5b6b196f1, 9683a976dbf)
+src/modules/projekte/__tests__/rev-projekte-1111-pj1-kein-falsches-vorbereitet.test.jsx	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/projekte/__tests__/rev-projekte-1111-pj2-register-gemerkt.test.js	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)

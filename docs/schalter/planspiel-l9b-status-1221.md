@@ -13,6 +13,16 @@ sous la clé) :
 **Lecteur pur** `bestaetigungenLesen` : `app_state`, colonnes `key,value`, les 2 lignes `state:conf` et `state:conf2` seulement (lecture, aucun rpc,
 aucune écriture, sans lib/storage.js). Valeur JSON texte ou objet. Une ligne absente, illisible, refusée (RLS), une panne ou aucun client déposé → null.
 
+**Serveur, à vérifier en base par COORD2 (C2-L9B, 21.12)** :
+- Table `public.app_state` (`key text primary key`, `value text`, baseline 20260717000000) : la valeur est un JSON en TEXTE ; le lecteur accepte
+  texte JSON ou objet (jsonb). Les deux clés exactes : `state:conf` (v1) et `state:conf2` (tri-état). C'est l'écrivain KV de l'app (supabase.js lit
+  ces clés sur `app_state` ou par la porte `kv_tabellen_lesen`, qui retombe sur le KV) ; aucune table miroir n'est lue ici.
+- RLS attendue : la policy SELECT de `app_state` (`app_state_lesbar(key)`, dernière définition 20261103180000) doit rendre VRAI pour une session
+  Leitung sur `state:conf` et `state:conf2` (branche `else coalesce(app_state_ma_lese_urteil, app_state_ma_lesen_urteil, app_state_lese_urteil, true)` :
+  aucune de ces clés n'est paie ni personnel). Une session Mitarbeiter ne lit que sa part (refus de la ligne entière → « nicht gelesen », voulu).
+- Si la RLS refuse la ligne entière à la Leitung, l'écran dit « nicht gelesen » (jamais un faux statut) : rien ne casse, mais §10.5 reste vide.
+- Monde démo (DEV) : `storage.js` préfixe les clés `state:` ; ce lecteur lit les vraies clés, et le réseau y est coupé → « nicht gelesen ».
+
 **Clé AUS** : la vue réelle de L9, à l'octet (« Bestätigung: nicht gelesen ») ; rien n'est lu ; R33 (recette.test.js) inchangé et vert.
 
 **Clé AN** : statusVon = `statusFuer` sur ces lignes (via `wochenStatusOhnePaie`), pour §10.5 : chaque Schicht dit « Bestätigung: bestätigt / offen /

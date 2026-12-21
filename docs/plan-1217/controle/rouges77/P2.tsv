@@ -1,0 +1,14 @@
+banc	voie	verdict	sous la garde normale (UTC | Berlin)	exécution paie avant correction (UTC | Berlin)	source
+# K-ROUGES-77 paquet 2 — base prod f79f809725. Voie A : vi.mock de lib/woche.js (et lib/lohn.js pour 2 bancs) DANS LE BANC, nourri de la semaine modèle INVENTÉE src/__tests__/_erfunden/wocheModellErfunden.js (modèle cbea83d3eb) ; aucun fichier de paie lu ; seuils et assertions inchangés. Cause : bouchon de la garde (be5b6b196f1, 9683a976dbf).
+src/lib/__tests__/r34-p5-wochenplan-puffer.test.js	A	CORRIGÉ	vert | vert	3/3 | 3/3	bouchon de woche.js et lohn.js
+src/lib/assistent/__tests__/fn-assistent-puces-und-fakten.test.js	A	CORRIGÉ	vert | vert	14/14 | 14/14	bouchon de woche.js
+src/lib/assistent/__tests__/k-simulieren-un-champ-non-calcule-nest-pas-zero.test.js	A	CORRIGÉ	vert | vert	30/30 | 30/30	bouchon de woche.js
+src/lib/assistent/__tests__/k-vergleichen-eine-haelfte-ungelesen.test.js	A	CORRIGÉ	vert | vert	22/22 | 22/22	bouchon de woche.js et lohn.js
+src/lib/assistent/wissen/__tests__/gruppe-kaufmaennisch-1213.test.js	A	CORRIGÉ	vert | vert	78/78 | 78/78	bouchon de woche.js
+src/lib/assistent/wissen/__tests__/gruppe-zwilling-1213.test.js	A	CORRIGÉ	vert | vert	55/55 | 55/55	bouchon de woche.js
+src/lib/assistent/wissen/__tests__/j2-kette.test.js	A	CORRIGÉ	vert | vert	54/54 | 54/54	bouchon de woche.js
+src/lib/assistent/wissen/__tests__/j3-kette-kommend.test.js	A	CORRIGÉ	vert | vert	3/3 | 3/3	bouchon de woche.js
+src/modules/bestaetigung/__tests__/ba10-wochenplan-bestaetigen-optimistisch.test.js	A	CORRIGÉ	vert | vert	4/4 | 4/4	bouchon de woche.js
+src/modules/planspiel1215/__tests__/korrektur-1216/gleich-leitstand-1216.test.js	A	CORRIGÉ	vert | vert	9/9 | 9/9	bouchon de woche.js
+src/modules/planspiel1215/host/__tests__/baustellen-1218.test.js	A	CORRIGÉ	vert | vert	13/13 | 13/13	bouchon de woche.js
+src/modules/zwillingRegler/messung/__tests__/messung-ln-stufen-30.test.jsx	A	CORRIGÉ	vert | vert	5/5 | 5/5	bouchon de woche.js

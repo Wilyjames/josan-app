@@ -11,7 +11,10 @@
 //  HÔTES (21.12, autorisation du Chef, LISTE-BLOQUE-HOTES-1221) : ce fichier est inscrit dans V2_HOSTS → tausch/TauschVerlauf.jsx et
 //  tausch/tauschVerlaufEcht.js. Clé fix:planspiel_l8_ecrans_v2_1221 (livrée AUS, pas de ligne dans plan.js) : AUS = la section
 //  ci-dessus à l'octet, aucun module V2 chargé (import() dynamique, jamais exécuté) ; AN = §4.1 le Verlauf des Tausche réel (ses
-//  clés, son droit). La liste des relances retirées : aucune lecture n'existe → inchangée (« nicht gelesen »).
+//  clés, son droit). La liste des relances retirées : clé AUS → inchangée (« nicht gelesen ») ; clé AN → ci-dessous.
+//  RAPPELS ANNULÉS (21.12, autorisation du Chef 21.12, L8 §4.1, totaux seulement) : sous la même clé AN, la liste se lit par la
+//  fonction serveur v2_erinnerungen_zurueckgezogen(p_von, p_bis) (7 jours de Berlin). Gardé : le jour et le nombre, rien d'autre
+//  (jamais une identité, jamais un id). Fonction absente, erreur ou rendu illisible → « nicht gelesen ». Clé AUS : rien appelé.
 // ============================================================
 import React, { useEffect, useState } from "react";
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -36,6 +39,10 @@ export const TEXT = Object.freeze({
   sofortAn: "Regel des Servers: eine Antwort zieht die offenen Erinnerungen sofort zurück. Eingeschaltet.",
   sofortAus: "Regel des Servers: ausgeschaltet. Offene Erinnerungen werden erst beim täglichen Lauf zurückgezogen.",
   liste: "Welche Erinnerungen zurückgezogen wurden: nicht gelesen (die App hat dafür keine Lesung).",
+  listeLaedt: "Welche Erinnerungen zurückgezogen wurden: wird gelesen …",
+  listeNicht: "Welche Erinnerungen zurückgezogen wurden: nicht gelesen (die Lesung des Servers antwortet nicht).",
+  listeKopf: "Zurückgezogene Erinnerungen der letzten 7 Tage, nur Summen:",
+  listeLeer: "Zurückgezogene Erinnerungen der letzten 7 Tage: keine.",
 });
 
 /** HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : la clé des écrans V2 de la section. AUS = rien chargé. */
@@ -66,6 +73,65 @@ function useEcransV2(an) {
   return an ? (m || ecransV2) : null;
 }
 
+const JETZT = () => Date.now();
+/** RAPPELS ANNULÉS (autorisation du Chef 21.12, L8 §4.1, totaux seulement) : la fonction serveur, son nom littéral (garde H4 ③). */
+export const RUECKZUG_FUNKTION = "v2_erinnerungen_zurueckgezogen";
+const berlinTag = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms));
+/** Les 7 jours de Berlin qui finissent aujourd'hui → { von, bis } en JJJJ-MM-TT. */
+export function rueckzugZeitraum(jetztMs = Date.now()) {
+  const bis = berlinTag(jetztMs);
+  const t = new Date(`${bis}T12:00:00Z`); t.setUTCDate(t.getUTCDate() - 6);
+  return { von: t.toISOString().slice(0, 10), bis };
+}
+const ttmmjjjj = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
+/** Le rendu du serveur → { gelesen: true, zeilen: [{ tag: "TT.MM.JJJJ", anzahl }] } (jour et nombre SEULEMENT) | { gelesen: false }. */
+export function rueckzugBereinigen(data) {
+  if (!Array.isArray(data)) return { gelesen: false };
+  const summe = new Map();
+  for (const z of data) {
+    const tag = z && typeof z.tag === "string" ? z.tag.slice(0, 10) : "";
+    const n = z ? Number(z.anzahl) : NaN;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(tag) || !Number.isInteger(n) || n < 0) return { gelesen: false };
+    summe.set(tag, summe.has(tag) ? summe.get(tag) + n : n);
+  }
+  return { gelesen: true, zeilen: [...summe.keys()].sort().map((t) => ({ tag: ttmmjjjj(t), anzahl: summe.get(t) })) };
+}
+/** La lecture (clé AN seulement) : client injecté par les bancs ; sinon le client de l'app, chargé à la demande. */
+export async function rueckzugLesen({ von, bis, client = null } = {}) {
+  try {
+    const sb = client || (await import("../../../supabase.js")).supabase;
+    const { data, error } = await sb.rpc(RUECKZUG_FUNKTION, { p_von: von, p_bis: bis });
+    return error ? { gelesen: false } : rueckzugBereinigen(data);
+  } catch { return { gelesen: false }; }
+}
+/** Ce que fait la section au montage : clé AUS → null, rien appelé ; AN → la lecture des 7 jours, tout échec = { gelesen: false }. */
+export function rueckzugHolen(an, lesen = rueckzugLesen, jetzt = JETZT) {
+  if (!an) return null;
+  return Promise.resolve().then(() => lesen(rueckzugZeitraum(jetzt()))).then((x) => (x && x.gelesen === true ? x : { gelesen: false }), () => ({ gelesen: false }));
+}
+function useRueckzug(an, lesen, jetzt) {
+  const [r, setR] = useState(null);
+  useEffect(() => {
+    const p = rueckzugHolen(an, lesen, jetzt);
+    if (!p) return undefined;
+    let lebt = true;
+    p.then((x) => { if (lebt) setR(x); });
+    return () => { lebt = false; };
+  }, [an, lesen, jetzt]);
+  return r;
+}
+/** Clé AN : la liste des rappels annulés. `r` : null (lecture en cours) | { gelesen: false } | { gelesen: true, zeilen }. */
+export function RueckzugTeil({ r }) {
+  if (!r) return <p data-v2kanal-liste="laedt" data-v2-laedt="">{TEXT.listeLaedt}</p>;
+  if (r.gelesen !== true) return <p data-v2kanal-liste="nicht-gelesen">{TEXT.listeNicht}</p>;
+  if (!r.zeilen.length) return <p data-v2kanal-liste="leer">{TEXT.listeLeer}</p>;
+  return (
+    <div data-v2kanal-liste="gelesen">
+      <p>{TEXT.listeKopf}</p>
+      <ul>{r.zeilen.map((z) => <li key={z.tag} data-v2kanal-rueckzug={z.tag}>{`am ${z.tag}: ${z.anzahl} ${z.anzahl === 1 ? "Erinnerung" : "Erinnerungen"} zurückgezogen`}</li>)}</ul>
+    </div>
+  );
+}
 /** Clé AN : §4.1, le Verlauf réel (même lecture et même droit que l'écran de PlanungsPanel). */
 export function TauschTeil({ profil = null, m, lesen = m.tauschVerlaufLesen }) {
   let r = null;
@@ -78,9 +144,10 @@ export function TauschTeil({ profil = null, m, lesen = m.tauschVerlaufLesen }) {
 }
 
 /** La section. `profil` : le profil de la ville ; `zustand` : porte des bancs. */
-export function KanalOrt({ profil = null, zustand = erinnerungSofortZustand, lesen = undefined }) {
+export function KanalOrt({ profil = null, zustand = erinnerungSofortZustand, lesen = undefined, rueckzug = rueckzugLesen, jetzt = JETZT }) {
   const v2an = ecransV2An();
   const m = useEcransV2(v2an);
+  const rz = useRueckzug(v2an, rueckzug, jetzt);
   const sofort = (() => { try { return zustand(); } catch { return "aus"; } })();
   return (
     <section className="pli-v2kanal" aria-label={TEXT.titel} data-v2kanal="an">
@@ -93,7 +160,7 @@ export function KanalOrt({ profil = null, zustand = erinnerungSofortZustand, les
         : <TauschTeil profil={profil} m={m} lesen={lesen} />}
       <h3 data-teil-titel="4.1-erinnerung">{TEXT.erinnerung}</h3>
       <p data-v2kanal-sofort={sofort}>{sofort === "an" ? TEXT.sofortAn : TEXT.sofortAus}</p>
-      <p data-v2kanal-liste="nicht">{TEXT.liste}</p>
+      {!v2an ? <p data-v2kanal-liste="nicht">{TEXT.liste}</p> : <RueckzugTeil r={rz} />}
     </section>
   );
 }

@@ -53,7 +53,7 @@ export async function bauen() {
   const wer = new Map();
   for (const [id, g] of G) for (const s of schreiber(g)) { if (!wer.has(s)) wer.set(s, new Set()); wer.get(s).add(id); }
   // les fichiers qui exportent chaque dépôt (hors paie, hors bancs) — lus seulement s'ils ne sont pas de la paie
-  const dateien = execFileSync("git", ["ls-files", "src"], { cwd: RACINE, encoding: "utf8" }).split("\n")
+  const dateien = execFileSync("git", ["ls-files", "src"], { cwd: RACINE, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\n")
     .filter((f) => /\.(js|jsx)$/.test(f) && !/__tests__|\.test\.|\.gen\./.test(f) && !PAIE.test(f));
   const exportVon = new Map();
   const repoNamen = new Set([...wer.keys()].filter((k) => k.startsWith("repo:")).map((k) => k.slice(5).split(".")[0]));

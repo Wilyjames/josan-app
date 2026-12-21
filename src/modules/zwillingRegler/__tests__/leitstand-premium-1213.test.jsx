@@ -6,6 +6,11 @@
 //   ④ AUS (absente / « aus » / « AN ») : le Leitstand d'hier au caractère près.  DONNÉES INVENTÉES (hotfix-regler-1213.welt.js).
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
+// K-ROUGES-77 (21.12) : lib/woche.js est de la PAIE ; sous vitest le code non-paie que ce banc vise en reçoit un bouchon neutre
+// depuis be5b6b196f1 / 9683a976dbf (garde de paie, scripts/paie-garde.vite.mjs) : le banc mesurait le bouchon. Il est nourri de la
+// semaine modèle INVENTÉE (src/__tests__/_erfunden/wocheModellErfunden.js, même modèle que cbea83d3eb). Aucun fichier de paie lu ;
+// seuils et assertions inchangés.
+vi.mock("../../../lib/woche.js", async (orig) => ({ ...(await orig()), ...(await import("../../../__tests__/_erfunden/wocheModellErfunden.js")).WOCHE_ERFUNDEN }));
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 

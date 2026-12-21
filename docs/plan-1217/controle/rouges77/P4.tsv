@@ -1,0 +1,13 @@
+banc	voie	verdict	sous la garde normale (UTC | Berlin)	source
+# K-ROUGES-77 paquet 4 — base prod f79f809725 ; les 12 Leitstand de PREEX-PROD (n°131, K-ROUGES-LEITSTAND 22:36Z : « le bouchon vite de la garde (be5b6b196f1) neutralise la fonction de semaine »). Voie A : vi.mock de lib/woche.js dans le banc, semaine modèle INVENTÉE src/__tests__/_erfunden/wocheModellErfunden.js (identique à P2 96566e0b00) ; aucun fichier de paie lu ; seuils et assertions inchangés. Exécution paie avant correction (outil e1b3a3c279) : 62/62 en UTC et en Berlin sur ces 9 bancs.
+src/modules/zwillingRegler/__tests__/kette-im-leitstand-1214.test.jsx	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/zwillingRegler/__tests__/leitstand-premium-1213.test.jsx	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/zwillingRegler/__tests__/leitstand-reste-1214.test.jsx	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/zwillingRegler/__tests__/leitstand-reste-totzeit-1214.test.jsx	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/zwillingRegler/__tests__/profil-leitstand-gleich-1213.test.js	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/zwillingRegler/leitstand/__tests__/leitstand-voll-1213-schirm.test.jsx	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/zwillingRegler/leitstand/__tests__/leitstand-voll-1213.test.js	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/zwillingRegler/leitstand/__tests__/uebungswelt-1213.test.js	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/zwillingRegler/leitstand/__tests__/hotfix-schnell-1214/gleich.test.jsx	A	CORRIGÉ	vert | vert	bouchon de woche.js (be5b6b196f1, 9683a976dbf)
+src/modules/zwillingRegler/leitstand/__tests__/f2b-leitstand-1213.test.jsx	D	BLOQUÉ-GARDE	—	le test « Schalter » compte les fiches lohn* de docs/schalter : la garde les cache (119 → 0, instantané du compte 1) ; reste traité au paquet suivant
+src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx	—	au paquet suivant	—	le modèle inventé ne couvre pas la Durchführung ; tri par exécution paie au paquet suivant

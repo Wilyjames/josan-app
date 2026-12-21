@@ -68,8 +68,8 @@ export function HeuteZuerstBlock({ rolle = [], vertretung = [], ziel, schirm, on
 }
 
 import { mitPflichtAlarm } from "./pflichtAlarm.js";   /* fix:v2_mz_pflicht_alarm_1220 (AUS : même objet) */ /** SUITE (clé AN) · R1 + R2 : l'objectif du jour et les trois en tête seulement (rôle, Vertretung, ligne §10.2 : V2-MZ) ;
- *  une source non lue → « nicht gelesen », aucun compte. */
-function HeuteZuerstSuiteBlock({ ziel, schirm }) {
+ *  une source non lue → « nicht gelesen », aucun compte. */ import { heute1221An, HeuteZuerst1221 } from "./heute1221.jsx";   /* css:v2_mz_heute_1221 (AUS : rendu d'hier) */
+function HeuteZuerstSuiteBlock({ ziel, schirm }) { if (heute1221An()) return <HeuteZuerst1221 suite ziel={ziel} schirm={schirm} />;
   const s = schirm;
   const ganz = !!s.vollstaendig;
   return (

@@ -6,9 +6,10 @@
 //  et son droit restent les siens. Rien n'est allumé, écrit ni envoyé ici. Profil : Geschäftsführung et Administrator
 //  (PILOT_SICHT de l'écran) ; tout autre profil : rien.
 // ============================================================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { REIHENFOLGE, REIHENFOLGE_SATZ } from "./pilotReihenfolge.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js";
 //  FIX 1221 (K-PS-FIX-PROD, compte 3) : V2_HOSTS ne nomme pas ce fichier, et aucun hôte inscrit ne rend V2Pilot de façon
 //  synchrone (pilotHost.jsx le charge à la demande) → l'import de v2 est retiré. « Phasen und Ablauf » : « nicht verfügbar »
 //  (BLOQUÉ, cause : pas d'hôte inscrit vers ansicht/pilot/V2Pilot.jsx). PILOT_SICHT : la constante pure de V2Pilot.jsx:27, recopiée.
@@ -16,9 +17,43 @@ const PILOT_SICHT = Object.freeze(["chefin", "master"]);
 const NICHT_VERFUEGBAR = "nicht verfügbar";
 function PilotNichtVerfuegbar() { return <p className="pp-hinweis" data-pilot-nicht-verfuegbar="">{tt(NICHT_VERFUEGBAR)}</p>; }
 
+//  HÔTES (21.12, autorisation du Chef, LISTE-BLOQUE-HOTES-1221) : ce fichier est inscrit dans V2_HOSTS → ansicht/pilot/V2Pilot.jsx.
+//  Clé fix:planspiel_l11_ecrans_v2_1221 (livrée AUS, pas de ligne dans plan.js) : AUS = « nicht verfügbar » ci-dessus, à l'octet,
+//  aucun module V2 chargé (import() dynamique, jamais exécuté) ; AN = §17.3 + §17.4 : l'écran Pilot (V2Pilot) monté tel quel.
+export const ECRANS_V2_SCHALTER = "fix:planspiel_l11_ecrans_v2_1221";
+export function ecransV2An(an = schalterAn) {
+  try { return an(ECRANS_V2_SCHALTER) === true; } catch { return false; }
+}
+let ecransV2 = null, ecransV2P = null;
+/** Charge V2Pilot (import() dynamique : appelé seulement sous la clé AN). */
+export function ecransV2Laden() {
+  if (!ecransV2P) {
+    ecransV2P = import("../../../v2/ansicht/pilot/V2Pilot.jsx").then((p) => (ecransV2 = { V2Pilot: p.V2Pilot }));
+    ecransV2P.catch(() => { ecransV2P = null; });
+  }
+  return ecransV2P;
+}
+/** Les écrans déjà chargés (null tant que rien n'est chargé — clé AUS : toujours null). */
+export const ecransV2Stand = () => ecransV2;
+/** « Phasen und Ablauf » : clé AUS → « nicht verfügbar » ; AN → V2Pilot (le temps du chargement : « wird geladen »). */
+export function PilotPhasen() {
+  const an = ecransV2An();
+  const [m, setM] = useState(null);
+  useEffect(() => {
+    if (!an || ecransV2) return undefined;
+    let lebt = true;
+    ecransV2Laden().then((x) => { if (lebt) setM(x); }, () => {});
+    return () => { lebt = false; };
+  }, [an]);
+  const g = an ? (m || ecransV2) : null;
+  if (!an) return <PilotNichtVerfuegbar />;
+  if (!g) return <p className="pp-hinweis" data-v2-laedt="">{tt("wird geladen …")}</p>;
+  return <g.V2Pilot />;
+}
+
 const REITER = [["reihenfolge", "Reihenfolge L0–L7"], ["phasen", "Phasen und Ablauf"]];
 
-export default function PilotPult({ profil = null, Pilot = PilotNichtVerfuegbar, start = "reihenfolge" }) {
+export default function PilotPult({ profil = null, Pilot = PilotPhasen, start = "reihenfolge" }) {
   const [reiter, setReiter] = useState(start);
   if (!PILOT_SICHT.includes(profil)) return null;
   return (

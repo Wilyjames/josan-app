@@ -15,6 +15,14 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
+// K-ROUGES-77 (21.12) : lib/woche.js est de la PAIE ; sous vitest le code non-paie (bedarfsprognose) en reçoit un bouchon neutre
+// depuis be5b6b196f1 / 9683a976dbf (weekEinsaetze rendait undefined → « is not a function or its return value is not iterable »).
+// Ce banc vise bedarfsprognose.js : il le nourrit de la semaine modèle INVENTÉE (src/__tests__/_erfunden/wocheModellErfunden.js,
+// même modèle que cbea83d3eb). Aucun fichier de paie lu ; seuils et assertions inchangés.
+vi.mock("../woche.js", async (orig) => ({ ...(await orig()), ...(await import("../../__tests__/_erfunden/wocheModellErfunden.js")).WOCHE_ERFUNDEN }));
+// lib/lohn.js (PAIE, même bouchon) : bedarfsprognose ne lit que statusWirkung(status).zaehlt ; ici tous les jours ont le statut ""
+// (jour planifié, compté). Modèle INVENTÉ réduit à cette propriété : seul le statut vide compte.
+vi.mock("../lohn.js", async (orig) => ({ ...(await orig()), statusWirkung: (s) => ({ zaehlt: String(s ?? "").trim() === "" }) }));
 const zaehler = { abw: 0, sch: 0 };
 vi.mock("../../modules/einsatzsteuerung/logic.js", async (orig) => {
   const echt = await orig();

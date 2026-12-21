@@ -20666,7 +20666,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Autopilot-Stufe Domaene plan (autopilot_stufen_lesen) >= 4",
    "brancher": "TAUSCH_AUTO_FREIGEGEBEN = false (tauschAuto.js:21) verhindert die Selbst-Ausfuehrung; Konstante als Regler 'Tausch automatisch' (Default aus) fuehren.",
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:57",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:59",
    "domaene": "plan",
    "lot": "V6.plan.6",
    "gruppe": "autopilotPlanung"

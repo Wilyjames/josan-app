@@ -52,7 +52,7 @@ const zahl = (v) => (Number.isFinite(v) ? v : null);
 const ng = (basis) => ({ gelesen: false, wert: null, basis, text: NICHT_GELESEN });
 
 /** Les postes du plan sans personne inscrite, sur la semaine montrée : total et par fonction. */
-export function offenePosten(l) {
+export function offenePosten(l) { if (lageSchnell4An()) return offenePostenSchnell(l);   // fix:v2_lage_schnell4_1221 : même compte, par index (AUS : le calcul d'hier ci-dessous)
   const a = l && l.a;
   if (!a || !a.eingabe || !Array.isArray(a.eingabe.bedarfe)) return null;
   const inWoche = (id) => !(l.woche instanceof Set) || l.woche.has(id);
@@ -124,4 +124,4 @@ export function fichenParallel(l, summe) {
 export function v2Parallel(l, summe) {
   return { verbraucher: [dispositionParallel(l), deckungParallel(l), zieleParallel(l, summe), fichenParallel(l, summe)],
     hinweis: ABGELEGT.size ? null : "Kein Host legt bisher einen V1-Wert für Deckung, Ziele oder Warnkarten ab: diese V1-Seiten sind nicht gelesen." };
-}
+} import { lageSchnell4An, offenePostenSchnell } from "./lageSchnell4.js";   // fix:v2_lage_schnell4_1221 — import en bas

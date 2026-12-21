@@ -364,6 +364,9 @@ describe("pureté, paie, AUS", () => {
     "src/modules/planspiel1215/host/gedaechtnisOrtAnsicht1221.jsx": ["ansicht/nutzen/V2Nutzen.jsx", "ansicht/nutzen/schalter.js", "ansicht/zwilling/V2Zwilling.jsx", "ansicht/zwilling/schalter.js", "ansicht/zwilling/steuerungEcht.jsx"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
     "src/modules/planspiel1215/host/quartiereTeam1221.js": ["ansicht/teamEcran1219/NeueBaustelleKarte.jsx", "modell/auftrag.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : §3.2, §7.2, §7.6 (postenNachPrioritaet)
     "src/modules/planspiel1215/host/KanalOrt1221.jsx": ["ansicht/tausch/TauschVerlauf.jsx", "ansicht/tausch/tauschVerlaufEcht.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
+    "src/modules/planspiel1215/host/assistentStimmeBlock1221.jsx": ["gedaechtnis/rahmenZeilen.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : « So wurde gerechnet »
+    "src/modules/planspiel1215/host/pupitre/PilotPult.jsx": ["ansicht/pilot/V2Pilot.jsx"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : §17.3, §17.4
+    "src/modules/planspiel1215/host/ficheVertrag1221.js": ["anschluss/appStand.js", "anschluss/echt.js", "anschluss/teilRechnen1220.js", "anschluss/vertragEcht.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
     "src/modules/planspiel1215/host/TerrainOrt1221.jsx": ["ansicht/terrain/V2TerrainLeitung.jsx", "ansicht/terrain/V2TerrainMa.jsx", "ansicht/terrain/maModell.js", "ansicht/terrain/fiktiv.js", "anschluss/appStand.js", "ansicht/terrain/maEcht.js", "kern/appTor.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) ; appStand.js, maEcht.js : autorisation du Chef 21.12, L9 §10.5
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
