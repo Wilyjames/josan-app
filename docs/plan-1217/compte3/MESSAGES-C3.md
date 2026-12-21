@@ -4974,3 +4974,9 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - PRÊT en attente de pose : L3 0cd11f901e ; correctif L6 01cefbe22c (rouge zeit 10 → 5).
 - Fenêtres prévenues de la nouvelle prod (fusion avant rendu) : K-PS-FIX-PROD (correctifs L11, L13), K-PS-QUART2 (L7, L10, L14), K-PS-REPRISE (L2, L8, L9, L4).
 - V2_HOSTS non modifié ; un lot qui y ajoute une ligne reste REFUSÉ.
+
+### C3 07:02Z
+- Pas de nouvel ordre après n°149.
+- K-PS-FIX-PROD : 597fd2c7b4 fusionné sans conflit ; correctif L11 = caae327b8a, correctif L13 = 24ce961082. Série finale en cours, rendu attendu.
+- K-PS-REPRISE : L2 f9ef460a42 pas PRÊT (base ebbec784f9, 4 conflits avec 597fd2c7b4). Renvoyé pour fusion. L8 et L9 en cours.
+- K-PS-QUART2 : bancs L7, L10, L14 verts ; voisins de L7 en cours.
