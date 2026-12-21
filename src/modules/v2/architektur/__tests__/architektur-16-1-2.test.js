@@ -77,10 +77,12 @@ describe("concept 16.1 · §1b règles de couches, sur les imports réels", () =
       // propagation → kern, donc aucun cycle). anschluss/ n'est pas un moteur : vertretungSicht1219.js → propagation n'entre pas ici.
       // COMPTE2 I158g (sur I161e e810b64385) : arête gedaechtnis → propagation RETIRÉE — rechnungenEcht.js est passé sous ansicht/rechnungen/.
       // propagation → ausfuehrung N'EST PAS ajouté : règle 4 (C2-SIGNALE-CYCLE F3 63d843c1ca, fusion 25, propagation/zyklus.js) — le fichier doit changer.
-      kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["autonomie", "kern", "zeit"], propagation: ["kern"], ressourcen: ["kern", "personal"],
-      personal: ["kern", "ziel"], ziel: ["kern", "modell", "personal"], resilienz: ["kern", "ressourcen", "ziel"],
+      // C2-ROUGES-SUITE (21.12) : + dossier → modell (881bb3174ab) ; + dossier, gedaechtnis → ziel (ziel/geldText.js, b397da8470b) ;
+      // + gedaechtnis → propagation (lernenEcran1219.js, 4972f1e03c5) ; + personal → modell (equipe.js, 7cf19d1966c) ; + propagation → ziel (unterkunftStorno1220.js → geldText.js, n°91) — §1b nachgeführt.
+      kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["autonomie", "kern", "modell", "zeit", "ziel"], propagation: ["kern", "ziel"], ressourcen: ["kern", "personal"],
+      personal: ["kern", "modell", "ziel"], ziel: ["kern", "modell", "personal"], resilienz: ["kern", "ressourcen", "ziel"],
       szenario: ["kern", "modell", "personal", "resilienz", "ressourcen", "ziel"], ausfuehrung: ["autonomie", "dossier"],
-      modell: ["anschluss/fingerabdruck.js", "dossier", "gedaechtnis", "kern", "l0", "zeit"], gedaechtnis: ["anschluss/fingerabdruck.js", "autonomie", "dossier", "kern", "l0", "zeit"],
+      modell: ["anschluss/fingerabdruck.js", "dossier", "gedaechtnis", "kern", "l0", "zeit"], gedaechtnis: ["anschluss/fingerabdruck.js", "autonomie", "dossier", "kern", "l0", "propagation", "zeit", "ziel"],
       autonomie: [],
     });
   });
