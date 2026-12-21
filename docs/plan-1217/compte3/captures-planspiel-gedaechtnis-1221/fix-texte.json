@@ -1,0 +1,146 @@
+{
+ "vorher-gedaechtnis": {
+  "titel": "AVANT (clé AUS) : Karte › « Gedächtnis » — l'intérieur d'hier",
+  "query": "p=chefin&alle=1&an=concept:v2_ecran_steuerung_1218,concept:v2_zwilling_suite_1218,concept:v2_ergebnis_1218,concept:v2_ecran_nutzen_1219,concept:v2_messen_1219,concept:v2_echte_daten_1217",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "v2": false,
+   "steuerung": false,
+   "ergebnis": false,
+   "beweis": false,
+   "lektion": false,
+   "nutzen": false,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Gedächtnis Einstellen KW 52 · 2026 Gedächtnis Stand 21.12.2026 · KW 52 · 2026 · · · · · · · · · · · · Auswertungen · 14 +2 weitere · Quartier · 1 · · · Wechselwirkungen · 3 · · · · · · · · Zeit · 8 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ },
+ "nachher-1.3-ergebnis": {
+  "titel": "APRÈS : Karte › « Gedächtnis » › Ergebnis (bilan du soir, §1.3)",
+  "query": "p=chefin&alle=1&an=concept:v2_ecran_steuerung_1218,concept:v2_zwilling_suite_1218,concept:v2_ergebnis_1218,concept:v2_ecran_nutzen_1219,concept:v2_messen_1219,concept:v2_echte_daten_1217,planspiel:v2_gedaechtnis_ort_1221",
+  "tz": "Europe/Berlin",
+  "ok": false,
+  "notiz": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-pg-v2] [data-geste=\"v2-steuerung-ergebnis\"]') to be visible\u001b[22m\n",
+  "fehler": [],
+  "pruef": {
+   "v2": true,
+   "steuerung": false,
+   "ergebnis": false,
+   "beweis": false,
+   "lektion": false,
+   "nutzen": false,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Gedächtnis Einstellen V2: Ergebnis · Nutzen ↓ KW 52 · 2026 Gedächtnis Stand 21.12.2026 · KW 52 · 2026 · · · · · · · · · · · · Auswertungen · 14 +2 weitere · Quartier · 1 · · · Wechselwirkungen · 3 · · · · · · · · Zeit · 8 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand Was die V2 sich merkt Hier liest du, was eine Entscheidung bewirkt hat, wie sicher das belegt ist, welche Lektion daraus wird und was die V2 Josan bringt. Nur Lesen: hier wird nichts übernommen. Ergebnis, Beweise, Lektion Der Abend-Rückblick: was besser wurde, was offen bleibt, die sechs Beweisstufen und die Lektion. Hier nicht verfügbar. Die Ergebniskontrolle bleibt in der Zwilling-Steuerung erreichbar (Schaltfläche „Ergebniskontrolle“). Nutzen für Josan Was die V2 bringt: zehn Messgrößen, jede gemessen oder „nicht gemessen“. Hier nicht verfügbar. Der Nutzen bleibt im Pilot-Bildschirm erreichbar."
+ },
+ "nachher-15.1-beweise": {
+  "titel": "APRÈS : « Gedächtnis » › Beweisstufen (§15.1)",
+  "query": "p=chefin&alle=1&an=concept:v2_ecran_steuerung_1218,concept:v2_zwilling_suite_1218,concept:v2_ergebnis_1218,concept:v2_ecran_nutzen_1219,concept:v2_messen_1219,concept:v2_echte_daten_1217,planspiel:v2_gedaechtnis_ort_1221",
+  "tz": "Europe/Berlin",
+  "ok": false,
+  "notiz": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-pg-v2] [data-geste=\"v2-steuerung-ergebnis\"]') to be visible\u001b[22m\n",
+  "fehler": [],
+  "pruef": {
+   "v2": true,
+   "steuerung": false,
+   "ergebnis": false,
+   "beweis": false,
+   "lektion": false,
+   "nutzen": false,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Gedächtnis Einstellen V2: Ergebnis · Nutzen ↓ KW 52 · 2026 Gedächtnis Stand 21.12.2026 · KW 52 · 2026 · · · · · · · · · · · · Auswertungen · 14 +2 weitere · Quartier · 1 · · · Wechselwirkungen · 3 · · · · · · · · Zeit · 8 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand Was die V2 sich merkt Hier liest du, was eine Entscheidung bewirkt hat, wie sicher das belegt ist, welche Lektion daraus wird und was die V2 Josan bringt. Nur Lesen: hier wird nichts übernommen. Ergebnis, Beweise, Lektion Der Abend-Rückblick: was besser wurde, was offen bleibt, die sechs Beweisstufen und die Lektion. Hier nicht verfügbar. Die Ergebniskontrolle bleibt in der Zwilling-Steuerung erreichbar (Schaltfläche „Ergebniskontrolle“). Nutzen für Josan Was die V2 bringt: zehn Messgrößen, jede gemessen oder „nicht gemessen“. Hier nicht verfügbar. Der Nutzen bleibt im Pilot-Bildschirm erreichbar."
+ },
+ "nachher-15.2-lektion": {
+  "titel": "APRÈS : « Gedächtnis » › Lektion (§15.2)",
+  "query": "p=chefin&alle=1&an=concept:v2_ecran_steuerung_1218,concept:v2_zwilling_suite_1218,concept:v2_ergebnis_1218,concept:v2_ecran_nutzen_1219,concept:v2_messen_1219,concept:v2_echte_daten_1217,planspiel:v2_gedaechtnis_ort_1221",
+  "tz": "Europe/Berlin",
+  "ok": false,
+  "notiz": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-pg-v2] [data-geste=\"v2-steuerung-ergebnis\"]') to be visible\u001b[22m\n",
+  "fehler": [],
+  "pruef": {
+   "v2": true,
+   "steuerung": false,
+   "ergebnis": false,
+   "beweis": false,
+   "lektion": false,
+   "nutzen": false,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Gedächtnis Einstellen V2: Ergebnis · Nutzen ↓ KW 52 · 2026 Gedächtnis Stand 21.12.2026 · KW 52 · 2026 · · · · · · · · · · · · Auswertungen · 14 +2 weitere · Quartier · 1 · · · Wechselwirkungen · 3 · · · · · · · · Zeit · 8 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand Was die V2 sich merkt Hier liest du, was eine Entscheidung bewirkt hat, wie sicher das belegt ist, welche Lektion daraus wird und was die V2 Josan bringt. Nur Lesen: hier wird nichts übernommen. Ergebnis, Beweise, Lektion Der Abend-Rückblick: was besser wurde, was offen bleibt, die sechs Beweisstufen und die Lektion. Hier nicht verfügbar. Die Ergebniskontrolle bleibt in der Zwilling-Steuerung erreichbar (Schaltfläche „Ergebniskontrolle“). Nutzen für Josan Was die V2 bringt: zehn Messgrößen, jede gemessen oder „nicht gemessen“. Hier nicht verfügbar. Der Nutzen bleibt im Pilot-Bildschirm erreichbar."
+ },
+ "nachher-18.6-nutzen": {
+  "titel": "APRÈS : « Gedächtnis » › Nutzen für Josan (§18.6)",
+  "query": "p=chefin&alle=1&an=concept:v2_ecran_steuerung_1218,concept:v2_zwilling_suite_1218,concept:v2_ergebnis_1218,concept:v2_ecran_nutzen_1219,concept:v2_messen_1219,concept:v2_echte_daten_1217,planspiel:v2_gedaechtnis_ort_1221",
+  "tz": "Europe/Berlin",
+  "ok": false,
+  "notiz": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-pg-v2] [data-v2-nutzen]') to be visible\u001b[22m\n",
+  "fehler": [],
+  "pruef": {
+   "v2": true,
+   "steuerung": false,
+   "ergebnis": false,
+   "beweis": false,
+   "lektion": false,
+   "nutzen": false,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Gedächtnis Einstellen V2: Ergebnis · Nutzen ↓ KW 52 · 2026 Gedächtnis Stand 21.12.2026 · KW 52 · 2026 · · · · · · · · · · · · Auswertungen · 14 +2 weitere · Quartier · 1 · · · Wechselwirkungen · 3 · · · · · · · · Zeit · 8 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand Was die V2 sich merkt Hier liest du, was eine Entscheidung bewirkt hat, wie sicher das belegt ist, welche Lektion daraus wird und was die V2 Josan bringt. Nur Lesen: hier wird nichts übernommen. Ergebnis, Beweise, Lektion Der Abend-Rückblick: was besser wurde, was offen bleibt, die sechs Beweisstufen und die Lektion. Hier nicht verfügbar. Die Ergebniskontrolle bleibt in der Zwilling-Steuerung erreichbar (Schaltfläche „Ergebniskontrolle“). Nutzen für Josan Was die V2 bringt: zehn Messgrößen, jede gemessen oder „nicht gemessen“. Hier nicht verfügbar. Der Nutzen bleibt im Pilot-Bildschirm erreichbar."
+ },
+ "nachher-oben": {
+  "titel": "APRÈS : « Gedächtnis » à l'ouverture — le dessin d'hier, et le bouton « V2: Ergebnis · Nutzen ↓ » dans la barre",
+  "query": "p=chefin&alle=1&an=concept:v2_ecran_steuerung_1218,concept:v2_zwilling_suite_1218,concept:v2_ergebnis_1218,concept:v2_ecran_nutzen_1219,concept:v2_messen_1219,concept:v2_echte_daten_1217,planspiel:v2_gedaechtnis_ort_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "v2": true,
+   "steuerung": false,
+   "ergebnis": false,
+   "beweis": false,
+   "lektion": false,
+   "nutzen": false,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Gedächtnis Einstellen V2: Ergebnis · Nutzen ↓ KW 52 · 2026 Gedächtnis Stand 21.12.2026 · KW 52 · 2026 · · · · · · · · · · · · Auswertungen · 14 +2 weitere · Quartier · 1 · · · Wechselwirkungen · 3 · · · · · · · · Zeit · 8 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand Was die V2 sich merkt Hier liest du, was eine Entscheidung bewirkt hat, wie sicher das belegt ist, welche Lektion daraus wird und was die V2 Josan bringt. Nur Lesen: hier wird nichts übernommen. Ergebnis, Beweise, Lektion Der Abend-Rückblick: was besser wurde, was offen bleibt, die sechs Beweisstufen und die Lektion. Hier nicht verfügbar. Die Ergebniskontrolle bleibt in der Zwilling-Steuerung erreichbar (Schaltfläche „Ergebniskontrolle“). Nutzen für Josan Was die V2 bringt: zehn Messgrößen, jede gemessen oder „nicht gemessen“. Hier nicht verfügbar. Der Nutzen bleibt im Pilot-Bildschirm erreichbar."
+ },
+ "nachher-sprung": {
+  "titel": "APRÈS : le bouton « V2: Ergebnis · Nutzen ↓ » mène au bloc V2",
+  "query": "p=chefin&alle=1&an=concept:v2_ecran_steuerung_1218,concept:v2_zwilling_suite_1218,concept:v2_ergebnis_1218,concept:v2_ecran_nutzen_1219,concept:v2_messen_1219,concept:v2_echte_daten_1217,planspiel:v2_gedaechtnis_ort_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "v2": true,
+   "steuerung": false,
+   "ergebnis": false,
+   "beweis": false,
+   "lektion": false,
+   "nutzen": false,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Gedächtnis Einstellen V2: Ergebnis · Nutzen ↓ KW 52 · 2026 Gedächtnis Stand 21.12.2026 · KW 52 · 2026 · · · · · · · · · · · · Auswertungen · 14 +2 weitere · Quartier · 1 · · · Wechselwirkungen · 3 · · · · · · · · Zeit · 8 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand Was die V2 sich merkt Hier liest du, was eine Entscheidung bewirkt hat, wie sicher das belegt ist, welche Lektion daraus wird und was die V2 Josan bringt. Nur Lesen: hier wird nichts übernommen. Ergebnis, Beweise, Lektion Der Abend-Rückblick: was besser wurde, was offen bleibt, die sechs Beweisstufen und die Lektion. Hier nicht verfügbar. Die Ergebniskontrolle bleibt in der Zwilling-Steuerung erreichbar (Schaltfläche „Ergebniskontrolle“). Nutzen für Josan Was die V2 bringt: zehn Messgrößen, jede gemessen oder „nicht gemessen“. Hier nicht verfügbar. Der Nutzen bleibt im Pilot-Bildschirm erreichbar."
+ },
+ "nachher-einsatzleiter": {
+  "titel": "APRÈS, profil Einsatzleitung : l'intérieur d'hier (hors Leitung)",
+  "query": "p=einsatzleiter&alle=1&an=concept:v2_ecran_steuerung_1218,concept:v2_zwilling_suite_1218,concept:v2_ergebnis_1218,concept:v2_ecran_nutzen_1219,concept:v2_messen_1219,concept:v2_echte_daten_1217,planspiel:v2_gedaechtnis_ort_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "v2": false,
+   "steuerung": false,
+   "ergebnis": false,
+   "beweis": false,
+   "lektion": false,
+   "nutzen": false,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Gedächtnis Einstellen KW 52 · 2026 Gedächtnis Stand 21.12.2026 · KW 52 · 2026 · · · · · · · · · · · · Auswertungen · 14 +2 weitere · Quartier · 1 · · · Wechselwirkungen · 3 · · · · · · · · Zeit · 8 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ }
+}
