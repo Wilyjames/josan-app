@@ -65,7 +65,7 @@ describe("AUS : le pont des intérieurs d'hier, pour chaque élément", () => {
     }
   });
   it("les vues d'hier : chaque domaine garde son chargeur ; le morceau V2 n'est chargé que par son domaine", async () => {
-    expect(Object.keys(ANSICHTEN)).toEqual(["baustelle", "mitarbeiter", "wochenplan", "profil", "zentrale", "quartiere", "ablauf", "gedaechtnis_ort"]);
+    for (const d of ["baustelle", "mitarbeiter", "wochenplan", "profil", "zentrale", "quartiere", "ablauf", "gedaechtnis_ort"]) expect(Object.keys(ANSICHTEN)).toContain(d);   // les lots voisins (L10) ajoutent leur domaine : la liste n'est pas exclusive
     const A = await ansichtFuer("gedaechtnis_ort");
     expect(A).toBe(mitBasis(await ansichtFuer("zwilling")));   // la vue d'hier du lieu (le même composant), enveloppée
     expect(mitBasis(null)).toBe(GedaechtnisOrtAnsicht);
@@ -125,11 +125,15 @@ describe("AN + Leitung : le lieu « Gedächtnis » avec les écrans V2", () => {
     expect(renderToStaticMarkup(<GedaechtnisV2 profil="einsatzleiter" />)).toContain(TEXT.nutzenNicht(V2_ECRAN_NUTZEN));
   });
   it("pureté : la vue n'importe rien de v2/ansicht/ergebnis (l'hôte unique reste V2Zwilling.jsx)", () => {
-    const src = fs.readFileSync(path.join(__dirname, "../gedaechtnisOrtAnsicht1221.jsx"), "utf8") + fs.readFileSync(path.join(__dirname, "../gedaechtnisOrt1221.js"), "utf8");
+    const src = ["../gedaechtnisOrtAnsicht1221.jsx", "../gedaechtnisOrt1221.js", "../../../v2/ansicht/planspiel1221/GedaechtnisV2.jsx"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");
     expect(src).not.toMatch(/from\s*["'][^"']*ansicht\/ergebnis/);
+    // le bloc V2 reste sans paie (banc v2 keine-paie, cliquet) : la Zwilling-Steuerung lui est passée par l'hôte, jamais importée
+    expect(fs.readFileSync(path.join(__dirname, "../../../v2/ansicht/planspiel1221/GedaechtnisV2.jsx"), "utf8")).not.toMatch(/from\s*["'][^"']*V2Zwilling/);
+    schalterLeserSetzen(() => ({ [V2_ECRAN_STEUERUNG]: "an", [V2_ZWILLING_SUITE]: "an" }));
+    expect(renderToStaticMarkup(<GedaechtnisV2 profil="chefin" />)).toContain(TEXT.aus(V2_ECRAN_STEUERUNG));   // sans hôte passé : la ligne, jamais un écran inventé
   });
   it("règles d'écran : rem et var(--fs-*), 1px seulement ; aucun <select>, aucun nom de personne", () => {
-    const src = fs.readFileSync(path.join(__dirname, "../gedaechtnisOrtAnsicht1221.jsx"), "utf8");
+    const src = ["../gedaechtnisOrtAnsicht1221.jsx", "../../../v2/ansicht/planspiel1221/GedaechtnisV2.jsx"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");
     expect(src.replace(/1px/g, "")).not.toMatch(/\d+px/);
     expect(src).not.toMatch(/<select/);
     expect(src).toMatch(/var\(--fs-/);
