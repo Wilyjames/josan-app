@@ -10,7 +10,9 @@
 //      (clé planspiel:v2_praeferenzen_1221 AN) ; Projekt : refusé (BLOQUÉ, domaine manuel).
 //  Rem et var(--fs-*), 1px seulement ; aucune liste déroulante ; aucun nom de personne en ③.
 // ============================================================
-import { PraeferenzenTeil, TEXT as PRAEF_TEXT } from "./PraeferenzenTeil1221.jsx";   // L14 1221 (AUS : team.praeferenzen absent, rien rendu)
+import { useEffect, useState } from "react";
+import { PraeferenzenTeil, TEXT as PRAEF_TEXT } from "./PraeferenzenTeil1221.jsx";
+import { ecransV2Laden, ecransV2Stand, postenModell, leserAusRechten, V2_VERTRAG_PRIORITAET, TEAM_ECRAN, TEAM_UNTERKUNFT } from "./quartiereTeam1221.js";   // HÔTES 1221 : l'hôte inscrit charge les écrans V2 (clé fix AUS : team.v2 absent, rien chargé)   // L14 1221 (AUS : team.praeferenzen absent, rien rendu)
 
 export const TEXT = Object.freeze({
   titel: "Team, Posten, Ressourcen",
@@ -24,6 +26,13 @@ export const TEXT = Object.freeze({
   doppelt: "Doppelt entnommen oder belegt",
   keinDoppelt: "Nichts doppelt entnommen oder belegt.",
   keineSchicht: "Keine Schicht in dieser Woche.",
+  teamWas: "Wähle die Personen, den Termin (fest oder verhandelbar) und die Tage. Du siehst, ob das Team vollständig ist, und die Nächte je Person. Nur Simulation: der Wochenplan ändert sich nicht.",
+  postenWas: "Jeder Posten der Woche mit seiner Priorität aus dem Vertrag. Ohne hinterlegten Vertrag steht „nicht hinterlegt“.",
+  aus: (k) => `Ausgeschaltet: der Schalter „${k}“ ist nicht an.`,
+  verweigert: "Nicht freigegeben: dein Profil sieht den Wochenplan nicht.",
+  auftraege: "Aufträge mit Priorität: nicht gelesen (die App führt sie noch nicht).",
+  keinePosten: "Keine Posten in dieser Woche.",
+  laedt: "wird geladen …",
 });
 /** L'ancre du bloc (même littéral que la porte, ./quartiereTeamTor1221.jsx ; banc : égalité). */
 export const BLOCK_ID = "pq-team-1221";
@@ -70,17 +79,57 @@ function RessourcenTeil({ m }) {
   );
 }
 
+/** HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : ① et ② réels, seulement si team.v2 (clé fix AN). */
+function useEcransV2(ja) {
+  const [m, setM] = useState(null);
+  useEffect(() => {
+    if (!ja || ecransV2Stand()) return undefined;
+    let lebt = true;
+    ecransV2Laden().then((x) => { if (lebt) setM(x); }, () => {});
+    return () => { lebt = false; };
+  }, [ja]);
+  return ja ? (m || ecransV2Stand()) : null;
+}
+function TeamTeilV2({ v, M }) {
+  if (!v.teamAn) return <p className="pq-aus" role="note" data-aus={TEAM_ECRAN}>{TEXT.aus(`${TEAM_ECRAN}“ und „${TEAM_UNTERKUNFT}`)}</p>;
+  const L = leserAusRechten(v.rechte);
+  if (!(L && L.darf.plan === true)) return <p className="pq-aus" role="note">{TEXT.verweigert}</p>;
+  if (!v.stand) return <p className="pq-aus" role="status">Woche: nicht gelesen</p>;
+  return <div className="v2e" data-pq-team-v2=""><M.NeueBaustelleKarte stand={v.stand} L={L} /></div>;
+}
+function PostenTeilV2({ v, M }) {
+  const m = postenModell(v.lauf, { rechte: v.rechte, an: (k) => (k === V2_VERTRAG_PRIORITAET ? v.postenAn === true : false), M });
+  if (m.aus) return <p className="pq-aus" role="note" data-aus={m.aus}>{TEXT.aus(m.aus)}</p>;
+  if (m.verweigert) return <p className="pq-aus" role="note">{TEXT.verweigert}</p>;
+  if (!m.gelesen) return <p className="pq-aus" role="status">{m.text}</p>;
+  return (
+    <>
+      <p role="status" data-pq-posten-text="">{m.text}</p>
+      <p className="pq-aus">{TEXT.auftraege}</p>
+      {m.posten.length ? (
+        <ul className="pq-liste" aria-label={TEXT.posten}>
+          {m.posten.map((p, i) => <li key={`${i}${p.posten}`} className="pq-zeile" data-prioritaet={p.prioritaet == null ? "" : p.prioritaet}><b>{p.posten}</b><span>{p.schicht}</span><span>{p.text} · {p.art}</span></li>)}
+        </ul>
+      ) : <p>{TEXT.keinePosten}</p>}
+    </>
+  );
+}
+
 /** Le bloc ; `team` = modell.team1221 (./quartiereTeam1221.js). */
 export function QuartiereTeamBlock({ team }) {
   const t = team && typeof team === "object" ? team : {};
+  const v = t.v2 && typeof t.v2 === "object" ? t.v2 : null;
+  const M = useEcransV2(!!v);
   return (
     <section className="pq-team" id={BLOCK_ID} data-pq-team="" aria-label={TEXT.titel}>
       <style>{QUARTIERE_TEAM_CSS}</style>
       <h2>{TEXT.titel}</h2>
       <p>{TEXT.satz}</p>
       <div className="pq-teil" data-teil="ressourcen"><h3>{TEXT.res}</h3><p>{TEXT.resWas}</p><RessourcenTeil m={t.ressourcen} /></div>
-      <div className="pq-teil" data-teil="team"><h3>{TEXT.team}</h3><p className="pq-aus" role="note" data-nicht-verfuegbar="team">{TEXT.teamWo}</p></div>
-      <div className="pq-teil" data-teil="posten"><h3>{TEXT.posten}</h3><p className="pq-aus" role="note" data-nicht-verfuegbar="posten">{TEXT.postenWo}</p></div>
+      {!v ? <div className="pq-teil" data-teil="team"><h3>{TEXT.team}</h3><p className="pq-aus" role="note" data-nicht-verfuegbar="team">{TEXT.teamWo}</p></div>
+        : <div className="pq-teil" data-teil="team"><h3>{TEXT.team}</h3><p>{TEXT.teamWas}</p>{M ? <TeamTeilV2 v={v} M={M} /> : <p className="pq-aus" data-v2-laedt="">{TEXT.laedt}</p>}</div>}
+      {!v ? <div className="pq-teil" data-teil="posten"><h3>{TEXT.posten}</h3><p className="pq-aus" role="note" data-nicht-verfuegbar="posten">{TEXT.postenWo}</p></div>
+        : <div className="pq-teil" data-teil="posten"><h3>{TEXT.posten}</h3><p>{TEXT.postenWas}</p>{M ? <PostenTeilV2 v={v} M={M} /> : <p className="pq-aus" data-v2-laedt="">{TEXT.laedt}</p>}</div>}
       {t.praeferenzen ? <div className="pq-teil" data-teil="praeferenzen"><h3>{PRAEF_TEXT.titel}</h3><PraeferenzenTeil m={t.praeferenzen} /></div> : null}
     </section>
   );
