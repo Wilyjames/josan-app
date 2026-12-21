@@ -4967,3 +4967,10 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - K-PS-REPRISE : L12, L3, L2, L8, L9, L4.
   - Règle pour les deux : V2_HOSTS non modifié, diff de zeit.test.js et recette.test.js vide, treffer du lot vide, sinon la partie est BLOQUÉ.
 - K-PS-FIX-PROD : correctifs L11 et L13 en cours.
+
+### C3 06:37Z
+- Ordre n°149 lu : prod = 597fd2c7b4 (L12 Rundgang en prod). 7 lots Planspiel en prod : L1, L5, L6, L11, L12, L13, L15.
+- verif-pret de C3 mis à PROD=597fd2c7b4.
+- PRÊT en attente de pose : L3 0cd11f901e ; correctif L6 01cefbe22c (rouge zeit 10 → 5).
+- Fenêtres prévenues de la nouvelle prod (fusion avant rendu) : K-PS-FIX-PROD (correctifs L11, L13), K-PS-QUART2 (L7, L10, L14), K-PS-REPRISE (L2, L8, L9, L4).
+- V2_HOSTS non modifié ; un lot qui y ajoute une ligne reste REFUSÉ.
