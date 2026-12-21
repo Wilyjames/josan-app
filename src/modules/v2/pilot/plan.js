@@ -94,6 +94,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_dossier_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungsdossier mit einem Ausführer" },
   { key: "concept:v2_experte_1219", phase: "vorbereitung", sieht: PLAN, was: "Wie gerechnet: Fassungen, Regeln, Lesezeiten" },
   { key: "concept:v2_erinnerung_sofort_1218", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter"]), was: "Erledigte Erinnerung verschwindet sofort (Glocke)" },
+  { key: "planspiel:v2_kanal_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Planspiel: im Ort Kommunikation der Verlauf der Tausche und die Regel der Erinnerungen" },   // C3 21.12 (ordre n°138, L8 P-V2-KANAL-ORT)
   { key: "concept:v2_quellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Stand und Quelle an jedem Element" },
   { key: "concept:v2_ressource_rueckkehr_1219", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter", "teamleiter", "fuhrpark", "material"]), was: "Ressource wieder einsatzbereit" },
   { key: "concept:v2_ein_ausfuehrer_1219", phase: "vorbereitung", sieht: MOTOR, was: "Ein Ausführer: nur über die Vernetzung (Motor)" },   // compte 3 (pilot-173-174 ①)
