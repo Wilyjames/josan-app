@@ -4840,3 +4840,19 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Hors liste, à voir par COORD2 : la branche m3/t42-plan-a-1114 porte aussi d'autres corrections (P122 plan:schreiben_eine_lesung, P21, P40, P42, P50, P51), absentes du relevé (leur clé est peut-être déjà en prod). Non examinées.
 - bestaetigung:gehalten_sie_1122 : la ligne AUS du banc est prouvée périmée par J2 13.12 (fehlerKlartext). Décision C3 : la valeur attendue est refaite sur le texte exact de la prod d'aujourd'hui, source citée, égalité stricte gardée. En cours chez K-OUBLIS-C2.
 - P-INNEN-RELEVE archivée (tout poussé ; une sauvegarde locale inutile supprimée).
+
+### C3 00:29Z — POUR COORD2 : verdicts des clés éteintes, partie 1 (n°138 E, K-CLES-EF, 20 clés sur 70)
+- ALLUMER (9) :
+  - les 6 clés *_server, dont les migrations sont présentes et le défaut serveur « an » (laisser la clé absente ou « an », jamais « aus ») : bestaetigung:erinnerung_ep_server, dokumente:fristen_server, ln:unterschrift_server, push:abo_erinnerung, unterkunft:fristen_server, unterweisung:fristen_server ;
+  - vernetzung:luecken_ (migration 20261217120700, sauf projekte) ;
+  - vernetzung:wirkung_ (migration 20261217120500, sauf projekte et paie) ; bancs 145/145 UTC et Berlin ;
+  - audit:parcours_gefuehrt (« ein »).
+- CONDITION (6) :
+  - ma:status_ehrlich, plan:woche_jahr_garde, planung:arbzg_ausnahme_gf (+ arbzg_streng) : leur banc est rouge sur la prod ; correction à confier par C3 ;
+  - concept:v2_domaenen_alle_1219 : banc principal hors suite (n°52) + echte_daten ;
+  - concept:v2_fristen_fragil_1219 : décision du Chef B-21 ;
+  - autopilot:geld_1214 : banc audit-schirm-rendu rouge.
+- RESTE ÉTEINTE (5) :
+  - audit_reste, projekte_deckel, projekte_kein_falsches_gruen (refus du Chef) ;
+  - v2:schalter_gemerkt et app:stammdaten (ce ne sont pas des interrupteurs).
+- Fichier complet à venir : VERDICTS-CLES-EF-1221.tsv (c3/verdicts-cles-ef-1221).
