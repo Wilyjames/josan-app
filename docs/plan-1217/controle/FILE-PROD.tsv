@@ -807,3 +807,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T22:05Z	c2/rouges-suite-p3-1221	207482e1c1	C2-ROUGES	COORD2	CONTROLE-OK	20261221090000_klassen_nachtrag_1219.sql	-	base ea05d52206 (3 commits)
 2026-12-21T22:12Z	c2/rouges-suite-p7-1221	870c342466	C2-ROUGES	COORD2	CONTROLE-OK	-	-	base ea05d52206 (1 commits)
 2026-12-21T22:24Z	c2/rouges-suite-p8-1221	ac1b725d85	C2-ROUGES	COORD2	CONTROLE-OK	-	-	base ea05d52206 (1 commits)
+2026-12-21T22:27Z	c2/ps-konzept-entsch-p2-1221	cf91a03953	C2-PSE	COORD2	CONTROLE-OK	-	planspiel:konzept_entscheidung_1221	base b5cc9594e4 (2 commits)
