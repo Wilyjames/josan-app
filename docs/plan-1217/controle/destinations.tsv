@@ -431,3 +431,5 @@ c3/planspiel-quartiere-team-1221	b70c9fa3a1	prod (Planspiel L7)	n°152
 c3/planspiel-assistent-stimme-1221	8e7539a8dc	prod (Planspiel L10)	n°152
 c3/planspiel-praeferenzen-1221	8f8f51fcae	prod (Planspiel L14)	n°152
 c3/rouge-speicher-r6-1221	3cd518d1ef	prod (rouge speicher-r6)	n°152
+c3/planspiel-pilot-pult-fix-1221	3abeb1129c	prod (correctif L11 ; zeit.test.js)	n°146
+c3/planspiel-fiche-vertrag-fix-1221	a4868db002	prod (correctif L13 ; zeit.test.js ; avec L11 : 0 ligne)	n°146

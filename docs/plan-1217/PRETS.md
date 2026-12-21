@@ -1567,3 +1567,12 @@
   - Avant : speicher-r6 ① rouge (14 importeurs de speicher.js au lieu des 12 attendus ; en trop : ansicht/selbst/FaelleListe1220.jsx et faelleListe1220.js). Après : 11/11 vert, UTC et Berlin.
   - Le code revient au banc ; le banc est INCHANGÉ. Les deux fichiers selbst importent maintenant par ansicht/ausfuehrung/phasen1220.js (déjà dans la liste du banc), qui réexporte les mêmes fonctions. Rien de visible ne change : pas de clé, pas de ligne dans plan.js.
   - Bancs : selbst-faelle-liste-1220 10/10 ; gesten-natur-1220 12/12 ; R33 24/24 ; voisins v2/dossier + ansicht/selbst 263/263 ; ansicht/ausfuehrung 78/78 ; 0 nouveau rouge. Aucun banc PGlite lancé ; rien dans supabase/.
+- 09:40Z PRÊT HOTFIX ROUGE c3/planspiel-pilot-pult-fix-1221 3abeb1129c (K-PS-FIX-PROD, correctif L11 PilotPult ; clé planspiel:pilot_pult inchangée, AN) — base 01fc82defa, CONTROLE-OK, 0 épinglé. Remplace d547006414.
+  - zeit.test.js et recette.test.js identiques à la prod ; V2_HOSTS inchangé. Treffer : la ligne PilotPult disparaît (reste 4 ficheVertrag, retirées par le correctif L13).
+  - §17.1 FAISABLE ; §17.3 et §17.4 BLOQUÉ (« nicht verfügbar », V2Pilot sans hôte inscrit pour PilotPult.jsx).
+  - Bancs UTC et Berlin : pilot-pult-1221, R33, pilot-173-174 verts ; ④ remplacé par l'état BLOQUÉ exact, source citée (n°146) ; voisins : 0 nouveau rouge.
+- 09:40Z PRÊT HOTFIX ROUGE c3/planspiel-fiche-vertrag-fix-1221 a4868db002 (K-PS-FIX-PROD, correctif L13 ficheVertrag ; clé AN) — base 01fc82defa, CONTROLE-OK, 0 épinglé. Remplace f47cbaf6bc.
+  - zeit.test.js et recette.test.js identiques à la prod. Treffer : les 4 lignes ficheVertrag disparaissent.
+  - Rechenzeit FAISABLE ; Vertragsprüfung et Neu gerechnet BLOQUÉ (« nicht verfügbar »).
+  - Bancs UTC et Berlin : fiche-vertrag-1221, R33, pilot-173-174 verts ; voisins : 0 nouveau rouge.
+  - L11 + L13 ensemble (essai local de la fenêtre) : zeit.test.js 34/34 vert, UTC et Berlin. Fusion des deux sans conflit.

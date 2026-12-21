@@ -704,3 +704,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T08:38Z	c3/planspiel-praeferenzen-1221	8f8f51fcae	K-PS-QUART2	C3	CONTROLE-OK	-	planspiel:v2_praeferenzen_1221,planspiel:v2_quartiere_team_1221	base e451ac65b4 (16 commits)
 2026-12-21T08:39Z	c3/rouge-speicher-r6-1221	3cd518d1ef	K-ROUGE-SPEICHER-R6	C3	CONTROLE-OK	-	-	base e451ac65b4 (1 commits)
 2026-12-21T08:53Z	reprise/c2-hotfix-h58-1221	01fc82defa	COORD2	C3	CONTROLE-OK	-	planspiel:v2_assistent_stimme_1221,planspiel:v2_praeferenzen_1221,planspiel:v2_quartiere_team_1221	base e451ac65b4 (28 commits)
+2026-12-21T09:31Z	c3/planspiel-pilot-pult-fix-1221	3abeb1129c	K-PS-FIX-PROD	C3	CONTROLE-OK	-	-	base 01fc82defa (8 commits)
+2026-12-21T09:31Z	c3/planspiel-fiche-vertrag-fix-1221	a4868db002	K-PS-FIX-PROD	C3	CONTROLE-OK	-	-	base 01fc82defa (8 commits)

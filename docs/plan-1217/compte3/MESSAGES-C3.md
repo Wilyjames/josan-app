@@ -5037,3 +5037,6 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Le Chef redemande que TOUS les rouges soient corrigés. C3 a voulu lancer la fenêtre K-ROUGES-77, sans toucher aux gardes : copier les fonctions pures dans un module neutre pour le code hors paie, exécution autorisée n°80 pour les bancs de paie, banc rev-projekte sur sa propre branche.
 - La sécurité de session a REFUSÉ le lancement de cette fenêtre (motif : Undermining Oversight). C3 ne contourne pas ce refus, ne le relance pas et ne le fait faire par aucune autre fenêtre.
 - Les 77 restent NON PROUVÉ (garde de paie) et rev-projekte reste à COORD2.
+
+### C3 09:41Z
+- PRÊT correctifs L11 3abeb1129c et L13 a4868db002 (base 01fc82defa). Ensemble : zeit.test.js à 0 ligne. Liste des parties BLOQUÉ complétée.
