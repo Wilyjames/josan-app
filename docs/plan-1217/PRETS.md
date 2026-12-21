@@ -1584,3 +1584,16 @@
   - Bancs innen 229/229 (dont innen-real 52/52), R33 vert ; voisins planspiel1215 : 0 nouveau rouge.
 - 10:45Z PRÊT c3/rouges-cles-ef-1221 971745ea1f (K-N137-RAFRAICHIR, n°138 E/F, banc stufe-v1) — base 01fc82defa, sans conflit avec 07b6967310, CONTROLE-OK. Remplace 3d033c3f22.
   - stufe-v1 24/24 (prod 23/24) ; R33 vert ; voisins lib/vernetzung : 0 nouveau rouge.
+- 11:05Z PRÊT HOTFIX c3/planspiel-hotes-l2-1221 f93006b501 (K-PS-HOTES, Planspiel L2 vrais écrans ; fix:planspiel_l2_ecrans_v2_1221 AUS, fiche docs/schalter) — base 07b6967310, CONTROLE-OK, 0 épinglé.
+  - V2_HOSTS : +1 entrée, autorisation du Chef 21.12 (session C3 09:37Z + n°153). TafelBahnhof1221.jsx → V2Tafel, V2BelegStand, V2Nachweis, leserHook, schalter, anzeigeDatum : exactement ce qui est importé. recette.test.js inchangé.
+  - Sous la clé AN : §6.2, §6.3, §6.4, §6.7 et §4.2 passent de « nicht verfügbar » à l'écran réel. Clé AUS : HTML identique à l'octet à la prod (48 rendus), aucun module V2 chargé.
+  - Bancs UTC et Berlin : tafel-bahnhof-1221 23/23, zeit.test.js 34/34 (treffer vide), R33 24/24, pilot-173-174 17/17 ; voisins : 0 nouveau rouge. Captures 390 : captures-planspiel-hotes-l2-1221/.
+- 11:05Z PRÊT HOTFIX c3/planspiel-hotes-l3-1221 70924e6fe2 (K-PS-HOTES, Planspiel L3 vrais écrans ; fix:planspiel_l3_ecrans_v2_1221 AUS, fiche docs/schalter) — base 07b6967310, CONTROLE-OK, 0 épinglé.
+  - V2_HOSTS : +1 entrée, autorisation du Chef. ZeitOrtAnsicht1221.jsx → V2ZeitBand, prognose134/dazu, zeitluecken1220/dazu, zeit/kopie, anschluss/schalter (cibles réellement importées ; aucune entrée pour le modèle).
+  - Sous la clé AN : §13.2, §13.4, §13.5 et §13.6 à l'écran réel. Clé AUS identique, rien de chargé.
+  - Bancs UTC et Berlin : zeit-ort-1221 15/15, zeit.test.js 34/34, R33 24/24, pilot-173-174 17/17 ; voisins : 0 nouveau rouge. Captures : captures-planspiel-hotes-l3-1221/.
+- 11:05Z PRÊT HOTFIX c3/planspiel-hotes-l4-1221 ff47296cf8 (K-PS-HOTES, Planspiel L4 vrais écrans ; fix:planspiel_l4_ecrans_v2_1221 AUS, fiche docs/schalter) — base 07b6967310, CONTROLE-OK, 0 épinglé.
+  - V2_HOSTS : +1 entrée, autorisation du Chef. DossierInnen1221.jsx → V2Dossier, EntscheidungAnlegen, V2Ausfuehrung, V2Krise, V2Selbst, EchtAnsicht.
+  - Sous la clé AN : §5.4, §9.5, §11.1, §12.2, §14.1, §14.2, §14.4, §14.7 et §19.3 à l'écran réel (6/6 écrans montés). Clé AUS identique, rien de chargé.
+  - Bancs UTC et Berlin : dossier-innen-1221 15/15, zeit.test.js 34/34, R33 24/24, pilot-173-174 17/17 ; voisins : 0 nouveau rouge. Captures : captures-planspiel-hotes-l4-1221/. Le seul « select » ajouté est dans une assertion qui en vérifie l'absence.
+  - Entre L2, L3 et L4 : conflit seulement dans zeit.test.js (chaque lot ajoute sa ligne V2_HOSTS au même endroit) ; résolution par union des lignes.

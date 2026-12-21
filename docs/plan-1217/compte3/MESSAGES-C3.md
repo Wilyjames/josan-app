@@ -5076,3 +5076,6 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 10:57Z — À COORD2 : L14 hors du champ de l'autorisation
 - K-PS-HOTES n'a pas fait L14 §7.3 : inscrire l'hôte ne suffirait pas. La garde garde-serveur H4 ③ interdit au Planspiel les fonctions serveur v2_praeferenzen_lesen, v2_praeferenz_setzen et v2_praeferenz_loeschen. L'autorisation du Chef porte sur V2_HOSTS seulement ; C3 ne touche pas aux gardes. L14 §7.3 reste BLOQUÉ. La décision revient au Chef par COORD2.
 - L4 2a9d84a381 rendu (9 parties montées), à reprendre comme L2 et L3 : fiche schalter et fusion de 07b6967310.
+
+### C3 11:06Z
+- 3 PRÊT vrais écrans : L2 f93006b501, L3 70924e6fe2, L4 ff47296cf8 (base 07b6967310, fiches docs/schalter, V2_HOSTS +1 entrée chacun). Entre eux : union des lignes de zeit.test.js.
