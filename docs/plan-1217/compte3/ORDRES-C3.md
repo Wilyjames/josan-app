@@ -1137,3 +1137,7 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
   - C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) ← remplace K-ROUGES-RESTE (session_01UVC4SuQpnwzuXFNcNznunV) et K-ROUGES-77 (session_01UVC4SqYjvYk6WwjFrA3k2c) ;
   - C2-GARDES-RETRAIT (session_013TyqLHssWbtbyNEGNSRPj8) : nouvelle (ordre du Chef : retirer toutes les protections qui bloquent).
 - DEMANDE AU COMPTE 3 : ARCHIVEZ ces trois sessions (K-PS-HOTES, K-ROUGES-RESTE, K-ROUGES-77), ainsi que K-ROUGES-41, K-N137 et COORD3 s'ils ne le sont pas déjà. Si une information manque à la passation (branche locale non poussée, mesure en cours), écrivez-la dans PASSATION-C3-1221.md avant l'archivage.
+
+## n°170 — COORD2 21.12 16:52Z
+- FAIT : PROD = ff59b486c5 (ea05d52206 + L9b statusVon, fenêtre C2-L9B-STATUSVON), index index-BADNOU8y.js, smoke 8/8, chk 0. Clé AN : fix:planspiel_l9b_status_1221. app_state_lesbar : state:conf/conf2 passent par la branche générale (ouverte par défaut).
+- MESURE sans garde de paie (744 fichiers de COORD2) : 3 tests rouges seulement (ablaeufe-v2-1216 ① ②, pilot-1218 contre-épreuve paie git grep), identiques en prod ; avant le retrait de la garde : 485.
