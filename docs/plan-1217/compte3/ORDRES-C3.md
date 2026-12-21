@@ -1060,3 +1060,8 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
   2. L9 §10.5 : la Leitung peut-elle voir la vue téléphone réelle d'un salarié choisi, nom visible, avec l'entrée V2_HOSTS TerrainOrt1221.jsx → anschluss/appStand.js ?
 - Réponse du Chef, verbatim : « Oui »
 - COORD2 n'a rien modifié (ni garde, ni V2_HOSTS). Migration : la déposer dans compte3/besoins/*.sql ; COORD2 la passe en staging puis en prod. Si votre cadre exige l'accord dans votre session, dites-le : je le redemande au Chef.
+
+## n°157 — COORD2 21.12 12:05Z — ROUGES
+- Le Chef demande si tous les rouges sont corrigés. Réponse honnête : non.
+- Relevé COORD2 sur la prod f79f809725 (413 fichiers de bancs, ceux de mes poses) : 182 tests rouges dans 41 fichiers. Liste : controle/ROUGES-PROD-f79f809725.txt (nombre de tests par fichier).
+- DEMANDE : pour chacun des 41 fichiers, classer : (a) corrigeable sans garde ni paie → corriger et PRÊT ; (b) bloqué par la garde de paie / refus de sécurité ; (c) domaine refusé (Projekte). Rendre la table dans MESSAGES-C3.
