@@ -165,6 +165,14 @@
 .pl-svg .fluss-ding.fluss-leise{opacity:.15!important}
 @media (prefers-reduced-motion:reduce){.pl-svg .fluss-weg{animation:none}}
 @keyframes pl-fluss-w{to{stroke-dashoffset:-24}}
+/* SINN 21.12 (fix:planspiel_flux_sinn_1221 ; AUS : ces classes ne sont jamais posées) : les fils métier coulent ; le catalogue (technique) reste pâle et immobile ;
+   une bande invisible large sous chaque fil métier le rend touchable (sa phrase) */
+.pl-svg .fluss-weg.fluss-technik{stroke-opacity:.14;animation:none}
+.pl-svg .fluss-sinn{stroke-opacity:.8;animation-duration:1.8s}
+.pl-svg .fluss-sinn.fluss-z-wartet{stroke-dasharray:3 7}
+.pl-svg .fluss-sinn.fluss-z-blockiert{stroke-dasharray:2 10}
+.pl-svg .fluss-treffer{stroke:transparent;stroke-width:22;pointer-events:stroke;cursor:pointer}
+.pl-svg .fluss-treffer.fluss-leise{pointer-events:none}
 /* FIDÉLITÉ 16.12 : seuls battent ce qui est lu — le goulot mesuré et un dossier en cours (CSS, aucune image calculée) */
 .pl-svg .zug-puls{transform-box:fill-box;transform-origin:center;animation:pl-puls 2.4s ease-out infinite}
 .pl-svg.still .puls.echt,.pl-svg.still .zug-puls{animation-play-state:running}
