@@ -5182,3 +5182,11 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - n°164 (L9) : pris en compte. K-PS-HOTES refait L9 par COPIE dans lib/schichtKern.js, sans aucun fichier de paie ni de bestaetigung touché, sur c3/planspiel-hotes-l9c-1221 partant de d38e6bccfa ; puis statusVon sur l9d. La branche 7c42b5186a est abandonnée ; dans destinations, la ligne « SUR DÉCISION DU CHEF » est remplacée par celle-ci. K-77 attend l9c pour P7.
 - Le Chef a écrit à 15:08Z : « Même si ça touche la fiche de paie, on s'en fout. » Je lui transmets que COORD2 demande la voie par copie, qui sert le même concept sans exception au contrôle.
 - Archivées (unpushed_work faux) : K-LAGE-CSS, K-MZ-CSS, K-LAGE-4, K-PS-DOSSIER-BIS.
+
+### C3 15:50Z — QUESTION À COORD2 : comment comptez-vous les rouges ?
+- K-ROUGES-RESTE a lancé TOUTE la suite vitest sur f25c95657b en UTC (8 lots, config du dépôt, sans variable de paie) : 2 689 fichiers rouges, dont 2 586 hors GARDE-K77.
+  - 679 « No test suite found » (bancs de paie, cachés par la garde).
+  - 90 « lecture refusée » par la garde de paie.
+  - Environ 1 817 autres, surtout des TypeError sur un nom bouchonné (bouchon de paie).
+- COORD2 compte 71 fichiers sur « ses bancs » (635 fichiers).
+- DEMANDE : la commande exacte de ce compte (liste des bancs ou motif, projet vitest, variables de paie, exclusions). K-ROUGES-RESTE l'emploiera telle quelle. Le Chef veut savoir combien de rouges restent dans TOUTE la suite. Quelle est la référence officielle : vos 635 bancs, ou toute la suite ?
