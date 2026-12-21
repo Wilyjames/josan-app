@@ -1,0 +1,55 @@
+# Planspiel · lot L4 P-V2-DOSSIER-INNEN — résultat par partie (K-PS-DOSSIER, compte 3, 21.12.2026)
+
+Ordre n°138 (Chef) : « tout le concept en production avec le Planspiel fonctionnel ». Carte : `PLANSPIEL-CARTE-CONCEPT-1221.md`
+(branche c3/planspiel-carte-1221 @4db629b9e0), lot L4, 9 parties classées MANQUE.
+
+**Branche** : `c3/planspiel-dossier-innen-1221`, partie de `c3/concept-dossier-mehrere2-1221` @fbccae2351 (= prod 173df27d63 + lots 13
+et 14, PRÊTS, pas encore en prod) : le lot 13 (`concept:v2_dossier_phasen_1220`) porte la ligne « Lebenszyklus » de §14.2.
+**Clé** : `planspiel:v2_dossier_innen_1221`, livrée **AUS** (1 ligne `src/modules/v2/pilot/plan.js`, fiche
+`docs/schalter/planspiel-v2-dossier-innen-1221.md`).
+
+## Où, dans le Planspiel
+
+Planspiel › Karte › lieu **« Netz der Abläufe »** (ou un autre lieu du Zwilling, ou un Ablauf ouvert depuis la ville / la Liste) ›
+bouton **« Dossier »** dans la barre (à côté de « Einstellen ») › niveau **« Stadt › Netz der Abläufe › Dossier »**. En tête du niveau,
+six boutons mènent à chaque partie ; « Zurück » rend « Netz der Abläufe ».
+
+Le niveau MONTE les écrans V2 existants, sans les réécrire et sans toucher un fichier épinglé : point d'accroche = le moteur des
+intérieurs (`host/innenMotor.jsx`, la barre `aktionen` de la vue et la pile de niveaux) et le registre des vues
+(`host/innenAnsichten.js`). Chaque écran garde sa clé, ses droits, ses lectures et ses portes de gestes ; une partie dont une clé de
+lecture est AUS dit « Ausgeschaltet … nichts gelesen ».
+
+## Résultat par partie
+
+| § | Partie | Résultat | Chemin dans le Planspiel | Écran monté (clés exigées) | Capture 390 (après) |
+|---|---|---|---|---|---|
+| 5.4 | Identité et continuité (copie distincte avec origine) | **FAISABLE** | Netz der Abläufe › Dossier › « Ein Fall, zwei Baustellen » | `V2Dossier` (concept:v2_ecran_dossier_1217) | 03-dossier.jpg |
+| 9.5 | Chronologie d'une décision | **FAISABLE** | Netz der Abläufe › Dossier › « Chronik und Verantwortliche » | `V2Krise` (concept:v2_ecran_krise_1217 ; + v2_bestaetigung_verantwortlich_1219, v2_inverse_1219) | 06-krise.jpg |
+| 11.1 | Une responsabilité par résultat | **FAISABLE** | Netz der Abläufe › Dossier › « Chronik und Verantwortliche » | `V2Krise` (idem) | 06-krise.jpg |
+| 12.2 | Un dossier par incident, « Zuordnung bestätigen » | **FAISABLE** | Netz der Abläufe › Dossier › « Ein Dossier je Vorfall » | `EchtWochenplan` (concept:v2_echte_daten_1217 ; + v2_zuordnung_bestaetigen_1220, v2_dossier_akte_1220, v2_dossier_vier_sichten_1220) | 07-signale.jpg |
+| 14.1 | Dossier de décision | **FAISABLE** | Netz der Abläufe › Dossier › « Entscheidung anlegen » | `entscheidungDazu()` (concept:v2_entscheidung_anlegen_1219, concept:v2_dossier_1218 ; droit « ansicht.entscheidungen », profil du bureau) | 04-entscheidung.jpg |
+| 14.2 | Cycle de vie | **FAISABLE** (avec le lot 13) | Netz der Abläufe › Dossier › « Ausführung und Lebenszyklus » | `ausfuehrungDazu()` (concept:v2_ausfuehrung_1218, concept:v2_dossier_1218 ; + v2_dossier_phasen_1220) | 05-ausfuehrung.jpg |
+| 14.4 | Reprise d'une opération partielle | **FAISABLE** | Netz der Abläufe › Dossier › « Ausführung und Lebenszyklus » | `ausfuehrungDazu()` (idem ; + v2_wiederaufnahme_1220, v2_storno_bedingungen_1220, v2_ausfuehrung_bleibt_1220) | 05-ausfuehrung.jpg |
+| 14.7 | Action ≠ résultat (Selbst-Fälle) | **FAISABLE** | Netz der Abläufe › Dossier › « Selbst-Fälle » | `V2Selbst` (concept:v2_ecran_selbst_1217 ; + v2_selbst_faelle_liste_1220, v2_geste_nachweis_1220) | 08-selbst.jpg |
+| 19.3 | Décision de lancement | **FAISABLE** | Netz der Abläufe › Dossier › « Ein Fall, zwei Baustellen » + « Ausführung und Lebenszyklus » | `V2Dossier` + `ausfuehrungDazu()` | 03-dossier.jpg, 05-ausfuehrung.jpg |
+
+**Avant** (clé AUS) : `00-netz-vorher.jpg` — « Netz der Abläufe » sans bouton « Dossier » : la partie n'a aucun lieu dans le
+Planspiel (vaut pour les 9 parties, classées MANQUE par la carte). **Après** : `01-netz-nachher.jpg` (le bouton), `02-dossier-oben.jpg`
+(le niveau), `03…08` (une capture par écran monté), `09-zurueck` (retour). Texte visible de chaque vue et état de chaque partie
+(Berlin et UTC) : `captures-planspiel-dossier-innen-1221/texte.json`.
+
+## Banc
+
+- `src/modules/planspiel1215/host/__tests__/planspiel-v2-dossier-innen-1221.test.jsx` (UTC et Europe/Berlin) :
+  AUS = la vue d'hier (même composant, même enveloppe « MitAblaufZiel », aucune porte), « v2dossier » suit le chemin d'hier ;
+  AN = la porte dans Netz/Zwilling et chaque Ablauf (pas ailleurs), le niveau lu (6 écrans, 9 parties), l'état des clés lu sur la carte,
+  la vue (monté / « Ausgeschaltet » ; ni ✓, ni `<select>`, ni px sauf 1px).
+- Capture : `scripts/planspiel-dossier-innen-1221/dossier-390.mjs` = le banc de la carte et sa scène (seul ajout à la scène : une
+  session SIMULÉE du profil et, pour la Geschäftsführung, le droit « ansicht.entscheidungen » simulé ; aucune requête hors 127.0.0.1,
+  données inventées). Chaque vue relève l'état de chaque partie, en Europe/Berlin et en UTC.
+
+## Données
+
+Rien n'est inventé : les écrans montés lisent par leurs propres portes ; dans le banc (sans serveur), ils disent « nicht gelesen »
+(« Entscheidungen nicht gelesen », « Rechte nicht gelesen »…). L'état « eingeschaltet / nicht eingeschaltet » de chaque partie est lu
+sur la carte des clés à l'ouverture du niveau.

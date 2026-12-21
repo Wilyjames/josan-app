@@ -1,0 +1,133 @@
+// ============================================================
+//  P-V2-DOSSIER-INNEN 1221 (clé planspiel:v2_dossier_innen_1221, AUS) — BANC du niveau « Dossier » du Planspiel :
+//   ① AUS : l'hôte rend la vue d'hier (même composant, aucune enveloppe, aucune porte) ; « v2dossier » suit le chemin d'hier ;
+//   ② AN : la barre de « Netz der Abläufe » (zwilling) et de chaque Ablauf porte « Dossier » ; les autres lieux non ;
+//      le niveau lu = les 6 écrans montés, qui portent les 9 parties du lot L4 ;
+//   ③ la vue : un écran monté si ses clés exigées sont AN ; sinon « Ausgeschaltet … nichts gelesen » ; un écran vide le dit ;
+//      un écran qui tombe ne fait pas tomber le niveau ; les vrais écrans V2 se montent clés AUS sans rien lire.
+//  DONNÉES : aucune (seulement l'état des clés) ; « (erfunden) » pour les écrans de remplacement.
+// ============================================================
+import React from "react";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import * as SK from "../../../../lib/schalterKarte.js";
+
+const { INNEN_MOTOR_SCHALTER } = await import("../innen.js");
+const { innenMotorBauen } = await import("../innenMotor.jsx");
+const { ANSICHTEN } = await import("../innenAnsichten.js");
+const D = await import("../dossierInnen1221.js");
+
+const SCHL = "planspiel:v2_dossier_innen_1221";
+const ZW = "planspiel:innen_zwilling_1218", ABL = "planspiel:ablauf_innen_1218";
+afterEach(() => { SK.schalterLeserSetzen(null); });
+const html = (el) => renderToStaticMarkup(el);
+/** La porte que l'enveloppe pose dans `aktionen` (l'élément rendu par W, sans DOM). */
+const tuerVon = (W, p) => { const el = W(p); const kids = React.Children.toArray(el.props.aktionen.props.children); return { el, kids, tuer: kids.find((k) => k && k.props && k.props["data-geste"] === "planspiel-v2-dossier") }; };
+
+function Vue(p) { return <div data-vue="">{p.aktionen}</div>; }
+function bauen(extra = {}) {
+  const k = { [INNEN_MOTOR_SCHALTER]: "an", [ZW]: "an", ...extra };
+  SK.schalterLeserSetzen(() => k);
+  const wurzeln = [];
+  const wurzelBauen = (el) => { const w = { el, render: vi.fn(), unmount: vi.fn() }; wurzeln.push(w); return w; };
+  const ansicht = vi.fn(async () => Vue);
+  const I = innenMotorBauen({ app: { _innenQ: {} }, profil: "chefin", heute: "2026-12-21", ansichtLaden: ansicht, wurzelBauen });
+  expect(I.oeffnen({}, "netz", {})).toBe(true);
+  const props = wurzeln[0].render.mock.calls.at(-1)[0].props;
+  return { I, props, ansicht };
+}
+
+describe("① AUS : la couche d'hier", () => {
+  it("la vue du lieu est celle chargée, telle quelle ; aucune porte « Dossier »", async () => {
+    const { props } = bauen();
+    expect(await props.ansichtLaden("zwilling")).toBe(Vue);   // Abläufe AUS : la vue chargée elle-même
+    const { props: p2 } = bauen({ [ABL]: "an" });
+    const W = await p2.ansichtLaden("zwilling");
+    expect(W.name).toBe("MitAblaufZiel");   // Abläufe AN : l'enveloppe d'hier, et elle seule
+    expect(html(<W aktionen={null} />)).not.toContain("Dossier");
+    expect(html(<Vue aktionen={null} />)).toBe('<div data-vue=""></div>');
+  });
+  it("« v2dossier » n'est pas un niveau : le chemin d'hier (aucun modèle du dossier)", async () => {
+    const { I } = bauen();
+    const r = await I.lesen(D.DOSSIER_ZIEL);
+    expect(r && r.domaene).not.toBe(D.DOSSIER_DOMAENE);
+  });
+  it("clé illisible = AUS", () => {
+    expect(D.dossierInnenAn(() => { throw new Error("illisible"); })).toBe(false);
+    expect(D.dossierInnenAn((k) => (k === SCHL ? "an" : false))).toBe(false);   // seul `true` (schalterAn) vaut AN
+    expect(D.dossierLesen({ an: () => false })).toEqual({ art: "aus", domaene: D.DOSSIER_DOMAENE });
+  });
+});
+
+describe("② AN : la porte et le niveau", () => {
+  it("Netz der Abläufe (zwilling) et chaque Ablauf portent « Dossier » ; un clic ouvre le niveau v2dossier", async () => {
+    const { props } = bauen({ [SCHL]: "an", [ABL]: "an" });
+    for (const d of ["zwilling", "ablauf"]) {
+      const W = await props.ansichtLaden(d);
+      expect(W).not.toBe(Vue);
+      expect(await props.ansichtLaden(d)).toBe(W);   // une enveloppe par vue : React ne remonte pas la vue
+      const onZiel = vi.fn();
+      const { kids, tuer } = tuerVon(W, { aktionen: <span>Einstellen</span>, onZiel });
+      expect(kids.length).toBe(2);   // l'action d'hier reste, la porte s'ajoute
+      expect(tuer.props.children).toBe("Dossier");
+      tuer.props.onClick();
+      expect(onZiel).toHaveBeenCalledWith(D.DOSSIER_ZIEL);
+      expect(html(<W aktionen={null} onZiel={onZiel} />)).toContain(">Dossier</button>");
+    }
+  });
+  it("les autres lieux gardent leur vue telle quelle", async () => {
+    const { props } = bauen({ [SCHL]: "an" });
+    expect(await props.ansichtLaden("fuhrpark")).toBe(Vue);
+  });
+  it("le niveau lu : 6 écrans, les 9 parties du lot L4, l'état des clés lu sur la carte", async () => {
+    const { I } = bauen({ [SCHL]: "an", "concept:v2_ecran_dossier_1217": "an" });
+    const r = await I.lesen(D.DOSSIER_ZIEL);
+    expect(r.art).toBe("innen");
+    expect(r.domaene).toBe(D.DOSSIER_DOMAENE);
+    expect(r.modell.titel).toBe("Dossier");
+    expect(r.modell.teile.map((t) => t.id)).toEqual(["dossier", "entscheidung", "ausfuehrung", "krise", "signale", "selbst"]);
+    expect(D.PARAGRAPHEN).toEqual(["5.4", "9.5", "11.1", "12.2", "14.1", "14.2", "14.4", "14.7", "19.3"]);
+    const dos = r.modell.teile.find((t) => t.id === "dossier"), ent = r.modell.teile.find((t) => t.id === "entscheidung");
+    expect(dos.bereit).toBe(true);
+    expect(ent.bereit).toBe(false);
+    expect(ent.schalter.find((s) => s.name === "concept:v2_dossier_1218")).toEqual({ name: "concept:v2_dossier_1218", an: false, pflicht: true });
+  });
+  it("la vue du niveau est chargée à la demande (ANSICHTEN.v2dossier)", async () => {
+    const m = await ANSICHTEN.v2dossier();
+    expect(typeof m.default).toBe("function");
+  });
+});
+
+describe("③ la vue du niveau", () => {
+  const modell = (bereit) => D.dossierModell({ an: (k) => bereit.some((id) => D.TEILE.find((t) => t.id === id).pflicht.includes(k)) });
+  it("monté si les clés exigées sont AN ; sinon « Ausgeschaltet … nichts gelesen » ; le fil, les parties, sans ✓ ni <select>", async () => {
+    const { default: V, TEXT } = await import("../DossierInnen1221.jsx");
+    const montage = { dossier: () => <p>Fall (erfunden)</p>, entscheidung: () => <p>Entscheidung (erfunden)</p> };
+    const h = html(<V innen={modell(["dossier", "entscheidung"])} pfad={[{ titel: "Stadt", ziel: "stadt" }, { titel: "Netz der Abläufe", ziel: "ebene:0" }, { titel: "Dossier" }]} onZiel={() => {}} onZurueck={() => {}} montage={montage} />);
+    expect(h).toContain("Fall (erfunden)");
+    expect(h).toContain("Entscheidung (erfunden)");
+    expect(h.split(TEXT.aus).length - 1).toBe(4);
+    expect(h).toContain("Konzept §5.4, §19.3");
+    expect(h).toContain('aria-current="page">Dossier<');
+    expect(h).not.toMatch(/✓|<select/);
+    expect((h.match(/[\d.]+px/g) || []).filter((x) => x !== "1px")).toEqual([]);
+  });
+  it("les vrais écrans V2, toutes clés AUS : rien monté, rien lu", async () => {
+    SK.schalterLeserSetzen(() => ({}));
+    const { default: V, TEXT } = await import("../DossierInnen1221.jsx");
+    const h = html(<V innen={D.dossierModell({ an: () => false })} pfad={[]} onZiel={() => {}} onZurueck={() => {}} />);
+    expect(h.split(TEXT.aus).length - 1).toBe(6);
+    expect(h).not.toContain("data-psdi-blatt");
+  });
+  it("chaque partie dit ses clés « an » / « aus » lues sur la carte (jamais d'état inventé)", () => {
+    const m = D.dossierModell({ an: (k) => k === "concept:v2_dossier_phasen_1220" });
+    const aus = m.teile.find((t) => t.id === "ausfuehrung");
+    return import("../DossierInnen1221.jsx").then(({ schalterSatz, TEXT }) => {
+      expect(schalterSatz(aus)).toBe(`${TEXT.nichtBereit} Zusätzliche Zeilen eingeschaltet: 1 von 4.`);
+      expect(schalterSatz(D.dossierModell({ an: () => true }).teile[0])).toBe(`${TEXT.bereit} Zusätzliche Zeilen eingeschaltet: 1 von 1.`);
+    expect(aus.schalter.find((s) => s.name === "concept:v2_dossier_phasen_1220").an).toBe(true);
+    expect(aus.schalter.filter((s) => s.an).length).toBe(1);
+      expect(aus.bereit).toBe(false);
+    });
+  });
+});

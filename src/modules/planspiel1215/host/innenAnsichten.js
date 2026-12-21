@@ -16,6 +16,8 @@ export const ANSICHTEN = Object.freeze({
   // ABLÄUFE 1218 : la vue d'un Ablauf de PLANSPIEL-2 (curseur de la semaine, « Danach ») ; l'hôte lui passe onKw et onAblauf
   // (host/innenMotor.jsx#ansichtMit) — clé planspiel:ablauf_innen_1218 AUS : jamais chargée
   ablauf: () => import("../lesen/innen/ansicht/AblaufAnsicht.jsx"),
+  // P-V2-DOSSIER-INNEN 1221 : le niveau « Dossier » (les écrans V2 montés) — clé planspiel:v2_dossier_innen_1221 AUS : jamais chargé
+  v2dossier: () => import("./DossierInnen1221.jsx"),
 });
 import { universFuer } from "../lesen/innen/ansicht/univers/universSchalter.js";
 export const ALLGEMEIN = () => import("../lesen/innen/ansicht/InnenAnsicht.jsx");

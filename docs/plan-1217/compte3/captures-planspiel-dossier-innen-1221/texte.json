@@ -1,0 +1,142 @@
+{
+ "00-netz-vorher@Europe/Berlin": {
+  "titel": "AVANT (clé AUS) · Planspiel › Karte › « Netz der Abläufe » : pas de bouton « Dossier » (vaut pour les 9 parties)",
+  "ok": true,
+  "notiz": "Dossier-Knöpfe: 0",
+  "fehler": [],
+  "text": "← Zurück Stadt › Netz der Abläufe Einstellen nicht gelesen Netz der Abläufe Stand 21.12.2026 · nicht gelesen · · · · · · · · · · · · Abl · 51 +39 weitere · · · · · · · · · · · · Auf · 20 +8 weitere · · · · · · · · · · Blk · 10 · · · · · · · · Dossier · 8 · · · · · · · · · · · · Fn · 16 +4 weitere · · · · · · · Netz · 7 · Quartier · 1 · · · · · · · Wechselwirkungen · 7 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ },
+ "01-netz-nachher@Europe/Berlin": {
+  "titel": "APRÈS (clé AN) · « Netz der Abläufe » : bouton « Dossier » dans la barre",
+  "ok": true,
+  "notiz": "Dossier-Knöpfe: 1",
+  "fehler": [],
+  "text": "← Zurück Stadt › Netz der Abläufe Einstellen Dossier nicht gelesen Netz der Abläufe Stand 21.12.2026 · nicht gelesen · · · · · · · · · · · · Abl · 51 +39 weitere · · · · · · · · · · · · Auf · 20 +8 weitere · · · · · · · · · · Blk · 10 · · · · · · · · Dossier · 8 · · · · · · · · · · · · Fn · 16 +4 weitere · · · · · · · Netz · 7 · Quartier · 1 · · · · · · · Wechselwirkungen · 7 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ },
+ "02-dossier-oben@Europe/Berlin": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » : le niveau, ses 6 écrans (9 parties)",
+  "ok": true,
+  "notiz": "{\"dossier\":\"montiert\",\"entscheidung\":\"montiert\",\"ausfuehrung\":\"montiert\",\"krise\":\"montiert\",\"signale\":\"montiert\",\"selbst\":\"montiert\"}",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "03-dossier@Europe/Berlin": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Ein Fall, zwei Baustellen (§5.4, §19.3)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "04-entscheidung@Europe/Berlin": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Entscheidung anlegen (§14.1)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "05-ausfuehrung@Europe/Berlin": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Ausführung und Lebenszyklus (§14.2, §14.4, §19.3)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "06-krise@Europe/Berlin": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Chronik und Verantwortliche (§9.5, §11.1)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "07-signale@Europe/Berlin": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Ein Dossier je Vorfall (§12.2)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "08-selbst@Europe/Berlin": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Selbst-Fälle (§14.7)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "09-zurueck@Europe/Berlin": {
+  "titel": "APRÈS · « Dossier » › Zurück : retour à « Netz der Abläufe »",
+  "ok": true,
+  "notiz": "zurück im Netz",
+  "fehler": [],
+  "text": "← Zurück Stadt › Netz der Abläufe Einstellen Dossier nicht gelesen Netz der Abläufe Stand 21.12.2026 · nicht gelesen · · · · · · · · · · · · Abl · 51 +39 weitere · · · · · · · · · · · · Auf · 20 +8 weitere · · · · · · · · · · Blk · 10 · · · · · · · · Dossier · 8 · · · · · · · · · · · · Fn · 16 +4 weitere · · · · · · · Netz · 7 · Quartier · 1 · · · · · · · Wechselwirkungen · 7 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ },
+ "00-netz-vorher@UTC": {
+  "titel": "AVANT (clé AUS) · Planspiel › Karte › « Netz der Abläufe » : pas de bouton « Dossier » (vaut pour les 9 parties)",
+  "ok": true,
+  "notiz": "Dossier-Knöpfe: 0",
+  "fehler": [],
+  "text": "← Zurück Stadt › Netz der Abläufe Einstellen nicht gelesen Netz der Abläufe Stand 21.12.2026 · nicht gelesen · · · · · · · · · · · · Abl · 51 +39 weitere · · · · · · · · · · · · Auf · 20 +8 weitere · · · · · · · · · · Blk · 10 · · · · · · · · Dossier · 8 · · · · · · · · · · · · Fn · 16 +4 weitere · · · · · · · Netz · 7 · Quartier · 1 · · · · · · · Wechselwirkungen · 7 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ },
+ "01-netz-nachher@UTC": {
+  "titel": "APRÈS (clé AN) · « Netz der Abläufe » : bouton « Dossier » dans la barre",
+  "ok": true,
+  "notiz": "Dossier-Knöpfe: 1",
+  "fehler": [],
+  "text": "← Zurück Stadt › Netz der Abläufe Einstellen Dossier nicht gelesen Netz der Abläufe Stand 21.12.2026 · nicht gelesen · · · · · · · · · · · · Abl · 51 +39 weitere · · · · · · · · · · · · Auf · 20 +8 weitere · · · · · · · · · · Blk · 10 · · · · · · · · Dossier · 8 · · · · · · · · · · · · Fn · 16 +4 weitere · · · · · · · Netz · 7 · Quartier · 1 · · · · · · · Wechselwirkungen · 7 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ },
+ "02-dossier-oben@UTC": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » : le niveau, ses 6 écrans (9 parties)",
+  "ok": true,
+  "notiz": "{\"dossier\":\"montiert\",\"entscheidung\":\"montiert\",\"ausfuehrung\":\"montiert\",\"krise\":\"montiert\",\"signale\":\"montiert\",\"selbst\":\"montiert\"}",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "03-dossier@UTC": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Ein Fall, zwei Baustellen (§5.4, §19.3)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "04-entscheidung@UTC": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Entscheidung anlegen (§14.1)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "05-ausfuehrung@UTC": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Ausführung und Lebenszyklus (§14.2, §14.4, §19.3)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "06-krise@UTC": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Chronik und Verantwortliche (§9.5, §11.1)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "07-signale@UTC": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Ein Dossier je Vorfall (§12.2)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "08-selbst@UTC": {
+  "titel": "APRÈS · « Netz der Abläufe › Dossier » › Selbst-Fälle (§14.7)",
+  "ok": true,
+  "notiz": "\"montiert\"",
+  "fehler": [],
+  "text": "← Zurück Stadt Netz der Abläufe Dossier Hier sind die Teile des Dossiers aus dem Plan V2 an einem Ort. Jeder Teil ist dieselbe Ansicht wie in der App, mit denselben Rechten und denselben Daten. Ein Schritt geht immer durch die bestehende Tür der App, nie ohne dein ausdrückliches Ja. Ein Fall, zwei Baustellen Entscheidung anlegen Ausführung und Lebenszyklus Chronik und Verantwortliche Ein Dossier je Vorfall Selbst-Fälle Ein Fall, zwei Baustellen Plan §5.4, §19.3 Dieselbe Woche für Leitung und Disposition: wer auf zwei Baustellen eingeplant ist, was eine Verstärkung oder ein Tausch ändert und was noch zu bestätigen ist. Eine Kopie behält ihre eigene Kennung und zeigt, woher sie stammt. Dieselbe Ansicht wie in: Mein Zwilling › Lage › Dossier Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 1 von 1. Rechte nicht gelesen: hier wird nichts angezeigt. Entscheidung anlegen Plan §14.1 Ein Dossier je Entscheidung: Gegenstand, zwei bis drei Möglichkeiten, Vorprüfung, dann die Entscheidung mit Grund. Jeder Schritt geht durch die bestehende Tür der App. Dieselbe Ansicht wie in: Mein Zwilling › Entscheidung Eingeschaltet: alles, was dieser Teil zum Lesen braucht. Zusätzliche Zeilen eingeschaltet: 4 von 4. Entscheidung anlegen Dossier mit Optionen speichern, Herkünfte neu prüfen, eine Option wählen. Ausgeführt wird über die Vernetzung. Neues Dossier Objekt Option 1 Lokale Auswirkung · Option 1 Übergreifende Auswirkung · Option 1 Vorbehalte · Option "
+ },
+ "09-zurueck@UTC": {
+  "titel": "APRÈS · « Dossier » › Zurück : retour à « Netz der Abläufe »",
+  "ok": true,
+  "notiz": "zurück im Netz",
+  "fehler": [],
+  "text": "← Zurück Stadt › Netz der Abläufe Einstellen Dossier nicht gelesen Netz der Abläufe Stand 21.12.2026 · nicht gelesen · · · · · · · · · · · · Abl · 51 +39 weitere · · · · · · · · · · · · Auf · 20 +8 weitere · · · · · · · · · · Blk · 10 · · · · · · · · Dossier · 8 · · · · · · · · · · · · Fn · 16 +4 weitere · · · · · · · Netz · 7 · Quartier · 1 · · · · · · · Wechselwirkungen · 7 ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ }
+}

@@ -20,6 +20,7 @@ import { stempelAusInnen } from "../../v2/quellen/stempel.js";
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
 import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
 import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
+import { dossierInnenAn, dossierLesen, DOSSIER_ZIEL, DOSSIER_DOMAENE, DOSSIER_TUER_DOMAENEN, DOSSIER_TITEL } from "./dossierInnen1221.js";   // P-V2-DOSSIER-INNEN 1221 (planspiel:v2_dossier_innen_1221, AUS : rien)
 
 // les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
 export const MONTAGE_LESER = Object.freeze({
@@ -123,6 +124,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   const LESEMINUTE = new WeakMap();
   const gelesenUm = (r) => { try { if (r && r.modell && typeof r.modell === "object") LESEMINUTE.set(r.modell, Math.floor(Date.now() / 60000)); } catch { /* modèle gelé */ } return r; };
   const lesen = async (ref) => {
+    if (ref === DOSSIER_ZIEL && dossierInnenAn(an)) return dossierLesen({ ...(an ? { an } : {}) });   // P-V2-DOSSIER-INNEN 1221 (AUS : le chemin d'hier)
     if (ref && typeof ref === "object" && ref.domaene === "zentrale") {   // MONTAGES · E6
       if (!zentraleAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "zentrale" };
       let L = null; try { L = await montageLeser.zentrale(); } catch { return { art: "fehler", domaene: "zentrale" }; }
@@ -185,7 +187,23 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   // onAblauf (l'Ablauf suivant, un niveau de plus dans la pile : « ablauf:<id> ») ; les autres vues reçoivent ablaufZiel (PLANSPIEL-2 :
   // la ligne d'un Ablauf qui a un intérieur porte « Ablauf öffnen » → onZiel("ablauf:<id>")) — pas la vue de l'Ablauf ouvert (« Danach »)
   const MIT = { ablauf: new WeakMap(), andere: new WeakMap() };   // une enveloppe par vue et par sorte (React ne remonte pas la vue)
+  // P-V2-DOSSIER-INNEN 1221 (clé AN seulement) : la barre des lieux du Zwilling et de chaque Ablauf porte « Dossier » (un niveau de
+  // plus : DOSSIER_ZIEL) ; le niveau charge sa vue. AUS : ansichtMitAblauf tel quel, aucune enveloppe.
+  const TUER = new WeakMap();
   const ansichtMit = async (domaene) => {
+    if (!dossierInnenAn(an)) return ansichtMitAblauf(domaene);
+    if (domaene === DOSSIER_DOMAENE) return ansichtLaden(domaene);
+    const A = await ansichtMitAblauf(domaene);
+    if (typeof A !== "function" || !DOSSIER_TUER_DOMAENEN.includes(domaene)) return A;
+    if (TUER.has(A)) return TUER.get(A);
+    const W = function MitDossierTuer(p) {
+      const tuer = <button type="button" className="pli-kn pli-einst" data-geste="planspiel-v2-dossier" onClick={() => { if (typeof p.onZiel === "function") p.onZiel(DOSSIER_ZIEL); }}>{DOSSIER_TITEL}</button>;
+      return <A {...p} aktionen={<>{p.aktionen || null}{tuer}</>} />;
+    };
+    TUER.set(A, W);
+    return W;
+  };
+  const ansichtMitAblauf = async (domaene) => {
     const A = await ansichtLaden(domaene);
     if (typeof A !== "function" || !innenDomaeneAn("ablauf", an)) return A;
     const je = domaene === "ablauf" ? MIT.ablauf : MIT.andere;
