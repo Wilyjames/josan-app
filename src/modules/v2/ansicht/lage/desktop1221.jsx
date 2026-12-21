@@ -7,7 +7,7 @@
 //     à partir de 90rem, une grille de deux colonnes alignées : les blocs pleins (Lage, Leitstand, Mein Zwilling, Aufgaben…)
 //     prennent toute la largeur, les petites cartes du Zwilling (Ablauf-Kontrolle, Engpass, Ereignis, Prognose, Ketten,
 //     Fristen, Radar) se rangent deux par deux, même hauteur ;
-//   · Chef (21.12, capture annotée) : « c'est là que doit commencer la page, comme avant ; ce qui est en haut doit être
+//   · [clé à part : css:v2_lage_desktop_ordre_1221, ORDRE_CSS] Chef (21.12, dans la session C2-LAGE-DESKTOP, capture annotée) : « c'est là que doit commencer la page, comme avant ; ce qui est en haut doit être
 //     intégré plus bas ou en bas de page » → au bureau, la page commence (après le Gruß) par la Kette der Stunde du
 //     Leitstand, ses tuiles, Bilanz et Regelkreis ; la tête du Leitstand (« … Std. zu prüfen », semaine) ferme le bloc ;
 //     la ligne Josan, la Lage V2, les Kennzahlen (Zähler und Nenner) et les Stammdaten passent en bas de page (avant « Mehr »).
@@ -29,6 +29,9 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
 
 export const V2_LAGE_DESKTOP = "css:v2_lage_desktop_1221";
 export const lageDesktopAn = () => { try { return schalterAn(V2_LAGE_DESKTOP) === true; } catch { return false; } };
+/** 2e clé (COORD2, 21.12) : l'ordre de la page seulement, séparé de la grille. */
+export const V2_LAGE_DESKTOP_ORDRE = "css:v2_lage_desktop_ordre_1221";
+export const lageOrdreAn = () => { try { return schalterAn(V2_LAGE_DESKTOP_ORDRE) === true; } catch { return false; } };
 
 const S = '[data-anker="lage.schirm"]';
 const V2 = `${S} [data-anker="v2.lage.voll"]`;
@@ -58,13 +61,6 @@ ${S}>*{min-width:0}
 ${S}>[data-anker="lage.heute.buero"]{max-width:none;margin:0;padding:.75rem 1.25rem;border:1px solid var(--linie-weich);border-radius:.875rem;background:var(--flaeche);line-height:1.4}
 ${sel(KARTE_T)}{font-size:var(--fs-xl);font-weight:700;line-height:1.25;letter-spacing:0;text-transform:none}
 ${sel(TEIL_T)}{font-size:var(--fs-md);font-weight:700;line-height:1.3;letter-spacing:0;text-transform:none}
-${S}>[data-anker="entlasten.gruss"],${S}>[data-anker="lage.kopf"]{order:-2}
-${S}>[data-anker="zwilling.leitstand"]{order:-1}
-${S}>:is([data-anker="lage.heute.buero"],[data-anker="v2.lage.voll"],[data-anker="v2.lage.tafel"],[data-anker="v2.stammqualitaet"]){order:1}
-${S}>[data-anker="start.mehr"]{order:2}
-${S} [data-anker="zwilling.leitstand.premium"]>[data-anker="zwilling.leitstand.kette"]{order:-2}
-${S} [data-anker="zwilling.leitstand.premium"]>.zls-kacheln{order:-1}
-${S} [data-anker="zwilling.leitstand.premium"]>:is([data-anker="zwilling.leitstand.held"],[data-anker="zwilling.leitstand.woche-nachspielen"]){order:1}
 ${S} .tb-mzf-neben>:only-child{grid-column:1/-1}
 ${S} .tb-mzf-neben>[data-anker="mein-zwilling.signale"]:only-child>ul{columns:2 22rem;column-gap:2rem}
 ${S} .tb-mzf-neben>[data-anker="mein-zwilling.signale"]:only-child>ul>li{break-inside:avoid}
@@ -78,8 +74,23 @@ ${S}>${PAAR}.sx-karte{height:auto}
 }
 `;
 
-/** La feuille de la clé, posée dans la page Lage (avant ses blocs). AUS → null (aucun nœud). */
-export function lageDesktopStilDazu({ an = lageDesktopAn } = {}) {
-  if (!an()) return null;
-  return <style data-v2-lage-desktop="">{DESKTOP_CSS}</style>;
+/** css:v2_lage_desktop_ordre_1221 : au bureau (≥ 64rem), la page commence par la Kette der Stunde du Leitstand ; la tête du
+ *  Leitstand ferme son bloc ; Josan, Lage V2, Zähler und Nenner, Stammdaten en bas (avant « Mehr »). `order` seulement. */
+export const ORDRE_CSS = `
+@media (min-width:64rem){
+${S}>[data-anker="entlasten.gruss"],${S}>[data-anker="lage.kopf"]{order:-2}
+${S}>[data-anker="zwilling.leitstand"]{order:-1}
+${S}>:is([data-anker="lage.heute.buero"],[data-anker="v2.lage.voll"],[data-anker="v2.lage.tafel"],[data-anker="v2.stammqualitaet"]){order:1}
+${S}>[data-anker="start.mehr"]{order:2}
+${S} [data-anker="zwilling.leitstand.premium"]>[data-anker="zwilling.leitstand.kette"]{order:-2}
+${S} [data-anker="zwilling.leitstand.premium"]>.zls-kacheln{order:-1}
+${S} [data-anker="zwilling.leitstand.premium"]>:is([data-anker="zwilling.leitstand.held"],[data-anker="zwilling.leitstand.woche-nachspielen"]){order:1}
+}
+`;
+
+/** Les feuilles des deux clés, posées dans la page Lage (avant ses blocs). Les deux AUS → null (aucun nœud). */
+export function lageDesktopStilDazu({ an = lageDesktopAn, ordre = lageOrdreAn } = {}) {
+  const a = an(), o = ordre();
+  if (!a && !o) return null;
+  return <>{a ? <style data-v2-lage-desktop="">{DESKTOP_CSS}</style> : null}{o ? <style data-v2-lage-ordre="">{ORDRE_CSS}</style> : null}</>;
 }

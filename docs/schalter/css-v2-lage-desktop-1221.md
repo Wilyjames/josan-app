@@ -19,7 +19,6 @@ Relevé complet (vraie app, coque, menu, toutes les clés AN de la prod, 1280 / 
 
 | # | Fehler (prod 7ddc0be2d0, Desktop) | AN |
 |---|---|---|
-| 0 | Seite beginnt mit Josan-Zeile, Lage V2, Kennzahlen, Stammdaten, Leitstand-Kopf ; die Kette der Stunde erst nach ~3 200 px (Chef : « là doit commencer la page, comme avant ») | ab `64rem` : Gruß, dann die Kette der Stunde des Leitstands, Kacheln, Bilanz, Regelkreis … ; Leitstand-Kopf am Ende des Leitstands ; Josan, Lage V2, Zähler und Nenner, Stammdaten unten (vor « Mehr ») — nur `order`, DOM unverändert |
 | 1 | Bei 1920 laufen alle Karten und Textzeilen über 1452 Pixel Breite | Seite höchstens `78rem` breit, mittig ; ab `64rem` Fensterbreite |
 | 2 | Alle Blöcke untereinander, kleine Zwilling-Karten (Ablauf-Kontrolle, Engpass, Ereignis, Prognose, Vergleichsbasen, Ketten, Fristen, Radar) je über die volle Breite, halb leer | ab `90rem` : Raster mit zwei Spalten ; große Blöcke über beide Spalten, kleine Karten paarweise nebeneinander, gleiche Höhe |
 | 3 | Kartentitel in 7 Größen (13, 15, 16, 17, 18, 22, 26 px) für dieselbe Ebene | Kartentitel `var(--fs-xl)`, Abschnittstitel in einer Karte `var(--fs-md)` ; Seitentitel (Gruß) und die Kennzahl des Leitstands bleiben |
@@ -31,7 +30,7 @@ Relevé complet (vraie app, coque, menu, toutes les clés AN de la prod, 1280 / 
 Jede Regel ist auf den Anker der Seite gezielt (`[data-anker="lage.schirm"]`) : ein Stil eines anderen Bildschirms
 überschreibt sie nicht, und sie wirkt nirgends sonst. Titel : Anker doppelt (Spezifität), kein `!important`.
 
-Nicht in dieser Clé : der Kopf « Bestätigung nicht gemessen » in schmaler Spalte (COORD2, eigener Korrektur-Lot) ; das
+Nicht in dieser Clé : die Reihenfolge der Seite (Kette der Stunde zuerst) — das ist `css:v2_lage_desktop_ordre_1221` ; der Kopf « Bestätigung nicht gemessen » in schmaler Spalte (COORD2, eigener Korrektur-Lot) ; das
 Lesen des Wochenplans durch die V2 (C2-LAGE-WOCHE-SELBST) ; das Quellen-Band unten (`css:v2_quellen_unten_1221`).
 
 **Rückweg** : Clé absent ou ≠ « an » (« aus », « AN », `true`, « an␠ », leer, lecteur qui lève) → `lageDesktopStilDazu()`

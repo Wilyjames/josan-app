@@ -18,7 +18,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync, unlinkSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
-import { V2_LAGE_DESKTOP, lageDesktopAn, lageDesktopStilDazu, DESKTOP_CSS } from "../desktop1221.jsx";
+import { V2_LAGE_DESKTOP, lageDesktopAn, lageDesktopStilDazu, DESKTOP_CSS, V2_LAGE_DESKTOP_ORDRE, lageOrdreAn, ORDRE_CSS } from "../desktop1221.jsx";
 import { heuteBueroDazu } from "../../heuteBuero/HeuteBuero.jsx";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../../../../..");
@@ -26,7 +26,7 @@ const WURZEL = join(new URL(".", import.meta.url).pathname, "../../../../../..")
 const PROD_PFAD = join(WURZEL, "src/modules/v2/ansicht/heuteBuero/__tests__/HeuteBuero__prod_1221.jsx");
 const BASIS = { "concept:v2_heute_buero_1219": "an", "concept:v2_echte_daten_1217": "an" };
 let karte = { ...BASIS };
-const setzen = (eigen) => { karte = { ...BASIS }; if (eigen !== undefined) karte[V2_LAGE_DESKTOP] = eigen; };
+const setzen = (eigen, ordre) => { karte = { ...BASIS }; if (eigen !== undefined) karte[V2_LAGE_DESKTOP] = eigen; if (ordre !== undefined) karte[V2_LAGE_DESKTOP_ORDRE] = ordre; };
 let prodDazu;
 
 beforeAll(async () => {
@@ -44,8 +44,9 @@ const PROFILE = ["chefin", "master", "einsatzleiter"];
 describe("① AUS : à l'octet de la prod", () => {
   for (const wert of [undefined, "aus", "AN", true, "an ", ""]) {
     it(`clé = ${JSON.stringify(wert)} → HTML identique à la prod, lageDesktopStilDazu() null`, () => {
-      setzen(wert);
+      setzen(wert, wert);
       expect(lageDesktopAn()).toBe(false);
+      expect(lageOrdreAn()).toBe(false);
       expect(lageDesktopStilDazu()).toBe(null);
       for (const p of PROFILE) expect(renderToStaticMarkup(heuteBueroDazu(p, EL))).toBe(renderToStaticMarkup(prodDazu(p, EL)));
     });
@@ -96,6 +97,29 @@ function pruefen(css) {
   if (/<select|select\s*\{/i.test(css)) fehler.push("select");
   return fehler;
 }
+
+describe("②bis css:v2_lage_desktop_ordre_1221 (clé à part)", () => {
+  it("ordre seul AN : une seule feuille <style data-v2-lage-ordre>, puis l'arbre de la prod", () => {
+    setzen(undefined, "an");
+    for (const p of PROFILE) {
+      const html = renderToStaticMarkup(heuteBueroDazu(p, EL));
+      expect(html.startsWith("<style data-v2-lage-ordre=\"\">")).toBe(true);
+      expect(html.match(/<style/g).length).toBe(1);
+      expect(html.replace(/^<style[^>]*>[\s\S]*?<\/style>/, "")).toBe(renderToStaticMarkup(prodDazu(p, EL)));
+    }
+  });
+  it("les deux AN : grille puis ordre, deux feuilles", () => {
+    setzen("an", "an");
+    const html = renderToStaticMarkup(heuteBueroDazu("chefin", EL));
+    expect([...html.matchAll(/<style (data-[a-z0-9-]+)/g)].map((m) => m[1])).toEqual(["data-v2-lage-desktop", "data-v2-lage-ordre"]);
+  });
+  it("la feuille de la grille ne contient plus aucun `order` ; celle de l'ordre n'a que des `order`, au bureau seulement", () => {
+    expect(DESKTOP_CSS).not.toMatch(/[{;]order:/);
+    expect(pruefen(ORDRE_CSS)).toEqual([]);
+    for (const r of regeln(ORDRE_CSS)) expect(r.medien.join(" ")).toMatch(/min-width:\s*64rem/);
+    for (const m of ORDRE_CSS.matchAll(/\{([^{}]*)\}/g)) expect(m[1]).toMatch(/^order:-?\d$/);
+  });
+});
 
 describe("③ la feuille", () => {
   it("toute règle ciblée sur lage.schirm, aucun px hors 1px, aucune liste déroulante", () => { expect(pruefen(DESKTOP_CSS)).toEqual([]); });
