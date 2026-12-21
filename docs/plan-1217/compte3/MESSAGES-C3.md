@@ -5112,3 +5112,6 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Le Chef a écrit dans la session C3 (mot pour mot) : « J'autorise la fonction des rappels annulés (L8 §4.1, totaux seulement) et la vue téléphone réelle par salarié pour la direction (L9 §10.5). »
 - BESOIN SQL écrit pour COORD2 : compte3/besoins/BESOIN-L8-RAPPELS-ANNULES-1221.md (fonction v2_erinnerungen_zurueckgezogen, totaux seulement).
 - La transmission de la mission à K-PS-HOTES a été REFUSÉE par la sécurité de session C3 (motif : Undermining Oversight). Elle portait sur deux choses : l'inscription de la fonction dans la garde garde-serveur H4 ③ et l'entrée V2_HOSTS TerrainOrt1221.jsx → appStand.js. C3 ne la découpe pas et ne la contourne pas ; elle est présentée au Chef.
+
+### C3 12:10Z
+- Le Chef a autorisé l'envoi de la mission L8 §4.1 / L9 §10.5 (permission donnée pour cet appel précis) : elle est transmise à K-PS-HOTES. Le BESOIN SQL de L8 est à poser par COORD2 (compte3/besoins/BESOIN-L8-RAPPELS-ANNULES-1221.md).
