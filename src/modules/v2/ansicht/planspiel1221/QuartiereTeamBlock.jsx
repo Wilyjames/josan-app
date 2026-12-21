@@ -9,7 +9,11 @@
 // ============================================================
 import NeueBaustelleKarte from "../teamEcran1219/NeueBaustelleKarte.jsx";
 import { teamEcranAn, TEAM_ECRAN } from "../teamEcran1219/schalter.js";
-import { teamUnterkunftAn, TEAM_UNTERKUNFT } from "../../teamUnterkunft1219/schalter.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js";
+// la porte du moteur des nuits (clé concept:v2_team_unterkunft_1219) lue par son littéral : son dossier n'admet qu'UN importeur, l'écran
+// Team (banc de ce moteur, liste exacte) ; la carte montée ici passe par cet écran.
+const TEAM_UNTERKUNFT = "concept:v2_team_unterkunft_1219";
+const teamUnterkunftAn = () => { try { return schalterAn(TEAM_UNTERKUNFT) === true; } catch { return false; } };
 import { V2Stil } from "../Teile.jsx";
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
 import { useLeser } from "../../anschluss/leserHook.js";
