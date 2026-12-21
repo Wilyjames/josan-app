@@ -1,0 +1,30 @@
+{
+ "avant-10.5-heute": {
+  "titel": "AUS fix · §10.5 Heute auf den Baustellen : « nicht verfügbar »",
+  "ok": true,
+  "notiz": "Heute auf den Baustellen (Büro)",
+  "fehler": [],
+  "text": "Terrain und Telefon Was heute auf den Baustellen gilt, und wie der Mitarbeiter es auf seinem Telefon sieht. Nur lesen: hier wird nichts geändert. Heute auf den Baustellen (Büro) Heute auf den Baustellen (Büro): nicht verfügbar So sieht es der Mitarbeiter auf dem Telefon So sieht es der Mitarbeiter auf dem Telefon: nicht verfügbar Die echte Ansicht eines Mitarbeiters: nur auf seinem eigenen Telefon. Hier: nicht gelesen."
+ },
+ "avant-10.5-telefon": {
+  "titel": "AUS fix · §10.5 Telefon : « nicht verfügbar »",
+  "ok": true,
+  "notiz": "So sieht es der Mitarbeiter auf dem Telefon",
+  "fehler": [],
+  "text": "Terrain und Telefon Was heute auf den Baustellen gilt, und wie der Mitarbeiter es auf seinem Telefon sieht. Nur lesen: hier wird nichts geändert. Heute auf den Baustellen (Büro) Heute auf den Baustellen (Büro): nicht verfügbar So sieht es der Mitarbeiter auf dem Telefon So sieht es der Mitarbeiter auf dem Telefon: nicht verfügbar Die echte Ansicht eines Mitarbeiters: nur auf seinem eigenen Telefon. Hier: nicht gelesen."
+ },
+ "apres-10.5-heute": {
+  "titel": "AN fix · §10.5 Heute auf den Baustellen (V2TerrainLeitung)",
+  "ok": true,
+  "notiz": "Heute auf den Baustellen (Büro)",
+  "fehler": [],
+  "text": "Terrain und Telefon Was heute auf den Baustellen gilt, und wie der Mitarbeiter es auf seinem Telefon sieht. Nur lesen: hier wird nichts geändert. Heute auf den Baustellen (Büro) neu · V2 Heute auf den Baustellen Heute ist kein Einsatz mit Pflichtteam geplant. So sieht es der Mitarbeiter auf dem Telefon Beispiel auf der Kopie mit erfundenen Schichten, damit du die Form siehst. neu · V2 Was sich für dich geändert hat Kopie · keine echte Herkunft gelesen Rechte nicht gelesen: hier wird nichts angezeigt. GEÄNDERT Deine Schicht am Di 22.12., 22:00 wurde geändert: Treffpunkt Tor 2 → Tor 5. Bitte bestätige neu. Änderung ansehen ANTWORT ERWARTET Bitte bestätige deine Schicht am Mi 23.12., 07:00 · Baustelle vor Beginn. Schicht bestätigen UHRZEIT VERSCHOBEN Uhrzeit deiner Schicht am Fr 25.12. geändert: 07:00 → 08:00. Deine Bestätigung bleibt gültig. Schicht ansehen Die echte Ansicht eines Mitarbeiters: nur auf seinem eigenen Telefon. Hier: nicht gelesen."
+ },
+ "apres-10.5-telefon": {
+  "titel": "AN fix · §10.5 Telefon (Kopie, TerrainMaKarte)",
+  "ok": true,
+  "notiz": "So sieht es der Mitarbeiter auf dem Telefon",
+  "fehler": [],
+  "text": "Terrain und Telefon Was heute auf den Baustellen gilt, und wie der Mitarbeiter es auf seinem Telefon sieht. Nur lesen: hier wird nichts geändert. Heute auf den Baustellen (Büro) neu · V2 Heute auf den Baustellen Heute ist kein Einsatz mit Pflichtteam geplant. So sieht es der Mitarbeiter auf dem Telefon Beispiel auf der Kopie mit erfundenen Schichten, damit du die Form siehst. neu · V2 Was sich für dich geändert hat Kopie · keine echte Herkunft gelesen Rechte nicht gelesen: hier wird nichts angezeigt. GEÄNDERT Deine Schicht am Di 22.12., 22:00 wurde geändert: Treffpunkt Tor 2 → Tor 5. Bitte bestätige neu. Änderung ansehen ANTWORT ERWARTET Bitte bestätige deine Schicht am Mi 23.12., 07:00 · Baustelle vor Beginn. Schicht bestätigen UHRZEIT VERSCHOBEN Uhrzeit deiner Schicht am Fr 25.12. geändert: 07:00 → 08:00. Deine Bestätigung bleibt gültig. Schicht ansehen Die echte Ansicht eines Mitarbeiters: nur auf seinem eigenen Telefon. Hier: nicht gelesen."
+ }
+}
