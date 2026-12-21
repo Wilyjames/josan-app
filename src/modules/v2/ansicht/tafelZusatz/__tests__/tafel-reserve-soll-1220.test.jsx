@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -26,7 +26,12 @@ import { welt4Wochen } from "../../../ziel/__tests__/_welt4wochen.js";
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const sha = (x) => createHash("sha256").update(x).digest("hex").slice(0, 16);
-afterEach(() => { schalterLeserSetzen(null); akteurLeserSetzen(null); });
+// C2-ROUGES-SUITE (21.12.2026) : V2Tafel avec echte_daten AN écrit la date du jour ; les empreintes de BASIS ont été relevées le
+// 20.12.2026 (80cd546ff22) et la carte « tafelEcht » rougissait dès le 21.12 sans changement de code (essai : horloge au 20.12 → vert,
+// au 21.12 → b539d2f49769f605). L'horloge du banc est donc figée au jour du relevé ; rien d'autre ne change.
+const RELEVE = new Date("2026-12-20T12:00:00Z");
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(RELEVE); });
+afterEach(() => { vi.useRealTimers(); schalterLeserSetzen(null); akteurLeserSetzen(null); });
 
 const KARTEN = {
   leer: {},

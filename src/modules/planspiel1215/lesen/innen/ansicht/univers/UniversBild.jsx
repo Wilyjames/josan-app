@@ -22,7 +22,7 @@ export const UNIVERS_BILD_CSS = `
 .pu-bild svg{display:block;width:100%;height:auto}
 .pu-bild .pu-schmal{display:none}
 @media (max-width:47.99em){.pu-bild .pu-breit{display:none}.pu-bild .pu-schmal{display:block}}
-.pu-bild text{font-family:var(--jf,Inter,system-ui,sans-serif);fill:#DDEBF3}
+.pu-bild text{font-family:var(--jf);fill:#DDEBF3}
 .pu-bild .pu-mt{font-size:var(--fs-2xl,1.375rem);font-weight:700;fill:#F2F7FA}
 .pu-bild .pu-ms{font-size:var(--fs-sm,.8125rem);fill:#8FA6B8}
 .pu-bild .pu-leer{font-size:var(--fs-xl,1.125rem);font-weight:650;fill:#F2F7FA}

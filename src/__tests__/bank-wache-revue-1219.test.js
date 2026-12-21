@@ -9,6 +9,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import cp from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const WACHE = path.resolve(process.cwd(), "scripts/bank-wache.mjs");
 const GARDE = path.resolve(process.cwd(), "scripts/paie-garde.mjs");
@@ -43,6 +44,29 @@ const LADER = `import(process.argv[2]).then(() => { process.stdout.write("GELADE
 const sonde = (op, p, env) => String(cp.spawnSync(NODE, [D["sonde.mjs"], op, p], { encoding: "utf8", ...(env ? { env } : {}) }).stdout).trim();
 const hier = async (code, p) => { try { await (0, eval)("(fs, P) => " + code)(fs, p); return "PASSE"; } catch (e) { return `CODE ${e.code}`; } };
 
+// C2-ROUGES-SUITE (21.12.2026) : ce banc ne vaut que SOUS bank-wache (en-tête l.3). Jusqu'au 21.12, la suite le jouait sous
+// setup-paie-wache (vite.config.js), qui refusait aussi dans ce worker ; a008fbceed9 (garde retirée, ordre du Chef) l'a débranché,
+// et les 46 tests « (worker) » tombaient en ENOENT. Hors wache, le banc se relance donc lui-même sous elle, avec la commande de
+// l'en-tête, et exige que TOUS ses tests y passent ; sous la wache (BANK_WACHE_WURZEL posé par bank-wache.mjs), il joue ses blocs.
+const UNTER_WACHE = Boolean(process.env.BANK_WACHE_WURZEL);
+const unterWache = (titel, fn) => (UNTER_WACHE ? describe(titel, fn) : undefined);
+if (!UNTER_WACHE) {
+  describe("0. sous bank-wache : le banc se relance sous la wache (commande de l'en-tête) et tous ses tests y passent", () => {
+    it("node --import ./scripts/bank-wache.mjs vitest run <ce fichier> --maxWorkers=1", () => {
+      const aus = path.join(os.tmpdir(), `bank-wache-revue-${process.pid}-${Date.now()}.json`);
+      const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(VITEST|VITE_|NODE_OPTIONS$|BANK_WACHE_|PAIE_GARDE_)/.test(k)));
+      const r = cp.spawnSync(NODE, ["--import", WACHE, path.resolve(process.cwd(), "node_modules/vitest/vitest.mjs"), "run", path.relative(process.cwd(), fileURLToPath(import.meta.url)),
+        "--maxWorkers=1", "--reporter=json", `--outputFile=${aus}`], { cwd: process.cwd(), encoding: "utf8", env, timeout: 600000 });
+      const j = JSON.parse(fs.readFileSync(aus, "utf8")); fs.unlinkSync(aus);
+      expect(j.numFailedTests, (r.stderr || "").slice(-2000)).toBe(0);
+      expect(j.numPendingTests + j.numTodoTests).toBe(0);
+      expect(j.numPassedTests).toBe(j.numTotalTests);
+      expect(j.numTotalTests).toBeGreaterThanOrEqual(51);
+      expect(r.status).toBe(0);
+    }, 600000);
+  });
+}
+
 let F;
 beforeAll(() => {
   T = fs.mkdtempSync(path.join(os.tmpdir(), "bank-wache-revue-"));
@@ -64,7 +88,7 @@ afterAll(() => {
   try { fs.rmdirSync(D.neutraldir); } catch { /* */ } try { fs.rmdirSync(T); } catch { /* */ }
 });
 
-describe("1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {})", () => {
+unterWache("1. lecture / ouverture refusée par le nom (ce worker ET un fils, env hérité ET env {})", () => {
   const faelle = ["bLohnC", "gross", "lohnsaetze", "woche", "abw", "vq", "lp", "mls", "modul", "migration", "kodiert", "ausnahmeAusserhalb", "ausnahmePunkte", "ausnahmeFalsch"];
   for (const fall of faelle) {
     it(fall, async () => {
@@ -92,7 +116,7 @@ describe("1. lecture / ouverture refusée par le nom (ce worker ET un fils, env 
   });
 });
 
-describe("2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre", () => {
+unterWache("2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre", () => {
   for (const [op, code] of Object.entries(DIR_OPS)) {
     it(op, async () => {
       for (const d of [path.join(T, "aLohnB"), path.join(T, "x/LOHN"), path.join(T, "lohn")]) {
@@ -111,7 +135,7 @@ describe("2. listage : REFUS d'un dossier « lohn » ou PGlite, jamais de filtre
   });
 });
 
-describe("4. parité avec la garde PGlite de garde-pglite-1219 (cc7d56f9be) : mêmes cas, dans un fils sous cette wache", () => {
+unterWache("4. parité avec la garde PGlite de garde-pglite-1219 (cc7d56f9be) : mêmes cas, dans un fils sous cette wache", () => {
   const PAKET = "@electric-sql/pglite";
   const kind = (args, cwd) => { const r = cp.spawnSync(NODE, args, { encoding: "utf8", cwd: cwd || process.cwd() }); return { rc: r.status, out: `${r.stdout}${r.stderr}` }; };
   const REFUS = /garde : PGlite refusé \(n°46\)/;
@@ -145,7 +169,7 @@ describe("4. parité avec la garde PGlite de garde-pglite-1219 (cc7d56f9be) : m�
   });
 });
 
-describe("3. prédicats (NOMS seuls) : la wache ⊇ setup-paie-wache ET ⊇ la copie locale stricte", () => {
+unterWache("3. prédicats (NOMS seuls) : la wache ⊇ setup-paie-wache ET ⊇ la copie locale stricte", () => {
   const NAMEN = [
     "src/a/bLohnC.js", "x/LOHN/y.txt", "lohnsaetze.json", "x/woche.js", "x/AbwesenheitenView.jsx", "x/vertretungQuelle.js",
     "x/lohnPruefung.js", "x/maLohnSicht.js", "src/modules/lohn/zz.js", "src/__tests__/zz-lohn-zz/a.test.js", "docs/schalter/lohn-zz.md",
@@ -174,7 +198,7 @@ describe("3. prédicats (NOMS seuls) : la wache ⊇ setup-paie-wache ET ⊇ la c
   });
 });
 
-describe("5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié", () => {
+unterWache("5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié", () => {
   // noms SYNTHÉTIQUES sous le dossier jetable ; aucun dossier du dépôt n'est sondé
   const REK = {
     readdirSyncRek: "fs.readdirSync(P, { recursive: true })", readdirSyncRekTypen: "fs.readdirSync(P, { recursive: true, withFileTypes: true })",
@@ -231,7 +255,7 @@ try { await (0, eval)("(fs, P) => " + OPS[process.argv[2]])(fs, process.argv[3])
   });
 });
 
-describe("6. liens symboliques à nom NEUTRE vers un nom « lohn » SYNTHÉTIQUE (K-REVUE-3 R4) → REFUS par le chemin réel", () => {
+unterWache("6. liens symboliques à nom NEUTRE vers un nom « lohn » SYNTHÉTIQUE (K-REVUE-3 R4) → REFUS par le chemin réel", () => {
   const L = {
     lienFichier: "fs.readFileSync(P + '/sl/neutre.txt').length", lienDossier: "fs.readdirSync(P + '/sl/neutreDir')",
     rekursivUeberLien: "fs.readdirSync(P + '/sl', { recursive: true })", cpDereference: "fs.cpSync(P + '/sl', P + '/kopie-' + process.pid, { recursive: true, dereference: true })",

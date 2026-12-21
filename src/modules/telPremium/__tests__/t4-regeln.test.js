@@ -6,7 +6,7 @@
 //     Lohn*) ni aucun écran hors périmètre T4 ne l'emploie (les composants communs restent à T1).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";
 import path from "node:path";
 import postcss from "postcss";
 
@@ -37,10 +37,14 @@ describe("T4 · règles de la couche", () => {
   it("④ chaque classe ciblée n'est employée que par les écrans métier", () => {
     const ziel = new Set();
     for (const r of regeln) for (const m of r.selector.matchAll(/\.([a-z][a-z0-9-]*)/g)) ziel.add(m[1]);
+    // C2-ROUGES-SUITE (21.12.2026) : fichiers hors des modules métier, montés DANS un écran métier et dessinés par sa feuille, nommés
+    // un par un. wochenplanUnten1220.jsx (877553df3bb, fix:wochenplan_v2_unten_1220, en-tête l.2-8) : la section « Analyse der Woche »
+    // est posée sous le planning du Wochenplan (einsatzsteuerung), ses blocs repliés reprennent les replis .dispo-falte* d'hier.
+    const TEIL_DES_WOCHENPLANS = new Set(["modules/v2/ansicht/wochenplanUnten1220.jsx"]);
     const ERLAUBT_GEMEINSAM = new Set(["btn", "btn-prim", "btn-ghost", "btn-dark", "linkbtn", "sec-h"]); // nommées seulement sous une racine T4 (enfant ou :not)
     const wo = {};
     const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "telPremium") walk(p); } else if (/\.jsx?$/.test(e.name)) {
-      const rel = path.relative("src", p).split(path.sep); const mein = rel[0] === "modules" && MEINE.has(rel[1]) && !PAIE.test(p);
+      const rel = path.relative("src", p).split(path.sep); const mein = (rel[0] === "modules" && MEINE.has(rel[1]) && !PAIE.test(p)) || TEIL_DES_WOCHENPLANS.has(rel.join("/"));
       const t = fs.readFileSync(p, "utf8");
       for (const m of t.matchAll(/className=(?:"([^"]*)"|\{`([^`]*)`\}|\{"([^"]*)")/g)) for (const k of (m[1] || m[2] || m[3] || "").replace(/\$\{[^}]*\}/g, " ").split(/\s+/)) if (ziel.has(k) && !mein) (wo[k] ??= new Set()).add(rel.slice(0, 3).join("/"));
     } } };

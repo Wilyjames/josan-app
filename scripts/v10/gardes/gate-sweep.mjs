@@ -38,7 +38,7 @@
 //        résolu ligne à ligne. C'est la seule façon de distinguer un manque
 //        du code d'un défaut de l'instrument.
 // ============================================================
-import fsRoh from "node:fs"; import { gardeFs } from "../../paie-garde.mjs"; const fsG = gardeFs(fsRoh); const { readFileSync, readdirSync, statSync, existsSync } = fsG;   // GARDE DE PAIE (C 19.12) : aucun chemin de paie listé ni lu
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {

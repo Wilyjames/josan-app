@@ -17,6 +17,11 @@ vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false
 vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
 import { zeigen, aufraeumen, kopieMarken, A61, faulImTor } from "./_buehne.jsx";
 import { FAELLE } from "./faelle.js";
+import { NACHT_PREIS_ENTSCHIEDEN } from "../../modules/v2/teamUnterkunft1219/pruefen.js";
+// C2-ROUGES-SUITE (21.12.2026) : le prix de logement simulé de la décision D3 (docs/schalter/concept-v2-team-unterkunft-1219.md l.15 :
+// « Un prix de logement n'est pas un montant de paie ») est affiché par la carte Neue Baustelle depuis a7ac50fdee4 (19.12 21:49),
+// après ce banc (f371384751b, 19.12 07:07). Ce texte exact, et lui seul, n'est pas un montant interdit ; tout autre € reste rouge.
+const D3_PREIS = new RegExp(`Preis je Nacht: ${NACHT_PREIS_ENTSCHIEDEN}\\s?€ \\(simuliert\\)`, "g");
 
 const UHR = (heute) => new Date(`${heute}T09:00:00Z`);
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); });
@@ -86,7 +91,7 @@ describe("Mitarbeiter : un MA ne voit que lui-même — aucun montant, aucun mot
   it("Büro : aucun montant en € et aucun motif d'absence dans les scènes réelles", () => {
     const b = [];
     for (const f of FAELLE) for (const s of f.echt) {
-      const { text } = szene(s);
+      const text = szene(s).text.replace(D3_PREIS, "");
       if (/\d\s?€|€\s?\d/.test(text)) b.push(`${f.id} : €`);
       if (/\b(Krank|Urlaub|Sonderurlaub|Elternzeit)\b/.test(text)) b.push(`${f.id} : motif`);
     }
