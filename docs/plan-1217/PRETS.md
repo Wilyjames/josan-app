@@ -1696,3 +1696,5 @@
   - Bancs planspiel1215 UTC et Berlin : 2081/2083, les 2 rouges = prod (ablaeufe-v2-1216, même texte). Voisins (11 fichiers) 111/111 = prod. Générés : manifest, rollen-inventar, fichen-index --pruefen 0.
   - Hors lot : les intérieurs.
   CONTROLE-OK, base ea05d52206.
+- C2-OUBLIES 21.12 PRÊT (HOTFIX PROD) c2/oublies-p1-1221 @defc4560d8 — base ea05d52206, 1 commit, 3 fichiers, sans clé, sans migration. Oubli du 19.12 (7db8f52805, C2-CORRIGE-DELTA-N) : D-3, Büro-Unterschied, clé React = id du fait (DOM identique). Non repris : D-2 (déjà c3/oubli-graph-uk-id-1221) et concept:v2_alarm_vorrang_1219 (remplacé en prod par gfSofort, audit12.js:66). Bancs v2/ansicht + pilot + propagation UTC et Berlin 266/269, les 3 rouges = prod (même texte). fichenIndex et schalterManifest --pruefen 0. Relevé complet : compte2/LOTS-OUBLIES-1221.md.
+  CONTROLE-OK, base ea05d52206.
