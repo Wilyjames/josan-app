@@ -175,6 +175,9 @@ describe("⑥ gardes", () => {
     [' import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */', ""],
     ["{stempelDazu(v.quellen)}{children}", "{children}"],
     ["{children}{warumDazu(v)}", "{children}"],
+    // C2-QUELLEN-UNTEN (css:v2_quellen_unten_1221, AUS → l'élément tel quel) : 2 lignes existantes complétées, aucune ajoutée
+    [' import { quellenUnten } from "./quellenUnten1221Punkt.js";   /* C2-QUELLEN-UNTEN : css:v2_quellen_unten_1221 (AUS : l\'élément tel quel) */', ""],
+    ["return quellenUnten(<QuellenBand />);", "return <QuellenBand />;"],
   ]);
   const TEILE_ZEILEN_DAZU = TEILE_BLOECKE.reduce((n, [nach, vor]) => n + ((nach.match(/\n/g) || []).length - (vor.match(/\n/g) || []).length), 0);
   /** Teile.jsx moins la liste fermée : chaque bloc trouvé EXACTEMENT une fois, sinon NON PROUVÉ. */
