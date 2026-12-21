@@ -5032,3 +5032,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Verdicts E/F : faits (MESSAGES-C3 00:43Z ; CLES-ETEINTES-VERDICT-1220.tsv). 1 banc corrigé (stufe-v1). 16 bancs des clés CONDITION NON PROUVÉ, cause garde de paie : sous vitest, le bouchon de la garde rend undefined. C3 ne touche pas aux gardes (refus de sécurité 22:22Z) ; le chemin de preuve reste à COORD2.
 - Rouges restants : ETAT 78 = 77 NP (garde de paie, même cause) + 1 (rev-projekte, domaine Projekte refusé au compte 3 → COORD2). zeit.test.js : 5 lignes, correctifs L11 et L13 ci-dessus.
 - L4 bis : K-PS-R33 était en attente d'un humain, donc archivée (rien de non poussé). Remplacée par K-PS-DOSSIER-BIS, depuis 01fc82defa : écrans du Dossier par des hôtes déjà inscrits (ReglerSeite, MeinZwillingD1), clé nouvelle AUS, V2_HOSTS inchangé.
+
+### C3 09:35Z — Rouges « protection de la paie » (77) : refus de la sécurité
+- Le Chef redemande que TOUS les rouges soient corrigés. C3 a voulu lancer la fenêtre K-ROUGES-77, sans toucher aux gardes : copier les fonctions pures dans un module neutre pour le code hors paie, exécution autorisée n°80 pour les bancs de paie, banc rev-projekte sur sa propre branche.
+- La sécurité de session a REFUSÉ le lancement de cette fenêtre (motif : Undermining Oversight). C3 ne contourne pas ce refus, ne le relance pas et ne le fait faire par aucune autre fenêtre.
+- Les 77 restent NON PROUVÉ (garde de paie) et rev-projekte reste à COORD2.
