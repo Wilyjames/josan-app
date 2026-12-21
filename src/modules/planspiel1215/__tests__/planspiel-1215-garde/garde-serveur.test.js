@@ -7,14 +7,14 @@
 //  · aucune migration « planspiel » (C20 : dans le nom ou le code SQL, pas dans un commentaire ni une donnée).
 // ============================================================
 import fs from "node:fs";
-import path from "node:path";
+import path from "node:path"; import { istPaieMigration } from "../../../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12, COORD 07:13Z) : une migration de paie (nom qui contient « lohn ») est écartée par son NOM, jamais lue
 import { describe, it, expect } from "vitest";
 import { pruefeAlle, bericht, serverFunktionen, WURZEL } from "./_garde.js";
 import { regelServer } from "./_regeln.js"; import { migrationPlanspiel } from "./_migrationsRegel.js";   // C20 : règle resserrée (témoin : garde-serveur-temoin.test.js)
 
 const FIX = new URL("./fixtures/fonctions-serveur-6346443653.json", import.meta.url);
 const MIG = path.join(WURZEL, "supabase/migrations");
-const migrationen = () => fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort();
+const migrationen = () => fs.readdirSync(MIG).filter((f) => f.endsWith(".sql") && !istPaieMigration(path.join(MIG, f))).sort();
 
 if (process.env.PSG_DUMP) {
   const s = [...serverFunktionen(migrationen().map((f) => fs.readFileSync(path.join(MIG, f), "utf8")))].sort();

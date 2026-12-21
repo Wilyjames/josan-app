@@ -14,11 +14,13 @@ import { useMemo } from "react";
 import { tt } from "../../../../i18n.js";
 import { readFromKarte } from "../../../../lib/schalterKarte.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
-import { ecranNutzenAn, darfNutzenSehen } from "./schalter.js";
+import { ecranNutzenAn, darfNutzenSehen, nutzenBilanzAn } from "./schalter.js";
+import { bilanzKontext } from "../../audit1820/bilanzKontext.js";
 import { v2MessenAn, V2_MESSEN } from "../../messen/schalter.js";
 import { nutzenVoll } from "../../messen/nutzenVoll.js";
 import { ausgangPruefen } from "../../messen/ausgang.js";
 import { niveau4Bild, NIVEAU4_SCHALTER } from "../../autonomie/niveau4.js";
+import { messenEchtDazu } from "../../messen/echt/MessenEcht.jsx";
 
 const NG = new Set(["nicht gemessen", "nicht gelesen", "nicht geprüft"]);
 const wert = (v) => (typeof v === "number" ? <b>{v}</b> : <span className="v2e-ng">{tt(v == null ? "nicht gelesen" : String(v))}</span>);
@@ -47,6 +49,23 @@ export function NutzenKarte({ messenAn, eingaben, geprueft }) {
           {a.bedingungen.map((b) => <li key={b.key} data-bedingung={b.key} data-stand={b.stand}><StandChip stand={b.stand} /> {tt(b.text)}</li>)}
         </ul>
       </>}
+    </div>
+  );
+}
+
+/** 18.6b (I99) : les trois évolutions du bilan, toujours séparées ; non fournies → « nicht gemessen ». `bilanz` = { referenz, aktuell }. */
+export function BilanzKarte({ bilanz }) {
+  const b = useMemo(() => bilanzKontext(bilanz || {}), [bilanz]);
+  return (
+    <div className="v2e-karte" data-v2n-bilanz="">
+      <h3>{tt("Veränderungen im Zeitraum")}</h3>
+      {b.zeilen.map((z) => (
+        <div key={z.key} className="v2e-vgl-zeile" data-bilanz={z.key} data-stand={z.stand}>
+          <span><b>{tt(z.titel)}</b></span>
+          <span className="v2e-stapel" style={{ gap: ".25rem" }}><StandChip stand={z.stand} />{z.stand === "nicht gemessen" ? <small className="v2e-leise">{tt(z.text)}</small> : <small>{tt(z.text)}</small>}</span>
+        </div>
+      ))}
+      <p className="v2e-leise" data-v2n-bilanz-hinweis="">{tt(b.hinweis)}</p>
     </div>
   );
 }
@@ -86,6 +105,7 @@ export function NutzenAnsicht({ eingaben = {}, geprueft = undefined, katalog = n
         <p className="v2e-leise">{tt("Nur Lesen. Was nicht gelesen ist, steht als „nicht gemessen“ oder „nicht gelesen“ da, nie als 0. Lohn und Projekte bleiben manuell.")}</p>
       </div>
       <NutzenKarte messenAn={messenAn} eingaben={eingaben} geprueft={geprueft} />
+      {nutzenBilanzAn(karte === undefined ? undefined : k) ? <BilanzKarte bilanz={eingaben && eingaben.bilanz} /> : null}
       <Niveau4Karte karte={k} katalog={katalog} heute={heute} />
     </section>
   );
@@ -100,5 +120,5 @@ export function V2Nutzen({ ich = undefined, ...p } = {}) {
 /** Le relais de l'hôte : clé AUS ou autre profil → `el` LUI-MÊME (même objet) ; AN + chefin/master → l'écran dessous. */
 export function nutzenDazu(el, ich = undefined) {
   if (!ecranNutzenAn() || !darfNutzenSehen(ich)) return el;
-  return <>{el}<NutzenAnsicht /></>;
+  return <>{el}{messenEchtDazu(<NutzenAnsicht />)}</>;   /* K-MESSEN-ECHT : concept:v2_messen_echt_1219 (AUS : le même élément) */
 }

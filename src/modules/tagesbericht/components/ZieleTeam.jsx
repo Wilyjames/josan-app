@@ -11,7 +11,7 @@
 //    · deux formulaires : Funktionsziel anlegen, Entwicklungsziel festhalten (vereinbart mit der Person).
 //  Aucun tri, rang, couleur ni comparaison entre personnes ; aucun export par personne.
 // ============================================================
-import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // la date de la maison (agenten-datumfeld ③), jamais un input nu
 import { useEffect, useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DiktatFuer } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
@@ -231,7 +231,7 @@ export default function ZieleTeam({ heute: heuteProp, namen = {}, onLage = null 
   const q = quartalVon(anker) || quartalVon(heute);
   const { ziele: daten, laedt, fehler } = useZiele(q.von, q.bis);
   const { jauge } = useZieleJauge(q.von, q.bis);
-  const { stamm } = useStamm();
+  const { stamm, fehler: stammFehler } = useStamm(); const stammUnbekannt = keinFalschesGruenAn() && (!stamm || !!stammFehler);   // fix:kein_falsches_gruen_1219 : Stamm non lu → les Funktionen sont inconnues, pas « aucune »
   const { schreiben, messpunkt } = useZieleSchreiben();
   const funktionen = useMemo(() => ((stamm && stamm.funktionen) || []).filter((f) => !f.archiviert)
     .sort((a, b) => (a.position || 0) - (b.position || 0) || String(a.id).localeCompare(String(b.id))), [stamm]);
@@ -244,7 +244,7 @@ export default function ZieleTeam({ heute: heuteProp, namen = {}, onLage = null 
   const liste = (daten && Array.isArray(daten.ziele)) ? daten.ziele : [];
   const funktionsziele = liste.filter((z) => z.art === "funktion").sort((a, b) => pos(a.funktion_id) - pos(b.funktion_id) || String(a.titel).localeCompare(String(b.titel), "de"));
   const entwicklung = liste.filter((z) => z.art === "person");
-  useEffect(() => { if (typeof onLage === "function") onLage({ quartal: q.label, funktionsziele: ((daten && daten.ziele) || []).filter((z) => z.art === "funktion"), funktionen, entwicklung: ((daten && daten.ziele) || []).filter((z) => z.art === "person"), laedt: !!laedt && !daten, fehler: fehler ? (fehler.fehler || String(fehler)) : null }); }, [onLage, q.label, daten, funktionen, laedt, fehler]);   // HF4
+  useEffect(() => { if (typeof onLage === "function") onLage({ quartal: q.label, funktionsziele: ((daten && daten.ziele) || []).filter((z) => z.art === "funktion"), funktionen: stammUnbekannt ? null : funktionen, entwicklung: ((daten && daten.ziele) || []).filter((z) => z.art === "person"), laedt: !!laedt && !daten, fehler: fehler ? (fehler.fehler || String(fehler)) : null }); }, [onLage, q.label, daten, funktionen, laedt, fehler, stammUnbekannt]);   // HF4
   const jaugeVon = (id) => ((jauge && jauge.ziele) || []).find((x) => x.ziel_id === id) || null;
   const fName = (id) => (funktionen.find((f) => f.id === id) || {}).name || id;
 

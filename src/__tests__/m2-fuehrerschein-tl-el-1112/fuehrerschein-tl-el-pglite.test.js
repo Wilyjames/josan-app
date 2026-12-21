@@ -10,7 +10,7 @@
 // =============================================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, als } from "../audit-droits/_welt.js";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 // v4 : la migration 20261113432600 (numéro d'A.mig) ; son amorçage ① est rejoué après _welt.
 const MIGRATION_V4 = fs.readdirSync(path.resolve("supabase/migrations")).filter((f) => /_m2_fuhrpark_fuehrerschein_tl_el_v4\.sql$/.test(f));

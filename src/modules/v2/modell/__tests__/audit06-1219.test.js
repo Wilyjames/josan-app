@@ -4,10 +4,10 @@
 //  segmente.test.js, entscheidung-1218.test.js, chiffres-1219.test.js sur sa branche). Données fictives.
 //  TZ=UTC et TZ=Europe/Berlin donnent le même résultat.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join, relative } from "node:path";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { messwertVoll62, gewinnMarginalVoll, bedarfsDeckungLuecke, verlustMitKorrekturen, messbarkeitSatz } from "../wahrheit06.js";
@@ -20,6 +20,16 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { tafelBild } from "../../ansicht/tafel/tafelWelt.js";
 import { TafelAnsicht, V2Tafel } from "../../ansicht/tafel/V2Tafel.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../../ansicht/lage/kopie.js";
+import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
+import { join as __join, relative as __relativ } from "node:path";
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
+// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
+// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
+const readdirSync = __ohnePaie;
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const MODELL = resolve(HIER, ".."), V2 = resolve(MODELL, ".."), SRC = resolve(V2, "../..");
@@ -143,14 +153,40 @@ describe("clé concept:v2_wahrheit06_1219 AUS : app identique à l'octet, module
   });
   it("seul l'écran V2Tafel (déjà derrière ses deux clés) importe wahrheit06, et seulement via v2Wahrheit06An()", () => {
     const code = alle(SRC).filter((p) => /\.(jsx?|mjs)$/.test(p) && !/__tests__/.test(p) && !/\/modell\/wahrheit06(Schalter)?\.js$/.test(p));
-    expect(code.filter((p) => readFileSync(p, "utf8").includes("wahrheit06")).map((p) => relative(SRC, p)).sort())
-      .toEqual(["modules/v2/ansicht/tafel/V2Tafel.jsx", "modules/v2/ansicht/tafel/tafelWelt.js"]);
-    expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("tafelBild(quelle, { luecke })");
+    expect(code.filter((p) => /from\s+["'][^"']*wahrheit06/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p)).sort())
+      .toEqual(["modules/v2/ansicht/tafel/V2Tafel.jsx", "modules/v2/ansicht/tafel/tafelWelt.js", "modules/v2/ansicht/tafelZusatz/artTafel.js"]);   // lot messwert-art, clé concept:v2_messwert_art_1220 : artTafel.js importe messwertVoll62 (chemin exact)
+    expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("tafelBild(quelle, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) })");   // C2-SEUL-A06-6 (502ebd7a4f) : luecke toujours passé, umfang54 en plus ; I170e : + quellenFrische seulement clé fix:v2_tafel_quellen_frische_1219 AN (bbe301aa81)
     expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("const luecke = v2Wahrheit06An();");
   });
   it("pur : aucun réseau, stockage, supabase ; aucun fichier de paie atteint", () => {
     const r = reinheit(join(MODELL, "wahrheit06.js"), { erlaubtUnter: V2 });
     expect(r.verboten).toEqual([]);
     expect(r.dateien.filter((p) => /lohn|woche\.js$|vertretungQuelle|lohnPruefung/i.test(p))).toEqual([]);
+  });
+});
+
+// C2-MUTATION-BANCS (I44) : R1 Math.round → Math.floor restait vert (les cas tombaient juste). Cas où l'arrondi compte.
+describe("C2-MUTATION-BANCS · concept 6.6 · arrondi au dixième le plus proche", () => {
+  it("plan 10 Std., messbar 7,34 Std. : 2,7 Std. ohne Messung (pas 2,6)", () => {
+    const s = messbarkeitSatz({ planStunden: 10, messbarStunden: 7.34, belegtStunden: 7.34 });
+    expect([s.ohneMessung, s.abgleichOffen]).toEqual([2.7, 0]);
+    expect(s.text).toContain("2,7 Std. bleiben ohne Messung.");
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
+  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
+    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
+    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
+    // I170e (COORD2 10:41Z) : la PREUVE devient prouvable sous le surveillant (qui cache les vrais noms de paie) — des NOMS
+    // fabriqués passés au même prédicat que __ohnePaie (__istPaie), AVANT toute lecture : fs espionné, 0 appel. La garde reste.
+    { const __spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
+      try {
+        const __namen = ["LohnX.jsx", "lohnY.js", "AbwesenheitenView.jsx", "Normal.jsx"];
+        expect(__namen.filter((n) => !__istPaie(__join(__paieWurzel, "src/components", n)))).toEqual(["Normal.jsx"]);
+        expect(__spione.map((s) => s.mock.calls.length)).toEqual([0, 0, 0, 0]);
+      } finally { __spione.forEach((s) => s.mockRestore()); } }
+    expect(vus.length).toBeGreaterThan(50);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });

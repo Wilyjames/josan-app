@@ -1,5 +1,5 @@
 // B3 (17.12) — banc de cohérence du CATALOGUE UNIQUE (docs/ablaeufe-1217/KATALOG.json).
-import { test } from "node:test";
+import { test } from "vitest";   // C24 : la suite du dépôt est vitest (node:test y donnait « No test suite found »)
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -62,7 +62,7 @@ test("liste d'effacement = les ids veraltet, avec la liste exacte (git grep) des
   const ver = K.alt.filter((a) => a.urteil === "veraltet");
   assert.deepEqual(K.loeschen.map((x) => x.id), ver.map((a) => a.id));
   for (const x of K.loeschen) {
-    let out = ""; try { out = execFileSync("git", ["grep", "-l", "-w", x.id, "--", "src", "supabase"], { encoding: "utf8" }); } catch { out = ""; }
+    let out = ""; try { out = execFileSync("git", ["grep", "-l", "-w", x.id, "--", "src", "supabase", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js"], { encoding: "utf8", maxBuffer: 1 << 26 })   /* K-TOUT-4b (20.12) : exclusions littérales de la règle (comme 345cbadc5d) ; aucune liste attendue ne porte de paie */; } catch { out = ""; }
     const ist = out.split("\n").filter(Boolean).filter((f) => !/__tests__|\.test\.|\/tests?\//.test(f) && !(x.nicht_anfassen || []).includes(f)).sort();
     assert.deepEqual(x.dateien, ist, x.id);
   }

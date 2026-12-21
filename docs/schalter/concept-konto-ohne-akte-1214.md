@@ -1,4 +1,4 @@
-# Runbook · Schalter `concept:konto_ohne_akte_1214` — Konto ohne Personalakte im Regelkreis (Konzept #253)
+# `concept:konto_ohne_akte_1214` — Runbook · Schalter `concept:konto_ohne_akte_1214` — Konto ohne Personalakte im Regelkreis (Konzept #253)
 
 14.12.2026, Z1 AUTO-VERW. **Geliefert AUS** — AUS = der Leitstand von gestern, aufs Byte (nichts wird gelesen, kein Aufruf).
 

@@ -8,6 +8,7 @@
 //  (`dossier`, sans qm) ; le Mitarbeiter ne touche pas la clé. ROUGE sans la
 //  migration. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { setzen, lesen, aendern } from "../w4/_ma-schreiben.js";
 import { r32Base, PROFILE, ok, abgewiesen } from "../w4/_r32.js";
@@ -58,7 +59,7 @@ describe("ROUGE sans 20261030280000", () => {
   }, 300000);
   it("rejouable : la migration deux fois ne change rien", async () => {
     const fs = await import("node:fs");
-    await db.exec(fs.readFileSync("supabase/migrations/" + MIGRATION, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + MIGRATION, "utf8")));
     const n = (await db.query("select count(*)::int n from public.app_state_bereich_standard where bereich = 'dossier'")).rows[0].n;
     expect(n).toBe(14);
   });

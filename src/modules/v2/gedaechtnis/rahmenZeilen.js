@@ -11,7 +11,7 @@
 //  Clé concept:v2_audit_14_15_1219 (AUS) → `mitRahmen` rend la réponse inchangée (même objet).
 //  PUR : importe seulement ../dossier/variantenVerlauf.js (la clé).
 // ============================================================
-import { audit1415An } from "../dossier/variantenVerlauf.js";
+import { audit1415An } from "../dossier/variantenVerlauf.js"; import { anzeigeDatum } from "../zeit/anzeigeDatum.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // I163e : fix:datum_anzeige_1219
 
 const NICHT = "nicht gelesen";
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -22,6 +22,7 @@ export function berlinMinute(min) {
   const d = new Date(min * 60000);
   const tag = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short" }).format(d).replace(".", "");
   const rest = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d).replace(",", "");
+  if (schalterAn("fix:datum_anzeige_1219") === true) return `${tag} ${anzeigeDatum(d.toISOString()).replace(",", "")}`;   // I163e : AN → « Fr 18.12.2026 21:05 »
   return `${tag} ${rest}`;
 }
 

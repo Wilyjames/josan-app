@@ -3,6 +3,8 @@
 **Clé** : `read_from["hotfix:chiffres_c5_1217"]` = "an" (AUS par défaut), client seulement. Aucune migration.
 Rückweg : clé AUS → la formule rend ce qu'elle rend aujourd'hui, à l'octet (banc ①).
 
+**Profil** : Kein Bildschirm: nur der Formeltext der Machbarkeit (heute nirgends angezeigt). Rechte unverändert.
+
 **Ce que fait la clé** (FIX-CHIFFRES, audit 1 `docs/audit-1216/1-CHIFFRES.md`, point **C5**, laissé ouvert par C8 ;
 `src/lib/hotfixChiffresC51217.js`) :
 

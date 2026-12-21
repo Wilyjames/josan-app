@@ -3,6 +3,8 @@
 **Clé** : `read_from["sicherheit:krank_datum_1217"]` = "an" (AUS par défaut). Elle agit sur le serveur ; le client ne fait
 que dire « Träger abwesend » quand la date manque.
 
+**Profil** : Kein neuer Bildschirm: Server-Filter der Ablauf-Kontrolle — „abwesend“ nur für die Leitung (`chefin`, `master`), den Träger selbst und seine Vertretung, das Beginndatum für niemanden. Rechte enger.
+
 **Rückweg** : clé AUS → `zwilling_ablauf_kontrolle()` rend la sortie du corps d'hier telle quelle, pour chaque appelant,
 erreurs comprises (banc ②). Inverse SQL : `supabase/rollback/20261217410100_c14_krank_datum_inverse.sql`. Il retire le
 filtre, et le corps renommé reprend son nom (à l'octet) et ses droits. Aucune table, aucune ligne.

@@ -30,3 +30,5 @@ update public.app_config set value = value || '{"smart:dossier_link_sicht":"ein"
 update public.app_config set value = value - 'smart:dossier_link_sicht' where key = 'read_from';
 ```
 Banc : src/__tests__/audit2-1113/a2-outils/a2-outils-08-dossier-link-sicht.test.js.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5662` (`DossierSchirm`).

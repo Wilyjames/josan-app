@@ -106,7 +106,8 @@ function sollEintrag(i, e, quellen, ng) {
     out.push({ text: gliedName(nr), vorher: prozent(a), nachher: prozent(b), quelleVorher: vor[nr] ? vor[nr].label : null,
       quelleNachher: nach[nr] ? nach[nr].label : null, gedeckelt: nach[nr] && nach[nr].gedeckelt ? nach[nr].gedeckelt : null });
   }
-  const satz = out.length ? `Wenn du das so einstellst: ${out.map((z) => `${z.text} ${z.vorher} → ${z.nachher}`).join(" · ")}. Glied 6 bleibt außen (Lohn).`
+  // CORRECTIF 19.12 (PLANSPIEL-2) : la phrase dit l'effet, les lignes disent le changement (vorher → nachher) — plus de répétition
+  const satz = out.length ? `Wenn du das so einstellst, ${out.length === 1 ? "ändert sich dieses Ziel" : "ändern sich diese Ziele"}. Glied 6 bleibt außen (Lohn).`
     : "Wenn du das so einstellst, bleibt das Ziel jedes Glieds gleich.";
   return { id, art: "soll", titel, satz, zeilen: out, grau: false, stellt: LEITUNG, quelle: "sollJeGliederVoll (zwillingRegler/leitstand/kette.js)" };
 }
@@ -138,7 +139,7 @@ function fristEintrag(i, e, quellen, ng) {
   const ort = portee === "profil" ? { profil: ref } : portee === "projekt" ? { projekt: ref } : {};
   const vorher = C.fristGefunden(art, element, ort, l), nachher = C.fristGefunden(art, element, ort, l1);
   const zeile = { text: `${element}${ref ? ` · ${portee === "profil" ? name(ref) : ref}` : ""}`, vorher: l0 ? fristText(vorher) : NICHT_GELESEN, nachher: fristText(nachher) };
-  return { id, art: "fristen", titel, satz: `Wenn du das so einstellst: ${zeile.vorher} → ${zeile.nachher}.`, zeilen: [zeile], grau: false,
+  return { id, art: "fristen", titel, satz: "Wenn du das so einstellst, gilt ab dann die neue Frist.", zeilen: [zeile], grau: false,
     stellt: LEITUNG, quelle: "fristGefunden (zwillingRegler/leitstand/fristenWirken.js)" };
 }
 
@@ -156,7 +157,8 @@ function vertretungEintrag(id, e, matrix, { vorschlag = false } = {}) {
   const vorher = zeile ? (zeile.vertretung ? name(zeile.vertretung) : "keine") : NICHT_GELESEN;
   const heute = zeile && zeile.abwesend
     ? (v ? `Heute ist niemand da: ${name(v)} bekommt die Aufgaben.` : "Heute ist niemand da: die Aufgaben bleiben ohne Vertretung.") : "";
-  const satz = `${vorschlag ? "Vorschlag des Zwillings. " : ""}Wenn du das so einstellst: ${name(profil)} · ${vorher} → ${v ? name(v) : "keine"}.${heute ? ` ${heute}` : ""}`;
+  const wirkung = v ? `übernimmt ${name(v)} die Aufgaben, wenn ${name(profil)} fehlt` : `bleiben die Aufgaben ohne Vertretung, wenn ${name(profil)} fehlt`;
+  const satz = `${vorschlag ? "Vorschlag des Zwillings. " : ""}Wenn du das so einstellst, ${wirkung}.${heute ? ` ${heute}` : ""}`;
   return { id, art: "vertretung", titel: `${titel} · ${name(profil)}`, satz, zeilen: [{ text: name(profil), vorher, nachher: v ? name(v) : "keine" }],
     grau: false, vorschlag, stellt: LEITUNG, quelle: "vorschlagFuer (zwillingRegler/vertretungVorschlag.js) · zwilling_regler_lesen → matrix" };
 }
@@ -181,7 +183,7 @@ function selbstEintrag(i, e, quellen, ng) {
   const wo = bereich ? C.SELBST_BEREICHE[bereich] : "überall";
   const nachText = st ? `Stufe ${st.n} · ${st.satz}` : "wie überall";
   const zeile = { text: wo, vorher: vorher == null ? (lesen ? NICHT_GEMESSEN : NICHT_GELESEN) : `Stufe ${vorher}`, nachher: nachText };
-  return { id, art: "selbst", titel, satz: `Wenn du das so einstellst: ${wo} → ${nachText}${zahlen ? ` · ${zahlen}` : ""}.`, zeilen: [zeile],
+  return { id, art: "selbst", titel, satz: `Wenn du das so einstellst, arbeitet der Zwilling ${bereich ? `im Bereich ${wo}` : "überall"} auf dieser Stufe${zahlen ? `: ${zahlen}` : ""}.`, zeilen: [zeile],
     grau: false, stellt: NUR_GF, quelle: "zwilling_selbststaendigkeit_lesen → vorschau · vorschauSatz (zwillingRegler/selbst/selbst.js)" };
 }
 

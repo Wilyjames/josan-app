@@ -29,3 +29,6 @@ par la porte existante (vers l'avant).
 En base : ce fichier n'écrit rien et n'ajoute aucune migration ; les marques déjà présentes dans `v2_signal_marken` (posées à la main, R4, ou dérivées si le BESOIN COMPTE 1 ci-dessus est posé) restent telles quelles.
 
 **Banc** : `src/modules/v2/propagation/__tests__/zyklus-1219.test.js` (UTC + Europe/Berlin).
+
+## Valeurs par défaut
+Valeurs posées (reprises de « Empfehlung » ci-dessus) : seuil « ausgeführt » = niveau `attestiert` (`ausfuehrung/wirkung.js:15` NIVEAUX) ; « Ergebnis geprüft » = niveau `ergebnis_geprueft` (relecture métier, 14.7) ; destinataire = `reagieren[0]` du dossier (`propagation/benachrichtigung.js` `handeln`). Rien à régler par l'utilisateur.

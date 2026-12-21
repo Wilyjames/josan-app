@@ -1,6 +1,7 @@
 -- ============================================================
 --  Inverse de 20261219503600_v2_chat_ereignis : zwilling_ereignis_profile et zwilling_ereignis_titel reviennent au corps
---  de 20261213170000 au caractère près (sans `chat_problem`). La fonction-clé est laissée (inerte, service_role seul).
+--  de 20261213170000 au caractère près (sans `chat_problem`). Puis la fonction-clé, que plus rien n'appelle, est retirée
+--  (C2-RELECTURE-SQL-C2, 19.12 : l'inverse ne laisse rien, comme 20261218510000_inverse ; banc relecture-sql-c2-1219-pglite).
 --  Les faits `ereignis:chat_problem:*` déjà écrits restent (rien n'est effacé) ; la porte refuse les nouveaux (22023).
 -- ============================================================
 
@@ -58,3 +59,5 @@ returns text language sql immutable security definer set search_path = '' as $$
 $$;
 revoke all on function public.zwilling_ereignis_titel(text, date) from public, anon, authenticated;
 grant execute on function public.zwilling_ereignis_titel(text, date) to service_role;
+
+drop function if exists public.zwilling_chat_ereignis_an();

@@ -5,7 +5,7 @@
 //  Banc : un mini-moteur de hooks (useMemo avec cache de dépendances, comme React entre deux rendus) appelle deux fois le
 //  même composant ; on lit la carte passée à ProfilPilotTor dans l'arbre rendu.
 // ============================================================
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest"; import "../../../../../lib/rechte.js"; import "../../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
 
 const zellen = []; let i = 0;
 const gleich = (a, b) => a && b && a.length === b.length && a.every((x, k) => Object.is(x, b[k]));

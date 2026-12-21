@@ -289,7 +289,7 @@
           "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
         },
         {
-          "ort": "src/modules/v2/anschluss/zusatz.js:18",
+          "ort": "src/modules/v2/anschluss/zusatz.js:22",
           "sagt": "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min."
         }
       ],
@@ -314,7 +314,7 @@
           "sagt": "concept 13.1 : planning complet, repos, hébergement, stock, effectifs"
         },
         {
-          "ort": "src/modules/v2/anschluss/zusatz.js:18",
+          "ort": "src/modules/v2/anschluss/zusatz.js:22",
           "sagt": "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min."
         }
       ],
@@ -343,7 +343,7 @@
           "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
         },
         {
-          "ort": "src/modules/v2/anschluss/zusatz.js:18",
+          "ort": "src/modules/v2/anschluss/zusatz.js:22",
           "sagt": "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min."
         }
       ],
@@ -397,7 +397,7 @@
           "sagt": "concept 13.1 : un acte réel relit l'état présent avant d'agir"
         },
         {
-          "ort": "src/modules/v2/anschluss/zusatz.js:18",
+          "ort": "src/modules/v2/anschluss/zusatz.js:22",
           "sagt": "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min."
         }
       ],

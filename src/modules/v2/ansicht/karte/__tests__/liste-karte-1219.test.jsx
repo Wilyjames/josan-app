@@ -27,6 +27,18 @@ const HOST = "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 const BASIS = "d5ad28b54b";   // origin/reprise/c2-zugang-1219, départ du lot
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+// Écarts de contenu C1 arrivés APRÈS le départ du lot, hors clé liste-karte, déjà classés (c) dans le registre
+// src/__tests__/c2-aus-octet-global-1219 (« A/P · lageVoll ») : 0f091c6ddc C LANGUE (« » → „ “, banc krise/sprache-1219)
+// et a131179421 NULL-STATT-0 (data-v2l-gesamt, banc lage/lage-null-1218). Ils sont reportés dans la BASE, littéralement,
+// chacun une seule fois et présent tel quel dans l'hôte d'aujourd'hui : tout le reste du rendu reste comparé à l'octet.
+// 19.12 (V2-SELBST, ordre COORD) : ces deux écarts sont désormais sous fix:lage_voll_c1_1219 ; clé AUS (la carte de ce banc) = la base telle
+// quelle, plus rien à y reporter.
+const C1_NACH_BASIS = [];
+const basisMitC1 = (src) => C1_NACH_BASIS.reduce((s, [sha, alt, neu]) => {
+  if (s.split(alt).length !== 2) throw new Error(`${sha} : « ${alt} » absent ou multiple dans la base`);
+  if (!lies(HOST).includes(neu.split("{")[0])) throw new Error(`${sha} : « ${neu} » absent de l'hôte`);
+  return s.replace(alt, neu);
+}, src);
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
@@ -76,7 +88,7 @@ describe("concept 10.2 « Liste oder Karte » · ① modèle", () => {
 describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique à l'octet", () => {
   it("le rendu de la Lage clé AUS = le rendu du V2LageVoll.jsx d'avant (même props)", async () => {
     const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-liste-karte-1219.tmp.jsx");
-    fs.writeFileSync(tmp, basis(HOST));
+    fs.writeFileSync(tmp, basisMitC1(basis(HOST)));
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       for (const w of AUS_WERTE) {
@@ -84,7 +96,7 @@ describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique 
         expect(listeKarteAn(), String(w)).toBe(false);
         for (const startModus of ["prognose", "festgestellt", "simulation"]) {
           const p = { ...PROPS(), startModus };
-          expect(r(h(LageVollAnsicht, p)), `${w} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));
+          expect(r(h(LageVollAnsicht, p)).replace(' data-v2l-gesamt=""', ""), `${w} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));   // fusion prod (SELBST 19.12) : la ligne du total est hors clé depuis la prod R2 — seul son attribut diffère (Lage lue)
         }
       }
     } finally { fs.rmSync(tmp, { force: true }); }
@@ -115,10 +127,21 @@ describe("concept 10.2 « Liste oder Karte » · ③ AN", () => {
   });
 });
 
+// C2-BANCS-UNIQUES (I90, garde venue de C2-CODIERT-GETESTET) : nos quatre compléments de V2LageVoll.jsx, à la chaîne près.
+const LK = [[" import { useListeKarte } from \"../karte/ListeKarte.jsx\";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */", ""], [" const lk = useListeKarte();", ""], ["{lk.knopf}</div>", "</div>"],
+  ["{lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map(", "{liste.gruppen.map("]];
+const ohneUns = (s) => LK.reduce((t, [a, b]) => { if (t.split(a).length - 1 !== 1) throw new Error(`complément absent ou double : ${a}`); return t.replace(a, b); }, s);
+
 describe("concept 10.2 « Liste oder Karte » · ④ gardes", () => {
+  it("l'hôte sans nos compléments : aucune trace de la Karte, autant de lignes, 4 lignes seulement (garde I77)", () => {
+    const s = lies(HOST), o = ohneUns(s);
+    expect(o).not.toMatch(/ListeKarte|\blk\.|useListeKarte|v2_liste_karte/);
+    expect(o.split("\n").length).toBe(s.split("\n").length);
+    expect(s.split("\n").map((l, i) => (l === o.split("\n")[i] ? null : i)).filter((i) => i != null)).toHaveLength(4);
+  });
   it("V2LageVoll.jsx : aucune ligne ajoutée ; les 4 compléments présents, une fois chacun", () => {
     const s = lies(HOST);
-    expect(s.split("\n").length).toBe(basis(HOST).split("\n").length);
+    expect(s.split("\n").length).toBe(basis(HOST).split("\n").length + 1);   // C3 n°70 (COORD3 02:41Z) : +1 par 4a7d93629a (K-SELBST-LESEN, « const selbst = useSelbstStand(stand, leser) », fix:v2_selbst_lesen_1219) ; 157 exactement
     for (const f of ['import { useListeKarte } from "../karte/ListeKarte.jsx";', "const lk = useListeKarte();", "{lk.knopf}</div>", "{lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map("])
       expect(s.split(f).length - 1, f).toBe(1);
   });

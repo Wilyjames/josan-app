@@ -11,7 +11,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js";
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -113,14 +113,14 @@ export function ZeitbefundAbgleichPanel(p = {}) {
 function ZeitbefundLeser(p) {
   const qc = useQuery({ queryKey: ["sonstige_antraege", "uebersicht"], queryFn: () => sonstigeAntraegeRepository.uebersicht(), enabled: p.checkins === undefined, staleTime: 60000 });
   const ql = useQuery({ queryKey: ["ln", "zwilling-verhalten"], queryFn: () => sGet("state:ln", {}), enabled: p.ln === undefined, staleTime: 60000 });
-  return <ZeitbefundInnen {...p} ciDaten={p.checkins !== undefined ? p.checkins : (qc.data && qc.data.checkins) || null} lnDaten={p.ln !== undefined ? p.ln : ql.data || null} />;
+  return <ZeitbefundInnen {...p} ciDaten={p.checkins !== undefined ? p.checkins : (qc.data && qc.data.checkins) || null} lnDaten={p.ln !== undefined ? p.ln : ql.data || null} {...(keinFalschesGruenAn() && ((p.checkins === undefined && !qc.isSuccess) || (p.ln === undefined && (!ql.isSuccess || !!leseFehlerFuer("state:ln")))) ? { quelleFehlt: true } : {})} />;
 }
-function ZeitbefundInnen({ zeilen = null, darf = false, refus = "", onFreigeben = null, ciDaten = null, lnDaten = null }) {
+function ZeitbefundInnen({ zeilen = null, darf = false, refus = "", onFreigeben = null, ciDaten = null, lnDaten = null, quelleFehlt = false }) {
   const a = useMemo(() => (Array.isArray(zeilen) ? zeitbefundAbgleich({ zeilen, checkins: ciDaten, ln: lnDaten }) : null), [zeilen, ciDaten, lnDaten]);
   const [laeuft, setLaeuft] = useState(false);
   if (!a) return null;
   if (!a.freigeben.length && !a.abweichungen.length) return null;
-  const grund = !darf ? (refus || "Kein Recht zur Freigabe.") : laeuft ? "Die Freigabe läuft gerade." : !a.freigeben.length ? "Keine Ist-Zeit stimmt mit Plan und Präsenz überein." : typeof onFreigeben !== "function" ? "Freigabe auf diesem Schirm nicht verfügbar." : "";
+  const grund = !darf ? (refus || "Kein Recht zur Freigabe.") : quelleFehlt ? "Check-in oder Leistungsnachweis nicht gelesen — Freigabe erst nach Abgleich." : laeuft ? "Die Freigabe läuft gerade." : !a.freigeben.length ? "Keine Ist-Zeit stimmt mit Plan und Präsenz überein." : typeof onFreigeben !== "function" ? "Freigabe auf diesem Schirm nicht verfügbar." : "";
   const freigeben = async () => {
     if (grund) return;
     if (!await frage({
@@ -143,16 +143,16 @@ function ZeitbefundInnen({ zeilen = null, darf = false, refus = "", onFreigeben 
       <div className="zvh-kopf">
         <div className="zvh-kopf-t">
           <span className="zvh-ueber">{tt("Zwilling · Zeitbefund")}</span>
-          <h3 className="zvh-titel">{w ? `${w} ${tt(w === 1 ? "Abweichung zu klären" : "Abweichungen zu klären")}` : tt("Keine Abweichung zwischen Plan, Präsenz und Ist-Zeit")}</h3>
+          <h3 className="zvh-titel">{w ? `${w} ${tt(w === 1 ? "Abweichung zu klären" : "Abweichungen zu klären")}` : quelleFehlt ? tt("Check-in oder Leistungsnachweis nicht gelesen") : tt("Keine Abweichung zwischen Plan, Präsenz und Ist-Zeit")}</h3>
           <p className="zvh-sub">{tt("Plan, Präsenz, Check-in per Telefon, Leistungsnachweis und Ist-Zeit abgeglichen. Nur die Abweichungen erscheinen; was übereinstimmt, ist zur Freigabe vorbereitet.")}</p>
         </div>
         <button type="button" className="zvh-k" data-haupt="" data-anker="zwilling.gesammelt-freigeben" disabled={!!grund} title={tt(grund)} onClick={freigeben}>
-          ✓ {a.freigeben.length} {tt(a.freigeben.length === 1 ? "Ist-Zeit freigeben" : "Ist-Zeiten gesammelt freigeben")}
+          {quelleFehlt ? tt("Freigabe wartet auf Check-in und Leistungsnachweis") : <>✓ {a.freigeben.length} {tt(a.freigeben.length === 1 ? "Ist-Zeit freigeben" : "Ist-Zeiten gesammelt freigeben")}</>}
         </button>
       </div>
       <ul className="zvh-zahlen" aria-label={tt("Kennzahlen")}>
         <li className="zvh-zahl" data-ton={w ? "orange" : "ok"}><b>{w}</b><span>{tt("Abweichungen")}</span></li>
-        <li className="zvh-zahl" data-ton="ok"><b>{a.freigeben.length}</b><span>{tt("zur Freigabe bereit")}</span></li>
+        <li className="zvh-zahl" data-ton={quelleFehlt ? undefined : "ok"}><b>{quelleFehlt ? "—" : a.freigeben.length}</b><span>{tt("zur Freigabe bereit")}</span></li>
       </ul>
       <Widersprueche liste={a.abweichungen} zeile={zeile} label="Abweichungen zwischen Plan, Präsenz und Ist-Zeit" />
     </section>

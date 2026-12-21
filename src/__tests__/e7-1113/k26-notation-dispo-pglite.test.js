@@ -6,6 +6,7 @@
 //  d'aujourd'hui, au caractère près. Monde de la matrice RLS (droits de
 //  PRODUCTION). DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -57,7 +58,7 @@ beforeAll(async () => {
   db = await weltAufbauen();
   await db.query("insert into public.app_state (key, value) values ('state:notation', $1) on conflict (key) do update set value = excluded.value", [JSON.stringify(WERT)]);
   M.spec0 = await spec();
-  await db.exec(fs.readFileSync(MIG, "utf8"));   // pose x2 (la 1re vient de la liste des migrations)
+  await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));   // pose x2 (la 1re vient de la liste des migrations)
   M.specPose = await spec();
   M.aus = await projektionen(); M.direktAus = await direktMessung();
   await schalter(true);

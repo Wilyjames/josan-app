@@ -1,4 +1,4 @@
-# Schalter `netz:echt_anwenden_1202` — die schriftliche Entscheidung vom 02.12 als Version der Steuerung
+# `netz:echt_anwenden_1202` — Schalter `netz:echt_anwenden_1202` — die schriftliche Entscheidung vom 02.12 als Version der Steuerung
 
 02.12.2026, M9 (Los `m9/netz-echt-anwenden`). Migration `20261202000500_netz_echt_anwenden.sql`, Inverse
 `supabase/rollback/20261202000500_netz_echt_anwenden_inverse.sql`. Standard AUS (Schlüssel fehlt).

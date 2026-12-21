@@ -36,12 +36,22 @@ export function releve() {
   return out;
 }
 
+// C 19.12 : depuis d6d256a42d, la feuille commune V2Stil (ansicht/stil.js) porte DEUX règles de plus, sans clé et hors du lot :
+// les cibles ≥ 2.75rem au doigt de C2-LANGSAM F17 (ed9d8ce895). Ce sont les SEULES différences avec le relevé (comparé rendu à
+// rendu, 19.12). Elles sont retirées ici, et seulement elles (une fois chacune dans chaque rendu, vérifié) ; tout le reste est
+// toujours comparé à l'octet à d6d256a42d.
+const F17 = ["@media (max-width:37.5em),(pointer:coarse){.v2e :is(button,summary,[role=button]){min-height:2.75rem;min-width:2.75rem}}\n",
+  "@media (pointer:coarse){.v2e .v2e-knopf[data-klein],.v2e button.v2e-vd,.v2e .v2e-wahl button,.v2e .v2k-zeit button{min-height:2.75rem}}\n"];
+function ohneF17(o) {
+  return Object.fromEntries(Object.entries(o).map(([k, v]) => { for (const r of F17) expect(v.split(r).length - 1, `${k} : règle F17`).toBe(0);   /* TERRAIN 19.12 (aus-octet) : F12/F17 sortis de V2E_CSS (derrière concept:v2_zugang_c1_1219) → plus aucune dans le rendu ; le reste toujours à l'octet */ return [k, F17.reduce((t, r) => t.replace(r, ""), v)]; }));
+}
+
 if (process.env.WARUM_DOSSIER_AUS_DUMP) { schalterLeserSetzen(() => BASIS); writeFileSync(FIX, `${JSON.stringify(abdruck(releve()), null, 1)}\n`); }
 
 describe("concept:v2_warum_1218 AUS : Dossier et Wochenplan comme sur d6d256a42d, à l'octet", () => {
   const REF = JSON.parse(readFileSync(FIX, "utf8"));
   it("le relevé couvre le Dossier (5 états + lien) et le Wochenplan (avec et sans lien)", () => { expect(Object.keys(REF).sort()).toEqual(["dossier", "dossier-mit-link", "dossier-quelle", "dossier-sonntag", "dossier-tausch", "dossier-zu", "wochenplan", "wochenplan-mit-link"]); });
   for (const [name, k] of [["absente", BASIS], ["aus", { ...BASIS, [KEY]: "aus" }], ["ja", { ...BASIS, [KEY]: "ja" }]]) {
-    it(`clé ${name}`, () => { schalterLeserSetzen(() => k); expect(abdruck(releve())).toEqual(REF); });
+    it(`clé ${name}`, () => { schalterLeserSetzen(() => k); expect(abdruck(ohneF17(releve()))).toEqual(REF); });
   }
 });

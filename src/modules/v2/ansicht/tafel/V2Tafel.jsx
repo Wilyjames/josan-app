@@ -11,9 +11,9 @@
 //  (lageTor.js). Lecture seule : rien n'est écrit, envoyé ni affecté. Aucun nom, aucune ville, aucun montant de paie.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js";
+import { tt } from "../../../../i18n.js"; import { datumAnzeige } from "../datumAnzeige.js";   /* I146c : fix:datum_anzeige_1219 (AUS : valeur telle quelle, à l'octet) */
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
-import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
+import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js"; import { ohneKopieAn } from "../ohnekopie/schalter.js";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → lecture cassée = rien lu, jamais la copie ; AUS : à l'octet */
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
@@ -21,7 +21,9 @@ import { appStandZeiten } from "../../anschluss/appStand.js";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../lage/kopie.js";
 import { tafelBild, lageGelesenAm } from "./tafelWelt.js";
 import { v2Wahrheit06An } from "../../modell/wahrheit06Schalter.js";
+import { v2Audit54An } from "../../modell/audit54Tor.js";   /* C2-SEUL-A06-6 : concept:v2_audit54_1219 AUS = écran identique */
 import { V2T_CSS } from "./stil.js";
+import { tafelQuellenFrischeAn } from "./schalter.js";   /* C2 I148l : fix:v2_tafel_quellen_frische_1219 AUS = écran identique */ import { useTafelZusatz, ZusatzTeile } from "../tafelZusatz/TafelZusatz.jsx";   /* K-CONCEPT-TAFEL (T2 concept:v2_distinkt_klick_1220) : clés AUS = rien calculé ni rendu, écran identique */
 
 const JA = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const NEIN = <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 4.8v3.6M8 10.8v.4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
@@ -51,7 +53,7 @@ export function TafelAnsicht({ bild }) {
       <div className="v2e-karte v2e-neu">
         <NeuMarke />
         <p className="v2e-ueber">{tt("Kennzahlen · Zähler und Nenner")}</p>
-        <p className="v2e-leise" data-v2t-stand="">{tt("Stand")}: {tt(b.stand)} · {tt("Umfang")}: {tt(b.umfang)}</p>
+        <p className="v2e-leise" data-v2t-stand="">{tt("Stand")}: {tt(datumAnzeige(b.stand))} · {tt("Umfang")}: {tt(b.umfang)}</p>
         {b.kopie ? <KopieBand /> : null}
         <details data-v2t-detail="">{/* C2-MAQUETTE : Lage = une phrase, une valeur, une action ; le détail REPLIÉ sous le chiffre */}
         <summary>{tt("Alle acht Kennzahlen mit Zähler und Nenner")}</summary>
@@ -63,6 +65,7 @@ export function TafelAnsicht({ bild }) {
         <p className="v2e-leise">{tt("Die Dokumentdeckung steht immer neben den anderen Prozentwerten.")}</p>
         <ul className="v2t-liste" data-v2t-prozente="">{b.prozente.map((z) => (
           <li key={z.key} className="v2t-zeile" data-v2t-prozent={z.key} data-zustand={z.zustand}><span className="v2e-leise">{tt(z.name)}</span><b>{tt(z.quote)}</b><small>{tt(z.zaehler)} {tt("von")} {tt(z.nenner)}</small></li>))}</ul>
+        {b.gleicherUmfang ? <p className="v2e-leise" data-v2t-umfang={b.gleicherUmfang.vergleichbar ? "gleich" : "nicht"}>{tt(b.gleicherUmfang.text)}</p> : null}<ZusatzTeile b={b} />
 
         <h3>{tt("Wie belastbar ist jeder Wert?")}</h3>
         <div data-v2t-achsen="">{b.achsen.map((a) => (
@@ -97,12 +100,14 @@ export function V2Tafel() {
   }, [an]);
   const basis = useMemo(() => datenWahl({
     an: () => an,
-    fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, quellen: {} }),
+    fiktiv: () => (an && ohneKopieAn() ? { verdikte: [], kopie: false, stand: null, quellen: {}, gelesenAm: null } : { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, quellen: {} }),
     echt: () => { const l = v2LageFuerLeser(stand, { heute: heuteIso(), leser });
-      return { verdikte: l.verdikte, kopie: false, stand: l.kopf ? l.kopf.datum : null, quellen: l.quellen || {}, gelesenAm: lageGelesenAm(appStandZeiten()) }; },
-  }).daten, [an, stand, leser]);
+      return { verdikte: l.verdikte, kopie: false, stand: l.kopf ? l.kopf.datum : null, quellen: l.quellen || {}, gelesenAm: lageGelesenAm(appStandZeiten()), zeiten: appStandZeiten() }; },
+  }).daten || { verdikte: [], kopie: false, stand: null, quellen: {}, gelesenAm: null }, [an, stand, leser]);   /* I160b : echte_daten AN non lue → datenWahl rend null (HOTFIX7 2f742e3f78) : Tafel vide « nicht gelesen », jamais la copie ni un plantage ; AUS : la copie, inchangée */
   const quelle = useMemo(() => (basis && !basis.kopie ? { ...basis, jetzt: uhr } : basis), [basis, uhr]);
   const luecke = v2Wahrheit06An();
-  const bild = useMemo(() => tafelBild(quelle, { luecke }), [quelle, luecke]);
-  return <TafelAnsicht bild={bild} />;
+  const umfang54 = v2Audit54An();
+  const quellenFrische = tafelQuellenFrischeAn();
+  const bild = useMemo(() => tafelBild(quelle, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) }), [quelle, luecke, umfang54, quellenFrische]); const zusatz = useTafelZusatz({ quelle, stand, an, leser });
+  return <TafelAnsicht bild={zusatz ? { ...bild, ...zusatz } : bild} />;
 }

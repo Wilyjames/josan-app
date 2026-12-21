@@ -9,31 +9,38 @@
 //  réglage n'est doublé (les niveaux : pupitre du Planspiel, Geschäftsführung seule). La seule mémoire est
 //  « dein letzter Besuch » : une empreinte des états dans le stockage du navigateur, par profil (aucune base).
 // ============================================================
-import { useMemo, useState, useEffect } from "react";
-import { tt } from "../../../../i18n.js";
+import { useMemo, useState, useEffect } from "react"; import { kopieGesperrt, OhneKopie } from "../../anschluss/OhneKopie.jsx";   /* HOTFIX7 : clé echte_daten AN → aucun bloc Übung */
+import { tt } from "../../../../i18n.js"; import { euroAn, euroText, euroImText } from "../euro1219.js";
+import { kostenAusText } from "./kostenText.js";   /* K-ROUGES-C (aud-d10-301) : le champ € en texte décimal (« 1.200,50 » lu 1200.5), plus en type=number ; illisible → "" */
 import { V2Stil, NeuMarke, VerdiktChip } from "../Teile.jsx";
 import { V2Krise } from "../V2Krise.jsx";
 import { V2Vergleich } from "../V2Vergleich.jsx";
 import { v2KriseAn, v2VergleichAn } from "../schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
-import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn, v2AuditZwillingAn } from "./schalter.js";
+import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn, v2AuditZwillingAn, v2ZwillingReelAn, v2Profile15EcranAn } from "./schalter.js"
+import { OrganisationEcht, organisationErlaubt } from "./OrganisationEcht.jsx";   // V2-PROFILE15 (c3, concept:v2_profile15_ecran_1220 ; AUS : le mode Organisation d'hier)
+import { SzenarienEcht } from "../szenarienEcht/SzenarienEcht.jsx"; import { v2SzenarienEchtAn } from "../szenarienEcht/schalter.js";   // c3 K-SZENARIEN-ECHT : clé concept:v2_szenarien_echt_1219 (AUS : V2Szenarien d'hier)
+import { UnternehmenEcht, KarteEcht } from "./ReelModi.jsx";   // F28 C2-ZWILLING-REEL : Unternehmen et Karte sur le plan réel (clé concept:v2_zwilling_reel_1219)
 import { strategieEcht, OPTION_WAHL, AB_WAHL } from "./echt.js";
 import { appStand } from "../../anschluss/appStand.js";
-import { BueroEcht } from "./BueroEcht.jsx";
+import { BueroEcht } from "./BueroEcht.jsx"; import { echtZugangDazu } from "./echtZugang.jsx";   /* C2-ZWILLING-ECHT-ZUGANG (I167b) */
 import { stundenText } from "../../kern/index.js";
 import { kriseVollAn } from "../krise/schalter.js";
 import { Krise1640 } from "../krise/Krise1640.jsx";
 import { KriseBelastung } from "../krise/KriseBelastung.jsx";
 import { V2K_CSS } from "../krise/stil.js";
 import { plaeneRechnen, PREISQUELLE } from "../krise/uebung.js";
-import { kriseFinitionAn, geldErlaubt, bildFuerProfil, betragVerborgen, NICHT_FREIGEGEBEN, GELD_HINWEIS } from "./kriseFinition.js";
+import { bildFuerProfil, betragVerborgen, NICHT_FREIGEGEBEN, GELD_HINWEIS } from "./kriseFinition.js";
 import { Krise1640OhneGeld } from "./kriseFinition.jsx";
 import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
 import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
-import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand } from "./zielEcht.jsx";
+import { V2Z_CSS } from "./stil.js"; import { szenarienKnopfStilAn } from "./szenarienKnopfStil1220.js";   /* fix:v2_szenarien_knopf_stil_1220 (AUS : à l'octet) */ import { useZielEcht, zielBand, zielEchtAn } from "./zielEcht.jsx"; import { steuerungEchtAn } from "./steuerungEcht.jsx";   // K-STEUERUNG-ECHT (c3, concept:v2_steuerung_echt_1219 AUS)
 import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
+// C2-KONTINUITAET-EXPERTE (F38, concept 10.1 · 10.3 · 10.6 · 10.7) : clé concept:v2_kontinuitaet_experte_1219, AUS = à l'octet.
+import { v2KontinuitaetAn, FRAGE_PARAM, MODUS_PARAM, startAusAdresse, adresseMerken, strategieUnterschied, strategieObjekte, zwillingSchluessel } from "./kontinuitaet.js";
+import { EinstellungenSuche, Fachleute, StrategieUnterschied } from "./Kontinuitaet.jsx";   import { knopfGrundRest } from "../../../../lib/fixKnopfGrundRest1220.js";   // fix:knopf_grund_rest_1220 (AUS : à l'octet)
 
 const Stil = () => <><V2Stil /><style>{V2Z_CSS}</style></>;
 const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
@@ -46,8 +53,8 @@ function UebungBand() {
 }
 
 // ---------------------------------------------------------------- Gleiches Ziel, vier Blickwinkel
-function ZielVier() {
-  const z = useZielEcht(useMemo(() => zielVergleich(), []));   // QUELLEN P-F (concept:v2_ziel_echt_1218 ; AUS : l'exercice, le même objet)
+function ZielVier() { if (kopieGesperrt() && !zielEchtAn() && !steuerungEchtAn()) return null;   // echte AN : seulement le plan réel (clé ziel_echt ou steuerung_echt AN), jamais l'exercice
+  const z = useZielEcht(useMemo(() => zielVergleich(), []), { steuerung: true });   // QUELLEN P-F (concept:v2_ziel_echt_1218 ; AUS : l'exercice, le même objet) ; K-STEUERUNG-ECHT : + la Steuerung réelle et la chaîne lue
   return (
     <div className="v2e-karte v2e-neu" data-anker="v2.steuerung.ziel">
       <NeuMarke />
@@ -88,7 +95,7 @@ function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
             <h3>{tt(w.titel)}</h3>
             <p className="v2e-leise">{tt(w.frage)}</p>
             {w.ziele.length
-              ? <div className="v2e-reihe">{w.ziele.map((x) => <button key={x.tab} type="button" className="v2e-knopf" data-klein="" data-geste={`v2-steuerung-${x.tab}`} disabled={typeof zuTab !== "function"} onClick={() => zuTab(x.tab)}>{tt(x.label)}</button>)}</div>
+              ? <div className="v2e-reihe">{w.ziele.map((x) => <button key={x.tab} type="button" className="v2e-knopf" data-klein="" data-geste={`v2-steuerung-${x.tab}`} disabled={typeof zuTab !== "function"} title={knopfGrundRest(typeof zuTab !== "function", "Reiter hier nicht verfügbar")} onClick={() => zuTab(x.tab)}>{tt(x.label)}</button>)}</div>
               : <p className="v2e-leise">{tt("Kein Reiter dafür eingeschaltet.")}</p>}
             {w.link ? (() => { const l = linkVon(w); return <div className="v2e-reihe">{l.verfuegbar
               ? <button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} data-geste="v2-steuerung-ergebnis" aria-expanded={ergebnis} onClick={() => setErgebnis(!ergebnis)}>{tt(l.label)}</button>
@@ -97,6 +104,7 @@ function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
           </div>
         ))}
       </div>
+      {v2KontinuitaetAn() ? <EinstellungenSuche tabs={tabs} wahl={wahl} fragen={fragenMitAudit(fragenListe(suite), v2AuditZwillingAn())} zuTab={zuTab} /> : null}
       {suite && ergebnis ? <div data-steuerung-ergebnis={ERGEBNIS_ANKER}><V2ErgebnisTor onGehZu={onGehZu || undefined} /></div> : null}
       <ZielVier />
     </section>
@@ -105,7 +113,7 @@ function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
 
 /** `tabs` : [[clé, libellé], …] de l'hôte ; `zuTab(clé)` : ouvre l'onglet ; `onGehZu` : la navigation de l'app (facultative). */
 export function V2Steuerung({ tabs = [], zuTab = null, onGehZu = null }) {
-  if (!v2SteuerungAn()) return null;
+  if (!v2SteuerungAn() && !steuerungEchtAn()) return null;   // K-STEUERUNG-ECHT : l'accueil réel sans l'écran d'exercice
   return <SteuerungInhalt tabs={tabs} zuTab={zuTab} onGehZu={onGehZu} />;
 }
 
@@ -128,7 +136,7 @@ function NeueBaustelle() {
 }
 
 // ---------------------------------------------------------------- Ziel suchen (suite) : le jumeau inversé sur l'exercice
-export function ZielSuchen() {
+export function ZielSuchen() { if (kopieGesperrt()) return null;
   const [hebel, setHebel] = useState(() => HEBEL_WAHL.map((h) => h.id));
   const [grenze, setGrenze] = useState(null);
   const zu = betragVerborgen();
@@ -177,7 +185,11 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
   const [opt, setOpt] = useState(() => OPTION_WAHL.map((o) => ({ art: o.art, label: o.label, anzahl: 1, abTage: 14, kosten: "", funktion: "" })));
   const [r, setR] = useState(null);
   const setze = (i, feld, wert) => { setOpt(opt.map((o, j) => (j === i ? { ...o, [feld]: wert } : o))); setR(null); };
-  const rechnen = () => setR(strategieEcht(stand === undefined ? appStand() : stand, { heute: heute || heuteIsoBerlin(), horizontTage: horizont, optionen: opt }));
+  const kont = v2KontinuitaetAn();
+  const [rechnung, setRechnung] = useState(null);
+  const [vorRechnung, setVorRechnung] = useState(null);
+  const rechnen = () => { const neu = strategieEcht(stand === undefined ? appStand() : stand, { heute: heute || heuteIsoBerlin(), horizontTage: horizont, optionen: opt }); setR(neu);
+    if (kont) { setVorRechnung(rechnung); setRechnung({ r: neu, eingabe: JSON.stringify([horizont, opt]), um: new Date() }); } };
   const funktionen = r && r.gelesen ? r.funktionen : [];
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.strategie">
@@ -199,7 +211,7 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
           {funktionen.length ? <div className="v2e-wahl" role="group" aria-label={tt("Funktion")}>
             {funktionen.map((fn) => <button key={fn} type="button" aria-pressed={(o.funktion || funktionen[0]) === fn} data-funktion={fn} onClick={() => setze(i, "funktion", fn)}>{fn}</button>)}
           </div> : null}
-          {betragVerborgen() ? null : <label className="v2e-leise">{tt("Kosten in €, wenn bekannt")} <input type="number" min="0" inputMode="numeric" data-kosten={o.art} value={o.kosten} onChange={(e) => setze(i, "kosten", e.target.value)} /></label>}
+          {betragVerborgen() ? null : <label className="v2e-leise">{tt("Kosten in €, wenn bekannt")} <input type="text" inputMode="decimal" data-kosten={o.art} value={o.kostenText ?? o.kosten} aria-invalid={o.kostenText != null && o.kostenText.trim() !== "" && kostenAusText(o.kostenText) === "" ? true : undefined} onChange={(e) => { const t = e.target.value; setOpt(opt.map((x, j) => (j === i ? { ...x, kostenText: t, kosten: kostenAusText(t) } : x))); setR(null); }} /></label>}
         </div>
       ))}
       <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-strategie-rechnen" onClick={rechnen}>{tt("Auf dem Plan rechnen")}</button></div>
@@ -216,16 +228,17 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
         {r.ergebnis.optionen.flatMap((x) => x.annahmen).filter((a, i, l) => l.indexOf(a) === i).map((a) => <p key={a} className="v2e-leise">{tt(a)}</p>)}
         <p className="v2e-leise">{tt(r.ergebnis.hinweis)}</p>
       </div> : null}
+      {kont && r && r.gelesen && rechnung ? <><StrategieUnterschied u={strategieUnterschied(vorRechnung, rechnung)} /><Fachleute id="strategie" schluessel={zwillingSchluessel()} jetzt={rechnung.um} gelesen={rechnung.um} objekte={strategieObjekte(r)} /></> : null}
     </div>
   );
 }
 
 // ---------------------------------------------------------------- Audit §09/§10 · 9.3 côte à côte (clé concept:v2_audit_zwilling_1218)
 const DREI_CSS = "@container v2e (min-width:60rem){.v2z-vier[data-drei]{grid-template-columns:repeat(3,minmax(0,1fr))}}";
-export function PlaeneNebeneinander() {
+export function PlaeneNebeneinander() { if (kopieGesperrt()) return null;
   const b = useMemo(() => plaeneNebeneinander(plaeneRechnen()), []);
   const zu = betragVerborgen();
-  const eur = (n) => `${Number(n).toLocaleString("de-DE")} €`;
+  const eur = (n) => (euroAn() ? euroText(n) : `${Number(n).toLocaleString("de-DE")} €`);   /* fix:n91_euro_1219 */
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.plaene">
       <style>{DREI_CSS}</style>
@@ -246,7 +259,7 @@ export function PlaeneNebeneinander() {
           </div>
         ))}
       </div>
-      <div className="v2e-stapel" data-lesung="">{(zu ? b.lesung.filter((l) => !/€/.test(l)) : b.lesung).map((l) => <p key={l}><b>{tt(l)}</b></p>)}</div>
+      <div className="v2e-stapel" data-lesung="">{(zu ? b.lesung.filter((l) => !/€/.test(l)) : b.lesung).map((l) => <p key={l}><b>{euroImText(tt(l))}</b></p>)}</div>
       {b.doppelt.map((d) => <p key={d} className="v2e-leise" data-doppelt="">{tt(d)}</p>)}
     </div>
   );
@@ -267,15 +280,16 @@ function Antwort({ f, zuTab, hier }) {
   if (f.id === "neu") return <NeueBaustelle />;
   if (f.art === "krise-teil") {
     if (!kriseVollAn()) return <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>;
-    return f.id === "belastung" ? <><style>{V2K_CSS}</style><KriseBelastung /></> : kriseFinitionAn() && !geldErlaubt() ? <Krise1640OhneGeld /> : <Krise1640 />;
+    return f.id === "belastung" ? <><style>{V2K_CSS}</style><KriseBelastung /></> : betragVerborgen() ? <Krise1640OhneGeld /> : <Krise1640 />;   /* RECETTE 19.12 (b) */
   }
   if (f.id === "ziel" && f.art === "hier") return <ZielSuchen />;
   return <div className="v2e-karte" data-offen={f.id}><p className="v2e-leise">{tt(OFFEN_SATZ)}</p><p className="v2e-id">{f.kern}</p></div>;
 }
 
 function SzenarienInhalt({ zuTab = null, hier = false }) {
-  const [wahl, setWahl] = useState(null);
   const fragen = fragenMitAudit(fragenListe(v2ZwillingSuiteAn()), v2AuditZwillingAn());
+  const [wahl, setWahlRoh] = useState(() => startAusAdresse(FRAGE_PARAM, fragen.map((x) => x.id)));
+  const setWahl = (id) => { setWahlRoh(id); adresseMerken(FRAGE_PARAM, id); };
   const f = fragen.find((x) => x.id === wahl) || null;
   return (
     <section className="v2e" aria-label={tt("Szenarien")} data-anker="v2.szenarien">
@@ -290,13 +304,15 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
         </div>
       </div>
       {f ? <Antwort f={f} zuTab={zuTab} hier={hier} /> : null}
+      {f && v2KontinuitaetAn() && f.id !== "buero" && f.id !== "strategie" ? <Fachleute id={f.id} schluessel={zwillingSchluessel()} /> : null}
     </section>
   );
 }
 
 /** `zuTab` : ouvre un onglet de l'hôte (Vergleich) ; `hier` : l'écran Krise est rendu ici (il n'est pas déjà dessous). */
 export function V2Szenarien({ zuTab = null, hier = false }) {
-  if (!v2SzenarienAn()) return null;
+  if (v2SzenarienEchtAn()) return <SzenarienEcht zuTab={zuTab} />;   // c3 K-SZENARIEN-ECHT : la semaine réelle, sans les clés d'exercice ; AUS → la suite, à l'octet
+  if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return echtZugangDazu(<section className="v2e" data-anker="v2.szenarien"><V2Stil />{szenarienKnopfStilAn() ? <style>{V2Z_CSS}</style> : null}<OhneKopie was="Szenarien" /></section>, { Strategie: StrategieEcht, Buero: BueroEcht });   /* C2-ZWILLING-ECHT-ZUGANG (I167b) : fix:v2_zwilling_echt_zugang_1219 ; AUS : l'élément lui-même */
   return <SzenarienInhalt zuTab={zuTab} hier={hier} />;
 }
 
@@ -361,9 +377,11 @@ function Karte() {
 }
 
 function ModiInhalt() {
-  const [modus, setModus] = useState("unternehmen");
+  const [modus, setModusRoh] = useState(() => startAusAdresse(MODUS_PARAM, MODI.map((x) => x.id)) || "unternehmen");
+  const setModus = (m) => { setModusRoh(m); adresseMerken(MODUS_PARAM, m); };
   const profil = String((verlaufAkteur() || {}).drole || "");
   const m = MODI.find((x) => x.id === modus);
+  const reel = v2ZwillingReelAn(); const org = kopieGesperrt() && v2Profile15EcranAn() && organisationErlaubt(); const sichtbar = kopieGesperrt() ? MODI.filter((x) => x.id === "unternehmen" || x.id === "karte" || (org && x.id === "organisation")) : MODI;   // echte AN : seulement les modes réels (F28 reel.js), jamais la copie
   return (
     <section className="v2e" aria-label={tt("Digitaler Zwilling")} data-anker="v2.modi">
       <Stil />
@@ -371,19 +389,21 @@ function ModiInhalt() {
         <NeuMarke />
         <p className="v2e-ueber">{tt("Digitaler Zwilling")}</p>
         <div className="v2e-wahl" role="group" aria-label={tt("Ansicht")}>
-          {MODI.map((x) => <button key={x.id} type="button" aria-pressed={modus === x.id} data-modus-wahl={x.id} onClick={() => setModus(x.id)}>{tt(x.titel)}</button>)}
+          {sichtbar.map((x) => <button key={x.id} type="button" aria-pressed={modus === x.id} data-modus-wahl={x.id} onClick={() => setModus(x.id)}>{tt(x.titel)}</button>)}
         </div>
         <p className="v2e-leise">{tt(m.satz)}</p>
-        {modus !== "organisation" ? <UebungBand /> : null}
+        {modus !== "organisation" && !(reel && (modus === "unternehmen" || modus === "karte")) ? <UebungBand /> : null}
       </div>
-      {modus === "unternehmen" ? <Unternehmen profil={profil} /> : null}
-      {modus === "karte" ? <Karte /> : null}
-      {modus === "szenarien" ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
+      {modus === "unternehmen" ? (reel ? <UnternehmenEcht profil={profil} /> : <Unternehmen profil={profil} />) : null}
+      {modus === "karte" ? (reel ? <KarteEcht /> : <Karte />) : null}
+      {modus === "organisation" && org ? <OrganisationEcht /> : null}
+      {v2KontinuitaetAn() && !reel && (modus === "unternehmen" || modus === "karte") ? <Fachleute id={`modus-${modus}`} schluessel={zwillingSchluessel()} /> : null}
+      {modus === "szenarien" && !kopieGesperrt() ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
     </section>
   );
 }
 
 export function V2Modi() {
-  if (!v2ModiAn()) return null;
+  if (!v2ModiAn()) return null; if (kopieGesperrt() && !v2ZwillingReelAn()) return null;
   return <ModiInhalt />;
 }

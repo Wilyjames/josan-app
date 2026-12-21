@@ -6,19 +6,19 @@
 //  Clé concept:v2_krise_voll_1218 : `kriseVollDazu(el)` rend `el` LUI-MÊME quand elle est AUS.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js";
+import { tt as ttRoh } from "../../../../i18n.js"; import { euroAn, euroText, euroSigniert, euroImText } from "../euro1219.js"; const tt = (s, ...r) => euroImText(ttRoh(s, ...r));   /* fix:n91_euro_1219 : AUS = ttRoh à l'octet */
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { OPTIONEN } from "../kriseWelt.js";
 import { bild1640, STORNO } from "./uebung.js"; import { titelInWorten } from "./sprache.js";   /* fenêtre C lot LANGUE : le titre en mots (clé de l'écran) */
-import { kriseVollAn } from "./schalter.js";
+import { kriseVollAn } from "./schalter.js"; import { kriseEchtDazu } from "../kriseEcht/kriseEchtHost.jsx";   /* K-KRISE-ECHT : concept:v2_krise_echt_1219 (AUS : l'élément lui-même, rien chargé) */
 import { V2K_CSS, V2K_ZEIT_CSS } from "./stil.js";
 import { KriseChronik } from "./KriseChronik.jsx";
-import { KriseBelastung } from "./KriseBelastung.jsx"; import { Krise1640OhneGeld } from "../zwilling/kriseFinition.jsx"; import { kriseFinitionAn, geldErlaubt, bild1640Finition } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */
+import { KriseBelastung } from "./KriseBelastung.jsx"; import { Krise1640OhneGeld } from "../zwilling/kriseFinition.jsx"; import { bild1640Finition, betragVerborgen } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */
 
 const NAME = Object.fromEntries(OPTIONEN.map((o) => [o.id, o.text]));
 const name = (id) => NAME[id] || id;
-const eur = (n) => (n == null ? null : `${Number(n).toLocaleString("de-DE")} €`);
-const signiert = (n) => (n == null ? null : `${n >= 0 ? "+" : "−"}${Math.abs(n).toLocaleString("de-DE")} €`);
+const eur = (n) => (n == null ? null : euroAn() ? euroText(n) : `${Number(n).toLocaleString("de-DE")} €`);   /* fix:n91_euro_1219 : AN « 480,00 € », AUS comme avant */
+const signiert = (n) => (n == null ? null : euroAn() ? euroSigniert(n) : `${n >= 0 ? "+" : "−"}${Math.abs(n).toLocaleString("de-DE")} €`);
 const Ng = () => <span className="v2e-ng">{tt("nicht gemessen")}</span>;
 const Wert = ({ n, s = false }) => (n == null ? <Ng /> : <b>{s ? signiert(n) : eur(n)}</b>);
 
@@ -119,6 +119,6 @@ export function Krise1640({ start = "unbekannt" } = {}) {
 
 /** Le relais de l'écran Krise : clé AUS → `el` lui-même ; AN → l'écran de 16:40 sous la copie d'aujourd'hui. */
 export function kriseVollDazu(el) {
-  if (!kriseVollAn()) return el;
-  return <>{el}{kriseFinitionAn() && !geldErlaubt() ? <Krise1640OhneGeld /> : <Krise1640 />}</>;
+  if (!kriseVollAn()) return kriseEchtDazu(el);   /* K-KRISE-ECHT : le dossier réel, indépendant de l'exercice (qui reste éteint) */
+  return kriseEchtDazu(<>{el}{betragVerborgen() ? <Krise1640OhneGeld /> : <Krise1640 />}</>);   /* RECETTE 19.12 (b) : sans € hors profil Geld dès fix:v2_geld_sicht_1218 */
 }

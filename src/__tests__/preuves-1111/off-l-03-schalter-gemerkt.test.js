@@ -30,7 +30,7 @@ describe("off-l-03 ③ · start_wache_netz_tot se lit sans réseau (dernière va
     //    et toute session ; une valeur gardée après l'extinction ne fait que retenir des
     //    requêtes sans session que le serveur refuse de toute façon (fiche netz-app-config-wache).
     expect([...GEMERKTE_SCHALTER]).toEqual([
-      "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache",
+      "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219",   // MSK.A : la coque MA lit le bloc avant toute carte
     ]);
   });
   it("carte lue avec « an » → gardé ; page rouverte sans carte (hors ligne) → EIN", () => {

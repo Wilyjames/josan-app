@@ -22,7 +22,7 @@
 //   KETTE — l ecran → le hook → la porte, lus a la source.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { fileURLToPath } from "node:url";
 import { dirname, join, relative, sep } from "node:path";
 import { MEM, setDemo } from "../../../lib/storage.js";
@@ -312,7 +312,8 @@ describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
       }
     };
     lauf(SRC_DIR);
-    expect(rufer.sort()).toEqual(["modules/ln/hooks.js"]);
+    // 17.12 · V6.reprise ln (58db2633ad8, clé vernetzung:wirkung_ln_1217, AUS) : la porte de l'Zwilling (lnReprise.js) est le 2e appelant, hors écran.
+    expect(rufer.sort()).toEqual(["lib/vernetzung/wirkung/lnReprise.js", "modules/ln/hooks.js"]);
     expect(APP).toMatch(/view==="ln"&&<LnManagementView /);
   });
 

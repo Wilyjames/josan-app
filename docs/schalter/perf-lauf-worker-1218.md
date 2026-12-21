@@ -18,3 +18,10 @@ Reste : gross, premier vrai résultat à 2,7 s (CPU ×1) — c'est le temps du m
 Ce qui calcule encore au rendu, hors de l'écran Krise mesuré : les lecteurs directs de `lauf` (Lage, Meine Signale, Josan) — inchangés (ils relisent le cache une fois rempli).
 Allumage : `value || jsonb_build_object('perf:lauf_worker_1218','an')`. Retour : `'aus'`. Aucune migration. Paie : graphe de lauf (54 modules), de rechnen.js (61) et du Worker vérifiés sans aucun fichier de la liste paie.
 Banc : `src/modules/v2/anschluss/__tests__/perf-lauf-worker-1218.test.js` (AUS = octet, AN = même résultat via aller-retour cloné, repli, gardes) ; navigateur : `node scripts/recette-r7-1218/rechnen-blockiert-nicht.mjs --trocken --cpu 1 --worker an`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Entscheidung COORD 01:07: als allerletzte Clé (14.16), nach den Edge-Logs.
+- **Profil** : jedes Profil mit « Plan prüfen » (V2-Woche): die Seite blockiert nicht mehr beim Rechnen.
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

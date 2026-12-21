@@ -1,4 +1,4 @@
-# Schalter `netz:leitung_entscheid_1201` (Server) und `netz:leitung_bildschirm_1201` (Client) — Entscheidungen des Motors
+# `netz:leitung_entscheid_1201` — Schalter `netz:leitung_entscheid_1201` (Server) und `netz:leitung_bildschirm_1201` (Client) — Entscheidungen des Motors
 
 01.12.2026, M9, Los „netz-leitung-entscheid“ (Wunsch von M3). Migration `20261201004200_netz_leitung_entscheid.sql`
 (nach `20261201004100`), Inverse `supabase/rollback/20261201004200_netz_leitung_entscheid_inverse.sql`. **Beide Schlüssel

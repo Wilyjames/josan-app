@@ -1,5 +1,7 @@
 # vernetzung:luecken_<domaine>_1217
 
+**Profil** : Kein Bildschirm: zusätzliche Folgen je Bereich, sichtbar nur über „Aufträge des Zwillings“ (Büro mit Zwilling-Regler). Kein Lohn, Rechte unverändert.
+
 **Clés** : une par domaine : `vernetzung:luecken_verw_1217`, `vernetzung:luecken_plan_1217`, `vernetzung:luecken_terrain_1217`, `vernetzung:luecken_ln_1217`, `vernetzung:luecken_projekte_1217`, `vernetzung:luecken_res_1217`, `vernetzung:luecken_komm_1217`, `vernetzung:luecken_netz_1217`, `vernetzung:luecken_geld_1217`, `vernetzung:luecken_notation_1217`. Chacune vaut "an" **avec** `vernetzung:ereignis_1217` (V7), `vernetzung:ausfuehrer_1217` et la maîtresse. Toutes AUS par défaut. Lots V8 de la VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md` ⑤). La paie n'a pas de clé ici (V11).
 
 **Ce que fait la clé d'un domaine (socle de V8)** : les trous de ce domaine qui sont des données.
@@ -22,3 +24,9 @@
 **Retour en arrière** : clé absente → rien de V8 pour ce domaine. L'inverse rend le corps de V7 avec la seule garde « luecke is null » ; tables et colonnes restent.
 
 **Bancs** (UTC et Europe/Berlin) : `src/lib/vernetzung/__tests__/luecken-v8.test.js` (3), `luecken-v8-pglite.test.js` ; plafond « kreis » côté client : `ereignis-v7.test.js` ③bis.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Tabelle der Vernetzungs-Clés: « an » für jeden Bereich (Bank luecken-aus-1219-pglite).
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

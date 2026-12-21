@@ -12,6 +12,12 @@ export const V2_ECRAN_NUTZEN = "concept:v2_ecran_nutzen_1219";
 export const NUTZEN_PROFILE = Object.freeze(["chefin", "master"]);
 
 export const ecranNutzenAn = () => { try { return schalterAn(V2_ECRAN_NUTZEN) === true; } catch { return false; } };
+// AUDIT FINAL 18.6b (lot I99, compte 2) : « Veränderungen im Zeitraum » (audit1820/bilanzKontext.js) sous la carte Nutzen.
+// Clé fix:v2_nutzen_bilanz_1219, livrée AUS (fiche docs/schalter/fix-v2-nutzen-bilanz-1219.md) : AUS = écran identique à l'octet.
+export const V2_NUTZEN_BILANZ = "fix:v2_nutzen_bilanz_1219";
+export const nutzenBilanzAn = (karte) => {
+  try { return karte === undefined ? schalterAn(V2_NUTZEN_BILANZ) === true : !!karte && typeof karte === "object" && karte[V2_NUTZEN_BILANZ] === "an"; } catch { return false; }
+};
 /** Tous les profils du compte (l'union `droles`, à défaut `drole`), comme `meineProfile` de l'écran Pilot ; `ich` : banc. */
 export function darfNutzenSehen(ich) {
   let a = ich;

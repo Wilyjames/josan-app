@@ -42,13 +42,13 @@
   }
   // la boucle sur l'objet : Ziel · Gemessen · Abstand · Wer handelt (les mêmes quatre mots partout)
   function kreisBlock(n) {
-    const k = M.ketteJetzt(), eng = k.engpass, hal = (nr) => PL.pname(A.glied(nr).profil);
+    const k = M.ketteJetzt(), eng = k.engpass, hal = (nr) => { const g = nr == null ? null : A.glied(nr); return g ? PL.pname(g.profil) : "nicht gelesen"; };   // HOTFIX 19.12. : goulot non lu → « nicht gelesen »
     if (n == null) { const e = k.glieder[eng - 1], gw = A.goldwert ? A.goldwert("Z-MON-04") : null;
-      return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(A.stadt().konzept.sollSatz ? "Jede beauftragte Stunde kommt an" : "")}</b><em>${e && e.zielAnteil != null ? `${PL.zahl(Math.round(e.zielAnteil * 1000) / 10)} % bei „${esc(e.label)}“` : ""}</em></div><div><span>Gemessen</span><b>${esc(PL.std(k.glieder[0].ist))} beauftragt</b><em>${esc(PL.std(e ? e.ist : null))} bei „${esc(e ? e.label : "")}“</em></div><div><span>Abstand</span><b class="hakt">${esc(gw ? gw.ziel : `${PL.zahl(k.luecke)} Std.`)}</b><em>hier hakt es: Bahnhof ${eng}</em></div><div><span>Wer handelt</span><b>${esc(hal(eng))}</b><em>der Zwilling schlägt vor</em></div></div>`; }
+      return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(A.stadt().konzept.sollSatz ? "Jede beauftragte Stunde kommt an" : "")}</b><em>${e && e.zielAnteil != null ? `${PL.zahl(Math.round(e.zielAnteil * 1000) / 10)} % bei „${esc(e.label)}“` : ""}</em></div><div><span>Gemessen</span><b>${esc(PL.std(k.glieder[0].ist))} beauftragt</b><em>${esc(PL.std(e ? e.ist : null))} bei „${esc(e ? e.label : "")}“</em></div><div><span>Abstand</span><b class="hakt">${esc(gw ? gw.ziel : k.luecke == null ? "nicht gelesen" : `${PL.zahl(k.luecke)} Std.`)}</b><em>${eng == null ? "Engpass: nicht gelesen" : `hier hakt es: Bahnhof ${eng}`}</em></div><div><span>Wer handelt</span><b>${esc(hal(eng))}</b><em>der Zwilling schlägt vor</em></div></div>`; }
     const g = k.glieder[n - 1], a = A.glied(n);
     const ziel = g.zielAnteil != null ? `${PL.zahl(Math.round(g.zielAnteil * 1000) / 10)} %` : "nicht gelesen", zielStd = g.zielStd != null ? PL.std(g.zielStd) : k.echt ? "" : "wird in der App gerechnet";
     const abst = !g.gemessen ? ["nicht gemessen", ""] : g.unterZiel == null ? ["nicht gelesen", ""] : g.unterZiel > 0 ? [`${PL.zahl(g.unterZiel)} Std. unter dem Ziel`, "hakt"] : ["im Ziel", "gut"];
-    return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel)}</b><em>${esc([zielStd, g.quelle].filter(Boolean).join(" · "))}</em></div><div><span>Gemessen</span><b class="${g.gemessen ? "" : "grau"}">${esc(g.gemessen ? PL.std(g.ist) : "nicht gemessen")}</b><em>${esc(g.gemessen ? `Stand ${A.welt().stand}` : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`;
+    return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel)}</b><em>${esc([zielStd, g.quelle].filter(Boolean).join(" · "))}</em></div><div><span>Gemessen</span><b class="${g.gemessen ? "" : "grau"}">${esc(g.gemessen ? PL.std(g.ist) : "nicht gemessen")}</b><em>${esc(g.gemessen ? (A.welt() ? `Stand ${A.welt().stand}` : "aus dem Leitstand gelesen") : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`;
   }
 
   // ---------- 2 · Was passiert hier? ----------
@@ -70,7 +70,7 @@
     else if (id === "prof.sakra") { const l = PL.zeilenAn("sakra"); T.push(fach("sk", "Was der Sakra in der App tut", l.length, katListe(l, 22), true)); }
     else if (id === "ort.kanal") T.push(kanal());
     else if (o && o.typ === "bedingung") { const b = A.bedingungen().find((x) => x.key === o.key);
-      T.push(dl([["Heute", b.offen > 0 ? `${PL.anzahl(b.offen, b.einheit)}` : "in Ordnung"], ["In Stunden", b.stundenText], ["Liefert", PL.pname(b.profil)]]));
+      T.push(dl([["Heute", PL.bedOffen(b) == null ? "nicht gemessen" : PL.bedOffen(b) > 0 ? `${PL.anzahl(PL.bedOffen(b), b.einheit)}` : "in Ordnung"], ["In Stunden", b.stundenText], ["Liefert", PL.pname(b.profil)]]));
       T.push(fach("br", "Woran der Zwilling es erkennt", b.regeln.length, `<div class="pl-liste">${b.regeln.map((r) => `<button class="pl-z" data-spiel="sig:${esc(r)}"><span>${esc(PL.signalName(r))}</span><em>Signal</em></button>`).join("")}</div>`, true));
       T.push(`<div class="pl-liste">${zeile(`prof.${b.profil}`, "liefert diese Bedingung")}</div>`, bewohnerFaecher(id));
     } else if (o && o.typ === "baustelle") { const pr = A.kette().projekte.find((x) => x.projekt.startsWith(i.name)); if (pr) T.push(dl(pr.glieder.map((x) => [`${x.nr} · ${A.glied(x.nr).label}`, x.gemessen ? `${PL.std(x.stunden)}${x.verlust ? ` · es fehlen ${PL.zahl(x.verlust)} Std.` : ""}` : "nicht gemessen"]))); T.push(`<p class="pl-hinweis">Erfundene Baustelle der Übungswelt.</p>`, bewohnerFaecher(id)); }
@@ -96,7 +96,7 @@
   const fristWort = (n) => (n == null ? "" : n === 0 ? "Frist: heute" : `Frist: ${n} ${n === 1 ? "Werktag" : "Werktage"}`);
   function offenBei(p) {
     const pr = PL.profil(p), k = M.ketteJetzt(), out = [];
-    pr.bedingungen.forEach((b) => { if (b.offen > 0) out.push({ id: `bed.${b.key}`, titel: `${b.label}: ${PL.anzahl(b.offen, b.einheit)}`, art: "Bedingung" }); });
+    pr.bedingungen.forEach((b) => { if (PL.bedOffen(b) > 0) out.push({ id: `bed.${b.key}`, titel: `${b.label}: ${PL.anzahl(PL.bedOffen(b), b.einheit)}`, art: "Bedingung" }); });
     pr.bahnhoefe.forEach((n) => { const g = k.glieder[n - 1]; if (g.gemessen && g.unterZiel > 0) out.push({ id: `g${n}`, titel: `Bahnhof ${n} · ${g.label}: ${PL.zahl(g.unterZiel)} Std. unter dem Ziel`, art: "Bahnhof" }); });
     return out;
   }
@@ -149,7 +149,7 @@
     T.push(fach("ma2", "Mit welchen Profilen er zu tun hat", mit.length, `<p class="pl-satz klein">So viele Zeilen des Katalogs löst der Mitarbeiter aus, die bei einem Profil ankommen:</p>${mit.map(([p, n]) => `<button class="pl-balken" data-geh="prof.${esc(p)}"><span>${esc(PL.pname(p))}</span><i><u style="width:${Math.round((n / mx) * 100)}%"></u></i><em>${n}</em></button>`).join("")}`, true));
     const KG = {}; an.forEach((z) => { const kk = PL.kanalVon(z).name; (KG[kk] = KG[kk] || []).push(z); });
     T.push(fach("ma3", "Was bei ihm ankommt", an.length, Object.entries(KG).sort((a, b) => b[1].length - a[1].length).map(([kn, l]) => `<h5 class="pl-h5">${esc(kn)} · ${l.length}</h5>${katListe(l, 4)}`).join("")));
-    T.push(fach("ma4", "Die 8 Bedingungen betreffen ihn", 8, `<div class="pl-liste">${A.bedingungen().map((b) => zeile(`bed.${b.key}`, b.offen > 0 ? `${b.offen} offen` : "in Ordnung")).join("")}</div>`));
+    T.push(fach("ma4", "Die 8 Bedingungen betreffen ihn", 8, `<div class="pl-liste">${A.bedingungen().map((b) => { const of = PL.bedOffen(b); return zeile(`bed.${b.key}`, of == null ? "nicht gemessen" : of > 0 ? `${of} offen` : "in Ordnung"); }).join("")}</div>`));
     T.push(bewohnerFaecher("prof.mitarbeiter", ["Terrain"]));
     return T.join("");
   }
@@ -177,6 +177,20 @@
 
   // ---------- 3 · Stellen ----------
   const stListe = (id) => { const o = PL.ORT.get(id); return o ? M.fuer(id) : []; };
+  // FIX TEXTE 1219 (clé fix:planspiel_texte_1219 ; AUS : la liste telle quelle, à l'octet) — audit 390 : jamais un nom interne dans
+  // « Einstellen » (« MA1 · Mein Stand (Zwilling MA) », « Regel 10 · Terrain », « mitarbeitergespraech »). Le code d'un Ablauf
+  // devient son nom allemand LU (PL_APP.lesen.ablaeufe) ; sans nom lu, la ligne n'est pas montrée.
+  const ST_CODE = (s) => /^[a-z0-9]+(?:[_-][a-z0-9]+)+$/.test(s) || (/^[a-z]{8,}$/.test(s) && /ae|oe|ue/.test(s));
+  const ablName = (code) => { try { const L = (window.PL_APP && window.PL_APP.lesen) || {}, e = [...((L.ablaeufe && L.ablaeufe.eintraege) || []), ...((L.signale && L.signale.eintraege) || [])].find((x) => x && (x.art === "ablauf" || x.art === "signal") && x.id === code), n = e && e.name ? String(e.name).trim() : ""; return n && !ST_CODE(n) ? n : null; } catch { return null; } };   // Ablauf ou Signal : le nom allemand LU
+  const stName = (n) => {
+    let t = String(n == null ? "" : n).trim().replace(/^[A-Z]{1,4}\d+[a-z]?\s*·\s*/, "").replace(/^Regel \d+\s*·\s*/, "");
+    t = t.replace(/\s*\(([^()]*)\)\s*$/, (m, innen) => (/Zwilling|Tiroir|Bande|raccord|[a-z][A-Z]|_|\.jsx?\b/.test(innen) ? "" : m));
+    const teile = t.split(/\s*·\s*/).map((x) => (ST_CODE(x) ? ablName(x) : x));
+    if (!t || teile.some((x) => !x)) return null;
+    t = teile.join(" · ");
+    return /^[A-Z][a-z]+[A-Z][A-Za-z]*$/.test(t) || t === "nicht gelesen" ? null : t;
+  };
+  const stLesbar = (l) => (l || []).map((e) => { const n = stName(e && (e.name != null ? e.name : e.n)); return n ? { ...e, name: n, n } : null; }).filter(Boolean);
   function regler(s) {
     const v = PROBE && PROBE.k === s.k ? PROBE.v : M.wert(s), ist = M.wert(s), offen = PROBE && PROBE.k === s.k, E = einst(), art = E ? E.art(s.k) : null, sperre = s.art === "sperre" || s.zu || art === "grau", np = s.prog === false, lesen = !sperre && (!M.darfStellen() || (art === "geste" && !E.darf(s.k)));
     let c = "";
@@ -278,7 +292,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
     if (!wurzel) return; if (ZEILE != null) return zeileMalen(); if (!ID) { wurzel.hidden = true; wurzel.innerHTML = ""; GEMERKT = null; return; }
     let i = PL.info(ID); if (!i) { ID = null; return zeichnen(); }
     if (PL.appBaustellen && PL.appBaustellen() !== undefined && PL.app && PL.app.an()) { const ab0 = PL.app.blatt(ID, REITER); if (ab0 && Array.isArray(ab0.reiter) && ab0.reiter.length && !ab0.reiter.includes(REITER)) REITER = ab0.reiter[0]; }   // BAUSTELLEN 1218 : une fiche aux onglets choisis (clé AUS : jamais)
-    let o = PL.ORT.get(ID), nSt = o && !i.lohn ? stListe(ID).length : 0, zk = i.lohn ? "grau" : Z_KLASSE[i.zustand] || ""; let zw = i.lohn ? "Lohn · nur sichtbar" : o && o.typ === "bahnhof" ? (M.ketteJetzt().engpass === o.n ? "hier hakt es" : A.glied(o.n).gemessen ? "läuft" : "nicht gemessen") : i.zustand ? PL.ZUSTAND_WORT[i.zustand] : "";
+    let o = PL.ORT.get(ID), nSt = o && !i.lohn ? stListe(ID).length : 0, zk = i.lohn ? "grau" : Z_KLASSE[i.zustand] || ""; let zw = i.lohn ? "Lohn · nur sichtbar" : o && o.typ === "bahnhof" ? (M.ketteJetzt().engpass === o.n ? "hier hakt es" : (PL.ohneFakezahlen && PL.ohneFakezahlen() ? M.ketteJetzt().glieder[o.n - 1].gemessen : A.glied(o.n).gemessen) ? "läuft" : "nicht gemessen") : i.zustand ? PL.ZUSTAND_WORT[i.zustand] : "";
     const scroll = wurzel.querySelector(".pl-blatt-i"), st = scroll ? scroll.scrollTop : 0, gleich = GEMERKT === `${ID}|${REITER}`; GEMERKT = `${ID}|${REITER}`;
     // dans l'app (REPRISE 16.12., Chefin) : un élément hors du dessin (un signal « sig.* ») reçoit aussi O5 quand l'app y ajoute une ligne
     const ZUS = REITER === "stellen" && !PL.ORT.has(ID) && window.PL_APP && typeof window.PL_APP.einstellenZusatz === "function" ? window.PL_APP.einstellenZusatz(ID) : [];
@@ -295,7 +309,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
 <footer class="pl-blatt-f">${i.lohn || AB ? "" : `${knopf("Warum?", { spiel: `warum:${ID}` }, "leise")}${knopf("Verlauf", { spiel: `verlauf:${ID}` }, "leise")}${i.oeffnen ? `<span class="pl-app" title="In der App">${ic("ort.fenster", 15)} ${esc(PL.kurz(PL.klar(i.oeffnen.label), 40))}</span>` : ""}`}</footer>`;
     if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
     if (gleich) { const neu = wurzel.querySelector(".pl-blatt-i"); if (neu) neu.scrollTop = st; }
-    if (O5 && !NL5) window.PL_APP.einstellenMontieren(wurzel.querySelector(".pl-o5"), { id: ID, name: i.name, einstellungen: stListe(ID) });
+    if (O5 && !NL5) window.PL_APP.einstellenMontieren(wurzel.querySelector(".pl-o5"), PL.textFix && PL.textFix() ? { id: ID, name: i.name, einstellungen: stLesbar(stListe(ID)), textFix: true } : { id: ID, name: i.name, einstellungen: stListe(ID) });
     else if (window.PL_APP && typeof window.PL_APP.einstellenMontieren === "function") window.PL_APP.einstellenMontieren(null);
     if (AB && REITER === "stellen" && !O5) PL.app.textOhneZahl(wurzel.querySelector(".pl-blatt-i"));   // dans l'app : les réglages de la maquette sans quantité non lue
   }

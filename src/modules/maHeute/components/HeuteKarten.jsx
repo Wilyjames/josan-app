@@ -41,7 +41,7 @@ const zeitVon = (ts) => {
   return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
 };
 
-export function NeuInTeam({ nachrichten = null, eintraege = null, ungelesen = 0, onTeam }) {
+export function NeuInTeam({ nachrichten = null, eintraege = null, ungelesen = 0, onTeam, nichtGelesen = false }) {
   useEffect(() => { stilEinsetzen(); }, []);
   const L = eintraege || (nachrichten || []).map((m) => ({ id: m.id, art: "dispo", wer: "Disposition", wo: "", text: m.text || "", ts: m.ts }));
   const AV = { dispo: "D", baustelle: "B", abteilung: "A" };
@@ -54,7 +54,7 @@ export function NeuInTeam({ nachrichten = null, eintraege = null, ungelesen = 0,
         <div key={m.id} className="mc-msg" data-anker="heute.neu-in-team.msg" data-art={m.art}>
           <span className="mc-av" aria-hidden="true">{AV[m.art] || "•"}</span>
           <span className="mc-tx"><b>{tt(m.wer)}{m.wo ? ` · ${m.wo}` : ""}</b><span>{zeitVon(m.ts)}</span><p>{m.text}</p></span>
-        </div>)) : <p className="mc-lead">{tt("Noch keine Nachrichten.")}</p>}
+        </div>)) : nichtGelesen ? <p className="mc-lead" data-anker="heute.neu-in-team.nicht-gelesen">{tt("Nachrichten nicht gelesen.")}</p> : <p className="mc-lead">{tt("Noch keine Nachrichten.")}</p>}
     </section>
   );
 }

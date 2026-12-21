@@ -24,3 +24,5 @@ Wirkt ohne Deploy (der Client liest `read_from` alle 5 Minuten neu).
 update public.app_config set value = value - 'notation:hilfe_objektiv' where key = 'read_from';
 ```
 Keine Daten nachzuspielen: der Schalter löscht nichts und schreibt nichts.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „notation“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6130` (`view==="notation"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

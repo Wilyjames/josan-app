@@ -6,7 +6,8 @@
 **Profil** : Einsatzleiter (verantwortlich für Lektionen), Statistiker (Mitleser); andere Büro-Profile lesen nur ihr eigenes Gedächtnis („Was du entschieden hast und was daraus wurde“).
 
 **Rückweg** : clé absente ou ≠ "an" → aucun fichier de l'app n'importe `src/modules/v2/gedaechtnis/voreinstellung.js` ;
-l'app est identique à l'octet (banc `gedaechtnis/__tests__/voreinstellung-1219.test.js`).
+l'app est identique à l'octet (banc `gedaechtnis/__tests__/voreinstellung-1219.test.js`). Ce qui reste en base : rien — le moteur est pur,
+il n'écrit aucune donnée, aucun stockage, aucune migration.
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs. Aucun réglage de ce moteur ne lit ni ne règle la paie, les Projekte, Aufträge, Nachträge ou Angebote.
 
@@ -29,5 +30,5 @@ Lohn/Projekte : manuell, auf Wunsch des Chefs. Aucun réglage de ce moteur ne li
 | Responsable | einsatzleiter | `gedaechtnis/lesen/register.js:22` STANDARD_PROFIL |
 
 ## Signal
-`lektion_revision` « Lektion zur Prüfung fällig » → einsatzleiter, statistiker ; digest ; Frist 5 Werktage (`signalPlan.js:368`, dernière marche).
+`lektion_revision` « Lektion zur Revision fällig » → einsatzleiter, statistiker ; digest ; Frist 5 Werktage (`signalPlan.js:368`, dernière marche).
 Entrée à ajouter dans `src/modules/signale1216/signalPlan.js` par le compte 1 (forme : `LEKTION_SIGNAL` de `voreinstellung.js`).

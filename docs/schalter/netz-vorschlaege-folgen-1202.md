@@ -1,4 +1,4 @@
-# Schalter `netz:vorschlaege_folgen_1202` — Vorschläge folgen der wirksamen Stufe
+# `netz:vorschlaege_folgen_1202` — Schalter `netz:vorschlaege_folgen_1202` — Vorschläge folgen der wirksamen Stufe
 
 02.12.2026, M9 (Los `m9/netz-vorschlaege-stufe3-1202`). Migration `20261202000900_netz_vorschlaege_folgen.sql`, Inverse
 `supabase/rollback/20261202000900_netz_vorschlaege_folgen_inverse.sql` (nie automatisch). Standard AUS (Schlüssel fehlt).

@@ -19,6 +19,7 @@
 //     Projekte : manuel (ordre du Chef du 18.12).
 //  PUR : aucun import de l'app, aucune lecture, aucune écriture, aucune exécution.
 // ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";   // I163e : fix:datum_anzeige_1219 — moteur : ni zeit/ ni ansicht/ (règle 16.1 n° 5), l'année vient du même Intl que zeit/anzeigeDatum.js
 
 export const NIVEAU4_SCHALTER = "concept:v2_niveau4_1219";
 export const ANTWORT_FRIST_STD = 24;
@@ -31,11 +32,12 @@ const TAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 export function berlinText(iso) {
   const t = ms(iso);
   if (t == null) return null;
-  const f = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const an = schalterAn("fix:datum_anzeige_1219") === true;   // I163e : AN → « Mo 14.12.2026, 18:00 »
+  const f = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit", ...(an ? { year: "numeric" } : {}), hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const p = Object.fromEntries(f.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
   const wd = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", weekday: "short" }).format(new Date(t));
   const i = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(wd);
-  return `${TAG[i]} ${p.day}.${p.month}., ${p.hour}:${p.minute}`;
+  return an ? `${TAG[i]} ${p.day}.${p.month}.${p.year}, ${p.hour}:${p.minute}` : `${TAG[i]} ${p.day}.${p.month}., ${p.hour}:${p.minute}`;
 }
 
 /**

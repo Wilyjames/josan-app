@@ -50,6 +50,9 @@ export const REGELN_PROFILE = Object.freeze(["master", "chefin"]);
 /** Les clés lues ici (jamais une clé interdite du contrat). */
 export const Q1_SCHALTER = "zwilling:q1_konzept_1213";
 export const ESKALATION_SCHALTER = "zwilling:eskalation_1204";
+// FIX 1219 (COORD2 11:52Z, 167 décisions en prod) : clé AN, le catalogue des Drähte est construit sur la carte read_from (q.karte, valeurs « an »),
+// comme verbindungenSicht (netzVerbindungen.js) et geschichten.js ; AUS : q.schalter, l'écran d'hier à l'octet.
+export const FIX_DRAEHTE_KATALOG_SCHALTER = "fix:planspiel_draehte_katalog_1219";
 
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const liste = (x) => (Array.isArray(x) ? x.filter(istObj) : []);
@@ -325,12 +328,12 @@ function eskalationTeil(q, ctx, out) {
     return;
   }
   const geschuetzt = je.filter((s) => s.schutz !== null);
-  const eigen = je.filter((s) => s.herkunft !== "standard");
-  out.eintraege.push({ id: "esk.schutz", bereich: "eskalation", titel: "Eskalation · geschützte Schritte", wert: `${geschuetzt.length} von ${je.length} Schritten`, gemessen: true, quelle, darfEinstellen: false,
+  const eigen = je.filter((s) => s.herkunft !== "standard");   const leer = je.length === 0 && an(q.schalter, "fix:planspiel_keine_fakezahlen_1219");   // HOTFIX 19.12 (QUELLEN) : lu mais vide ≠ « 0 von 0 » ; non lu = nichtGemessen plus haut
+  out.eintraege.push({ id: "esk.schutz", bereich: "eskalation", titel: "Eskalation · geschützte Schritte", wert: leer ? "keine geschützten Schritte gelesen" : `${geschuetzt.length} von ${je.length} Schritten`, gemessen: true, quelle, darfEinstellen: false,
     zahlen: { schritte: je.length, geschuetzt: geschuetzt.length, eigeneKette: eigen.length },
-    text: `${geschuetzt.length} von ${je.length} Schritten sind geschützt (Lohn, Geld, Kunde oder nicht freigegeben): dort nur Erinnerung und Leitung — Stufe 2 (Vertretung) und Stufe 4 (Geschäftsführung) sind zu. Ein Mensch entscheidet.` });
-  out.eintraege.push({ id: "esk.eigen", bereich: "eskalation", titel: "Eskalation · eigene Ketten", wert: `${eigen.length} ${eigen.length === 1 ? "Schritt" : "Schritte"}`, gemessen: true, quelle, darfEinstellen: darf && schalterAn,
-    text: `${eigen.length} ${eigen.length === 1 ? "Schritt hat" : "Schritte haben"} eine eigene Kette; die anderen folgen dem Standard.${darf ? "" : " Nur die Geschäftsführung ändert Eskalationsketten."}` });
+    text: leer ? "Keine geschützten Schritte gelesen: die Antwort nennt keinen Schritt." : `${geschuetzt.length} von ${je.length} Schritten sind geschützt (Lohn, Geld, Kunde oder nicht freigegeben): dort nur Erinnerung und Leitung — Stufe 2 (Vertretung) und Stufe 4 (Geschäftsführung) sind zu. Ein Mensch entscheidet.` });
+  out.eintraege.push({ id: "esk.eigen", bereich: "eskalation", titel: "Eskalation · eigene Ketten", wert: leer ? "keine eigenen Ketten gelesen" : `${eigen.length} ${eigen.length === 1 ? "Schritt" : "Schritte"}`, gemessen: true, quelle, darfEinstellen: darf && schalterAn,
+    text: `${leer ? "Keine eigenen Ketten gelesen: die Antwort nennt keinen Schritt." : `${eigen.length} ${eigen.length === 1 ? "Schritt hat" : "Schritte haben"} eine eigene Kette; die anderen folgen dem Standard.`}${darf ? "" : " Nur die Geschäftsführung ändert Eskalationsketten."}` });
   for (const s of je) {
     out.eintraege.push({ id: `esk.schritt.${s.ablauf}.${s.nr}`, bereich: "eskalation", titel: `Eskalation · ${s.ablauf.replace(/_/g, " ")} · Schritt ${s.nr}`, wert: s.kette ? ketteWorte(s.kette) : NICHT_GEMESSEN,
       gemessen: !!s.kette, quelle, darfEinstellen: darf && schalterAn, ablauf: s.ablauf, nr: s.nr, geschuetzt: s.schutz !== null, herkunft: s.herkunft,
@@ -362,7 +365,7 @@ export function drahtZahlen(katalog, zeilen) {
 }
 
 function draehteTeil(q, ctx, out) {
-  const katalog = drahtKatalogFuer(q.schalter);
+  const katalog = drahtKatalogFuer(istObj(q.karte) && q.karte[FIX_DRAEHTE_KATALOG_SCHALTER] === "an" ? q.karte : q.schalter);   // FIX 1219 (clé AUS) : q.schalter = { clé des Abläufe: booléen } ne nomme aucune clé des Drähte → le catalogue sans ses extensions
   const quelle = "RPC tagesbericht_draehte_lesen";
   const darf = ctx.profil === "chefin";   // « Nur die Geschäftsführung entscheidet über Verbindungen. »
   const z = Array.isArray(q.draehte) ? drahtZahlen(katalog, q.draehte) : null;

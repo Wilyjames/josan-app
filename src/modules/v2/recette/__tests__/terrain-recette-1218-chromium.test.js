@@ -26,7 +26,7 @@ import { createElement as h, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
-import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import { akteurLeserSetzen } from "src/lib/akteurKarte.js"; import { setVerlaufAkteur } from "src/lib/verlauf.js";   // A59 : l'acteur posé aussi par le chemin de l'app (verlauf.js pose son lecteur à son chargement ; avant, bestaetigung/hooks.js, importé par V2TerrainMa, l'amenait plus tôt)
 import { setRechteZeilen } from "src/lib/rechteSpeicher.js";
 import { TerrainMaKarte } from "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx";
 import { maSicht } from "src/modules/v2/ansicht/terrain/maModell.js";
@@ -75,7 +75,7 @@ const stand = (week) => ({ ...basis, verf, weeks: [W51, W52], week });
 // LOT 4e (pose k) : le Wochenplan réel passe par le filtre de droits — profil courant et table des droits posés ici
 const RECHTE = [{ rolle: "einsatzleiter", permission: "ansicht.plan" }];
 window.__plan = (mitRecht = true) => {
-  akteurLeserSetzen(() => ({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" }));
+  akteurLeserSetzen(() => ({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" })); setVerlaufAkteur({ name: "", rolle: "einsatzleiter", drole: "einsatzleiter" });
   setRechteZeilen(mitRecht ? RECHTE : [{ rolle: "einsatzleiter", permission: "ansicht.antr" }]);
   _appStandLeeren(); appStandMelden(stand(W51)); mount(h(V2WochenplanBand));
 };
@@ -240,7 +240,7 @@ describe("Terrain · bancs de recette (clés AN)", () => {
     const erste = page.locator(`${B} [data-engagement]`).first();
     const id51 = await erste.getAttribute("data-engagement");
     await erste.locator("button").first().click();
-    await page.waitForFunction(() => /Dieselbe Kennung/.test(document.querySelector('[data-anker="v2.wochenplan.band"]').innerText));
+    await page.waitForFunction(() => !!document.querySelector('[data-anker="v2.wochenplan.band"] [data-v2-kennung]'));   // R2 R-3 (19.12) : la Kennung reste dans le DOM, cachée
     await page.evaluate(() => window.__woche(52));
     await page.locator(`${B} h3`, { hasText: "2026-12-21" }).waitFor();
     await page.evaluate(() => window.__hinUndHer());
@@ -266,7 +266,7 @@ describe("Terrain · bancs de recette (clés AN)", () => {
     const unter52 = etats.filter((e) => /2026-12-21/.test(e.kopf));
     expect(unter52.length).toBeGreaterThan(0);
     for (const e of unter52) expect(e.offen.filter((d) => /^(1[4-9]|20)\.12\.$/.test(d)), "date de KW51 sous KW52").toEqual([]);
-    expect(await page.locator(B).innerText()).not.toMatch(/Dieselbe Kennung/);
+    expect(await page.locator(`${B} [data-v2-kennung]`).count()).toBe(0);   // R2 R-3 (19.12)
     expect(page.anfragen).toEqual([]);
     expect(page.fehler).toEqual([]);
     await page.ctx.close();

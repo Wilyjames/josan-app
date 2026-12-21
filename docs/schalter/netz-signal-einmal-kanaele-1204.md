@@ -1,4 +1,4 @@
-# Schalter `netz:signal_einmal_kanaele_1204` — Ein Fakt, ein Signal, auf allen Kanälen (Los T3-bis)
+# `netz:signal_einmal_kanaele_1204` — Schalter `netz:signal_einmal_kanaele_1204` — Ein Fakt, ein Signal, auf allen Kanälen (Los T3-bis)
 
 - **Schlüssel** : `app_config.read_from["netz:signal_einmal_kanaele_1204"]`, **nur Client**. Nur `"an"` schaltet ein ; fehlend, `""`, `"aus"`, `"AN"`, `"true"`, `true` : AUS. Keine Migration, kein Edge, kein neuer Serveraufruf.
 - **Konzept** : Josan-Netz §4, Regeln 2 und 3 (`travail/M10/CONCEPT-JUMEAU-INTEGRAL.md`) : « Glocke, file / Kompass, Tagesbericht, TodoEcke, Postfach et Radar affichent le même signal, avec le même état. Un fait ne sonne qu'une fois par personne. » Anforderung (39) « pas de doublons ni de bruit ».

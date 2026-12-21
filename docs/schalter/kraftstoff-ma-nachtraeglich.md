@@ -57,3 +57,5 @@ update public.app_config set value = value - 'kraftstoff:ma_nachtraeglich' where
 ```
 Les champs déjà posés (`nachtraeglich`, `zurueckgezogen`, `belegVerlustGemeldet`) restent. Ils sont inertes en AUS : une demande retirée se lit « abgelehnt ».
 Pour retirer la forme elle-même : la ligne ROLLBACK en tête de la migration.
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).

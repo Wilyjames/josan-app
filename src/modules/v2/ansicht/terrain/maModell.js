@@ -29,26 +29,28 @@ export function nurEigenes(s) {
 }
 
 const wann = (s) => [tagText(s.datum), beginnText(s.uhrzeit)].filter(Boolean).join(", ");
+/** « am Mi 16.12., 07:00 » ; jour illisible → « (Datum nicht gelesen) », jamais « am — » (constat V2-TERRAIN 19.12). */
+const amText = (s) => (tagText(s.datum) ? `am ${wann(s)}` : "(Datum nicht gelesen)");
 const aenderungText = (a) => (a.alt && a.neu ? `${a.feld} ${a.alt} → ${a.neu}` : a.neu ? `${a.feld}: ${a.neu}` : `${a.feld} geändert`);
 
 /** Une Schicht → sa Meldung (ou null : rien à dire au Mitarbeiter). */
 export function meldungFuer(s) {
   if (!s || !s.darfAntworten) return null;
-  const w = wann(s) || "—";
+  const w = amText(s);
   const ziel = s.ziel;
   if (s.status === "geaendert") {
     const [erste, ...rest] = s.aenderungen;
     const was = erste ? aenderungText(erste) + (rest.length ? ` (+${rest.length} weitere)` : "") : "Einzelheiten geändert";
-    return { id: s.id, art: "geaendert", satz: `Deine Schicht am ${w} wurde geändert: ${was}. Bitte bestätige neu.`, aktion: "Änderung ansehen", ziel, frist: s.beginnMs };
+    return { id: s.id, art: "geaendert", satz: `Deine Schicht ${w} wurde geändert: ${was}. Bitte bestätige neu.`, aktion: "Änderung ansehen", ziel, frist: s.beginnMs };
   }
   if (s.status === "offen" && s.neueVersion) {
-    return { id: s.id, art: "neue_version", satz: `Deine Antwort galt einer früheren Fassung der Schicht am ${w}. Bitte antworte auf die neue.`, aktion: "Neue Fassung ansehen", ziel, frist: s.beginnMs };
+    return { id: s.id, art: "neue_version", satz: `Deine Antwort galt einer früheren Fassung der Schicht ${w}. Bitte antworte auf die neue.`, aktion: "Neue Fassung ansehen", ziel, frist: s.beginnMs };
   }
   if (s.status === "offen" || s.status === "pendeln") {
-    return { id: s.id, art: "offen", satz: `Bitte bestätige deine Schicht am ${w}${s.baustelle ? ` · ${s.baustelle}` : ""} vor Beginn.`, aktion: "Schicht bestätigen", ziel, frist: s.beginnMs };
+    return { id: s.id, art: "offen", satz: `Bitte bestätige deine Schicht ${w}${s.baustelle ? ` · ${s.baustelle}` : ""} vor Beginn.`, aktion: "Schicht bestätigen", ziel, frist: s.beginnMs };
   }
   if (s.status === "bestaetigt" && s.uhrzeitAlt && s.uhrzeitNeu) {
-    return { id: s.id, art: "uhrzeit", satz: `Uhrzeit deiner Schicht am ${tagText(s.datum) || "—"} geändert: ${s.uhrzeitAlt} → ${s.uhrzeitNeu}. Deine Bestätigung bleibt gültig.`, aktion: "Schicht ansehen", ziel, frist: s.beginnMs };
+    return { id: s.id, art: "uhrzeit", satz: `Uhrzeit deiner Schicht ${tagText(s.datum) ? `am ${tagText(s.datum)}` : "(Datum nicht gelesen)"} geändert: ${s.uhrzeitAlt} → ${s.uhrzeitNeu}. Deine Bestätigung bleibt gültig.`, aktion: "Schicht ansehen", ziel, frist: s.beginnMs };
   }
   return null;
 }

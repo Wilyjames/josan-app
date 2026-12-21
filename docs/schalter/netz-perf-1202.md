@@ -1,4 +1,4 @@
-# Schalter `netz:perf_1202` — der Netz-Motor in Scheiben (und das Netz ohne Langsamkeit)
+# `netz:perf_1202` — Schalter `netz:perf_1202` — der Netz-Motor in Scheiben (und das Netz ohne Langsamkeit)
 
 02.12.2026, M9, Los „m9/netz-perf“ (Wunsch der Eigentümerin: « tout le concept doit être allumé et fonctionner de façon
 automatique, et ça ne doit pas ralentir l'app »). Migrationen `20261202000300_netz_perf_indizes.sql`,

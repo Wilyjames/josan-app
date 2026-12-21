@@ -14,7 +14,7 @@
 // ============================================================
 import { useMemo, useState } from "react"; import { fzI, fzS, fzSec } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
@@ -158,7 +158,7 @@ export function AkteJournal({ f, maName = (id) => id }) {
   const alle = q.data;
   const liste = journalFuerFahrzeug(alle, f.id);
   return (<>
-    <h4 className="fz-akte-h">{tt("Journal")} ({liste.length})</h4>
+    <h4 className="fz-akte-h">{tt("Journal")} ({q.isError && keinFalschesGruenAn() ? "—" : alle && alle.unvollstaendig && dossierAuditAn() ? (liste.length ? `${tt("mind.")} ${liste.length}` : "—") : liste.length})</h4>
     {alle && alle.unvollstaendig && <p className="hint">{tt("Journal unvollständig — Quelle nur teilweise gelesen.")}</p>}
     {q.isError && <p className="hint">{tt("nicht gemessen")}</p>}
     <ol className="fz-akte-chronik" data-anker="fp.akte-journal" data-id={f.id}>
@@ -171,7 +171,7 @@ export function AkteJournal({ f, maName = (id) => id }) {
             <span className="fz-akte-text">{[s2(e.akteur), vor || nach ? `${vor || "—"} → ${nach || "—"}` : null, e.grund ? `${tt("Grund")}: ${ohneBetrag(e.grund)}` : null].filter(Boolean).join(" · ")}</span>
           </li>);
       })}
-      {q.isSuccess && !liste.length && <li className="hint">{tt("Keine Einträge")}</li>}
+      {q.isSuccess && !liste.length && !(alle && alle.unvollstaendig && dossierAuditAn()) && <li className="hint">{tt("Keine Einträge")}</li>}
       {q.isPending && <li className="hint">{tt("Lädt …")}</li>}
     </ol>
   </>);

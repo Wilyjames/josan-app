@@ -124,7 +124,7 @@ describe("Intérieur Kraftstoff — rien d'inventé, ni paie ni nom hors Leitung
     const r = lesenInnenKraftstoff({}, { profil: "kraftstoff", heute: HEUTE, rechte: RECHTE });
     expect(r.objekte).toEqual([]);
     expect(r.nichtGelesen.map((x) => x.id)).toEqual(["leitstand", "fahrzeuge", "baustellen", "signale", "mitarbeiter"]);
-    expect(r.nichtGelesen[0]).toEqual({ id: "leitstand", text: "leitstand: nicht gelesen." });
+    expect(r.nichtGelesen[0]).toEqual({ id: "leitstand", text: "Kraftstoff-Leitstand: nicht gelesen." });
     expect(r.stand.quellen).toEqual({ leitstand: "nicht gelesen", fahrzeuge: "nicht gelesen", baustellen: "nicht gelesen", mitarbeiter: "nicht gelesen", signale: "nicht gelesen" });
     expect(r.links.some((l) => l.nach.startsWith("baustelle:"))).toBe(false);
     for (const a of r.ablaeufe) expect(a.laufend).toBe("nicht gelesen");

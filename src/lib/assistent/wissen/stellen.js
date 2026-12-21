@@ -15,6 +15,9 @@ import { DOMAENEN as ZWILLING } from "./gruppe-zwilling.js";
 import { DOMAENEN as KETTE, ketteWissenAn, istWarumRot, zielErkennen } from "./gruppe-zwilling-kette.js"; import { v2DomaeneDazu } from "../../../modules/v2/anschluss/assistent.js"; import { v2AssistentAn } from "../../../modules/v2/anschluss/schalter.js";   // J2 (13.12.2026) : clé josan:wissen_kette_1213
 import { ABSICHT, absichtenAus, woerter, domainScore } from "./vertrag.js";
 import { zeitAus } from "../grammatik.js";
+import { schalterAn } from "../../schalterKarte.js";   // R-MA3 (fix:assistent_ma_abwesend_1219, lue ici : MA_ABWESEND_SCHALTER de gruppe-betrieb.js)
+const maAbwesendAn = () => { try { return schalterAn("fix:assistent_ma_abwesend_1219") === true; } catch { return false; } };
+const ABWESEND_FRAGE = /\b(wer\s+fehlt|fehlt\s+wer|fehlen|krank\w*|abwesen\w*|urlaub\w*|absent\w*|malade|izinli|chory|bolnav)/;
 
 /** Tous les domaines, dans l'ordre des groupes. Un id en double est une faute (le banc la tient). */
 export const ALLE_DOMAENEN = Object.freeze([...ZWILLING, ...BETRIEB, ...RESSOURCEN, ...KAUFMAENNISCH]);
@@ -103,6 +106,10 @@ export function wissenStellen(text, kontext = null, welt = null) {
   const p = { text, absichten, zeit, drole: kontext && kontext.drole, person: kontext && (kontext.person || kontext.name) || null, kontext, ...(zielId ? { ziel: zielId } : {}) };
   if (d) {
     if (!darfDomain(d, kontext)) {
+      // R-MA3 (19.12, clé fix:assistent_ma_abwesend_1219, AUS = le refus d'hier) : le Mitarbeiter qui demande qui est absent (et pourquoi)
+      // reçoit une RÉPONSE lisible, « nicht freigegeben » — jamais le silence, jamais un nom ni un motif.
+      if (maAbwesendAn() && kontext && !kontext.drole && (d.id === "abwesenheit" || ABWESEND_FRAGE.test(n))) return { ...kopf, frage: `wissen:${d.id}`, parameter: {},
+        antwort: { art: "wissen", domain: "abwesenheit", titel: "Abwesenheiten", quelle: "Anträge (Abwesenheiten)", gemessen: true, kopf: "Abwesenheiten anderer: nicht freigegeben.", zeilen: [], grenze: "Wer fehlt und warum, sieht nur das Büro." } };
       return { ...kopf, frage: `wissen:${d.id}`, parameter: {},
         // La boîte Relais, juste en dessous, propose déjà de passer la question : pas de seconde phrase.
         refus: { code: "kein_recht", text: `${d.titel} gehört nicht zu deinem Bereich.` } };

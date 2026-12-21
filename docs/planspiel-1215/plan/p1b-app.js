@@ -66,10 +66,16 @@
   const leer = (t) => `<p class="pl-hinweis">${esc(t || "In der App: nicht gelesen.")}</p>`;
   // ce qui manque : jamais un identifiant à l'écran (O11, REPRISE) — seulement les mots lisibles, sinon « nicht gelesen »
   const quelleZeile = (r) => { const n = r && Array.isArray(r.nichtGemessen) ? r.nichtGemessen : []; if (!n.length) return ""; const w = [...new Set(n.map((x) => (typeof x === "string" ? x : x && (x.was || x.text || ""))).map((t) => wortSauber(String(t || ""))).filter((t) => t && t !== NG && /\s/.test(t)))]; return `<p class="pl-hinweis">${w.length ? `Nicht gelesen: ${esc(w.slice(0, 4).join(" · "))}${w.length > 4 ? " …" : ""}` : "Ein Teil davon: nicht gelesen."}</p>`; };
-  const zeile = (e, extra) => { const ziel = e && (e.ziel || e.element); const t = esc(txt(e && (e.text || e.titel || e.name))); const x = e && (e.extra || e.satz || e.grund); return ziel ? `<button class="pl-z" data-geh="${esc(ziel)}"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : ""}</button>` : `<div class="pl-z"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : extra || ""}</div>`; };
+  // FIX TEXTE 1219 (clé fix:planspiel_texte_1219, lue dans la carte read_from que l'hôte a déjà lue : PL_APP._q.karte ;
+  // AUS ou absente : la ville d'avant, à l'octet) — audit 390 : complément = titre répété, lignes en double, « keins/keine »
+  const TEXT_FIX = () => { try { const A = window.PL_APP, k = A && A._q && A._q.karte, v = k && typeof k === "object" ? k["fix:planspiel_texte_1219"] : null; return v === "an" || v === "ein"; } catch { return false; } };
+  // un complément identique au titre (« Arbeitsunfall · Arbeitsunfall ») n'est pas répété (clé AN)
+  const gleich = (a, b) => String(a == null ? "" : a).replace(/\s+/g, " ").trim().toLowerCase() === String(b == null ? "" : b).replace(/\s+/g, " ").trim().toLowerCase();
+  const zeile = (e, extra) => { const ziel = e && (e.ziel || e.element); const t0 = txt(e && (e.text || e.titel || e.name)), t = esc(t0); const x0 = e && (e.extra || e.satz || e.grund), x = x0 && !(TEXT_FIX() && gleich(x0, t0)) ? x0 : null; return ziel ? `<button class="pl-z" data-geh="${esc(ziel)}"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : ""}</button>` : `<div class="pl-z"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : extra || ""}</div>`; };
   // HOTFIX 16.12 : un renvoi vers un chantier inventé (bs.A/B/C) devient le vrai projet de la semaine, ou disparaît
   const bsEcht = (e) => { const m = e && typeof e.ziel === "string" ? /^bs\.([ABC])$/.exec(e.ziel) : null; if (!m && !(e && /\bBaustellen? [ABC]\b/.test(String(e.text || "")))) return e; const P = PL.appProjekte ? PL.appProjekte() : null, pr = m && P ? P["ABC".indexOf(m[1])] : null; return pr ? { ...e, text: pr.name } : null; };
-  const liste = (l) => { const L = (l || []).map(bsEcht).filter(Boolean); return L.length ? `<div class="pl-liste">${L.map((e) => zeile(e)).join("")}</div>` : ""; };
+  const doppelt = (L) => { const g = new Set(); return L.filter((e) => { const k = [txt(e && (e.text || e.titel || e.name)), e && (e.extra || e.satz || e.grund)].map((x) => String(x == null ? "" : x).replace(/\s+/g, " ").trim().toLowerCase()).join("|"); if (g.has(k)) return false; g.add(k); return true; }); };   // clé AN : une ligne qui S'AFFICHE à l'identique (texte, complément) une seule fois
+  const liste = (l) => { const L0 = (l || []).map(bsEcht).filter(Boolean), L = TEXT_FIX() ? doppelt(L0) : L0; return L.length ? `<div class="pl-liste">${L.map((e) => zeile(e)).join("")}</div>` : ""; };
   // Un texte de la MAQUETTE (relevé, visite, étiquette) : ses quantités ne sont pas lues dans l'app → « nicht gelesen ».
   // Restent : les numéros de structure (Bahnhof 3, Glied 3, Stufe 2, Schritt 2 von 5 d'une visite), les noms.
   const MENGE = /(?:[~≈±+−-]\s*)?\d[\d.,]*\s*(?:%|Std\.?|Stunden|h\b|Fälle|Fall|Werktage?n?|Tage?n?|Wochen?|Schichten|Schicht|Abläufe|Ablauf|Schritte|Signale|Zeilen|Einstellungen|Personen|Mitarbeiter(?:innen)?|Hebel|Ziele|offen|Uhr|€|Euro|Belege|Fahrzeuge|Baustellen|Profile|Regeln|Drähte|Mal)\b|\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?|\b\d{1,2}:\d{2}\b/g;
@@ -100,6 +106,9 @@
     const A = APP(); if (!A) return;
     const m = /^g(\d)$/.exec(id);
     if (m) {
+      // VISUEL 1219 (audit 390) : une gare montrée SANS nom (vue lointaine, ou serrée par ses voisines) n'a que son numéro —
+      // ses lignes (« Ist nicht gelesen », « Lohn · nur sichtbar ») étaient dessinées hors de la pastille de 34 unités
+      if (!I.name) { I.zeilen = []; return; }
       const n = +m[1], rk = A.lesen && A.lesen.regelkreis, ist = rk && (rk.eintraege || []).find((e) => e.id === `rk.ist.glied.${n}`), w = A.werte || {};
       const ziel = Object.prototype.hasOwnProperty.call(w, `soll.glied.${n}`) ? `Ziel ${String(w[`soll.glied.${n}`]).replace(".", ",")} %` : null;
       I.zeilen = [[`Ist ${ist ? ist.wert : NG}`, ""], ...(ist && ist.offen ? [[`+ ${ist.offen} offen`, ""]] : []), ...(ziel ? [[ziel, ""]] : [])];   // KORREKTUR 16.12 (audit 1 B2) : l'Ist prouvé du Leitstand, l'offen à part
@@ -115,6 +124,14 @@
   // la fiche lue (O7), passée au crible : sans phrase d'Übungswelt, avec les mots de l'app
   const sauber = (x) => (typeof x === "string" ? ohneVerboten(worte(ohneUebung(x))) : Array.isArray(x) ? x.map(sauber) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "ziel" || k === "id" || k === "element" || k === "ort" ? v : sauber(v)])) : x);
   function fiche(id) { const A = APP(); if (!A || typeof A.fiche !== "function") return null; try { const f = A.fiche(id); return f ? sauber(f) : null; } catch { return null; } }
+  // PLANSPIEL A5 17.12. : le miroir lu par l'hôte (clé planspiel:spiegel_1217) — envois d'un signal, faits ouverts de la file.
+  // Sans miroir (clé AUS) : rien, la fiche d'hier.
+  function spiegel(id) {
+    const A = APP(); if (!A || typeof A.spiegelZeilen !== "function") return "";
+    let z = null; try { z = A.spiegelZeilen(id); } catch { z = null; }
+    if (z === null) return `<h4 class="pl-h4">Aus der App gelesen</h4>${dl([["Gesendet und offen", "nicht gemessen"]])}`;
+    return z.length ? `<h4 class="pl-h4">Aus der App gelesen</h4>${dl(z)}` : "";
+  }
   function wasIst(f) {
     const w = (f.reiter && f.reiter.was) || {}, T = [];
     T.push(`<p class="pl-satz">${esc(w.satz || NG)}</p>`);
@@ -139,7 +156,10 @@
   function wennListe() {
     const A = APP(), r = A && A.lesen && A.lesen.wasWaere;
     if (!r) return leer();
-    const T = (r.eintraege || []).map((e) => `<div class="pl-sp-k"><b>${esc(e.titel || "")}</b>${e.satz ? `<p>${esc(e.satz)}</p>` : ""}${(e.zeilen || []).length ? `<div class="pl-liste">${e.zeilen.map((z) => `<div class="pl-z"><span>${esc(z.text || "")}</span>${z.vorher != null || z.nachher != null ? `<em>${esc(txt(z.vorher))} → ${esc(txt(z.nachher))}</em>` : ""}</div>`).join("")}</div>` : ""}${e.grau ? `<p class="pl-schutz">${esc(e.grau === true ? "Bleibt grau." : e.grau)}</p>` : ""}</div>`);
+    // CORRECTIF 19.12 (PLANSPIEL-2, capture du Chef en prod à 390) : chaque entrée est un bloc empilé (.pl-wenn-k : titre, phrase, lignes),
+    // non plus l'en-tête en ligne du Spiel (.pl-sp-k : titre tronqué, phrase et pastilles côte à côte, défilement horizontal) ; la ligne
+    // (.pl-wenn-z) met le changement SOUS son texte, pleine largeur : « vorher » barré → « nachher » en gras, retour à la ligne, jamais coupé
+    const T = (r.eintraege || []).map((e) => `<div class="pl-wenn-k"><b>${esc(e.titel || "")}</b>${e.satz ? `<p>${esc(e.satz)}</p>` : ""}${(e.zeilen || []).length ? `<div class="pl-liste">${e.zeilen.map((z) => `<div class="pl-z pl-wenn-z"><span>${esc(z.text || "")}</span>${z.vorher != null || z.nachher != null ? `<p class="pl-wenn-w" aria-label="vorher ${esc(txt(z.vorher))}, nachher ${esc(txt(z.nachher))}"><s>${esc(txt(z.vorher))}</s><i aria-hidden="true">→</i><b>${esc(txt(z.nachher))}</b></p>` : ""}</div>`).join("")}</div>` : ""}${e.grau ? `<p class="pl-schutz">${esc(e.grau === true ? "Bleibt grau." : e.grau)}</p>` : ""}</div>`);
     return (T.length ? T.join("") : leer("Für dein Profil: nichts gelesen.")) + quelleZeile(r);
   }
   /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
@@ -153,7 +173,7 @@
     }
     const f = fiche(id);
     if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: leer(), keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
-    const inhalt = reiter === "was" ? wasIst(f) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
+    const inhalt = reiter === "was" ? wasIst(f) + spiegel(id) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
     return { familie: f.familie || "", name: f.name || id, kurz: f.kurz || "", pille: f.pille || null, lohn: !!f.lohn, inhalt };
   }
 
@@ -173,7 +193,7 @@
     const A = APP(), r = A && A.lesen && A.lesen.laeuft, a = A && A.lesen && A.lesen.ablaeufe;
     const P = r && (r.eintraege || []).find((e) => e.art === "platz");
     const T = [];
-    if (P) T.push(dl([["Profil", P.name], ["Kette der Stunde", (P.glieder || []).map((g) => (typeof g === "object" ? g.label || g.name || `Bahnhof ${g.nr}` : `Bahnhof ${g}`)).join(", ") || "keins"], ["Bedingungen", (P.bedingungen || []).map((b) => (typeof b === "object" ? b.label || b.key : b)).join(", ") || "keine"], ["Schritte", Array.isArray(P.schritte) ? P.schritte.length : P.schritte], ["Abläufe", Array.isArray(P.ablaeufe) ? P.ablaeufe.length : P.ablaeufe]]));
+    if (P) T.push(dl([["Profil", P.name], ["Kette der Stunde", (P.glieder || []).map((g) => (typeof g === "object" ? g.label || g.name || `Bahnhof ${g.nr}` : `Bahnhof ${g}`)).join(", ") || (TEXT_FIX() ? NG : "keins")], ["Bedingungen", (P.bedingungen || []).map((b) => (typeof b === "object" ? b.label || b.key : b)).join(", ") || (TEXT_FIX() ? NG : "keine")], ["Schritte", Array.isArray(P.schritte) ? P.schritte.length : P.schritte], ["Abläufe", Array.isArray(P.ablaeufe) ? P.ablaeufe.length : P.ablaeufe]]));
     else T.push(leer());
     const dran = A && A.meineSchritte;
     // tes pas réels, lus au serveur comme « Mein Zwilling » (PL_APP.meineSchritte) : même bloc que la maquette ; un clic ramène à Mein Zwilling
@@ -217,6 +237,7 @@
   // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille
   // (« nicht gelesen » dans « Was läuft? »), jamais les dossiers inventés de l'Übungswelt.
   // HOTFIX 16.12 (Chefin) : plus aucun chantier inventé — les vrais projets de la semaine (Leitstand), null = pas lu
+  PL.textFix = TEXT_FIX;   // FIX TEXTE 1219 : la même lecture de la clé pour la fiche (p4-blatt)
   PL.appProjekte = () => { const A = APP(); return A ? (Array.isArray(A.projekte) ? A.projekte : null) : undefined; };
   // BAUSTELLEN 1218 (clé planspiel:baustellen_1218) : toutes les Baustellen réelles, KW par KW (lesen/baustellen.js) ; undefined = clé
   // AUS ou hors app (l'hôte ne pose jamais le champ) : la ville d'hier, à l'octet ; null = posé mais pas lu (« nicht gelesen »)
@@ -249,6 +270,16 @@
     }
     ZUVOR = jetzt; return F;
   };
+  // PLANSPIEL A5 17.12. : un pont (Bedingung) mesuré dans la file du Kompass ; null = pas lu (le pont reste gris « nicht gemessen »)
+  PL.appBruecke = (id) => { const A = APP(), B = A && A.bruecken, m = /^bed\.(.+)$/.exec(String(id || "")), b = B && m ? B[m[1]] : null; return b && Number.isInteger(b.offen) ? b : null; };
   PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
+  // HOTFIX 19.12. (clé fix:planspiel_keine_fakezahlen_1219, posée par l'hôte dans PL_APP.lesen.ohneFakezahlen) : dans l'app, le
+  // nombre « offen » d'une Bedingung n'est JAMAIS celui du monde factice (daten.json) : seulement le compte LU par le miroir
+  // A5 (PL.appBruecke, s'il existe), sinon null — aucun nombre (« liefert », « misst », « nicht gemessen »). AUS : b.offen d'hier.
+  PL.ohneFakezahlen = () => { const A = APP(); return !!A && (A.ohneFakezahlen === true || !!(A.lesen && A.lesen.ohneFakezahlen === true)); };   // A.ohneFakezahlen : posée par l'hôte AVANT les lectures
+  // BODEN 1219 (clé fix:planspiel_boden_1219, lue comme TEXT_FIX dans la carte read_from déjà lue par l'hôte : PL_APP._q.karte ;
+  // "an"/"ein" = AN) : les 4 textes du sol passent sur une rue libre (p3-karte.js bodenSetzen). AUS ou hors app : false, rien ne change.
+  PL.bodenFix = () => { try { const A = window.PL_APP, k = A && A._q && A._q.karte, v = k && typeof k === "object" ? k["fix:planspiel_boden_1219"] : null; return v === "an" || v === "ein"; } catch { return false; } };
+  PL.bedOffen = (b) => { if (!PL.ohneFakezahlen()) return b.offen; const r = PL.appBruecke ? PL.appBruecke(`bed.${b.key}`) : null; return r && Number.isInteger(r.offen) ? r.offen : null; };
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();

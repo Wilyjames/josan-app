@@ -115,7 +115,18 @@
     return z;
   }
   const QUELLE_WORT = { leitung: "von dir eingestellt", vertrag: "aus dem Vertrag", fristen: "aus den Fristen", gesamt: "aus dem Gesamt-Ziel abgeleitet", historie: "aus den letzten Wochen", start: "Startwert des Konzepts" };
+  // HOTFIX 19.12. (clé fix:planspiel_keine_fakezahlen_1219 AN, COORD 05:59Z) : la chaîne = celle que l'app a lue (PL.appKette, le
+  // Regelkreis du Leitstand) ; une gare non lue reste « nicht gelesen » (null), jamais une heure de l'Übungswelt ; ni goulot, ni
+  // lücke, ni budget inventés. Le Soll de la Leitung (réglage lu) reste.
+  const ohneFake = () => !!(PL.ohneFakezahlen && PL.ohneFakezahlen());
+  function ketteGelesen() {
+    const ak = PL.appKette ? PL.appKette() : null, a = A.kette();
+    return { echt: false, gelesen: !!ak, luecke: null, engpass: ak && Number.isFinite(ak.engpass) ? ak.engpass : null, engpassZiel: null, unterZiel: null, basis: null, budget: null,
+      glieder: a.glieder.map((g) => { const x = ak && ak.glieder ? ak.glieder[g.nr - 1] : null, m = !!(x && x.gemessen && typeof x.ist === "number"), s = eins(`soll.glied.${g.nr}`), v = s ? wert(s, s.k) : null;
+        return { nr: g.nr, label: g.label, gemessen: m, ist: m ? x.ist : null, verlust: m && typeof x.verlust === "number" ? x.verlust : null, zielAnteil: typeof v === "number" ? v / 100 : null, zielStd: null, quelle: m ? "Leitstand" : null, gedeckelt: null, unterZiel: null }; }) };
+  }
   function kette(probe) {
+    if (ohneFake()) return ketteGelesen();
     const a = A.kette();
     if (!E || !WELT) { return { echt: false, luecke: a.luecke, engpass: a.engpass, engpassZiel: null, unterZiel: null, glieder: a.glieder.map((g) => { const s = eins(`soll.glied.${g.nr}`), v = s ? wert(s, s.k) : null; return { nr: g.nr, label: g.label, gemessen: g.gemessen, ist: g.stunden, zielAnteil: typeof v === "number" ? v / 100 : null, zielStd: null, quelle: null, unterZiel: null }; }) }; }
     const k = E.kette.summe(WELT), soll = E.kette.sollJeGliederVoll(sollZeilen(probe), {}), basis = k.glieder[0].gemessen ? k.glieder[0].wirksam : null, lu = E.kette.sollLuecken(k, soll), eng = E.kette.engpassNachSoll(k, soll);
@@ -123,9 +134,9 @@
       glieder: k.glieder.map((g) => { const s = soll[g.nr]; return { nr: g.nr, label: g.label, gemessen: g.gemessen, ist: g.stunden, verlust: g.verlust, zielAnteil: g.nr === 1 ? 1 : s ? s.wert : null, zielStd: g.nr === 1 ? basis : s ? E.kette.sollJeGlied(basis, s.wert) : null,
         quelle: g.nr === 1 ? "aus dem Vertrag" : s ? QUELLE_WORT[s.quelle] || s.label : null, gedeckelt: s ? s.gedeckelt || null : null, unterZiel: lu[g.nr] != null ? lu[g.nr] : g.gemessen && g.nr > 1 ? 0 : null }; }) };
   }
-  let KETTE = null; const ketteJetzt = () => KETTE || (KETTE = kette());
+  let KETTE = null; const ketteJetzt = () => (ohneFake() ? ketteGelesen() : KETTE || (KETTE = kette()));   // HOTFIX 19.12. : clé AN, toujours la dernière lecture de l'app
   // le poids de chaque profil dans l'écart (fonction de l'app : profilSollAusGesamt)
-  function gewichte() { if (!E || !WELT) return null; try { const k = E.kette.summe(WELT); return E.kette.profilGewichte(k, E.kette.sollJeGliederVoll(sollZeilen(), {}), []); } catch (e) { return null; } }
+  function gewichte() { if (ohneFake() || !E || !WELT) return null; try { const k = E.kette.summe(WELT); return E.kette.profilGewichte(k, E.kette.sollJeGliederVoll(sollZeilen(), {}), []); } catch (e) { return null; } }
   // le câblage : ce que le réseau reconnaît (183 liens) et ce qu'il ferait pour un fait — n'écrit rien
   const draht = () => { if (!E) return null; if (!DRAHT) { try { DRAHT = E.netz.verdrahten({ stichtag: "2026-12-14" }); } catch (e) { console.error(e); DRAHT = null; } } return DRAHT; };
   const netz = () => { if (!E) return null; if (!NETZ) { try { NETZ = E.netz.bauen({ stichtag: "2026-12-14" }); } catch (e) { console.error(e); NETZ = null; } } return NETZ; };
@@ -160,7 +171,7 @@
   const autopilotAn = (dom) => { const d = domStand(dom || "netz"); return d.an === true; };
   // la boucle de réglage de l'app (regelschleife.schritt / starten) : le levier proposé pour la halte où ça coince — rien n'est écrit
   function schleife(gestartet) {
-    if (!E || !WELT) return null;
+    if (ohneFake() || !E || !WELT) return null;   // HOTFIX 19.12. : clé AN, la boucle ne tourne pas sur l'Übungswelt
     try { const k = E.kette.summe(WELT), soll = E.kette.sollJeGliederVoll(sollZeilen(), {}); let z = E.regelschleife.schritt(null, { kette: E.kette.mitSollEngpass(k, soll), aus: [], jetzt: "2026-12-14T06:00:00.000Z" });
       if (gestartet && z && z.stand === "vorschlag") z = E.regelschleife.starten(z, "2026-12-14T06:10:00.000Z");
       return z ? Object.assign({ messAbstandStd: E.regelschleife.MESS_ABSTAND_MS / 3600000 }, z) : null; } catch (e) { return null; }

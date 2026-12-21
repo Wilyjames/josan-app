@@ -30,7 +30,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath } from "node:url"; import { istPaie } from "../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12)
 import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
 import { registreLesen } from "../../../scripts/v10/lauf4/liens-format.mjs";
@@ -162,7 +162,8 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
 
   it("④ aucune porte d'écriture du Gate Sweep n'est oubliée", () => {
     const gs = lies("src/diagnose/gate-sweep.json");
-    const schreibend = gs.tore.filter((t) => t.schreibend).map((t) => t.porte).sort();
+    const schreibend = gs.tore.filter((t) => t.schreibend && !istPaie(t.datei)).map((t) => t.porte).sort();   // garde de paie (a) : une porte de paie n'est pas relevée…
+    expect(erste.quellen.gateSweep.horsReleve.portes, "…mais elle est NOMMÉE hors relevé, toutes, et rien d'autre").toEqual(gs.tore.filter((t) => t.schreibend && istPaie(t.datei)).map((t) => t.porte).sort());
     // LE PLANCHER EN DUR EST RETIRÉ (14.10.2026). Il disait « au moins 513
     // portes », chiffre du 12.10 au soir. Un plancher daté ne garde rien le
     // jour où le code en porte davantage, et il faut le recalibrer à chaque
@@ -204,7 +205,8 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
       expect(zeileVon(r.doc, r.zeile)).not.toBeNull();
     }
     const c = erste.quellen.documents;
-    expect(c.eintraege).toBe(c.bestaetigt + c.gestrichen + c.ohneLien);
+    expect(c.eintraege).toBe(c.bestaetigt + c.gestrichen + c.ohneLien + (c.horsReleve || 0));   // + hors relevé (paie, garde de paie), chacun nommé :
+    expect(erste.quellen.gateSweep.horsReleve.documents.length).toBe(c.horsReleve || 0);
     // UNE RADIATION SIGNÉE PORTE SA DÉCISION. Un lien rayé sort du registre,
     // mais sa décision, son motif et sa preuve restent lisibles : sans quoi la
     // rayure se relirait comme un oubli, et quelqu'un redemanderait pourquoi.
@@ -326,7 +328,7 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     // chaque porte d'écriture et chaque fonction nommée, sans lui interdire de
     // porter en plus une entrée qu'un relevé plus ancien fabriquait (l'entrée
     // de clef vide des deux lignes sans `szenario`).
-    const gsSchreibend = lies("src/diagnose/gate-sweep.json").tore.filter((t) => t.schreibend).map((t) => t.porte);
+    const gsSchreibend = lies("src/diagnose/gate-sweep.json").tore.filter((t) => t.schreibend && !istPaie(t.datei)).map((t) => t.porte);   // paie : hors relevé (garde de paie)
     const szenarien = lies("src/diagnose/seiten-abdeckung.json").zeilen.map((z) => z.szenario).filter(Boolean);
     const manque = [
       ...gsSchreibend.filter((p) => !registre.portes[p]).map((p) => `porte ${p} absente du registre posé`),

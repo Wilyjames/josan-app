@@ -15,7 +15,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+// I163j (C2-WACHE-TRANSITIF, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
+// de paie atteints (rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.
+vi.mock("../../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));   // rechte.js:15, roles.js:1
+vi.mock("../../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));   // backendFlag.js:413, lnAbgleich.js:28, lnOptimierung.js:38, zeitbefund/*
+vi.mock("../../../../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -271,19 +276,30 @@ describe("⑥ gardes", () => {
     const i = "src/modules/tagesbericht/index.js";
     const neu = lies(i).split("\n"), vor = alt(i).split("\n");
     expect(neu.length).toBe(vor.length);
-    const ohneHz = (z) => z.replace(' import { mitAudit104 } from "../v2/audit104/HeuteZuerst.jsx"; import { useV2Verdikte } from "../v2/anschluss/EchtAnsicht.jsx";', "")   // RACCORD (19.12) : « Heute zuerst » (concept:v2_audit_10_4_1219)
+    const ohneHz = (z) => z.replaceAll("gemeinsamMeine(gemeinsamOffen(zustandStand()))", "gemeinsamOffen(zustandStand())").replace(' import { gemeinsamMeine } from "../zwillingRegler/conceptReste/gemeinsamFilter.js";', "").replace(' import { zieleQuelleLesen } from "./zieleQuelle.js";', "").replace(' import { mitAudit104 } from "../v2/audit104/HeuteZuerst.jsx"; import { useV2Verdikte } from "../v2/anschluss/EchtAnsicht.jsx";', "")   // RACCORD (19.12) : « Heute zuerst » (concept:v2_audit_10_4_1219)
       .replace("mitAudit104(mitV2Mz(", "mitV2Mz(")
-      .replace(', { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: (drole) => import("../koordination/repository.js").then((m) => m.koordinationRepository.uebersicht({ drole })), gemeinsamQuelle: { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null) }, useVerdikte: useV2Verdikte })', "")
-      .replace(" · « Heute zuerst » : concept:v2_audit_10_4_1219 (AUS : l'élément d'hier, rien n'est lu ; koordination chargée à la demande)", "");
+      .replace(', { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: zieleQuelleLesen, gemeinsamQuelle: { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null) }, useVerdikte: useV2Verdikte })', "")
+      .replace(" · « Heute zuerst » : concept:v2_audit_10_4_1219 (AUS : l'élément d'hier, rien n'est lu ; koordination chargée à la demande)", "").replace(' import { codeVorladenPlanen } from "../planspiel1215/host/codeVorladen1219.js"; codeVorladenPlanen();', "").replace(" · VITESSE 4 : perf:planspiel_vorladen_1219 (AUS : rien de planifié)", "")   // SELBST (19.12) : VITESSE 4, perf:planspiel_vorladen_1219
+      .replace(' import { rueckgabeTorSetzen } from "../v2/a53/rueckgabeLesen.js";', "").replace(/ rueckgabeTorSetzen\(\{ rpc: .*? \} \}\);   \/\/ A53-3 : la porte des décisions du retour, posée hors v2 \(AUS : jamais appelée\) · V2-MZ/, "   // V2-MZ");   // V2-MZ A53-3 (fix:v2_a53_rueckweg_1219) : la porte des décisions du retour, posée hors v2
     const zurueck = (z) => ohneHz(z).replace(' import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js";', "")
       .replace("{ mitGemeinsamerListe, gemeinsamOffen }", "{ mitGemeinsamerListe }")
       .replace("mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen(), { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null), abonnieren: zustandAbonnieren, version: zustandVersion })", "MeinZwillingSchirm")
-      .replace("   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)", "");
+      .replace("   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)", "").replace(' import { codeVorladenPlanen } from "../planspiel1215/host/codeVorladen1219.js"; codeVorladenPlanen();', "").replace(" · VITESSE 4 : perf:planspiel_vorladen_1219 (AUS : rien de planifié)", "");   // P (19.12) : perf:planspiel_vorladen_1219, la ligne d'imports de tagesbericht/index.js complétée (1 ligne, aucune ajoutée)
     neu.forEach((z, k) => expect(zurueck(z), `ligne ${k + 1}`).toBe(vor[k]));
   });
+  // RACCORD (19.12, ordre COORD) : App.jsx a reçu, après la base, R7-FIX (reprise/wochenplan-gleichzeitig-1218, clé
+  // fix:wochenplan_gleichzeitig_1218 AUS → la liste d'hier, titelKonflikt null) : 3 lignes existantes complétées, aucune
+  // ajoutée. Sa base devient 7c9d345f77 (même correctif que ecrans-172, 276014a48f) ; le test suivant prouve l'écart.
+  const R7 = "7c9d345f77";
+  const basisVon = (p) => (p === "src/legacy/App.jsx" ? execFileSync("git", ["show", `${R7}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 28 }).toString() : alt(p));
   it("App.jsx, AssistentFrage.jsx et les autres fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
-      "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === alt(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === basisVon(p) ? "" : `${p} modifié`).toBe("");
+  });
+  it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées) ; aucune ligne ajoutée", () => {
+    const a = alt("src/legacy/App.jsx").split("\n"), b = basisVon("src/legacy/App.jsx").split("\n");
+    expect(b.length).toBe(a.length);
+    expect(a.map((z, i) => (z === b[i] ? null : i + 1)).filter(Boolean)).toEqual([96, 9892, 22457]);
   });
   it("mz/ : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/ansicht/mz");
@@ -316,7 +332,7 @@ describe("⑦ LOT 2 · §10.2 « Wo werde ich gebraucht? » (clé concept:v2_lib
     }
   });
   it("AN : la ligne au-dessus du bloc ; eigene = les actions ; liste commune comptée à part (hors Netz), jamais additionnée", () => {
-    karte({ ...MZ, [V2_LIBELLEN]: "an" });
+    karte({ ...MZ, [V2_LIBELLEN]: "an", [V2_ECHTE_DATEN]: "aus" });   // KOPIE-BANK (V2-RECETTE 19.12) : ce test affirme la copie → echte_daten figée AUS
     expect(gemeinsamZahl(QUELLE)).toBe(3);   // la file unique, hors étapes du Netz (même règle que « Auch in deiner Liste »)
     const html = r(h(V2MeinZwilling, { profile: ["einsatzleiter"], gemeinsamQuelle: QUELLE }));
     expect(html.indexOf('data-anker="v2.libell"')).toBeLessThan(html.indexOf('data-anker="v2.mz"'));
@@ -326,7 +342,7 @@ describe("⑦ LOT 2 · §10.2 « Wo werde ich gebraucht? » (clé concept:v2_lib
     expect(html).toContain("Meine Aufgaben öffnen");
   });
   it("zéro réel : « Heute keine eigenen Schritte oder Aufträge offen » et « Wo werde ich gebraucht? » ; liste non lue dite", () => {
-    karte({ ...MZ, [V2_LIBELLEN]: "an" });
+    karte({ ...MZ, [V2_LIBELLEN]: "an", [V2_ECHTE_DATEN]: "aus" });   // KOPIE-BANK (V2-RECETTE 19.12) : ce test affirme la copie → echte_daten figée AUS
     const html = r(h(V2MeinZwilling, { profile: ["statistiker"] }));
     expect(html).toContain("Heute keine eigenen Schritte oder Aufträge offen");
     expect(html).toContain("Wo werde ich gebraucht?");

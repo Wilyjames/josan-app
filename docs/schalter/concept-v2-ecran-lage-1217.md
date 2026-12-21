@@ -19,3 +19,8 @@ Lue par `src/modules/v2/ansicht/schalter.js` (`v2LageAn`) ; montée par `src/mod
 - Marque « neu · V2 » et cadre pointillé or sur l'ajout.
 
 Paie : rien lu, rien écrit. Aucun message, aucune affectation.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Tranche 17.2, in der Allumage-Reihenfolge zuerst (POSE-N-LISTE #160).
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

@@ -23,7 +23,7 @@
 //  Tür und Haken : KERN K1-UMZUG-U1 v2c (c52db4b7b, gemergt). DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { createHash } from "node:crypto";
 import path from "node:path";
 import process from "node:process";

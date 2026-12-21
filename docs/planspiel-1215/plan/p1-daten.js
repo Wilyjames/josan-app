@@ -55,7 +55,7 @@ window.PL = (() => {
     [/\b([Hh])inter einem Schlüssel\b/g, "$1inter einem Schalter der App"], [/\s*\([a-z]+:[a-z_]+\)/g, ""],
     [/ {2,}/g, " "],
   ];
-  const klarRoh = (t) => { let s = String(t == null ? "" : t); for (const [re, neu] of KLAR) s = s.replace(re, neu); return s.trim(); };
+  const klarRohGanz = (t) => { let s = String(t == null ? "" : t); for (const [re, neu] of KLAR) s = s.replace(re, neu); return s.trim(); }; const KLAR_MERK_1219 = (() => { try { return typeof window.PL_OUVERTURE_1219 === "function" && window.PL_OUVERTURE_1219() === true ? new Map() : null; } catch (e) { return null; } })(); const klarRoh = (t) => { if (!KLAR_MERK_1219) return klarRohGanz(t); const k = String(t == null ? "" : t); let v = KLAR_MERK_1219.get(k); if (v === undefined) { v = klarRohGanz(k); KLAR_MERK_1219.set(k, v); } return v; };   // perf:planspiel_ouverture_1219 : AN, chaque texte n'est nettoyé qu'une fois (fonction pure) ; AUS : comme avant
 
   // ---------- les codes deviennent des mots ----------
   // Le relevé nomme parfois une chose par son code (signal « schicht_problem », Ablauf « abwesenheit_ersatz », clé « zwilling:… »).

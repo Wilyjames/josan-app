@@ -13,7 +13,8 @@ import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
-import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
+import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";   import * as __torRechte from "src/lib/rechte.js"; import * as __torProfile from "src/lib/fixProfileSicht1216.js"; import * as __torFaul from "src/components/FaulerBildschirm.jsx";   // A61 : la scène remplit la porte appTor comme l'app (forme « from », seule réécrite par buendeln)
+import { appTorSetzen as __torSetzen, appTorTeil as __torTeil } from "src/modules/v2/kern/appTor.js"; import { createElement as __torH } from "react"; __torSetzen({ faul: __torFaul.default, h: __torH, hatRecht: __torRechte.hatRecht, meineProfile: __torProfile.meineProfile }); window.__porteLeer = () => ["faul", "h", "hatRecht", "meineProfile"].filter((k) => typeof __torTeil(k) !== "function");   // I146b : porte A61 remplie EXPLICITEMENT (le dépôt en effet de bord peut ne pas s'exécuter dans l'iife)
 window.__zeigen = () => {
   const karte = { "concept:v2_ecran_krise_1217": "an", "concept:v2_ressourcen_1219": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
@@ -37,7 +38,9 @@ describe("C2-MAQUETTE · V2Nachweis (concept 7.9) contre la maquette", () => {
       if (!b.browser) return ctx.skip(b.grund);
       const page = await seite(b, { breite, dunkel });
       await page.evaluate(() => window.__zeigen());
+      expect(await page.evaluate(() => window.__porteLeer()), "porte A61 : faul, h, hatRecht, meineProfile sont des fonctions").toEqual([]);   // I146b
       await page.locator(`${Z} [data-engagement]`).first().waitFor();
+      expect((await page.locator(Z).innerText()).trim().length, "écran monté, non vide").toBeGreaterThan(0);   // I146b
       // la maquette : ajout V2 marqué, sous la Krise existante, bandeau « Kopie » dans l'ajout
       expect(await page.locator(`${Z} .v2e-neu .v2e-marke`).count(), wo).toBe(1);
       expect(await page.locator(`${Z} [data-v2-kopie]`).count()).toBe(1);

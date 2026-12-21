@@ -1,5 +1,7 @@
 # vernetzung:wirkung_<domaine>_1217
 
+**Profil** : Büro mit Zwilling-Regler — „Mein Zwilling“, „Aufträge des Zwillings“ je Bereich; Lohn nur nach Ja, eingestellt von der Geschäftsführung im Planspiel. Rechte unverändert.
+
 **Clés** (une par domaine, chacune = "an" dans `read_from`) : `vernetzung:wirkung_verw_1217`, `vernetzung:wirkung_plan_1217`, `vernetzung:wirkung_terrain_1217`, `vernetzung:wirkung_ln_1217`, `vernetzung:wirkung_projekte_1217`, `vernetzung:wirkung_res_1217`, `vernetzung:wirkung_komm_1217`, `vernetzung:wirkung_netz_1217`, `vernetzung:wirkung_geld_1217` et `vernetzung:wirkung_notation_1217`.
 - Chacune agit **avec** la maîtresse `concept:vernetzung_1217` et la clé des exécuteurs `vernetzung:ausfuehrer_1217` (V5).
 - Toutes sont AUS par défaut.
@@ -118,3 +120,9 @@ Ordre de la Chefin : « tous les Abläufe reliés, paie comprise… quand on par
   - `lauf.js` : lohn rejoint les domaines (`wirkungAn("lohn")`) ; `stufe.js` : le plafond 0 « Schutz: Lohn » ne tient plus clé AN (source `lohnWirkung`) ; `ereignis.js` : une suite de paie part comme les autres clé AN.
 - **Serveur** : migration `20261217202300_vernetzung_paie.sql` (+ inverse exact) : `vernetzung_wirkung_an` connaît lohn ; `vernetzung_stufe` lève le plafond 0 de la paie clé AN. Aucune donnée, aucun niveau changé : la Chefin règle la paie dans le Planspiel.
 - **Clé AUS** : rien n'est enregistré, la paie reste à son plafond 0, l'app est identique.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — für jeden Bereich AUSSER lohn und projekte: vernetzung:wirkung_lohn_1217 und vernetzung:wirkung_projekte_1217 bleiben AUS (manuell, auf Wunsch des Chefs).
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

@@ -14,8 +14,9 @@ describe("LOT C · P079-01 — « + Mitarbeiter » sans le droit : ni clic, ni l
     expect((await jsxAusfuehren(KNOPF, { tt: (x) => x, maDarf: true, add: () => {} })).props.disabled).toBe(false);
   });
   it("les deux boutons « + Mitarbeiter » sont maintenant gardés : `add` (qui écrit la trace) n'est plus atteignable sans le droit", async () => {
-    const unten = zeile('{maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>');
-    expect(unten).toContain('{tt("+ Mitarbeiter")}</button>:null}');
+    // registre exact : 164d54c901 (18.12, ladewache ⑦) enveloppe le bouton du bas (sous stammdaten:ma_anlage_1218) ; la garde maDarf est inchangée
+    const unten = zeile('{maDarf?(x=>maAnlage?<span style={{display:"contents"}} onClickCapture={maAnlageKlick}>{x}</span>:x)(<button className="btn-addp" style={{marginTop:10}} onClick={add}>');
+    expect(unten).toContain('{tt("+ Mitarbeiter")}</button>):null}');
     let rufe = 0;
     const el = await jsxAusfuehren(KNOPF, { tt: (x) => x, maDarf: false, add: () => { rufe++; } });
     if (!el.props.disabled) el.props.onClick();   // un bouton inerte ne reçoit pas de clic

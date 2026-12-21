@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["sicherheit:f2b_nur_service_1217"]` = "an" (AUS par défaut), serveur seulement.
 
+**Profil** : Kein Bildschirm: die Server-Gesten f2b nur noch für den service_role; jedes andere Konto, Geschäftsführung eingeschlossen, wird abgelehnt (der Client ruft sie nicht). Rechte enger.
+
 **Rückweg** : clé AUS → `zwilling_f2b_anwenden()` et `zwilling_f2b_zurueck()` rendent, pour chaque appelant, ce que rendait
 le corps de 20261213700000 (banc ②). Rien n'est écrit au journal. Inverse SQL :
 `supabase/rollback/20261217410000_c14_f2b_nur_service_inverse.sql`. Il remet les deux corps de 700000 à l'octet et retire

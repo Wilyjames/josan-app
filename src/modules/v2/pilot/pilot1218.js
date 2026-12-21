@@ -20,6 +20,12 @@ import { uebergangPruefen } from "./plan.js";
 export const V2_PILOT = "concept:v2_pilot_1218";
 export const pilotAn = () => { try { return schalterAn(V2_PILOT) === true; } catch { return false; } };
 
+/** Lot 25 (§17.4 « rejouer chaque correction avec le cas qui l'a révélée », 20.12) : clé fix: livrée AUS. AN → UNE règle de
+ *  correction : le rejeu vert doit porter sur le cas qui a révélé la différence (`ausloeser`) ; un autre cas ne ferme pas la
+ *  fiche. AUS ou `ausloeser` absent → la règle d'hier, à l'octet. */
+export const V2_PILOT_ABWEICHUNG = "fix:v2_pilot_abweichung_1220";
+export const abweichungAn = () => { try { return schalterAn(V2_PILOT_ABWEICHUNG) === true; } catch { return false; } };
+
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const istObjekt = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 
@@ -80,7 +86,7 @@ export function abweichungenFinden(zeilen = []) {
  *             nachgespielt?: { fall, ergebnis: "gruen"|"rot" } }
  * → { id, vollstaendig, fehlt: [text], grund: text|null, korrektur: bool, nachgespielt: "gruen"|"rot"|"fehlt"|"nicht noetig" }
  */
-export function abweichungPruefen(eintrag = {}) {
+export function abweichungPruefen(eintrag = {}, { an = abweichungAn } = {}) {
   const e = istObjekt(eintrag) ? eintrag : {};
   const ent = istObjekt(e.entscheidung) ? e.entscheidung : {};
   const fehlt = [];
@@ -99,6 +105,10 @@ export function abweichungPruefen(eintrag = {}) {
     nachgespielt = n && txt(n.fall) && (n.ergebnis === "gruen" || n.ergebnis === "rot") ? n.ergebnis : "fehlt";
     if (nachgespielt === "fehlt") fehlt.push("Korrektur nicht mit dem auslösenden Fall nachgespielt");
     if (nachgespielt === "rot") fehlt.push("Nachspiel mit dem auslösenden Fall ist rot");
+    if (nachgespielt === "gruen" && txt(e.ausloeser) && txt(e.ausloeser) !== txt(n.fall) && an() === true) {   // lot 25
+      nachgespielt = "anderer fall";
+      fehlt.push("Nachspiel nicht mit dem auslösenden Fall: ein anderer Fall wurde nachgespielt");
+    }
   }
   return { id: txt(e.id), vollstaendig: fehlt.length === 0, fehlt, grund: grund ? GRUENDE[grund] : null, motiv: grund ? GRUND_ZU_MOTIV[grund] : null, korrektur, nachgespielt };
 }
@@ -139,10 +149,10 @@ export function aussetzenPruefen(befunde = {}) {
  * eingabe : { abweichungen: [eintrag P1 + { wichtig? }], recetteGruen: bool|null, stoppGetestet: bool|null, rollen: {} }
  * → { naechste: "vorbereitung"|"lesepilot", gruende: [text], offen: n, uebergang: { entscheidung, offen, punkte } }
  */
-export function passageEntscheiden({ abweichungen = [], recetteGruen = null, stoppGetestet = null, rollen = {} } = {}) {
+export function passageEntscheiden({ abweichungen = [], recetteGruen = null, stoppGetestet = null, rollen = {}, an = abweichungAn } = {}) {
   const gruende = [];
   const liste = Array.isArray(abweichungen) ? abweichungen : [];
-  const offen = liste.filter((e) => istObjekt(e) && e.wichtig !== false && !abweichungPruefen(e).vollstaendig).length;
+  const offen = liste.filter((e) => istObjekt(e) && e.wichtig !== false && !abweichungPruefen(e, { an }).vollstaendig).length;
   if (offen) gruende.push(`${offen} wichtige Abweichung${offen === 1 ? "" : "en"} nicht erklärt`);
   if (recetteGruen !== true) gruende.push(recetteGruen === false ? "Tests des Umfangs nicht grün" : "Tests des Umfangs: nicht gemessen");
   if (stoppGetestet !== true) gruende.push(stoppGetestet === false ? "Stopp nicht getestet" : "Stopp-Test: nicht gemessen");

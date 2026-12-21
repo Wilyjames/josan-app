@@ -1,5 +1,7 @@
 # Planspiel · MONTAGES 1218 — Zentrale, Quartiere, tampon des sources, catalogue 1217 (côté hôte)
 
+**Profil** : Zentrale nur Leitung (Geschäftsführung `chefin`, Administrator `master`); Knopf „Quartiere“ und Quellen-Stempel für die Büro-Profile mit Planspiel. Nur lesend, Rechte unverändert.
+
 **Clés** (toutes AUS par défaut, lues comme les autres `read_from[…] = "an"`) : `planspiel:quartier_autopilot_1218` (Zentrale E6),
 `planspiel:quartiere_echt_1218` avec `concept:v2_echte_daten_1217` (Quartiere E5), `concept:v2_quellen_1218` (tampon des sources),
 `planspiel:katalog_1217_1218` (catalogue 1217, D1 / D1b). Toutes n'agissent que dans la ville (`concept:planspiel_1215`, profils du
@@ -36,3 +38,13 @@ d'hier, aucun tampon, aucun lecteur de montage chargé, la ville lit le catalogu
 captures : `docs/plan-1217/planspiel-montagen/` (Zentrale et Quartiere, 390 / 768 / 1440 / 1920, clair et sombre).
 
 **Retour** (Rückweg) : remettre les clés à AUS (aucun état serveur ; rien à défaire).
+
+**Au téléphone** (correction du 19.12., voir `planspiel-design-premium-1218.md`) : le titre prend au moins la hauteur du bouton
+« Quartiere » ; rien de ce qui suit le titre (Zeitleiste, journal E3) ne passe sous le bouton.
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung (`planspiel:quartier_autopilot_1218`, Zentrale E6) : an** — lecture seule, Leitung seule ; lectures par les portes du Steuerpult. Ce qui n'est pas lu dit « nicht gelesen », aucune écriture, hors R3.
+**À allumer avec** : `planspiel:innen_ansicht_1218` (la couche des intérieurs, paquet PLANSPIEL intérieurs, après le HOTFIX keine_fakezahlen). Les Quartiere (`planspiel:quartiere_echt_1218`) et le tampon demandent `concept:v2_echte_daten_1217` et `concept:v2_quellen_1218` ; ce ne sont pas des prérequis de la Zentrale. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:quartier_autopilot_1218' where key = 'read_from';` (les éléments de l'Autopilot rouvrent leur intérieur d'hier).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Le Bereich Geld de l'Autopilot est montré, pas réglé ; la paie n'est ni lue ni montrée.

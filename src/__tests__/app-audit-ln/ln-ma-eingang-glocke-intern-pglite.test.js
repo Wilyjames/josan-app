@@ -9,6 +9,7 @@
 //   VERT  (avec 412000) : 'probe' après ; le dépôt passe dans les deux cas ; le chemin normal ne change pas.
 //  PGlite + toutes les migrations sauf 412000 (w4/_ma-schreiben.js). DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -69,8 +70,8 @@ describe("cloche du dépôt MA : josan.intern rendu tel quel", () => {
   it("pose : rejouable ; même corps que 210000 hors la lecture de v_intern ; mêmes droits", async () => {
     const acl = async () => (await db.query("select proacl::text a, prosecdef s from pg_proc where oid = 'public.ln_ma_eingang_glocke_trg()'::regprocedure")).rows[0];
     const vor = await acl();
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(MIG_PFAD, "utf8")));
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(MIG_PFAD, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(MIG_PFAD, "utf8"))));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(MIG_PFAD, "utf8"))));
     expect(await acl()).toEqual(vor);
     const koerper = (f) => { const t = fs.readFileSync(f, "utf8"); return t.slice(t.indexOf("\nas $$"), t.indexOf("end $$;")); };
     const alt = koerper(path.join(process.cwd(), "supabase", "migrations", "20261128210000_ln_ma_eingang_glocke.sql")).split("\n").filter((l) => !/^\s*--/.test(l));
@@ -97,7 +98,7 @@ describe("cloche du dépôt MA : josan.intern rendu tel quel", () => {
   it("aller → retour (corps de 210000) → re-aller", async () => {
     const m = async () => (await db.query("select md5(prosrc) m from pg_proc where oid = 'public.ln_ma_eingang_glocke_trg()'::regprocedure")).rows[0].m;
     const neu = await m();
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE, "utf8"))));
     const zurueck = await m();
     expect(zurueck).not.toBe(neu);
     await db.exec("begin");
@@ -105,7 +106,7 @@ describe("cloche du dépôt MA : josan.intern rendu tel quel", () => {
     await db.exec(t.slice(t.indexOf("create or replace function public.ln_ma_eingang_glocke_trg()"), t.lastIndexOf("drop trigger if exists")));
     expect(await m()).toBe(zurueck);
     await db.exec("rollback");
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(MIG_PFAD, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(MIG_PFAD, "utf8"))));
     expect(await m()).toBe(neu);
   });
 });

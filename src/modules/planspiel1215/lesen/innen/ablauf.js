@@ -17,7 +17,7 @@
 import { katalog1217Angereichert, id1217 } from "../katalog1217.js";
 import { pupitreLesen, DOMAENE_NAME, STUFE_NAME } from "../pupitre.js";
 import PUPITRE from "../pupitre.gen.json";
-import { NICHT_GELESEN, LEITUNG, BUERO, txt, liste, istObj, isoTag, namenRegel, nichtGelesenEintrag, nachLink } from "./_innen.js";
+import { NICHT_GELESEN, LEITUNG, BUERO, txt, liste, istObj, isoTag, namenRegel, nichtGelesenEintrag, nachLink, gestenBauen, gestenNullAn, ausloeserText, ablaufOhnePfadAn, ablaufTitelVon } from "./_innen.js";
 import { kwVon, kwPlus } from "./kw.js";
 
 export const DOMAENE = "ablauf";
@@ -93,14 +93,18 @@ export function lesenInnenAblauf(quellen = {}, { profil = null, heute = null, re
   const tag = isoTag(heute) || null;
   const kwHeute = (tag && kwVon(tag)) || null;
   const kwZiel = (typeof kw === "string" && kwPlus(kw, 0)) || kwHeute;
-  const kopf = { domaene: DOMAENE, ablaufId: id, titel: txt(a.name) || id };
+  // fix:planspiel_ablauf_ohne_pfad_1220 : AN, un titre qui porte un nom de fichier (catalogue : « … aus App.jsx … ») prend le titre de son
+  // premier pas sans chemin (texte du catalogue, rien d'inventé), sinon « Ablauf ».
+  const ohnePfad = ablaufOhnePfadAn(q);
+  const titelVon = (x) => ablaufTitelVon(x, ohnePfad);
+  const kopf = { domaene: DOMAENE, ablaufId: id, titel: titelVon(a) || id };
 
   if (istPaie(a)) {
     return { ...kopf, paie: true,
       stand: { heute: tag || NICHT_GELESEN, kw: kwHeute || NICHT_GELESEN, quellen: {} },
       objekte: [{ id: `ablauf:${id}`, art: "ablauf", titel: kopf.titel, zustand: "manuell", zustandText: "Lohn: manuell", stand: null,
         werte: { bereich: DOMAENE_NAME.lohn || "Lohn", laeuft: "Lohn: manuell" }, innen: null }],
-      links: [], ablaeufe: [], signale: [], gesten: [], nichtGelesen: [] };
+      links: [], ablaeufe: [], signale: [], gesten: gestenNullAn(q) ? NICHT_GELESEN : [], nichtGelesen: [] };   // GESTEN 1219 : paie, aucune geste montrée — AN « nicht gelesen »
   }
 
   // Stufen, Obergrenzen, signal, comptes d'ordres : LE relevé du Steuerpult (pupitreLesen), jamais recalculé ici
@@ -160,9 +164,9 @@ export function lesenInnenAblauf(quellen = {}, { profil = null, heute = null, re
       werte: {
         traeger: pr ? wer(pr) : NICHT_GELESEN,
         ...(liste(s.auch).length ? { auch: liste(s.auch).map((x) => wer(txt(x))) } : {}),
-        ecran: txt(s.ecran) || NICHT_GELESEN,
+        ...(ablaufOhnePfadAn(q) ? {} : { ecran: txt(s.ecran) || NICHT_GELESEN }),   // fix:planspiel_ablauf_ohne_pfad_1220 : AN = pas de chemin de code à l'écran
         recht: txt(s.recht) || NICHT_GELESEN,
-        ausloeser: txt(s.ausloeser) || NICHT_GELESEN,
+        ausloeser: ausloeserText(s.ausloeser),   // { art, von } du catalogue → allemand (AUSLÖSER 1219)
         obergrenze: pz ? stufeText(pz.deckel) : NICHT_GELESEN,
         wirksam: stufenGelesen && pz ? stufeText(Math.min(pa.wirksam, pz.deckel)) : NICHT_GELESEN,
         rueckweg: pz ? pz.rueckweg : NICHT_GELESEN,
@@ -222,7 +226,7 @@ export function lesenInnenAblauf(quellen = {}, { profil = null, heute = null, re
   return {
     ...kopf,
     stand: { heute: tag || NICHT_GELESEN, kw: kwHeute || NICHT_GELESEN, quellen: quellenStand },
-    weiter: liste(a.weiter).filter(ablaufInnen).map((w) => ({ id: ablaufInnenId(w), titel: txt(index().get(ablaufInnenId(w)).name) || w })),
+    weiter: liste(a.weiter).filter(ablaufInnen).map((w) => ({ id: ablaufInnenId(w), titel: titelVon(index().get(ablaufInnenId(w))) || w })),
     woche: kwZiel ? { kw: kwZiel, vor: kwPlus(kwZiel, -1), nach: kwPlus(kwZiel, 1), heute: kwHeute } : null,
     objekte,
     links: links.sort(nachLink),
@@ -230,7 +234,10 @@ export function lesenInnenAblauf(quellen = {}, { profil = null, heute = null, re
       schritte: schritte.map((s) => ({ nr: s.nr, titel: txt(s.titel), offen: auftraegeGelesen ? offen.filter((o) => txt(o.schritt) === txt(s.gesteId)).length : NICHT_GELESEN })),
       objekte: offen.map((o) => `auftrag:${txt(o.id)}`).sort() }],
     signale,
-    gesten: [],
+    // GESTEN 1219 (question de PLANSPIEL : « 0 Gesten » ; clé fix:planspiel_gesten_null_1219, AUS = [] comme hier) : AN, les gestes
+    // de CET Ablauf, une par geste de ses pas (paie exclue) ; leur lien profond n'est pas lu ici (aucune table d'écrans pour un Ablauf
+    // transversal) → link « nicht gelesen ». Aucune geste montrable (pas tus : absence, paie ; ou aucun pas) → « nicht gelesen », jamais 0.
+    gesten: !gestenNullAn(q) ? [] : ((g) => (g.length ? g : NICHT_GELESEN))(gestenBauen([{ ...a, schritte }], [], () => null)),
     nichtGelesen,
     ...(Object.keys(namen).length || maSelbst ? { namen } : {}),
   };

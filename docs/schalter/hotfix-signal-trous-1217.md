@@ -5,6 +5,8 @@ Lu dans la carte déjà lue, en plus de `concept:signale_v2_1216` : `src/modules
 (`TROUS_SCHALTER`, `signalAktiv`) ; appelant : `src/lib/zwilling/katalogTor.js` (`planspielPlan(karte)`).
 Aucune migration (201800 non écrite, raison plus bas).
 
+**Profil** : Kein Bildschirm: Signalplan ordnet weitergegebene Josan-Fragen dem zuständigen Profil zu (laut Katalog Teamleitung); kein Versand mehr oder weniger. Rechte unverändert.
+
 **Rückweg** : clé absente ou ≠ "an" → `kanalFuer`, `signaleFuerProfil`, `empfaengerFuerRegel` et `planspielPlan` rendent
 exactement ce qu'ils rendaient avant K7 (le signal `assistent_relais` n'existe pas pour eux). Rien n'est écrit, rien à défaire.
 

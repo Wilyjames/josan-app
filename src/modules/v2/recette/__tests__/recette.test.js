@@ -1,8 +1,9 @@
 // V2 · R-C vague 2 — LE BANC DE RECETTE COMMUN. Rejoue sur les vrais moteurs V2 les cas dont R-C est responsable
 // (et ceux de propagation/droits), puis dresse l'état de TOUS les cas du concept (§3.3, §3.4, §18.1–18.5).
 // Données fictives (sites A/B/C, personnes P-…, profils). À lancer en TZ=UTC ET TZ=Europe/Berlin.
-import { describe, it, expect, afterAll } from "vitest";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { describe, it, expect, afterAll, vi } from "vitest";
+import fs, { existsSync, readdirSync, readFileSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
+import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12 06:55) : la liste complète, appliquée AVANT toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ALLE, FAELLE, SECHS_VERSUCHE, HISTORISCH, LIEFERUNG, stand, lieferNachweis } from "../katalog.js";
@@ -24,6 +25,16 @@ const fahrer = (id, fs = "gueltig") => [{ personId: id, fuehrerschein: fs }];
 const Q = { fuehrerscheine: "gelesen" };
 const haus = (belegungen, plaetze = 1) => [{ id: "H1", name: "Haus 1", baustelle: "A", plaetze, status: "Aktiv", belegungen }];
 const funk = (imLager, jeBaustelle = {}) => [{ id: "F", name: "Funkgerät", imLager, jeBaustelle }];
+
+
+// A61 (QUELLEN, 19.12) · R33 : les modules de l'app qui se DÉPOSENT dans la porte V2 (kern/appTor.js, aucun import, aucun calcul).
+// Exception NOMMÉE, chemins exacts ; leur SEUL import V2 doit être exactement « { appTorSetzen } » de kern/appTor.js (même règle que
+// DEPOSANTS de lot6-konvergenz, DOSSIER). Clés AUS : le dépôt écrit une entrée dans un objet que personne ne lit → aucun geste V2.
+const R33_DEPOSANTS = ["src/supabase.js", "src/components/FaulerBildschirm.jsx", "src/lib/rechte.js", "src/lib/fixProfileSicht1216.js", "src/lib/vernetzung/ausfuehren.js"];   // ausfuehren.js : DOSSIER (#218, vernetzungGesten)
+const r33NurTor = (t, zeilen) => { const z = zeilen(t); const alle = t.match(/from\s+["'][^"']*\/v2\/[^"']*["']/g) || [];
+  return z.length === 1 && alle.length === 1 && /^import\s*\{\s*appTorSetzen\s*\}\s*from\s+["'](\.\/|(\.\.\/)+)modules\/v2\/kern\/appTor\.js["']$/.test(z[0]); };
+const r33Deposant = (p) => R33_DEPOSANTS.some((d) => p === join(WURZEL, d)) &&
+  r33NurTor(readFileSync(p, "utf8"), (t) => t.match(/import\s*\{[^}]*\}\s*from\s+["'][^"']*\/v2\/[^"']*["']/g) || []);
 
 describe("§3.3 · essais du lot R-C rejoués", () => {
   fall("E3", "une nuit réservée ne valide pas le séjour", () => {
@@ -140,12 +151,40 @@ describe("§18.3 · expérience et droits", () => {
     expect(v2PropagationAn()).toBe(false);
     const treffer = [];
     const lauf = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) {
-      const p = join(d, e.name);
+      const p = join(d, e.name), relp = p.slice(WURZEL.length + 1).split("\\").join("/");
+      if (/^lohn/i.test(e.name) || PAIE_NAME.test(relp) || PAIE_NAME.test(`${relp}/`) || /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i.test(p) || /(^|\/)lohn/i.test(p)) continue;   // PAIE : jamais ouvert (exclu AVANT toute lecture) — fusion prod : union des deux gardes (COORD2, 19.12)
       if (e.isDirectory()) { if (!["node_modules", "v2", "__tests__"].includes(e.name)) lauf(p); }
-      else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*\/v2\/(kern|ressourcen|propagation|recette)/.test(readFileSync(p, "utf8"))) treffer.push(p);
+      else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*\/v2\/(kern|ressourcen|propagation|recette)/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);
     } };
-    lauf(join(WURZEL, "src"));
-    expect(treffer.filter((p) => !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge
+    const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours n'ouvre AUCUN fichier de paie
+    let gelesen;
+    try { lauf(join(WURZEL, "src")); gelesen = spion.mock.calls.map(([f]) => String(f).slice(WURZEL.length + 1)); } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(100);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
+    for (const f of ["src/lib/woche.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
+    // A61 (QUELLEN/DOSSIER, 19.12) : la PORTE kern/appTor.js (aucun import, 35 lignes) est remplie par l'app. Ces hôtes n'en
+    //  importent QUE `appTorSetzen` (ils déposent ; seule la V2 lit) : liste EXACTE, mot pour mot — un hôte de plus, un autre
+    //  symbole, un autre fichier de kern/ressourcen/propagation/recette → rouge (vérité établie par V2-RECETTE, COORD 05:52Z).
+    const APP_TOR = ["src/components/FaulerBildschirm.jsx", "src/lib/fixProfileSicht1216.js", "src/lib/rechte.js", "src/lib/vernetzung/ausfuehren.js", "src/supabase.js"];
+    const v2Von = (p) => (readFileSync(p, "utf8").match(/import\s*(?:\{[^}]*\}|[\w$*\s,]+)\s*from\s+["'][^"']*\/v2\/(?:kern|ressourcen|propagation|recette)[^"']*["']/g) || []).map((x) => x.replace(/\s+/g, " ").replace(/from "[^"]*\/v2\//, 'from "…/v2/'));
+    const rel = (p) => p.slice(join(WURZEL, "src").length - "src".length);
+    const torHost = (p) => APP_TOR.includes(rel(p)) && JSON.stringify(v2Von(p)) === JSON.stringify(['import { appTorSetzen } from "…/v2/kern/appTor.js"']);
+    expect(readFileSync(join(WURZEL, "src/modules/v2/kern/appTor.js"), "utf8")).not.toMatch(/^\s*import\s|\bimport\s*\(|\brequire\(/m);   // la porte reste sans import
+    const repoTor = (p) => p.endsWith("/modules/bestaetigung/repository.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../modules/v2/kern/appTor.js"']);   // fusion prod : exception NOMMÉE I161b (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH)
+    expect(treffer.filter(torHost).map(rel).sort()).toEqual(APP_TOR);   // chaque hôte est là, et seulement par la porte
+    expect(treffer.filter((p) => !torHost(p) && !repoTor(p) && !(/\/modules\/(planspiel1215\/lesen\/quartiere|zwillingRegler\/q6\/q6Korrelation)\.js$/.test(p) && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) et q6Korrelation.js (K-Q6 f05f4bc6e68, isoWoche) n'importent de v2 que kern/zeit.js (pur) ; toute autre importation reste rouge
+    expect(treffer.filter((p) => !r33Deposant(p)).filter((p) => !repoTor(p) && !(/\/modules\/(planspiel1215\/lesen\/quartiere|zwillingRegler\/q6\/q6Korrelation)\.js$/.test(p) && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) et q6Korrelation.js (K-Q6 f05f4bc6e68, isoWoche) n'importent de v2 que kern/zeit.js (pur) ; toute autre importation reste rouge
+  });
+  it("R33 · témoin de l'exception DEPOSANTS (A61) : chemin exact ET seul import V2 = { appTorSetzen } de kern/appTor.js", () => {
+    expect(R33_DEPOSANTS.map((d) => existsSync(join(WURZEL, d)))).toEqual(R33_DEPOSANTS.map(() => true));
+    const zeilen = (t) => t.match(/import\s*\{[^}]*\}\s*from\s+["'][^"']*\/v2\/[^"']*["']/g) || [];
+    expect(r33NurTor('import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ x });', zeilen)).toBe(true);
+    expect(r33NurTor('import { appTorSetzen } from "./modules/v2/kern/appTor.js";', zeilen)).toBe(true);   // forme de src/supabase.js
+    expect(r33NurTor('import { appTorSetzen } from "/modules/v2/kern/appTor.js";', zeilen)).toBe(false);
+    for (const falsch of ['import { appTorTeil } from "../modules/v2/kern/appTor.js";', 'import { appTorSetzen, appTorTeil } from "../modules/v2/kern/appTor.js";',
+      'import { appTorSetzen } from "../modules/v2/kern/appTor.js"; import { berlinTeile } from "../modules/v2/kern/zeit.js";', 'import { appTorSetzen } from "../modules/v2/kern/appTorX.js";'])
+      expect(r33NurTor(falsch, zeilen), falsch).toBe(false);
+    expect(r33Deposant(join(WURZEL, "src/lib/rechteNeu.js"))).toBe(false);   // autre chemin : jamais exempté, même avec la bonne ligne
   });
   it("site invisible : « nicht verfügbar », sans site ni personne", () => {
     const r = fahrzeugePruefen({ bedarfe: [{ engagementId: "B", baustelle: "B", segment: NACHT, personen: 2, fahrer: fahrer("P2"), personIds: ["P2"] }], fahrzeuge: [fz("V1")], quellen: Q }).verdikte[0];

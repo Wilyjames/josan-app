@@ -19,3 +19,8 @@ complétée) — donc seulement quand `concept:signale_v2_1216` est AN — ajout
 - Lignes ajoutées à « Meine Signale » : `typ` « v2:… », canal **still** (« ohne Ton ») : visible dans l'app, ni son,
   ni Push, ni message : aucun envoi nouveau. « zu bestätigen » ne fait pas de signal (déjà à l'écran).
 - Ni nom, ni motif, ni paie. Erreur de calcul : `[]`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Korrigierte Allumage-Liste Nr. 26/27; nur mit concept:v2_echte_daten_1217 AN.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

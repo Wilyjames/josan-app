@@ -34,6 +34,7 @@
 // ============================================================
 import { ansichtenVon, istProfil, startAnsicht } from "../../lib/roles.js";
 import { qcmP1SchirmAn } from "./qcmP1Schirm.js";
+import { erstesBildAnsicht } from "./erstesBild.js";   // F10 · A10 : concept:v2_erstes_bild_1219 (AUS : null, rien ne change)
 
 // ------------------------------------------------------------
 //  T44 · 41 P47b (ordre M3 ueiy, 16.11.2026) — `src/lib/roles.js` NE BOUGE PLUS.
@@ -87,6 +88,7 @@ export function startPlanGewaehlt(profile, email) {
 /** Der Einstiegs-Schirm, den dieses Profil GEWÄHLT hat, oder `null`.
  *  `null` heißt „keine Wahl": der Aufrufer lässt dann alles, wie es war. */
 export function startWahlAnsicht(profile, email, drole) {
+  if (drole !== undefined && !startPlanGewaehlt(profile, email)) { const eb = erstesBildAnsicht(drole); if (eb) return eb; }   // F10 · A10 : sans coche personnelle, l'écran d'A10 (clé AUS : null)
   if (!startPlanGewaehlt(profile, email)) return null;
   if (drole !== undefined && !startPlanMoeglich(drole)) return null;
   return PLAN_ANSICHT;
@@ -106,6 +108,7 @@ export function startAnsichtMitWahl(drole, wahl) {
   //  `roles.js#startAnsicht` suit déjà pour lui-même.
   //  Banc : src/__tests__/t44-p47/p47b-enveloppe-menu-vivant.test.js
   if (wahl === PLAN_ANSICHT && qcmP1SchirmAn() && ansichtenVon(drole).includes(PLAN_ANSICHT)) return PLAN_ANSICHT;
+  if (wahl != null && wahl !== PLAN_ANSICHT && wahl === erstesBildAnsicht(drole)) return wahl;   // F10 · A10 (clé AUS : erstesBildAnsicht = null)
   return startAnsicht(drole);
 }
 

@@ -30,6 +30,7 @@ import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js
 // BUERO = leserRpc.js#BUERO_LISTE (comparées au banc ; leserRpc.js tire Supabase, il n'est pas importé).
 import { BUERO } from "../signale.js";
 import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen, quellenStand, istAbwesenheitsAblauf, ABWESENHEIT_TITEL, bueroSicht } from "./_innen.js";   // LA règle des noms, la garde d'absence F43 B3 et bueroSicht (PLANSPIEL-2)
+import { nichtGelesenText } from "./quelleWort.js";   // le mot allemand d'une source (19.12)   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
 
 // Abläufe du catalogue qui vivent sur une Baustelle (LOT 11b, COORD : « une Baustelle avec des Schichten a des Abläufe »).
 // Les objets d'un Ablauf sont des ids « schicht:<datum>-<kasten> » de cette KW ; une source non lue → « nicht gelesen ».
@@ -71,8 +72,8 @@ function baustellenUebersicht(Q, { b, h, g, selbst, nein, roh = null }) {
   if (!buero && !(b === "mitarbeiter" && s)) return nein;
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche: das heutige Datum fehlt." });
-  if (!Q.schichten) nichtGelesen.push({ id: "schichten", text: "schichten: nicht gelesen." });
-  if (!Q.baustellen) nichtGelesen.push({ id: "baustellen", text: "baustellen: nicht gelesen." });
+  if (!Q.schichten) nichtGelesen.push({ id: "schichten", text: nichtGelesenText("schichten") });
+  if (!Q.baustellen) nichtGelesen.push({ id: "baustellen", text: nichtGelesenText("baustellen") });
   const name = new Map((Q.baustellen || []).map((x) => [txt(x.id), txt(x.name)]));
   const schW = Q.schichten && g ? Q.schichten.filter((z) => txt(z.baustelle) && inKw(tag(z.datum), g)) : null;
   const ids = schW ? [...new Set(schW.map((z) => txt(z.baustelle)))].filter((bid) => buero || schW.some((z) => txt(z.baustelle) === bid && txt(z.ma) === s)).sort() : [];
@@ -138,7 +139,7 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
   const meinMa = (z) => !nurIch || txt(z.ma) === nurIch;
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche: das heutige Datum fehlt." });
-  for (const k of QUELLEN) if (!Q[k]) nichtGelesen.push({ id: k, text: `${k}: nicht gelesen.` });
+  for (const k of QUELLEN) if (!Q[k]) nichtGelesen.push({ id: k, text: nichtGelesenText(k) });
 
   const stamm = (Q.baustellen || []).find((x) => txt(x.id) === id) || null;
   const titel = (stamm && txt(stamm.name)) || "Baustelle";

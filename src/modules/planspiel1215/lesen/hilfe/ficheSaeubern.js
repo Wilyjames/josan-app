@@ -8,7 +8,7 @@
 //    · seuls restent les numéros qui NOMMENT (Bahnhof 4, Stufe 1, Kap. 11, Etappe 8, Phase 2), jamais ceux qui COMPTENT.
 //  Module PUR : utilisé par scripts/planspiel-1215/fiche-auszug.cjs (à la génération) et par fiche.js (garde à la lecture).
 // ============================================================
-import { lookbehindErsatz } from "../../../../lib/lookbehindErsatz.js"; export const NICHT_GELESEN = "nicht gelesen";   // + repli vieux Safari (QUELLEN 18.12, pur)
+import { lookbehindErsatz } from "../../../../lib/lookbehindErsatz.js"; import { vorErsatz } from "../../../../lib/vorErsatz.js"; export const NICHT_GELESEN = "nicht gelesen";   // + repli vieux Safari (QUELLEN 18.12, pur)
 export const LOHN_SATZ_EINSTELLEN = "Lohn stellst du im Lohnbereich ein, nicht hier.";
 
 // un numéro qui nomme : précédé d'un mot de rang, un identifiant (E-0701, Z-MON-04, V1, Z1), une heure (05:40),
@@ -28,7 +28,7 @@ const ZEITSTEMPEL = /\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?,?\s*\d{1,2}:\d{2}|\b\d{1,2
 let VERBOTEN = [];
 /** La liste des motifs « maquette ≠ prod » (docs/planspiel-1215/audit/verboten-1215.json, 75 motifs) : jamais affichés. */
 export function verbotenSetzen(muster) {
-  VERBOTEN = (muster || []).map((m) => { try { return m instanceof RegExp ? m : new RegExp(m); } catch { return lookbehindErsatz(m); } }).filter(Boolean);   // QUELLEN 18.12 : vieux Safari (lookbehind illisible) → repli JS, même sens ; ailleurs inchangé
+  VERBOTEN = (muster || []).map((m) => { if (typeof m === "string" && m.startsWith("(?<vor>")) return vorErsatz(m); try { return m instanceof RegExp ? m : new RegExp(m); } catch { return lookbehindErsatz(m); } }).filter(Boolean);   // QUELLEN 18.12 : vieux Safari (lookbehind illisible) → repli JS, même sens ; C2 19.12 (BESOIN lookbehind-gen 01) : « (?<vor>… » → vorErsatz, préfixe vérifié, jamais consommé
 }
 export const istVerboten = (t) => { const s = String(t == null ? "" : t); return VERBOTEN.some((re) => re.test(s)); };
 const gesperrt = (t) => hatMenge(t) || istUebung(t) || istMessung(t) || istVerboten(t);

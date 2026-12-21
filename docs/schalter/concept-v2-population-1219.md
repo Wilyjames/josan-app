@@ -8,9 +8,9 @@
 Moteur : `src/modules/v2/pilot/population.js` (pur) ; lecteur : `src/modules/v2/pilot/populationTor.js` (`v2PopulationAn`, `v2SichtbarFuerKontext`, `v2BildschirmFuer`, `berlinHeute`).
 Dépend de : `src/modules/v2/pilot/profilSchalter.js` et `profilTor.js` (C2-PILOT-PROFIL, `reprise/c2-pilot-profil-1219` @6ac0003512).
 
-**Profil** : Wirkt für jedes der 15 Büro-Profile, aber nur auf V2-Bildschirme, die dieses Profil schon sehen darf; eine Population gibt kein neues Recht. Mitarbeiter-Konten gehören nie zu einer Population und sehen nie einen Leitungs-Bildschirm.
+**Profil** : Wirkt für jedes der 15 Büro-Profile, aber nur auf V2-Bildschirme, die dieses Profil schon sehen darf; eine Population gibt kein neues Recht. Mitarbeiter-Konten gehören nie zu einer Population und sehen nie einen Leitungs-Bildschirm. Pforte der Hosts (I147): Gilt für die V2-Bildschirme Lage, Lage vollständig, Dossier, Krise und Vergleich, wenn ihr Schlüssel auf "population" steht: nur die Büro-Profile der Population, die den Bildschirm schon sehen dürfen (Chefin, Master), und nur im Zeitraum (Berliner Datum). Mitarbeiter sehen nur sich selbst und nie einen dieser Bildschirme. Die Population schränkt ein, sie erweitert kein Recht.
 
-**Rückweg** : clé maître absente ou ≠ "an" → `sichtbarFuerKontext(clé, kontext)` = `sichtbarFuer(clé, profil)` de profilSchalter.js, et, la clé pilote AUS aussi, = `read_from[clé] === "an"` = `schalterAn(clé)`, exactement comme aujourd'hui, app identique (banc ①, toutes les clés lues par l'app). Une clé d'écran mise à "population" n'est « an » pour aucun hôte actuel : sans hôte branché sur `v2SichtbarFuerKontext`, elle reste éteinte pour tous. Aucune migration, aucune table, aucune écriture : rien à défaire côté serveur. Aucun fichier de l'app n'importe le module (banc ⑤). Banc : `src/modules/v2/pilot/__tests__/population-1219.test.js`.
+**Rückweg** : clé maître absente ou ≠ "an" → `sichtbarFuerKontext(clé, kontext)` = `sichtbarFuer(clé, profil)` de profilSchalter.js, et, la clé pilote AUS aussi, = `read_from[clé] === "an"` = `schalterAn(clé)`, exactement comme aujourd'hui, app identique (banc ①, toutes les clés lues par l'app). Une clé d'écran mise à "population" n'est « an » pour aucun hôte actuel : sans hôte branché sur `v2SichtbarFuerKontext`, elle reste éteinte pour tous. Aucune migration, aucune table, aucune écriture : rien à défaire côté serveur. Depuis I147, seule la porte des hôtes `profilTor.js` importe `populationTor.js` (voir « Die Pforte der Hosts ») ; clé maître AUS ou valeur ≠ "population" → `v2SichtbarFuerIch` rend à l'octet ce qu'il rendait (banc `population-porte-1219` ①). Banc : `src/modules/v2/pilot/__tests__/population-1219.test.js`.
 
 ## Le mécanisme
 | Carte read_from | Effet |
@@ -38,3 +38,11 @@ Aucune migration : la population ne règle que l'AFFICHAGE d'un écran V2 qui li
 | Signal | aucun nouveau : l'arrêt reste `v2_pilot_anhalten` (plan.js) | — |
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs — aucune clé de paie ni de projet n'est pilotable par population. Paie : rien lu, rien écrit.
+
+## Die Pforte der Hosts (I147, C2-POPULATION-PORTE)
+Défaut I133 : les hôtes V2 (V2LageKopf, V2Krise, V2Vergleich, V2Dossier, lage/V2LageVoll) passent par `ansicht/schalter.js` → `pilot/profilTor.js` `v2SichtbarFuerIch`, qui ne consultait jamais la population : une clé d'écran à "population" n'ouvrait l'écran pour personne. Correctif : quand `read_from[<clé>] = "population"` ET `concept:v2_population_1219 = "an"`, `v2SichtbarFuerIch` demande `v2SichtbarFuerKontext(clé, { profil, konto, baustellen, teams })` pour chacun des profils du compte connecté (`droles`, à défaut `drole`), indépendamment de `concept:v2_pilot_profil_1219`. Aucun hôte modifié.
+Contexte : `profil` = le profil ; `konto` = l'e-mail du compte connecté (acteur de la session) ; `baustellen`, `teams` = seulement si l'acteur les porte — l'acteur de la session ne les porte pas aujourd'hui, donc une liste `baustellen=` ou `teams=` n'ouvre rien (« nicht gelesen »). Ni motif d'absence, ni ville.
+
+**Rückweg** : `concept:v2_population_1219` entfernen (oder ≠ "an") oder den Bildschirm-Schlüssel ≠ "population" setzen → `v2SichtbarFuerIch` = die Pforte vor I147, byte-gleich (`schalterAn`, dann die Pilot-Pforte). Kein Server, keine Migration. Commit zurücknehmen: `git revert` des I147-Commits.
+
+Empfehlung: an (mit der Phase „Pilot auf Lesen“). Lohn/Projekte : manuell, auf Wunsch des Chefs. Banc : `src/modules/v2/pilot/__tests__/population-porte-1219.test.js`.

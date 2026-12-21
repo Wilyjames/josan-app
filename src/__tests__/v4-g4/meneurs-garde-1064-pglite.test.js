@@ -6,6 +6,7 @@
 //  comportement d'avant. PGlite, toutes les migrations ; un seul monde : SANS 198000 (le rouge), puis AVEC.
 //  G4_OHNE=1 : le monde AVEC n'est pas construit (le banc doit être rouge). Comptes, textes INVENTÉS.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import process from "node:process";
@@ -74,7 +75,7 @@ beforeAll(async () => {
   await db.exec(DECOR);
   const alle = migrationsListe();
   for (const f of alle) if (f !== MIG && f !== "20261130198600_g4fix_glocke_neues_senden.sql") await spielen(db, f);   // G4-fix : 198600 repart de ce corps (banc v4-g4-fix) — hors de ce monde
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   await q("insert into auth.users (id, email) values ($1, 'g4@g4.test')", [P]);
   await q("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, 'g4@g4.test', 'disposition', 'unterkunft', 'Ge Vier', true)", [P]);
@@ -118,7 +119,7 @@ describe("G4 · 1 — les meneurs serveur ne ressuscitent plus une cloche retir�
     for (const { m } of gruen.md5) expect(kopf).toContain(m);
   });
   it("⑥ l'inverse rend les corps de production d'avant", async () => {
-    await db.exec(fs.readFileSync(new URL("../../../supabase/rollback/20261130198000_g4_meneurs_garde_1064_inverse.sql", import.meta.url), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(new URL("../../../supabase/rollback/20261130198000_g4_meneurs_garde_1064_inverse.sql", import.meta.url), "utf8")));
     expect(await md5()).toEqual(rot.md5);
     expect(await attribute()).toEqual(rot.attr);
   });

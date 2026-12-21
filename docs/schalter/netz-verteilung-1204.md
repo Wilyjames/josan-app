@@ -1,4 +1,4 @@
-# Schalter `netz:verteilung_1204` — Verteilung übernehmen (Server, Los T16)
+# `netz:verteilung_1204` — Schalter `netz:verteilung_1204` — Verteilung übernehmen (Server, Los T16)
 
 04.12.2026, M10-A4 (Los T16, Branche `m10/a-t16-verteilung-1204`, Basis Prod `ecb654f141`). Migration
 `20261204200500_netz_verteilung.sql` (Bereich 20261204200500–200590), Inverse

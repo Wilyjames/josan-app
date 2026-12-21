@@ -33,7 +33,10 @@ const sek = (s) => s.split(".").map(Number);
 const sekSort = (a, b) => { const [x, y] = [sek(a), sek(b)]; return x[0] - y[0] || x[1] - y[1]; };
 
 // ---------- garde de paie : jamais ouvert ----------
-export const PAIE_RE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js)$|(^|\/)src\/modules\/lohn\//;
+export const PAIE_RE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|(^|\/)src\/modules\/lohn\/|(^|\/)src\/lib\/lohn|(^|\/)lohn/i;   // I173 : /i (LohnAusgleichHinweis.jsx…), maLohnSicht.js, src/lib/lohn*
+// I173 : git grep ne lit JAMAIS un fichier de paie (pathspecs d'exclusion insensibles à la casse, liste complète)
+export const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase)*lohn*", ":(exclude,icase,glob)**/AbwesenheitenView.jsx",
+  ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js"];
 const zeigen = (sha, p) => (PAIE_RE.test(p) ? "" : git("show", `${sha}:${p}`) || "");
 
 // ---------- citations de section : même règle que registre.mjs (sektionenIn) ----------
@@ -116,7 +119,7 @@ function brancheLesen(e) {
   // une clé n'est à la branche que si sa fiche est dans le diff ou si une ligne ajoutée la DÉCLARE (const X = "clé")
   const deklariert = (k) => new RegExp(`=\\s*["'\`]${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["'\`]`).test(zugefuegt);
   // … et, pour une déclaration, si la clé est neuve (ni fiche ni code qui la nomme dans la base) : redéclarer une clé ancienne ne la donne pas à la branche
-  const neu = (k) => git("cat-file", "-e", `${BASE}:${ficheName(k)}`) === null && git("grep", "-q", "-F", k, BASE, "--", "src") === null;
+  const neu = (k) => git("cat-file", "-e", `${BASE}:${ficheName(k)}`) === null && git("grep", "-q", "-F", k, BASE, "--", "src", ...OHNE_PAIE) === null;
   const eigene = [...schluessel].filter((k) => dateien.includes(ficheName(k)) || (deklariert(k) && neu(k))).sort();
   const fiches = Object.fromEntries(eigene.map((k) => [k, ficheLesen(zeigen(full, ficheName(k)))]));
   // sections = celles du PRÊT (vérifiées par la COORDINATION 2) ; les autres citées par les lignes ajoutées sont listées à part

@@ -7,7 +7,7 @@ Dossier, Mein Zwilling), avec les écrans dont la clé est déjà AN.
 
 **Profil** : wie die V2-Bildschirme, die ein Verdikt zeigen (Lage, Wochenplan, Dossier, Mein Zwilling), nur lesend; ohne Recht weder Name noch Grund, nur „nicht freigegeben“.
 
-**Rückweg** : clé absente ou ≠ "an" → `warumDazu` rend null : le bloc de verdict est identique à l'octet, rien n'est calculé.
+**Rückweg** : clé absente ou ≠ "an" → `warumDazu` rend null : le bloc de verdict est identique à l'octet, rien n'est calculé. L'app est identique à l'octet ; rien n'est écrit, aucune migration, rien ne reste en base.
 
 ## Ce que fait la clé
 - « Warum? » (5.2) : Baustelle · Team ── Schicht, puis les conditions : Funktionen und Besetzung, Abwesenheiten (nur ob,
@@ -99,3 +99,10 @@ Rien n'est écrit ni envoyé. Paie : rien lu. Aucune migration.
     aucun stockage.
 - Banc node : `src/modules/v2/ansicht/warum/__tests__/warum-parcours-1218.test.jsx`. AUS : « Warum? » n'est pas rendu, rien
   n'est retenu, la Lage est celle d'avant.
+
+## Pose N — Empfehlung (V2-RACCORD, 19.12.2026, ordre COORD 08:46Z)
+
+**Empfehlung: an** — explique un verdict déjà affiché (conditions geprüft / offen / unbekannt, sources) ; jamais un motif d'absence, jamais un chiffre de paie ni de facture (« noch nicht »). Sur données réelles, rien d'inventé.
+**À allumer avec** : `concept:v2_echte_daten_1217` et `fix:v2_sans_kopie_1219` (sinon « Warum? » explique la Kopie) ; les écrans qui montrent un verdict (Lage, Wochenplan, Dossier, Mein Zwilling).
+**Standardwerte** : aucune valeur à poser (Quelle : `src/modules/v2/ansicht/warum/schalter.js`, seule la clé compte).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Cette clé ne lit, n'affiche ni n'automatise la paie, les projets, Aufträge ou Nachträge.

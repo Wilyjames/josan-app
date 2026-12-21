@@ -1,0 +1,16 @@
+diff --git a/src/modules/v2/anschluss/__tests__/ecrans-echt-1218-chromium.test.js b/src/modules/v2/anschluss/__tests__/ecrans-echt-1218-chromium.test.js
+index 9e8c3c7933..fd781e84b6 100644
+--- a/src/modules/v2/anschluss/__tests__/ecrans-echt-1218-chromium.test.js
++++ b/src/modules/v2/anschluss/__tests__/ecrans-echt-1218-chromium.test.js
+@@ -5,7 +5,10 @@
+ //  Contrôles : bandeau des sources (gelesen / nicht gelesen) au lieu de « Kopie », aucun « bereit », mêmes ids,
+ //  aucune requête réseau, aucune erreur, pas de défilement en largeur. Captures si V2_CAPTURES=<dossier>.
+ // ============================================================
+-import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
++// I176 (C2, 19.12.2026) : côté vitest, la paie hors scène par NOM (voie (a)) — styles.js → qualitaet.js → refonte/index.js importe REFONTE_LOHN_CSS ;
++// le module n est ni chargé ni ouvert : texte vide, comme l attrappe du greffon paieHorsScene côté Chromium (aucune règle de paie dans la scène).
++vi.mock("../../../../styles/refonte/lohn.js", () => ({ REFONTE_LOHN_CSS: "" }));
+ import fs from "node:fs";
+ import path from "node:path";
+ import process from "node:process";

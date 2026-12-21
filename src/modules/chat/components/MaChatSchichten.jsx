@@ -700,14 +700,14 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
           );
         }) : (
           <div className="hint" style={{ marginTop: 12 }}>
-            {art === "direkt"
+            {konv.gefallen ? tt("Nachrichten nicht gelesen.") : art === "direkt"
               ? tt("Noch keine Privatnachrichten — schreib die erste! 👋")
               : art === "abteilung"
                 ? tt("Noch keine Nachricht")
                 : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}
           </div>
         )),
-  [konv.list, michId, name, art, archiviert, nurLesen, rkFest, statusVon, umVon, umWaehlen, umSchliessen, terVon, terZusagen, terAbsagen, bearbeite, entwurf, tt, zieheZurueck, speichereKorrektur]);
+  [konv.list, konv.gefallen, michId, name, art, archiviert, nurLesen, rkFest, statusVon, umVon, umWaehlen, umSchliessen, terVon, terZusagen, terAbsagen, bearbeite, entwurf, tt, zieheZurueck, speichereKorrektur]);
 
   return (
     /* 14.10.2026, ANC3 — LE FIL PORTE LE NOM QUE LE LECTEUR LIT. Les bulles

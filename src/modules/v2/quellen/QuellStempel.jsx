@@ -6,7 +6,7 @@
 //  bouton. Une source de paie n'a jamais de bouton ni d'heure. Monté par les hôtes V2 / Planspiel (pas par ce lot).
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { quellStempel, v2QuellenAn } from "./stempel.js";
+import { knopfGrund } from "../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */   import { quellStempel, v2QuellenAn } from "./stempel.js";
 
 /** Un tampon long (plusieurs sources) passe à la ligne au lieu d'être coupé (la puce v2e-chip est sur une ligne). */
 const UMBRUCH = { whiteSpace: "normal", overflowWrap: "anywhere", height: "auto" };
@@ -24,7 +24,7 @@ export function QuellStempel({ stempel = null, quelle = null, jetzt = null, woch
       <span className="v2e-chip" style={UMBRUCH} title={tt(s.schluss)}>{tt(s.text)}</span>
       {wochen && wochen.text ? <span className="v2e-leise" data-v2-stempel-wochen="">{" "}{tt(wochen.text)}</span> : null}
       {typeof onNeuLesen === "function" && s.neuLesen && !s.lohn
-        ? <>{" "}<button type="button" className="v2e-knopf" data-v2-stempel-neu-lesen="" disabled={liest} onClick={onNeuLesen}>{tt(liest ? "Wird gelesen …" : "Neu lesen")}</button></>
+        ? <>{" "}<button type="button" className="v2e-knopf" data-v2-stempel-neu-lesen="" disabled={liest} title={knopfGrund(liest, "Wird gerade gelesen")} onClick={onNeuLesen}>{tt(liest ? "Wird gelesen …" : "Neu lesen")}</button></>
         : null}
     </span>
   );

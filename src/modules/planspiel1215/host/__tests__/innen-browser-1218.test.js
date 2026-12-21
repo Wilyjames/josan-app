@@ -13,24 +13,30 @@
 //   ⑧ AN : une ligne de la liste « Baustellen » ouvre l'univers ; la fiche d'une Baustelle n'en recopie plus les personnes,
 //      elle y mène (« Das Innere der Baustelle öffnen ») ; AUS : la liste ouvre la fiche, « Wer arbeitet hier » reste ;
 //   ⑨ AN : zoomer au-delà du maximum sur une maison ouvre son univers ; AUS : la ville reste au maximum, rien ne s'ouvre.
+//   ⑩ AN : une Baustelle connue par un projet actif seulement (« Südtor », bau.1c36798f) ouvre son univers ;
+//   ⑪ les captures de cet univers (390, 768, 1440, 1920 ; clair et sombre) : RELEVES=<dossier>, sinon un dossier temporaire effacé (jamais sauté).
 //  DONNÉES INVENTÉES (Baustellen, personnes : « (erfunden) »).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { paieNamenVorab } from "../../../../__tests__/c2-vsk-1219/_paieHorsScene.js";   // I170c : les noms importés de la paie, relevés chez les appelants (la paie elle-même : bouchon de C, vite.config)
+import { szeneWoche, szeneWocheText } from "./browser/_szeneWoche.js";   // 19.12 : les semaines déballées par la scène à la place de woche.js
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
 const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
 const RELEVES = process.env.RELEVES || "";
 let server, browser, basis;
 beforeAll(async () => {
-  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
+  paieNamenVorab(WURZEL);   // SCÈNE SANS PAIE (19.12) : les noms importés de la paie, relevés chez les appelants, aucun fichier de paie ouvert
+  server = await createServer({ plugins: [szeneWoche], root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
   await server.listen(); basis = "http://127.0.0.1:" + server.httpServer.address().port; browser = await chromium.launch();
 }, 120000);
-afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
+afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); process.stderr.write(`${szeneWocheText()}\n`); });
 
 const oeffnen = async ({ innen = true, breite = 1280, hoehe = 900, dark = false, query = "p=chefin&an=1&bau=1&design=1", skala = 1, warten = 900 } = {}) => {
   const context = await browser.newContext({ viewport: { width: breite, height: hoehe }, deviceScaleFactor: skala });
@@ -210,6 +216,21 @@ describe("INTÉRIEURS 1218 · Chromium", () => {
     }
   }, 600000);
 
+  it("⑩ une Baustelle connue par un projet seulement (« Südtor », bau.1c36798f, relevé innen-abdeckung de PLANSPIEL-3) ouvre son univers", async () => {
+    const { context, page, fehler } = await oeffnen();
+    try {
+      expect(await page.evaluate(() => { const w = window.PL_APP.innen.was("bau.1c36798f"); return w ? w.art : null; })).toBe("innen");
+      expect(await page.evaluate(() => window.PL_SEITE.innen("bau.1c36798f"))).toBe(true);
+      await geladen(page); await page.waitForTimeout(300);
+      const z = await zustand(page);
+      expect(z.h1).toBe("Südtor (erfunden)");
+      expect(z.pfad).toEqual(["Stadt", "Baustellen", "Südtor (erfunden)"]);
+      await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+      expect((await zustand(page)).schicht).toBe(false);
+      expect(fehler).toEqual([]);
+    } finally { await context.close(); }
+  }, 300000);
+
   it("⑨ zoomer au-delà du maximum sur une maison ouvre son univers (AUS : rien ne s'ouvre)", async () => {
     for (const innen of [true, false]) {
       const { context, page, fehler } = await oeffnen({ innen });
@@ -228,17 +249,50 @@ describe("INTÉRIEURS 1218 · Chromium", () => {
     }
   }, 600000);
 
-  it.skipIf(!RELEVES)("⑦ captures (RELEVES)", async () => {
-    fs.mkdirSync(RELEVES, { recursive: true });
+  // 19.12 (COORD : un « skipped » compte rouge) : ⑦ tourne TOUJOURS ; sans RELEVES, les captures vont dans un dossier temporaire
+  // effacé à la fin — le test vérifie alors que chaque intérieur s'ouvre, que chaque capture est écrite, et qu'aucune erreur n'arrive
+  it("⑦ captures (RELEVES, sinon un dossier temporaire)", async () => {
+    const ziel = RELEVES || fs.mkdtempSync(path.join(os.tmpdir(), "innen-1218-"));
+    fs.mkdirSync(ziel, { recursive: true });
+    const bilder = [];
+    try {
     for (const [breite, hoehe, skala] of [[390, 844, 2], [768, 1024, 1], [1280, 900, 2], [1440, 900, 1], [1920, 1080, 1]]) for (const dark of [false, true]) {
-      const { context, page } = await oeffnen({ breite, hoehe, dark, skala });
+      const { context, page, fehler } = await oeffnen({ breite, hoehe, dark, skala });
       try {
-        await klick(page, await ersteBau(page)); await geladen(page); await page.waitForTimeout(500);
-        await page.screenshot({ path: path.join(RELEVES, `innen-baustelle-${breite}-${dark ? "dunkel" : "hell"}.png`) });
-        await page.keyboard.press("Escape"); await page.waitForTimeout(200);
-        await klick(page, "prof.chefin"); await geladen(page); await page.waitForTimeout(500);
-        await page.screenshot({ path: path.join(RELEVES, `innen-profil-${breite}-${dark ? "dunkel" : "hell"}.png`) });
+        for (const [was, id] of [["baustelle", await ersteBau(page)], ["profil", "prof.chefin"]]) {
+          await klick(page, id); await geladen(page); await page.waitForTimeout(500);
+          expect((await zustand(page)).schicht, `${was} ${breite}`).toBe(true);
+          const datei = path.join(ziel, `innen-${was}-${breite}-${dark ? "dunkel" : "hell"}.png`);
+          await page.screenshot({ path: datei }); bilder.push(datei);
+          await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+        }
+        expect(fehler).toEqual([]);
       } finally { await context.close(); }
     }
+    for (const b of bilder) expect(fs.statSync(b).size, b).toBeGreaterThan(1000);
+    } finally { if (!RELEVES) fs.rmSync(ziel, { recursive: true, force: true }); }
+  }, 900000);
+
+  // 19.12 (COORD : un « skipped » compte rouge) : ⑪ tourne TOUJOURS, comme ⑦ ; sans RELEVES, dossier temporaire effacé à la fin
+  it("⑪ captures de « Südtor » (bau.1c36798f ; RELEVES, sinon un dossier temporaire)", async () => {
+    const ziel = RELEVES || fs.mkdtempSync(path.join(os.tmpdir(), "innen-suedtor-"));
+    fs.mkdirSync(ziel, { recursive: true });
+    const bilder = [];
+    try {
+    for (const [breite, hoehe, skala] of [[390, 844, 2], [768, 1024, 2], [1440, 900, 2], [1920, 1080, 2]]) for (const dark of [false, true]) {
+      const { context, page, fehler } = await oeffnen({ breite, hoehe, dark, skala });
+      try {
+        expect(await page.evaluate(() => window.PL_SEITE.innen("bau.1c36798f"))).toBe(true);
+        await geladen(page); await page.waitForTimeout(500);
+        const z = await zustand(page);
+        expect(z.h1).toBe("Südtor (erfunden)"); expect(z.scrollX).toBeLessThanOrEqual(0);
+        const datei = path.join(ziel, `innen-suedtor-${breite}-${dark ? "dunkel" : "hell"}.png`);
+        await page.screenshot({ path: datei }); bilder.push(datei);
+        expect(fehler).toEqual([]);
+      } finally { await context.close(); }
+    }
+    expect(bilder.length).toBe(8);
+    for (const b of bilder) expect(fs.statSync(b).size, b).toBeGreaterThan(1000);
+    } finally { if (!RELEVES) fs.rmSync(ziel, { recursive: true, force: true }); }
   }, 900000);
 });

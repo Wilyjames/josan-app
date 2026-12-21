@@ -26,7 +26,7 @@
 //  ne compare un montant à `eur(...)` par `includes`.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { fileURLToPath } from "node:url";
 import { eur, hatBetrag } from "../../scripts/v10/schirm/proben/_vt2609-gemeinsam.mjs";
 

@@ -1,0 +1,22 @@
+diff --git a/src/modules/v2/anschluss/EchtAnsicht.jsx b/src/modules/v2/anschluss/EchtAnsicht.jsx
+index 56d0cdd530..b889c461a5 100644
+--- a/src/modules/v2/anschluss/EchtAnsicht.jsx
++++ b/src/modules/v2/anschluss/EchtAnsicht.jsx
+@@ -13,7 +13,7 @@
+ import { useMemo, useState } from "react"; import { fallStart } from "../ansicht/warum/adresse.js";
+ import { tt } from "../../../i18n.js";
+ import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
+-import { datenWahl, v2EchteDatenAn } from "./schalter.js";
++import { datenWahl, v2EchteDatenAn } from "./schalter.js"; import { ohneKopieAn } from "../ansicht/ohnekopie/schalter.js";   // C2-SANS-KOPIE (I159, besoin C1) : fix:v2_sans_kopie_1219 AUS → à l'octet
+ import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "./echt.js"; import { heuteVerdikte } from "./heuteDatiert.js"; import { appStandZeiten } from "./appStand.js";
+ import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx";
+ import { useLeser } from "./leserHook.js";
+@@ -26,7 +26,7 @@ export function useV2Verdikte(fiktiv, { heute = null, runde = 0, voll = false, h
+   const stand = useAppStand();
+   const an = v2EchteDatenAn();
+   const L = useLeser();
+-  return useMemo(() => { void runde; const rechnen = (s) => (L.darf.plan ? verdikteSicht(echteVerdikte(s, { heute: heute || heuteIso() }), L) : []); let hw = null; const w = datenWahl({ an: () => an, fiktiv, echt: () => (heuteWoche ? (hw = heuteVerdikte(stand, heute || heuteIso(), L, rechnen, { am: appStandZeiten().weeks })).daten : rechnen(stand)) }); const w2 = hw && hw.grund && w.echt ? { ...w, grund: hw.grund } : w; return voll ? w2 : w2.daten; }, [an, stand, fiktiv, L, heute, runde, voll, heuteWoche]);   // V2-MZ Lot C·E (E1-396) : `heuteWoche` (Mein Zwilling, clé concept:v2_warum_1218) — jamais la semaine d'un autre écran sous « heute »
++  return useMemo(() => { void runde; const rechnen = (s) => (L.darf.plan ? verdikteSicht(echteVerdikte(s, { heute: heute || heuteIso() }), L) : []); let hw = null; const w = datenWahl({ an: () => an, fiktiv: an && ohneKopieAn() ? () => [] : fiktiv, echt: () => (heuteWoche ? (hw = heuteVerdikte(stand, heute || heuteIso(), L, rechnen, { am: appStandZeiten().weeks })).daten : rechnen(stand)) }); const w2 = hw && hw.grund && w.echt ? { ...w, grund: hw.grund } : w; return voll ? w2 : w2.daten; }, [an, stand, fiktiv, L, heute, runde, voll, heuteWoche]);   // V2-MZ Lot C·E (E1-396) : `heuteWoche` (Mein Zwilling, clé concept:v2_warum_1218) — jamais la semaine d'un autre écran sous « heute »
+ }
+ 
+ const Leer = ({ text }) => <p className="v2e-leise" data-v2-leer="">{tt(text)}</p>;

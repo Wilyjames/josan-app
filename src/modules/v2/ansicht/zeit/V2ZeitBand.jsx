@@ -11,6 +11,12 @@
 //  l'élément de l'hôte TEL QUEL (aucun nœud, aucun calcul). Monté par V2WochenplanBand.jsx (ligne existante complétée).
 //  Données : copie de référence (kopie.js) ; données réelles (concept:v2_echte_daten_1217) : l'horloge pour la
 //  Bezugszeit, et ni fait ni prévision inventés (« nicht gelesen » / « nicht gemessen »). Rien n'est écrit ni envoyé.
+//  C2-SEUL-ZEITBAND (I122, 19.12.2026, audit final 13-09 / 13-32) — AJOUT sous concept:v2_ecran_zeit_schnitt_1219 ET le
+//  moteur concept:v2_zeit_audit13_1219 (en plus des deux clés de l'écran) : 13.1 le curseur coupe aussi la LISTE
+//  (zeit/audit13.js `zeitSchnitt` : Rückblick = ce que Josan savait, corrections reçues après à part ; Vorausschau =
+//  veröffentlichter Plan, Planentwurf, Annahme) et 13.4 l'erreur des prévisions PAR HORIZON (`fehlerJeHorizont`, contre
+//  la référence ; horizon sans cas → « nicht gemessen »). Clé AUS : aucun nœud, aucun calcul, ZeitAnsicht reçoit les
+//  mêmes props qu'avant.
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
@@ -19,12 +25,17 @@ import { MS_JE_MINUTE } from "../../kern/zeit.js";
 import { NICHT_GEMESSEN, NICHT_GELESEN } from "../../l0/messung.js";
 import { zeitGenauAn, bezugsLeiste, planStaende, vierDaten, prognoseGerecht } from "../../zeit/genau.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
-import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
-import { kopieFakten, kopiePrognose, ZEIT_KOPIE_JETZT } from "./kopie.js";
+import { zeitAudit13An, zeitSchnitt, fehlerJeHorizont } from "../../zeit/audit13.js";
+import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";   import { varianteDazu } from "../zeitluecken1220/dazu.js";   // varianteDazu : lot 5 n°105 (concept:v2_variante_neu_1220, AUS : null)
+import { kopieFakten, kopiePrognose, kopieSchnitt, kopieFehlerFaelle, ZEIT_KOPIE_JETZT } from "./kopie.js"; import { prognoseEchtDazu } from "../prognose134/dazu.js";   // V2-RACCORD I166b : §13.4 réel (concept:v2_prognose_echt_1219 AUS : null)
+import { wissenAmDazu, folgewocheDazu, gesamtFrischDazu, naechste24Dazu, planStaendeDazu, horizont90Dazu, vierDatenDazu } from "../zeitluecken1220/dazu.js";   import { zeilenText } from "../texte1220.js";   // fix:v2_texte_1220 (AUS : la phrase d'hier)
 
 export const V2_ECRAN_ZEIT = "concept:v2_ecran_zeit_1219";
 /** Les deux clés « an » (lecture de la carte ; toute erreur → AUS). */
 export const v2ZeitAn = () => { try { return schalterAn(V2_ECRAN_ZEIT) === true && zeitGenauAn(readFromKarte()); } catch { return false; } };
+/** C2-SEUL-ZEITBAND : la liste coupée et l'erreur par horizon — sa clé ET le moteur audit13 « an » (toute erreur → AUS). */
+export const V2_ZEIT_SCHNITT = "concept:v2_ecran_zeit_schnitt_1219";
+export const v2ZeitSchnittAn = () => { try { return schalterAn(V2_ZEIT_SCHNITT) === true && zeitAudit13An(readFromKarte()); } catch { return false; } };
 
 const TAG = 1440;
 /** Les vues proposées (boutons, pas de liste déroulante) : décalage depuis « jetzt », en minutes. */
@@ -43,7 +54,7 @@ const CSS = `
 .v2z-band p{margin:0}
 .v2z-bezug{font-weight:600;color:var(--tinte)}
 .v2z-seg{display:flex;flex-wrap:wrap;gap:.35rem}
-.v2z-seg button{font:inherit;font-size:.85rem;min-height:2.75rem;padding:.3rem .7rem;border-radius:.5rem;border:1px solid var(--linie);
+.v2z-seg button{font:inherit;font-size:var(--fs-md);min-height:2.75rem;padding:.3rem .7rem;border-radius:.5rem;border:1px solid var(--linie);
  background:var(--grund);color:var(--tinte);cursor:pointer}
 .v2z-seg button[aria-pressed="true"]{border-color:var(--akzent);font-weight:600;outline:1px solid var(--akzent)}
 .v2z-seg button:focus-visible{outline:1px solid var(--akzent);outline-offset:.15rem}
@@ -54,6 +65,23 @@ const CSS = `
 .v2z-dl p{margin:0}
 .v2z-dl [data-gelesen="nein"]{font-style:italic}
 `;
+const CSS_SCHNITT = `
+.v2z-tab{display:grid;grid-template-columns:minmax(0,1fr);gap:.15rem .75rem;margin:.25rem 0 0}
+@media (min-width:40rem){.v2z-tab{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+.v2z-tab p{margin:0;overflow-wrap:anywhere}
+`;
+
+/** C2-SEUL-ZEITBAND · 13.1 + 13.4 (pur) : la liste à la Bezugszeit et l'erreur par horizon ; données réelles → rien d'inventé. */
+export function schnittModell({ jetzt, bezug, kopie = true }) {
+  if (!kopie) return { liste: null, fehler: fehlerJeHorizont([]) };
+  const zeilen = kopieSchnitt(), titel = new Map(zeilen.map((e) => [e.id, e.titel]));
+  const s = zeitSchnitt(zeilen, bezug, jetzt);
+  return {
+    liste: { art: s.art, text: s.text, zeilen: s.zeilen.map((z) => ({ ...z, titel: titel.get(z.id) || z.id })),
+      spaeter: s.spaeter.map((x) => ({ ...x, text: x.text.replace(`Korrektur zu ${x.ersetzt}`, `Korrektur zu „${titel.get(x.ersetzt) || x.ersetzt}“`) })) },
+    fehler: fehlerJeHorizont(kopieFehlerFaelle()),
+  };
+}
 
 /** Ce que l'écran affiche, calculé (pur, testable sans DOM). */
 export function zeitModell({ jetzt, sicht = "jetzt", kopie = true } = {}) {
@@ -67,9 +95,10 @@ export function zeitModell({ jetzt, sicht = "jetzt", kopie = true } = {}) {
 }
 
 /** La vue (pure pour les tests : tout arrive par props). */
-export function ZeitAnsicht({ jetzt, kopie = true, startSicht = "jetzt" }) {
+export function ZeitAnsicht({ jetzt, kopie = true, startSicht = "jetzt", schnitt = false }) {
   const [sicht, setSicht] = useState(startSicht);
   const m = useMemo(() => zeitModell({ jetzt, sicht, kopie }), [jetzt, sicht, kopie]);
+  const sm = useMemo(() => (schnitt ? schnittModell({ jetzt, bezug: jetzt + (SICHTEN.find((x) => x.key === m.sicht) || SICHTEN[1]).d, kopie }) : null), [schnitt, jetzt, m.sicht, kopie]);
   const l = m.leiste;
   return (
     <section className="v2e v2z" aria-label={tt("Bezugszeit")} data-anker="v2.zeit" data-sicht={m.sicht}>
@@ -116,6 +145,36 @@ export function ZeitAnsicht({ jetzt, kopie = true, startSicht = "jetzt" }) {
             </>
           ) : <p className="v2e-leise" data-v2z-leer="prognose">{tt("Prognose")}: {tt(NICHT_GEMESSEN)}</p>}
         </div>
+        {sm ? (
+          <>
+            <style>{CSS_SCHNITT}</style>
+            <div data-v2z-schnitt="" data-art={sm.liste ? sm.liste.art : undefined}>
+              <p className="v2e-ueber">{tt("Liste zur Bezugszeit · Plan, Entwurf und Annahme getrennt")}</p>
+              {sm.liste ? (
+                <>
+                  <p className="v2e-leise">{tt(zeilenText(sm.liste.text))}</p>
+                  {sm.liste.zeilen.length ? (
+                    <ul className="v2z-liste">
+                      {sm.liste.zeilen.map((z) => <li key={z.id} data-zeile={z.id} data-stand={z.stand}><b>{tt(z.titel)}</b> <span className="v2e-leise">· {tt(z.standText)} · {tt("Ergebnis")}: {tt(z.ergebnis)}</span></li>)}
+                    </ul>
+                  ) : null}
+                  {sm.liste.spaeter.length ? (
+                    <>
+                      <p className="v2e-leise">{tt("Später eingegangen, getrennt gezeigt")}:</p>
+                      <ul className="v2z-liste">{sm.liste.spaeter.map((x) => <li key={x.id} data-spaeter-korrektur={x.ersetzt}>{tt(x.text)}</li>)}</ul>
+                    </>
+                  ) : null}
+                </>
+              ) : <p className="v2e-leise" data-v2z-leer="schnitt">{tt("Liste")}: {tt(NICHT_GELESEN)}</p>}
+            </div>
+            <div data-v2z-fehler="">
+              <p className="v2e-ueber">{tt("Prognosefehler je Horizont · gegen die letzte vergleichbare Woche")}</p>
+              <div className="v2z-tab">
+                {sm.fehler.map((f) => <p key={f.horizont} data-horizont={f.horizont} data-auswertbar={f.auswertbar}>{tt(f.text)}</p>)}
+              </div>
+            </div>
+          </>
+        ) : null}
       </div>
     </section>
   );
@@ -126,5 +185,5 @@ export function v2ZeitDazu(el) {
   if (!v2ZeitAn()) return el;
   const echt = v2EchteDatenAn();
   const jetzt = echt ? Math.floor(Date.now() / MS_JE_MINUTE) : ZEIT_KOPIE_JETZT;
-  return <><ZeitAnsicht jetzt={jetzt} kopie={!echt} />{el}</>;
+  return <><ZeitAnsicht jetzt={jetzt} kopie={!echt} {...(v2ZeitSchnittAn() ? { schnitt: true } : {})} />{echt ? prognoseEchtDazu() : null}{echt ? wissenAmDazu() : null}{echt ? folgewocheDazu() : null}{echt ? varianteDazu() : null}{echt ? gesamtFrischDazu() : null}{echt ? naechste24Dazu() : null}{echt ? planStaendeDazu() : null}{echt ? horizont90Dazu() : null}{echt ? vierDatenDazu() : null}{el}</>;
 }

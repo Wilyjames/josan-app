@@ -30,3 +30,29 @@ export const kopiePrognose = () => ({
     { ziel: "durchfuehrung", wert: 91.5, eingang: berlinMinuten("2026-12-14", "16:30") },
   ],
 });
+
+// ── C2-SEUL-ZEITBAND (I122, 19.12.2026, audit final 13-09 / 13-32) — AJOUTS, sous concept:v2_ecran_zeit_schnitt_1219.
+/** 13.1 · les lignes que le curseur coupe (zeit/audit13.js `zeitSchnitt`) : une ligne publiée, sa correction reçue le
+ *  10.12 (après la vue « Rückblick 7 Tage » du 07.12 : rendue à part), la semaine en cours, un Planentwurf, une Annahme. */
+export const kopieSchnitt = () => [
+  { id: "k-s-1", titel: "Einsatz R-A, KW 50", von: berlinMinuten("2026-12-07", "00:00"), bis: berlinMinuten("2026-12-14", "00:00"),
+    eingang: berlinMinuten("2026-11-30", "10:00"), stand: "veroeffentlicht", ergebnis: "durchgeführt" },
+  { id: "k-s-2", titel: "Einsatz R-A, KW 50 (Korrektur: Beginn 22:30)", von: berlinMinuten("2026-12-07", "00:00"), bis: berlinMinuten("2026-12-14", "00:00"),
+    eingang: berlinMinuten("2026-12-10", "09:00"), stand: "veroeffentlicht", ersetzt: "k-s-1", ergebnis: "durchgeführt, Beginn 22:30" },
+  { id: "k-s-3", titel: "Einsatz R-A, KW 51", von: berlinMinuten("2026-12-14", "00:00"), bis: berlinMinuten("2026-12-21", "00:00"),
+    eingang: berlinMinuten("2026-12-07", "12:00"), stand: "veroeffentlicht" },
+  { id: "k-s-4", titel: "Einsatz R-B, KW 52", von: berlinMinuten("2026-12-21", "00:00"), bis: berlinMinuten("2026-12-28", "00:00"),
+    eingang: berlinMinuten("2026-12-11", "08:00"), stand: "entwurf" },
+  { id: "k-s-5", titel: "Einsatz R-C, Januar", von: berlinMinuten("2027-01-11", "00:00"), bis: berlinMinuten("2027-01-18", "00:00"),
+    eingang: berlinMinuten("2026-12-12", "14:00"), stand: "annahme" },
+];
+
+/** 13.4 · des prévisions passées et leur Ist (Std.), avec la référence « letzte vergleichbare Woche » : 24 Std. et 7 Tage
+ *  ont des cas, 30 Tage un cas sans Ist (exclu, dit), 90 Tage aucun (« nicht gemessen »). */
+export const kopieFehlerFaelle = () => [
+  { ausgegeben: berlinMinuten("2026-12-09", "18:00"), faellig: berlinMinuten("2026-12-10", "06:00"), prognose: 16, ist: 15, referenz: 16 },
+  { ausgegeben: berlinMinuten("2026-12-10", "18:00"), faellig: berlinMinuten("2026-12-11", "06:00"), prognose: 16, ist: 16, referenz: 14 },
+  { ausgegeben: berlinMinuten("2026-11-30", "09:00"), faellig: berlinMinuten("2026-12-07", "00:00"), prognose: 100, ist: 94, referenz: 90 },
+  { ausgegeben: berlinMinuten("2026-12-01", "09:00"), faellig: berlinMinuten("2026-12-08", "00:00"), prognose: 80, ist: 83, referenz: 88 },
+  { ausgegeben: berlinMinuten("2026-11-10", "09:00"), faellig: berlinMinuten("2026-12-07", "00:00"), prognose: 380, ist: null, referenz: 360, grund: "Ist nicht gelesen" },
+];

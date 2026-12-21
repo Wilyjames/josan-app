@@ -73,6 +73,7 @@ describe("② / ③ les écrans (finition AUS : le cas que la pose n laissait en
 describe("① Lage complète : guillemets allemands", () => {
   const echt = { verdikte: [], kopie: false, jetzt: 29923200, bis: null, stand: "Fr 18.12.2026", kopf: null, quellen: {} };
   it("offene Schichten non lues : „Schichten prüfen“", () => {
+    karte({ "fix:lage_voll_c1_1219": "an" });   // 19.12 : la ligne est sous fix:lage_voll_c1_1219 (AUS : l'écran d'avant, banc lage-voll-c1-1219)
     const html = r(h(LageVollAnsicht, { quelle: echt, kette: null }));
     expect(html).toContain("Stornos stehen in „Schichten prüfen“");
     expect(html).not.toMatch(/[«»]/);
@@ -84,9 +85,19 @@ describe("① Lage complète : guillemets allemands", () => {
 });
 
 describe("gardes", () => {
-  it("aucune ligne ajoutée aux quatre hôtes", () => {
+  // I158b (19.12) : une seule ligne nette venue d'ailleurs, nommée — le hotfix de prod 0cfa530676 (REPRISE,
+  // fix:v2_lage_null_1219) ajoute à lage/modell.js l'import de lageNull1219.js (+4 −3 = +1). Rien d'autre n'est admis.
+  const GENEHMIGT = { "src/modules/v2/ansicht/lage/modell.js": { commit: "0cfa530676", netto: 1 }, "src/modules/v2/ansicht/lage/V2LageVoll.jsx": { commit: "4a7d93629a", netto: 1 } };   // V2LageVoll : C3 n°70 (COORD3 02:41Z) : +1 par 4a7d93629a (K-SELBST-LESEN, fix:v2_selbst_lesen_1219)
+  const netto = (c, p) => { const [plus, minus] = execFileSync("git", ["diff", "--numstat", `${c}^`, c, "--", p], { cwd: WURZEL, encoding: "utf8" }).trim().split(/\s+/).map(Number); return plus - minus; };
+  const erwartet = (p) => amBasis(p).split("\n").length + (GENEHMIGT[p] ? GENEHMIGT[p].netto : 0);
+  it("aucune ligne ajoutée aux quatre hôtes (sauf la ligne nommée du hotfix 0cfa530676)", () => {
+    for (const [p, g] of Object.entries(GENEHMIGT)) expect(netto(g.commit, p), `${g.commit} : ${p}`).toBe(g.netto);
     for (const p of ["src/modules/v2/ansicht/lage/V2LageVoll.jsx", "src/modules/v2/ansicht/lage/modell.js", "src/modules/v2/ansicht/krise/Krise1640.jsx", "src/modules/v2/ansicht/krise/uebung.js"])
-      expect(lies(p).split("\n").length, p).toBe(amBasis(p).split("\n").length);
+      expect(lies(p).split("\n").length, p).toBe(erwartet(p));
+  });
+  it("contre-épreuve : une ligne de plus dans un hôte (modell.js compris) est vue", () => {
+    for (const p of ["src/modules/v2/ansicht/lage/modell.js", "src/modules/v2/ansicht/krise/uebung.js"])
+      expect(`${lies(p)}\n// x`.split("\n").length, p).not.toBe(erwartet(p));
   });
   it("sprache.js : pur, sans lookbehind, sans px, sans paie", () => {
     const s = lies("src/modules/v2/ansicht/krise/sprache.js");

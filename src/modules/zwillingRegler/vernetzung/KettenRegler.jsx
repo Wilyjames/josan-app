@@ -10,11 +10,13 @@ import { tt } from "../../../i18n.js";
 import { KETTEN } from "../../../lib/vernetzung/ketten.gen.js";
 import { ablaufStufenLaden } from "../../../lib/vernetzung/leser.js"; import "../../../lib/vernetzung/leserRpc.js";   // C21 : l'appel serveur par défaut
 import { ketteKopf, ketteStufe } from "./ketteHilfe.js";
+import { ketteEinzelnAn, ketteHatProjekte, ketteSetzenGeschuetzt, KETTE_EINZELN_TEXT } from "./ketteEinzeln.js";   // fix:regler_ketten_einzeln_1220
 
 const FEHLER = {
   "42501": "Nur die Geschäftsführung stellt eine Kette ein.",
   "22023": "Bitte einen Grund angeben (3 bis 300 Zeichen).",
   "0A000": "Lohn bleibt beim Menschen.",
+  "einzeln": KETTE_EINZELN_TEXT,   // fix:regler_ketten_einzeln_1220 (clé AN seulement : sans la clé, ce code ne vient jamais)
   "55000": "Ketten-Regler ist aus.",
 };
 const STUFEN = [0, 1, 2, 3, 4, 5];
@@ -27,8 +29,8 @@ async function rpc(name, args) {
     return data == null ? { fehler: true, code: "" } : data;
   } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
 }
-/** `porten` : bancs ; sinon le vrai serveur. `ketten` : bancs ; sinon ketten.gen.js. */
-export default function KettenRegler({ porten = null, ketten = KETTEN }) {
+/** `porten` : bancs ; sinon le vrai serveur. `ketten` : bancs ; sinon ketten.gen.js. `einzelnGate` : bancs ; sinon la clé fix:regler_ketten_einzeln_1220. */
+export default function KettenRegler({ porten = null, ketten = KETTEN, einzelnGate = ketteEinzelnAn }) {
   const P = porten || {
     lesen: () => rpc("zwilling_ablauf_stufen_lesen", {}),
     kette: (a) => rpc("zwilling_kette_stufe_setzen", a),
@@ -51,6 +53,7 @@ export default function KettenRegler({ porten = null, ketten = KETTEN }) {
     if (!porten) ablaufStufenLaden();
   };
   const liste = Object.entries(ketten);
+  const einz = einzelnGate() === true;   // fix:regler_ketten_einzeln_1220 : clé AUS = l'écran d'avant, à l'octet
   return (
     <section aria-label={tt("Ketten")} data-vernetzung="ketten">
       <h3>{tt("Ketten")}</h3>
@@ -62,6 +65,7 @@ export default function KettenRegler({ porten = null, ketten = KETTEN }) {
           const kopf = ketteKopf(glieder);
           const st = ketteStufe(glieder, stufen);
           const nurLohn = glieder.every((g) => g.paie);
+          const gesperrt = einz && ketteHatProjekte(glieder);   // fix:regler_ketten_einzeln_1220 : la Kette entière jamais posée si un membre est de Projekte (inconnu = Projekte)
           return (
             <li key={id} className="zrg-zeile" data-kette={id}>
               <div className="zrg-oben">
@@ -70,10 +74,11 @@ export default function KettenRegler({ porten = null, ketten = KETTEN }) {
                 <span className="zrg-marke">{st == null ? tt("Stufe: Standard oder gemischt") : `${tt("Stufe")} ${st}`}</span>
                 {glieder.some((g) => g.paie) ? <span className="zrg-marke" data-ton="warn">{tt("mit Lohn")}</span> : null}
               </div>
-              {d.darf && !nurLohn ? (
+              {d.darf && !nurLohn && gesperrt ? <p className="zrg-hinweis">{tt(KETTE_EINZELN_TEXT)}</p> : null}
+              {d.darf && !nurLohn && !gesperrt ? (
                 <ul className="zrg-chips" aria-label={tt("Stufe der Kette")}>
                   {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={st === n} disabled={!grundOk} title={grundOk ? "" : "Erst einen Grund schreiben (3 bis 300 Zeichen)"}
-                    onClick={async () => nachher(await P.kette({ p_kette: id, p_stufe: n, p_grund: grund.trim() }), `${kopf.titel}: Stufe ${n}`)}>{n}</button></li>)}
+                    onClick={async () => nachher(await ketteSetzenGeschuetzt(P.kette, id, { p_kette: id, p_stufe: n, p_grund: grund.trim() }, { gate: einzelnGate, ketten }), `${kopf.titel}: Stufe ${n}`)}>{n}</button></li>)}
                 </ul>
               ) : null}
               <button type="button" className="zrg-chip" aria-expanded={offen === id} onClick={() => setOffen(offen === id ? null : id)}>{offen === id ? tt("Abläufe ausblenden") : tt("Abläufe zeigen")}</button>

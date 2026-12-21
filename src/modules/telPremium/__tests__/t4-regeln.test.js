@@ -6,7 +6,7 @@
 //     Lohn*) ni aucun écran hors périmètre T4 ne l'emploie (les composants communs restent à T1).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import postcss from "postcss";
 

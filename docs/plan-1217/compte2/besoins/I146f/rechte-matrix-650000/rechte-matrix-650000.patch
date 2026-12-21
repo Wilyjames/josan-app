@@ -1,0 +1,78 @@
+diff --git a/docs/planspiel-1215/RECHTE-MATRIX.md b/docs/planspiel-1215/RECHTE-MATRIX.md
+index bb18a3365e..2c590a8b2a 100644
+--- a/docs/planspiel-1215/RECHTE-MATRIX.md
++++ b/docs/planspiel-1215/RECHTE-MATRIX.md
+@@ -13,7 +13,7 @@ la Geschäftsführung seule. Lohn (et Machbarkeit, Lexoffice) : toujours gris, j
+ |---|---|---|---|---|
+ | Ziel der Stunden (`soll`) | `sollRegeln` | `zwilling_leitstand_soll_setzen` — 20261213140000_zwilling_leitstand_voll.sql:138 | `zwilling_darf_regeln` — 20261213140000_zwilling_leitstand_voll.sql:146 | Geschäftsführung, Administrator |
+ | Ziel der Stunden (`soll`) | `sollRegeln` | `zwilling_soll_setzen` (intern) — 20261213740200_zwilling_q1_soll_garde.sql:18 | `zwilling_darf_regeln` — 20261213740200_zwilling_q1_soll_garde.sql:27 | Geschäftsführung, Administrator |
+-| Wie selbstständig (`selbst`) | `selbstDarf` | `zwilling_selbststaendigkeit_setzen` — 20261214120200_autopilot_autonomie.sql:286 | `zwilling_regler_leitung` — 20261214120200_autopilot_autonomie.sql:295 | Geschäftsführung |
++| Wie selbstständig (`selbst`) | `selbstDarf` | `zwilling_selbststaendigkeit_setzen` — 20261219650000_selbst_recht_1219.sql:91 | `zwilling_selbst_darf` — 20261219650000_selbst_recht_1219.sql:100 | Geschäftsführung |
+ | Fristen (`fristen`) | `reglerRegeln` | `zwilling_frist_setzen` — 20261213090000_zwilling_regler.sql:370 | `zwilling_regler_leitung` — 20261213090000_zwilling_regler.sql:379 | Geschäftsführung, Administrator |
+ | Vertretung (`vertretung`) | `reglerRegeln` | `zwilling_vertretung_setzen` — 20261213600100_n1_netz_eingaben_klar.sql:139 | `zwilling_darf_regeln` — 20261213600100_n1_netz_eingaben_klar.sql:147 | Geschäftsführung, Administrator |
+ | Netz steuern (`netz`) | `netzLeitung` | `netz_steuerung_simulation_melden` — 20261201003700_netz_steuerung_5.sql:41 | `netz_steuerung_leitung` — 20261201003700_netz_steuerung_5.sql:49 | Administrator, Geschäftsführung |
+@@ -23,6 +23,7 @@ la Geschäftsführung seule. Lohn (et Machbarkeit, Lexoffice) : toujours gris, j
+ Helfer :
+ 
+ - `zwilling_darf_regeln` — 20261213030000_zwilling_katalog_verteilung.sql:195, Garde 20261213030000_zwilling_katalog_verteilung.sql:197 → Geschäftsführung, Administrator
++- `zwilling_selbst_darf` — 20261219650000_selbst_recht_1219.sql:46, Garde 20261219650000_selbst_recht_1219.sql:51 → `zwilling_regler_leitung`
+ - `zwilling_regler_leitung` — 20261213090000_zwilling_regler.sql:127, Garde 20261213090000_zwilling_regler.sql:129 → Geschäftsführung, Administrator
+ - `netz_steuerung_leitung` — 20261201003100_netz_steuerung.sql:103, Garde 20261201003100_netz_steuerung.sql:111 → `netz_motor_leitung`
+ - `netz_motor_leitung` — 20261201001100_netz_motor_lauf.sql:52, Garde 20261201001100_netz_motor_lauf.sql:61 → `tagesbericht_konto`
+@@ -38,7 +39,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t
+ | Profil | Einstellung | sieht | darf einstellen | in der Stadt | Grund |
+ |---|---|---|---|---|---|
+ | Administrator (`master`) | Ziel der Stunden | ja | ja | ja | Leitung und Server-Recht: zwilling_leitstand_soll_setzen → zwilling_darf_regeln (20261213140000_zwilling_leitstand_voll.sql:146). |
+-| Administrator (`master`) | Wie selbstständig | ja | nein | nein | Nur lesen: die Selbstständigkeit stellt nur die Geschäftsführung ein (Server zwilling_selbststaendigkeit_setzen → zwilling_regler_leitung = 'chefin', 20261214120200_autopilot_autonomie.sql:295). |
++| Administrator (`master`) | Wie selbstständig | ja | nein | nein | Nur lesen: die Selbstständigkeit stellt nur die Geschäftsführung ein (Server zwilling_selbststaendigkeit_setzen → zwilling_selbst_darf = 'chefin', 20261219650000_selbst_recht_1219.sql:100). |
+ | Administrator (`master`) | Fristen | ja | ja | ja | Leitung und Server-Recht: zwilling_frist_setzen → zwilling_regler_leitung (20261213090000_zwilling_regler.sql:379). |
+ | Administrator (`master`) | Vertretung | ja | ja | ja | Leitung und Server-Recht: zwilling_vertretung_setzen → zwilling_darf_regeln (20261213600100_n1_netz_eingaben_klar.sql:147). |
+ | Administrator (`master`) | Netz steuern | ja | ja | nein | Leitung und Server-Recht: netz_steuerung_simulation_melden → netz_steuerung_leitung (20261201003700_netz_steuerung_5.sql:49). In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Netz-Steuerung). |
+@@ -47,7 +48,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t
+ | Administrator (`master`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
+ | Administrator (`master`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
+ | Geschäftsführung (`chefin`) | Ziel der Stunden | ja | ja | ja | Leitung und Server-Recht: zwilling_leitstand_soll_setzen → zwilling_darf_regeln (20261213140000_zwilling_leitstand_voll.sql:146). |
+-| Geschäftsführung (`chefin`) | Wie selbstständig | ja | ja | ja | Leitung und Server-Recht: zwilling_selbststaendigkeit_setzen → zwilling_regler_leitung (20261214120200_autopilot_autonomie.sql:295). |
++| Geschäftsführung (`chefin`) | Wie selbstständig | ja | ja | ja | Leitung und Server-Recht: zwilling_selbststaendigkeit_setzen → zwilling_selbst_darf (20261219650000_selbst_recht_1219.sql:100). |
+ | Geschäftsführung (`chefin`) | Fristen | ja | ja | ja | Leitung und Server-Recht: zwilling_frist_setzen → zwilling_regler_leitung (20261213090000_zwilling_regler.sql:379). |
+ | Geschäftsführung (`chefin`) | Vertretung | ja | ja | ja | Leitung und Server-Recht: zwilling_vertretung_setzen → zwilling_darf_regeln (20261213600100_n1_netz_eingaben_klar.sql:147). |
+ | Geschäftsführung (`chefin`) | Netz steuern | ja | ja | nein | Leitung und Server-Recht: netz_steuerung_simulation_melden → netz_steuerung_leitung (20261201003700_netz_steuerung_5.sql:49). In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Netz-Steuerung). |
+diff --git a/src/modules/planspiel1215/__tests__/rechte-matrix/serverRechte.json b/src/modules/planspiel1215/__tests__/rechte-matrix/serverRechte.json
+index 5d8d91d072..c5e6685382 100644
+--- a/src/modules/planspiel1215/__tests__/rechte-matrix/serverRechte.json
++++ b/src/modules/planspiel1215/__tests__/rechte-matrix/serverRechte.json
+@@ -15,6 +15,13 @@
+       "garde": { "zeile": 197, "text": "select public.zwilling_konto_profile(p_uid) && array['chefin', 'master']::text[];" },
+       "profile": ["chefin", "master"]
+     },
++    "zwilling_selbst_darf": {
++      "datei": "20261219650000_selbst_recht_1219.sql", "zeile": 46,
++      "text": "create or replace function public.zwilling_selbst_darf(p_uid uuid)",
++      "garde": { "zeile": 51, "text": "else coalesce(public.zwilling_regler_leitung(p_uid) = 'chefin', false) end;" },
++      "garde2": { "zeile": 50, "text": "and coalesce(public.hat_recht_fuer(p_uid, 'sonder.zwilling_selbst_einstellen'), false)" },
++      "weiter": "zwilling_regler_leitung"
++    },
+     "zwilling_regler_leitung": {
+       "datei": "20261213090000_zwilling_regler.sql", "zeile": 127,
+       "text": "create or replace function public.zwilling_regler_leitung(p_uid uuid)",
+@@ -68,14 +75,14 @@
+     },
+     {
+       "id": "selbst", "name": "Wie selbstständig", "recht": "selbstDarf", "clientProfile": ["chefin"],
+-      "lesen": { "funktion": "zwilling_selbststaendigkeit_lesen", "datei": "20261214120200_autopilot_autonomie.sql", "zeile": 255, "text": "create or replace function public.zwilling_selbststaendigkeit_lesen()",
+-                 "garde": { "zeile": 282, "text": "'darf', coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false));" }, "feld": "darf" },
++      "lesen": { "funktion": "zwilling_selbststaendigkeit_lesen", "datei": "20261219650000_selbst_recht_1219.sql", "zeile": 59, "text": "create or replace function public.zwilling_selbststaendigkeit_lesen()",
++                 "garde": { "zeile": 86, "text": "'darf', public.zwilling_selbst_darf(ich));" }, "feld": "darf" },
+       "rpc": [
+-        { "funktion": "zwilling_selbststaendigkeit_setzen", "datei": "20261214120200_autopilot_autonomie.sql", "zeile": 286,
++        { "funktion": "zwilling_selbststaendigkeit_setzen", "datei": "20261219650000_selbst_recht_1219.sql", "zeile": 91,
+           "text": "create or replace function public.zwilling_selbststaendigkeit_setzen(",
+-          "garde": { "zeile": 295, "text": "if public.zwilling_regler_leitung(ich) is distinct from 'chefin' then" },
+-          "lohn": { "zeile": 301, "text": "if v_b in ('lohn', 'paie') then raise exception 'Lohn bleibt immer Stufe 1' using errcode = '22023'; end if;" },
+-          "helfer": "zwilling_regler_leitung", "nur": "chefin" }
++          "garde": { "zeile": 100, "text": "if not public.zwilling_selbst_darf(ich) then   -- 650000 D1 : AUS = leitung 'chefin'" },
++          "lohn": { "zeile": 106, "text": "if v_b in ('lohn', 'paie') then raise exception 'Lohn bleibt immer Stufe 1' using errcode = '22023'; end if;" },
++          "helfer": "zwilling_selbst_darf", "nur": "chefin" }
+       ],
+       "serverProfile": ["chefin"]
+     },

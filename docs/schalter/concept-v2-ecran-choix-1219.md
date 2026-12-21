@@ -28,3 +28,7 @@ l'app est identique à l'octet (banc `src/modules/v2/ansicht/choix/__tests__/ecr
 
 **Signale** : aucun signal créé (écran de lecture sur copie).
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** — ce lot ne touche ni la paie ni les projets ; aucun montant de paie, aucun nom.
+
+**Dépend de** `concept:v2_faisable_1219` (C2-FAISABLE-ROUGE, I51) : la carte 7.5 rappelle le moteur de la demande par sa
+porte `szenario/anfrageTor.js` ; moteur AUS → la carte 7.5 n'est pas montrée, la carte 8.2 reste. Pour voir les deux :
+`concept:v2_ecran_vergleich_1217`, `concept:v2_faisable_1219` et `concept:v2_ecran_choix_1219` « an ».

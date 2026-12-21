@@ -10,6 +10,7 @@
 //   ⑤ inverse : refuse (55000) tant que la clé est an.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -135,7 +136,7 @@ describe("NETZ · lot F · netz_zwilling_verlauf (20261201003000)", () => {
     if (steuerung) { expect(e?.code).toBe("55000"); return; }
     expect(e).toBeNull();
     expect((await eins("select to_regprocedure('public.netz_zwilling_verlauf(integer)') f")).f).toBeNull();
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261201003000_netz_zwilling_verlauf.sql"), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261201003000_netz_zwilling_verlauf.sql"), "utf8")));
     expect(await als("chefin", "select public.netz_zwilling_verlauf() r")).toMatch(/^55000 /);
   });
 });

@@ -32,3 +32,5 @@ R9 :
 
 ## Banc
 `src/__tests__/alle-testkonto-1118/alle-testkonto.test.js`.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

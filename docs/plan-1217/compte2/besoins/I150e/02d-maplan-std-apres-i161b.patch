@@ -1,0 +1,222 @@
+From 43d5233abab56cdd2ed5fe203e5800dccefedbce Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 07:35:22 +0100
+Subject: [PATCH] =?UTF-8?q?I150e=20(b)=2002b=20:=20fix:ma=5Fplan=5Fstd=5F1?=
+ =?UTF-8?q?219=20=E2=80=94=20l'en-t=C3=AAte=20de=20semaine=20du=20Plan=20M?=
+ =?UTF-8?q?A=20(maDesign2/plan/Plan.jsx=20l.=20177)=20dit=20=C2=AB=20Std.?=
+ =?UTF-8?q?=20=C2=BB,=20jamais=20=C2=AB=20h=20=C2=BB=20;=20AUS=20=3D=20pag?=
+ =?UTF-8?q?e=20identique=20=C3=A0=20l'octet=20(Chromium)=20;=20lecteur=20l?=
+ =?UTF-8?q?itt=C3=A9ral=20schalterAn("fix:ma=5Fplan=5Fstd=5F1219")=20=3D?=
+ =?UTF-8?q?=3D=3D=20true,=20cl=C3=A9=20inscrite=20dans=20c2-cles-2bis=20(6?=
+ =?UTF-8?q?6=20cl=C3=A9s)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+02b remplace besoins/I150e/02-maplan-std.patch : même contenu (fiche, banc Chromium, ligne 177), plus le lecteur reconnu par
+§2bis ① (schalterAn sans alias) et la clé dans LECTEUR — sans quoi la fiche c2 (auteur COMPTE2) rendait c2-cles-2bis rouge.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013TyqLGiywHUnkEq4jnMcXq
+---
+ docs/schalter/fix-ma-plan-std-1219.md         |  23 ++++
+ .../maplan-std.chromium.test.mjs              | 112 ++++++++++++++++++
+ src/modules/maDesign2/plan/Plan.jsx           |   4 +-
+ .../v2/__tests__/c2-cles-2bis-1219.test.js    |   3 +-
+ 4 files changed, 139 insertions(+), 3 deletions(-)
+ create mode 100644 docs/schalter/fix-ma-plan-std-1219.md
+ create mode 100644 scripts/c2-maplan-std/maplan-std.chromium.test.mjs
+
+diff --git a/docs/schalter/fix-ma-plan-std-1219.md b/docs/schalter/fix-ma-plan-std-1219.md
+new file mode 100644
+index 0000000000..d88b2e651c
+--- /dev/null
++++ b/docs/schalter/fix-ma-plan-std-1219.md
+@@ -0,0 +1,23 @@
++# `fix:ma_plan_std_1219` — le Plan du Mitarbeiter dit « Std. », jamais « h », dans l'en-tête de semaine
++
++**Clé** : `read_from["fix:ma_plan_std_1219"] = "an"` — AUS par défaut (absente), client seulement. Lue par
++`src/modules/maDesign2/plan/Plan.jsx` (l'en-tête de semaine `.mx-wk-c small`, monté par `src/modules/ma/MaPlan.jsx` car `MQ2.plan` = true).
++
++**Profil** : nur das Mitarbeiter-Konto (Reiter „Plan“) und wer die Ansicht eines Mitarbeiters öffnet (Büro, nur lesend); die Zahl bleibt gleich, nur die Einheit heißt „Std.“.
++
++**Empfehlung: an** — règle d'écran (« Std. » jamais « h »). Le banc `scripts/c2-maplan-std/maplan-std.chromium.test.mjs` montre,
++clé AUS, « 14. – 20. Dez. 2026 · 3 Einsätze · 22:30 h » et, clé AN, « … · 22:30 Std. ».
++
++**Rückweg** : clé absente ou ≠ "an" (y compris "aus", "AUS", "", false) → App identique : la page du Plan est identique à l'octet
++(même sha dans le banc Chromium, et même sha que le code d'avant le correctif). Rien n'est écrit, aucune migration : rien ne reste en base.
++
++**Ce que fait la clé AN** : seule l'unité de la somme d'heures de l'en-tête change (« h » → « Std. ») ; le nombre d'Einsätze, la somme
++(`fmtH`, `src/lib/format.js`) et tout le reste de la page sont inchangés (le banc compare la page AN à la page AUS, unité exceptée).
++
++**Valeurs par défaut** : aucune valeur à poser — interrupteur (`schalterAn("fix:ma_plan_std_1219") === true`, source
++`src/modules/maDesign2/plan/Plan.jsx`) ; les deux libellés sont écrits dans ce fichier.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** La somme est une somme d'heures planifiées, pas un montant ; aucune paie n'est lue
++ni affichée par la clé.
++
++**Banc** : `scripts/c2-maplan-std/maplan-std.chromium.test.mjs` (UTC et Europe/Berlin).
+diff --git a/scripts/c2-maplan-std/maplan-std.chromium.test.mjs b/scripts/c2-maplan-std/maplan-std.chromium.test.mjs
+new file mode 100644
+index 0000000000..4ed5363c2c
+--- /dev/null
++++ b/scripts/c2-maplan-std/maplan-std.chromium.test.mjs
+@@ -0,0 +1,112 @@
++// ============================================================
++//  I150e · C2-MAPLAN-STD (compte 2, 19.12.2026) — clé fix:ma_plan_std_1219 : l'en-tête de semaine du Plan du Mitarbeiter
++//  (MaPlan.jsx → maDesign2/plan/Plan.jsx l. 177, `.mx-wk-c small` ; MQ2.plan = true : l'ancien `.ma-hsum` de MaPlan.jsx l. 357 n'est plus monté) dit « 40:30 Std. », jamais « 40:30 h ». Preuve dans un VRAI Chromium :
++//   • AUS (absente, "aus", "AUS", "", false) : la page entière identique à l'octet (même sha) ;
++//   • AN ("an") : la page = la page AUS où SEULE l'unité de `.ma-hsum` passe de « h » à « Std. » (rien d'autre ne bouge) ;
++//   • écran monté et non vide ; porte A61 remplie (faul est une fonction) ; 0 requête, 0 erreur de page.
++//  La somme vient de `e.net` des Einsätze de weekEinsaetze (import « ../../lib/woche.js » de MaPlan.jsx, non ouvert) et de
++//  fmtH (lib/format.js) : ce banc ne lit ni n'importe aucun fichier de paie.
++// ============================================================
++import fs from "node:fs";
++import path from "node:path";
++import crypto from "node:crypto";
++import process from "node:process";
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { seite } from "../../src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js";
++import { chromiumOeffnen, einSkript } from "../../src/__tests__/mod-gemeinsam-1111/_chromium.js";
++
++const UHR = "2026-12-16T08:00:00Z";
++const SCHALTER = "fix:ma_plan_std_1219";
++const BUEHNE = `
++import { createElement as h } from "react";
++import { createRoot } from "react-dom/client";
++import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
++import { _readFromFuerBank } from "src/data/backendFlag.js";
++import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
++import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
++import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen } from "src/modules/v2/kern/appTor.js";
++appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile });
++window.__porte = typeof __faul;
++import { MaPlan } from "src/modules/ma/MaPlan.jsx";
++const ICH = { id: "ma-selbst-11", name: "Anna Selbst" };
++const tage = (f) => Array.from({ length: 7 }, (_, d) => f(d));
++const WOCHE = (tag, monday) => ({ tag, monday, blocks: [
++  { titles: tage((d) => (d < 5 ? "Baustelle Nord" : "")), spur: "F", days: tage((d) => (d < 5 ? { uhrzeit: "06:00-14:00" } : {})),
++    pers: [{ perDay: tage((d) => (d < 5 ? { gemeldet: ICH.name, maId: ICH.id, funktion: "SAKRA" } : {})) }] }] });
++const WEEKS = [WOCHE("KW51", "2026-12-14T00:00:00.000Z"), WOCHE("KW52", "2026-12-21T00:00:00.000Z")];
++const DATEN = { weeks: WEEKS, stammdaten: { mitarbeiter: [ICH] } };
++const nichts = () => {};
++const ruhe = () => new Promise((r) => setTimeout(() => requestAnimationFrame(() => setTimeout(r, 40)), 40));
++window.__zeigen = async (karte) => {
++  _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole: "mitarbeiter", maId: ICH.id }));
++  if (window.__root) window.__root.unmount();
++  const w = document.getElementById("wurzel"); w.innerHTML = "";
++  window.__root = createRoot(w);
++  const qc = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } });
++  for (const wk of WEEKS) qc.setQueryData(["bestaetigung", wk.tag], {});
++  window.__root.render(h(QueryClientProvider, { client: qc }, h(MaPlan, { data: DATEN, name: ICH.name, wi: 0, setWi: nichts, week: WEEKS[0], me: { ...ICH },
++    hinweise: [], conf: {}, setConf: nichts, abs: new Map(), toast: nichts, setMsgs: nichts, lnState: {}, setLnState: nichts, ist: {}, setIst: nichts,
++    psaq: {}, setPsaq: nichts, anwesen: {}, mutiereAnwesen: nichts, schichtZiel: null, nurLesen: false, antraege: [] })));
++  await ruhe(); await ruhe();
++  const s = w.querySelector(".mx-wk-c small");
++  return { html: w.innerHTML, text: w.innerText, hsum: s ? s.textContent : null, porte: window.__porte };
++};
++`;
++// L'assemblage de _chromium.js#zusammensetzen à l'identique, plus import.meta.env FACTICE (src/supabase.js le lit au chargement).
++const ENV_FACTICE = JSON.stringify({ DEV: false, PROD: true, MODE: "production", VITE_SUPABASE_URL: "https://factice.invalid", VITE_SUPABASE_KEY: "factice",
++  VITE_SUPABASE_URL_PRODUKTION: "https://factice.invalid", VITE_SUPABASE_KEY_PRODUKTION: "factice", VITE_SUPABASE_URL_STAGING: "", VITE_SUPABASE_KEY_STAGING: "" });
++async function buendeln(quelle) {
++  const { rolldown } = await import("rolldown");
++  const dir = fs.mkdtempSync(path.join(process.cwd(), "node_modules", ".maplan-std-"));
++  const eingang = path.join(dir, "eingang.jsx");
++  fs.writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
++  try {
++    return await einSkript((zusatz) => rolldown({ input: eingang,
++      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env": ENV_FACTICE } },
++      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
++        resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz], logLevel: "silent" }));
++  } catch (e) { const g = String((e && e.message) || e).split("\n")[0]; return `window.__buendelFehler = ${JSON.stringify(g)}; throw new Error(${JSON.stringify(g)});`; }
++  finally { fs.rmSync(dir, { recursive: true, force: true }); }
++}
++const sha = (s) => crypto.createHash("sha256").update(String(s)).digest("hex").slice(0, 16);
++const R = { absente: {}, aus: { [SCHALTER]: "aus" }, AUS: { [SCHALTER]: "AUS" }, vide: { [SCHALTER]: "" }, false: { [SCHALTER]: false }, an: { [SCHALTER]: "an" } };
++let b, ERG = { anfragen: 0, fehler: [], r: {} };
++beforeAll(async () => {
++  const c = await chromiumOeffnen();
++  b = c.browser ? { browser: c.browser, skript: await buendeln(BUEHNE) } : { grund: c.grund };
++  if (!b.browser) return;
++  const page = await seite(b, { breite: 390, dunkel: false });
++  await page.clock.setFixedTime(new Date(UHR));
++  ERG.lade = page.fehler.slice();
++  // les écrans `faul()` (lazy) se chargent au premier rendu : on rend jusqu'à ce que la page ne change plus (comme t36/e2)
++  let vorher = "";
++  for (let runde = 0; runde < 30; runde++) { const r = await page.evaluate((x) => window.__zeigen(x), {}); if (r.html === vorher) break; vorher = r.html; }
++  for (const [n, k] of Object.entries(R)) ERG.r[n] = await page.evaluate((x) => window.__zeigen(x), k);
++  if (process.env.MAPLAN_STD_AUS) fs.writeFileSync(process.env.MAPLAN_STD_AUS, JSON.stringify(Object.fromEntries(Object.entries(ERG.r).map(([n, r]) => [n, { hsum: r.hsum, sha: sha(r.html), text: r.text.slice(0, 400) }])), null, 1));
++  ERG.anfragen = page.anfragen.length; ERG.fehler = page.fehler.slice();
++  await page.context().close();
++}, 600000);
++afterAll(async () => { if (b && b.browser) await b.browser.close(); });
++
++describe("I150e · fix:ma_plan_std_1219 — l'en-tête de semaine du Plan dit « Std. » (Chromium)", () => {
++  it("la scène s'assemble ; porte A61 : faul est une fonction ; 0 requête, 0 erreur de page", () => {
++    expect(b.browser, b.grund).toBeTruthy();
++    expect(b.skript).not.toMatch(/__buendelFehler/);
++    expect(ERG.r.absente.porte).toBe("function");
++    expect(ERG.anfragen).toBe(0);
++    expect(ERG.fehler).toEqual([]);
++  });
++  it("écran monté et non vide : la semaine, la Schicht, la somme d'heures", () => {
++    for (const r of Object.values(ERG.r)) { expect(r.text.length).toBeGreaterThan(200); expect(r.text).toMatch(/Baustelle Nord/); expect(r.hsum).toBeTruthy(); }
++  });
++  it("AUS (absente, \"aus\", \"AUS\", \"\", false) : la page identique à l'octet, unité « h » comme avant", () => {
++    for (const n of ["aus", "AUS", "vide", "false"]) expect(sha(ERG.r[n].html), n).toBe(sha(ERG.r.absente.html));
++    expect(ERG.r.absente.hsum).toMatch(/\d+:\d{2} h$/);
++  });
++  it("AN : « Std. », jamais « h » — et rien d'autre ne change dans la page", () => {
++    expect(ERG.r.an.hsum).toMatch(/\d+:\d{2} Std\.$/);
++    expect(ERG.r.an.hsum).not.toMatch(/ h$/);
++    const aus = ERG.r.absente;
++    expect(ERG.r.an.html).toBe(aus.html.replace(aus.hsum, aus.hsum.replace(/ h$/, " Std.")));
++  });
++});
+diff --git a/src/modules/maDesign2/plan/Plan.jsx b/src/modules/maDesign2/plan/Plan.jsx
+index 78093d14e7..46e1a015a4 100644
+--- a/src/modules/maDesign2/plan/Plan.jsx
++++ b/src/modules/maDesign2/plan/Plan.jsx
+@@ -13,7 +13,7 @@ import { useQuery } from "@tanstack/react-query";
+ import { useBreit } from "../breit.js";
+ import { Blatt } from "../Blatt.jsx";
+ import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
+-import { gleicherName, fmtH, slug } from "../../../lib/format.js";
++import { gleicherName, fmtH, slug } from "../../../lib/format.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   /* I150e/02b : fix:ma_plan_std_1219 (AUS : « h » comme avant) — lecteur littéral, reconnu par c2-cles-2bis */
+ import { DAYS, DAYS_S, dayDate, dateLabel, isoDay, isoWeek, monthKey, revDate } from "../../../lib/dates.js";
+ import { sakraOf, geplanteSchicht, isAbsent, buildICSWecker } from "../../../lib/woche.js"; import "../../../lib/homonymRestMaId.js";   /* AUDIT A1 : branche la porte maId de l'ICS (schichtenVonQuelleSetzen) */ import { sakraBinIch, istIchZelle } from "../../../lib/sakraMaId.js";   // n°148 (clé AUS)
+ import { downloadText } from "../../../lib/files.js";
+@@ -174,7 +174,7 @@ export function Plan({ k }) {
+       {" "}
+       <span className="mx-wk-c mx-q-wk">
+         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
+-        <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(kopfMin)} h` : ""}</small>
++        <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(kopfMin)} ${schalterAn("fix:ma_plan_std_1219") === true ? "Std." : "h"}` : ""}</small>
+       </span>
+       {" "}
+       <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} title={wi >= data.weeks.length - 1 ? tt("Keine spätere Woche im Plan") : tt("Nächste Woche")} onClick={() => zuWoche(1)}><I d={CHEV} /><span className="mx-q-sr">{tt("Nächste Woche")}</span></button>
+diff --git a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+index fa5e006201..598bcb8814 100644
+--- a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
++++ b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+@@ -99,6 +99,7 @@ const LECTEUR = {
+   "fix:v2_fahrer_echt_1219": "anschluss/fahrerEchtSchalter1219.js",   // I160e R09 (RACCORD) : le conducteur quitte le groupe ; lecteur strict schalterAn(…) === true
+   "concept:v2_prognose_echt_1219": "ansicht/prognose134/prognoseEcht.js",   // I166b (§13.4) : lecteur réel n3_prognose_ist, clé c2, fiche c2
+   "fix:v2_bestaetigt_ungelesen_1219": "ansicht/quote/quoteEcht.js",   // I161b : la Lage ne dit plus 100 % bestätigt sans porte de confirmation lue
++  "fix:ma_plan_std_1219": "../maDesign2/plan/Plan.jsx",   // I150e/02b (rebasé I130f) : clé c2 hors src/modules/v2 (en-tête de semaine du Plan MA) ; lecteur strict schalterAn(…) === true
+ };
+ const CLES = Object.keys(LECTEUR);
+ // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
+@@ -166,7 +167,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
+     expect(ohne).toEqual([]);
+   });
+   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+-    expect(CLES.length).toBe(73);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219 ; I161b : + fix:v2_bestaetigt_ungelesen_1219
++    expect(CLES.length).toBe(74);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219 ; I161b : + fix:v2_bestaetigt_ungelesen_1219 ; I150e/02b : + fix:ma_plan_std_1219
+     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
+     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
+   });
+-- 
+2.43.0
+

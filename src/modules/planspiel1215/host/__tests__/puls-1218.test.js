@@ -94,15 +94,19 @@ describe("④ le texte et le montage", () => {
     expect(q).not.toMatch(/import\s*\(/);
     expect(q).not.toMatch(/\.rpc\(|\.from\(|supabase|fetch\(/);
   });
-  it("PlanspielTor.jsx : aucune ligne ajoutée ; l'import et le démarrage complètent deux lignes existantes", () => {
+  // HOTFIX 19.12. (fix:planspiel_keine_fakezahlen_1219, accord COORD 07:34Z) : une 3e ligne complétée, nommée — la marque posée
+  // AVANT planspielStarten ; son import complète la ligne de l'import du pouls. Toujours aucune ligne ajoutée.
+  it("PlanspielTor.jsx : aucune ligne ajoutée ; l'import et le démarrage du pouls + la marque keine_fakezahlen complètent trois lignes existantes", () => {
     const p = "src/modules/planspiel1215/host/PlanspielTor.jsx";
     const jetzt = lies(p).split("\n"), vorher = basis(p).split("\n");
     expect(jetzt.length).toBe(vorher.length);
     const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);
-    expect(anders).toHaveLength(2);
+    expect(anders).toHaveLength(3);
     for (const [z, v] of anders) expect(z.startsWith(v), z).toBe(true);
     expect(anders[0][0]).toContain('import { pulsStarten } from "./puls.js";');
+    expect(anders[0][0]).toContain('import { ohneFakezahlenAn } from "./schalter.js";');
     expect(anders[1][0]).toMatch(/const ref = useRef\(null\); useEffect\(\(\) => pulsStarten\(\), \[\]\);/);
+    expect(anders[2][0]).toMatch(/const app = \(typeof window !== "undefined" && window\.PL_APP\) \|\| \{ profil, leitung: PLANSPIEL_LEITUNG\.includes\(profil\) \};   if \(ohneFakezahlenAn\(\)\) app\.ohneFakezahlen = true; else if \(app\.ohneFakezahlen\) delete app\.ohneFakezahlen;/);
   });
   it("la fiche dit son Rückweg, l'index la porte", () => {
     expect(lies("docs/schalter/planspiel-jumeau-live-1218.md")).toMatch(/Rückweg/);

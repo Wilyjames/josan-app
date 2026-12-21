@@ -7246,6 +7246,26 @@
     ]
    ]
   },
+  "src/modules/tagesbericht/mzGeteilt1218.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     10,
+     "En-tête VITESSE 4 · V2-MZ, clé perf:mz_schnell_1218 : la lecture tagesbericht_mein_zwilling_lesen partait 2-3 fois (MeinZwilling.jsx, v2/ansicht/mz/host.jsx, planspiel1215/host/quellen.js) ; AN = appel en vol partagé, copie par appelant, rien gardé après la réponse, personne connectée dans la clé ; AUS = appel d'hier. Nachgelesen 19.12."
+    ],
+    [
+     11,
+     20,
+     "Imports schalterAn (lib/schalterKarte.js) et verlaufAkteur (lib/akteurKarte.js) ; MZ_SCHNELL_SCHALTER exporté ; mzSchnellAn try/catch → false (AUS à l'octet) ; Map imFlug personne→promesse ; kopie = structuredClone si objet (sinon la valeur) ; wer = JSON de verlaufAkteur ou « ? ». Aucune écriture serveur, aucune paie."
+    ],
+    [
+     21,
+     36,
+     "mzGeteilt(rufen, an) : AUS → rufen() tel quel ; AN → une promesse par personne, retirée de imFlug dès réponse ou erreur (weg compare la référence), chaque appelant reçoit p.then(kopie) ; _mzGeteiltLeeren pour les bancs. L'erreur se propage à tous les appelants en vol (pas de cache d'échec)."
+    ]
+   ]
+  },
   "src/modules/tagesbericht/netzBerichtDruck.js": {
    "lignes": 40,
    "tranches": [
@@ -7696,6 +7716,21 @@
     ]
    ]
   },
+  "src/modules/tagesbericht/v2BueroRelais.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     9,
+     "En-tête RELAIS V2 (A52 (b), AUDIT-11 n°25) hôte hors V2 : Vertretungsplan et Fristen-Woche déjà lus par l'app sont déposés tels quels dans anschluss/appStand.js appStandTeilMelden ; clé concept:v2_buero_listen_1219, AUS/absente/illisible → rien chargé ni déposé ; une réponse { fehler } jamais déposée ; même référence rendue. Import schalterAn. Nachgelesen 19.12."
+    ],
+    [
+     10,
+     20,
+     "SCHALTER = concept:v2_buero_listen_1219 (égal à V2_BUERO_LISTEN, banc) ; an() try/catch → false ; v2BueroRelais(feld)(antwort) : si AN et objet sans fehler, import dynamique de ../v2/anschluss/appStand.js puis appStandTeilMelden({[feld]: antwort}), échec avalé ; rend toujours antwort. Lecture seule, aucune paie."
+    ]
+   ]
+  },
   "src/modules/tagesbericht/verteilungDienst.js": {
    "lignes": 51,
    "tranches": [
@@ -7803,6 +7838,21 @@
      1,
      162,
      "Ziele (E1–E3, clé tagesbericht:ziele), constantes et logique pures : listes fermées (Hindernis, Stand, Ergebnis, Messart, Richtung), ZWECK_SATZ (pas d'évaluation de personne, aucun lien rémunération), quartalVon/Plus, zielGilt, zieleFuerAufgabe (Funktionsziele de la fonction + Entwicklungsziele de soi seulement), zeitAnteil, messStand (jauge de l'objectif), werktagNr / wiederkehrend (≥ 3 jours ouvrés sur 10 : même règle que le serveur, un Hindernis récurrent est un événement détectable), messwertLesen. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zieleQuelle.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     7,
+     "En-tête RACCORD 19.12 · porte des Ziele de « Heute zuerst » (E-1/E-2, concept:v2_audit_10_4_1219) : Tagesbericht ne nomme pas le module des Ziele (Brandmauer ⑨ de ziele-pglite) ; le module qui a le droit de lire les Ziele pose la porte à son chargement ; sans porte → null → « nicht gelesen », jamais un chiffre inventé ; module pur, aucun import."
+    ],
+    [
+     8,
+     17,
+     "let QUELLE = null ; zieleQuellePorteSetzen(fn) pose la source si c'est une fonction, sinon la retire ; zieleQuelleLesen(drole) : porte posée → Promise de QUELLE(drole), sinon Promise.resolve(null) ; zieleQuelleGesetzt() pour les bancs. Aucune écriture, aucune lecture réseau ici."
     ]
    ]
   },

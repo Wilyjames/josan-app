@@ -20,7 +20,8 @@ export const SEKTIONEN = {
 };
 
 // chemins de paie : jamais ouverts (PROMPT-COMPTE-2 §2)
-const LOHN_RE = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js)$|(^|\/)src\/modules\/lohn\//i;
+// C2 I154c (19.12.2026) : la garde nomme aussi maLohnSicht.js (avant : le banc « app identique » l'ouvrait, faute de ce nom).
+const LOHN_RE = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|(^|\/)src\/modules\/lohn\//i;
 export const istLohnPfad = (p) => LOHN_RE.test(p);
 
 export function sektionVon(id) {

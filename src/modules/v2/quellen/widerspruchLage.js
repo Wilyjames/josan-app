@@ -13,10 +13,10 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { schichtenAusWochen } from "../personal/lesen/wocheLesen.js";
-import { abwesendAm } from "../anschluss/juges/index.js";
+import { abwesendAm } from "../anschluss/juges/richter.js";
 import { widersprueche, mitWiderspruch, QUELLEN_WIDERSPRUCH_SCHLUESSEL } from "../zeit/widerspruch.js";
 import { schluesseNachQuellen } from "../zeit/audit13.js";
-import { berlinTeile, plusTage } from "../kern/index.js";
+import { berlinTeile, plusTage } from "../kern/zeit.js";
 
 export const MAX = 5;
 const txt = (v) => (v == null ? "" : String(v)).trim();

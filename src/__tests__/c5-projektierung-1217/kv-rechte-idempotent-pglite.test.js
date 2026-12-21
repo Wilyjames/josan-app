@@ -6,7 +6,7 @@
 //  ③ aucune migration postérieure ne touche ces lignes (la rejouer n'efface aucun réglage plus récent) ;
 //  ④ elle n'écrit dans aucune autre table que ses trois matrices (pas de delete, pas de truncate, pas de drop) ;
 //  ⑤ l'inverse (écrit par C5) retire ces 6 lignes et elles seules ; la migration rejouée les rend à l'identique.
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../m2-s-droits/_welt.js";

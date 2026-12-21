@@ -98,6 +98,7 @@ window.__zeigen = (karte, seite) => {
 `;
 async function buendeln(quelle) {
   const { rolldown } = await import("rolldown");
+  const { paieAttrappe } = await import(path.join(process.cwd(), "scripts/paie-attrappe/vite-plugin.mjs"));   // C3 K-BANCS-ATTRAPE 19.12 : la paie servie par son NOM, jamais lue
   const dir = fs.mkdtempSync(path.join(process.cwd(), "node_modules", ".hf-zahlen-"));
   const eingang = path.join(dir, "eingang.jsx");
   fs.writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
@@ -105,7 +106,7 @@ async function buendeln(quelle) {
     return await einSkript((zusatz) => rolldown({   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [...zusatz, { name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : (/\?(url|raw|worker|inline)(&|$)/.test(id) ? "\0leer:" + id : null); },
+      plugins: [paieAttrappe(), ...zusatz, { name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : (/\?(url|raw|worker|inline)(&|$)/.test(id) ? "\0leer:" + id : null); },
         load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         // import.meta.glob (Vite) n'existe pas hors de Vite : les inscriptions de fenêtres (SelbstWahl) restent vides ici.
         transform(code) { return code.includes("import.meta.glob(") ? { code: code.replace(/import\.meta\.glob\((?:[^()]|\([^()]*\))*\)/g, "({})") } : null; } }],

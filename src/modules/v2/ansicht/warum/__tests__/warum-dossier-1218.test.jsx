@@ -4,10 +4,11 @@
 //   ① la clé ; ② la chaîne du besoin au paiement ; ③ les conditions et « zur Quelle » ; ④ « Was hängt davon ab? » ;
 //   ⑤ ⑥ le Machbarkeitsnachweis et le refus de droit ; ⑦ le retour Dossier → Wochenplan ; ⑨ le rendu, clé AN.
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+vi.mock("../../../../../lib/schalterKarte.js", async (o) => { const m = await o(), K = "concept:v2_echte_daten_1217"; return { ...m, readFromKarte: () => ({ ...m.readFromKarte(), [K]: "aus" }), schalterAn: (d) => d !== K && m.schalterAn(d) }; });   // KOPIE-BANK (V2-RECETTE 19.12, rallumage R0–R2) : ce banc affirme la copie → concept:v2_echte_daten_1217 figée AUS
 import { V2_WARUM, warumAn } from "../schalter.js";
 import { bedingungen, warumKette, haengtAb, nachweis172, beziehungen172, berlinZeit, NICHT_FREIGEGEBEN } from "../dossier.js";
 import { DossierWarum, useWochenplanRueck } from "../DossierWarum.jsx";

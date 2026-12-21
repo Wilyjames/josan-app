@@ -12,6 +12,7 @@
 //  `als(db, wer, fn)` : la porte REST simulée (rôle authenticated + claims).
 //  Aucune dépendance à vitest : le module sert aussi aux scripts d'inventaire.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import fs from "node:fs";
@@ -35,10 +36,10 @@ export async function q7Welt({ ohne = [] } = {}) {
   await db.exec(SUPABASE_STANDARDRECHTE);
   for (const f of migrationsListe()) {
     if (ohne.includes(f)) continue;
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   for (const w of ALLE) {
     await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [U[w], `${w}@q7.test`]);
     if (w === "leer") continue;

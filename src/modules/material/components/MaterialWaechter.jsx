@@ -7,7 +7,7 @@
 //  un petit cache mémoire évite de réécrire le même lot à chaque render.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { useSinnMelden, materialKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as berlinHeuteSinn } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import { materialWaechterAktiv } from "../../../lib/waechterGate.js"; import { schreibRechteAktuell } from "../../../lib/roles.js"; import { useAkteurDrole } from "../../../lib/akteurDrole.js";   // fix:lesen_ohne_schreiben_1219 (AUS : toujours vrai)
 import { useMaterial } from "../hooks.js";
 import { artikelStand, baustellenMitMaterialbedarf, offeneRueckgaben, traegerAnteile } from "../logic.js";
 import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
@@ -38,7 +38,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
   // L'horloge devient un ETAT, et elle entre dans les dependances. Un quart
   // d'heure est largement sous la maille du radar (`RADAR_TAGE` jours) et ne
   // coute qu'un recalcul pur.
-  const [jetzt, setJetzt] = useState(() => new Date());
+  const [jetzt, setJetzt] = useState(() => new Date()); const darf = materialWaechterAktiv(useAkteurDrole(), schreibRechteAktuell());   // O1 : sans le droit `material`, regarder n'écrit rien (AUS : vrai)
   useEffect(() => {
     const id = setInterval(() => setJetzt(new Date()), 15 * 60 * 1000);
     return () => clearInterval(id);
@@ -56,7 +56,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     // Le personnel en fait partie : il sert de repli d'identification pour les
     // remises anciennes sans `empfaengerId` — sans lui, ces porteurs-là
     // sortiraient du soll et leur relance serait retirée à tort.
-    if (mat.laedt || !(mat.inventar || []).length || !(mitarbeiter || []).length) return;
+    if (!darf || mat.laedt || !(mat.inventar || []).length || !(mitarbeiter || []).length) return;
     // n°265 — UN MESSAGE PAR PORTEUR, CHACUN AVEC SA QUANTITÉ.
     // Avant : `letzterEmpfaenger` → un seul nom, le dernier servi, à qui on
     // réclamait le total de la position. La répartition réelle est une règle du
@@ -217,7 +217,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     // réveillait la sentinelle que par le rebond d'identité d'un autre champ —
     // une sortie qui dépend d'un hasard de rendu n'est pas une sortie. Le
     // garde de signature absorbe les tours superflus.
-  }, [offen, mat.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
+  }, [offen, darf, mat.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
     mat.vorschlagEntscheidungen, mitarbeiter, weeks, ruhe]);
 
   return null;

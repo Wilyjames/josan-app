@@ -2,10 +2,10 @@
 //  V2 · ZEIT (R-A, vague 2) — banc des sections 02, 06.1/06.3–06.7, 13.1–13.6, 16.3, 16.8, 19.1–19.2.
 //  Données fictives, aucun nom réel, aucune écriture. TZ=UTC et TZ=Europe/Berlin donnent le même résultat.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join } from "node:path";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs"; import { istPaie, istPaieMigration } from "../../../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12, COORD) ; readdirSync = __ohnePaie (RECETTE) plus bas
 import * as Z from "../index.js";
 import * as kern from "../../kern/index.js";
 import * as l0 from "../../l0/index.js";
@@ -13,6 +13,16 @@ import * as lvModell from "../../modell/lv.js"; import * as entscheidungModell f
 import { schichtSegment, segment, berlinMinuten } from "../../kern/zeit.js";
 import { postenEinmal } from "../../l0/regeln.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js"; import * as autonomie from "../../autonomie/index.js";   // V2-SELBST LOT 4 : glossaire « Selbstständigkeit » → effektiveStufe
+import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
+import { join as __join, relative as __relativ } from "node:path";
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
+// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
+// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
+const readdirSync = __ohnePaie;
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const ZEIT = resolve(HIER, ".."), V2 = resolve(ZEIT, ".."), SRC = resolve(V2, "../.."), WURZEL = resolve(SRC, "..");
@@ -306,29 +316,52 @@ describe("pureté, paie, AUS", () => {
   // ont le droit d'importer v2 — chacun ne rend ni ne lit rien clé AUS (clé entre parenthèses ; bancs de l'écran ou du raccord).
   // Tout autre importeur, ou une autre cible chez un hôte nommé, est rouge.
   const V2_HOSTS = {
+    "src/modules/zwillingRegler/leitstandPremium/lageErgebnis.js": ["ansicht/schalter.js"],   // T4 (QUELLEN) : la porte de visibilité de la Lage, rien d'autre
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx": ["ansicht/V2LageKopf.jsx", "ansicht/warum/kachelWeg.js", "ansicht/bedingungen/BedingungenLibell.jsx"],   // + QUELLEN L4 (concept:v2_bedingungen_libell_1218 ; arbitrage COORD 21:55) ;   // concept:v2_ecran_lage_1217 ; V2-MZ Lot C·A (concept:v2_warum_1218, arbitrage COORD 21:31) : AUS = la porte onGehZu elle-même, zeitraumStart absent
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "ansicht/zwilling/V2Zwilling.jsx", "ansicht/pilot/pilotHost.jsx"], "src/modules/tagesbericht/components/TagesberichteTeam.jsx": ["ansicht/zwilling/V2Zwilling.jsx"],   // concept:v2_ecran_vergleich_1217 / _krise / _selbst ; fenêtre P D-2 (ReglerSeite et TagesberichteTeam → V2Zwilling.jsx) : concept:v2_ecran_steuerung / _szenarien / _modi_1218 (AUS : null, banc zwilling-d2-1218) ; C2-PILOT : concept:v2_pilot_1219 (concept 17.3, 17.4)
-    "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"],   // concept:v2_ecran_wochenplan_1217
+    "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"], "src/lib/v2Zufuhr.js": ["anschluss/werkzeugTor.js", "anschluss/zusatz.js"],   // concept:v2_ecran_wochenplan_1217 ; A61 (C) : la Zufuhr de QuellenBand, hors V2
     "src/modules/planspiel1215/host/PlanspielTor.jsx": ["ansicht/stadt/stadtHost.jsx"],   // concept:v2_ecran_stadt_1217
     "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
+    "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx": ["ansicht/fahrgemeinschaft/FgEcht.jsx", "ansicht/fahrgemeinschaft/fgEcht.js"],   // I167c/03 (R58, concept:v2_fg_echt_1219 AUS : fgEchtLesen rend { aus: true }, FgEcht rend null) ; hôte autorisé I167e
     "src/modules/signale1216/anbindung.js": ["anschluss/signaleTor.js"],   // concept:v2_signale_1218 (AUS : [])
     "src/lib/assistent/wissen/stellen.js": ["anschluss/assistent.js", "anschluss/schalter.js"],   // V2-RACCORD assistent (v2AssistentAn, AUS : rien)
-    "src/modules/tagesbericht/index.js": ["ansicht/mz/host.jsx", "audit104/HeuteZuerst.jsx", "anschluss/EchtAnsicht.jsx"],   /* RACCORD (19.12) : « Heute zuerst » concept:v2_audit_10_4_1219 (AUS : l'élément d'hier) */   // V2-MZ (reprise/v2-mz-1218) : concept:v2_ecran_mz_1217, mitV2Mz enveloppe MeinZwilling.jsx (à l'octet, il n'importe pas v2)
+    "src/modules/tagesbericht/v2BueroRelais.js": ["anschluss/appStand.js"],   /* RACCORD A52 (b) : concept:v2_buero_listen_1219 (AUS : import() jamais exécuté, rien de déposé) */
+    "src/modules/tagesbericht/index.js": ["ansicht/mz/host.jsx", "audit104/HeuteZuerst.jsx", "anschluss/EchtAnsicht.jsx", "a53/rueckgabeLesen.js"],   /* V2-MZ A53-3 (fix:v2_a53_rueckweg_1219) : la porte des décisions du retour posée hors v2 (supabase.js tire la paie) ; AUS : jamais appelée */   /* RACCORD (19.12) : « Heute zuerst » concept:v2_audit_10_4_1219 (AUS : l'élément d'hier) */   // V2-MZ (reprise/v2-mz-1218) : concept:v2_ecran_mz_1217, mitV2Mz enveloppe MeinZwilling.jsx (à l'octet, il n'importe pas v2)
     // Libellés §10.2 (V2-TERRAIN LOT 3b, concept:v2_libellen_1218) : libellDazu rend l'élément de l'hôte TEL QUEL clé AUS ; le modèle est pur,
     // calculé sur des chiffres que l'hôte a déjà (aucune lecture). AUS = HTML identique : bancs libellen-1218 (WochePruefenErgebnis, Kraftstoff, Cockpit).
     "src/modules/einsatzsteuerung/components/WochePruefen.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Machbarkeit au-dessus du résultat
     "src/modules/tagesbericht/components/TeamCockpit.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Tagesberichte (cockpitDaten().gesamt)
     "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Kraftstoff (Anfragen déjà lues)
     "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": ["ansicht/ausfuehrung/V2Ausfuehrung.jsx", "ansicht/entscheidung/EntscheidungAnlegen.jsx"],   // A2 (19.12) : concept:v2_entscheidung_anlegen_1219, entscheidungDazu() AUS = null (banc entscheidung-anlegen-a2 ①) ; LOT E (18.12) : concept:v2_ausfuehrung_1218 (+ v2_dossier_1218), ausfuehrungDazu() AUS = null, rien lu (banc ausfuehrung-e ①)
+    "src/modules/planspiel1215/host/innenMotor.jsx": ["quellen/stempel.js", "quellen/QuellStempel.jsx", "anschluss/appStand.js", "anschluss/echt.js"],   /* RACCORD (19.12) : MONTAGES 1218 — tampon QUELLEN (montagen.js quellenStempelAn) ; Quartiere E5 (quartiereAn, import() au premier affichage) ; AUS : rien ; keine-paie vert (stempel, appStand, echt) ; QuellStempel.jsx n'importe que i18n et stempel.js */   "src/modules/bestaetigung/repository.js": ["kern/appTor.js"],   /* fusion prod (SELBST 19.12), même ligne pour garder les numéros de ligne des preuves : */ // I161b (19.12, fix:v2_bestaetigt_ungelesen_1219) : dépôt du RÉSULTAT « porte de confirmation chargée » (porte sans import)
     "src/modules/planspiel1215/lesen/quartiere.js": ["kern/zeit.js"],   // PLANSPIEL-2 E5 (clé planspiel:quartiere_echt_1218 AUS) : lecteur pur des quartiers, berlinTeile seulement (pur, aucune lecture)
     // Audit 10.4 · E-7 (V2-MZ, concept:v2_audit_10_4_1219 ; AUS : null, l'adresse n'est pas lue) : le cas arrivé de Mein Zwilling.
     "src/modules/unterkunft/components/FallNacht.jsx": ["ansicht/mz/fallOrt.js"],   // « Bett prüfen » → la nuit du cas
     "src/modules/material/components/FallEinheiten.jsx": ["ansicht/mz/fallOrt.js"],   // « Material bereitstellen » → les unités du cas
+    // QUELLEN (19.12) — contrôle ÉTROIT : la cible est un module PUR SANS AUCUN import (banc keine-paie vert pour elle) ; l'hôte ne
+    // fait que lui DÉPOSER ce qu'il a déjà, et rend la même valeur (rien de rendu, rien de lu en plus).
+    "src/modules/bestaetigung/hooks.js": ["quellen/bestaetigungVersion.js"],   // A15 #107 : fix:bestaetigung_version_1219 AUS = rien déposé, même Map (banc bestaetigung-version-marken-a15-1219 ④)
+    "src/supabase.js": ["kern/appTor.js", "anschluss/vertretungSicht1219.js"],   // QUELLEN 19.12 (COORD) : + import() DYNAMIQUE de la porte de la suppléance (A56 n°29 ; sicht.js reste une feuille ; banc vertretung-porte-1219) — A61 #121 : la porte commune se remplit du client (getter) ; aucune lecture, aucun rendu (banc app-tor-a61-1219 ③)
+    "src/components/FaulerBildschirm.jsx": ["kern/appTor.js"],   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
+    // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67) : zwilling:chat_ereignis_1219 — AUS : useChatEreignisse ne calcule ni n'émet
+    // rien ; einmalTorSetzen ne fait que poser la porte (jamais appelée). Banc : chiffres-einsatz-1215 ② (useC2Quellen = base hors F16, clé fausse).
+    // C3 K-ROUGES-ESSAI-B (19.12) : I167c/I167d R58 (5666636c95, patch C1 r58-fg/03) — concept:v2_fg_echt_1219 AUS : fgEchtLesen rend
+    // { aus: true } sans rien lire, FgEcht rend null (DOM identique) ; cibles exactes épinglées aussi par r58-hote-architektur ⑤.
+    "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx": ["ansicht/fahrgemeinschaft/FgEcht.jsx", "ansicht/fahrgemeinschaft/fgEcht.js"],
+    "src/modules/zwillingRegler/q6/q6Korrelation.js": ["kern/zeit.js"],   // K-Q6 f05f4bc6e68 (fix:v2_q6_korrelation_1219, AUS) : isoWoche/istIsoTag du noyau, ajouté exprès
+    "src/modules/schale/erstesBild.js": ["zeit/glossar.js"],   // CORRIGÉ-BANC inter-lots train 6 : F10 6441f08add (concept:v2_erstes_bild_1219, AUS) — ARBITRAGE.erstesBild lu dans le glossaire
+    "src/modules/smart/components/Lage.jsx": ["ansicht/heuteBuero/HeuteBuero.jsx"],   // CORRIGÉ-BANC inter-lots train 6 : K-HEUTE-BUERO 7c673760e5 (concept:v2_heute_buero_1219, AUS) — heuteBueroDazu
+    "src/modules/assistent/wissen/useWissenQuellen.js": ["anschluss/nachDossierQuelle1220.js"],   // K-ROUGES-R7D lot 2 (20.12) : chemin anschluss depuis le git mv de K-ROUGES-T6 3a33ce49ae · CORRIGÉ-BANC inter-lots train 6 (2) : C-ENTSCH assistent_dossier b960372cd1 (concept:v2_assistent_dossier_1220, AUS)
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": ["ansicht/tausch/TauschVerlauf.jsx"],   // CORRIGÉ-BANC inter-lots train 6 (2) : C-DIVERS2 tausch_verlauf 5ecefc1f52 (concept:v2_tausch_verlauf_1220, AUS)
+    "src/modules/zwillingRegler/ablaeufeNeu/dossier.js": ["anschluss/schalter.js", "bildschirme/bildschirme.js"],   // CORRIGÉ-BANC inter-lots train 6 (2) : ablaeufe_dossier 3a505e149c (concept:v2_ablaeufe_dossier_1220, AUS)
+    "src/modules/zwillingRegler/q2rest/prognoseBasen.js": ["anschluss/schalter.js", "bildschirme/bildschirme.js"],   // CORRIGÉ-BANC inter-lots train 6 (2) : prognose_ist c0370a7d03 (concept:v2_prognose_ist_1220, AUS)
+    "src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"],   // relais de v2/kanal/chatEreignis.js et v2/kanal/einmal.js
+    "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"], "src/lib/vernetzung/ausfuehren.js": ["kern/appTor.js"],   /* A61 (DOSSIER) : les gestes déposés ; aucune lecture */   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
     const rel = (x) => x.slice(WURZEL.length + 1).split("\\").join("/");
-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
+    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (istPaie(p) || /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i.test(p) || /(^|\/)lohn/i.test(p)) continue; /* PAIE : union des deux gardes (fusion prod, COORD2 19.12) */ if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
       if (statSync(p).isDirectory()) { if (f !== "node_modules" && f !== "__tests__") lauf(p); continue; }
       if (!/\.(jsx?|mjs)$/.test(f) || /\.test\./.test(f)) continue;
       for (const m of readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)) {
@@ -343,7 +376,7 @@ describe("pureté, paie, AUS", () => {
   });
   it("§20 / ADAPTATION : chaque référence fichier:ligne citée existe et a au moins cette ligne", () => {
     const quelltexte = new Map();
-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (f !== "node_modules") lauf(p); } else if (/\.(jsx?|sql|md)$/.test(f)) quelltexte.set(p, null); } };
+    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (f !== "node_modules") lauf(p); } else if (/\.(jsx?|sql|md)$/.test(f) && !istPaie(p) && !istPaieMigration(p)) quelltexte.set(p, null); } };
     lauf(SRC);
     const doc = readFileSync(join(WURZEL, "docs/v2-1216/ADAPTATION.md"), "utf8");
     const refs = [...doc.matchAll(/`([A-Za-z0-9_./-]+\.(?:js|jsx)):(\d+)/g)].map((m) => [m[1], Number(m[2])]);
@@ -368,5 +401,22 @@ describe("lesen · lignes zwilling_kette_woche (forme réelle, valeurs fictives)
     expect(l0.wochenPaare(r[3], r[5])).toMatchObject({ n: 4, r: -1, zustand: "gemessen" });
     expect(Z.quelleBewerten(Z.lesung("zwilling_kette_woche", { fehler: "HTTP 401" }), JETZT).zustand).toBe("nicht gelesen");
     expect(Z.quelleBewerten(Z.lesung("zwilling_kette_woche", { zeilen }), JETZT).fuerVerdikt).toBe("gelesen");
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
+  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
+    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
+    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
+    // I170e (COORD2 10:41Z) : la PREUVE devient prouvable sous le surveillant (qui cache les vrais noms de paie) — des NOMS
+    // fabriqués passés au même prédicat que __ohnePaie (__istPaie), AVANT toute lecture : fs espionné, 0 appel. La garde reste.
+    { const __spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
+      try {
+        const __namen = ["LohnX.jsx", "lohnY.js", "AbwesenheitenView.jsx", "Normal.jsx"];
+        expect(__namen.filter((n) => !__istPaie(__join(__paieWurzel, "src/components", n)))).toEqual(["Normal.jsx"]);
+        expect(__spione.map((s) => s.mock.calls.length)).toEqual([0, 0, 0, 0]);
+      } finally { __spione.forEach((s) => s.mockRestore()); } }
+    expect(vus.length).toBeGreaterThan(50);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });

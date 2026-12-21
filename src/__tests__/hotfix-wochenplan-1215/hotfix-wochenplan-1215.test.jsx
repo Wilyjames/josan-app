@@ -24,6 +24,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ohneWochenplan1215, RUECKBAU_APP } from "./rueckbau.js";
+import { istPaieName, geaendertSeit, skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
 
 vi.setConfig({ testTimeout: 180000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -344,8 +345,8 @@ describe("⑥ règles du dépôt", () => {
       expect(lies(f)).toMatch(/Rückweg/);
       expect(JSON.parse(lies("src/modules/zwillingRegler/leitstand/fichenIndex.json")).keys[k], k).toBe(true);
     }
-    execFileSync("node", ["scripts/zwilling-fichen-index.mjs", "--pruefen"], { cwd: WURZEL });
-    execFileSync("node", ["scripts/messung-schalter-manifest.mjs", "--pruefen"], { cwd: WURZEL });
-    execFileSync("node", ["scripts/echtzeit-karte.mjs", "--check"], { cwd: WURZEL });
+    skriptLauf("scripts/zwilling-fichen-index.mjs", ["--pruefen"], WURZEL);
+    skriptLauf("scripts/messung-schalter-manifest.mjs", ["--pruefen"], WURZEL);
+    skriptLauf("scripts/echtzeit-karte.mjs", ["--check"], WURZEL);
   });
 });

@@ -28,6 +28,7 @@ import { bestandNiedrigNotifikationen, BESTAND_NIEDRIG_PRAEFIX } from "../module
 import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
 import { fahrzeugBedarf, bedarfWochen } from "../modules/fuhrpark/planBedarf.js";
 import { rechnungOffenListe } from "../modules/todo/logic.js"; import { rechnungWoche } from "../lib/hotfixChiffresEinsatz1215.js"; import { weekIndexForDate } from "../lib/woche.js";   // hotfix:chiffres_einsatz_1215
+import { lvUrsacheAn, lvUrsachen } from "../lib/lvUrsache1220.js"; const lvKarte = () => { try { return readFromKarte() || {}; } catch { return {}; } };   // lot 20 (concept:v2_lv_ursache_1220, §4.2) : AUS = lvAlarmQuelle d'hier
 import { mitVerbrauch } from "../modules/projekte/lvVerbrauch1213.js"; import { N3_SCHALTER, n3An } from "../lib/business1213.js";   // Z1 N3 (13.12)
 import { ansichtenVon } from "../lib/roles.js"; import { sGet, sGetStand } from "../lib/storage.js"; import { lnRepository } from "../modules/ln/repository.js"; import { rechnungRepository, RECHNUNG_QK } from "../modules/ln/rechnungRepository.js"; import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js"; import { arbeitsunfallRepository } from "../modules/arbeitsunfall/repository.js";
 import { q2An } from "../modules/zwillingRegler/q2/schalter.js"; import { problemGemeldetQuelle } from "../modules/zwillingRegler/q2/chatProblem.js"; import { themenVon } from "../lib/roles.js"; import { zeitbefundLnAn, zeitbefundStatusAus, lnZeitbefundOffenQuelle } from "../modules/ln/zeitbefundLn1214.js";   /* MANQUE n°282 (14.12) */   // Z1 Q2 6.K2
@@ -112,7 +113,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     if (ab.tausch) w.tauschOffen = tauschOffenQuelle(tauschD === undefined ? undefined : tauschD && tauschD.antraege);
     if (an.lv_alarm && lvDarf) {
       if (lvD === undefined || lvD === null) w.lvAlarm = lvD;
-      else { const tr = trackerAn(); const basis = (tr ? lvAlarmeTracker : lvAlarme)(lvD.projekte, { reg: lvD.reg, zuordnung: lvD.zuordnung, nachtraege: lvD.nachtraege, trackerAn: tr, heute: tag }); w.lvAlarm = lvAlarmQuelle((n3An(N3_SCHALTER.lvVerbrauch) ? mitVerbrauch(basis, lvD.projekte, { nachtraege: lvD.nachtraege }) : basis).meldungen); }   // Z1 N3 HAUT 2 : + la consommation (AUS : hier)
+      else { const tr = trackerAn(); const basis = (tr ? lvAlarmeTracker : lvAlarme)(lvD.projekte, { reg: lvD.reg, zuordnung: lvD.zuordnung, nachtraege: lvD.nachtraege, trackerAn: tr, heute: tag }); const lvM = (n3An(N3_SCHALTER.lvVerbrauch) ? mitVerbrauch(basis, lvD.projekte, { nachtraege: lvD.nachtraege }) : basis).meldungen; w.lvAlarm = lvUrsacheAn(lvKarte()) ? lvUrsachen(lvM, lvD.projekte) : lvAlarmQuelle(lvM); }   // Z1 N3 HAUT 2 : + la consommation (AUS : hier)
     }
     if (an.bestand_niedrig) {
       w.bestandNiedrig = matD === undefined || matD === null || !Array.isArray(matD.inventar) ? (matD === undefined ? undefined : null)
@@ -139,5 +140,4 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
 /** Z1 N3 : la fenêtre de « Rechnung fehlt » en jours (read_from["business:rechnung_fehlt_fenster_tage"], 7 à 730 ; défaut 90). */
 export function rechnungFehltFenster() {
   try { const v = +((readFromKarte() || {})["business:rechnung_fehlt_fenster_tage"]); return Number.isFinite(v) && v >= 7 && v <= 730 ? Math.round(v) : 90; } catch { return 90; }
-}
-import { useChatEreignisse } from "../modules/v2/kanal/chatEreignis.js"; import { einmalTorSetzen } from "../modules/v2/kanal/einmal.js"; import { zustandNeuLesen } from "../modules/zwillingZustand/laden.js"; einmalTorSetzen({ rpc: async (n, a) => { const { supabase } = await import("../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; }, nachher: () => zustandNeuLesen() });   /* C2-RELECTURE : la porte réseau de v2/kanal/einmal.js, posée ici hors v2 (= laden.js echtesRpc + zustandNeuLesen) ; AUS : jamais appelée */   // V2 F16 (19.12) : import en bas (aucune ligne décalée)
+} import { useChatEreignisse, einmalTorSetzen } from "../modules/v2/ansicht/kanal/chatHost.js"; import { zustandNeuLesen } from "../modules/zwillingZustand/laden.js"; einmalTorSetzen({ rpc: async (n, a) => { const { supabase } = await import("../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; }, nachher: () => zustandNeuLesen() });   /* C2-RELECTURE : la porte réseau de v2/kanal/einmal.js, posée ici hors v2 (= laden.js echtesRpc + zustandNeuLesen) ; AUS : jamais appelée */   // V2 F16 (19.12) : import en bas, sur la dernière ligne existante (aucune ligne décalée ni ajoutée ; C2-ROUGES-POSE-N)

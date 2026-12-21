@@ -111,3 +111,15 @@ describe("E3 · le journal", () => {
     expect((src.match(/(\d*\.?\d+)px/g) || []).filter((x) => x !== "1px")).toEqual([]);
   });
 });
+
+describe("FIL 1219 · les mots de l'écran", () => {
+  it("le rôle en libellé (Einsatzleitung, Geschäftsführung), jamais l'identifiant ; l'action avec umlaut", () => {
+    const f = lesenFil({ verlauf: [...ROH, { id: "b1", ts: "2027-03-28T02:00:00Z", domaene: "plan", aktion: "bestaetigt", akteur: "Person Drei", rolle: "chefin", ref: { baustelle: "Süd" } }], seit: "2027-03-27T23:00:00Z" }, { profil: "einsatzleiter" });
+    const html = renderToStaticMarkup(h(SeitBlick, { fil: f, offen: true, an: AN }));
+    expect(html).toContain("Einsatzleitung");
+    expect(html).toContain("Geschäftsführung");
+    expect(html).toContain("Bestätigt");
+    expect(html).not.toMatch(/·\s*(einsatzleiter|chefin)\b/);
+    expect(html).not.toContain("bestaetigt");
+  });
+});

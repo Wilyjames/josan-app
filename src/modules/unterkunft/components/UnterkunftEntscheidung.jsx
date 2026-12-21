@@ -113,7 +113,7 @@ import { heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js";
 // ne recalcule rien : elle lit le compte rendu du tour que cet écran affiche.
 import Herkunft from "../../smart/components/Herkunft.jsx";
 import { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus } from "../entscheidungRoh.js";   // UK-08
-import { herkunftVon, HERKUNFT_ART } from "../../../lib/smart/herkunft.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_ENTSCHEIDUNG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { stdEinheit } from "../../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_std_1219, AUS = octet) */ import { herkunftVon, HERKUNFT_ART } from "../../../lib/smart/herkunft.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_ENTSCHEIDUNG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // ------------------------------------------------------------
 //  01.10.2026 · CLAUSE 307 — UN JOUR SE MONTRE AU FORMAT DE LA MAISON.
@@ -419,7 +419,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                             + (last.lokaleBekannt ? "" : ` ${tt("(ohne lokale Fahrten)")}`)}
                         </span>
                         {last.taeglichStunden != null && (
-                          <span className="hint">{`${deZahl(last.taeglichStunden)} h ${tt("am Steuer")} · ${tt("mit Unterkunft")}: ${deZahl(last.mitUnterkunftStunden)} h`}</span>
+                          <span className="hint">{`${deZahl(last.taeglichStunden)} ${stdEinheit()} ${tt("am Steuer")} · ${tt("mit Unterkunft")}: ${deZahl(last.mitUnterkunftStunden)} ${stdEinheit()}`}</span>
                         )}
                       </>
                       : <span className="hint">{tt("unbekannt")}</span>}

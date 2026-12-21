@@ -14,7 +14,7 @@ import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — décision de la session (audit § F) : Genehmigen / Ablehnen d'un
 // Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
 import { frage } from "../../../lib/frage.js"; import { vorschussSelbstGesperrt } from "../vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : sous EIN, pas de geste de décision sur son propre Vorschuss
-import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
+import { dossierAuditGefallen } from "../../../lib/dossierAudit1219.js"; import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
 import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
@@ -489,7 +489,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
     () => (sa.papierkorb || []).filter((a) => sichtbarTyp(drole, a.typ)),
     [sa.papierkorb, drole]);
   const typen = ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)); // n°96 : voir ≠ décider
-  const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);   /* SUCHE-MODULE L5 */ const suchQuellen = useMemo(() => antragSuchQuellen({ mitBetrag: vorschussBetragSichtbar(drole), antraege: meine, typen: ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)), label: { typ: (x) => tt(typInfo(x).label), status: (x) => tt(statusInfo(x).label), name: (a) => maName(mitarbeiter, a.mitarbeiterId, a.name), kollege: (a) => (a.zielMitarbeiterId ? maName(mitarbeiter, a.zielMitarbeiterId, "") : "") }, oeffnen: (k) => zuSchirm("antr", k, { aktuelleView: "antr" }) }), [meine, drole, mitarbeiter]);
+  const saGefallen = dossierAuditGefallen(["state:sonstige_antraege"]); const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);   /* SUCHE-MODULE L5 */ const suchQuellen = useMemo(() => antragSuchQuellen({ mitBetrag: vorschussBetragSichtbar(drole), antraege: meine, typen: ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)), label: { typ: (x) => tt(typInfo(x).label), status: (x) => tt(statusInfo(x).label), name: (a) => maName(mitarbeiter, a.mitarbeiterId, a.name), kollege: (a) => (a.zielMitarbeiterId ? maName(mitarbeiter, a.zielMitarbeiterId, "") : "") }, oeffnen: (k) => zuSchirm("antr", k, { aktuelleView: "antr" }) }), [meine, drole, mitarbeiter]);
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (
@@ -518,7 +518,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
         const schlaeft = liegengebliebene(offen);
         return <section className={"sec antrag-einzeln " + typ} key={typ}>
           <div className="sec-h"><span className="sec-n">{info.ic}</span>
-            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({offen.length} {tt("offen")}{offen.some((x) => !antragWartetAufEntscheidung(x.status)) ? ` · ${offen.filter((x) => antragWartetAufEntscheidung(x.status)).length} ${tt("zu entscheiden")}` : ""})</span>{/* audit 10.11 Urlaub m3 : un Vorschuss genehmigt reste « offen » (sa retenue est due, n°69) — le titre dit combien attendent encore la décision */}
+            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({saGefallen && !offen.length ? "—" : offen.length} {tt("offen")}{offen.some((x) => !antragWartetAufEntscheidung(x.status)) ? ` · ${offen.filter((x) => antragWartetAufEntscheidung(x.status)).length} ${tt("zu entscheiden")}` : ""})</span>{/* audit 10.11 Urlaub m3 : un Vorschuss genehmigt reste « offen » (sa retenue est due, n°69) — le titre dit combien attendent encore la décision */}
             {schlaeft.length > 0 &&
               <span className="kf-chip orange" style={{ marginLeft: 8 }}>
                 ⏳ {schlaeft.length} {tt("liegen zu lange")}</span>}
@@ -527,7 +527,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
             <div className="hint antrag-einzeln-hint">{tt(typ === "tausch"
               ? "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung."
               : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung und Lohnbuchhaltung.")}</div>
-            {!offen.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
+            {!offen.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{saGefallen ? tt("Anträge nicht gelesen.") : tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
             <div className="kf-liste" style={{ marginTop: "var(--sp-3)" }}>
               {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} tauschAnwenden={tauschAnwenden} />)}
             </div>
@@ -561,10 +561,10 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🟢")}</span>
-          <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({checkins.length})</span></div>
+          <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({saGefallen && !checkins.length ? "—" : checkins.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("„Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein.")}</div>
-          {!checkins.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt("Noch keine Check-ins.")}</div>}
+          {!checkins.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{saGefallen ? tt("Check-ins nicht gelesen.") : tt("Noch keine Check-ins.")}</div>}
           <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
             {checkins.map((c) => {
               const pi = puenktlichkeitInfo(c.stufe);

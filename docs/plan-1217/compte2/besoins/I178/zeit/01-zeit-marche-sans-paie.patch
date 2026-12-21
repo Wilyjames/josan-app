@@ -1,0 +1,39 @@
+diff --git a/src/modules/v2/zeit/__tests__/zeit.test.js b/src/modules/v2/zeit/__tests__/zeit.test.js
+index b05b67b926..d14e6b7380 100644
+--- a/src/modules/v2/zeit/__tests__/zeit.test.js
++++ b/src/modules/v2/zeit/__tests__/zeit.test.js
+@@ -17,6 +17,9 @@ import { reinheit } from "../../kern/__tests__/reinheit.js"; import * as autonom
+ const HIER = dirname(fileURLToPath(import.meta.url));
+ const ZEIT = resolve(HIER, ".."), V2 = resolve(ZEIT, ".."), SRC = resolve(V2, "../.."), WURZEL = resolve(SRC, "..");
+ const N = schichtSegment("2026-12-14", "22:00", "06:00");
++// I178 (compte 2, 19.12) : la marche de src/ ne LIT jamais la paie — filtre par le NOM (PAIE_NAME de C, /i) AVANT toute lecture.
++const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
++const istPaieName = (abs) => { const r = abs.slice(WURZEL.length + 1).split("\\").join("/"); return PAIE_NAME.test(r) || /(^|\/)lohn/i.test(r); };
+ const JETZT = berlinMinuten("2026-12-15", "01:40");
+ 
+ // ============================================================
+@@ -341,6 +344,7 @@ describe("pureté, paie, AUS", () => {
+     const treffer = [];
+     const rel = (x) => x.slice(WURZEL.length + 1).split("\\").join("/");
+     const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
++      if (istPaieName(p)) continue;   // I178 : jamais lu (nom de paie), avant statSync/readFileSync
+       if (statSync(p).isDirectory()) { if (f !== "node_modules" && f !== "__tests__") lauf(p); continue; }
+       if (!/\.(jsx?|mjs)$/.test(f) || /\.test\./.test(f)) continue;
+       for (const m of readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)) {
+@@ -353,9 +357,15 @@ describe("pureté, paie, AUS", () => {
+     expect(treffer).toEqual([]);
+     expect(Z.ZEIT_SCHLUESSEL).toBe("concept:v2_zeit_1216");
+   });
++  it("I178 · contre-épreuve : le filtre de la marche rejette un nom de paie factice, laisse passer un voisin", () => {
++    expect(istPaieName(join(WURZEL, "src/X/LohnY.jsx"))).toBe(true);
++    expect(istPaieName(join(WURZEL, "src/modules/lohn"))).toBe(true);
++    expect(istPaieName(join(WURZEL, "src/lib/woche.js"))).toBe(true);
++    expect(istPaieName(join(WURZEL, "src/X/austrittLohnGlocke.js"))).toBe(false);
++  });
+   it("§20 / ADAPTATION : chaque référence fichier:ligne citée existe et a au moins cette ligne", () => {
+     const quelltexte = new Map();
+-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (f !== "node_modules") lauf(p); } else if (/\.(jsx?|sql|md)$/.test(f)) quelltexte.set(p, null); } };
++    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (istPaieName(p)) continue; if (statSync(p).isDirectory()) { if (f !== "node_modules") lauf(p); } else if (/\.(jsx?|sql|md)$/.test(f)) quelltexte.set(p, null); } };
+     lauf(SRC);
+     const doc = readFileSync(join(WURZEL, "docs/v2-1216/ADAPTATION.md"), "utf8");
+     const refs = [...doc.matchAll(/`([A-Za-z0-9_./-]+\.(?:js|jsx)):(\d+)/g)].map((m) => [m[1], Number(m[2])]);

@@ -162,6 +162,8 @@ export const ERLAUBTE_PREFIXE = [
   "zwilling.schwellen.verworfen.1213",   // localStorage : les seuils proposés que l'on a écartés (q2rest/schwellenVorschlag.js)
   "zwilling:sim_absicht",        // sessionStorage : l'onglet du Regler à ouvrir, lu une fois (q6/simAbsicht.js)
   "zwilling:projekt_vorlage", "zwilling:netz_reiter",   // sessionStorage, lus une fois puis ôtés (q6/weitere.js setzen/nehmen)
+  // 19.12.2026 · PLANSPIEL FIL (#284, banc praefixliste sur l'essai 4fc617b767) — clé de CET appareil écrite par le journal E3 de la ville, lue avant d'être admise :
+  "ps1215:seit-blick:",          // localStorage : « zuletzt gesehen » du fil « Seit deinem letzten Blick », une clé par profil (« ps1215:seit-blick:<profil> », planspiel1215/host/seitHost.jsx merkSchluessel) — une heure et les ids du Verlauf déjà vus, ni nom ni texte, jamais envoyée (CV:958) ; la clé s'ajoute à la liste, jamais l'inverse
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];

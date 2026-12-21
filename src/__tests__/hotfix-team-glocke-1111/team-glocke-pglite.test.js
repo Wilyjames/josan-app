@@ -7,6 +7,7 @@
 //  la conversation. ROUGE sans 430100 (le constat), VERT avec. AUS → rien.
 //  Tout est INVENTÉ.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
@@ -144,8 +145,8 @@ describe("avec 430100 (interrupteurs AN)", () => {
 
   it("rejouable : la migration rejouée ne double ni déclencheur ni cloche", async () => {
     const fs = await import("node:fs");
-    await db.exec(fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8"));
-    for (const f of SUITEN.filter((x) => migrationsListe().includes(x))) await db.exec(fs.readFileSync("supabase/migrations/" + f, "utf8"));   // l'ordre du dépôt : les suites restent la dernière définition
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8")));
+    for (const f of SUITEN.filter((x) => migrationsListe().includes(x))) await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + f, "utf8")));   // l'ordre du dépôt : les suites restent la dernière définition
     expect((await db.query("select count(*)::int n from pg_trigger where tgname in ('trg_hotfix_team_glocke', 'trg_hotfix_team_alle_glocke')")).rows[0].n).toBe(2);
     await db.query("delete from public.notifications where quelle_id like 'tgn:%'");
     await rpc("tom", "select public.team_gruppe_senden($1, 'grp-000007', 'y', false)", [g]);

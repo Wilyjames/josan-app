@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import process from 'node:process'   // T44.16 : process importé (eslint no-undef, ASM qq9v)
 import { chunkPlan, assetGrenze, maxAssetsAus } from './scripts/lib/chunk-plan.mjs'   // K4-GPT-PERF-BUNDLE 30.10.2026 : le découpage depuis le graphe
-import { bancOhneProd } from './scripts/lib/banc-ohne-prod.mjs'; import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'; import { bootWacheInline } from './scripts/lib/boot-wache-inline.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
+import { bancOhneProd } from './scripts/lib/banc-ohne-prod.mjs'; import { paieBouchonVite } from './scripts/paie-garde.vite.mjs'; import { paieStackFilter } from './scripts/paie-garde.mjs'; import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'; import { bootWacheInline } from './scripts/lib/boot-wache-inline.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
 import { registerProjektionPlugin } from './scripts/lib/register-projektion.mjs'   // PERF 05.11.2026 : les registres de la Diagnose servis sans les champs que l'app ne lit jamais (build seulement)
 
 // 19.11.2026 (T44.16, M6) : les interrupteurs de BUILD vivent dans build-schalter.json (suivi), posés au seul
@@ -36,7 +36,10 @@ const AUSSCHLUSS = [...String(process.env.BANK_AUSSCHLUSS || '').split(',').map(
       '**/node_modules/**', '**/dist/**', '**/cypress/**',
       '**/.{idea,git,cache,output,temp}/**',
       '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
-      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**'
+      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**',
+      'scripts/couverture-1218/cles.test.mjs',   // K-PREEX-5 (20.12) : banc node:test (« node --test », 3/3 vert), pas un banc vitest — ramassé par erreur (« No test suite found »)
+      ...JSON.parse(fs.readFileSync(new URL('./scripts/pglite-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°48 (19.12) : bancs PGlite hors suite, TOUJOURS (liste générée, NON PROUVÉ (PGlite) ; la garde les refuse si on les lance)
+      ...JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°52 (19.12) : NON PROUVÉ (serveur sans bouchon, n°52) — toutes les classes A, B, C, D, N, sauf exceptions prouvées (P « serveur possible » comprise), liste générée (scripts/serveur-ausschluss-1219.mjs)
 ]
 
 // 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : un seul plan, partagé par le plugin et les groupes.
@@ -47,7 +50,9 @@ const MAX_ASSETS = maxAssetsAus(fs.readFileSync(new URL('./public/sw.js', import
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [bancOhneProd(), react(), cssKommentarePlugin()].concat(registerProjektionPlugin(), PLAN.plugin, assetGrenze(MAX_ASSETS), faulKarte()),   // 12.11 · GARDE NAVIGATEUR : aucun serveur vite de banc ne parle à un Supabase réel ; 05.11 : registerProjektionPlugin (build seulement) sert les registres Diagnose sans les champs que l'app ne lit pas
+  plugins: [paieBouchonVite(), bancOhneProd(), react(), cssKommentarePlugin()].concat(registerProjektionPlugin(), PLAN.plugin, assetGrenze(MAX_ASSETS), faulKarte()),   // 12.11 · GARDE NAVIGATEUR : aucun serveur vite de banc ne parle à un Supabase réel ; 05.11 : registerProjektionPlugin (build seulement) sert les registres Diagnose sans les champs que l'app ne lit pas
+  // HOTFIX chunk-geteilt-leger (20.12.2026) : react-router 7 n'exporte que dist/development (avertissements, contrôles de dev) ; au seul `vite build`, la copie dist/production du MÊME paquet (même API). Jamais sous vitest ni sous le serveur de dev.
+  ...(!process.env.VITEST && process.argv.includes('build') ? { resolve: { alias: [{ find: /^react-router$/, replacement: fileURLToPath(new URL('./node_modules/react-router/dist/production/index.mjs', import.meta.url)) }] } } : {}),
 
   // ----------------------------------------------------------------
   //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.
@@ -200,8 +205,9 @@ export default defineConfig({
     // mot pour mot ce que rendait la machine ou ces bancs paraissaient sains.
     // Elle ne touche ni localhost ni les bancs qui posent leur propre bouchon
     // (le leur vient APRES le setup). Sentinelle : src/__tests__/netzsperre.test.js.
+    onStackTrace: paieStackFilter,   // C 1219d (COORD2 11:35Z) : aucun cadre d'erreur (ni ligne ni code) d'un fichier de paie n'est imprimé
     setupFiles: ["./src/__tests__/setup-vorlagen.mjs",
-      "./src/__tests__/setup-netzsperre.mjs", "./src/__tests__/setup-banc-ohne-prod.mjs"],
+      "./src/__tests__/setup-netzsperre.mjs", "./src/__tests__/setup-banc-ohne-prod.mjs", "./src/__tests__/setup-paie-wache.mjs"],
     // 11.11.2026 (LOT H) — LA BASE MODÈLE DES BANCS PGLITE : ~580 bancs rejouaient chacun décor + ~730 migrations
     // (5 à 8 s par base sous charge). `new PGlite()` des bancs passe par src/__tests__/_pglite-modell.js : même
     // suite de textes → image de la grappe rechargée, sinon tout se joue en vrai comme avant. PGLITE_MODELL=aus l'éteint.

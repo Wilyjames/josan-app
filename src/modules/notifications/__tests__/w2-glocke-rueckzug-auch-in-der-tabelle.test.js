@@ -18,7 +18,7 @@
 //  `werksreset_tabellen` la vide (⑤).
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 
 const faux = vi.hoisted(() => ({ aufrufe: [], backend: "tables", kvAus: true }));
 vi.mock("../../../data/backendFlag.js", async (orig) => {

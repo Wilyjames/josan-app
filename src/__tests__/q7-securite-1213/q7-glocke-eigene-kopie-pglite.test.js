@@ -9,6 +9,7 @@
 //   ⑤ le plan : le destinataire ET la ligne sans destinataire cherchés dans l'index (BitmapOr), jamais tout notifications.
 //  ERFUNDENE DATEN.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -44,9 +45,9 @@ describe("Q7 · cloche à un rôle : sa propre copie seulement", () => {
   });
 
   it("① AVANT (inverse) : QM lit aussi la copie de l'Administrator — le constat de N1 reproduit", async () => {
-    await db.exec(fs.readFileSync(INVERSE, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(INVERSE, "utf8")));
     expect((await sicht("qm")).filter(Boolean), "QM lit deux copies").toEqual([U.master, U.qm].sort());
-    await db.exec(fs.readFileSync(MIGRATION, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(MIGRATION, "utf8")));
   }, 120000);
 
   it("② APRÈS : chaque destinataire lit sa seule copie ; les autres comptes rien", async () => {

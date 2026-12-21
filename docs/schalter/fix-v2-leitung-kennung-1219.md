@@ -3,6 +3,8 @@
 **Clé** : `read_from["fix:v2_leitung_kennung_1219"]` = "an" (AUS par défaut). Elle est lue dans l'app par `schalterAn`
 (`src/modules/v2/ansicht/terrain/kennungNamen.js`). Aucune migration.
 
+**Profil** : Die 15 Büro-Profile auf der V2-Leitungskarte: echter Name statt interner Kennung; ein Mitarbeiter sieht keinen fremden Namen. Rechte unverändert.
+
 **Rückweg** : clé AUS → le crochet `useKennungNamen()` rend `null`, ne lit rien et ne charge rien. La carte Leitung reçoit
 les verdicts tels quels : c'est la carte d'hier, à l'octet (banc ①).
 

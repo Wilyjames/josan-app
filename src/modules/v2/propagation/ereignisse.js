@@ -17,7 +17,7 @@
 // ============================================================
 
 import { l2DefId } from "./l2.js";   // V2-TERRAIN L2 (18.12) : clé concept:v2_befund_l2_1218, AUS = rien ne change
-import { r10DefId } from "./r10.js";   // V2-TERRAIN R10 (18.12) : clé concept:v2_ereignisse_r10_1218, AUS = rien ne change
+import { r10DefId } from "./r10.js"; import { panneRefs } from "./panneFahrzeug1219.js";   // V2-TERRAIN R10 (18.12) : clé concept:v2_ereignisse_r10_1218, AUS = rien ne change
 
 /** Les profils qui réagissent, recopiés de `zwilling_ereignis_profile` (branche `v_alt`, la liste sûre). */
 export const SERVER_PROFILE = Object.freeze({
@@ -153,7 +153,7 @@ export function ereignisseAusVerdikten(verdikte = []) {
     const codes = new Set(v.gruende.map((g) => g.code));
     if (v.domaene === "fahrzeug") {
       if (codes.has("FAHRER_FEHLT")) add("fahrer_fehlt", v, `fahrer|${v.engagementId}`, "fahrzeug");
-      if (codes.has("FZ_PANNE") && v.fehlend.some((f) => f.typ === "fahrzeug")) add("panne", v, `fahrzeug|${v.engagementId}`, "fahrzeug");
+      if (codes.has("FZ_PANNE") && v.fehlend.some((f) => f.typ === "fahrzeug")) for (const ref of panneRefs(v)) add("panne", v, ref, "fahrzeug");   // I160e R22 (fix:v2_panne_je_fahrzeug_1219) : AUS = [la Schicht], la ligne d'hier
     } else if (v.domaene === "bett" && v.fehlend.length) add("unterkunft_weg", v, `bett|${v.engagementId}`, "unterkunft");
     else if (v.domaene === "material" && codes.has("MAT_FEHLT")) add("material_fehlt", v, `material|${v.engagementId}`, "material");
     else if (v.domaene === "buero" && codes.has("BUERO_UNGEDECKT")) add("verantwortlich_fehlt", v, `funktion|${v.funktionId || v.engagementId}`, "funktion");

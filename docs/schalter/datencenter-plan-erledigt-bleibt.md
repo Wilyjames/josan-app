@@ -52,3 +52,5 @@ Material/Lager › Datencenter › Situationen › « Plan ansehen » : faire un
 
 Retirer la clé de `read_from`. Les marques déjà posées sur un appareil restent
 dans son stockage, mais ne sont plus lues.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „datencenter“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5931` (`view==="datencenter"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

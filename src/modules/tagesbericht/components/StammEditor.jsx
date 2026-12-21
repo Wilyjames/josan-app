@@ -23,7 +23,7 @@ import { tt } from "../../../i18n.js";
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { berlinTag } from "../../../lib/dates.js";
-import { nameAusEmail } from "../../../lib/roles.js";   // TB-3 : la voie de FIX10 (namenAus) pour un compte que `konten` ne nomme pas
+import { nameAusEmail } from "../../../lib/roles.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // TB-3 : la voie de FIX10 (namenAus) pour un compte que `konten` ne nomme pas
 import { useStamm } from "../hooks.js";
 import { tagesberichtRepository, rangOp, geteiltOp } from "../repository.js";
 import { REGISTERFARBEN, STANDARDZEIT } from "../konstanten.js";
@@ -125,7 +125,7 @@ export function StammEditor({ konten = [], fokus = null, onZurueck = null } = {}
   }, [konten, personen]);
   const name = (id) => {
     const p = personen.find((x) => x.profil_id === id);
-    return (p && (p.name || nameAusEmail(p.email) || p.email)) || `${tt("Konto")} ${String(id || "").slice(0, 8)}`;
+    return (p && (p.name || nameAusEmail(p.email) || p.email)) || (ohneIdAn() ? tt("eine Person") : `${tt("Konto")} ${String(id || "").slice(0, 8)}`);   // E3 fix:namen_ohne_id_1219
   };
 
   const funktionen = useMemo(() => [...((stamm && stamm.funktionen) || [])].sort(nachPosition), [stamm]);

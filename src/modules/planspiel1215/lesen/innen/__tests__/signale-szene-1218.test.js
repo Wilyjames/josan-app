@@ -56,3 +56,21 @@ describe("Signale de la ville → intérieur Signale filtré sur leur type", () 
     expect(lesenInnenSignale({ meldungen: [] }, { profil: "mitarbeiter", heute: HEUTE, rechte: ["ma"] })).toEqual({ domaene: "signale", verweigert: true });
   });
 });
+
+// §2d (19.12) : zuordnung.py lit LESER_JE_TYP de signalOhneAblauf.js (fenêtre P) par motif ; le motif doit retrouver TOUTE la table
+import fs from "node:fs";
+import { LESER_JE_TYP } from "../signalOhneAblauf.js";
+describe("§2d · signaux sans Ablauf", () => {
+  it("le motif de zuordnung.py retrouve exactement LESER_JE_TYP ; un sig.<type> présent dans la table utilise SON lecteur", () => {
+    const q = fs.readFileSync("src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js", "utf8");
+    const m = /LESER_JE_TYP\s*=\s*Object\.freeze\(\{([^}]*)\}\)/.exec(q);
+    expect(m).not.toBeNull();
+    const gelesen = Object.fromEntries([...m[1].matchAll(/([a-z0-9_]+):\s*"(signalInnen[A-Za-z0-9]+)"/g)].map((x) => [x[1], x[2]]));
+    expect(gelesen).toEqual({ ...LESER_JE_TYP });
+    expect(fs.readFileSync("scripts/planspiel-1218/zuordnung.py", "utf8")).toContain("LESER_JE_TYP");
+    for (const [typ, leser] of Object.entries(LESER_JE_TYP)) {
+      const z = E[`sig.${typ}`];
+      if (z) expect(z).toMatchObject({ domaene: "signale", leser, anker: "signale", filter: { code: typ } });
+    }
+  });
+});

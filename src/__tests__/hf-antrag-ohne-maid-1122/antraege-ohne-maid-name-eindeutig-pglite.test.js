@@ -13,6 +13,7 @@
 //   ⑥ porte simple = porte groupée ; ⑦ l'inverse, puis la greffe rejouée ; ACL.
 //  Monde PGlite : toutes les migrations. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -174,7 +175,7 @@ describe("20261122140000 · la forme, l'inverse, les droits", () => {
   it("le rejeu de 20261111419500 (qui remplace tout corps portant son marqueur) ne défait PAS la greffe", async () => {
     const vorher = await md5();
     expect(vorher).toBe(MD5_NACHHER);
-    await db.exec(fs.readFileSync(pfad("migrations", "20261111419500_lot_l_antraege_eigen_nur_mit_id.sql"), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(pfad("migrations", "20261111419500_lot_l_antraege_eigen_nur_mit_id.sql"), "utf8")));
     expect(await md5()).toBe(vorher);
     await karte(KLE, "an");
     expect((await liest("anna")).eins["a-alt"].detail).toBe("alt, ohne maId");
@@ -186,7 +187,7 @@ describe("20261122140000 · la forme, l'inverse, les droits", () => {
     expect(nachher).toBe(MD5_NACHHER);
     expect(await def()).toContain("/* 20261122140000 */");
     expect(await darf()).toEqual({ a: false, b: false });
-    await db.exec(fs.readFileSync(INVERSE, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(INVERSE, "utf8")));
     expect(await md5()).toBe(MD5_VORHER);
     const zurueck = await def();
     expect(zurueck).not.toContain("20261122140000");
@@ -194,10 +195,10 @@ describe("20261122140000 · la forme, l'inverse, les droits", () => {
     expect(zurueck).toContain("and a.nk = p_name and not v_strikt)");
     expect((await q("select to_regprocedure('public.app_state_ma_antrag_name_eindeutig(text)') is null as weg"))[0].weg).toBe(true);
     expect(await darf()).toEqual({ a: false, b: false });
-    await db.exec(fs.readFileSync(INVERSE, "utf8"));   // idempotente
-    await db.exec(fs.readFileSync(pfad("migrations", DATEI), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(INVERSE, "utf8")));   // idempotente
+    await db.exec(__anwenden(() => fs.readFileSync(pfad("migrations", DATEI), "utf8")));
     expect(await md5()).toBe(nachher);
-    await db.exec(fs.readFileSync(pfad("migrations", DATEI), "utf8"));   // rejouable
+    await db.exec(__anwenden(() => fs.readFileSync(pfad("migrations", DATEI), "utf8")));   // rejouable
     expect(await md5()).toBe(nachher);
     expect(await darf()).toEqual({ a: false, b: false });
   });

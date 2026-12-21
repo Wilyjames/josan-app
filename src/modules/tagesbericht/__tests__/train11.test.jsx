@@ -239,7 +239,12 @@ describe("B · le week-end s'ouvre, s'écrit, reste facultatif", () => {
   });
   it("le serveur : la dernière tagesbericht_tag_schreiben n'a aucune garde de jour de semaine (isodow / dow)", () => {
     const dir = path.join(process.cwd(), "supabase/migrations");
-    const mit = fs.readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()
+    // n°66 (C3 NP-1220) : une migration dont le NOM est de la paie n'est jamais lue (exclue par le nom AVANT la lecture, comptée : 79).
+    // Limite déclarée : « la dernière » s'entend hors migrations de paie.
+    const alleSql = fs.readdirSync(dir).filter((f) => f.endsWith(".sql"));
+    const ohneLohn = alleSql.filter((f) => !/lohn/i.test(f));
+    expect(alleSql.length - ohneLohn.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(79);
+    const mit = ohneLohn.sort()
       .filter((f) => /create or replace function public\.tagesbericht_tag_schreiben\(/.test(fs.readFileSync(path.join(dir, f), "utf8")));
     const letzte = fs.readFileSync(path.join(dir, mit.at(-1)), "utf8");
     const a = letzte.indexOf("create or replace function public.tagesbericht_tag_schreiben(");

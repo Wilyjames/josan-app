@@ -10,9 +10,9 @@ import { tt } from "../../../i18n.js";
 import { v2SichtbarFuerIch, V2_ECRAN_KRISE } from "./schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
 import { kriseBild } from "./krise.js";
 import { PLAENE } from "./kriseWelt.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx"; import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l'octet) */   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { nachweisDazu } from "./ressourcen/nachweisHost.jsx";   /* C2-RESSOURCES : concept:v2_ressourcen_1219 AN → le Machbarkeitsnachweis (7.9) dessous ; AUS : l'élément tel quel, rien chargé */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
+import { kennungText, kennungTitel } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { appTorTeil } from "../kern/appTor.js"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtKrise } from "../anschluss/EchtAnsicht.jsx"; import { kriseVollDazu } from "./krise/Krise1640.jsx"; import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx"; import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l'octet) */   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { nachweisDazu } from "./ressourcen/nachweisHost.jsx";   /* C2-RESSOURCES : concept:v2_ressourcen_1219 AN → le Machbarkeitsnachweis (7.9) dessous ; AUS : l'élément tel quel, rien chargé */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { fristenDazu } from "./fristen/fristenHost.jsx";   /* C2-FRISTEN-FRAGIL : concept 8.3, 8.4 (concept:v2_fristen_fragil_1219 ; AUS : l'élément tel quel, rien chargé) */
 
-const werkzeuge = () => import("../../unterkunft/entscheidung.js");
+const werkzeuge = () => { const f = appTorTeil("unterkunft"); return typeof f === "function" ? f() : Promise.reject(new Error("Unterkunft-Modul nicht geladen")); };   // A61 (C) : suchLinks/suchFiche par la porte (déposée hors V2 par l'hôte de l'app, appTorSetzen), plus d'import dynamique de unterkunft/entscheidung.js (→ roles → paie)
 
 function Bett({ b }) {
   const [meldung, setMeldung] = useState("");
@@ -32,7 +32,7 @@ function Bett({ b }) {
     <div className="v2e-karte v2e-neu" data-anker="v2.krise.bett">
       <NeuMarke />
       <h3>{tt("Unterkunft C · Nacht 15./16.12.")}</h3>
-      <div className="v2e-ergebnis"><p className="v2e-reihe"><VerdiktChip v={b} /><span className="v2e-id" title={b.id}>{b.kurz}</span></p><p><b>{tt(b.satz)}</b> {tt("In den eingetragenen Unterkünften ist kein Bett frei.")}</p></div>
+      <div className="v2e-ergebnis"><p className="v2e-reihe"><VerdiktChip v={b} /><span className="v2e-id" title={kennungTitel(b.id)}>{kennungText(b.kurz)}</span></p><p><b>{tt(b.satz)}</b> {tt("In den eingetragenen Unterkünften ist kein Bett frei.")}</p></div>
       {s ? <>
         <p className="v2e-leise">{tt("Heute schon in Unterkunft: die Suche mit Ort und Daten.")}</p>
         <div className="v2e-reihe">
@@ -90,7 +90,7 @@ function Inhalt() {
   );
 }
 
-export function V2Krise() {
+export function V2Krise() { return fristenDazu(V2KriseKern()); } function V2KriseKern() {   // C2-FRISTEN-FRAGIL : clé AUS → V2KriseKern() tel quel (même objet)
   if (!v2SichtbarFuerIch(V2_ECRAN_KRISE)) return null;
   return nachweisDazu(datenWahl({ fiktiv: () => kriseVollDazu(<Inhalt />), echt: () => <EchtKrise /> }).daten);   // V2-TERRAIN LOT 4 : concept:v2_krise_voll_1218 AN → l'écran de 16:40 sur la copie ; AUS : <Inhalt /> tel quel
 }

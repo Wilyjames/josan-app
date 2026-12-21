@@ -12,7 +12,7 @@
 //  Kit du Leitstand premium (zpl-karte, Teil, Marke), jetons --tbd-*, clair et sombre, 390 à 2560. Aucune donnée de paie.
 // ============================================================
 import { useMemo } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx"; import { rahmenText, letztesGlied, schrittWieKette, offenText, PILLE_CSS } from "../../../lib/lesbarZahlen1215.js";
-import { tt } from "../../../i18n.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { basisNullStand, BASIS_NULL_TEXT } from "../../../lib/basisNull1219.js"; import { tt } from "../../../i18n.js";
 import { GLIEDER, frische, frischeText } from "../stundenKette.js";
 import { ketteAmpel } from "../conceptReste/ampel.js";
 import { ketteBerechnen, zeitraum as skZeitraum, standText, wahrheitAn } from "../kettePremium/wahrheit.js";
@@ -98,7 +98,7 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
   const w = useMemo(() => (skDaten ? ketteBerechnen(skDaten, faelle || [], heute) : null), [skDaten, faelle, heute]);
   const f = feuer(kette, soll);
   const z = skZeitraum(heute);
-  const g1 = w && w.kette ? w.kette.glieder[0] : null;
+  const g1 = w && w.kette ? w.kette.glieder[0] : null;   const basisNull = basisNullStand({ an: keinFalschesGruenAn(), g1, von: z && z.von, bis: z && z.bis, weeks: skDaten && skDaten.weeks });   // fix:kein_falsches_gruen_1219 : jamais une « Basis 0 Std. beauftragt » sèche
   const g5 = w && w.kette ? w.kette.glieder[4] : null;
   const vz = w ? vertragZeilen(g1, skDaten, z) : null;
   const stand = skDaten ? skDaten.stand : daten ? daten.stand : null;
@@ -128,7 +128,7 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
           <div className="zkr4-block zkr4-breit"><p className="zkr4-leise" role="status">{tt(lw("Der Wochenplan ist nicht gelesen — Vertrag, LN-Schritte und Quellen erscheinen, sobald er da ist."))}</p></div>
         ) : (
           <>
-            <p className="zkr4-leise zkr4-breit" data-anker="zwilling.leitstand.kette-reste.zeitraum">{tt(lw("Gemessen wie die Kette der Stunde"))}: {z ? tt(z.text) : "—"} · {tt(wahrheitAn() ? standText(stand, jetzt) : frischeText(fr))}{lesbarAn() && w.kette ? <span data-lesbar="rahmen"> · {rahmenText({ basis: g1 && g1.gemessen ? g1.wirksam : null, letzte: letztesGlied(w.kette.glieder) })}</span> : null}</p>
+            <p className="zkr4-leise zkr4-breit" data-anker="zwilling.leitstand.kette-reste.zeitraum">{tt(lw("Gemessen wie die Kette der Stunde"))}: {z ? tt(z.text) : "—"} · {tt(wahrheitAn() ? standText(stand, jetzt) : frischeText(fr))}{lesbarAn() && w.kette ? <span data-lesbar="rahmen"> · {basisNull ? [tt(BASIS_NULL_TEXT[basisNull]), rahmenText({ basis: null, letzte: letztesGlied(w.kette.glieder) })].filter(Boolean).join(" · ") : rahmenText({ basis: g1 && g1.gemessen ? g1.wirksam : null, letzte: letztesGlied(w.kette.glieder) })}</span> : null}</p>
             <div className="zkr4-block" data-anker="zwilling.leitstand.vertrag">
               {vz
                 ? <VertragListe onGehZu={onGehZu} g={{ nr: 1, vertrag: vz.zeilen }} mehr={vz.mehr != null ? vz.mehr : w.kette.mehr || 0} />

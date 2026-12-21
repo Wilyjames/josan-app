@@ -13,7 +13,7 @@ import { useMemo, useState } from "react"; import { fokusMerken, feldGeaendert }
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { euro, clean } from "../../../lib/format.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { projekteKeinFalschesGruenAn } from "../../../lib/projekteKeinFalschesGruen1219.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
 import { NACHTRAG_KEY } from "../logic.js"; import { trackerAn, vertragZusammenfuehren } from "../trackerEinstellungen.js"; import TrackerParameter from "./TrackerParameter.jsx"; import TrackerLv from "./TrackerLv.jsx";   // T51 W6
@@ -234,11 +234,11 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
     return { reg: (reg && reg.rows) || [], zuordnung: zuordnung || {}, nachtraege: Array.isArray(nachtraege) ? nachtraege : [] };
   } });
   const lnDaten = useLnStandDaten(lnStandProjekt(projekt)); const lnRecs = useMemo(() => lnStandFuer(projekt, lnDaten), [projekt, lnDaten]); const lnUe = useMemo(() => (lnRecs ? lnStandUebersicht(projekt, lnRecs) : null), [projekt, lnRecs]);   // projekte:ln_stand_massgeblich_1211 (AUS : null)
-  const an = trackerAn(); const stand = useMemo(() => projektLvStand(projekt, { ...(q.data || { reg: [], zuordnung: {} }), trackerAn: an, ...(lnRecs ? { lnVerbrauch: verbrauchKurz(lnVerbrauch(projekt, lnRecs)) } : {}) }), [projekt, q.data, an, lnRecs]);   // T51 W6 : AN → seuil des Parameter du Tracker · ln_stand_massgeblich_1211 : AN → les LN envoyés font foi
+  const lvUngelesen = projekteKeinFalschesGruenAn() && (!q.isSuccess || !!leseFehlerFuer(["state:rechnreg", RECHNUNG_ZUORDNUNG_KEY, NACHTRAG_KEY])) ? (q.isError || q.isSuccess ? "fehlt" : "laedt") : null;   const an = trackerAn(); const stand = useMemo(() => projektLvStand(projekt, { ...(q.data || { reg: [], zuordnung: {} }), trackerAn: an, ...(lnRecs ? { lnVerbrauch: verbrauchKurz(lnVerbrauch(projekt, lnRecs)) } : {}) }), [projekt, q.data, an, lnRecs]);   // T51 W6 : AN → seuil des Parameter du Tracker · ln_stand_massgeblich_1211 : AN → les LN envoyés font foi   // fix:projekte_kein_falsches_gruen_1219 : registre non lu ≠ « rien facturé »
   const [reiter, setReiter] = useState(reiterStart);   // T51 W2b : onglets, AN seulement
   const [antragLos, setAntragLos] = useState(antragStart);
-  const tBloecke = useMemo(() => { if (!an || !stand) return []; try { return alarmZentrale(projekt, { ...(q.data || {}), heute: heuteIso() }); } catch { return []; } }, [an, stand, projekt, q.data]);   // F6 (ba-14) : Handlungsbedarf par Los dans le Cockpit   // T51 W5 (ba-01) : le Los du NT-Antrag, AN seulement
-  const tStand = useMemo(() => { if (!an || !stand) return null; try { return trackerStand(projekt, q.data || {}, { heute: heuteIso() }); } catch (e) { return { fehler: String((e && e.message) || e) }; } }, [an, stand, projekt, q.data]);   // un calcul qui casse ne fait pas tomber l'écran : il le dit
+  const tBloecke = useMemo(() => { if (!an || !stand || lvUngelesen) return []; try { return alarmZentrale(projekt, { ...(q.data || {}), heute: heuteIso() }); } catch { return []; } }, [an, stand, projekt, q.data, lvUngelesen]);   // F6 (ba-14) : Handlungsbedarf par Los dans le Cockpit   // T51 W5 (ba-01) : le Los du NT-Antrag, AN seulement
+  const tStand = useMemo(() => { if (!an || !stand || lvUngelesen) return null; try { return trackerStand(projekt, q.data || {}, { heute: heuteIso() }); } catch (e) { return { fehler: String((e && e.message) || e) }; } }, [an, stand, projekt, q.data, lvUngelesen]);   // un calcul qui casse ne fait pas tomber l'écran : il le dit
   // T51 F3 (audit ba-13) : sous AN, un Nachtrag du même Los déjà eingereicht ou in Prüfung bloque un second « Nachtrag beantragen ».
   const nachtragGesperrt = (losId) => { if (!an) return ""; const n = ((q.data && q.data.nachtraege) || []).find((x) => x && x.ref === `lv:${losId}` && ["eingereicht", "pruefung"].includes(x.status));
     return n ? `${tt("Für dieses Los läuft bereits ein Nachtrag")} (${clean(n.nr) || clean(n.id)}, ${tt(n.status === "pruefung" ? "in Prüfung" : "eingereicht")}) — ${tt("nachfassen statt neu beantragen")}.` : ""; };
@@ -278,11 +278,11 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
   return (
     <section className="sec" data-testid="lv-lose">
       <div className="sec-h"><span className="sec-n">{secIkone("📑")}</span><span className="sec-t">{tt("LV & Lose").toUpperCase()}</span>{/* int15 #10 (accord M3 13:42) : le titre comme les autres cartes — tuile d'icône, capitales */}
-        {stand && <span className={"kf-chip " + (CHIP[stand.stufe] || "grau")} data-testid="lv-projekt-stufe">{stand.alarmLose ? `${stand.alarmLose} ${tt(stand.alarmLose === 1 ? "Los im Alarm" : "Lose im Alarm")}` : tt(CHIP[stand.gesamtStufe] === "grau" ? "im Rahmen" : WORT[stand.gesamtStufe])}</span>}
+        {stand && lvUngelesen ? <span className="kf-chip grau" data-testid="lv-projekt-stufe">{tt("nicht gelesen")}</span> : stand && <span className={"kf-chip " + (CHIP[stand.stufe] || "grau")} data-testid="lv-projekt-stufe">{stand.alarmLose ? `${stand.alarmLose} ${tt(stand.alarmLose === 1 ? "Los im Alarm" : "Lose im Alarm")}` : tt(CHIP[stand.gesamtStufe] === "grau" ? "im Rahmen" : WORT[stand.gesamtStufe])}</span>}
       </div>
       <div className="sec-b">
         {(v.vergabeNr || v.massnahme) && <div className="fns">{[v.auftraggeber, v.vergabeNr && `${tt("Vergabe-Nr.")} ${v.vergabeNr}`, v.massnahme].filter(Boolean).join(" · ")}</div>}
-        {stand && <div className="fns" data-testid="lv-projekt-summe">{tt("Alle Lose")}: {euro(kopf ? kopf.nach : stand.nachAbrechnung)} / {euro(kopf ? kopf.soll : stand.soll)} · {tt("Rest")} {euro(kopf ? kopf.rest : stand.rest)}{stand.gesamtStufe !== "ok" && stand.gesamtStufe !== "ohne_lv" ? ` · ${tt(WORT[stand.gesamtStufe])}` : ""}</div>}
+        {stand && lvUngelesen ? <div className="hint" role="status" data-testid="lv-nicht-gelesen">{tt(lvUngelesen === "laedt" ? "LV-Abrechnung wird gelesen …" : "LV-Abrechnung nicht gelesen — Rest und Alarm nicht berechnet")}</div> : stand && <div className="fns" data-testid="lv-projekt-summe">{tt("Alle Lose")}: {euro(kopf ? kopf.nach : stand.nachAbrechnung)} / {euro(kopf ? kopf.soll : stand.soll)} · {tt("Rest")} {euro(kopf ? kopf.rest : stand.rest)}{stand.gesamtStufe !== "ok" && stand.gesamtStufe !== "ohne_lv" ? ` · ${tt(WORT[stand.gesamtStufe])}` : ""}</div>}
         {!stand && <div className="hint">{tt("Noch kein LV. Mengenermittlung (xlsx) importieren: ein Blatt je Los.")}</div>}
         {lnUe && <LnStandKarte lnStand={lnUe} versandGelesen={!lnDaten || lnDaten.versandGelesen !== false} />}{lnUe && Object.keys(lnUe.jeLos).map((id) => <LnStandKarte key={id} lnStand={lnUe} losId={id} positionen={((projekt.lose || []).find((l) => l && l.id === id) || {}).positionen} />)}{/* ln_stand_massgeblich_1211 (AUS : null) */}
         {an && stand && (
@@ -293,11 +293,11 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
           </div>
         )}
         {an && tStand && tStand.fehler && reiter.match(/^(cockpit|los:)/) && <div className="hint" role="alert" data-testid="trk-rechenfehler">{tt("Tracker-Berechnung nicht möglich")}: {tStand.fehler}</div>}
-        {an && stand && reiter === "alarm" && <TrackerAlarm projekt={projekt} daten={q.data || { reg: [], zuordnung: {}, nachtraege: [] }} heute={heuteIso()} darf={darfNachtrag}
+        {an && stand && !lvUngelesen && reiter === "alarm" && <TrackerAlarm projekt={projekt} daten={q.data || { reg: [], zuordnung: {}, nachtraege: [] }} heute={heuteIso()} darf={darfNachtrag}
           onAktion={({ art, losId }) => { if (art === "beantragen") antragOeffnen(losId); else if (art === "nachfassen" && typeof document !== "undefined") { const z = document.querySelector('[data-tracker="register"]'); if (z && z.scrollIntoView) z.scrollIntoView({ behavior: "smooth" }); } }} />}{/* T51 W4 (ba-13) */}
         {an && tStand && !tStand.fehler && reiter === "cockpit" && <TrackerCockpit projekt={projekt} stand={tStand} onLos={(id) => setReiter(`los:${id}`)} bloecke={tBloecke} />}
         {an && tStand && !tStand.fehler && tStand.lose.map((t, i) => reiter === `los:${t.losId}` && <TrackerLos key={t.losId} los={(projekt.lose || []).find((l) => l.id === t.losId) || {}} t={t} rang={i} param={tStand.param} darf={darf} onSpeichern={speichern} />)}
-        {stand && (!an || reiter === "lose") && stand.lose.map((s) => (
+        {stand && !lvUngelesen && (!an || reiter === "lose") && stand.lose.map((s) => (
           <LosBlock key={s.id} s={s} los={(projekt.lose || []).find((l) => l.id === s.id) || {}} darf={darf} darfNachtrag={darfNachtrag}
             onLos={losAendern(s.id)} onNachtrag={an ? (x) => antragOeffnen(x.id) : nachtrag} an={an}
             t={tStand && !tStand.fehler ? tStand.lose.find((x) => x.losId === s.id) : null} gesperrt={nachtragGesperrt(s.id)} projekt={projekt} />

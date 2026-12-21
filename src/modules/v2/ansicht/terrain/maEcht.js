@@ -7,7 +7,7 @@
 // ============================================================
 import { dayDate, isoDay } from "../../../../lib/dates.js";
 import { beginnText } from "./zeitText.js";
-import { abwesendAm } from "../../anschluss/juges/index.js";
+import { abwesendAm } from "../../anschluss/juges/richter.js";
 
 const FELD = { Datum: "Datum", Uhrzeit: "Uhrzeit", Baustelle: "Baustelle", Treffpunkt: "Treffpunkt", Funktion: "Funktion", "wichtige Bedingung": "wichtige Bedingung" };
 
@@ -20,15 +20,29 @@ export function wochenUmHeute(weeks, jetzt = new Date()) {
   return i < 0 ? [null, null] : [liste[i] || null, liste[i + 1] || null];
 }
 
+/** La porte réelle (bestaetigung alleSchichtenVon) rend { schichtKey: "b<block>:t<tag>:p<pi>", snap: { d, u, b } } et
+ *  NON l'Einsatz (constat V2-TERRAIN 19.12 : « am — », toutes « offen ») → l'Einsatz utile est relu : id = `${weekTag}_${block}_${tag}_${pi}`
+ *  (la clé de statusVon), uhrzeit = snap.u, baustelle = snap.b, jour = snap.d. Un Einsatz déjà complet passe tel quel. */
+export function einsatzAusPorte(x, week) {
+  if (!x || typeof x !== "object") return null;
+  if (x.id != null || !x.schichtKey) return x;
+  const m = /^b(-?\d+):t(\d+):p(\d+)$/.exec(String(x.schichtKey));
+  if (!m) return null;
+  const snap = x.snap && typeof x.snap === "object" ? x.snap : {};
+  const tag = +m[2], block = +m[1];
+  return { id: `${week.tag}_${block}_${tag}_${+m[3]}`, block, tag, pi: +m[3], uhrzeit: typeof snap.u === "string" ? snap.u : "",
+    baustelle: typeof snap.b === "string" ? snap.b : "", tagIso: /^\d{4}-\d{2}-\d{2}$/.test(String(snap.d || "")) ? String(snap.d) : "" };
+}
+
 /** Une semaine + le statut de chaque Schicht → les Schichten du Mitarbeiter (liste blanche dans maModell). */
 export function schichtenAusWoche(week, name, statusVon, { maId = null, jetzt = new Date(), porte = null } = {}) {
   if (!week || !name || typeof statusVon !== "function" || !porte || typeof porte.alleSchichtenVon !== "function") return [];
   const { alleSchichtenVon, selbstAntwortErlaubt } = porte;
   let eigene = [];
-  try { eigene = alleSchichtenVon(week, name, maId) || []; } catch { return []; }
+  try { eigene = (alleSchichtenVon(week, name, maId) || []).map((x) => einsatzAusPorte(x, week)).filter(Boolean); } catch { return []; }
   return eigene.map((e) => {
     const st = statusVon(e) || { st: "offen" };
-    const d = dayDate(week.monday, e.tag);
+    const d = dayDate(week.monday, e.tag) || (e.tagIso ? dayDate(e.tagIso, 0) : null);
     const b = beginnText(e.uhrzeit);
     const beginn = d && b ? new Date(d.getFullYear(), d.getMonth(), d.getDate(), +b.slice(0, 2), +b.slice(3)).getTime() : null;
     let darf = true; try { darf = typeof selbstAntwortErlaubt === "function" ? selbstAntwortErlaubt(e, week.monday, jetzt) !== false : true; } catch { darf = true; }

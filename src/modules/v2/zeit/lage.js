@@ -63,11 +63,11 @@ export function bestaetigungsLuecke(schichten = [], { tag = "" } = {}) {
  * @param machbarkeit  { offen, machbar }                     contrôle bloc par bloc
  * @param gemeinsam    résultat l0 postenEinmal | null         contrôle commun (si lancé)
  */
-export function deckungUndMachbarkeit({ deckung, machbarkeit, gemeinsam = null }) {
+export function deckungUndMachbarkeit({ deckung, machbarkeit, gemeinsam = null, paar = null, readFrom = null }) {   // A50 (fix:v2_fermeture_1219 AN) : « noch offen » seulement si paar === false
   const zeilen = [
     { key: "deckung", satz: `${deckung.personentageFehlen} Personentage fehlen rechnerisch · KW ${deckung.kw} · nach Funktion`,
       misst: "Fehlende Personentage je Funktion gegen die bekannte Kapazität", fehlt: "Uhrzeiten, gemeinsame Identität mehrfach qualifizierter Personen, Verfügbarkeitstage" },
-    { key: "machbarkeit", satz: `${machbarkeit.offen} offene Stellen einzeln geprüft${gemeinsam ? "" : " · gemeinsame Besetzung noch offen"}`,
+    { key: "machbarkeit", satz: `${machbarkeit.offen} offene Stellen einzeln geprüft${gemeinsam ? "" : !(readFrom && readFrom["fix:v2_fermeture_1219"] === "an") || paar === false ? " · gemeinsame Besetzung noch offen" : paar === true ? " · Ergebnis der gemeinsamen Prüfung nicht gelesen" : " · gemeinsame Prüfung nicht gelesen"}`,
       misst: "Prüfung je Baustelle und Tag; ein Block kann mehrere Posten haben", fehlt: "eine gleichzeitige Lösung mit Mitteln und Bestätigungen" },
   ];
   if (gemeinsam) zeilen.push({ key: "gemeinsam", satz: `${gemeinsam.gedeckt} von ${gemeinsam.posten} Posten gemeinsam besetzbar · ${gemeinsam.fehlen} fehlen`, misst: "Eine Person, ein Posten je Zeitfenster, alle Funktionen", fehlt: gemeinsam.vollstaendig ? "" : "Suche abgebrochen" });

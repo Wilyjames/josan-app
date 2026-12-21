@@ -59,7 +59,8 @@ describe("concept 12.1 · ① le fichier", () => {
     expect([...code.matchAll(/create or replace function public\.(\w+)\(/g)].map((m) => m[1]))
       .toEqual(["zwilling_chat_ereignis_an", "zwilling_ereignis_profile", "zwilling_ereignis_titel"]);
     expect(code).not.toMatch(/zwilling_ereignis_melden\s*\(|garde\s*\(\)\s*returns|grant\s+execute[^;]*\bto\s+[^;]*\b(anon|authenticated)\b/i);
-    expect(INV.replace(/--[^\n]*/g, "")).not.toMatch(/\b(delete|truncate|drop)\b|\balter\s+table\b/i);
+    // C2-RELECTURE-SQL-C2 (19.12) : un seul drop permis, la fonction-clé de ce fichier (l'inverse ne laisse rien)
+    expect(INV.replace(/--[^\n]*/g, "").replace("drop function if exists public.zwilling_chat_ereignis_an();", "")).not.toMatch(/\b(delete|truncate|drop)\b|\balter\s+table\b/i);
   });
   it("profile et titel = le corps de 170000 au caractère près + la seule clause chat_problem ; mêmes droits", () => {
     for (const f of ["zwilling_ereignis_profile", "zwilling_ereignis_titel"]) {
@@ -110,6 +111,8 @@ describe("concept 12.2 · ② ③ posée sur l'arbre entier", () => {
     const [z] = await H.q("select titel, quelle, herkunft, objekt_art, frist::text frist, inhaber from public.zwilling_fakten where id = $1", [r.id]);
     expect(z).toMatchObject({ titel: "Problem im Baustellen-Chat · 14.12.2026 — Lage vor Ort klären", quelle: "ereignis", herkunft: "chat_problem", objekt_art: "baustelle", frist: "2026-12-14" });
     expect(z.inhaber).toEqual(expect.arrayContaining(["einsatzleiter"]));
+    // C2-MUTATION-BANCS (I44) : la liste EXACTE (projektmanager remplacé par lohn restait vert) — aucun profil de paie
+    expect([...z.inhaber].sort()).toEqual(["einsatzleiter", "projektmanager"]);
     const n = (await H.q("select count(*)::int n from public.zwilling_fakten f where f::text ilike '%KANARI%' or f::text ilike '%Rücken%'"))[0].n;
     expect(n).toBe(0);
     // un second message de la même Baustelle (autre jour) → le même fait, rouvert à la nouvelle frist

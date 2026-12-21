@@ -1,5 +1,7 @@
 # Clé `vernetzung:entwurf_objekt_1217` — V9b : le brouillon structuré (objet JSON validé par la porte)
 
+**Profil** : Büro mit Zwilling-Regler — „Aufträge des Zwillings“ (Entwurf als Objekt); die bestehenden Porten prüfen wie in ihrer Ansicht. Kein Lohn, Rechte unverändert.
+
 read_from["vernetzung:entwurf_objekt_1217"] = "an" · par défaut AUS (clé absente) · client seulement · aucune migration · pas d'entrée ETAT-CIBLE (aucune migration ne la lit).
 
 **Ce que fait la clé** :

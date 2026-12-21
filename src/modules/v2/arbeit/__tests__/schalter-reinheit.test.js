@@ -2,7 +2,8 @@
 // (app identique à l'octet), aucune paie atteinte, les 15 profils = les 15 profils de roles.js (lu en TEXTE, jamais importé).
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
+import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import * as tor from "../index.js";
@@ -11,6 +12,8 @@ import { reinheit } from "../../kern/__tests__/reinheit.js";
 
 const lot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const quellen = readdirSync(lot).filter((f) => f.endsWith(".js")).map((f) => join(lot, f));
+const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];   // I173 : tout en icase (+ *lohn* partout)
+const OHNE_TESTS = [":(exclude,glob)**/__tests__/**", ":(exclude,glob)**/*.test.js", ":(exclude,glob)**/*.test.jsx"];
 const PAIE = /(^|\/)lohn[^/]*$|lohnsaetze|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView|woche\.js$|vertretungQuelle|lohnPruefung/i;
 
 describe("concept 11 · C2-EQUIPES · Schlüssel AUS und Reinheit", () => {
@@ -22,11 +25,26 @@ describe("concept 11 · C2-EQUIPES · Schlüssel AUS und Reinheit", () => {
   });
   it("niemand in src importiert v2/arbeit : App byte-gleich bei AUS", () => {
     const root = join(lot, "../../../..");
-    const git = (re, wo) => execSync(`git grep -lE "${re}" -- ${wo}`, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean);
-    const probe = (re, wo) => { try { return git(re, wo); } catch { return []; } };
+    // PAIE (COORD 19.12) : git grep ne lit JAMAIS un fichier de paie (pathspec d'exclusion, OHNE_PAIE) ; les fichiers de test ne comptent
+    // pas (une chaîne de banc n'est pas un import, cf. I145b). Sortie 1 = aucun résultat ; toute autre erreur (pathspec invalide…) = rouge.
+    const probe = (re, wo) => { try { return execFileSync("git", ["grep", "-lE", re, "--", wo, ...OHNE_PAIE, ...OHNE_TESTS], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).split("\n").filter(Boolean); }
+      catch (e) { if (e.status === 1) return []; throw e; } };
     const treffer = [...probe("v2/arbeit", "src"), ...probe("[./]arbeit/(index|profile15|schalter)", "src/modules/v2")]
       .filter((f) => !f.startsWith("src/modules/v2/arbeit/"));
-    expect(treffer).toEqual([]);
+    // c3 V2-PROFILE15 (20.12) : UN seul importeur, nommé : l'écran « Organisation » (clé concept:v2_profile15_ecran_1220, AUS = à l'octet, banc profile15-ecran-1220).
+    expect(treffer).toEqual(["src/modules/v2/ansicht/zwilling/OrganisationEcht.jsx"]);
+  });
+  it("PAIE : le pathspec de git grep exclut tout fichier de paie (git ls-files, mêmes pathspecs : des NOMS seulement, rien n'est lu)", () => {
+    const root = join(lot, "../../../..");
+    const ls = (...spec) => execFileSync("git", ["ls-files", "--", ...spec], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 })   /* K-TOUT-1b (20.12) : ENOBUFS — la liste de src dépasse le tampon par défaut (1 Mio) */.split("\n").filter(Boolean);
+    const alle = ls("src"), gesucht = ls("src", ...OHNE_PAIE, ...OHNE_TESTS);
+    const istPaie = (f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f);
+    expect(gesucht.length).toBeGreaterThan(100);
+    expect(gesucht.filter(istPaie)).toEqual([]);   // git grep ne parcourt que ces fichiers : aucun de paie
+    expect(alle.filter(istPaie).length).toBeGreaterThan(0);   // l'exclusion porte sur de VRAIS fichiers du dépôt
+    expect(gesucht.filter((f) => /(^|\/)__tests__\/|\.test\.jsx?$/.test(f))).toEqual([]);
+    expect(gesucht).toContain("src/legacy/App.jsx");   // le code de l'app reste compté
+    for (const f of ["src/lib/woche.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
   });
   it.each(quellen)("%s : keine Lohn-Datei, kein supabase, kein Netz", (f) => {
     const r = reinheit(f);

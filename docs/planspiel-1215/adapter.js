@@ -37,13 +37,23 @@ window.PlanspielAdapter = (() => {
     lohn: "Lohnbuchhaltung", projektmanager: "Projektmanager", statistiker: "Statistiker", fuhrpark: "Fuhrpark", fahrgemeinschaft: "Fahrgemeinschaft",
     unterkunft: "Unterkunft", material: "Materialwirtschaft", kraftstoff: "Kraftstoff", teamleiter: "Teamleiter", mitarbeiter: "Mitarbeiter", sakra: "Sakra vor Ort", cockpit: "Cockpit" };
   const korrigiert = (n) => ["in Basis", "in Prod"].includes(KORREKTUR[n]);
+  // HOTFIX 19.12. (COORD 05:59Z, le Chef : « rien d'inventé ») · clé fix:planspiel_keine_fakezahlen_1219. Dans l'app, clé AN
+  // (PL_APP.lesen.ohneFakezahlen, posé par host/leser.js), l'adaptateur ne rend AUCUN nombre du monde d'exercice (daten.json,
+  // zahlen-register.json) : welt, goldwert, gewicht et zaehler rendent null ; la chaîne garde ses 7 gares (nr, key, label, profil,
+  // modul : le dessin) sans heures, pertes, goulot, horodatage ni chantiers inventés ; les conditions gardent leurs mots, sans
+  // « offen ». Clé AUS ou hors app : les fichiers tels quels — la ville d'hier, à l'octet.
+  const OHNE = () => { const A = window.PL_APP; return !!A && (A.ohneFakezahlen === true || !!(A.lesen && A.lesen.ohneFakezahlen === true)); };   // PL_APP.ohneFakezahlen : posée AVANT les lectures (fenêtre de chargement)
+  let KETTE_OHNE = null, BED_OHNE = null;
+  const ketteOhne = () => KETTE_OHNE || (KETTE_OHNE = { luecke: null, engpass: null, projekte: [],
+    glieder: D.kette.glieder.map((g) => ({ nr: g.nr, key: g.key, label: g.label, profil: g.profil, modul: g.modul, gemessen: false, stunden: null, wirksam: null, verlust: null, geschaetzt: false, stand: null, quelle: null, jeProjekt: [] })) });
+  const bedOhne = () => BED_OHNE || (BED_OHNE = D.bedingungen.map((b) => ({ ...b, offen: null, stunden: null, stundenText: "nicht gemessen" })));
 
   return {
     laden,
-    welt: () => D.welt,
+    welt: () => (OHNE() ? null : D.welt),
     stadt: () => ST,
     // Registre des chiffres (reprise/z-1215, docs/zahlen/REGISTER-1215.json) : valeur d'or si « richtig », sinon « wird korrigiert (Korrektur n) ».
-    goldwert: (rid) => { const z = ZR && ZR.zeilen.find((x) => x.id === rid); if (!z) return null; const n = (z.wartet_auf && z.wartet_auf.korrektur) || (z.korrekturen || [])[0];
+    goldwert: (rid) => { if (OHNE()) return null; const z = ZR && ZR.zeilen.find((x) => x.id === rid); if (!z) return null; const n = (z.wartet_auf && z.wartet_auf.korrektur) || (z.korrekturen || [])[0];
       return { id: z.id, schirm: z.schirm, komponente: z.komponente, motor: z.motor, periode: z.periode, welt: z.welt, richtig: z.stand === "richtig", ziel: z.gold.anzeige, korr: n, anzeige: z.stand === "richtig" ? z.gold.anzeige : `wird korrigiert (Korrektur ${n})` }; },
     std, zahl,
     korrektur: (n) => ({ n, stand: KORREKTUR[n], fertig: korrigiert(n), text: korrigiert(n) ? null : `wird korrigiert (Korrektur ${n})` }),
@@ -57,7 +67,7 @@ window.PlanspielAdapter = (() => {
     // Poids d'un profil (kette.js#profilSollAusGesamt : soll_h, ist_h, verlust_h, gewicht…) : lu dans daten.json « gewichte »
     // quand zahlen.mjs l'écrit ; sinon null (= « nicht gelesen »). L'adaptateur ne le calcule pas.
     // Le moteur est lu (zahlen.mjs), mais aucune valeur d'or dans le registre Z : on n'affiche jamais le chiffre, seulement « nicht gelesen ».
-    gewicht: (pid) => { const w = D && D.gewichte && D.gewichte.werte && D.gewichte.werte[pid]; return w ? { ...w, gold: !!D.gewichte._gold, anzeige: D.gewichte._gold ? null : "nicht gelesen" } : null; },
+    gewicht: (pid) => { if (OHNE()) return null; const w = D && D.gewichte && D.gewichte.werte && D.gewichte.werte[pid]; return w ? { ...w, gold: !!D.gewichte._gold, anzeige: D.gewichte._gold ? null : "nicht gelesen" } : null; },
     // « Kein Zugriff » (§F) — règle simple, lue dans le champ « rollen » du registre (demain : les droits réels de l'app) :
     //  1. pas de rollen, ou « nach den Rechten der App » → ouvert (la maquette ne sait pas mieux) ;
     //  2. Geschäftsführung et Administrator ouvrent tout (sauf la paie, toujours sans lien, réglée avant) ;
@@ -76,12 +86,12 @@ window.PlanspielAdapter = (() => {
     registerListe: () => ohneAlt(Object.entries(R.elemente), ([k]) => (/^(abl|kette)\./.test(k) ? k : "")),
 
     // Plan A — die Kette (stundenKette.js#ketteSumme, déjà calculée par zahlen.mjs)
-    kette: () => D.kette,
-    glied: (nr) => D.kette.glieder.find((g) => g.nr === nr),
-    bedingungen: () => D.bedingungen,
+    kette: () => (OHNE() ? ketteOhne() : D.kette),
+    glied: (nr) => (OHNE() ? ketteOhne() : D.kette).glieder.find((g) => g.nr === nr),
+    bedingungen: () => (OHNE() ? bedOhne() : D.bedingungen),
 
     // Listen (extraire.mjs)
-    zaehler: () => L().zaehler,
+    zaehler: () => (OHNE() ? null : L().zaehler),
     profile: () => L().profile,
     funktionen: () => L().funktionen,
     ablaeufe: () => ohneAlt(L().ablaeufe, (a) => a && a.id),

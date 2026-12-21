@@ -1,0 +1,326 @@
+diff --git a/docs/schalter/concept-v2-buero-listen-1219.md b/docs/schalter/concept-v2-buero-listen-1219.md
+index 3cee54f505..f70f2a9805 100644
+--- a/docs/schalter/concept-v2-buero-listen-1219.md
++++ b/docs/schalter/concept-v2-buero-listen-1219.md
+@@ -4,9 +4,13 @@
+ 
+ **Clé** : `read_from["concept:v2_buero_listen_1219"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/anschluss/bueroListen.js`, et `src/modules/tagesbericht/v2BueroRelais.js` hors V2). N'agit qu'avec `concept:v2_echte_daten_1217`.
+ 
+-**Empfehlung: aus** jusqu'à la relecture du contenu réel en staging (ordre COORD) ; puis an.
++**Empfehlung: an** — après la relecture du contenu réel en staging (ordre COORD) ; d'ici là, la clé reste AUS.
+ 
+-**Rückweg** : clé absente ou ≠ "an" → le relais ne charge ni ne dépose rien (les portes rendent la même réponse, même référence) et `v2Lage` rend l'objet d'hier (banc : même JSON, champ ajouté retiré). Aucun serveur, aucune écriture, aucune migration, aucune paie.
++**Rückweg** : clé absente ou ≠ "an" → App identique : le relais ne charge ni ne dépose rien (les portes rendent la même réponse, même référence) et `v2Lage` rend l'objet d'hier (banc : même JSON, champ ajouté retiré). Aucun serveur, aucune écriture, aucune migration, aucune paie : rien ne reste en base.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** La paie n'est ni lue ni montrée : `traegerAm` (client, qui atteint la paie) n'est pas importé.
++
++**Valeurs par défaut** : aucune valeur à poser — la clé est un simple interrupteur (`bueroListenAn` = `schalterAn(…) === true`, source `src/modules/v2/anschluss/bueroListen.js` l.12) ; les quatre listes viennent telles quelles de `resilienz/bueroEcht.js vierListenEcht`, sans seuil.
+ 
+ **Ce que fait la clé AN** :
+ - `vertretungRepository.planLesen` (tagesbericht_vertretungsplan) et `fristenRepository.woche` (tagesbericht_fristen_woche), lus par la leitung, sont déposés tels quels dans `appStand` (`vertretungsplanServer`, `fristenWoche`) par `tagesbericht/v2BueroRelais.js` (lignes existantes complétées) ;
+diff --git a/docs/schalter/fix-exklusiv-ressource-1219.md b/docs/schalter/fix-exklusiv-ressource-1219.md
+index 52ac3f5a2a..6978244e22 100644
+--- a/docs/schalter/fix-exklusiv-ressource-1219.md
++++ b/docs/schalter/fix-exklusiv-ressource-1219.md
+@@ -3,12 +3,15 @@
+ **Clé** : `read_from["fix:exklusiv_ressource_1219"]` = "an" (AUS par défaut). Lue **dans la base** par
+ `public.exklusiv_a4_an()` (même lecture que `app_state_schalter_an`). L'app ne la lit pas : aucun fichier client modifié.
+ 
++**Profil** : kein Bildschirm — die Regel gilt im Server für jedes Konto, das Unterkunft (Bett) oder Fuhrpark (Fahrzeug) speichert; nur dort erscheint die neue Meldung.
++
+ **Migration** : `supabase/migrations/20261219510000_exklusiv_ressource_a4.sql`. Inverse :
+ `supabase/rollback/20261219510000_exklusiv_ressource_a4_inverse.sql` (retire le déclencheur et les 4 fonctions ; aucune
+ donnée touchée). Additive : aucune table, aucune ligne écrite.
+ 
+ **Rückweg** : clé AUS → le déclencheur `trg_42_exklusiv_a4` rend la ligne telle quelle dès sa 2e instruction (après le test
+-de clé `state:unterkunft` / `state:fuhrpark`) : les écritures sont celles d'hier. Retrait complet : l'inverse.
++de clé `state:unterkunft` / `state:fuhrpark`) : les écritures sont celles d'hier, App identique. En base : la migration reste posée (déclencheur et 4 fonctions, sans effet
++clé AUS) ; aucune donnée n'est écrite. Retrait complet : l'inverse.
+ 
+ **Le défaut** (A4, audit final V2 16-52) : deux demandes différentes pouvaient prendre la même ressource. Les deux portes
+ d'écriture (le bloc entier, et `kv_zeilen_setzen` par ligne) finissent sur la ligne `public.app_state` de la clé, sans
+@@ -40,6 +43,10 @@ passe (marque `bett_doppelt_belegt` dans le Verlauf). Clé AN, cette écriture e
+ - ⑤ véhicule, AN
+ - ⑥ inverse
+ 
++**Valeurs par défaut** : aucune valeur à poser — la règle n'a ni seuil ni paramètre : bornes et chevauchements sont écrits dans
++`exklusiv_a4_bett_paare` et `exklusiv_a4_fahrzeug_paare` (source `supabase/migrations/20261219510000_exklusiv_ressource_a4.sql`
++l.39-70) ; seule la clé se pose.
++
+ **Pose** : staging puis prod par la coordination (migration et clé).
+ 
+ **Empfehlung: an** — après la pose sur staging et la recette d'une Belegung et d'une Zuordnung réelles. À annoncer à
+diff --git a/docs/schalter/fix-planspiel-namen-recht-1219.md b/docs/schalter/fix-planspiel-namen-recht-1219.md
+index 892d21e1e6..9fc7318fe5 100644
+--- a/docs/schalter/fix-planspiel-namen-recht-1219.md
++++ b/docs/schalter/fix-planspiel-namen-recht-1219.md
+@@ -2,7 +2,9 @@
+ 
+ **Clé** : `read_from["fix:planspiel_namen_recht_1219"]` = "an". Livrée AUS.
+ **Profil** : jedes Profil mit Planspiel — „Mein Zwilling“, Reiter „Planspiel“ (Innere der Elemente, Baustellen der Stadt). Namen sieht, wer das Recht `ansicht.plan` (Menü: Wochenplan) in role_permissions hat.
+-**Rückweg** : clé absente, illisible ou différente de "an" → `host/namenRecht.js#namenNachRecht` rend null et l'appelant garde son expression d'avant (`PLANSPIEL_PROFILE.includes(profil)`), à l'octet (banc ①).
++**Rückweg** : clé absente, illisible ou différente de "an" → `host/namenRecht.js#namenNachRecht` rend null et l'appelant garde son expression d'avant (`PLANSPIEL_PROFILE.includes(profil)`), à l'octet (banc ①) : App identique. Rien n'est écrit, aucune migration : rien ne reste en base.
++**Empfehlung: an** — avec la table standard, le résultat est le même (banc ④) ; la clé ferme seulement l'ouverture des noms hors role_permissions.
++**Valeurs par défaut** : aucune valeur à poser — le droit lu est `NAMEN_RECHT = "ansicht.plan"` (source `src/modules/planspiel1215/host/namenRecht.js` l.13, par `hatRecht` de lib/rechte.js) ; son standard du catalogue = les 15 profils du bureau.
+ 
+ **Pourquoi** : CORRECTIONS-AUDIT A39 — `host/innen.js` (et `host/appDaten.jsx`, les noms des Baustellen) ouvraient les noms des Mitarbeiter par une liste écrite à la main (`schalter.js#PLANSPIEL_PROFILE`) : une ouverture de données personnelles hors de role_permissions.
+ 
+diff --git a/docs/schalter/fix-quellen-widerspruch-1219.md b/docs/schalter/fix-quellen-widerspruch-1219.md
+index fc56658ad7..414b1ca228 100644
+--- a/docs/schalter/fix-quellen-widerspruch-1219.md
++++ b/docs/schalter/fix-quellen-widerspruch-1219.md
+@@ -2,7 +2,9 @@
+ 
+ **Clé** : `read_from["fix:quellen_widerspruch_1219"]` = "an", lue dans la carte passée par l'hôte (option `readFrom` de `zeit/widerspruch.js#widersprueche`). Livrée AUS.
+ **Profil** : jedes Profil, dem Quellen des Zwillings gezeigt werden (Lage, Vergleich) — heute ruft noch kein Bildschirm den Detektor auf.
+-**Rückweg** : clé absente, illisible ou différente de "an" → `widersprueche` rend [] et `mitWiderspruch` rend les mêmes objets : rien n'est marqué, l'app est celle d'avant ; banc ①.
++**Rückweg** : clé absente, illisible ou différente de "an" → `widersprueche` rend [] et `mitWiderspruch` rend les mêmes objets : rien n'est marqué, l'app est celle d'avant (App identique) ; banc ①. Rien n'est écrit, aucune migration : rien ne reste en base.
++**Empfehlung: an** — rien n'est lu ni écrit de plus ; la Lage dit le désaccord des sources au lieu de le taire.
++**Valeurs par défaut posées (source)** : `toleranz = 0` pour un nombre (`src/modules/v2/zeit/widerspruch.js` l.44) ; fenêtre = aujourd'hui (Berlin) et les 13 jours suivants, au plus `MAX = 5` constats (`src/modules/v2/quellen/widerspruchLage.js` l.21 et l.34).
+ 
+ **Pourquoi** : CORRECTIONS-AUDIT A20 (DOSSIER 13-22) — aucun détecteur de sources contradictoires : `zeitachse.quelleBewerten` savait dire « widerspruch », mais rien ne posait `widerspruch`.
+ 
+@@ -14,6 +16,6 @@
+ 
+ **Branché dans la Lage (A42, 19.12)** : `src/modules/v2/quellen/widerspruchLage.js` compare, pour aujourd'hui et les 13 jours suivants, « telle personne, tel jour » dans deux sources DÉJÀ CHARGÉES (appStand, aucune requête) : le Wochenplan (`weeks`, « eingeteilt ») et les Abwesenheiten (`antraege`, juge sans paie `abwesendAm` : « abwesend », jamais le motif), chacune avec son heure de lecture (`appStandZeiten`). Un désaccord → le bandeau `quellen/WiderspruchBand.jsx` sous le bandeau des sources : « Widerspruch · Anna Beispiel · 22.12.2026: abwesend (Abwesenheiten, Stand 09:15) ≠ eingeteilt (Wochenplan, Stand 07:30) · Abgleich nötig », puis « Schicht <Baustelle · Tag> besetzt · ausgesetzt (…) » (règle 13.3). Sans le droit `antraege` (sicht.js), les Abwesenheiten sont protégées : jamais comparées ni nommées. Sans `plan` : rien. Au plus 5 constats, puis « + n weitere Widersprüche ». Hôte : `ansicht/lage/V2LageVoll.jsx`, 3 lignes complétées (import ; la Lage réelle reçoit `widerspruch` ; le bandeau rendu) — clé AUS : `lageWidersprueche` rend null, la clé `widerspruch` n'est pas posée, le bandeau ne rend rien.
+ 
+-**Ce que la clé ne fait PAS** : aucune lecture nouvelle, aucune écriture, aucune horloge ; aucun motif d'absence, aucune paie ; aucun fichier épinglé touché.
++**Ce que la clé ne fait PAS** : aucune lecture nouvelle, aucune écriture, aucune horloge ; aucun motif d'absence, aucune paie ; aucun fichier épinglé touché. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
+ 
+ **Bancs** : `src/modules/v2/zeit/__tests__/a16-a20-quellen-1219.test.js` (A20 ①–④) ; `src/modules/v2/quellen/__tests__/widerspruch-lage-a42-1219.test.jsx` (A42 ①–⑤) ; `…/widerspruch-lage-a42-1219-chromium.test.js` (390 et 1280, clair et sombre, AUS).
+diff --git a/docs/schalter/fix-rollen-recht-1219.md b/docs/schalter/fix-rollen-recht-1219.md
+index e62659f93a..94592a3a13 100644
+--- a/docs/schalter/fix-rollen-recht-1219.md
++++ b/docs/schalter/fix-rollen-recht-1219.md
+@@ -15,17 +15,18 @@ que la table n'est pas lue.
+ | V2 « Auftrag geändert » (propagation/geldAuftrag.js) | `sonder.v2_auftrag_aenderung_sehen` (neu) | chefin, einsatzleiter, projektmanager, fahrgemeinschaft, unterkunft, lnb |
+ | V2 Maßnahmen-Zentrale, toutes les raisons (ansicht/mz/modell.js) | `sonder.v2_gruende_alle_sehen` (neu) | chefin, master, einsatzleiter, teamleiter, projektmanager |
+ 
+-**Profil** : chaque porte suit les porteurs du droit dans « ALLE RECHTE ». Administrator : par trg_rechte_katalog_nachziehen
+-(règle du propriétaire 27.10.2026, « master/administrator hat immer alles ») — il porte aussi `sonder.v2_betraege_sehen` et
+-`sonder.v2_auftrag_aenderung_sehen` ; sous AN, table lue, il voit les montants de la V2 et les « Auftrag geändert ».
++**Profil** : jede Tür folgt den Trägern des Rechts in „ALLE RECHTE“. Administrator über `trg_rechte_katalog_nachziehen` (Regel des Eigentümers 27.10.2026, „master/administrator hat immer alles“): er trägt auch `sonder.v2_betraege_sehen` und `sonder.v2_auftrag_aenderung_sehen` und sieht unter AN, Tabelle gelesen, die Beträge der V2 und die „Auftrag geändert“.
++
++**Empfehlung: an** — après la migration 20261219610000 : sa saat reprend 1:1 les porteurs d'aujourd'hui (seule différence voulue : l'Administrator).
+ 
+ **Valeurs par défaut posées** : la saat de 20261219610000 reprend 1:1 les porteurs d'aujourd'hui. Une seule différence,
+ voulue par la règle du propriétaire « master/administrator hat immer alles » (déclencheur trg_rechte_katalog_nachziehen,
+ 20261028030000) : l'Administrator porte aussi `sonder.v2_betraege_sehen` et `sonder.v2_auftrag_aenderung_sehen` — sous AN,
+ table lue, il voit les montants de la V2 et les « Auftrag geändert ». Changer un porteur : « ALLE RECHTE » (Stammdaten →
+-Rechte). Aucun montant de paie, jamais.
++Rechte). Aucun montant de paie, jamais. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
+ 
+-**Rückweg** : clé absente ou ≠ "an" → `liste.includes(profil)`, la règle d'hier à l'octet. Migration pas jouée : droit
+-inconnu du serveur → la liste du code, même sous AN. Inverse : `supabase/rollback/20261219610000_rollen_recht_1219_inverse.sql`.
++**Rückweg** : clé absente ou ≠ "an" → App identique : `liste.includes(profil)`, la règle d'hier à l'octet. Migration pas jouée : droit
++inconnu du serveur → la liste du code, même sous AN. En base : les trois droits `sonder.v2_*` restent dans
++`role_permissions` et `rechte_katalog` (lus seulement clé AN) ; l'inverse `supabase/rollback/20261219610000_rollen_recht_1219_inverse.sql` les supprime.
+ 
+ **Banc** : `src/__tests__/rechte/rollen-recht-1219.test.js` (égalités mesurées en PGlite, AUS à l'octet, AN lit la table).
+diff --git a/docs/schalter/fix-schluss-veraltet-1219.md b/docs/schalter/fix-schluss-veraltet-1219.md
+index 8f23acc5b1..0f4a93f6e7 100644
+--- a/docs/schalter/fix-schluss-veraltet-1219.md
++++ b/docs/schalter/fix-schluss-veraltet-1219.md
+@@ -2,7 +2,9 @@
+ 
+ **Clé** : `read_from["fix:schluss_veraltet_1219"]` = "an", lue dans la carte que l'hôte passe à `zeit/lage.js#abhaengigeSchluesse` (option `readFrom`). Livrée AUS.
+ **Profil** : jedes Profil, dem eine Schlussfolgerung des Zwillings mit ihren Quellen gezeigt wird (Lage, Vergleich) — heute ruft noch kein Bildschirm `abhaengigeSchluesse` auf.
+-**Rückweg** : clé absente, illisible ou différente de "an" → `abhaengigeSchluesse` rend exactement le résultat d'avant (tout état ≠ « gelesen » = « wartet ») ; banc ①.
++**Rückweg** : clé absente, illisible ou différente de "an" → `abhaengigeSchluesse` rend exactement le résultat d'avant (tout état ≠ « gelesen » = « wartet »), App identique ; banc ①. Rien n'est écrit, aucune migration : rien ne reste en base.
++**Empfehlung: an** — aucun écran ne l'appelle encore : la clé rend vraie la règle 13.3 (une source périmée sous condition ferme invalide la conclusion) avant le premier appelant.
++**Valeurs par défaut** : aucune valeur à poser — la règle est celle de `zeit/audit13.js#schluesseNachQuellen` (ch. 13.3), appelée par `src/modules/v2/zeit/schlussFolge.js` sans seuil ni durée (instant fictif `JETZT = 1`, l.19 : seul l'état de la source compte).
+ 
+ **Pourquoi** : CORRECTIONS-AUDIT A16 (DOSSIER 13-21) — une source PÉRIMÉE mettait une décision « en attente » au lieu de l'invalider ; la règle du ch. 13.3 (`zeit/audit13.js#schluesseNachQuellen`) n'avait aucun appelant.
+ 
+@@ -12,6 +14,6 @@
+ 
+ **Fichiers** : `src/modules/v2/zeit/schlussFolge.js` (nouveau) ; `zeit/lage.js` : 2 lignes complétées (import, première ligne de `abhaengigeSchluesse`), aucune ajoutée.
+ 
+-**Ce que la clé ne fait PAS** : aucune lecture, aucune écriture, aucune horloge ; aucun écran branché (aucun appelant aujourd'hui) ; aucune paie.
++**Ce que la clé ne fait PAS** : aucune lecture, aucune écriture, aucune horloge ; aucun écran branché (aucun appelant aujourd'hui) ; aucune paie. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
+ 
+ **Banc** : `src/modules/v2/zeit/__tests__/a16-a20-quellen-1219.test.js` (A16 ①–⑤).
+diff --git a/docs/schalter/fix-v2-a53-rueckweg-1219.md b/docs/schalter/fix-v2-a53-rueckweg-1219.md
+index 792b5c39da..b2f60c936d 100644
+--- a/docs/schalter/fix-v2-a53-rueckweg-1219.md
++++ b/docs/schalter/fix-v2-a53-rueckweg-1219.md
+@@ -21,7 +21,12 @@ hôte hors épingle (`v2/ansicht/mz/host.jsx` → bouton du cas → `mz/modulWeg
+ dossier (le même cas, échéance et retour attendu compris), la période (jour `v2tag` ; semaine dans le chemin pour Wochenplan et
+ Material — l'Unterkunft lit le jour) et que le Retour rend Mein Zwilling avec ce cas ouvert et le focus sur le bouton.
+ 
+-**Rückweg** : clé absente ou ≠ "an" → les liens `v2fall:1` d'hier, aucune ligne « Frist … Erwartet … ».
++**Rückweg** : clé absente ou ≠ "an" → App identique : les liens `v2fall:1` d'hier, aucune ligne « Frist … Erwartet … », la liste
++commune, son chiffre et le résumé du retour d'hier. En base : la migration 20261219540000, si elle est posée, reste (le champ
++`fuer_mich` est servi mais pas lu) ; l'inverse `supabase/rollback/20261219540000_zwilling_fakt_fuer_mich_inverse.sql` rend le corps d'hier. Rien n'est écrit.
++
++**Valeurs par défaut** : aucune valeur à poser — la clé est un interrupteur (`v2A53An`, source `src/modules/v2/a53/schalter.js`) ; seul
++nombre fixe : le résumé montre au plus 3 décisions, puis « und N weitere » (`src/modules/v2/a53/rueckgabe.js` l.36).
+ 
+ ## Point 3 — E-9 « für mein Profil » dans la liste commune (§10.4, AUDIT-FINAL-V2 l. 263)
+ `zwilling_fakten_lesen` sert aussi les faits des profils que je couvre (Vertretung), sans dire lesquels sont les miens.
+diff --git a/docs/schalter/fix-v2-dossier-garde-1219.md b/docs/schalter/fix-v2-dossier-garde-1219.md
+index 1e61922b73..db95d136c6 100644
+--- a/docs/schalter/fix-v2-dossier-garde-1219.md
++++ b/docs/schalter/fix-v2-dossier-garde-1219.md
+@@ -6,7 +6,7 @@
+ 
+ **Profil** : Büro mit Zwilling-Regler (unverändert) — ein Mitarbeiter-Konto oder ein Konto ohne Büro-Profil (auch sakra) ruft nichts mehr auf.
+ 
+-**Rückweg** : clé absente ou ≠ "an" → l'écran du Lot E (`V2Ausfuehrung.jsx`) ne passe pas `buero` : les appels
++**Rückweg** : clé absente ou ≠ "an" → App identique : l'écran du Lot E (`V2Ausfuehrung.jsx`) ne passe pas `buero` : les appels
+ `dossierLesen`, `messungenLesen`, `messungErfassen` sont ceux d'avant, octet pour octet. Aucune ligne ajoutée à
+ `V2Ausfuehrung.jsx` (147 lignes) : l'import et la petite fonction `gardeBuero` complètent la ligne d'import existante, chaque
+ appel reçoit `buero: gardeBuero(karte)`. Aucune migration.
+diff --git a/docs/schalter/fix-v2-eskalation-katalog-1219.md b/docs/schalter/fix-v2-eskalation-katalog-1219.md
+index ec945a100a..201fa84c78 100644
+--- a/docs/schalter/fix-v2-eskalation-katalog-1219.md
++++ b/docs/schalter/fix-v2-eskalation-katalog-1219.md
+@@ -2,7 +2,10 @@
+ 
+ **Clé** : `public.app_config`, ligne `key = 'read_from'`, entrée `"fix:v2_eskalation_katalog_1219"`. Seule la valeur `"an"` allume ; absente, illisible ou autre = AUS.
+ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écriture, aucun envoi neuf.
+-**Rückweg** : clé AUS → `propagation/benachrichtigung.js#signaleBilden` rend exactement ce qu'il rendait hier (banc `propagation/__tests__/audit-1219.test.js` ①).
++**Profil** : jedes Profil, das ein Signal der V2 bekommt; Träger und Eskalation kommen aus dem Katalog (`signale1216/signalPlan.js`), nie eine Person.
++**Rückweg** : clé AUS → App identique : `propagation/benachrichtigung.js#signaleBilden` rend exactement ce qu'il rendait hier (banc `propagation/__tests__/audit-1219.test.js` ①). Rien n'est écrit, aucune migration : rien ne reste en base.
++**Empfehlung: an** — sans elle, l'escalade de « Schicht ohne Besetzung » et « Schwere Meldung » ne part jamais (DOSSIER 12-05, 12-18).
++**Valeurs par défaut posées (source `src/modules/v2/propagation/audit1219.js` l.32-34)** : `KATALOG_TYP` = nicht_verfuegbar → schicht_ohne_ersatz, terrain_alarm → ma_notfall ; jamais porteurs (`KEIN_PROFIL`) : traeger, vertretung, auftraggeber, mitarbeiter, jedes. Le reste vient du catalogue `signale1216/signalPlan.js`.
+ 
+ **Pourquoi** (DOSSIER 12-05, 12-18) : pour « Schicht ohne Besetzung » (`nicht_verfuegbar`, art `ausfall`) et « Schwere Meldung » (`terrain_alarm`, art `arbeitsunfall`), le porteur était le premier profil de la liste copiée du serveur (`SERVER_PROFILE`) : la Geschäftsführung. Or c'est aussi le profil d'escalade, et l'escalade ne part que si ce profil ne réagit pas déjà. L'escalade ne partait donc jamais, et la Einsatzleitung n'était qu'observatrice.
+ 
+@@ -14,5 +17,5 @@ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écr
+ - aucun nom de rôle dans le code : tout vient du catalogue. Les autres événements : la règle d'hier.
+ 
+ **Lignes complétées, aucune ajoutée** : `benachrichtigung.js` l.28 (import), l.58 (porteur), l.75-76 (escalade).
+-**Profils** : aucun droit neuf ; le destinataire reste un PROFIL, jamais une personne ; jamais la paie.
++**Profils** : aucun droit neuf ; le destinataire reste un PROFIL, jamais une personne ; jamais la paie. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
+ **Banc** : `src/modules/v2/propagation/__tests__/audit-1219.test.js` (UTC et Europe/Berlin).
+diff --git a/docs/schalter/fix-v2-leitung-kennung-1219.md b/docs/schalter/fix-v2-leitung-kennung-1219.md
+index 9fb5e2a304..4f053a314e 100644
+--- a/docs/schalter/fix-v2-leitung-kennung-1219.md
++++ b/docs/schalter/fix-v2-leitung-kennung-1219.md
+@@ -3,8 +3,11 @@
+ **Clé** : `read_from["fix:v2_leitung_kennung_1219"]` = "an" (AUS par défaut). Elle est lue dans l'app par `schalterAn`
+ (`src/modules/v2/ansicht/terrain/kennungNamen.js`). Aucune migration.
+ 
++**Profil** : die 15 Büro-Profile, die die Karte Leitung sehen; ein Mitarbeiter sieht dort keinen Namen, nie eine Kennung.
++
+ **Rückweg** : clé AUS → le crochet `useKennungNamen()` rend `null`, ne lit rien et ne charge rien. La carte Leitung reçoit
+-les verdicts tels quels : c'est la carte d'hier, à l'octet (banc ①).
++les verdicts tels quels : c'est la carte d'hier, à l'octet (banc ①) : App identique.
++Rien n'est écrit, aucune migration : rien ne reste en base.
+ 
+ **Le défaut** (A25, constaté par V2, recette-an-c1-1218, le 19.12.2026) : avec `concept:v2_ecran_terrain_1217` et
+ `concept:v2_echte_daten_1217` AN, la carte Leitung (`V2TerrainLeitung`, `leitungModell.js:43`) montre aux 15 profils
+@@ -31,5 +34,8 @@ UTC et Berlin.
+ - La règle pas encore chargée.
+ - Les bords d'une Kennung.
+ 
++**Valeurs par défaut** : aucune valeur à poser — la clé est un interrupteur (`KENNUNG_SCHALTER`, source
++`src/modules/v2/ansicht/terrain/kennungNamen.js` l.20) ; seul texte fixe : `EINE_PERSON` = « eine Person » (l.21).
++
+ **Empfehlung: an** — elle ne touche que le texte des raisons de la carte Leitung. Sans elle, `concept:v2_ecran_terrain_1217`
+ ne doit pas être allumée (Kennung au lieu du nom).
+diff --git a/docs/schalter/fix-v2-quellen-zustaendig-1219.md b/docs/schalter/fix-v2-quellen-zustaendig-1219.md
+index e74d6b1ebd..0de6268a76 100644
+--- a/docs/schalter/fix-v2-quellen-zustaendig-1219.md
++++ b/docs/schalter/fix-v2-quellen-zustaendig-1219.md
+@@ -2,14 +2,15 @@
+ 
+ **Clé** : `public.app_config`, ligne `key = 'read_from'`, entrée `"fix:v2_quellen_zustaendig_1219"`. Seule la valeur `"an"` allume ; absente, illisible ou autre = AUS.
+ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écriture.
+-**Rückweg** : clé AUS → `v2/anschluss/QuellenBand.jsx` rend le bandeau d'hier, à l'octet (banc `besoin-i120-quellen-zustaendig-1219` ①, empreintes R3 AN et R3 AUS).
++**Rückweg** : clé AUS → App identique : `v2/anschluss/QuellenBand.jsx` rend le bandeau d'hier, à l'octet (banc `besoin-i120-quellen-zustaendig-1219` ①, empreintes R3 AN et R3 AUS). Rien n'est écrit, aucune migration : rien ne reste en base.
+ 
+ **Pourquoi** (audit final 13-44, concept 13.6) : quand la lecture du Wochenplan échoue, le bandeau dit la dernière tentative, mais pas QUI s'en occupe.
+ 
+ **Ce que fait la clé** (patch compte 2 `besoins/audit-final-reste/02`, posé par la fenêtre P) : sous la dernière tentative, une ligne
+ « Zuständig für den Wochenplan: Einsatzleitung ». Le service vient de `zeit/voreinstellung.js` (`VOREINSTELLUNG.zustaendig`) : un PROFIL, jamais une personne, jamais un nom.
+ 
+-**Profil** : Einsatzleitung (le service nommé) ; la ligne se lit par tout profil qui voit le bandeau. Aucun droit neuf.
+-**Empfehlung** : an.
++**Profil** : jedes Profil, das das Quellen-Band sieht; genannt wird nur der Dienst „Einsatzleitung“, nie eine Person. Kein neues Recht.
++**Empfehlung: an**.
++**Valeurs par défaut posées (source `src/modules/v2/zeit/voreinstellung.js` l.15)** : `VOREINSTELLUNG.zustaendig` = wert « einsatzleiter », text « Einsatzleitung » — lu par `QuellenBand.jsx` l.102.
+ **Lignes** : `QuellenBand.jsx` a 2 lignes complétées, aucune ajoutée (105 lignes, comme la base).
+ **Banc** : `src/modules/v2/anschluss/__tests__/besoin-i120-quellen-zustaendig-1219.test.jsx` (UTC et Europe/Berlin).
+diff --git a/docs/schalter/fix-v2-signal-domaenen-1219.md b/docs/schalter/fix-v2-signal-domaenen-1219.md
+index 0765ff6475..21231758f4 100644
+--- a/docs/schalter/fix-v2-signal-domaenen-1219.md
++++ b/docs/schalter/fix-v2-signal-domaenen-1219.md
+@@ -2,7 +2,10 @@
+ 
+ **Clé** : `public.app_config`, ligne `key = 'read_from'`, entrée `"fix:v2_signal_domaenen_1219"`. Seule la valeur `"an"` allume ; absente, illisible ou autre = AUS.
+ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écriture ; le canal reste « still » (aucun son, aucun Push).
+-**Rückweg** : clé AUS → `anschluss/signale.js#v2Signale` rend exactement ce qu'il rendait hier.
++**Profil** : kein neuer Bildschirm — die Signale gehen an die Profile wie alle Signale der V2, still, ohne Ton und ohne Push.
++**Rückweg** : clé AUS → App identique : `anschluss/signale.js#v2Signale` rend exactement ce qu'il rendait hier. Rien n'est écrit, aucune migration : rien ne reste en base.
++**Empfehlung: an** — les branches Fahrzeug, Bett, Material et Büro reçoivent enfin leurs verdicts ; le canal reste « still ».
++**Valeurs par défaut posées (source `src/modules/v2/propagation/audit1219.js` l.79-91)** : domaines `fahrzeug`, `bett`, `material` par engagement de la semaine ; Büro seulement si le Vertretungsplan est lu (champ gelesen de buero). Aucun seuil.
+ 
+ **Pourquoi** : `v2Signale` (l.45) ne prenait que les verdicts du personnel, et les marquait tous `domaene: "personal"`. Les branches Fahrzeug, Bett, Material et Büro de `ereignisseAusVerdikten` ne recevaient donc jamais rien.
+ 
+@@ -10,7 +13,7 @@ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écr
+ - en plus des verdicts du personnel (inchangés), les verdicts Fahrzeug, Bett et Material de la semaine (le même calcul `lauf`, `g.jeEngagement`), avec leur domaine ;
+ - les verdicts Büro (`buero.verdikte`), seulement si le Vertretungsplan a été lu ;
+ - ils passent par `ereignisseAusVerdikten` (panne, fahrer_fehlt, unterkunft_weg, material_fehlt, verantwortlich_fehlt), puis par les dossiers et les signaux, comme les autres ;
+-- aucun recalcul, aucun nom, aucun motif, jamais la paie.
++- aucun recalcul, aucun nom, aucun motif, jamais la paie. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
+ 
+ **Lignes complétées, aucune ajoutée** : `anschluss/signale.js` l.19 (import), l.44, l.45.
+ **Banc** : `src/modules/v2/propagation/__tests__/audit-1219.test.js` ④ (UTC et Europe/Berlin).
+diff --git a/docs/schalter/fix-v2-signal-was-text-1219.md b/docs/schalter/fix-v2-signal-was-text-1219.md
+index 97f69d6a30..f0b159d068 100644
+--- a/docs/schalter/fix-v2-signal-was-text-1219.md
++++ b/docs/schalter/fix-v2-signal-was-text-1219.md
+@@ -2,7 +2,10 @@
+ 
+ **Clé** : `public.app_config`, ligne `key = 'read_from'`, entrée `"fix:v2_signal_was_text_1219"`. Seule la valeur `"an"` allume ; absente, illisible ou autre = AUS.
+ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écriture.
+-**Rückweg** : clé AUS → le champ `was` est celui d'hier, à l'octet.
++**Profil** : kein neuer Bildschirm — nur der Text „was“ eines Signals der V2, für jedes Profil, das dieses Signal bekommt.
++**Rückweg** : clé AUS → App identique : le champ `was` est celui d'hier, à l'octet. Rien n'est écrit, aucune migration : rien ne reste en base.
++**Empfehlung: an** — la notification dit en allemand ce qui a changé, au lieu des ids internes.
++**Valeurs par défaut posées (source `src/modules/v2/propagation/audit1219.js` l.72-76)** : les titres `EREIGNISSE.titel` (`propagation/ereignisse.js`) ; événement sans titre → « Weitere Meldung » ; aucun événement → « Meldung ohne Titel ».
+ 
+ **Pourquoi** (DOSSIER 12-27) : la notification doit dire ce qui a changé. Le champ `was` d'un signal (`propagation/benachrichtigung.js` l.69) joignait les ids internes des événements (« panne, auftrag_geaendert »).
+ 
+@@ -11,5 +14,7 @@ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écr
+ - un événement sans titre : « Weitere Meldung » ;
+ - un dossier de santé garde « Schicht ohne Besetzung », sans motif, comme hier.
+ 
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** (« Auftrag geändert » n'est qu'un titre : rien du projet n'est lu ni calculé.)
++
+ **Lignes complétées, aucune ajoutée** : `benachrichtigung.js` l.28 (import), l.69.
+ **Banc** : `src/modules/v2/propagation/__tests__/audit-1219.test.js` ③ (UTC et Europe/Berlin).
+diff --git a/docs/schalter/perf-planspiel-vorladen-1219.md b/docs/schalter/perf-planspiel-vorladen-1219.md
+index 3c55a62578..9c47d13edd 100644
+--- a/docs/schalter/perf-planspiel-vorladen-1219.md
++++ b/docs/schalter/perf-planspiel-vorladen-1219.md
+@@ -7,6 +7,12 @@
+   (`src/lib/imLeerlauf.js`), dans `src/modules/planspiel1215/host/codeVorladen1219.js`.
+ * Remplace l'essai `perf:planspiel_vorladen_1218` (abandonné : il passait par `PlanspielTor.jsx`, épinglé).
+ 
++**Profil** : jedes Büro-Profil mit dem Reiter „Planspiel“ (`BUERO_PROFILE` = `public.zwilling_buero_profile()`); ein Mitarbeiter lädt nichts vor. Sichtbar wird nichts Neues: nur der Code und die Lesungen sind früher da.
++
++**Empfehlung: an** — mesuré : la ville ≈ 3,7 s au lieu de ≈ 7,8 s (MESURE-VITESSE4 §3 ter) ; aucune écriture, aucun texte changé.
++
++**Valeurs par défaut posées (source `src/modules/planspiel1215/host/codeVorladen1219.js` l.22, l.44, l.62 ; `quellen.js` l.61)** : `WARTE_MS` = 1000 (1 s après le chargement), repos `requestIdleCallback` au plus 5000 ms, `NOCHMAL_MS` = 10000 (un geste par 10 s), `VORGEZOGEN_MS` = 30000 (lecture reprise moins de 30 s après).
++
+ ## Ce qui se passait (banc `scripts/vitesse-1218/messen.mjs --supa-gzip`, Chefin, Fast 3G, CPU ×4)
+ Au clic sur « Planspiel » (Mein Zwilling) : `planspiel.gen` (≈ 590 Ko gz, 3,2 Mo bruts) téléchargé ≈ 4,1 s puis exécuté
+ ≈ 3,3 s, puis `spaet` ; la ville n'est dessinée qu'à ≈ 8,2 s (`docs/plan-1217/vitesse/MESURE-VITESSE4.md` §3).
+@@ -33,10 +39,10 @@ Au clic sur « Planspiel » (Mein Zwilling) : `planspiel.gen` (≈ 590 Ko gz, 3,
+ * Fichiers : `codeVorladen1219.js` (nouveau), `quellen.js` (non épinglé), `spaet.js` (1 ligne d'export complétée),
+   `tagesbericht/index.js` (1 ligne complétée).
+ 
+-## Retour (Rückweg)
+-Mettre la clé sur AUS dans `app_config.read_from` : au prochain chargement de Mein Zwilling, rien n'est planifié,
+-aucun écouteur n'est posé, `quellenVorziehen` n'est jamais appelée (quellenLesen = hier).
+-Aucune donnée, aucune migration.
++## Retour
++**Rückweg** : mettre la clé sur AUS dans `app_config.read_from` : au prochain chargement de Mein Zwilling, rien n'est planifié,
++aucun écouteur n'est posé, `quellenVorziehen` n'est jamais appelée (quellenLesen = hier) : App identique.
++Aucune donnée, aucune migration : rien ne reste en base.
+ 
+ ## Bancs
+ * `src/__tests__/vitesse4-1219/planspiel-code-vorladen.test.js` (AUS : rien ; AN : profils du bureau seulement, une fois,

@@ -16,6 +16,7 @@ import { useEffect } from "react";
 import { heuteIso } from "../../lib/dates.js";
 import { tt } from "../../i18n.js";
 import { autopilotPlanungAn, AUTOPILOT_REGEL } from "./schalter.js";
+import { queryClient } from "../../data/queryClient.js";   // K-ROUGES-C (n°39) : la carte « Heute automatisch erledigt » relit la trace qu'on vient d'écrire
 
 /** Décision de la propriétaire attendue : false = jamais automatique, même sous l'autopilote. */
 export const TAUSCH_AUTO_FREIGEGEBEN = false;
@@ -49,6 +50,7 @@ export async function tauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, toast =
     await sa.tauschUmsetzen({ id: a.id, umgesetztVon: drole, anwenden: async (x) => tauschAnwenden(x) });
   } catch { return false; }
   await melden(a.id);
+  try { queryClient.invalidateQueries({ queryKey: ["autopilot-planung-heute"] }); } catch { /* hors React */ }
   if (toast) toast("✓ " + tt("Tausch automatisch im Plan eingetragen"));
   return true;
 }

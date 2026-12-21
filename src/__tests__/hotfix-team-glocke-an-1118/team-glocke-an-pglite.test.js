@@ -12,6 +12,7 @@
 //  ③ l'adresse est celle du destinataire SEUL : aucun autre compte ne la reçoit.
 //  Tout est INVENTÉ.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, afterAll } from "vitest";
 import fs from "node:fs";
 import { weltAufbauen, als, KONTEN } from "../team-t2k/_welt.js";
@@ -84,7 +85,7 @@ describe("② reprise des lignes déjà écrites sans adresse", () => {
     await db.query("insert into public.notifications (empfaenger_id, typ, prioritaet, titel, quelle_id) values ($1, 'anderes', 'info', 'X', 'tgn:fremd')", [id("eva")]);
     await db.query("update public.notifications set gelesen_am = '2026-11-18T08:00:00Z' where quelle_id like 'tan:%' and empfaenger_id = $1", [id("eva")]);
     const vor = (await db.query("select id, quelle_id, an, gelesen_am, created_at, absender_id, titel, text from public.notifications order by id")).rows;
-    await db.exec(fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8")));
     const nach = (await db.query("select id, quelle_id, an, gelesen_am, created_at, absender_id, titel, text from public.notifications order by id")).rows;
     expect(nach.map((z) => z.id)).toEqual(vor.map((z) => z.id));
     for (let i = 0; i < vor.length; i++) {
@@ -95,7 +96,7 @@ describe("② reprise des lignes déjà écrites sans adresse", () => {
     }
     expect((await panneau(db, "eva")).sort()).toEqual(["tan", "tgn"]);
     // rejouable : la 2e pose ne change rien
-    await db.exec(fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8")));
     expect((await db.query("select id, quelle_id, an, gelesen_am, created_at, absender_id, titel, text from public.notifications order by id")).rows).toEqual(nach);
   }, 600_000);
 });

@@ -89,3 +89,36 @@ export function useSeiteSichtbar() {
   }, []);
   return sichtbar;
 }
+
+// ------------------------------------------------------------
+//  19.12.2026 · TERRAIN O1 — LIRE N'ÉCRIT PAS : MATERIAL ET FUHRPARK.
+//  Relevé (docs/plan-1217/terrain/LESEN-OHNE-SCHREIBEN-1219.md) : la règle
+//  W1-k ci-dessus (« un veilleur ne tourne que chez qui a le droit d'écrire ce
+//  qu'il écrit ») couvrait Unterkunft, Kraftstoff et l'AU, pas `MaterialWaechter`
+//  ni `FuhrparkWaechter`, montés sans porte dans la coque Dispo : un profil
+//  qui ne fait que REGARDER (Lohn, QM, Statistiker…) posait et retirait les
+//  cloches Rückgabe / Bestand / Material geplant / TÜV / Führerschein / Bedarf.
+//  Clé NEUVE, ÉTEINTE : read_from["fix:lesen_ohne_schreiben_1219"] — seul
+//  "an" allume. AUS : `true`, les sentinelles d'hier, partout.
+//  Fiche : docs/schalter/fix-lesen-ohne-schreiben-1219.md
+// ------------------------------------------------------------
+export const LESEN_OHNE_SCHREIBEN_SCHALTER = "fix:lesen_ohne_schreiben_1219";
+export function lesenOhneSchreibenAn() {
+  try { return schalterAn(LESEN_OHNE_SCHREIBEN_SCHALTER) === true; } catch { return false; }
+}
+/** AUS : vrai (hier). AN : seulement chez qui écrit `material`. */
+export function materialWaechterAktiv(drole, schreibRechte = null) {
+  if (!lesenOhneSchreibenAn()) return true;
+  return !!d(drole) && darfSchreiben("material", d(drole), schreibRechte);
+}
+/** AUS : vrai (hier). AN : seulement chez qui écrit `fuhrpark`. */
+export function fuhrparkWaechterAktiv(drole, schreibRechte = null) {
+  if (!lesenOhneSchreibenAn()) return true;
+  return !!d(drole) && darfSchreiben("fuhrpark", d(drole), schreibRechte);
+}
+/** Une sentinelle sans le droit voit sa source « nicht gelesen » (`geladen: false`) : chacune de ses
+ *  écritures sort déjà sur ce garde (lecture non lue = rien à poser, rien à retirer). Avec le droit, ou
+ *  AUS : la MÊME source, le même objet — rien ne change. */
+export function quelleNurMitRecht(quelle, darf) {
+  return darf ? quelle : { ...(quelle || {}), geladen: false };
+}

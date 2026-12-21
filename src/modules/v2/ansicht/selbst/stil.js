@@ -49,4 +49,5 @@ export const V2S_CSS = `
 .v2e[data-v2s] [data-v2s-meldung][data-fehler]{border-color:var(--st-gefahr);background:var(--st-gefahr-fl,var(--flaeche));color:var(--st-gefahr)}
 .v2e[data-v2s] [data-v2s-quelle]{display:flex;flex-wrap:wrap;gap:.25rem .75rem;padding-top:.5rem;border-top:1px dashed var(--linie-weich)}
 @media (prefers-reduced-motion:no-preference){.v2e[data-v2s] [data-v2s-balken]>i{transition:width .4s ease}}
+.v2e[data-v2s] .v2e-chip{white-space:normal;max-width:100%;overflow-wrap:anywhere}   /* RECETTE VISUELLE 19.12 : « Stufe 4 · allein, du kannst widersprechen » débordait de 54 px à 390 */
 `;

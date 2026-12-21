@@ -8,7 +8,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { belegungAm } from "../logic.js";
-import { fallOrtHier, tagText } from "../../v2/ansicht/mz/fallOrt.js";
+import { fallOrtHier, tagText, fristZeile } from "../../v2/ansicht/mz/fallOrt.js";
 
 const norm = (s) => String(s == null ? "" : s).trim().toLowerCase();
 
@@ -32,6 +32,7 @@ export default function FallNacht({ unterkuenfte = null, geladen = true, oeffneH
   return (
     <section className="tb-ablauf" role="status" aria-label={tt("Aus Mein Zwilling")} data-anker="unterkunft.fall-nacht" data-fall-nacht={ort.tag || ""}>
       <p><b>{tt("Aus Mein Zwilling · Bett prüfen")}</b> · {tt(b.text)}</p>
+      {fristZeile(ort) ? <p className="tb-hinweis" data-anker="fall.frist">{tt(fristZeile(ort))}</p> : null}{/* A53 (fix:v2_a53_rueckweg_1219 ; AUS : lien d'hier → rien) */}
       {b.haeuser.map((h) => (
         <p key={h.id} data-haus={h.id}>
           {h.name} · {h.belegt == null ? tt("Belegung nicht gemessen") : `${h.belegt} ${tt(h.belegt === 1 ? "Person" : "Personen")}`}{h.plaetze != null ? ` · ${h.plaetze} ${tt("Plätze")}` : ""}

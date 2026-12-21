@@ -11,6 +11,7 @@
 //   ④ la même clé d'envoi ne vaut pas pour une case qui porte la maId d'un AUTRE : toujours vide ;
 //   ⑤ fonctions fermées à anon/authenticated ; rejeu sans effet.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -100,7 +101,7 @@ describe("HF 29.11 · lecture MA de plan:week — toutes ses Schichten envoyées
       unnest(array['public.app_state_b6_woche_sichtbar(text,text)','public.app_state_ma_projektion(text,text,jsonb)']) f`)).rows[0].e;
     expect(x).toBe(false);
     const vor = (await db.query("select pg_get_functiondef('public.app_state_b6_woche_sichtbar(text,text)'::regprocedure) d")).rows[0].d;
-    await db.exec(fs.readFileSync(MIG_DATEI, "utf8")); await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261129960000_hf_b6bis_woche_gesendet_per_maid.sql"), "utf8"));   // M9 B6bis (29.11) : le rejeu suit la chaîne de la fonction, 901800 puis 960000 (sa dernière définition) (hier : 901800 seul, alors la dernière)
+    await db.exec(__anwenden(() => fs.readFileSync(MIG_DATEI, "utf8"))); await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261129960000_hf_b6bis_woche_gesendet_per_maid.sql"), "utf8")));   // M9 B6bis (29.11) : le rejeu suit la chaîne de la fonction, 901800 puis 960000 (sa dernière définition) (hier : 901800 seul, alors la dernière)
     const nach = (await db.query("select pg_get_functiondef('public.app_state_b6_woche_sichtbar(text,text)'::regprocedure) d")).rows[0].d;
     expect(nach).toBe(vor);
     expect(nach.split("901800 HF").length - 1).toBeGreaterThan(0);

@@ -41,3 +41,5 @@ Nach höchstens 5 Minuten ist die Lupe wieder die von vorher. Keine Daten wurden
   Treffer wie bisher; EIN = kein Treffer für ein Profil ohne `antr`, Treffer mit Sprung für ein Profil mit `antr`.
 - Am Bildschirm (lokal): Profil Materialwirtschaft, Lupe › Name eines Mitarbeiters mit offenem Antrag →
   AUS: Zeile „… — Urlaub / Abwesenheit · Antrag“ ausgegraut; EIN: nur die Zeile „Mitarbeiter“.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).

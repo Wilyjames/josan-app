@@ -88,3 +88,30 @@ export function slotBelegung(slot, reservierungen = [], { an = audit16An } = {})
   });
   return { ...slotUeberbucht(slot, verlaengert), nachlaufUnbekannt: unbekannt };
 }
+
+// ------------------------------------------------------------
+//  LOT 10 (compte 3, 20.12.2026) — concept:v2_vertrag_alle_1220, livrée AUS (§16.3 : le contrat pour TOUS les objets).
+//  AUS : `vertragMarke` rend null et n'est lu par personne ; vertragPruefen et slotBelegung ci-dessus sont inchangés.
+//  AN : un objet (relation, créneau, scénario, décision/opération, mesure — et engagement, fait) est marqué
+//  « vollständig » ou « unvollständig » avec la liste des champs qui lui manquent (le contrat 16.3 complet). PUR.
+// ------------------------------------------------------------
+export const V2_VERTRAG_ALLE = "concept:v2_vertrag_alle_1220";
+export const vertragAlleAn = () => { try { return schalterAn(V2_VERTRAG_ALLE) === true; } catch { return false; } };
+
+export const MARKE = Object.freeze({ voll: "vollständig", unvoll: "unvollständig" });
+const FELD_AUS_FEHLER = /^[A-Za-zÄÖÜäöüß]+: ([A-Za-zÄÖÜäöüß]+)/;
+/** Les erreurs d'un contrat → les champs en cause (triés, sans doublon) : « Slot: kapazitaet ≥ 0 nötig » → kapazitaet. */
+export function felderAusFehlern(fehler = []) {
+  const s = new Set((fehler || []).map((t) => { const m = FELD_AUS_FEHLER.exec(String(t)); return m ? m[1].toLowerCase() : "sonstiges"; }));
+  return [...s].sort();
+}
+
+/**
+ * La marque d'un objet. AUS → null. AN → { status: "vollständig" | "unvollständig", fehlt: [champs] }.
+ * @param art  fakt | relation | engagement | slot | szenario | resultat | operation | messung
+ */
+export function vertragMarke(art, o, { an = vertragAlleAn } = {}) {
+  if (!an()) return null;
+  const r = vertragPruefen(art, o, { an: () => true });
+  return r.ok ? { status: MARKE.voll, fehlt: [] } : { status: MARKE.unvoll, fehlt: felderAusFehlern(r.fehler) };
+}

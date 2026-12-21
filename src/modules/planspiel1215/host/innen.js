@@ -23,8 +23,10 @@ import { sGet } from "../../../lib/storage.js";
 import { PLANSPIEL_PROFILE, katalog1217An } from "./schalter.js";   import { namenNachRecht } from "./namenRecht.js";   // A39 · fix:planspiel_namen_recht_1219 (AUS : la liste d'avant)
 import { STAMMDATEN_SCHLUESSEL } from "./baustellenQuelle.js";
 import { baustellenNamenAus } from "../lesen/baustellen.js";
-import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";
-import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuellenJe, innenStempel } from "./innenQuellenJe.js";   // QUELLEN 19.12 (planspiel:innen_quellen_1218, AUS : le même objet)
+import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";   import { innenSperren1220, sperrenModell1220 } from "./innenSperrenLesen1220.js";   import { innenBauMaterial1220 } from "./innenBauMaterial1220.js";   // L4 1220 (fix:planspiel_innen_sperren_1220, AUS : rien n'est lu, modèle tel quel) ; L5 1220 (fix:planspiel_innen_bau_material_1220, AUS : rien d'ajouté)
+import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuellenJe, innenStempel } from "./innenQuellenJe.js";   import { innenListenQuellen } from "./innenListen1220.js";   import { innenListenBaustelle } from "./innenListenBaustelle1220.js";   // PS-C6 lot B 1220 (fix:planspiel_innen_listen_quellen_1220, AUS : le même objet)   // QUELLEN 19.12 (planspiel:innen_quellen_1218, AUS : le même objet)
+import { innenSignaleQuellen, innenSignaleSektion } from "./innenSignale1220.js";   import { innenMeldungenDazu } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : le même objet, rien n'est lu)   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : le même objet)
+import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -38,6 +40,9 @@ export function innenMotorAn(an = schalterAn) {
 
 /** La clé de chaque intérieur, littérale (le manifeste des clés la lit ; le banc la compare à celle que le lecteur exporte). */
 export const INNEN_SCHALTER = Object.freeze({
+  // ABLÄUFE 1218 : l'intérieur de chacun des 700 Abläufe (PLANSPIEL-2, lesen/innen/ablauf.js) — hors de la table : un id
+  // « ablauf.<id 1217> » (la Liste) ou un lien « ablauf:<id> » (« Danach ») l'ouvre ; sa clé est celle que le lecteur exporte
+  ablauf: "planspiel:ablauf_innen_1218",
   antraege: "planspiel:innen_antraege_1218",
   baustelle: "planspiel:innen_baustelle_1218",
   berichte: "planspiel:innen_berichte_1218",
@@ -60,6 +65,7 @@ export const INNEN_SCHALTER = Object.freeze({
 
 /** Le module de chaque intérieur, chargé à la première ouverture (un morceau à part : la ville d'aujourd'hui n'en charge aucun). */
 export const INNEN_MODULE = Object.freeze({
+  ablauf: () => import("../lesen/innen/ablauf.js"),
   antraege: () => import("../lesen/innen/antraege.js"),
   baustelle: () => import("../lesen/innen/baustelle.js"),
   berichte: () => import("../lesen/innen/berichte.js"),
@@ -87,12 +93,18 @@ export function innenDomaeneAn(domaene, an = schalterAn) {
   try { return an(k) === true; } catch { return false; }
 }
 
+/** La clé d'une porte « tueren » de la table : exactement "an" (via schalterAn), sinon AUS — jamais d'erreur. */
+const wennAn = (k, an) => { if (!txt(k)) return false; try { return an(txt(k)) === true; } catch { return false; } };
+
 /**
  * Ce que la table dit d'un élément de la ville : { art: "innen", domaene, leser, anker, filter, ziel, hinweis } ;
  * { art: "kein", text } (« kein Inneres », la raison dite telle quelle) ; null = élément hors table (sa fiche d'aujourd'hui).
  */
-export function innenEintrag(id, tabelle = ZUORDNUNG) {
-  const e = tabelle && istObj(tabelle.elemente) ? tabelle.elemente[txt(id)] : null;
+export function innenEintrag(id, tabelle = ZUORDNUNG, an = schalterAn) {
+  const e0 = tabelle && istObj(tabelle.elemente) ? tabelle.elemente[txt(id)] : null;
+  // une porte sous clé (zuordnung.py « tueren » : { id: { schalter, …ligne } }) : la variante seulement si SA clé est AN ; AUS → la ligne d'avant
+  const t = istObj(e0) && tabelle && istObj(tabelle.tueren) ? tabelle.tueren[txt(id)] : null;
+  const e = istObj(t) && wennAn(t.schalter, an) && innenDomaeneAn(t.domaene, an) ? t : e0;   // son domaine AUS : la porte d'avant
   if (!istObj(e)) return null;
   if (typeof e.keinInneres === "string") return { art: "kein", text: e.keinInneres };
   if (!INNEN_SCHALTER[e.domaene] || !txt(e.leser)) return null;
@@ -115,11 +127,12 @@ export function mitarbeiterAus(sd) {
  * Les Baustellen que lisent les intérieurs : [{ id, name }], une ligne par graphie. id = adressSchluessel (lib/baustellen-adresse.js,
  * l'autorité unique « ce nom désigne-t-il le même chantier », la même que les maisons de la ville) : la clé du carnet des Stammdaten
  * quand le nom y est ; sinon le premier nom écrit dans le Wochenplan (une Baustelle hors carnet n'a pas d'autre identité dans l'app).
- * D'abord le carnet, puis chaque titre de Kasten. null = ni carnet ni Wochenplan lus.
+ * D'abord le carnet, puis chaque titre de Kasten, puis les Baustellen des projets actifs du Leitstand (`projekte`, aktiveProjekte :
+ * une Baustelle que l'app ne connaît QUE par un projet — sa maison est dessinée, son intérieur s'ouvre aussi). null = rien lu.
  */
-export function innenBaustellen({ carnet = null, weeks = null } = {}) {
-  const istBuch = Array.isArray(carnet), istPlan = Array.isArray(weeks);
-  if (!istBuch && !istPlan) return null;
+export function innenBaustellen({ carnet = null, weeks = null, projekte = null } = {}) {
+  const istBuch = Array.isArray(carnet), istPlan = Array.isArray(weeks), istProj = Array.isArray(projekte);
+  if (!istBuch && !istPlan && !istProj) return null;
   const buch = {}, out = [], vu = new Set();
   if (istBuch) for (const n of carnet) { const t = txt(n); if (t) buch[t] = 1; }
   const dazu = (name) => {
@@ -130,6 +143,7 @@ export function innenBaustellen({ carnet = null, weeks = null } = {}) {
   };
   for (const n of Object.keys(buch)) dazu(n);
   if (istPlan) for (const w of weeks) for (const b of (istObj(w) && Array.isArray(w.blocks) ? w.blocks : [])) for (const t of (istObj(b) && Array.isArray(b.titles) ? b.titles : [])) dazu(t);
+  if (istProj) for (const p of aktiveProjekte(projekte)) for (const n of (istObj(p) && Array.isArray(p.baustellen) ? p.baustellen : [])) dazu(n);
   return out;
 }
 
@@ -167,7 +181,8 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   out.profilNamen = istObj(x.profilNamen) ? x.profilNamen : DROLE_LABEL;
   if (x.leitstand && Array.isArray(x.leitstand.weeks)) out.weeks = x.leitstand.weeks;
   if (Array.isArray(stammdatenMitarbeiter)) out.mitarbeiter = stammdatenMitarbeiter;
-  const bs = innenBaustellen({ carnet: Array.isArray(baustellenNamen) ? baustellenNamen : null, weeks: out.weeks || null });
+  const bs = innenBaustellen({ carnet: Array.isArray(baustellenNamen) ? baustellenNamen : null, weeks: out.weeks || null,
+    projekte: x.leitstand && Array.isArray(x.leitstand.projekte) ? x.leitstand.projekte : null });   // bau.1c36798f : la Baustelle d'un projet seulement
   if (bs) out.baustellen = bs;
   // les Schichten à plat (PLANSPIEL-3 _schichten.js, liste blanche de wochenplan.js) ; `sperren` n'a aucune lecture existante
   // dans l'hôte : il n'est pas passé (le Wochenplan dit « sperren: nicht gelesen »)
@@ -188,7 +203,11 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
     const ziel = idx ? idx(name) : null;
     return ziel ? { art: "innen", ref: { domaene: "baustelle", ziel } } : null;
   }
-  const e = innenEintrag(s, tabelle);
+  // ABLÄUFE 1218 : « ablauf.<id 1217> » (PL_SEITE.innen, la Liste) → l'intérieur de CET Ablauf ; un id hors du catalogue, le lecteur
+  // le dit (« Ablauf nicht im Katalog. »), rien d'inventé. Clé AUS : null, comme hier (la table n'a aucun élément « ablauf.* »).
+  const ab = /^ablauf\.(.+)$/.exec(s);
+  if (ab) return innenDomaeneAn("ablauf", an) ? { art: "innen", ref: { domaene: "ablauf", ziel: ab[1] } } : null;
+  const e = innenEintrag(s, tabelle, an);
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", text: e.text };
   if (!innenDomaeneAn(e.domaene, an)) return null;
@@ -207,8 +226,8 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
  * Lit l'intérieur d'un élément (`ref` = id de la ville) ou d'un objet ({ domaene, ziel }, l'univers qu'un objet ouvre).
  * → { art: "innen" | "verweigert" | "kein" | "aus" | "fehler", … } ; null = élément hors table.
  */
-export async function innenLesen(ref, { profil = null, heute = null, q = null, kw = null, quellen = null, an = schalterAn, module = INNEN_MODULE, tabelle = ZUORDNUNG, jeLaden = innenQuellenJe } = {}) {
-  const e = typeof ref === "string" ? innenEintrag(ref, tabelle) : istObj(ref) && INNEN_SCHALTER[ref.domaene] ? { art: "innen", domaene: ref.domaene, leser: null, anker: txt(ref.anker) || null, filter: istObj(ref.filter) ? ref.filter : null, ziel: ref.ziel == null ? null : txt(ref.ziel), hinweis: null } : null;
+export async function innenLesen(ref, { profil = null, heute = null, q = null, kw = null, quellen = null, an = schalterAn, module = INNEN_MODULE, tabelle = ZUORDNUNG, jeLaden = innenQuellenJe, meldungenWer = null } = {}) {
+  const e = typeof ref === "string" ? innenEintrag(ref, tabelle, an) : istObj(ref) && INNEN_SCHALTER[ref.domaene] ? { art: "innen", domaene: ref.domaene, leser: null, anker: txt(ref.anker) || null, filter: istObj(ref.filter) ? ref.filter : null, ziel: ref.ziel == null ? null : txt(ref.ziel), hinweis: null } : null;
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", id: typeof ref === "string" ? ref : null, text: e.text };
   if (!innenDomaeneAn(e.domaene, an)) return { art: "aus", domaene: e.domaene };
@@ -220,7 +239,7 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
   const opt = { profil, heute, rechte, namen: namenNachRecht(profil, { an }) ?? PLANSPIEL_PROFILE.includes(profil), ziel: e.ziel, kw, selbst: null };
   if (e.domaene === "mitarbeiter") { opt.ma = e.ziel; delete opt.ziel; }
   let modell = null;
-  try { const qq = await jeLaden(e.domaene, quellen || innenQuellen(q || {}), { mod, rechte, an }); modell = innenStempel(f(qq, opt), qq); } catch { return { art: "fehler", domaene: e.domaene }; }
+  try { const qq = innenSignaleQuellen(e.domaene, await innenSperren1220(e.domaene, innenBauMaterial1220(e.domaene, await innenListenBaustelle(e.domaene, await innenListenQuellen(e.domaene, await jeLaden(e.domaene, await innenMeldungenDazu(e.domaene, quellen || innenQuellen(q || {}), { an, wer: meldungenWer }), { mod, rechte, an, profil }), { rechte, an }), { rechte, an }), { an }), { rechte, an }), { an, codes: mod.SIGNALE }); modell = innenSignaleSektion(e.domaene, sperrenModell1220(e.domaene, innenStempel(f(qq, opt), qq), { an }), qq, { an, ma: opt.ma }); } catch { return { art: "fehler", domaene: e.domaene }; }   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : qq et le modèle eux-mêmes)   // + L4 P-INNEN-SPERREN (fix:planspiel_innen_sperren_1220) — fusion COORD2 + L5 P-INNEN-BAU-MATERIAL (fix:planspiel_innen_bau_material_1220)   // + P-INNEN-MELDUNGEN (fix:planspiel_innen_meldungen_1220), fusion prod e01dc77734
   if (!istObj(modell)) return { art: "fehler", domaene: e.domaene };
   return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell };
 }

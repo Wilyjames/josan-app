@@ -17,7 +17,7 @@
 //   ③ inverse : les corps d'hier.
 //  DONNÉES INVENTÉES (aucun nom).
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -137,6 +137,22 @@ const CLIENT_DROLES = [
   // distribution, aucune écriture, aucun droit élargi (inconnu → l'appel part, le serveur juge)
   "src/lib/refusVorab1218.js",   // clé fix:refus_vorab_1218 : hat_recht_fuer(sonder.vollzugriff | baustellen.write) sur l'union des profils, team_ma_konto
   "src/lib/vernetzung/leserRpc.js",   // clé zwilling:freigabe_vorab_1216 : zwilling_konto_profile non vide (règle de freigabe1216.js#zwillingBuero)
+  // revue V2-MZ (19.12, ordre COORD) — 13 fichiers clients arrivés entre le 18 et le 19.12, relus un à un : chacun forme
+  // l'ensemble des profils DU COMPTE CONNECTÉ (union drole + droles, dédoublonnée) pour un DROIT, une VISIBILITÉ ou une
+  // PRÉDICTION de refus — jamais une distribution (aucun travail adressé, aucun compte par profil additionné, aucune écriture).
+  "src/lib/fix403.js",   // fix403Profile : prédire un 403 (même règle que le serveur) avant l'appel ; inconnu → l'appel part
+  "src/lib/zweiTabs1218/rueckRecht.js",   // rueckProfile : droit de « Rückgängig » (zwilling_konto_profile ∩ bureau), même forme que fix403
+  "src/modules/v2/ansicht/inverse/reelSchalter.js",   // le profil du compte qui a le droit de voir les montants (betraegeDarf) : un DROIT
+  "src/modules/v2/ansicht/inverse/schalter.js",   // visibilité de l'écran Inverse : un profil du compte dans la liste (comme Pilot)
+  "src/modules/v2/ansicht/nutzen/schalter.js",   // visibilité de l'écran Nutzen : même règle que meineProfile (Pilot)
+  "src/modules/v2/ansicht/pilot/meineProfileRein.js",   // meineProfile sans graphe : la liste des profils du compte, pure
+  "src/modules/v2/ansicht/stammqualitaet/stammHost.jsx",   // visibilité : un profil du bureau parmi ceux du compte
+  "src/modules/v2/ansicht/zweiter/zweiterStand.js",   // visibilité du « zweiter Entscheider » : règle de fixProfileSicht1216.meineProfile
+  "src/modules/v2/ansicht/zwilling/bueroTor.js",   // porte du bureau : profils du compte sans « mitarbeiter »
+  "src/modules/v2/audit104/HeuteZuerst.jsx",   // « Heute zuerst » : les profils de l'acteur pour choisir SA vue (affichage), règle de meineProfile
+  "src/modules/v2/dossier/speicher.js",   // garde F50/A63 : session MA → refus ; un profil du compte dans la liste du bureau (zwillingBuero)
+  "src/modules/v2/pilot/branche.js",   // ichKontexte : « sieht / nicht » — un écran visible si UN profil du compte le voit (population lue, non sommée)
+  "src/modules/v2/pilot/profilTor.js",   // porte Pilot (F33) : vrai si UN profil du compte passe
 ];
 function clientDateien(dir = path.join(CWD, "src"), out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

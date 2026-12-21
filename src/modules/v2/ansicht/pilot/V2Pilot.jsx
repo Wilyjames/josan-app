@@ -8,7 +8,7 @@
 import { useMemo } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
-import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
+import { appMeineProfile as meineProfile } from "../../kern/appTor.js";   /* A61 : par la porte (fixProfileSicht1216 → roles → paie) */
 import { PHASEN, MOTIVE, UMFANG, PROFIL_NAME, phaseStand, anhaltenPruefen, uebergangPruefen, abweichungenZaehlen,
   schluesselJeProfil, pilotLuecken, tagesplan, heuteBerlin } from "../../pilot/plan.js";
 import { pilotKarte } from "../../pilot/schalter.js"; import { nutzenDazu } from "../nutzen/V2Nutzen.jsx";   /* C2-ECRAN-NUTZEN */
@@ -17,10 +17,12 @@ import { ProfilPilotTor } from "../pilotprofil/ProfilPilot.jsx"; import { schalt
 // composant, mêmes props), la semaine RÉELLE déjà chargée (appStand, lecture seule) passe par `vergleichEcht` : le
 // registre des différences (par motif), le critère « Kritische Fälle erklärt », la carte V1/V2 et `ProfilPilotTor`
 // reçoivent la comparaison. Les compteurs de suspension n'ont AUCUNE source : « nicht gemessen », dit, jamais 0.
+import { kopieWort } from "./kopieWort.js";   /* I148i : fix:pilot_kopie_wort_1219 (AUS = la chaîne d'hier) */ import { datumAnzeigeAn } from "../datumAnzeige.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   /* I163e : fix:datum_anzeige_1219 */
 import { v2VergleichAn } from "../../vergleich/schalter.js";
 import { pilotDaten, PILOT_RECHT } from "./pilotDaten.js";
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
-import { hatRecht } from "../../../../lib/rechte.js";
+import { appHatRecht as hatRecht } from "../../kern/appTor.js";   /* A61 : par la porte (rechte.js tire la paie) */
+import { PilotBrancheTor } from "../pilotbranche/PilotBranche.jsx";   /* C2-PILOT-BRANCHE (F36) : concept:v2_pilot_1218 ; AUS : null */
 
 export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
 /** C2-MAQUETTE (lot 29) : au téléphone, les deux tableaux deviennent des cartes empilées (maquette : jamais de tableau à
@@ -38,7 +40,7 @@ export function pilotModell({ karte = null, heute = null, befunde = undefined, u
     motive: abweichungenZaehlen(abweichungen),
     profile: schluesselJeProfil(),
     luecken: pilotLuecken(),
-    tage: tagesplan(heute),
+    tage: tagesplan(heute, datumAnzeigeAn() === true ? anzeigeDatum : null),   // I163e : AUS → null, les jours « Mo 21.12. » comme avant
     karte,
   };
 }
@@ -100,7 +102,7 @@ function V2PilotEcht(p) {
           <tbody>{PHASEN.map((p, i) => { const s = stand.phasen[i]; return (
             <tr key={p.key} data-phase={p.key}>
               <th scope="row">{tt(p.name)}</th>
-              <td data-label={tt("Wer · wie")}>{tt(p.wer)} · <span className="v2e-leise">{tt(p.modus)}</span></td>
+              <td data-label={tt("Wer · wie")}>{tt(p.wer)} · <span className="v2e-leise">{tt(kopieWort(p.modus))}</span></td>
               <td data-label={tt("Weiter, wenn")}>{tt(p.weiter)}</td>
               <td data-label={tt("Schalter an")}>{s.an == null ? <span className="v2e-ng">{tt("nicht gelesen")}</span> : <b>{`${s.an} ${tt("von")} ${s.von}`}</b>}</td>
             </tr>); })}</tbody>
@@ -130,7 +132,7 @@ function V2PilotEcht(p) {
             <tr key={t.tag} data-tag={t.tag}>
               <th scope="row">{t.datum ? `${tt("Tag")} ${t.tag} · ${t.text}` : tt(t.text)}</th>
               <td data-label={tt("Wer")}>{t.wer.map(name).join(", ")}</td>
-              <td data-label={tt("Was")}>{tt(t.was)}</td>
+              <td data-label={tt("Was")}>{tt(kopieWort(t.was))}</td>
               <td data-label={tt("Fertig, wenn")}>{tt(t.fertig)}</td>
             </tr>))}</tbody>
         </table></div>
@@ -162,6 +164,7 @@ function V2PilotEcht(p) {
         ))}
       </div>
       <ProfilPilotTor karte={m.karte} {...(daten ? { vergleich: daten.vergleich, v2: daten.v2 } : {})} />
+      <PilotBrancheTor karte={m.karte} heute={tag} ich={ich} />
     </section>
   );
 }

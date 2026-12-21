@@ -7,7 +7,10 @@
 import { useState } from "react";
 import { zeilenFuer, probeMachen, jaMachen, zuruecknehmen, wertText, schrittWert, TEXT, GRUND_MIN, GRUND_MAX } from "./steuerung.js";
 
-const F = Object.freeze({ creme: "#fbf6ea", creme2: "#f4ecd8", gold: "#b8913a", goldTief: "#8a6a22", tinte: "#3b3122", grau: "#9a9183", grauText: "#6b6252", grauHell: "#e6e0d3", rot: "#9b3b2a", gruen: "#4c6b3a" });
+// VISUEL 1219 (PLANSPIEL-3, audit du téléphone) + arbitrage COORD 07:07 : même crème et or ; gris, grauText et or foncé passent
+// AA 4,5:1 sur le fond réel — grau #665e50 : 5,93 crème · 5,43 crème2 · 4,87 grauHell (zeileGrau/aus) ; grauText #6b6252 (ZUGANG-C1,
+// compte 2) : 5,57 · 5,10 · 4,57 ; goldTief #735716 : 6,27 · 5,75 · 5,14 (avant : grau 2,88, goldTief 4,67/4,28).
+const F = Object.freeze({ creme: "#fbf6ea", creme2: "#f4ecd8", gold: "#b8913a", goldTief: "#735716", tinte: "#3b3122", grau: "#665e50", grauText: "#6b6252", grauHell: "#e6e0d3", rot: "#9b3b2a", gruen: "#4c6b3a" });
 
 const S = {
   box: { background: F.creme, color: F.tinte, border: `1px solid ${F.grauHell}`, borderRadius: "0.75rem", padding: "1rem", display: "grid", gap: "0.75rem", fontSize: "var(--fs-lg)" },
@@ -36,14 +39,15 @@ function Punkt({ z }) {
   return <i aria-hidden="true" style={S.punkt(c)} />;
 }
 
-/** Une ligne de la liste. Grise (Lohn, Machbarkeit, Lexoffice) : jamais cliquable. */
+/** Une ligne de la liste. Grise (Lohn, Machbarkeit, Lexoffice) : jamais cliquable.
+ *  VISUEL 1219 : le nom passe à la ligne, « Schloss » / la valeur ne se tasse plus (débordait de 6–9 px à 360). */
 function Zeile({ z, onWahl }) {
   const zu = z.stand === "grau";
   return (
     <button type="button" data-key={z.key} data-stand={z.stand} disabled={zu} aria-disabled={zu} title={zu ? z.warum : undefined}
       style={zu ? { ...S.zeile, ...S.zeileGrau } : S.zeile} onClick={zu ? undefined : () => onWahl(z.key)}>
-      <span style={{ display: "flex", alignItems: "center" }}><Punkt z={z} />{z.name}</span>
-      <small style={S.klein}>{zu ? "Schloss" : z.stand === "nicht" ? "in der App" : wertText(z, z.heute)}</small>
+      <span style={{ display: "flex", alignItems: "center", minWidth: "0%", overflowWrap: "anywhere" }}><Punkt z={z} />{z.name}</span>
+      <small style={{ ...S.klein, flex: "none" }}>{zu ? "Schloss" : z.stand === "nicht" ? "in der App" : wertText(z, z.heute)}</small>
     </button>
   );
 }
@@ -123,7 +127,8 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
         <p style={S.titel}>Einstellen{name ? ` · ${name}` : ""}</p>
         {zeilen.length ? (
           <>
-            <p style={S.hinweis}>Hier gestellt · {zeilen.length}. Erst die Probe, dann „Ja“: die App schreibt es in den Verlauf.</p>
+            {element.textFix ? <p style={S.hinweis}>{zeilen.length === 1 ? "Eine Einstellung" : `${zeilen.length} Einstellungen`} an diesem Element. Erst die Probe, dann „Ja“: die App schreibt es in den Verlauf.</p>
+              : <p style={S.hinweis}>Hier gestellt · {zeilen.length}. Erst die Probe, dann „Ja“: die App schreibt es in den Verlauf.</p>}{/* FIX TEXTE 1219 : textFix posé par la ville seulement clé AN */}
             {zeilen.map((x) => <Zeile key={x.key} z={x} onWahl={waehle} />)}
           </>
         ) : <p style={S.klein}>An diesem Element gibt es keine eigene Einstellung.</p>}

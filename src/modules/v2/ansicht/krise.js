@@ -9,6 +9,7 @@ import { gesamtPruefen } from "../szenario/gesamt.js";
 import { stundenText as std } from "../kern/index.js";
 import { kriseWelt } from "./kriseWelt.js";
 import { varianteRechnen } from "./vergleich.js";
+import { kriseKopie } from "./geldKopie.js";
 
 export const EREIGNISSE = Object.freeze([
   { art: "fehlt", text: "SI von Baustelle A abwesend" },
@@ -19,7 +20,9 @@ export const EREIGNISSE = Object.freeze([
 
 const kurzId = (id) => `v2·${String(id || "").replace(/^v2-/, "").slice(0, 4)}`;
 
-export function kriseBild(planId = "P1") {
+/** RECETTE 19.12 (b) : hors profil Geld (fix:v2_geld_sicht_1218 AN), aucun € sur la copie ; sinon à l'octet. */
+export const kriseBild = (planId) => kriseKopie(kriseRoh(planId));
+function kriseRoh(planId = "P1") {
   const welt = kriseWelt();
   const k = kriseVerstehen(welt, { fest: ["A", "B"], neu: ["C"] });
   const c = gesamtPruefen(welt).jeEngagement.find((x) => x.engagementId === "C");

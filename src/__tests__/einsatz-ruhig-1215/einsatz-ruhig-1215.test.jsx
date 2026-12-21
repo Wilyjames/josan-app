@@ -22,6 +22,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
+import { istPaieName, geaendertSeit, skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
 
 vi.setConfig({ testTimeout: 180000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -212,6 +213,7 @@ describe("⑤ les règles du dépôt", () => {
       "src/modules/zwillingRegler/premium/BandPremium.jsx": 91, "src/modules/dispoteam/komm/KommTeam.jsx": 1270, "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx": 131 };
     for (const [f, n] of Object.entries(EPINGLE)) expect(lies(f).split("\n").length - 1, f).toBe(n);
     for (const f of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/styles.js", "src/lib/lohn.js", "src/lib/lohnsaetze.js", "src/modules/zwillingRegler/verhalten/planZwilling.js", "src/modules/zwillingRegler/verhalten/abdeckungBefund1214.js", "src/modules/zwillingRegler/verhalten/appZwilling.js"]) {
+      if (istPaieName(f)) { expect(geaendertSeit(BASIS_SHA, WURZEL).has(f), `${f} (paie : nom seul, jamais lu)`).toBe(false); continue; }   // C3 K-BANCS-ATTRAPE
       if (fs.existsSync(path.join(WURZEL, f))) expect(ohneWochenplan1215(f, lies(f)) === basis(f), f).toBe(true);
     }
     expect(lies(`${VZ}/AppZwilling.jsx`).split("\n").length).toBe(basis(`${VZ}/AppZwilling.jsx`).split("\n").length);
@@ -230,7 +232,7 @@ describe("⑤ les règles du dépôt", () => {
     const fiche = lies("docs/schalter/hotfix-einsatz-ruhig-1215.md");
     expect(fiche).toContain(ER); expect(fiche).toMatch(/Rückweg/);
     expect(JSON.parse(lies("src/modules/zwillingRegler/leitstand/fichenIndex.json")).keys[ER]).toBe(true);
-    execFileSync("node", ["scripts/zwilling-fichen-index.mjs", "--pruefen"], { cwd: WURZEL });
-    execFileSync("node", ["scripts/messung-schalter-manifest.mjs", "--pruefen"], { cwd: WURZEL });
+    skriptLauf("scripts/zwilling-fichen-index.mjs", ["--pruefen"], WURZEL);
+    skriptLauf("scripts/messung-schalter-manifest.mjs", ["--pruefen"], WURZEL);
   });
 });

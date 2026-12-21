@@ -6,10 +6,11 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+vi.mock("../../../../../lib/schalterKarte.js", async (o) => { const m = await o(), K = "concept:v2_echte_daten_1217"; return { ...m, readFromKarte: () => ({ ...m.readFromKarte(), [K]: "aus" }), schalterAn: (d) => d !== K && m.schalterAn(d) }; });   // KOPIE-BANK (V2-RECETTE 19.12, rallumage R0–R2) : ce banc affirme la copie → concept:v2_echte_daten_1217 figée AUS
 import { V2_ECRAN_STEUERUNG, V2_ECRAN_SZENARIEN, V2_ECRAN_MODI } from "../schalter.js";
 import { V2Steuerung, V2Szenarien, V2Modi } from "../V2Zwilling.jsx";
 import { steuerungWahl, zielVergleich, FRAGEN, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe, STEUERUNG_WAHL } from "../modell.js";

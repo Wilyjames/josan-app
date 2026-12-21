@@ -4,9 +4,9 @@
 //  Sans paie : lage.js et sicht.js seulement.
 // ============================================================
 import { v2Lage } from "./lage.js";
-import { lageSicht, aktuellerLeser } from "./sicht.js";
+import { lageSicht, aktuellerLeser } from "./sicht.js"; import { lageRolle } from "./verdiktRolle1220.js";   // 17.1 L3 l. 1304 (concept:v2_verdikt_rolle_1220) : AUS = le même objet
 
 /** `v2Lage` filtrée pour le lecteur `L` (défaut : le profil courant). */
 export function v2LageFuerLeser(stand, { heute = "", leser = null } = {}) {
-  return lageSicht(v2Lage(stand, { heute }), leser || aktuellerLeser());
+  const L = leser || aktuellerLeser(); return lageRolle(lageSicht(v2Lage(stand, { heute }), L), L);   // 17.1 L3 : le détail permis au rôle (AUS : lageSicht d'hier, même objet)
 }

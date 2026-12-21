@@ -20,6 +20,7 @@
 //  ROUGE : MZ_ROT=1 construit le monde SANS la migration (preuve du rouge, sans toucher l'arbre).
 //  DONNÉES INVENTÉES (fonctions, Abläufe, dossiers, tâches, noms).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -259,7 +260,7 @@ describe("Mein digitaler Zwilling · droits", () => {
     await schalter({ [Z]: "aus" });
     await db.exec(INV);
     expect((await eins("select to_regprocedure('public.tagesbericht_mein_zwilling_lesen()') is not null r")).r).toBe(false);
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8"));   // rejouable
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8")));   // rejouable
     expect((await eins("select to_regprocedure('public.tagesbericht_mein_zwilling_lesen()') is not null r")).r).toBe(true);
   });
 });

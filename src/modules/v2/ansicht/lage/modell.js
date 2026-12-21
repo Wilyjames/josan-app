@@ -6,9 +6,10 @@
 //  La paie n'est pas lue : le maillon 6 « Freigegeben » est dit sans être lu.
 // ============================================================
 import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js";
-import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
-import { bestaetigungsLuecke } from "../../zeit/lage.js";
-import { berlinMinuten, istIsoTag, stundenText } from "../../kern/index.js";
+import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js"; import { zuPruefenAn, dienstGruppen } from "./zuPruefen1220.js";   // C3 n°70 L2 : fix:v2_lage_zu_pruefen_1220 (AUS : les groupes d'avant, à l'octet)
+import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
+import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js"; import { basisText } from "./basisAuftrag1220.js";   // C3 n°70 : concept:v2_basis_auftrag_1220 (AUS : « Basis Plan » à l'octet)
+import { ortStattKennung, dokumentUngelesen, postenOffenText } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js"; import { planPostenAn, planZusatz, planZugeteilt, rechnungStand } from "./planPosten1219.js";   /* R2 R-6 (19.12) : echte AN → les postes du PLAN, pas `fehlend` */   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const de = (x) => R1(x).toLocaleString("de-DE", { maximumFractionDigits: 1 });
@@ -34,7 +35,7 @@ export const perimeterListe = (verdikte = []) => [...new Set(verdikte.map((v) =>
  * La liste des Einsätze : filtre du mode (festgestellt = commencé ; prognose = à venir), du périmètre (APRÈS le calcul :
  * un filtre d'affichage ne libère rien), groupes et compteurs, ordre expliqué (6.5 `reihenfolge`).
  */
-export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, baustelle = "" } = {}) {
+export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, baustelle = "", fermeture = false } = {}) {
   const imModus = (v) => {
     const m = MIN(v);
     if (m == null || !Number.isFinite(jetzt) || modus === "simulation") return true;
@@ -43,8 +44,8 @@ export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, 
   const liste = (Array.isArray(verdikte) ? verdikte : []).filter((v) => v && v.id && imModus(v) && (!baustelle || v.baustelle === baustelle));
   const rang = { nicht_moeglich: 2, zu_bestaetigen: 1, bereit: 0 };
   const geordnet = reihenfolge(liste.map((v) => ({ ...v, unumkehrbarAb: MIN(v), abweichung: rang[v.zustand] || 0 })), Number.isFinite(jetzt) ? jetzt : 0);
-  const gruppen = GRUPPEN.map((g) => ({ ...g, eintraege: geordnet.filter((v) => v.zustand === g.zustand) }));
-  return { gruppen, zaehler: Object.fromEntries(gruppen.map((g) => [g.key, g.eintraege.length])), gesamt: liste.length, leer: liste.length === 0 };
+  const gruppen = fermeture === true ? fermetureGruppen(geordnet) : GRUPPEN.map((g) => ({ ...g, eintraege: geordnet.filter((v) => v.zustand === g.zustand) }));
+  return ((gr) => ({ gruppen: gr, zaehler: Object.fromEntries(gr.map((g) => [g.key, g.eintraege.length])), gesamt: liste.length, leer: liste.length === 0 }))(zuPruefenAn() ? dienstGruppen(geordnet) : gruppen);   // C3 n°70 L2 : AN → les quatre groupes du concept 1.2 + Lösungsweg
 }
 
 const dauerText = (min) => {
@@ -83,7 +84,7 @@ export function kette7(kette, verdikte = []) {
     if (g.nr === 6) return { nr: 6, label: g.label, wert: "nicht gelesen", zusatz: "kein Lohn im Zwilling", gemessen: false };
     const x = finde(g.nr);
     const gem = !!(x && x.gemessen === true && Number.isFinite(Number(x.wirksam)));
-    const zus = g.nr === 2 && verdikte.length ? `Posten offen: ${offen} · Teams vollständig: ${voll} von ${verdikte.length}` : "";
+    const zus = g.nr === 2 && verdikte.length ? (planPostenAn() ? planZusatz(verdikte) : `${postenOffenText(offen, `Posten offen: ${offen}`)} · Teams vollständig: ${voll} von ${verdikte.length}`) : "";
     return { nr: g.nr, label: g.label, wert: gem ? `${de(Number(x.wirksam))} Std.` : "nicht gemessen", zusatz: zus, gemessen: gem, geschaetzt: !!(x && x.geschaetzt) };
   });
 }
@@ -108,41 +109,41 @@ export function offeneSchichten(einsaetze, { heute = "" } = {}) {
 }
 
 /** Les indicateurs (6.4) à côté des taux : Bedarfsdeckung « Basis Plan », Einsatzbereitschaft, Dokumentdeckung. */
-export function kennzahlen(verdikte = []) {
+export function kennzahlen(verdikte = [], { ungelesen = false } = {}) {
   const std = (v) => (v.segment && Number.isFinite(v.segment.von) && Number.isFinite(v.segment.bis) ? (v.segment.bis - v.segment.von) / 60 : 0);
   const mitZeit = verdikte.filter((v) => std(v) > 0);
   const nichtGelesen = (v) => Object.values(v.quellen || {}).some((s) => s !== "gelesen");
   if (!mitZeit.length) return [
-    { key: "bedarf", name: "Bedarfsdeckung", wert: "nicht gemessen", basis: "Basis Plan" },
+    { key: "bedarf", name: "Bedarfsdeckung", wert: "nicht gemessen", basis: basisText("Basis Plan") },
     { key: "bereitschaft", name: "Einsatzbereitschaft", wert: "nicht gemessen", basis: "" },
-    { key: "dokument", name: "Dokumentdeckung", wert: "nicht gemessen", basis: "" }];
+    { key: "dokument", name: "Dokumentdeckung", ...dokumentUngelesen(ungelesen, { wert: "nicht gemessen", basis: "" }) }];
   const gesamt = mitZeit.reduce((s, v) => s + std(v), 0);
   const zugeteilt = mitZeit.filter((v) => !(Array.isArray(v.fehlend) && v.fehlend.length)).reduce((s, v) => s + std(v), 0);
   const bd = bedarfsDeckung({ zugeteiltZulaessig: zugeteilt, festBestellt: gesamt, quelleUnabhaengig: false });
   const eb = einsatzBereitschaft(mitZeit.map((v) => ({ stunden: std(v), alleBedingungenGeprueft: v.zustand === "bereit", teilteam: Array.isArray(v.fehlend) && v.fehlend.length > 0, quelleUnbekannt: nichtGelesen(v) })));
   const dd = dokumentDeckung(verdikte.map((v) => ({ bestimmbar: !nichtGelesen(v) })));
   return [
-    { key: "bedarf", name: "Bedarfsdeckung", wert: quoteText(bd), basis: bd.basis },
-    { key: "bereitschaft", name: "Einsatzbereitschaft", wert: quoteText(eb), basis: `${de(eb.teilteams)} Std. Teilteams · ${de(eb.quelleUnbekannt)} Std. Quelle unbekannt` },
-    { key: "dokument", name: "Dokumentdeckung", wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` },
+    { key: "bedarf", name: "Bedarfsdeckung", wert: planPostenAn() ? ((pz) => (pz == null ? "nicht gemessen" : quoteText(bedarfsDeckung({ zugeteiltZulaessig: pz, festBestellt: gesamt, quelleUnabhaengig: false }))))(planZugeteilt(mitZeit, std)) : quoteText(bd), basis: basisText(bd.basis) },
+    { key: "bereitschaft", name: "Einsatzbereitschaft", wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis: planPostenAn() && lageNullAn() && bereitschaftUnbestimmt(eb) ? "" : `${de(eb.teilteams)} Std. Teilteams · ${de(eb.quelleUnbekannt)} Std. Quelle unbekannt` },   // R2 (COORD) : non mesuré → la ligne entière
+    { key: "dokument", name: "Dokumentdeckung", wert: planPostenAn() && lageNullAn() && !(dd.zaehler.wert > 0) ? "nicht gemessen" : quoteText(dd), basis: planPostenAn() && lageNullAn() && !(dd.zaehler.wert > 0) ? "" : `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` },   // R2 (QUELLEN ②) : aucun Einsatz bestimmbar (source non lue) → « nicht gemessen »
   ];
 }
 
 const HZ_TEXT = ["Historie", "Jetzt", "24 Std.", "7 Tage", "30 Tage", "90 Tage"];   // dans l'ordre de HORIZONTE (zeitachse.js)
 /** La frise (13.1) : chaque horizon, le nombre d'Einsätze qui y tombent ; au-delà de la semaine lue : « nicht gelesen ». */
-export function zeitleiste(verdikte = [], { jetzt = null, bis = null } = {}) {
+export function zeitleiste(verdikte = [], { jetzt = null, bis = null, historie = false } = {}) {
   const n = {};
   for (const v of verdikte) { const m = MIN(v); if (m != null && Number.isFinite(jetzt)) { const k = horizontVon(m, jetzt); n[k] = (n[k] || 0) + 1; } }
   const gelesenBis = Number.isFinite(bis) && Number.isFinite(jetzt) ? bis - jetzt : null;
   return HORIZONTE.map((h, i) => {
     const vorher = i > 1 ? HORIZONTE[i - 1].bis : 0;
-    const gelesen = h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher;
+    const gelesen = lageNullAn() ? horizontGelesen({ key: h.key, vorher, gelesenBis, anzahl: n[h.key] || 0, historie }) : (h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher);
     return { key: h.key, text: HZ_TEXT[i] || h.key, genau: h.genau, anzahl: gelesen ? n[h.key] || 0 : null, gelesen };
   });
 }
 
 /** Le mode expert (10.7) : versions, règles appliquées, délais de lecture, objets ayant servi au calcul. */
-export function experte({ kopf = null, quellen = {}, verdikte = [], kopie = true, stand = "" } = {}) {
+export function experte({ kopf = null, quellen = {}, verdikte = [], kopie = true, stand = "", rechnungAm = null } = {}) {   // R2 R-8 : rechnungAm = minute du calcul (echte AN)
   const regeln = [
     "„bereit“ nur, wenn alle Pflichtquellen gelesen sind",
     "Ein Team ist unteilbar: fehlt eine Funktion, ist das ganze Team verhindert",
@@ -151,12 +152,12 @@ export function experte({ kopf = null, quellen = {}, verdikte = [], kopie = true
     "Lohn wird nicht gelesen und nicht freigegeben",
   ];
   return {
-    version: kopie ? "Kopie · Referenz 17.2 (erfunden)" : `Rechnung ${kopf && kopf.rechnungsId ? kopf.rechnungsId : "nicht gelesen"}`,
+    version: kopie ? "Kopie · Referenz 17.2 (erfunden)" : planPostenAn() ? rechnungStand(rechnungAm) : `Rechnung ${kopf && kopf.rechnungsId ? kopf.rechnungsId : "nicht gelesen"}`, ...(!kopie && planPostenAn() && kopf && kopf.rechnungsId ? { rechnungId: kopf.rechnungsId } : {}),
     fenster: kopf && kopf.von ? `${kopf.von} – ${kopf.bis}` : "nicht gelesen",
     stand: stand || (kopf && kopf.datum) || "nicht gelesen",
     regeln,
     quellen: Object.entries(quellen || {}).map(([k, s]) => ({ k, s: s === "gelesen" ? "gelesen" : "nicht gelesen" })),
-    objekte: verdikte.map((v) => `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || ""}`.trim()),
+    objekte: verdikte.map((v) => (planPostenAn() ? `${v.baustelle || "ein Einsatz"} · ${v.tag || ""}`.replace(/ · $/, "") : ortStattKennung(v, `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || ""}`.trim()))),   // R2 (QUELLEN ①) : echte AN → aucune Kennung en texte
   };
 }
 

@@ -13,6 +13,8 @@
 //  Un banc n'est pas un navigateur : ② se lit ici au rendu statique et à la
 //  source, pas au clic.
 // ============================================================
+import "../../../__tests__/_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
+import * as REACT_QUERY from "@tanstack/react-query";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -96,7 +98,7 @@ describe("② l'écran — la surcharge des Stammdaten arrive jusqu'au bouton et
   const rendere = async (drole, schreibRechte) => {
     vi.resetModules();
     vi.doMock("@tanstack/react-query", async () => {
-      const echt = await vi.importActual("@tanstack/react-query");
+      const echt = REACT_QUERY;   // import statique (garde statique K-WELT-OHNE-PAIE)
       return { ...echt, useQuery: ({ queryKey }) => ({
         data: String(queryKey) === "fahrgemeinschaft,papierkorb" ? korbInhalt : [],
         isLoading: false, refetch: () => {} }) };

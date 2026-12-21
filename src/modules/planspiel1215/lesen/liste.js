@@ -20,7 +20,7 @@
 //   quellen.selbstId (C2-PATCH-NURSELBST) : l'id du compte MA ; hors bureau, seules ses Baustellen sortent, et aucun compteur de dossiers
 //  Ce qui n'est pas fourni → la catégorie est « nicht gelesen », jamais 0.
 // ============================================================
-import { namenRegel, nurSelbst, bueroSicht } from "./innen/_innen.js";   // + C2-PATCH-NURSELBST (SICHT-MA-PLANSPIEL L1a, L1b), sur l'aide commune
+import { namenRegel, nurSelbst, bueroSicht, ablaufTitelVon } from "./innen/_innen.js";   // + C2-PATCH-NURSELBST (SICHT-MA-PLANSPIEL L1a, L1b), sur l'aide commune
 
 import { NICHT_GELESEN } from "../liste/tor.js";
 import { kwVon, kwGrenzen, inKw } from "./innen/kw.js";
@@ -168,7 +168,7 @@ function baustellenZeilen(b, lage, namen, meine = null) {
 }
 
 // --- Abläufe ---------------------------------------------------------------------------------------------------------
-function ablaufZeilen(a, elemente, ablaufInnen, lage, je, innenAn) {
+function ablaufZeilen(a, elemente, ablaufInnen, lage, je, innenAn, ohnePfad = false) {
   if (!istObj(a) || !Array.isArray(a.eintraege)) return null;
   const zeilen = [];
   for (const e of a.eintraege) {
@@ -186,7 +186,7 @@ function ablaufZeilen(a, elemente, ablaufInnen, lage, je, innenAn) {
     const kw = ablaufKw(je, e.id, lage, geschuetzt);
     const drang = !geschuetzt && kw.zahl > 0 && lage.zeit !== "zukunft";   // une Frist offene dans cette KW : à voir d'abord
     zeilen.push({
-      id: `ablauf:${e.id}`, ziel, art: "ablauf", titel: txt(e.name) || e.id,
+      id: `ablauf:${e.id}`, ziel, art: "ablauf", titel: (ohnePfad ? ablaufTitelVon(e, true) : txt(e.name)) || e.id,   // fix:planspiel_ablauf_ohne_pfad_1220 : AN, pas de nom de fichier
       zustand: geschuetzt ? "geschuetzt" : drang ? "offen" : "katalog", zeichen: geschuetzt ? "🔒" : drang ? "!" : "≡", kwWort: kw.wort, kwZahl: kw.zahl,
       wort: geschuetzt ? "Lohn: manuell" : zahlWort,
       text: [txt(e.text), geschuetzt ? zahlWort : "", teils ? "Geschützte Schritte bleiben manuell" : ""].filter(Boolean).join(" · "),
@@ -267,7 +267,7 @@ export function lesenListe(quellen = {}, { profil = null, heute = null } = {}) {
   //  gelesen ») et, pour un compte Mitarbeiter, seulement SES Baustellen. Un profil du bureau : inchangé, à l'octet.
   const buero = bueroSicht(p);   // la même décision que namenRegel / nurSelbst (aucune 2e liste de rôles)
   const b = baustellenZeilen(q.baustellen, lage, namen, buero ? null : selbstErkennen(q, p));
-  const a = ablaufZeilen(q.ablaeufe, elemente, q.ablaufInnen, lage, buero ? dossiersJeAblauf(q.dossiers, heute) : null, q.ablaufInnenAn);
+  const a = ablaufZeilen(q.ablaeufe, elemente, q.ablaufInnen, lage, buero ? dossiersJeAblauf(q.dossiers, heute) : null, q.ablaufInnenAn, q.ablaufOhnePfadAn === true);
   const s = signalZeilen(q.signale, elemente, q.namen, lage, q.ereignisStarts);
   const teile = { baustelle: b ? b.zeilen : null, ablauf: a, signal: s };
   const zeilen = ARTEN.flatMap((k) => teile[k] || []);

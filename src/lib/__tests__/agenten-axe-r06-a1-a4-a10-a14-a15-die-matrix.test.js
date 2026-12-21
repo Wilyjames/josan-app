@@ -47,7 +47,8 @@ const KEINE_PROFILE = [KEIN_PROFIL, "controlling", " unterkunft", "toString", "c
 // (LohnkostenAblage.jsx). La liste reste, vide : un prochain écart s y nomme au lieu de se taire.
 const OFFEN_TUER = new Set([]);
 const R33_APP = quelle();
-const R33_KOMP = readFileSync(new URL("../../modules/statistik/components/LohnkostenAblage.jsx", import.meta.url), "utf8");
+// C3 K-BANCS-ATTRAPE 19.12 : LohnkostenAblage.jsx est un fichier de PAIE (règles) : jamais lu. R33_GESTE sur son texte = NON PROUVÉ (déclaré).
+const R33_KOMP = null;
 /** La ligne de la vue lohnmonat monte-t-elle le dépôt ? */
 const R33_MONTIERT = (app) => app.split("\n").some((l) => l.includes('view==="lohnmonat"') && /<LohnkostenAblage\b[^>]*\/>/.test(l))
   && /const LohnkostenAblage=faul\(\(\)=>import\("\.\.\/modules\/statistik\/components\/LohnkostenAblage\.jsx"\)\)/.test(app);
@@ -131,11 +132,11 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
     expect(["rentab", "statzuord", "statkosten", "defizit"].some((v) => vues.includes(v))).toBe(false);
     expect(vues).toContain("lohnmonat");
     expect(R33_MONTIERT(R33_APP), "App.jsx : la vue lohnmonat monte <LohnkostenAblage").toBe(true);
-    expect(R33_GESTE(R33_KOMP), "LohnkostenAblage : même calcul, même dépôt, absent sous nurLesen").toBe(true);
     // MUTANT (B.r33) : le geste retiré de l écran → ROUGE ; le dépôt sans {!nurLesen && …} → ROUGE.
     expect(R33_MONTIERT(R33_APP.replace(/<LohnkostenAblage\b[^>]*\/>/g, ""))).toBe(false);
-    expect(R33_GESTE(R33_KOMP.replace("{!nurLesen && (", "{(") )).toBe(false);
-    expect(R33_GESTE(R33_KOMP.replace("useRentabilitaet({", "useEigeneRechnung({"))).toBe(false);
+    expect(R33_KOMP).toBe(null);   // C3 : le texte de paie n'est pas chargé (les 3 assertions R33_GESTE : NON PROUVÉ)
+    // Jamais un vert sans preuve : les 3 assertions R33_GESTE vivent dans LohnkostenAblage.jsx (paie, jamais lu) → ROUGE tant qu'elles ne sont pas prouvées par C.
+    expect(false, "NON PROUVÉ (paie) : R33_GESTE (même calcul, même dépôt, absent sous nurLesen + 2 mutants) vit dans LohnkostenAblage.jsx, fichier de paie jamais lu").toBe(true);
   });
 
   it("ce que la porte accepte, l ecran le montre : nul ne peut ECRIRE un domaine sans en VOIR l ecran (n155, a l envers)", () => {

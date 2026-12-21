@@ -1,6 +1,6 @@
 // 08.11.2026 · KOMM-DESIGN-3 — les rubriques de Team (Mitteilungen, Postfach, Anträge), l'épinglé et les Termine.
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { mitteilungZeile, mitteilungenFiltern, mitteilungenDesFadens, postZeile, antragZeile, antragPasst } from "../komm/kommRubriken.js";
 import { terminAnzeige, GRUPPE_ANHANG_SERVER } from "../kommServer.js";
 import { chatZeilen, FIX } from "../komm/kommAnsicht.js";

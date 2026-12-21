@@ -1,0 +1,24 @@
+# I118 — grep au niveau du fichier, hors corps de fonction ($tag$…$tag$ remplacés par <CORPS>, commentaires retirés), sur les 16 migrations du saut et leurs 16 inverses.
+# Script :
+#   import fs from "node:fs";
+#   const liste = fs.readFileSync(process.argv[2], "utf8").split("\n").filter(Boolean);
+#   for (const dir of ["migrations", "rollback"]) for (const f of liste) {
+#     const p = dir === "migrations" ? `supabase/migrations/${f}` : `supabase/rollback/${f.replace(/\.sql$/, "")}_inverse.sql`;
+#     let t = fs.readFileSync(p, "utf8");
+#     t = t.replace(/\$([A-Za-z_]*)\$[\s\S]*?\$\1\$/g, " <CORPS> ");   // corps de fonction / do-block
+#     t = t.replace(/--[^\n]*/g, "");
+#     const st = t.split(";").map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+#     for (const s of st) if (/^(update|delete|insert|truncate|do|select|with|merge|copy)\b/i.test(s) || /\binsert into\b[\s\S]*\bselect\b/i.test(s))
+#       console.log(`${dir}\t${f}\t${s.slice(0, 160)}`);
+#   }
+# Sortie (dossier, fichier, instruction) :
+migrations	20261218540200_v2_dossier_vorpruefung.sql	do <CORPS>
+migrations	20261218550000_v2_dossier_zweiter.sql	do <CORPS>
+migrations	20261218560000_fix_403_rest.sql	do <CORPS>
+migrations	20261218590000_v2_dossier_zwei_tabs.sql	do <CORPS>
+migrations	20261218600000_projekte_deckel.sql	do <CORPS>
+migrations	20261218600000_projekte_deckel.sql	do <CORPS>
+rollback	20261218560000_fix_403_rest.sql	do <CORPS>
+rollback	20261218581000_vernetzung_rueckgaengig_reservieren.sql	update public.zwilling_auftraege set status = 'ausgefuehrt' where status = 'rueckgaengig_laeuft'
+rollback	20261218600000_projekte_deckel.sql	do <CORPS>
+rollback	20261218600000_projekte_deckel.sql	do <CORPS>

@@ -94,10 +94,10 @@ describe("Dossier R6 · deux onglets (pose m, niveau moteur)", () => {
     expect((await A.entscheiden(dA, "var-a")).lief).toBe(true);
     expect(await auftraege(ID)).toEqual([{ schluessel: auftragSchluessel(ID, "var-a"), status: "wartet_ja" }]);
   });
-  it("⑤ sans réservation, le serveur refuse le choix (40001) ; clé AUS : il décide comme avant", async () => {
+  it("⑤ sans réservation, le serveur refuse le choix (PT409 depuis 20261219640000, plus jamais 40001) ; clé AUS : il décide comme avant", async () => {
     const ID = "ent-00000000000000a5";
     await speichern(ID);
-    expect(await S.rpc("zwilling_entscheidung_entscheiden", { p_id: ID, p_option: "var-a", p_effekt: "nichts" })).toEqual({ __fehler: "40001" });
+    expect(await S.rpc("zwilling_entscheidung_entscheiden", { p_id: ID, p_option: "var-a", p_effekt: "nichts" })).toEqual({ __fehler: "PT409" });
     await S.schalter({ "fix:v2_dossier_zwei_tabs_1218": "aus" });
     expect(await S.rpc("zwilling_entscheidung_entscheiden", { p_id: ID, p_option: "var-a", p_effekt: "nichts" })).toMatchObject({ phase: "entschieden", neu: true });
     expect(await S.rpc("zwilling_entscheidung_reservieren", { p_id: ID, p_option: "var-a" })).toEqual({ __fehler: "55000" });

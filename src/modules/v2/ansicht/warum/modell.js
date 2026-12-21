@@ -86,18 +86,18 @@ export function fallVersion(v) {
   if (!v) return "";
   return djb2(JSON.stringify([v.zustand, liste(v.fehlend), liste(v.gruende).map(String).sort(), Object.entries(v.quellen || {}).sort()]));
 }
-const PRAEFIX = "v2fall:1";
-/** « v2fall:1|<id>|<version>|<zustand>|<offene Quellen>|<Baustelle>|<Schicht> » — tout encodé, aucun nom de personne. */
-export function fallLink(v) {
-  if (!v || !v.id) return "";
-  return [PRAEFIX, v.id, fallVersion(v), v.zustand, ungelesen(v).join(","), txt(v.baustelle), txt(v.tag)].map((x, i) => (i ? encodeURIComponent(x) : x)).join("|");
+const PRAEFIX = "v2fall:1"; const PRAEFIX2 = "v2fall:2";   // A53 (fix:v2_a53_rueckweg_1219, décidé par l'appelant) : + l'échéance et le retour attendu (§04-05 « LN »)
+/** « v2fall:1|<id>|<version>|<zustand>|<offene Quellen>|<Baustelle>|<Schicht> » — tout encodé, aucun nom de personne. A53 : `mit` = { frist (minute), ergebnis (retour attendu) }, passé par l'appelant sous sa clé → « v2fall:2|…|<frist>|<ergebnis> » ; sans `mit` : le lien d'hier, à l'octet. */
+export function fallLink(v, mit = null) {
+  if (!v || !v.id) return ""; const zwei = !!mit && (Number.isInteger(mit.frist) || !!txt(mit.ergebnis));
+  return [zwei ? PRAEFIX2 : PRAEFIX, v.id, fallVersion(v), v.zustand, ungelesen(v).join(","), txt(v.baustelle), txt(v.tag), ...(zwei ? [Number.isInteger(mit.frist) ? String(mit.frist) : "", txt(mit.ergebnis)] : [])].map((x, i) => (i ? encodeURIComponent(x) : x)).join("|");
 }
 export function fallLinkLesen(s) {
-  const t = txt(s);
-  if (!t.startsWith(`${PRAEFIX}|`)) return null;
-  const [, id, version, zustand, offen, baustelle, schicht] = t.split("|").map((x, i) => (i ? decodeURIComponent(x) : x));
+  const t = txt(s); const zwei = t.startsWith(`${PRAEFIX2}|`);
+  if (!zwei && !t.startsWith(`${PRAEFIX}|`)) return null;
+  const [, id, version, zustand, offen, baustelle, schicht, frist, ergebnis] = t.split("|").map((x, i) => (i ? decodeURIComponent(x) : x));
   if (!id) return null;
-  return { id, version, zustand, offen: offen ? offen.split(",") : [], baustelle, schicht };
+  return { id, version, zustand, offen: offen ? offen.split(",") : [], baustelle, schicht, ...(zwei ? { frist: /^\d+$/.test(frist || "") ? Number(frist) : null, ergebnis: ergebnis || "" } : {}) };
 }
 const WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
 /**

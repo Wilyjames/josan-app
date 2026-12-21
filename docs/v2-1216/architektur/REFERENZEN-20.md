@@ -11,13 +11,14 @@ ligne approximative d'aujourd'hui. Les chemins de paie ne sont jamais ouverts.
 qu'une clé est allumée, ni qu'une migration est appliquée à une base, ni qu'un geste produit son résultat : ces niveaux
 restent suivis séparément par le registre (`docs/v2-1216/REGISTRE-LIVRAISON.md`).
 
-Total : 114 références · verschwunden : 1 · vorhanden : 113
+Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 
 ## Références disparues ou changées
 
 | Réf. | Section | Chemin | Statut | Indice |
 |---|---|---|---|---|
-| S01 | 20.2 | `docs/ZWILLING-1213/KONZEPT-ZWILLING-1213.md` | verschwunden | Revision cbc2c5caef nie in diese Linie fusioniert |
+| N08 | 20.6 | `src/modules/zwillingRegler/leitstand/kette.js` · L311-L326 | Auszug teilweise | an derselben Stelle · 5/11 Ankerzeilen |
+| N16 | 20.6 | `src/modules/zwillingRegler/selbst/selbst.js` · L42-L51 | Auszug teilweise | an derselben Stelle · 4/9 Ankerzeilen |
 
 ## 20.1 · Photographie de travail
 
@@ -35,7 +36,7 @@ Total : 114 références · verschwunden : 1 · vorhanden : 113
 
 | Réf. | Cible citée | Statut | Ligne approximative / indice |
 |---|---|---|---|
-| S01 | `docs/ZWILLING-1213/KONZEPT-ZWILLING-1213.md` | verschwunden | Revision cbc2c5caef nie in diese Linie fusioniert |
+| S01 | `docs/ZWILLING-1213/KONZEPT-ZWILLING-1213.md` | vorhanden |  |
 | S02 | `docs/zwilling/FAEHIGKEITEN-1213.md` | vorhanden |  |
 | S03 | `docs/schalter/zwilling-ein-zustand-1213.md` | vorhanden |  |
 | S04 | `src/modules/zwillingZustand/echtzeit.js` · L1-L14 | vorhanden | an derselben Stelle · 10/10 Ankerzeilen |
@@ -56,7 +57,7 @@ Total : 114 références · verschwunden : 1 · vorhanden : 113
 
 | Réf. | Cible citée | Statut | Ligne approximative / indice |
 |---|---|---|---|
-| S17 | `src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx` · L1-L41 | vorhanden | an derselben Stelle · 33/33 Ankerzeilen |
+| S17 | `src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx` · L1-L41 | vorhanden | heute ~L2-L42 (+1) · 33/33 Ankerzeilen |
 | S18 | `src/modules/zwillingRegler/leitstand/simulator.js` · L312-L360 | vorhanden | an derselben Stelle · 44/44 Ankerzeilen |
 | S19 | `src/modules/zwillingRegler/q2/neueBaustelle.js` · L24-L75 | vorhanden | an derselben Stelle · 40/44 Ankerzeilen |
 | S20 | `src/modules/zwillingRegler/conceptReste/vorplan.js` · L1-L17 | vorhanden | an derselben Stelle · 14/14 Ankerzeilen |
@@ -65,7 +66,7 @@ Total : 114 références · verschwunden : 1 · vorhanden : 113
 | S23 | `src/lib/zwilling/machbarkeit.js` · L604-L625 | vorhanden | an derselben Stelle · 16/18 Ankerzeilen |
 | S24 | `src/lib/zwilling/__tests__/_musterstadt-welt.js` | vorhanden |  |
 | S25 | `src/modules/zwillingRegler/verhalten/unterkunftZwilling.js` · L1-L20 | vorhanden | an derselben Stelle · 15/16 Ankerzeilen |
-| S26 | `src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js` · L1-L18 | vorhanden | an derselben Stelle · 14/14 Ankerzeilen |
+| S26 | `src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js` · L1-L18 | vorhanden | an derselben Stelle · 13/14 Ankerzeilen |
 | S27 | `src/modules/zwillingRegler/r36/klassement.js` · L1-L27 | vorhanden | an derselben Stelle · 22/22 Ankerzeilen |
 | S28 | `src/modules/zwillingRegler/q3/entwurf.js` · L1-L23 | vorhanden | an derselben Stelle · 17/17 Ankerzeilen |
 | S29 | `src/modules/zwillingRegler/q2rest/impaktFolgen.js` · L1-L26 | vorhanden | an derselben Stelle · 23/23 Ankerzeilen |
@@ -138,7 +139,7 @@ Total : 114 références · verschwunden : 1 · vorhanden : 113
 | N05 | `src/modules/zwillingRegler/q3/VorausO2.jsx` · L52-L54 | vorhanden | an derselben Stelle · 2/3 Ankerzeilen |
 | N06 | `src/modules/projekte/eingabe.js` · L25-L39 | vorhanden | an derselben Stelle · 13/13 Ankerzeilen |
 | N07 | `src/lib/zwilling/machbarkeit.js` · L570-L598 | vorhanden | an derselben Stelle · 21/25 Ankerzeilen |
-| N08 | `src/modules/zwillingRegler/leitstand/kette.js` · L311-L326 | vorhanden | an derselben Stelle · 9/11 Ankerzeilen |
+| N08 | `src/modules/zwillingRegler/leitstand/kette.js` · L311-L326 | Auszug teilweise | an derselben Stelle · 5/11 Ankerzeilen |
 | N09 | `src/modules/zwillingRegler/q6/wirkung.js` · L26-L47 | vorhanden | an derselben Stelle · 17/18 Ankerzeilen |
 | N10 | `src/modules/zwillingRegler/q6/WirktAuf.jsx` · L11-L15 | vorhanden | an derselben Stelle · 4/5 Ankerzeilen |
 | N11 | `src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx` · L130-L157 | vorhanden | an derselben Stelle · 22/23 Ankerzeilen |
@@ -146,7 +147,7 @@ Total : 114 références · verschwunden : 1 · vorhanden : 113
 | N13 | `src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx` · L210-L222 | vorhanden | an derselben Stelle · 11/11 Ankerzeilen |
 | N14 | `src/modules/zwillingRegler/etape4/profilRegelkreis.js` · L95-L161 | vorhanden | an derselben Stelle · 54/56 Ankerzeilen |
 | N15 | `docs/autopilot/AUTO-1214-INVENTAR.md` · L47-L58 | vorhanden | an derselben Stelle · 8/8 Ankerzeilen |
-| N16 | `src/modules/zwillingRegler/selbst/selbst.js` · L42-L51 | vorhanden | an derselben Stelle · 5/9 Ankerzeilen |
+| N16 | `src/modules/zwillingRegler/selbst/selbst.js` · L42-L51 | Auszug teilweise | an derselben Stelle · 4/9 Ankerzeilen |
 | N17 | `src/modules/zwillingRegler/selbst/SelbstWahl.jsx` | vorhanden |  |
 | N18 | `supabase/migrations/20261214130000_autopilot_planung.sql` · L80-L86 | vorhanden | an derselben Stelle · 7/7 Ankerzeilen |
 | N19 | `supabase/migrations/20261214130000_autopilot_planung.sql` · L211-L213 | vorhanden | an derselben Stelle · 3/3 Ankerzeilen |

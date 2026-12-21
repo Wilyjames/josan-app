@@ -25,3 +25,8 @@ Lue par `src/modules/v2/ansicht/lage/schalter.js` (`lageVollAn`) ; montée par `
 
 Données : `datenWahl` (concept:v2_echte_daten_1217) — copie 17.2 (lue « Mo 14.12.2026, 18:00 ») ou `v2Lage` réel.
 Rien n'est écrit, envoyé ni affecté. Aucune migration. Paie : rien lu.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Allumage-Reihenfolge der V2-Bildschirme; Voraussetzung: concept:v2_ecran_lage_1217 AN.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

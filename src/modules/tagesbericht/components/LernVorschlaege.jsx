@@ -11,7 +11,7 @@
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- les textes et le geste `entscheiden` sont exportés pour le banc lernen-vorschlaege */
 import { useEffect, useId, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js";
 import { DiktatFuer, diktatOnlineSichtbar } from "./DiktatKnopf.jsx";   // F4b : le micro en ligne (clé tagesbericht:diktat_online ; éteinte : rien)
 import { heuteIso } from "../../../lib/dates.js";
 import { useLernen, useStamm } from "../hooks.js";
@@ -144,7 +144,7 @@ export function LernVorschlaegeAnsicht({ vorschlaege = [], darf = false, laedt =
 export default function LernVorschlaege({ heute: heuteVorgabe, namen = {}, weitereNamen = [], onLage = null } = {}) {   // HF4 (13.12) : onLage (absent : rien)
   const heute = heuteVorgabe || heuteIso();
   const z = lernZeitraum(heute);
-  const { stamm } = useStamm();
+  const { stamm, fehler: stammFehler, laedt: stammLaedt } = useStamm(); const stammLage = keinFalschesGruenAn() ? (stammFehler ? { fehler: "Funktionen nicht gelesen: Lernvorschläge können nicht berechnet werden." } : !stamm ? "laedt" : null) : null;   // fix:kein_falsches_gruen_1219 : sans Stamm, « nichts wiederholt sich » serait inventé
   const l = useLernen(z && z.von, z && z.bis, { an: !!z });
   const [offen, setOffen] = useState(null);
   const [meldung, setMeldung] = useState(null);
@@ -155,7 +155,7 @@ export default function LernVorschlaege({ heute: heuteVorgabe, namen = {}, weite
   }), [l.quellen, l.entscheide, stamm, alleNamen, heute]);
   const darf = !!(l.entscheide && l.entscheide.darf_entscheiden === true);
   const lageSig = onLage ? vorschlaege.map(idVon).join("\n") : "";   // HF4 : la liste change de référence à chaque rendu (weitereNamen = []) — on compare son contenu
-  useEffect(() => { if (typeof onLage === "function") onLage({ vorschlaege, darf, laedt: !!l.laedt, fehler: l.fehler ? (l.fehler.fehler || String(l.fehler)) : null }); }, [onLage, lageSig, darf, l.laedt, l.fehler]);   // eslint-disable-line react-hooks/exhaustive-deps -- HF4 : le contenu (lageSig), pas la référence
+  useEffect(() => { if (typeof onLage === "function") onLage({ vorschlaege, darf, laedt: !!l.laedt || stammLage === "laedt", fehler: l.fehler ? (l.fehler.fehler || String(l.fehler)) : stammLage && stammLage.fehler ? stammLage.fehler : null }); }, [onLage, lageSig, darf, l.laedt, l.fehler, stammLage && (stammLage.fehler || stammLage)]);   // eslint-disable-line react-hooks/exhaustive-deps -- HF4 : le contenu (lageSig), pas la référence
 
   const onSenden = async (modus, v) => {
     const r = await entscheiden({ modus, vorschlag: v, titel: offen && offen.titel, grund: offen && offen.grund, annehmen: l.annehmen, ablehnen: l.ablehnen });
@@ -166,7 +166,7 @@ export default function LernVorschlaege({ heute: heuteVorgabe, namen = {}, weite
   };
 
   return (
-    <LernVorschlaegeAnsicht vorschlaege={vorschlaege} darf={darf} laedt={l.laedt} fehler={l.fehler}
+    <LernVorschlaegeAnsicht vorschlaege={vorschlaege} darf={darf} laedt={l.laedt || stammLage === "laedt"} fehler={l.fehler || (stammLage && stammLage.fehler ? stammLage : null)}
       offen={offen} setOffen={setOffen} onSenden={onSenden} laeuft={l.laeuft} meldung={meldung} />
   );
 }

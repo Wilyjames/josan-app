@@ -358,7 +358,7 @@
       "art": "code",
       "schreibt": "src/modules/antraege/repository.js:752",
       "liest": "supabase/migrations/20261204200400_netz_schritt_ende.sql:234",
-      "signal": "tauschUmsetzen (src/modules/autopilotPlanung/tauschAuto.js:49) → glocke:tausch_umgesetzt → B02 beendet schicht_tausch → F16 startet wochenplan_bestaetigung (src/lib/zwilling/drahtVorschlaege.js:208, :155)"
+      "signal": "tauschUmsetzen (src/modules/autopilotPlanung/tauschAuto.js:50) → glocke:tausch_umgesetzt → B02 beendet schicht_tausch → F16 startet wochenplan_bestaetigung (src/lib/zwilling/drahtVorschlaege.js:208, :155)"
     },
     {
       "von": "D5.dispo.wiedervorlageZurMinute",
@@ -483,7 +483,7 @@
     {
       "von": "D5.antraege.tauschPruefen",
       "nach": "D5.autopilotPlanung.tauschImPlanEintragen",
-      "anschluss_de": "Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:29); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
+      "anschluss_de": "Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:30); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
     },
     {
       "von": "D5.geld.lexofficeFreigabe",
@@ -926,7 +926,7 @@
     },
     {
       "ablauf": "D5.zwillingRegler.stoerungMelden",
-      "anschluss_de": "sperrpause/panne in n3_ereignis_start_ziel aufnehmen: panne → fahrzeug_schaden (wie S60), sperrpause → problem_baustelle (wie S22); heute startet nichts (src/modules/planspiel1215/lesen/signale.js:72)."
+      "anschluss_de": "sperrpause/panne in n3_ereignis_start_ziel aufnehmen: panne → fahrzeug_schaden (wie S60), sperrpause → problem_baustelle (wie S22); heute startet nichts (src/modules/planspiel1215/lesen/signale.js:75)."
     },
     {
       "ablauf": "D5.zwillingRegler.szenarioImPlanUebernehmen",

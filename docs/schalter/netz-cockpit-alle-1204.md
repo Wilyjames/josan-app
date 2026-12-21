@@ -1,4 +1,4 @@
-# Schalter `netz:cockpit_alle_1204` — « Das Cockpit für alle » (Einsatzleitung und jede Abteilung, nur lesen)
+# `netz:cockpit_alle_1204` — Schalter `netz:cockpit_alle_1204` — « Das Cockpit für alle » (Einsatzleitung und jede Abteilung, nur lesen)
 
 04.12.2026, M10-A10 (Los T11, Branche `m10/a-t11-1204`). Schlüssel **Server UND Client** (`read_from`). Standard AUS
 (Schlüssel fehlt). Nur « an » schaltet ein; fehlt, « aus », « AN », « true », Karte unlesbar: AUS.

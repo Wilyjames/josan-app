@@ -7,6 +7,7 @@
 //  fichiers posent la même fonction, dans n'importe quel ordre et n'importe quel
 //  sous-ensemble. Droits de PRODUCTION. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -60,7 +61,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) if (f !== FOLGE) await spielen(db, f);   // 1950 SEULE
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   const prod = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/rollenrechte-produktion.json"), "utf8"));
   await db.exec("set session_replication_role = replica");
@@ -93,13 +94,13 @@ describe("lot L 15/16 · relecture — 1950 sans 1960, 1960 puis 1950 : personne
 
   it("② 1950 puis 1960 (l'ordre de pose) : la même fonction, les mêmes pertes", async () => {
     const seule = await koerper();
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", FOLGE), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", FOLGE), "utf8")));
     expect(await verluste()).toEqual(NUR_DREI);
     expect(await koerper(), "1960 ne change plus rien à ce que 1950 a posé").toBe(seule);
   });
 
   it("③ 1950 rejouée APRÈS 1960 (ordre inverse, rejeu) : le LN-Manager garde toujours state:wa", async () => {
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIGRATION), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIGRATION), "utf8")));
     expect(await verluste()).toEqual(NUR_DREI);
     await schalter(true);
     expect(await schreibt(KONTEN.lnb, "state:wa")).toBe(true);

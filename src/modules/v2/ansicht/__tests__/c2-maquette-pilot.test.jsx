@@ -5,7 +5,7 @@
 //  « nicht gemessen », volets « Schalter je Profil » au clavier, contrastes, pas de px, pas de <select>, pas de défilement
 //  en largeur, tableaux en cartes empilées au téléphone, aucun réseau. Profil Disposition : rien. Lecture seule : aucun bouton d'action.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
 import { BREITEN, vorbereiten, seite, pruefen, tastatur, quellePruefen } from "./_c2-maquette-gemeinsam.js";
 
 const BUEHNE = `
@@ -14,7 +14,8 @@ import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
-import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";
+import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";   import * as __torRechte from "src/lib/rechte.js"; import * as __torProfile from "src/lib/fixProfileSicht1216.js"; import * as __torFaul from "src/components/FaulerBildschirm.jsx";   // A61 : la scène remplit la porte appTor comme l'app (forme « from », seule réécrite par buendeln)
+import { appTorSetzen as __torSetzen, appTorTeil as __torTeil } from "src/modules/v2/kern/appTor.js"; import { createElement as __torH } from "react"; __torSetzen({ faul: __torFaul.default, h: __torH, hatRecht: __torRechte.hatRecht, meineProfile: __torProfile.meineProfile }); window.__porteLeer = () => ["faul", "h", "hatRecht", "meineProfile"].filter((k) => typeof __torTeil(k) !== "function");   // I146b : porte A61 remplie EXPLICITEMENT (le dépôt en effet de bord peut ne pas s'exécuter dans l'iife)
 window.__zeigen = (drole) => {
   const karte = { "concept:v2_pilot_1219": "an", "concept:v2_pilot_profil_1219": "an" };   // + carte « Pilot je Profil » (ProfilPilot, F10)
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole }));
@@ -38,7 +39,9 @@ describe("C2-MAQUETTE · V2Pilot (concept 17.3, 17.4) contre la maquette", () =>
       if (!b.browser) return ctx.skip(b.grund);
       const page = await seite(b, { breite, dunkel });
       await page.evaluate(() => window.__zeigen("chefin"));
+      expect(await page.evaluate(() => window.__porteLeer()), "porte A61 : faul, h, hatRecht, meineProfile sont des fonctions").toEqual([]);   // I146b
       await page.locator(Z).waitFor();
+      expect((await page.locator(Z).innerText()).trim().length, "écran monté, non vide").toBeGreaterThan(0);   // I146b
       expect(await page.locator(`${Z} .v2e-neu .v2e-marke`).count(), wo).toBe(1);
       const text = await page.locator(Z).innerText();
       expect(text).toContain("nicht gemessen");
@@ -71,6 +74,7 @@ describe("C2-MAQUETTE · V2Pilot (concept 17.3, 17.4) contre la maquette", () =>
     if (!b.browser) return ctx.skip(b.grund);
     const page = await seite(b, { breite: 1440, dunkel: false });
     await page.evaluate(() => window.__zeigen("disposition"));
+    expect(await page.evaluate(() => window.__porteLeer()), "porte A61 : faul, h, hatRecht, meineProfile sont des fonctions").toEqual([]);   // I146b
     await page.waitForTimeout(300);
     expect(await page.locator(Z).count()).toBe(0);
     await page.context().close();

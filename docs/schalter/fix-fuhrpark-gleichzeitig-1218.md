@@ -5,6 +5,8 @@
 Rückweg : clé AUS → le formulaire n'envoie pas la valeur ouverte des Einstellungen, le repository ne compare rien,
 la question n'est jamais montée : l'app fait ce qu'elle faisait avant, à l'octet près pour le magasin (banc « AUS »).
 
+**Profil** : Fuhrpark (Fahrzeug, Einstellungen Verbrauch) und Unterkunft (Häuser „Ändern“): wer gleichzeitig in zwei Tabs speichert, sieht „Gleichzeitig geändert“. Rechte unverändert.
+
 **Le défaut** (vu à sec par RACCORD, recette r7, 18.12.2026) : deux onglets ouvrent le même réglage du Fuhrpark, par
 exemple « Auto l/100 km » ou un champ d'un Fahrzeug. A enregistre, puis B enregistre : la valeur de B écrase celle de A,
 sans aucun message. La reprise CAS de `storage.js` relisait bien l'état frais, mais la mutation rejouée recopiait la
@@ -31,3 +33,10 @@ Un nombre se compare en valeur : 9,4 et 9.4 sont la même valeur, ce n'est pas u
 
 **Banc** : `src/modules/fuhrpark/__tests__/gleichzeitig-1218.test.jsx` (AUS = comme avant ; AN = question, choix,
 fusion, 9,4 / 9.4).
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — corrige une perte silencieuse (deux onglets : la dernière saisie écrasait l'autre sans un mot). La question montre les deux valeurs réellement saisies, rien d'inventé ; aucune migration, aucun droit changé, hors R3.
+**À allumer avec** : rien.
+**Rückweg** : `update public.app_config set value = value - 'fix:fuhrpark_gleichzeitig_1218' where key = 'read_from';` (le formulaire n'envoie plus `vorher`, l'app d'hier).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Fuhrpark et Unterkunft seulement ; ni paie ni projet.

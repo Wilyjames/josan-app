@@ -1,0 +1,352 @@
+{
+ "r": {
+  "alle": [
+   "b0:t0:p0",
+   "b0:t1:p0",
+   "b0:t2:p0",
+   "b0:t3:p0",
+   "b0:t4:p0",
+   "b1:t0:p0",
+   "b1:t1:p0",
+   "b1:t2:p0",
+   "b1:t3:p0",
+   "b1:t4:p0",
+   "b2:t0:p0",
+   "b2:t1:p0",
+   "b2:t2:p0",
+   "b2:t3:p0",
+   "b2:t4:p0"
+  ],
+  "mitId": [
+   "b0:t0:p0",
+   "b0:t1:p0",
+   "b0:t2:p0",
+   "b0:t3:p0",
+   "b0:t4:p0",
+   "b1:t0:p0",
+   "b1:t1:p0",
+   "b1:t2:p0",
+   "b1:t3:p0",
+   "b1:t4:p0"
+  ],
+  "keys": [
+   "b0:t0:p0",
+   "b0:t1:p0",
+   "b0:t2:p0",
+   "b0:t3:p0",
+   "b0:t4:p0",
+   "b1:t0:p0",
+   "b1:t1:p0",
+   "b1:t2:p0",
+   "b1:t3:p0",
+   "b1:t4:p0",
+   "b2:t0:p0",
+   "b2:t1:p0",
+   "b2:t2:p0",
+   "b2:t3:p0",
+   "b2:t4:p0"
+  ],
+  "ist": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ "r_voll": {
+  "alle": [
+   {
+    "schichtKey": "b0:t0:p0",
+    "snap": {
+     "datum": "2026-12-14+0",
+     "uhrzeit": "06:00-14:00",
+     "baustelle": "Baustelle Nord"
+    }
+   },
+   {
+    "schichtKey": "b0:t1:p0",
+    "snap": {
+     "datum": "2026-12-14+1",
+     "uhrzeit": "06:00-14:00",
+     "baustelle": "Baustelle Nord"
+    }
+   },
+   {
+    "schichtKey": "b0:t2:p0",
+    "snap": {
+     "datum": "2026-12-14+2",
+     "uhrzeit": "06:00-14:00",
+     "baustelle": "Baustelle Nord"
+    }
+   },
+   {
+    "schichtKey": "b0:t3:p0",
+    "snap": {
+     "datum": "2026-12-14+3",
+     "uhrzeit": "06:00-14:00",
+     "baustelle": "Baustelle Nord"
+    }
+   },
+   {
+    "schichtKey": "b0:t4:p0",
+    "snap": {
+     "datum": "2026-12-14+4",
+     "uhrzeit": "06:00-14:00",
+     "baustelle": "Baustelle Nord"
+    }
+   },
+   {
+    "schichtKey": "b1:t0:p0",
+    "snap": {
+     "datum": "2026-12-14+0",
+     "uhrzeit": "15:00-21:00",
+     "baustelle": "Gleis Zweitanna"
+    }
+   },
+   {
+    "schichtKey": "b1:t1:p0",
+    "snap": {
+     "datum": "2026-12-14+1",
+     "uhrzeit": "15:00-21:00",
+     "baustelle": "Gleis Zweitanna"
+    }
+   },
+   {
+    "schichtKey": "b1:t2:p0",
+    "snap": {
+     "datum": "2026-12-14+2",
+     "uhrzeit": "15:00-21:00",
+     "baustelle": "Gleis Zweitanna"
+    }
+   },
+   {
+    "schichtKey": "b1:t3:p0",
+    "snap": {
+     "datum": "2026-12-14+3",
+     "uhrzeit": "15:00-21:00",
+     "baustelle": "Gleis Zweitanna"
+    }
+   },
+   {
+    "schichtKey": "b1:t4:p0",
+    "snap": {
+     "datum": "2026-12-14+4",
+     "uhrzeit": "15:00-21:00",
+     "baustelle": "Gleis Zweitanna"
+    }
+   },
+   {
+    "schichtKey": "b2:t0:p0",
+    "snap": {
+     "datum": "2026-12-14+0",
+     "uhrzeit": "22:00-05:00",
+     "baustelle": "Bahnhof Drittanna"
+    }
+   },
+   {
+    "schichtKey": "b2:t1:p0",
+    "snap": {
+     "datum": "2026-12-14+1",
+     "uhrzeit": "22:00-05:00",
+     "baustelle": "Bahnhof Drittanna"
+    }
+   },
+   {
+    "schichtKey": "b2:t2:p0",
+    "snap": {
+     "datum": "2026-12-14+2",
+     "uhrzeit": "22:00-05:00",
+     "baustelle": "Bahnhof Drittanna"
+    }
+   },
+   {
+    "schichtKey": "b2:t3:p0",
+    "snap": {
+     "datum": "2026-12-14+3",
+     "uhrzeit": "22:00-05:00",
+     "baustelle": "Bahnhof Drittanna"
+    }
+   },
+   {
+    "schichtKey": "b2:t4:p0",
+    "snap": {
+     "datum": "2026-12-14+4",
+     "uhrzeit": "22:00-05:00",
+     "baustelle": "Bahnhof Drittanna"
+    }
+   }
+  ],
+  "mitId": [
+   {
+    "schichtKey": "b0:t0:p0",
+    "snap": {
+     "datum": "2026-12-14+0",
+     "uhrzeit": "06:00-14:00",
+     "baustelle": "Baustelle Nord"
+    }
+   },
+   {
+    "schichtKey": "b0:t1:p0",
+    "snap": {
+     "datum": "2026-12-14+1",
+     "uhrzeit": "06:00-14:00",
+     "baustelle": "Baustelle Nord"
+    }
+   },
+   {
+    "schichtKey": "b0:t2:p0",
+    "snap": {
+     "datum": "2026-12-14+2",
+     "uhrzeit": "06:00-14:00",
+     "baustelle": "Baustelle Nord"
+    }
+   },
+   {
+    "schichtKey": "b0:t3:p0",
+    "snap": {
+     "datum": "2026-12-14+3",
+     "uhrzeit": "06:00-14:00",
+     "baustelle": "Baustelle Nord"
+    }
+   },
+   {
+    "schichtKey": "b0:t4:p0",
+    "snap": {
+     "datum": "2026-12-14+4",
+     "uhrzeit": "06:00-14:00",
+     "baustelle": "Baustelle Nord"
+    }
+   },
+   {
+    "schichtKey": "b1:t0:p0",
+    "snap": {
+     "datum": "2026-12-14+0",
+     "uhrzeit": "15:00-21:00",
+     "baustelle": "Gleis Zweitanna"
+    }
+   },
+   {
+    "schichtKey": "b1:t1:p0",
+    "snap": {
+     "datum": "2026-12-14+1",
+     "uhrzeit": "15:00-21:00",
+     "baustelle": "Gleis Zweitanna"
+    }
+   },
+   {
+    "schichtKey": "b1:t2:p0",
+    "snap": {
+     "datum": "2026-12-14+2",
+     "uhrzeit": "15:00-21:00",
+     "baustelle": "Gleis Zweitanna"
+    }
+   },
+   {
+    "schichtKey": "b1:t3:p0",
+    "snap": {
+     "datum": "2026-12-14+3",
+     "uhrzeit": "15:00-21:00",
+     "baustelle": "Gleis Zweitanna"
+    }
+   },
+   {
+    "schichtKey": "b1:t4:p0",
+    "snap": {
+     "datum": "2026-12-14+4",
+     "uhrzeit": "15:00-21:00",
+     "baustelle": "Gleis Zweitanna"
+    }
+   }
+  ],
+  "keys": [
+   "b0:t0:p0",
+   "b0:t1:p0",
+   "b0:t2:p0",
+   "b0:t3:p0",
+   "b0:t4:p0",
+   "b1:t0:p0",
+   "b1:t1:p0",
+   "b1:t2:p0",
+   "b1:t3:p0",
+   "b1:t4:p0",
+   "b2:t0:p0",
+   "b2:t1:p0",
+   "b2:t2:p0",
+   "b2:t3:p0",
+   "b2:t4:p0"
+  ],
+  "ist": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ "g": {
+  "glocke": [
+   "b0:t0:p0",
+   "b0:t1:p0",
+   "b0:t2:p0",
+   "b0:t3:p0",
+   "b0:t4:p0",
+   "b1:t0:p0",
+   "b1:t1:p0",
+   "b1:t2:p0",
+   "b1:t3:p0",
+   "b1:t4:p0",
+   "b2:t0:p0",
+   "b2:t1:p0",
+   "b2:t2:p0",
+   "b2:t3:p0",
+   "b2:t4:p0"
+  ],
+  "woche": [
+   "b0:t0:p0",
+   "b0:t1:p0",
+   "b0:t2:p0",
+   "b0:t3:p0",
+   "b0:t4:p0",
+   "b1:t0:p0",
+   "b1:t1:p0",
+   "b1:t2:p0",
+   "b1:t3:p0",
+   "b1:t4:p0"
+  ],
+  "optimistisch": [
+   "b0:t0:p0",
+   "b0:t1:p0",
+   "b0:t2:p0",
+   "b0:t3:p0",
+   "b0:t4:p0",
+   "b1:t0:p0",
+   "b1:t1:p0",
+   "b1:t2:p0",
+   "b1:t3:p0",
+   "b1:t4:p0",
+   "b2:t0:p0",
+   "b2:t1:p0",
+   "b2:t2:p0",
+   "b2:t3:p0",
+   "b2:t4:p0"
+  ],
+  "stellvertretend": [
+   "b0:t0:p0",
+   "b0:t1:p0",
+   "b0:t2:p0",
+   "b0:t3:p0",
+   "b0:t4:p0",
+   "b1:t0:p0",
+   "b1:t1:p0",
+   "b1:t2:p0",
+   "b1:t3:p0",
+   "b1:t4:p0",
+   "b2:t0:p0",
+   "b2:t1:p0",
+   "b2:t2:p0",
+   "b2:t3:p0",
+   "b2:t4:p0"
+  ]
+ }
+}

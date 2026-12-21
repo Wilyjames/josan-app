@@ -151,3 +151,35 @@ Audit DOSSIER `--rejouer` (vague 4) : 1 défaut, ETAT-CIBLE `zwilling:chat_ereig
 Les autres rouges classés VENU-POSE-N / POSE-N-SEUL à la vague 2 (signale-alle, heute-woche, maxalter-band, ma-optionen, tafel, architektur-16-1-2,
 signal-eintraege, faisable, vergleich-r11, warum-*, ecrans-echt, sicht-1218, ergebnis, mz-1218, terrain-1218…) sont listés dans `classer.out` de la
 fenêtre B. La plupart appartiennent au compte 2 (bancs C2 sur des bases figées). Ils sont à rejouer sur 9a34acaa0f avant la pose.
+
+## 8. Vagues 7 à 13 (fusions et conflits)
+
+**Vague 7 (c66236039a → fde04af478)** : 74 c-sprache-n 0a0caa03ae, 76 planspiel3-a26 84f6d80e52, 77, 79, 80 (b-audit-a14-a21 fde04af478), 81 (b-a36-rueckgaengig a7f4755872),
+82 (innen.js : imports réunis), 83, 84, 85, 86 ; patch f55/01 appliqué par `git apply` ; 78 : patchs 02–04 de d1805cee7b par `git am --3way`.
+**Vague 7b (7a984655ad)** : 87 MZ a011ba5ea6 (audit-schirm-rendu vert), 83 40ade67b36, 27b b19a244ce1, 60 eb79ee2b76 (`_c2-maquette-gemeinsam.js` pris côté branche, sans lookbehind).
+**Vague 8 (712e099b4b)** : pose m prod cff1236f3d, 67, 88 be1e8b1155, 89, 90 (V2Ausfuehrung : imports réunis), 91 (fiche audit16 côté branche), 92, 94 (lage-null vert), 96 (sicht-1218 vert), 97, 98.
+Build factice : 161 assets, 0 hôte réel.
+**Vague 9 (e19e77461b)** : 100 P 82b9389adb.
+**Vague 10 (0de54e91bb → 5667ff4185)** : 101 DOSSIER A44 31f5500351 (speicher.js garde les deux gardes : F50 `nichtBuero(akteur)` puis A44 `ohneRecht(buero)`, signature `{…, akteur, buero}` ; 22 bancs dossier verts),
+102 QUELLEN C22 (heute-woche vert), 103 ROUGES d3cc25dafe (zugang-c1 : plugin `leer` de RACCORD gardé, regex `(&|$)`), 104 RACCORD f172f69a52, 105, 106 glossar, 107 QUELLEN A15 87096688a2, 108 c20cacb520.
+**Vague 11 (cd66fb4b7e → 71668f4d3c)** : 110 P cdf3928281 (stufe-v1 24/24), 111 QUELLEN A61 8992caa14f (keine-paie étendue au .jsx).
+**Vague 12 (453bb89053)** : 112 DOSSIER 61dce844ca.
+**Vague 13 (f07082ce10 → e1abf12ccf)** : 113 RACCORD b8cee05d40 (greffe JSON commune : pupitre-probe 4/4, entscheidung-anlegen-a2 2/2), 114 compte 2 audit12-gf 9430a45e28
+(audit12 16/16, audit12-gf 7/7), 115 QUELLEN rollen-a35ter 4eba6d959b (rollen-inventar-wache 13/13 UTC et Berlin ; a35bis d83bebe6a0 NON posé),
+116 DOSSIER lot6 663f9fb9b4 (lot6-konvergenz 10/10 UTC et Berlin), REGISTRE-LIVRAISON régénéré. Aucun conflit en vague 13.
+
+Écartées (historique sans rapport) : e6cbdb62ce, e13d190143 (210 commits), dbfd936e02 (149 commits) ; alarm_vorrang a463b2d3c3 (doublon).
+einmal-1219 exclu de toutes les séries : il ne se lance qu'avec e13d190143.
+
+### 8a. Bloquants prod connus à e1abf12ccf (diagnostic seulement)
+
+| Banc | Cause | Propriétaire |
+|---|---|---|
+| keine-paie (417/419) | 88 : zweiterStand.js atteint la paie ; 104 : HeuteZuerst.jsx → fixProfileSicht1216 → roles → lohnKontoProfile | PLANSPIEL-3 (88), RACCORD (104) |
+| architektur-16-1-2 (95/97) | zyklus.js → ausfuehrung/wirkung.js | compte 2 (63d843c1ca) |
+| montagen-1218, signal-ohne-ablauf | lot 47 : clés QUELLEN sans mots ; 6 signaux C2 ohneAblauf | P |
+| lookbehind-ersatz-1218 (5/7) | banc périmé : le patch 03 a ôté les lookbehinds de fiche.gen.json (garde-statique et compat-ios-build verts) | compte 2 |
+| c2-fichen/pruefen --check | fiches incomplètes (fix-v2-signal-domaenen-1219, fix-v2-signal-was-text-1219, …) | compte 2 |
+| ETAT-CIBLE chat_ereignis_1219 | absente (audit migrations) | compte 2 (F16) |
+
+La série complète (UTC + Berlin, sans einmal-1219) tourne sur 712e099b4b et sera rejouée sur la tête finale.

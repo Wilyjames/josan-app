@@ -5,7 +5,7 @@
 // ⑤ interface : pas de <select>, pas de px sauf 1px, « Std. » jamais « h », aucun montant (€).
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest"; import "../../../../../lib/rechte.js"; import "../../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -46,6 +46,8 @@ describe("concept 18.6 · concept 14.5 · ① clé AUS = hôte identique", () =>
     }
     akteurLeserSetzen(() => { throw new Error("x"); });
     expect(darfNutzenSehen()).toBe(false);
+    // C2-MUTATION-BANCS (I44) : profil entouré d'espaces = le même profil (le .trim() retiré restait vert)
+    expect([darfNutzenSehen({ drole: " chefin " }), darfNutzenSehen({ droles: ["lohn", "master "] }), darfNutzenSehen({ drole: " lohn " })]).toEqual([true, true, false]);
   });
   it("② clé AN + chefin ou master : l'écran s'ajoute SOUS l'hôte, hôte inchangé au début", () => {
     karte(ALLE);

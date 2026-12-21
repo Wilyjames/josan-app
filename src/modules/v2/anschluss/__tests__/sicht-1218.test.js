@@ -5,8 +5,10 @@
 //  Meine Signale. Les droits : la table standard du code (rechteKatalog.js) posée dans rechteSpeicher, l'acteur dans
 //  akteurKarte — les portes de l'app. Même règle que le Verlauf : verlauf_domaene_recht (migration 20261029180400).
 // ============================================================
-import { describe, it, expect, beforeEach, afterAll } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
+import fs, { readdirSync, statSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
+import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète + tout chemin contenant « lohn » (casse ignorée : LohnAusgleichHinweis.jsx), AVANT toute lecture
+const readFileSync = (...a) => fs.readFileSync(...a);
 import { join, resolve, basename } from "node:path";
 import { echtStand } from "./_echtWelt.js";
 import { alsProfil, rechteLeeren, standardZeilen } from "./_rechte.js";
@@ -27,6 +29,9 @@ import { EchtWochenplan, EchtDossier, EchtVergleich, EchtKrise } from "../EchtAn
 
 const ANSCHLUSS = resolve(__dirname, "..");
 const SRC = resolve(__dirname, "../../../..");
+// PAIE : RECETTE (PAIE_NAME importée de C + « lohn » insensible à la casse, AVANT toute lecture) ; migrations : tout nom contenant « lohn ».
+const istPaieMigration = (f) => /lohn/i.test(f);
+const istPaie = (p) => { const r = (p.startsWith("/") ? `src/${p.slice(SRC.length + 1)}` : p).split("\\").join("/"); return /lohn/i.test(r) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
 const HEUTE = "2026-12-16";
 const STAND = echtStand();
 const NAMEN = STAND.sd.mitarbeiter.flatMap((m) => [m.name, m.kuerzel]);
@@ -72,12 +77,15 @@ describe("① la règle est celle du Verlauf, sur des lecteurs sans paie", () =>
     for (const p of kopie) expect(paare).toContain(p);
     for (const d of Object.keys(VERLAUF_RECHT)) expect(kopie.filter((p) => p.startsWith(`${d}|`)).sort()).toEqual([...new Set(paare.filter((p) => p.startsWith(`${d}|`)))].sort());
     // seule cette migration écrit la table
-    const schreiber = readdirSync(resolve(SRC, "../supabase/migrations")).filter((f) => /insert into public\.verlauf_domaene_recht/i.test(readFileSync(resolve(SRC, "../supabase/migrations", f), "utf8")));
+    const schreiber = readdirSync(resolve(SRC, "../supabase/migrations")).filter((f) => !istPaieMigration(f)).filter((f) => /insert into public\.verlauf_domaene_recht/i.test(readFileSync(resolve(SRC, "../supabase/migrations", f), "utf8")));
     expect(schreiber).toEqual(["20261029180400_r35_verlauf_je_domaene.sql"]);
   });
   it("sicht.js ne tire ni la paie ni un écran : deux feuilles de lib (acteur, table des droits)", () => {
     const d = reinheit(resolve(ANSCHLUSS, "sicht.js")).dateien.map((x) => x.slice(SRC.length + 1)).sort();
-    expect(d).toEqual(["lib/akteurKarte.js", "lib/rechteModulKarte.js", "lib/rechteSpeicher.js", "lib/schalterKarte.js", "modules/v2/anschluss/sicht.js"]);   // + schalterKarte (feuille sans import) : clé fix:v2_geld_sicht_1218
+    expect(d).toEqual(["lib/akteurKarte.js", "lib/rechteModulKarte.js", "lib/rechteSpeicher.js", "lib/schalterKarte.js", "modules/v2/anschluss/sicht.js"]);   // + schalterKarte (feuille sans import) : clé fix:v2_geld_sicht_1218   // QUELLEN 19.12 (anschluss-lesen 16.7, COORD) : la suppléance A56 n°29 passe par la PORTE vertretungPorteSetzen (vertretungSicht1219 s'y pose, chargé par src/supabase.js) — sicht.js n'atteint plus ni vertretungSicht1219, ni kern/appTor (le client), ni propagation/sichtbarkeit
+    // DOSSIER (19.12) : + lib/rollenRecht1219.js (fix:rollen_recht_1219, b2872c8f52, par propagation/sichtbarkeit.js) — une feuille :
+    // elle n'importe que rechteSpeicher.js et schalterKarte.js, déjà dans la liste ; aucune paie
+    expect(readFileSync(resolve(SRC, "lib/rollenRecht1219.js"), "utf8").match(/from\s+"[^"]+"/g)).toEqual(['from "./rechteSpeicher.js"', 'from "./schalterKarte.js"']);
   });
   it("sans profil, ou table des droits pas lue : rien n'est ouvert (jamais le standard du code)", () => {
     rechteLeeren();
@@ -178,8 +186,19 @@ describe("③ Meine Signale et le texte", () => {
 });
 
 describe("④ une seule porte : nul ne lit le calcul sans le filtre", () => {
-  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : dateien(p); return /\.(m?js|jsx)$/.test(n) ? [p] : []; });
+  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (istPaie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : dateien(p); return /\.(m?js|jsx)$/.test(n) ? [p] : []; });
   const alle = dateien(SRC);
+  it("PAIE : le parcours de src/ n'ouvre aucun fichier de paie (fs espionné, même lecture que les tests de ④)", () => {
+    const spion = vi.spyOn(fs, "readFileSync");
+    let gelesen;
+    try {
+      alle.filter((p) => /from\s+"[^"]*anschluss/.test(readFileSync(p, "utf8")));
+      gelesen = spion.mock.calls.map(([f]) => `src/${String(f).slice(SRC.length + 1)}`);
+    } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(100);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /lohn/i.test(f))).toEqual([]);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js"]) expect(istPaie(f), f).toBe(true);
+  });
   it("les lecteurs de echt.js / lage.js sont la liste LAUF_LESER (anschluss), aucun autre", () => {
     const leser = alle.filter((p) => /from\s+"[^"]*(anschluss\/|\.\/)(echt|lage)\.js"/.test(readFileSync(p, "utf8")) && p.startsWith(ANSCHLUSS));
     // dehors : ni echt.js / lage.js, ni la porte index.js qui les ré-exporte
@@ -215,5 +234,19 @@ describe("⑤ à l'écran (clé AN) : le même filtre, rendu", () => {
       expect(plan).not.toContain(KEIN_RECHT);
       expect(plan).toContain("data-tabelle=\"wochenplan-v2-echt\"");
     } finally { schalterLeserSetzen(null); _appStandLeeren(); }
+  });
+});
+
+describe("PAIE (COORD 08:00Z) : les deux parcours de ce banc n'ouvrent aucun fichier de paie", () => {
+  it("PAIE_NAME = celle de C (concordance) ; le parcours de src et la liste des migrations écartent la paie par le NOM ; contre-épreuve sur les noms", () => {
+    expect(readFileSync(resolve(SRC, "../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8")).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
+    // noms seulement (readdir, jamais readFile) : la paie existe bien dans src et dans les migrations…
+    const namen = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "node_modules" ? [] : namen(p)) : [p]; });
+    expect(namen(SRC).filter(istPaie).length).toBeGreaterThan(5);
+    expect(readdirSync(resolve(SRC, "../supabase/migrations")).filter(istPaieMigration).length).toBeGreaterThan(5);
+    // …et le filtre de ce banc l'écarte avant toute lecture
+    const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : dateien(p); return /\.(m?js|jsx)$/.test(n) && !istPaie(p) ? [p] : []; });
+    expect(dateien(SRC).filter(istPaie)).toEqual([]);
+    expect(dateien(SRC).some((p) => /(^|\/)lohn[^/]*$/.test(p.slice(SRC.length)))).toBe(false);
   });
 });

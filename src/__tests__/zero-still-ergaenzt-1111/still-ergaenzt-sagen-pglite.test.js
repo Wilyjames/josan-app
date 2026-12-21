@@ -18,7 +18,8 @@
 //     rejouable (marque 1 fois) ; ⑥ retour AUS ; ⑦ ROLLBACK de la greffe.
 //  Harnais : droits-fuites/_basis.js (toutes migrations, droits de PRODUCTION). DONNÉES INVENTÉES.
 // ============================================================
-import fs from "node:fs";
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -212,7 +213,7 @@ describe("still_ergaenzt dit ce qu'il ne garde pas — 20261111429960 (kv.still_
     expect(k1.split("/* 428900 loehne_entfernen_lohn */").length - 1).toBe(1);
     await db.exec("begin");
     try {
-      await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8"));
+      await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")));
       expect(await koerper()).toBe(k1);
     } finally { await db.exec("rollback"); }
     // motif changé → la greffe s'arrête (corps sans marque, motif absent)
@@ -220,7 +221,7 @@ describe("still_ergaenzt dit ce qu'il ne garde pas — 20261111429960 (kv.still_
     try {
       await db.exec(`do $x$ declare d text := pg_get_functiondef('public.app_state_feldprojektion_garde()'::regprocedure); begin
         execute replace(replace(d, '${MARKE}', ''), 'if v_def.still_ergaenzt and public.app_state_feld_nur_ergaenzt(v_alt, v_neu) then', 'if v_def.still_ergaenzt and public.app_state_feld_nur_ergaenzt(v_neu, v_neu) then'); end $x$`);
-      await expect(db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8"))).rejects.toThrow(/429960 : motif/);
+      await expect(db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")))).rejects.toThrow(/429960 : motif/);
     } finally { await db.exec("rollback"); }
   }, 60_000);
 

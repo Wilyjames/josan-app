@@ -13,8 +13,9 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { referenzVerdikte } from "../tranche172.js";
 import { kriseBild } from "../krise.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
-import { V2Dossier } from "../V2Dossier.jsx";
+import { V2Dossier } from "../V2Dossier.jsx"; import { kopieGesperrt } from "../../anschluss/OhneKopie.jsx";
 import { V2Krise } from "../V2Krise.jsx";
+import { ohneIdNullAn } from "../ohneIdNull.js"; /* K-BANCS-PROD-T5 R3-bis (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */
 
 function Inhalt() {
   const [an, setAn] = useState(true);
@@ -48,7 +49,7 @@ function Inhalt() {
           <div className="v2e-reihe" data-v2-schicht="">
             {verdikte.map((x) => <VerdiktChip key={x.id} v={x} vor={`${x.baustelle} · `} onClick={() => setAuf(auf === x.id ? null : x.id)} offen={auf === x.id} />)}
           </div>
-          {v ? <VerdiktBlock v={v} titel={`${tt("Baustelle")} ${v.baustelle} · ${v.tag} · ${tt(v.team)}`} /> : <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p>}
+          {v ? <VerdiktBlock v={v} titel={`${tt("Baustelle")} ${v.baustelle} · ${v.tag} · ${tt(v.team)}`} /> : <p className="v2e-leise">{ohneIdNullAn() ? tt("Tippe ein Verdikt an: Grund und Quellen.") : tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p>}
           <KopieBand /><ArbeitsstandMarke stand="kopie" />
         </> : null}
         {fragen.length ? (
@@ -77,6 +78,6 @@ const ohneMaquette = () => { try { return schalterAn(OHNE_MAQUETTE_SCHALTER) ===
 
 /** Posée par l'hôte au-dessus de la ville. Clé AUS : null, rien n'est calculé. */
 export function V2StadtSchicht() {
-  if (!v2StadtAn() || ohneMaquette()) return null;
+  if (!v2StadtAn() || ohneMaquette() || kopieGesperrt()) return null;   /* HOTFIX7 : Krise A · B · C n'existe que sur la copie */
   return <Inhalt />;
 }

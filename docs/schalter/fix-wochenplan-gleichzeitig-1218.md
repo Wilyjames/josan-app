@@ -1,4 +1,4 @@
-# Interrupteur `fix:wochenplan_gleichzeitig_1218` — deux onglets, même Kasten : rien ne se perd sans un mot (18.12.2026, R7-FIX)
+# `fix:wochenplan_gleichzeitig_1218` — Interrupteur : deux onglets, même Kasten : rien ne se perd sans un mot (18.12.2026, R7-FIX)
 
 Lieu : `public.app_config`, ligne `key = 'read_from'`, entrée `"fix:wochenplan_gleichzeitig_1218"`. Seule la valeur `"an"` allume ; absente ou autre = AUS.
 Lu par `wochenplanGleichzeitigAn()` (`src/lib/wochenplanGleichzeitig.js`, `schalterAn(...) === true`, repli false). Interrupteur CLIENT, aucune migration. `src/lib/woche.js` et la paie : non touchés.
@@ -27,3 +27,13 @@ Banc : `src/components/__tests__/wochenplan-gleichzeitig-1218.test.js` ; preuve 
 update public.app_config set value = value || '{"fix:wochenplan_gleichzeitig_1218": "an"}'::jsonb where key = 'read_from';
 ```
 Retour en arrière (AUS) : `value - 'fix:wochenplan_gleichzeitig_1218'`.
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — corrige deux pertes ou fausses alertes du Wochenplan (texte perdu à la fermeture de l'onglet ; toast rouge faux « nur zur Hälfte gespeichert … [object Object] »). Le conflit montre les deux textes réels, rien d'inventé ; aucune migration, aucun droit changé, hors R3. Recette à sec RACCORD : AN 5/5.
+**À allumer avec** : rien.
+**Rückweg** : `update public.app_config set value = value - 'fix:wochenplan_gleichzeitig_1218' where key = 'read_from';`
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Plan de la semaine (Baustellen-Name) ; la fiche indique que la paie n'est pas touchée.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

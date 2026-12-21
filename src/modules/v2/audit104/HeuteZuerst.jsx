@@ -14,7 +14,17 @@ import { v2MzAn } from "../ansicht/mz/schalter.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT, PROFIL_NAME } from "../ansicht/mz/modell.js";
 import { tagVon } from "../kern/index.js";
 import { tagesziel, ersterSchirm } from "./erster.js";
-import { meineProfile } from "../../../lib/fixProfileSicht1216.js";   // RACCORD (19.12) : sans prop `ich` (App.jsx monte <MeinZwilling/>), les profils de l'acteur, comme V2MeinZwilling
+import { v2Audit104SuiteAn, mitFristTag } from "./suite.js"; import { warumAn } from "../ansicht/warum/schalter.js"; import { useMitRechten } from "../ansicht/mzRechte/useRechte.js";   // I161g (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : droits non lus → « nicht gelesen », jamais « keine … offen » · SUITE compte 2 (R1 R2 R3 B-A1), clé concept:v2_audit_10_4_suite_1219 — AUS : ce fichier rend comme avant
+import { verlaufAkteur } from "../../../lib/akteurKarte.js";   // RACCORD (19.12) : sans prop `ich` (App.jsx monte <MeinZwilling/>), les profils de l'acteur — lus par akteurKarte (aucun import), PAS fixProfileSicht1216 (→ roles → paie ; cliquet keine-paie #111), comme fix403.js
+/** Les profils de l'acteur (droles, sinon drole), même règle que fixProfileSicht1216.meineProfile, sans son graphe. */
+const akteurProfile = (ich = undefined) => {
+  try {
+    const a = ich !== undefined ? ich : verlaufAkteur();
+    if (!a) return [];
+    const l = Array.isArray(a.droles) && a.droles.length ? a.droles : a.drole ? [a.drole] : [];
+    return [...new Set(l.map(String).filter(Boolean))];
+  } catch { return []; }
+};
 
 export const HZ_CSS = `
 .v2hz{display:flex;flex-direction:column;gap:.5rem;padding:.875rem 1rem;border:1px solid var(--linie-weich);border-radius:.875rem;background:var(--grund)}
@@ -57,6 +67,33 @@ export function HeuteZuerstBlock({ rolle = [], vertretung = [], ziel, schirm, on
   );
 }
 
+import { mitPflichtAlarm } from "./pflichtAlarm.js";   /* fix:v2_mz_pflicht_alarm_1220 (AUS : même objet) */ /** SUITE (clé AN) · R1 + R2 : l'objectif du jour et les trois en tête seulement (rôle, Vertretung, ligne §10.2 : V2-MZ) ;
+ *  une source non lue → « nicht gelesen », aucun compte. */
+function HeuteZuerstSuiteBlock({ ziel, schirm }) {
+  const s = schirm;
+  const ganz = !!s.vollstaendig;
+  return (
+    <section className="v2hz" aria-label={tt("Heute zuerst")} data-anker="v2.hz" data-v2hz-suite="">
+      <style>{HZ_CSS}</style>
+      <h4 className="v2hz-satz">{tt("Heute zuerst")}</h4>
+      <p className="v2hz-zeile" data-v2hz="ziel"><b>{tt(ziel.text)}</b>{ziel.ziele.length ? <span className="v2hz-leise">· {tt("Stand")}: {tt(ziel.ziele[0].stand)}{ziel.ziele.length > 1 ? ` · +${ziel.ziele.length - 1}` : ""}</span> : null}</p>
+      {s.pflichtText ? <p className="v2hz-leise" data-v2hz="pflicht">{tt(s.pflichtText)}</p> : null}{ganz ? null : <p className="v2hz-leise" data-v2hz="nicht-gelesen">{tt("Eigene Aufgaben")}: {tt("nicht gelesen")} ({s.fehlt.map((x) => tt(x)).join(", ")})</p>}
+      {s.prioritaer.length ? (
+        <ol className="v2hz-liste" data-v2hz="prio">
+          {s.prioritaer.map((a) => (
+            <li key={a.key} className="v2hz-punkt" data-art={a.art} {...(a.dringend ? { "data-dringend": "" } : {})}>
+              {a.dringend ? <span>{tt(a.ueberfaellig ? "überfällig" : "dringend")} ·</span> : null}
+              <span>{tt(a.titel)}</span>
+              <span className="v2hz-leise">{tt(a.fristText)} · {tt("Ergebnis")}: {tt(a.ergebnis)}{a.funktion ? ` · ${a.funktion}` : ""}</span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {s.weitere ? <p className="v2hz-leise" data-v2hz="weitere">{ganz ? `${tt("Weitere")}: ${s.weitere}` : `${tt("Weitere")}: ${tt("nicht gelesen")}`} · {tt("vollständige Liste unten")}</p> : null}
+    </section>
+  );
+}
+
 const jetztMin = () => Math.floor(Date.now() / 60000);
 
 /** Sans hook réel injecté : la copie (mêmes verdicts que la Lage fictive). Le hook réel (`useV2Verdikte`, porte filtrée
@@ -67,7 +104,7 @@ function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, g
   const [daten, setDaten] = useState(start);
   const [ziele, setZiele] = useState(null);
   const [runde, setRunde] = useState(0);
-  const profile = ich && ich.drole ? [String(ich.drole)] : meineProfile(ich || undefined);
+  const profile = ich && ich.drole ? [String(ich.drole)] : akteurProfile(ich || undefined);
   const drole = profile[0] || "";
   useEffect(() => {
     let lebt = true;
@@ -76,13 +113,15 @@ function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, g
     return () => { lebt = false; };
   }, [start, lesen, zieleLesen, drole, runde]);
   const heute = (daten && typeof daten.heute === "string" && daten.heute) || tagVon(jetztMin());
-  const gw = useVerdikte(kopieVerdikte, { heute, runde, voll: true });
+  const suite = v2Audit104SuiteAn();
+  const gw = useMitRechten(useVerdikte(kopieVerdikte, suite ? { heute, runde, voll: true, heuteWoche: warumAn() } : { heute, runde, voll: true }));   // SUITE R3
   const mz = useMemo(() => mzModell({ profile, verdikte: gw.daten || [], jetzt: gw.echt ? jetztMin() : KOPIE_JETZT,
     vertretung: daten && daten.vertretung, heute, echt: gw.echt, grund: gw.grund, gelesen: true }), [profile.join(","), gw, daten, heute]);   // eslint-disable-line react-hooks/exhaustive-deps
   let gemeinsam = null;
   try { const l = gemeinsamQuelle && typeof gemeinsamQuelle.liste === "function" ? gemeinsamQuelle.liste() : null; gemeinsam = Array.isArray(l) ? l.length : null; } catch { gemeinsam = null; }
   const ziel = tagesziel({ ziele: ziele && Array.isArray(ziele.ziele) ? ziele.ziele : null, leseFehler: !!(ziele && ziele.leseFehler), drole, heute });
-  const schirm = ersterSchirm({ mz, daten, heute, gemeinsam });
+  if (suite) return <HeuteZuerstSuiteBlock ziel={ziel} schirm={mitPflichtAlarm(ersterSchirm({ mz: mitFristTag(mz), daten, heute, gemeinsam: null }), daten, heute)} />;   // SUITE R1 R2 B-A1 (la liste commune : V2-MZ)
+  const schirm = mitPflichtAlarm(ersterSchirm({ mz, daten, heute, gemeinsam }), daten, heute);
   return <HeuteZuerstBlock rolle={profile.map((x) => PROFIL_NAME[x] || x)} vertretung={mz.vertretungen.map((x) => x.funktion)} ziel={ziel} schirm={schirm} onErneut={() => setRunde(runde + 1)} />;
 }
 

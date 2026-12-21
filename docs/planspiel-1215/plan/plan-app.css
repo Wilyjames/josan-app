@@ -175,6 +175,49 @@
 /* INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : la couche où l'hôte monte l'univers d'un élément (host/innenSchicht.jsx). AUS : jamais posée. */
 .pl-innen{position:absolute;inset:0;z-index:9;border-radius:inherit;overflow:hidden}
 .pl-in-app .pl-wk.quartiere{height:2.75rem;padding:0 1rem;border-radius:999rem;white-space:nowrap}
+/* ---------- VISUEL 1219 (PLANSPIEL-3, audit du téléphone, ordre COORD 19.12. 01:33) — FORME SEULEMENT ----------
+   ① les quatre onglets d'une fiche tiennent sur UNE ligne au téléphone : quatre colonnes égales, le libellé passe à la
+     ligne DANS son onglet ; ni barre de défilement, ni seconde rangée (la finition de la porte posait flex-wrap : la
+     sélection plus précise ci-dessous la reprend, sans !important et sans toucher la porte épinglée). */
+@media (max-width:30rem){.pl.pl-in-app .pl-seite .pl-reiter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:.5rem;row-gap:0;padding:0 .75rem;overflow:visible}
+.pl.pl-in-app .pl-seite .pl-reiter button,.pl.pl-in-app .pl-seite .pl-reiter button:hover,.pl.pl-in-app .pl-seite .pl-reiter button.an{min-width:0;padding:.375rem 0;white-space:normal;text-align:center;line-height:1.2;font-size:.8125rem;overflow-wrap:break-word;hyphens:auto}}
+/* VISUEL 1219 (suite) — FORME seulement, sans clé, rien que sous .pl.pl-in-app (la maquette hors app reste telle quelle) :
+   ② la légende « Zeichen » : le texte passe à la ligne dans sa colonne au lieu de déborder ;
+   ⑥ cibles tactiles ≥ 2,75rem au téléphone : fermer (×), « i », −/+, la glissière, les choix de la Stufe ;
+   ⑦ sur-titres (famille de la fiche, « Wie selbstständig… ») en var(--fs-xs) au lieu de 11 px ;
+   ⑧ au téléphone, le panneau laisse plus de ville au-dessus de lui (52 % au lieu de 70 %, la hauteur posée par la porte). */
+.pl.pl-in-app .pl-zeichen li{grid-template-columns:1.75rem minmax(0,1fr)}
+.pl.pl-in-app .pl-zeichen li>span{min-width:0;overflow-wrap:break-word}
+.pl.pl-in-app .pl-fam,.pl.pl-in-app .pl-haupt-k{font-size:max(var(--fs-xs,.75rem),.75rem)}
+.pl.pl-in-app .pl-blatt-i .pl-dran h4 em{flex:none}
+@media (max-width:30rem){.pl.pl-in-app .pl-seite .pl-zu{width:2.75rem;height:2.75rem}
+.pl.pl-in-app .pl-info,.pl.pl-in-app .pl-info:hover{position:relative;width:2.75rem;height:2.75rem;border-color:transparent;background:none}
+.pl.pl-in-app .pl-info::before{content:"";position:absolute;left:50%;top:50%;width:1.75rem;height:1.75rem;margin:-.875rem 0 0 -.875rem;border:1px solid #2A4257;border-radius:50%;box-sizing:border-box;pointer-events:none}
+.pl.pl-in-app .pl-info:hover::before{background:rgba(127,155,176,.18)}
+.pl.pl-in-app .pl-pm{width:2.75rem;height:2.75rem}
+.pl.pl-in-app .pl-schiene{height:2.75rem}
+.pl.pl-in-app .pl-wahl button{min-height:2.75rem}
+.pl.pl-in-app .pl-seite:not(.klein){height:min(52%,30rem)}}
+/* VISUEL 1219 : une ligne de liste (Läuft, Überblick…) dont le texte n'a pas d'espace où se couper (« Klick auf „🔄 Tausch…" »)
+   passe à la ligne au lieu de déborder de 18 px à 360. Les lignes « Wenn? » de PLANSPIEL-2 (.pl-wenn-z) ne sont pas touchées. */
+.pl.pl-in-app .pl-liste .pl-z:not(.pl-wenn-z)>span,.pl.pl-in-app .pl-liste .pl-z:not(.pl-wenn-z)>em{min-width:0;overflow-wrap:anywhere}
+/* A62 (VISUEL 1219, TERRAIN : « un clic sur un bâtiment ouvre le VOISIN ») : dans la ville, c'est le corps PEINT d'un lieu
+   qui prend le clic — ce qu'on voit est ce qu'on ouvre. La zone .treffer (transparente, posée par-dessus chaque lieu et qui
+   couvrait les voisins) ne prend plus le clic : elle ne sert plus qu'au repli (un clic dans un jour du dessin, p3-karte genauer()).
+   Anneaux, ombres, halos pâles et tiges d'étiquette laissent passer le clic au bâtiment qui est dessous. */
+.pl.pl-in-app .pl-svg g.o .treffer,.pl.pl-in-app .pl-svg g.o ellipse,.pl.pl-in-app .pl-svg g.o [fill-opacity^=".0"],.pl.pl-in-app .pl-svg g.o [fill-opacity^=".1"],.pl.pl-in-app .pl-svg .stiel{pointer-events:none}
+.pl.pl-in-app .pl-svg g.chip .treffer,.pl.pl-in-app .pl-svg g.zug-o ellipse{pointer-events:auto}
+/* PLANSPIEL-3 1219 · §B jumeau_live : l'icône d'état du bandeau live (▲ ● ■ ○) lisible (≥ .75rem) et sans débordement — forme seule, sans clé ; AUS : le bandeau n'existe pas */
+.pl.pl-in-app .pl-titel .pl-live i{display:inline-block;min-width:1em;font-size:max(var(--fs-xs,.75rem),.75rem);line-height:1;text-align:center}
+/* PLANSPIEL-3 1219 · §B baustellen_1218 (forme seule ; ces règles n'agissent que si l'onglet « Baustellen » existe, donc clé AN) :
+   au téléphone, six questions : libellé ≥ .75rem sur une ligne, la barre et les boutons rendent leur marge au texte (mesuré : 11,5 px et « Überblick » / « Einstellen » coupés à 360) */
+@media (max-width:43.75rem){.pl.pl-in-app .pl-fragen:has(>button[data-frage="baustellen"]){gap:0;padding-inline:.25rem}.pl.pl-in-app .pl-fragen:has(>button[data-frage="baustellen"])>button{flex:1 1 0;letter-spacing:-.02em;padding:0}.pl.pl-in-app .pl-fragen:has(>button[data-frage="baustellen"])>button :is(.kurz,.lang){font-size:max(var(--fs-xxs,.625rem),.75rem)}}
+/* HOTFIX 1219 (PLANSPIEL-3, COORD 09:19 ; clé fix:planspiel_texte_1219 → data-pl-fix, AUS : jamais posé) : le « × » de la fiche fait 44×44
+   à toutes les largeurs (mesuré en prod : 44×44 au téléphone, 36×44 à 1280) */
+.pl.pl-in-app[data-pl-fix] .pl-blatt-k .pl-zu{width:2.75rem;height:2.75rem;flex:none}
+/* PLANSPIEL-3 1219 · §B quartiere_echt_1218 (forme seule ; n'agit que si le bouton « Quartiere » existe, donc clé AN) : au téléphone,
+   les outils passent sous le titre au lieu de l'écraser (mesuré : titre serré à 63 px, « MEIN ZWILLING · PLANSPIEL » débordait de 21 px à 360) */
+@media (max-width:30rem){.pl.pl-in-app .pl-kopf:has(.pl-wk.quartiere){flex-wrap:wrap;row-gap:.5rem}.pl.pl-in-app .pl-kopf:has(.pl-wk.quartiere)>.pl-titel{flex:1 1 100%;min-width:0}}
 /* ---------- DESIGN PREMIUM 1218 (clé planspiel:design_premium_1218 ; AUS : data-pl-design n'est jamais posé, rien ne change) ----------
    Demande du Chef (18.12.) : la ville prend toute la carte de la porte, de bord à bord ; l'en-tête, les onglets et les outils
    flottent sur elle en verre fin ; plus de voile. FORME SEULEMENT. La hauteur : la même page qu'avant, la place des onglets
@@ -236,6 +279,10 @@
 .pl.pl-in-app[data-pl-design] .pl-titel{max-width:min(22rem,100%);padding:.4375rem .75rem .5rem}
 .pl.pl-in-app[data-pl-design] .pl-titel b{font-size:.9375rem}
 .pl.pl-in-app.pl-voll[data-pl-design] .pl-titel{max-width:calc(100% - 7rem)}}
-/* MONTAGES 1218 · E5 : au téléphone, la rangée des onglets est pleine — le bouton « Quartiere » va au bout de la rangée du titre */
+/* MONTAGES 1218 · E5 : au téléphone, la rangée des onglets est pleine — le bouton « Quartiere » va au bout de la rangée du titre ;
+   FIL 1219 : le titre prend au moins la hauteur du bouton (2,75rem), ce qui suit le titre (Zeitleiste, journal E3) passe dessous ;
+   en plein écran (≤ 72rem), le titre descend sous la rangée des outils, comme hors plein écran (à côté d'eux, il les
+   recouvrait dès 48rem : la rangée des outils est plus large que la place que lui laissait le titre) */
 @media (max-width:47.5rem){.pl.pl-in-app[data-pl-design] .pl-wk.quartiere{position:absolute;top:calc(3.125rem + .5rem);right:0}
-.pl.pl-in-app[data-pl-design] .pl-kopf:has(.pl-wk.quartiere) .pl-titel{max-width:calc(100% - 7.25rem)}}
+.pl.pl-in-app[data-pl-design] .pl-kopf:has(.pl-wk.quartiere) .pl-titel{max-width:calc(100% - 7.25rem);min-height:2.75rem;justify-content:center}}
+@media (max-width:72rem){.pl.pl-in-app.pl-voll[data-pl-design] .pl-kopf>.pl-titel{margin-top:calc(3.125rem + .5rem)}}

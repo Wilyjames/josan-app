@@ -24,7 +24,7 @@
 //  phase MIGRATIONS-ENDPRÜFUNG qui répondent à celle-là.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { DISPO_ALLOW, STATS_BASE } from "../lib/roles.js";
 
 const MIGRATIONEN = new URL("../../supabase/migrations/", import.meta.url);

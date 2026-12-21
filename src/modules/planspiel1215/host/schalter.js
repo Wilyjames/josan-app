@@ -3,13 +3,13 @@
 //  Clé absente ou ≠ "an" = AUS : « Mein Zwilling » d'hier, rien d'autre ne se monte, rien ne s'exécute.
 //  Fiche : docs/schalter/concept-planspiel-1215.md.
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { perfSchalterAn } from "../../../lib/imLeerlauf.js";   // perf:planspiel_ouverture_1219 (la porte, plus bas)
 
-export const PLANSPIEL_SCHALTER = "concept:planspiel_1215";
+export const PLANSPIEL_SCHALTER = "concept:planspiel_1215"; import { perfSchalterAn as perfAnBlatt1219 } from "../../../lib/imLeerlauf.js"; export const BLATT_LAYOUT_SCHALTER = "perf:planspiel_blatt_layout_1219"; export const blattLayoutAn = () => perfAnBlatt1219(BLATT_LAYOUT_SCHALTER); if (typeof window !== "undefined" && typeof window.PL_BLATT_LAYOUT_1219 !== "function") window.PL_BLATT_LAYOUT_1219 = blattLayoutAn;   // perf:planspiel_blatt_layout_1219 : la porte que lit la ville (p6-seite) ; AUS : false, comme avant
 // Les 15 profils du bureau (roles.js DROLE_ORDER + master) : chacun a son bâtiment dans la ville. Le Mitarbeiter : pas à l'étape 1.
 export const PLANSPIEL_PROFILE = Object.freeze(["chefin", "master", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm"]);
 // Régler : la Geschäftsführung et l'Administrator seulement (le serveur garde ses propres droits pour chaque geste).
-export const PLANSPIEL_LEITUNG = Object.freeze(["chefin", "master"]);
+export const PLANSPIEL_LEITUNG = Object.freeze(["chefin", "master"]); export const OUVERTURE_SCHALTER = "perf:planspiel_ouverture_1219"; export const ouvertureAn = () => perfSchalterAn(OUVERTURE_SCHALTER); if (typeof window !== "undefined" && typeof window.PL_OUVERTURE_1219 !== "function") window.PL_OUVERTURE_1219 = ouvertureAn;   // perf:planspiel_ouverture_1219 : la porte que lit la ville (p3-karte, p1-daten), posée avant son démarrage ; AUS : false, la ville démarre comme avant
 
 /** La clé, lue comme toutes les autres (read_from). */
 export function planspielAn(an = schalterAn) {
@@ -125,4 +125,57 @@ export const KATALOG_1217_SCHALTER = "planspiel:katalog_1217_1218";
 /** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
 export function katalog1217An(an = schalterAn) {
   try { return an(KATALOG_1217_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  HOTFIX 19.12. · fix:planspiel_keine_fakezahlen_1219 — LA FENÊTRE DE CHARGEMENT (relevé PLANSPIEL 07:27Z). La ville est
+//  peinte AVANT les lectures (PlanspielTor : planspielStarten, puis appDatenLaden) ; la clé, posée par leser.js dans
+//  PL_APP.lesen, n'arrivait qu'à la fin de TOUTES les lectures : un clic pendant ce temps montrait encore les nombres du monde
+//  factice (daten.json : « 7 offen », « 280,5 Std. »), et une lecture tombée (quellen = null) ne la posait jamais. Ici, la même
+//  clé dans la même carte (quellenLesen : karte = readFromKarte), lue par appDatenLaden AVANT `await laden` et posée sur
+//  PL_APP.ohneFakezahlen. Clé absente, illisible ou ≠ "an" = AUS : rien. Fiche : docs/schalter/fix-planspiel-keine-fakezahlen-1219.md.
+// ============================================================
+export const FAKEZAHLEN_SCHALTER = "fix:planspiel_keine_fakezahlen_1219";
+/** La clé, lue comme toutes les autres (read_from). */
+export function ohneFakezahlenAn(an = schalterAn) {
+  try { return an(FAKEZAHLEN_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  HOTFIX 20.12. · fix:planspiel_max_ohne_projekte_1220 (ordre n°68, ORDRE DU CHEF) — les gestes « … auf Maximum » du Steuerpult
+//  (« Alles auf Maximum », « <Bereich>: auf Maximum », « Alle Ketten auf Maximum ») montent aussi les Abläufe du Bereich Projekte :
+//  or Projekte reste manuel, comme la paie. Clé AN : ces gestes excluent Projekte (aperçu ET pose : « außer Lohn und Projekte »).
+//  Un Ablauf de Projekte se règle toujours un par un, Geschäftsführung seule, avec la Probe. Clé absente, illisible ou ≠ "an" = AUS :
+//  les gestes d'avant, à l'octet. Fiche : docs/schalter/fix-planspiel-max-ohne-projekte-1220.md.
+// ============================================================
+export const MAX_OHNE_PROJEKTE_SCHALTER = "fix:planspiel_max_ohne_projekte_1220";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function maxOhneProjekteAn(an = schalterAn) {
+  try { return an(MAX_OHNE_PROJEKTE_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  PS-C3 1220 · fix:planspiel_innen_kommunikation_lesen_1220 — l'intérieur « Kommunikation » reçoit la LECTURE des Nachrichten et
+//  des Fäden (host/kommunikationQuelle.js) : EN-TÊTES SEULEMENT (art, Datum, dringend, Aufgabe offen/erledigt, Zahl), jamais le
+//  corps ; seulement les fils de la personne connectée. N'agit que si planspiel:innen_quellen_1218 est AN. Clé absente, illisible ou
+//  ≠ "an" = AUS : innenQuellenJe rend l'objet reçu tel quel, l'intérieur d'avant, à l'octet. Aucune écriture.
+//  Fiche : docs/schalter/fix-planspiel-innen-kommunikation-lesen-1220.md.
+// ============================================================
+export const KOMMUNIKATION_LESEN_SCHALTER = "fix:planspiel_innen_kommunikation_lesen_1220";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function kommunikationLesenAn(an = schalterAn) {
+  try { return an(KOMMUNIKATION_LESEN_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
+//  HOTFIX 20.12. · fix:planspiel_ketten_einzeln_1220 (ordres n°68 et n°72, ORDRE DU CHEF) — suite de fix:planspiel_max_ohne_projekte_1220.
+//  « Motor einstellen » : une ligne de Kette qui compte un Ablauf du Bereich bleibt sans bouton de Stufe (le serveur règle la Kette
+//  entière, membres compris) ; le Bereich se lit dans le fichier généré du Steuerpult, un membre inconnu compte comme fermé ;
+//  les textes de « … auf Maximum » disent la vérité. N'agit que si fix:planspiel_max_ohne_projekte_1220 est AUSSI « an ».
+//  Clé absente, illisible ou ≠ "an" = AUS : le Steuerpult du hotfix, à l'octet. Fiche : docs/schalter/fix-planspiel-ketten-einzeln-1220.md.
+// ============================================================
+export const KETTEN_EINZELN_SCHALTER = "fix:planspiel_ketten_einzeln_1220";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function kettenEinzelnAn(an = schalterAn) {
+  try { return an(KETTEN_EINZELN_SCHALTER) === true; } catch { return false; }
 }

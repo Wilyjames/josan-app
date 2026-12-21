@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 93144
+  "lignes": 93310
  },
  "gestes": [
   {
@@ -328,7 +328,7 @@
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:50",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:117",
-    "src/modules/zwillingRegler/selbst/selbst.js:69"
+    "src/modules/zwillingRegler/selbst/selbst.js:70"
    ]
   },
   {
@@ -434,7 +434,7 @@
     "src/modules/zwillingRegler/etape7/stand.js:72",
     "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:328",
     "src/modules/zwillingRegler/leitstand/uebungswelt.js:43",
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:116",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:64"
    ]
   },
@@ -466,7 +466,7 @@
     "src/modules/zwillingRegler/etape7/stand.js:72",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:47",
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:116",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
     "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:240",
     "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:252",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:64"
@@ -495,8 +495,8 @@
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:261",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
     "src/modules/zwillingRegler/etape7/stand.js:77",
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:79",
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:210",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:80",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:211",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67"
    ]
   },
@@ -529,8 +529,8 @@
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:59",
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:83",
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92"
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:84",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:93"
    ]
   },
   {
@@ -557,7 +557,7 @@
    "wo": [
     "src/modules/zwillingRegler/q6/planUebernehmen.js:30",
     "src/modules/zwillingRegler/q6/planUebernehmen.js:35",
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:103"
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104"
    ]
   },
   {
@@ -583,7 +583,7 @@
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:63",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:65",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:66",
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104"
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105"
    ]
   },
   {
@@ -620,8 +620,8 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:399",
     "src/modules/zwillingRegler/etape7/stand.js:89",
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:206",
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:208"
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:207",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:209"
    ]
   },
   {
@@ -791,7 +791,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:178",
-    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:97",
+    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:99",
     "src/modules/zwillingRegler/leitstand/laden.js:56",
     "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:119",
     "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:62"
@@ -1867,8 +1867,8 @@
    "notiz": "src/modules/autopilotPlanung/tauschAuto.js:21 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
    "aktiv": false,
    "wo": [
-    "src/modules/autopilotPlanung/tauschAuto.js:39",
-    "src/modules/autopilotPlanung/tauschAuto.js:49"
+    "src/modules/autopilotPlanung/tauschAuto.js:40",
+    "src/modules/autopilotPlanung/tauschAuto.js:50"
    ]
   },
   {
@@ -3454,7 +3454,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "disposition",
-   "recht": "src/modules/autopilotPlanung/tauschAuto.js:58",
+   "recht": "src/modules/autopilotPlanung/tauschAuto.js:60",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3462,7 +3462,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/autopilotPlanung/tauschAuto.js:49"
+    "src/modules/autopilotPlanung/tauschAuto.js:50"
    ]
   },
   {
@@ -3481,7 +3481,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/autopilotPlanung/tauschAuto.js:40"
+    "src/modules/autopilotPlanung/tauschAuto.js:41"
    ]
   },
   {
@@ -3844,7 +3844,7 @@
    "ausloeser": "lecture",
    "profil": "master",
    "profil_text": "master/chefin (netzLeitung)",
-   "recht": "src/modules/planspiel1215/host/quellen.js:68",
+   "recht": "src/modules/planspiel1215/host/quellen.js:85",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4605,7 +4605,7 @@
    "notiz": "D5bis, Lot 7",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104"
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105"
    ]
   },
   {
@@ -5030,7 +5030,7 @@
    "ausloeser": "lecture",
    "profil": "chefin",
    "profil_text": "Leitung (darf_regeln)",
-   "recht": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx:68",
+   "recht": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx:71",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -9030,7 +9030,7 @@
    "weiter_soll": [
     {
      "nach": "D5.autopilotPlanung.tauschImPlanEintragen",
-     "anschluss_de": "Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:29); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
+     "anschluss_de": "Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:30); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
     }
    ],
    "von": [],
@@ -9355,10 +9355,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Ein Antrag typ tausch wechselt auf status genehmigt (Entscheidung der Disposition bleibt menschlich)",
-    "beleg": "src/modules/autopilotPlanung/tauschAuto.js:29"
+    "beleg": "src/modules/autopilotPlanung/tauschAuto.js:30"
    },
    "erkennung": {
-    "heute": "useTauschAutoUmsetzen src/modules/autopilotPlanung/tauschAuto.js:56 (Hook im Antragsbereich, nur im offenen Browser der Disposition)",
+    "heute": "useTauschAutoUmsetzen src/modules/autopilotPlanung/tauschAuto.js:58 (Hook im Antragsbereich, nur im offenen Browser der Disposition)",
     "fehlt_de": "Serverseitige Erkennung (Trigger/Cron auf genehmigte Tausch-Antraege) fehlt; heute nur wenn der Antrag im Browser angezeigt wird, eine Versuch je Sitzung"
    },
    "signal": {
@@ -9377,10 +9377,10 @@
      "ecran": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:99",
      "nr": 1,
      "titel_de": "Tausch im Plan eintragen (gleicher Weg wie der Knopf, alle Garde-Pruefungen)",
-     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:49",
+     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:50",
      "schreibt": "Wochenplan (sa.tauschUmsetzen -> tauschAnwenden des Hosts)",
      "auch": [],
-     "rechtZeile": "src/modules/autopilotPlanung/tauschAuto.js:58",
+     "rechtZeile": "src/modules/autopilotPlanung/tauschAuto.js:60",
      "stufen": {
       "1": "Regler ohne Wirkung: keine eigene Information; der Knopf von gestern bleibt",
       "2": "Regler ohne Wirkung: kein Vorschlag erzeugt; autopilotPlanungAn(noetig 2) wird fuer den Tausch nicht genutzt",
@@ -9409,7 +9409,7 @@
      "ecran": "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx:46",
      "nr": 2,
      "titel_de": "Spur 'automatisch' in autopilot_planung_spur schreiben",
-     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:40",
+     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:41",
      "schreibt": "RPC autopilot_planung_melden -> autopilot_planung_spur",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:28",
@@ -9442,7 +9442,7 @@
     {
      "schreibt": "src/modules/antraege/repository.js:752",
      "liest": "supabase/migrations/20261204200400_netz_schritt_ende.sql:234",
-     "signal": "tauschUmsetzen (src/modules/autopilotPlanung/tauschAuto.js:49) → glocke:tausch_umgesetzt → B02 beendet schicht_tausch → F16 startet wochenplan_bestaetigung (src/lib/zwilling/drahtVorschlaege.js:208, :155)"
+     "signal": "tauschUmsetzen (src/modules/autopilotPlanung/tauschAuto.js:50) → glocke:tausch_umgesetzt → B02 beendet schicht_tausch → F16 startet wochenplan_bestaetigung (src/lib/zwilling/drahtVorschlaege.js:208, :155)"
     }
    ],
    "weiter_soll": [
@@ -14978,7 +14978,7 @@
     {
      "geste": "leitstand.vorwarnungMelden",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:183",
+     "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:187",
      "nr": 1,
      "titel_de": "Server meldet Vorwarnungen",
      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:170",
@@ -21995,7 +21995,7 @@
    },
    "endSignal": {
     "name": "keins — START_ZIEL kennt sperrpause/panne nicht, es startet kein Ablauf",
-    "beleg": "src/modules/planspiel1215/lesen/signale.js:72"
+    "beleg": "src/modules/planspiel1215/lesen/signale.js:75"
    },
    "schritte": [
     {
@@ -22080,7 +22080,7 @@
    "von": [],
    "verkettung_stufe": {
     "art": "keine",
-    "beleg": "src/modules/planspiel1215/lesen/signale.js:72"
+    "beleg": "src/modules/planspiel1215/lesen/signale.js:75"
    },
    "katalog_alt": []
   },
@@ -22105,7 +22105,7 @@
    },
    "endSignal": {
     "name": "Meldung „Im Plan übernommen: n Schichten“",
-    "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:106"
+    "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:107"
    },
    "schritte": [
     {
@@ -22142,10 +22142,10 @@
     {
      "geste": "regler.szenarioUebernehmen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:231",
+     "ecran": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:232",
      "nr": 2,
      "titel_de": "Rückfrage (bestaetigt false), dann Ja (bestaetigt true); Server prüft Planänderung",
-     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92",
+     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:93",
      "schreibt": "RPC zwilling_szenario_uebernehmen + Verlauf",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
@@ -22159,21 +22159,21 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92",
+      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:93",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:79"
+      "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:80"
      },
      "schutz": null
     },
     {
      "geste": "q6.aktionenAnwenden",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:103",
+     "ecran": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
      "nr": 3,
      "titel_de": "Personen aus Zellen nehmen (ausfall_personal) bzw. Zellen leeren (plan_baustelle) im Wochenplan",
      "beleg": "src/modules/zwillingRegler/q6/planUebernehmen.js:35",
@@ -22190,7 +22190,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:103",
+      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
       "4": null,
       "5": null
      },
@@ -22207,7 +22207,7 @@
      "ecran": null,
      "nr": 4,
      "titel_de": "Anzahl angewendeter/abgelehnter Zellen dem Server melden",
-     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
+     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105",
      "schreibt": "RPC zwilling_szenario_angewendet",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
@@ -22221,14 +22221,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
+      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104"
+      "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105"
      },
      "schutz": null
     }
@@ -22373,12 +22373,12 @@
    "titel": "Planspiel : moteur d'exercice local (planspiel.gen.js MOTOR, localStorage)",
    "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja)",
    "wo": [
-    "src/modules/planspiel1215/host/planspiel.gen.js:4003",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15144",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15221",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16279",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16284",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16752"
+    "src/modules/planspiel1215/host/planspiel.gen.js:4013",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15191",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15269",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16511",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16516",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16984"
    ]
   },
   {
@@ -22550,9 +22550,9 @@
    "ablauf": "D5.autopilotPlanung.tauschImPlanEintragen",
    "art": "db_schreiben",
    "text_de": "Ein Antrag typ tausch wechselt auf status genehmigt (Entscheidung der Disposition bleibt menschlich)",
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:29",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:30",
    "erkennung": {
-    "heute": "useTauschAutoUmsetzen src/modules/autopilotPlanung/tauschAuto.js:56 (Hook im Antragsbereich, nur im offenen Browser der Disposition)",
+    "heute": "useTauschAutoUmsetzen src/modules/autopilotPlanung/tauschAuto.js:58 (Hook im Antragsbereich, nur im offenen Browser der Disposition)",
     "fehlt_de": "Serverseitige Erkennung (Trigger/Cron auf genehmigte Tausch-Antraege) fehlt; heute nur wenn der Antrag im Browser angezeigt wird, eine Versuch je Sitzung"
    },
    "signal": {
@@ -24608,7 +24608,7 @@
   {
    "ablauf": "D5.zwillingRegler.stoerungMelden",
    "titel_de": "Störung melden (Sperrpause entfällt, Panne, Sicherheitsrisiko) aus der Zwilling-Bande",
-   "anschluss_de": "sperrpause/panne in n3_ereignis_start_ziel aufnehmen: panne → fahrzeug_schaden (wie S60), sperrpause → problem_baustelle (wie S22); heute startet nichts (src/modules/planspiel1215/lesen/signale.js:72)."
+   "anschluss_de": "sperrpause/panne in n3_ereignis_start_ziel aufnehmen: panne → fahrzeug_schaden (wie S60), sperrpause → problem_baustelle (wie S22); heute startet nichts (src/modules/planspiel1215/lesen/signale.js:75)."
   },
   {
    "ablauf": "D5.zwillingRegler.szenarioImPlanUebernehmen",
@@ -24682,7 +24682,7 @@
    "id": "R.autopilot.plan_tausch_4",
    "art": "gelesen_ohne_wirkung",
    "regler": "Autopilot-Stufe Domaene plan (autopilot_stufen_lesen) >= 4",
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:57",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:59",
    "anschluss_de": "TAUSCH_AUTO_FREIGEGEBEN = false (tauschAuto.js:21) verhindert die Selbst-Ausfuehrung; Konstante als Regler 'Tausch automatisch' (Default aus) fuehren.",
    "lot": 2
   },
@@ -24714,7 +24714,7 @@
    "id": "ROW.planspiel.katalogZeileEinstellen",
    "art": "nie_gelesen",
    "regler": "Einstellen-Schluessel {ort org.haende, zeile} je Katalogzeile in der Fiche",
-   "beleg": "src/modules/planspiel1215/lesen/fiche.js:162",
+   "beleg": "src/modules/planspiel1215/lesen/fiche.js:169",
    "anschluss_de": "Adapter auf zwilling_katalog_verteilung (Empfaengerprofile je Zeile) bzw. Stufe je Zeile anlegen.",
    "lot": 3
   },
@@ -24914,7 +24914,7 @@
    "id": "ROW.szenarioUebernahme",
    "art": "nie_gelesen",
    "regler": "Autonomiestufe der betroffenen Katalogzeile",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:79",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:80",
    "anschluss_de": "Szenario-Übernahme bleibt Stufe 3; Stufe dokumentieren oder lesen.",
    "lot": 7
   },
@@ -24938,7 +24938,7 @@
    "id": "R.selbststaendigkeit.verhalten",
    "art": "nie_gelesen",
    "regler": "zwilling_selbststaendigkeit_setzen (global und je Bereich, SelbstWahl)",
-   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:69",
+   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:70",
    "anschluss_de": "Kein Verhalten dieses Lots (ZwillingBefund-Aktionen, 40+ Panels) liest die Stufe; die Aktion des Befunds müsste die Bereichsstufe lesen (z. B. Stufe 1 = Knopf ausblenden, 4 = selbst ausführen).",
    "lot": 8
   },
@@ -26523,7 +26523,7 @@
    "lot": 4
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:200",
+   "beleg": "src/modules/zwillingMa/quellen.js:202",
    "text_de": "Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273).",
    "marke": "Lohn — D-LOHN",
    "lot": 4
@@ -26911,7 +26911,7 @@
    "belege": [
     "src/lib/zwilling/katalog.js:92",
     "src/modules/planspiel1215/lesen/geschichten.js:102",
-    "src/modules/planspiel1215/lesen/signale.js:77",
+    "src/modules/planspiel1215/lesen/signale.js:80",
     "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:46",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:39",
     "src/modules/zwillingRegler/verhalten/alarmZwilling.js:313",
@@ -26981,7 +26981,7 @@
    "belege": [
     "src/lib/zwilling/katalog.js:95",
     "src/modules/planspiel1215/lesen/geschichten.js:99",
-    "src/modules/planspiel1215/lesen/signale.js:74",
+    "src/modules/planspiel1215/lesen/signale.js:77",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:36",
     "src/modules/zwillingZustand/n3Emittenten1213.js:74"
    ],
@@ -27084,7 +27084,7 @@
    "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
    "lot": 8,
    "belege": [
-    "src/modules/planspiel1215/lesen/signale.js:78",
+    "src/modules/planspiel1215/lesen/signale.js:81",
     "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
     "src/modules/zwillingZustand/uploadsVerbunden1214.js:43",
     "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181",
@@ -27173,7 +27173,7 @@
    "belege": [
     "src/lib/zwilling/katalog.js:97",
     "src/modules/planspiel1215/lesen/geschichten.js:101",
-    "src/modules/planspiel1215/lesen/signale.js:76",
+    "src/modules/planspiel1215/lesen/signale.js:79",
     "src/modules/zwillingRegler/q2/bandPrognose.js:81",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:38",
     "src/modules/zwillingZustand/n3Emittenten1213.js:54",
@@ -27200,7 +27200,7 @@
    "belege": [
     "src/lib/zwilling/katalog.js:93",
     "src/modules/planspiel1215/lesen/geschichten.js:98",
-    "src/modules/planspiel1215/lesen/signale.js:73",
+    "src/modules/planspiel1215/lesen/signale.js:76",
     "src/modules/zwillingRegler/q2/neueBaustelle.js:52",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:35",
     "src/modules/zwillingZustand/n3Emittenten1213.js:74"
@@ -27223,7 +27223,7 @@
    "belege": [
     "src/lib/zwilling/katalog.js:94",
     "src/modules/planspiel1215/lesen/geschichten.js:100",
-    "src/modules/planspiel1215/lesen/signale.js:75",
+    "src/modules/planspiel1215/lesen/signale.js:78",
     "src/modules/zwillingZustand/n3Emittenten1213.js:74"
    ],
    "urteile_der_lots": [
@@ -27268,10 +27268,10 @@
    "id": "schicht_tausch",
    "urteil": "ersetzt",
    "durch": "D5.autopilotPlanung.tauschImPlanEintragen",
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:49",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:50",
    "lot": 2,
    "belege": [
-    "src/modules/autopilotPlanung/tauschAuto.js:49",
+    "src/modules/autopilotPlanung/tauschAuto.js:50",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:253",
     "src/modules/zwillingRegler/verhalten/appZwilling.js:170"
    ],

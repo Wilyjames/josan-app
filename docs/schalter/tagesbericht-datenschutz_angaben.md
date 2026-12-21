@@ -34,3 +34,5 @@ Der Schlüssel darf danach AN bleiben (spätere Änderungen der Angaben → neue
 ## Beweise
 
 - `src/modules/tagesbericht/__tests__/schalter.test.js` ⑩ bis, `hinweis-angaben.test.jsx` ⑤ (AN: Editor im Stamm; AUS: Stamm von gestern; AN mit `datenschutz` AUS: Editor für die Leitung, „Mein Tagesbericht“ byte-gleich) und ④ bis.
+
+**Profil** : Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.

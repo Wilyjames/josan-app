@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["concept:v2_auftrag_ein_fakt_1219"] = "an"` — livrée **AUS**. Lue par le client seulement (`src/modules/v2/propagation/geldAuftrag.js`).
 
-**Profil** : les lecteurs de « Auftrag geändert » (inchangés) — Chefin, Einsatzleiter, Projektmanager, Fahrgemeinschaft, Unterkunft, LNB.
+**Profil** : die Leser von „Auftrag geändert“ (unverändert) — Chefin, Einsatzleiter, Projektmanager, Fahrgemeinschaft, Unterkunft, LNB; Mitarbeiter-Konten sehen nichts.
 
 **Empfehlung: an.** Corrige un double compte, rien d'autre : un changement de commande lu par la V2 (`auftragEreignisse`) et le même
 changement reçu du serveur (`zwilling_ereignis_melden`, art `sperrpause` du catalogue §12.1) portaient deux ids différents.
@@ -22,6 +22,8 @@ double compte que le diagnostic de P (C1, A17) a relevé. La clé laisse le choi
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucune frist, aucune escalade, aucune écriture (voreinstellung.js `MANUELL` contient
 `auftrag_geaendert`) ; ni la paie ni les projets ne sont touchés.
 
+**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/v2/propagation/geldAuftrag.js`, catalogue concept §12.1).
+
 ## Branchement
 
 `geldAuftrag.js` n'a aucun importeur dans l'app (banc `events-factures-1219`, « aucun fichier de l'app n'importe geldAuftrag.js »).
@@ -31,7 +33,7 @@ Nachträge → événements → `v2Signale`) : décision à prendre, hors A17.
 
 ## Rückweg
 
-**Rückweg** : remettre la clé à « aus » (`read_from["concept:v2_auftrag_ein_fakt_1219"] = "aus"`) : l'id d'hier revient à l'octet,
+**Rückweg** : remettre la clé à « aus » (`read_from["concept:v2_auftrag_ein_fakt_1219"] = "aus"`) : l'id d'hier revient à l'octet (app identique),
 rien n'a été écrit, rien n'est à défaire. Retrait complet : retirer la constante et le paramètre `einFakt` de `auftragEreignisse`.
 
 Banc : `src/modules/v2/propagation/__tests__/a17-auftrag-ein-fakt-1219.test.js` (AUS = octet d'hier ; AN = un fait, rouge → vert).

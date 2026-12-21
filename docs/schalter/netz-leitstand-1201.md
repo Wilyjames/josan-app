@@ -1,4 +1,4 @@
-# Schalter `netz:leitstand_1201` (Server) und `zwilling:leitstand_1201` (Client) — der Leitstand des Netzes
+# `netz:leitstand_1201` — Schalter `netz:leitstand_1201` (Server) und `zwilling:leitstand_1201` (Client) — der Leitstand des Netzes
 
 01.12.2026, M9 Lot C. Konzept Josan-Netz §9 (Schritt 7, « Le poste de pilotage »), Entscheidung Q-V der Inhaberin (30.11) :
 die GF sieht alles, die Einsatzleitung den Planungsteil, jede Abteilung ihren Teil — **serverseitig gefiltert**.

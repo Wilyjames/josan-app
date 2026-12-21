@@ -1,7 +1,7 @@
 // V2 · C2-AUDIT-12 · concept 12.1 · concept 12.2 · concept 12.3 — correctifs de l'audit (docs/plan-1217/audit/AUDIT-12.md).
 // Clé concept:v2_audit_12_1219 AUS → sortie identique à signaleBilden (moteur aktiviert inchangé).
-import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { describe, it, expect, vi } from "vitest";
+import { readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { dossiersBilden, signaleBilden, EREIGNISSE } from "../index.js";
 import { signalVon } from "../../../signale1216/signalPlan.js";
@@ -10,6 +10,16 @@ import {
   abschlussStand, signaleNachAudit12, manuell, HANDELN_SIGNAL, MANUELL,
 } from "../audit12.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
+import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
+import { join as __join, relative as __relativ } from "node:path";
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
+// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
+// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
+const readdirSync = __ohnePaie;
 
 const AN = { [V2_AUDIT_12_SCHALTER]: "an" };
 const SRC = resolve(__dirname, "../../../../..");
@@ -29,10 +39,10 @@ describe("clé concept:v2_audit_12_1219 · AUS = identique", () => {
     ];
     for (const [d, o] of fall) for (const k of [null, {}, { [V2_AUDIT_12_SCHALTER]: "aus" }]) expect(signaleNachAudit12(d, o, k)).toEqual(signaleBilden(d, o));
   });
-  it("personne n'importe audit12.js ; index.js du moteur ne l'exporte pas", () => {
+  it("seul anschluss/signale.js importe audit12.js (#149(3) 3f95ea3634) ; index.js du moteur ne l'exporte pas", () => {
     const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : alle(p)) : (/\.(m?jsx?)$/.test(n) ? [p] : []); });
     const importeure = alle(join(SRC, "src")).filter((f) => !f.endsWith("audit12.js") && /audit12(\.js)?["']/.test(readFileSync(f, "utf8")));
-    expect(importeure).toEqual([]);
+    expect(importeure.map((f) => f.slice(SRC.length).replace(/^\/+/, ""))).toEqual(["src/modules/v2/anschluss/signale.js"]);   // A12-garde (19.12) : l'importeur exact, pas plus
     expect(readFileSync(join(SRC, "src/modules/v2/propagation/index.js"), "utf8")).not.toMatch(/audit12/);
   });
 });
@@ -48,22 +58,28 @@ describe("concept 12.3 r. 1 · qui doit agir : le porteur du type de signal V2, 
   it("aucun événement du catalogue n'a la direction comme porteur", () => {
     for (const e of EREIGNISSE) expect(["chefin", "master"], e.id).not.toContain(handelnFuer(e.id));
   });
-  it("Schicht ohne Besetzung : avant, la GF agissait et l'escalade ne partait jamais ; AN : Einsatzleitung agit, GF à l'échéance", () => {
+  it("Schicht ohne Besetzung : avant, la GF agissait et l'escalade ne partait jamais ; AN : Einsatzleitung agit, GF informée tout de suite (santé, I94)", () => {
     const d = bilden([ausfall]);
     const vorher = signaleBilden(d, { jetzt: 200 });
     expect(vorher.find((s) => s.handeln === "du").an.profil).toBe("chefin");          // écart constaté
     expect(vorher.some((s) => s.eskalation)).toBe(false);
     const nachher = signaleNachAudit12(d, { jetzt: 200 }, AN);
-    expect(nachher.map((s) => [s.an.profil, s.handeln])).toEqual([["einsatzleiter", "du"]]);
-    expect(nachher[0].eskalation).toEqual({ an: { profil: "chefin" }, ab: 100, grund: "Frist erreicht, Ergebnis nicht geprüft", ohneInhalt: true });
-    expect(signaleNachAudit12(d, { jetzt: 99 }, AN)[0].eskalation).toBeNull();        // jamais avant l'échéance
+    // DÉCISION COORD 1 (REPONSES 01:42) : fait de santé → la GF reçoit tout de suite ; la Einsatzleitung agit.
+    expect(nachher.map((s) => [s.an.profil, s.handeln])).toEqual([["einsatzleiter", "du"], ["chefin", "einsatzleiter"]]);
+    expect(nachher.every((s) => s.eskalation === null)).toBe(true);                    // déjà prévenue : rien à escalader
+  });
+  it("fait ordinaire (Funktion ungedeckt, GF dans `reagieren`) : la GF reste à l'échéance seulement", () => {
+    const d = bilden([{ typ: "verantwortlich_fehlt", objektRef: "funktion|F", engagementIds: ["F"], frist: 100, kanal: "v2" }]);
+    expect(d[0].reagieren).toContain("chefin");
+    expect(empfaengerFuer(d[0])).not.toContain("chefin");
   });
   it("alerte grave du terrain : Einsatzleitung agit, voie prioritaire gardée, aucun contenu", () => {
     const d = bilden([{ typ: "terrain_alarm", objektRef: "schicht|Z", engagementIds: ["Z"], frist: 10, kanal: "chat" }]);
     const s = signaleNachAudit12(d, { jetzt: 20 }, AN);
     expect(s[0].an.profil).toBe("einsatzleiter");
     expect(s.every((x) => x.kanal === "vorrang" && x.was === "Schicht ohne Besetzung")).toBe(true);
-    expect(empfaengerFuer(d[0])).not.toContain("chefin");
+    expect(empfaengerFuer(d[0])[0]).toBe("einsatzleiter");
+    expect(empfaengerFuer(d[0])).toContain("chefin");                                  // Arbeitsunfall : GF tout de suite (I94)
   });
 });
 
@@ -129,5 +145,22 @@ describe("Lohn/Projekte manuell · jamais de montant de paie propagé", () => {
     const r = reinheit(join(SRC, "src/modules/v2/propagation/audit12.js"));
     expect(r.verboten).toEqual([]);
     expect(r.dateien.filter((x) => /(^|\/)lohn|\/woche\.js$|vertretungQuelle|AbwesenheitenView|lohnPruefung|\/ausfuehrung\//.test(x))).toEqual([]);
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
+  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
+    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
+    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
+    // I170e (COORD2 10:41Z) : la PREUVE devient prouvable sous le surveillant (qui cache les vrais noms de paie) — des NOMS
+    // fabriqués passés au même prédicat que __ohnePaie (__istPaie), AVANT toute lecture : fs espionné, 0 appel. La garde reste.
+    { const __spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
+      try {
+        const __namen = ["LohnX.jsx", "lohnY.js", "AbwesenheitenView.jsx", "Normal.jsx"];
+        expect(__namen.filter((n) => !__istPaie(__join(__paieWurzel, "src/components", n)))).toEqual(["Normal.jsx"]);
+        expect(__spione.map((s) => s.mock.calls.length)).toEqual([0, 0, 0, 0]);
+      } finally { __spione.forEach((s) => s.mockRestore()); } }
+    expect(vus.length).toBeGreaterThan(50);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });

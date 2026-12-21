@@ -8,6 +8,7 @@
 //  nom — derrière read_from.antraege_eigen_strikt (AUS par défaut).
 //  `LOTL_OHNE=1` : sans la migration, ② est rouge. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -106,7 +107,7 @@ describe("lot L · F-L2-2 — state:antraege : la mienne par l'identifiant, plus
   it.skipIf(OHNE)("⑦ rejouée : même corps, même lecture (la garde reconnaît son propre corps)", async () => {
     const corps = async () => (await db.query("select prosrc from pg_proc where oid = to_regprocedure('public.app_state_ma_antraege_sicht(text, jsonb, text, text)')")).rows[0].prosrc;
     const avant = await corps();
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIGRATION), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIGRATION), "utf8")));
     expect(await corps()).toBe(avant);
     await schalter(true);
     expect(nachId((await liest("ben")).eins)["a-ohne-id"]?.detail).toBeUndefined();

@@ -4,7 +4,7 @@
 
 **Profil** : Rechnung — Chefin, Statistiker, Projektmanager (nur Geld-Profile) ; Auftrag geändert — Chefin, Einsatzleiter, Projektmanager, Fahrgemeinschaft, Unterkunft, LNB. Mitarbeiter und Lohn sehen nichts.
 
-**Empfehlung: an.** Lecture seule, aucun envoi : l'allumer ne fait que rendre lisibles deux lignes du catalogue §12.1 qui n'avaient aucun lecteur.
+**Empfehlung: aus (Entscheidung Chef).** Clé OFF par décision du Chef (liste `GEWOLLT_AUS` de `scripts/c2-fichen/pruefen.mjs`). Lecture seule, aucun envoi : l'allumer ne fait que rendre lisibles deux lignes du catalogue §12.1 qui n'avaient aucun lecteur.
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucune frist, aucune escalade, aucun rappel, aucune écriture : les événements portent `frist: null`
 (propagation/voreinstellung.js, liste `MANUELL`, contient déjà `rechnung` et `auftrag_geaendert`). Projekte, Aufträge, Nachträge et Rechnungen

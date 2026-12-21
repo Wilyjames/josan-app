@@ -7,6 +7,8 @@
 
 **Audit** : `docs/plan-1217/audit/AUDIT-09-10.md`.
 
+**Empfehlung: aus (Entscheidung Chef).** La clé reste absente ; la fiche reste pour le jour où le Chef la rallume.
+
 **Rückweg** : clé absente ou ≠ "an" → l'entrée Szenarien et Büro rendent exactement la même chose qu'avant (banc à l'octet,
 `zwilling-audit-1218.test.jsx`).
 
@@ -19,3 +21,8 @@
   sa raison et offre « Erneut lesen ». Toujours la même et seule lecture `zwilling_buero_offen_lesen`.
 
 **Paie** : rien. Rien n'est écrit, réservé ni envoyé.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — allumage-pose-n 11.6 (nach 11.3, 11.4, 11.1); wirkt nur in Szenarien/Büro, die selbst AUS bleiben, bis der Chef sie freigibt.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

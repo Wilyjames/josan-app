@@ -8,7 +8,7 @@
 //   3. verbrauchAbgleichen  — éviter le double retrait : remplacer le provisoire de la variante précédente, une
 //                             réservation réelle rapprochée devient la preuve de sa ligne, l'ambigu demande un Abgleich ;
 //   4. korrekturAnwenden    — une erreur de saisie confirmée est corrigée SUR LA COPIE, la justification est gardée.
-//  Valeurs par défaut (fiche docs/schalter/concept-v2-ressourcen-kalender-1219.md) :
+//  Valeurs par défaut (fiche docs/schalter/concept-v2-ressourcen-1219.md) :
 //   · PUFFER_MIN = 0 : le concept (7.8 Mobilité) exige l'arrivée avant la prise de poste, sans marge chiffrée ;
 //   · NACHLAUF_MIN = 60 : retour + contrôle + transfert, même valeur que resilienz/modell.js (R08).
 //  Textes allemands, jamais « h », jamais un faux 0. Aucun nom : des identifiants. PUR : importe seulement le kern.

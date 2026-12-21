@@ -23,7 +23,7 @@ const COCKPIT = "src/modules/tagesbericht/components/NetzCockpit.jsx";
 const quelle = () => fs.readFileSync(COCKPIT, "utf8");
 const zeile = (karte) => quelle().split("\n").find((z) => z.includes(`? <${karte}`));
 
-beforeEach(() => { KARTE.an = new Set(); schalterLeserSetzen(() => ({})); });
+beforeEach(() => { KARTE.an = new Set(); schalterLeserSetzen(() => Object.fromEntries([...KARTE.an].map((k) => [k, "an"]))); });   // DOSSIER (19.12, A61) : zwillingRegler/stand.js lit le lecteur pur — la même carte que le mock
 afterEach(() => { schalterLeserSetzen(null); });
 
 describe("① les trois cartes qui doublent le catalogue", () => {

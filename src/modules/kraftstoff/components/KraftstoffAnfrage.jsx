@@ -293,7 +293,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     return null;
   };
 
-  const { schichten, laedt: schichtenLaedt } = useMeineSchichten(name, sd);
+  const { schichten, laedt: schichtenLaedt } = useMeineSchichten(name, sd, me && me.id);   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
   // Clause 419 ② : la Schicht du jour, PROPOSEE. Le Mitarbeiter confirme d un
   // geste ; rien ne se choisit a sa place.
   // BUGS-947 S145-2 : le memo ne listait que `[schichten]`, donc `heuteIso()`

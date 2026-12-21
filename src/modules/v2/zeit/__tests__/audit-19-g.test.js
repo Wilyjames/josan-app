@@ -7,14 +7,24 @@
 //   G5 · Soll / Ist : messwertLuecken dit ce qu'une mesure ne dit pas (période, source) ; messwert lui-même inchangé.
 //  Données inventées. Rejoué en UTC et Europe/Berlin.
 // ============================================================
-import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { describe, it, expect, vi } from "vitest";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { ARBITRAGE, GLOSSAR } from "../glossar.js";
 import { gewinnMarginal } from "../zahlen.js";
 import { quelleBewerten } from "../zeitachse.js";
 import { messwert, messText, messwertLuecken, gemeinsameTage, personentagStunde, stundenEinmal } from "../../l0/index.js";
 import { schichtSegment } from "../../kern/zeit.js";
+import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
+import { join as __join, relative as __relativ } from "node:path";
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
+// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
+// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
+const readdirSync = __ohnePaie;
 
 const N = schichtSegment("2026-12-14", "22:00", "06:00");
 
@@ -41,11 +51,11 @@ describe("G1 · ARBITRAGE ⇔ le code qui l'applique", () => {
     expect(ARBITRAGE.preise).toMatch(/nicht gemessen/);
     expect(messText(messwert({ wert: null, einheit: "€" }))).toBe("nicht gemessen");
   });
-  it("erstesBild : lu par AUCUN écran (F7 A10, lot F10) — le jour où un écran le lit, ce banc demande de mettre à jour l'audit", () => {
+  it("erstesBild : lu par la liste FERMÉE du lot F10 (schale/erstesBild.js, l'enveloppe schale/startWahl.js ; clé concept:v2_erstes_bild_1219 AUS) — un autre lecteur demande de mettre à jour l'audit", () => {
     const SRC = new URL("../../../../", import.meta.url).pathname;
     const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (n === "node_modules" || n === "__tests__") return []; return statSync(p).isDirectory() ? alle(p) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
     const leser = alle(SRC).filter((p) => !p.endsWith("v2/zeit/glossar.js") && !p.endsWith("lib/woche.js") && readFileSync(p, "utf8").includes("erstesBild"));
-    expect(leser).toEqual([]);
+    expect(leser.map((p) => p.slice(SRC.length).split("\\").join("/")).sort()).toEqual(["modules/schale/erstesBild.js", "modules/schale/startWahl.js"]);   // F10 (C3, 19.12) : avant, []
   });
 });
 
@@ -72,5 +82,22 @@ describe("G5 · Soll / Ist : période et source", () => {
     expect(messwertLuecken(messwert({ wert: 7.5, einheit: "Std.", quelle: "Wochenplan", fenster: { von: 0, bis: 1 } }))).toEqual([]);
     expect(messwertLuecken(null)).toEqual(["Einheit", "Zeitraum", "Quelle"]);
     expect(messwert({ wert: 7.5, einheit: "Std." })).toEqual({ wert: 7.5, einheit: "Std.", art: "gemessen", quelle: null, fenster: null });
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
+  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
+    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
+    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
+    // I170e (COORD2 10:41Z) : la PREUVE devient prouvable sous le surveillant (qui cache les vrais noms de paie) — des NOMS
+    // fabriqués passés au même prédicat que __ohnePaie (__istPaie), AVANT toute lecture : fs espionné, 0 appel. La garde reste.
+    { const __spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
+      try {
+        const __namen = ["LohnX.jsx", "lohnY.js", "AbwesenheitenView.jsx", "Normal.jsx"];
+        expect(__namen.filter((n) => !__istPaie(__join(__paieWurzel, "src/components", n)))).toEqual(["Normal.jsx"]);
+        expect(__spione.map((s) => s.mock.calls.length)).toEqual([0, 0, 0, 0]);
+      } finally { __spione.forEach((s) => s.mockRestore()); } }
+    expect(vus.length).toBeGreaterThan(50);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });

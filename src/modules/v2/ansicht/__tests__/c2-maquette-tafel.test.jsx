@@ -15,7 +15,8 @@ import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
-import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
+import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";   import * as __torRechte from "src/lib/rechte.js"; import * as __torProfile from "src/lib/fixProfileSicht1216.js"; import * as __torFaul from "src/components/FaulerBildschirm.jsx";   // A61 : la scène remplit la porte appTor comme l'app (forme « from », seule réécrite par buendeln)
+import { appTorSetzen as __torSetzen, appTorTeil as __torTeil } from "src/modules/v2/kern/appTor.js"; import { createElement as __torH } from "react"; __torSetzen({ faul: __torFaul.default, h: __torH, hatRecht: __torRechte.hatRecht, meineProfile: __torProfile.meineProfile }); window.__porteLeer = () => ["faul", "h", "hatRecht", "meineProfile"].filter((k) => typeof __torTeil(k) !== "function");   // I146b : porte A61 remplie EXPLICITEMENT (le dépôt en effet de bord peut ne pas s'exécuter dans l'iife)
 window.__zeigen = () => {
   const karte = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_tafel_1219": "an", "concept:v2_chiffres_1219": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
@@ -39,7 +40,9 @@ describe("C2-MAQUETTE · V2Tafel (concept 6.4, 6.2) contre la maquette", () => {
       if (!b.browser) return ctx.skip(b.grund);
       const page = await seite(b, { breite, dunkel });
       await page.evaluate(() => window.__zeigen());
+      expect(await page.evaluate(() => window.__porteLeer()), "porte A61 : faul, h, hatRecht, meineProfile sont des fonctions").toEqual([]);   // I146b
       await page.locator(Z).waitFor();
+      expect((await page.locator(Z).innerText()).trim().length, "écran monté, non vide").toBeGreaterThan(0);   // I146b
       expect(await page.locator(`${Z} .v2e-neu .v2e-marke`).count(), wo).toBe(1);
       expect(await page.locator(`${Z} [data-v2-kopie]`).count()).toBe(1);
       expect(await page.evaluate((z) => { const k = document.querySelector('[data-anker="v2.lage.kopf"]'); const s = document.querySelector(z); return !!(k && (k.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING)); }, Z), `${wo} : sous la Lage`).toBe(true);

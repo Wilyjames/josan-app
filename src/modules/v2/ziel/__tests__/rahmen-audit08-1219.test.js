@@ -1,12 +1,22 @@
 // V2 · ZIEL · C2-AUDIT-08 — écarts du chapitre 08 comblés (concept 8.1, concept 8.2, concept 8.3). Données fictives du ch. 09.
-import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { describe, it, expect, vi } from "vitest";
+import { readFileSync, statSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { schichtSegment, nacht } from "../../kern/index.js";
 import { zielSuche } from "../varianten.js";
 import { gewinnRechnen } from "../gewinn.js";
 import { betraegeFuer, reserveSollPruefen, aenderungsLast, erwerbWirkung, SCHALTER_RAHMEN, BETRAEGE_STANDARD, RESERVE_SOLL_STANDARD, VERBORGEN } from "../rahmen.js";
 import { zustand09, mandat09 } from "./_kapitel09.js";
+import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
+import { join as __join, relative as __relativ } from "node:path";
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
+// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
+// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
+const readdirSync = __ohnePaie;
 
 const tief = (o) => { if (o && typeof o === "object") { Object.freeze(o); Object.values(o).forEach(tief); } return o; };
 const r = zielSuche(mandat09(), tief(zustand09()));
@@ -89,12 +99,53 @@ describe("concept 8.3 · effet d'une acquisition : heures rendues possibles et c
   });
 });
 
-describe("clé AUS : rien n'importe rahmen.js hors de ses bancs", () => {
-  it("clé et aucun importeur dans src", () => {
+// RÉÉPINGLÉ (V2, 19.12, sur la prod 3da90656fb + l'essai 99059646f0) : depuis C2-INVERSE-REEL (3809d328b4, #163), deux
+// fichiers de ansicht/inverse lisent rahmen.js, sous leur propre clé concept:v2_inverse_reel_1219 (AUS) : la liste EXACTE des
+// importeurs et des noms importés est épinglée ; tout autre importeur, ou tout autre nom, est rouge (rien n'est assoupli).
+const IMPORTEURE_ERLAUBT = Object.freeze({
+  "modules/v2/ansicht/inverse/reelSchalter.js": ["BETRAEGE_STANDARD"],
+  "modules/v2/ansicht/inverse/reelWelt.js": ["BETRAEGE_STANDARD", "betraegeFuer"],
+  "modules/v2/ansicht/tafelZusatz/rahmenTafel.js": ["RESERVE_SOLL_STANDARD", "aenderungsLast", "erwerbWirkung", "reserveSollPruefen"],   // 80cd546ff22 (train 6, K-CONCEPT-TAFEL T3) : concept:v2_reserve_soll_1220 AUS
+});
+describe("clé AUS : rahmen.js n'est importé que par ses bancs et les deux lecteurs nommés d'inverse-reel", () => {
+  it("clé et liste exacte des importeurs dans src, avec les noms importés", () => {
     expect(SCHALTER_RAHMEN).toBe("concept:v2_ziel_rahmen_1219");
     const SRC = resolve(__dirname, "../../../..");
     const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? (n === "node_modules" ? [] : alle(f)) : /\.(m?jsx?)$/.test(n) ? [f] : []; });
     const importeure = alle(SRC).filter((f) => !f.includes("__tests__") && !f.endsWith("/ziel/rahmen.js") && /ziel\/rahmen(\.js)?["']|\.\/rahmen(\.js)?["']/.test(readFileSync(f, "utf8")));
-    expect(importeure).toEqual([]);
+    expect(importeure.map((f) => f.slice(SRC.length + 1)).sort()).toEqual(Object.keys(IMPORTEURE_ERLAUBT).sort());
+    for (const [f, namen] of Object.entries(IMPORTEURE_ERLAUBT)) {
+      const s = readFileSync(join(SRC, f), "utf8");
+      const zeilen = [...s.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']([^"']*ziel\/rahmen(?:\.js)?)["']/g)];
+      expect(zeilen.length, f).toBe(1);
+      expect(zeilen[0][1].split(",").map((x) => x.trim()).filter(Boolean).sort(), f).toEqual([...namen].sort());
+      expect(s, f).not.toMatch(/import\(\s*["'][^"']*ziel\/rahmen/);   // aucun import dynamique en plus
+    }
+    // 19.12 (COORD 04:05Z) : le lot inverse-reel (concept:v2_inverse_reel_1219, AUS) lit betraegeFuer / BETRAEGE_STANDARD.
+    //  Seuls ces deux fichiers, joints SEULEMENT par l'écran InverseEcht.jsx, qui ne rend rien sans sa clé : AUS → app identique.
+    const INVERSE = ["src/modules/v2/ansicht/inverse/reelSchalter.js", "src/modules/v2/ansicht/inverse/reelWelt.js"];
+    const rel = (f) => f.slice(SRC.length - "src".length);
+    const TAFEL = ["src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js"];   // 80cd546ff22 (train 6) : concept:v2_reserve_soll_1220 AUS — LISTE EXACTE
+    expect(importeure.map(rel).sort()).toEqual([...INVERSE, ...TAFEL].sort());
+    const vonInverse = alle(SRC).filter((f) => !f.includes("__tests__") && /inverse\/reel(Schalter|Welt)(\.js)?["']|\.\/reel(Schalter|Welt)(\.js)?["']/.test(readFileSync(f, "utf8"))).map(rel).sort();
+    expect(vonInverse).toEqual(["src/modules/v2/ansicht/inverse/InverseEcht.jsx", "src/modules/v2/ansicht/inverse/reelWelt.js"]);
+    expect(readFileSync(join(SRC, "modules/v2/ansicht/inverse/InverseEcht.jsx"), "utf8")).toMatch(/v2InverseReelAn\(\)/);
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
+  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
+    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
+    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
+    // I170e (COORD2 10:41Z) : la PREUVE devient prouvable sous le surveillant (qui cache les vrais noms de paie) — des NOMS
+    // fabriqués passés au même prédicat que __ohnePaie (__istPaie), AVANT toute lecture : fs espionné, 0 appel. La garde reste.
+    { const __spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
+      try {
+        const __namen = ["LohnX.jsx", "lohnY.js", "AbwesenheitenView.jsx", "Normal.jsx"];
+        expect(__namen.filter((n) => !__istPaie(__join(__paieWurzel, "src/components", n)))).toEqual(["Normal.jsx"]);
+        expect(__spione.map((s) => s.mock.calls.length)).toEqual([0, 0, 0, 0]);
+      } finally { __spione.forEach((s) => s.mockRestore()); } }
+    expect(vus.length).toBeGreaterThan(50);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });

@@ -107,3 +107,26 @@ export function pruefeVerdikt(v) {
   }
   return ergebnis(f);
 }
+
+// ── Niveaux d'exécution (concept 12.3, 14.7) — DÉPLACÉS ICI depuis ausfuehrung/wirkung.js (compte 2, correctif
+//    C2-COUCHES-LOOKBEHIND, 19.12.2026, règle de couche 16.1 §1b ④⑤ : propagation/zyklus.js ne doit importer que kern).
+//    Corps inchangé à l'octet ; wirkung.js les ré-exporte (via dossier/aktionNiveau.js), ses appelants ne changent pas.
+export const NIVEAUX = Object.freeze(["keine_ausfuehrung", "angefragt", "attestiert", "antwort", "ergebnis_geprueft"]);
+export const NIVEAU_TEXT = Object.freeze({
+  keine_ausfuehrung: "Keine Ausführung belegt", angefragt: "Angefragt", attestiert: "Vom Modul bestätigt",
+  antwort: "Antwort erhalten", ergebnis_geprueft: "Ergebnis geprüft",
+});
+
+/**
+ * Le niveau de preuve d'une opération. `relesen` vient de la relecture métier (jamais du clic) :
+ *   { antwort: bool, ergebnis: true|false|null, zeit }.
+ * Un gain n'est rendu qu'au niveau « ergebnis_geprueft » ; avant, il vaut null (« nicht gemessen »).
+ */
+export function aktionUndErgebnis(op, relesen = {}) {
+  if (!op || !op.antworten || !op.antworten.some((a) => a.status === "gesendet" || a.status === "bestaetigt"))
+    return { niveau: "keine_ausfuehrung", text: NIVEAU_TEXT.keine_ausfuehrung, gewinn: null };
+  if (op.status !== "bestaetigt") return { niveau: "angefragt", text: NIVEAU_TEXT.angefragt, gewinn: null };
+  if (!relesen.antwort) return { niveau: "attestiert", text: NIVEAU_TEXT.attestiert, gewinn: null };
+  if (relesen.ergebnis !== true) return { niveau: "antwort", text: NIVEAU_TEXT.antwort, gewinn: null };
+  return { niveau: "ergebnis_geprueft", text: NIVEAU_TEXT.ergebnis_geprueft, gewinn: relesen.gewinn ?? null };
+}

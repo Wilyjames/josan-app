@@ -11,18 +11,18 @@
 //  PUR : aucune horloge.
 // ============================================================
 import { lauf, anzeigeEcht, nichtGeprueftText, bueroAnzeige } from "./echt.js";
-import { fehlendeQuellen } from "./datenFehlen.js";
-import { rechnungsId } from "./neuberechnen.js"; import { vertraegeEchtAn, lageVertrag } from "./vertragEcht.js";   // G5 (AUDIT-16) : concept:v2_vertraege_echt_1218, AUS
-import { parallelAn, v2Parallel } from "./parallel.js";   // G3 (AUDIT-16) : concept:v2_parallel_1218, AUS — les consommateurs V1 lus en parallèle
+import { fehlendeQuellen } from "./datenFehlen.js"; import { fehlDomaenen, domaenenAlleAn, domaenenUebersicht } from "./domaenenAlle1219.js"; import { v2Werkzeuge } from "./werkzeugTor.js";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : rien de changé)
+import { rechnungsId } from "./neuberechnen.js"; import { vertraegeEchtAn, lageVertrag } from "./vertragEcht.js"; import { rueckkehrEcranAn, rueckkehrLage } from "./rueckkehrEcht1220.js";   // C3 n°70 lot 3 (concept:v2_rueckkehr_ecran_1220, AUS : rien)   // G5 (AUDIT-16) : concept:v2_vertraege_echt_1218, AUS
+import { parallelAn, v2Parallel } from "./parallel.js"; import { bueroListenAn, lageBueroListen } from "./bueroListen.js";   // A52 (b) : concept:v2_buero_listen_1219, AUS   // G3 (AUDIT-16) : concept:v2_parallel_1218, AUS — les consommateurs V1 lus en parallèle
+import { lageVerbraucherAn, verbraucherListe } from "./lageVerbraucher.js";   // concept 16 l.1271 : Ziele et Warnkarten au registre (concept:v2_lage_verbraucher_1220, AUS : rien ajouté)
 
-const DOMAENEN = ["personal"];
 const ZUSTAND_RANG = { bereit: 0, zu_bestaetigen: 1, nicht_moeglich: 2 };
 
 /** L'en-tête commun (16.7) d'un résultat. */
 export function lageKopf(l, { heute = "", variante = "P0" } = {}) {
   const { a, von, bis, r } = l;
   // sources manquantes = obligatoires non lues + celles que les verdicts marquent « nicht gelesen » (elles bloquent « bereit », LOT 4b)
-  const fehlend = [...new Set([...fehlendeQuellen(a, DOMAENEN), ...(r ? r.verdikte.filter((v) => !l.woche || l.woche.has(v.engagementId)) : []).flatMap((v) => Object.entries(v.quellen || {}).filter(([, z]) => z !== "gelesen").map(([q]) => q))])].sort();
+  const fehlend = [...new Set([...fehlendeQuellen(a, fehlDomaenen()), ...(r ? r.verdikte.filter((v) => !l.woche || l.woche.has(v.engagementId)) : []).flatMap((v) => Object.entries(v.quellen || {}).filter(([, z]) => z !== "gelesen").map(([q]) => q))])].sort();
   return Object.freeze({
     datum: String(heute || "") || "nicht gelesen", von, bis, fehlend, nichtGeprueft: nichtGeprueftText(l), v1: l.v1 ? l.v1.text : null,
     variante, rechnungsId: rechnungsId(a.basis), basis: a.basis,
@@ -39,11 +39,11 @@ export function v2Lage(stand, { heute = "" } = {}) {
     .sort((x, y) => (x.segment ? x.segment.von : 0) - (y.segment ? y.segment.von : 0) || (x.baustelle < y.baustelle ? -1 : 1));
   const zaehle = (z) => verdikte.filter((v) => v.zustand === z).length;
   return {
-    kopf: lageKopf(l, { heute }),
+    kopf: lageKopf(l, { heute }), ...(lageVerbraucherAn() ? { verbraucher: verbraucherListe(VERBRAUCHER, { schichten: verdikte.length, bereit: zaehle("bereit"), zuBestaetigen: zaehle("zu_bestaetigen"), nichtMoeglich: zaehle("nicht_moeglich") }, parallelAn()) } : {}),
     verdikte,
     summe: { schichten: verdikte.length, bereit: zaehle("bereit"), zuBestaetigen: zaehle("zu_bestaetigen"), nichtMoeglich: zaehle("nicht_moeglich"),
       schlimmster: verdikte.reduce((s, v) => (ZUSTAND_RANG[v.zustand] > ZUSTAND_RANG[s] ? v.zustand : s), verdikte.length ? "bereit" : "zu_bestaetigen") },
-    quellen: { ...l.a.quellen }, buero: bueroAnzeige(l), ...(vertraegeEchtAn() ? { vertrag: lageVertrag(l) } : {}), ...(parallelAn() ? { parallel: v2Parallel(l, { schichten: verdikte.length, bereit: zaehle("bereit"), zuBestaetigen: zaehle("zu_bestaetigen"), nichtMoeglich: zaehle("nicht_moeglich") }) } : {}), kopie: true, schreibt: false,
+    quellen: { ...l.a.quellen }, buero: bueroAnzeige(l), ...(vertraegeEchtAn() ? { vertrag: lageVertrag(l) } : {}), ...(rueckkehrEcranAn() ? { rueckkehr: rueckkehrLage(l, stand, heute) } : {}), ...(parallelAn() ? { parallel: v2Parallel(l, { schichten: verdikte.length, bereit: zaehle("bereit"), zuBestaetigen: zaehle("zu_bestaetigen"), nichtMoeglich: zaehle("nicht_moeglich") }) } : {}), ...(bueroListenAn() ? { bueroListen: lageBueroListen(l, stand) } : {}), ...(domaenenAlleAn() ? { domaenen: domaenenUebersicht(l, { werkzeuge: v2Werkzeuge() }) } : {}), kopie: true, schreibt: false,
   };
 }
 

@@ -180,3 +180,35 @@ export function prognoseGerecht(p, { reife = {}, werte = [] } = {}, jetzt) {
     : { stunden: null, text: `Dokumentationslücke ${NICHT_GEMESSEN}` };
   return { ziele, dokumentLuecke };
 }
+
+// ------------------------------------------------------------
+//  LOT concept:v2_ausfuehrung_basis_1220 (20.12.2026, compte 3) — 13.1, l. 937 : « Les actes réels retrouvent obligatoirement
+//  l'état présent avant toute exécution. » AJOUT seulement : rien de ce qui précède ne change. Lu par l'écran d'exécution
+//  (ansicht/ausfuehrung/basis1220.js) seulement quand sa clé est « an ».
+// ------------------------------------------------------------
+/** La phrase de la relecture avant d'agir : la base est toujours le présent (zeitachse.ausfuehrungsBasis), en heure de Berlin. */
+export function ausfuehrungsBezug(jetzt) {
+  const b = ausfuehrungsBasis(jetzt, jetzt);
+  return Object.freeze({ basis: b.basis, hinweis: ausfuehrungsBasis(null, jetzt).hinweis,
+    text: Number.isInteger(b.basis) ? `Heutiger Stand neu gelesen: ${berlinText(b.basis)} (${ZEIT_WORT})` : `Heutiger Stand ${NICHT_GELESEN}` });
+}
+
+// ------------------------------------------------------------
+//  LOT concept:v2_vier_daten_basis_1220 (n°105, lot 16, compte 3, 20.12.2026) — §13.2 l. 941 : les quatre dates d'un fait LUES
+//  sur la ligne de la file (public.zwilling_fakten) : erste_am (Eingang bei Josan) et letzte_am (Letzte Prüfung) existent ;
+//  wirkung_am et gemeldet_am arrivent par la migration écrite (docs/plan-1217/compte3/besoins/concept-v2-vier-daten-basis-1220.sql,
+//  BESOIN COORD2). Colonne absente, vide ou illisible → « nicht hinterlegt » (jamais une date reconstruite). AJOUT seulement :
+//  rien de ce qui précède ne change ; lu par ansicht/zeitluecken1220/vierDaten.js seulement quand la clé est « an ».
+// ------------------------------------------------------------
+export const NICHT_HINTERLEGT = "nicht hinterlegt";
+/** Date → colonne de la ligne servie par zwilling_fakten_lesen. */
+export const VIER_DATEN_SPALTEN = Object.freeze({ wirkung: "wirkung_am", meldung: "gemeldet_am", eingang: "erste_am", pruefung: "letzte_am" });
+const isoMinute = (v) => { if (typeof v !== "string" || !v.trim()) return null; const ms = Date.parse(v); return Number.isFinite(ms) ? Math.floor(ms / 60000) : null; };
+
+/** La ligne de la file → les quatre dates, chacune en Berlin ; absente → « nicht hinterlegt ». */
+export function vierDatenBasis(zeile) {
+  return Object.keys(VIER_DATEN).map((k) => {
+    const minute = isoMinute(zeile ? zeile[VIER_DATEN_SPALTEN[k]] : null);
+    return { art: k, name: VIER_DATEN[k], minute, text: `${VIER_DATEN[k]}: ${minute == null ? NICHT_HINTERLEGT : berlinText(minute)}` };
+  });
+}

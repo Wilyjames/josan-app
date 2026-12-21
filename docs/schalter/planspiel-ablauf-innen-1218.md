@@ -3,6 +3,8 @@
 **Clé** : `read_from["planspiel:ablauf_innen_1218"]` = "an". AUS par défaut, côté client seulement : aucune fonction serveur neuve, aucune migration, aucune écriture.
 **Rückweg** : clé absente, illisible ou différente de "an" → l'hôte ne monte pas l'intérieur d'un Ablauf ; la liste des Abläufe et le Steuerpult restent ceux d'aujourd'hui, à l'octet (ce lot ne touche aucun fichier de l'hôte).
 
+**Profil** : Büro-Profile im Planspiel: Leitung und Büro sehen das Innere aller 700 Abläufe, andere Profile nur ihre eigenen; nur Lesen, Lohn nur als Titel. Rechte unverändert.
+
 **Pourquoi** : ordre COORD (18.12. 22:31Z) — « un INTÉRIEUR pour CHACUN des 700 Abläufe » : chaque élément du Planspiel est un Planspiel en lui-même (ordre du Chef, 18.12. 19:50 Berlin) ; un seul catalogue, celui du Steuerpult (décision D1, `lesen/ablaeufeKatalog1217.gen.json`).
 
 **Ce que fait la clé** (PLANSPIEL-2 : lecteur et vue ; PLANSPIEL : montage) :
@@ -23,3 +25,14 @@
 **Ce que la clé ne fait PAS** : aucune écriture, aucun geste neuf, aucune minuterie, aucune paie, aucun motif d'absence, aucun montant.
 
 **Bancs** : `lesen/innen/__tests__/ablauf-innen.test.js` (les 700, paie, droits, noms, ordres, KW, garde H4), `lesen/innen/ansicht/__tests__/ablauf-ansicht.test.jsx` (vue, boutons, libellés allemands des 700, garde UI).
+
+**Montage dans l'hôte** (PLANSPIEL, 19.12. ; `host/innen.js`, `host/innenMotor.jsx`, `host/innenAnsichten.js`) : « ablauf.<id 1217> » (la Liste, `PL_SEITE.innen`) et « ablauf:<id> » (« Danach », les liens du lecteur, et « Ablauf öffnen » des listes « Abläufe » des intérieurs de domaine, par `ablaufZiel`) ouvrent l'intérieur de CET Ablauf dans la couche des intérieurs. À l'ouverture, les lectures brutes du Steuerpult (`host/pupitre/pupitreDaten.js#pultRohLesen` : Stufen, Autopilot, Aufträge, Netz-Verlauf — aucune porte neuve) ; `signale` n'a aucune lecture dans l'hôte : « nicht gelesen ». Hors « Jetzt » (`planspiel:zeit_1218`), rien de ce qui n'est lu que pour maintenant. Le curseur de la semaine est celui de la ville (`PL.bauWoche` ; avec ZEIT, le Zeitregler, et rien ne bouge hors de sa plage). Aucun « Einstellen » : lecture seule. Clé AUS : aucune de ces portes, l'app d'hier à l'octet. Bancs : `host/__tests__/ablauf-montage-1218.test.jsx` (10) et `host/__tests__/ablauf-browser-1218.test.js` (6, Chromium ; captures dans `docs/plan-1217/planspiel-ablauf/` avec `RELEVES=`).
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — lecture seule. Chaque valeur vient du relevé du Steuerpult ou d'une porte existante ; une source absente dit « nicht gelesen », jamais 0 ; aucune écriture, hors R3. Paie : le titre « Lohn: manuell » seul, aucun pas ni compte.
+**À allumer avec** : dans le paquet PLANSPIEL intérieurs (`planspiel:innen_ansicht_1218` d'abord), APRÈS le HOTFIX PLANSPIEL (keine_fakezahlen) en prod, et avec `fix:planspiel_namen_recht_1219` (noms par droit). Le bouton « Innen » de la Liste demande aussi `planspiel:liste_1218`. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:ablauf_innen_1218' where key = 'read_from';`
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** 72 Abläufe « lohn » réduits au titre ; aucun projet réglé ni écrit.
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

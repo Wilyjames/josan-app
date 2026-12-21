@@ -1,0 +1,43 @@
+diff --git a/src/modules/v2/anschluss/appStand.js b/src/modules/v2/anschluss/appStand.js
+index f5599d25a0..ba5cdc2487 100644
+--- a/src/modules/v2/anschluss/appStand.js
++++ b/src/modules/v2/anschluss/appStand.js
+@@ -47,7 +47,7 @@ export function appStandMelden(p, { an = v2EchteDatenAn, jetzt = uhr } = {}) {
+   return true;
+ }
+ 
+-const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan", "vertretungsplanServer", "fristenWoche", "fuehrerscheine"];   // LOT 4f : + le Vertretungsplan projeté (déposé par un appelant qui l'a, ex. Planspiel)
++const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan", "vertretungsplanServer", "fristenWoche", "fuehrerscheine", "fgVorschlaege"];   // LOT 4f : + le Vertretungsplan projeté (déposé par un appelant qui l'a, ex. Planspiel)
+ let TEIL = null;
+ let MIT = null;
+ /** Une part déposée par un autre hôte (clé AUS : rien). Mêmes références → rien. */
+diff --git a/src/modules/v2/anschluss/zusatz.js b/src/modules/v2/anschluss/zusatz.js
+index 30fe251ac5..19876575c7 100644
+--- a/src/modules/v2/anschluss/zusatz.js
++++ b/src/modules/v2/anschluss/zusatz.js
+@@ -13,6 +13,9 @@
+ // ============================================================
+ import { appStandTeilMelden } from "./appStand.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { fuehrerscheineSicht } from "../../../lib/befaehigungen.js";   // I160e R09 (fix:v2_fahrer_echt_1219 ; AUS : rien lu de plus)
+ import { v2EchteDatenAn } from "./schalter.js";
++import { schalterAn as fgSchalterAn } from "../../../lib/schalterKarte.js";   // I167c R58 : concept:v2_fg_echt_1219 (AUS) — lue ici sans importer ansicht/
++const fgEchtAn = () => { try { return fgSchalterAn("concept:v2_fg_echt_1219") === true; } catch { return false; } };
++export const FG_VORSCHLAG_SCHLUESSEL = "state:fahrgemeinschaft_vorschlaege";   // = fahrgemeinschaft/repository.js:589 (cité, non importé)
+ 
+ export const ZUSATZ_SCHLUESSEL = Object.freeze({ fuhrpark: "state:fuhrpark", material: "state:material", unterkunft: "state:unterkunft", verwaltung: "state:verwaltung" });
+ export const NEU_LESEN_MS = 5 * 60 * 1000;
+@@ -26,6 +29,7 @@ const objekt = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+ export async function zusatzLesen({ lesen, katalog = null, dossierSichtbar = () => false } = {}) {
+   const eins = async (k) => { if (typeof lesen !== "function") return null; try { const v = await lesen(k, null); return objekt(v) ? v : null; } catch { return null; } };
+   const [fp, mt, uk, vw] = await Promise.all([eins(ZUSATZ_SCHLUESSEL.fuhrpark), eins(ZUSATZ_SCHLUESSEL.material), eins(ZUSATZ_SCHLUESSEL.unterkunft), eins(ZUSATZ_SCHLUESSEL.verwaltung)]);
++  const fg = fgEchtAn() ? await eins(FG_VORSCHLAG_SCHLUESSEL) : null;   // I167c R58 : AUS → aucune lecture de plus
+   let sichtbar = false;
+   try { sichtbar = dossierSichtbar() === true; } catch { sichtbar = false; }
+   let kat = null;
+@@ -38,6 +42,7 @@ export async function zusatzLesen({ lesen, katalog = null, dossierSichtbar = ()
+     dokumentTypen: vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null,
+     maDokumente: vw && Array.isArray(vw.maDokumente) && sichtbar ? vw.maDokumente : null,
+     schulungen: vw && Array.isArray(vw.schulungen) ? vw.schulungen : null,
++    ...(fgEchtAn() ? { fgVorschlaege: fg && Array.isArray(fg.vorschlaege) ? { vorschlaege: fg.vorschlaege, staende: objekt(fg.staende) ? fg.staende : {}, stand: fg.stand ?? null } : null } : {}),   // I167c R58 : AUS → champ absent
+     ...(fahrerEchtAn() && fp ? { fuehrerscheine: fuehrerscheineSicht(fp.fuehrerscheine, vw) } : {}),   // I160e R09 : la carte du Fuhrpark (permis au lieu, sinon l'ancienne fiche) ; AUS : rien
+   };
+ }

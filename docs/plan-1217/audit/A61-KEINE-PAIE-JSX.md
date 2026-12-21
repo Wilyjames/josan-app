@@ -114,3 +114,10 @@ src/modules/bestaetigung/logic.js [1] via src/modules/bestaetigung/logic.js → 
 
 ## Cliquet
 `keine-paie.test.js` : .js = règle dure (inchangée) ; .jsx = liste `ROUGE_JSX_19_12` qui ne peut que rétrécir (nouveau rouge = échec ; entrée guérie = échec jusqu'au retrait de la liste).
+
+## C · QuellenBand et V2Krise par la porte (19.12, branche reprise/c-quellenband-a61-1219)
+
+- `anschluss/QuellenBand.jsx` n'a plus aucun import dynamique. Ses 8 chargements à la demande (Fuhrpark, Fahrgemeinschaft, Material, Unterkunft, `wochePruefen`, storage, `zwillingRegler/stand`, `medizinUrteil`) vivent HORS V2 dans `src/lib/v2Zufuhr.js` (même corps), déposé dans `kern/appTor.js` par `src/supabase.js` (`v2Zufuhr`, ligne A61 complétée). Porte vide ou clé `concept:v2_echte_daten_1217` AUS : rien n'est lu.
+- `ansicht/V2Krise.jsx` lit `suchLinks` / `suchFiche` au clic par la même porte (`unterkunft`, déposée par `src/supabase.js`) : plus de chaîne `unterkunft/entscheidung.js → roles → paie` (racine de `stadtHost`).
+- Cliquet `ROUGE_JSX_19_12` : 49 → 17 (dont nachweisHost, stadtHost, stammHost, tafelHost, QuellenBand, Teile). Banc : `anschluss/__tests__/zufuhr-a61-1219.test.js`.
+- **Écart accepté (COORD 02:48)** : la règle « des RÉSULTATS, jamais des fonctions » n'est pas appliquée aux outils des métiers. La V2 reçoit toujours, par `anschluss/werkzeugTor.js`, les FONCTIONS des métiers (`fahrzeugNutzungssperre`, `sitzplaetze`, `artikelStand`, `materialVerlauf`, `suchLinks`, `suchFiche`, `wochePruefen`…) : c'est le contrat existant des lecteurs R-C (appel par véhicule, jour, article) et de la V1 Machbarkeit, qui n'ont pas été refaits. Ce qui change : le chargement se fait hors V2 ; aucun fichier de `src/modules/v2` n'atteint plus la paie par ce chemin. Le catalogue lu et l'urteil médical passent déjà en résultats (`zusatz.js`).

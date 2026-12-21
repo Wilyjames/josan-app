@@ -4,6 +4,8 @@
 Retour : clé absente ou différente de "an" → le Steuerpult de `planspiel:pupitre_1217` tel quel, à l'octet (rendu), aucune feuille de style de plus, aucune écriture.
 N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la ville du Planspiel).
 
+**Profil** : Einstellen der Stufen nur Geschäftsführung (`chefin`, mit Freigabe des Servers); andere Büro-Profile mit Steuerpult sehen „Einstellen: nur die Geschäftsführung.“ ohne Knopf. Rechte unverändert.
+
 **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P, lot P2) — « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. On doit le voir sur le Planspiel. Sur le Planspiel, on doit pouvoir régler tout le système. » Seule la Geschäftsführung règle.
 
 **Ce que fait la clé** (lot P2, RÉGLER) : la barre « Einstellen » du Steuerpult et, sur chaque Ablauf, « Stufe einstellen ».
@@ -19,3 +21,12 @@ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la 
 **Fichiers** : `src/modules/planspiel1215/host/pupitre/{regeln.js, PultRegler.jsx}`, `src/modules/zwillingRegler/vernetzung/pultPorten.js`, `host/schalter.js` (`pupitreRegelnAn`).
 
 **Bancs** : `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-regeln-1217.test.jsx`, `pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*`, `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — Stufe par Ablauf et Selbstständigkeit par Bereich, Geschäftsführung seule, par les portes existantes. Grund obligatoire, Rückgängig ; Geld jamais au niveau Bereich, Lohn jamais réglé ; hors R3. Ordre de la Chefin (17.12).
+**À allumer avec** : `planspiel:pupitre_1217` (obligatoire) et `planspiel:pupitre_probe_1218`.
+**Rückweg** : `update public.app_config set value = value - 'planspiel:pupitre_regeln_1217' where key = 'read_from';` (les réglages déjà posés restent ; « Rückgängig » les défait).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** « Alles auf Maximum (außer Lohn) » ; les Abläufe projekte restent plafonnés à 2 par le serveur (migration 600000 de la pose n).
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

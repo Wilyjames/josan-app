@@ -1,0 +1,52 @@
+src/lib/__tests__/wortlaut-263-das-vertrauensdossier.test.js	NON PROUVÉ (paie, bouchon)	79/79	79/79	—	PAUSE_DEF is not a function
+src/lib/__tests__/hotfix-kaskade-la-cascade-ouverte-ne-repart-jamais-seule.test.js	NON PROUVÉ (paie, bouchon)	3/97	3/97	—	expected 'Cannot read properties of undefined (…' to match /paie-x konnten n
+src/lib/__tests__/wortlaut-263-der-ln-wird-digital.test.js	NON PROUVÉ (paie, bouchon)	38/38	38/38	—	PAUSE_DEF is not a function
+src/lib/ketten/__tests__/s3-unite-eine-kette-schlaegt-vor.test.js	NON PROUVÉ (paie, bouchon)	3/71	3/71	—	Cannot read properties of undefined (reading 'find')
+src/lib/__tests__/l5-kundenmodus.test.js	NON PROUVÉ (paie, bouchon)	48/48	48/48	—	PAUSE_DEF is not a function
+src/lib/__tests__/u2-der-dispo-adapter.test.js	NON PROUVÉ (paie, bouchon)	20/31	20/31	—	Cannot read properties of undefined (reading 'titles')
+src/lib/__tests__/l6-unterwegs.test.js	NON PROUVÉ (paie, bouchon)	30/30	30/30	—	PAUSE_DEF is not a function
+src/lib/ketten/__tests__/s3-kette-ersatz-vorbereiten.test.js	NON PROUVÉ (paie, bouchon)	17/26	17/26	—	Cannot read properties of null (reading 'gemeldet')
+src/lib/__tests__/u5-die-periodisierung-und-die-matrix.test.js	NON PROUVÉ (paie, bouchon)	39/39	39/39	—	PAUSE_DEF is not a function
+src/lib/__tests__/f1-der-plan-fuellt-die-checkliste.test.js	NON PROUVÉ (paie, bouchon)	26/30	26/30	—	Cannot set properties of undefined (setting 'addr')
+src/lib/dispo/__tests__/okt-umschluesseln.test.js	NON PROUVÉ (paie, bouchon)	28/34	28/34	—	Cannot read properties of undefined (reading 'name')
+src/lib/__tests__/p1-p54d1-urlaubsregel.test.js	NON PROUVÉ (paie, bouchon)	23/52	23/52	—	einTagEineKategorie is not a function or its return value is not iterable
+src/lib/__tests__/f1-jede-zone-unterschreibt-ihre-person.test.js	NON PROUVÉ (paie, bouchon)	15/17	15/17	—	Cannot read properties of undefined (reading 'titles')
+src/lib/__tests__/g2-arbzg-mesure-et-juge.test.js	NON PROUVÉ (paie, bouchon)	30/41	30/41	—	Cannot read properties of undefined (reading 'titles')
+src/lib/dokument/__tests__/of1-pdf-buero-1203.test.js	NON PROUVÉ (paie, bouchon)	17/17	17/17	—	PAUSE_DEF is not a function
+src/lib/assistent/__tests__/k-simulieren-un-champ-non-calcule-nest-pas-zero.test.js	NON PROUVÉ (paie, bouchon)	4/30	4/30	—	Cannot read properties of undefined (reading 'filter')
+src/lib/assistent/wissen/__tests__/voll-handeln-1213.test.js	NON PROUVÉ (paie, bouchon)	4/18	4/18	—	expected 'Was wäre wenn: konnte nicht gerechnet…' to match /^Ausfall Einsatzleit
+src/lib/__tests__/wortlaut-410-der-letzte-stand.test.js	NON PROUVÉ (paie, bouchon)	10/33	10/33	—	Cannot set properties of undefined (setting 'addr')
+src/lib/dokument/__tests__/of1-nummer-pdf-1203.test.js	NON PROUVÉ (paie, bouchon)	15/15	15/15	—	PAUSE_DEF is not a function
+src/lib/dokument/__tests__/wortlaut-336-337-das-original-wird-gefuellt.test.js	NON PROUVÉ (paie, bouchon)	14/14	14/14	—	PAUSE_DEF is not a function
+src/lib/dispo/__tests__/okt-essai-a-blanc.test.js	NON PROUVÉ (paie, bouchon)	5/13	5/13	—	Cannot read properties of undefined (reading 'titles')
+src/lib/__tests__/w2-planmerge-drei-wege.test.js	NON PROUVÉ (paie, bouchon)	27/30	27/30	—	"undefined" is not valid JSON
+src/lib/assistent/wissen/__tests__/j2-kette.test.js	NON PROUVÉ (paie, bouchon)	9/54	9/54	—	expected false to be true // Object.is equality
+src/lib/__tests__/f3-die-zeile-schreibt-zuerst.test.js	NON PROUVÉ (paie, bouchon)	6/20	6/20	—	expected undefined to be false // Object.is equality
+src/lib/__tests__/f1-die-checkliste-einer-a-nummer.test.js	NON PROUVÉ (paie, bouchon)	20/21	20/21	—	Cannot set properties of undefined (setting 'addr')
+src/lib/__tests__/b3-qualis-ungelesen.test.js	NON PROUVÉ (paie, bouchon)	5/30	5/30	—	Cannot read properties of undefined (reading 'filter')
+src/lib/__tests__/n325-der-stille-filter-nannte-seinen-grund-nicht.test.js	NON PROUVÉ (paie, bouchon)	13/14	13/14	—	Cannot read properties of undefined (reading 'filter')
+src/lib/__tests__/wortlaut-260-zonen-lnw-und-kontrolle.test.js	NON PROUVÉ (paie, bouchon)	17/17	17/17	—	PAUSE_DEF is not a function
+src/lib/__tests__/u2-der-zusatz-einer-tageszelle.test.js	NON PROUVÉ (paie, bouchon)	21/21	21/21	—	Cannot read properties of undefined (reading 'titles')
+src/lib/assistent/__tests__/s10-antwort-lesbar-und-hoerbar.test.js	NON PROUVÉ (paie, bouchon)	26/36	26/36	—	Cannot read properties of undefined (reading 'filter')
+src/lib/__tests__/sakra-gsmr-1203.test.js	NON PROUVÉ (paie, bouchon)	4/20	4/20	—	Cannot read properties of undefined (reading 'von')
+src/lib/__tests__/agenten-konf2-S10-letzter-atem-vormerken.test.js	NON PROUVÉ (paie, bouchon)	1/20	1/20	—	expected undefined to be 'KW37' // Object.is equality
+src/lib/assistent/wissen/__tests__/j3-josan-voll.test.js	NON PROUVÉ (paie, bouchon)	6/13	6/13	—	weekEinsaetze is not a function or its return value is not iterable
+src/lib/__tests__/wortlaut-532-kontowechsel-fichen.test.js	NON PROUVÉ (paie, bouchon)	5/13	5/13	—	la règle du 13.10 tient pour LUI: expected [] to have a length of 1 but got +0
+src/lib/dokument/__tests__/wortlaut-448-451-unterschrift-auf-dem-original.test.js	NON PROUVÉ (paie, bouchon)	14/14	14/14	—	PAUSE_DEF is not a function
+src/lib/__tests__/n286-der-dritte-schirm-rundete-den-cent-weg.test.js	NON PROUVÉ (paie, bouchon)	6/14	6/14	—	Cannot read properties of undefined (reading 'titles')
+src/lib/assistent/__tests__/k-vergleichen-eine-haelfte-ungelesen.test.js	NON PROUVÉ (paie, bouchon)	1/22	1/22	—	deux journées de huit heures font N minutes nettes: expected +0 to be N // O
+src/lib/__tests__/n428-nach-der-kollision-schrieb-die-veraltete-seite-unbedingt.test.js	NON PROUVÉ (paie, bouchon)	1/8	1/8	—	expected 18 to be 19 // Object.is equality
+src/lib/__tests__/agenten-reparatur-r21-dateiindex-und-kaskade.test.js	NON PROUVÉ (paie, bouchon)	7/20	7/20	—	Cannot read properties of undefined (reading 'titles')
+src/lib/dokument/__tests__/ln-buero-kopf-1212.test.js	NON PROUVÉ (paie, bouchon)	13/13	13/13	—	PAUSE_DEF is not a function
+src/lib/__tests__/baustelleCascade.test.js	NON PROUVÉ (paie, bouchon)	2/12	2/12	—	expected {} to deeply equal { mitarbeiter: [ { id: 'm' } ], …(1) }
+src/lib/smart/__tests__/smart-j-erfahrung-lage-band.test.js	NON PROUVÉ (paie, bouchon)	1/20	1/20	—	expected [] to deeply equal [ …(2) ]
+src/lib/__tests__/cpu-21-10-tout-refus-se-retient.test.js	NON PROUVÉ (paie, bouchon)	8/12	8/12	—	expected [] to have a length of 1 but got +0
+src/lib/__tests__/w4-vorschlaege-nie-ohne-stil.test.js	NON PROUVÉ (paie, bouchon)	5/21	5/21	—	expected true to be false // Object.is equality
+src/lib/__tests__/a5-der-wochenplan-ruft-die-neuen-tueren.test.js	NON PROUVÉ (paie, bouchon)	3/13	3/13	—	expected false to be true // Object.is equality
+src/lib/__tests__/n462-der-plan-ging-nur-an-die-die-schon-geantwortet-hatten.test.js	NON PROUVÉ (paie, bouchon)	5/11	5/11	—	Cannot set properties of undefined (setting 'addr')
+src/lib/__tests__/agenten-sentinelle-s1-die-woche-die-nie-angelegt-wurde.test.js	NON PROUVÉ (paie, bouchon)	6/7	6/7	—	la semaine courante manque bien au plan: expected null to be '07.09-13.09.26' //
+src/lib/__tests__/w4-kv-eigen-adapter.test.js	NON PROUVÉ (paie, bouchon)	1/8	1/8	—	expected [ 'app:stammdaten', …(41) ] to deeply equal [ 'app:stammdaten', …(46) ]
+src/lib/assistent/wissen/__tests__/j2-domaenen-abdeckung.test.js	NON PROUVÉ (paie, bouchon)	16/219	16/219	—	weekEinsaetze is not a function or its return value is not iterable
+src/lib/__tests__/agenten-geld-demo-kraftstoff-am-tag.test.js	NON PROUVÉ (paie, bouchon)	17/17	17/17	—	PAUSE_DEF is not a function
+src/lib/dispo/__tests__/woche-leeren.test.js	NON PROUVÉ (paie, bouchon)	13/13	13/13	—	Cannot read properties of undefined (reading 'blocks')
+src/lib/__tests__/menue-305-jede-quelle-hat-ihren-produzenten.test.js	NON PROUVÉ (paie, bouchon)	1/5	1/5	—	problemSchichten : paie-x#problemSchichten: expected 'undefined' to be 'fun

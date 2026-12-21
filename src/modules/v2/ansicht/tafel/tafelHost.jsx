@@ -4,7 +4,7 @@
 //  Clé AUS (concept:v2_ecran_tafel_1219 ou concept:v2_chiffres_1219 ≠ « an ») : `tafelDazu(el)` rend `el` LUI-MÊME (même
 //  objet) et l'écran n'est même pas chargé (import à la demande) → app identique à l'octet.
 // ============================================================
-import { faul } from "../../../../components/FaulerBildschirm.jsx";
+import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
 import { tafelAn } from "./schalter.js";
 
 const Bildschirm = faul(() => import("./V2Tafel.jsx").then((m) => ({ default: m.V2Tafel })), { still: true });

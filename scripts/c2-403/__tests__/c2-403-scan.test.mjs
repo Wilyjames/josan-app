@@ -49,11 +49,15 @@ describe("C2-403-SCAN ③ classement", () => {
   const vek = (ab, anon = true) => Object.fromEntries([...KONTEN_SCAN, "anon"].map((k) => [k, { http: k === "anon" ? (anon ? 401 : null) : ab.includes(k) ? 403 : null }]));
   it("42501 → 403 connecté, 401 anon ; autre code → rien", () => {
     expect([httpVon("42501", "ma"), httpVon("42501", "anon"), httpVon("55000", "ma"), httpVon("ok", "chefin")]).toEqual([403, 401, null, null]);
+    // C2-MUTATION-BANCS (I44) : 28000 (refus d'autorisation) compte comme 42501 — retiré, le banc restait vert
+    expect([httpVon("28000", "ma"), httpVon("28000", "anon")]).toEqual([403, 401]);
   });
   it("bureau seulement / une partie du bureau / tout le bureau / libre", () => {
     expect(urteil(vek(["ma", "ohne"])).klasse).toBe("nur-buero");
     expect(urteil(vek(["qm", "ma"])).klasse).toBe("profil");
     expect(urteil(vek([...BUERO])).klasse).toBe("alle");
+    // C2-MUTATION-BANCS (I44) : tout le bureau SAUF un profil = « profil », pas « alle » (seuil relâché : restait vert)
+    for (const sauf of BUERO) expect(urteil(vek(BUERO.filter((b) => b !== sauf))).klasse, sauf).toBe("profil");
     expect(urteil(vek([], false))).toEqual({ klasse: "frei", abgelehnt: [], anon401: false });
   });
   it("correctif : grant manquant → grant execute", () => {

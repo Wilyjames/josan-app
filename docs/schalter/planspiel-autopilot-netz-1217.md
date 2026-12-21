@@ -4,6 +4,8 @@
 Retour : clé absente ou différente de "an" → aucune ligne ajoutée et aucune lecture de plus (`autopilot_stufen_lesen` n'est pas appelé) : la ville d'hier, à l'octet.
 N'agit que là où `concept:planspiel_1215` est « an ».
 
+**Profil** : Leitung im Planspiel (Einstellen): Autopilot- und Netz-Stufe; Autopilot „Ja“ nur Geschäftsführung (`chefin`). Kein Lohn, kein Geld. Rechte unverändert.
+
 **Pourquoi** : plan de travail 17.12, lot A3 (Chefin) — régler l'Autopilot par domaine et la Netz-Stufe 0–3 depuis la ville.
 
 **Ce que fait la clé** :

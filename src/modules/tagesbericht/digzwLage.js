@@ -62,7 +62,7 @@ export function uebersichtLage(d, gesten = {}) {
 }
 
 // ---------------------------------------------------------------- ② Kalender
-export function kalenderLage({ gesamt = null, personen = 0, periode = "" }, gesten = {}) {
+export function kalenderLage({ gesamt = null, personen = 0, periode = "", fehler = null }, gesten = {}) { if (fehler) return { fehler };   /* fix:kein_falsches_gruen_1219 : lecture tombée ≠ « noch keine Berichte » (fehler n'arrive que sous la clé) */
   const g = gesamtGemessen(gesamt);
   const offen = g ? Number(g.offen) || 0 : null;
   const ue = g && chiffres1216An() && Number.isInteger(g.heuteOffen) ? Math.max(0, offen - g.heuteOffen) : offen; const ton = !g ? "grau" : ue ? (g.quote !== null && g.quote < 0.8 ? "rot" : "orange") : "ok";   /* FIX-CHIFFRES 16.12 G2 (hotfix:chiffres_1216) : la couleur sur les jours clos, « heute offen » à part ; AUS : ue = offen */
@@ -83,7 +83,7 @@ export function kalenderLage({ gesamt = null, personen = 0, periode = "" }, gest
 }
 
 // ---------------------------------------------------------------- ③ Berichte
-export function berichteLage({ heute = [], gesehen = new Set(), personen = 0 }, gesten = {}) {
+export function berichteLage({ heute = [], gesehen = new Set(), personen = 0, fehler = null }, gesten = {}) { if (fehler) return { fehler };   /* fix:kein_falsches_gruen_1219 : lecture du jour tombée ≠ « kein Bericht fällig » */
   const n = heute.length;
   const ab = heute.filter((x) => x && x.abgegeben);
   const ungelesen = ab.filter((x) => !gesehen.has(x.profil_id));
@@ -200,11 +200,11 @@ export function zieleLage(lage) {
   if (lage.fehler) return { fehler: lage.fehler };
   const fz = lage.funktionsziele || [], fn = lage.funktionen || [], ez = lage.entwicklung || [];
   const mitZiel = new Set(fz.map((z) => z.funktion_id));
-  const ohne = fn.filter((f) => !mitZiel.has(f.id)).length;
-  const ton = lage.laedt ? "grau" : !fz.length ? "orange" : ohne ? "orange" : "ok";
+  const ohne = lage.funktionen === null ? null : fn.filter((f) => !mitZiel.has(f.id)).length;   // null : Funktionen non lues (fix:kein_falsches_gruen_1219 seulement)
+  const ton = lage.laedt ? "grau" : !fz.length ? "orange" : ohne === null ? "grau" : ohne ? "orange" : "ok";
   return {
     anker: "digzw.lage.ziele", ueber: `Ziele · ${lage.quartal || ""}`.replace(/ · $/, ""),
-    titel: lage.laedt ? "Ziele werden geladen" : !fz.length ? "Noch kein Funktionsziel in diesem Quartal" : ohne ? `${ohne} ${wort(ohne, "Funktion hat", "Funktionen haben")} noch kein Ziel` : "Jede Funktion hat ein Ziel",
+    titel: lage.laedt ? "Ziele werden geladen" : !fz.length ? "Noch kein Funktionsziel in diesem Quartal" : ohne === null ? "Funktionen nicht gelesen" : ohne ? `${ohne} ${wort(ohne, "Funktion hat", "Funktionen haben")} noch kein Ziel` : "Jede Funktion hat ein Ziel",
     satz: "Ziele steuern die Arbeit, sie bewerten keine Person.",
     status: { ton, text: ton === "ok" ? "Vollständig" : ton === "grau" ? "Noch nichts gemessen" : "Ziel fehlt" },
     zahlen: lage.laedt ? [] : [

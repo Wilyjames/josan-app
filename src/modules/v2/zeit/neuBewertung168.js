@@ -38,7 +38,7 @@ export function neuberechnenEinrichten(pose) {
 
 export const neuberechnenAn = () => { if (!anLeser) return false; try { return anLeser() === true; } catch { return false; } };
 const motorVon = (o) => (o && o.motor && typeof o.motor === "object" ? o.motor : MOTOR);
-const istAn = (o) => !!motorVon(o) && (o && typeof o.an === "boolean" ? o.an : neuberechnenAn());
+const istAn = (o) => !!motorVon(o) && (o && typeof o.an === "boolean" ? o.an : neuberechnenAn()); const einheit = (o) => { const m = motorVon(o); try { return !!m && typeof m.entscheidung168 === "function" && typeof m.neubewertenEinheitAn === "function" && m.neubewertenEinheitAn() === true; } catch { return false; } };   // fix:v2_neubewerten_einheit_1220 : lue par le moteur posé (zeit reste pur)
 
 /** Les 5 noms de l'ancien moteur → la ligne du tableau unique. */
 export const ZEILE_VON_ALT = Object.freeze({
@@ -55,7 +55,7 @@ export function neuBewerten168(aenderung, dossier = {}, o = {}) {
   if (!istAn(o)) return alt;
   const zeile = ZEILE_VON_ALT[aenderung.art];
   const z = motorVon(o).ZEILEN_168[zeile];
-  return { ...alt, text: z.entscheidung, zeile, aenderung: z.aenderung, invalidierungText: z.invalidierung };
+  return { ...alt, text: z.entscheidung, zeile, aenderung: z.aenderung, invalidierungText: z.invalidierung, ...(einheit(o) ? { entscheidung: motorVon(o).entscheidung168([zeile], { folgenGeaendert: !!dossier.folgenGeaendert }) } : {}) };   // fix:v2_neubewerten_einheit_1220 : la règle du seul tableau (AUS : rien)
 }
 export { AENDERUNGEN };
 
@@ -82,7 +82,7 @@ export function neuBewertungLauf(alt, neu, o = {}) {
   const aenderungen = aenderungenErkennen(a, n, { zusaetzlich: o.zusaetzlich || [] });
   const inv = invalidierung(a, n, aenderungen);
   const freigabe = o.dossier ? freigabePruefen(o.dossier, a, n, { belegt: o.belegt || {}, neuerBetrag: o.neuerBetrag ?? null, zusaetzlich: o.zusaetzlich || [] }) : null;
-  return { ...nr, aenderungen, ...inv, freigabe };
+  return { ...nr, aenderungen, ...inv, freigabe, ...(einheit(o) ? { entscheidung: motorVon(o).entscheidung168(inv.zeilen.map((z) => z.zeile), { folgenGeaendert: !!(freigabe && freigabe.neueFreigabe) }) } : {}) };   // fix:v2_neubewerten_einheit_1220
 }
 
 // Le point de branchement : `lauf` (anschluss/echt.js) appelle `neuBewertungMerken(wert)` après chaque calcul NEUF.

@@ -35,7 +35,7 @@ export function meineProfile(ich = undefined) {
     const l = Array.isArray(a.droles) && a.droles.length ? a.droles : a.drole ? [a.drole] : [];
     return [...new Set(l.map(String).filter(Boolean))];
   } catch { return []; }
-}
+} import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ meineProfile });   // A61 (QUELLEN) : déposé pour la V2 (kern/appTor.js)
 const traegt = (liste, ich) => meineProfile(ich).some((p) => liste.includes(p));
 
 /** G1 : la carte « Regler & Simulation » est-elle montrée ? AUS : oui (l'écran d'aujourd'hui). */

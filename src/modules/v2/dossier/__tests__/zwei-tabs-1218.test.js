@@ -78,6 +78,12 @@ describe("② clé AN : réservation avant l'ordre", () => {
       .toEqual({ lief: false, grund: "inzwischen_geaendert", text: INZWISCHEN_TEXT, code: "40001" });
     expect(w.log.some((x) => x[0] === "handeln")).toBe(false);
   });
+  it("PT409 à la réservation (20261219640000, RECETTE #265 : 40001 → PT409) : le même « inzwischen geändert », aucun ordre", async () => {
+    const w = welt({ reservieren: { fehler: true, code: "PT409" } });
+    expect(await entscheiden(D, "var-a", { handeln: w.handeln, rpc: w.rpc, karte: BEIDE_AN, nein: w.nein }))
+      .toEqual({ lief: false, grund: "inzwischen_geaendert", text: INZWISCHEN_TEXT, code: "PT409" });
+    expect(w.log.some((x) => x[0] === "handeln")).toBe(false);
+  });
   it("autre code à la réservation : server ; hors ligne (levée ou sans code) : vernetzung ; aucun ordre", async () => {
     const w1 = welt({ reservieren: { fehler: true, code: "55000" } });
     expect(await entscheiden(D, "var-a", { handeln: w1.handeln, rpc: w1.rpc, karte: BEIDE_AN })).toEqual({ lief: false, grund: "server", code: "55000" });

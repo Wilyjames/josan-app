@@ -5,8 +5,9 @@
 //  le motif s'ajoute. Jamais de montée vers « bereit ». L'id ne change pas (le même dans Lage, Wochenplan, Vergleich).
 //  PUR : importe le kern et le registre.
 // ============================================================
-import { pruefeVerdikt, datenFehlen, GRUND, ZUSTAND_TEXT } from "../kern/index.js";
+import { pruefeVerdikt, ZUSTAND_TEXT } from "../kern/vertrag.js"; import { datenFehlen, GRUND } from "../kern/verdikt.js";
 import { pflichtQuellen } from "./quellen.js";
+import { bedarfDoppeltOhneId } from "./personalKeineId1220.js";   // fix:v2_personal_ohne_id_1220 (AUS : le même grund)
 
 /** Les sources obligatoires des domaines qui ne sont pas « gelesen » dans un résultat d'`anschlussLesen`. */
 export function fehlendeQuellen(anschluss, domaenen) {
@@ -24,7 +25,7 @@ export function mitDatenstand(v, anschluss, domaenen = ["personal"]) {
   const fehlt = fehlendeQuellen(anschluss, domaenen);
   const quellen = { ...(v && v.quellen ? v.quellen : {}) };
   for (const n of pflichtQuellen(domaenen)) quellen[n] = anschluss && anschluss.quellen && anschluss.quellen[n] === "gelesen" ? (quellen[n] === "nicht gelesen" ? "nicht gelesen" : "gelesen") : "nicht gelesen";
-  const gruende = (v && Array.isArray(v.gruende) ? v.gruende : []).map((g) => ({ ...g }));
+  const gruende = (v && Array.isArray(v.gruende) ? v.gruende : []).map((g) => bedarfDoppeltOhneId({ ...g }, anschluss));
   let zustand = v && v.zustand;
   if (fehlt.length) {
     if (zustand === "bereit") zustand = "zu_bestaetigen";

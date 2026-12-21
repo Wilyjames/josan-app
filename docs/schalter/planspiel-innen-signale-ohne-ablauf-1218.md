@@ -3,6 +3,8 @@
 **Clé** : `read_from["planspiel:innen_signale_1218"]` = "an". C'est la clé EXISTANTE de l'intérieur des Signale (PLANSPIEL-2) ; aucune clé neuve. Elle est AUS par défaut, côté client seulement : aucune fonction serveur neuve, aucune migration, aucune écriture.
 **Rückweg** : clé absente, illisible ou différente de "an" → `host/innen.js#innenLesen` rend `{ art: "aus" }` : rien n'est lu, rien ne s'ouvre, la ville d'hier à l'octet.
 
+**Profil** : Büro-Profile mit Planspiel und Innerem der Signale — nur lesend; Glocken des Speicher-Spiegel-Fehlers nur für den Administrator (`master`), „Pilot anhalten“ nur für die Geschäftsführung (`chefin`). Rechte unverändert.
+
 **Pourquoi** : ordre du Chef, « tous les Signale, chaque élément ouvre un intérieur ». Le catalogue V2 (`src/modules/signale1216/signalPlan.js`) a 5 types qui n'ont aucun Ablauf (`ohneAblauf`) et aucun intérieur dans le Planspiel :
 
 | Type | Ce qu'il dit | Pourquoi sans Ablauf (catalogue) |

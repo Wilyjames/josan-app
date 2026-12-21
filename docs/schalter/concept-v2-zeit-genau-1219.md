@@ -36,3 +36,8 @@ même liste qu'avant, le moteur aktiviert rend la même sortie (prouvé par le b
 En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Banc** : `src/modules/v2/zeit/__tests__/zeit-genau-1219.test.js` (UTC + Europe/Berlin).
+
+## Sichtbar (Simulation C2-ALLUMAGE-REJEU, I133, 19.12.2026)
+
+- **Bildschirm** : Wochenplan V2 › Zeitleiste (`src/modules/v2/ansicht/zeit/V2ZeitBand.jsx`), **erst mit `concept:v2_ecran_zeit_1219`** (n° 30 der Reihenfolge,
+  der diese Clé voraussetzt). Allein (n° 16) : keine sichtbare Änderung — erwartet ; die Wirkung erscheint mit n° 30 auf dem Wochenplan.

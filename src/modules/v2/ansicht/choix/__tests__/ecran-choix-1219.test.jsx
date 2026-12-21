@@ -5,7 +5,7 @@
 // est gardée, la référence reste derrière ; ④ interface (pas de <select>, pas de px, « Std. », « nicht gemessen »).
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -62,7 +62,7 @@ describe("concept 7.5 + 8.2 · ① clé AUS = hôte identique", () => {
   });
 });
 
-describe("concept 7.5 · degré de certitude affiché sur trois niveaux", () => {
+describe("concept 7.5 · degré de certitude affiché sur trois niveaux", () => { beforeEach(() => karte({ "concept:v2_faisable_1219": "an" })); it("clé concept:v2_faisable_1219 AUS : rien n'est calculé, la carte « Gewissheit » n'est pas rendue (l'Abwägung reste)", () => { karte({}); expect(gewissheitTafel()).toBe(null); const html = r(h(Inhalt)); expect(html).not.toContain('data-choix="gewissheit"'); expect(html).toContain('data-choix="abwaegung"'); });   // BESOIN choix-tor : le calcul passe par la porte anfrageTor.js
   it("Fuhrpark gelesen : solution conditionnelle, niveau 2, conditions et dates dites, jamais « optimal »", () => {
     const t = gewissheitTafel();
     expect(t.antwort).toBe("plaene");

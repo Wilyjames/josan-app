@@ -6,6 +6,8 @@ ligne du journal ne donne alors aucun droit ; `zwilling_vertretung_rechte_erteil
 `supabase/rollback/20261217200500_fix_vertretung_recht_inverse.sql` (rollen_von au corps de c14 à l'octet ; fonctions
 retirées ; le journal `zwilling_vertretung_recht` reste, pour la trace). Aucun DELETE.
 
+**Profil** : Vertretung (anwesendes Konto) erhält für den Tag die Rechte des abwesenden Profils — nie `lohn` noch `master`; die Leitung kann sie entziehen. Rechte: tageweise erweitert.
+
 **Ce que fait la clé** (FIX-PROFILS lot 6, audit 2 B2) : le suppléant recevait l'étape du titulaire absent, mais ni l'écran
 ni le droit d'écrire pour la faire. Sous la clé :
 - `zwilling_vertretung_rechte_erteilen(p_tag)` (service_role, une fois par jour) : pour chaque profil absent ce jour

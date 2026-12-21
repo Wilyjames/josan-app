@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
-import { tt } from "../../../i18n.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js";
 import { planWirkungJetzt, planWirkungAbonnieren, planWirkungSchliessen, planWirkungRueckgaengig, nochAktuell } from "../../../lib/planung/planWirkung.js";
 import { wirkungRechnen, stundenText } from "./wirkungRechnen.js";
 
@@ -75,13 +75,13 @@ function Feld({ titel, pille, ton, anker, children }) {
 
 function useStand() { return useSyncExternalStore(planWirkungAbonnieren, planWirkungJetzt, planWirkungJetzt); }
 
-function useProjekte(an) {
+export const PROJEKTE_NICHT_GELESEN = Object.freeze([]); function useProjekte(an) {   // fix:kein_falsches_gruen_1219 : projets non lus ≠ « nicht berührt »
   const q = useQuery({
     queryKey: ["projekte"], enabled: an, staleTime: 60000,
-    queryFn: async () => { const { projekteRepository } = await import("../../projekte/repository.js"); return projekteRepository.liste(); },
+    queryFn: async () => { if (dossierAuditAn()) { const [{ sGetStand }, { PROJEKTE_KEY }] = await Promise.all([import("../../../lib/storage.js"), import("../../projekte/logic.js")]); const r = await sGetStand(PROJEKTE_KEY, []); if (r.gefallen) throw new Error("projekte nicht gelesen"); return r.wert; } const { projekteRepository } = await import("../../projekte/repository.js"); return projekteRepository.liste(); },   // fix:dossier_audit_1219 : liste() rend le repli [] quand la lecture tombe (jamais isError)
   });
   if (!an) return null;
-  if (q.isError) return [];
+  if (q.isError && dossierAuditAn()) return PROJEKTE_NICHT_GELESEN; if (q.isError) return keinFalschesGruenAn() ? PROJEKTE_NICHT_GELESEN : [];
   return Array.isArray(q.data) ? q.data : null;
 }
 
@@ -109,13 +109,13 @@ export function PlanWirkungInhalt({ stand, projekte }) {
     stunden: stundenZeilen.some((s) => s.stufeNach === "over") ? "gefahr" : "still",
     arbzg: w.arbzg.neu.length ? "gefahr" : w.arbzg.behoben.length ? "ok" : "still",
     abdeckung: !w.abdeckung.length ? "still" : abdeckungFehlt > abdeckungVor ? "gefahr" : abdeckungFehlt === 0 ? "ok" : "warn",
-    lv: !w.lv.gelesen ? "still" : w.lv.zeilen.some((z) => !z.imLv) ? "warn" : w.lv.zeilen.length ? "info" : "still",
+    lv: projekte === PROJEKTE_NICHT_GELESEN ? "warn" : !w.lv.gelesen ? "still" : w.lv.zeilen.some((z) => !z.imLv) ? "warn" : w.lv.zeilen.length ? "info" : "still",
   };
   const pille = {
     stunden: stundenZeilen.length ? mit(w.stunden.length === 1 ? "{n} Person" : "{n} Personen", { n: w.stunden.length }) : tt("unverändert"),
     arbzg: w.arbzg.neu.length ? mit("{n} neu", { n: w.arbzg.neu.length }) : w.arbzg.behoben.length ? mit("{n} behoben", { n: w.arbzg.behoben.length }) : tt("keine neue Grenze"),
     abdeckung: !w.abdeckung.length ? tt("ohne Änderung") : abdeckungFehlt === 0 ? tt("vollständig") : mit("{n} fehlt", { n: abdeckungFehlt }),
-    lv: !w.lv.gelesen ? tt("wird gelesen") : w.lv.zeilen.length ? mit(w.lv.zeilen.length === 1 ? "{n} Position" : "{n} Positionen", { n: w.lv.zeilen.length }) : tt("nicht berührt"),
+    lv: projekte === PROJEKTE_NICHT_GELESEN ? tt("nicht gelesen") : !w.lv.gelesen ? tt("wird gelesen") : w.lv.zeilen.length ? mit(w.lv.zeilen.length === 1 ? "{n} Position" : "{n} Positionen", { n: w.lv.zeilen.length }) : tt("nicht berührt"),
   };
 
   return (
@@ -174,7 +174,7 @@ export function PlanWirkungInhalt({ stand, projekte }) {
           ) : <p className="pwb-leer">{tt("Die Sollbesetzung der betroffenen Schichten bleibt, wie sie war.")}</p>}
         </Feld>
         <Feld titel="LV" anker="plan-wirkung.lv" ton={ton.lv} pille={pille.lv}>
-          {!w.lv.gelesen ? <p className="pwb-leer">{tt("Die Projekte werden gelesen …")}</p>
+          {projekte === PROJEKTE_NICHT_GELESEN ? <p className="pwb-leer" data-anker="plan-wirkung.lv-nicht-gelesen">{tt("Projekte nicht gelesen — LV-Wirkung nicht geprüft.")}</p> : !w.lv.gelesen ? <p className="pwb-leer">{tt("Die Projekte werden gelesen …")}</p>
             : w.lv.zeilen.length ? (
               <ul className="pwb-l">
                 {w.lv.zeilen.map((z) => (

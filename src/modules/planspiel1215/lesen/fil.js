@@ -18,6 +18,22 @@
 //  Pur : ni React, ni réseau, ni horloge, ni stockage (l'heure du dernier regard arrive en entrée).
 // ============================================================
 import { namenRegel } from "./innen/_innen.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";            // le libellé d'un rôle, comme l'écran Verlauf de l'app (VerlaufView : DROLE_LABEL[r] || r)
+import { AKTION_LABEL, aktionLabel } from "../../verlauf/aktionen.js";   // les mots de l'écran Verlauf de l'app (table balayée du dépôt, sans import)
+
+// FIL 1219 (captures de PLANSPIEL) : le rôle s'affichait en identifiant (« chefin »), l'action telle que stockée, sans umlaut
+// (« bestaetigt », « stufe geaendert »). Le rôle → DROLE_LABEL ; l'action → le mot de l'écran Verlauf (AKTION_LABEL) ; deux valeurs
+// vues dans le journal et absentes de cette table → leur mot avec umlaut, ici seulement. Une valeur inconnue reste telle quelle.
+export const AKTION_ZUSATZ = Object.freeze({ uebergeben: "Übergeben", stufe_geaendert: "Stufe geändert" });
+export function rolleText(r) { const k = textOf(r).trim(); return Object.prototype.hasOwnProperty.call(DROLE_LABEL, k) ? DROLE_LABEL[k] : k; }
+export function aktionWort(a) {
+  const k = textOf(a).trim(), u = k.replace(/ /g, "_");
+  if (!k) return "";
+  if (Object.prototype.hasOwnProperty.call(AKTION_LABEL, k)) return AKTION_LABEL[k];
+  if (Object.prototype.hasOwnProperty.call(AKTION_LABEL, u)) return AKTION_LABEL[u];
+  if (Object.prototype.hasOwnProperty.call(AKTION_ZUSATZ, u)) return AKTION_ZUSATZ[u];
+  return aktionLabel(k);   // famille à préfixe de l'app ; sinon la valeur, « _ » → espace (comme avant)
+}
 
 /** Les bâtiments de la ville (étude §D.9), avec leur nom allemand. */
 export const GEBAEUDE = Object.freeze({
@@ -137,7 +153,8 @@ export function filZeile(e, { name = () => "" } = {}) {
   return {
     id: textOf(e.id) || textOf(e._server && e._server.id), ts: e.ts, datumBerlin: datum, zeitBerlin: zeit,
     gebaeude, gebaeudeName: GEBAEUDE[gebaeude] || "ohne Gebäude", domaene, aktion: aktion.replace(/_/g, " "),
-    objekt, rolle: textOf(e.rolle) || "", akteur: geschuetzt ? "" : name(textOf(e.akteur).trim()),
+    aktionText: geschuetzt || aktion === "Antrag" ? aktion : aktionWort(aktion),
+    objekt, rolle: textOf(e.rolle) || "", rolleText: rolleText(e.rolle), akteur: geschuetzt ? "" : name(textOf(e.akteur).trim()),
     geschuetzt, dossier, anzahl: 1,
   };
 }

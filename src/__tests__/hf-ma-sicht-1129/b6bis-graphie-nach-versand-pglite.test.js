@@ -22,6 +22,7 @@
 //  ROUGE sur cafbf413a4 (fichiers de prod d'eab71a3d38, sans 20261129960000/960100) : ①, ③ (pk-1), ⑥, ⑦ ; et les cas
 //  neufs de (β) ⑤b, ⑩, ⑪, ⑫, ⑭, ⑮ (la clé « # » n'existe pas encore). VERT sur la pointe m9/hf-b6bis-maid.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -407,7 +408,7 @@ describe("M9 B6bis · les deux migrations et leurs inverses (PGlite)", () => {
       const vor = await stand(w);
       expect(vor[FN[0]].m, "B6 d'avant : le corps de 901800 (md5 ec8f501c relevé en prod par la coordination)").toBe("ec8f501cb3ec551c4a61df4f86ad144f");
       expect(vor[FN[1]].m, "wkarte d'avant : la définition d'après 950000 (à relire contre la prod)").toBe("4b0e29ebb1c26cbe79a41c3d0cde1208");
-      for (const f of [...MIGS, ...MIGS]) await w.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8"));
+      for (const f of [...MIGS, ...MIGS]) await w.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8")));
       const nach = await stand(w);
       for (const f of FN) {
         expect(nach[f].d, f).not.toBe(vor[f].d);
@@ -416,7 +417,7 @@ describe("M9 B6bis · les deux migrations et leurs inverses (PGlite)", () => {
         expect(plus.filter((l) => !minus.includes(l)).length, `${f} : des lignes AJOUTÉES`).toBeGreaterThan(0);
         expect(minus.filter((l) => !plus.includes(l)), `${f} : aucune ligne retirée ni changée`).toEqual([]);
       }
-      for (const f of INV) await w.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback", f), "utf8"));
+      for (const f of INV) await w.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/rollback", f), "utf8")));
       expect(await stand(w), "inverses : l'état d'après 950000").toEqual(vor);
     } finally { await w.close(); }
   }, 600000);

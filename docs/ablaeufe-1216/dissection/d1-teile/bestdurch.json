@@ -8,9 +8,9 @@
         "src/modules/bestaetigung/hooks.js:131",
         "src/modules/bestaetigung/befehle.js:133",
         "src/modules/bestaetigung/befehle.js:212",
-        "src/modules/bestaetigung/repository.js:215",
-        "src/modules/bestaetigung/repository.js:328",
-        "src/modules/bestaetigung/repository.js:388"
+        "src/modules/bestaetigung/repository.js:219",
+        "src/modules/bestaetigung/repository.js:333",
+        "src/modules/bestaetigung/repository.js:393"
       ],
       "ecrit": [
         {
@@ -40,7 +40,7 @@
         "ma.confProjektionSetzen"
       ],
       "profil": "mitarbeiter",
-      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) + src/modules/bestaetigung/repository.js:83 (antwortRechtFehler : nur die eigene Schicht) + src/modules/bestaetigung/befehle.js:158 (rechte) + supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql + supabase/migrations/20261107180000_ps01_conf2_inhalt_richter.sql",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) + src/modules/bestaetigung/repository.js:84 (antwortRechtFehler : nur die eigene Schicht) + src/modules/bestaetigung/befehle.js:158 (rechte) + supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql + supabase/migrations/20261107180000_ps01_conf2_inhalt_richter.sql",
       "peutAussi": [
         "einsatzleiter",
         "master",
@@ -49,25 +49,25 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/bestaetigung/repository.js:403",
+          "ou": "src/modules/bestaetigung/repository.js:408",
           "quoi": "zuweisungStatusNotif an die Einsatzplanung (« X hat bestätigt / abgesagt / ist unsicher »), mit Instant",
           "devrait": false
         },
         {
           "type": "cloche",
-          "ou": "src/modules/bestaetigung/repository.js:61",
+          "ou": "src/modules/bestaetigung/repository.js:62",
           "quoi": "melde → notificationsRepository.sende (Durchreiche der Cloche)",
           "devrait": false
         },
         {
           "type": "cloche",
-          "ou": "src/modules/bestaetigung/repository.js:407",
+          "ou": "src/modules/bestaetigung/repository.js:412",
           "quoi": "solde la cloche « Bitte bestätigen » du MA (schichtGlockenErledigen)",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:224",
+          "ou": "src/modules/bestaetigung/repository.js:228",
           "quoi": "schicht_<status> (vorher → nachher, Grund, Quelle)",
           "devrait": false
         },
@@ -97,9 +97,9 @@
         "src/modules/bestaetigung/befehle.js:246",
         "src/modules/bestaetigung/befehle.js:270",
         "src/modules/bestaetigung/befehle.js:508",
-        "src/modules/bestaetigung/repository.js:271",
-        "src/modules/bestaetigung/repository.js:337",
-        "src/modules/bestaetigung/repository.js:417"
+        "src/modules/bestaetigung/repository.js:276",
+        "src/modules/bestaetigung/repository.js:342",
+        "src/modules/bestaetigung/repository.js:422"
       ],
       "ecrit": [
         {
@@ -126,24 +126,24 @@
         "bestaetigung.schichtBeantworten"
       ],
       "profil": "mitarbeiter",
-      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) + src/modules/bestaetigung/repository.js:415 (antwortRechtFehler) + src/modules/bestaetigung/befehle.js:250 (rechte OHNE) + supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) + src/modules/bestaetigung/repository.js:420 (antwortRechtFehler) + src/modules/bestaetigung/befehle.js:250 (rechte OHNE) + supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql",
       "peutAussi": [],
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/bestaetigung/repository.js:438",
+          "ou": "src/modules/bestaetigung/repository.js:443",
           "quoi": "zuweisungStatusNotif woche:true « Ganze Woche bestätigt » an die Einsatzplanung",
           "devrait": false
         },
         {
           "type": "cloche",
-          "ou": "src/modules/bestaetigung/repository.js:444",
+          "ou": "src/modules/bestaetigung/repository.js:449",
           "quoi": "schließt die Glocken « Bitte bestätigen » jeder Schicht ab",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:273",
+          "ou": "src/modules/bestaetigung/repository.js:278",
           "quoi": "woche_bestaetigt (Liste der Schichten)",
           "devrait": false
         },
@@ -163,7 +163,7 @@
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:421",
         "src/modules/bestaetigung/befehle.js:284",
         "src/modules/bestaetigung/befehle.js:317",
-        "src/modules/bestaetigung/repository.js:719"
+        "src/modules/bestaetigung/repository.js:724"
       ],
       "ecrit": [
         {
@@ -194,7 +194,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:733",
+          "ou": "src/modules/bestaetigung/repository.js:738",
           "quoi": "whatsapp_rueckmeldung_erfasst (Quelle, Grund, umfang)",
           "devrait": false
         }
@@ -209,9 +209,9 @@
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:469",
         "src/modules/bestaetigung/befehle.js:327",
         "src/modules/bestaetigung/befehle.js:338",
-        "src/modules/bestaetigung/repository.js:863",
-        "src/modules/bestaetigung/repository.js:872",
-        "src/modules/bestaetigung/repository.js:879",
+        "src/modules/bestaetigung/repository.js:868",
+        "src/modules/bestaetigung/repository.js:877",
+        "src/modules/bestaetigung/repository.js:884",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:241",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:242"
       ],
@@ -253,19 +253,19 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:882",
+          "ou": "src/modules/bestaetigung/repository.js:887",
           "quoi": "whatsapp_rueckmeldung_validiert (angewendet/übersprungen)",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:874",
+          "ou": "src/modules/bestaetigung/repository.js:879",
           "quoi": "whatsapp_rueckmeldung_erfasst (cas M3 b : saisie rangée à la validation)",
           "devrait": false
         },
         {
           "type": "cloche",
-          "ou": "src/modules/bestaetigung/repository.js:895",
+          "ou": "src/modules/bestaetigung/repository.js:900",
           "quoi": "schließt die Glocken « Bitte bestätigen » des MA für die abgedeckten Schichten ab",
           "devrait": false
         },
@@ -285,8 +285,8 @@
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:537",
         "src/modules/bestaetigung/befehle.js:367",
         "src/modules/bestaetigung/befehle.js:375",
-        "src/modules/bestaetigung/repository.js:813",
-        "src/modules/bestaetigung/repository.js:814",
+        "src/modules/bestaetigung/repository.js:818",
+        "src/modules/bestaetigung/repository.js:819",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:242"
       ],
       "ecrit": [
@@ -327,7 +327,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:819",
+          "ou": "src/modules/bestaetigung/repository.js:824",
           "quoi": "whatsapp_rueckmeldung_zurueckgenommen (Grund)",
           "devrait": false
         },
@@ -344,7 +344,7 @@
       "titre_de": "Rückmeldung verwerfen",
       "appels": [
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:503",
-        "src/modules/bestaetigung/repository.js:929"
+        "src/modules/bestaetigung/repository.js:934"
       ],
       "ecrit": [
         {
@@ -371,7 +371,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:934",
+          "ou": "src/modules/bestaetigung/repository.js:939",
           "quoi": "whatsapp_rueckmeldung_verworfen (Grund Pflicht à l'écran, facultatif à la porte)",
           "devrait": false
         }
@@ -384,7 +384,7 @@
       "appels": [
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:344",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:345",
-        "src/modules/bestaetigung/repository.js:785"
+        "src/modules/bestaetigung/repository.js:790"
       ],
       "ecrit": [
         {
@@ -434,7 +434,7 @@
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:786",
+          "ou": "src/modules/bestaetigung/repository.js:791",
           "quoi": "bestaetigung_erinnert (namen, anzahl)",
           "devrait": false
         },
@@ -451,7 +451,7 @@
       "titre_de": "Per WhatsApp erinnern (eine Person)",
       "appels": [
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:686",
-        "src/modules/bestaetigung/repository.js:785"
+        "src/modules/bestaetigung/repository.js:790"
       ],
       "ecrit": [
         {
@@ -484,7 +484,7 @@
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:786",
+          "ou": "src/modules/bestaetigung/repository.js:791",
           "quoi": "bestaetigung_erinnert",
           "devrait": false
         }
@@ -498,7 +498,7 @@
         "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:245",
         "src/modules/bestaetigung/befehle.js:439",
         "src/modules/bestaetigung/befehle.js:469",
-        "src/modules/bestaetigung/repository.js:215",
+        "src/modules/bestaetigung/repository.js:219",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:241"
       ],
       "ecrit": [
@@ -534,19 +534,19 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/bestaetigung/repository.js:403",
+          "ou": "src/modules/bestaetigung/repository.js:408",
           "quoi": "zuweisungStatusNotif « bestätigt » à l'Einsatzplanung",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:224",
+          "ou": "src/modules/bestaetigung/repository.js:228",
           "quoi": "schicht_bestaetigt avec ablehnungKorrigiert, vorherGrund",
           "devrait": false
         },
         {
           "type": "cloche",
-          "ou": "src/modules/bestaetigung/repository.js:407",
+          "ou": "src/modules/bestaetigung/repository.js:412",
           "quoi": "solde la cloche « Bitte bestätigen »",
           "devrait": false
         },
@@ -564,7 +564,7 @@
       "appels": [
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:903",
-        "src/modules/bestaetigung/repository.js:958"
+        "src/modules/bestaetigung/repository.js:963"
       ],
       "ecrit": [
         {
@@ -589,7 +589,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:962",
+          "ou": "src/modules/bestaetigung/repository.js:967",
           "quoi": "planungs_fall_entschieden",
           "devrait": false
         }
@@ -600,10 +600,10 @@
       "id": "bestaetigung.abwesenheitAbgleichen",
       "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
       "appels": [
-        "src/modules/bestaetigung/repository.js:1049",
-        "src/modules/bestaetigung/repository.js:1050",
-        "src/modules/bestaetigung/repository.js:1058",
-        "src/modules/bestaetigung/repository.js:1066"
+        "src/modules/bestaetigung/repository.js:1054",
+        "src/modules/bestaetigung/repository.js:1055",
+        "src/modules/bestaetigung/repository.js:1063",
+        "src/modules/bestaetigung/repository.js:1071"
       ],
       "ecrit": [
         {
@@ -631,7 +631,7 @@
         "bestaetigung.schichtBeantworten"
       ],
       "profil": "einsatzleiter",
-      "droit": "src/modules/bestaetigung/repository.js:1090 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+      "droit": "src/modules/bestaetigung/repository.js:1095 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
       "peutAussi": [
         "master",
         "chefin"
@@ -639,13 +639,13 @@
       "signaux": [
         {
           "type": "notification",
-          "ou": "src/modules/bestaetigung/repository.js:1070",
+          "ou": "src/modules/bestaetigung/repository.js:1075",
           "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:1052",
+          "ou": "src/modules/bestaetigung/repository.js:1057",
           "quoi": "abwesenheit_abgeglichen (akteur System)",
           "devrait": false
         }
@@ -656,7 +656,7 @@
       "id": "bestaetigung.wocheZuruecknehmen",
       "titre_de": "Bestätigung der Woche zurücknehmen",
       "appels": [
-        "src/modules/bestaetigung/repository.js:466"
+        "src/modules/bestaetigung/repository.js:471"
       ],
       "ecrit": [
         {
@@ -675,7 +675,7 @@
         "bestaetigung.schichtBeantworten"
       ],
       "profil": "einsatzleiter",
-      "droit": "src/modules/bestaetigung/repository.js:629 (torWache bestaetigung) → src/lib/roles.js:1101 ; repository.js:463 (Grund Pflicht)",
+      "droit": "src/modules/bestaetigung/repository.js:634 (torWache bestaetigung) → src/lib/roles.js:1101 ; repository.js:463 (Grund Pflicht)",
       "peutAussi": [
         "master",
         "chefin"
@@ -683,7 +683,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:468",
+          "ou": "src/modules/bestaetigung/repository.js:473",
           "quoi": "bestaetigung_zurueckgenommen (Grund)",
           "devrait": false
         },
@@ -700,9 +700,9 @@
       "id": "bestaetigung.bloeckeVerschieben",
       "titre_de": "Bestätigungen beim Duplizieren eines Kastens nachziehen",
       "appels": [
-        "src/modules/bestaetigung/repository.js:555",
-        "src/modules/bestaetigung/repository.js:556",
-        "src/modules/bestaetigung/repository.js:365"
+        "src/modules/bestaetigung/repository.js:560",
+        "src/modules/bestaetigung/repository.js:561",
+        "src/modules/bestaetigung/repository.js:370"
       ],
       "ecrit": [
         {
@@ -727,7 +727,7 @@
       "declencheur": "geste:app.kastenDuplizieren",
       "suivants": [],
       "profil": "einsatzleiter",
-      "droit": "src/modules/bestaetigung/repository.js:629 (torWache bestaetigung) → src/lib/roles.js:1101",
+      "droit": "src/modules/bestaetigung/repository.js:634 (torWache bestaetigung) → src/lib/roles.js:1101",
       "peutAussi": [
         "master",
         "chefin"
@@ -735,7 +735,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:558",
+          "ou": "src/modules/bestaetigung/repository.js:563",
           "quoi": "bestaetigungen_verschoben",
           "devrait": false
         }
@@ -746,8 +746,8 @@
       "id": "bestaetigung.zeileEntfernt",
       "titre_de": "Bestätigungen nach Löschen einer Personenzeile nachziehen",
       "appels": [
-        "src/modules/bestaetigung/repository.js:610",
-        "src/modules/bestaetigung/repository.js:365"
+        "src/modules/bestaetigung/repository.js:615",
+        "src/modules/bestaetigung/repository.js:370"
       ],
       "ecrit": [
         {
@@ -772,7 +772,7 @@
       "declencheur": "geste:app.personenZeileLoeschen",
       "suivants": [],
       "profil": "einsatzleiter",
-      "droit": "src/modules/bestaetigung/repository.js:629 (torWache bestaetigung) → src/lib/roles.js:1101 ; repository.js:601 (Grund Pflicht)",
+      "droit": "src/modules/bestaetigung/repository.js:634 (torWache bestaetigung) → src/lib/roles.js:1101 ; repository.js:601 (Grund Pflicht)",
       "peutAussi": [
         "master",
         "chefin"
@@ -780,7 +780,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:611",
+          "ou": "src/modules/bestaetigung/repository.js:616",
           "quoi": "bestaetigungen_verschoben (Grund)",
           "devrait": false
         },
@@ -840,7 +840,7 @@
       "titre_de": "Bestätigung über die Istzeit nachholen (Lohnbuchhaltung)",
       "appels": [
         "src/modules/bestaetigung/istzeitTor.js:25",
-        "src/modules/bestaetigung/repository.js:215"
+        "src/modules/bestaetigung/repository.js:219"
       ],
       "ecrit": [
         {
@@ -862,7 +862,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:224",
+          "ou": "src/modules/bestaetigung/repository.js:228",
           "quoi": "schicht_bestaetigt stellvertretend",
           "devrait": false
         },
@@ -1533,7 +1533,7 @@
           "geste": "bestaetigung.rueckmeldungErfassen",
           "profil": "einsatzleiter",
           "ecran": "UnbestaetigtBoard",
-          "frist": "nach Schichtende Grund + Quelle Pflicht (src/modules/bestaetigung/repository.js:681)"
+          "frist": "nach Schichtende Grund + Quelle Pflicht (src/modules/bestaetigung/repository.js:686)"
         },
         {
           "geste": "bestaetigung.rueckmeldungValidieren",
@@ -1582,7 +1582,7 @@
           "geste": "bestaetigung.abwesenheitAbgleichen",
           "profil": "einsatzleiter",
           "ecran": "Wochenplan (automatisch)",
-          "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:984) ; nie in einem geschlossenen Monat (repository.js:997)"
+          "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:989) ; nie in einem geschlossenen Monat (repository.js:997)"
         },
         {
           "geste": "bestaetigung.planungsfallErledigen",
@@ -1767,10 +1767,10 @@
     {
       "id": "bestaetigung.demoSeed",
       "appels": [
-        "src/modules/bestaetigung/repository.js:1140",
-        "src/modules/bestaetigung/repository.js:1159",
-        "src/modules/bestaetigung/repository.js:1160",
-        "src/modules/bestaetigung/repository.js:1161"
+        "src/modules/bestaetigung/repository.js:1145",
+        "src/modules/bestaetigung/repository.js:1164",
+        "src/modules/bestaetigung/repository.js:1165",
+        "src/modules/bestaetigung/repository.js:1166"
       ],
       "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner"
     },
@@ -1801,7 +1801,7 @@
     },
     {
       "appels": [
-        "src/modules/bestaetigung/repository.js:873"
+        "src/modules/bestaetigung/repository.js:878"
       ],
       "raison": "Map.delete AUSSTEHEND (file mémoire de validieren, M3 b)"
     },
@@ -1826,7 +1826,7 @@
     },
     {
       "appels": [
-        "src/modules/bestaetigung/repository.js:310"
+        "src/modules/bestaetigung/repository.js:315"
       ],
       "raison": "rpc de lecture eigene_mitarbeiter_id (résolution de zuweisung_id)"
     },

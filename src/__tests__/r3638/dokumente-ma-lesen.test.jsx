@@ -155,7 +155,7 @@ async function onglet({ fuelle = 0 } = {}) {
 }
 
 vi.setConfig({ testTimeout: 60_000 });   // der erste Fall lädt die Module kalt (Maschine unter Last)
-beforeEach(() => { setPausenregel(PAUSE_DEF()); });
+beforeEach(() => { if (typeof PAUSE_DEF === "function") setPausenregel(PAUSE_DEF()); });
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); S.modus = "kv"; S.rpc = async () => ({ data: null, error: { message: "keine Tür im Banc", code: "PGRST202" } }); });
 
 describe("r3638 · dokumente-ma-lesen (Client)", () => {

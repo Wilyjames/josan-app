@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["sicherheit:eine_hand_beweis_1217"]` = "an" (AUS par défaut), serveur seulement.
 
+**Profil** : Kein Bildschirm: Server-Prüfung der Messung „eine Hand“ (`zwilling_eine_hand_messen`) — ohne Beleg in `state:ketten` zählt sie nicht. Rechte unverändert.
+
 **Rückweg** : clé AUS → `zwilling_eine_hand_messen()` rend, pour chaque mesure, ce que rendait le corps de 20261213650100
 (banc ③). Une clé inventée passe donc encore, comme hier. Inverse SQL :
 `supabase/rollback/20261217410200_c14_hand_beweis_inverse.sql`. Il remet le corps de 650100 à l'octet et retire les

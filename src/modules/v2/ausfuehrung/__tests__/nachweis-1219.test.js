@@ -1,12 +1,22 @@
 // C2-NIVEAU4 (compte 2, 19.12.2026) — concept 14.7 · distinguer une action d'un résultat : la preuve supplémentaire de chaque
 // ligne du tableau + la surveillance par domaine. Monde INVENTÉ. wirkung.js (aktiviert) n'est pas touché ; ce banc prouve que
 // la clé concept:v2_niveau4_1219 AUS laisse le moteur aktiviert à l'identique (exports d'avant, sortie d'avant).
-import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { describe, it, expect, vi } from "vitest";
+import { readFileSync, statSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { relanceStand, belegStand, tankTransferStand, varianteGesten, suspension, ueberwachungJeDomaene, nachweisBild, berlinText, NIVEAU4_SCHALTER, ANTWORT_FRIST_STD } from "../nachweis.js";
 import * as AUSF from "../index.js";
 import { verfolgung } from "../wirkung.js";
+import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
+import { join as __join, relative as __relativ } from "node:path";
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
+// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
+// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
+const readdirSync = __ohnePaie;
 
 const AN = { [NIVEAU4_SCHALTER]: "an" };
 
@@ -113,11 +123,38 @@ describe("concept 14.7 · clé concept:v2_niveau4_1219 AUS : même sortie qu'ava
     expect(Object.keys(AUSF).sort()).toEqual(["ALTERNATIVE", "AUTOPILOT_DOMAENEN", "AUTOPILOT_REGEL", "AUTOPILOT_SCHALTER", "EINSPRUCH_MINUTEN", "MAX_GESTEN_PRO_LAUF", "NIVEAUX", "NIVEAU_TEXT", "SCHALTER", "V2_SCHALTER", "VERNETZUNG_AUSFUEHRER", "VERNETZUNG_DOMAENEN", "VERNETZUNG_MEISTER", "WEITERE_GESTEN", "WESENTLICH", "abhaengige", "aktionUndErgebnis", "alternativePlanen", "ausfuehren", "autopilotDomaeneSchalter", "autopilotLage", "fgStand", "gesteBeschreiben", "menschAntwort", "tauschStand", "teilStand", "torPruefen", "verfolgung", "vernetzungSchluessel", "verzichten", "vorAnwendung", "wasRueckgaengig"]);
     const SRC = resolve(__dirname, "../../../..");
     const alle = (d, o = []) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alle(p, o); } else if (/\.(js|jsx)$/.test(n)) o.push(p); } return o; };
-    expect(alle(SRC).filter((f) => /ausfuehrung\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8")) || (f.includes("/v2/ausfuehrung/") && /["']\.\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8"))))).toEqual([]);
+    expect(alle(SRC).filter((f) => /ausfuehrung\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8")) || (f.includes("/v2/ausfuehrung/") && /["']\.\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8")))).map((f) => f.slice(resolve(SRC, "..").length + 1).split("\\").join("/")).sort()).toEqual([
+      "src/modules/v2/ansicht/ausfuehrung/nachweisAnzeige.js",   // 54f6551b5a4 (train 6) : concept:v2_geste_nachweis_1220 AUS, concept 14.7 — LISTE EXACTE
+    ]);
   });
   it("pur : aucun import ; ne contient aucun appel réseau ni écriture", () => {
     const t = readFileSync(resolve(__dirname, "../nachweis.js"), "utf8");
-    expect(t).not.toMatch(/^\s*import\s/m);
+    // K-ROUGES-ESSAI-A (c3, 19.12) : I163e (4833e8cb99, fix:datum_anzeige_1219) a ajouté UN import, le lecteur de clés
+    // src/lib/schalterKarte.js. « Pur » reste prouvé : ce seul import est permis, nommé, et schalterKarte.js n'importe RIEN
+    // et ne touche ni réseau ni stockage (pureté transitive) ; tout autre import rougit.
+    const imports = t.split("\n").filter((z) => /^\s*import\s/.test(z));
+    expect(imports.map((z) => (z.match(/from\s+["']([^"']+)["']/) || [])[1])).toEqual(["../../../lib/schalterKarte.js"]);
+    expect(imports[0]).toMatch(/^import \{ schalterAn \} from "\.\.\/\.\.\/\.\.\/lib\/schalterKarte\.js";/);
+    const karte = readFileSync(resolve(__dirname, "../../../../lib/schalterKarte.js"), "utf8");
+    expect(karte).not.toMatch(/^\s*import\s|\bimport\(|\brequire\(/m);
+    expect(karte.replace(/\/\/.*$/gm, "")).not.toMatch(/fetch\(|supabase|\.rpc\(|localStorage|sessionStorage/);
     expect(t).not.toMatch(/fetch\(|supabase|\.rpc\(|localStorage/);
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
+  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
+    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
+    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
+    // I170e (COORD2 10:41Z) : la PREUVE devient prouvable sous le surveillant (qui cache les vrais noms de paie) — des NOMS
+    // fabriqués passés au même prédicat que __ohnePaie (__istPaie), AVANT toute lecture : fs espionné, 0 appel. La garde reste.
+    { const __spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
+      try {
+        const __namen = ["LohnX.jsx", "lohnY.js", "AbwesenheitenView.jsx", "Normal.jsx"];
+        expect(__namen.filter((n) => !__istPaie(__join(__paieWurzel, "src/components", n)))).toEqual(["Normal.jsx"]);
+        expect(__spione.map((s) => s.mock.calls.length)).toEqual([0, 0, 0, 0]);
+      } finally { __spione.forEach((s) => s.mockRestore()); } }
+    expect(vus.length).toBeGreaterThan(50);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });

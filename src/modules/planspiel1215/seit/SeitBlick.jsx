@@ -19,7 +19,7 @@ export const SEIT_CSS = `.ps-seit{border:1px solid var(--ps-rand,#1C3345);border
 .ps-seit ol{list-style:none;margin:0;padding:0;max-height:24rem;overflow:auto}
 .ps-seit li{display:grid;grid-template-columns:5.5rem 1fr;gap:.25rem .5rem;padding:.375rem 0;border-top:1px solid var(--ps-rand,#1C3345)}
 .ps-seit li small{display:block;opacity:.8}
-.ps-seit .ps-seit-marke{display:inline-block;margin-left:.375rem;font-size:.75rem;border:1px solid currentColor;border-radius:.5rem;padding:0 .375rem}`;
+.ps-seit .ps-seit-marke{display:inline-block;margin-left:.375rem;font-size:var(--fs-sm);border:1px solid currentColor;border-radius:.5rem;padding:0 .375rem}`;
 function seitStil() {
   if (typeof document === "undefined" || document.getElementById("ps-seit-stil")) return;
   const s = document.createElement("style"); s.id = "ps-seit-stil"; s.textContent = SEIT_CSS; document.head.appendChild(s);
@@ -60,10 +60,10 @@ export default function SeitBlick({ fil = null, offen = false, onUmschalten = nu
             <li key={z.id} data-gebaeude={z.gebaeude}>
               <span>{wann(z)}</span>
               <span>
-                <b>{tt(z.gebaeudeName)}</b> · {z.aktion === "abwesend" || z.aktion === "Antrag" ? tt(z.aktion) : z.aktion}
+                <b>{tt(z.gebaeudeName)}</b> · {z.aktion === "abwesend" || z.aktion === "Antrag" ? tt(z.aktion) : tt(z.aktionText || z.aktion)}
                 {z.anzahl > 1 ? <span className="ps-seit-marke">×{z.anzahl}</span> : null}
                 {z.nachgereicht ? <span className="ps-seit-marke" title={tt("Später eingetragen, mit der Uhrzeit des Geschehens")}>{tt("nachgereicht")}</span> : null}
-                {z.objekt || z.rolle || z.akteur ? <small>{[z.objekt, z.akteur, z.rolle].filter(Boolean).join(" · ")}</small> : null}
+                {z.objekt || z.rolle || z.akteur ? <small>{[z.objekt, z.akteur, z.rolle ? tt(z.rolleText || z.rolle) : ""].filter(Boolean).join(" · ")}</small> : null}
               </span>
             </li>
           ))}

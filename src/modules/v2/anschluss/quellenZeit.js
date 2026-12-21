@@ -15,7 +15,7 @@
 //  PUR : aucune horloge (`jetzt` passé), aucun import hors de la V2.
 // ============================================================
 import { quelleBewerten } from "../zeit/zeitachse.js";
-import { berlinTeile, plusTage, istIsoTag } from "../kern/index.js";
+import { berlinTeile, plusTage, istIsoTag } from "../kern/zeit.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { QUELLEN } from "./quellen.js";
 

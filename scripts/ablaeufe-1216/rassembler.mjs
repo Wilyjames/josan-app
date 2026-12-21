@@ -52,6 +52,9 @@ export const DISSECTIONEN = [
   { id: "D5", datei: "docs/ablaeufe-1216/dissection/D5.json",
     perimetre: [...["zwillingRegler", "zwillingZustand", "zwillingMa", "zwillingRechner", "ketten", "autopilotPlanung", "planspiel1215", "erfahrung", "diagnose"].map((m) => `src/modules/${m}/`),
       "src/lib/autopilot/", "src/lib/zwilling/", "src/lib/ketten/", "src/lib/erfahrung/"] },
+  // K-ROUGES-CODE (20.12) : le geste « Übernehmen / Ablehnen » de LernenKarte.jsx (K-LERNEN-ECRAN 4972f1e03c) ; son droit est la liste
+  // ENTSCHEIDER de lernen1219.js (chefin, master), que le scan ne lit pas : la dissection cite la ligne. Périmètre = ce fichier seul.
+  { id: "D6", datei: "docs/ablaeufe-1216/dissection/D6.json", perimetre: ["src/modules/v2/anschluss/LernenKarte.jsx"] },
 ];
 
 // ---- petits outils ----------------------------------------------------------------------------------------------------------

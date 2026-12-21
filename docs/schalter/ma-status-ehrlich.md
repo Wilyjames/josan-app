@@ -23,3 +23,10 @@
 ## Retour arrière
 
 Retirer la clé de `read_from` (ou toute valeur autre que `"ein"`) : effet à la relecture de la carte (5 minutes).
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Korrektur (Lage und Serverstatus sagen dasselbe); Freigabe nach R9 im Staging. Achtung: einschaltender Wert ist « ein », nicht « an ».
+- **Profil** : Mitarbeiter: Karte der Schicht, Block « Heute », Knopf « Feierabend ».
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
