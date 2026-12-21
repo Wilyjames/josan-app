@@ -11,13 +11,17 @@
 import { useState } from "react";
 import { tt } from "../../../../../i18n.js";
 import { FAELLE_DE } from "./faelleDe.js";
-import { NACHSPIEL, MIT_NACHSPIEL, nachspielen, NACHSPIEL_BEREIT } from "./nachspielen.js";
+import { NACHSPIEL, MIT_NACHSPIEL, nachspielen as nachspielenAus } from "./nachspielen.js";
 import REF from "./referenzen20.gen.json";
+import STAND from "./rundgang.gen.json";
 
-// R33 (recette V2, ordre n°145) : le catalogue recette/katalog.js est chargé par import() dynamique avec ce morceau (clé AN) ;
-//  RundgangPlatz.jsx attend RUNDGANG_BEREIT avant de le montrer.
-let SECHS_VERSUCHE, HISTORISCH, FAELLE, LIEFERUNG, geprueft;
-export const RUNDGANG_BEREIT = Promise.all([import("../../../../v2/recette/katalog.js").then((k) => { ({ SECHS_VERSUCHE, HISTORISCH, FAELLE, LIEFERUNG, geprueft } = k); }), NACHSPIEL_BEREIT]);
+// R33 / V2_HOSTS (ordre n°146) : aucun import de la V2. Le catalogue de recette (v2/recette/katalog.js), le dernier lauf par cas
+//  et les essais rejoués par la règle V2 arrivent par rundgang.gen.json, écrit par scripts/planspiel-rundgang-1221/rundgang-gen.mjs ;
+//  le banc rundgang-recette-1221 exige l'égalité avec la V2 vivante (--pruefen 0).
+const { SECHS_VERSUCHE, HISTORISCH, FAELLE, LIEFERUNG } = STAND.katalog;
+const geprueft = (id) => STAND.geprueft[id] || null;
+const nachspielen = (id) => nachspielenAus(id, STAND);
+export const RUNDGANG_STAND = STAND.datum;
 
 export const RUNDGANG_SICHT = Object.freeze(["chefin", "master"]);
 const REITER = [["versuche", "Sechs Versuche"], ["historisch", "Zwei alte Fälle"], ["faelle", "60 Fälle"], ["lieferung", "Nachweise je Lieferung"], ["verweise", "Verweise"]];
@@ -43,7 +47,7 @@ function Ergebnis({ r }) {
   if (r.fehler) return <p className="pp-hinweis pp-warn" data-nachspiel-fehler="">{tt("Nachspielen: nicht gelesen (Rechnung abgebrochen).")}</p>;
   return (
     <div data-nachspiel={r.id} data-gleich={r.gleich ? "ja" : "nein"}>
-      <p className="pp-hinweis">{`${tt("Simuliertes Datum")}: ${r.datum} · ${tt("auf einer Kopie, erfundene Daten")}`}</p>
+      <p className="pp-hinweis">{`${tt("Simuliertes Datum")}: ${r.datum} · ${tt("auf einer Kopie, erfundene Daten")} · ${tt("gerechnet von der V2-Regel am")} ${RUNDGANG_STAND}`}</p>
       <ul className="pp-schritte">
         {r.werte.map((w) => (
           <li key={w.was} data-wert-gleich={w.gleich ? "ja" : "nein"}>
@@ -65,7 +69,7 @@ function Fall({ f, ergebnisse, spielen, mitKnopf = true }) {
       <div className="pp-kopf"><b>{`${f.id} · ${tt(titel)}`}</b></div>
       <div className="pp-meta"><span><b>{tt("Erwartet")}:</b> {tt(erwartet)}</span></div>
       <div className="pp-meta"><span data-lauf={lauf.gruen == null ? "" : lauf.gruen ? "gruen" : "nein"}>{lauf.text}</span></div>
-      {via && mitKnopf ? <button type="button" className="pp-mehr" data-geste="rundgang-nachspielen" data-mit={via} onClick={() => spielen(via)}>{via === f.id ? tt("Jetzt nachspielen") : `${tt("Jetzt nachspielen mit")} ${via}`}</button> : null}
+      {via && mitKnopf ? <button type="button" className="pp-mehr" data-geste="rundgang-nachspielen" data-mit={via} onClick={() => spielen(via)}>{via === f.id ? tt("Nachgespielt zeigen") : `${tt("Nachgespielt zeigen mit")} ${via}`}</button> : null}
       {!via ? <p className="pp-hinweis">{f.id === "H1" ? tt("Hier nicht nachgespielt: die Ruhezeit-Regel rechnet der Personal-Motor; es gilt der Prüflauf.") : tt("Hier nicht nachgespielt: es gilt der Prüflauf.")}</p> : null}
       {via ? <Ergebnis r={ergebnisse[via]} /> : null}
     </li>
@@ -83,7 +87,7 @@ export default function Rundgang({ profil = null, start = "versuche", abschnittS
   return (
     <div className="pp-rundgang" data-anker="planspiel-rundgang-recette" style={{ marginTop: "1rem", paddingTop: ".75rem", borderTop: "1px solid #1C3345" }}>
       <h3>{tt("Rundgang der Prüfungen")}</h3>
-      <p className="pp-unter">{tt("Die Prüffälle des Konzepts auf einer Kopie mit erfundenen Daten: nachspielen, was die Regel jetzt ergibt, und sehen, was der letzte Prüflauf ergeben hat. Nichts wird gelesen, geschrieben oder gesendet.")}</p>
+      <p className="pp-unter">{tt("Die Prüffälle des Konzepts auf einer Kopie mit erfundenen Daten: sehen, was die Regel beim Nachspielen ergibt und was der letzte Prüflauf ergeben hat. Nichts wird gelesen, geschrieben oder gesendet.")}</p>
       <div className="pp-reiter" role="group" aria-label={tt("Rundgang der Prüfungen")}>
         {REITER.map(([k, n]) => <button key={k} type="button" aria-pressed={reiter === k} data-rundgang-reiter={k} onClick={() => setReiter(k)}>{tt(n)}</button>)}
       </div>
@@ -91,7 +95,7 @@ export default function Rundgang({ profil = null, start = "versuche", abschnittS
       {reiter === "versuche" ? (
         <div data-rundgang-teil="versuche">
           <p className="pp-unter">{tt("Sechs Versuche, die zeigen, wo die alte Rechnung falsch zählte (Konzept 3.3).")}</p>
-          <button type="button" className="pp-mehr" data-geste="rundgang-alle-nachspielen" onClick={alle}>{tt("Alle sechs jetzt nachspielen")}</button>
+          <button type="button" className="pp-mehr" data-geste="rundgang-alle-nachspielen" onClick={alle}>{tt("Alle sechs nachgespielt zeigen")}</button>
           <ol className="pp-liste">{SECHS_VERSUCHE.map((f) => <Fall key={f.id} f={f} ergebnisse={ergebnisse} spielen={spielen} />)}</ol>
         </div>
       ) : null}
@@ -142,7 +146,7 @@ export default function Rundgang({ profil = null, start = "versuche", abschnittS
             <li className="pp-zeile" data-sektion="20.7">
               <div className="pp-kopf"><b>{`20.7 · ${tt("Reichweite und Grenzen")}`}</b></div>
               <div className="pp-meta"><span>{tt("Diese Liste zeigt nur, dass Datei und Auszug vorhanden sind. Sie zeigt nicht, dass ein Schalter an ist, dass eine Migration in einer Datenbank angewendet ist oder dass eine Geste ihr Ergebnis bringt.")}</span></div>
-              <div className="pp-meta"><span>{tt("Die sechs Versuche und die zwei alten Fälle lassen sich oben jederzeit nachspielen.")}</span></div>
+              <div className="pp-meta"><span>{tt("Die sechs Versuche und die zwei alten Fälle stehen oben nachgespielt; jede Fassung rechnet sie mit der V2-Regel neu und vergleicht.")}</span></div>
             </li>
           </ol>
         </div>

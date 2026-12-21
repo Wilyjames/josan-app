@@ -19,7 +19,8 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import Pupitre from "../Pupitre.jsx";
 import RundgangPlatz from "../RundgangPlatz.jsx";
 import Rundgang, { laufText } from "../rundgang/Rundgang.jsx";
-import { NACHSPIEL, MIT_NACHSPIEL, nachspielen } from "../rundgang/nachspielen.js";
+import { NACHSPIEL, MIT_NACHSPIEL, nachspielen as nachspielenAus, nachrechnen, regelnSetzen } from "../rundgang/nachspielen.js";
+import STAND from "../rundgang/rundgang.gen.json";
 import { FAELLE_DE } from "../rundgang/faelleDe.js";
 import REF from "../rundgang/referenzen20.gen.json";
 import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
@@ -28,6 +29,9 @@ import { RUNDGANG_RECETTE_SCHALTER, rundgangRecetteAn } from "../../schalter.js"
 import { ALLE, SECHS_VERSUCHE, HISTORISCH, FAELLE, LIEFERUNG } from "../../../../v2/recette/katalog.js";
 import { VERWEIS } from "../../../../v2/recette/beweise.js";
 import { SCHLUESSEL } from "../../../../v2/pilot/plan.js";
+import * as REGELN from "../../../../v2/l0/regeln.js";
+import * as ZEIT from "../../../../v2/kern/zeit.js";
+import * as KATALOG from "../../../../v2/recette/katalog.js";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 
 vi.setConfig({ testTimeout: 120000 });
@@ -54,6 +58,9 @@ const PROD = {
 };
 const pupitre = (profil, bereich, alle) => r(h(Pupitre, { start: P, profil, bereich, ...(alle ? { regelnAn: () => true, motorAn: () => true, stoppAn: () => true } : {}) }));
 afterEach(() => schalterLeserSetzen(null));
+// V2_HOSTS / R33 (ordre n°146) : l'app lit rundgang.gen.json ; le banc rejoue avec la V2 VIVANTE et exige l'égalité.
+regelnSetzen(REGELN, ZEIT);
+const nachspielen = (id) => nachrechnen(id);
 
 describe("① la clé", () => {
   it("seul « an » allume ; illisible ou absente = AUS ; aucun mot de paie ni de projet", () => {
@@ -104,6 +111,19 @@ describe("③ §3.3 et §3.4 : rejoués maintenant, sur une copie", () => {
       expect(x.datum).toMatch(/^\d{2}\.\d{2}\.\d{4}( bis \d{2}\.\d{2}\.\d{4})?$/);
     }
     expect(nachspielen("H1")).toBe(null);
+  });
+  it("rundgang.gen.json = la V2 vivante : essais rejoués, catalogue, lauf par cas (--pruefen 0, UTC et Berlin)", () => {
+    for (const TZ of ["UTC", "Europe/Berlin"]) execFileSync(process.execPath, [path.join(WURZEL, "scripts/planspiel-rundgang-1221/rundgang-gen.mjs"), "--pruefen"], { cwd: WURZEL, stdio: "pipe", env: { ...process.env, TZ } });
+    for (const id of Object.keys(NACHSPIEL)) expect(nachspielenAus(id, STAND), id).toEqual(nachrechnen(id));
+    expect(nachspielenAus("E1", null).fehler).toBe(true);
+    expect(nachspielenAus("H1", STAND)).toBe(null);
+    const roh = (x) => JSON.parse(JSON.stringify(x));
+    expect(STAND.katalog).toEqual(roh({ SECHS_VERSUCHE: KATALOG.SECHS_VERSUCHE, HISTORISCH: KATALOG.HISTORISCH, FAELLE: KATALOG.FAELLE, LIEFERUNG: KATALOG.LIEFERUNG }));
+    for (const f of KATALOG.ALLE) expect(STAND.geprueft[f.id] || null, f.id).toEqual(roh(KATALOG.geprueft(f.id)));
+    expect(STAND.datum).toMatch(/^\d{2}\.\d{2}\.\d{4}$/);
+  });
+  it("hors v2, le lot n'importe pas la V2 (V2_HOSTS inchangé, R33)", () => {
+    for (const f of ["../RundgangPlatz.jsx", "../rundgang/Rundgang.jsx", "../rundgang/nachspielen.js", "../rundgang/faelleDe.js"]) expect(fs.readFileSync(path.join(HIER, f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
   });
   it("les cas R ouverts par un essai (concept §0, VERWEIS) se rejouent avec lui", () => {
     for (const [e, rs] of Object.entries(VERWEIS)) if (NACHSPIEL[e]) for (const id of rs) expect(MIT_NACHSPIEL[id], id).toBe(e);

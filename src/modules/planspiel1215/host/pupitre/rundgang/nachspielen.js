@@ -1,18 +1,19 @@
 // ============================================================
 //  L12 P-RUNDGANG-RECETTE (planspiel:rundgang_recette_1221) — le REJEU, sur une copie : les six essais du concept §3.3 (E1–E6)
-//  et l'essai historique H2 (§3.4, R07) recalculés À CHAQUE OUVERTURE par la règle commune V2 (src/modules/v2/l0/regeln.js),
+//  et l'essai historique H2 (§3.4, R07) recalculés par la règle commune V2 (src/modules/v2/l0/regeln.js) à chaque génération,
 //  avec les données FICTIVES du banc src/modules/v2/l0/__tests__/sechs-versuche.test.js (« X », « Y », dates simulées).
-//  PUR : aucune lecture, aucune écriture, aucun nom réel, aucune paie. « erhalten » = ce que la règle rend maintenant ;
+//  PUR : aucune lecture, aucune écriture, aucun nom réel, aucune paie. « erhalten » = ce que la règle rend (banc : égal à la V2 vivante) ;
 //  « gleich » = comparaison avec l'attendu du concept, faite ici (jamais posée à la main).
 // ============================================================
-// R33 (recette V2, ordre n°145) : la V2 (l0/regeln.js, kern/zeit.js) n'est jamais importée statiquement hors de src/modules/v2 ;
-//  elle est chargée par import() dynamique quand ce morceau arrive (RundgangPlatz.jsx ne le charge que clé AN, et attend BEREIT).
+// R33 / V2_HOSTS (ordre n°146) : ce fichier n'importe RIEN. La règle V2 lui est DONNÉE par regelnSetzen(regeln, zeit) — par le
+//  script scripts/planspiel-rundgang-1221/rundgang-gen.mjs (qui écrit rundgang.gen.json) et par le banc (V2 vivante, égalité exigée).
+//  Dans l'app, nachspielen(id, stand) rend le résultat enregistré par ce script ; rien n'est recalculé dans le navigateur.
 let postenEinmal, gemeinsameTage, naechteDecken, stundenEinmal, wochenPaare, bestandEinmal, schichtSegment, NACHT;
-export const NACHSPIEL_BEREIT = Promise.all([import("../../../../v2/l0/regeln.js"), import("../../../../v2/kern/zeit.js")]).then(([r, z]) => {
+export function regelnSetzen(r, z) {
   ({ postenEinmal, gemeinsameTage, naechteDecken, stundenEinmal, wochenPaare, bestandEinmal } = r);
   ({ schichtSegment } = z);
   NACHT = schichtSegment("2026-10-12", "22:00", "06:00");
-});
+}
 const post = (id, eng, funktion, seg = NACHT) => ({ id, engagementId: eng, block: eng, funktion, segment: seg });
 const zahl = (n) => (typeof n === "number" && Number.isFinite(n) ? String(n).replace("-", "−") : "nicht gelesen");
 const pruefe = (was, erwartet, erhalten) => ({ was, erwartet: String(erwartet), erhalten: String(erhalten), gleich: String(erwartet) === String(erhalten) });
@@ -118,10 +119,19 @@ export const NACHSPIEL = Object.freeze({
 /** Les cas R rejoués avec leur essai (concept §0 « Limite reproduite », recette/beweise.js VERWEIS). */
 export const MIT_NACHSPIEL = Object.freeze({ R01: "E1", R37: "E1", R38: "E1", R39: "E1", R40: "E2", R41: "E2", R06: "E3", R42: "E3", R43: "E3", R10: "E4", R44: "E4", R45: "E4", R46: "E5", R47: "E5", R48: "E6", R49: "E6", R07: "H2" });
 
-/** Rejoue un essai maintenant ; une erreur de calcul → « nicht gelesen », jamais un résultat inventé. */
-export function nachspielen(id) {
+/** Rejoue un essai avec la règle donnée par regelnSetzen ; une erreur de calcul (ou aucune règle) → « nicht gelesen », jamais un résultat inventé. */
+export function nachrechnen(id) {
   const n = NACHSPIEL[id];
   if (!n) return null;
   try { const werte = n.rechnen(); return { id, datum: n.datum, werte, gleich: werte.every((w) => w.gleich) }; }
   catch { return { id, datum: n.datum, werte: [], gleich: false, fehler: true }; }
+}
+
+/** Le résultat enregistré (rundgang.gen.json, calculé par la règle V2) ; absent ou illisible → « nicht gelesen ». */
+export function nachspielen(id, stand = null) {
+  const n = NACHSPIEL[id];
+  if (!n) return null;
+  const x = stand && stand.nachspiel ? stand.nachspiel[id] : null;
+  if (!x || !Array.isArray(x.werte)) return { id, datum: n.datum, werte: [], gleich: false, fehler: true };
+  return x;
 }
