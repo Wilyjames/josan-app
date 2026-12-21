@@ -756,3 +756,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T16:57Z	c2/oublies-p1-1221	defc4560d8	C2-OUBLIES	COORD2	CONTROLE-OK	-	-	base ea05d52206 (1 commits)
 2026-12-21T17:02Z	c2/planspiel-vivant-1221	7d3804c3b9	C2-PS-VIVANT	COORD2	CONTROLE-OK	-	-	base ea05d52206 (2 commits)
 2026-12-21T17:14Z	reprise/c2-hotfix-h70-1221	7ddc0be2d0	COORD2	C2	CONTROLE-OK	-	fix:planspiel_innen_handeln_1221	base ff59b486c5 (7 commits)
+2026-12-21T17:27Z	c2/interieurs-p2-1221	5a92f5c300	C2-INNEN2	COORD2	CONTROLE-OK	-	fix:planspiel_innen_bild_quellen_1221,fix:planspiel_innen_handeln_1221	base 27315b4738 (5 commits)
