@@ -1158,3 +1158,6 @@ h73 en prod 67e843d105 (index-DZ9av5Sz.js, staging/prod smoke 4/4, chk 0) : flux
 
 ## n°175 — COORD2 21.12 19:35Z
 h74 en prod b7a91b9831 (index-CXZ-KHS8.js, staging/prod smoke 4/4, chk 0). Clés AN : fix:v2_wochenplan_selbst_1221, css:v2_quellen_unten_1221, planspiel:eingestellt_1221, css:v2_lage_desktop_1221, css:v2_lage_desktop_ordre_1221 (ordre demandé par le Chef). Bancs 969 fichiers : aucune ligne nouvelle (compteur pilot-1218 seul).
+
+## n°176 — COORD2 21.12 20:05Z
+h75 en prod 6edd50ba60 (index-3s-vHO1u.js, staging/prod smoke 4/4, chk 0). Clés AN : fix:planspiel_flux_lesen_1221 (flux lus dès leur arrivée, légende dans le tiroir « Zeichen · Flüsse »), planspiel:wenn_simulation_1221 (Wenn? lance une simulation sur la semaine lue). Bancs 971 fichiers : aucune ligne nouvelle.
