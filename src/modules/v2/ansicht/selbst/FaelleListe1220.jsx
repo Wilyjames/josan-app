@@ -8,7 +8,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { dossierLesen, dossierGardeAn } from "../../dossier/speicher.js";
+import { dossierLesen, dossierGardeAn } from "../ausfuehrung/phasen1220.js";
 import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js";
 import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js";
 import { faelleListe, zeitraum, zaehlerText, nichtGelesenText } from "./faelleListe1220.js";

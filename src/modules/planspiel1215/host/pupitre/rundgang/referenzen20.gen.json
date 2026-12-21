@@ -1,0 +1,58 @@
+{
+ "quelle": "scripts/planspiel-rundgang-1221/referenzen-gen.mjs",
+ "datum": "21.12.2026",
+ "sektionen": {
+  "20.1": {
+   "gesamt": 7,
+   "status": {
+    "vorhanden": 7
+   },
+   "abweichend": []
+  },
+  "20.2": {
+   "gesamt": 16,
+   "status": {
+    "vorhanden": 16
+   },
+   "abweichend": []
+  },
+  "20.3": {
+   "gesamt": 21,
+   "status": {
+    "vorhanden": 21
+   },
+   "abweichend": []
+  },
+  "20.4": {
+   "gesamt": 23,
+   "status": {
+    "vorhanden": 23
+   },
+   "abweichend": []
+  },
+  "20.5": {
+   "gesamt": 16,
+   "status": {
+    "vorhanden": 16
+   },
+   "abweichend": []
+  },
+  "20.6": {
+   "gesamt": 31,
+   "status": {
+    "vorhanden": 29,
+    "Auszug teilweise": 2
+   },
+   "abweichend": [
+    {
+     "id": "N08",
+     "status": "Auszug teilweise"
+    },
+    {
+     "id": "N16",
+     "status": "Auszug teilweise"
+    }
+   ]
+  }
+ }
+}

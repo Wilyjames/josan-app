@@ -44,6 +44,8 @@ export const AUSFUEHRUNGS_WEGE = Object.freeze([
   { datei: "src/modules/v2/dossier/speicher.js", aufruf: "zwilling_entscheidung_verwerfen", klasse: "dossier", braucht: "gespeichertes Dossier" },
   { datei: "src/modules/v2/dossier/speicher.js", aufruf: "zwilling_entscheidung_messen", klasse: "dossier", braucht: "entschiedenes Dossier" },
   { datei: "src/modules/v2/dossier/speicher.js", aufruf: "zwilling_entscheidung_vorpruefen", klasse: "dossier", braucht: "gespeichertes Dossier" },
+  { datei: "src/modules/v2/dossier/speicher.js", aufruf: "zwilling_entscheidung_phase_notieren", klasse: "dossier", braucht: "gespeichertes Dossier" },   // lot 13 n°105 (concept:v2_dossier_phasen_1220) : une note du journal du cycle, aucun geste métier
+  { datei: "src/modules/v2/dossier/speicher.js", aufruf: "zwilling_entscheidung_operationen_melden", klasse: "dossier", braucht: "Aufträge der Vernetzung mit der Schlüssel der Operation" },   // lot 14 n°105 (concept:v2_dossier_mehrere_auftraege_1220) : note les ordres déjà partis, aucun geste métier
   { datei: "src/modules/v2/dossier/zweiter.js", aufruf: "zwilling_entscheidung_zweiter_setzen", klasse: "dossier", braucht: "gespeichertes Dossier" },
   { datei: "src/modules/v2/anschluss/SignalMarken.jsx", aufruf: "upsert", klasse: "marke", braucht: "—" },
   { datei: "src/modules/v2/kanal/einmal.js", aufruf: "zwilling_ereignis_melden", klasse: "marke", braucht: "—" },
