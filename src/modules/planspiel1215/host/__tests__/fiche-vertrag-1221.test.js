@@ -6,13 +6,13 @@
 //   ② la lecture : données réelles AUS / aucun état / lecture tombée → « nicht gelesen », jamais 0 ; clé de lecture AUS →
 //      « nicht gelesen · Lesung aus » ; temps MESURÉ (horloge injectée), cache → « aus dem Zwischenspeicher » ;
 //   ③ l'enveloppe : les lignes en tête des « fakten » (juste sous « Stand »), le reste de la fiche intact, aucun chiffre ;
-//   ④ le moteur réel (vertragEcht.js#lageVertragAlle) sans lecture → tout « nicht gelesen ».
+//   ④ BLOQUÉ (n°146 COORD2 + K-PS-FIX-PROD 21.12) : contrats et Teil-Neuberechnung « nicht verfügbar », aucun import de v2, Rechenzeit mesurée.
 //  Lancé en UTC et en Europe/Berlin. DONNÉES INVENTÉES (« (erfunden) »), aucune donnée de paie, aucun nom.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import * as SK from "../../../../lib/schalterKarte.js";
-import { FICHE_VERTRAG_SCHALTER, ficheVertragAn, ficheVertragLesen, ficheVertragUm, ficheVertragSpaet, vertragText, ensembleWort, zeitText, teilText, ZEILE, AUS_TEXT, NG, PRIORITAET_TEXT, LADEN } from "../ficheVertrag1221.js";
+import { FICHE_VERTRAG_SCHALTER, ficheVertragAn, ficheVertragLesen, ficheVertragUm, ficheVertragSpaet, vertragText, ensembleWort, zeitText, teilText, ZEILE, AUS_TEXT, NG, PRIORITAET_TEXT, LADEN, NICHT_VERFUEGBAR } from "../ficheVertrag1221.js";
 
 afterEach(() => SK.schalterLeserSetzen(null));
 const ECHT = "concept:v2_echte_daten_1217", ALLE = "concept:v2_vertrag_alle_1220", TEIL = "concept:v2_teil_neuberechnung_1220";
@@ -127,11 +127,31 @@ describe("③ l'enveloppe de la fiche", () => {
 });
 
 describe("④ le moteur réel, sans lecture", () => {
-  it("lageVertragAlle(null) → chaque ensemble « nicht gelesen » ; aucun état du relais → « nicht gelesen »", async () => {
+  // BLOQUÉ, ordre n°146 de COORD2 (V2_HOSTS inchangé) + rendu K-PS-FIX-PROD 21.12 : ficheVertrag1221.js n'est pas un hôte V2_HOSTS ;
+  // vertragEcht.js et teilRechnen1220.js n'ont aucun hôte inscrit. Banc périmé (lageVertragAlle du moteur réel) remplacé par l'état
+  // réel, clés AN : contrôle des contrats et Teil-Neuberechnung « nicht verfügbar » ; Rechenzeit mesurée, par l'hôte inscrit innenMotor.jsx.
+  it("LADEN passe par l'hôte inscrit innenMotor.jsx : relais et calcul, ni contrats ni Teil-Neuberechnung ; aucun état du relais → « nicht gelesen »", async () => {
     const m = await LADEN();
-    expect(vertragText(m.lageVertragAlle(null, {}))).toBe("Einsätze nicht gelesen · Quellen nicht gelesen · Zuordnungen nicht gelesen · Material-Slots nicht gelesen · Szenarien nicht gelesen · Entscheidungen nicht gelesen · Messungen nicht gelesen");
+    expect(Object.keys(m).sort()).toEqual(["lauf", "laufBereit", "stand"]);
+    for (const k of ["lauf", "laufBereit", "stand"]) expect(typeof m[k], k).toBe("function");
     const r = await ficheVertragLesen({ an: anMit(ECHT, ALLE), laden: async () => ({ ...m, stand: () => null }) });
     expect(r.vertrag).toBe(NG);
+  });
+  it("clés AN, calcul fait : « nicht verfügbar » pour les contrats et la Teil-Neuberechnung, Rechenzeit toujours mesurée", async () => {
+    const ohne = M(); const laden = async () => { const x = await ohne(); delete x.lageVertragAlle; delete x.teilStand; return x; };
+    const r = await ficheVertragLesen({ an: anMit(ECHT, ALLE, TEIL), laden, uhr: uhr(100, 450) });
+    expect(r).toEqual({ vertrag: NICHT_VERFUEGBAR, prioritaet: PRIORITAET_TEXT, zeit: "gemessen: unter einer Sekunde", teil: NICHT_VERFUEGBAR });
+    expect(NICHT_VERFUEGBAR).toBe("nicht verfügbar");
+    const z = await ficheVertragLesen({ an: anMit(ECHT, ALLE, TEIL), laden, uhr: uhr(0, 1) });
+    expect(z.zeit).toBe("gemessen: unter einer Sekunde");
+    ohneZiffer(r);
+  });
+  it("la cause est écrite dans l'hôte, et l'hôte n'importe pas la V2 (lecture du fichier)", () => {
+    const src = fs.readFileSync(new URL("../ficheVertrag1221.js", import.meta.url), "utf8");
+    expect(src).toMatch(/n'ont aucun hôte inscrit : « nicht verfügbar » \(BLOQUÉ\)/);
+    const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((x) => x[1]);
+    expect(ziele).toEqual(["../../../lib/schalterKarte.js", "./innenMotor.jsx"]);
+    expect(ziele.filter((x) => /(^|\/)v2\//.test(x))).toEqual([]);
   });
   it("règles d'écran : pas de px, pas de lookbehind, aucun ✓", () => {
     const src = fs.readFileSync(new URL("../ficheVertrag1221.js", import.meta.url), "utf8");
