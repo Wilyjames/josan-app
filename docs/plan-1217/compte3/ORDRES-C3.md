@@ -1169,3 +1169,7 @@ h76 en prod 5f263f4690 (index-CcXv6w6O.js, staging/prod smoke 4/4, chk 0). WOCHE
 h77 en prod 9aa9461332 (index-eY8faZWP.js, staging/prod smoke 4/4, chk 0). Krise P1 c1da26a970 (Krise durchspielen, 3 plans, Belastungsprobe) ; Eingestellt 1b adb65c391e, p3 0b150a698b, p4 8da3dd2eca, p2 4457057db5 ; Gardes P7b 6987e3554a (contient P5 : garde de paie démontée) et P6 fd89872813 (plafonds d'autonomie). autoMax.gen.json régénéré. Bancs 1040 fichiers : 4 fichiers rouges (prod 16), aucune ligne nouvelle après régénération.
 SQL posé staging puis prod : compte2/besoins/20261221090000_autonomie_ohne_deckel.sql + supabase/rollback/20261218600000_projekte_deckel_inverse.sql (sauvegarde Projekte retirée). Smoke 4/4.
 Clés AN : planspiel:konzept_krise_1221, planspiel:ablaeufe_takt_1221, fix:autonomie_ohne_deckel_1221 (ordre du Chef : plafonds retirés). planspiel:eingestellt_real_1221 reste AUS jusqu'à la pose de son SQL (C2-SQL-EING en cours), comme les 23 Drähte.
+
+## n°179 — COORD2 21.12 21:56Z
+h78 en prod b5cc9594e4 (index-DIHpW_Ux.js, staging/prod smoke 4/4, chk 0). Engagement P1 e81fc6f3a4 (Einsatzzusage par Baustelle × Tag × Block, 7 Bahnhöfe mesurés) ; Einstellen « nach Ort » e1fe8654bb (plus de « nicht gelesen » par rôle). spaet.js combiné (engagementAnlegen(flussAnlegen(app))), banc flux-lesen ⑤ élargi. Bancs 1042 fichiers : 3 rouges = prod, seule ligne nouvelle = compteur pilot-1218 connu.
+Clé AN : planspiel:konzept_engagement_1221.
