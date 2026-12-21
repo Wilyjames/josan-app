@@ -211,7 +211,7 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
 
 describe("PAIE (COORD 19.12) : le git grep ne parcourt aucun fichier de paie", () => {
   it("git ls-files (suivis + non suivis, mêmes pathspecs que git grep --untracked) : des NOMS seulement, rien n'est lu", () => {
-    const ls = (...spec) => execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...spec], { encoding: "utf8" }).split("\n").filter(Boolean);
+    const ls = (...spec) => execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...spec], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\n").filter(Boolean);
     const istPaie = (f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f);
     const gesucht = ls("src", ":!*__tests__*", ...OHNE_PAIE);
     expect(gesucht.length).toBeGreaterThan(100);

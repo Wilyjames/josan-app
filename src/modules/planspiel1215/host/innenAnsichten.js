@@ -16,13 +16,18 @@ export const ANSICHTEN = Object.freeze({
   // ABLÄUFE 1218 : la vue d'un Ablauf de PLANSPIEL-2 (curseur de la semaine, « Danach ») ; l'hôte lui passe onKw et onAblauf
   // (host/innenMotor.jsx#ansichtMit) — clé planspiel:ablauf_innen_1218 AUS : jamais chargée
   ablauf: () => import("../lesen/innen/ansicht/AblaufAnsicht.jsx"),
+  // L6 P-V2-GEDAECHTNIS-ORT 1221 : le lieu « Gedächtnis » avec les écrans V2 (clé planspiel:v2_gedaechtnis_ort_1221 AUS : jamais chargée)
+  gedaechtnis_ort: () => Promise.all([import("./gedaechtnisOrtAnsicht1221.jsx"), ansichtFuer("zwilling")]).then(([m, Z]) => ({ default: m.mitBasis(Z) })),
 });
 import { universFuer } from "../lesen/innen/ansicht/univers/universSchalter.js";
 export const ALLGEMEIN = () => import("../lesen/innen/ansicht/InnenAnsicht.jsx");
+// L5 P-V2-WENN-R3 1221 : les vues montées hors de la table d'hier (ANSICHTEN reste telle quelle) ; le lieu « Probe »
+// (clé planspiel:v2_wenn_r3_1221 AUS : jamais demandée, jamais chargée)
+export const ZUSATZ_ANSICHTEN = Object.freeze({ wennr3: () => import("./WennR3Ansicht1221.jsx") });
 
 /** Le composant de la vue d'un domaine ; null = pas chargé (la couche le dit : « Ansicht nicht geladen »). */
 export async function ansichtFuer(domaene, { ansichten = ANSICHTEN, allgemein = ALLGEMEIN, univers = UNIVERS } = {}) {
-  const laden = (Object.prototype.hasOwnProperty.call(ansichten, domaene) && ansichten[domaene]) || allgemein;
+  const laden = (Object.prototype.hasOwnProperty.call(ansichten, domaene) && ansichten[domaene]) || (ansichten === ANSICHTEN && Object.prototype.hasOwnProperty.call(ZUSATZ_ANSICHTEN, domaene) && ZUSATZ_ANSICHTEN[domaene]) || allgemein;   // L5 1221 : ZUSATZ_ANSICHTEN après la table d'hier
   let A = null;
   try { const m = await laden(); A = (m && typeof m.default === "function" && m.default) || null; } catch { return null; }
   return A && universFuer(domaene) ? universUm(A, domaene, univers) : A;   // P-INNEN-UNIVERS 1220 (clé AUS : A tel quel)
