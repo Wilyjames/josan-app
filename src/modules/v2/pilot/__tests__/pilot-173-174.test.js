@@ -28,7 +28,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
   it("liste exacte : chaque fiche concept-v2-* est une clé du plan et chaque clé du plan a sa fiche (Profil, Rückweg)", () => {
     // ALLUMAGE n°116 (20.12) : une clé concept: HORS v2 porte sa ligne au plan — concept:planspiel_innen_univers_1220 (fea80f5fa8, P-INNEN-UNIVERS) ; liste EXACTE
     // + ordre n°138 (21.12, L6 P-V2-GEDAECHTNIS-ORT) : planspiel:v2_gedaechtnis_ort_1221 (1 ligne plan.js et 1 fiche, exigées par l'ordre)
-    const HORS_V2 = ["concept-planspiel-innen-univers-1220.md", "planspiel-v2-gedaechtnis-ort-1221.md"];
+    const HORS_V2 = ["concept-planspiel-innen-univers-1220.md", "planspiel-v2-gedaechtnis-ort-1221.md", "planspiel-v2-pilot-pult-1221.md"];   // + L11 (ordre n°138, 21.12)
     const fichen = fs.readdirSync(path.join(WURZEL, "docs/schalter")).filter((f) => /^concept-v2-.*\.md$/.test(f) || HORS_V2.includes(f)).sort();
     for (const f of HORS_V2) expect(fs.existsSync(path.join(WURZEL, "docs/schalter", f)), f).toBe(true);
     // I107 ④ : les clés « Lohn / Projekte : manuell » ont leur fiche, ne sont pas au plan, et portent un mot de paie ou de projet.
