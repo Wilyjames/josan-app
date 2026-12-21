@@ -788,3 +788,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T20:40Z	c2/ps-eingestellt-p2-1221	4457057db5	C2-PS-EING2	COORD2	CONTROLE-OK	-	planspiel:eingestellt_real_1221	base 66a0cfc5a5 (1 commits)
 2026-12-21T20:40Z	c2/ps-eingestellt-p3-1221	0b150a698b	C2-PS-EING2	COORD2	CONTROLE-OK	-	-	base 66a0cfc5a5 (5 commits)
 2026-12-21T20:46Z	c2/ps-eingestellt-p4-1221	8da3dd2eca	C2-PS-EING2	COORD2	CONTROLE-OK	-	planspiel:ablaeufe_takt_1221	base 66a0cfc5a5 (1 commits)
+2026-12-21T20:20Z	c2/gardes-retrait-p5-1221	1daff8440e	C2-GARDES-RETRAIT-2	compte2	CONTROLE-OK	-	-	base ede3a267b3 (3 commits)
+2026-12-21T20:45Z	c2/gardes-retrait-p6-1221	36833cfa53	C2-GARDES-RETRAIT-2	compte2	REFUS	-	fix:autonomie_ohne_deckel_1221	clé(s) sans fiche docs/schalter ; base ede3a267b3 (1 commits) ; sans fiche: fix:autonomie_ohne_deckel_1221
+2026-12-21T20:45Z	c2/gardes-retrait-p7b-1221	6987e3554a	C2-GARDES-RETRAIT-2	compte2	CONTROLE-OK	-	-	base ede3a267b3 (4 commits)
+2026-12-21T20:45Z	c2/gardes-retrait-p6-1221	fd89872813	C2-GARDES-RETRAIT-2	compte2	CONTROLE-OK	-	fix:autonomie_ohne_deckel_1221	base ede3a267b3 (2 commits)
