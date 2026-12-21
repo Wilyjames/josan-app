@@ -11,7 +11,7 @@ import { istPaieView } from "../../../../../../lib/hotfixTexte1214.js";
 import { tonVon } from "./karte.jsx";
 import { zustandKlar } from "../../../../../../lib/fixPlanspielInnenTexte1219.js";
 import { keineEintraege1220, OBJEKT_QUELLEN, KEINE_EINTRAEGE } from "../../../../../../lib/fixPlanspielInnenQuellen1220.js";
-import { schirmeNeutral, kraftstoffZeilen, TEXT as REAL_TEXT } from "../../../../../../lib/fixInnenReal1220.js";   // K-INNEN-REAL (fix:innen_real_1220, AUS : champ real1220 absent, rien ne change)
+import { schirmeNeutral, kraftstoffZeilen, echterZustand, domaeneText, innenRealAn, TEXT as REAL_TEXT } from "../../../../../../lib/fixInnenReal1220.js";   // K-INNEN-REAL (fix:innen_real_1220, AUS : champ real1220 absent, rien ne change)
 
 export const NG = "nicht gelesen";
 export const OBJEKTE_NG = "Objekte: nicht gelesen.";
@@ -145,12 +145,15 @@ export const BILD_QUELLEN = Object.freeze({
 export const PROJEKTE_BILD_QUELLEN = Object.freeze(["projekte", "nachtraege"]);
 
 /** K-INNEN-REAL : le texte autour du dessin (sans ✓ ni couleur) et les tons réellement présents (la légende ne montre qu'eux). */
-function realText(R, gruppen) {
+function realText(R, gruppen, d) {
   const toene = [];
   for (const g of gruppen) for (const h of g.alle) if (!toene.includes(h.ton)) toene.push(h.ton);
+  const toeneDa = ["ok", "warn", "gefahr", "neutral"].filter((t) => toene.includes(t));
+  const kraftstoffBlock = istObj(R.kraftstoff) ? { titel: REAL_TEXT.kraftstoffTitel, zeilen: kraftstoffZeilen(R.kraftstoff),
+    nichtGelesen: Array.isArray(R.kraftstoff.nichtGelesen) ? R.kraftstoff.nichtGelesen.filter((t) => t === REAL_TEXT.verweigert) : [] } : null;   // le reste est déjà dans les lignes
+  if (d !== "profil") return { kraftstoff: kraftstoffBlock, vorgaenge: domaeneText(R), zusammenarbeit: null, toene: toeneDa };
   return {
-    kraftstoff: istObj(R.kraftstoff) ? { titel: REAL_TEXT.kraftstoffTitel, zeilen: kraftstoffZeilen(R.kraftstoff),
-      nichtGelesen: Array.isArray(R.kraftstoff.nichtGelesen) ? R.kraftstoff.nichtGelesen.filter((t) => t !== REAL_TEXT.tankkarten) : [] } : null,
+    kraftstoff: kraftstoffBlock,
     vorgaenge: R.vorgaengeGelesen ? null : "Vorgänge dieser Woche: nicht gelesen.",
     zusammenarbeit: { titel: REAL_TEXT.zusammenarbeitTitel, hinweis: REAL_TEXT.zusammenarbeitHinweis,
       zeilen: Array.isArray(R.zusammenarbeit) ? R.zusammenarbeit.map((z) => z.text) : null, leer: REAL_TEXT.keineZusammenarbeit },
@@ -181,10 +184,12 @@ export function universModell(innen, { domaene = null, adapter = ADAPTER, alle =
   let objekte = null;
   try { objekte = lesen(I); } catch { objekte = null; }
   if (!Array.isArray(objekte)) return null;
-  const real = d === "profil" && istObj(I.real1220) ? I.real1220 : null;   // K-INNEN-REAL (AUS : null, le modèle d'hier champ pour champ)
+  const real = d === "projekte" ? null : istObj(I.real1220) ? I.real1220 : innenRealAn() ? {} : null;   // Projekte : jamais (refusé au compte 3)
+  // K-INNEN-REAL : marque de l'hôte, sinon la clé (AUS : null, le modèle d'hier champ pour champ)
   const gruppen = [];
-  for (const o of objekte) {
-    if (!istObj(o)) continue;
+  for (const o0 of objekte) {
+    if (!istObj(o0)) continue;
+    const o = real ? echterZustand(o0) : o0;   // n°137 : aucun ✓ sans vérification (Mitarbeiter, Baustelle : maisons faites ici)
     const art = typeof o.art === "string" && o.art ? o.art : "objekt";
     let g = gruppen.find((x) => x.art === art);
     if (!g) { g = { art, titel: real && REAL_ART_TEXT[art] ? REAL_ART_TEXT[art] : label(ART_TEXT, art), alle: [] }; gruppen.push(g); }
@@ -192,7 +197,7 @@ export function universModell(innen, { domaene = null, adapter = ADAPTER, alle =
   }
   // `alle` (P-INNEN-NUR-BILD) : garde aussi la liste ENTIÈRE de chaque quartier (g.alle, ablaeufeAlle, signaleAlle) pour le panneau
   // d'un quartier ; sans `alle`, le modèle est celui d'hier, champ pour champ.
-  const realInfo = real ? realText(real, gruppen) : null;
+  const realInfo = real ? realText(real, gruppen, d) : null;
   for (const g of gruppen) { g.anzahl = g.alle.length; g.objekte = g.alle.slice(0, HAEUSER_MAX); g.mehr = Math.max(0, g.anzahl - HAEUSER_MAX); if (!alle) delete g.alle; }
   const ablaeufe = (Array.isArray(I.ablaeufe) ? I.ablaeufe : []).filter((a) => istObj(a) && istZahl(a.laufend) && a.laufend > 0)
     .map((a) => ({ id: txt(a.ablaufId || a.id) || null, titel: umlautText(txt(a.name) || txt(a.ablaufId) || "Ablauf"), laufend: a.laufend, a }));

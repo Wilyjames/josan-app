@@ -71,7 +71,7 @@ function RealListe({ R }) {
         <Teil titel={REAL_TEXT.kraftstoffTitel} anzahl={String(liste(K.objekte).length)} offen>
           <ul>{liste(K.zeilen).map((z) => <li key={z}>{z}</li>)}</ul>
           {liste(K.objekte).length > 0 && <ul>{liste(K.objekte).map((o) => <li key={o.id}>{t(o.titel)}: {t(o.zustandText)}</li>)}</ul>}
-          {liste(K.nichtGelesen).filter((x) => x !== REAL_TEXT.tankkarten).map((x) => <p className="p3a-leise" key={x}>{x}</p>)}
+          {liste(K.nichtGelesen).filter((x) => x === REAL_TEXT.verweigert).map((x) => <p className="p3a-leise" key={x}>{x}</p>)}
         </Teil>
       )}
       <Teil titel={REAL_TEXT.zusammenarbeitTitel} anzahl={gelesen(Z) ? String(liste(Z).length) : NICHT_GELESEN}>
