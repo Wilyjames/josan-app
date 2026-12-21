@@ -12,6 +12,7 @@
 //   · netzVerlauf  : steuerungRepository.verlauf(28) → .stufen (lignes netz_motor_stufen ; null = pas lu).
 //  Le niveau suit LE lecteur unique (src/lib/vernetzung/stufe.js, stufeFuer) ; rien n'est inventé : null = « nicht gemessen ».
 // ============================================================
+import { eingestelltAn, STUFE_STANDARD, stufeHerkunft } from "./einstellung1221.js";   // C2-PS-EING (planspiel:eingestellt_1221)
 import { stufeFuer, QUELLE_TEXT } from "../../../lib/vernetzung/stufe.js";
 
 export const PUPITRE_SCHALTER = "planspiel:pupitre_1217";
@@ -110,6 +111,9 @@ export function pupitreLesen({ gen = null, karte = null, ablaufStufen = null, au
     ablauf: kette && eigene ? Object.fromEntries(Object.entries(eigene).filter(([, v]) => v && ganz(v.stufe, 0, 5) != null).map(([k, v]) => [k, v.stufe])) : undefined,
     domaenen: apGelesen ? autopilot : undefined,
     netz: netz || undefined,
+    // C2-PS-EING (planspiel:eingestellt_1221 AN) : un Ablauf que personne n'a réglé tourne au Standard 4 (ordre du Chef 21.12),
+    // et un domaine sans niveau lu (« {} ») prend aussi le Standard 4. AUS : le défaut d'hier (1), à l'octet.
+    ...(eingestelltAn(karte) ? { standard: STUFE_STANDARD } : {}),
   };
   const profilName = (p) => (namen && namen[p]) || p;
   const gruppen = Object.fromEntries([...DOMAENEN, "lohn"].map((d) => [d, []]));
@@ -124,14 +128,15 @@ export function pupitreLesen({ gen = null, karte = null, ablaufStufen = null, au
     let stufe = null;
     if (!paie && s && (!kette || stufenGelesen)) {
       const v = stufeFuer({ ablauf: id, domaene: d }, quellen);
-      stufe = { stufe: v.stufe, quelle: v.quelle, quelleText: QUELLE_TEXT[v.quelle] || "", wirksam: v.wirksam, grund: v.grund };
+      stufe = { stufe: v.stufe, quelle: v.quelle, quelleText: QUELLE_TEXT[v.quelle] || "", wirksam: v.wirksam, grund: v.grund,
+        ...(eingestelltAn(karte) ? { einstellung: stufeHerkunft(v.quelle) } : {}) };
     }
     const eigen = eigene && eigene[id] ? { stufe: eigene[id].stufe, quelle: eigene[id].quelle === "eigen" ? "eigen" : "kette" } : null;
     const auftr = jeAblauf ? jeAblauf[id] || leerZaehler() : null;
     const a = {
       id, titel: r.t || id, domaene: d, paie, kette: r.k || null, deckel, schritte, eigen,
       stufe: stufe ? stufe.stufe : null, quelle: stufe ? stufe.quelle : null, quelleText: stufe ? stufe.quelleText : null,
-      wirksam: stufe ? stufe.wirksam : null, grund: stufe ? stufe.grund : null,
+      wirksam: stufe ? stufe.wirksam : null, grund: stufe ? stufe.grund : null, ...(stufe && stufe.einstellung ? { einstellung: stufe.einstellung } : {}),
       amMaximum: stufe ? Math.min(stufe.wirksam, STUFE_HART) >= Math.min(deckel, STUFE_HART) : null,
       folgen: Array.isArray(r.f) ? r.f : [], luecken: Array.isArray(r.l) ? r.l.map(([nach, dom]) => ({ nach, domaene: dom, an: !!(s && s.luecken[dom]) })) : [],
       kettenende: !!r.e,
