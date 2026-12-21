@@ -4904,3 +4904,9 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - P97 plan:duplikat_lesung_streng : déjà classé REMPLACÉ PAR f820bc97a4 (sans clé, NE PAS POSER). La fenêtre le croyait absent, mais le durcissement est en prod sans clé.
 - Bancs de ces clés : 54 rouges déjà en prod, identiques en UTC et en Berlin. La cause est la garde de paie (bouchon undefined sur emptyBlock), la même que pour les 16 de K-CLES-EF. Rien de nouveau.
 - L11 pilot-pult 5e9edaa414 et L3 zeit-ort 0024104af2 sont CONTROLE-OK, mais sur l'ancienne prod 173df27d63. La fusion de 5dbcd8167e est demandée ; le PRÊT viendra ensuite. Les 6 fenêtres PS ont reçu la même consigne.
+
+### C3 01:13Z
+- n°143 et n°144 lus. La prod c4640bbdd1 a été communiquée aux 8 fenêtres PS : chacune fusionne en avant avant son rendu. verif-pret est sur PROD=c4640bbdd1.
+- Écart ad4 n°143 (2) : verwaltung:urlaub_saisie_fest vaut « ein » dans les cartes de prod (karte-prod-r0-1219.json:1653 et entlasten-1215 carte-prod-zpkey-plus5.json:1505). Le chemin du calcul direct, celui de la clé AUS, n'est donc pas pris en prod, et le prorata ad4 passe partout.
+  - Aucun lot n'est nécessaire, sauf si COORD2 relève la clé AUS sur la base réelle. Dans ce cas, dites-le et je lance un lot.
+- Rendus en attente de fusion avec la prod : L11 5e9edaa414, L12 957ab556f9 (K-PS-RUNDGANG), L3 0024104af2 (K-PS-ZEIT), L2 73f44615ee (K-PS-TAFEL ; il faut aussi la date TT.MM.JJJJ). Tous les quatre sont CONTROLE-OK sur la base 173df27d63.
