@@ -25,7 +25,9 @@ const REF = JSON.parse(fs.readFileSync(FIX, "utf8"));
 // JUMEAU LIVE 1218 E1 (décision coordination 18.12, étude V2·3 E0) : deux lectures ajoutées au relevé, chacune avec sa
 // justification écrite dans le relevé (`nachtrag_1218`) ; aucune autre fonction.
 const NACHTRAG = Object.freeze(["zwilling_auftraege_lesen", "zwilling_ablauf_stufen_lesen"]);
-const FUNKTIONEN = new Set([...REF.funktionen, ...Object.keys(REF.nachtrag_1218 || {})]);
+// autorisation du Chef 21.12 (L8 §4.1, totaux seulement) : la lecture des rappels annulés, et elle seule.
+const NACHTRAG_1221 = Object.freeze(["v2_erinnerungen_zurueckgezogen"]);
+const FUNKTIONEN = new Set([...REF.funktionen, ...Object.keys(REF.nachtrag_1218 || {}), ...NACHTRAG_1221]);
 
 const F = "src/modules/planspiel1215/gesten/soll.js";
 describe("H4 ③ serveur — la règle mord", () => {
@@ -74,6 +76,25 @@ describe("H4 ③ serveur — le nachtrag du 18.12 (JUMEAU LIVE E1)", () => {
     for (const n of NACHTRAG) {
       const k = sql.lastIndexOf(`create or replace function public.${n}(`);
       expect(k, n).toBeGreaterThan(-1);
+      const kopf = sql.slice(k, sql.indexOf("$$", k));
+      expect(kopf, n).toMatch(/\bstable\b/);
+      expect(kopf, n).not.toMatch(/\bvolatile\b/);
+      expect(sql, n).toMatch(new RegExp(`revoke all on function public\\.${n}\\([^)]*\\) from public, anon`));
+    }
+  });
+});
+
+describe("H4 ③ serveur — le nachtrag du 21.12 (autorisation du Chef 21.12, L8 §4.1, totaux seulement)", () => {
+  it("exactement une lecture ajoutée, absente du relevé figé, aucune de paie", () => {
+    expect([...NACHTRAG_1221]).toEqual(["v2_erinnerungen_zurueckgezogen"]);
+    expect(REF.funktionen.includes(NACHTRAG_1221[0])).toBe(false);
+    expect(NACHTRAG_1221[0]).not.toMatch(/lohn|abwesenheit/);
+  });
+  it("si elle existe dans les migrations : lecture seule (stable) et jamais pour anon", () => {
+    const sql = migrationen().map((f) => fs.readFileSync(path.join(MIG, f), "utf8")).join("\n");
+    for (const n of NACHTRAG_1221) {
+      const k = sql.lastIndexOf(`create or replace function public.${n}(`);
+      if (k < 0) continue;   // pas encore au serveur : la partie se lit « nicht gelesen »
       const kopf = sql.slice(k, sql.indexOf("$$", k));
       expect(kopf, n).toMatch(/\bstable\b/);
       expect(kopf, n).not.toMatch(/\bvolatile\b/);
