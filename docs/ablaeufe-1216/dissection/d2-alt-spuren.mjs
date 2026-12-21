@@ -15,7 +15,7 @@ const RACINE = path.resolve(HIER, "../../..");
 export const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
   ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
   ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/lib/woche.js"];   // + forme exigée par la garde resserrée (paie-garde.mjs grepPathspecsOk) : sinon git grep refusé → spuren vides
-export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/(?:[^/]+\/)*[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 export const spurenVon = (id) => {
   let out = "";
   try { out = execFileSync("git", ["grep", "-l", "-w", id, "--", "src", "supabase", ...PAIE_AUSSCHLUSS], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }

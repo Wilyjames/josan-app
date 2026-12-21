@@ -17,7 +17,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture. Sur la prod 1ec2cda549, docs/ablaeufe-1216/dissection/
 // d2-alt-spuren.mjs n'exporte pas PAIE_NAME : la même expression, recopiée de la tête (export const PAIE_NAME) ; l'égalité est vérifiée
 // plus bas dès que le fichier l'exporte (tête).
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;   // /i : règle reprise/c2-seul-paie-name-i-1219 (32300e1ecc)
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/(?:[^/]+\/)*[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;   // /i : règle reprise/c2-seul-paie-name-i-1219 (32300e1ecc)
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { V2_ECHTE_DATEN, datenWahl } from "../../modules/v2/anschluss/schalter.js";
 import { v2PersonalAn } from "../../modules/v2/personal/schalter.js";

@@ -17,7 +17,7 @@ const sichtbar = (t) => t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<svg
 // Paie JAMAIS lue (ordre COORD 19.12, rouge de B) : le chemin est filtré AVANT toute lecture — liste PAIE_NAME de C
 // (6a23345da8, docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:18, recopiée ici à l'identique), le dossier modules/lohn n'est
 // pas même parcouru. `lies` = la lecture (readFileSync en vrai ; un espion dans la contre-épreuve).
-export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/(?:[^/]+\/)*[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 // C3 K-ROUGES-ESSAI-B (19.12) : le prédicat du filtre de la marche, nommé pour être éprouvé seul (même code, aucune règle relâchée).
 export const paieWeg = (r) => PAIE_NAME.test(r) || /lohn/i.test(r);
 export function importeure(src, lies) {

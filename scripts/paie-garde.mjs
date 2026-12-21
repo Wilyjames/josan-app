@@ -270,7 +270,7 @@ export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = fals
 
 // ---------- garde STRICTE des parcours de banc (C 1219d, ordre COORD2 : « PAIE_NAME /i || /(^|\/)lohn/i AVANT toute lecture ») ----------
 // Copie EXACTE de PAIE_NAME (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs ; égalité vérifiée par src/__tests__/paie-garde-streng-1219d.test.js).
-export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/(?:[^/]+\/)*[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 const LOHN_SEGMENT = /(^|\/)lohn/i;
 const relDepot = (p) => { const a = path.resolve(norm(p)).split(path.sep).join("/"); const w = process.cwd().split(path.sep).join("/"); return a.startsWith(w + "/") ? a.slice(w.length + 1) : norm(p); };
 /** Plus strict que istPaie : istPaie || PAIE_NAME (chemin relatif au dépôt) || un segment qui commence par « lohn » (toute casse). Par le NOM seul. */
