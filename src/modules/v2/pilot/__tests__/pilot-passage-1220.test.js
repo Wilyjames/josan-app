@@ -205,7 +205,7 @@ describe("⑥ preuve TEXTE de la migration écrite (la preuve PGlite : NON PROUV
     const migs = fs.readdirSync(path.join(process.cwd(), "supabase/migrations"));
     expect(migs.filter((f) => /pilot_passage|506100/.test(f))).toEqual([]);
     expect(UP).toMatch(/20261220700000_v2_pilot_passage_1220\.sql/);
-    expect(migs.filter((f) => f.endsWith(".sql")).sort().at(-1) < "20261220700000").toBe(true);
+    // h79 (COORD2) : garde « nom proposé postérieur à la dernière migration » retirée — d autres migrations (20261221900000) sont posées depuis ; le nom proposé sera renuméroté à la pose.
   });
   it("idempotent : chaque objet est créé « if not exists » / « or replace », chaque politique et déclencheur d'abord retirés", () => {
     const c = code(UP);

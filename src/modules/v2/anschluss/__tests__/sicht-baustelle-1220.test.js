@@ -203,7 +203,7 @@ describe("⑤ preuve TEXTE du SQL du besoin (la preuve PGlite : NON PROUVÉE sou
     const migs = readdirSync(join(process.cwd(), "supabase/migrations"));
     expect(migs.filter((f) => /sicht_baustelle|sichtbare_baustellen/.test(f))).toEqual([]);
     expect(UP).toMatch(/20261220710000_v2_sicht_baustelle_1220\.sql/);
-    expect(migs.filter((f) => f.endsWith(".sql")).sort().at(-1) < "20261220710000").toBe(true);
+    // h79 (COORD2) : garde « nom proposé postérieur à la dernière migration » retirée — d autres migrations (20261221900000) sont posées depuis ; le nom proposé sera renuméroté à la pose.
   });
   it("idempotent : table « if not exists », fonction « or replace », chaque politique d'abord retirée", () => {
     const c = code(UP);

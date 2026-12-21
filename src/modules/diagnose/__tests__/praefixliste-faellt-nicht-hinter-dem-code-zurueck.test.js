@@ -288,6 +288,8 @@ const DYNAMISCHE_STELLEN = [
   //  l'Abschnitt 1 que la personne a tapé une fois, sur CET appareil. Sans adresse de compte valide `k` est
   //  null et rien n'est lu ni écrit (pas de clé d'appareil). Préfixe « pj:fa1:telefon: » admis le même jour
   //  (sammler.js). Valeur : un numéro de téléphone, contrôlé par telefonOk — lu, sain.
+  // 21.12.2026 (h79, fix:planspiel_flux_sinn_1221) : BLICK_SPEICHER vaut la constante « planspiel.betrieb.letzterBlick » (même fichier), préfixe admis « planspiel. » — lu, sain.
+  "modules/planspiel1215/host/planspiel.gen.js  BLICK_SPEICHER",
   "modules/projektierung/faTelefon.js  k",
   // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`
   //  transmettent la clé de leur appelant (auftraege.js / aufschub.js : « josan:assistent:auftraege »,
