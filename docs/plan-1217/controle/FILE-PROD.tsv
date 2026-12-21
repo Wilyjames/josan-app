@@ -772,3 +772,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T18:43Z	c2/ps-eingestellt-p1-1221	2ae21b185a	C2-PS-EING	COORD2	CONTROLE-OK	-	planspiel:eingestellt_1221	base ea05d52206 (2 commits)
 2026-12-21T18:49Z	c2/lage-woche-selbst-1221	528b9b79e1	C2-WOCHE	COORD2	CONTROLE-OK	-	fix:v2_wochenplan_selbst_1221	base 7ddc0be2d0 (1 commits)
 2026-12-21T18:52Z	c2/lage-woche-selbst-1221	e1dfb452cc	C2-WOCHE	COORD2	CONTROLE-OK	-	fix:v2_wochenplan_selbst_1221	base 7ddc0be2d0 (2 commits)
+2026-12-21T18:57Z	c2/css-v2-quellen-unten-1221	f319c651f8	C2-QUELLEN	COORD2	CONTROLE-OK	-	css:v2_quellen_unten_1221	base ba76e0521a (1 commits)
