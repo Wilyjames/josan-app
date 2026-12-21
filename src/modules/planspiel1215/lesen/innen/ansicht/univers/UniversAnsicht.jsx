@@ -15,7 +15,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { innenCss } from "../stil.js";
 import { kwText } from "../InnenAnsicht.jsx";
-import { Karte } from "./karte.jsx";
+import { Karte } from "./karte.jsx";   import { Handeln } from "./handeln1221.jsx";
 import { universModell } from "./universModell.js";
 import UniversBild, { TON_FARBE, TON_ICON, TON_WORT } from "./UniversBild.jsx";
 import { knopfGrund } from "../../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */   import { nurBildAn } from "./universSchalter.js";   import { kastenLinks1220 } from "../../../../../../lib/fixPlanspielInnenLiensKasten1220.js";
@@ -81,7 +81,7 @@ function Fiche({ wahl, innen, onZiel, ablaufZiel, zurListe, zu, ohneListe = fals
   let inhalt;
   if (art === "objekt") {
     const links = kastenLinks1220(innen, (Array.isArray(innen.links) ? innen.links : []).filter((l) => l && l.von === item.o.id));   // P-INNEN-LIENS-KASTEN (AUS : le même tableau)
-    inhalt = <Karte innen={innen} o={item.o} onZiel={onZiel} links={links} treffer={false} />;
+    inhalt = <><Karte innen={innen} o={item.o} onZiel={onZiel} links={links} treffer={false} /><Handeln innen={innen} objektId={item.o.id} onZiel={onZiel} ablaufZiel={ablaufZiel} /></>;   // C2-INNEN 1221 (fix:planspiel_innen_handeln_1221, AUS : null, la fiche d'hier à l'octet)
   } else if (art === "ablauf") {
     let ziel = null;
     try { const z = typeof ablaufZiel === "function" && typeof onZiel === "function" ? ablaufZiel(item.id) : null; ziel = typeof z === "string" && z.startsWith("ablauf:") ? z : null; } catch { ziel = null; }
