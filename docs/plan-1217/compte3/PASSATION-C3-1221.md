@@ -37,3 +37,14 @@ L'état de chaque fenêtre sera ajouté plus bas, à mesure qu'elles répondent.
 - compte3/besoins/ : L8, L14, la mission COORD2.
 
 ## États des fenêtres (ajoutés à leur réponse)
+
+### K-ROUGES-RESTE (arrêtée 16:42)
+- WIP poussé : c3/rouges-reste-table-1221 1c420c06118 (ROUGES-RESTE-1221.tsv, ROUGES-RESTE-ETAT-1221.md).
+- Mesuré SOUS GARDE sur f25c95657b, en UTC, suite complète : 32 119 suites ; 2 689 fichiers rouges, dont 2 586 hors GARDE-K77. Classes provisoires :
+  - G1 (cachés par la garde) : 679 fichiers ;
+  - G2 (lecture refusée) : 90 fichiers, 407 tests ;
+  - B (bouchon de paie, probable) : 1 516 fichiers, 7 377 tests ;
+  - A (autres, probable) : 301 fichiers, 833 tests.
+- Berlin : arrêté, aucun résultat.
+- Sans garde (a008fbceed9) : essai sur 3 fichiers rouges, 3/3 verts (92/92 tests). Suite complète lancée puis arrêtée : aucun total.
+- Étape suivante : rejouer toute la suite sur a008fbceed9 en UTC et Berlin, classer, corriger. Aucune correction n'a été faite.
