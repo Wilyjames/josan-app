@@ -476,3 +476,4 @@ c3/rouges41-table-1221	12dae3eb46	BUS (tableau seul, copié masqué sur le bus 2
 c3/v2-lage-kopf-raster-1221	f92003ad1c	prod (hotfix Lage haut ; clé fix:v2_lage_kopf_raster_1221 AN)	Chef 21.12
 c3/planspiel-hotes-l10-1221	efc0ed20bb	prod (vrais écrans L10 ; clé fix:planspiel_l10_ecrans_v2_1221 AN)	n°153
 c3/v2-lage-seite-1221	e66c33f54c	prod (hotfix Lage page entière ; clés css:v2_lage_seite_1221, fix:v2_lage_quellen_doppelt_1221 et fix:v2_lage_kopf_raster_1221 AN ; contient f92003ad1c)	Chef 21.12
+c3/v2-mz-heute-1221	89913c8642	prod (hotfix Mein Zwilling Heute zuerst ; clé css:v2_mz_heute_1221 AN)	Chef 21.12

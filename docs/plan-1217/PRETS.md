@@ -1636,3 +1636,10 @@
   - liste et volet défilables (max-height en dvh, barre fine aux jetons ; 390 sans défilement intérieur) ;
   - source « fahrzeuge » en double corrigée (cause : ressourcen/fahrzeug.js:94 ; idem betten, material, buero).
   Contrôles : V2LageVoll.jsx à 157 lignes ; gardes des hôtes 71/71 ; _montagesFremd et fichenIndex régénérés par leurs scripts (--pruefen 0). Banc chromium + pur 21/21 en UTC et Berlin : AUS = octet, contre-épreuve AUS rouge, 30 Einsätze inventés ; plus aucun skip. Voisins : 0 nouveau rouge ; recette et zeit inchangés ; base f25c95657b, CONTROLE-OK. Captures dans docs/captures/lage-seite-1221/. Remplace f92003ad1c à la pose (elle la contient).
+- 14:15Z PRÊT HOTFIX (Chef, capture de Mein Zwilling) c3/v2-mz-heute-1221 89913c8642 (K-MZ-CSS ; clé css:v2_mz_heute_1221 AUS, fiche Empfehlung: an) — « Heute zuerst » :
+  - groupé par état (« Überfällig (n) », « Dringend (n) ») au lieu de répéter le mot sur chaque ligne ;
+  - titre au plus --fs-md, échéance courte à droite, « Ergebnis » au clic ;
+  - 5 lignes par groupe puis « + n weitere » ;
+  - Tagesziel et Pflicht-Alarme sur une ligne discrète ;
+  - zone défilable à 1280, sans double défilement à 390.
+  Contrôles : aucun fichier épinglé (bloc SUITE seul ; le bloc d'hier reste intact, garde audit-10-4-suite). Banc et gardes mz01, audit104 et i161g : 118/118 en UTC et Berlin ; AUS = octet pour 7 valeurs, 3 contre-épreuves vues. Voisins 329 fichiers : 491 rouges = 491 sur la base, 0 nouveau. Recette et zeit inchangés, fichenIndex régénéré (--pruefen 0). Les motifs px, select et lookbehind relevés par verif-pret sont dans les contre-épreuves des tests seulement. CONTROLE-OK. Captures : docs/captures/mz-heute-1221/ (16).
