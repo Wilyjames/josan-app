@@ -17,6 +17,7 @@ import { ansichtenVon } from "../../../lib/roles.js";
 // MONTAGES 1218 (host/montagen.js) : la Zentrale E6, les Quartiere E5, le tampon QUELLEN — chacun sous sa clé (AUS : rien)
 import { zentraleWas, zentraleAn, zentraleLesen, quartiereAn, quartiereLesen, quellenStempelAn, quellenZeiten } from "./montagen.js";
 import { stempelAusInnen } from "../../v2/quellen/stempel.js";
+import { assistentStimmeWas, assistentStimmeLesen, ASSISTENT_STIMME_DOMAENE } from "./assistentStimme1221.js";   // L10 P-V2-ASSISTENT-STIMME 1221 (clé planspiel:v2_assistent_stimme_1221 AUS : rien)
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
 import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
 import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
@@ -115,6 +116,7 @@ export function refAus(ref, zielDomaene = null) {
 export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBauen = createRoot, zielTabelle = ZIEL_TABELLE, montageLeser = MONTAGE_LESER }) {
   const optWas = () => ({ an, appBaustellen: app.baustellen || null, quellen: app._innenQ || null });
   const was = (id) => {
+    try { const st = innenMotorAn(an) ? assistentStimmeWas(id, an ? { an } : {}) : null; if (st) return st; } catch { /* son intérieur */ }   // L10 1221 : « Stimme » + Josan-Assistent (AUS : null)
     // MONTAGES · E6 : un élément de l'Autopilot ouvre la Zentrale (clé du quartier ET Leitung ; sinon son intérieur)
     try { const z = innenMotorAn(an) ? zentraleWas(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }
     try { return innenWas(id, optWas()); } catch { return null; }
@@ -151,6 +153,10 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
       const quellen = { ...(app._innenQ || {}) };
       if (roh) for (const [k, v] of [["ablaufStufen", roh.ablaufStufen], ["autopilotStufen", roh.autopilot], ["auftraege", roh.auftraege], ["netzVerlauf", roh.netzVerlauf]]) if (v != null) quellen[k] = v;
       return gelesenUm(await innenLesen(r, { profil, heute, quellen, kw: app._innenKw || null, an }));
+    }
+    if (r && typeof r === "object" && r.domaene === ASSISTENT_STIMME_DOMAENE) {   // L10 1221 : l'intérieur d'hier du lieu, tel quel, + le bloc de l'Assistent (clé AUS : was() ne rend jamais ce domaine)
+      const basisLesen = (z) => { const w = innenWas(z, optWas()); return w && w.art === "innen" ? innenLesen(w.ref, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an }) : w; };
+      return assistentStimmeLesen(r, { profil, basisLesen });
     }
     return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an, ...(innenMeldungenAn(an) ? { meldungenWer: sitzungsWer(profil) } : {}) });   // P-INNEN-MELDUNGEN 1220 (AUS : l'appel d'hier)
   };
