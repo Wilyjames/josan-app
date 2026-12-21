@@ -27,7 +27,7 @@ export const TEXT = Object.freeze({
   leer: "Noch keine Frage gestellt.",
   rahmen: "So wurde gerechnet",
   aus: (k) => `Ausgeschaltet: der Schalter „${k}“ ist nicht an.`,
-  rahmenAus: "Rechenweg: wird angezeigt, wenn der Schalter „concept:v2_audit_14_15_1219“ an ist.",
+  rahmenAus: "So wurde gerechnet: hier nicht verfügbar.",   // le cadre lisible vient de la réponse (mitRahmen, clé concept:v2_audit_14_15_1219) ; sans lui, rien n'est inventé
 });
 /** Un exemple par type de question du concept 15.3 (gedaechtnis/assistent.js FRAGETYPEN), plus « einstellen » et une demande de geste. */
 export const BEISPIELE = Object.freeze([

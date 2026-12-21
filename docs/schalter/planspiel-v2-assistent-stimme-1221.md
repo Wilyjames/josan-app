@@ -16,7 +16,7 @@
 
 ## Correctif K-PS-QUART2 (21.12.2026)
 
-Garde zeit V2_HOSTS (liste inchangée, COORD2 n°146) : le lot n'importe plus rien de `src/modules/v2`. Le bloc est `src/modules/planspiel1215/host/assistentStimmeBlock1221.jsx` ; la réponse passe par la porte des domaines `src/lib/assistent/wissen/stellen.js` (`wissenStellenFuerDomain("v2_verdikte", …)`, hôte inscrit vers `v2/anschluss/assistent.js`) : le même lecteur `V2_DOMAENE.leser`, avec le droit du profil de la ville (vue « plan », sinon le refus de la porte). L'état déjà chargé vient de `host/innenMotor.jsx` (`MONTAGE_LESER.quartiere` → `appStand`, sa cible inscrite). « So wurde gerechnet » : les lignes de cadre que la réponse porte (clé `concept:v2_audit_14_15_1219`) ; sans elles, une ligne le dit. §15.3 : **FAISABLE**.
+Garde zeit V2_HOSTS (liste inchangée, COORD2 n°146) : le lot n'importe plus rien de `src/modules/v2`. Le bloc est `src/modules/planspiel1215/host/assistentStimmeBlock1221.jsx` ; la réponse passe par la porte des domaines `src/lib/assistent/wissen/stellen.js` (`wissenStellenFuerDomain("v2_verdikte", …)`, hôte inscrit vers `v2/anschluss/assistent.js`) : le même lecteur `V2_DOMAENE.leser`, avec le droit du profil de la ville (vue « plan », sinon le refus de la porte). L'état déjà chargé vient de `host/innenMotor.jsx` (`MONTAGE_LESER.quartiere` → `appStand`, sa cible inscrite). « So wurde gerechnet » : les lignes de cadre que la réponse porte (clé `concept:v2_audit_14_15_1219`) ; sans elles, « So wurde gerechnet: hier nicht verfügbar. ». §15.3 : **FAISABLE**.
 
 ## Empfehlung
 

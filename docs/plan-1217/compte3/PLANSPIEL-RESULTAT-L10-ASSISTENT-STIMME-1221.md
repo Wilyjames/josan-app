@@ -33,6 +33,6 @@ La liste V2_HOSTS ne change pas (COORD2 n°146) : `git diff ebbec784f9 -- src/mo
 
 Écarts du correctif :
 1. Droit : la porte des domaines applique en plus le menu du profil de la ville (vue « plan ») ; sans elle, son refus « … gehört nicht zu deinem Bereich. ».
-2. « So wurde gerechnet » : les six lignes de cadre viennent de la réponse elle-même (`mitRahmen`, clé `concept:v2_audit_14_15_1219`) au lieu de `rahmenZeilen` (v2/gedaechtnis, pas de voie) ; clé aus → la ligne « Rechenweg: wird angezeigt, wenn … ».
+2. « So wurde gerechnet » : les six lignes de cadre viennent de la réponse elle-même (`mitRahmen`, clé `concept:v2_audit_14_15_1219`) au lieu de `rahmenZeilen` (v2/gedaechtnis, pas de voie) ; clé aus → la ligne « So wurde gerechnet: hier nicht verfügbar. ». Captures après correctif : `captures-planspiel-assistent-stimme-1221/fix-*.jpg` (scène sans cette clé).
 3. Liste exacte `ANSICHTEN` du banc L6 (prod) : + `assistent_stimme` (union, comme HORS_V2).
 4. `host/innenMotor.jsx` : seul le câblage du lot (aucun import de la V2 ajouté ; ses cibles V2 d'hier inchangées).
