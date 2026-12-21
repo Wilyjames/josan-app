@@ -792,3 +792,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T20:45Z	c2/gardes-retrait-p6-1221	36833cfa53	C2-GARDES-RETRAIT-2	compte2	REFUS	-	fix:autonomie_ohne_deckel_1221	clé(s) sans fiche docs/schalter ; base ede3a267b3 (1 commits) ; sans fiche: fix:autonomie_ohne_deckel_1221
 2026-12-21T20:45Z	c2/gardes-retrait-p7b-1221	6987e3554a	C2-GARDES-RETRAIT-2	compte2	CONTROLE-OK	-	-	base ede3a267b3 (4 commits)
 2026-12-21T20:45Z	c2/gardes-retrait-p6-1221	fd89872813	C2-GARDES-RETRAIT-2	compte2	CONTROLE-OK	-	fix:autonomie_ohne_deckel_1221	base ede3a267b3 (2 commits)
+2026-12-21T20:47Z	c2/ps-konzept-entsch-p1-1221	e81fc6f3a4	C2-PSE	COORD2	CONTROLE-OK	-	planspiel:konzept_engagement_1221	base 67e843d105 (3 commits)
