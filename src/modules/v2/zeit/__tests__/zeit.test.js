@@ -362,6 +362,8 @@ describe("pureté, paie, AUS", () => {
     "src/modules/planspiel1215/host/DossierInnen1221.jsx": ["ansicht/V2Dossier.jsx", "ansicht/entscheidung/EntscheidungAnlegen.jsx", "ansicht/ausfuehrung/V2Ausfuehrung.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "anschluss/EchtAnsicht.jsx"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
     "src/modules/planspiel1215/host/WennR3Ansicht1221.jsx": ["ansicht/zwilling/V2Zwilling.jsx"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : V2Modi (§10.3, §10.7)
     "src/modules/planspiel1215/host/gedaechtnisOrtAnsicht1221.jsx": ["ansicht/nutzen/V2Nutzen.jsx", "ansicht/nutzen/schalter.js", "ansicht/zwilling/V2Zwilling.jsx", "ansicht/zwilling/schalter.js", "ansicht/zwilling/steuerungEcht.jsx"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
+    "src/modules/planspiel1215/host/quartiereTeam1221.js": ["ansicht/teamEcran1219/NeueBaustelleKarte.jsx", "modell/auftrag.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : §3.2, §7.2, §7.6 (postenNachPrioritaet)
+    "src/modules/planspiel1215/host/KanalOrt1221.jsx": ["ansicht/tausch/TauschVerlauf.jsx", "ansicht/tausch/tauschVerlaufEcht.js"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221)
     "src/modules/planspiel1215/host/pupitre/PilotPult.jsx": ["ansicht/pilot/V2Pilot.jsx"],   // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : §17.3, §17.4
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {

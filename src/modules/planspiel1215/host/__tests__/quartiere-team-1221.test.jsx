@@ -3,6 +3,8 @@
 //  AN : ③ Bett / Material / Fahrzeug par Schicht et le double retrait (codes seulement). CORRECTIF K-PS-QUART2 (21.12, garde zeit
 //  V2_HOSTS, liste inchangée) : le lot n'importe plus la V2 ; ① la carte Neue Baustelle (§3.2, §7.2) et ② les postes par priorité
 //  (§7.6) n'ont aucune voie par un hôte inscrit → « Hier nicht verfügbar. » (BLOQUÉ).
+//  HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : clé fix:planspiel_l7_ecrans_v2_1221 AUS = ce qui précède, à l'octet ;
+//  AN = ① la carte Neue Baustelle et ② les postes par priorité (postenNachPrioritaet), par l'hôte inscrit quartiereTeam1221.js.
 //  DONNÉES INVENTÉES (« (erfunden) »), aucun nom de personne. À rejouer en TZ=UTC et TZ=Europe/Berlin.
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -84,8 +86,9 @@ describe("AUS : les Quartiere d'hier", () => {
 });
 
 describe("AN : les parties", () => {
-  it("§7.6 BLOQUÉ : le calcul du lieu n'a plus de modèle de postes (postenNachPrioritaet n'a pas de voie hors V2)", () => {
-    expect(T.postenModell).toBe(undefined);
+  it("§7.6 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : le modèle des postes existe, mais sans les modules chargés il ne lit rien", () => {
+    expect(typeof T.postenModell).toBe("function");
+    expect(T.postenModell(LAUF, { rechte: ALLE_RECHTE, an: () => true, M: null })).toEqual({ gelesen: false, text: "Wochenplan: nicht gelesen" });
   });
   it("§7.8 les mots du double retrait sont ceux des moteurs, mot pour mot (recopiés : le lieu n'importe pas la V2)", () => {
     expect(T.DOPPELT).toEqual({ BETT_DOPPELT: BETT_TEXT.DOPPELT, BETT_ZWEI_HAEUSER: BETT_TEXT.ZWEI_HAEUSER, MAT_DOPPELT: MAT_TEXT.DOPPELT, FZ_ALLE_VERGEBEN: FZ_TEXT.ALLE_VERGEBEN });
@@ -118,7 +121,11 @@ describe("AN : les parties", () => {
   it("garde zeit V2_HOSTS : le calcul, la vue et la porte du lieu n'importent RIEN de src/modules/v2 ; innenMotor garde ses cibles V2 d'hier", () => {
     const ziele = (f) => { const src = fs.readFileSync(path.join(__dirname, f), "utf8"); return [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1])); };
     const V2 = `${path.sep}modules${path.sep}v2${path.sep}`;
-    for (const f of ["../quartiereTeam1221.js", "../QuartiereTeamBlock1221.jsx", "../quartiereTeamTor1221.jsx", "../montageAnsichten.jsx"]) expect(ziele(f).filter((z) => z.includes(V2)), f).toEqual([]);
+    for (const f of ["../QuartiereTeamBlock1221.jsx", "../quartiereTeamTor1221.jsx", "../montageAnsichten.jsx"]) expect(ziele(f).filter((z) => z.includes(V2)), f).toEqual([]);
+    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : le calcul est un hôte inscrit — aucun import statique, import() de SES deux cibles
+    const src = fs.readFileSync(path.join(__dirname, "../quartiereTeam1221.js"), "utf8");
+    expect(src).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect([...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1])).toEqual(["ansicht/teamEcran1219/NeueBaustelleKarte.jsx", "modell/auftrag.js"]);
     expect(ziele("../innenMotor.jsx").filter((z) => z.includes(V2)).map((z) => z.slice(z.indexOf(V2) + V2.length).split(path.sep).join("/")).sort()).toEqual(["anschluss/appStand.js", "anschluss/echt.js", "quellen/QuellStempel.jsx", "quellen/stempel.js"]);
   });
   it("la vue d'ensemble AN : le bouton dans la barre ; le bloc arrive à la demande", () => {
@@ -133,5 +140,55 @@ describe("AN : les parties", () => {
       expect(src.replace(/1px/g, ""), f).not.toMatch(/\d+px/);
       expect(src, f).not.toMatch(/<select/);
     }
+  });
+});
+
+describe("HÔTES : écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  const FIX = "fix:planspiel_l7_ecrans_v2_1221";
+  const ECR = { "concept:v2_team_ecran_1219": "an", "concept:v2_team_unterkunft_1219": "an", "concept:v2_echte_daten_1217": "an", "concept:v2_vertrag_prioritaet_1220": "an" };
+  const eintrag = () => ({ art: "innen", modell: { quartiere: [] } });
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", () => {
+    expect(T.ECRANS_V2_SCHALTER).toBe(FIX);
+    expect(T.ecransV2An((k) => k === FIX)).toBe(true);
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(T.ecransV2An(f)).toBe(false);
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/v2/pilot/plan.js"), "utf8")).not.toContain(FIX);
+  });
+  it("AUS : aucun module chargé ; quartiereTeamDazu sans `v2` ; le bloc dit « Hier nicht verfügbar. » ×2, même HTML avant et après un chargement", async () => {
+    const e = T.quartiereTeamDazu(eintrag(), { an: (k) => k === K, lauf: LAUF, rechte: ALLE_RECHTE });
+    expect(e.modell.team1221.v2).toBe(undefined);
+    expect(T.ecransV2Stand()).toBeNull();
+    schalterLeserSetzen(() => ECR);
+    const vor = renderToStaticMarkup(<QuartiereTeamBlock team={e.modell.team1221} />);
+    expect(vor.split("Hier nicht verfügbar.").length - 1).toBe(2);
+    await T.ecransV2Laden();
+    expect(renderToStaticMarkup(<QuartiereTeamBlock team={e.modell.team1221} />)).toBe(vor);
+  });
+  it("AN · §7.6 : les postes de la semaine par priorité contractuelle (moteur réel), sans identifiant ; clé du moteur AUS / sans droit : dit", async () => {
+    const M = await T.ecransV2Laden();
+    const m = T.postenModell(LAUF, { rechte: ALLE_RECHTE, an: () => true, M });
+    expect(m.gelesen).toBe(true);
+    expect(m.posten.length).toBe(3);   // e1 (2 Sicherungsposten) + e2 (1 Bahnerder) ; e3 hors semaine
+    expect(m.posten.every((p) => !/e[123]\b/.test(p.posten))).toBe(true);
+    expect(m.auftraege).toBe("nicht gelesen");
+    expect(T.postenModell(LAUF, { rechte: ALLE_RECHTE, an: () => false, M })).toEqual({ aus: T.V2_VERTRAG_PRIORITAET });
+    expect(T.postenModell(LAUF, { rechte: ["unterkunft"], an: () => true, M })).toEqual({ verweigert: true });
+  });
+  it("AN · le bloc : ① la carte Neue Baustelle montée (sur l'état lu), ② les postes ; plus de « Hier nicht verfügbar. »", async () => {
+    await T.ecransV2Laden();
+    schalterLeserSetzen(() => ({ ...ECR, [FIX]: "an" }));
+    const e = T.quartiereTeamDazu(eintrag(), { an: (k) => k === K || k === FIX || !!ECR[k], lauf: LAUF, rechte: ALLE_RECHTE });
+    expect(e.modell.team1221.v2).toMatchObject({ teamAn: true, postenAn: true, rechte: ALLE_RECHTE });
+    const team = { ...e.modell.team1221, v2: { ...e.modell.team1221.v2, stand: { weeks: [], week: null, sd: { mitarbeiter: [] } } } };
+    const html = renderToStaticMarkup(<QuartiereTeamBlock team={team} />);
+    expect(html).not.toContain("Hier nicht verfügbar.");
+    expect(html).toContain("data-pq-posten-text");
+    expect(html).toContain("Platz 1");
+    expect(html).toContain("data-pq-team-v2");
+    expect(html).toContain("data-v2-team-ecran");
+    expect(html).not.toMatch(/<select/);
+    const ohneStand = renderToStaticMarkup(<QuartiereTeamBlock team={{ ...team, v2: { ...team.v2, stand: null } }} />);
+    expect(ohneStand).toContain("Woche: nicht gelesen");
+    const ohneTeam = renderToStaticMarkup(<QuartiereTeamBlock team={{ ...team, v2: { ...team.v2, teamAn: false } }} />);
+    expect(ohneTeam).toContain('data-aus="concept:v2_team_ecran_1219"');
   });
 });

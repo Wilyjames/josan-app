@@ -7,7 +7,7 @@
 
 **Audit** : `docs/plan-1217/audit/AUDIT-09-10.md`.
 
-**Empfehlung: aus (Entscheidung Chef).** La clé reste absente ; la fiche reste pour le jour où le Chef la rallume.
+**Empfehlung: an (Entscheidung Chef 21.12, n°159).** Le Chef dit n'avoir jamais refusé cette clé ; elle est AN en prod depuis le 21.12.
 
 **Rückweg** : clé absente ou ≠ "an" → l'entrée Szenarien et Büro rendent exactement la même chose qu'avant (banc à l'octet,
 `zwilling-audit-1218.test.jsx`).
