@@ -20,7 +20,12 @@ const prozent = (x) => { const n = zahl(x); return n == null ? null : Math.round
  *  passée) → les Ziele jamais vides (werteEingestellt) ; AUS : pur, à l'octet. appDaten.jsx n'est pas touché. */
 export function werteAus(eingabe = {}) {
   const karte = eingabe && eingabe.karte !== undefined ? eingabe.karte : (() => { try { return schalterAn(EINGESTELLT_SCHALTER) ? { [EINGESTELLT_SCHALTER]: "an" } : null; } catch { return null; } })();
-  return eingestelltAn(karte) ? werteEingestellt({ ...eingabe, karte }).werte : werteRoh(eingabe);
+  if (!eingestelltAn(karte)) return werteRoh(eingabe);
+  // 1b : l'origine voyage avec les valeurs (propriété non énumérable : Object.keys et les boucles ne la voient pas) ;
+  //  la ville l'écrit à côté de chaque valeur (Standard / Automatisch / Manuell). AUS : absente.
+  const { werte, herkunft } = werteEingestellt({ ...eingabe, karte });
+  Object.defineProperty(werte, "herkunft", { value: herkunft, enumerable: false, configurable: true, writable: true });
+  return werte;
 }
 
 function werteRoh({ soll = null, regler = null, selbst = null } = {}) {

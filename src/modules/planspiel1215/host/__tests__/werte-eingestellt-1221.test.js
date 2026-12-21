@@ -26,4 +26,12 @@ describe("werteEingestellt", () => {
     expect(werteAus({ soll: { soll: [] } })).toEqual({});   // carte de l'app absente : AUS
     expect(werteAus({ soll: { soll: [] }, karte: AN })["soll.glied.3"]).toBe(97);   // AN : la ville a ses valeurs
   });
+  it("1b : AN → l'origine voyage avec les valeurs (non énumérable) ; AUS → aucune origine", () => {
+    const w = werteAus({ soll: { soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil" }] }, karte: AN });
+    expect(w.herkunft["soll.gesamt"]).toBe("Manuell");
+    expect(w.herkunft["soll.glied.2"]).toBe("Automatisch");
+    expect(Object.keys(w)).not.toContain("herkunft");
+    expect(werteAus({ soll: { soll: [] }, karte: AN }).herkunft["soll.glied.3"]).toBe("Standard");
+    expect(werteAus({ soll: { soll: [] }, karte: {} }).herkunft).toBeUndefined();
+  });
 });
