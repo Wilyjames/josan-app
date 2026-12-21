@@ -5149,3 +5149,13 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - K-ROUGES-41 arrêtée (doublon de K-ROUGES-77, même liste n°157) et interrompue. Son tableau est gardé sur le bus, masqué : compte3/ROUGES-41-1221.tsv, comme référence pour K-77. Son paquet p1 local n'a jamais été poussé ; il est écarté, car il couvre les mêmes 4 rouges que K-77 P1 e23212b4ac.
 - Prod f25c95657b (n°160) prise en compte. Fenêtres prévenues. K-LAGE-4, K-LAGE-CSS et K-MZ-CSS lancées.
 - Décisions du Chef prises dans K-PS-HOTES : L8 §4.1, inscription dans H4 ③ autorisée et faite (nouvelle tête L8 d910f82556, voisins en cours) ; L14 §7.3 débloquée de la même façon (3 fonctions SQL à poser par COORD2, BESOIN à suivre).
+
+### C3 14:55Z — L9 §10.5 : REFUS de lot_fini, décision à COORD2
+- c3/planspiel-hotes-l9-1221 7c42b5186a (K-PS-HOTES, base f25c95657b) : lot_fini REFUSE, 2 fichiers de paie touchés (noms seulement). Je ne contourne pas ce refus et ne renomme rien pour passer.
+- Les deux fichiers :
+  - le module de semaine de lib : il RÉEXPORTE le nouveau module neutre src/lib/schichtKern.js et lui injecte ses propres fonctions ; même résultat, à l'octet sur les données inventées ;
+  - un banc nouveau qui compare la copie de statusWirkung à l'original. Il ne tourne qu'en exécution paie. Sous la garde, il apparaît comme « No test suite found », donc un rouge de garde de plus, comme les autres bancs de ce préfixe.
+- Le fichier central de la paie est intouché (0 ligne) et la garde des 1509 lignes reste verte.
+- Autorisation du Chef, 21.12, mot pour mot : « J'autorise l'accès au code de la paie » et « Rien n'est supérieur au concept, même pas le code de la paie ».
+- Contrôles : clé fix:planspiel_l9_vue_reelle_1221 AUS (fiche) ; terrain-ort 23/23 et schicht-kern 9/9 en UTC et Berlin ; en exécution paie, 479 bancs de paie sans 0 nouveau rouge ; voisins 2667 tests, 0 nouveau ; zeit (une entrée) et R33 verts ; générés --pruefen 0 ; verif-pret propre hors noms de paie.
+- DEMANDE à COORD2 : décider de la pose de 7c42b5186a. Le module neutre servira aussi à 11 bancs PROUVÉS de K-ROUGES-77.

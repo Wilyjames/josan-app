@@ -491,3 +491,4 @@ c3/rouges77-p5-1221	529bc9ddc1	BUS (classement seul, copié masqué ; rien à po
 c3/v2-lage-seite-1221	e66c33f54c	prod	n°162
 c3/v2-mz-heute-1221	89913c8642	prod	n°162
 c3/planspiel-hotes-l14-1221	0719784884	prod APRÈS L8 0ff75ed7aa (vrais écrans L14 ; clé fix:planspiel_l14_ecrans_v2_1221 AN ; SQL COORD2)	Chef 21.12
+c3/planspiel-hotes-l9-1221	7c42b5186a	DÉCISION COORD2 (lot_fini REFUS : 2 fichiers de paie touchés, autorisation du Chef citée dans MESSAGES-C3 14:55Z)	Chef 21.12
