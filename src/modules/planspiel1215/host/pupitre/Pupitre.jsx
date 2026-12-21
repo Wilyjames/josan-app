@@ -13,7 +13,7 @@ import { pupitreRegelnAn, pupitreMotorAn, pupitreStoppAn, maxOhneProjekteAn, ket
 import PilotPultPlatz from "./PilotPultPlatz.jsx";   // L11 P-V2-PILOT-PULT (planspiel:v2_pilot_pult_1221) : AUS → null, rien chargé
 import StoppLeiste from "./StoppLeiste.jsx";   // LOT 4 STOPP JE BEREICH (planspiel:pupitre_stopp_1217)
 import MotorPult from "./MotorPult.jsx";   // P3 MOTEUR (planspiel:pupitre_motor_1217)
-import { useRegler, ReglerLeiste, StufenKnoepfe } from "./PultRegler.jsx";   // P2 RÉGLER (planspiel:pupitre_regeln_1217)
+import { useRegler, ReglerLeiste, StufenKnoepfe } from "./PultRegler.jsx"; import { lageOrtDazu } from "../lage1221/lageOrtTor.jsx";   // P2 RÉGLER (planspiel:pupitre_regeln_1217) · PLANSPIEL · LAGE 1221 (planspiel:v2_lage_1221 ; AUS : null, rien chargé)
 
 export const PULT_CSS = `.ps-pult{margin-top:.75rem;background:var(--ps-nacht2,#0B1722);border:1px solid #16293A;border-radius:1rem;padding:1rem;color:var(--tinte,#F2F7FA)}
 .ps-pult h3{margin:0;font-size:var(--fs-lg,1.125rem);letter-spacing:.01em}
@@ -136,12 +136,12 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
     if (filter === "auftraege") return gruppe.ablaeufe.filter((a) => a.auftraege && Object.values(a.auftraege).some((n) => n > 0));
     return gruppe.ablaeufe;
   }, [gruppe, filter]);
-  if (fehler) return <section className="ps-pult" data-anker="planspiel-pupitre"><p className="pp-unter" role="alert">{tt("Das Steuerpult lädt gerade nicht. Öffne den Reiter noch einmal.")}</p></section>;
-  if (!pult) return <section className="ps-pult" data-anker="planspiel-pupitre"><p className="pp-unter" role="status">{tt("Das Steuerpult wird geladen …")}</p></section>;
+  if (fehler) return <><section className="ps-pult" data-anker="planspiel-pupitre"><p className="pp-unter" role="alert">{tt("Das Steuerpult lädt gerade nicht. Öffne den Reiter noch einmal.")}</p></section>{lageOrtDazu({ profil })}</>;
+  if (!pult) return <><section className="ps-pult" data-anker="planspiel-pupitre"><p className="pp-unter" role="status">{tt("Das Steuerpult wird geladen …")}</p></section>{lageOrtDazu({ profil })}</>;
   const s = pult.schluessel;
   const chip = (an, text) => <span key={text} className="pp-motorchip" data-an={an == null ? "" : an ? "ja" : "nein"}>{`${tt(text)}: ${an == null ? tt("nicht gemessen") : an ? tt("an") : tt("aus")}`}</span>;
   const sm = pult.summe;
-  return (
+  return (<>
     <section className="ps-pult" data-anker="planspiel-pupitre" aria-label={tt("Steuerpult des Zwillings")}>
       <h3>{tt("Steuerpult des Zwillings")}</h3>
       <p className="pp-unter">{tt("Was der Zwilling in jedem Ablauf selbst macht, wie weit er darf und wem er ein Signal gibt. Lohn bleibt immer beim Menschen.")}</p>
@@ -188,6 +188,6 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
       {motor ? <MotorPult pult={pult} profil={profil} porten={motorPorten} neuLesen={async () => setStand((n) => n + 1)} ohneProjekte={ohneProjekte} einzeln={einzeln} /> : null}
       <p className="pp-hinweis">{tt("Stufen: 1 Signal · 2 Vorschlag · 3 nach Ja · 4 allein mit Einspruch und Rückgängig · 5 noch nicht gebaut. Das Maximum ist das, was der Code des Schritts erlaubt.")}</p>
       {pilotPult ? <PilotPultPlatz profil={profil} /> : null}
-    </section>
-  );
+    </section>{lageOrtDazu({ profil })}{/* PLANSPIEL · LAGE 1221 : la section « Lage » après le Steuerpult (AUS : null) */}
+  </>);
 }
