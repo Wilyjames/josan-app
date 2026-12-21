@@ -25,6 +25,7 @@ import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1
 import { piedFuer } from "./innenPied1221.js";   // PLANSPIEL 1221 (ordre n°138) : un pied sous l'intérieur d'un lieu, un fichier par lot (host/pied1221/*.js) ; clés AUS : rien chargé, aucun pied
 import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
 import { wennR3Was, wennR3Lesen, WENN_R3_DOMAENE, WENN_R3_ELEMENT, WENN_R3_OBJEKTE } from "./wennR31221.js";   // L5 P-V2-WENN-R3 1221 (planspiel:v2_wenn_r3_1221 ; AUS : null, le clic d'hier)
+import { ENTSCHEIDUNG_SCHALTER, ENTSCHEIDUNG_DOSSIER_ID } from "../lesen/entscheidung1221.js"; import { schalterAn as entscheidungSchalterAn } from "../../../lib/schalterKarte.js";   // KONZEPT P2 21.12 (constantes pures seulement)
 import { dossierInnenAn, dossierLesen, DOSSIER_ZIEL, DOSSIER_DOMAENE, DOSSIER_TUER_DOMAENEN, DOSSIER_TITEL } from "./dossierInnen1221.js";   // P-V2-DOSSIER-INNEN 1221 (planspiel:v2_dossier_innen_1221, AUS : rien)
 import { gedaechtnisOrtWas, gedaechtnisOrtLesen, GEDAECHTNIS_ORT_DOMAENE } from "./gedaechtnisOrt1221.js";   // L6 P-V2-GEDAECHTNIS-ORT 1221 (planspiel:v2_gedaechtnis_ort_1221, AUS : rien)
 
@@ -133,6 +134,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     try { const z = innenMotorAn(an) ? zentraleWas(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }
     try { const z = innenMotorAn(an) && !ohneZeitOrt ? zeitOrtWas(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }   // L3 1221 : le lieu « Zeit » → l'écran Zeit V2 (AUS : null)
     try { const g = innenMotorAn(an) ? gedaechtnisOrtWas(id, { profil, ...(an ? { an } : {}) }) : null; if (g) return g; } catch { /* son intérieur */ }   // L6 1221 : le Gedächtnis V2 (AUS : null)
+    if (id === ENTSCHEIDUNG_DOSSIER_ID && (() => { try { return (an || entscheidungSchalterAn)(ENTSCHEIDUNG_SCHALTER) === true; } catch { return false; } })() && dossierInnenAn(an)) return { art: "innen", ref: DOSSIER_ZIEL };   // KONZEPT P2 21.12 (planspiel:konzept_entscheidung_1221) : le niveau « Dossier » existant, depuis une Einsatzzusage (AUS : jamais)
     try { return innenWas(id, optWas()); } catch { return null; }
   };
   // QUELLEN : la minute de lecture d'un modèle lu à l'ouverture (Zentrale, Quartiere) ; les autres : celle de la lecture de l'hôte
