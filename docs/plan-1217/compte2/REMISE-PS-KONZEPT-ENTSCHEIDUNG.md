@@ -13,9 +13,13 @@ Pour la fenêtre qui reprend. Ordre du Chef : le Planspiel est LA fenêtre de to
 
 ## À faire (dans cet ordre)
 
-### P2 — ch. 14 décision → exécution → Autopilot (clé `planspiel:konzept_entscheidung_1221`)
-- Existant à RÉUTILISER : `host/dossierInnen1221.js` + `DossierInnen1221.jsx` (L4, clé `planspiel:v2_dossier_innen_1221`) montent déjà Dossier / Entscheidung anlegen / Ausführung und Lebenszyklus / Selbst-Fälle (écrans V2 avec leurs portes) ; `src/modules/v2/ausfuehrung/` (vorpruefung.js = 14.3, wiederaufnahme1220.js = 14.4, tore.js = 14.6, wirkung.js = 14.7), `src/modules/v2/ansicht/ausfuehrung/phasen1220.js` (14.2).
-- Manque : depuis une Einsatzzusage « verhindert/wackelt » de P1 (fiche bau.*, Überblick), un bouton « Entscheiden » qui ouvre le niveau Dossier existant (innenMotor, `DOSSIER_ZIEL = "v2dossier"`) ; dans la ville, l'état du cycle de vie de chaque dossier (Entwurf → geprüft → entschieden → ausgeführt / teilweise → Ergebnis) ; 14.5 « niveau 4 observé » (Selbst-Fälle : action ≠ résultat) ; 14.6 par geste : qui a le droit (tore.js) affiché sur la fiche du geste. Jamais d'écriture directe : seulement les portes de `gestenBruecke` / écrans montés.
+### P2 — ch. 14 : FAIT (c2/ps-konzept-entsch-p2-1221 @cf91a03953, base h78, CONTROLE-OK, clé planspiel:konzept_entscheidung_1221)
+- `lesen/entscheidung1221.js` (pur : LEBENSZYKLUS, hebelAus, stufenNormal, stufeSatz), `host/entscheidung1221.js` (PL_APP.entscheidung, PL_APP.entscheidungOeffnen → suche/ziel.js#zuSchirm, `planspielTor`), `host/innenMotor.jsx` (id « konzept.entscheidung » → niveau Dossier), `plan/p9-entscheidung.js`.
+- Piège : NE PAS importer `v2/ausfuehrung/*` hors de la V2 (reinheit + architektur ④ : grep texte, commentaires et bancs compris). Une porte dans `v2/autonomie` casse aussi architektur ④ (nouvelle arête).
+- Piège : `spaet.js` — enchaîner par alias local, ne jamais réécrire la ligne `appDatenLaden` (3 bancs l'épinglent).
+- Banc : `echt.mjs --dazu <clés> --nur-an|--nur-aus|--kurz --bruit` ; la couche Dossier recouvre la ville → cliquer par `el.click()`.
+- Reste pour ch. 14 : lire les VRAIS dossiers en cours (v2 dossier/speicher.js est dans la V2 : passer par l'écran monté, pas par import) pour afficher leur phase réelle dans la ville.
+
 ### P3 — ch. 15 apprentissage (clé `planspiel:konzept_lernen_1221`)
 - Mémoire de résultat : lieu Gedächtnis (L6, `host/gedaechtnisOrt1221.js`) ; fiche de leçon 15.2 ; Josan-Assistent comme accès au modèle (L10, `host/assistentStimme1221.js`) : questions « Warum? » sur une Einsatzzusage et sur un Bahnhof (réponse = `warumBaum`, `gliederAus`).
 ### P4 — ch. 13 temps et qualité (clé `planspiel:konzept_zeit_1221`)
