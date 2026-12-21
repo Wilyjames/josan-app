@@ -7,6 +7,8 @@
 //   ④ la section : chaque partie (6.2, 6.3, 6.4, 6.6, 6.7, 4.2) présente, « eingeschaltet » / « ausgeschaltet » selon sa clé,
 //      aucun ✓ ; gare 6 (paie-1) : « nur sichtbar », rien monté ; Verlauf non lu → « nicht gelesen » ; Verlauf lu → WirktAuf ;
 //   ⑤ règles d'écran : pas de <select>, pas de px sauf 1px, tailles de police var(--fs-*).
+//   ⑥ HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : clé fix:planspiel_l2_ecrans_v2_1221 AUS = la section de la
+//      reprise à l'octet, aucun module V2 chargé ; AN = V2Tafel (§6.2/§6.3/§6.4/§6.7) et V2BelegStand/V2Nachweis (§4.2) montés.
 //  DONNÉES INVENTÉES. Rien n'est lu au serveur, rien n'est écrit.
 // ============================================================
 import React from "react";
@@ -18,7 +20,7 @@ import * as SK from "../../../../lib/schalterKarte.js";
 import { TAFEL_BAHNHOF_SCHALTER, tafelBahnhofAn, bahnhofNr, TEILE, NUR_SICHTBAR, teilZustand } from "../tafelBahnhof1221.js";
 import { innenMotorBauen } from "../innenMotor.jsx";
 import { InnenSchicht } from "../innenSchicht.jsx";
-import { TafelBahnhof, TAFEL_BAHNHOF_CSS, NICHT_VERFUEGBAR } from "../TafelBahnhof1221.jsx";
+import { TafelBahnhof, TAFEL_BAHNHOF_CSS, NICHT_VERFUEGBAR, ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand, ZusatzHinweis, datumTT, STAND_WAHL } from "../TafelBahnhof1221.jsx";
 import { SCHLUESSEL } from "../../../v2/pilot/plan.js";
 import { PIEDS, piedFuer } from "../innenPied1221.js";
 import * as PIED from "../pied1221/tafelBahnhof.js";
@@ -110,8 +112,8 @@ describe("③ AN : le pied de SA gare", () => {
   });
 });
 
-describe("④ la section", () => {
-  const alleAn = () => true;
+describe("④ la section (clé des écrans V2 AUS : le contrat d'hier)", () => {
+  const alleAn = (k) => k !== ECRANS_V2_SCHALTER;
   it("chaque partie présente, « eingeschaltet », sans ✓", () => {
     const h = renderToStaticMarkup(<TafelBahnhof nr={4} historie={[]} an={alleAn} />);
     for (const t of ["6.2", "6.3", "6.4", "6.6", "6.7", "4.2"]) expect(h).toContain(`data-teil="${t}" data-zustand="an"`);
@@ -151,9 +153,74 @@ describe("④ la section", () => {
   });
 });
 
-describe("④b REPRISE : V2_HOSTS / R33", () => {
-  it("aucun fichier du lot hors v2 n'importe la V2", () => {
-    for (const f of ["TafelBahnhof1221.jsx", "tafelBahnhof1221.js", "innenPied1221.js", "pied1221/tafelBahnhof.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+describe("④b V2_HOSTS / R33", () => {
+  it("les autres fichiers du lot n'importent pas la V2 ; l'hôte n'a AUCUN import statique de la V2", () => {
+    for (const f of ["tafelBahnhof1221.js", "innenPied1221.js", "pied1221/tafelBahnhof.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    const src = readFileSync(resolve(__dirname, "../TafelBahnhof1221.jsx"), "utf8");
+    expect(src).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+  });
+  it("autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : l'hôte importe dynamiquement EXACTEMENT ses cibles inscrites", () => {
+    const src = readFileSync(resolve(__dirname, "../TafelBahnhof1221.jsx"), "utf8");
+    const ziele = [...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort();
+    expect(ziele).toEqual(["anschluss/leserHook.js", "anschluss/schalter.js", "ansicht/ressourcen/V2BelegStand.jsx", "ansicht/ressourcen/V2Nachweis.jsx", "ansicht/tafel/V2Tafel.jsx", "zeit/anzeigeDatum.js"]);
+  });
+});
+
+describe("⑥ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
+  const aus = (k) => k !== ECRANS_V2_SCHALTER;
+  const alleAn = () => true;
+  it("la clé : littérale, fix:, exactement vrai ; illisible = AUS ; aucune ligne dans plan.js", () => {
+    expect(ECRANS_V2_SCHALTER).toBe("fix:planspiel_l2_ecrans_v2_1221");
+    expect(ecransV2An((k) => k === ECRANS_V2_SCHALTER)).toBe(true);
+    for (const an of [() => false, () => "an", () => { throw new Error("x"); }]) expect(ecransV2An(an)).toBe(false);
+    expect(ecransV2An()).toBe(false);
+    expect(SCHLUESSEL.filter((s) => s.key === ECRANS_V2_SCHALTER)).toHaveLength(0);
+  });
+  it("AUS : aucun module V2 chargé, la section dit « nicht verfügbar » ; même HTML avant et après un chargement", async () => {
+    const vor = [3, 4, 5].map((nr) => renderToStaticMarkup(<TafelBahnhof nr={nr} historie={[]} an={aus} />));
+    expect(ecransV2Stand()).toBeNull();
+    for (const h of vor) { expect(h).toContain(": nicht verfügbar"); expect(h).not.toContain("data-v2-laedt"); }
+    await ecransV2Laden();
+    expect([3, 4, 5].map((nr) => renderToStaticMarkup(<TafelBahnhof nr={nr} historie={[]} an={aus} />))).toEqual(vor);
+  });
+  it("AN : §6.2/§6.3/§6.4/§6.7 → V2Tafel montée (date TT.MM.JJJJ) ; §4.2 → V2BelegStand ; plus de « nicht verfügbar »", async () => {
+    await ecransV2Laden();
+    const h = renderToStaticMarkup(<TafelBahnhof nr={4} historie={[]} an={alleAn} />);
+    expect(h).toMatch(/<div class="pli-v2block" data-teil-block="6\.2 6\.3 6\.4 6\.7"><div data-v2tafel-datum="">.*Kennzahlen · Zähler und Nenner/s);
+    expect(h).toMatch(/<div class="pli-v2block" data-teil-block="4\.2">/);
+    expect(h).not.toContain("nicht verfügbar");
+    expect(h).not.toContain("data-v2-laedt");
+    expect(h).not.toMatch(/✓|✔/);
+    const ohneNachweis = renderToStaticMarkup(<TafelBahnhof nr={4} historie={[]} an={(k) => k !== "concept:v2_ressourcen_1219"} />);
+    expect(ohneNachweis).toContain("Nachweis der Machbarkeit: ausgeschaltet, nicht gezeigt.");
+    const ohne42 = renderToStaticMarkup(<TafelBahnhof nr={4} historie={[]} an={(k) => k !== "concept:v2_beleg_stand_1220"} />);
+    expect(ohne42).toMatch(/<p data-teil-block="4\.2">ausgeschaltet, nicht gezeigt<\/p>/);
+  });
+  it("AN, gare 6 (paie-1) : « nur sichtbar », rien monté", async () => {
+    await ecransV2Laden();
+    const h = renderToStaticMarkup(<TafelBahnhof nr={NUR_SICHTBAR} historie={[]} an={alleAn} />);
+    expect(h).toContain('data-v2tafel="nur-sichtbar"');
+    expect(h).not.toContain("Kennzahlen · Zähler und Nenner");
+  });
+  it("§6.2 / §6.3 / §6.7 sans leur bloc : la section dit « nicht gelesen »", async () => {
+    const m = await ecransV2Laden();
+    const z = { "6.2": "an", "6.3": "an", "6.7": "an" };
+    const kopie = renderToStaticMarkup(<ZusatzHinweis z={z} m={m} leser={{ darf: { plan: true } }} echt={false} />);
+    for (const t of ["6.2", "6.3", "6.7"]) expect(kopie).toContain(`data-v2tafel-hinweis="${t}"`);
+    expect(kopie).toContain("Nur mit echten Daten");
+    const ohnePlan = renderToStaticMarkup(<ZusatzHinweis z={z} m={m} leser={{ darf: {} }} echt />);
+    expect(ohnePlan).toContain("Gewinn je Maßnahme: nicht gelesen. Dein Recht „Plan“ ist nicht gelesen.");
+    expect(ohnePlan).not.toContain('data-v2tafel-hinweis="6.7"');
+    expect(renderToStaticMarkup(<ZusatzHinweis z={z} m={m} leser={{ darf: { plan: true } }} echt />)).toBe("");
+  });
+  it("date « Stand » : ISO → TT.MM.JJJJ ; déjà TT.MM.JJJJ : inchangé ; sans racine : rien", async () => {
+    await ecransV2Laden();
+    const knoten = (texte) => { const el = { childNodes: texte.map((v) => ({ nodeType: 3, nodeValue: v })) }; return { querySelectorAll: (sel) => (sel === STAND_WAHL ? [el] : []) }; };
+    const w = knoten(["Stand", ": ", "2026-12-21", " · ", "Umfang"]);
+    expect(datumTT(w)).toBe(1);
+    expect(w.querySelectorAll(STAND_WAHL)[0].childNodes.map((t) => t.nodeValue).join("")).toBe("Stand: 21.12.2026 · Umfang");
+    expect(datumTT(knoten(["Stand: 21.12.2026"]))).toBe(0);
+    expect(datumTT(null)).toBe(0);
   });
 });
 
