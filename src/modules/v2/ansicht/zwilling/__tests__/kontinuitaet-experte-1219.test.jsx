@@ -204,7 +204,7 @@ describe("⑤ concept 10.7 : données concurrentes — deux lectures comparées"
     const u = bueroUnterschied(ALT, NEU);
     expect(u.neu).toEqual(["Fahrzeug melden"]);
     expect(u.erledigt).toEqual(["Nachweis prüfen"]);
-    expect(u.frist).toEqual([{ titel: "Ersatz einplanen", vorher: "2026-12-21", jetzt: "2026-12-20" }]);
+    expect(u.frist).toEqual([{ id: "f1", titel: "Ersatz einplanen", vorher: "2026-12-21", jetzt: "2026-12-20" }]);   // C2-CORRIGE-DELTA-N (D-3) : + l'id du fait
     expect(u.gleich).toBe(0);
     expect(u.leer).toBe(false);
     expect(u.gueltig).toBe(null);
