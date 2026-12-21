@@ -37,18 +37,17 @@ export function wennR3Was(id, { profil = null, an = schalterAn } = {}) {
   return { art: "innen", ref: { domaene: WENN_R3_DOMAENE } };
 }
 
-/** La lecture serveur des écrans montés qui la reçoivent injectée (KatalogVergleich : zwilling_katalog_lesen,
- *  zwilling_autonomie_lesen, lecture seule) ; client chargé au premier appel, comme les autres lectures de l'hôte
- *  (innenQuellen1220.js). La vue reçoit cette lecture par le modèle de l'intérieur. */
-export async function wennR3Rpc(name, args) {
-  const { supabase } = await import("../../../supabase.js");
-  const { data, error } = await supabase.rpc(name, args);
-  if (error) throw error;
-  return data;
-}
+/** Les deux lectures serveur EXISTANTES de KatalogVergleich (zwilling_katalog_lesen, zwilling_autonomie_lesen ; lecture seule),
+ *  noms écrits en toutes lettres ; client chargé au premier appel, comme les autres lectures de l'hôte (innenQuellen1220.js).
+ *  La vue les reçoit par le modèle de l'intérieur (`porten`) : elle n'importe jamais le client serveur. */
+const lies = async (f) => { const { supabase } = await import("../../../supabase.js"); const { data, error } = await f(supabase); if (error) throw error; return data; };
+export const WENN_R3_PORTEN = Object.freeze({
+  katalog: () => lies((sb) => sb.rpc("zwilling_katalog_lesen", {})),
+  autonomie: () => lies((sb) => sb.rpc("zwilling_autonomie_lesen", {})),
+});
 
 /** L'entrée de la couche : aucun calcul ici (les écrans montés lisent eux-mêmes). `objekte` : le lieu a un intérieur d'hier. */
 export function wennR3Lesen(ref, { profil = null, heute = null, an = schalterAn, objekte = false } = {}) {
   if (!wennR3An(profil, an)) return { art: "aus", domaene: WENN_R3_DOMAENE };
-  return { art: "innen", domaene: WENN_R3_DOMAENE, modell: { titel: "Probe · Was wäre, wenn?", heute: txt(heute) || null, objekte: objekte === true ? WENN_R3_OBJEKTE : null, rpc: wennR3Rpc }, anker: (ref && ref.anker) || null };
+  return { art: "innen", domaene: WENN_R3_DOMAENE, modell: { titel: "Probe · Was wäre, wenn?", heute: txt(heute) || null, objekte: objekte === true ? WENN_R3_OBJEKTE : null, porten: WENN_R3_PORTEN }, anker: (ref && ref.anker) || null };
 }

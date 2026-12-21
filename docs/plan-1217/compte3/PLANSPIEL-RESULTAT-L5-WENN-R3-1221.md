@@ -28,6 +28,6 @@ Totaux : **10 FAISABLE, 1 BLOQUÉ** (§8.4, clé concept:v2_fristen_fragil_1219 
 - Pas de ligne `plan.js` : le banc `pilot-173-174` n'y admet que les clés concept-v2-* (règle repli, comme L3).
 - La vue n'est PAS dans la table `ANSICHTEN` (banc L6 `gedaechtnis-ort-1221` : liste exacte) : registre `ZUSATZ_ANSICHTEN`, consulté après la table d'hier.
 - La vue est rangée dans l'hôte (hors v2) : `V2Zwilling.jsx` atteint la paie par `BueroEcht.jsx → supabase.js` (cliquet `keine-paie`) ; dans v2, la garde serait rouge. Conséquence : la garde `zeit.test` (« hors v2, seuls les hôtes nommés importent v2 »), DÉJÀ rouge sur la prod c4640bbdd1 (L6), compte aussi les imports de cette vue. Pas un nouveau test rouge ; je ne modifie pas la garde.
-- Lecture serveur de KatalogVergleich : fournie par l'hôte (`wennR31221.js#wennR3Rpc`, même client que innenQuellen1220.js), jamais importée par la vue.
+- Lecture serveur de KatalogVergleich : fournie par l'hôte (`wennR31221.js#WENN_R3_PORTEN` : `zwilling_katalog_lesen`, `zwilling_autonomie_lesen` écrits en toutes lettres, garde serveur du Planspiel), jamais importée par la vue.
 - Strategie : la carte « Übung (fiktiv) » de StrategieGF reste ce qu'elle est dans la Zwilling-Steuerung (marquée fictive) ; la partie réelle dit « nicht gelesen » quand le Wochenplan n'est pas lu.
 - Captures : la personne connectée (Geschäftsführung) est posée comme à la connexion (`akteurLeserSetzen`), sinon la porte de profil d'« Organisation » reste fermée dans la scène.

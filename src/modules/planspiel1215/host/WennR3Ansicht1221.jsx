@@ -1,7 +1,7 @@
 // ============================================================
 //  PLANSPIEL · L5 P-V2-WENN-R3 (compte 3, 21.12.2026) — la VUE du lieu « Probe » dans la couche des intérieurs du Planspiel
 //  (registre host/innenAnsichten.js#ZUSATZ_ANSICHTEN). Rangée dans l'hôte, hors de v2 : V2Zwilling.jsx atteint la paie (garde
-//  keine-paie, cliquet) ; la lecture serveur lui vient de l'hôte (wennR31221.js#wennR3Rpc, par le modèle de l'intérieur). Elle ne dessine
+//  keine-paie, cliquet) ; la lecture serveur lui vient de l'hôte (wennR31221.js#WENN_R3_PORTEN, par le modèle de l'intérieur). Elle ne dessine
 //  rien de neuf : elle MONTE les écrans R3 qui existent déjà dans la Zwilling-Steuerung (host/wennR31221.js dit quand) :
 //   · Szenarien (§1.2, §2.4, §8.3) : v2/ansicht/zwilling/V2Zwilling.jsx#V2Szenarien (→ szenarienEcht/SzenarienEcht.jsx sur la
 //     semaine réelle, fragilité resilienz/fragilitaet.js) ;
@@ -49,7 +49,7 @@ const BILDSCHIRM = Object.freeze({
   vergleich: () => <V2Vergleich />,
   krise: () => <V2Krise />,
   modi: () => <V2Modi />,
-  kataloge: (innen) => <KatalogVergleich rpc={innen && typeof innen.rpc === "function" ? innen.rpc : null} />,   // la lecture vient de l'hôte (wennR31221.js#wennR3Rpc) ; sans elle : « nicht gelesen »
+  kataloge: (innen) => <KatalogVergleich porten={innen && innen.porten && typeof innen.porten.katalog === "function" ? innen.porten : { katalog: null, autonomie: null }} />,   // les lectures viennent de l'hôte (wennR31221.js#WENN_R3_PORTEN) ; sans elles : « nicht gelesen »
 });
 const sicher = (f) => { try { return f() === true; } catch { return false; } };
 

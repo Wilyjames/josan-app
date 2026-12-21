@@ -71,7 +71,7 @@ describe("② clé AN", () => {
     expect(I.was("org.sim")).toEqual({ art: "innen", ref: { domaene: "wennr3" } });
     const r = await I.lesen({ domaene: "wennr3" });
     expect(r).toMatchObject({ art: "innen", domaene: "wennr3", modell: { titel: "Probe · Was wäre, wenn?", heute: "2026-12-21" } });
-    expect(typeof r.modell.rpc).toBe("function");   // la lecture serveur vient de l'hôte, jamais de la vue (garde keine-paie)
+    expect(Object.keys(r.modell.porten)).toEqual(["katalog", "autonomie"]);   // les lectures serveur viennent de l'hôte, jamais de la vue (garde keine-paie)
     expect(bauen("bauleiter").was("org.sim")).not.toEqual({ art: "innen", ref: { domaene: "wennr3" } });
     const v = await ZUSATZ_ANSICHTEN.wennr3();
     expect(typeof v.default).toBe("function");
