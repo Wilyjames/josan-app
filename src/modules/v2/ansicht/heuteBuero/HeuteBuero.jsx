@@ -14,6 +14,7 @@ import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { fuerProfil, offeneSchichtenHeute, wartendeAntraege, heuteBueroTeile } from "./zaehlen.js";
+import { lageDesktopStilDazu } from "../lage/desktop1221.jsx";   // C2-LAGE-DESKTOP (css:v2_lage_desktop_1221, AUS : null)
 
 /** La vue (pure pour les bancs). */
 export function HeuteBueroAnsicht({ schichten = null, antraege = null }) {
@@ -38,5 +39,6 @@ export function HeuteBuero() {
 /** La porte de l'hôte : AUS ou profil hors liste → l'élément reçu, tel quel (même objet). */
 export function heuteBueroDazu(drole, el) {
   if (!heuteBueroAn() || !fuerProfil(drole)) return el;
-  return <><HeuteBuero />{el}</>;
+  const desktop = lageDesktopStilDazu();   // C2-LAGE-DESKTOP : css:v2_lage_desktop_1221 (AUS : null → l'arbre d'hier, tel quel)
+  return desktop ? <>{desktop}<HeuteBuero />{el}</> : <><HeuteBuero />{el}</>;
 }
