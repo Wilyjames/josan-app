@@ -346,7 +346,7 @@ describe("urgence 22.10 · essai réel : rien ne fige la file, aucune ligne ne s
     S = await import("../lib/storage.js");
     S.setDemo(false);
     window.storage = W.teamSpeicher;
-  });
+  }, 60000);   // C2-ROUGES-SUITE (21.12) : réimport complet de lib/storage.js après resetModules ; > 20 s sous la charge de la suite (mesure 21.12)
   afterEach(() => { vi.doUnmock("../lib/verlauf.js"); });
 
   const offen = () => JSON.parse(localStorage.getItem("ausstand:spur-offen") || "[]");
