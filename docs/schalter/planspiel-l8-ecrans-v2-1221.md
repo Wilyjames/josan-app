@@ -13,7 +13,10 @@ V2_HOSTS. Refaites les lots concernés pour afficher les vrais écrans. » Entr�
 **Clé AUS** : §4.1 Tausch dit « nicht verfügbar ». Le rendu est identique à l'octet à celui d'avant ; aucun module V2 n'est chargé (l'import() n'est jamais exécuté) ;
 R33 (recette.test.js) inchangé et vert.
 
-**Clé AN** : §4.1 historique des échanges : TauschVerlauf (sa lecture, son droit). La liste des relances retirées : aucune lecture n'existe, inchangée.
+**Clé AN** : §4.1 historique des échanges : TauschVerlauf (sa lecture, son droit). La liste des relances retirées (autorisation du Chef 21.12,
+L8 §4.1, totaux seulement) : lue par la fonction serveur `v2_erinnerungen_zurueckgezogen(p_von, p_bis)` sur les 7 jours de Berlin ; seuls le jour
+et le nombre sont gardés (jamais une identité, jamais un id). Tant que la fonction n'existe pas au serveur (besoin SQL de COORD2), ou en cas
+d'erreur : « nicht gelesen ». La fonction est inscrite, seule, au nachtrag 21.12 de la garde H4 ③ (`garde-serveur.test.js`).
 
 **Rückweg** : clé absente ou ≠ "an" → le rendu d'avant, à l'octet. Rien n'est écrit, aucune migration, rien ne reste en base.
 Banc : `src/modules/planspiel1215/host/__tests__/kanal-ort-1221.test.jsx`.

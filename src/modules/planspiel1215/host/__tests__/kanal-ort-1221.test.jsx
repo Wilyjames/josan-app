@@ -16,7 +16,8 @@ import { resolve } from "node:path";
 import * as SK from "../../../../lib/schalterKarte.js";
 import { KANAL_ORT_SCHALTER, kanalOrtAn, KANAL_ORT, ERINNERUNG_SOFORT, erinnerungSofortZustand } from "../kanalOrt1221.js";
 import { innenMotorBauen } from "../innenMotor.jsx";
-import { KanalOrt, KANAL_ORT_CSS, TEXT, ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand } from "../KanalOrt1221.jsx";
+import { KanalOrt, KANAL_ORT_CSS, TEXT, ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand,
+  RUECKZUG_FUNKTION, rueckzugZeitraum, rueckzugBereinigen, rueckzugLesen, rueckzugHolen, RueckzugTeil } from "../KanalOrt1221.jsx";
 import { SCHLUESSEL } from "../../../v2/pilot/plan.js";
 import { PIEDS, piedFuer } from "../innenPied1221.js";
 import * as PIED from "../pied1221/kanalOrt.js";
@@ -156,7 +157,7 @@ describe("⑥ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)",
     expect(h).toContain("data-v2-tausch-verlauf");
     expect(h).toContain("Bestätigung an die Mitarbeiter · nicht gelesen");
     expect(h).not.toContain(TEXT.tauschGesperrt);
-    expect(h).toContain('data-v2kanal-liste="nicht"');   // la liste des relances retirées : aucune lecture n'existe, inchangée
+    expect(h).toContain('data-v2kanal-liste="laedt"');   // autorisation du Chef 21.12 (L8 §4.1, totaux seulement) : la liste se lit sous la clé (⑦)
     expect(h).not.toMatch(/✓|✔/);
   });
   it("AN · non lu : « nicht gelesen » de l'écran ; clé de l'écran AUS ; sans droit ; le profil de la ville passé au droit", async () => {
@@ -170,5 +171,60 @@ describe("⑥ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)",
     const vu = [];
     renderToStaticMarkup(<KanalOrt profil="chefin" lesen={(o) => { vu.push(o); return { aus: true }; }} zustand={aus} />);
     expect(vu[0]).toHaveProperty("profil");
+  });
+});
+
+describe("⑦ rappels annulés (autorisation du Chef 21.12, L8 §4.1, totaux seulement)", () => {
+  const FIX = { [ECRANS_V2_SCHALTER]: "an" };
+  const client = (antwort) => { const vu = []; return { vu, rpc: async (n, a) => { vu.push([n, a]); return antwort; } }; };
+  it("la fonction : nom littéral ; 7 jours de Berlin (minuit de Berlin compris)", () => {
+    expect(RUECKZUG_FUNKTION).toBe("v2_erinnerungen_zurueckgezogen");
+    expect(rueckzugZeitraum(Date.UTC(2026, 11, 21, 10))).toEqual({ von: "2026-12-15", bis: "2026-12-21" });
+    expect(rueckzugZeitraum(Date.UTC(2026, 11, 20, 23, 30))).toEqual({ von: "2026-12-15", bis: "2026-12-21" });   // 00:30 à Berlin
+    expect(rueckzugZeitraum(Date.UTC(2027, 0, 2, 9))).toEqual({ von: "2026-12-27", bis: "2027-01-02" });
+  });
+  it("le rendu : jour et nombre SEULEMENT (identité et id jamais gardés), sommés par jour, dates TT.MM.JJJJ ; illisible = non lu", () => {
+    const r = rueckzugBereinigen([
+      { tag: "2026-12-16", typ: "a", anzahl: 2, an: "x-1", quelle_id: "q-1", ma_id: "m-1" },
+      { tag: "2026-12-15", typ: "b", anzahl: 1 }, { tag: "2026-12-16", typ: "b", anzahl: 3 },
+    ]);
+    expect(r).toEqual({ gelesen: true, zeilen: [{ tag: "15.12.2026", anzahl: 1 }, { tag: "16.12.2026", anzahl: 5 }] });
+    expect(JSON.stringify(r)).not.toMatch(/x-1|q-1|m-1|ma_id|quelle_id/);
+    for (const d of [null, {}, [{ tag: "2026-12-16", anzahl: -1 }], [{ tag: "x", anzahl: 1 }], [{ tag: "2026-12-16", anzahl: 1.5 }]]) expect(rueckzugBereinigen(d)).toEqual({ gelesen: false });
+    expect(rueckzugBereinigen([])).toEqual({ gelesen: true, zeilen: [] });
+  });
+  it("la lecture : appelle la fonction avec p_von / p_bis ; fonction absente au serveur, erreur ou panne → « nicht gelesen »", async () => {
+    const c = client({ data: [{ tag: "2026-12-21", anzahl: 4 }], error: null });
+    expect(await rueckzugLesen({ von: "2026-12-15", bis: "2026-12-21", client: c })).toEqual({ gelesen: true, zeilen: [{ tag: "21.12.2026", anzahl: 4 }] });
+    expect(c.vu).toEqual([["v2_erinnerungen_zurueckgezogen", { p_von: "2026-12-15", p_bis: "2026-12-21" }]]);
+    const fehlt = client({ data: null, error: { code: "PGRST202", message: "Could not find the function" } });
+    expect(await rueckzugLesen({ von: "2026-12-15", bis: "2026-12-21", client: fehlt })).toEqual({ gelesen: false });
+    expect(await rueckzugLesen({ client: { rpc: async () => { throw new Error("netz"); } } })).toEqual({ gelesen: false });
+  });
+  it("au montage : clé AUS → rien appelé ; AN → la lecture des 7 jours ; un rejet = « nicht gelesen »", async () => {
+    const vu = [];
+    expect(rueckzugHolen(false, (z) => { vu.push(z); return { gelesen: true, zeilen: [] }; })).toBeNull();
+    expect(vu).toEqual([]);
+    expect(await rueckzugHolen(true, (z) => { vu.push(z); return { gelesen: true, zeilen: [] }; }, () => Date.UTC(2026, 11, 21, 10))).toEqual({ gelesen: true, zeilen: [] });
+    expect(vu).toEqual([{ von: "2026-12-15", bis: "2026-12-21" }]);
+    expect(await rueckzugHolen(true, () => { throw new Error("x"); })).toEqual({ gelesen: false });
+    expect(await rueckzugHolen(true, async () => ({ gelesen: "ja" }))).toEqual({ gelesen: false });
+  });
+  it("l'écran : lecture en cours, non lu, vide, lu (sommes en mots, aucun ✓) ; AUS = la phrase d'hier, à l'octet", () => {
+    expect(renderToStaticMarkup(<RueckzugTeil r={null} />)).toContain(TEXT.listeLaedt);
+    expect(renderToStaticMarkup(<RueckzugTeil r={{ gelesen: false }} />)).toContain(TEXT.listeNicht);
+    expect(renderToStaticMarkup(<RueckzugTeil r={{ gelesen: true, zeilen: [] }} />)).toContain(TEXT.listeLeer);
+    const h = renderToStaticMarkup(<RueckzugTeil r={{ gelesen: true, zeilen: [{ tag: "15.12.2026", anzahl: 1 }, { tag: "16.12.2026", anzahl: 5 }] }} />);
+    expect(h).toContain("am 15.12.2026: 1 Erinnerung zurückgezogen");
+    expect(h).toContain("am 16.12.2026: 5 Erinnerungen zurückgezogen");
+    expect(h).not.toMatch(/✓|✔/);
+    expect(renderToStaticMarkup(<KanalOrt zustand={() => "aus"} />)).toContain(`<p data-v2kanal-liste="nicht">${TEXT.liste}</p>`);
+  });
+  it("AN : la section monte la lecture (« wird gelesen » au premier rendu), jamais la phrase d'hier", async () => {
+    await ecransV2Laden();
+    SK.schalterLeserSetzen(() => FIX);
+    const h = renderToStaticMarkup(<KanalOrt zustand={() => "aus"} lesen={() => ({ aus: true })} rueckzug={async () => ({ gelesen: false })} />);
+    expect(h).toContain('data-v2kanal-liste="laedt"');
+    expect(h).not.toContain(TEXT.liste);
   });
 });
