@@ -139,7 +139,11 @@ const PRIMITIVE = /^src\/(lib\/storage\.js|supabase\.js)$/;
 /** ROUGES 1218 (pose l) : écritures qui ne sont PAS un pas d'Ablauf — les marques d'un signal V2 (lu, übernommen,
  *  ausgeführt, geprüft) que CHAQUE profil pose pour lui-même sur sa cloche (V2-RACCORD R4, table v2_signal_marken).
  *  Scannées, elles donnaient un Ablauf « v2_signalmarken » sans profil ni droit. Liste nommée, fichier par fichier. */
-const KEIN_ABLAUF = /^src\/modules\/v2\/anschluss\/SignalMarken\.jsx$/;
+/*  ROUGES VOISINS 21.12 (C2, « les rouges présents doivent être corrigés ») : la « Freigabe je Rolle » du pilote (concept 17.4,
+ *  v2/pilot/passage1220.js, lot 26 du 20.12) — chaque profil du point (plan.js UEBERGANG : einsatzleiter, fuhrpark, master,
+ *  chefin) pose SA marque ja/nein pour le passage du pilote ; une marque de gouvernance, pas un pas d'Ablauf du métier.
+ *  Scannée, elle donnait un Ablauf « v2_passage1220 » sans profil (rouge ablaeufe-v2-1216 ①②). Même règle que les marques. */
+const KEIN_ABLAUF = /^src\/modules\/v2\/anschluss\/SignalMarken\.jsx$|^src\/modules\/v2\/pilot\/passage1220\.js$/;
 /** Écrans réservés à l'Administrator par DISPO_ALLOW (« diagnose » exclusif master) ou montés seulement dans son menu. */
 const NUR_MASTER = /^src\/modules\/(diagnose|rechte|zwillingRegler\/verhalten)\/|^src\/legacy\/App\.jsx:18487$/;
 /** Écrans de session (connexion, démarrage) : chaque compte, pour lui-même. */
