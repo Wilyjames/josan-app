@@ -1,0 +1,52 @@
+banc	verdict	sous la garde (UTC = Berlin)	exécution paie (UTC = Berlin)	raison
+# K-ROUGES-77 paquet 5 — base prod f79f809725. Bancs nommés dans ETAT.tsv (rouges-lots, reprise/plan-1217) hors des 41 de ROUGES-PROD : 130 candidats lancés sur la prod, 64 rouges (identiques UTC et Berlin) ; 9 corrigés au paquet 4, gleich-leitstand-1216 au paquet 2, 4 rev-projekte non traités (domaine Projekte refusé au compte 3). Les 50 autres ci-dessous. Exécution paie : outil e1b3a3c279, lue par paie-exec-lire.mjs. Aucun code changé dans ce paquet.
+src/__tests__/hf-lesbar-1215/zahlen-1215.test.jsx	PROUVÉ	5/22	22/22	les chiffres de la Kette et du Leitstand lisent aussi la Durchführung et le constat de paie-2.js : modèle inventé essayé (weekEinsaetze), insuffisant, retiré
+src/__tests__/zahlen-1215/hotfix-zahlen-1215.test.jsx	PROUVÉ	7/15	15/15	idem (chiffres de la Kette, Durchführung de paie-2.js)
+src/__tests__/zahlen-1215/hotfix-zahlen-1215-chromium.test.js	PROUVÉ	0/8	8/8	idem, scène chromium
+src/__tests__/zahlen-1215/koharenz-1215.test.js	PROUVÉ	1/13	13/13	idem
+src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js	PROUVÉ	4/12	12/12	idem (emptyBlock et Durchführung)
+src/__tests__/zahlen-1215/zahlen-1215.test.js	PROUVÉ	23/75	75/75	idem
+src/__tests__/hf-lesbar-1215/zahlen-1215-chromium.test.js	PROUVÉ	0/8	0/8	idem, scène chromium
+src/modules/zwillingRegler/__tests__/integration-leitstand-wahr-1213.test.jsx	PROUVÉ	2/13	13/13	la ligne Durchgeführt/Nachgewiesen lit la Durchführung de paie-2.js : modèle inventé insuffisant, retiré
+src/__tests__/m2-audit-verwaltung/av-12-couverture-a2-gestes-03.test.js	PROUVÉ	0/3	3/3	B : le banc bâtit son monde par src/modules/paie-1/__tests__/e2b-welt.js (fichier de PAIE)
+src/modules/bestaetigung/__tests__/m3b-erfassen-nach-conf2.test.js	PROUVÉ	0/8	8/8	B : monde de banc e2b-welt.js (PAIE)
+src/modules/bestaetigung/__tests__/t42-rueck-sperre-alle-schichten.test.js	PROUVÉ	0/3	3/3	B : monde de banc e2b-welt.js (PAIE)
+src/__tests__/echtzeit-karte-chat-bilanz.test.js	BLOQUÉ-GARDE	2/3	2/3	instantané scripts/echtzeit-karte.gesperrt.json : la garde cache la liste des fichiers de paie (34 → 0), à renouveler par le compte 1
+src/__tests__/w2-datenschicht.test.js	BLOQUÉ-GARDE	19/21	19/21	même instantané echtzeit-karte (34 → 0)
+src/__tests__/gate-sweep.test.js	BLOQUÉ-GARDE	36/41	36/41	le relevé des portes parcourt les modules de paie que la garde cache (module paie-1 sans porte, régressions apparentes)
+src/__tests__/seiten-abdeckung.test.js	BLOQUÉ-GARDE	38/39	38/39	le registre dérive de preuves dont les écrans de paie sont cachés par la garde
+src/__tests__/interaktion.invalidation-clefs.test.js	BLOQUÉ-GARDE	2/3	2/3	la preuve du n°114 vit dans un écran de paie (jamais lu) ; le banc se déclare NON PROUVÉ
+src/__tests__/interaktion.repository-methodes.test.js	BLOQUÉ-GARDE	4/5	4/5	le cas nommé lit un écran de paie
+src/__tests__/paie-garde-breit-1219e.test.js	BLOQUÉ-GARDE	9/10	9/10	banc de la garde : sous la garde de la suite le relevé des fichiers de paie est vide
+src/__tests__/wortlaut-249-keine-eingabe-schreit-buchstabenweise.test.js	BLOQUÉ-GARDE	29/30	29/30	le listage du dossier protégé est vidé par la garde (K-PAIE-FIX-249, 90cf0a7504 : code déjà correct)
+src/__tests__/wortlaut-477-migrationen.test.js	BLOQUÉ-GARDE	27/30	27/30	lit des migrations de paie (lecture refusée)
+src/lib/__tests__/qm1-das-fuenfzehnte-profil.test.js	BLOQUÉ-GARDE	40/41	40/41	lit une migration de paie (lecture refusée)
+src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js	BLOQUÉ-GARDE	0/0	0/0	lit une migration de paie (lecture refusée au chargement)
+src/data/__tests__/s01-quellen-register.test.js	BLOQUÉ-GARDE	4/7	4/7	lit paie-1.js et des migrations de paie (lecture refusée)
+src/modules/tagesbericht/__tests__/schalter.test.js	BLOQUÉ-GARDE	81/83	81/83	la graine de droit de paie vit dans une migration de paie (non lue)
+tests/ablaeufe-1216/d1-dissection.test.js	BLOQUÉ-GARDE	7/9	7/9	lit une migration de paie (lecture refusée)
+tests/ablaeufe-1216/katalog-banc.test.mjs	BLOQUÉ-GARDE	5/8	5/8	lit la dissection de paie DL.json (lecture refusée)
+tests/ablaeufe-1216/vernetzung-banc.test.mjs	BLOQUÉ-GARDE	0/0	0/0	lit DL.json au chargement (lecture refusée)
+scripts/c2-sicht-ma/__tests__/pruefen.test.js	BLOQUÉ-GARDE	5/5	5/5	git show ref:chemin sur un fichier de paie refusé (processus fils)
+src/__tests__/c2-echt-r-serie-1219/echt-r25-rechnungen-1219.test.jsx	BLOQUÉ-GARDE	10/11	10/11	git ls-files ne montre aucun nom de paie sous la garde (le banc en attend > 0)
+src/modules/v2/arbeit/__tests__/schalter-reinheit.test.js	BLOQUÉ-GARDE	8/9	8/9	même cause : 0 nom de paie visible
+src/__tests__/k4/k4-plus-inventar.test.js	BLOQUÉ-GARDE	2/3	2/3	l'inventaire nomme des gestes d'écrans de paie, cachés par la garde
+src/__tests__/lauf4/woche3.test.js	BLOQUÉ-GARDE	15/16	15/16	le banc balaie src : la garde cache des ancres d'écrans de paie
+src/__tests__/m12-audit-glocke-1205/lot5-aus-prod.test.jsx	BLOQUÉ-GARDE	21/23	21/23	la liste des écrans qui montent le composant omet un écran de paie caché (7/8, 12/13)
+src/modules/v2/anschluss/__tests__/sicht-1218.test.js	BLOQUÉ-GARDE	18/19	18/19	compte des fichiers cachés par la garde (2c01fd6ff6)
+src/modules/v2/anschluss/__tests__/gesamt-1218.test.js	BLOQUÉ-GARDE	13/14	13/14	appel de paie refusé (paie-2.js · zeileUnvollstaendig) par la garde du banc
+src/__tests__/n2-ecrans-1213/keine-nativen-felder.test.js	BLOQUÉ-GARDE	3/4	3/4	une exception nommée vit dans un composant de paie (non lu)
+src/__tests__/quellen-factice/factice-erreichbar-1219.test.js	BLOQUÉ-GARDE	0/0	0/0	lit paie-1.js (lecture refusée au chargement)
+src/styles/refonte/__tests__/hint-err-warn-paie-chromium.test.js	BLOQUÉ-GARDE	0/0	0/0	lit un écran de paie (lecture refusée au chargement)
+src/lib/__tests__/agenten-axe-r06-a1-a4-a10-a14-a15-die-matrix.test.js	BLOQUÉ-GARDE	22/25	24/25	le banc se déclare NON PROUVÉ (paie) : la preuve vit dans un écran de paie
+src/modules/statistik/__tests__/agenten-responsive-zahlen.test.jsx	BLOQUÉ-GARDE	39/42	39/42	le banc se déclare NON PROUVÉ (paie) : écran de paie jamais lu (n°66)
+src/modules/tutorial/__tests__/t33-ein-kapitel-je-domaene.test.js	BLOQUÉ-GARDE	13/15	14/15	le banc se déclare NON PROUVÉ (paie) : chapitres dont l'ancre vit dans la paie
+src/modules/zwillingRegler/__tests__/modul-verhalten-1213.test.jsx	BLOQUÉ-GARDE	15/16	15/16	le banc se déclare NON PROUVÉ (paie) : paie-3.jsx jamais lu
+src/modules/zwillingRegler/leitstand/__tests__/f2b-leitstand-1213.test.jsx	BLOQUÉ-GARDE	0/0	15/16	fiches paie-1* de docs/schalter cachées (119 → 0), instantané du compte 1
+src/lib/__tests__/w4-kv-eigen-adapter.test.js	BLOQUÉ-GARDE	7/8	7/8	la garde du banc écarte 3 migrations par leur nom
+src/__tests__/parcours-015-1111/garde-p015.test.js	BLOQUÉ-GARDE	22/23	22/23	banc de lanceur (env -u) : le cas réel dépend de l'environnement de la garde
+src/__tests__/profils-1111/verw-c-sondes.rouge.test.js	BLOQUÉ-GARDE	0/1	0/0 (+1 ignorés)	ENV : dist non construit, car il assemble la paie
+src/__tests__/r355-css-kommentare-build.test.js	BLOQUÉ-GARDE	7/8	6/8	la garde du banc cache une feuille de style classée paie
+src/__tests__/t44/ferie-ecarts-m5.test.js	BLOQUÉ-GARDE	1/11	9/11	le banc doit lire la paie (liste de la maison) ; 2 tests restent rouges aussi en exécution paie
+src/__tests__/m8-nuit-1122/gate-sweep-refus-am-zustand.test.js	BLOQUÉ-GARDE	19/21	19/21	le relevé omet un dépôt de paie caché (fuhrparkAbzugRepository)
+scripts/c2-allumage-post-pose/post-pose.chromium.test.mjs	BLOQUÉ-GARDE	6/11	6/11	scène assemblée sous la garde : les modules de paie servis vides (requêtes et écrans vides)

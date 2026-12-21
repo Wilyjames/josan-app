@@ -741,3 +741,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T14:26Z	c3/planspiel-hotes-l11-1221	17d420d291	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l11_ecrans_v2_1221	base f25c95657b (7 commits)
 2026-12-21T14:26Z	c3/planspiel-hotes-l13-1221	614b3f0cd5	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l13_ecrans_v2_1221	base f25c95657b (7 commits)
 2026-12-21T14:26Z	c3/planspiel-hotes-l8-1221	0ff75ed7aa	K-PS-HOTES	C3	CONTROLE-OK	-	-	base f25c95657b (2 commits)
+2026-12-21T14:29Z	c3/rouges77-p6-1221	dff1f6807d	K-ROUGES-77	C3	CONTROLE-OK	-	-	base f25c95657b (1 commits)
