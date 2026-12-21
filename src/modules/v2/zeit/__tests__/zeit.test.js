@@ -357,6 +357,8 @@ describe("pureté, paie, AUS", () => {
     "src/modules/zwillingRegler/q2rest/prognoseBasen.js": ["anschluss/schalter.js", "bildschirme/bildschirme.js"],   // CORRIGÉ-BANC inter-lots train 6 (2) : prognose_ist c0370a7d03 (concept:v2_prognose_ist_1220, AUS)
     "src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"],   // relais de v2/kanal/chatEreignis.js et v2/kanal/einmal.js
     "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"], "src/lib/vernetzung/ausfuehren.js": ["kern/appTor.js"],   /* A61 (DOSSIER) : les gestes déposés ; aucune lecture */   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
+    "src/modules/planspiel1215/host/pupitre/rundgang/Rundgang.jsx": ["recette/katalog.js"],   // L12 1221 (planspiel:rundgang_recette_1221, AUS : rien chargé) — inscription au registre exact V2_HOSTS (ordre n°145 COORD2 : « registre exact », comme CORRIGÉ-BANC inter-lots train 6)
+    "src/modules/planspiel1215/host/pupitre/rundgang/nachspielen.js": ["kern/zeit.js", "l0/regeln.js"],   // L12 1221 (planspiel:rundgang_recette_1221, AUS : rien chargé) — inscription au registre exact V2_HOSTS (ordre n°145 COORD2 : « registre exact », comme CORRIGÉ-BANC inter-lots train 6)
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
