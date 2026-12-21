@@ -17,7 +17,12 @@ vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false
 vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));   // backendFlag.js:413
 import { zeigen, aufraeumen, kopieMarken, A61, faulImTor } from "./_buehne.jsx";
 import { FAELLE } from "./faelle.js";
-import { NACHT_PREIS_ENTSCHIEDEN } from "../../modules/v2/teamUnterkunft1219/pruefen.js";
+import { readFileSync } from "node:fs";
+// Le prix D3 est lu dans la FICHE de la décision (texte), pas importé : la clé du logement d'équipe est AUS = octet identique,
+// seul son écran nommé l'importe (garde « aucun importeur hors du dossier » de son banc). Le banc du module prouve que la
+// constante du code vaut ce nombre (NACHT_PREIS_ENTSCHIEDEN = 55) ; ici on exige la même phrase dans la fiche.
+const NACHT_PREIS_ENTSCHIEDEN = Number((/`NACHT_PREIS_ENTSCHIEDEN = (\d+)`/.exec(readFileSync("docs/schalter/concept-v2-team-unterkunft-1219.md", "utf8")) || [])[1]);
+if (!Number.isInteger(NACHT_PREIS_ENTSCHIEDEN)) throw new Error("fiche D3 : NACHT_PREIS_ENTSCHIEDEN introuvable");
 // C2-ROUGES-SUITE (21.12.2026) : le prix de logement simulé de la décision D3 (docs/schalter/concept-v2-team-unterkunft-1219.md l.15 :
 // « Un prix de logement n'est pas un montant de paie ») est affiché par la carte Neue Baustelle depuis a7ac50fdee4 (19.12 21:49),
 // après ce banc (f371384751b, 19.12 07:07). Ce texte exact, et lui seul, n'est pas un montant interdit ; tout autre € reste rouge.
