@@ -1,0 +1,135 @@
+{
+ "vorher-quartiere-block": {
+  "titel": "AVANT (clé AUS) : « Quartiere » › le bloc du lot L7 — trois parties, pas de Vorlieben",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "teil": false,
+   "arten": [],
+   "kandidaten": 0,
+   "zeilen": 0,
+   "meldung": "",
+   "gespeichert": [],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier stellst du ein Team zusammen und prüfst Termin, Nächte, Posten und Ressourcen der Woche. Nur Simulation: der Wochenplan ändert sich nicht, nichts wird gebucht. Neue Baustelle: Team, Termin, Nächte Wähle die Personen, den Termin (fest oder verhandelbar) und die Tage. Du siehst, ob das Team vollständig ist, und die Nächte je Person. NEUE BAUSTELLE · SIMULATION, DER WOCHENPLAN BLEIBT UNVERÄNDERT Mo 14.12.2026 – So 20.12.2026 Team Person MA-01 Person MA-02 Person MA-03 Person MA-04 Person MA-05 Person MA-06 Termin verhandelbar (jeder Tag der Woche) fest: Mo 14.12.2026 fest: Di 15.12.2026 fest: Mi 16.12.2026 fest: Do 17.12.2026 fest: Fr 18.12.2026 fest: Sa 19.12.2026 fest: So 20.12.2026 Zusammenhängende Tage: 1 − + Std. je Person und Tag: 8 − + Stammdaten: gelesen Abwesenheiten: gelesen Wochenplan: gelesen Unterkünfte: nicht gelesen Wähle das Team: dann zeigt jede Spalte, ob das ganze Team an diesem Tag kann. Kein Team oder kein Zeitraum angegeben. Keine Nacht oder keine Person angefragt. Betrag in der Aufnahme ausgeblendet Posten nach vertraglicher Priorität Jeder Posten der Woche mit seiner Priorität aus dem Vertrag. Ohne hinterlegten Vertrag steht „nicht hinterlegt“. Vertragliche Priorität nicht hinterlegt: 10 von 10 Posten Aufträge mit Priorität: nicht gelesen (die App führt sie noch nicht). 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mi 16.12.2026, 06:00–"
+ },
+ "nachher-7.3-leer": {
+  "titel": "APRÈS : « Quartiere » › ④ Vorlieben (nur bei Gleichstand) — rien d'enregistré, la règle du départage",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220,planspiel:v2_praeferenzen_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "teil": true,
+   "arten": [
+    "fahrzeug",
+    "material",
+    "buero"
+   ],
+   "kandidaten": 0,
+   "zeilen": 0,
+   "meldung": "",
+   "gespeichert": [],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier stellst du ein Team zusammen und prüfst Termin, Nächte, Posten und Ressourcen der Woche. Nur Simulation: der Wochenplan ändert sich nicht, nichts wird gebucht. Neue Baustelle: Team, Termin, Nächte Wähle die Personen, den Termin (fest oder verhandelbar) und die Tage. Du siehst, ob das Team vollständig ist, und die Nächte je Person. NEUE BAUSTELLE · SIMULATION, DER WOCHENPLAN BLEIBT UNVERÄNDERT Mo 14.12.2026 – So 20.12.2026 Team Person MA-01 Person MA-02 Person MA-03 Person MA-04 Person MA-05 Person MA-06 Termin verhandelbar (jeder Tag der Woche) fest: Mo 14.12.2026 fest: Di 15.12.2026 fest: Mi 16.12.2026 fest: Do 17.12.2026 fest: Fr 18.12.2026 fest: Sa 19.12.2026 fest: So 20.12.2026 Zusammenhängende Tage: 1 − + Std. je Person und Tag: 8 − + Stammdaten: gelesen Abwesenheiten: gelesen Wochenplan: gelesen Unterkünfte: nicht gelesen Wähle das Team: dann zeigt jede Spalte, ob das ganze Team an diesem Tag kann. Kein Team oder kein Zeitraum angegeben. Keine Nacht oder keine Person angefragt. Betrag in der Aufnahme ausgeblendet Posten nach vertraglicher Priorität Jeder Posten der Woche mit seiner Priorität aus dem Vertrag. Ohne hinterlegten Vertrag steht „nicht hinterlegt“. Vertragliche Priorität nicht hinterlegt: 10 von 10 Posten Aufträge mit Priorität: nicht gelesen (die App führt sie noch nicht). 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mi 16.12.2026, 06:00–"
+ },
+ "nachher-7.3-fahrzeug-wahl": {
+  "titel": "APRÈS : ④ › Fahrzeug › FZ-01 choisi, « überall » (avant « Als Vorliebe merken »)",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220,planspiel:v2_praeferenzen_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "teil": true,
+   "arten": [
+    "fahrzeug",
+    "material",
+    "buero"
+   ],
+   "kandidaten": 2,
+   "zeilen": 0,
+   "meldung": "",
+   "gespeichert": [],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier stellst du ein Team zusammen und prüfst Termin, Nächte, Posten und Ressourcen der Woche. Nur Simulation: der Wochenplan ändert sich nicht, nichts wird gebucht. Neue Baustelle: Team, Termin, Nächte Wähle die Personen, den Termin (fest oder verhandelbar) und die Tage. Du siehst, ob das Team vollständig ist, und die Nächte je Person. NEUE BAUSTELLE · SIMULATION, DER WOCHENPLAN BLEIBT UNVERÄNDERT Mo 14.12.2026 – So 20.12.2026 Team Person MA-01 Person MA-02 Person MA-03 Person MA-04 Person MA-05 Person MA-06 Termin verhandelbar (jeder Tag der Woche) fest: Mo 14.12.2026 fest: Di 15.12.2026 fest: Mi 16.12.2026 fest: Do 17.12.2026 fest: Fr 18.12.2026 fest: Sa 19.12.2026 fest: So 20.12.2026 Zusammenhängende Tage: 1 − + Std. je Person und Tag: 8 − + Stammdaten: gelesen Abwesenheiten: gelesen Wochenplan: gelesen Unterkünfte: nicht gelesen Wähle das Team: dann zeigt jede Spalte, ob das ganze Team an diesem Tag kann. Kein Team oder kein Zeitraum angegeben. Keine Nacht oder keine Person angefragt. Betrag in der Aufnahme ausgeblendet Posten nach vertraglicher Priorität Jeder Posten der Woche mit seiner Priorität aus dem Vertrag. Ohne hinterlegten Vertrag steht „nicht hinterlegt“. Vertragliche Priorität nicht hinterlegt: 10 von 10 Posten Aufträge mit Priorität: nicht gelesen (die App führt sie noch nicht). 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mi 16.12.2026, 06:00–"
+ },
+ "nachher-7.3-gemerkt": {
+  "titel": "APRÈS : ④ › « Als Vorliebe merken » : Fahrzeug FZ-01 überall, puis Büro (une personne) pour la première Baustelle de la semaine — enregistrés et relus",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220,planspiel:v2_praeferenzen_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "teil": true,
+   "arten": [
+    "fahrzeug",
+    "material",
+    "buero"
+   ],
+   "kandidaten": 6,
+   "zeilen": 2,
+   "meldung": "Gespeichert. Der Zwilling nimmt sie nur bei Gleichstand.",
+   "gespeichert": [
+    "fahrzeug:fz-1:überall",
+    "buero:e01:Nord"
+   ],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier stellst du ein Team zusammen und prüfst Termin, Nächte, Posten und Ressourcen der Woche. Nur Simulation: der Wochenplan ändert sich nicht, nichts wird gebucht. Neue Baustelle: Team, Termin, Nächte Wähle die Personen, den Termin (fest oder verhandelbar) und die Tage. Du siehst, ob das Team vollständig ist, und die Nächte je Person. NEUE BAUSTELLE · SIMULATION, DER WOCHENPLAN BLEIBT UNVERÄNDERT Mo 14.12.2026 – So 20.12.2026 Team Person MA-01 Person MA-02 Person MA-03 Person MA-04 Person MA-05 Person MA-06 Termin verhandelbar (jeder Tag der Woche) fest: Mo 14.12.2026 fest: Di 15.12.2026 fest: Mi 16.12.2026 fest: Do 17.12.2026 fest: Fr 18.12.2026 fest: Sa 19.12.2026 fest: So 20.12.2026 Zusammenhängende Tage: 1 − + Std. je Person und Tag: 8 − + Stammdaten: gelesen Abwesenheiten: gelesen Wochenplan: gelesen Unterkünfte: nicht gelesen Wähle das Team: dann zeigt jede Spalte, ob das ganze Team an diesem Tag kann. Kein Team oder kein Zeitraum angegeben. Keine Nacht oder keine Person angefragt. Betrag in der Aufnahme ausgeblendet Posten nach vertraglicher Priorität Jeder Posten der Woche mit seiner Priorität aus dem Vertrag. Ohne hinterlegten Vertrag steht „nicht hinterlegt“. Vertragliche Priorität nicht hinterlegt: 10 von 10 Posten Aufträge mit Priorität: nicht gelesen (die App führt sie noch nicht). 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mi 16.12.2026, 06:00–"
+ },
+ "nachher-7.3-entfernt": {
+  "titel": "APRÈS : ④ › « Entfernen » sur la première Vorliebe : retirée et relue",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220,planspiel:v2_praeferenzen_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "teil": true,
+   "arten": [
+    "fahrzeug",
+    "material",
+    "buero"
+   ],
+   "kandidaten": 6,
+   "zeilen": 1,
+   "meldung": "Entfernt.",
+   "gespeichert": [
+    "buero:e01:Nord"
+   ],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier stellst du ein Team zusammen und prüfst Termin, Nächte, Posten und Ressourcen der Woche. Nur Simulation: der Wochenplan ändert sich nicht, nichts wird gebucht. Neue Baustelle: Team, Termin, Nächte Wähle die Personen, den Termin (fest oder verhandelbar) und die Tage. Du siehst, ob das Team vollständig ist, und die Nächte je Person. NEUE BAUSTELLE · SIMULATION, DER WOCHENPLAN BLEIBT UNVERÄNDERT Mo 14.12.2026 – So 20.12.2026 Team Person MA-01 Person MA-02 Person MA-03 Person MA-04 Person MA-05 Person MA-06 Termin verhandelbar (jeder Tag der Woche) fest: Mo 14.12.2026 fest: Di 15.12.2026 fest: Mi 16.12.2026 fest: Do 17.12.2026 fest: Fr 18.12.2026 fest: Sa 19.12.2026 fest: So 20.12.2026 Zusammenhängende Tage: 1 − + Std. je Person und Tag: 8 − + Stammdaten: gelesen Abwesenheiten: gelesen Wochenplan: gelesen Unterkünfte: nicht gelesen Wähle das Team: dann zeigt jede Spalte, ob das ganze Team an diesem Tag kann. Kein Team oder kein Zeitraum angegeben. Keine Nacht oder keine Person angefragt. Betrag in der Aufnahme ausgeblendet Posten nach vertraglicher Priorität Jeder Posten der Woche mit seiner Priorität aus dem Vertrag. Ohne hinterlegten Vertrag steht „nicht hinterlegt“. Vertragliche Priorität nicht hinterlegt: 10 von 10 Posten Aufträge mit Priorität: nicht gelesen (die App führt sie noch nicht). 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mi 16.12.2026, 06:00–"
+ },
+ "nachher-7.3-material": {
+  "titel": "APRÈS : ④ › Material : les articles de la semaine (Projekt n'est pas proposé)",
+  "query": "p=chefin&alle=1&stand=echt&praef=attrappe&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,concept:v2_praeferenzen_1220,planspiel:v2_praeferenzen_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "teil": true,
+   "arten": [
+    "fahrzeug",
+    "material",
+    "buero"
+   ],
+   "kandidaten": 2,
+   "zeilen": 0,
+   "meldung": "",
+   "gespeichert": [],
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage 2 Objekte keine Verdikte nicht gelesen: Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager 2 Objekte keine Verdikte QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier stellst du ein Team zusammen und prüfst Termin, Nächte, Posten und Ressourcen der Woche. Nur Simulation: der Wochenplan ändert sich nicht, nichts wird gebucht. Neue Baustelle: Team, Termin, Nächte Wähle die Personen, den Termin (fest oder verhandelbar) und die Tage. Du siehst, ob das Team vollständig ist, und die Nächte je Person. NEUE BAUSTELLE · SIMULATION, DER WOCHENPLAN BLEIBT UNVERÄNDERT Mo 14.12.2026 – So 20.12.2026 Team Person MA-01 Person MA-02 Person MA-03 Person MA-04 Person MA-05 Person MA-06 Termin verhandelbar (jeder Tag der Woche) fest: Mo 14.12.2026 fest: Di 15.12.2026 fest: Mi 16.12.2026 fest: Do 17.12.2026 fest: Fr 18.12.2026 fest: Sa 19.12.2026 fest: So 20.12.2026 Zusammenhängende Tage: 1 − + Std. je Person und Tag: 8 − + Stammdaten: gelesen Abwesenheiten: gelesen Wochenplan: gelesen Unterkünfte: nicht gelesen Wähle das Team: dann zeigt jede Spalte, ob das ganze Team an diesem Tag kann. Kein Team oder kein Zeitraum angegeben. Keine Nacht oder keine Person angefragt. Betrag in der Aufnahme ausgeblendet Posten nach vertraglicher Priorität Jeder Posten der Woche mit seiner Priorität aus dem Vertrag. Ohne hinterlegten Vertrag steht „nicht hinterlegt“. Vertragliche Priorität nicht hinterlegt: 10 von 10 Posten Aufträge mit Priorität: nicht gelesen (die App führt sie noch nicht). 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Di 15.12.2026, 22:00–06:00 · Nord Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 150 SA · Platz 1 Mo 14.12.2026, 22:00–06:00 · Süd Vertragliche Priorität nicht hinterlegt · Art unbekannt 100 SI · Platz 1 Mi 16.12.2026, 06:00–"
+ }
+}
