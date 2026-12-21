@@ -323,6 +323,7 @@ describe("pureté, paie, AUS", () => {
     "src/modules/planspiel1215/host/PlanspielTor.jsx": ["ansicht/stadt/stadtHost.jsx"],   // concept:v2_ecran_stadt_1217
     "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
     "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx": ["ansicht/fahrgemeinschaft/FgEcht.jsx", "ansicht/fahrgemeinschaft/fgEcht.js"],   // I167c/03 (R58, concept:v2_fg_echt_1219 AUS : fgEchtLesen rend { aus: true }, FgEcht rend null) ; hôte autorisé I167e
+    "src/modules/planspiel1215/host/ZeitOrtAnsicht1221.jsx": ["ansicht/zeit/V2ZeitBand.jsx", "anschluss/schalter.js", "ansicht/prognose134/dazu.js", "ansicht/zeitluecken1220/dazu.js", "ansicht/zeit/kopie.js"],   // accord du Chef 21.12 — K-PS-HOTES L3 Zeit-Ort (§13.2, §13.4, §13.5, §13.6), cibles de 5dd5db6e70 ; fix:l3_ecrans_v2_1221 AUS : aucun import() exécuté ; zeitOrtModell1221.js : aucune entrée (n importe pas la V2, §2.3/§16.8 par zeitOrt1221.gen.json)
     "src/modules/signale1216/anbindung.js": ["anschluss/signaleTor.js"],   // concept:v2_signale_1218 (AUS : [])
     "src/lib/assistent/wissen/stellen.js": ["anschluss/assistent.js", "anschluss/schalter.js"],   // V2-RACCORD assistent (v2AssistentAn, AUS : rien)
     "src/modules/tagesbericht/v2BueroRelais.js": ["anschluss/appStand.js"],   /* RACCORD A52 (b) : concept:v2_buero_listen_1219 (AUS : import() jamais exécuté, rien de déposé) */

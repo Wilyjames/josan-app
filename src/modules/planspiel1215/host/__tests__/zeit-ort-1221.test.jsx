@@ -112,7 +112,14 @@ describe("③ la vue : six parties, rien d'inventé", () => {
     const { zeitOrtDaten } = await import("../../../../../scripts/planspiel-zeit-ort-1221/zeit-ort-gen.mjs");
     const GEN = JSON.parse(fs.readFileSync(new URL("../zeitOrt1221.gen.json", import.meta.url), "utf8"));
     expect(GEN).toEqual(zeitOrtDaten());
-    for (const f of ["ZeitOrtAnsicht1221.jsx", "zeitOrt1221.js", "zeitOrtModell1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    // K-PS-HOTES L3 (21.12, accord du Chef : ZeitOrtAnsicht1221.jsx inscrit dans V2_HOSTS) — entrée exacte remplacée, plus étroite :
+    //  zeitOrt1221.js et zeitOrtModell1221.js n'importent toujours pas la V2 ; la vue n'importe la V2 QUE par import() dynamique,
+    //  exactement ses cinq cibles de V2_HOSTS (source 5dd5db6e70), aucun import statique.
+    const V2 = /(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m;
+    for (const f of ["zeitOrt1221.js", "zeitOrtModell1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(V2);
+    const ansicht = fs.readFileSync(new URL("../ZeitOrtAnsicht1221.jsx", import.meta.url), "utf8");
+    expect(ansicht).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    expect([...ansicht.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((m) => m[1]).sort()).toEqual(["ansicht/prognose134/dazu.js", "ansicht/zeit/V2ZeitBand.jsx", "ansicht/zeit/kopie.js", "ansicht/zeitluecken1220/dazu.js", "anschluss/schalter.js"].sort());
   });
   it("§16.8 : la décision du moteur seulement avec fix:v2_neubewerten_einheit_1220 AN", async () => {
     const aus = await malen({ [ZEIT_ORT_SCHALTER]: "an" });
@@ -141,6 +148,54 @@ describe("③ la vue : six parties, rien d'inventé", () => {
       const src = fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
       expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();
       expect(src).not.toMatch(/\(\?<[=!]/);
+    }
+  });
+});
+
+// ============================================================
+//  ⑤ K-PS-HOTES L3 (21.12, accord du Chef) — clé fix:l3_ecrans_v2_1221.
+//   AUS : la vue d'avant à l'octet (③) et RIEN de la V2 n'est chargé ; AN : §13.2–13.6 montent les écrans V2 réels.
+//  DONNÉES INVENTÉES : aucun serveur, aucune écriture.
+// ============================================================
+describe("⑤ K-PS-HOTES L3 : fix:l3_ecrans_v2_1221", () => {
+  const ganz = async (el) => { const { prerender } = await import("react-dom/static"); const { prelude } = await prerender(el); return (await new Response(prelude).text()).split("<!-- -->").join(""); };
+  const props = { innen: { titel: "Zeit" }, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Zeit" }], onZiel() {}, onZurueck() {} };
+  it("la clé : littérale, exactement « an », illisible = AUS ; pas de ligne dans plan.js ; minute = MS_JE_MINUTE", async () => {
+    const V = await import("../ZeitOrtAnsicht1221.jsx");
+    expect(V.ECRANS_V2_SCHALTER).toBe("fix:l3_ecrans_v2_1221");
+    expect(V.ecransV2An((k) => k === V.ECRANS_V2_SCHALTER)).toBe(true);
+    expect(V.ecransV2An(() => false)).toBe(false);
+    expect(V.ecransV2An(() => { throw new Error("x"); })).toBe(false);
+    const { SCHLUESSEL } = await import("../../../v2/pilot/plan.js");
+    expect(SCHLUESSEL.map((x) => x.key)).not.toContain(V.ECRANS_V2_SCHALTER);
+    const { MS_JE_MINUTE } = await import("../../../v2/kern/zeit.js");
+    expect(V.MS_MINUTE).toBe(MS_JE_MINUTE);
+    expect(V.zeitJetzt(true, 7, 120000)).toBe(2); expect(V.zeitJetzt(false, 7, 120000)).toBe(7);
+  });
+  it("AUS : même HTML que la vue sans la clé, et aucun écran V2 chargé", async () => {
+    setzen({ [ZEIT_ORT_SCHALTER]: "an", [ECHT]: "an" });
+    const { default: V } = await import("../ZeitOrtAnsicht1221.jsx");
+    const a = renderToStaticMarkup(createElement(V, props));
+    expect(await ganz(createElement(V, props))).toBe(a.split("<!-- -->").join(""));
+    expect(a).not.toContain("data-v2echt");
+    for (const k of ["13.4", "13.2", "13.2-wissen", "13.6-folgewoche", "13.6-variante"]) expect(a).toContain(`data-karte="${k}">`);
+  });
+  it("AN : §13.2–13.6 montés (ZeitAnsicht, cartes réelles ou « nicht gelesen · Lesung aus »), « nicht verfügbar » absent ; §2.3 et §16.8 inchangés", async () => {
+    const V = await import("../ZeitOrtAnsicht1221.jsx");
+    for (const echt of [false, true]) {
+      setzen({ [ZEIT_ORT_SCHALTER]: "an", [V.ECRANS_V2_SCHALTER]: "an", ...(echt ? { [ECHT]: "an" } : {}) });
+      const h = await ganz(createElement(V.default, props));
+      expect(h).not.toContain("nicht verfügbar");
+      expect(h).toContain('data-v2echt="13.2-13.4-13.5"'); expect(h).toContain('data-v2echt="13.6"');
+      expect(h).toContain(`data-daten="${echt ? "echt" : "kopie"}"`);
+      expect(h).toContain("Deckung nicht gemessen"); expect(h).toContain("Neu rechnen oder neue Zustimmung");
+      expect(h).not.toMatch(/✓|✔/);
+      const m = await V.ecransV2Laden();
+      if (!echt) expect(h).toContain(await ganz(createElement(m.ZeitAnsicht, { jetzt: m.ZEIT_KOPIE_JETZT, kopie: true, schnitt: true })));   // l'écran tel quel (copie : minute fixe)
+      for (const [k, f] of [["13.4", m.prognoseEchtDazu], ["13.2", m.vierDatenDazu], ["13.2-wissen", m.wissenAmDazu], ["13.6-folgewoche", m.folgewocheDazu], ["13.6-variante", m.varianteDazu]]) {
+        if (f() == null) expect(h).toMatch(new RegExp(`data-nicht-gelesen="" data-karte="${k}">[^<]*: ${AUS_TEXT}<`));   // clé de lecture AUS : dit, jamais un chiffre
+        else expect(h).not.toContain(`data-karte="${k}"`);
+      }
     }
   });
 });
