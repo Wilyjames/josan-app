@@ -179,3 +179,16 @@ export const KETTEN_EINZELN_SCHALTER = "fix:planspiel_ketten_einzeln_1220";
 export function kettenEinzelnAn(an = schalterAn) {
   try { return an(KETTEN_EINZELN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  V2 PILOT PULT 1221 (planspiel:v2_pilot_pult_1221) — lot L11 de la carte du concept (ordre n°138) : le plan du pilote V2
+//  (concept 17.1 ordre L0–L7, 17.3 phases, 17.4 déroulé) monté EN BAS du Steuerpult. Aucun écran réécrit : l'écran « Pilot »
+//  de la Zwilling-Steuerung (v2/ansicht/pilot/V2Pilot.jsx) est monté tel quel, chargé par import() seulement clé AN.
+//  N'agit que si planspiel:pupitre_1217 est AN. Clé absente, illisible ou ≠ "an" = AUS : le Steuerpult d'avant, à l'octet.
+//  Fiche : docs/schalter/planspiel-v2-pilot-pult-1221.md.
+// ============================================================
+export const V2_PILOT_PULT_SCHALTER = "planspiel:v2_pilot_pult_1221";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function v2PilotPultAn(an = schalterAn) {
+  try { return an(V2_PILOT_PULT_SCHALTER) === true; } catch { return false; }
+}
