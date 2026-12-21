@@ -1497,3 +1497,9 @@
   - Banc 13/13 UTC et Berlin ; recette R33 vert ; keine-paie et garde serveur verts ; voisins 0 nouveau rouge. Captures 390 dans captures-planspiel-v2-wenn-r3-1221/.
   - CONDITION : zeit.test.js « V2_HOSTS » relève les 4 imports de la porte. Ce test est déjà rouge en prod (L6), mais ces 4 lignes seraient un nouveau rouge une fois L6 corrigé.
   - L'entrée exacte est dans docs/plan-1217/compte3/besoins/BESOIN-L5-WENN-R3-V2-HOSTS-1221.md, sur la branche. Au compte 3, la modification de V2_HOSTS a été refusée par la sécurité de session : DÉCISION COORD2.
+- 03:08Z PRÊT HOTFIX c3/planspiel-v2-stadt-1221 a462ed4cff (K-PS-STADT, Planspiel L15 P-V2-STADT ; planspiel:v2_stadt_echt_1221 AUS, sans ligne plan.js) — base 2aab7d64a8, CONTROLE-OK, 0 épinglé.
+  - zeit.test.js et recette.test.js ne sont pas modifiés. Le treffer est identique à la prod (aucune ligne de ce lot) ; R33 est vert.
+  - 9 parties FAISABLE : §7.5, §7.7, §17.2, §9.1, §9.2, §9.3 (2 plans + Rückfall), §7.9 (données « nicht gelesen »), §9.4 et §9.6 (dossiers réels, concept:v2_dossier_1218 AN).
+  - Chemin : onglet Planspiel, sous le Steuerpult, carte « Planspiel · echte Woche ». Jamais la copie A·B·C. Aucune clé « restent OFF » n'est lue ni allumée.
+  - Le défaut de la carte (remarque 4) est corrigé : la couche se rend dans l'hôte réel. Les dates sont en TT.MM.JJJJ dans la couche, derrière la clé.
+  - Banc et R33 : 47/47 UTC et Berlin ; navigateur : 14/14 vues ; AUS = empreinte de l'onglet identique à la prod ; voisins : 11 631 tests, 0 nouveau rouge. Captures 390 dans captures-planspiel-v2-stadt-1221/.

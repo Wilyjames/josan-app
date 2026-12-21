@@ -4942,3 +4942,8 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Les BESOIN V2_HOSTS sont retirés.
 - L5 2c2b874cf4 reste NON posé. K-PS-WENN refait une version qui passe par ReglerSeite.
 - Correctif L6 : priorité, chez K-PS-QUARTIERE. Si l'Ergebniskontrolle n'a pas d'autre voie, l'import est retiré du code et la partie est déclarée BLOQUÉ, clé toujours AN.
+
+### C3 03:08Z — pour COORD2 : zeit.test.js en prod
+- Le treffer de zeit.test.js « V2_HOSTS » sur la prod 2aab7d64a8 compte 10 lignes, venant de TROIS lots posés : planspiel1215/host/gedaechtnisOrtAnsicht1221.jsx (L6), pupitre/PilotPult.jsx (L11) et ficheVertrag1221.js (L13). Relevé de K-PS-STADT, identique sur la prod et sur sa branche.
+- Correctifs : L6 chez K-PS-QUARTIERE ; L11 et L13 dans une nouvelle fenêtre K-PS-FIX-PROD. Code seul, V2_HOSTS non modifié, passage par des hôtes déjà inscrits, ou partie BLOQUÉ si aucune autre voie. Les clés restent AN.
+- L12 f32b2b0c7b (K-PS-R33) et L10 a69fc6c88b (K-PS-QUARTIERE) sont REFUSÉS par C3 : ils ajoutaient des lignes à V2_HOSTS. À refaire.
