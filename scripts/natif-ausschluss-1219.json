@@ -1,13 +1,13 @@
 {
  "regel": "RÈGLE NATIF (C3 21:37Z) / K-NATIF-GARDE — SORTI = compte de paie > 0 (ou entrées introuvables) ET non protégé par la garde native : NOMMÉ, hors suite",
  "werkzeug": "scripts/natif-ausschluss-1219.mjs",
- "anzahl": 827,
+ "anzahl": 825,
  "zaehlung": {
-  "bouchon possible (NATIF_MODUS=bouchon ; paie bouchonnée : écrans sans paie seulement)": 477,
+  "bouchon possible (NATIF_MODUS=bouchon ; paie bouchonnée : écrans sans paie seulement)": 475,
   "ii-0": 15,
-  "i-garde": 781,
+  "i-garde": 779,
   "SORTI": 31,
-  "i-garde-mit-paie (la garde REFUSERA)": 751
+  "i-garde-mit-paie (la garde REFUSERA)": 749
  },
  "sorti": [
   "src/__tests__/audit-jede-quelle-parst-und-keine-prop-steht-zweimal.test.js",
@@ -86,7 +86,6 @@
   "src/__tests__/banc-ohne-prod/enveloppe-sondes.test.js",
   "src/__tests__/banc-ohne-prod/garde-navigateur.test.js",
   "src/__tests__/banc-ohne-prod/hook-dist-factice.test.js",
-  "src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js",
   "src/__tests__/c2-cycles/cycles-scenes-1219.test.js",
   "src/__tests__/c2-echt-rouges-1219/selbst-echt-10-6-chromium.test.js",
   "src/__tests__/c2-i161g-1219/hz-echt-1219-chromium.test.js",
@@ -94,7 +93,6 @@
   "src/__tests__/c2-langsam-c1-1219/langsam-c1-1219-chromium.test.js",
   "src/__tests__/c2-paquet-1219/paquet-ohne-paie-1219.test.js",
   "src/__tests__/c2-prod-r0-1219/prod-r0-1219.test.js",
-  "src/__tests__/c2-regles-ecran-1219/regles-ecran-1219.test.js",
   "src/__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js",
   "src/__tests__/c2-seul-vsk-b-1219/r34-echt-chromium.test.js",
   "src/__tests__/c2-seul-vsk-r45-r58-1219/r58-fg-echt-chromium.test.js",
@@ -1699,24 +1697,6 @@
    "bouchonMoeglich": true
   },
   {
-   "banc": "src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js",
-   "sites": [
-    "src/__tests__/c2-aus-octet-global-1219/_basisBuendel.mjs",
-    "src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js",
-    "src/__tests__/mod-gemeinsam-1111/_chromium.js"
-   ],
-   "eintraege": 29,
-   "dyn": true,
-   "scan": false,
-   "module": 1472,
-   "paieStatisch": 4,
-   "paieGesamt": 38,
-   "geschuetzt": true,
-   "gruende": [],
-   "urteil": "i-garde",
-   "bouchonMoeglich": true
-  },
-  {
    "banc": "src/__tests__/c2-cycles/cycles-scenes-1219.test.js",
    "sites": [
     "src/__tests__/c2-cycles/_graphe.js",
@@ -1852,23 +1832,6 @@
    "module": 1468,
    "paieStatisch": 4,
    "paieGesamt": 38,
-   "geschuetzt": true,
-   "gruende": [],
-   "urteil": "i-garde",
-   "bouchonMoeglich": true
-  },
-  {
-   "banc": "src/__tests__/c2-regles-ecran-1219/regles-ecran-1219.test.js",
-   "sites": [
-    "src/__tests__/c2-regles-ecran-1219/regles-ecran-1219.test.js",
-    "src/__tests__/mod-gemeinsam-1111/_chromium.js"
-   ],
-   "eintraege": 3,
-   "dyn": true,
-   "scan": false,
-   "module": 1546,
-   "paieStatisch": 5,
-   "paieGesamt": 39,
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde",
@@ -8791,10 +8754,10 @@
     "scripts/serveur-ausschluss-1219.mjs",
     "src/__tests__/serveur-ausschluss-1219.test.js"
    ],
-   "eintraege": 8,
+   "eintraege": 7,
    "dyn": true,
    "scan": false,
-   "module": 4562,
+   "module": 4561,
    "paieStatisch": 4,
    "paieGesamt": 90,
    "geschuetzt": true,
