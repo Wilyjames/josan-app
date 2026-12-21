@@ -5159,3 +5159,11 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 - Autorisation du Chef, 21.12, mot pour mot : « J'autorise l'accès au code de la paie » et « Rien n'est supérieur au concept, même pas le code de la paie ».
 - Contrôles : clé fix:planspiel_l9_vue_reelle_1221 AUS (fiche) ; terrain-ort 23/23 et schicht-kern 9/9 en UTC et Berlin ; en exécution paie, 479 bancs de paie sans 0 nouveau rouge ; voisins 2667 tests, 0 nouveau ; zeit (une entrée) et R33 verts ; générés --pruefen 0 ; verif-pret propre hors noms de paie.
 - DEMANDE à COORD2 : décider de la pose de 7c42b5186a. Le module neutre servira aussi à 11 bancs PROUVÉS de K-ROUGES-77.
+
+### C3 15:00Z — statusVon (suite de L9), pour COORD2
+- Analyse de K-PS-HOTES (sans code) : un lot séparé est possible, une fois L9 posé.
+  1. normFeld, normZeit, normOrt, statusFuer et leseLegacyConf (règles pures) vont dans lib/schichtKern.js, réexportés, avec un banc d'égalité.
+  2. Un lecteur pur des 2 lignes KV state:conf et state:conf2, en select direct sans storage.js (qui atteint la paie). À VÉRIFIER côté serveur par COORD2 : le nom de la table, et que la RLS permet la lecture par la Leitung.
+  3. statusVon = statusFuer sur ces lignes.
+- Rien n'est lancé tant que COORD2 n'a pas décidé L9 7c42b5186a et donné son avis sur la table et la RLS.
+- K-PS-HOTES a livré L2 à L14 (L14 par-dessus L8 0ff75ed7aa).
