@@ -4,14 +4,17 @@ Carte : `docs/plan-1217/compte3/PLANSPIEL-CARTE-CONCEPT-1221.md` (branche c3/pla
 Branche : c3/planspiel-v2-lage-1221, partie de la prod 173df27d63. Clé neuve **planspiel:v2_lage_1221**, livrée **AUS**
 (fiche `docs/schalter/planspiel-v2-lage-1221.md`, 1 ligne dans `src/modules/v2/pilot/plan.js`).
 
-**Où** : Mein Zwilling › onglet « Planspiel » › sous la ville (après le Steuerpult) › section **Lage** › « Lage öffnen »,
+**Où** : Mein Zwilling › onglet « Planspiel » › sous la ville (juste après le Steuerpult) › section **Lage** › « Lage öffnen »,
 puis un des trois onglets « Lage », « Mein Regelkreis », « Abläufe je Dossier ». « Was finde ich hier? » liste les neuf parties.
-Profils : Geschäftsführung, Administrator (les droits de la Lage). Montage : par le relais V2 du Planspiel
-(`v2/ansicht/stadt/stadtHost.jsx#V2StadtTor`) — aucun fichier épinglé touché.
+Profils : Geschäftsführung, Administrator (les droits de la Lage). Montage : par le Steuerpult (`host/pupitre/Pupitre.jsx`,
+4 lignes complétées, aucune ajoutée) ; l'onglet « Lage » monte l'écran **Leitstand** tel que Mein Zwilling › Lage le monte
+(la Lage V2 en tête), en lecture. Aucun fichier épinglé ni aucun fichier de la V2 touché.
 
 Choix déclaré : la carte proposait un onglet « Lage » à côté de « Überblick ». Cette barre est dans la ville générée
 (`planspiel.gen.js`, depuis la maquette validée) et sa porte React est `PlanspielTor.jsx` (épinglé) : la section est posée
-SOUS la ville, par le relais V2 que `PlanspielTor` rend déjà, comme le Steuerpult et la couche V2.
+SOUS la ville, par le Steuerpult que `PlanspielTor` rend déjà. Premier essai par le relais V2 (`stadtHost.jsx`) : refusé par
+les gardes V2 (chaîne vers la paie par le calcul de la semaine, nouvel importeur de la V2) → repli, le code revient au banc.
+Conséquence : la section suit la porte du Steuerpult (`planspiel:pupitre_1217`, AN en prod, ordre n°71).
 
 | § | Partie | Résultat | Chemin dans le Planspiel | Captures 390 (avant · après) |
 |---|---|---|---|---|
@@ -31,7 +34,8 @@ v2_basis_auftrag_1220 « non lu »). Les lectures sont celles de la Lage ; absen
 
 ## Captures
 `node scripts/planspiel-v2-lage-1221/lage-390.mjs` (banc de la carte, `scripts/planspiel-carte-1221/` repris tel quel ;
-scène + acteur de session). AVANT = clé AUS, mêmes autres clés : sous la ville, pas de section Lage. APRÈS = clé AN.
+même scène + FaulerBildschirm, comme le morceau d'entrée de l'app). AVANT = clé AUS, mêmes autres clés : le bas de la page,
+sous le Steuerpult, sans section Lage. APRÈS = clé AN.
 Clés des écrans montés simulées AN des deux côtés. Données inventées ; 2.2, 5.2, 7.4 sur la COPIE (marquée « Kopie ·
 keine echte Quelle gelesen ») pour montrer un Einsatz ; les autres : « nicht gelesen » (aucune requête hors 127.0.0.1).
 Texte visible et relevé de chaque vue : `captures-planspiel-v2-lage-1221/texte.json` (`pruef.da` : la partie est là).
@@ -39,6 +43,7 @@ Texte visible et relevé de chaque vue : `captures-planspiel-v2-lage-1221/texte.
 ## Écarts
 - Les Fälle du Kompass ne sont pas lus dans le Planspiel (`faelle` = null), comme le Leitstand avant leur lecture.
 - Pas de lien vers un module depuis le Planspiel (« Schichten prüfen » absent, onGehZu = null).
+- « Lage » en lecture (`darf` = false) : les réglages du Leitstand (Soll) restent dans Mein Zwilling.
 - Ouvrir « Lage » ou « Mein Regelkreis » fait la même lecture que la Lage de Mein Zwilling, avec son entretien habituel
   (Vorwoche / Prognose, idempotents, profils Leitung) par les portes existantes : aucune porte neuve.
 - `pilot-173-174.test.js` : la liste exacte HORS_V2 reçoit la fiche `planspiel-v2-lage-1221.md` (comme n°116 pour

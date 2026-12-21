@@ -1,7 +1,7 @@
 // ============================================================
 //  PLANSPIEL · LAGE IM PLANSPIEL (C3, 21.12.2026, ordre n°138, lot L1 P-V2-LAGE) — banc de planspiel:v2_lage_1221.
-//  AUS : V2StadtTor à l'octet (couche V2 AN et AUS), LageOrt jamais chargé. AN : la section, les neuf parties, chaque onglet
-//  monte le composant d'origine (V2LageKopf, ProfilZieleVoll, AblaeufeDossierKarte) avec les props du Leitstand.
+//  AUS : la porte rend null (Pupitre.jsx : lignes complétées, aucune ajoutée), LageOrt jamais chargé. AN : la section, les neuf
+//  parties, chaque onglet monte l'écran d'origine (Leitstand, ProfilZieleVoll, AblaeufeDossierKarte) avec les props de la Lage.
 //  Profil hors Leitung : rien. Joué en UTC et en Europe/Berlin.
 // ============================================================
 import fs from "node:fs";
@@ -10,8 +10,6 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
-import { V2StadtTor } from "../../../../v2/ansicht/stadt/stadtHost.jsx";
-import { V2_ECRAN_STADT } from "../../../../v2/ansicht/schalter.js";
 import { v2LageOrtAn, PLANSPIEL_V2_LAGE_SCHALTER, LAGE_ORT_PROFILE } from "../schalter.js";
 import { lageOrtDazu } from "../lageOrtTor.jsx";
 import LageOrt from "../LageOrt.jsx";
@@ -31,40 +29,25 @@ describe("AUS — le Planspiel d'hier à l'octet", () => {
     schalterLeserSetzen(() => ({})); expect(v2LageOrtAn()).toBe(false);
     schalterLeserSetzen(() => ({ [PLANSPIEL_V2_LAGE_SCHALTER]: "aus" })); expect(v2LageOrtAn()).toBe(false);
     expect(v2LageOrtAn(() => { throw new Error("x"); })).toBe(false);
-    expect(lageOrtDazu({ an: () => false, akteur: () => ({ drole: "chefin" }) })).toBeNull();
+    expect(lageOrtDazu({ an: () => false, profil: "chefin" })).toBeNull();
   });
-  it("V2StadtTor : couche V2 AUS → null ; couche V2 AN → un seul élément (la couche), comme hier", () => {
-    for (const v of [undefined, "aus"]) {
-      schalterLeserSetzen(() => (v === undefined ? {} : { [V2_ECRAN_STADT]: v }));
-      expect(V2StadtTor()).toBeNull();
-      expect(r(h(V2StadtTor))).toBe("");
-    }
-    schalterLeserSetzen(() => ({ [V2_ECRAN_STADT]: "an" }));
-    const e = V2StadtTor();
-    expect(e).not.toBeNull();
-    expect(typeof e.type).toBe("function");   // la couche elle-même, jamais un fragment
-    expect(e.props).toEqual({});
-  });
-  it("le texte d'hier de V2StadtTor, ligne pour ligne, sous la clé AUS (aucun autre fichier de l'hôte touché)", () => {
-    const s = lies("src/modules/v2/ansicht/stadt/stadtHost.jsx");
-    expect(s).toMatch(/if \(!v2StadtAn\(\)\) return lage;\n  return lage \? <>\{lage\}<Schicht \/><\/> : <Schicht \/>;/);
-    const tor = lies("src/modules/planspiel1215/host/PlanspielTor.jsx");
-    expect(tor).not.toMatch(/lage1221|v2_lage_1221/);
+  it("Pupitre.jsx : la porte sur des lignes complétées (aucune ajoutée), aucun import de la V2 par la section", () => {
+    const p = lies("src/modules/planspiel1215/host/pupitre/Pupitre.jsx");
+    expect((p.match(/lageOrtDazu\(\{ profil \}\)/g) || []).length).toBe(3);
+    expect(p.split("\n")).toHaveLength(191);
+    for (const f of ["LageOrt.jsx", "lageOrtTor.jsx", "schalter.js", "teile.js"]) expect(lies(`src/modules/planspiel1215/host/lage1221/${f}`)).not.toMatch(/from "[./]*\/v2\/|import\("[./]*\/v2\//);
+    for (const f of ["src/modules/planspiel1215/host/PlanspielTor.jsx", "src/modules/v2/ansicht/stadt/stadtHost.jsx"]) expect(lies(f)).not.toMatch(/lage1221|v2_lage_1221/);
   });
 });
 
 describe("AN — la section « Lage » sous la ville", () => {
   it("la porte : profils de la Lage seulement (chefin, master) ; les autres : rien", () => {
     expect([...LAGE_ORT_PROFILE]).toEqual(["chefin", "master"]);
-    for (const p of LAGE_ORT_PROFILE) expect(lageOrtDazu({ an: () => true, akteur: () => ({ drole: p }) })).not.toBeNull();
-    for (const p of ["teamleiter", "einsatzleiter", "lohn", "projektmanager", "", undefined]) expect(lageOrtDazu({ an: () => true, akteur: () => ({ drole: p }) })).toBeNull();
-    expect(lageOrtDazu({ an: () => true, akteur: () => { throw new Error("x"); } })).toBeNull();
+    for (const p of LAGE_ORT_PROFILE) { expect(lageOrtDazu({ an: () => true, profil: p })).not.toBeNull(); expect(lageOrtDazu({ an: () => false, profil: p })).toBeNull(); }
+    for (const p of ["teamleiter", "einsatzleiter", "lohn", "projektmanager", "", undefined]) expect(lageOrtDazu({ an: () => true, profil: p })).toBeNull();
+    schalterLeserSetzen(() => ({ [PLANSPIEL_V2_LAGE_SCHALTER]: "an" })); expect(lageOrtDazu({ profil: "chefin" })).not.toBeNull();
+    schalterLeserSetzen(() => ({})); expect(lageOrtDazu({ profil: "chefin" })).toBeNull();
     expect(r(h(LageOrt, { profil: "teamleiter", leitstand: LEITSTAND_AN }))).toBe("");
-  });
-  it("V2StadtTor avec la clé AN : la section avant la couche V2", () => {
-    schalterLeserSetzen(() => ({ [PLANSPIEL_V2_LAGE_SCHALTER]: "an", [V2_ECRAN_STADT]: "an" }));
-    // sans acteur connecté (banc) : aucun profil → rien de neuf
-    expect(typeof V2StadtTor().type).toBe("function");
   });
   it("fermée : titre, « Was finde ich hier? » avec les neuf parties, « Lage öffnen » ; rien n'est monté ni lu", () => {
     const m = merk();
@@ -77,16 +60,15 @@ describe("AN — la section « Lage » sous la ville", () => {
     expect(m.L).toHaveLength(0);
     expect(html.replace(/\b1px\b/g, "")).not.toMatch(/<select|✓|\d(\.\d+)?px/);
   });
-  it("« Lage » : V2LageKopf monté avec les props du Leitstand (daten, faelle, heute, lage), sans lien de module", () => {
+  it("« Lage » : l'écran Leitstand de la Lage (Lage.jsx : faelle, heute, darf, drole, onGehZu), en lecture, sans lien de module", () => {
     const m = merk();
     const html = r(h(LageOrt, { profil: "master", heute: "2026-12-21", Lage: m.C, leitstand: LEITSTAND_AN, offenStart: true, reiterStart: "lage" }));
     expect(html).toContain('data-lage-inhalt="lage"');
     expect(html).toContain('aria-pressed="true" data-lage-reiter="lage"');
-    expect(m.L).toHaveLength(1);
-    const p = m.L[0];
-    expect(Object.keys(p).sort()).toEqual(["daten", "faelle", "heute", "lage", "onGehZu"]);
-    expect(p.heute).toBe("2026-12-21"); expect(p.faelle).toBeNull(); expect(p.onGehZu).toBeNull();
-    // le Leitstand monte le même composant avec les mêmes props (Leitstand.jsx, ligne du retour)
+    expect(m.L).toEqual([{ faelle: null, heute: "2026-12-21", darf: false, drole: "master", onGehZu: null }]);
+    expect(lies("src/modules/planspiel1215/host/lage1221/LageOrt.jsx")).toMatch(/import Leitstand from "\.\.\/\.\.\/\.\.\/zwillingRegler\/leitstand\/Leitstand\.jsx";/);
+    // la Lage de Mein Zwilling monte le même écran (smart/components/Lage.jsx) ; le Leitstand porte la Lage V2 en tête
+    expect(lies("src/modules/smart/components/Lage.jsx")).toMatch(/<Leitstand faelle=\{k && k\.gelesen \? k\.aufgaben : null\} heute=\{berlinTag\(zeit\)\} darf drole=\{drole\} onGehZu=\{onGehZu\} \/>/);
     expect(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx")).toMatch(/<V2LageKopf daten=\{daten\} faelle=\{faelle\} heute=\{heute\} lage=\{lageErgebnis\(daten, faelle, heute\)\} onGehZu=\{onGehZu\} \/>/);
   });
   it("« Mein Regelkreis » : ProfilZieleVoll monté comme dans la Lage (drole, kompass, heute)", () => {
@@ -116,6 +98,6 @@ describe("AN — la section « Lage » sous la ville", () => {
     expect(f).toMatch(/\*\*Profil\*\*/); expect(f).toMatch(/Rückweg/); expect(f).toMatch(/livrée AUS/);
   });
   it("les fichiers épinglés ne nomment pas la clé", () => {
-    for (const p of ["src/modules/planspiel1215/host/PlanspielTor.jsx", "src/modules/v2/ansicht/mz/V2MeinZwilling.jsx"]) expect(lies(p)).not.toMatch(/v2_lage_1221|lage1221/);
+    for (const p of ["src/modules/planspiel1215/host/PlanspielTor.jsx", "src/modules/v2/ansicht/mz/V2MeinZwilling.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx"]) expect(lies(p)).not.toMatch(/v2_lage_1221|lage1221/);
   });
 });

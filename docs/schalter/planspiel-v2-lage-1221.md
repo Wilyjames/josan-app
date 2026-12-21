@@ -2,12 +2,14 @@
 
 **Clé** : `read_from["planspiel:v2_lage_1221"] = "an"` — **livrée AUS** (absente). Lue par le client seulement :
 `src/modules/planspiel1215/host/lage1221/schalter.js` (`v2LageOrtAn`), appelée par `lage1221/lageOrtTor.jsx#lageOrtDazu`,
-montée par le relais V2 du Planspiel `src/modules/v2/ansicht/stadt/stadtHost.jsx#V2StadtTor` (ligne complétée).
-`PlanspielTor.jsx`, `MeinZwilling.jsx`, `V2MeinZwilling.jsx` (épinglés) ne sont PAS touchés.
+montée par le Steuerpult `src/modules/planspiel1215/host/pupitre/Pupitre.jsx` (4 lignes complétées, aucune ajoutée : l'import
+et les trois retours). `PlanspielTor.jsx`, `MeinZwilling.jsx`, `V2MeinZwilling.jsx` (épinglés) ne sont PAS touchés ; la V2
+non plus (la section n'importe aucun fichier de src/modules/v2 : elle monte les écrans de zwillingRegler, hôtes d'hier).
+Elle suit donc la porte du Steuerpult (`planspiel:pupitre_1217`, AN en prod, ordre n°71).
 
-**Retour / Rückweg** : « aus » ou absente → `lageOrtDazu` rend null : `V2StadtTor` rend exactement ce qu'il rendait hier
-(null, ou la couche V2) ; `LageOrt.jsx` n'est jamais chargé ; aucune lecture, aucune écriture. Retrait complet : supprimer
-`src/modules/planspiel1215/host/lage1221/`, rendre à `V2StadtTor` ses deux lignes d'hier (et l'import), la ligne de
+**Retour / Rückweg** : « aus » ou absente → `lageOrtDazu` rend null : le Steuerpult rend exactement ce qu'il rendait hier
+(un fragment autour de la même section, `null` ne rend rien) ; `LageOrt.jsx` n'est jamais chargé ; aucune lecture, aucune
+écriture. Retrait complet : supprimer `src/modules/planspiel1215/host/lage1221/`, rendre à `Pupitre.jsx` ses 4 lignes d'hier, la ligne de
 `src/modules/v2/pilot/plan.js` et l'entrée `planspiel-v2-lage-1221.md` de `HORS_V2` (pilot-173-174.test.js).
 
 **Profil** : Geschäftsführung, Administrator (chefin, master) — les mêmes droits que la Lage de « Mein Zwilling »
@@ -15,12 +17,13 @@ montée par le relais V2 du Planspiel `src/modules/v2/ansicht/stadt/stadtHost.js
 
 ## Ce que fait la clé AN
 
-Sous la ville du Planspiel (onglet « Planspiel » de « Mein Zwilling »), après le Steuerpult et avant la couche V2, une section **Lage** :
+Sous la ville du Planspiel (onglet « Planspiel » de « Mein Zwilling »), juste après le Steuerpult, une section **Lage** :
 - « Was finde ich hier? » : les neuf parties du concept et l'endroit de chacune (texte seul) ;
 - « Lage öffnen » : rien n'est chargé ni lu avant ce geste ; puis trois onglets (boutons, aucun `<select>`) :
-  - **Lage** → `V2LageKopf` (le MÊME composant que Mein Zwilling › Leitstand), avec le MÊME calcul de la semaine
-    (`useLeitstandDaten` + `lageErgebnis`, comme `Leitstand.jsx`). Avec ses clés AN : la Lage complète (V2LageVoll) —
-    cinq questions, trois gestes, Überfällig daté, Warum?, Varianten (Antwort), Kennzahlen (Basis), Experte (Vertrag-Felder).
+  - **Lage** → `Leitstand` (le MÊME écran que Mein Zwilling › Lage, monté comme Lage.jsx le monte), en lecture
+    (`darf` = false : aucun réglage depuis le Planspiel). En tête, la Lage V2 (`V2LageKopf`, même calcul de la semaine) ;
+    avec ses clés AN : la Lage complète (V2LageVoll) — cinq questions, trois gestes, Überfällig daté, Warum?, Varianten
+    (Antwort), Kennzahlen (Basis), Experte (Vertrag-Felder) ; dessous, le reste du Leitstand, comme dans Mein Zwilling.
   - **Mein Regelkreis** → `ProfilZieleVoll` (le MÊME composant que Mein Zwilling › Lage › Mein Regelkreis : Reihenfolge, Fälligkeit).
   - **Abläufe je Dossier** → `AblaeufeDossierKarte` (la carte d'« Entscheidungen & Abläufe »), seulement si
     `concept:v2_ablaeufe_dossier_1220` ET `concept:v2_echte_daten_1217` sont AN ; sinon « Abläufe je Dossier sind nicht eingeschaltet. »
@@ -41,6 +44,7 @@ Sous la ville du Planspiel (onglet « Planspiel » de « Mein Zwilling »), apr�
 `concept:v2_ecran_lage_1217` / `concept:v2_ecran_lage_voll_1218` et les clés de chaque partie. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
 
 ## Bancs (UTC et Europe/Berlin)
-`src/modules/planspiel1215/host/lage1221/__tests__/lage-ort-1221.test.jsx` : AUS = `V2StadtTor` à l'octet (couche V2 AN et AUS),
-rien chargé ; AN = la section, les neuf parties, chaque onglet monte le composant d'origine avec les props du Leitstand ;
-profil hors Leitung : rien.
+`src/modules/planspiel1215/host/lage1221/__tests__/lage-ort-1221.test.jsx` : AUS = porte null, Pupitre.jsx sur lignes
+complétées (191 lignes, aucune ajoutée), aucun import de la V2 ; AN = la section, les neuf parties, chaque onglet monte
+l'écran d'origine avec les props de la Lage ; profil hors Leitung : rien. Gardes V2 (keine-paie, A61, R33, zeit, lot6) :
+pas de nouveau rouge (UTC et Berlin).

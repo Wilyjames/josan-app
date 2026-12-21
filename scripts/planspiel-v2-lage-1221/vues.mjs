@@ -8,7 +8,7 @@ const TEIL_SCHALTER = ["zwilling:leitstand_voll_1213", "concept:v2_ecran_lage_12
 const LAGE = "planspiel:v2_lage_1221";
 const q = (an, kopie) => `p=chefin&alle=1&an=${encodeURIComponent([...TEIL_SCHALTER, ...(an ? [LAGE] : [])].join(","))}${kopie ? "&aus=concept:v2_echte_daten_1217" : ""}`;
 
-const unterStadt = async (p) => { await p.evaluate(() => { const x = document.querySelector(".ps-lage") || document.querySelector(".ps-pult") || document.querySelector(".ps1215-platz"); if (x) x.scrollIntoView({ block: "start" }); }); await p.waitForTimeout(800); };
+const unterStadt = async (p) => { await p.waitForSelector(".ps-pult h3", { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(1500); await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(800); };   // AVANT : le bas de la page, sous le Steuerpult (pas de section « Lage »)
 const zu = (sel) => async (p) => { await p.waitForSelector(sel, { timeout: 30000 }); await p.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "start" }), sel); await p.waitForTimeout(800); };
 const lageAuf = (reiter) => async (p) => {
   await p.waitForSelector(".ps-lage", { timeout: 60000 });
