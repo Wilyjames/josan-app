@@ -54,3 +54,34 @@ describe("v2WocheLaden", () => {
     expect(wochenLesen).not.toHaveBeenCalled();
   });
 });
+
+// ---------- étape 2 : v2VertretungLaden (chemin de l'écran Vertretungsplan, base simulée) ----------
+const vertretungAn = vi.fn();
+const planLesen = vi.fn();
+vi.mock("../../modules/tagesbericht/schalter.js", () => ({ tagesberichtVertretungAn: (...a) => vertretungAn(...a) }));
+vi.mock("../../modules/tagesbericht/repository.js", () => ({ vertretungRepository: { planLesen: (...a) => planLesen(...a) } }));
+import { v2VertretungLaden } from "../v2Zufuhr.js";
+
+describe("v2VertretungLaden", () => {
+  beforeEach(() => { vertretungAn.mockReset(); planLesen.mockReset(); });
+  it("clé de l'app éteinte : rien demandé, null", async () => {
+    vertretungAn.mockReturnValue(false);
+    expect(await v2VertretungLaden()).toBe(null);
+    expect(planLesen).not.toHaveBeenCalled();
+  });
+  it("allumée : la période de l'écran (lundi + 11 jours), projetée par planProjizieren", async () => {
+    vertretungAn.mockReturnValue(true);
+    planLesen.mockResolvedValue({ von: "2026-12-21", bis: "2027-01-01", funktionen: [], tage: [] });
+    const r = await v2VertretungLaden();
+    expect(planLesen).toHaveBeenCalledWith({ von: "2026-12-21", bis: "2027-01-01" });
+    expect(r && typeof r === "object").toBe(true);
+    expect(sSet).not.toHaveBeenCalled();
+  });
+  it("refus du serveur ({ fehler }) ou échec → null (nicht gelesen)", async () => {
+    vertretungAn.mockReturnValue(true);
+    planLesen.mockResolvedValue({ fehler: "Keine Berechtigung", code: "42501" });
+    expect(await v2VertretungLaden()).toBe(null);
+    planLesen.mockRejectedValue(new Error("réseau"));
+    expect(await v2VertretungLaden()).toBe(null);
+  });
+});

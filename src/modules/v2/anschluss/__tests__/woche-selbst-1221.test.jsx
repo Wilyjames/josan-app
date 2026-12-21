@@ -155,6 +155,30 @@ describe("④ le déclenchement par la porte v2Zufuhr", () => {
     expect(await wocheSelbstAnstossen({ sofort: true })).toBe(true);
     expect(appStand().weeks).toBe(p.weeks);
   });
+  it("étape 2 · Vertretungsplan lu par la porte : déposé comme part, à côté de nos semaines", async () => {
+    an(); alsProfil("einsatzleiter");
+    const plan = { von: "2026-12-21", bis: "2027-01-01", tage: [], funktionen: [] };
+    appTorSetzen({ v2Zufuhr: () => ({ v2WocheLaden: async () => appP(), v2VertretungLaden: async () => plan }) });
+    expect(await wocheSelbstAnstossen({ sofort: true })).toBe(true);
+    expect(appStand().vertretungsplan).toBe(plan);
+  });
+  for (const [titel, v] of [["refus (null)", async () => null], ["échec", async () => { throw new Error("42501"); }]]) {
+    it(`étape 2 · Vertretungsplan ${titel} : pas de part, nicht gelesen ; le Wochenplan reste déposé`, async () => {
+      an(); alsProfil("einsatzleiter");
+      appTorSetzen({ v2Zufuhr: () => ({ v2WocheLaden: async () => appP(), v2VertretungLaden: v }) });
+      expect(await wocheSelbstAnstossen({ sofort: true })).toBe(true);
+      expect(appStand().weeks.length).toBe(1);
+      expect(appStand().vertretungsplan ?? null).toBe(null);
+    });
+  }
+  it("étape 2 · Wochenplan ouvert (relais) : le Vertretungsplan n'est pas demandé par la lecture autonome", async () => {
+    an(); alsProfil("einsatzleiter");
+    appStandMelden(appP());
+    const v = vi.fn(async () => ({}));
+    appTorSetzen({ v2Zufuhr: () => ({ v2WocheLaden: async () => appP(), v2VertretungLaden: v }) });
+    await wocheSelbstAnstossen({ sofort: true });
+    expect(v).not.toHaveBeenCalled();
+  });
   it("le module V2 n'importe ni woche.js ni la paie ; QuellenBand déclenche dans useAppStand", () => {
     const src = fs.readFileSync(path.join(WURZEL, "src/modules/v2/anschluss/wocheSelbst1221.js"), "utf8");
     const imp = [...src.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1]);

@@ -63,3 +63,22 @@ export function v2WocheLaden() {
     })
     .catch(() => null);
 }
+
+/** fix:v2_wochenplan_selbst_1221 (étape 2) — LE VERTRETUNGSPLAN, même chemin que l'écran « Vertretungsplan » de l'app :
+ *  seulement si l'app l'a allumé (tagesberichtVertretungAn), `vertretungRepository.planLesen` (rpc tagesbericht_vertretungsplan,
+ *  lecture seule, leitung seule) sur la période de l'écran (lundi de la semaine du jour + 11 jours, comme planZeitraum),
+ *  projeté par `planProjizieren`. Refus (droits), échec, clé de l'app éteinte → null (« nicht gelesen »). Rien n'est écrit. */
+export function v2VertretungLaden() {
+  return Promise.all([import("../modules/tagesbericht/schalter.js"), import("../modules/tagesbericht/repository.js"), import("../modules/tagesbericht/vertretungQuelle.js"), import("./dates.js")])
+    .then(async ([sch, rep, vq, da]) => {
+      if (sch.tagesberichtVertretungAn() !== true) return null;
+      const heute = da.berlinTag(new Date());
+      if (!heute) return null;
+      const wt = (new Date(heute + "T12:00:00Z").getUTCDay() + 6) % 7;
+      const von = da.berlinTagPlus(heute, -wt);
+      const roh = await rep.vertretungRepository.planLesen({ von, bis: da.berlinTagPlus(von, 11) });
+      if (!roh || typeof roh !== "object" || roh.fehler) return null;
+      return vq.planProjizieren(roh, { heute }) || null;
+    })
+    .catch(() => null);
+}
