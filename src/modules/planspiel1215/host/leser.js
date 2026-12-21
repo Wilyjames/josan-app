@@ -5,6 +5,7 @@
 //  existantes donnent déjà (« Du bist dran » depuis « Mein Zwilling ») ; tout le reste est « nicht gemessen », jamais 0.
 //  À la fusion d'un lot O : remplacer son factice par `import { lesen<Nom> } from "../lesen/<nom>.js"` dans LESER_O.
 // ============================================================
+import { lesenSignalAblauf1221, SIGNAL_ABLAUF_SCHALTER } from "../lesen/signalAblauf1221.js";   // C2-PS-EING paquet 3
 import { schritteAus } from "./quellen.js";
 // HOTFIX 19.12. (COORD 05:36Z) : clé fix:planspiel_keine_fakezahlen_1219 — dans la ville, aucun « n offen » du monde factice
 // (daten.json) ; lue dans la carte déjà lue par le Planspiel (q.karte) ; AN : PL_APP.lesen.ohneFakezahlen = true ; AUS : rien.
@@ -55,6 +56,8 @@ export function alleLesen(quellen, { profil, heute, versuche = [], zeitraum }, l
     try { aus.fil = lesenFil(q.fil, { profil, heute, selbst: null }); } catch { aus.fil = { stand: "nicht gelesen", eintraege: [], gebaeude: {}, anzahl: null, ausgeblendet: null, nichtGemessen: ["verlauf"] }; }
   }
   if (q.karte && typeof q.karte === "object" && q.karte[FAKEZAHLEN_SCHALTER] === "an") aus.ohneFakezahlen = true;   // HOTFIX 19.12.
+  // C2-PS-EING paquet 3 (planspiel:eingestellt_1221) : chaque signal V2 relié à son Ablauf ; AUS : aucun champ
+  if (q.karte && typeof q.karte === "object" && q.karte[SIGNAL_ABLAUF_SCHALTER] === "an") { try { aus.signalAblauf = lesenSignalAblauf1221({ schalter: q.karte }, { profil, heute }); } catch { aus.signalAblauf = null; } }
   return aus;
 }
 
