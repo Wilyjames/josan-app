@@ -384,3 +384,4 @@ m3/t42-plan-a-1114	8cc78f1df0	P40 Plansperre nicht_planbar : REMPLACÉ PAR d5f79
 m3/t42-plan-a-1114	8cc78f1df0	P42 planung:arbzg_nacht : REMPLACÉ PAR d5f7997080 (arbzg.js, arbzgSchreiben.js, arbzgZelle.js et fiche octet-identiques) — K-OUBLIS-T42	n°142
 m3/t42-plan-a-1114	8cc78f1df0	P50 scripts du plan d11 d13 d2 : REMPLACÉ PAR d5f7997080 (3 scripts et bancs identiques ; prod en avance de 2 lignes fuseau b1-1204) — K-OUBLIS-T42	n°142
 m3/t42-plan-a-1114	8cc78f1df0	P51 anlegen:false import Dispo : REMPLACÉ PAR d5f7997080 (wocheErsetzenPlan.js:341 ; prod en avance de 66 lignes) — K-OUBLIS-T42	n°142
+c3/planspiel-gedaechtnis-1221	7ccafc453d	prod (Planspiel L6 ; clé AUS ; condition : écrans Steuerung et zwilling_suite AN)	n°142

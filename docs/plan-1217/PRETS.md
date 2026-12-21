@@ -1447,3 +1447,7 @@
   - Bancs innen-real et innen-meldungen : 63/63 UTC et Berlin ; voisins 0 nouveau rouge. Inventaire : INVENTAR.md ; captures 390 avant/après dans docs/plan-1217/compte3/captures-innen-real-1220/.
   - ATTENTION : la clé est déjà AN en prod. Poser cette branche ALLUME donc tout de suite la version domaines.
 - 00:43Z PRÊT c3/rouges-cles-ef-1221 3d033c3f22 (K-CLES-EF, n°131/n°138 E+F) — 1 banc corrigé : stufe-v1 (banc périmé : 30e lecteur faelleListe1220.js, entrée exacte ajoutée avec sa source). 1 fichier, aucun code d'app, base 5dbcd8167e, CONTROLE-OK.
+- 00:57Z PRÊT HOTFIX c3/planspiel-gedaechtnis-1221 7ccafc453d (K-PS-QUARTIERE, Planspiel L6 P-V2-GEDAECHTNIS-ORT, n°138/n°142 ; planspiel:v2_gedaechtnis_ort_1221 AUS) — base 5dbcd8167e, CONTROLE-OK.
+  - Parties FAISABLE : §1.3, §15.1, §15.2, §18.6. Chemin : Karte, puis « Gedächtnis », puis « V2: Ergebnis · Nutzen ». Réservé à la Leitung.
+  - Banc 14/14 UTC et Berlin ; voisins 15 rouges, les mêmes qu'en prod ; captures 390 dans captures-planspiel-gedaechtnis-1221/.
+  - CONDITION à vérifier par COORD2 avant d'allumer : l'écran monté exige concept:v2_ecran_steuerung_1218 OU concept:v2_steuerung_echt_1219, PLUS concept:v2_zwilling_suite_1218 et concept:v2_ergebnis_1218 AN en prod. v2_zwilling_suite_1218 était aus au relevé CLES-PROD-1330. Sinon, le bouton ne mène nulle part.
