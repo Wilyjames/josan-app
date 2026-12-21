@@ -8,7 +8,12 @@
 //   ④ Leitstand : exceptions par HEURES, options, profils, tuiles, curseur de temps
 //  DONNÉES INVENTÉES. Aucune donnée de paie (le statut de Freigabe seul), aucune donnée de santé.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+// K-ROUGES-77 (21.12) : lib/woche.js est de la PAIE ; sous vitest le code non-paie que ce banc vise en reçoit un bouchon neutre
+// depuis be5b6b196f1 / 9683a976dbf (garde de paie, scripts/paie-garde.vite.mjs) : le banc mesurait le bouchon. Il est nourri de la
+// semaine modèle INVENTÉE (src/__tests__/_erfunden/wocheModellErfunden.js, même modèle que cbea83d3eb). Aucun fichier de paie lu ;
+// seuils et assertions inchangés.
+vi.mock("../../../../lib/woche.js", async (orig) => ({ ...(await orig()), ...(await import("../../../../__tests__/_erfunden/wocheModellErfunden.js")).WOCHE_ERFUNDEN }));
 import fs from "node:fs";
 import { leererTag, setDurchfuehrung } from "../../../../lib/woche.js";
 import { namensSchluessel } from "../../../../lib/format.js";
