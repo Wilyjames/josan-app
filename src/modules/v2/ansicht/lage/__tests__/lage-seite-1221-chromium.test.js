@@ -115,7 +115,7 @@ const MESSEN = (L) => {
     zeilenText, zeileDetail, metaMehrzeilig,
     pillen: pillen.length, pillenUngelesen, pillenText, zusammen: zusammen ? kurz(zusammen.textContent) : null, stempel,
     titel, kette: kette.length ? [Math.min(...kette), Math.max(...kette)] : [],
-    listeRoll: rollbar(liste), voletRoll: rollbar(volet), innenRoll, karteH: Math.round(liste.getBoundingClientRect().height), vh: innerHeight,
+    listeRoll: rollbar(liste), voletRoll: rollbar(volet), voletStil: volet ? { overflowY: getComputedStyle(volet).overflowY, begrenzt: getComputedStyle(volet).maxHeight !== "none" && volet.getBoundingClientRect().height <= innerHeight } : null, innenRoll, karteH: Math.round(liste.getBoundingClientRect().height), vh: innerHeight,
     satzBreite: satz && top ? Math.round(satz.getBoundingClientRect().width / top.getBoundingClientRect().width * 100) : null,
   };
 };
@@ -130,8 +130,8 @@ describe("css:v2_lage_seite_1221 — la page Lage V2 dans Chromium (données inv
   for (const breite of [390, 1280]) for (const dunkel of [false, true]) {
     const wo = `${breite}-${dunkel ? "dunkel" : "hell"}`;
 
-    it(`AN · ${wo} : aucun mot coupé, aucun débordement, espacements réguliers, défilement`, async (ctx) => {
-      if (!c.browser) return ctx.skip(c.grund);
+    it(`AN · ${wo} : aucun mot coupé, aucun débordement, espacements réguliers, défilement`, async () => {
+      expect(c.browser, c.grund).toBeTruthy();
       const page = await seite({ breite, dunkel, an: true });
       const m = await page.evaluate(MESSEN, L);
       alleMasse[`an-${wo}`] = m;
@@ -158,7 +158,7 @@ describe("css:v2_lage_seite_1221 — la page Lage V2 dans Chromium (données inv
       if (breite >= 1280) {
         expect(m.listeRoll, `${wo} : la liste défile (30 Einsätze)`).toBe(true);
         expect(m.karteH, `${wo} : la liste tient dans l'écran (la page ne s'allonge plus sans fin)`).toBeLessThanOrEqual(m.vh);
-        expect(m.voletRoll || m.voletRoll === false).toBe(true);
+        expect(m.voletStil, `${wo} : volet borné (max-height en dvh) et défilable`).toEqual({ overflowY: "auto", begrenzt: true });
         // le volet reste visible pendant qu'on fait défiler la liste
         await page.locator(`${L} [data-v2l-einsaetze]`).scrollIntoViewIfNeeded();
         await page.locator(`${L} [data-v2l-einsaetze]`).evaluate((e) => { e.scrollTop = e.scrollHeight; });
@@ -177,6 +177,7 @@ describe("css:v2_lage_seite_1221 — la page Lage V2 dans Chromium (données inv
       const n2 = await page.evaluate(MESSEN, L);
       expect(n2.gebrochen, `${wo} : sources ouvertes, mots coupés`).toEqual([]);
       expect(n2.raus, `${wo} : sources ouvertes, débordements`).toEqual([]);
+      if (breite >= 1280) expect(n2.voletRoll, `${wo} : sources ouvertes, le volet défile`).toBe(true);
       // un clic : choisir une ligne montre son détail (Einordnung, Kette) dans le volet
       await page.locator(`${L} [data-geste="v2l-einsatz"]`).nth(2).click();
       expect(await page.locator(`${L} [data-v2lk-volet]`).innerText()).toMatch(/Kette dieses Einsatzes/i);
@@ -186,8 +187,8 @@ describe("css:v2_lage_seite_1221 — la page Lage V2 dans Chromium (données inv
       await page.context().close();
     }, 240000);
 
-    it(`CONTRE-ÉPREUVE AUS · ${wo} : la même scène reproduit les défauts`, async (ctx) => {
-      if (!c.browser) return ctx.skip(c.grund);
+    it(`CONTRE-ÉPREUVE AUS · ${wo} : la même scène reproduit les défauts`, async () => {
+      expect(c.browser, c.grund).toBeTruthy();
       const page = await seite({ breite, dunkel, an: false });
       const m = await page.evaluate(MESSEN, L);
       alleMasse[`aus-${wo}`] = m;
@@ -201,6 +202,7 @@ describe("css:v2_lage_seite_1221 — la page Lage V2 dans Chromium (données inv
       expect(m.titel.filter((x) => x.vor != null).some((t) => t.vor < Math.max(18, 2 * t.nach)), `${wo} : AUS, titres collés`).toBe(true);
       expect(m.kette[1] - m.kette[0], `${wo} : AUS, Kette inégale`).toBeGreaterThan(1);
       if (breite >= 1280) expect(m.karteH, `${wo} : AUS, page sans fin`).toBeGreaterThan(m.vh);
+      if (breite >= 1280) expect(m.voletStil.overflowY, `${wo} : AUS, volet sans barre de défilement`).not.toBe("auto");
       expect(page.fehler, wo).toEqual([]);
       await page.context().close();
     }, 240000);
