@@ -716,3 +716,8 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T11:02Z	c3/planspiel-hotes-l4-1221	ff47296cf8	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l4_ecrans_v2_1221	base 07b6967310 (3 commits)
 2026-12-21T11:14Z	c3/planspiel-hotes-l5-1221	9df77213a9	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l5_ecrans_v2_1221	base 07b6967310 (3 commits)
 2026-12-21T11:15Z	c3/planspiel-hotes-l6-1221	b3d1d65545	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l6_ecrans_v2_1221	base 07b6967310 (3 commits)
+2026-12-21T11:43Z	c3/planspiel-hotes-l2-1221	d7add0e4d9	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l2_ecrans_v2_1221	base f79f809725 (5 commits)
+2026-12-21T11:43Z	c3/planspiel-hotes-l3-1221	a90f023de0	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l3_ecrans_v2_1221	base f79f809725 (5 commits)
+2026-12-21T11:43Z	c3/planspiel-hotes-l4-1221	5785e311f6	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l4_ecrans_v2_1221	base f79f809725 (5 commits)
+2026-12-21T11:43Z	c3/planspiel-hotes-l5-1221	12d615b147	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l5_ecrans_v2_1221	base f79f809725 (5 commits)
+2026-12-21T11:43Z	c3/planspiel-hotes-l6-1221	690a65c803	K-PS-HOTES	C3	CONTROLE-OK	-	fix:planspiel_l6_ecrans_v2_1221	base f79f809725 (5 commits)

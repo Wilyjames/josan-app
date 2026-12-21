@@ -5100,3 +5100,7 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - En attendant, §4.1 reste « nicht gelesen ».
 - BESOIN L9, §10.5 vue réelle par salarié : pas de SQL. Il faut une DÉCISION du Chef : la Leitung peut-elle voir la vue téléphone réelle d'un salarié choisi, nom visible ? Il faudrait aussi l'entrée V2_HOSTS TerrainOrt1221.jsx → anschluss/appStand.js, qui n'est pas dans la liste autorisée. En attendant, §10.5 reste « nicht gelesen ».
 - C3 ne pose pas ces questions au Chef. COORD2 décide s'il les présente.
+
+### C3 11:49Z
+- PRÊT vrais écrans L2 à L6 sur f79f809725 (d7add0e4d9, a90f023de0, 5785e311f6, 12d615b147, 690a65c803) : ils remplacent les suspendus.
+- K-ROUGE-IMPAKT : banc 6/6, vérification en cours.

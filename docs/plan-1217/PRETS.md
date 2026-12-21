@@ -1606,3 +1606,11 @@
   - Sous la clé AN : §1.3, §15.1 et §15.2 (V2Steuerung, Ergebniskontrolle) et §18.6 (nutzenDazu) à l'écran réel. Clé AUS : rendu identique, rien de chargé.
   - Bancs UTC et Berlin : gedaechtnis-ort-1221 18/18, zeit.test.js 34/34, R33 24/24, pilot-173-174 17/17 ; voisins : 0 nouveau rouge. Captures : captures-planspiel-hotes-l6-1221/.
   - Avec L2, L3 et L4 : même conflit d'union dans zeit.test.js.
+- 11:48Z PRÊT HOTFIX vrais écrans L2 à L6 (K-PS-HOTES ; autorisation du Chef 21.12 + n°153), base f79f809725, CONTROLE-OK, 0 conflit avec la prod, 0 épinglé, générés refaits par leurs scripts (--pruefen 0), fiches docs/schalter. Ces PRÊT remplacent ceux de 11:05Z et 11:18Z (SUSPENDUS). Le contenu, les parties et les bancs sont ceux décrits à 11:05Z et 11:18Z :
+  - L2 c3/planspiel-hotes-l2-1221 d7add0e4d9 (fix:planspiel_l2_ecrans_v2_1221 AUS) : §6.2, §6.3, §6.4, §6.7, §4.2 ;
+  - L3 c3/planspiel-hotes-l3-1221 a90f023de0 (fix:planspiel_l3_ecrans_v2_1221 AUS) : §13.2, §13.4, §13.5, §13.6 ;
+  - L4 c3/planspiel-hotes-l4-1221 5785e311f6 (fix:planspiel_l4_ecrans_v2_1221 AUS) : §5.4, §9.5, §11.1, §12.2, §14.1, §14.2, §14.4, §14.7, §19.3 ;
+  - L5 c3/planspiel-hotes-l5-1221 12d615b147 (fix:planspiel_l5_ecrans_v2_1221 AUS) : §10.3, §10.7 ;
+  - L6 c3/planspiel-hotes-l6-1221 690a65c803 (fix:planspiel_l6_ecrans_v2_1221 AUS) : §1.3, §15.1, §15.2, §18.6.
+  - Chacun : 1 entrée V2_HOSTS (cibles réellement importées), recette.test.js inchangé, zeit.test.js 34/34, R33 vert, AUS identique à l'octet.
+  - Entre les 5 : conflits dans zeit.test.js (union des lignes V2_HOSTS) et dans les 2 générés (à refaire par leurs scripts après la fusion).
