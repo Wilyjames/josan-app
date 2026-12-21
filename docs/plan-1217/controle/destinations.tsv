@@ -369,3 +369,5 @@ m6/hf-oublis-ob01-appjsx-1119	3fb6cae5b7	REMPLACÉ PAR zeit:ist_bestreiten_1121 
 m8/nuit-mitteilung-loeschen-glocke-1121	482128f816	REMPLACÉ PAR 55a68483c3 (mesure J2 n°20 : défaut absent, écran plus monté) + team:dispofaden_glocke_gelesen_1121 ; banc mesure-1122 vert — K-OUBLIS-C2 n°138
 m6/pile-v8f-1121	273cfd0248	REMPLACÉ PAR netz:lese_reprise_einmal_1123 2877cecd78 (data/leseReprise.js:27,40 ; supabase.js:60) ; pile v8f non fusionnée — K-OUBLIS-C2 n°138
 c3/oubli-bestand-bewegung-1221	9130fb05f5	prod (hotfix oubli n°138, stock depuis les mouvements)	n°138
+c3/oubli-graph-uk-id-1221	7328821524	prod (hotfix oubli n°138, graph uk id)	n°138
+c3/oubli-zwilling-vorrang-1221	6a0d269643	prod (hotfix oubli n°138, priorité jumeau)	n°138
