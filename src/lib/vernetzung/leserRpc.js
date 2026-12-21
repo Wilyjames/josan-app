@@ -6,9 +6,10 @@
 //  au serveur (SchutzRegler.jsx, KettenRegler.jsx). Les lecteurs purs (Planspiel lesen/**, netzSteuerung.js) ne
 //  l'importent pas : ils n'atteignent plus supabase (garde H4 ④).
 // ============================================================
+import { laufTaktKarte } from "./laufTakt1221.js";
 import { vernetzungRpcSetzen, vernetzungKarteHoererSetzen } from "./leser.js"; import { pontKarteGekommen } from "./pontHoerer.js"; import { readFromKarte } from "../schalterKarte.js"; import { verlaufAkteur } from "../akteurKarte.js";   // H4 ④ (18.12) : le pont (LOT 56) est posé ici, pas dans leser.js
 
-vernetzungKarteHoererSetzen((k) => pontKarteGekommen(k)); vernetzungRpcSetzen(leserAufruf);
+vernetzungKarteHoererSetzen((k) => { pontKarteGekommen(k); laufTaktKarte(k); }); vernetzungRpcSetzen(leserAufruf);   // C2-PS-EING paquet 4 : + le passage des Auslöser (clé planspiel:ablaeufe_takt_1221 ; AUS : rien)
 
 // ------------------------------------------------------------
 //  C25 (18.12.2026, journaux prod) — 124 refus 403 « Nur für das Büro » en 24 h : zwilling_schutz_regler_lesen et
