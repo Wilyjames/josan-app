@@ -12,8 +12,13 @@
 //  Une seule Zwilling-Steuerung montée à la fois (une lecture). Chaque écran garde SES clés, SES lectures, SES gestes et SES
 //  droits, comme dans la Zwilling-Steuerung. La vue montre l'état LU des clés (« an » / « aus ») ; aucune clé n'est allumée ici,
 //  aucun ✓, aucune donnée inventée montrée comme réelle.
+//  K-PS-HOTES L5 (21.12, accord du Chef : hôte inscrit dans V2_HOSTS) : clé fix:l5_ecrans_v2_1221, livrée AUS.
+//   AUS : le rendu ci-dessous, identique à l'octet ; aucun import() exécuté, rien de la V2 chargé.
+//   AN : « Digitaler Zwilling » (§10.3, §10.7) monte V2Zwilling.jsx#V2Modi (import() à la demande, version d6c7454de5),
+//   seulement si sa clé le laisse passer (mêmes conditions que l'écran) ; sinon « nicht gelesen · Lesung aus ».
+//   §8.4 : clé de la liste « restent OFF », pas un hôte — rien d'allumé ici.
 // ============================================================
-import { useState } from "react";
+import React, { Suspense, useState } from "react";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { ReglerPanel } from "../../zwillingRegler/etape7/ReglerSeite.jsx";
 import { TEILE, AUS_TEXT, schalterStand } from "./wennR3Modell1221.js";
@@ -38,6 +43,23 @@ const ECHT = "concept:v2_echte_daten_1217";
 /** L'onglet monté s'affiche-t-il ? (l'onglet Vergleich n'existe que sous zwilling:leitstand_voll_1213, comme dans ReglerPanel) */
 const ONGLET_DA = Object.freeze({ szenarien: () => true, vergleich: () => an("zwilling:leitstand_voll_1213"), autonomie: () => true });
 
+/** K-PS-HOTES L5 : la clé de l'écran V2 réel (exactement « an » ; illisible = AUS). */
+export const ECRANS_V2_SCHALTER = "fix:l5_ecrans_v2_1221";
+export function ecransV2An(lies = schalterAn) {
+  try { return lies(ECRANS_V2_SCHALTER) === true; } catch { return false; }
+}
+/** Ce que la clé de V2Modi laisse passer (mêmes conditions que l'écran, sans sa porte de profil ; source d6c7454de5). */
+export const modiSichtbar = () => an("concept:v2_ecran_modi_1218") && (!an(ECHT) || an("concept:v2_zwilling_reel_1219"));
+let laden = null;
+export function ecransV2Laden() {
+  if (!laden) {
+    laden = import("../../v2/ansicht/zwilling/V2Zwilling.jsx").then((z) => ({ V2Modi: z.V2Modi }));
+    laden.catch(() => { laden = null; });
+  }
+  return laden;
+}
+const ModiEcht = React.lazy(() => ecransV2Laden().then((m) => ({ default: function Modi() { return <m.V2Modi />; } })));
+
 function Schalter({ teil }) {
   return (
     <ul className="pwr-schalter" aria-label="Schalter">
@@ -53,6 +75,7 @@ export default function WennR3Ansicht({ innen = null, pfad = [], onZiel, onZurue
   const [wahl, setWahl] = useState(montiert[0].id);
   const t = montiert.find((x) => x.id === wahl) || montiert[0];
   const da = (() => { try { return ONGLET_DA[t.tab]() === true; } catch { return false; } })();
+  const echtAn = ecransV2An();
   return (
     <div className="pwr" data-planspiel-wenn-r3="" data-daten={echt ? "echt" : "kopie"}>
       <style>{CSS}</style>
@@ -83,10 +106,12 @@ export default function WennR3Ansicht({ innen = null, pfad = [], onZiel, onZurue
           : <p className="v2e-leise" data-nicht-gelesen="" data-karte={t.id}>{t.titel}: {AUS_TEXT}</p>}
       </section>
       {TEILE.filter((x) => !x.tab).map((x) => (
-        <section key={x.id} className="pwr-teil" data-teil={x.id} data-teile={x.teile.join(" ")} data-blockiert="" aria-label={x.titel}>
+        <section key={x.id} className="pwr-teil" data-teil={x.id} data-teile={x.teile.join(" ")} {...(x.id === "modi" && echtAn ? { "data-v2echt-teil": "" } : { "data-blockiert": "" })} aria-label={x.titel}>
           <h2>{x.titel}</h2>
           <p>{x.satz}</p>
-          <p data-nicht-gelesen="">{x.blockiert}</p>
+          {x.id === "modi" && echtAn
+            ? (modiSichtbar() ? <div className="pwr-bild" data-v2echt="modi"><Suspense fallback={null}><ModiEcht /></Suspense></div> : <p className="v2e-leise" data-nicht-gelesen="" data-karte={x.id}>{x.titel}: {AUS_TEXT}</p>)
+            : <p data-nicht-gelesen="">{x.blockiert}</p>}
           <Schalter teil={x} />
         </section>
       ))}

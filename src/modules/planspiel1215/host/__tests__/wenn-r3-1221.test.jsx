@@ -108,12 +108,17 @@ describe("③ la vue : la Zwilling-Steuerung montée, les 11 parties, rien d'inv
     expect(TEILE.filter((t) => !t.tab).flatMap((t) => t.teile)).toEqual(["10.3", "10.7"]);
     expect(TEILE.flatMap((t) => t.schalter)).not.toContain(WENN_R3_SCHALTER);
   });
-  it("la vue n'importe RIEN de la V2 : seulement ReglerPanel (hôte déjà inscrit), la carte des clés et son modèle", async () => {
+  // K-PS-HOTES L5 (21.12, accord du Chef : WennR3Ansicht1221.jsx inscrit dans V2_HOSTS) — entrée exacte remplacée, plus étroite :
+  //  le modèle et le lieu n'importent toujours rien de la V2 ; la vue : AUCUN import statique de la V2, un SEUL import() dynamique,
+  //  exactement sa cible de V2_HOSTS (ansicht/zwilling/V2Zwilling.jsx, pour V2Modi, source d6c7454de5).
+  it("la vue n'importe la V2 QUE par un import() de V2Zwilling.jsx (V2Modi) ; ReglerPanel, la carte des clés et son modèle", async () => {
     const fs = await import("node:fs");
-    for (const f of ["../WennR3Ansicht1221.jsx", "../wennR31221.js", "../wennR3Modell1221.js"]) {
+    for (const f of ["../wennR31221.js", "../wennR3Modell1221.js"]) {
       const src = fs.readFileSync(new URL(f, import.meta.url), "utf8");
       expect(src.match(/(?:from\s*|import\s*\(\s*)["'][^"']*\/v2\/[^"']*["']/g)).toBeNull();
     }
+    const vue = fs.readFileSync(new URL("../WennR3Ansicht1221.jsx", import.meta.url), "utf8");
+    expect(vue.match(/(?:from\s*|import\s*\(\s*)["'][^"']*\/v2\/[^"']*["']/g)).toEqual(['import("../../v2/ansicht/zwilling/V2Zwilling.jsx"']);
     expect(fs.readFileSync(new URL("../WennR3Ansicht1221.jsx", import.meta.url), "utf8")).toContain('from "../../zwillingRegler/etape7/ReglerSeite.jsx"');
   });
   it("clés AN : l'entrée « Szenarien und Krise » monte la Zwilling-Steuerung sur l'onglet Szenarien ; un seul panneau", async () => {
@@ -159,5 +164,52 @@ describe("③ la vue : la Zwilling-Steuerung montée, les 11 parties, rien d'inv
       expect(src.match(/\b(?!1px)\d+px\b/g)).toBeNull();
       expect(src).not.toMatch(/\(\?<[=!]/);
     }
+  });
+});
+
+// ============================================================
+//  ⑤ K-PS-HOTES L5 (21.12, accord du Chef) — clé fix:l5_ecrans_v2_1221.
+//   AUS : la vue d'avant à l'octet (« Digitaler Zwilling » BLOQUÉ) ; AN : V2Modi monté sous sa clé (§10.3, §10.7).
+//  DONNÉES INVENTÉES : aucun serveur, aucune écriture.
+// ============================================================
+describe("⑤ K-PS-HOTES L5 : fix:l5_ecrans_v2_1221", () => {
+  const ganz = async (el) => { const { prerender } = await import("react-dom/static"); const { prelude } = await prerender(el); return (await new Response(prelude).text()).split("<!-- -->").join(""); };
+  const props = { innen: { titel: "Probe" }, pfad: [], onZiel() {}, onZurueck() {} };
+  const blockSatz = () => TEILE.find((t) => t.id === "modi").blockiert;
+  it("la clé : littérale, exactement « an », illisible = AUS ; pas de ligne dans plan.js", async () => {
+    const V = await import("../WennR3Ansicht1221.jsx");
+    expect(V.ECRANS_V2_SCHALTER).toBe("fix:l5_ecrans_v2_1221");
+    expect(V.ecransV2An((k) => k === V.ECRANS_V2_SCHALTER)).toBe(true);
+    expect(V.ecransV2An(() => false)).toBe(false);
+    expect(V.ecransV2An(() => { throw new Error("x"); })).toBe(false);
+    const { SCHLUESSEL } = await import("../../../v2/pilot/plan.js");
+    expect(SCHLUESSEL.map((x) => x.key)).not.toContain(V.ECRANS_V2_SCHALTER);
+  });
+  it("AUS : même HTML qu'avec la clé ≠ « an » ; « Digitaler Zwilling » dit sa cause (BLOQUÉ)", async () => {
+    const { default: V } = await import("../WennR3Ansicht1221.jsx");
+    setzen(alle({ [ECHT]: "an" }));
+    const a = renderToStaticMarkup(createElement(V, props));
+    setzen(alle({ [ECHT]: "an", "fix:l5_ecrans_v2_1221": "true" }));
+    expect(renderToStaticMarkup(createElement(V, props))).toBe(a);
+    expect(a).toContain('data-teil="modi" data-teile="10.3 10.7" data-blockiert=""');
+    expect(a).toContain(blockSatz());
+    expect(a).not.toContain("data-v2echt");
+  });
+  it("AN : V2Modi monté (§10.3, §10.7) si sa clé le laisse passer ; sinon « nicht gelesen · Lesung aus » ; jamais la phrase BLOQUÉ", async () => {
+    const V = await import("../WennR3Ansicht1221.jsx");
+    setzen(alle({ [ECHT]: "an", "fix:l5_ecrans_v2_1221": "an" }));
+    expect(V.modiSichtbar()).toBe(true);
+    const h = await ganz(createElement(V.default, props));
+    expect(h).toContain('data-teil="modi" data-teile="10.3 10.7" data-v2echt-teil=""');
+    expect(h).toContain('data-v2echt="modi"');
+    expect(h).not.toContain(blockSatz());
+    expect(h).not.toMatch(/✓|✔/);
+    const { V2Modi } = await V.ecransV2Laden();
+    expect(h).toContain(await ganz(createElement(V2Modi)));   // l'écran tel quel
+    setzen(alle({ [ECHT]: "an", "fix:l5_ecrans_v2_1221": "an", "concept:v2_zwilling_reel_1219": "aus" }));
+    expect(V.modiSichtbar()).toBe(false);
+    const zu = await ganz(createElement(V.default, props));
+    expect(zu).toMatch(new RegExp(`data-nicht-gelesen="" data-karte="modi">[^<]*: ${AUS_TEXT}<`));
+    expect(zu).not.toContain('data-v2echt="modi"');
   });
 });
