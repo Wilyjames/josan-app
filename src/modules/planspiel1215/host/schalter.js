@@ -79,6 +79,19 @@ export function pupitreStoppAn(an = schalterAn) {
 }
 
 // ============================================================
+//  RUNDGANG RECETTE 1221 (planspiel:rundgang_recette_1221) — lot L12 de la carte du concept (ordre n°138) : le « Rundgang der
+//  Prüfungen » sous le Steuerpult (concept §3.3, §3.4, §18.1–18.5, §20.1–20.7) : les essais rejoués sur une copie (règle commune
+//  V2, données fictives), le dernier lauf de recette enregistré, les références du chapitre 20. Rien n'est lu ni écrit.
+//  N'agit que si planspiel:pupitre_1217 est AN. Clé absente, illisible ou ≠ "an" = AUS : le Steuerpult d'avant, à l'octet.
+//  Fiche : docs/schalter/planspiel-rundgang-recette-1221.md.
+// ============================================================
+export const RUNDGANG_RECETTE_SCHALTER = "planspiel:rundgang_recette_1221";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function rundgangRecetteAn(an = schalterAn) {
+  try { return an(RUNDGANG_RECETTE_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
 //  JUMEAU LIVE 1218 (planspiel:jumeau_live_1218) — la ville en temps réel (étude V2·3, lots E1-E2) : le « pouls » (host/puls.js)
 //  écoute les sonnettes qui sonnent déjà dans l'app et ne relit que ce qui a bougé. Clé absente, illisible ou ≠ "an" = AUS :
 //  aucun abonnement, aucune minuterie, aucun import, la ville d'aujourd'hui à l'octet. Fiche : docs/schalter/planspiel-jumeau-live-1218.md.
