@@ -775,3 +775,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T18:57Z	c2/css-v2-quellen-unten-1221	f319c651f8	C2-QUELLEN	COORD2	CONTROLE-OK	-	css:v2_quellen_unten_1221	base ba76e0521a (1 commits)
 2026-12-21T19:06Z	c2/lage-desktop-1221	e8c93ca943	C2-DESKTOP	COORD2	CONTROLE-OK	-	css:v2_lage_desktop_1221	base 7ddc0be2d0 (2 commits)
 2026-12-21T19:13Z	c2/lage-desktop-1221	afe050631c	C2-DESKTOP	COORD2	CONTROLE-OK	-	css:v2_lage_desktop_1221,css:v2_lage_desktop_ordre_1221	base 7ddc0be2d0 (3 commits)
+2026-12-21T19:29Z	reprise/c2-hotfix-h74-1221	b7a91b9831	COORD2	C2	CONTROLE-OK	-	fix:v2_wochenplan_selbst_1221,planspiel:eingestellt_1221	base 67e843d105 (19 commits)
