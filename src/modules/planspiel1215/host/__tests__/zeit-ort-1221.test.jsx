@@ -114,9 +114,7 @@ describe("③ la vue : six parties, rien d'inventé", () => {
     const { zeitOrtDaten } = await import("../../../../../scripts/planspiel-zeit-ort-1221/zeit-ort-gen.mjs");
     const GEN = JSON.parse(fs.readFileSync(new URL("../zeitOrt1221.gen.json", import.meta.url), "utf8"));
     expect(GEN).toEqual(zeitOrtDaten());
-    for (const f of ["zeitOrt1221.js", "zeitOrtModell1221.js"]) expect(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la vue est un hôte inscrit — AUCUN import statique de la V2, des import() seulement (④)
-    expect(fs.readFileSync(new URL("../ZeitOrtAnsicht1221.jsx", import.meta.url), "utf8")).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : « aucun fichier du lot hors v2 n'importe la V2 » retiré.
   });
   it("§16.8 : la décision du moteur seulement avec fix:v2_neubewerten_einheit_1220 AN", async () => {
     const aus = await malen({ [ZEIT_ORT_SCHALTER]: "an" });

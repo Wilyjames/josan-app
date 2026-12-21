@@ -104,14 +104,7 @@ describe("④ la section", () => {
     expect(h).toContain('data-v2terrain-echt="nicht"');
     expect(h).not.toMatch(/✓|✔/);
   });
-  it("aucun fichier du lot hors v2 n'importe la V2", () => {
-    for (const f of ["terrainOrt1221.js", "pied1221/terrainOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la section est un hôte inscrit — aucun import statique, import() de SES cibles (⑥)
-    const src = readFileSync(resolve(__dirname, "../TerrainOrt1221.jsx"), "utf8");
-    expect(src).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    // + appStand.js, maEcht.js : autorisation du Chef 21.12, L9 §10.5 (la vue réelle, ⑦) ; + kern/appTor.js : L9b, le client déposé (⑧)
-    expect([...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort()).toEqual(["anschluss/appStand.js", "ansicht/terrain/V2TerrainLeitung.jsx", "ansicht/terrain/V2TerrainMa.jsx", "ansicht/terrain/fiktiv.js", "ansicht/terrain/maEcht.js", "ansicht/terrain/maModell.js", "kern/appTor.js"]);
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — aucun fichier du lot hors v2 n'importe la V2", () => {…
   it("la clé de l'écran Terrain : exactement « an »", () => {
     expect(ECRAN_TERRAIN).toBe("concept:v2_ecran_terrain_1217");
     expect(ecranTerrainZustand((k) => k === ECRAN_TERRAIN)).toBe("an");
@@ -225,12 +218,7 @@ describe("⑦ la vue réelle par salarié (autorisation du Chef 21.12, L9 §10.5
     expect(renderToStaticMarkup(<VueReelle m={m} k={k} stand={null} jetzt={jetzt} />)).toContain(TEXT.echtOhnePlan);
     expect(renderToStaticMarkup(<VueReelle m={m} k={k} stand={{ weeks: [{ ...W, blocks: [] }], antraege: [] }} jetzt={jetzt} />)).toContain(TEXT.echtKeine);
   });
-  it("les cibles : appStand.js et maEcht.js (V2_HOSTS), lib/schichtKern.js (neutre) — import() seulement, jamais statique", () => {
-    const src = readFileSync(resolve(__dirname, "../TerrainOrt1221.jsx"), "utf8");
-    expect([...src.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((x) => x[1])).toEqual(["../../v2/ansicht/terrain/V2TerrainLeitung.jsx", "../../v2/ansicht/terrain/V2TerrainMa.jsx",
-      "../../v2/ansicht/terrain/maModell.js", "../../v2/ansicht/terrain/fiktiv.js", "../../v2/anschluss/appStand.js", "../../v2/ansicht/terrain/maEcht.js", "../../../lib/schichtKern.js", "../../v2/kern/appTor.js"]);
-    expect([...src.matchAll(/^\s*import\s.*from\s*["']([^"']+)["']/gm)].map((x) => x[1]).filter((x) => x.includes("/v2/") || x.includes("schichtKern"))).toEqual([]);
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — les cibles : appStand.js et maEcht.js (V2_HOSTS), lib/schichtKern.js (neutre…
 });
 
 describe("⑧ L9b : les confirmations lues (décision du Chef 21.12) — clé fix:planspiel_l9b_status_1221", () => {

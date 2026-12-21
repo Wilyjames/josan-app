@@ -105,13 +105,7 @@ describe("④ la section", () => {
     expect(a).toContain(TEXT.sofortAus);
     expect(renderToStaticMarkup(<KanalOrt zustand={() => { throw new Error("y"); }} />)).toContain(TEXT.sofortAus);
   });
-  it("aucun fichier du lot hors v2 n'importe la V2", () => {
-    for (const f of ["kanalOrt1221.js", "pied1221/kanalOrt.js", "innenPied1221.js"]) expect(readFileSync(resolve(__dirname, "..", f), "utf8"), f).not.toMatch(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la section est un hôte inscrit — aucun import statique, import() de SES cibles (⑥)
-    const src = readFileSync(resolve(__dirname, "../KanalOrt1221.jsx"), "utf8");
-    expect(src).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    expect([...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort()).toEqual(["ansicht/tausch/TauschVerlauf.jsx", "ansicht/tausch/tauschVerlaufEcht.js"]);
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : banc de garde retiré — aucun fichier du lot hors v2 n'importe la V2", () => {…
   it("la règle du serveur : sa clé, exactement « an »", () => {
     expect(ERINNERUNG_SOFORT).toBe("concept:v2_erinnerung_sofort_1218");
     expect(erinnerungSofortZustand((k) => k === ERINNERUNG_SOFORT)).toBe("an");

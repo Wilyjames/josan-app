@@ -1,9 +1,8 @@
 // V2-RACCORD LOT 6 (plan 1217) — 16.1–16.2, 16.7 : écrans, Mein Zwilling (Terrain compris), Josan lisent UN calcul.
-import { describe, it, expect, beforeEach, vi } from "vitest";
-import fs, { readdirSync, statSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
-import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
+import { describe, it, expect, beforeEach } from "vitest";
+import fs from "node:fs";
 const readFileSync = (f, enc) => fs.readFileSync(f, enc);
-import { join } from "node:path"; import { istPaie } from "../../../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12, COORD) : union avec PAIE_NAME ci-dessous
+import { join } from "node:path";
 import { echtStand } from "./_echtWelt.js";
 import { lauf, _laufZaehler, _laufLeeren, echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "../echt.js";
 import { v2Lage, fuerBaustelle, VERBRAUCHER } from "../lage.js";
@@ -93,53 +92,8 @@ describe("③ un filtre d'affichage ne libère rien (16.7)", () => {
 
 describe("④ registre des consommateurs et gardes", () => {
   const R = join(process.cwd(), "src");
-  // PAIE (consigne COORD2, 19.12) : parcours de src → le nom de paie écarté AVANT toute lecture (PAIE_NAME /i || /(^|\/)lohn/i)
-  const PAIE_NAME_I = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
-  const paie = (p) => { const r = `src${p.slice(R.length)}`; return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`) || PAIE_NAME_I.test(p) || /(^|\/)lohn/i.test(p); };   // fusion prod (SELBST 19.12) : union des deux gardes, la plus stricte
-  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (paie(p) || istPaie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
-  // Exceptions NOMMÉES : un lecteur pur qui importe une aide pure de v2 sans lire le modèle V2 (même liste que zeit.test V2_HOSTS).
-  //  · planspiel1215/lesen/quartiere.js → v2/kern/zeit.js : berlinTeile seul (jour et heure de Berlin) ; aucun modèle V2 lu.
-  //  · DOSSIER (19.12, grappe (d) RECETTE) : hooks/useC2Quellen.js → v2/kanal/ (F16 cc0e8ad3db, POSE-N fusion 25) : chatEreignis.js et
-  //    einmal.js ne lisent que la carte des clés et kurzHash (pur) ; aucun modèle V2 lu (clé zwilling:chat_ereignis_1219 AUS : rien) ;
-  //  · planspiel1215/host/innenMotor.jsx → v2/quellen/ (PLANSPIEL MONTAGES a90346db20, fusion 47) : le tampon « Stand · Quelle »
-  //    (stempel.js : zeit/zeitachse quelleBewerten, kern, anschluss/quellenZeit) ; aucun calcul lu (concept:v2_quellen_1218 AUS : null).
-  //  · bestaetigung/hooks.js → v2/quellen/bestaetigungVersion.js (QUELLEN A15, #107) : module PUR, AUCUN import ; il lit le statut de
-  //    semaine déjà calculé par l'hôte ; la clé est lue côté hôte (lib/schalterKarte, fix:bestaetigung_version_1219 AUS : rien déposé).
-  const DEPOSANTS = Object.freeze(["/supabase.js", "/components/FaulerBildschirm.jsx", "/lib/rechte.js", "/lib/fixProfileSicht1216.js", "/lib/vernetzung/ausfuehren.js"]);   // A61 : déposants de kern/appTor.js
-  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/modules/schale/erstesBild.js": "zeit", "/modules/assistent/wissen/useWissenQuellen.js": "gedaechtnis", "/modules/zwillingRegler/ablaeufeNeu/dossier.js": "bildschirme", "/modules/zwillingRegler/q2rest/prognoseBasen.js": "bildschirme", "/modules/zwillingRegler/q6/q6Korrelation.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen", "/modules/bestaetigung/repository.js": "kern", "/supabase.js": "kern", "/components/FaulerBildschirm.jsx": "kern", "/lib/rechte.js": "kern", "/lib/fixProfileSicht1216.js": "kern" });   // + A61 #121 / A61 (2) (QUELLEN 19.12, patch compte 2 rouges-tete/01 + P) — comme zeit.test : l'app DÉPOSE dans la porte kern/appTor.js (aucun import dans la porte), elle ne lit rien de la V2 ; étroit : une seule ligne v2 par fichier, vérifiée plus bas ; CORRIGÉ-BANC inter-lots train 6 : /modules/schale/erstesBild.js → v2/zeit/ (F10 6441f08add, concept:v2_erstes_bild_1219, AUS : ARBITRAGE.erstesBild lu dans le glossaire, aucun modèle V2 lu) ; CORRIGÉ-BANC inter-lots train 6 (2) : /modules/assistent/wissen/useWissenQuellen.js → v2/gedaechtnis/ (b960372cd1, concept:v2_assistent_dossier_1220, AUS) ; /modules/zwillingRegler/ablaeufeNeu/dossier.js → v2/bildschirme/ (3a505e149c, concept:v2_ablaeufe_dossier_1220, AUS) ; /modules/zwillingRegler/q2rest/prognoseBasen.js → v2/bildschirme/ (c0370a7d03, concept:v2_prognose_ist_1220, AUS)
-  it("hors de v2/, le modèle V2 n'est lu QUE par anschluss ou les écrans v2/ansicht", () => {
-    const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours de src/ n'ouvre AUCUN fichier de paie
-    let roh, gelesen;
-    try {
-      roh = dateien(R).filter((f) => !f.includes("/modules/v2/"))
-        .flatMap((f) => (readFileSync(f, "utf8").match(/from\s+"[^"]*\/v2\/[a-z]+\//g) || []).map((m) => `${f.slice(R.length)} ${m}`));
-      gelesen = spion.mock.calls.map(([f]) => `src${String(f).slice(R.length)}`);
-    } finally { spion.mockRestore(); }
-    expect(gelesen.length).toBeGreaterThan(100);
-    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
-    for (const f of ["src/lib/woche.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
-    const fremd = roh
-      .filter((m) => !/\/v2\/(anschluss|ansicht)\//.test(m))
-      .filter((m) => !Object.entries(PUR_NAMENTLICH).some(([datei, ziel]) => m.startsWith(`${datei} `) && m.endsWith(`/v2/${ziel}/`)))
-      .filter((m) => !(DEPOSANTS.includes(m.split(" ")[0]) && m.endsWith("/v2/kern/")));
-    expect(fremd).toEqual([]);
-    // A61 (DOSSIER, 19.12) : les DÉPOSANTS de la porte commune kern/appTor.js — ils n'importent de v2 QUE `{ appTorSetzen }` de
-    // kern/appTor.js (aucun modèle V2 lu : ils déposent, la V2 lit). Exception étroite, fichier par fichier.
-    for (const d of DEPOSANTS) {
-      const v2 = readFileSync(join(R, d.slice(1)), "utf8").match(/import\s*\{[^}]*\}\s*from\s+"[^"]*\/v2\/[^"]*"|import\(\s*"[^"]*\/v2\/[^"]*"/g) || [];
-      expect(v2.map((m) => m.replace(/\s+/g, " ").replace(/"[^"]*\/v2\//, '"v2/')), d).toEqual(['import { appTorSetzen } from "v2/kern/appTor.js"', ...(d === "/supabase.js" ? ['import("v2/anschluss/vertretungSicht1219.js"'] : [])]);   // QUELLEN 19.12 (COORD, porte Vertretung) : supabase.js charge AUSSI, en import() dynamique, le lecteur de la suppléance qui se pose dans la porte de sicht.js — rien d'autre
-    }
-    // l'exception reste étroite : quartiere.js n'importe de v2 que kern/zeit.js
-    expect(readFileSync(join(R, "modules/planspiel1215/lesen/quartiere.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/kern/zeit.js"']);
-    for (const [f, z] of [["supabase.js", "./modules/v2/kern/appTor.js"], ["components/FaulerBildschirm.jsx", "../modules/v2/kern/appTor.js"], ["lib/rechte.js", "../modules/v2/kern/appTor.js"], ["lib/fixProfileSicht1216.js", "../modules/v2/kern/appTor.js"]]) expect(readFileSync(join(R, f), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g), f).toEqual([`from "${z}"`]); expect(readFileSync(join(R, "modules/v2/kern/appTor.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")).not.toMatch(/^\s*import\b|\bfrom\s+"|\bimport\s*\(|\brequire\s*\(/m);   // A61 #121 / A61 (2) : la porte, et seulement elle ; la porte n'importe rien (ni paie ni modèle V2) · DOSSIER (19.12) : les exceptions restent étroites, fichier par fichier
-    expect(readFileSync(join(R, "hooks/useC2Quellen.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../modules/v2/ansicht/kanal/chatHost.js"']);   // V2 F16 (comme zeit.test) : par le relais ansicht/kanal/chatHost.js, seul importeur de kanal/chatEreignis.js et kanal/einmal.js — une seule ligne v2
-    expect(readFileSync(join(R, "modules/planspiel1215/host/innenMotor.jsx"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/quellen/stempel.js"', 'from "../../v2/quellen/QuellStempel.jsx"']);
-    expect(readFileSync(join(R, "modules/bestaetigung/hooks.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../v2/quellen/bestaetigungVersion.js"']);
-    const bvCode = readFileSync(join(R, "modules/v2/quellen/bestaetigungVersion.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-    expect(bvCode).not.toMatch(/^\s*import\b|\bfrom\s+"|\bimport\s*\(|\brequire\s*\(/m);   // aucun import : il ne lit rien
-    expect(bvCode).not.toMatch(/anschluss\/(echt|lage|index)\.js|szenario\/|ziel\/|personal\//);   // (un commentaire cite personal/lesen, pas le code)
-    for (const f of ["kanal/chatEreignis.js", "kanal/einmal.js", "quellen/stempel.js", "quellen/QuellStempel.jsx"]) expect(readFileSync(join(R, "modules/v2", f), "utf8"), f).not.toMatch(/anschluss\/(echt|lage|index)\.js|szenario\/|ziel\/|personal\//);
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : le banc « hors de v2/, le modèle V2 n'est lu QUE par anschluss ou ansicht »
+  // (exceptions NOMMÉES, DÉPOSANTS, imports figés mot pour mot) est retiré : c'était une liste fermée d'importeurs.
   it("chaque consommateur du registre a sa porte réellement branchée", () => {
     expect(VERBRAUCHER.map((v) => v.id)).toEqual(["bildschirme", "mein_zwilling", "josan", "selbst"]);
     expect(readFileSync(join(R, "modules/signale1216/anbindung.js"), "utf8")).toMatch(/v2MeineSignale\(profil\)/);
