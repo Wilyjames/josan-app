@@ -16,6 +16,7 @@ import * as K from "../../src/modules/v2/recette/katalog.js";
 import * as REGELN from "../../src/modules/v2/l0/regeln.js";
 import * as ZEIT from "../../src/modules/v2/kern/zeit.js";
 import { regelnSetzen, NACHSPIEL, nachrechnen } from "../../src/modules/planspiel1215/host/pupitre/rundgang/nachspielen.js";
+import { katalogDeutsch } from "../../src/modules/planspiel1215/host/pupitre/rundgang/faelleDe.js";   // C2-ROUGES-SUITE (21.12) : textes de l'écran en allemand
 
 const R = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const ZIEL = join(R, "src/modules/planspiel1215/host/pupitre/rundgang/rundgang.gen.json");
@@ -28,7 +29,7 @@ export function rundgangDaten() {
   for (const f of K.ALLE) { const g = K.geprueft(f.id); if (g) geprueft[f.id] = roh(g); }
   return {
     quelle: "scripts/planspiel-rundgang-1221/rundgang-gen.mjs",
-    katalog: { SECHS_VERSUCHE: roh(K.SECHS_VERSUCHE), HISTORISCH: roh(K.HISTORISCH), FAELLE: roh(K.FAELLE), LIEFERUNG: roh(K.LIEFERUNG) },
+    katalog: katalogDeutsch({ SECHS_VERSUCHE: roh(K.SECHS_VERSUCHE), HISTORISCH: roh(K.HISTORISCH), FAELLE: roh(K.FAELLE), LIEFERUNG: roh(K.LIEFERUNG) }),
     geprueft,
     nachspiel: Object.fromEntries(Object.keys(NACHSPIEL).map((id) => [id, nachrechnen(id)])),
   };

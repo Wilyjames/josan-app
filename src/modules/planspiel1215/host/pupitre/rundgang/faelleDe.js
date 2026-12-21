@@ -73,3 +73,11 @@ export const FAELLE_DE = Object.freeze({
   R59: ["Stufen 1–5, Lexoffice über 72 Std., Geste der Lohnabrechnung", "Keine automatische Übertragung; Lohn bleibt beim Menschen"],
   R60: ["Miete, Bett 70 €, Obergrenze 470 €", "480 €, +10 €, +15 €; Ausweichen 320 € oder 410 €"],
 });
+
+/** C2-ROUGES-SUITE (21.12, décision COORD2 n°3) — le catalogue GÉNÉRÉ (rundgang.gen.json) porte les textes allemands ci-dessus au lieu
+ *  du français de v2/recette/katalog.js : Titel et erwartet de chaque cas connu sont remplacés, tout le reste est recopié tel quel.
+ *  L'écran ne change pas (Rundgang.jsx lisait déjà FAELLE_DE en premier). PUR. */
+export function katalogDeutsch(katalog) {
+  const de = (f) => (f && FAELLE_DE[f.id] ? { ...f, titel: FAELLE_DE[f.id][0], erwartet: FAELLE_DE[f.id][1] } : f);
+  return Object.fromEntries(Object.entries(katalog).map(([k, v]) => [k, Array.isArray(v) ? v.map(de) : v]));
+}

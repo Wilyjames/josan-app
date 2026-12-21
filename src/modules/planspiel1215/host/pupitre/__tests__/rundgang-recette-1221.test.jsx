@@ -21,7 +21,7 @@ import RundgangPlatz from "../RundgangPlatz.jsx";
 import Rundgang, { laufText } from "../rundgang/Rundgang.jsx";
 import { NACHSPIEL, MIT_NACHSPIEL, nachspielen as nachspielenAus, nachrechnen, regelnSetzen } from "../rundgang/nachspielen.js";
 import STAND from "../rundgang/rundgang.gen.json";
-import { FAELLE_DE } from "../rundgang/faelleDe.js";
+import { FAELLE_DE, katalogDeutsch } from "../rundgang/faelleDe.js";
 import REF from "../rundgang/referenzen20.gen.json";
 import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
 import GEN from "../../../lesen/pupitre.gen.json";
@@ -118,7 +118,8 @@ describe("③ §3.3 et §3.4 : rejoués maintenant, sur une copie", () => {
     expect(nachspielenAus("E1", null).fehler).toBe(true);
     expect(nachspielenAus("H1", STAND)).toBe(null);
     const roh = (x) => JSON.parse(JSON.stringify(x));
-    expect(STAND.katalog).toEqual(roh({ SECHS_VERSUCHE: KATALOG.SECHS_VERSUCHE, HISTORISCH: KATALOG.HISTORISCH, FAELLE: KATALOG.FAELLE, LIEFERUNG: KATALOG.LIEFERUNG }));
+    // C2-ROUGES-SUITE (21.12) : la copie du catalogue, Titel et erwartet en allemand (FAELLE_DE) — même ids, même ordre, reste identique
+    expect(STAND.katalog).toEqual(katalogDeutsch(roh({ SECHS_VERSUCHE: KATALOG.SECHS_VERSUCHE, HISTORISCH: KATALOG.HISTORISCH, FAELLE: KATALOG.FAELLE, LIEFERUNG: KATALOG.LIEFERUNG })));
     for (const f of KATALOG.ALLE) expect(STAND.geprueft[f.id] || null, f.id).toEqual(roh(KATALOG.geprueft(f.id)));
     expect(STAND.datum).toMatch(/^\d{2}\.\d{2}\.\d{4}$/);
   });

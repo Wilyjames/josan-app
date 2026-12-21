@@ -5,8 +5,8 @@
    {
     "id": "E1",
     "abschnitt": "3.3",
-    "titel": "Un agent disponible deux fois (SI 22–06 sur A et B)",
-    "erwartet": "Au plus 1 poste sur 2 ; 3 postes/1 candidat → 2 manquants, 1 bloc",
+    "titel": "Ein Mitarbeiter zweimal verfügbar (SI 22–06 auf A und B)",
+    "erwartet": "Höchstens 1 von 2 Posten; 3 Posten und 1 Kandidat → 2 fehlen, 1 Block",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -19,8 +19,8 @@
    {
     "id": "E2",
     "abschnitt": "3.3",
-    "titel": "Deux jours libres sur des dates différentes",
-    "erwartet": "Aucun jour commun ; témoin lundi possible ; 16 Std. simulées isolées du plan",
+    "titel": "Zwei freie Tage an verschiedenen Daten",
+    "erwartet": "Kein gemeinsamer Tag; 16 Std. simuliert, getrennt vom Plan",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -33,8 +33,8 @@
    {
     "id": "E3",
     "abschnitt": "3.3",
-    "titel": "Une nuit réservée valide un séjour",
-    "erwartet": "1/5 pour un occupant ; 4 occupants, 1 nuitée prouvée → 19/20 à traiter",
+    "titel": "Eine gebuchte Nacht bestätigt den ganzen Aufenthalt",
+    "erwartet": "1 von 5 für eine Person; 4 Personen, 1 Nacht belegt → 19 von 20 offen",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -47,8 +47,8 @@
    {
     "id": "E4",
     "abschnitt": "3.3",
-    "titel": "Huit heures deviennent seize",
-    "erwartet": "8 Std. distinctes, 2 blocages ; un blocage levé laisse 8 Std. exposées",
+    "titel": "Acht Stunden werden sechzehn",
+    "erwartet": "8 Std. getrennt gezählt, 2 Blockaden; eine gelöste Blockade lässt 8 Std. offen",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -59,8 +59,8 @@
    {
     "id": "E5",
     "abschnitt": "3.3",
-    "titel": "Des semaines manquantes inversent un résultat (Q6)",
-    "erwartet": "−1 sur les 4 paires S2–S5 ; suggestion positive retirée",
+    "titel": "Fehlende Wochen kehren ein Ergebnis um (Q6)",
+    "erwartet": "−1 auf den 4 gemeinsamen Wochen; positive Empfehlung zurückgezogen",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -71,8 +71,8 @@
    {
     "id": "E6",
     "abschnitt": "3.3",
-    "titel": "Deux lignes consomment le même stock (radios)",
-    "erwartet": "Demande 4, disponible 2, manque 2 ; doublon à confirmer",
+    "titel": "Zwei Zeilen verbrauchen denselben Bestand (Funkgeräte)",
+    "erwartet": "Gebraucht 4, da 2, fehlen 2; Doppelung zu bestätigen",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -87,8 +87,8 @@
    {
     "id": "H1",
     "abschnitt": "3.4",
-    "titel": "R04 rejoué : repos à la frontière dimanche–lundi",
-    "erwartet": "Même règle de repos qu'en milieu de semaine",
+    "titel": "R04 nachgespielt: Ruhezeit über die Grenze Sonntag–Montag",
+    "erwartet": "Dieselbe Ruhezeit-Regel wie mitten in der Woche",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -99,8 +99,8 @@
    {
     "id": "H2",
     "abschnitt": "3.4",
-    "titel": "R07 rejoué : 90 nuits demandées (estimation limitée à 62 en novembre)",
-    "erwartet": "Les 90 nuits sont toutes vérifiées ; prix « nicht gemessen » sans prix dans l'app",
+    "titel": "R07 nachgespielt: 90 Nächte angefragt (im November auf 62 begrenzt)",
+    "erwartet": "Alle 90 Nächte geprüft; Preis „nicht gemessen“, solange die App keinen Preis kennt",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -115,8 +115,8 @@
    {
     "id": "R01",
     "abschnitt": "18.1",
-    "titel": "Deux chantiers simultanés, un seul SI",
-    "erwartet": "Une ressource affectable, un poste non couvert, deux arbitrages",
+    "titel": "Zwei Baustellen gleichzeitig, nur ein SI",
+    "erwartet": "Eine Person zuteilbar, ein Posten offen, zwei Möglichkeiten zum Abwägen",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -129,8 +129,8 @@
    {
     "id": "R02",
     "abschnitt": "18.1",
-    "titel": "Mêmes besoins, ordre des entrées inversé",
-    "erwartet": "Même minimum non couvert, départage stable",
+    "titel": "Gleicher Bedarf, Reihenfolge der Eingaben getauscht",
+    "erwartet": "Gleiches Minimum offener Posten, stabile Entscheidungsregel",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -143,8 +143,8 @@
    {
     "id": "R03",
     "abschnitt": "18.1",
-    "titel": "Une personne libre 4 jours, 4 postes le même jour",
-    "erwartet": "Une seule affectation simultanée",
+    "titel": "Eine Person 4 Tage frei, 4 Posten am selben Tag",
+    "erwartet": "Nur eine gleichzeitige Zuteilung",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -155,8 +155,8 @@
    {
     "id": "R04",
     "abschnitt": "18.1",
-    "titel": "Frontière dimanche–lundi",
-    "erwartet": "Même règle de repos",
+    "titel": "Grenze Sonntag–Montag",
+    "erwartet": "Gleiche Ruhezeit-Regel",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -167,8 +167,8 @@
    {
     "id": "R05",
     "abschnitt": "18.1",
-    "titel": "Minuit, heure d'été, heure d'hiver",
-    "erwartet": "Instants, durées et affichage cohérents",
+    "titel": "Mitternacht, Sommerzeit, Winterzeit",
+    "erwartet": "Zeitpunkte, Dauer und Anzeige stimmen",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/kern"
@@ -179,8 +179,8 @@
    {
     "id": "R06",
     "abschnitt": "18.1",
-    "titel": "4 personnes × 5 nuits, 1 nuitée prouvée",
-    "erwartet": "20 nécessaires, 1 couverte, 19 à traiter",
+    "titel": "4 Personen × 5 Nächte, 1 Nacht belegt",
+    "erwartet": "20 nötig, 1 gedeckt, 19 offen",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -193,8 +193,8 @@
    {
     "id": "R07",
     "abschnitt": "18.1",
-    "titel": "90 nuits à 50 € pour une personne",
-    "erwartet": "4 500 € si toute la période est calculée, sinon limite visible",
+    "titel": "90 Nächte zu 50 € für eine Person",
+    "erwartet": "4 500 €, wenn der ganze Zeitraum gerechnet ist, sonst sichtbare Grenze",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -207,8 +207,8 @@
    {
     "id": "R08",
     "abschnitt": "18.1",
-    "titel": "Deux sites, même véhicule ou même article",
-    "erwartet": "Usage simultané refusé",
+    "titel": "Zwei Baustellen, dasselbe Fahrzeug oder derselbe Artikel",
+    "erwartet": "Gleichzeitige Nutzung abgelehnt",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -219,8 +219,8 @@
    {
     "id": "R09",
     "abschnitt": "18.1",
-    "titel": "Un conducteur quitte le groupe",
-    "erwartet": "Tous les passagers retrouvés, nouvelle composition à confirmer",
+    "titel": "Ein Fahrer verlässt die Gruppe",
+    "erwartet": "Alle Mitfahrer gefunden, neue Zusammensetzung zu bestätigen",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -231,8 +231,8 @@
    {
     "id": "R10",
     "abschnitt": "18.1",
-    "titel": "Lit et matériel indisponibles sur une équipe de 16 h",
-    "erwartet": "16 Std. exposées, gain isolé nul, gain conjoint 16 Std.",
+    "titel": "Bett und Material fehlen bei einer Schicht von 16 Std.",
+    "erwartet": "16 Std. bedroht, einzelner Gewinn null, gemeinsamer Gewinn 16 Std.",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -245,8 +245,8 @@
    {
     "id": "R11",
     "abschnitt": "18.1",
-    "titel": "Homonymes, deux lots de même nom, bloc dupliqué",
-    "erwartet": "Identités séparées, association ambiguë signalée",
+    "titel": "Namensgleiche, zwei gleichnamige Lose, doppelter Block",
+    "erwartet": "Identitäten getrennt, unklare Zuordnung gemeldet",
     "motor": {
      "agent": "T-A",
      "modul": "src/modules/v2/dossier"
@@ -257,8 +257,8 @@
    {
     "id": "R12",
     "abschnitt": "18.1",
-    "titel": "P0, P1, P2 du ch. 09",
-    "erwartet": "320 €, 465 €, 545 € ; 145 € marginaux",
+    "titel": "P0, P1, P2 aus Kapitel 09",
+    "erwartet": "320 €, 465 €, 545 €; 145 € Grenzkosten",
     "motor": {
      "agent": "T-B",
      "modul": "src/modules/v2/ziel"
@@ -269,8 +269,8 @@
    {
     "id": "R13",
     "abschnitt": "18.1",
-    "titel": "S1 retiré, deux renforts",
-    "erwartet": "720 € A+B, 865 € avec C",
+    "titel": "S1 entfernt, zwei Verstärkungen",
+    "erwartet": "720 € für A+B, 865 € mit C",
     "motor": {
      "agent": "T-B",
      "modul": "src/modules/v2/ziel"
@@ -281,8 +281,8 @@
    {
     "id": "R14",
     "abschnitt": "18.1",
-    "titel": "Renfort sans réponse",
-    "erwartet": "Variante conditionnelle, « prêt » refusé",
+    "titel": "Verstärkung ohne Antwort",
+    "erwartet": "Bedingte Variante, „bereit“ abgelehnt",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -293,8 +293,8 @@
    {
     "id": "R15",
     "abschnitt": "18.2",
-    "titel": "V-L retiré après prévisualisation",
-    "erwartet": "Actions dépendantes invalidées, A+B conservés",
+    "titel": "Fahrzeug nach der Vorschau entfernt",
+    "erwartet": "Abhängige Handlungen ungültig, A+B bleiben",
     "motor": {
      "agent": "T-A",
      "modul": "src/modules/v2/dossier"
@@ -307,8 +307,8 @@
    {
     "id": "R16",
     "abschnitt": "18.2",
-    "titel": "Deux variantes sur la même unité",
-    "erwartet": "Une seule réservation, conflit expliqué",
+    "titel": "Zwei Varianten auf derselben Einheit",
+    "erwartet": "Nur eine Buchung, Konflikt erklärt",
     "motor": {
      "agent": "T-A",
      "modul": "src/modules/v2/dossier"
@@ -319,8 +319,8 @@
    {
     "id": "R17",
     "abschnitt": "18.2",
-    "titel": "Véhicule obtenu, lit échoue",
-    "erwartet": "Dossier partiel, véhicule gardé, aucune double location",
+    "titel": "Fahrzeug erhalten, Bett scheitert",
+    "erwartet": "Teil-Dossier, Fahrzeug gehalten, keine Doppelmiete",
     "motor": {
      "agent": "T-A",
      "modul": "src/modules/v2/dossier"
@@ -331,8 +331,8 @@
    {
     "id": "R18",
     "abschnitt": "18.2",
-    "titel": "Coupure entre geste et réponse",
-    "erwartet": "Relecture, même identité de demande, pas de second effet",
+    "titel": "Abbruch zwischen Geste und Antwort",
+    "erwartet": "Neu gelesen, dieselbe Anfrage, keine zweite Wirkung",
     "motor": {
      "agent": "T-A",
      "modul": "src/modules/v2/dossier"
@@ -343,8 +343,8 @@
    {
     "id": "R19",
     "abschnitt": "18.2",
-    "titel": "Lit 55 € → 70 € après accord",
-    "erwartet": "+15 €, 480 €, mandat vérifié",
+    "titel": "Bett 55 € → 70 € nach Zustimmung",
+    "erwartet": "+15 €, 480 €, Mandat geprüft",
     "motor": {
      "agent": "T-B",
      "modul": "src/modules/v2/ziel"
@@ -357,8 +357,8 @@
    {
     "id": "R20",
     "abschnitt": "18.2",
-    "titel": "Navigateur fermé, reprise ailleurs",
-    "erwartet": "Même décision, statut relu, aucun crédit au clic",
+    "titel": "Browser geschlossen, woanders weiter",
+    "erwartet": "Dieselbe Entscheidung, Stand neu gelesen, kein Gewinn für den Klick",
     "motor": {
      "agent": "T-D",
      "modul": "src/modules/v2/gedaechtnis"
@@ -371,8 +371,8 @@
    {
     "id": "R21",
     "abschnitt": "18.2",
-    "titel": "Hebel starten sans changement puis confirmations spontanées",
-    "erwartet": "Aucun gain causal attribué",
+    "titel": "Hebel ohne Änderung gestartet, dann spontane Bestätigungen",
+    "erwartet": "Kein Gewinn zugeschrieben",
     "motor": {
      "agent": "T-D",
      "modul": "src/modules/v2/gedaechtnis"
@@ -383,8 +383,8 @@
    {
     "id": "R22",
     "abschnitt": "18.2",
-    "titel": "Un incident produit un fait, une chaîne et un rappel",
-    "erwartet": "Un dossier, un geste par résultat, notifications dédupliquées",
+    "titel": "Ein Vorfall erzeugt einen Fakt, eine Kette und eine Erinnerung",
+    "erwartet": "Ein Dossier, eine Geste je Ergebnis, keine doppelten Nachrichten",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/propagation"
@@ -395,8 +395,8 @@
    {
     "id": "R23",
     "abschnitt": "18.2",
-    "titel": "Une source expire ou cesse de publier",
-    "erwartet": "« À vérifier » ; résolution seulement par preuve métier",
+    "titel": "Eine Quelle läuft ab oder liefert nicht mehr",
+    "erwartet": "„Zu prüfen“; gelöst nur durch einen fachlichen Nachweis",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -407,8 +407,8 @@
    {
     "id": "R24",
     "abschnitt": "18.2",
-    "titel": "LN accepté corrigé après clôture",
-    "erwartet": "Historique visible, correction séparée",
+    "titel": "Angenommener LN nach Abschluss korrigiert",
+    "erwartet": "Verlauf sichtbar, Korrektur getrennt",
     "motor": {
      "agent": "T-D",
      "modul": "src/modules/v2/gedaechtnis"
@@ -419,8 +419,8 @@
    {
     "id": "R25",
     "abschnitt": "18.2",
-    "titel": "Facture multi-vacations puis avoir",
-    "erwartet": "Imputations justifiées, pas de double encaissement",
+    "titel": "Rechnung über mehrere Schichten, dann Gutschrift",
+    "erwartet": "Belegte Zuordnung, nichts doppelt verbucht",
     "motor": {
      "agent": "T-D",
      "modul": "src/modules/v2/gedaechtnis"
@@ -431,8 +431,8 @@
    {
     "id": "R26",
     "abschnitt": "18.3",
-    "titel": "Aucune tâche directe, surveillance ouverte",
-    "erwartet": "État personnel précis, jamais « tout est fait »",
+    "titel": "Keine direkte Aufgabe, Überwachung offen",
+    "erwartet": "Genauer persönlicher Stand, nie „alles erledigt“",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/propagation"
@@ -445,8 +445,8 @@
    {
     "id": "R27",
     "abschnitt": "18.3",
-    "titel": "Exécution inconnue, confirmations connues",
-    "erwartet": "Source manquante qualifiée, aucune perte certaine",
+    "titel": "Ausführung unbekannt, Bestätigungen bekannt",
+    "erwartet": "Fehlende Quelle benannt, kein sicherer Verlust",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -457,8 +457,8 @@
    {
     "id": "R28",
     "abschnitt": "18.3",
-    "titel": "Changer de période pendant le calcul",
-    "erwartet": "Aucun résultat tardif sous la nouvelle date",
+    "titel": "Zeitraum wechseln, während gerechnet wird",
+    "erwartet": "Kein spätes Ergebnis unter dem neuen Datum",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/zeit"
@@ -469,8 +469,8 @@
    {
     "id": "R29",
     "abschnitt": "18.3",
-    "titel": "Absence d'un titulaire, puis du profil complet",
-    "erwartet": "Distribution, charge, droits, tâches sans relais séparés",
+    "titel": "Ein Inhaber fehlt, dann das ganze Profil",
+    "erwartet": "Verteilung, Last, Rechte und Aufgaben ohne Vertretung getrennt",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -483,8 +483,8 @@
    {
     "id": "R30",
     "abschnitt": "18.3",
-    "titel": "Délégation expirée, dossier ouvert",
-    "erwartet": "Droits recontrôlés, données retirées",
+    "titel": "Vertretung abgelaufen, Dossier offen",
+    "erwartet": "Rechte neu geprüft, Daten entfernt",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/propagation"
@@ -495,8 +495,8 @@
    {
     "id": "R31",
     "abschnitt": "18.3",
-    "titel": "Motif d'absence d'un collègue via assistant ou export",
-    "erwartet": "Seule la conséquence autorisée, motif privé",
+    "titel": "Abwesend: Grund eines Kollegen über Assistent oder Export",
+    "erwartet": "Nur die erlaubte Folge, der Grund bleibt privat",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/propagation"
@@ -507,8 +507,8 @@
    {
     "id": "R32",
     "abschnitt": "18.3",
-    "titel": "Variantes différant d'une donnée individuelle protégée",
-    "erwartet": "Détail masqué ou agrégé, aucun montant reconstituable",
+    "titel": "Varianten unterscheiden sich in einer geschützten persönlichen Angabe",
+    "erwartet": "Detail verdeckt oder zusammengefasst, kein Betrag ablesbar",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/propagation"
@@ -519,8 +519,8 @@
    {
     "id": "R33",
     "abschnitt": "18.3",
-    "titel": "Module V2 désactivé pendant un exercice",
-    "erwartet": "Parcours historique préservé, aucun geste nouveau",
+    "titel": "V2-Modul während einer Übung ausgeschaltet",
+    "erwartet": "Gewohnter Weg bleibt, keine neue Geste",
     "motor": {
      "agent": "REPRISE",
      "modul": "src/modules/v2"
@@ -533,8 +533,8 @@
    {
     "id": "R34",
     "abschnitt": "18.3",
-    "titel": "Même décision à 390/768/1440/1920 px, thèmes, clavier, langues",
-    "erwartet": "Lisible, accessible, retour au contexte",
+    "titel": "Dieselbe Entscheidung auf Telefon, Tablet, Laptop und großem Bildschirm, Themen, Tastatur, Sprachen",
+    "erwartet": "Lesbar, zugänglich, Rückkehr zum Ausgangspunkt",
     "motor": {
      "agent": "R-D",
      "modul": "src/modules/v2/ansicht"
@@ -545,8 +545,8 @@
    {
     "id": "R35",
     "abschnitt": "18.3",
-    "titel": "Tous les navigateurs fermés pendant une échéance",
-    "erwartet": "Contrôles permanents ou indisponibilité signalée",
+    "titel": "Alle Browser während einer Frist geschlossen",
+    "erwartet": "Dauernde Kontrollen oder gemeldete Nichtverfügbarkeit",
     "motor": {
      "agent": "REPRISE",
      "modul": "src/modules/zwillingZustand/echtzeit.js"
@@ -557,8 +557,8 @@
    {
     "id": "R36",
     "abschnitt": "18.3",
-    "titel": "Recherche longue interrompue",
-    "erwartet": "Meilleure variante qualifiée, pas de fausse impossibilité",
+    "titel": "Lange Suche unterbrochen",
+    "erwartet": "Beste Variante benannt, keine falsche Unmöglichkeit",
     "motor": {
      "agent": "T-B",
      "modul": "src/modules/v2/ziel"
@@ -569,8 +569,8 @@
    {
     "id": "R37",
     "abschnitt": "18.4",
-    "titel": "A exige SI, B exige SA, un seul X qualifié des deux",
-    "erwartet": "Une affectation, un poste manquant",
+    "titel": "A verlangt SI, B verlangt SA, nur X kann beides",
+    "erwartet": "Eine Zuteilung, ein Posten fehlt",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -583,8 +583,8 @@
    {
     "id": "R38",
     "abschnitt": "18.4",
-    "titel": "Y qualifié SI seulement, ordres inversés",
-    "erwartet": "Y sur A, X sur B",
+    "titel": "Y nur SI, Reihenfolge getauscht",
+    "erwartet": "Y auf A, X auf B",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -597,8 +597,8 @@
    {
     "id": "R39",
     "abschnitt": "18.4",
-    "titel": "Bloc de 3 SI, un candidat ; 3 blocs ; correctif AN/AUS",
-    "erwartet": "Deux manquants, blocs en défaut séparés",
+    "titel": "Block mit 3 SI, ein Kandidat; 3 Blöcke; Korrektur an/aus",
+    "erwartet": "Zwei fehlen, Blöcke im Defizit getrennt",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -611,8 +611,8 @@
    {
     "id": "R40",
     "abschnitt": "18.4",
-    "titel": "X libre lundi, Y mardi",
-    "erwartet": "0 Std. prêtes sur 16",
+    "titel": "X am Montag frei, Y am Dienstag",
+    "erwartet": "0 von 16 Std. bereit",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -625,8 +625,8 @@
    {
     "id": "R41",
     "abschnitt": "18.4",
-    "titel": "X et Y lundi, projet limité au mardi",
-    "erwartet": "Lundi possible ; mardi sans solution",
+    "titel": "X und Y am Montag, Baustelle nur am Dienstag",
+    "erwartet": "Montag möglich; Dienstag ohne Lösung",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -639,8 +639,8 @@
    {
     "id": "R42",
     "abschnitt": "18.4",
-    "titel": "Une personne, 5 nuits, une réservation d'une nuit ; séjour finissant à l'arrivée",
-    "erwartet": "1/5 ; aucune contribution du séjour antérieur",
+    "titel": "Eine Person, 5 Nächte, eine Nacht gebucht; Aufenthalt endet bei Anreise",
+    "erwartet": "1 von 5; der frühere Aufenthalt zählt nicht",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -653,8 +653,8 @@
    {
     "id": "R43",
     "abschnitt": "18.4",
-    "titel": "Même lit deux occupants, annulation, chambre sans nom",
-    "erwartet": "Aucun lit deux fois, annulation exclue, capacité ≠ preuve",
+    "titel": "Dasselbe Bett für zwei, Stornierung, Zimmer ohne Namen",
+    "erwartet": "Kein Bett doppelt, Stornierung ausgeschlossen, Kapazität ist kein Nachweis",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -667,8 +667,8 @@
    {
     "id": "R44",
     "abschnitt": "18.4",
-    "titel": "Deux causes complètes, puis deux remontées identiques",
-    "erwartet": "Toujours 8 Std. distinctes",
+    "titel": "Zwei volle Ursachen, dann zwei gleiche Meldungen",
+    "erwartet": "Immer 8 Std. getrennt gezählt",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -679,8 +679,8 @@
    {
     "id": "R45",
     "abschnitt": "18.4",
-    "titel": "Motifs 22–02 et 00–06, fractionnable puis indivisible",
-    "erwartet": "8 Std. ; 2 Std. ou 0 Std. rétablies",
+    "titel": "Gründe 22–02 und 00–06 Uhr, teilbar und unteilbar",
+    "erwartet": "8 Std.; 2 Std. oder 0 Std. zurückgewonnen",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -691,8 +691,8 @@
    {
     "id": "R46",
     "abschnitt": "18.4",
-    "titel": "Six semaines Q6, ordre de réception inversé",
-    "erwartet": "−1 dans les deux ordres",
+    "titel": "Sechs Wochen Q6, Reihenfolge des Eingangs getauscht",
+    "erwartet": "−1 in beiden Reihenfolgen",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -703,8 +703,8 @@
    {
     "id": "R47",
     "abschnitt": "18.4",
-    "titel": "Zéro mesuré, absence, 3 paires, série constante, années",
-    "erwartet": "Non interprétable si trop court",
+    "titel": "Gemessene Null, Fehlen, 3 Paare, konstante Reihe, Jahre",
+    "erwartet": "Nicht auswertbar, wenn zu kurz",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -715,8 +715,8 @@
    {
     "id": "R48",
     "abschnitt": "18.4",
-    "titel": "Deux lignes de 2 radios ; retransmission",
-    "erwartet": "Manque 2 ; retransmission sans manque",
+    "titel": "Zwei Zeilen à 2 Funkgeräte; doppelt übertragen",
+    "erwartet": "2 fehlen; doppelte Übertragung ohne Fehlmenge",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -729,8 +729,8 @@
    {
     "id": "R49",
     "abschnitt": "18.4",
-    "titel": "Demande déplacée au lendemain sur un autre site",
-    "erwartet": "Réemploi seulement si en état et livrable à temps",
+    "titel": "Bedarf auf den nächsten Tag an einer anderen Baustelle verschoben",
+    "erwartet": "Wiederverwendung nur, wenn in Ordnung und rechtzeitig lieferbar",
     "motor": {
      "agent": "R-C",
      "modul": "src/modules/v2/ressourcen"
@@ -741,8 +741,8 @@
    {
     "id": "R50",
     "abschnitt": "18.4",
-    "titel": "Dossier vérifié, titre expiré, preuve non lue, contrôle en attente",
-    "erwartet": "Aucun candidat incertain ne rend prêt",
+    "titel": "Dossier geprüft, Nachweis abgelaufen, Nachweis nicht gelesen, Kontrolle offen",
+    "erwartet": "Kein unsicherer Kandidat macht „bereit“",
     "motor": {
      "agent": "R-B",
      "modul": "src/modules/v2/personal"
@@ -753,8 +753,8 @@
    {
     "id": "R51",
     "abschnitt": "18.4",
-    "titel": "280,5 Std. planifiées, 211,5 Std. confirmées",
-    "erwartet": "69 Std. à examiner, 75,4 %",
+    "titel": "280,5 Std. geplant, 211,5 Std. bestätigt",
+    "erwartet": "69 Std. zu prüfen, 75,4 %",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -765,8 +765,8 @@
    {
     "id": "R52",
     "abschnitt": "18.4",
-    "titel": "Lage lundi et Ziele 7–15 alignés",
-    "erwartet": "Dates, base, dernier maillon visibles",
+    "titel": "Lage am Montag und Ziele 7–15 abgeglichen",
+    "erwartet": "Daten, Basis und letztes Glied sichtbar",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -777,8 +777,8 @@
    {
     "id": "R53",
     "abschnitt": "18.4",
-    "titel": "43 journées sur 176, 356 points partagés",
-    "erwartet": "24 %, 133 ouvertes, file commune indépendante",
+    "titel": "43 Tage von 176, 356 geteilte Punkte",
+    "erwartet": "24 %, 133 offen, gemeinsame Liste unabhängig",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -789,8 +789,8 @@
    {
     "id": "R54",
     "abschnitt": "18.4",
-    "titel": "Sept justificatifs sans montant",
-    "erwartet": "Total inconnu, sous-total et zéros identifiables",
+    "titel": "Sieben Belege ohne Betrag",
+    "erwartet": "Summe unbekannt, Teilsumme und Nullen erkennbar",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -801,8 +801,8 @@
    {
     "id": "R55",
     "abschnitt": "18.4",
-    "titel": "Planning non lu, semaine vide, prévision sans semaine close ; 100/96/90/82",
-    "erwartet": "Aucun zéro fictif, écarts jamais additionnés",
+    "titel": "Plan nicht gelesen, leere Woche, Prognose ohne abgeschlossene Woche; 100/96/90/82",
+    "erwartet": "Keine erfundene Null, Abweichungen nie addiert",
     "motor": {
      "agent": "R-A",
      "modul": "src/modules/v2/l0"
@@ -813,8 +813,8 @@
    {
     "id": "R56",
     "abschnitt": "18.4",
-    "titel": "Niveau 4, catalogue lu (témoin 765/661/104 « Stand 14.12 », changé par AUTO-MAX le 17.12), aucune opération",
-    "erwartet": "Les chiffres du catalogue lu, jamais le témoin ; zéro exécution ; deux relances, un dossier",
+    "titel": "Stufe 4, Katalog gelesen (Zeuge 765/661/104 „Stand 14.12“, am 17.12 geändert), keine Ausführung",
+    "erwartet": "Die Zahlen des gelesenen Katalogs, nie der Zeuge; null Ausführungen; zwei Erinnerungen, ein Dossier",
     "motor": {
      "agent": "T-D",
      "modul": "src/modules/v2/autonomie"
@@ -825,8 +825,8 @@
    {
     "id": "R57",
     "abschnitt": "18.4",
-    "titel": "Échange accepté, absent du plan",
-    "erwartet": "« accepté · à inscrire »",
+    "titel": "Tausch angenommen, nicht im Plan",
+    "erwartet": "„angenommen · einzutragen“",
     "motor": {
      "agent": "T-A",
      "modul": "src/modules/v2/dossier"
@@ -837,8 +837,8 @@
    {
     "id": "R58",
     "abschnitt": "18.4",
-    "titel": "Covoiturage du lendemain, conducteur changé",
-    "erwartet": "Dernière analyse et déclencheur ; recalcul ; aucune confirmation déduite",
+    "titel": "Fahrgemeinschaft am nächsten Tag, Fahrer gewechselt",
+    "erwartet": "Letzte Analyse und Auslöser; neu gerechnet; keine Bestätigung abgeleitet",
     "motor": {
      "agent": "T-D",
      "modul": "src/modules/v2/autonomie"
@@ -851,8 +851,8 @@
    {
     "id": "R59",
     "abschnitt": "18.4",
-    "titel": "Niveaux 1–5, Lexoffice > 72 h, geste de paie",
-    "erwartet": "Aucune transmission automatique ; paie humaine",
+    "titel": "Stufen 1–5, Lexoffice über 72 Std., Geste der Lohnabrechnung",
+    "erwartet": "Keine automatische Übertragung; Lohn bleibt beim Menschen",
     "motor": {
      "agent": "T-D",
      "modul": "src/modules/v2/autonomie"
@@ -863,8 +863,8 @@
    {
     "id": "R60",
     "abschnitt": "18.4",
-    "titel": "Location, lit 70 €, plafond 470 €",
-    "erwartet": "480 €, +10 €, +15 € ; repli 320 € ou 410 €",
+    "titel": "Miete, Bett 70 €, Obergrenze 470 €",
+    "erwartet": "480 €, +10 €, +15 €; Ausweichen 320 € oder 410 €",
     "motor": {
      "agent": "T-B",
      "modul": "src/modules/v2/ziel"
