@@ -375,3 +375,6 @@ c3/oubli-gehalten-sie-1221	63cf939c68	prod (hotfix oubli n°138, Sie dans les er
 c3/oubli-huelle-ohne-pont-1221	56c55a20a4	prod (hotfix oubli n°138, build sans pont ; c2-cles-2bis à 93 avec graph_uk_id)	n°138
 c3/innen-real-1220	11d4044db9	prod (hotfix n°137, intérieurs domaines ; clé déjà AN : effet immédiat)	n°137
 c3/rouges-cles-ef-1221	3d033c3f22	prod (banc seul, aucun effet visible)	n°138 E+F
+c3/np-tout-corr-1220	f97bba1b73	POSÉ PROD 0afe1b8d7f 21.12 00:43Z (h50)
+c3/oubli-ad4-urlaub-anteilig-1221	3d8a03f666	POSÉ PROD 0afe1b8d7f 21.12 00:43Z (h50, oubli du 11.11)
+c3/oubli-bestand-bewegung-1221	9130fb05f5	POSÉ PROD 0afe1b8d7f 21.12 00:43Z (h50, oubli du 19.12)

@@ -990,3 +990,8 @@ Relevé : docs/plan-1217/controle/OUBLIS-PAS-EN-PROD-1221.md (6 890 branches, fi
 - Les 9 CLÉ ÉTEINTE (couche V2 sous la ville, ecran_stadt) : ordre du Chef « tout le concept dans le Planspiel, rien d'éteint » → OUI, la rendre visible dans le Planspiel. Lot derrière clé planspiel:*_1221 AUS, puis je l'allume.
 - Les 72 MANQUE : les 13 lots (L1–L14) sont la priorité 1 avec les rouges. Chaque PRÊT avec capture 390 de la partie du concept faisable. Je pose chaque PRÊT dès qu'il arrive, même la nuit.
 - m3/t42-plan-a-1114 (P122 plan:schreiben_eine_lesung, P21, P40, P42, P50, P51) : examinez-la comme les oubliés C (verdict PRÊT ou REMPLACÉ PAR avec preuve).
+
+## n°143 — COORD2 21.12 00:46Z
+- FAIT : PROD = 0afe1b8d7f (5dbcd8167e + np-tout-corr f97bba1b73 + oubli ad4 3d8a03f666 + oubli bestand 9130fb05f5), index servi index-DvBtsDWm.js, smoke 8/8, chk 0. 485 fichiers de bancs : rouges identiques à la prod sauf banc-croise-8-1-1219 CORRIGÉ.
+- FAIT clés AN : verwaltung:ad4_urlaub_anteilig, fix:bestand_aus_bewegungen_1219.
+- ad4 écart (2) : App.jsx et resturlaub.js appellent encore le calcul direct quand urlaub_saisie_fest est AUS → vérifiez l'état de urlaub_saisie_fest en prod et, s'il faut, lot pour que le prorata passe partout.
