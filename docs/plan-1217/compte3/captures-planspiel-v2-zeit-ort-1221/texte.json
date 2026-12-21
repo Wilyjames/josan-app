@@ -1,0 +1,58 @@
+{
+ "avant-19-zeit": {
+  "titel": "AVANT · Planspiel › Karte › « Zeit » (clé AUS : la fiche d'hier)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "← Zurück Stadt › Zeit Einstellen KW 52 · 2026 Zeit Stand 21.12.2026 · KW 52 · 2026 · Motor · 1 · Quartier · 1 · · · · · · · · · · · · Zeit · 55 +43 weitere ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ },
+ "apres-zeit-oben": {
+  "titel": "APRÈS · Planspiel › Karte › « Zeit » › intérieur (haut)",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "← Zurück Stadt Zeit Einstellen Zeit im Zwilling Was der Zwilling wann wusste, was er vorhersagt, wie gut seine Vorhersagen waren und wann er neu rechnen muss. Alle Objekte des Orts „Zeit“ Fehlende Personentage und offene Stellen Zwei Zahlen, die zusammen stehen: wie viele Personentage rechnerisch fehlen, und wie viele offene Stellen geprüft und machbar sind. Deckung nicht gemessen Misst: Fehlende Personentage je Funktion gegen die bekannte Kapazität Fehlt noch: Uhrzeiten, gemeinsame Identität mehrfach qualifizierter Personen, Verfügbarkeitstage Machbarkeit nicht gemessen Misst: Prüfung je Baustelle und Tag; ein Block kann mehrere Posten haben Fehlt noch: eine gleichzeitige Lösung mit Mitteln und Bestätigungen Beide Zahlen stimmen: sie messen Verschiedenes. Wie viele Personen fehlen, sagt erst die gemeinsame Prüfung nach Tag, Ort und Funktion. Bezugszeit, vier Daten je Fakt, Prognose gegen Ist Jeder Fakt zeigt vier Daten: Wirkung, Meldung, Eingang bei Josan, letzte Prüfung. Jede Vorhersage wird an ihrem Stichtag mit dem Ist verglichen. Bezugszeit, Prognose gegen Ist, Prognosefehler je Horizont: nicht verfügbar Vier Daten je Fakt: nicht verfügbar Damals gewusst, heute bekannt: nicht verfügbar Folgewoche: ursprüngliche und neu berechnete Variante Ist die nächste Woche gelesen? Nach einer neuen Version des Wochenplans bleibt die ursprüngliche Variante erhalten; die neu berechnete steht daneben, mit den betroffenen Posten. Folgewoche · Lesung und Variante: nicht verfügbar Variante"
+ },
+ "apres-2-3": {
+  "titel": "APRÈS · §2.3 Fehlende Personentage und offene Stellen",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Fehlende Personentage und offene Stellen Zwei Zahlen, die zusammen stehen: wie viele Personentage rechnerisch fehlen, und wie viele offene Stellen geprüft und machbar sind. Deckung nicht gemessen Misst: Fehlende Personentage je Funktion gegen die bekannte Kapazität Fehlt noch: Uhrzeiten, gemeinsame Identität mehrfach qualifizierter Personen, Verfügbarkeitstage Machbarkeit nicht gemessen Misst: Prüfung je Baustelle und Tag; ein Block kann mehrere Posten haben Fehlt noch: eine gleichzeitige Lösung mit Mitteln und Bestätigungen Beide Zahlen stimmen: sie messen Verschiedenes. Wie viele Personen fehlen, sagt erst die gemeinsame Prüfung nach Tag, Ort und Funktion."
+ },
+ "apres-13-2-13-4-13-5": {
+  "titel": "APRÈS · §13.2 / §13.4 / §13.5 Bezugszeit, vier Daten, Prognose gegen Ist",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Bezugszeit, vier Daten je Fakt, Prognose gegen Ist Jeder Fakt zeigt vier Daten: Wirkung, Meldung, Eingang bei Josan, letzte Prüfung. Jede Vorhersage wird an ihrem Stichtag mit dem Ist verglichen. Bezugszeit, Prognose gegen Ist, Prognosefehler je Horizont: nicht verfügbar Vier Daten je Fakt: nicht verfügbar Damals gewusst, heute bekannt: nicht verfügbar"
+ },
+ "apres-13-6": {
+  "titel": "APRÈS · §13.6 Folgewoche, Variante ursprünglich / neu berechnet",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Folgewoche: ursprüngliche und neu berechnete Variante Ist die nächste Woche gelesen? Nach einer neuen Version des Wochenplans bleibt die ursprüngliche Variante erhalten; die neu berechnete steht daneben, mit den betroffenen Posten. Folgewoche · Lesung und Variante: nicht verfügbar Variante · ursprünglich und neu berechnet: nicht verfügbar"
+ },
+ "apres-16-8": {
+  "titel": "APRÈS · §16.8 Neu rechnen oder neue Zustimmung",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "Neu rechnen oder neue Zustimmung Ein Motor, eine Tabelle: was sich ändert, was neu geprüft wird, und was der Zwilling dann tut. Uhrzeit oder Qualifikation geändert Neu geprüft: Betroffene Posten, benachbarte Schichten, Besatzungen und konkurrierende Baustellen Gruppe neu zuteilen. Freigabe neu prüfen, wenn sich die Folgen ändern. Entscheidung des Motors: neu rechnen · neue Zustimmung einholen, wenn sich die Folgen ändern Bett storniert, Bestand reduziert oder Fahrzeug weg Neu geprüft: Alle Verbräuche, die an dieser Reservierung oder diesem Artikel an denselben Tagen hängen Fehlstellen wiederherstellen und Exposition neu rechnen. Unabhängige Reservierungen bleiben. Entscheidung des Motors: neu rechnen Befund oder LN korrigiert Neu geprüft: Messungen des Postens, Leistungszeitraum, Ergebnis des Dossiers und Vergleiche Datierte Revision veröffentlichen. Der Befund zum Entscheidungszeitpunkt bleibt erhalten. Entscheidung des Motors: neu rechnen Recht, Mandat oder Vertretung geändert Neu geprüft: Noch nicht gestartete Gesten und das Lesen des Dossiers Rechte neu prüfen, betroffene Gesten aussetzen, bei Bedarf neu zuweisen. Entscheidung des Motors: neue Zustimmung einholen Nur die Bezeichnung geändert Neu geprüft: Anzeige und Suche des Dossiers Belege und Freigaben bleiben, Identität, Entscheidung und Wirkung sind unverändert. Entscheidung des Motors: bleibt, wie es ist"
+ },
+ "apres-andere-profil": {
+  "titel": "APRÈS · profil hors Leitung : la fiche d'hier",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "← Zurück Stadt › Zeit Einstellen KW 52 · 2026 Zeit Stand 21.12.2026 · KW 52 · 2026 · Motor · 1 · Quartier · 1 · · · · · · · · · · · · Zeit · 55 +43 weitere ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ },
+ "apres-objekte": {
+  "titel": "APRÈS · « Alle Objekte des Orts „Zeit“ » : l'intérieur d'hier, gardé",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "text": "← Zurück Stadt › Zeit › Zeit KW 52 · 2026 Zeit Stand 21.12.2026 · KW 52 · 2026 · Motor · 1 · Quartier · 1 · · · · · · · · · · · · Zeit · 55 +43 weitere ✓ In Ordnung ◷ Offen ! Achtung · Ohne Zustand"
+ }
+}

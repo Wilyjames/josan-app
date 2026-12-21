@@ -18,11 +18,17 @@ import { ansichtenVon } from "../../../lib/roles.js";
 import { zentraleWas, zentraleAn, zentraleLesen, quartiereAn, quartiereLesen, quellenStempelAn, quellenZeiten } from "./montagen.js";
 import { stempelAusInnen } from "../../v2/quellen/stempel.js";
 import { assistentStimmeWas, assistentStimmeLesen, ASSISTENT_STIMME_DOMAENE } from "./assistentStimme1221.js";   // L10 P-V2-ASSISTENT-STIMME 1221 (clé planspiel:v2_assistent_stimme_1221 AUS : rien)
+import { zeitOrtWas, zeitOrtLesen, ZEIT_ORT_DOMAENE, ZEIT_ORT_ELEMENT, ZEIT_ORT_OBJEKTE, ZEIT_ORT_ANSICHT } from "./zeitOrt1221.js";   // L3 P-V2-ZEIT-ORT 1221 (planspiel:v2_zeit_ort_1221 ; AUS : null, le clic d'hier)
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
 import { ZEIT_ART, ZEIT_NUR_LESEN, zeitVonMontag } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
+import { piedFuer } from "./innenPied1221.js";   // PLANSPIEL 1221 (ordre n°138) : un pied sous l'intérieur d'un lieu, un fichier par lot (host/pied1221/*.js) ; clés AUS : rien chargé, aucun pied
 import { kwGrenzen } from "../lesen/innen/kw.js";   // ABLÄUFE 1218 : la semaine qu'une vue demande (« 2026-W50 ») → son lundi
 import { wennR3Was, wennR3Lesen, WENN_R3_DOMAENE, WENN_R3_ELEMENT, WENN_R3_OBJEKTE } from "./wennR31221.js";   // L5 P-V2-WENN-R3 1221 (planspiel:v2_wenn_r3_1221 ; AUS : null, le clic d'hier)
+import { dossierInnenAn, dossierLesen, DOSSIER_ZIEL, DOSSIER_DOMAENE, DOSSIER_TUER_DOMAENEN, DOSSIER_TITEL } from "./dossierInnen1221.js";   // P-V2-DOSSIER-INNEN 1221 (planspiel:v2_dossier_innen_1221, AUS : rien)
 import { gedaechtnisOrtWas, gedaechtnisOrtLesen, GEDAECHTNIS_ORT_DOMAENE } from "./gedaechtnisOrt1221.js";   // L6 P-V2-GEDAECHTNIS-ORT 1221 (planspiel:v2_gedaechtnis_ort_1221, AUS : rien)
+
+/** P-V2-DOSSIER-INNEN 1221 : la vue du niveau « Dossier », chargée à sa première ouverture (clé AUS : jamais). */
+export const DOSSIER_ANSICHT = () => import("./DossierInnen1221.jsx");
 
 // les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
 export const MONTAGE_LESER = Object.freeze({
@@ -118,11 +124,13 @@ export function refAus(ref, zielDomaene = null) {
 export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBauen = createRoot, zielTabelle = ZIEL_TABELLE, montageLeser = MONTAGE_LESER }) {
   const optWas = () => ({ an, appBaustellen: app.baustellen || null, quellen: app._innenQ || null });
   let ohneWennR3 = 0;   // L5 1221 : pendant la lecture de « Alle Objekte des Orts », « org.sim » garde son intérieur d'hier (pas de boucle)
+  let ohneZeitOrt = 0;   // L3 1221 : pendant la lecture de « Alle Objekte des Orts », « ort.zeit » garde son intérieur d'hier (pas de boucle)
   const was = (id) => {
     try { const st = innenMotorAn(an) ? assistentStimmeWas(id, an ? { an } : {}) : null; if (st) return st; } catch { /* son intérieur */ }   // L10 1221 : « Stimme » + Josan-Assistent (AUS : null)
     try { const z = innenMotorAn(an) && !ohneWennR3 ? wennR3Was(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }   // L5 1221 : le lieu « Probe » → les écrans R3 (AUS : null)
     // MONTAGES · E6 : un élément de l'Autopilot ouvre la Zentrale (clé du quartier ET Leitung ; sinon son intérieur)
     try { const z = innenMotorAn(an) ? zentraleWas(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }
+    try { const z = innenMotorAn(an) && !ohneZeitOrt ? zeitOrtWas(id, { profil, ...(an ? { an } : {}) }) : null; if (z) return z; } catch { /* son intérieur */ }   // L3 1221 : le lieu « Zeit » → l'écran Zeit V2 (AUS : null)
     try { const g = innenMotorAn(an) ? gedaechtnisOrtWas(id, { profil, ...(an ? { an } : {}) }) : null; if (g) return g; } catch { /* son intérieur */ }   // L6 1221 : le Gedächtnis V2 (AUS : null)
     try { return innenWas(id, optWas()); } catch { return null; }
   };
@@ -130,11 +138,17 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   const LESEMINUTE = new WeakMap();
   const gelesenUm = (r) => { try { if (r && r.modell && typeof r.modell === "object") LESEMINUTE.set(r.modell, Math.floor(Date.now() / 60000)); } catch { /* modèle gelé */ } return r; };
   const lesen = async (ref) => {
+    if (ref === DOSSIER_ZIEL && dossierInnenAn(an)) return dossierLesen({ ...(an ? { an } : {}) });   // P-V2-DOSSIER-INNEN 1221 (AUS : le chemin d'hier)
     if (ref && typeof ref === "object" && ref.domaene === "zentrale") {   // MONTAGES · E6
       if (!zentraleAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "zentrale" };
       let L = null; try { L = await montageLeser.zentrale(); } catch { return { art: "fehler", domaene: "zentrale" }; }
       const nurJetzt = app.zeit && app.zeit.jetzt === false ? { roh: async () => null, schutz: () => null } : {};   // ZEIT 1218 : hors « Jetzt », le Steuerpult et les plafonds (lus pour maintenant) ne sont pas passés → « nicht gelesen » (AUS : app.zeit absent)
       return gelesenUm(await zentraleLesen(ref, { profil, heute, ...L, ...nurJetzt }));
+    }
+    if (ref && typeof ref === "object" && ref.domaene === ZEIT_ORT_DOMAENE || ref === ZEIT_ORT_OBJEKTE) {   // L3 1221 (AUS : « aus », rien lu) ; « Alle Objekte des Orts » : l'intérieur d'hier, sans le montage
+      const w0 = (() => { try { return innenWas(ZEIT_ORT_ELEMENT, optWas()); } catch { return null; } })();
+      if (ref === ZEIT_ORT_OBJEKTE) { if (!(w0 && w0.art === "innen")) return { art: "kein", id: ZEIT_ORT_ELEMENT, text: "Kein Inneres." }; ohneZeitOrt += 1; try { return await lesen(w0.ref); } finally { ohneZeitOrt -= 1; } }
+      return zeitOrtLesen(ref, { profil, heute, objekte: !!(w0 && w0.art === "innen"), ...(an ? { an } : {}) });
     }
     if (ref && typeof ref === "object" && ref.domaene === "quartiere") {   // MONTAGES · E5
       if (!quartiereAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "quartiere" };
@@ -204,7 +218,24 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   // onAblauf (l'Ablauf suivant, un niveau de plus dans la pile : « ablauf:<id> ») ; les autres vues reçoivent ablaufZiel (PLANSPIEL-2 :
   // la ligne d'un Ablauf qui a un intérieur porte « Ablauf öffnen » → onZiel("ablauf:<id>")) — pas la vue de l'Ablauf ouvert (« Danach »)
   const MIT = { ablauf: new WeakMap(), andere: new WeakMap() };   // une enveloppe par vue et par sorte (React ne remonte pas la vue)
+  // P-V2-DOSSIER-INNEN 1221 (clé AN seulement) : la barre des lieux du Zwilling et de chaque Ablauf porte « Dossier » (un niveau de
+  // plus : DOSSIER_ZIEL) ; le niveau charge sa vue. AUS : ansichtMitAblauf tel quel, aucune enveloppe.
+  const TUER = new WeakMap();
   const ansichtMit = async (domaene) => {
+    if (!dossierInnenAn(an)) return ansichtMitAblauf(domaene);
+    if (domaene === DOSSIER_DOMAENE) { try { return (await DOSSIER_ANSICHT()).default; } catch { return null; } }   // hors du registre des vues : chargée ici, à la demande
+    const A = await ansichtMitAblauf(domaene);
+    if (typeof A !== "function" || !DOSSIER_TUER_DOMAENEN.includes(domaene)) return A;
+    if (TUER.has(A)) return TUER.get(A);
+    const W = function MitDossierTuer(p) {
+      const tuer = <button type="button" className="pli-kn pli-einst" data-geste="planspiel-v2-dossier" onClick={() => { if (typeof p.onZiel === "function") p.onZiel(DOSSIER_ZIEL); }}>{DOSSIER_TITEL}</button>;
+      return <A {...p} aktionen={<>{p.aktionen || null}{tuer}</>} />;
+    };
+    TUER.set(A, W);
+    return W;
+  };
+  const ansichtMitAblauf = async (domaene) => {
+    if (domaene === ZEIT_ORT_DOMAENE) { try { const m = await ZEIT_ORT_ANSICHT(); return (m && m.default) || null; } catch { return null; } }   // L3 1221 : la vue du lieu « Zeit » (seulement si le montage a rendu « zeitort »)
     const A = await ansichtLaden(domaene);
     if (typeof A !== "function" || !innenDomaeneAn("ablauf", an)) return A;
     const je = domaene === "ablauf" ? MIT.ablauf : MIT.andere;
@@ -222,7 +253,12 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
     s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtMit} standZusatz={standZusatz} kopfZeile={zeitZeile()}
-      fokusHalten={innenDomaeneAn("ablauf", an)} />);   // ABLÄUFE 1218 : clé AUS, la couche d'hier
+      fokusHalten={innenDomaeneAn("ablauf", an)} {...(s.Fuss ? { fuss: <s.Fuss {...s.fussProps} {...fussDazu(s)} /> } : {})} />);   // ABLÄUFE 1218 : clé AUS, la couche d'hier · PLANSPIEL 1221 : sans pied, la couche d'hier
+  };
+  // PLANSPIEL 1221 : le pied du lieu ouvert (host/innenPied1221.js), chargé à la demande ; ses props relues à chaque rendu (dazu)
+  const fussDazu = (s) => { try { return s.pied && typeof s.pied.dazu === "function" ? s.pied.dazu(app) || {} : {}; } catch { return {}; } };
+  const fussLaden = (s, f) => {
+    Promise.resolve().then(() => f.pied.laden()).then((F) => { if (app._innenSchicht === s && typeof F === "function") { s.Fuss = F; s.pied = f.pied; s.fussProps = f.props; malen(); } }, () => { /* pas chargé : la couche d'hier */ });
   };
   const schliessen = () => {
     const s = app._innenSchicht; app._innenSchicht = null;
@@ -242,6 +278,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0,
       zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen && !ablauf ? () => { schliessen(); einstellen(); } : null } };
     malen();
+    const f = piedFuer(id, an ? { an } : {}); if (f) fussLaden(app._innenSchicht, f);   // PLANSPIEL 1221 (clés AUS : rien)
     return true;
   };
   // MONTAGES · E5 : le bouton « Quartiere » de l'en-tête (clés ET profil du bureau ; sinon rien ne s'ouvre)

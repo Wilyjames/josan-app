@@ -15,12 +15,15 @@ import path from "node:path";
 const HIER = path.dirname(new URL(import.meta.url).pathname);
 const DEPOT = path.resolve(HIER, "../..");
 const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([a-z-]+)(?:=(.*))?$/.exec(a); return m ? [m[1], m[2] ?? true] : [a, true]; }));
-const AUS = path.join(DEPOT, typeof ARG.sortie === "string" ? ARG.sortie : "docs/plan-1217/compte3/captures-planspiel-carte-1221");   // L3 1221 : --sortie=<dossier> (défaut : la carte)
+// L2/L8/L9 1221 (C3) : --lot=<nom> → vues-<nom>.mjs, sortie captures-planspiel-<nom>-1221/ ; --tz=UTC (défaut Europe/Berlin) · L3 1221 : --sortie=<dossier>, --vues=<fichier> (fusion : les deux)
+const LOT = typeof ARG.lot === "string" && /^[a-z-]+$/.test(ARG.lot) ? ARG.lot : null;
+const TZ = typeof ARG.tz === "string" ? ARG.tz : "Europe/Berlin";
+const AUS = path.join(DEPOT, typeof ARG.sortie === "string" ? ARG.sortie : LOT ? `docs/plan-1217/compte3/captures-planspiel-${LOT}-1221` : "docs/plan-1217/compte3/captures-planspiel-carte-1221");
 const SZENE = "scripts/planspiel-carte-1221/szene/carte.html";
-const { VUES } = await import(path.join(HIER, typeof ARG.vues === "string" ? ARG.vues : "vues.mjs"));   // L3 1221 : --vues=<fichier> (défaut : la carte)
+const { VUES } = await import(path.join(HIER, typeof ARG.vues === "string" ? ARG.vues : LOT ? `vues-${LOT}.mjs` : "vues.mjs"));
 
 async function oeffnen(browser, basis, query) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "light", timezoneId: "Europe/Berlin", locale: "de-DE", hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "light", timezoneId: TZ, locale: "de-DE", hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
   const page = await ctx.newPage(); const fehler = [];
   page.on("pageerror", (e) => fehler.push(e.message.slice(0, 200)));
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); return r.abort(); });
@@ -65,14 +68,15 @@ async function main() {
       try { notiz = (await v.tun(page)) || ""; } catch (e) { ok = false; notiz = String(e.message).slice(0, 200); }
       await page.waitForTimeout(700);
       const bild = `${v.id}.jpg`;
-      await page.screenshot({ path: path.join(AUS, bild), type: "jpeg", quality: 60, fullPage: !!v.voll });
+      if (!(LOT && TZ !== "Europe/Berlin")) await page.screenshot({ path: path.join(AUS, bild), type: "jpeg", quality: 60, fullPage: !!v.voll });   // lot en UTC : le texte seulement (texte-utc.json)
       const text = await page.evaluate((sel) => { const x = sel ? document.querySelector(sel) : null; return ((x || document.body).innerText || "").replace(/\s+/g, " ").trim().slice(0, 1500); }, v.text || null);
-      texte[v.id] = { titel: v.titel, ok, notiz, fehler, text };
+      texte[v.id] = { titel: v.titel, ok, notiz, fehler, text, ...(LOT ? { tz: TZ } : {}) };
       process.stderr.write(`${v.id} : ${ok ? "ok" : "ÉCHEC"} ${notiz}\n`);
       await ctx.close();
     }
-    const alt = fs.existsSync(path.join(AUS, "texte.json")) ? JSON.parse(fs.readFileSync(path.join(AUS, "texte.json"), "utf8")) : {};
-    fs.writeFileSync(path.join(AUS, "texte.json"), JSON.stringify({ ...alt, ...texte }, null, 1) + "\n");
+    const TJ = LOT && TZ !== "Europe/Berlin" ? "texte-utc.json" : "texte.json";
+    const alt = fs.existsSync(path.join(AUS, TJ)) ? JSON.parse(fs.readFileSync(path.join(AUS, TJ), "utf8")) : {};
+    fs.writeFileSync(path.join(AUS, TJ), JSON.stringify({ ...alt, ...texte }, null, 1) + "\n");
   } finally { await browser.close(); await server.close(); }
 }
 await main();

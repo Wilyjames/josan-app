@@ -1,30 +1,24 @@
 // ============================================================
 //  L6 P-V2-GEDAECHTNIS-ORT · 21.12.2026 — la VUE du lieu « Gedächtnis » (clé planspiel:v2_gedaechtnis_ort_1221 AN seulement ;
 //  AUS : ce morceau n'est jamais chargé). Elle ne dessine rien de neuf : la vue d'hier du lieu (ansichtFuer("zwilling"), la même
-//  qu'hier pour ce lieu, dessin compris) puis, dessous, les écrans V2 EXISTANTS montés tels quels :
-//   ① « Ergebnis, Beweise, Lektion » = la Zwilling-Steuerung (V2Steuerung, v2/ansicht/zwilling/V2Zwilling.jsx), SEUL hôte de
-//      l'Ergebniskontrolle : son bouton « Ergebniskontrolle » ouvre l'écran (clés concept:v2_ecran_steuerung_1218 ou
-//      concept:v2_steuerung_echt_1219, puis concept:v2_zwilling_suite_1218 et concept:v2_ergebnis_1218, les siennes) ;
-//   ② « Nutzen für Josan » = nutzenDazu (v2/ansicht/nutzen/V2Nutzen.jsx, le relais de l'écran Pilot ; sa clé
-//      concept:v2_ecran_nutzen_1219, Geschäftsführung / Administrator).
-//  Un écran dont la clé est aus : une ligne le dit (quel Schalter), rien d'autre — jamais un écran inventé à sa place.
+//  qu'hier pour ce lieu, dessin compris) puis, dessous, le bloc « Was die V2 sich merkt » et ses deux parties.
+//  CORRECTIF K-PS-QUART2 (21.12, garde zeit V2_HOSTS) : ce fichier n'est PAS un hôte inscrit de la V2 et la liste V2_HOSTS ne
+//  change pas (COORD2 n°146). Aucun hôte inscrit n'expose la Zwilling-Steuerung (V2Steuerung) ni le relais nutzenDazu : les cinq
+//  imports de src/modules/v2 sont retirés. Les deux parties disent « nicht verfügbar » (BLOQUÉ, cause : pas de voie sans nouvel
+//  hôte V2). Un hôte peut toujours les fournir par les props (Ergebnis, nutzen) ; sans elles, rien n'est inventé.
 // ============================================================
 import InnenAnsicht from "../lesen/innen/ansicht/InnenAnsicht.jsx";
-import { V2Steuerung } from "../../v2/ansicht/zwilling/V2Zwilling.jsx";   // l'hôte UNIQUE de l'Ergebniskontrolle (banc ergebnis-1218 : « le lien est posé par la Steuerung »)
-import { v2SteuerungAn, V2_ECRAN_STEUERUNG } from "../../v2/ansicht/zwilling/schalter.js";
-import { steuerungEchtAn } from "../../v2/ansicht/zwilling/steuerungEcht.jsx";
-import { nutzenDazu } from "../../v2/ansicht/nutzen/V2Nutzen.jsx";
-import { V2_ECRAN_NUTZEN } from "../../v2/ansicht/nutzen/schalter.js";
 
 export const TEXT = Object.freeze({
   titel: "Was die V2 sich merkt",
   satz: "Hier liest du, was eine Entscheidung bewirkt hat, wie sicher das belegt ist, welche Lektion daraus wird und was die V2 Josan bringt. Nur Lesen: hier wird nichts übernommen.",
   ergebnis: "Ergebnis, Beweise, Lektion",
-  ergebnisWas: "Der Abend-Rückblick: was besser wurde, was offen bleibt, die sechs Beweisstufen und die Lektion. Tippe unten in der Zwilling-Steuerung auf „Ergebniskontrolle“.",
+  ergebnisWas: "Der Abend-Rückblick: was besser wurde, was offen bleibt, die sechs Beweisstufen und die Lektion.",
   nutzen: "Nutzen für Josan",
   nutzenWas: "Was die V2 bringt: zehn Messgrößen, jede gemessen oder „nicht gemessen“.",
-  aus: (k) => `Ausgeschaltet: der Schalter „${k}“ ist nicht an.`,
-  nutzenNicht: (k) => `Nicht sichtbar: der Schalter „${k}“ ist nicht an, oder dein Profil ist nicht Geschäftsführung.`,
+  nichtVerfuegbar: "Hier nicht verfügbar.",
+  ergebnisWo: "Die Ergebniskontrolle bleibt in der Zwilling-Steuerung erreichbar (Schaltfläche „Ergebniskontrolle“).",
+  nutzenWo: "Der Nutzen bleibt im Pilot-Bildschirm erreichbar.",
 });
 
 export const GEDAECHTNIS_ORT_CSS = `
@@ -36,12 +30,13 @@ export const GEDAECHTNIS_ORT_CSS = `
 .ps1215 .pg-v2-aus{padding:.5rem .75rem;border:1px dashed var(--linie,#9AAAB6);border-radius:.625rem;color:var(--tx-muted,#5B6B78)}
 `;
 
-/** Le bloc V2 (rendu seul : banc) ; `profil` = le profil de la ville (drole). `Ergebnis` : l'hôte de l'écran (la Zwilling-Steuerung). */
-const steuerungDa = () => v2SteuerungAn() || steuerungEchtAn();
-export function GedaechtnisV2({ profil = null, ergebnisAn = steuerungDa, nutzen = nutzenDazu, Ergebnis = V2Steuerung } = {}) {
+/** Le bloc V2 (rendu seul : banc) ; `profil` = le profil de la ville (drole). `Ergebnis` / `nutzen` : fournis par un hôte
+ *  seulement (aucun par défaut : ce fichier n'importe pas la V2) ; absents → la partie dit « nicht verfügbar ». */
+const nie = () => false;
+export function GedaechtnisV2({ profil = null, ergebnisAn = nie, nutzen = null, Ergebnis = null } = {}) {
   const LEER = <span data-pg-v2-leer="" hidden />;
-  let n = LEER; try { n = nutzen(LEER, profil ? { drole: profil } : null); } catch { n = LEER; }
-  let eAn = false; try { eAn = ergebnisAn() === true; } catch { eAn = false; }
+  let n = LEER; try { n = typeof nutzen === "function" ? nutzen(LEER, profil ? { drole: profil } : null) : LEER; } catch { n = LEER; }
+  let eAn = false; try { eAn = typeof Ergebnis === "function" && ergebnisAn() === true; } catch { eAn = false; }
   return (
     <section className="pg-v2" data-pg-v2="" aria-label={TEXT.titel}>
       <style>{GEDAECHTNIS_ORT_CSS}</style>
@@ -50,12 +45,12 @@ export function GedaechtnisV2({ profil = null, ergebnisAn = steuerungDa, nutzen 
       <div className="pg-v2-teil" data-teil="ergebnis">
         <h3>{TEXT.ergebnis}</h3>
         <p>{TEXT.ergebnisWas}</p>
-        {eAn ? <Ergebnis /> : <p className="pg-v2-aus" role="note" data-aus={V2_ECRAN_STEUERUNG}>{TEXT.aus(V2_ECRAN_STEUERUNG)}</p>}
+        {eAn ? <Ergebnis /> : <p className="pg-v2-aus" role="note" data-nicht-verfuegbar="ergebnis">{TEXT.nichtVerfuegbar} {TEXT.ergebnisWo}</p>}
       </div>
       <div className="pg-v2-teil" data-teil="nutzen">
         <h3>{TEXT.nutzen}</h3>
         <p>{TEXT.nutzenWas}</p>
-        {n === LEER ? <p className="pg-v2-aus" role="note" data-aus={V2_ECRAN_NUTZEN}>{TEXT.nutzenNicht(V2_ECRAN_NUTZEN)}</p> : n}
+        {n === LEER ? <p className="pg-v2-aus" role="note" data-nicht-verfuegbar="nutzen">{TEXT.nichtVerfuegbar} {TEXT.nutzenWo}</p> : n}
       </div>
     </section>
   );

@@ -1,0 +1,109 @@
+{
+ "quelle": "scripts/planspiel-zeit-ort-1221/zeit-ort-gen.mjs",
+ "einheitSchalter": "fix:v2_neubewerten_einheit_1220",
+ "teil23": {
+  "zeilen": [
+   {
+    "key": "deckung",
+    "libell": {
+     "satz": "Deckung nicht gemessen",
+     "zahl": "nicht gemessen",
+     "umfang": "",
+     "aktion": null,
+     "ton": "ungemessen"
+    },
+    "misst": "Fehlende Personentage je Funktion gegen die bekannte Kapazität",
+    "fehlt": "Uhrzeiten, gemeinsame Identität mehrfach qualifizierter Personen, Verfügbarkeitstage"
+   },
+   {
+    "key": "machbarkeit",
+    "libell": {
+     "satz": "Machbarkeit nicht gemessen",
+     "zahl": "nicht gemessen",
+     "umfang": "",
+     "aktion": null,
+     "ton": "ungemessen"
+    },
+    "misst": "Prüfung je Baustelle und Tag; ein Block kann mehrere Posten haben",
+    "fehlt": "eine gleichzeitige Lösung mit Mitteln und Bestätigungen"
+   }
+  ],
+  "erklaerung": "Beide Zahlen stimmen: sie messen Verschiedenes. Wie viele Personen fehlen, sagt erst die gemeinsame Prüfung nach Tag, Ort und Funktion."
+ },
+ "teil168": {
+  "aus": [
+   {
+    "key": "zeit_quali",
+    "aenderung": "Uhrzeit oder Qualifikation geändert",
+    "invalidierung": "Betroffene Posten, benachbarte Schichten, Besatzungen und konkurrierende Baustellen",
+    "entscheidung": "Gruppe neu zuteilen. Freigabe neu prüfen, wenn sich die Folgen ändern.",
+    "regel": null
+   },
+   {
+    "key": "bestand",
+    "aenderung": "Bett storniert, Bestand reduziert oder Fahrzeug weg",
+    "invalidierung": "Alle Verbräuche, die an dieser Reservierung oder diesem Artikel an denselben Tagen hängen",
+    "entscheidung": "Fehlstellen wiederherstellen und Exposition neu rechnen. Unabhängige Reservierungen bleiben.",
+    "regel": null
+   },
+   {
+    "key": "befund",
+    "aenderung": "Befund oder LN korrigiert",
+    "invalidierung": "Messungen des Postens, Leistungszeitraum, Ergebnis des Dossiers und Vergleiche",
+    "entscheidung": "Datierte Revision veröffentlichen. Der Befund zum Entscheidungszeitpunkt bleibt erhalten.",
+    "regel": null
+   },
+   {
+    "key": "recht",
+    "aenderung": "Recht, Mandat oder Vertretung geändert",
+    "invalidierung": "Noch nicht gestartete Gesten und das Lesen des Dossiers",
+    "entscheidung": "Rechte neu prüfen, betroffene Gesten aussetzen, bei Bedarf neu zuweisen.",
+    "regel": null
+   },
+   {
+    "key": "bezeichnung",
+    "aenderung": "Nur die Bezeichnung geändert",
+    "invalidierung": "Anzeige und Suche des Dossiers",
+    "entscheidung": "Belege und Freigaben bleiben, Identität, Entscheidung und Wirkung sind unverändert.",
+    "regel": null
+   }
+  ],
+  "an": [
+   {
+    "key": "zeit_quali",
+    "aenderung": "Uhrzeit oder Qualifikation geändert",
+    "invalidierung": "Betroffene Posten, benachbarte Schichten, Besatzungen und konkurrierende Baustellen",
+    "entscheidung": "Gruppe neu zuteilen. Freigabe neu prüfen, wenn sich die Folgen ändern.",
+    "regel": "neu rechnen · neue Zustimmung einholen, wenn sich die Folgen ändern"
+   },
+   {
+    "key": "bestand",
+    "aenderung": "Bett storniert, Bestand reduziert oder Fahrzeug weg",
+    "invalidierung": "Alle Verbräuche, die an dieser Reservierung oder diesem Artikel an denselben Tagen hängen",
+    "entscheidung": "Fehlstellen wiederherstellen und Exposition neu rechnen. Unabhängige Reservierungen bleiben.",
+    "regel": "neu rechnen"
+   },
+   {
+    "key": "befund",
+    "aenderung": "Befund oder LN korrigiert",
+    "invalidierung": "Messungen des Postens, Leistungszeitraum, Ergebnis des Dossiers und Vergleiche",
+    "entscheidung": "Datierte Revision veröffentlichen. Der Befund zum Entscheidungszeitpunkt bleibt erhalten.",
+    "regel": "neu rechnen"
+   },
+   {
+    "key": "recht",
+    "aenderung": "Recht, Mandat oder Vertretung geändert",
+    "invalidierung": "Noch nicht gestartete Gesten und das Lesen des Dossiers",
+    "entscheidung": "Rechte neu prüfen, betroffene Gesten aussetzen, bei Bedarf neu zuweisen.",
+    "regel": "neue Zustimmung einholen"
+   },
+   {
+    "key": "bezeichnung",
+    "aenderung": "Nur die Bezeichnung geändert",
+    "invalidierung": "Anzeige und Suche des Dossiers",
+    "entscheidung": "Belege und Freigaben bleiben, Identität, Entscheidung und Wirkung sind unverändert.",
+    "regel": "bleibt, wie es ist"
+   }
+  ]
+ }
+}

@@ -23,6 +23,7 @@ import { dossierFolgeAn, folgeZeile } from "./folge1220.js"; /* LOT concept:v2_d
 import { basisDienste, basisZeile } from "./basis1220.js"; /*basis1220*/   // LOT concept:v2_ausfuehrung_basis_1220 : AUS = les services reçus (identité), aucune ligne
 import { wiederZeilen } from "./wieder1220.js"; /*wieder1220*/   // LOT concept:v2_wiederaufnahme_1220 : AUS = aucune ligne
 import { stornoZeilen } from "./storno1220.js"; /*storno1220*/   // LOT concept:v2_storno_bedingungen_1220 : AUS = aucune ligne
+import { phasenZeile } from "./phasen1220.js"; import { phasenAn, phasenLesen } from "../../dossier/speicher.js"; /*phasen1220*/   // LOT 13 n°105 concept:v2_dossier_phasen_1220 : AUS = aucune lecture, aucune ligne
 import { anzeigeOptionen } from "./anzeige1219.js"; /* RACCORD I158c (19.12) : clé fix:ausfuehrung_anzeige_1219, AUS = undefined */ import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen, rueckgaengigSatzBleibt, bleibtNachKorrektur } from "./stand.js"; import { useLeser } from "../../anschluss/leserHook.js"; import { ohneGeldTief } from "../../anschluss/sicht.js";   /* HOTFIX7b (RECETTE « aucun € ») : montants filtrés hors droit Geld */
 import { INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js"; import { NUR_BUERO } from "../../../../lib/zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2
 import { V2Zweiter } from "../zweiter/V2Zweiter.jsx"; import { zweiterSichtbar } from "../zweiter/zweiterStand.js";   /* A60 : le droit (appHatRecht), injecté dans zweiterStand (pur) */   // A32 (audit DOSSIER K1) : clé v2audit:k1_zweiter_1218, AUS : null
@@ -71,6 +72,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
   const drei = audit19An(karte);
   const mess = drei && messungAn(karte);   // AUDIT §19 G3 (clé v2audit:g3_messung_1218, AUS : rien lu, rien montré)
   const [je, setJe] = useState({});
+  const [phJe, setPhJe] = useState(undefined);   /*phasen1220*/   // le journal du cycle (clé AN, lu une fois avec la liste)
   const [formular, setFormular] = useState(null);   // { id, werte } : la mesure en cours de saisie
 
   const [liste, setListe] = useState(null);
@@ -88,6 +90,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
     }
     setListe(fokus ? [...l.filter((d) => d.id === fokus), ...l.filter((d) => d.id !== fokus)] : l);
     if (mess) { const m = await messungenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte, buero: gardeBuero(karte), bueroProfile: BUERO_PROFILE }); setJe(m.lief ? m.je : anzeigeOptionen(karte) ? null : {}); }
+    if (phasenAn(karte)) { const p = await phasenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte, buero: gardeBuero(karte), bueroProfile: BUERO_PROFILE }); setPhJe(p.lief ? p.je : null); }   /*phasen1220*/
   };
   const feld = (k, v) => setFormular((f) => (f ? { ...f, werte: { ...f.werte, [k]: v } } : f));
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -130,6 +133,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
               basisZeile(karte, d, akt, basisStand), /*basis1220*/   // 13.1 (clé concept:v2_ausfuehrung_basis_1220, AUS : "")
               ...wiederZeilen(karte, d, { alle: liste, geste: g, offen: frage === d.id }), /*wieder1220*/   // 14.4 : reprise partielle, correction explicite (AUS : [])
               ...stornoZeilen(karte, d, { alle: liste, gesteVon: dienste.gesteVon }), /*storno1220*/   // 14.4 : si renoncement, annulable ?, coût, autorisation (AUS : [])
+              phasenZeile(karte, d, { messungen: mess ? (je || {})[d.id] || null : null, journal: phJe }), /*phasen1220*/   // 14.2 : le cycle de vie (clé concept:v2_dossier_phasen_1220, AUS : "")
               akt.includes("neu_entscheiden") ? tt("Neu entscheiden: das Dossier neu rechnen (ein neuer Auftrag, kein zweiter Versuch desselben)") : "",
               frage === d.id ? `${tt(rs.stelltHer)} · ${tt("Bleibt")}: ${tt(rs.bleibt)}` : "",
               ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d, mess ? (je || {})[d.id] || [] : null, anzeigeOptionen(karte, Boolean(mess) && je === null))) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
