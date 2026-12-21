@@ -373,3 +373,5 @@ c3/oubli-graph-uk-id-1221	7328821524	prod (hotfix oubli n°138, graph uk id)	n°
 c3/oubli-zwilling-vorrang-1221	6a0d269643	prod (hotfix oubli n°138, priorité jumeau)	n°138
 c3/oubli-gehalten-sie-1221	63cf939c68	prod (hotfix oubli n°138, Sie dans les erreurs)	n°138
 c3/oubli-huelle-ohne-pont-1221	56c55a20a4	prod (hotfix oubli n°138, build sans pont ; c2-cles-2bis à 93 avec graph_uk_id)	n°138
+c3/innen-real-1220	11d4044db9	prod (hotfix n°137, intérieurs domaines ; clé déjà AN : effet immédiat)	n°137
+c3/rouges-cles-ef-1221	3d033c3f22	prod (banc seul, aucun effet visible)	n°138 E+F
