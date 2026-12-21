@@ -129,7 +129,7 @@ export function kontoZuMa(konten, mitarbeiter) {
   const t = (v) => (v == null ? "" : String(v).trim());
   const fiches = new Set(mitarbeiter.filter(istObj).map((m) => t(m.id)).filter(Boolean));
   const paare = konten.filter(istObj).map((k) => [t(k.id), t(k.mitarbeiter_id)]).filter(([p, m]) => p && m && fiches.has(m));
-  const zahl = new Map(); for (const [, m] of paare) zahl.set(m, (zahl.get(m) || 0) + 1);
+  const zahl = new Map(); for (const [, m] of paare) zahl.set(m, zahl.has(m) ? zahl.get(m) + 1 : 1);
   return new Map(paare.filter(([, m]) => zahl.get(m) === 1));
 }
 

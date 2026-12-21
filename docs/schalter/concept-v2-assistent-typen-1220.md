@@ -4,7 +4,7 @@
 
 **Retour** : clé absente, illisible ou ≠ "an" → `mitUebung` rend la réponse reçue, le MÊME objet : l'Assistent est identique à l'octet.
 
-**Profil** : jedes Profil, das die Ansicht „plan“ hat (le domaine V2 de l'Assistent, mêmes droits qu'avant). Un MA n'a pas la vue « plan » : il ne voit rien de nouveau, aucun Planspiel.
+**Profil** : jedes Profil, das die Ansicht „plan“ hat (der V2-Bereich des Assistenten, dieselben Rechte wie bisher). Ein Mitarbeiter hat die Ansicht „plan“ nicht: er sieht nichts Neues, kein Planspiel.
 
 ## Pourquoi
 15.3 : « Le moteur métier produit les chiffres. L'assistant interprète la demande, restitue les écarts, explique les arbitrages et prépare un exercice. » (15-24). Avant : seule la question-exemple « Personal einstellen? » proposait un exercice sur copie ; les types du tableau 15.3 n'en avaient pas. Les chiffres « motor » seuls gardés (`antwortRahmen`) : inchangé, c'est déjà la règle.
