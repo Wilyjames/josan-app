@@ -19,6 +19,7 @@ import { chromiumOeffnen, buendeln } from "../../src/__tests__/mod-gemeinsam-111
 const GEN = process.argv[2] || "src/modules/planspiel1215/host/planspiel.gen.js";
 const AUS = process.argv[3] || "docs/captures/planspiel-flux-1221";
 const SEK = Number(process.argv[4]) || 60;
+const NUR_DIM = process.argv[5] === "dim";   // « dim » : seulement le banc des dimensions (390 et 1280) → dimensionen.json
 const BUEHNE = `
 import { planspielStarten, PS_CSS } from ${JSON.stringify(GEN)};
 import { flussAnlegen } from "src/modules/planspiel1215/host/fluss1221.js";
@@ -58,7 +59,7 @@ const c = await chromiumOeffnen(); if (!c.browser) { console.error("Chromium abs
 const skript = await buendeln(BUEHNE);
 fs.mkdirSync(AUS, { recursive: true });
 const bericht = {};
-for (const [breite, hoehe] of [[390, 844], [1280, 900]]) for (const art of ["katalog", "daten", "reduced"]) {
+for (const [breite, hoehe] of [[390, 844], [1280, 900]]) for (const art of NUR_DIM ? ["daten"] : ["katalog", "daten", "reduced"]) {
   const ruhig = art === "reduced";
   const ctx = await c.browser.newContext({ viewport: { width: breite, height: hoehe }, deviceScaleFactor: 1, reducedMotion: ruhig ? "reduce" : "no-preference", timezoneId: "Europe/Berlin" });
   await ctx.route(/^https?:\/\//, (r) => r.abort());
@@ -69,6 +70,22 @@ for (const [breite, hoehe] of [[390, 844], [1280, 900]]) for (const art of ["kat
   await page.waitForFunction(() => document.querySelector(".ps1215 .pl-svg") && document.querySelectorAll(".ps1215 .lichter circle").length > 0, null, { timeout: 60000 });
   await page.waitForTimeout(6000);
   const name = `${breite}-${art}`;
+  if (NUR_DIM) {   // chaque dimension seule : ses fils/points restent vifs, toutes les autres en sourdine ; « Alle » : tout vif
+    const DIMS = ["draht", "folge", "signal", "vorschlag", "vorgang", "erledigt", "aktion"];
+    await page.evaluate(() => { const k = document.querySelector(".ps1215 .pl-fluss-kopf"); if (k && k.getAttribute("aria-expanded") === "false") k.click(); });
+    const lage = () => page.evaluate(() => { const o = {}; for (const e of document.querySelectorAll(".ps1215 .fluss-weg, .ps1215 .fluss-ding")) { const k = e.dataset.dim, z = o[k] || (o[k] = { vif: 0, leise: 0 }); z[e.classList.contains("fluss-leise") ? "leise" : "vif"]++; } return o; });
+    const ergebnis = {};
+    const klick = (k) => page.evaluate((k) => document.querySelector(`.ps1215 .pl-fluss-dim[data-k="${k}"]`).click(), k);
+    // les points : chaque point lancé pendant l'attente est noté (vif ou en sourdine) au moment où il naît
+    await page.evaluate(() => { window.__neu = []; new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.classList && n.classList.contains("fluss-ding")) window.__neu.push(n); }).observe(document.querySelector(".ps1215 .fx"), { childList: true }); });
+    for (const d of DIMS) { await klick("alle"); await klick(d); await page.evaluate(() => { window.__neu = []; }); await page.waitForTimeout(d === "draht" || d === "folge" || d === "signal" ? 300 : 30000);
+      const l = await lage(); const neu = await page.evaluate(() => window.__neu.map((n) => [n.dataset.dim, n.classList.contains("fluss-leise")]));
+      for (const [k, leise] of neu) { const z = l[k] || (l[k] = { vif: 0, leise: 0 }); z[leise ? "leise" : "vif"]++; } ergebnis[d] = { lage: l, ok: !!(l[d] && l[d].vif > 0) && Object.entries(l).every(([k, z]) => (k === d ? z.leise === 0 : z.vif === 0)) };
+      if (d === "folge" || d === "vorgang") await page.screenshot({ path: path.join(AUS, `${breite}-dimension-${d}.png`) }); }
+    await klick("alle"); await page.waitForTimeout(300); const a = await lage();
+    ergebnis.alle = { lage: a, ok: Object.values(a).every((z) => z.leise === 0) };
+    bericht[name] = { dimensionen: ergebnis, alleOk: Object.values(ergebnis).every((x) => x.ok), fehler }; console.log(name, JSON.stringify(bericht[name]).slice(0, 400)); await ctx.close(); continue;
+  }
   const mess = page.evaluate((ms) => window.__messen(ms), SEK * 1000);
   if (!ruhig) for (let i = 0; i < 4; i++) { await page.screenshot({ path: path.join(AUS, `${name}-${i}.png`) }); await page.waitForTimeout(700); }
   else await page.screenshot({ path: path.join(AUS, `${name}.png`) });
@@ -86,4 +103,4 @@ for (const [breite, hoehe] of [[390, 844], [1280, 900]]) for (const art of ["kat
   await ctx.close();
 }
 await c.browser.close();
-fs.writeFileSync(path.join(AUS, "mesure.json"), JSON.stringify({ gen: GEN, sekunden: SEK, bericht }, null, 1) + "\n");
+fs.writeFileSync(path.join(AUS, NUR_DIM ? "dimensionen.json" : "mesure.json"), JSON.stringify({ gen: GEN, sekunden: SEK, bericht }, null, 1) + "\n");

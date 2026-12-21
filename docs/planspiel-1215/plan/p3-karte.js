@@ -775,21 +775,24 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     { k: "erledigt", gruppe: "punkt", farbe: "#F4F7FA", name: "Erledigt", satz: "Schritt fertig → nächster Schritt" },
     { k: "aktion", gruppe: "punkt", farbe: "#FF9A5A", name: "Aktionen", satz: "die Hände haben ausgeführt" }];
   const FL_FARBE = Object.fromEntries(FL_DIM.map((d) => [d.k, d.farbe]));
-  const FL_AN = new Set(FL_DIM.map((d) => d.k));
+  const FL_SPEICHER = "planspiel.fluss.dimensionen";   // le choix gardé dans ce navigateur (rien n'est envoyé) ; illisible → tout
+  const FL_AN = (() => { try { const v = JSON.parse(localStorage.getItem(FL_SPEICHER) || "null"); const l = Array.isArray(v) ? v.filter((k) => FL_DIM.some((d) => d.k === k)) : []; if (l.length) return new Set(l); } catch (e) { /* stockage fermé : tout */ } return new Set(FL_DIM.map((d) => d.k)); })();
   let gFluss = null, flussLeg = null, flussVon = undefined, flussPruefT = 9, flussUhr = 0, flussI = 0, flussRunde = -1, flussLegT = 9;
   const DAT = (() => { try { return new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }); } catch (e) { return null; } })();
   const dat = (t) => (DAT ? DAT.format(new Date(t)).replace(",", "") : new Date(t).toISOString().slice(0, 16));   // TT.MM.JJJJ hh:mm, heure de Berlin
   function flussLaenge(N) { return Math.max(45, Math.min(600, N.ereignisse.length * 1.6)); }   // une pastille toutes les ≈ 1,6 s en moyenne, une boucle entre 45 s et 10 min
   function flussMassstab(N) { const s = (N.bis - N.von) / 1000 / flussLaenge(N), m = s / 60; return m >= 90 ? `${(m / 60).toFixed(1).replace(".", ",")} Std.` : `${Math.max(1, Math.round(m))} min`; }
   function flussZeigen() {   // la sélection appliquée : fils, points en vol, boutons
-    if (gFluss) gFluss.querySelectorAll(".fluss-weg").forEach((p) => { p.style.display = FL_AN.has(p.dataset.dim) ? "" : "none"; });
-    gFx.querySelectorAll(".fluss-ding").forEach((g) => { g.style.display = FL_AN.has(g.dataset.dim) ? "" : "none"; });
+    // COORD2 21.12 : les dimensions non choisies restent visibles EN SOURDINE (pâles, immobiles), elles ne disparaissent pas
+    if (gFluss) gFluss.querySelectorAll(".fluss-weg").forEach((p) => p.classList.toggle("fluss-leise", !FL_AN.has(p.dataset.dim)));
+    gFx.querySelectorAll(".fluss-ding").forEach((g) => g.classList.toggle("fluss-leise", !FL_AN.has(g.dataset.dim)));
     if (flussLeg) { const alle = FL_AN.size === FL_DIM.length; flussLeg.querySelectorAll("button[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === "alle" ? alle : FL_AN.has(b.dataset.k)))); }
   }
   function flussWahl(k) {
     if (k === "alle") FL_DIM.forEach((d) => FL_AN.add(d.k));
     else if (FL_AN.size === FL_DIM.length) { FL_AN.clear(); FL_AN.add(k); }
     else { if (FL_AN.has(k)) FL_AN.delete(k); else FL_AN.add(k); if (!FL_AN.size) FL_DIM.forEach((d) => FL_AN.add(d.k)); }
+    try { localStorage.setItem(FL_SPEICHER, JSON.stringify([...FL_AN])); } catch (e) { /* stockage fermé : le choix vaut pour cette ouverture */ }
     flussZeigen(); wecken();
   }
   function flussBauen(F) {
@@ -837,11 +840,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (st && st.textContent !== t) st.textContent = t;
   }
   function flussPastille(e) {
-    if (!FL_AN.has(e.art)) return;
     const a = PL.flussOrt(e.von), b = PL.flussOrt(e.nach); if (!a || !b || a === b) return; const p = wo(a), q = wo(b); if (!p || !q) return;
     if (gFx.querySelectorAll(".fluss-ding").length > 14) return;   // au plus 14 en vol : un pic réel reste lisible
     const f = FL_FARBE[e.art] || "#7FF0B4";   // l'arc direct (pas de recherche de voie à chaque départ : aucune saccade)
-    lauf(bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }), (g) => { g.classList.add("fluss-ding"); g.dataset.dim = e.art; el("circle", { r: 22, fill: f, "fill-opacity": 0.22 }, g); el("circle", { r: 9.5, fill: f, stroke: "#06141D", "stroke-width": 2.5 }, g); const D = FL_DIM.find((x) => x.k === e.art); el("title", {}, g).textContent = `${D ? `${D.name}: ${D.satz}` : ""}${e.name ? ` · ${e.name}` : ""}${e.nr ? ` · Schritt ${e.nr}` : ""} · ${dat(e.t)}`; }, { cls: `sp-fluss sp-fluss-${e.art}`, dauer: 2.4 });
+    lauf(bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }), (g) => { g.classList.add("fluss-ding"); g.dataset.dim = e.art; if (!FL_AN.has(e.art)) g.classList.add("fluss-leise"); el("circle", { r: 22, fill: f, "fill-opacity": 0.22 }, g); el("circle", { r: 9.5, fill: f, stroke: "#06141D", "stroke-width": 2.5 }, g); const D = FL_DIM.find((x) => x.k === e.art); el("title", {}, g).textContent = `${D ? `${D.name}: ${D.satz}` : ""}${e.name ? ` · ${e.name}` : ""}${e.nr ? ` · Schritt ${e.nr}` : ""} · ${dat(e.t)}`; }, { cls: `sp-fluss sp-fluss-${e.art}`, dauer: 2.4 });
   }
   function flussTakt(dt) {
     flussPruefT += dt; if (flussPruefT >= 2) { flussPruefT = 0; const F = PL.appFluss ? PL.appFluss() : null; if (F !== flussVon) { flussVon = F; flussI = 0; flussUhr = 0; flussRunde = -1; if (F) flussBauen(F); else if (gFluss) gFluss.textContent = ""; } }

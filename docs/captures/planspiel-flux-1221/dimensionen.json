@@ -1,0 +1,434 @@
+{
+ "gen": "src/modules/planspiel1215/host/planspiel.gen.js",
+ "sekunden": 5,
+ "bericht": {
+  "390-daten": {
+   "dimensionen": {
+    "draht": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 38,
+       "leise": 0
+      }
+     },
+     "ok": true
+    },
+    "folge": {
+     "lage": {
+      "folge": {
+       "vif": 19,
+       "leise": 0
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      }
+     },
+     "ok": true
+    },
+    "signal": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 14,
+       "leise": 0
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      }
+     },
+     "ok": true
+    },
+    "vorschlag": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      },
+      "vorgang": {
+       "vif": 0,
+       "leise": 10
+      },
+      "erledigt": {
+       "vif": 0,
+       "leise": 1
+      },
+      "aktion": {
+       "vif": 0,
+       "leise": 3
+      },
+      "vorschlag": {
+       "vif": 2,
+       "leise": 0
+      }
+     },
+     "ok": true
+    },
+    "vorgang": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      },
+      "aktion": {
+       "vif": 0,
+       "leise": 6
+      },
+      "vorgang": {
+       "vif": 6,
+       "leise": 0
+      },
+      "erledigt": {
+       "vif": 0,
+       "leise": 5
+      },
+      "vorschlag": {
+       "vif": 0,
+       "leise": 4
+      }
+     },
+     "ok": true
+    },
+    "erledigt": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      },
+      "vorschlag": {
+       "vif": 0,
+       "leise": 5
+      },
+      "erledigt": {
+       "vif": 11,
+       "leise": 0
+      },
+      "aktion": {
+       "vif": 0,
+       "leise": 9
+      },
+      "vorgang": {
+       "vif": 0,
+       "leise": 7
+      }
+     },
+     "ok": true
+    },
+    "aktion": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      },
+      "erledigt": {
+       "vif": 0,
+       "leise": 5
+      },
+      "vorgang": {
+       "vif": 0,
+       "leise": 10
+      },
+      "aktion": {
+       "vif": 5,
+       "leise": 0
+      },
+      "vorschlag": {
+       "vif": 0,
+       "leise": 1
+      }
+     },
+     "ok": true
+    },
+    "alle": {
+     "lage": {
+      "folge": {
+       "vif": 19,
+       "leise": 0
+      },
+      "signal": {
+       "vif": 14,
+       "leise": 0
+      },
+      "draht": {
+       "vif": 38,
+       "leise": 0
+      },
+      "erledigt": {
+       "vif": 1,
+       "leise": 0
+      },
+      "vorgang": {
+       "vif": 1,
+       "leise": 0
+      }
+     },
+     "ok": true
+    }
+   },
+   "alleOk": true,
+   "fehler": []
+  },
+  "1280-daten": {
+   "dimensionen": {
+    "draht": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 38,
+       "leise": 0
+      }
+     },
+     "ok": true
+    },
+    "folge": {
+     "lage": {
+      "folge": {
+       "vif": 19,
+       "leise": 0
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      }
+     },
+     "ok": true
+    },
+    "signal": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 14,
+       "leise": 0
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      }
+     },
+     "ok": true
+    },
+    "vorschlag": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      },
+      "vorgang": {
+       "vif": 0,
+       "leise": 10
+      },
+      "erledigt": {
+       "vif": 0,
+       "leise": 1
+      },
+      "aktion": {
+       "vif": 0,
+       "leise": 3
+      },
+      "vorschlag": {
+       "vif": 2,
+       "leise": 0
+      }
+     },
+     "ok": true
+    },
+    "vorgang": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      },
+      "aktion": {
+       "vif": 0,
+       "leise": 6
+      },
+      "vorgang": {
+       "vif": 6,
+       "leise": 0
+      },
+      "erledigt": {
+       "vif": 0,
+       "leise": 5
+      },
+      "vorschlag": {
+       "vif": 0,
+       "leise": 4
+      }
+     },
+     "ok": true
+    },
+    "erledigt": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      },
+      "vorschlag": {
+       "vif": 0,
+       "leise": 5
+      },
+      "erledigt": {
+       "vif": 11,
+       "leise": 0
+      },
+      "aktion": {
+       "vif": 0,
+       "leise": 9
+      },
+      "vorgang": {
+       "vif": 0,
+       "leise": 7
+      }
+     },
+     "ok": true
+    },
+    "aktion": {
+     "lage": {
+      "folge": {
+       "vif": 0,
+       "leise": 19
+      },
+      "signal": {
+       "vif": 0,
+       "leise": 14
+      },
+      "draht": {
+       "vif": 0,
+       "leise": 38
+      },
+      "erledigt": {
+       "vif": 0,
+       "leise": 5
+      },
+      "vorgang": {
+       "vif": 0,
+       "leise": 10
+      },
+      "aktion": {
+       "vif": 5,
+       "leise": 0
+      },
+      "vorschlag": {
+       "vif": 0,
+       "leise": 1
+      }
+     },
+     "ok": true
+    },
+    "alle": {
+     "lage": {
+      "folge": {
+       "vif": 19,
+       "leise": 0
+      },
+      "signal": {
+       "vif": 14,
+       "leise": 0
+      },
+      "draht": {
+       "vif": 38,
+       "leise": 0
+      },
+      "erledigt": {
+       "vif": 1,
+       "leise": 0
+      },
+      "vorgang": {
+       "vif": 1,
+       "leise": 0
+      }
+     },
+     "ok": true
+    }
+   },
+   "alleOk": true,
+   "fehler": []
+  }
+ }
+}

@@ -161,6 +161,8 @@
 .pl-svg .fluss-signal{stroke:rgba(214,160,255,.6);animation-duration:2.6s}
 .pl-svg .sp-fluss{stroke:rgba(159,234,255,.5);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round}
 .pl-svg.still .fluss-weg{animation-play-state:paused}
+.pl-svg .fluss-weg.fluss-leise{stroke-opacity:.12;animation:none}
+.pl-svg .fluss-ding.fluss-leise{opacity:.15!important}
 @media (prefers-reduced-motion:reduce){.pl-svg .fluss-weg{animation:none}}
 @keyframes pl-fluss-w{to{stroke-dashoffset:-24}}
 /* FIDÉLITÉ 16.12 : seuls battent ce qui est lu — le goulot mesuré et un dossier en cours (CSS, aucune image calculée) */
