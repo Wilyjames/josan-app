@@ -16,7 +16,8 @@ import { resolve } from "node:path";
 import * as SK from "../../../../lib/schalterKarte.js";
 import { TERRAIN_ORT_SCHALTER, terrainOrtAn, TERRAIN_ORT, ECRAN_TERRAIN, ecranTerrainZustand } from "../terrainOrt1221.js";
 import { innenMotorBauen } from "../innenMotor.jsx";
-import { TerrainOrt, TERRAIN_ORT_CSS, TEXT, ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand } from "../TerrainOrt1221.jsx";
+import { TerrainOrt, TERRAIN_ORT_CSS, TEXT, ECRANS_V2_SCHALTER, ecransV2An, ecransV2Laden, ecransV2Stand,
+  VUE_REELLE_SCHALTER, vueReelleAn, vueReelleLaden, vueReelleStand, VueReelle, echtePersonen, echteSchichten } from "../TerrainOrt1221.jsx";
 import { SCHLUESSEL } from "../../../v2/pilot/plan.js";
 import { PIEDS, piedFuer } from "../innenPied1221.js";
 import * as PIED from "../pied1221/terrainOrt.js";
@@ -107,7 +108,8 @@ describe("④ la section", () => {
     // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221) : la section est un hôte inscrit — aucun import statique, import() de SES cibles (⑥)
     const src = readFileSync(resolve(__dirname, "../TerrainOrt1221.jsx"), "utf8");
     expect(src).not.toMatch(/(?:\bfrom\s*|^\s*import\s+)["'][^"']*\/v2\//m);
-    expect([...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort()).toEqual(["ansicht/terrain/V2TerrainLeitung.jsx", "ansicht/terrain/V2TerrainMa.jsx", "ansicht/terrain/fiktiv.js", "ansicht/terrain/maModell.js"]);
+    // + appStand.js, maEcht.js : autorisation du Chef 21.12, L9 §10.5 (la vue réelle, ⑦)
+    expect([...src.matchAll(/\bimport\s*\(\s*["']\.\.\/\.\.\/v2\/([^"']+)["']/g)].map((x) => x[1]).sort()).toEqual(["anschluss/appStand.js", "ansicht/terrain/V2TerrainLeitung.jsx", "ansicht/terrain/V2TerrainMa.jsx", "ansicht/terrain/fiktiv.js", "ansicht/terrain/maEcht.js", "ansicht/terrain/maModell.js"]);
   });
   it("la clé de l'écran Terrain : exactement « an »", () => {
     expect(ECRAN_TERRAIN).toBe("concept:v2_ecran_terrain_1217");
@@ -157,5 +159,75 @@ describe("⑥ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)",
     const aus = renderToStaticMarkup(<TerrainOrt zustand={() => "aus"} jetzt={jetzt} />);   // écran Terrain AUS : rien monté, même sous la clé
     expect(aus).toContain(TEXT.aus);
     expect(aus).not.toContain("v2.terrain.");
+  });
+});
+
+describe("⑦ la vue réelle par salarié (autorisation du Chef 21.12, L9 §10.5) — clé fix:planspiel_l9_vue_reelle_1221", () => {
+  // DONNÉES INVENTÉES : une semaine (lundi 21.12.2026), deux personnes « (erfunden) », une absence accordée le 23.12.2026.
+  const jetzt = new Date("2026-12-21T06:00:00Z");
+  const W = { tag: "KW52-2026", monday: "2026-12-21", blocks: [{
+    titles: ["Baustelle A (erfunden)", "Baustelle A (erfunden)", "Baustelle A (erfunden)", "Baustelle B (erfunden)", "", "", ""],
+    days: [{ uhrzeit: "07:00-15:00" }, { uhrzeit: "07:00-15:00" }, { uhrzeit: "07:00-15:00" }, { uhrzeit: "08:00-16:00" }, {}, {}, {}],
+    pers: [{ perDay: [0, 1, 2, 3, 4, 5, 6].map(() => ({ gemeldet: "Person A (erfunden)", maId: "ma-a" })) },
+      { perDay: [0, 1, 2, 3, 4, 5, 6].map((d) => (d === 3 ? { gemeldet: "Person B (erfunden)", maId: "ma-b" } : {})) }] }] };
+  const ANTRAEGE = [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: "ma-a", von: "2026-12-23", bis: "2026-12-23" }];
+  const STAND = { weeks: [W], antraege: ANTRAEGE };
+  const AN = { [ECRANS_V2_SCHALTER]: "an", [VUE_REELLE_SCHALTER]: "an" };
+  it("la clé : littérale, fix:, exactement « an » ; illisible = AUS ; aucune ligne dans plan.js", () => {
+    expect(VUE_REELLE_SCHALTER).toBe("fix:planspiel_l9_vue_reelle_1221");
+    expect(vueReelleAn((k) => k === VUE_REELLE_SCHALTER)).toBe(true);
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(vueReelleAn(f)).toBe(false);
+    expect(SCHLUESSEL.filter((x) => x.key === VUE_REELLE_SCHALTER)).toHaveLength(0);
+  });
+  it("AUS (écrans AN) : la phrase d'hier, rien chargé", async () => {
+    await ecransV2Laden();
+    SK.schalterLeserSetzen(() => ({ [ECRANS_V2_SCHALTER]: "an" }));
+    const h = renderToStaticMarkup(<TerrainOrt zustand={() => "an"} jetzt={jetzt} stand={STAND} />);
+    expect(h).toContain(`<p data-v2terrain-echt="nicht">${TEXT.echt}</p>`);
+    expect(h).not.toContain("Person A");
+    expect(vueReelleStand()).toBeNull();
+  });
+  it("AN, avant le chargement : « wird geladen » ; les personnes et leurs Schichten viennent du module neutre (sans paie)", async () => {
+    SK.schalterLeserSetzen(() => AN);
+    expect(renderToStaticMarkup(<TerrainOrt zustand={() => "an"} jetzt={jetzt} stand={STAND} />)).toContain('data-v2terrain-echt="laedt"');
+    const k = await vueReelleLaden();
+    expect(echtePersonen([W], jetzt, k).map((p) => p.maId)).toEqual(["ma-a", "ma-b"]);
+    const s = echteSchichten(STAND, { name: "Person A (erfunden)", maId: "ma-a" }, jetzt, k);
+    expect(s.map((x) => x.datum)).toEqual(["2026-12-21", "2026-12-22", "2026-12-24"]);   // le 23.12.2026 (absence accordée) est retiré
+    expect(s.every((x) => x.status === "nicht gelesen")).toBe(true);
+    expect(echteSchichten({ weeks: [W], antraege: null }, { name: "Person A (erfunden)", maId: "ma-a" }, jetzt, k)).toBeNull();
+  });
+  it("AN : la direction choisit ; SA vue téléphone réelle (« nicht gelesen » pour les confirmations), ses Schichten en TT.MM.JJJJ, aucun jour d'absence", async () => {
+    await ecransV2Laden();
+    const k = await vueReelleLaden();
+    SK.schalterLeserSetzen(() => AN);
+    const m = ecransV2Stand();
+    const h = renderToStaticMarkup(<VueReelle m={m} k={k} stand={STAND} jetzt={jetzt} anfangsWahl="id:ma-a" />);
+    expect(h).toContain(TEXT.echtWahl);
+    expect(h).toContain("Person A (erfunden)");
+    expect(h).toContain("Person B (erfunden)");
+    expect(h).toContain('data-anker="v2.terrain.ma"');
+    expect(h).toContain('data-zustand="nicht_gelesen"');
+    expect(h).toContain("am 21.12.2026, 07:00-15:00 · Baustelle A (erfunden) · Bestätigung: nicht gelesen");
+    expect(h).toContain("am 24.12.2026");
+    expect(h).not.toContain("23.12.2026");
+    expect(h).not.toMatch(/urlaub|Urlaub|krank|✓|✔|<select/);
+    const ohneWahl = renderToStaticMarkup(<VueReelle m={m} k={k} stand={STAND} jetzt={jetzt} />);
+    expect(ohneWahl).not.toContain('data-anker="v2.terrain.ma"');
+  });
+  it("AN : Anträge non lus → rien montré ; pas de Wochenplan → « nicht gelesen » ; personne → dit", async () => {
+    await ecransV2Laden();
+    const k = await vueReelleLaden();
+    const m = ecransV2Stand();
+    expect(renderToStaticMarkup(<VueReelle m={m} k={k} stand={{ weeks: [W], antraege: null }} jetzt={jetzt} anfangsWahl="id:ma-a" />)).toContain(TEXT.echtOhneAntraege);
+    expect(renderToStaticMarkup(<VueReelle m={m} k={k} stand={{ weeks: [W], antraege: null }} jetzt={jetzt} anfangsWahl="id:ma-a" />)).not.toContain("21.12.2026");
+    expect(renderToStaticMarkup(<VueReelle m={m} k={k} stand={null} jetzt={jetzt} />)).toContain(TEXT.echtOhnePlan);
+    expect(renderToStaticMarkup(<VueReelle m={m} k={k} stand={{ weeks: [{ ...W, blocks: [] }], antraege: [] }} jetzt={jetzt} />)).toContain(TEXT.echtKeine);
+  });
+  it("les cibles : appStand.js et maEcht.js (V2_HOSTS), lib/schichtKern.js (neutre) — import() seulement, jamais statique", () => {
+    const src = readFileSync(resolve(__dirname, "../TerrainOrt1221.jsx"), "utf8");
+    expect([...src.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((x) => x[1])).toEqual(["../../v2/ansicht/terrain/V2TerrainLeitung.jsx", "../../v2/ansicht/terrain/V2TerrainMa.jsx",
+      "../../v2/ansicht/terrain/maModell.js", "../../v2/ansicht/terrain/fiktiv.js", "../../v2/anschluss/appStand.js", "../../v2/ansicht/terrain/maEcht.js", "../../../lib/schichtKern.js"]);
+    expect([...src.matchAll(/^\s*import\s.*from\s*["']([^"']+)["']/gm)].map((x) => x[1]).filter((x) => x.includes("/v2/") || x.includes("schichtKern"))).toEqual([]);
   });
 });

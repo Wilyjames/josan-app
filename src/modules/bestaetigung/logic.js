@@ -24,6 +24,7 @@
 // ============================================================
 import { dayDate, berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11) ; M9 (01.12) F4 e2 : + berlinTag, berlinTagPlus, berlinInstant (hier : dayDate seul)
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
+import { sKey, gehoertZu, alleSchichtenVonKern } from "../../lib/schichtKern.js"; export { sKey, gehoertZu };   // L9 SCHICHT-KERN (21.12) : réexport à l'identique
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (01.12) F4 : + schalterAn (hier : sans)
 import { nurIchAn, meineId } from "../maHeute/nurIch1219.js";   // I157d (19.12) : ma:sicht_nur_ich_1219 (une seule clé, une seule fonction) ; AUS = rien
@@ -58,7 +59,7 @@ import { kopieVon, hatKopieInWoche, inhaltGleich, personInhalt } from "../../lib
 // ============================================================
 export const wKey = (tag, name) => `${tag}_${namensSchluessel(name)}`;
 /** Clé stable d'un Einsatz dans conf2 (block/tag/pers — même identité que e.id). */
-export const sKey = (e) => `b${e.block}:t${e.tag}:p${e.pi}`;
+// sKey : déplacée dans lib/schichtKern.js (L9, 21.12), réexportée ci-dessus.
 
 // ------------------------------------------------------------
 //  Version KV : snapshot + fingerprint (date / heure / lieu)
@@ -316,14 +317,7 @@ export const farbeFuer = (st) => FARBE[st] || FARBE.offen;   // un état inconnu
 //  est un nom, ou { name, maId } : quand la cellule ET la session portent un
 //  maId, il décide seul (cellule au nom divergent, homonymes) ; sinon le nom.
 //  La CLÉ de conf2 reste celle de la cellule (`zellNamen`) : wKey(tag, e.name).
-export function gehoertZu(e, wer) {
-  if (!wer) return true;
-  if (typeof wer === "string") return gleicherName(e.name, wer);
-  const zelle = String((e && e.maId) || "").trim();
-  const sitzung = String(wer.maId || "").trim();
-  if (zelle && sitzung) return zelle === sitzung;
-  return gleicherName(e.name, wer.name);
-}
+// gehoertZu : déplacée dans lib/schichtKern.js (L9, 21.12), réexportée en tête.
 /** Les noms de CELLULE distincts (par namensSchluessel) d'une liste d'Einsätze. */
 export function zellNamen(liste) {
   const m = new Map();
@@ -443,16 +437,8 @@ export function neueSeitBestaetigung(week, name, conf2, statusMap, maId = null) 
 
 /** Tous les Einsätze zählenden du MA, prêts pour le repository
  *  (matérialisation d'une confirmation v1 / « Ganze Woche »). */
-export const alleSchichtenVon = (week, name, maId = null) =>
-  zaehlende(week, name)
-    // LAUF 4 · M3 : sous la clé d'un nom de cellule, un homonyme d'un AUTRE maId
-    // n'entre pas dans ce que la personne couvre.
-    .filter((e) => !maId || !e.maId || String(e.maId).trim() === String(maId).trim())
-    // I157d (ma:sicht_nur_ich_1219, AUS = rien) : AN, avec un maId d'appelant, une case SANS maId (l'homonyme) n'est pas à lui ;
-    // et chaque Schicht porte le maId de sa case, pour que le magasin trie un geste du MA calculé sans maId (cloche, befehle l. 223).
-    .filter((e) => !maId || !nurIchAn() || meineId(e.maId, maId))
-    .map((e) => (nurIchAn() ? { schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: String(e.maId || "").trim() || null }
-      : { schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+// L9 SCHICHT-KERN (21.12) : le corps vit MOT POUR MOT dans lib/schichtKern.js#alleSchichtenVonKern ; la liste d'Einsätze est celle d'ici.
+export const alleSchichtenVon = (week, name, maId = null) => alleSchichtenVonKern(week, name, maId, weekEinsaetze);
 
 /** I157d — le geste du Mitarbeiter (cloche, « Bestätigen », Ganze Woche) ne déplie une confirmation v1 que sur SES Schichten :
  *  AN, seules les Schichten dont la case porte son maId (une Schicht sans maId n'est à personne ; sans maId d'appelant : aucune).

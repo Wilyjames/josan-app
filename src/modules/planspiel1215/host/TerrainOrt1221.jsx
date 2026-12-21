@@ -16,6 +16,13 @@
 //  section ci-dessus à l'octet, aucun module V2 chargé (import() dynamique, jamais exécuté) ; AN = §10.5 le jour sur les Baustellen
 //  (V2TerrainLeitung, sa règle des noms) et la forme du téléphone sur la copie (TerrainMaKarte, Schichten inventées, marquée).
 //  La vue réelle par salarié : aucune lecture n'existe ici → inchangée (« nicht gelesen »).
+//  VUE RÉELLE (21.12, autorisation du Chef 21.12, L9 §10.5 « la vue téléphone réelle par salarié pour la direction » ; « J'autorise
+//  l'accès au code de la paie ») : sous la NOUVELLE clé fix:planspiel_l9_vue_reelle_1221 (AUS, pas de ligne dans plan.js), avec la clé
+//  des écrans AN, la direction choisit une personne du Wochenplan déjà chargé (anschluss/appStand.js) et voit SA vue téléphone réelle :
+//  ses Schichten (ansicht/terrain/maEcht.js, sur lib/schichtKern.js#weekEinsaetzeOhnePaie — le module neutre, sans paie), les jours
+//  d'absence retirés par ohneAbwesenheit (le filtre de l'écran, non réécrit). Anträge non lus → rien n'est montré (« nicht gelesen ») :
+//  jamais un jour d'absence. Les confirmations (statusVon) ne sont pas lues ici : « Bestätigung: nicht gelesen », jamais un faux statut.
+//  Le nom apparaît à l'écran seulement. Clé AUS : la phrase d'hier, à l'octet, rien chargé.
 // ============================================================
 import React, { useEffect, useMemo, useState } from "react";
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -23,6 +30,9 @@ import { isoDay } from "../../../lib/dates.js";
 import { ecranTerrainZustand } from "./terrainOrt1221.js";
 
 export const TERRAIN_ORT_CSS = `
+.ps1215 .pli-v2terrain-reihe{display:flex;flex-wrap:wrap;gap:.375rem;margin:.25rem 0}
+.ps1215 .pli-v2terrain-knopf{min-height:2.75rem;padding:.375rem .75rem;border:1px solid var(--ps-rand,#1D3549);border-radius:999rem;background:transparent;color:inherit;font:inherit;font-size:var(--fs-sm);cursor:pointer}
+.ps1215 .pli-v2terrain-knopf[aria-pressed="true"]{border-color:var(--pi-akzent,#5FC3E4);color:var(--tinte,#F2F7FA)}
 .ps1215 .pli-v2terrain{margin:.75rem 0 0;padding:.75rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);line-height:1.45;font-size:var(--fs-md)}
 .ps1215 .pli-v2terrain h2{margin:0 0 .25rem;color:var(--tinte,#F2F7FA);font-size:var(--fs-lg,0.9375rem)}
 .ps1215 .pli-v2terrain h3{margin:.75rem 0 .25rem;color:var(--tinte,#F2F7FA);font-size:var(--fs-md)}
@@ -39,6 +49,15 @@ export const TEXT = Object.freeze({
   beispiel: "Beispiel auf der Kopie mit erfundenen Schichten, damit du die Form siehst.",
   laedt: "wird geladen …",
   echt: "Die echte Ansicht eines Mitarbeiters: nur auf seinem eigenen Telefon. Hier: nicht gelesen.",
+  echtTitel: "Die echte Ansicht eines Mitarbeiters (für die Leitung)",
+  echtWahl: "Wähle eine Person aus dem geladenen Wochenplan:",
+  echtLaedt: "Die echte Ansicht: wird geladen …",
+  echtOhnePlan: "Die echte Ansicht: nicht gelesen (kein Wochenplan geladen).",
+  echtOhneAntraege: "Die echte Ansicht: nicht gelesen (Abwesenheiten nicht geladen — ohne sie wird nichts gezeigt).",
+  echtKeine: "Keine Person im geladenen Wochenplan.",
+  echtSchichten: "Seine Schichten (echt, ohne Abwesenheitstage):",
+  echtLeer: "Keine Schicht in dieser und der nächsten Woche.",
+  bestaetigung: "Bestätigung: nicht gelesen",
 });
 
 /** HÔTES (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221) : la clé des écrans V2 de la section. AUS = rien chargé. */
@@ -71,6 +90,85 @@ function useEcransV2(ja) {
   return ja ? (m || ecransV2) : null;
 }
 
+/** VUE RÉELLE (autorisation du Chef 21.12, L9 §10.5) : la clé. AUS = rien chargé, la phrase d'hier. */
+export const VUE_REELLE_SCHALTER = "fix:planspiel_l9_vue_reelle_1221";
+export function vueReelleAn(lesen = schalterAn) {
+  try { return lesen(VUE_REELLE_SCHALTER) === true; } catch { return false; }
+}
+let vueReelle = null, vueReelleP = null;
+/** Charge la lecture réelle (import() dynamique : seulement sous la clé AN). */
+export function vueReelleLaden() {
+  if (!vueReelleP) {
+    vueReelleP = Promise.all([import("../../v2/anschluss/appStand.js"), import("../../v2/ansicht/terrain/maEcht.js"), import("../../../lib/schichtKern.js")])
+      .then(([a, e, k]) => (vueReelle = { appStand: a.appStand, appStandAbonnieren: a.appStandAbonnieren, wochenUmHeute: e.wochenUmHeute, schichtenAusWoche: e.schichtenAusWoche,
+        ohneAbwesenheit: e.ohneAbwesenheit, weekEinsaetzeOhnePaie: k.weekEinsaetzeOhnePaie, alleSchichtenVonKern: k.alleSchichtenVonKern }));
+    vueReelleP.catch(() => { vueReelleP = null; });
+  }
+  return vueReelleP;
+}
+export const vueReelleStand = () => vueReelle;
+const personKey = (p) => (p.maId ? `id:${p.maId}` : `n:${p.name}`);
+/** Les personnes des Schichten de cette semaine et de la suivante (comptées), une fois chacune, triées. */
+export function echtePersonen(weeks, jetzt, k) {
+  const m = new Map();
+  for (const w of k.wochenUmHeute(weeks, jetzt)) {
+    if (!w) continue;
+    for (const e of k.weekEinsaetzeOhnePaie(w)) {
+      if (!(e.wirk && e.wirk.zaehlt) && !e.unbestaetigt) continue;
+      const p = { name: e.name, maId: e.maId || "" };
+      if (!m.has(personKey(p))) m.set(personKey(p), p);
+    }
+  }
+  return [...m.values()].sort((a, b) => a.name.localeCompare(b.name, "de") || a.maId.localeCompare(b.maId));
+}
+const NICHT_GELESEN_STATUS = () => ({ st: "nicht gelesen" });
+/** Les Schichten réelles d'une personne, jours d'absence retirés ; Anträge non lus → null (rien n'est montré). */
+export function echteSchichten({ weeks, antraege }, person, jetzt, k) {
+  if (!Array.isArray(antraege)) return null;
+  const porte = { alleSchichtenVon: (week, name, maId) => k.alleSchichtenVonKern(week, name, maId) };
+  const opt = { maId: person.maId || null, jetzt, porte };
+  const roh = k.wochenUmHeute(weeks, jetzt).flatMap((w) => (w ? k.schichtenAusWoche(w, person.name, NICHT_GELESEN_STATUS, opt) : []));
+  return k.ohneAbwesenheit(roh, { id: person.maId || null, name: person.name }, antraege);
+}
+const ttmmjjjj = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "(Datum nicht gelesen)");
+function useVueReelle(ja) {
+  const [k, setK] = useState(null);
+  const [, setV] = useState(0);
+  useEffect(() => {
+    if (!ja) return undefined;
+    let lebt = true, ab = null;
+    vueReelleLaden().then((x) => { if (!lebt) return; setK(x); try { ab = x.appStandAbonnieren(() => { if (lebt) setV((v) => v + 1); }); } catch { ab = null; } }, () => {});
+    return () => { lebt = false; if (typeof ab === "function") ab(); };
+  }, [ja]);
+  return ja ? (k || vueReelle) : null;
+}
+/** Clé AN : la vue réelle d'une personne choisie. `k` : les modules chargés ; `stand` / `jetzt` : portes des bancs. */
+export function VueReelle({ m, k, stand = undefined, jetzt = null, anfangsWahl = null }) {
+  const z = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
+  const [wahl, setWahl] = useState(anfangsWahl);
+  let st = stand; if (st === undefined) { try { st = k.appStand(); } catch { st = null; } }
+  const weeks = st && Array.isArray(st.weeks) ? st.weeks : null;
+  if (!weeks) return <p data-v2terrain-echt="ohne-plan">{TEXT.echtOhnePlan}</p>;
+  const personen = echtePersonen(weeks, z, k);
+  if (!personen.length) return <p data-v2terrain-echt="keine">{TEXT.echtKeine}</p>;
+  const p = personen.find((x) => personKey(x) === wahl) || null;
+  const schichten = p ? echteSchichten({ weeks, antraege: st.antraege }, p, z, k) : null;
+  return (
+    <div data-v2terrain-echt="an">
+      <p>{TEXT.echtWahl}</p>
+      <div className="pli-v2terrain-reihe">{personen.map((x) => <button key={personKey(x)} type="button" className="pli-v2terrain-knopf" aria-pressed={personKey(x) === wahl} onClick={() => setWahl(personKey(x))}>{x.name}</button>)}</div>
+      {!p ? null : schichten === null ? <p data-v2terrain-echt="ohne-antraege">{TEXT.echtOhneAntraege}</p> : (
+        <>
+          <div data-teil-block="10.5-echt"><m.TerrainMaKarte sicht={m.maSicht({ schichten, gelesen: false, online: true, jetztMs: z.getTime() })} /></div>
+          <p>{TEXT.echtSchichten}</p>
+          {schichten.length ? <ul data-v2terrain-schichten="">{schichten.map((s) => <li key={s.id}>{`am ${ttmmjjjj(s.datum)}${s.uhrzeit ? `, ${s.uhrzeit}` : ""}${s.baustelle ? ` · ${s.baustelle}` : ""} · ${TEXT.bestaetigung}`}</li>)}</ul>
+            : <p data-v2terrain-schichten="leer">{TEXT.echtLeer}</p>}
+        </>
+      )}
+    </div>
+  );
+}
+
 /** Clé AN : la forme du téléphone sur la copie (même calcul que la copie de l'écran : maSicht(maFiktiv(heute))). */
 export function TelefonBeispiel({ m, jetzt = null }) {
   const z = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
@@ -80,10 +178,12 @@ export function TelefonBeispiel({ m, jetzt = null }) {
 }
 
 /** La section. `zustand` / `jetzt` : portes des bancs. */
-export function TerrainOrt({ zustand = ecranTerrainZustand, jetzt = null }) {
+export function TerrainOrt({ zustand = ecranTerrainZustand, jetzt = null, stand = undefined }) {
   const an = (() => { try { return zustand() === "an"; } catch { return false; } })();
   const v2an = an && ecransV2An();
   const m = useEcransV2(v2an);
+  const echtAn = v2an && vueReelleAn();
+  const k = useVueReelle(echtAn);
   return (
     <section className="pli-v2terrain" aria-label={TEXT.titel} data-v2terrain={an ? "an" : "aus"}>
       <style>{TERRAIN_ORT_CSS}</style>
@@ -99,7 +199,12 @@ export function TerrainOrt({ zustand = ecranTerrainZustand, jetzt = null }) {
           {!v2an ? <p data-teil-block="10.5-telefon" data-nicht-verfuegbar="">{TEXT.telefon}: {TEXT.gesperrt}</p>
             : !m ? <p data-teil-block="10.5-telefon" data-v2-laedt="">{TEXT.telefon}: {TEXT.laedt}</p>
             : <><p data-v2terrain-beispiel="">{TEXT.beispiel}</p><div data-teil-block="10.5-telefon"><TelefonBeispiel m={m} jetzt={jetzt} /></div></>}
-          <p data-v2terrain-echt="nicht">{TEXT.echt}</p>
+          {!echtAn ? <p data-v2terrain-echt="nicht">{TEXT.echt}</p> : (
+            <>
+              <h3 data-teil-titel="10.5-echt">{TEXT.echtTitel}</h3>
+              {!m || !k ? <p data-v2terrain-echt="laedt" data-v2-laedt="">{TEXT.echtLaedt}</p> : <VueReelle m={m} k={k} stand={stand} jetzt={jetzt} />}
+            </>
+          )}
         </>
       )}
     </section>
