@@ -9,6 +9,8 @@
 //  relais (`appStandMelden`) — sans que l'utilisateur ouvre la Wochenplanung. Étape 2 : le Vertretungsplan, par le chemin de
 //  l'écran « Vertretungsplan » de l'app (v2Zufuhr.js `v2VertretungLaden` : tagesbericht planLesen + planProjizieren), déposé
 //  comme part (`appStandTeilMelden` vertretungsplan) — seulement à côté de NOS semaines (le Wochenplan ouvert garde la main).
+//  Étape 3 : la porte de confirmation (v2Zufuhr.js `v2BestaetigungLaden` → appTor bestaetigungsTorGeladen), pour que la Lage
+//  mesure « Bestätigung » sans ouvrir la page de confirmation.
 //  Droits : seulement pour un profil qui a le droit « plan » (aktuellerLeser().darf.plan, comme les écrans) ; le serveur
 //  garde ses droits. Le Wochenplan ouvert par l'utilisateur garde la main (le relais du plan n'est jamais écrasé).
 //  Lecture échouée (réseau, droits) : rien n'est déposé → « nicht gelesen », jamais de faux 0. Aucune écriture.
@@ -57,6 +59,11 @@ export function wocheSelbstAnstossen({ an = wocheSelbstAn, darf = darfPlan, jetz
     laeuft = Promise.resolve()
       .then(() => laden())
       .then((m) => (m && typeof m.v2WocheLaden === "function" ? Promise.resolve(m.v2WocheLaden()).then((p) => ({ m, p })) : { m, p: null }))
+      .then(({ m, p }) => {
+        // étape 3 : la porte de confirmation (Bestätigung mesurée) — AVANT le dépôt, pour que l'écran réveillé la voie déjà
+        const b = p && m && typeof m.v2BestaetigungLaden === "function" ? Promise.resolve(m.v2BestaetigungLaden(p.week && p.week.tag ? p.week.tag : null)).catch(() => false) : false;
+        return Promise.resolve(b).then(() => ({ m, p }));
+      })
       .then(({ m, p }) => {
         const ok = p ? wocheSelbstMelden(p, { an }) : false;
         // étape 2 : le Vertretungsplan, par le chemin de l'écran de l'app (v2VertretungLaden) ; refus/échec → rien, « nicht gelesen »

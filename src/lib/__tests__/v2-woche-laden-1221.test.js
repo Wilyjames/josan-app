@@ -85,3 +85,35 @@ describe("v2VertretungLaden", () => {
     expect(await v2VertretungLaden()).toBe(null);
   });
 });
+
+// ---------- étape 3 : v2BestaetigungLaden (porte de confirmation, base simulée) ----------
+const torLesen = vi.fn();
+const confList = vi.fn();
+vi.mock("../woche.js", async (orig) => ({ ...(await orig()), bestaetigungsTorLesen: (...a) => torLesen(...a) }));
+vi.mock("../../modules/bestaetigung/repository.js", () => ({ bestaetigungRepository: { list: (...a) => confList(...a) } }));
+import { v2BestaetigungLaden } from "../v2Zufuhr.js";
+import { appTorTeil, appTorSetzen, _appTorLeeren } from "../../modules/v2/kern/appTor.js";
+
+describe("v2BestaetigungLaden", () => {
+  beforeEach(() => { torLesen.mockReset(); confList.mockReset(); _appTorLeeren(); });
+  it("porte déjà chargée par l'app : le résultat est posé, rien n'est relu", async () => {
+    torLesen.mockReturnValue({ conf: {}, conf2: {} });
+    expect(await v2BestaetigungLaden("21.12-27.12.26")).toBe(true);
+    expect(appTorTeil("bestaetigungsTorGeladen")).toBe(true);
+    expect(confList).not.toHaveBeenCalled();
+  });
+  it("porte pas encore chargée : le chemin de l'app (bestaetigungRepository.list de la semaine) ; il pose le résultat", async () => {
+    torLesen.mockReturnValue(null);
+    confList.mockImplementation(async () => { appTorSetzen({ bestaetigungsTorGeladen: true }); return { conf: {}, conf2: {} }; });
+    expect(await v2BestaetigungLaden("21.12-27.12.26")).toBe(true);
+    expect(confList).toHaveBeenCalledWith("21.12-27.12.26");
+    expect(sSet).not.toHaveBeenCalled();
+  });
+  it("échec de lecture, ou pas de semaine : false, le résultat n'est pas posé (Bestätigung « nicht gelesen », jamais 100 %)", async () => {
+    torLesen.mockReturnValue(null);
+    confList.mockRejectedValue(new Error("réseau"));
+    expect(await v2BestaetigungLaden("21.12-27.12.26")).toBe(false);
+    expect(await v2BestaetigungLaden(null)).toBe(false);
+    expect(appTorTeil("bestaetigungsTorGeladen")).toBe(null);
+  });
+});

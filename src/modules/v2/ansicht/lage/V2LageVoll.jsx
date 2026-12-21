@@ -142,8 +142,8 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
 
 /** Monté par V2LageKopf (clés AN). Les chiffres de la Lage : leitstandRechnen (kette, einsaetze), comme le haut de Lage. */
 export function V2LageVoll({ lage, heute, onGehZu = null }) {
-  const r = useMemo(() => { if (lage == null) return null; try { return ohneUngeleseneBestaetigung(lage); } catch { return null; } }, [lage]);   // T4 : le résultat déposé par l'hôte ; R2 I161b (AUS : même objet) ; sans hôte : rien de mesuré
-  const stand = useAppStand();
+  const stand = useAppStand();   // (fix:v2_wochenplan_selbst_1221 : lu AVANT r — un nouveau relais relit la porte de confirmation ; AUS : même r)
+  const r = useMemo(() => { if (lage == null) return null; try { return ohneUngeleseneBestaetigung(lage); } catch { return null; } }, [lage, stand]);   // T4 : le résultat déposé par l'hôte ; R2 I161b (AUS : même objet) ; sans hôte : rien de mesuré
   const an = v2EchteDatenAn();
   const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change
   const selbst = useSelbstStand(stand, leser);   // fix:v2_selbst_lesen_1219 AN, sans plan : l'état des sources lues par la V2 elle-même (AUS : null)

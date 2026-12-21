@@ -179,6 +179,20 @@ describe("④ le déclenchement par la porte v2Zufuhr", () => {
     await wocheSelbstAnstossen({ sofort: true });
     expect(v).not.toHaveBeenCalled();
   });
+  it("étape 3 · la porte de confirmation est chargée AVANT le dépôt (l'écran réveillé mesure Bestätigung), avec la semaine du jour", async () => {
+    an(); alsProfil("einsatzleiter");
+    const ordre = [];
+    const p0 = appP();
+    appTorSetzen({ v2Zufuhr: () => ({ v2WocheLaden: async () => p0, v2BestaetigungLaden: async (tag) => { ordre.push(["tor", tag, appStand()]); return true; } }) });
+    await wocheSelbstAnstossen({ sofort: true });
+    expect(ordre).toEqual([["tor", p0.week.tag, null]]);
+    expect(appStand().weeks).toBe(p0.weeks);
+  });
+  it("étape 3 · porte de confirmation en échec : le Wochenplan est quand même déposé", async () => {
+    an(); alsProfil("einsatzleiter");
+    appTorSetzen({ v2Zufuhr: () => ({ v2WocheLaden: async () => appP(), v2BestaetigungLaden: async () => { throw new Error("x"); } }) });
+    expect(await wocheSelbstAnstossen({ sofort: true })).toBe(true);
+  });
   it("le module V2 n'importe ni woche.js ni la paie ; QuellenBand déclenche dans useAppStand", () => {
     const src = fs.readFileSync(path.join(WURZEL, "src/modules/v2/anschluss/wocheSelbst1221.js"), "utf8");
     const imp = [...src.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1]);
