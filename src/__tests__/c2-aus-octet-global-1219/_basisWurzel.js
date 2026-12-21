@@ -34,6 +34,20 @@ export function vorherBasis(wurzel, ref = ESSAI_REF) {
   }
   throw nonProuve(`le train est posé (merge-base avec ${ref} = HEAD) et aucun « avant » nommé hors de HEAD n'est trouvé`, "pas de fusion du train sur le chemin HEAD..ref");
 }
+/** C2-ROUGES-SUITE (21.12, décision COORD2 19:35Z, point 4) — l'essai 18.12 est posé : origin/reprise/pose-1218-n-essai contient la prod,
+ *  vorherBasis rend « NON PROUVÉ » par construction. La PROD (PROD-SHA du bus, prodBasis) devient alors l'« avant » NOMMÉ :
+ *  merge-base(HEAD, prod) ≠ HEAD → ce merge-base ; HEAD = la prod elle-même → son 1er parent (l'état d'avant le dernier train) ;
+ *  sinon (HEAD ancêtre strict de la prod) → NON PROUVÉ. L'essai garde la priorité tant qu'il nomme un « avant ». */
+export function vorherOderProd(wurzel, ref = ESSAI_REF, prodRef = PROD_REF) {
+  try { return vorherBasis(wurzel, ref); } catch (e1) {
+    const prod = prodBasis(wurzel, prodRef);
+    const kopf = git(wurzel, ["rev-parse", "HEAD"]);
+    const mb = git(wurzel, ["merge-base", "HEAD", prod]);
+    if (mb !== kopf) return { sha: mb, art: `merge-base avec la prod (${prodRef}:docs/plan-1217/PROD-SHA)`, ref: prodRef };
+    if (prod === kopf) { const p1 = git(wurzel, ["rev-parse", "HEAD^1"]); return { sha: p1, art: "1er parent de la prod (HEAD = PROD-SHA)", ref: prodRef }; }
+    throw nonProuve(`ni l'essai ni la prod ne nomment un « avant » hors de HEAD`, e1);
+  }
+}
 /** L'arbre testé = HEAD du dépôt de `wurzel` (rien d'écrit en dur) ; illisible → NON PROUVÉ. */
 export function kopfSha(wurzel) {
   try { const s = git(wurzel, ["rev-parse", "--verify", "-q", "HEAD^{commit}"]); if (!/^[0-9a-f]{40}$/.test(s)) throw new Error("HEAD illisible"); return s; }

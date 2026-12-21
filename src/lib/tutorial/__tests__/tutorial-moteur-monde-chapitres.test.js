@@ -197,7 +197,14 @@ const ALLES = quellen(SRC).filter((p) => !p.includes(path.join("lib", "tutorial"
 /** Une ancre existe si la source la pose en toutes lettres, si elle la passe
  *  à un composant qui la pose (`anker="…"`), ou par un préfixe suivi d'un
  *  identifiant (« ma-tab- » + id, « planung.reiter- » + id). */
+// C2-ROUGES-SUITE (21.12) : le même verdict, mémorisé par ancre (beaucoup de chapitres citent les mêmes ancres) — le cas « zéro ancre
+// citée et absente » passait 15,6 s seul et dépassait le délai de 20 s sous la charge de la suite complète.
+const ANKER_GESEHEN = new Map();
 function ankerExistiert(a) {
+  if (!ANKER_GESEHEN.has(a)) ANKER_GESEHEN.set(a, ankerSuchen(a));
+  return ANKER_GESEHEN.get(a);
+}
+function ankerSuchen(a) {
   if (ALLES.includes('data-anker="' + a + '"')) return true;
   if (ALLES.includes(' anker="' + a + '"')) return true;
   for (let i = a.length - 1; i > 2; i -= 1) {

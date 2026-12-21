@@ -80,7 +80,8 @@ describe("C2-FICHEN · pruefen.mjs", () => {
   });
 
   it("clés OFF voulues (décision du Chef) : liste fermée ; seule une fiche listée peut dire « Empfehlung: aus (Entscheidung Chef) »", () => {
-    expect(GEWOLLT_AUS).toEqual(["concept-v2-events-factures-1219.md", "concept-v2-zwilling-suite-1218.md", "concept-v2-audit-zwilling-1218.md"]);
+    // 21.12 : audit-zwilling sortie de la liste, passée « an » par le Chef (n°159, 84c53f141db)
+    expect(GEWOLLT_AUS).toEqual(["concept-v2-events-factures-1219.md", "concept-v2-zwilling-suite-1218.md"]);
     expect(Object.isFrozen(GEWOLLT_AUS)).toBe(true);
     const aus = VOLL.replace("**Empfehlung: an** (nach der Pose).", "**Empfehlung: aus (Entscheidung Chef).**");
     expect(ficheMaengel(aus, "concept-v2-events-factures-1219.md")).toEqual([]);
