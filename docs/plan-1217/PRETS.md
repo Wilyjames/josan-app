@@ -1723,3 +1723,5 @@
   - lot_fini note 21 bancs de paie touchés (assertions de nombre de lignes seulement). Voisins : voir P1. Générés --pruefen 0. CONTROLE-OK.
 - 18:37Z PRÊT c2/gardes-retrait-p4-1221 37e55259e6 (C2-GARDES P4 ; aucune clé). keine-paie, keine-paie-jsx-1219, paie-garde-graphe-1219 retirés.
   - Voisins v2/__tests__, kern, kanal : 0 ligne d'échec nouvelle ; 11 rouges de la prod disparaissent (ils bloquaient V2Pilot, pilotHost, PilotBranche, PassageFreigabe, passage1220). Générés --pruefen 0. CONTROLE-OK.
+- C2-PS-FLUX 21.12 PRÊT (remplace @edfab61d90) c2/planspiel-flux-1221 @993ae9c4c1 — même lot + paquet « dimensions » demandé par COORD2 (17:44Z) : les dimensions non choisies restent en sourdine (pas cachées) ; choix gardé dans le navigateur ; titre allemand au survol de chaque fil et de chaque point. Dimensions = familles réelles de flux (Drähte, Folgen, Signale, Vorschläge, Vorgänge, Erledigt, Aktionen). Sans clé (comme le lot). Banc Chromium dimensionen.json : 390 et 1280, chacune des 7 seule + « Alle » : ok. Bancs planspiel1215 UTC et Berlin 2186/2188 = prod (ablaeufe-v2-1216 ① ②).
+  CONTROLE-OK 993ae9c4c1, base ba76e0521a.
