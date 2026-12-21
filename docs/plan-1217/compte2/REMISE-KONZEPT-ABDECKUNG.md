@@ -7,7 +7,7 @@ Base : prod 66a0cfc5a5 (h72). Carte : `compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.
 |---|---|---|---|
 | P1 simulations « Wenn? » | c2/planspiel-wenn-simulation-1221 @ dfc86192c1 | planspiel:wenn_simulation_1221 | PRÊT, CONTROLE-OK |
 | P2 Machbarkeit par Baustelle (contient P1) | c2/planspiel-machbarkeit-1221 @ 888e0d7fa8 | planspiel:machbarkeit_1221 | PRÊT, CONTROLE-OK ; voisins 0 ligne ajoutée UTC+Berlin |
-| Rouges présents (ordre du Chef) | c2/rouges-voisins-1221 @ afc9e6eeee | — | poussé ; vérification finale en cours (scratchpad/final.sh : voisins + lot paie 534 fichiers, UTC+Berlin, contre prod) |
+| Rouges présents (ordre du Chef) | c2/rouges-voisins-1221 @ afc9e6eeee | — | PRÊT, CONTROLE-OK ; 0 ligne ajoutée UTC+Berlin ; voisins 0 rouge |
 
 Rouges corrigés sur c2/rouges-voisins-1221 : pruefen GEWOLLT_AUS (n°159) ; ablaeufe-v2-1216 ①② (passage1220 → KEIN_ABLAUF, rassembler relancé) ;
 pilot-1218 (PAIE_NAME : dossier « lohn » à toute profondeur sous src/__tests__, dans d2-alt-spuren et ses 18 copies) ;
