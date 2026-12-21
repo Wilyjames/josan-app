@@ -10,10 +10,14 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../../../i18n.js";
-import { SECHS_VERSUCHE, HISTORISCH, FAELLE, LIEFERUNG, geprueft } from "../../../../v2/recette/katalog.js";
 import { FAELLE_DE } from "./faelleDe.js";
-import { NACHSPIEL, MIT_NACHSPIEL, nachspielen } from "./nachspielen.js";
+import { NACHSPIEL, MIT_NACHSPIEL, nachspielen, NACHSPIEL_BEREIT } from "./nachspielen.js";
 import REF from "./referenzen20.gen.json";
+
+// R33 (recette V2, ordre n°145) : le catalogue recette/katalog.js est chargé par import() dynamique avec ce morceau (clé AN) ;
+//  RundgangPlatz.jsx attend RUNDGANG_BEREIT avant de le montrer.
+let SECHS_VERSUCHE, HISTORISCH, FAELLE, LIEFERUNG, geprueft;
+export const RUNDGANG_BEREIT = Promise.all([import("../../../../v2/recette/katalog.js").then((k) => { ({ SECHS_VERSUCHE, HISTORISCH, FAELLE, LIEFERUNG, geprueft } = k); }), NACHSPIEL_BEREIT]);
 
 export const RUNDGANG_SICHT = Object.freeze(["chefin", "master"]);
 const REITER = [["versuche", "Sechs Versuche"], ["historisch", "Zwei alte Fälle"], ["faelle", "60 Fälle"], ["lieferung", "Nachweise je Lieferung"], ["verweise", "Verweise"]];

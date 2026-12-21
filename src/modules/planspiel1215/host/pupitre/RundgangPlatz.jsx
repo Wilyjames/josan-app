@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { rundgangRecetteAn } from "../schalter.js";
 
 let TEIL = null;
-const laden = () => (TEIL = TEIL || import("./rundgang/Rundgang.jsx").catch((e) => { TEIL = null; throw e; }));
+const laden = () => (TEIL = TEIL || import("./rundgang/Rundgang.jsx").then((M) => M.RUNDGANG_BEREIT.then(() => M)).catch((e) => { TEIL = null; throw e; }));   // R33 : la V2 du morceau chargée avant de le montrer
 
 export default function RundgangPlatz({ profil = null, an = rundgangRecetteAn, Teil = null }) {
   const [ja] = useState(() => { try { return an() === true; } catch { return false; } });

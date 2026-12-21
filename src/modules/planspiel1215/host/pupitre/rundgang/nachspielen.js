@@ -5,10 +5,14 @@
 //  PUR : aucune lecture, aucune écriture, aucun nom réel, aucune paie. « erhalten » = ce que la règle rend maintenant ;
 //  « gleich » = comparaison avec l'attendu du concept, faite ici (jamais posée à la main).
 // ============================================================
-import { postenEinmal, gemeinsameTage, naechteDecken, stundenEinmal, wochenPaare, bestandEinmal } from "../../../../v2/l0/regeln.js";
-import { schichtSegment } from "../../../../v2/kern/zeit.js";
-
-const NACHT = schichtSegment("2026-10-12", "22:00", "06:00");
+// R33 (recette V2, ordre n°145) : la V2 (l0/regeln.js, kern/zeit.js) n'est jamais importée statiquement hors de src/modules/v2 ;
+//  elle est chargée par import() dynamique quand ce morceau arrive (RundgangPlatz.jsx ne le charge que clé AN, et attend BEREIT).
+let postenEinmal, gemeinsameTage, naechteDecken, stundenEinmal, wochenPaare, bestandEinmal, schichtSegment, NACHT;
+export const NACHSPIEL_BEREIT = Promise.all([import("../../../../v2/l0/regeln.js"), import("../../../../v2/kern/zeit.js")]).then(([r, z]) => {
+  ({ postenEinmal, gemeinsameTage, naechteDecken, stundenEinmal, wochenPaare, bestandEinmal } = r);
+  ({ schichtSegment } = z);
+  NACHT = schichtSegment("2026-10-12", "22:00", "06:00");
+});
 const post = (id, eng, funktion, seg = NACHT) => ({ id, engagementId: eng, block: eng, funktion, segment: seg });
 const zahl = (n) => (typeof n === "number" && Number.isFinite(n) ? String(n).replace("-", "−") : "nicht gelesen");
 const pruefe = (was, erwartet, erhalten) => ({ was, erwartet: String(erwartet), erhalten: String(erhalten), gleich: String(erwartet) === String(erhalten) });
