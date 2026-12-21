@@ -11,3 +11,6 @@
 ## 21.12 19:20Z — ORDRE PERMANENT DU CHEF (répété depuis plusieurs jours)
 « Le Planspiel doit être la fenêtre où il y a TOUT le concept. » On doit pouvoir y FAIRE tout le concept (docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md), pas seulement le voir : simulations, Machbarkeit, engagement de service, vérité des chiffres, crise et trois plans, jumeau inversé, décision → exécution → Autopilot, apprentissage. Ne plus jamais reposer la question au Chef.
 Répartition (COORD2) : C2-PLANSPIEL-KONZEPT-ABDECKUNG (Wenn? qui simule, Machbarkeit), C2-PS-KONZEPT-KRISE (ch. 7.7, 8, 9), C2-PS-KONZEPT-ENTSCHEIDUNG (ch. 1, 5, 6, 13, 14, 15), C2-PLANSPIEL-EINGESTELLT-2 (réglages, niveaux, signaux, Abläufe), C2-PLANSPIEL-FLUX-2 (flux, mise en page). Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md.
+
+## 21.12 20:06Z — RÈGLE PERMANENTE DU CHEF : ce qu'ajoutent les clés va EN BAS DE PAGE
+« Toutes les informations données par toutes les clés allumées doivent être en bas de page, pour que ça n'encombre pas ce qui était déjà là. » Sur TOUTES les pages : le contenu d'origine reste en haut ; tout bloc ajouté par une clé va en fin de page. Toute nouvelle fenêtre et tout nouveau lot respecte cette règle. La Lage commence par la Kette der Stunde, AUSSI sur téléphone. (Lot : C2-NEU-UNTEN, clé css:neu_unten_1221.)
