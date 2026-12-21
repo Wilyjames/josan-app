@@ -106,7 +106,7 @@ Le défaut d'exécution **réelle** (lib/vernetzung `automatikStufe` : « Standa
 
 | Paquet | Branche | Contenu | État |
 |---|---|---|---|
-| 1 | `c2/ps-eingestellt-p1-1221` | clé `planspiel:eingestellt_1221` : module pur `lesen/einstellung1221.js` ; Regelkreis (Ziel jamais vide), Steuerpult (Standard 4), Zentrale (plus de « nicht eingestellt ») ; triplet Standard/Automatisch/Manuell ; banc « Planspiel neuf » | en cours |
+| 1 | `c2/ps-eingestellt-p1-1221` | clé `planspiel:eingestellt_1221` : module pur `lesen/einstellung1221.js` ; Regelkreis (Ziel jamais vide), Steuerpult (Standard 4), Zentrale (plus de « nicht eingestellt ») ; triplet Standard/Automatisch/Manuell ; banc « Planspiel neuf » | **PRÊT @2ae21b185a** |
 | 2 | `c2/ps-eingestellt-p2-1221` | défaut 4 unifié (zulaessigkeit, voreinstellung, stufe.js côté exécution, SQL coalesce) sous clé ; Fristen d'étape standard ; anteile réels passés au Regelkreis ; origine affichée dans l'hôte | à faire |
 | 3 | `c2/ps-eingestellt-p3-1221` | signaux : lampe des 46 tours calculée sur la vraie file ; fils signal → Ablauf pour les 23 + 117 V2 ; Ereignisse `unfall`/`chat_problem` | à faire |
 | 4 | `c2/ps-eingestellt-p4-1221` | Drähte : 23 ouverts décidés « ja » niveau du Ablauf ; Auslöser sur minuterie ; déclencheurs 1217 | à faire |
