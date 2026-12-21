@@ -6,14 +6,16 @@
 //  AN : dès qu'un écran V2 lit l'état (QuellenBand.jsx `useAppStand` : Lage, Mein Zwilling, Vergleich, Krise…), à l'ouverture,
 //  à chaque retour et toutes les 5 minutes, la V2 fait lire le Wochenplan par l'APP, hors V2 (src/lib/v2Zufuhr.js
 //  `v2WocheLaden`, porte appTor « v2Zufuhr » : même chemin que le démarrage de l'app, lecture pure) et le dépose dans le
-//  relais (`appStandMelden`) — sans que l'utilisateur ouvre la Wochenplanung.
+//  relais (`appStandMelden`) — sans que l'utilisateur ouvre la Wochenplanung. Étape 2 : le Vertretungsplan, par le chemin de
+//  l'écran « Vertretungsplan » de l'app (v2Zufuhr.js `v2VertretungLaden` : tagesbericht planLesen + planProjizieren), déposé
+//  comme part (`appStandTeilMelden` vertretungsplan) — seulement à côté de NOS semaines (le Wochenplan ouvert garde la main).
 //  Droits : seulement pour un profil qui a le droit « plan » (aktuellerLeser().darf.plan, comme les écrans) ; le serveur
 //  garde ses droits. Le Wochenplan ouvert par l'utilisateur garde la main (le relais du plan n'est jamais écrasé).
 //  Lecture échouée (réseau, droits) : rien n'est déposé → « nicht gelesen », jamais de faux 0. Aucune écriture.
 //  Clé AUS (ou concept:v2_echte_daten_1217 AUS) : rien n'est chargé, lu ni déposé (à l'octet).
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { appStand, appStandMelden } from "./appStand.js";
+import { appStand, appStandMelden, appStandTeilMelden } from "./appStand.js";
 import { v2EchteDatenAn } from "./schalter.js";
 import { appTorTeil } from "../kern/appTor.js";
 import { aktuellerLeser } from "./sicht.js";
@@ -54,8 +56,14 @@ export function wocheSelbstAnstossen({ an = wocheSelbstAn, darf = darfPlan, jetz
     zuletzt = t;
     laeuft = Promise.resolve()
       .then(() => laden())
-      .then((m) => (m && typeof m.v2WocheLaden === "function" ? m.v2WocheLaden() : null))
-      .then((p) => (p ? wocheSelbstMelden(p, { an }) : false), () => false)
+      .then((m) => (m && typeof m.v2WocheLaden === "function" ? Promise.resolve(m.v2WocheLaden()).then((p) => ({ m, p })) : { m, p: null }))
+      .then(({ m, p }) => {
+        const ok = p ? wocheSelbstMelden(p, { an }) : false;
+        // étape 2 : le Vertretungsplan, par le chemin de l'écran de l'app (v2VertretungLaden) ; refus/échec → rien, « nicht gelesen »
+        const v = appStand() && appStand().weeks === MEINE && m && typeof m.v2VertretungLaden === "function" ? Promise.resolve(m.v2VertretungLaden()).catch(() => null) : null;
+        return Promise.resolve(v).then((plan) => { if (plan && typeof plan === "object" && an()) appStandTeilMelden({ vertretungsplan: plan }, { an: () => true }); return ok; });
+      }, () => false)
+      .catch(() => false)
       .finally(() => { laeuft = null; });
     return laeuft;
   } catch { return false; }

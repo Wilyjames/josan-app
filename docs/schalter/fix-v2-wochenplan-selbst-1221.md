@@ -20,8 +20,12 @@ laissait le Wochenplan « nicht gelesen » avec la raison « bitte die Woche öf
 - le résultat est déposé dans le relais (`anschluss/wocheSelbst1221.js` → `appStandMelden`) : la Lage (Heute auf den
   Baustellen, Bestätigung, Freigabe, Fünf Fragen, Offene Schichten, Wartende Anträge), Mein Zwilling, Vergleich, Krise lisent
   les vraies valeurs, sans ouvrir la Wochenplanung ;
+- étape 2 : le **Vertretungsplan**, par le chemin de l'écran « Vertretungsplan » de l'app (`v2VertretungLaden` :
+  seulement si l'app l'a allumé — `tagesberichtVertretungAn` —, `vertretungRepository.planLesen` sur lundi de la semaine du
+  jour + 11 jours, projeté par `planProjizieren`), déposé comme part (`vertretungsplan`) ; refus du serveur (leitung seule) ou
+  échec → rien, « nicht gelesen » ;
 - la Wochenplanung ouverte garde la main : son relais n'est jamais écrasé par la lecture autonome ;
-- la raison « Nur über die Wochenplanung der App lesbar: bitte die Woche öffnen. » n'est plus affichée.
+- la raison « Nur über die Wochenplanung der App lesbar: bitte die Woche öffnen. » n'est plus affichée (QuellenBand).
 
 **Profil** : Alle Profile mit Disposition (GF, Administrateur, Chefin, Einsatzleitung, Büro) — die Lage zeigt beim Öffnen der
 App die echten Werte des Wochenplans (aktuelle und folgende Woche, so wie die App sie geladen hat). Nur Profile mit
@@ -34,7 +38,7 @@ jamais de faux 0. Aucune écriture (la base d'écriture de l'app n'est pas touch
 **Rückweg** : clé absente ou ≠ "an" → `useAppStand` ne lance rien, `wocheSelbstAnstossen`/`wocheSelbstMelden` ne font rien :
 appStand inchangé, les écrans rendent l'octet d'avant.
 
-**Fichiers** : `src/modules/v2/anschluss/wocheSelbst1221.js` (neuf), `src/lib/v2Zufuhr.js` (`v2WocheLaden` ajouté),
+**Fichiers** : `src/modules/v2/anschluss/wocheSelbst1221.js` (neuf), `src/lib/v2Zufuhr.js` (`v2WocheLaden`, `v2VertretungLaden` ajoutés),
 `src/modules/v2/anschluss/QuellenBand.jsx` (`useAppStand` déclenche ; phrase sans « bitte die Woche öffnen » sous AN ; aucune
 ligne ajoutée). Aucun hôte épinglé touché (App.jsx intouché).
 
