@@ -1,0 +1,97 @@
+{
+ "avant-3.2-7.2-team": {
+  "titel": "AUS fix · Neue Baustelle : « Hier nicht verfügbar. »",
+  "query": "p=chefin&alle=1&stand=echt&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "block": true,
+   "team": false,
+   "personen": 0,
+   "gewaehlt": 0,
+   "posten": 0,
+   "schichten": 5,
+   "doppelt": 0,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage nicht gelesen nicht gelesen: Fahrzeuge, Fahrzeug-Zuordnungen, Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager nicht gelesen nicht gelesen: Material, Material-Bewegungen QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Hier nicht verfügbar. Die Karte „Neue Baustelle“ bleibt in Mein Zwilling erreichbar. Posten nach vertraglicher Priorität Hier nicht verfügbar."
+ },
+ "avant-7.6-posten": {
+  "titel": "AUS fix · Posten nach vertraglicher Priorität : « Hier nicht verfügbar. »",
+  "query": "p=chefin&alle=1&stand=echt&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "block": true,
+   "team": false,
+   "personen": 0,
+   "gewaehlt": 0,
+   "posten": 0,
+   "schichten": 5,
+   "doppelt": 0,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage nicht gelesen nicht gelesen: Fahrzeuge, Fahrzeug-Zuordnungen, Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager nicht gelesen nicht gelesen: Material, Material-Bewegungen QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Hier nicht verfügbar. Die Karte „Neue Baustelle“ bleibt in Mein Zwilling erreichbar. Posten nach vertraglicher Priorität Hier nicht verfügbar."
+ },
+ "apres-3.2-7.2-team": {
+  "titel": "AN fix · §3.2 §7.2 Neue Baustelle (NeueBaustelleKarte montée)",
+  "query": "p=chefin&alle=1&stand=echt&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,fix:planspiel_l7_ecrans_v2_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "block": true,
+   "team": true,
+   "personen": 6,
+   "gewaehlt": 2,
+   "posten": 10,
+   "schichten": 5,
+   "doppelt": 0,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage nicht gelesen nicht gelesen: Fahrzeuge, Fahrzeug-Zuordnungen, Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager nicht gelesen nicht gelesen: Material, Material-Bewegungen QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Wähle die Personen, den Termin (fest oder verhandelbar) und die Tage. Du siehst, ob das Team vollständig ist, und die Nächte je Person. Nur Simulation: der Wochenplan ändert sich nicht. Neue Baustelle · Simulation, der Wochenplan bleibt unverändert Mo 14.12.2026 – So 20.12.2026 Team eine Personeine Personeine Personeine Personeine Personeine Person Termin verhandelbar (jeder Tag der Woche)fest: Mo 14.12.2026fest: Di 15.12.2026fest: Mi 16.12.2026fest: Do 17.12.2026fest: Fr 18.12.2026fest: Sa 19.12.2026fest: So 20.12.2026 Zusammenhängende Tage: 1−+Std. je Person und Tag: 8−+ Stammdaten: gelesenAbwesenheiten: nicht g"
+ },
+ "apres-3.2-naechte": {
+  "titel": "AN fix · §3.2 Neue Baustelle : nuits par personne",
+  "query": "p=chefin&alle=1&stand=echt&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,fix:planspiel_l7_ecrans_v2_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "block": true,
+   "team": true,
+   "personen": 6,
+   "gewaehlt": 2,
+   "posten": 10,
+   "schichten": 5,
+   "doppelt": 0,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage nicht gelesen nicht gelesen: Fahrzeuge, Fahrzeug-Zuordnungen, Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager nicht gelesen nicht gelesen: Material, Material-Bewegungen QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Wähle die Personen, den Termin (fest oder verhandelbar) und die Tage. Du siehst, ob das Team vollständig ist, und die Nächte je Person. Nur Simulation: der Wochenplan ändert sich nicht. Neue Baustelle · Simulation, der Wochenplan bleibt unverändert Mo 14.12.2026 – So 20.12.2026 Team eine Personeine Personeine Personeine Personeine Personeine Person Termin verhandelbar (jeder Tag der Woche)fest: Mo 14.12.2026fest: Di 15.12.2026fest: Mi 16.12.2026fest: Do 17.12.2026fest: Fr 18.12.2026fest: Sa 19.12.2026fest: So 20.12.2026 Zusammenhängende Tage: 1−+Std. je Person und Tag: 8−+ Stammdaten: gelesenAbwesenheiten: nicht g"
+ },
+ "apres-7.6-posten": {
+  "titel": "AN fix · §7.6 Posten nach vertraglicher Priorität (postenNachPrioritaet)",
+  "query": "p=chefin&alle=1&stand=echt&an=planspiel:quartiere_echt_1218,concept:v2_echte_daten_1217,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219,concept:v2_vertrag_prioritaet_1220,concept:v2_ressourcen_1216,planspiel:v2_quartiere_team_1221,fix:planspiel_l7_ecrans_v2_1221",
+  "tz": "Europe/Berlin",
+  "ok": true,
+  "notiz": "",
+  "fehler": [],
+  "pruef": {
+   "block": true,
+   "team": true,
+   "personen": 6,
+   "gewaehlt": 0,
+   "posten": 10,
+   "schichten": 5,
+   "doppelt": 0,
+   "aus": []
+  },
+  "text": "← Zurück Stadt › Quartiere Team · Posten · Ressourcen ↓ KW 52 · 2026 Quartiere Stand: gelesen am 21.12.2026 · Woche 14.12.2026 – 20.12.2026 QUARTIER Woche 5 Objekte ◷ 5 zu bestätigen QUARTIER Garage nicht gelesen nicht gelesen: Fahrzeuge, Fahrzeug-Zuordnungen, Führerscheine QUARTIER Gästehäuser nicht gelesen nicht gelesen: Unterkünfte QUARTIER Lager nicht gelesen nicht gelesen: Material, Material-Bewegungen QUARTIER Rathaus nicht gelesen nicht gelesen: Vertretungsplan QUARTIER Katalog nicht gelesen nicht gelesen: Zwilling-Katalog Team, Posten, Ressourcen Hier prüfst du Bett, Material und Fahrzeug jeder Schicht der Woche. Nur Lesen: der Wochenplan ändert sich nicht, nichts wird gebucht. Bett, Material, Fahrzeug je Schicht Für jede Schicht der Woche: Bett, Material und Fahrzeug, wie der Zwilling sie geprüft hat. Darunter: was doppelt entnommen oder belegt ist. Mo 14.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Mo 14.12.2026, 22:00–06:00 · Süd Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Di 15.12.2026, 22:00–06:00 · Nord Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Mi 16.12.2026, 06:00–14:00 · Ost Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Do 17.12.2026, 08:00–16:30 · West Bett: nicht geprüft (Unterkünfte nicht gelesen) Material: nicht geprüft (Material nicht gelesen) Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) Doppelt entnommen oder belegt Nichts doppelt entnommen oder belegt. Neue Baustelle: Team, Termin, Nächte Wähle die Personen, den Termin (fest oder verhandelbar) und die Tage. Du siehst, ob das Team vollständig ist, und die Nächte je Person. Nur Simulation: der Wochenplan ändert sich nicht. Neue Baustelle · Simulation, der Wochenplan bleibt unverändert Mo 14.12.2026 – So 20.12.2026 Team eine Personeine Personeine Personeine Personeine Personeine Person Termin verhandelbar (jeder Tag der Woche)fest: Mo 14.12.2026fest: Di 15.12.2026fest: Mi 16.12.2026fest: Do 17.12.2026fest: Fr 18.12.2026fest: Sa 19.12.2026fest: So 20.12.2026 Zusammenhängende Tage: 1−+Std. je Person und Tag: 8−+ Stammdaten: gelesenAbwesenheiten: nicht g"
+ }
+}

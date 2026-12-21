@@ -17,13 +17,17 @@ import path from "node:path";
 const HIER = path.dirname(new URL(import.meta.url).pathname);
 const DEPOT = path.resolve(HIER, "../..");
 const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([a-z-]+)(?:=(.*))?$/.exec(a); return m ? [m[1], m[2] ?? true] : [a, true]; }));
-const AUS = path.join(DEPOT, "docs/plan-1217/compte3/captures-planspiel-dossier-innen-1221");
+// HÔTES L4 (21.12, autorisation du Chef, LISTE-BLOQUE-HOTES-1221) : --sortie=<dossier> ; --fix=<clé> ajoute la clé aux vues APRÈS,
+// --praefix=<p> préfixe les noms des captures (« avant- » sans --fix, « apres- » avec).
+const AUS = path.join(DEPOT, typeof ARG.sortie === "string" ? ARG.sortie : "docs/plan-1217/compte3/captures-planspiel-dossier-innen-1221");
+const FIX = typeof ARG.fix === "string" && /^fix:[a-z0-9_]+$/.test(ARG.fix) ? ARG.fix : null;
+const PRAEFIX = typeof ARG.praefix === "string" && /^[a-z-]+$/.test(ARG.praefix) ? ARG.praefix : "";
 const SZENE = "scripts/planspiel-dossier-innen-1221/szene/carte.html";
 const { TEILE, V2_DOSSIER_INNEN_SCHALTER } = await import(path.join(DEPOT, "src/modules/planspiel1215/host/dossierInnen1221.js"));
 
 const LESE = [...new Set(TEILE.flatMap((t) => [...t.pflicht, ...t.dazu]))];
 const VORHER = `p=chefin&alle=1&aus=${V2_DOSSIER_INNEN_SCHALTER}`;
-const NACHHER = `p=chefin&alle=1&an=${[V2_DOSSIER_INNEN_SCHALTER, ...LESE].join(",")}`;
+const NACHHER = `p=chefin&alle=1&an=${[V2_DOSSIER_INNEN_SCHALTER, ...LESE, ...(FIX ? [FIX] : [])].join(",")}`;
 
 async function oeffnen(browser, basis, query, tz) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "light", timezoneId: tz, locale: "de-DE", hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
@@ -83,14 +87,15 @@ async function main() {
       let ok = true, notiz = "";
       try { notiz = (await v.tun(page)) || ""; } catch (e) { ok = false; notiz = String(e.message).slice(0, 200); }
       await page.waitForTimeout(500);
-      const bild = tz === "Europe/Berlin" ? `${v.id}.jpg` : null;   // l'image : Berlin ; UTC : le texte seul (comparé)
+      const bild = tz === "Europe/Berlin" ? `${PRAEFIX}${v.id}.jpg` : null;   // l'image : Berlin ; UTC : le texte seul (comparé)
       if (bild) await page.screenshot({ path: path.join(AUS, bild), type: "jpeg", quality: 60 });
       const text = await page.evaluate(() => { const x = document.querySelector(".pli"); return ((x || document.body).innerText || "").replace(/\s+/g, " ").trim().slice(0, 1500); });
-      texte[`${v.id}@${tz}`] = { titel: v.titel, ok, notiz, fehler, text };
+      texte[`${PRAEFIX}${v.id}@${tz}`] = { titel: v.titel, ok, notiz, fehler, text };
       process.stderr.write(`${tz} ${v.id} : ${ok ? "ok" : "ÉCHEC"} ${notiz}\n`);
       await ctx.close();
     }
-    fs.writeFileSync(path.join(AUS, "texte.json"), JSON.stringify(texte, null, 1) + "\n");
+    const alt = PRAEFIX && fs.existsSync(path.join(AUS, "texte.json")) ? JSON.parse(fs.readFileSync(path.join(AUS, "texte.json"), "utf8")) : {};
+    fs.writeFileSync(path.join(AUS, "texte.json"), JSON.stringify({ ...alt, ...texte }, null, 1) + "\n");
   } finally { await browser.close(); await server.close(); }
 }
 await main();

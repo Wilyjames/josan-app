@@ -148,12 +148,17 @@ describe("AN : ④ Vorlieben (nur bei Gleichstand)", () => {
     expect(P.praeferenzenNormal(null)).toEqual(praeferenzenNormal(null));
     for (const k of [{ [V2_PRAEFERENZEN]: "an" }, { [V2_PRAEFERENZEN]: "aus" }, {}]) expect(P.praeferenzenAn(k)).toBe(praeferenzenAn(k));
   });
-  it("garde zeit V2_HOSTS : la partie, son calcul et le bloc n'importent RIEN de src/modules/v2", () => {
-    for (const f of ["../praeferenzen1221.js", "../PraeferenzenTeil1221.jsx", "../QuartiereTeamBlock1221.jsx", "../quartiereTeam1221.js"]) {
+  it("garde zeit V2_HOSTS : la partie, son calcul et le bloc n'importent RIEN de src/modules/v2 (quartiereTeam1221.js : hôte inscrit, SES deux cibles par import() seulement)", () => {
+    for (const f of ["../praeferenzen1221.js", "../PraeferenzenTeil1221.jsx", "../QuartiereTeamBlock1221.jsx"]) {
       const src = fs.readFileSync(path.join(__dirname, f), "utf8");
       const ziele = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
       expect(ziele.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`)), f).toEqual([]);
     }
+    // autorisation du Chef 21.12 (LISTE-BLOQUE-HOTES-1221, lot L7) : quartiereTeam1221.js est inscrit dans V2_HOSTS
+    const q = fs.readFileSync(path.join(__dirname, "../quartiereTeam1221.js"), "utf8");
+    const statisch = [...q.matchAll(/(?:\bfrom\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => path.resolve(path.join(__dirname, ".."), m[1]));
+    expect(statisch.filter((z) => z.includes(`${path.sep}modules${path.sep}v2${path.sep}`))).toEqual([]);
+    expect([...q.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((m) => m[1])).toEqual(["../../v2/ansicht/teamEcran1219/NeueBaustelleKarte.jsx", "../../v2/modell/auftrag.js"]);
   });
   it("règles d'écran : rem et var(--fs-*), 1px seulement ; aucun <select>", () => {
     for (const f of ["../PraeferenzenTeil1221.jsx", "../praeferenzen1221.js"]) {
