@@ -1525,3 +1525,8 @@
   - PRIX : §1.3, §15.1, §15.2 et §18.6 passent de FAISABLE à BLOQUÉ (« Hier nicht verfügbar. », avec renvoi vers la Zwilling-Steuerung). Aucun hôte inscrit n'expose V2Steuerung ni nutzenDazu ; V2_HOSTS est inchangé (n°146). La clé reste AN.
   - Banc du lot : les 2 tests « écrans montés » sont remplacés par le contrat BLOQUÉ (assertions strictes) + 1 test « aucun import de v2 ». 15/15 ; recette 24/24 ; pilot-173-174 17/17 ; keine-paie identique à la prod ; voisins larges : 0 nouveau rouge, UTC et Berlin.
   - Faute de procédure déclarée par la fenêtre : commit fait avec --no-verify. Pas de réécriture ; le hook pre-commit a été rejoué sur le contenu exact, exit 0.
+- 06:34Z PRÊT HOTFIX c3/planspiel-v2-zeit-ort-1221 0cd11f901e (K-PS-REPRISE, Planspiel L3 P-V2-ZEIT-ORT ; planspiel:v2_zeit_ort_1221 AUS) — base ebbec784f9, CONTROLE-OK, 0 épinglé. Remplace 5dd5db6e70 (renvoyé n°145).
+  - zeit.test.js et recette.test.js sont identiques à la prod. Le treffer du lot est VIDE ; R33 est vert, en UTC et en Berlin.
+  - §2.3 et §16.8 FAISABLE : textes purs du moteur, lus dans host/zeitOrt1221.gen.json, produit par scripts/planspiel-zeit-ort-1221/zeit-ort-gen.mjs. Le banc exige l'égalité avec la V2 vivante.
+  - §13.2, §13.4, §13.5 et §13.6 BLOQUÉ (« nicht verfügbar ») : V2ZeitBand, prognose134 et zeitluecken1220 n'ont aucun hôte inscrit.
+  - Banc 12/12 UTC et Berlin ; voisins : 0 nouveau rouge. Captures 390 refaites.
