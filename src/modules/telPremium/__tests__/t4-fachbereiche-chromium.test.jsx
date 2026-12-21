@@ -116,12 +116,19 @@ describe("TEL-PREMIUM 1215 · T4 · Chromium 390 (clair / sombre, AUS / AN)", ()
     it(`${theme} · ① AUS identique à la base, octet pour octet`, async (ctx) => {
       if (!c.browser) return ctx.skip(c.grund);
       for (const [name, html] of Object.entries(HTML)) {
-        const a = await seite(html, { an: false, mitT4: false, theme });
-        const b = await seite(html, { an: false, mitT4: true, theme });
+        let a = await seite(html, { an: false, mitT4: false, theme });
+        let b = await seite(html, { an: false, mitT4: true, theme });
         // Polices prêtes, puis capture ; un seul nouvel essai si le rendu de Chromium a bougé entre deux poses (bruit, pas CSS).
         const foto = async (p) => { await p.evaluate(() => document.fonts.ready); return p.screenshot({ fullPage: true, animations: "disabled" }); };
         let [x, y] = [await foto(a), await foto(b)];
         if (Buffer.compare(x, y) !== 0) [x, y] = [await foto(a), await foto(b)];
+        // C2-ROUGES-SUITE (21.12) : le bruit de Chromium peut tenir à la PAGE (anticrénelage ±1 d'un coin arrondi, material-woche,
+        // relevé aussi entre deux pages SANS T4) : deux nouveaux essais au plus sur des pages NEUVES ; l'égalité à l'octet reste.
+        for (let n = 0; n < 2 && Buffer.compare(x, y) !== 0; n++) {
+          await a.context().close(); await b.context().close();
+          a = await seite(html, { an: false, mitT4: false, theme }); b = await seite(html, { an: false, mitT4: true, theme });
+          [x, y] = [await foto(a), await foto(b)];
+        }
         expect(Buffer.compare(x, y), `${theme} ${name} : AUS ≠ base`).toBe(0);
         if (BILD_AUSWAHL.has(name)) await bild(a, `${name}-390-${theme}-avant`);
         await a.context().close(); await b.context().close();

@@ -1,9 +1,9 @@
 // ALLUMAGE 1218 — banc de scripts/allumage-1218/allumer.mjs (node:test, lecture seule).
-// Lancer : node --test scripts/allumage-1218/allumer.test.mjs
+// Lancer : npx vitest run scripts/allumage-1218/allumer.test.mjs
 // Chaque clé de chaque document docs/plan-1217/allumage-pose-*.md produit ses cinq blocs : bloc 0, contrôle avant,
 // UPDATE, contrôle après, retour. Les contrôles et le bloc 0 n'écrivent rien ; l'UPDATE allume exactement la clé ;
 // le retour la retire. Le script n'exécute rien (aucun client SQL, aucun processus).
-import { test } from "node:test";
+import { test } from "vitest";   // C2-ROUGES-SUITE (21.12) : la suite du dépôt est vitest (node:test y donnait « No test suite found », même règle que C24)
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
